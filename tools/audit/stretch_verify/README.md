@@ -32,6 +32,7 @@ arguments; none has a repository path built in.
 | `blobout.py` | writes a blob's content (hash recomputed first) to a file, e.g. the Task 2 commit's reading file |
 | `rebuild.py` | rebuilds the reading file from a committed base blob and the instruction's own text; optionally compares with the file on disk |
 | `counts.py` | the six standard line counts, *as proposed*, any record names given, and added/deleted lines against other files |
+| `apply_edit_list.py` | applies an edit list (one family ruling's edits) to the files under a base folder; refuses the whole list unless each current text is found exactly once; writes a short report. **Not yet established**: see *The applier* below |
 
 ## How a verifying sitting uses them
 
@@ -70,6 +71,14 @@ records the outputs in its handoff entry. Expected:
 **One negative test belongs to the establishment too:** change one character in a copy of the instruction's §3.2 code
 block and re-run `rebuild.py` with the copy; the compare must print DIFFERS. Without it a compare that always says
 IDENTICAL would pass the test above.
+
+## The applier — `apply_edit_list.py` (written 2026-11-28 by the pilot; NOT YET ESTABLISHED)
+
+Written by Claude Code under `records/cc/instructions/cc_instruction_pilot_applier_l3_cadence_mass_2026_11_28.md`, on Ruling 1 (b) of `records/cowork/rulings/cowork_rulings_2026_11_28_application_approach_sitting.md`. Run: `python3 -I apply_edit_list.py <edit list> <base folder> <report file>`. The edit-list format it reads, what it refuses and its exit codes are in its docstring. It is established when a Cowork sitting has verified the pilot's report at the objects and recorded that in a handoff entry. Until then nothing may rest on it (#19).
+
+Unlike the other scripts in this folder, it writes files: the changed files under its base folder, and its report. It is run by Claude Code in an applier run, and by a Cowork sitting over staged copies. What *What they are for* and *Limits* say of the scripts here does not describe it.
+
+**It absorbs `rebuild.py` (Ruling 1 (b), #6), by a declared transition (#23).** `rebuild.py` stands, unchanged, until the applier is established. It is then removed in the first applier run after that, and this section and the `rebuild.py` row are updated in the same commit. Until then the two stand side by side, and only `rebuild.py` may be relied on.
 
 ## Limits — where the scripts STOP or do not reach
 
