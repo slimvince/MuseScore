@@ -32,11 +32,7 @@ override convenience.
    without the two entries that do. **D-592** is the standing bar for what finished means for a
    layer. **D-593** is the line inside the build-it-right firewall: which work is allowed now and
    which is not. Read both at their homes; neither is restated here.
-   **★ AND THE ENTRY IS D-172, ONCE (user's ruling, 2026-08-04, `OPEN_ITEMS.md` OI-329).** The
-   widening above briefly gave this one principle two live register entries; **D-172** survives as
-   its entry and **D-557** is recorded superseded into it, its former home and text preserved (#12).
-   The widened three-clause width is not a 2026-08-04 decision — it was **user-ratified 2026-06-25**,
-   as the paragraph above records, and had been living in the wrong document until that date.
+   *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M1-1 — history: which register entry this principle keeps (D-172, with D-557 recorded superseded into it), and the true date of its three-clause width.)*
 9. **Test and measure only on corpora known to be non-stale and accurate.**
 10. Documentation is kept in sync with code **so that code can always be compared against its
     specification, and so that the specification is as correct and complete as possible — in order
@@ -74,9 +70,7 @@ override convenience.
     carried, or is regenerable from it, nothing has gone and the collapse is not a defect. *Why
     this is stated rather than left to the reader:* it is the guard against over-flagging, and
     without it a sweep conducted under this principle reports every summary as a fault, which is
-    the opposite of what the principle is for. It was established on two cases of exactly that
-    shape — a confidence squashed through a fixed function whose input is carried, and a boolean
-    that is exactly a comparison of a carried number against a threshold.
+    the opposite of what the principle is for. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M1-2 — reason: the two cases this clause was established on.)*
 13. **Surface a surprise as a STOP before building around it** (the operational form of #3).
 14. **Every behavior change is user-ratified as one revertible, provenance-stamped commit.**
 15. **Verify at objects/data on the full output surface, never at assertion** (winner *and*
@@ -103,9 +97,7 @@ override convenience.
     is to let the mechanism be traced. **No value declared that way survives into any fit**;
     fitting happens only under the fit gates, which are a separate act. And a verdict that would
     flip within the plausible range of a provisional value is reported as a **NEAR-TIE with the
-    sensitive cell named**, never as a win. *Why:* visible in the traces the rule governs — several
-    verdicts are reported with their sensitive cells named rather than as wins, and those cells are
-    carried forward to the capacity and pooling gate. Without the rule a hand-declared number
+    sensitive cell named**, never as a win. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M1-3 — reason: the evidence for this rule in the traces it governs.)* Without the rule a hand-declared number
     silently becomes a measurement tool, which is the defect the catalog names DT-2.
     **★ EVERY DESK-SIMULATION TRACE RUNS AT IDENTITY WEIGHTS (user-ratified 2026-07-19).** A trace
     under (c) runs the generative product with every weight at one — exactly the mandatory ablation
@@ -178,9 +170,7 @@ override convenience.
     **★ AND THE CONTACT ROUTE CLOSED BY ANSWER, NOT BY SILENCE — WITH THE ANSWER THAT THE ONE
     LOCALLY HELD CANDIDATE CANNOT SUPPLY THE QUANTITY EITHER (user-ruled 2026-08-11).** Clause (a)
     provides for the laboratory contact closing by silence after a reasonable wait. **It closed by
-    answer.** The laboratory states one annotator, named, PhD in musicology, who annotated the
-    harmonic spines; weekly review with the corpus author and **no independent annotation**; and no
-    duplicate or superseded readings. **So BCMH joins the class this principle already names for the
+    answer.** *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M1-4 — reason: the laboratory's answer: one annotator, no independent annotation, no duplicate or superseded readings.)* **So BCMH joins the class this principle already names for the
     Mozart-sonatas corpus — consensus-built, so agreement cannot be recovered after the fact** — and
     inter-annotator agreement inside it is not unpublished but nonexistent.
     **The consequence for this principle, stated at the width the D-474 block above uses.** What is
@@ -199,25 +189,7 @@ override convenience.
     quantity on the right music — is a **phase-2 design decision and is not settled here.**
     *NOT claimed:* that no corpus anywhere could supply it; that either computable route will yield a
     usable value; or that the domain caveats have been discharged.
-    **★ THAT PARAGRAPH REPLACED A NARROWER ONE, AND THE FORMER WORDING STANDS IN PLACE (#12;
-    user-ruled 2026-08-11 on a surface carrying three alternatives with their principled costs — the
-    ruling is KEEP THE WIDTH AND RESTATE WHAT IS ACTUALLY ABSENT; the defect it corrects is tracked at
-    `OPEN_ITEMS.md` OI-375).** **THE FORMER WORDING WAS:** "**The consequence for this principle: the
-    ceiling is not obtainable from inside any single corpus in this repertoire**, which is why
-    OI-179's measurement is a comparison BETWEEN annotation traditions. *NOT claimed:* that no corpus
-    anywhere could supply it — the claim is about the enumerated set the D-474 block names, and a
-    corpus outside that set is a finding rather than a contradiction." *Why it was replaced:* its
-    load-bearing word's argument — *this repertoire* — was unnamed, and this record already uses that
-    phrase at two widths that give the sentence opposite truth values; read at the wider width, the
-    one the D-474 block earlier in this same principle uses of itself, it is refuted by that block's
-    own enumerated set and argues away two within-corpus legs OI-179's design surface holds open as
-    an undecided question. *The two declined alternatives, recorded because an excluded alternative
-    is evidence about the choice:* **narrowing the sentence to our gate repertoire**, declined
-    because it would place a narrow reading of *this repertoire* below the same phrase used at a wide
-    width in the same principle, which is the ambiguity that produced the defect; and **striking the
-    consequence sentence**,
-    declined because a reader of #21 would then still infer the ceiling might come from citation,
-    which is exactly what D-474 exists to prevent. *The errata limb of the contact was RE-ASKED
+    *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M1-5 — history and reason: the narrower paragraph the one above replaced, why it was replaced, and the two alternatives declined (user-ruled 2026-08-11; `OPEN_ITEMS.md` OI-375).)* *The errata limb of the contact was RE-ASKED
     2026-08-11 and AWAITS REPLY; clause (a)'s reasonable-wait clock runs from that date.*
 22. **Every hard gate carries a pre-declared protocol for the largest change it will face.**
     A gate written only for incremental change must not be amended under the pressure of a
@@ -251,8 +223,7 @@ not satisfied. The stage funnel: **desk-simulate (hours) → read-only probe (a 
 *Fact-publication corollary to #6/#7/#12 (ratified by the user, 2026-07-10):* every derived
 analytical fact is **published exactly once, on the producing layer's output surface;
 consumers read, never re-derive.** A fact consumed by no one is either **declared dormancy**
-(its future consumer named) or **waste** (removed). Evidence for why this needs stating:
-`cowork_siloed_facts_audit.md` (17 findings) + `cowork_adjudication_dossier.md` Part B.
+(its future consumer named) or **waste** (removed). *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M1-6 — reason: the evidence for why this needs stating.)*
 *Amendment (user, 2026-07-12, at the evidence-inventory discussion):* for EVIDENCE-class
 facts (hints/clues a layer discovers that downstream inference could conceivably use —
 the `cowork_evidence_inventory.md` catalog), **publish broadly even without a named
@@ -335,19 +306,9 @@ discovered" means: every item has ONE index row, an owning layer, and a blocking
 #8-correct stage, never silently forgotten. (The byte-level split reconciliation instrument is
 `tools/open_items_split_check.py` → `open_items/split_reconciliation.json`.)
 
-*★ RULE (a) AMENDED 2026-08-17 on the user's Ruling 1 of
-`records/cowork/rulings/cowork_rulings_2026_08_17_session_start_read_sitting.md`, executed by
-`records/cc/instructions/cc_instruction_preparation_ninth.md` Task 1 — and only after the substitute was POSITIVELY
-ESTABLISHED under #19, which is the ruling's own precondition. The superseded wording moved
-verbatim to `CLAUDE_ARCHIVE.md` in the same act, under the continuous-pruning rule (§5(D) of
-`records/cowork/rulings/cowork_rulings_2026_08_16_preparation_return.md`).*
+*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M2-1 — history: rule (a) amended 2026-08-17, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_08_17_session_start_read_sitting.md`, and how it was executed.)*
 
-*★ AND RULE (a)'s POINTER NARROWED AGAIN 2026-08-18, on the user's Ruling 3 of
-`records/cowork/rulings/cowork_rulings_2026_08_17_ninth_return.md`, executed by `records/cc/instructions/cc_instruction_preparation_tenth.md`
-Task 2: it names the ANSWER — the list of gating row identities — and no longer the whole section
-that carries the answer together with the evidence establishing it. The superseded wording moved
-verbatim to `CLAUDE_ARCHIVE.md` in the same act, under the same continuous-pruning rule. Nothing
-moved, was deleted, split or regenerated in the artifact itself; ONE clause changed.*
+*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M2-2 — history: rule (a)'s pointer narrowed 2026-08-18, Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_08_17_ninth_return.md`, and what did not change.)*
 
 **★ THE #19 DISTINCTION, WRITTEN AT THE CLAUSE SO A LATER READER CANNOT MISTAKE A NARROWER READ FOR
 A WEAKER ESTABLISHMENT.** What establishes the answer is what the GENERATOR proves ON EVERY RUN:
@@ -397,20 +358,7 @@ it by challenging a recorded derivation rather than by rediscovering the issue; 
 named grading DOES NOT LAPSE.** **THE #19 CLAUSE ABOVE IS UNTOUCHED AND IS WHAT BOUNDS THIS ONE:**
 an establishment obligation always gates whatever its subject, so it never lapses. *(The former
 wording stands in place above (#12) — "it stays open, it stays owed, and it is worked in leftover
-capacity" — and was the rule until this date.)* *Why:* stated with the ruling — the apparatus is now
-large enough to generate its own defect stream indefinitely, and *stays owed, worked in leftover
-capacity* is precisely the mechanism **D-641**'s own recorded ground names as the cause of the
-backlog it describes (`OPEN_ITEMS.md` OI-337; no figure is restated here, #17f, **D-431**), so the
-alternative reading — the row unblocked but still owed — was declined as changing almost nothing.
-**THE COSTS THE USER
-ACCEPTED, recorded because an accepted cost is not a discharged one:** a residual #19 exposure,
-mitigated only as well as the cut encodes the carve-out; a motion against #5, since this decides to
-stop investigating a population; and practical irreversibility, which the per-row lapse record is
-what softens. **RESOLVING THE ROWS OUTRIGHT WAS NOT AVAILABLE AND THE EXCLUSION IS RECORDED:** rule
-(d) flips a row with provenance and there is none, because nothing was done; #19 forbids converting
-*merely unfalsified* into *established*; #10 forbids the record stating something false about
-itself; and three separate derivations read this INDEX's status token, so a false resolution
-propagates mechanically. **NO NEW CANONICAL STATUS TOKEN IS CREATED, AND THAT WAS ESTABLISHED
+capacity" — and was the rule until this date.)* *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M2-3 — reason: the ground for this ruling, the reading declined, the costs the user accepted, and why resolving the rows outright was not available.)* **NO NEW CANONICAL STATUS TOKEN IS CREATED, AND THAT WAS ESTABLISHED
 RATHER THAN ASSUMED:** rule (f) below carries a row's OPEN-or-RESOLVED bit and nothing else — its
 vocabulary maps every canonical opening to exactly those two values — and a lapsed row is still
 OPEN, so *owed* is a DERIVED field of the same cut that already derives gating, and a token would
@@ -434,15 +382,7 @@ The vocabulary, the row split and the leading-token test have exactly one home,
 `tools/audit/index_status_lint.py`; the vocabulary is **DERIVED from the openings the INDEX
 actually uses** rather than invented, and no token or count is restated here (#17f, D-431).
 
-*Why the rule is worth a lettered place beside the others.* It is one cause with three faces, and
-each face was found separately: a cell that mentioned another row's mark made its OWN row read
-resolved to every derivation; a cell stating its resolution in words read OPEN although its text
-said otherwise; and a malformed row was **dropped silently — in no population at all**, which is
-worse than either mis-reading, because a mis-read row is at least counted somewhere and a moving
-count can be noticed. The silent drop is why the parser STOPs rather than skips (#12, #19). *The
-two excluded alternatives are recorded at the ruling:* recognising a resolution token anywhere in a
-bounded opening — a hand-picked threshold over varying prose, which fixes neither sibling — and
-forbidding the mark in prose, which is one symptom of three. **`OPEN_ITEMS.md`'s own preamble
+*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M2-4 — reason: why this rule has a lettered place: the three faces of its one cause, why the parser stops, and the two alternatives declined.)* **`OPEN_ITEMS.md`'s own preamble
 carries a POINTER to this rule and is explicitly not its home** (#6).
 
 **★ AND WHAT A DISCARD VERDICT DOES TO A ROW ALREADY ON THE BOOKS — IT IS AN INPUT TO THE
@@ -513,14 +453,8 @@ than recording findings.** The surrounding document's kind and its status banner
 test. **GRANULARITY — stated explicitly so it is not re-interpreted (user, 2026-08-03, at the
 phase-1q whole-document reading): a delegation naming a DOCUMENT reaches ALL of its sections; a
 delegation naming SECTIONS reaches only those; and the rule-stating half is judged PER SECTION in
-both cases.** *Why the granularity clause:* the strict reading — that a delegation must name a
-section or it admits nothing — would evict every document delegated as a whole, signed layer
-specifications among them, on the accident of how a pointer happens to be phrased, and would make (h) retroactively destructive
-rather than refining. (h) was ruled to let a SECTION be a home where the surrounding document is
-not; it was never ruled to require every delegation to name sections. *Why (h) itself:* measured, at the case that refutes the document-level form — `ARCHITECTURE.md:319`
-delegates the shipped-parameter licence-pool constraint to `cowork_score_census.md` **§8c**, a
-block that states three binding rules, inside a document whose kind is a census; a test applied
-to the document excludes the block along with it. **(h) subsumes the two tests that preceded it
+both cases.** *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M3-1 — reason: the strict reading declined for the granularity clause.)* (h) was ruled to let a SECTION be a home where the surrounding document is
+not; it was never ruled to require every delegation to name sections. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M3-2 — reason: the measured case that refutes the document-level form of (h).)* **(h) subsumes the two tests that preceded it
 rather than replacing them** — the delegation-specificity criterion (2026-08-03, measured at
 `OPEN_ITEMS.md` OI-281) and the document-kind test (2026-08-03, same row) — each of which was a
 proxy for it and each of which produced the evidence locating its own error. (g)'s guard is
@@ -541,16 +475,7 @@ spec for this contract is X"*, *"formalised as an independent knowledge-base com
 spec (X)"* — or **a named home with sections** — *"Criterion + build home: X §0/§5.3"*. **NOT
 ADMITTED:** a **bare appended citation** — *"Full spec: X."* — or a **provenance attribution**,
 meaning a naming inside a list of citations, or a parenthetical recording where something was
-ratified. *Why:* the canonical document distinguishes the two acts in ADJACENT LINES — one line ends
-*"Full spec:"* and names its target on the next, and the delegation clause immediately beneath it
-names its target AND the sections it owns. The distinction is `ARCHITECTURE.md`'s own, not a
-preference. *(This defense is stated as a DESCRIPTION rather than by line number on the user's ruling
-of 2026-08-03. A line number quoted inside a rule's prose is not a register anchor, so the anchor
-machinery cannot maintain it and it goes stale on the next insertion above it — as the two numbers
-formerly quoted here did, on the very act rule (i) asked for. Both lines are located and quoted from
-the file at `tools/audit/decisions/phase1p_delegation_bar.json` → `the_defense`, which is generated
-and therefore does not go stale silently. The former wording is preserved in D-432's provenance,
-#12.)* **(i) IS APPLIED (user, 2026-08-03, at OI-291):** the
+ratified. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M3-3 — reason and history: the evidence for (i), whose two lines are located and quoted at `tools/audit/decisions/phase1p_delegation_bar.json` → `the_defense`, and the note on the former wording, which is at D-432's provenance.)* **(i) IS APPLIED (user, 2026-08-03, at OI-291):** the
 check ordered before applying it — does the bar change the verdict for any document the register
 currently classifies `contract-home`? — came back yes, and the user ruled **ONE re-classification
 pass over the whole home population**, with a **write list** for the homes the record means to keep,
@@ -565,13 +490,7 @@ question of whether some user-ratified surface delegates a concern to it in a fo
 is answered by reading the delegations that exist and never by the document's standing as a source.
 *Why:* the question was asked in exactly that form, and the two roles had been running together in
 the tracking prose; stating them apart is what keeps (i) a mechanical test rather than one with a
-case-by-case exception. *(Corrected on the user's ruling of 2026-08-03. The clause that formerly
-closed the sentence asserted in the present tense that no such delegation existed — true when the
-ruling was made, and made untrue by the OI-293 write list, which on the user's direction wrote one
-into this very file, so a reader arriving here first read a false statement about the file in their
-hands. What is struck is the factual claim, not the rule: the arc plan became a home by BEING
-DELEGATED TO, which is (j) working rather than an exception to it. The former wording is preserved
-in D-435's provenance, #12.)*
+case-by-case exception. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M3-4 — history: the correction of (j) on 2026-08-03; the former wording is at D-435's provenance.)*
 **(k) A DELEGATION REACHES ONLY THE MEMBERS IT NAMES EXPLICITLY — AND TWO CONFIRMATIONS THAT CLOSE
 THE QUESTIONS ASKED WITH IT (user, 2026-08-04, at `OPEN_ITEMS.md` OI-326).** `ARCHITECTURE.md`'s
 doc-governance hierarchy clause — the one naming the per-layer and per-component design documents as
@@ -587,10 +506,7 @@ undo a delegation. **(k2) (h) REQUIRES BOTH HALVES AND THE KIND HALF IS DECISIVE
 delegation to a section that RECORDS FINDINGS rather than STATES RULES admits nothing, and the halves
 are applied in that order — form first, kind second and last. **What (k) leaves out is settled
 through the OI-293 WRITE LIST, never by reading the clause more generously:** a delegation the user
-writes settles that document without touching the bar. *Measured before it was applied, on the
-user's own condition:* how much of the population the split moves was measured first, and the split
-moves nothing — the enumeration, the reasoning and every count are generated at
-`tools/audit/decisions/reads4_oi326_application.json`, and no figure is restated here (#17f, D-431).
+writes settles that document without touching the bar. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M3-5 — reason: the measurement taken before (k) was applied, at `tools/audit/decisions/reads4_oi326_application.json`.)*
 **(l) WHERE NO DELEGATION ADMITS AN ENTRY'S HOME, RE-HOMING IS THE DEFAULT CLOSING ROUTE — AND WHO
 MAY EXCEPT A DOCUMENT FROM IT, AND WHEN (user-ruled 2026-08-09; the ruling record is
 `records/cowork/rulings/cowork_rulings_2026_08_09_sixth_stop.md`, Ruling 38).** Rules (g)–(k) decide which documents and
@@ -628,10 +544,7 @@ exist whose ordinary operation produces this, and did it?** — so the class is 
 argued: an adoption event has an adopting mechanism and a table it wrote to, and an entry with
 neither is not in this class. **What (m) does NOT reach:** an entry whose content is a RULE the
 mechanism operates under, which is a rule and is homed like any other; and an entry whose content is
-SUPERSEDED, which the supersession route already disposes. *Founding instance, and the reason the
-clause is general rather than one entry's treatment:* three separate waves held entries they could
-not place, and one of them turned out to have nothing to write — the needs vector's membership,
-already carried at the table the adoption happened in.
+SUPERSEDED, which the supersession route already disposes. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M3-6 — reason: the founding instance of (m).)*
 **(n) A PER-CORPUS ESTABLISHMENT VERDICT IS A STATUS, SO THE DECISIONS REGISTER IS ITS HOME
 (user-ruled 2026-08-11; the ruling record is `records/cowork/rulings/cowork_rulings_2026_08_11_tenth_stop.md`, Ruling 49,
 taking Ruling 46 of `records/cowork/rulings/cowork_rulings_2026_08_09_ninth_stop.md`).** The phase-1 rule assigns STATUS to
@@ -711,20 +624,9 @@ Only stop and ask if:
 measurement tool whose command lives there:**
 - `C:\s\MS\BUILD_AND_TEST.md` — authoritative commands for all build variants, both test suites, and all Python tools
 
-*★ `BUILD_AND_TEST.md` WAS DEMOTED from an unconditional session-start read to a conditional one on
-2026-08-17, on the user's Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_08_17_session_start_read_sitting.md`,
-executed by `records/cc/instructions/cc_instruction_preparation_ninth.md` Task 3. It is the twice-ruled CONDITIONAL-READ
-pattern — the `docs/scoring_model.md` conditional and Ruling 64's conditional read — applied for
-the first time to DEMOTE rather than to add. The superseded wording moved verbatim to
-`CLAUDE_ARCHIVE.md` in the same act, under the continuous-pruning rule (§5(D) of
-`records/cowork/rulings/cowork_rulings_2026_08_16_preparation_return.md`).*
+*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M4-1 — history: `BUILD_AND_TEST.md` demoted to a conditional read 2026-08-17, Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_08_17_session_start_read_sitting.md`, and how it was executed.)*
 
-*★ AND `DECISIONS.md` WAS CONSIDERED FOR THE SAME TREATMENT AND RULED OUT, the ground recorded here
-because a later ruling may revisit it and must have the ground to answer.* Its rule (a) rests on a
-stated premise — **rulings bind mechanically only if every session reads them** — and a condition
-would replace a mechanical bind with a judgment each session makes about its own work BEFORE
-reading the thing that would tell it whether the judgment is right. That is the
-never-work-from-memory rule's own failure shape and #19's silent-failure direction. **Nothing about
+*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M4-2 — reason: `DECISIONS.md` was considered for the same demotion and ruled out; the ground.)* **Nothing about
 `DECISIONS.md`'s session-start read is changed; what is recorded is that the question was put and
 answered.**
 
@@ -755,17 +657,15 @@ HEADING and never by a line number (**D-307**).
 | **Local patches — do not revert** | a session that edits MuseScore's own code, or that runs or reviews a dependency update |
 | **VS Code extension — bash command rules** | any session that runs bash commands |
 
-**Provenance, and what this act did and did not do.** The membership is the user's ruling of
-2026-09-07, taken on a self-contained surface delivered in its own earlier turn with the choice
-question put in a later one — the standing decision-surface rule in Conventions. **Until that date
-the whole-file read was PRACTICE and was mandated by no clause of this file:** the session-start
-mandates `CLAUDE.md` carries name the derived gating answer (the open-items register's rule (a)),
-the decisions register's INDEX (that register's rule (a)), `STATUS.md` and `DECISIONS.md` (this
-block), and the binding of those reads against a single-file opening instruction (Conventions) — and
-**none of them names `CLAUDE.md` itself**. So this act does not loosen a rule; it replaces an
+**Provenance, and what this act did and did not do.** *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M4-3 — history and reason: how this membership was ruled on 2026-09-07, and that until then the whole-file read was a practice no clause of this file mandated.)* So this act does not loosen a rule; it replaces an
 unwritten habit with a stated membership, and the membership is NARROWER than the habit. **It
 changes no rule of this file.** The one wording it amends is the bash-rules heading, at that
 heading, where the amendment is recorded.
+
+**★ AND ONE CONDITIONAL READ OF ANOTHER FILE (2026-11-29; ruling 4 of 2026-11-27 and Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_09_08_defense_satellite_sitting.md`).** `CLAUDE_ARCHIVE.md` is read,
+at the `★ ARCHIVED` pointer a rule's place carries, by a session that intends to change that rule, or for which
+that rule is challenged or its scope is unclear. It is not part of the session-start read.
 
 Do not rely on memory of previous sessions for baseline numbers or iteration state — read STATUS.md.
 `STATUS_ARCHIVE.md` and `records/cowork/handoff/cowork_handoff_archive.md` hold the superseded historical entries moved out
@@ -1550,13 +1450,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   first); a ruling → the ratified `cowork_*` decision document and its dated amendments (and, once
   it exists, the decisions register, OI-208); current state and baselines → `STATUS.md` and
   `CLAUDE.md` gate block (A); an open issue → the `OPEN_ITEMS.md` INDEX and its detail file;
-  what the code does → the code. **Founding instance:** on 2026-07-28 Cowork reasoned about note
-  collection from `ARCHITECTURE.md` §2.15 and the factorization document without opening the
-  Layer-2 specification, and reported the position as ambiguous; the specification states it
-  explicitly and twice (`ARCHITECTURE.md:1045-1053`, slice identity IS the eligible sounding-note
-  set with releases as boundaries; `:3134-3141`, actual sounding notes ranked the STRONGEST
-  evidence), which turned an "ambiguous spec, narrowed in implementation" reading into a
-  documented decision the implementation contradicts. The primary source was more specific than
+  what the code does → the code. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-1 — reason: the founding instance of 2026-07-28, where a session reasoned from its memory of the Layer-2 specification without opening it.)* The primary source was more specific than
   the memory of it, which is the general case, not the exception.
 - **No self-invented labels, abbreviations, numbering schemes, or jargon** — in documents,
   register rows, commit messages, and conversation alike. Use the name a thing already has
@@ -1648,9 +1542,16 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   as a class. The decisions register (`DECISIONS.md`) points at the defense; where a decision's
   derivation is not in the record, the register says **"derivation not recorded"** — the gap is
   stated, never filled in retroactively from memory (a defense written after the fact without a
-  source is invention, and the never-work-from-memory rule forbids it). Founding instances of the
-  gap: the decode segment cap's value (4), the legacy 16-beats-back/8-forward window, the
-  boundary-tick-belongs-to-the-segment-it-starts convention — each recorded with no derivation.
+  source is invention, and the never-work-from-memory rule forbids it). *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-2 — reason: the three founding instances of a derivation not recorded.)*
+  **★ AND FOR A RULE OF THIS FILE, ITS DEFENSE MAY STAND IN `CLAUDE_ARCHIVE.md` BEHIND A POINTER (2026-11-29;
+  ruling 4 of 2026-11-27, with Ruling 1 ("1a") of
+  `records/cowork/rulings/cowork_rulings_2026_11_29_claude_md_split_sitting.md` and Ruling 1 of
+  `records/cowork/rulings/cowork_rulings_2026_09_08_defense_satellite_sitting.md`).** For a rule of `CLAUDE.md`
+  itself, its history and its reasons (a declined alternative, an accepted cost, and the research, measurement or
+  constraint that decided it, with its evidence and founding instances) may stand word for word in
+  `CLAUDE_ARCHIVE.md`, behind a dated `★ ARCHIVED` pointer at the rule's place. The rule, its scope, every caveat a
+  session acts on, and what the rule is FOR stay here. A session that intends to change such a rule reads its
+  archived defense first.
 
 - **ISSUE-EXHAUSTION AND SPECIFICATION COMPLETION BEFORE ANY FIX DESIGN (user-directed,
   2026-08-02; sharpens #8, which forbade inference-problem coding before layer completion — this
@@ -1700,10 +1601,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   the *"stable enough to be cited"* failure repeating — a criterion that reads as mechanical and
   resolves case by case — and the fallback is **option (1A): the doc-sync half reaches only the
   account of the ANALYSIS.** A session that finds itself arguing a case applies the fallback and says
-  so; it does not stretch the test to reach a verdict. *(First application, 2026-08-04, at
-  `OPEN_ITEMS.md` OI-332: three documents, one matching each worked example, decided without reaching
-  the fallback — the enumeration and the per-document reason are generated at
-  `tools/audit/decisions/true_half_reach.json` and no verdict is restated here, #17f, D-431.)*
+  so; it does not stretch the test to reach a verdict. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-3 — reason: the first application of this test, 2026-08-04, at `OPEN_ITEMS.md` OI-332, generated at `tools/audit/decisions/true_half_reach.json`.)*
   **★ AND IT BEARS ON A GATE VERDICT — A POINTER, NOT A RULING (the question is open at
   `OPEN_ITEMS.md` OI-336).** THIS rule decides what PHASE 1 OWES; the non-gating declaration above
   decides what A STAGE WAITS ON. They are different tests with different subjects and neither
@@ -1731,10 +1629,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   the record had never applied it to. That declaration governs what a STAGE waits on, and the block
   immediately above says in terms that what PHASE 1 OWES is a different test with a different
   subject; so the finish line's items carried their gate separately, and one of them was explicitly
-  the class whose place had not been decided. **That class is now decided.** *Why, in the user's own
-  recorded ground:* the documentation work was genuinely valuable and its marginal value has fallen —
-  the findings that bear on the objective came from reading specification against code and from
-  probes, not from apparatus repair. **What it does NOT move:** the three phases and their strict
+  the class whose place had not been decided. **That class is now decided.** *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-4 — reason: the user's recorded ground for Ruling 65.)* **What it does NOT move:** the three phases and their strict
   order, #8's three-clause gate, the #19 exception, and D-639 immediately above, which still decides
   what the doc-sync half REACHES. It adds nothing to the finish line — it changes how the finish line
   is CUT. No item, verdict or count is restated here (#17f, **D-431**); the cut is derived at
@@ -1748,8 +1643,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   channel enumerated, every miss rate measured, every finding rowed. **Phase 3 — ONE prioritized
   fix plan over the complete list** — where each fix lives (its proper layer), what it groups
   with (its family), in what order, and what refits it forces — and only then does design begin.
-  Rationale: #3/#5/#13 generalized from one defect family to the whole system, and the product is
-  unshipped, so carrying known defects while knowledge completes costs no user anything.
+  *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-5 — reason: the reason for this ordering.)*
   **★ QUALIFICATION — PHASE 3 WAITS ON THE PHASE-2 ITEMS THAT COULD FIND ANOTHER MEMBER OF THE
   FAMILY BEING DESIGNED FOR, NOT ON ALL OF PHASE 2 (user-ruled 2026-08-03).** For a given family
   design, the phase-2 items it waits on are those whose SEARCH SPACE could contain a statement,
@@ -1786,22 +1680,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   The reading surface the ruling was taken from is
   `ratification_surfaces/cowork_perspective_inventory_ratification.md`; the gap it closed was
   tracked at `OPEN_ITEMS.md` OI-298.
-  *(Former text, preserved under #12 — recorded 2026-08-03 at phase 1u, one wave before the
-  ratification, when this clause still listed six subjects of its own:* "★ NOTE ON PHASE 2 — THE
-  ENUMERATION THIS CLAUSE RELIES ON IS NOT RATIFIED (recorded 2026-08-03; the clause itself is
-  unchanged). Phase 2 above names *"the enumerated discovery channels"* and then lists six
-  subjects. The only place in the record where those channels are actually enumerated is
-  `cowork_oi200_perspective_inventory.md`, whose own banner reads *"STATUS: DRAFT for discussion"*
-  and whose §9 records that its one requested decision has not been taken. So a user-directed rule
-  leans on an unratified draft, and the six subjects under-name what that draft holds. The gap is
-  stated here, not filled: the six subjects bind on this clause's own authority and nothing else is
-  imported from the draft; the phase-3 gate partition therefore states each verdict against the
-  SUBJECT this clause names, using the draft's channel numbers as locators only. The ratification
-  is owed, its reading surface is
-  `ratification_surfaces/cowork_perspective_inventory_ratification.md`, and until the user rules,
-  no claim about phase 2's coverage rests on the draft's structure. Tracked at `OPEN_ITEMS.md`
-  OI-298 — an apparatus row under the non-gating declaration above, so it blocks nothing and stays
-  owed."*)*
+  *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-6 — history: the former text of this note, recorded 2026-08-03 at phase 1u, one wave before the D-439 ratification.)*
 
 - **MAKE IT WORK FIRST; COMPROMISE ON PERFORMANCE ONLY IF PERFORMANCE PROVES TO BE A PROBLEM
   (user-directed, 2026-07-28, at the analysis-cost session).** Getting the inference right comes
@@ -1829,9 +1708,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   the remedy is designed once for all of them together, at the layer that owns the cause; fixing
   whichever fault is currently visible, on its own, is the patch-per-symptom error that #6 (one path per
   concern) and #7 (layer adherence) exist to prevent. A fix is therefore **deferred by design** until
-  the family is enumerated. The instance that produced the rule: the empty-decode cliff turned out to
-  have a sibling at the opposite end of the density spectrum (`OPEN_ITEMS.md` OI-227) and an
-  emission-side twin (OI-228), neither visible from the first symptom (OI-215).
+  the family is enumerated. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-7 — reason: the founding instance: `OPEN_ITEMS.md` OI-215, with OI-227 and OI-228.)*
 
 - **THE WHOLE DECISION SURFACE IS DELIVERED AS USER-VISIBLE TEXT BEFORE ANY CHOICE QUESTION (user
   mandate 2026-07-05; homed here 2026-08-02 from `records/cowork/handoff/cowork_handoff.md`, `OPEN_ITEMS.md` OI-266).**
@@ -1844,8 +1721,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   answered blind is voidable** — re-present the surface and re-confirm. *Why:* the mechanism is
   stated with the rule — prose written between tool calls is summarized rather than shown verbatim,
   so an explanation placed "just before" a question widget may never reach the user and the question
-  arrives blind. Its first application is on the record: the 2026-07-05 verdict-14 and 2.2c
-  ratifications were re-presented and re-confirmed.
+  arrives blind. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-8 — reason: the first application, 2026-07-05.)*
 
 - **HOW A DECISION SURFACE IS WRITTEN, AND IN WHAT ORDER ITS RULES APPLY (consolidated here on the
   user's direction, 2026-09-21; each part keeps its own home and is CITED, never copied — #6).** The
@@ -1890,8 +1766,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
      is no longer owed. *(Former wording ARCHIVED 2026-11-02 → `CLAUDE_ARCHIVE.md`, under Ruling 1 of
      `records/cowork/rulings/cowork_rulings_2026_11_01_pruning_iteration_sitting.md`.)*
   5. **THE SURFACE CARRIES A RECOMMENDATION, ALWAYS, EXPLAINED IN THOSE SAME THREE TERMS**
-     (2026-09-21, clause 4). His words with the ruling: *"I cannot think of any example of decision
-     surface that should exclude a recommendation."* **A recommendation given WITHOUT its
+     (2026-09-21, clause 4). *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-9 — reason: the user's words with clause 4.)* **A recommendation given WITHOUT its
      three-ground explanation reopens the hazard the superseded rule existed against** — the user
      ruling on a verdict rather than on a reasoning he can check at its grounds.
   6. **THE WHOLE SURFACE IS DELIVERED AS TEXT THE USER HAS ACTUALLY SEEN, BEFORE ANY CHOICE
@@ -1979,8 +1854,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
   (ratified 2026-08-29, Ruling 5 of `records/cowork/rulings/cowork_rulings_2026_08_29_ratification_sitting.md`; the
   framework phase retrospective, P-1).** A single-file opening instruction is not an exemption from
   the standing conventions: the reads rule (a) and the register sections mandate are performed
-  before the named file is acted on. *Evidence:* the fifty-eighth session skipped the read on that
-  ground and counted five errors of one shape; the fifty-ninth performed it and counted one.
+  before the named file is acted on. *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-10 — reason: the evidence for this ruling.)*
 
 ## The self-check after every coding exercise (user-directed, 2026-07-11)
 

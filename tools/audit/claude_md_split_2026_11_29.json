@@ -1,0 +1,312 @@
+{
+ "what": "The CLAUDE.md split of 2026-11-29: 29 passages moved word for word to CLAUDE_ARCHIVE.md.",
+ "produced_by": "tools/audit/gen_claude_md_split_2026_11_29.py --apply",
+ "dispatch": "records/cc/instructions/cc_instruction_claude_md_split_2026_11_29.md",
+ "base_commit": "d7b7756b66b6faaa063e503c84adab246610daef",
+ "old_claude_md_blob": "e644b47d53c645e3695dbf4280971cf4bab14770",
+ "old_archive_blob": "bd6433803a76879ceeaed58d400e931fd094ec90",
+ "new_claude_md_blob": "14d07eb47acd1b9c194d8459f30a7bf7fa10d7bf",
+ "new_archive_blob": "db6fb47c2d32b4556cb518c5b92972e351a5c06f",
+ "old_claude_md_characters": 169182,
+ "new_claude_md_characters": 160592,
+ "characters_moved": 14384,
+ "characters_of_pointers": 4547,
+ "characters_added_convention_and_read": 1247,
+ "checks_both_ways": {
+  "a_archive_prefix_unchanged": true,
+  "b_archived_texts_equal_removed_texts": 29,
+  "c_reversed_claude_md_equals_old": true
+ },
+ "passages": [
+  {
+   "id": "M1-1",
+   "cls": "history",
+   "lines_at_base": [
+    35,
+    39
+   ],
+   "characters": 487,
+   "sha256": "50abd5f7cea73cb6dc1a4c90a4b71cddb2a64b41a22ae2445d7cd709614f7bd0"
+  },
+  {
+   "id": "M1-2",
+   "cls": "reason",
+   "lines_at_base": [
+    77,
+    79
+   ],
+   "characters": 218,
+   "sha256": "879d9e6fdefc5f184c12795dd3aeaebf46ef2705341f1daba494e0ca038672a2"
+  },
+  {
+   "id": "M1-3",
+   "cls": "reason",
+   "lines_at_base": [
+    106,
+    108
+   ],
+   "characters": 209,
+   "sha256": "84d67b9173680ee8fafe5700909de47d0df03a285a5a08f25d44938dbc0b08a1"
+  },
+  {
+   "id": "M1-4",
+   "cls": "reason",
+   "lines_at_base": [
+    181,
+    183
+   ],
+   "characters": 218,
+   "sha256": "046c59b136ed62405f59eeb1951ff9afc40d7915d68df3b528f77584a8516d76"
+  },
+  {
+   "id": "M1-5",
+   "cls": "history and reason",
+   "lines_at_base": [
+    202,
+    220
+   ],
+   "characters": 1765,
+   "sha256": "fa75924559323235f09cb8a35eafe0fe0434248a088fd9649b2bde1037162ec8"
+  },
+  {
+   "id": "M1-6",
+   "cls": "reason",
+   "lines_at_base": [
+    254,
+    255
+   ],
+   "characters": 124,
+   "sha256": "07c6c5a1cbf8107d6489d261f5222f9ddf72bb15a95f2986345ff0e7f5ab3d48"
+  },
+  {
+   "id": "M2-1",
+   "cls": "history",
+   "lines_at_base": [
+    338,
+    343
+   ],
+   "characters": 527,
+   "sha256": "0c7d987458d610800c873ec57514193ad759cb2a4b0f741c678fd1d98e051665"
+  },
+  {
+   "id": "M2-2",
+   "cls": "history",
+   "lines_at_base": [
+    345,
+    350
+   ],
+   "characters": 598,
+   "sha256": "94ab4d28fab1fc891d0e6da25c0fcb640f06ffed56b00ea4652b7009fc8a3224"
+  },
+  {
+   "id": "M2-3",
+   "cls": "reason",
+   "lines_at_base": [
+    400,
+    413
+   ],
+   "characters": 1168,
+   "sha256": "996cbf186a6eaeda25ea7022fceabea3ca8da97dbc8b0627f790f8fec86c2864"
+  },
+  {
+   "id": "M2-4",
+   "cls": "reason",
+   "lines_at_base": [
+    437,
+    445
+   ],
+   "characters": 837,
+   "sha256": "8960bdd7a942790968de53fba8576e54503aeae64e89ec9271a8bb91fe272731"
+  },
+  {
+   "id": "M3-1",
+   "cls": "reason",
+   "lines_at_base": [
+    516,
+    519
+   ],
+   "characters": 323,
+   "sha256": "7237c7facc3c33fdfae7d080ed770f9a7ac232cf85cb13fc782eeca7b0b4a671"
+  },
+  {
+   "id": "M3-2",
+   "cls": "reason",
+   "lines_at_base": [
+    520,
+    523
+   ],
+   "characters": 341,
+   "sha256": "0a201debcf07d525f18071042d83bdbda06a9c67dcc6b2c1f343985de0bc4db5"
+  },
+  {
+   "id": "M3-3",
+   "cls": "reason and history",
+   "lines_at_base": [
+    544,
+    553
+   ],
+   "characters": 885,
+   "sha256": "924b67db8831af78b9f743d53d0957a45ca104fc04c9ac7316f086585de1b448"
+  },
+  {
+   "id": "M3-4",
+   "cls": "history",
+   "lines_at_base": [
+    568,
+    574
+   ],
+   "characters": 592,
+   "sha256": "618efd846f7c19bb9184c1508e2d8caedb8a2911173108b7cecb32022aaf08ad"
+  },
+  {
+   "id": "M3-5",
+   "cls": "reason",
+   "lines_at_base": [
+    590,
+    593
+   ],
+   "characters": 320,
+   "sha256": "4361659ec291ae9ab748e1f9d5684da243834f9fb6af6c24c6e998beca1f85e9"
+  },
+  {
+   "id": "M3-6",
+   "cls": "reason",
+   "lines_at_base": [
+    631,
+    634
+   ],
+   "characters": 288,
+   "sha256": "2882c3bd94298f154152a1420f39d559d6fbb056d3a5f8b3d6d7a97400b26b73"
+  },
+  {
+   "id": "M4-1",
+   "cls": "history",
+   "lines_at_base": [
+    714,
+    720
+   ],
+   "characters": 680,
+   "sha256": "468b42835d83ed2b091ccc0fee24f0d42e000039604cfedfe40cf60cf5d02fc6"
+  },
+  {
+   "id": "M4-2",
+   "cls": "reason",
+   "lines_at_base": [
+    722,
+    727
+   ],
+   "characters": 553,
+   "sha256": "49a5cff0238431daa4a9d5a3c04538c533486aa9a7a01d4f4ae31cafeb92905f"
+  },
+  {
+   "id": "M4-3",
+   "cls": "history and reason",
+   "lines_at_base": [
+    758,
+    765
+   ],
+   "characters": 668,
+   "sha256": "842ce7f6dc4de756994dd16520d77ed30f0d0231439a92029b4d53ec19d89ef5"
+  },
+  {
+   "id": "M5-1",
+   "cls": "reason",
+   "lines_at_base": [
+    1553,
+    1559
+   ],
+   "characters": 582,
+   "sha256": "646f607c773d9ce98805d90c5093f1ad58d9e5a9a0dab8f6fb9cfe14e9a2121a"
+  },
+  {
+   "id": "M5-2",
+   "cls": "reason",
+   "lines_at_base": [
+    1651,
+    1653
+   ],
+   "characters": 211,
+   "sha256": "595a791d0f4b299f023a27f0be6e3587d7e8e5375932eede4de1f34dace014c9"
+  },
+  {
+   "id": "M5-3",
+   "cls": "reason",
+   "lines_at_base": [
+    1703,
+    1706
+   ],
+   "characters": 310,
+   "sha256": "bfc53931e65ca573a38a38aa189efd40bd630bb395773cd8e34f773bf91b0b10"
+  },
+  {
+   "id": "M5-4",
+   "cls": "reason",
+   "lines_at_base": [
+    1734,
+    1737
+   ],
+   "characters": 258,
+   "sha256": "07d6a3fe52a7fd89d352235c8b7fab5a5b3bfd1fe0cd05e9f7e8ab5ff64509e7"
+  },
+  {
+   "id": "M5-5",
+   "cls": "reason",
+   "lines_at_base": [
+    1751,
+    1752
+   ],
+   "characters": 184,
+   "sha256": "60cdceafd24958c6ae6bc53cf3b1659711198e2e567f8e587ab80c4ceb162fef"
+  },
+  {
+   "id": "M5-6",
+   "cls": "history",
+   "lines_at_base": [
+    1789,
+    1804
+   ],
+   "characters": 1389,
+   "sha256": "cffb92ae600a3ca1af7cdd327f9b241f7c8f31e6c790e1f9f7119a8da9a44349"
+  },
+  {
+   "id": "M5-7",
+   "cls": "reason",
+   "lines_at_base": [
+    1832,
+    1834
+   ],
+   "characters": 246,
+   "sha256": "ce457ab2d2c357f1407331cef44036f214a584eb622f38ab53c12e05e84c1cf3"
+  },
+  {
+   "id": "M5-8",
+   "cls": "reason",
+   "lines_at_base": [
+    1847,
+    1848
+   ],
+   "characters": 126,
+   "sha256": "e55d7a71e56f5e6197eaa779badbe16f12db544595caa4111bb5b7ac3c5e289d"
+  },
+  {
+   "id": "M5-9",
+   "cls": "reason",
+   "lines_at_base": [
+    1893,
+    1894
+   ],
+   "characters": 123,
+   "sha256": "b9fb0e131082c8191d7250100646067dcfec6d841d79ad9d28d51bb48f12a35d"
+  },
+  {
+   "id": "M5-10",
+   "cls": "reason",
+   "lines_at_base": [
+    1982,
+    1983
+   ],
+   "characters": 154,
+   "sha256": "e1ace8e1df9bb6e788bee8a0862ea4027f3b914fc7702798317b05a19199600a"
+  }
+ ]
+}
