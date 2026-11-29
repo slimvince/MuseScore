@@ -1,0 +1,97 @@
+# Cowork handoff entry 1307 — 2026-11-29 — THE SPLIT'S DISPATCH IS WRITTEN; NEXT: SITTING C CHECKS IT AND HAS IT HANDED TO CLAUDE CODE
+
+**The current entry point.** Entry 1306 is superseded as entry point and stands otherwise. The rules and the plan in
+force are in `records/cowork/handoff/cowork_rules_and_plan_in_force.md`, updated by this sitting in §6 item 1 step B
+and its provenance only. The user's words, the files staged and the declared shell use are in the log beside it,
+`cowork_handoff_entry_one_thousand_three_hundred_seven_log.md`. **[checked]** means read at the object by this sitting;
+**[relayed]** means not; **[reading]** means this sitting's inference.
+
+## 1. State
+
+- **Entry 1307 did not exist before this sitting** [checked: staging it was refused as not existing].
+- **Session-start read by ruling 2** [checked, at the size and modification time in the folder listing]: `STATUS.md`
+  12,041 / 1795856653795; `DECISIONS.md` 120,603 / 1794081137207; `tools/audit/nongating_apparatus_rows.json`
+  178,066 / 1788814584416. All three equal entry 1306 §1, so none was read.
+- **Git** [checked]: `refs/heads/master` and `refs/remotes/origin/master` both read
+  `d7b7756b66b6faaa063e503c84adab246610daef`; the commit, root tree and the `records`, `cowork`, `handoff`, `rulings` and
+  `ratification_surfaces` trees were read with `gitobj.py` (hash ok each). Nothing was landed in git.
+- **`CLAUDE.md`:** 170,510 bytes, modification time 1793606402538; its git blob is
+  `e644b47d53c645e3695dbf4280971cf4bab14770`, the blob the commit's root tree holds. **`CLAUDE_ARCHIVE.md`:** 14,876
+  bytes, modification time 1793606481314, blob `bd6433803a76879ceeaed58d400e931fd094ec90`, also the committed blob
+  [checked both].
+- **Landed by this sitting** (sizes and modification times in the log, recorded after the landings were proved): the
+  dispatch `records/cc/instructions/cc_instruction_claude_md_split_2026_11_29.md` and its script
+  `tools/audit/gen_claude_md_split_2026_11_29.py` (new); a correction note in
+  `ratification_surfaces/cowork_claude_md_split_check_2026_11_29.md` §4; the standing file's §6 item 1 step B; this entry
+  and its log (new). All are untracked; the dispatch's first commit lands them.
+- **No Claude Code run is in progress.** One is owed, after sitting C's check.
+- **The model:** `claude-opus-5-5`.
+
+## 2. What this sitting established
+
+1. **Which untracked writing-side files the dispatch's first act lands** [checked]. Compared by name with the trees of
+   the current commit: in `records/cowork/handoff/`, 24 files are on disk and not in the tree (entries 1294 to 1306 and
+   their logs where they exist, and the standing file); nothing is in the tree and missing from disk. In
+   `records/cowork/rulings/`, 2 (the two 2026-11-29 split ruling records). In `ratification_surfaces/`, the split
+   surface, the classification and the check file are not in the tree (179 entries). The disk count of that folder was
+   not derived; the dispatch's Step 1 item 4 stops on any extra untracked or modified file there. With this entry, its
+   log, the dispatch and the script, the first commit lands 33 paths, named one by one.
+2. **The companion is `CLAUDE_ARCHIVE.md`, not a new file** [checked at the split surface §2 item 2 and §0 of the
+   split ruling record]. Entry 1306 §3 item 2 said the companion file's name was this sitting's, and the check file §4
+   said the applier "cannot create the companion file". Both rested on there being a new file. The check file now
+   carries a correction note, its wording kept. The plain-dispatch conclusion is unchanged; it rests on the `rebuild.py`
+   tie, the ruled order, and the applier's checks not testing that the moved text is the removed text.
+3. **The surface §2 also derives two added texts written in the same act** (item 4), and the dispatch carries them: a
+   sentence at the end of the 2026-08-01 defense convention, that a rule's defense may stand in `CLAUDE_ARCHIVE.md`
+   behind a dated pointer and that a session intending to change such a rule reads it first; and, after the membership
+   block's provenance paragraph, the conditional read of `CLAUDE_ARCHIVE.md` (a session intending to change a rule, or
+   for which a rule is challenged or its scope unclear). Their wording is this sitting's [reading].
+4. **The script** does the move in memory and checks both ways. Its `--check` was run with `python3 -I` on the staged
+   `CLAUDE.md` and `CLAUDE_ARCHIVE.md`, writing nothing [checked]: all 29 passages were found, each opening run once,
+   each on the lines the classification gives, in order, without overlap; the archive gains exactly the removed texts;
+   and the new `CLAUDE.md`, with the pointers reversed and the added texts removed, equals the old byte for byte. Five
+   tampered inputs were each caught, in memory [checked]. Moved: 14,384 characters; pointers: 4,547; added texts: 1,247;
+   `CLAUDE.md` goes from 169,182 to 160,592 characters (generated by the script, not measured on disk).
+5. **The pointer wording** [reading]: each pointer reads `*(★ ARCHIVED 2026-11-29 → \`CLAUDE_ARCHIVE.md\`, <id> — <class>:
+   <what it is>.)*`. Where a staying sentence leans on a moved one (M1-4's "So", M4-3's "So", M5-1's "the memory of it",
+   M4-2 before D4-1), the pointer names the premise in a few words, so no staying text is reworded. The pointers stand
+   where the passages stood, mid-paragraph or in a list item where the passage was (classification §3.4 and §5.12). The
+   §2.4, §5.8 and §5.12 shapes (former wordings inside live sentences) are not cut, as classified.
+6. **Degradation:** no tell seen in this sitting [reading]. **On the model (2026-11-12):** nothing suggests Opus was
+   insufficient [reading].
+
+## 3. The next step
+
+**Sitting C checks the dispatch, tells the user to hand it to Claude Code, stays open while Claude Code runs, and
+verifies the two commits at the objects** (Ruling 1 (2) C of the split-speed ruling record; the standing file §6 item 1
+C). It did not write the dispatch. It:
+
+1. checks by staging that entry 1308 does not exist (if it does, it reports and asks);
+2. makes the session-start read by ruling 2 against §1's values;
+3. reads the dispatch whole; the script whole; this entry; the split surface §2; the check file §2 to §4; and `CLAUDE.md`
+   at the 29 places and the two insertion places only. It reads nothing else whole by default;
+4. checks the dispatch at the objects: re-stages `CLAUDE.md` and `CLAUDE_ARCHIVE.md` and compares their sizes and
+   modification times with §1; runs the script's `--check` with `python3 -I` on the staged copies and compares its output
+   with the dispatch's Step 3 item 1; checks the script's sha256 against Step 1 item 5; checks that the 33 paths of
+   Step 2 exist on disk; and judges the pointer wording and the two added texts. A defect is fixed in the writing-side
+   files by C before handover, the checks re-run;
+5. tells the user to hand the dispatch to Claude Code with the long opening line of 2026-10-26, stays open, reads Claude
+   Code's report in full, verifies the two commits at the objects (the commit objects, the trees, and the new
+   `CLAUDE.md` and `CLAUDE_ARCHIVE.md` blobs against the hashes in Step 3 item 1), and writes entry 1308. **While Claude
+   Code runs, C writes nothing under `records/cowork/handoff/` or `records/cowork/rulings/`** (standing file §2 item 12,
+   in caution).
+
+After the split: the standing applier-run instruction with the first applier run (standing file §6 item 2).
+
+## 4. Who does what, in this order
+
+1. **Nothing goes to Claude Code now.** Only sitting C tells the user to hand the dispatch over.
+2. **THE USER opens ONE NEW Cowork session** in the Project `C:\s\MS`, with the folder `C:\s\MS` connected, and gives it
+   exactly this:
+   > Read and follow C:\s\MS\records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_seven.md. Make the device-info call first. Read-only searches with the container shell on staged copies are allowed, and so are the established scripts gitobj.py and blobout.py of tools\audit\stretch_verify run with python3 -I on staged copies, cp into the container's own folders, and a read-only python3 -I reading staged copies; writing only in the container; nothing else in any shell, and nothing on the device's disk except through the commit tool: stage files and use the file tools.
+3. That session is sitting C (§3). Once its check passes, it gives the user the exact line for Claude Code (the long
+   opening line of 2026-10-26, naming the dispatch's path) and says when to give it. This entry gives no line for Claude
+   Code.
+4. **This sitting is read only once this entry is landed** (the user's rule of 2026-10-14).
+
+**If the user overrules any of this or changes the order, the session follows him.**
