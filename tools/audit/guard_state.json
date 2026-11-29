@@ -604,7 +604,7 @@
       "verdict": "FAIL",
       "stdout": [],
       "stderr": [
-        "STOP: derived candidates with no authored verdict: BUILD_AND_TEST_ARCHIVE.md, OPEN_ITEMS_ARCHIVE.md, cowork_placement_sample_sealed_2026_08_27.md, cowork_placement_sample_sealed_redraw_2026_08_27.md, cowork_placement_sample_sealed_third_2026_08_27.md, docs/llm_integration.md, records/cc/instructions/cc_instruction_l3_application_session_10_task_3_stretch_1_2026_11_23.md, records/cc/instructions/cc_instruction_l3_application_session_14_task_3_stretch_5_2026_11_23.md, records/cc/instructions/cc_instruction_l3_application_session_20_task_3_stretch_11_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_25_resume_task_3_stretch_16_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_25_task_3_stretch_16_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_26_task_3_stretch_17_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_27_task_3_stretch_18_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_28_task_3_stretch_19_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_29_task_3_stretch_20_2026_11_25.md, records/cc/instructions/cc_instruction_l3_application_session_31_task_3_stretch_22_2026_11_25.md, records/cc/instructions/cc_instruction_l3_application_session_32_task_3_stretch_23_2026_11_25.md, records/cc/instructions/cc_instruction_l3_application_session_34_task_3_stretch_25_2026_11_27.md, records/cc/instructions/cc_instruction_l3_application_session_35_task_3_stretch_26_2026_11_27.md, records/cc/reports/cc_report_preparation_fourteenth.md, records/cowork/handoff/cowork_handoff_entry_one_hundred_and_sixty_eight.md. An unclassified candidate is a STOP, never a silent pass (D-661)."
+        "STOP: derived candidates with no authored verdict: BUILD_AND_TEST_ARCHIVE.md, OPEN_ITEMS_ARCHIVE.md, cowork_placement_sample_sealed_2026_08_27.md, cowork_placement_sample_sealed_redraw_2026_08_27.md, cowork_placement_sample_sealed_third_2026_08_27.md, docs/llm_integration.md, records/cc/instructions/cc_instruction_l3_application_session_10_task_3_stretch_1_2026_11_23.md, records/cc/instructions/cc_instruction_l3_application_session_14_task_3_stretch_5_2026_11_23.md, records/cc/instructions/cc_instruction_l3_application_session_20_task_3_stretch_11_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_25_resume_task_3_stretch_16_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_25_task_3_stretch_16_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_26_task_3_stretch_17_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_27_task_3_stretch_18_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_28_task_3_stretch_19_2026_11_24.md, records/cc/instructions/cc_instruction_l3_application_session_29_task_3_stretch_20_2026_11_25.md, records/cc/instructions/cc_instruction_l3_application_session_31_task_3_stretch_22_2026_11_25.md, records/cc/instructions/cc_instruction_l3_application_session_32_task_3_stretch_23_2026_11_25.md, records/cc/instructions/cc_instruction_l3_application_session_34_task_3_stretch_25_2026_11_27.md, records/cc/instructions/cc_instruction_l3_application_session_35_task_3_stretch_26_2026_11_27.md, records/cc/reports/cc_report_preparation_fourteenth.md, records/cowork/handoff/cowork_away_returns.md, records/cowork/handoff/cowork_handoff_entry_one_hundred_and_sixty_eight.md. An unclassified candidate is a STOP, never a silent pass (D-661)."
       ],
       "what_it_checks": "the filing convention's candidate set re-derives. What it guards is not the verdicts, which are authored judgments about documents, but three demands on the record as it stands: every derived candidate carries an authored verdict, so an unclassified candidate halts the run rather than passing silently; no verdict names a document the derivation no longer carries, so the tree moving under the table halts it too; and the derivation's SOUNDNESS against its seeds is re-computed on every run and published, so a signature that stops finding what the record already holds is reported rather than quietly trusted"
     },
@@ -1145,7 +1145,7 @@
       "verdict": "PASS",
       "stdout": [
         "the evidence pin's class membership re-derives",
-        "  generated ratification documents 7; ruling records read 266",
+        "  generated ratification documents 7; ruling records read 271",
         "  members 7 — pinned 5, UNRESOLVED 0",
         "  tools carrying a pin constant 8; outside this class 3",
         "    tools/audit/gen_artifact_inventory_surface.py        NOT PINNED — a record states the commit; the pin is not applied",
@@ -1244,8 +1244,8 @@
         "  arc dispatches 30, 4982224 characters; arc reports 30, 3741155 characters",
         "  invariant share: dispatches 32.35 %, reports 19.00 %",
         "  reports with an appendix beside them 10: reports proper 296208, appendices 1281838 characters",
-        "  Claude Code, per batch, in the thirtieth dispatch's shape: 689339",
-        "  Cowork, per sitting, in the shape of the sitting of entry 461: 987719",
+        "  Claude Code, per batch, in the thirtieth dispatch's shape: 686268",
+        "  Cowork, per sitting, in the shape of the sitting of entry 461: 984648",
         "  six spans 105441 characters, 106 sub-blocks, archive-class 13834, doubt-defaulted 90909",
         "  settled spans: 4 by hash, 2 by opening only, 2 not found"
       ],
