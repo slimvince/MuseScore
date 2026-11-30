@@ -62,7 +62,7 @@ by this pointer, the departure having been ruled.
 
 HOW AN ANCHOR IS COMPILED, AND WHY IT IS NOT A PLAIN SEARCH.  Split on whitespace, `re.escape` each
 word, join the words with `\\s+`.  Two reasons, both established at the file:
-  * THREE OF THE ANCHORS WRAP ACROSS A LINE BREAK, so a plain single-line search for them finds
+  * SOME OF THE ANCHORS WRAP ACROSS A LINE BREAK, so a plain single-line search for them finds
     nothing.  This arc has now made that mistake four times, and `KNOWN_MISS` below already uses
     exactly this technique -- so this reuses it rather than inventing a second one (#6).
   * Several anchors carry characters a regular expression treats as special.  Escaping is not
@@ -131,10 +131,17 @@ use_utf8_output()   # OI-297 -- the findings must survive a non-console stdout
 # silently LOWER the value by missing the comma form.  The zero-match STOP above is the check that
 # catches the first of those; only reading the file catches the second, which is why the widening
 # is recorded here at the table rather than left in a report.
+# ★ RE-AUTHORED 2026-11-30 by `cc_instruction_split_staleness_repair_2026_11_30.md`, act 2, E1.1: the
+# `CLAUDE.md` split of 2026-11-29 (commit `500e20b16a`) moved every clause the `Evidence:` row and the
+# `Founding instance` row matched to `CLAUDE_ARCHIVE.md`, so both rows matched nothing, and a row matching
+# nothing is this tool's own STOP ("a dead row is a defect in the authored table").  The two rows are
+# removed.  FORMER ROWS, PRESERVED (#12):
+#     ("Evidence followed by a colon", r"Evidence:"),
+#     ("Founding instance followed by a colon or a comma", r"Founding instance[:,]"),
+# Wherever older text in this file speaks of "three forms" or "three markers", it describes the
+# marker table before this date.
 MARKERS: tuple[tuple[str, str], ...] = (
     ("Why followed by a space, a colon or a comma", r"Why[ :,]"),
-    ("Evidence followed by a colon", r"Evidence:"),
-    ("Founding instance followed by a colon or a comma", r"Founding instance[:,]"),
 )
 MARKER_PATTERNS = tuple((label, re.compile("^" + body)) for label, body in MARKERS)
 
@@ -148,9 +155,21 @@ MARKER_PATTERNS = tuple((label, re.compile("^" + body)) for label, body in MARKE
 #
 # THE SPAN COLUMN IS AUTHORED CONTEXT AND IS CHECKED, NEVER TRUSTED: an anchor located in a span
 # other than the one named here is a STOP.
+# ★ RE-AUTHORED 2026-11-30 by `cc_instruction_split_staleness_repair_2026_11_30.md`, act 2, E1.2 and E1.3:
+# after the `CLAUDE.md` split of 2026-11-29 the file holds 23 marked clauses where this table carried 34
+# anchors.  Eleven rows whose clauses moved to `CLAUDE_ARCHIVE.md` are removed, and the decision-surface
+# bullet's clause in Conventions, whose former end moved to `CLAUDE_ARCHIVE.md` (M5-8), now ends on the
+# words that stand last in it.  FORMER ANCHORS, PRESERVED (#12), in their former order: "which is the
+# defect the catalog names DT-2." (Guiding principles); "which is exactly what D-474 exists to prevent."
+# (Guiding principles); "so a false resolution propagates mechanically." (The open-items register);
+# "forbidding the mark in prose, which is one symptom of three." (The open-items register); "it was never
+# ruled to require every delegation to name sections." (The decisions register); "each of which produced
+# the evidence locating its own error." (The decisions register); "The distinction is `ARCHITECTURE.md`'s
+# own, not a preference." (The decisions register); "already carried at the table the adoption happened
+# in." (The decisions register); "which is the general case, not the exception." (Conventions); "and from
+# probes, not from apparatus repair." (Conventions); "ratifications were re-presented and re-confirmed."
+# (Conventions, replaced); "the fifty-ninth performed it and counted one." (Conventions).
 END_ANCHORS: tuple[tuple[str, str], ...] = (
-    ("Guiding principles",
-     "which is the defect the catalog names DT-2."),
     ("Guiding principles",
      "would confound a structural verdict with a weighting one."),
     ("Guiding principles",
@@ -160,8 +179,6 @@ END_ANCHORS: tuple[tuple[str, str], ...] = (
     ("Guiding principles",
      "the condition under which that route is finished."),
     ("Guiding principles",
-     "which is exactly what D-474 exists to prevent."),
-    ("Guiding principles",
      "they bind on the reading of the literature rather than on the ledger."),
     ("The open-items register",
      "the establishment being the thing that made the narrower pointer admissible at all."),
@@ -170,19 +187,9 @@ END_ANCHORS: tuple[tuple[str, str], ...] = (
     ("The open-items register",
      "the cost of the error in the other direction is bounded by the default above."),
     ("The open-items register",
-     "so a false resolution propagates mechanically."),
-    ("The open-items register",
-     "forbidding the mark in prose, which is one symptom of three."),
-    ("The open-items register",
      "and answers the objection rather than overriding it."),
     ("The decisions register",
-     "it was never ruled to require every delegation to name sections."),
-    ("The decisions register",
-     "each of which produced the evidence locating its own error."),
-    ("The decisions register",
      "and a status banner does not change that."),
-    ("The decisions register",
-     "The distinction is `ARCHITECTURE.md`'s own, not a preference."),
     ("The decisions register",
      "what keeps (i) a mechanical test rather than one with a case-by-case exception."),
     ("The decisions register",
@@ -194,11 +201,7 @@ END_ANCHORS: tuple[tuple[str, str], ...] = (
     ("The decisions register",
      "what the mechanism's own output already carries, which is what #6 forbids."),
     ("The decisions register",
-     "already carried at the table the adoption happened in."),
-    ("The decisions register",
      "the rule the verdict bears on is elsewhere and is unmoved by it."),
-    ("Conventions",
-     "which is the general case, not the exception."),
     ("Conventions",
      "the reader who meets the term at its fiftieth use never meets the introduction site."),
     ("Conventions",
@@ -206,17 +209,13 @@ END_ANCHORS: tuple[tuple[str, str], ...] = (
     ("Conventions",
      "already forbids citing code by line number in the first place."),
     ("Conventions",
-     "and from probes, not from apparatus repair."),
-    ("Conventions",
      "buys no protection and spends the time the fix plan is owed."),
     ("Conventions",
-     "ratifications were re-presented and re-confirmed."),
+     "and the question arrives blind."),
     ("Conventions",
      "erroring loudly rather than returning silently-wrong content."),
     ("Conventions",
      "and it operationalizes principle #5 (investigate when facts may be scarce)."),
-    ("Conventions",
-     "the fifty-ninth performed it and counted one."),
 )
 
 # -- AUTHORED: one defense the table deliberately does NOT admit, named as a known miss. ----------
@@ -226,10 +225,13 @@ END_ANCHORS: tuple[tuple[str, str], ...] = (
 # on every run rather than asserted, and the locator tolerates a LINE BREAK inside the phrase
 # because the phrase wraps in the file: a single-line search for the whole of it finds nothing,
 # which is a mistake this arc has now made three times.
-KNOWN_MISS = re.compile(r"Founding instances of the\s+gap:")
-KNOWN_MISS_WHAT = ("a plain, unemphasised clause opening `Founding instances of the gap:`, in the "
-                   "Conventions span, inside the bullet requiring every design decision to carry "
-                   "its defense at its home. It wraps across two lines.")
+# ★ REMOVED 2026-11-30 by `cc_instruction_split_staleness_repair_2026_11_30.md`, act 2, E1.4: the known
+# miss below left `CLAUDE.md` for `CLAUDE_ARCHIVE.md` (M5-2) with the split of 2026-11-29, and a named
+# miss that has moved must not be asserted.  FORMER DEFINITION, PRESERVED (#12):
+#     KNOWN_MISS = re.compile(r"Founding instances of the\s+gap:")
+#     KNOWN_MISS_WHAT = ("a plain, unemphasised clause opening `Founding instances of the gap:`, in the "
+#                        "Conventions span, inside the bullet requiring every design decision to carry "
+#                        "its defense at its home. It wraps across two lines.")
 
 # The bound this artifact declared before the authored ends replaced the paragraph unit. It is
 # preserved verbatim rather than quietly overwritten (#12): it was FALSE of the value then
@@ -245,10 +247,18 @@ class Stop(Exception):
     """A demand of the measurement is unmet. Never a warning, never a reported field."""
 
 
+# ★ CORRECTED 2026-11-30 by `cc_instruction_split_staleness_repair_2026_11_30.md`, act 2, E1.5: the
+# module docstring, the docstring below and the bound `how_a_marked_clause_is_bounded` in `build`
+# said that THREE of the authored anchors wrap across a line break.  At the tree after the
+# `CLAUDE.md` split more than three do, and the split did not reflow the lines that stayed, so the
+# count was wrong before it too.  "THREE" / "Three" / "three" is replaced by "SOME" / "Some" / "some".
+# FORMER WORDINGS, PRESERVED (#12): "THREE OF THE ANCHORS WRAP ACROSS A LINE BREAK" (the module
+# docstring); "Three of the authored anchors wrap across a line break" (the docstring below);
+# "because three of them wrap" (the bound).
 def compile_anchor(anchor: str) -> re.Pattern:
     """An anchor as a whitespace-flexible pattern: escaped words joined by `\\s+`.
 
-    Three of the authored anchors wrap across a line break, so a plain search for them finds
+    Some of the authored anchors wrap across a line break, so a plain search for them finds
     nothing, and several carry regular-expression metacharacters. Both are why this exists; see the
     module docstring.
     """
@@ -470,14 +480,6 @@ def build() -> dict:
             "in_italics": sum(1 for c in hits if c["emphasis"] == "italic"),
         })
 
-    misses = list(KNOWN_MISS.finditer(claude_md))
-    if len(misses) != 1:
-        raise Stop("the known unemphasised miss is locatable %d time(s) in `CLAUDE.md` and it must "
-                   "be exactly one -- a named miss that has moved must not be asserted"
-                   % len(misses))
-    miss_line = claude_md.count("\n", 0, misses[0].start()) + 1
-    miss_span = next((s["name"] for s in spans
-                      if s["lo"] < miss_line <= s["hi"]), "outside every session-start span")
 
     held_total = sum(c["characters"] for c in clauses)
     ruled_total = sum(c["characters_had_it_been_closed_at_the_next_marked_clause"] for c in clauses)
@@ -498,7 +500,7 @@ def build() -> dict:
             "re-bannered rather than rewritten (D-674).",
         "★_THE_PUBLISHED_VALUE_IS_A_LOWER_BOUND_ON_MARKED_DEFENSE_AND_THIS_IS_ITS_DECLARED_BOUND": {
             "the_bound": "THE MARKER SET'S REACH IS UNMEASURED. A defense written without one of "
-                         "these three markers is NOT COUNTED, so every total below is a LOWER "
+                         "this marker is NOT COUNTED, so every total below is a LOWER "
                          "BOUND on the defense material standing in the six session-start spans -- "
                          "never an estimate of it, and never a ceiling.",
             "why_it_is_stated_rather_than_left_implicit":
@@ -548,26 +550,15 @@ def build() -> dict:
                 "`cowork_claude_md_live_rule_classification_2026_09_08.md` is NOT read by this "
                 "tool, before this act or after it. The authored ends come from the pass named "
                 "above and from nowhere else.",
-            "a_known_miss_re_located_on_every_run_rather_than_asserted": {
-                "what_it_is": KNOWN_MISS_WHAT,
-                "why_it_is_deliberately_not_admitted":
-                    "admitting it would mean a pattern over UNEMPHASISED prose, which would match "
-                    "ordinary text. The doubt default keeps the table narrow.",
-                "found_at_line": miss_line,
-                "the_span_it_stands_in": miss_span,
-                "how_it_is_located": "by a pattern tolerating a line break inside the phrase, "
-                                     "because it wraps -- a single-line search for the whole "
-                                     "phrase finds nothing.",
-            },
             "what_the_bound_does_NOT_say":
-                "that these three forms are the only ones the record uses; that an unmarked "
-                "passage is not a defense; or that the miss above is the only one.",
+                "that this form is the only one the record uses; or that an unmarked passage is not "
+                "a defense.",
         },
         "how_a_marked_clause_is_bounded":
             "from the first character of the marker through the end of that clause's AUTHORED END "
             "ANCHOR -- one anchor per marked clause, in file order, each the last words of that "
             "clause's defense. An anchor is compiled by splitting on whitespace, escaping each "
-            "word and joining the words with a whitespace pattern, because three of them wrap "
+            "word and joining the words with a whitespace pattern, because some of them wrap "
             "across a line break and several carry regular-expression metacharacters. Every "
             "placement check on an anchor is a STOP and none is a reported field.",
         "★_THE_TWO_EARLIER_READINGS_ARE_KEPT_AND_PUBLISHED_BESIDE_THE_AUTHORED_ONE": {

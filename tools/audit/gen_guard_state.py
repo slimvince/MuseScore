@@ -946,6 +946,12 @@ AUTHORED = [
     ("tools/audit/reaim_ratification_surface_paths.py", None,
      "NOT RUN: an applier, not a guard -- it re-aims citations and reports what it changed. Its "
      "--dry-run classifies but returns no pass/fail verdict about the tree."),
+    # ---- AUTHORED 2026-11-30, cc_instruction_split_staleness_repair_2026_11_30.md act 2, E3 --
+    ("tools/audit/gen_claude_md_split_2026_11_29.py", None,
+     "NOT RUN: the one-off applier of the CLAUDE.md split of 2026-11-29, not a guard. Its --check "
+     "refuses unless CLAUDE.md and CLAUDE_ARCHIVE.md are byte-identical to the blobs of commit "
+     "d7b7756b66 (its docstring, step 1), so after its own --apply it fails at every tree by "
+     "construction; it returns no verdict about the tree as it stands."),
     ("tools/audit/decisions/gen_verbatim_subject_consistency.py", None,
      "NOT RUN: an ADVISORY REPORT that has no verify-only mode and is not a guard. It reaches "
      "this derived population only because its own prose names the mode it does not have. Built "

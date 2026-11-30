@@ -153,7 +153,10 @@ THE STOPS, so this cannot silently stop being a derivation:
   7. a member's file that the tree does not carry STOPS it;
   8. a withheld PASSAGE whose opening or closing anchor is not found exactly once inside the
      bullet the ruling scopes it to STOPS it, and so does a closing anchor that precedes its
-     opening;
+     opening.  ★ SINCE 2026-11-30 (E2 of `cc_instruction_split_staleness_repair_2026_11_30.md`): except
+     for a FROZEN subject whose passage's opening is found nowhere in its scope and exactly once in
+     `CLAUDE_ARCHIVE.md` -- that is printed, never compared.  FORMER WORDING, PRESERVED (#12): the item
+     ended "… precedes its opening;" with nothing after it;
   9. a subject with no authored `EXTRAS` entry STOPS it -- an empty list is authored so that a
      missing one cannot read as an empty one;
  10. an EXTRA's removal anchor not found exactly once, or not sitting inside its own delimiter
@@ -8012,6 +8015,56 @@ def withhold_passage(text: str, passage: dict, marker: str) -> tuple[str, dict]:
     }
 
 
+# ★ ADDED 2026-11-30 by `cc_instruction_split_staleness_repair_2026_11_30.md`, act 2, E2.1.  The split of
+# `CLAUDE.md` on 2026-11-29 (ruling 4 of 2026-11-27, commit `500e20b16a`) moved some withheld passages'
+# text, word for word, to `CLAUDE_ARCHIVE.md`.  For a FROZEN subject that is drift of its sources, which is
+# printed and never compared; these two functions recognise exactly that case and nothing wider.
+ARCHIVE_OF = {"CLAUDE.md": "CLAUDE_ARCHIVE.md"}
+
+
+def passage_left_for_its_archive(text: str, passage: dict) -> bool:
+    """True only when the passage's opening is found NOWHERE in its scope in `text` and EXACTLY ONCE in the
+    archive of its file.  In every other case False, and `withhold_passage` applies its STOPs unchanged."""
+    archive = ARCHIVE_OF.get(passage["file"])
+    if archive is None:
+        return False
+    lines = text.split("\n")
+    s = locate(lines, passage["scope_anchor"], "the withheld passage's scope")
+    e = s + 1
+    while e < len(lines) and not lines[e].startswith("- "):
+        e += 1
+    norm, _idx = _normalize("\n".join(lines[s:e]))
+    needle = _WS.sub(" ", passage["opens"]).strip()
+    if norm.count(needle) != 0:
+        return False
+    archive_norm, _aidx = _normalize(read_text(archive))
+    return archive_norm.count(needle) == 1
+
+
+def passage_not_located(passage: dict, marker: str) -> dict:
+    """The record of a FROZEN subject's withheld passage whose text left its file for the archive: every
+    authored field kept, and no measured field, since nothing is cut from today's sources."""
+    return {
+        "file": passage["file"],
+        "member": passage["member"],
+        "scope_anchor": passage["scope_anchor"],
+        "opens": passage["opens"],
+        "closes": passage["closes"],
+        "★_not_located_in_the_live_source": (
+            f"The opening is found nowhere in its scope in `{passage['file']}` and exactly once in "
+            f"`{ARCHIVE_OF[passage['file']]}`: the text left `{passage['file']}` for its archive with the "
+            "split of 2026-11-29. This subject is FROZEN, so nothing is rendered for it from today's "
+            "sources, and its pack directory, pinned by its digests, keeps the passage withheld as it "
+            "was. Printed, never compared (Ruling 2 of the sitting recorded at handoff entry 220 §3, "
+            "applied to a withheld passage). The fields `the_text_matched` and `characters_omitted` are "
+            "not carried, nothing being cut."),
+        "marked_in_place_with": marker,
+        "finding": passage["finding"],
+        "date": passage["date"],
+        "reason": passage["reason"],
+    }
+
+
 # ── the extras: two authored filters, each verified in BOTH directions ────────────────────────
 # Counted in words up to twenty, because the read-me is prose and "The 9 files of this pack"
 # would read as a defect.  Beyond twenty the digit is rendered: a pack that large is not a state
@@ -8837,8 +8890,15 @@ def build_subject(subject: str, sort_entries: list[dict], backbone: dict) -> tup
                 "passage instead.")
             for p in authored.get("withheld_passages", []):
                 if p["member"] == m["number"]:
-                    text, prec = withhold_passage(
-                        text, p, "[A PASSAGE IS WITHHELD FROM THIS PACK FOR THIS SUBJECT.]")
+                    marker = "[A PASSAGE IS WITHHELD FROM THIS PACK FOR THIS SUBJECT.]"
+                    # ★ 2026-11-30, E2.2: a FROZEN subject's passage whose text left for the archive is
+                    # recorded and printed, never cut and never compared; see `passage_left_for_its_archive`.
+                    if subject in FROZEN and passage_left_for_its_archive(text, p):
+                        prec = passage_not_located(p, marker)
+                        print(f"FROZEN SOURCES: {subject}: the withheld passage opening {p['opens']!r} "
+                              f"left {p['file']} for its archive. NOT COMPARED; sets no exit code.")
+                    else:
+                        text, prec = withhold_passage(text, p, marker)
                     passages_applied.append(prec)
         files[m["filename"]] = text
         rec["characters"] = len(text)
@@ -9048,6 +9108,9 @@ def build() -> tuple[dict, dict[str, dict[str, str]], list[dict]]:
     # ★ CORRECTED 2026-11-02 by `cc_instruction_per_session_reading_extension_2026_11_02.md` Task 1,
     # under the user's rule of 2026-09-22: five subjects are built and all five are frozen.  FORMER
     # WORDING, PRESERVED (#12): "… almost nothing, all three subjects being spent."
+    # ★ AMENDED 2026-11-30 (E2 of cc_instruction_split_staleness_repair_2026_11_30.md): "a withheld passage that
+    # no longer matches" no longer stops a FROZEN subject whose passage left CLAUDE.md for CLAUDE_ARCHIVE.md
+    # (see passage_left_for_its_archive); every other case stops as before.  The sentences above are kept as they stood.
     subjects, packs, displaced = {}, {}, []
     for subject in sorted(WITHHELD):
         rec, files = build_subject(subject, sort["entries"], backbone)
@@ -9184,7 +9247,8 @@ def build() -> tuple[dict, dict[str, dict[str, str]], list[dict]]:
             "an authored withheld identity that is not among the derived candidates",
             "a member's source file the tree does not carry",
             "a withheld passage whose opening or closing anchor is not found exactly once inside "
-            "its ruled scope, or whose closing precedes its opening",
+            "its ruled scope, or whose closing precedes its opening -- except, since 2026-11-30, a FROZEN "
+            "subject's passage whose opening left CLAUDE.md for CLAUDE_ARCHIVE.md, printed and never compared",
             "a subject with no authored EXTRAS entry — an empty list is authored so that a "
             "missing one cannot read as an empty one",
             "an EXTRA's removal anchor not found exactly once or not sitting inside its own "

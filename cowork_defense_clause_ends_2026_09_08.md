@@ -121,3 +121,10 @@ The defense ENDS at the last sentence giving a ground. It does **not** extend to
 **Two bounds this side declares rather than leaves unstated.** Every end above is an AUTHORED judgment, challengeable at its marker; what is established is that each is located at the file and that each falls inside its own span. And reading (ii) — that a caveat bounding how a rule or figure is read is operative and stays — is **stated and not ruled**; several ends move outward if it is ruled otherwise.
 
 **What this act does NOT do.** It moves no text and prunes nothing. It changes no rule `CLAUDE.md` states. It creates, flips or discards no open-items row, writes no register entry and allocates no identifier. It does not lift the reading gate, resume the pruning pass, or move a verdict. And it does not say that any character it bounds MAY move — movability is the satellite ruling's question and this pass answers no part of it.
+
+**★ REMARK, 2026-11-30 (`cc_instruction_split_staleness_repair_2026_11_30.md`, act 2, E5).** The `CLAUDE.md` split of
+2026-11-29 (commit `500e20b16a`) moved to `CLAUDE_ARCHIVE.md` the clauses of eleven ends above, and the earlier end of
+the decision-surface bullet's clause in Conventions. `tools/audit/gen_defense_share.py` now carries 23 ends where this
+pass gave 34: the eleven are removed from its table, the decision-surface clause ends on *"and the question arrives
+blind."*, and the `Evidence:` and `Founding instance` markers and the known miss are removed, each with its former
+wording kept in that tool. The judgments above are not changed; they are kept as they stood.

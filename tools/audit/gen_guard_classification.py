@@ -347,6 +347,13 @@ VERDICTS: dict[str, tuple[str, str, str]] = {
         "An APPLIER, not a guard: it re-aims citations and reports what it changed, and its "
         "`--dry-run` classifies without returning a pass/fail verdict about the tree. R4's question "
         "does not arise — there is no invariant and no measurement, only an edit."),
+    # ---- AUTHORED 2026-11-30, cc_instruction_split_staleness_repair_2026_11_30.md act 2, E4 --
+    "tools/audit/gen_claude_md_split_2026_11_29.py": (
+        NEITHER, "gen_claude_md_split_2026_11_29.py, its module docstring, steps 1 and 6",
+        "An APPLIER, not a guard: a one-off that moved 29 passages of `CLAUDE.md` into "
+        "`CLAUDE_ARCHIVE.md`. Its `--check` refuses unless both files equal the blobs of commit "
+        "d7b7756b66, so it returns no verdict about the tree as it stands. R4's question does not "
+        "arise — there is no invariant and no measurement, only an edit."),
     "tools/audit/decisions/gen_verbatim_subject_consistency.py": (
         NEITHER, "gen_verbatim_subject_consistency.py, the 'WHAT IT IS AND IS NOT' paragraph of its "
         "module docstring, and the `adoption_verdict` field of its own artifact",
