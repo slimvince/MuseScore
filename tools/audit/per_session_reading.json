@@ -1380,28 +1380,28 @@
      "the_writing_sides_read": "unwritten practice"
     },
     "the_record_that_mandates_it": "the standing clause `Every dispatch's read-first block names the CURRENT HANDOVER BLOCK`, which this repository carries as numbered entry files; the writing side's three is its own practice",
-    "the_population_count": 1330,
+    "the_population_count": 1336,
     "the_three": [
      {
-      "name": "cowork_handoff_entry_one_thousand_three_hundred_forty_nine_log.md",
-      "added_in_commit": "5e535c40495544fe820ddfcb620b9211ad0bb0d7",
-      "added_at_unix_time": 1796053101,
-      "characters": 2244
+      "name": "cowork_handoff_entry_one_thousand_three_hundred_fifty_four_log.md",
+      "added_in_commit": "2d42ef4c5822ee2c7ea0921ec145026a2dfa7a2b",
+      "added_at_unix_time": 1796058004,
+      "characters": 2615
      },
      {
-      "name": "cowork_handoff_entry_one_thousand_three_hundred_forty_seven.md",
-      "added_in_commit": "5e535c40495544fe820ddfcb620b9211ad0bb0d7",
-      "added_at_unix_time": 1796053101,
-      "characters": 9391
+      "name": "cowork_handoff_entry_one_thousand_three_hundred_fifty_six.md",
+      "added_in_commit": "2d42ef4c5822ee2c7ea0921ec145026a2dfa7a2b",
+      "added_at_unix_time": 1796058004,
+      "characters": 8764
      },
      {
-      "name": "cowork_handoff_entry_one_thousand_three_hundred_forty_seven_log.md",
-      "added_in_commit": "5e535c40495544fe820ddfcb620b9211ad0bb0d7",
-      "added_at_unix_time": 1796053101,
-      "characters": 2017
+      "name": "cowork_handoff_entry_one_thousand_three_hundred_fifty_six_log.md",
+      "added_in_commit": "2d42ef4c5822ee2c7ea0921ec145026a2dfa7a2b",
+      "added_at_unix_time": 1796058004,
+      "characters": 2622
      }
     ],
-    "characters": 13652
+    "characters": 14001
    }
   ],
   "totals_by_side": {
@@ -1429,13 +1429,13 @@
      },
      {
       "member": "the three handoff entry files with the latest add-commits",
-      "characters": 13652
+      "characters": 14001
      }
     ],
-    "without_the_injected_copy_of_CLAUDE_md": 658443,
-    "with_it": 819035,
+    "without_the_injected_copy_of_CLAUDE_md": 658792,
+    "with_it": 819384,
     "the_injected_copy_added_in_with_it": "CLAUDE.md, the whole file, 160592 characters",
-    "under_ruling_2_of_2026_11_01": 722184,
+    "under_ruling_2_of_2026_11_01": 722533,
     "how_ruling_2_moves_it": "Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_11_01_pruning_iteration_sitting.md`: the injected copy is the read of the six spans, so their file-tool read (96851 characters) leaves the sum and the injected copy stays; the eight-line check's own reads are not sized here",
     "left_out_and_said_so": "the previous report at the portions a dispatch orders, the reading file at its ordered portions, the ruling records a dispatch orders — varies per dispatch and is not sized here"
    },
@@ -1463,7 +1463,7 @@
      },
      {
       "member": "the three handoff entry files with the latest add-commits",
-      "characters": 13652
+      "characters": 14001
      },
      {
       "member": "the latest report of the arc, whole: cc_report_l3_comparison_tabulation_thirtieth_2026_10_31.md",
@@ -1474,7 +1474,7 @@
       "characters": 151805
      }
     ],
-    "characters": 956823,
+    "characters": 957172,
     "left_out_and_said_so": "the verification reads at the objects (the reading file at its sections, the guard state, the ref files, the away-returns close) — varies per batch and is not sized here"
    }
   }
