@@ -357,6 +357,38 @@ kept as it stood. **The L3 ratification act** (the *"Now first"* item below), cl
    report; check 6's two expected outputs hold at the staged copies. For H3, `<N>` is 1340. **Next:** the user hands the
    repair to Claude Code with the long opening line of 2026-10-26; then a sitting verifies its commits at the objects;
    then the applier run goes again. Nothing in item 2's earlier wording was removed.
+   **The repair's second run stopped at act 4 item 1** (added 2026-11-30, entry 1341) [checked at the objects]: the
+   landing commit `95c478e3bd` (exactly H3's fourteen paths), the repair commit `1550468dc5` (exactly the five files,
+   E1 to E5 as written) and the report commit `c445ee9d57` are verified, pushed. The ten artifacts act 3 rewrote stand
+   modified and uncommitted; `guard_state.json` is unchanged. The one guard outside H4 that failed,
+   `gen_period_stratum_split.py --check`, records the SHA-256 of `tools/audit/specification_document_set.json`, which
+   act 3 rewrote (only its `CLAUDE.md` line citations moved; the members and the fields that tool reads are unchanged);
+   the tool's other two inputs are unchanged. So the cause is a downstream artifact the instruction's act 3 did not
+   list, not the committed report (entry 1341 §2 item 5). **Next:** a new sitting corrects the repair instruction to go
+   on from this state; a sitting that did not write the correction checks it and tells the user to hand it over; a
+   sitting verifies its commits; then the applier run goes again. Nothing in item 2's earlier wording was removed.
+   **The repair instruction is corrected a second time, not checked** (added 2026-11-30, entry 1342) [checked at the
+   staged files, and at the landed copy]: a new §0A of
+   `records/cc/instructions/cc_instruction_split_staleness_repair_2026_11_30.md` governs the third run, with a note at
+   each place it changes; nothing was deleted. H1 is `c445ee9d57`; act 2 is not run again and §1 check 6 is retired;
+   §1 check 5 expects the ten artifacts at their exact blobs; act 3 runs the writing form of
+   `gen_period_stratum_split.py` (expected blob `872565e4…`, worked out by running its `build` over container copies)
+   and of `gen_per_session_reading.py` (act 1's landing adds handoff entries it counts), and only the checking form of
+   the other nine; act 4 commits eleven artifacts and the guard state; act 6 writes
+   `cc_report_split_staleness_repair_third_run_2026_11_30.md`. The search entry 1341 §3 asked for found no other
+   artifact left stale within its stated scope (entry 1342 §2). **Next:** a sitting that did not write the correction checks it and tells the
+   user to hand the repair to Claude Code with the long opening line of 2026-10-26; a sitting verifies its commits; then
+   the applier run goes again. Nothing in item 2's earlier wording was removed.
+   **The second correction is checked** (added 2026-11-30, entry 1343) [checked at the objects, as the instruction's
+   banner records]: the tip and its three commits hold; the difference to the file the second run pinned is additions
+   only, E1 to E5 unchanged; the ten artifacts are at §0A item 5's blobs; the period tool's expected blob `872565e4…` was
+   reproduced over container copies. Corrected in place, former wordings kept: §0A item 4's sentence on the second run's
+   guard results (it could be read as placing the two importers among the fourteen `[FAIL]` lines), and the
+   second-correction record's account of what `gen_july_screen.py` reads from the period split (it also reads three
+   fields of the widened block, not the changed one; the conclusion stands). For §0A item 2, `<N>` is 1343. **Next:**
+   the user hands the repair to Claude Code with the long opening line of 2026-10-26; nothing is written under
+   `records/cowork/handoff/` or `records/cowork/rulings/` while it runs (§2 item 12); then a sitting verifies its commits at the objects; then the applier run goes again.
+   Nothing in item 2's earlier wording was removed.
 3. **The later applier runs**, family by family, each verified before the next edit list is written.
 
 **Now first, before item 2 above (placed by Ruling 1 of the 2026-11-29 first-applier-run record; added 2026-11-29,
@@ -680,4 +712,7 @@ Updated by the sitting booted on entry 1337, 2026-11-30: §6 item 2 gained the r
 first checks; nothing was removed. Updated by the sitting booted on entry 1338, 2026-11-30: §6 item 2 gained the record
 that the repair instruction is corrected; nothing was removed (this line added by the sitting booted on entry 1339,
 which found it missing). Updated by the sitting booted on entry 1339, 2026-11-30: §6 item 2 gained the record that the
-correction is checked; nothing was removed.*
+correction is checked; nothing was removed. Updated by the sitting booted on entry 1340, 2026-11-30: §6 item 2 gained
+the record that the repair's second run stopped at act 4 item 1, its commits verified; nothing was removed. Updated by
+the sitting booted on entry 1341, 2026-11-30: §6 item 2 gained the record that the repair instruction is corrected a
+second time; nothing was removed.*

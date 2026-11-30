@@ -88,6 +88,212 @@
 > to 9219). **Not established, recorded:** that `git grep -E` on the user's machine prints the same three lines as
 > `grep -E` here (the pattern uses no feature on which the two differ, which is this sitting's reading), and, as above,
 > that the guards stay green with E2 applied; act 4 item 1 STOPs on either.
+>
+> **CORRECTED A SECOND TIME 2026-11-30, AFTER THE SECOND RUN STOPPED, NOT YET CHECKED.** Written by the Cowork sitting
+> booted on `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_forty_one.md`, whose handoff entry is
+> 1342. That sitting wrote no part of this file before this correction. **A Cowork sitting that did not write this
+> correction checks it, records its check here naming its own handoff entry and the `<N>` of §0A item 2, and only that
+> sitting tells the user to hand this file to Claude Code again** (the user's rule of 2026-10-26). The sentence "For H3,
+> `<N>` is 1340" in the check record above no longer holds for the third run, and is kept as it stood.
+> **Why.** The second run (report `records/cc/reports/cc_report_split_staleness_repair_second_run_2026_11_30.md`) made
+> three commits, all pushed and verified at the objects by the sitting whose handoff entry is 1341: the landing commit
+> `95c478e3bd`, the repair commit `1550468dc5` (E1 to E5 as written) and its report commit `c445ee9d57`. It stopped at
+> act 4 item 1, as that item orders, because one guard outside H4 failed: `tools/audit/gen_period_stratum_split.py
+> --check`. That tool records the SHA-256 of `tools/audit/specification_document_set.json`, which act 3 rewrote, and act
+> 3 did not list it. The ten artifacts act 3 rewrote stand modified and uncommitted on disk.
+> **What changed.** A new section, §0A, placed directly before §0, says what the third run does. Where §0A and a later
+> section differ, §0A governs, and each later place it changes carries a short note naming the §0A item. Nothing in the
+> later sections was deleted; they stand as the former wording. In short: H1 is the second run's report commit; act 2 is
+> done and is not run again; act 1 lands only the new writing-side files; §1 check 5 expects the ten modified artifacts
+> at their exact blobs; §1 check 6 is retired; act 3 runs the writing form of `gen_period_stratum_split.py`, the writing
+> form of `gen_per_session_reading.py` (act 1 adds handoff entries that it counts), and only the checking form of the
+> other nine; act 4 commits eleven artifacts and the guard state; act 6 writes a new report path; the `git diff` orders
+> take the form the second run used, between explicit hashes.
+> **Established at staged copies of the working tree, recorded:** (1) `.git/HEAD` reads `ref: refs/heads/master` and both
+> master references read `c445ee9d…`; (2) the ten artifacts' git blob identities equal, at their first eight characters,
+> the "after" column of the second run's report §4, and `guard_state.json` and `guard_classification.json` are at
+> `e824dc01…` and `b5199524…`; (3) `gen_period_stratum_split.py`'s `build` and `render`, run with `python3 -I` over
+> container copies of the tool and its three inputs, produce a text that differs from the committed artifact at one line
+> only — the `sha256` of `specification_document_set.json`, from `09f4db3f…` to `bc7cac66…` — with blob
+> `872565e4c1b06cd4339e320212883112c3cb716e`; (4) a search of every `.py` file directly under `tools/audit/` and
+> `tools/audit/decisions/` for the eleven artifact names finds, besides the runner and the classification tool, which
+> name them in their authored text, no reader of `period_stratum_split.json` but `gen_july_screen.py` (a guard that
+> reads only the screen population and the inherited caveat from it, both unchanged by that one line) *(corrected
+> 2026-11-30 by the checking sitting, handoff entry 1343: that guard also reads three fields of the split's
+> `★_the_widened_screen_population` block — `hunks`, `the_coverage_gap` and `ruling` — and the one changed line is that
+> block's `the_document_set` → `sha256`, which it does not read; so the conclusion stands, and the parenthesis before
+> this note is the former wording, kept as it stood)*, and no reader of the ten that is not either a guard the second run's act 4 item 1 ran and printed
+> `[PASS]`, or a frozen historical record of the runner (`gen_phase1_finish_line.py`, `gen_l2_outgoing_population.py`),
+> or the split's own script (NOT RUN), or `gen_recognizer_establishment_sort.py` (in H4); some of the hits are mentions
+> in comments, counted as readers here without telling them apart; (5)
+> `gen_per_session_reading.py` counts every `cowork_handoff_entry_*` file and reads the three with the latest add-commits,
+> so act 1's landing changes what it derives; its dispatch and report populations are only the L3 comparison
+> tabulation's files, so a report commit does not.
+> **Not established, recorded:** that the period tool on the user's machine writes the same bytes as in the container (the
+> inputs are the same bytes; a different blob is a STOP at act 3); and that no guard outside the eleven changes its result
+> after act 1's landing (act 4 item 1 STOPs on any `[FAIL]` outside H4).
+>
+> **THE SECOND CORRECTION IS CHECKED, 2026-11-30, by the Cowork sitting booted on
+> `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_forty_two.md`, whose handoff entry is 1343.
+> That sitting wrote no part of this file, of either correction or of either earlier check record before its check. For
+> §0A item 2, `<N>` is 1343. No file is added to §0A item 2's list. Changed by the check besides this record, each with
+> its former wording kept beside it: §0A item 4's sentence on the second run's guard results, and item (4) of the
+> second-correction record above, on `gen_july_screen.py`. Nothing else in this file was changed.**
+> What was checked, at staged copies of the working tree and at loose objects read with `gitobj.py` and `blobout.py`:
+> **(1) the tip** — `.git/HEAD` reads `ref: refs/heads/master`; both master references read `c445ee9d…`; the commits
+> `c445ee9d…`, `1550468d…` and `95c478e3…` each have the parent §0A item 1 gives, and their subjects are the second run's
+> report, repair and landing subjects; **(2) the whole correction against the file as the second run pinned it** — blob
+> `ab79b8f0…`, the second run's §1 check 3 hash and H1's tree entry for this file, read from its loose object: the
+> difference to the file before this check is additions only, at the banner record, §0A, the notes naming §0A and the
+> second-correction provenance line, and E1 to E5 are unchanged; **(3) §0A item 5** — each of the ten staged artifacts
+> has exactly the blob given, carries no carriage return, and differs from its blob in H1's tree;
+> `period_stratum_split.json`, `guard_state.json`, `guard_classification.json` and `changed_paths_establishment.json`
+> equal their blobs in H1's tree; `claude_md_finer_archive.json` differs on disk only by Windows line ends, and with
+> them normalized its blob is the `1df4f207…` §1 check 5 expects; **(4) §0A item 6.1** — the period tool's `build` and
+> `render`, run with `python3 -I` over container copies of the tool, its helper module and its three inputs, give blob
+> `872565e4c1b06cd4339e320212883112c3cb716e`, differing from the committed artifact at one line only, the
+> `★_the_widened_screen_population` → `the_document_set` → `sha256` field, whose new value is the SHA-256 of the staged
+> `specification_document_set.json`; the before-blob `d2c57a3d…` is H1's; **(5) §0A item 2** — among the files on disk
+> under `records/cowork/handoff/`, those not in H1's tree are exactly entries 1341 and 1342 with their logs, and the
+> standing file and this file are in H1's tree; `records/cowork/edit_lists/` and `records/cowork/instructions/` match
+> H1's tree; `records/cc/instructions/` matches it but for the one duplicate §1 check 5 names; **(6) what act 1 can
+> change for act 3 and act 4** — by a search of each tool's source for the folder's and the two files' names, with the
+> hits read (a path built at run time without those names would escape it): of the nine checking forms of §0A item 6.3, none reads
+> `records/cowork/handoff/` as a folder or reads the two tracked files act 1 lands (`gen_evidence_pin_membership.py`
+> lists `records/cowork/rulings/` and `tools/`, which act 1 does not touch; `gen_specification_document_set.py` names
+> fixed records only); of the tools the guard runner's authored list invokes (all under `tools/audit/` and
+> `tools/audit/decisions/`, but `tools/open_items_split_check.py` and `tools/notation_seams/gen_callpath_facts.py`, which
+> read neither), the ones that read the handoff folder as a folder are
+> `gen_per_session_reading.py`, rewritten at §0A item 6.2, and `gen_filing_convention_application.py` and
+> `gen_artifact_inventory.py`, both in H4; **(7) act 4 item 5's twelfth path** — `guard_state.json` at H1 records four
+> tools not run and does not name `tools/audit/gen_claude_md_split_2026_11_29.py`, which E3 added as not run, so act 4
+> item 2 rewrites it.
+> **Not established, recorded:** that the nine checking forms exit 0 after act 1 (a reading from their sources, not a
+> run; §0A item 6.3 STOPs otherwise); that the period tool writes the same bytes on the user's machine (§0A item 6.1
+> STOPs otherwise); and a name-by-name comparison of `records/cowork/rulings/` with H1's tree, which was not made (§1
+> check 5 STOPs on any untracked file there).
+
+## 0A. THE THIRD RUN — what it does (added 2026-11-30 by the sitting whose handoff entry is 1342)
+
+**Read this section before §0. Where it and any later section differ, this section governs.** Each later place it
+changes carries a note in the form *(Third run: §0A item n.)*.
+
+1. **H1, the start commit, for the third run:** `c445ee9d57df9a09d82a4194a02f206613fb7bef` (`.git/refs/heads/master` and
+   `.git/refs/remotes/origin/master` both). It is the second run's report commit. Its parent is the repair commit
+   `1550468dc52b012515a8e0ae224da977a0f1eb35`, whose parent is the landing commit
+   `95c478e3bda749a0ba5a1d860b041750a74c7f6c`, whose parent is `a7f276bfeaed4a016559d6abc7662f5dd2552ab6` (the former
+   H1). **Every `a7f276bfeaed4a016559d6abc7662f5dd2552ab6` written in §1 checks 4 and 5 and in act 3 is replaced by this
+   H1 in the third run.**
+2. **H3, what act 1 lands in the third run:**
+   - the handoff entries 1341 to `<N>` with their logs, where `<N>` is the handoff entry of the Cowork sitting that checks
+     the second correction, named in this file's banner: for each number from 1341 to `<N>`, the file
+     `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_<number in words>.md` and the file of the
+     same name with `_log` before `.md` (`forty_one`, `forty_two`, `forty_three`, as the folder writes them). Each is
+     UNTRACKED at H1;
+   - **two tracked modifications:** this instruction, `records/cc/instructions/cc_instruction_split_staleness_repair_2026_11_30.md`,
+     and `records/cowork/handoff/cowork_rules_and_plan_in_force.md` (no expected values; record their hashes);
+   - any further file the checking sitting adds to this list, in its check record in the banner.
+
+   **Act 1's subject, exactly:**
+   `record: handoff entries 1341 to <N> and the second correction of the split-staleness repair instruction landed`.
+   `python tools/audit/changed_paths.py --commit <the new tip>` must list exactly these paths: each handoff file `A`, and
+   the two tracked modifications `M`.
+3. **H5, for the third run:** the ten guards H5 names, and **`tools/audit/gen_period_stratum_split.py`**, each with
+   `--check`. All eleven must print `[PASS]` at act 4 item 1.
+4. **Done, and not run again:** act 2 whole — the edits E1 to E5, its "After E1 to E5" items 1 to 3, and its commit,
+   which is the repair commit `1550468dc5`. **§1 check 6 is retired:** its subject was whether an importer of the
+   boot-pack tool would carry E2's change before E2 was committed; E2 is now committed, and the second run's act 4 item 1,
+   run with E2 in place, printed `[PASS]` for 69 of the 83 guards it ran and `[FAIL]` for the other fourteen. The two
+   importers that are guards, `tools/audit/gen_l2_withheld_documents.py` and `tools/audit/gen_withheld_family_reading.py`,
+   are among the 69 that printed `[PASS]` (the third importer, `tools/audit/gen_l2_outgoing_population.py`, is a frozen
+   historical record the runner does not run). §2 item 6 is not read.
+   *(Corrected 2026-11-30 by the checking sitting, handoff entry 1343, at the second run's report §5: the dash clause of
+   the former wording could be read as placing the two importers among the fourteen `[FAIL]` lines, the opposite of what
+   that report records, and "every guard" was wider than the 83 the runner ran. Former wording: "run with E2 in place,
+   printed `[PASS]` for every guard but the fourteen it printed `[FAIL]` — among them the two importers that are guards,
+   `tools/audit/gen_l2_withheld_documents.py` and `tools/audit/gen_withheld_family_reading.py` (the third importer,
+   `tools/audit/gen_l2_outgoing_population.py`, is a frozen historical record the runner does not run).")*
+5. **§1 check 5, its expectations for the third run** (the procedure and its STOP rules otherwise stand):
+   - **Tracked modifications expected**, each with `git hash-object` printing exactly the blob given:
+     - `tools/audit/session_start_read_size.json` — `ad93a121e0a5b4418ad148b2a72800032e02b4fe`
+     - `tools/audit/defense_share.json` — `d87c3493f0dd7942fdcae8244e283623eb70e632`
+     - `tools/audit/per_session_reading.json` — `e69373c622b83f24082f017ff19aa292d56b81e1`
+     - `tools/audit/derivation_boot_pack.json` — `24bcb81e517f4ceb661058903f14cadc36a47914`
+     - `tools/audit/decisions/true_half_reach.json` — `e46c4d5b453951b0cda7e0f7387c51a79e41c3bc`
+     - `tools/audit/decisions/true_half_reach_rows.json` — `4afc12cfef27da226370481266e7d8c346fe1fdc`
+     - `tools/audit/specification_document_set.json` — `0257fa8e0a81ddd3f4f34d6fa7e5afefd36d7d3e`
+     - `tools/audit/l0_l1_outgoing_population.json` — `91cf1d180d08d197f359bc12eec5b7c744ea3fd3`
+     - `tools/audit/evidence_pin_membership.json` — `f652590104d6f67c43c9c68a0c580f67e09d9553`
+     - `tools/audit/l3_outgoing_population.json` — `2722bf9752ba6f0c3db980d45a40cabb98ae75ef`
+     - the two tracked modifications of §0A item 2 (landed by act 1).
+   - `tools/audit/claude_md_finer_archive.json` and `tools/audit/changed_paths_establishment.json` are handled as §1
+     check 5 says, with H1 in the `git ls-tree` command.
+   - **Any other tracked modification under `tools/` or of `CLAUDE.md` or `CLAUDE_ARCHIVE.md`: STOP and report.** In
+     particular `tools/audit/period_stratum_split.json`, `tools/audit/guard_state.json` and
+     `tools/audit/guard_classification.json` must not be listed. **One of the ten above at another blob: STOP.**
+   - **Untracked paths expected:** exactly the handoff files §0A item 2 names, plus the paths §1 check 5 lists as
+     reported by earlier sessions and not landed. Its STOP rule on untracked files under `records/` stands, with §0A item
+     2 in place of H3.
+   - **Record the set of tracked modifications this check finds**; acts 3 and 5 compare against it.
+6. **Act 3, in the third run.** Each command in its own call, output to your scratchpad, read with the Read tool. Record
+   for each tool the exit codes and the output's last line.
+   1. **`tools/audit/gen_period_stratum_split.py`** — artifact `tools/audit/period_stratum_split.json`. Its writing form
+      (`python tools/audit/gen_period_stratum_split.py > "<your scratchpad>/write_period.txt" 2>&1; echo "exit:$?"`),
+      then its checking form (`… --check > "<your scratchpad>/check_period.txt" 2>&1; echo "exit:$?"`). **Expected:** the
+      writing form exits 0 and its first line begins `wrote `; the checking form exits 0 with the line
+      `OK: the period split re-derives byte-identically.`; the artifact's blob before (`git rev-parse <H1>:tools/audit/period_stratum_split.json`)
+      is `d2c57a3de67532ab4e6e31aa05900da2db437b58` and after (`git hash-object tools/audit/period_stratum_split.json`) is
+      `872565e4c1b06cd4339e320212883112c3cb716e`. **Any other exit code, or another after-blob: STOP**, report both outputs
+      whole, and run nothing further.
+   2. **`tools/audit/gen_per_session_reading.py`** — artifact `tools/audit/per_session_reading.json`. Its writing form,
+      then its checking form, each to the scratchpad as above. **Expected: exit 0 and exit 0.** Record the artifact's blob
+      at H1 (`git rev-parse <H1>:tools/audit/per_session_reading.json`), at §1 check 5 (`e69373c6…`) and after. It is
+      rewritten because it counts every `cowork_handoff_entry_*` file under `records/cowork/handoff/` and reads the three
+      with the latest add-commits, and act 1 has just added some. **Exit 2 from either, or a checking form not exiting 0:
+      STOP.**
+   3. **The other nine, checking form only, each in its own call:** `tools/audit/gen_session_start_read_size.py`,
+      `tools/audit/gen_defense_share.py`, `tools/audit/gen_derivation_boot_pack.py`,
+      `tools/audit/decisions/gen_true_half_reach.py`, `tools/audit/decisions/gen_true_half_reach_rows.py`,
+      `tools/audit/gen_specification_document_set.py`, `tools/audit/gen_l0_l1_outgoing_population.py`,
+      `tools/audit/gen_evidence_pin_membership.py`, `tools/audit/gen_l3_outgoing_population.py`.
+      **Expected: exit 0 from each**, and the boot-pack tool's output carrying the five `FROZEN SOURCES:` lines act 3 item
+      4 names. **Any other exit code: STOP.** Their writing forms are not run.
+
+   Then, for each of the eleven artifacts, write its line counts to the scratchpad and read them there:
+   `git diff --numstat <git rev-parse <H1>:<artifact>> <git hash-object -w <artifact>>; echo "exit:$?"` (two commands
+   first, to get the two hashes; this is the form the second run used, its departure 1, because the repository's shell
+   guard refuses `git diff -- <path>`; the `-w` writes loose objects, which is declared). Then
+   `python tools/audit/changed_paths.py` to your scratchpad. **Expected:** the tracked modifications are the ten
+   artifacts and `tools/audit/period_stratum_split.json`, and nothing else besides what §1 check 5 allows; the nine
+   artifacts of item 3 still at the blobs §0A item 5 gives. **A STOP:** anything else; any path under
+   `tools/audit/derivation_boot_pack/`; any change to `CLAUDE.md`, `CLAUDE_ARCHIVE.md`, `STATUS.md`, `DECISIONS.md` or
+   any file under `src/`, `tools/corpus/` or `tools/robust_stop/`; any untracked path that §1 check 5 did not list, less
+   the paths act 1 landed. You do not diagnose causes.
+7. **Act 4, in the third run:** as written, with two changes. Item 1's H5 is §0A item 3's eleven. Item 5 stages, each by
+   name, the ten artifacts of §0A item 5, `tools/audit/period_stratum_split.json` and `tools/audit/guard_state.json` —
+   twelve paths — and `changed_paths.py --commit <the new tip>` must list exactly those twelve, each `M`. The
+   classification tool is still expected to stop with exactly the `STOP:` line act 2's item 1 gives (its five tools are
+   unchanged), and its artifact is still never staged.
+8. **Act 5, in the third run:** after the regeneration commit, `changed_paths.py` must list no tracked modification,
+   besides what §1 check 5 allows for `claude_md_finer_archive.json` and `changed_paths_establishment.json`, and no
+   untracked path that §1 check 5 did not list, less the paths act 1 landed. For
+   `changed_paths_establishment.json`, use `git rev-parse <H1>:tools/audit/changed_paths_establishment.json` and
+   `git hash-object -w tools/audit/changed_paths_establishment.json`, then `git diff --numstat` between the two hashes,
+   in place of the working-tree `git diff`; its `git restore` stands.
+9. **Act 6, in the third run:** the report is
+   `records/cc/reports/cc_report_split_staleness_repair_third_run_2026_11_30.md`, and its subject is exactly
+   `report: the split-staleness repair, third run`. After a stop, §4 item 12's subject is exactly
+   `report: the split-staleness repair, third run, stopped as the report says`. The second run's report is not touched.
+10. **What the report states differently (§4):** item 1 — §1 check 6 is stated as retired by §0A item 4; item 3 — "Act 2
+    was not run in this run; its commit is `1550468dc52b012515a8e0ae224da977a0f1eb35`", and nothing else; item 4 — act 3
+    as §0A item 6, with the boot-pack tool's `FROZEN SOURCES:` lines copied whole; item 12 — the last sentence is
+    exactly *"The repair ends here. This run's three commits are pushed. Nothing else was done."*, or, after a stop,
+    *"The repair stopped as the report says. Nothing else was done."*
+11. **Further STOPs for the third run (§5):** one of the ten artifacts not at its §0A item 5 blob at §1 check 5; the
+    period tool's after-blob not `872565e4c1b06cd4339e320212883112c3cb716e`; any of the nine checking forms of §0A item
+    6.3 not exiting 0; any of their artifacts moved; and a commit listing a path §0A does not name for it.
+12. **§1 check 0 in the third run** must also find, in the banner, the record that a Cowork sitting other than the one
+    whose handoff entry is 1342 has checked the second correction, naming its handoff entry and `<N>`. If not: STOP.
 
 ## 0. What this file is, and why
 
@@ -98,6 +304,8 @@ artifact. The read-only probe (report `records/cc/reports/cc_report_split_stalen
 print a staleness line and exit 1; three stop with exit 2 on content the split moved. And the guard runner stops on
 one new tool, the split's own script, which it does not list. This run repairs all of that. Cowork entries 1333 §2,
 1335 §2 and 1336 §2 hold the desk work behind each change.
+
+*(Third run: §0A governs what is run; acts 1, 3, 4, 5 and 6 as §0A items 2 and 6 to 9 change them, act 2 not at all, §0A item 4.)*
 
 **What it does.** Act 1 lands the writing side's files. Act 2 makes the authored edits E1 to E5 below and commits
 them. Act 3 runs the writing form of the ten stale tools, in a fixed order, and proves each now passes its check.
@@ -113,6 +321,7 @@ in the report or a commit message). The edit list waiting under `records/cowork/
 applier is not run. It ratifies nothing and decides no algorithm. Documentation and audit tools only.
 
 **The header — the values this run checks against:**
+- *(Third run: H1 is `c445ee9d57df9a09d82a4194a02f206613fb7bef`, §0A item 1.)*
 - **H1. Start commit:** `a7f276bfeaed4a016559d6abc7662f5dd2552ab6` (`.git/refs/heads/master` and
   `.git/refs/remotes/origin/master` both; the first run's report commit, whose parent is
   `c132e659a1e56c5f2a00b182803e8dd269a0c768`). *(Corrected 2026-11-30 by the sitting whose handoff entry is 1339,
@@ -121,6 +330,7 @@ applier is not run. It ratifies nothing and decides no algorithm. Documentation 
 - **H2. The session-start values (ruling 2 of 2026-11-27):** `STATUS.md` 12,041 bytes, modification time
   1795856653795; `DECISIONS.md` 120,603 bytes, 1794081137207; `tools/audit/nongating_apparatus_rows.json` 178,066
   bytes, 1788814584416.
+- *(Third run: H3 is §0A item 2.)*
 - **H3. What act 1 lands** (each path UNTRACKED at the start commit, except the tracked modification named last):
   - the handoff entries 1335 to `<N>` with their logs, where `<N>` is the handoff entry of the Cowork sitting that
     checks this file, named in this banner's check record: for each number from 1335 to `<N>`, the file
@@ -137,6 +347,7 @@ applier is not run. It ratifies nothing and decides no algorithm. Documentation 
 - **H4. The thirteen guards that already failed before the split**, which still fail after this run and are NOT this
   run's business: `tools/audit/guard_state.json` at the start commit → `summary` → `failing_tools`, the thirteen pairs
   the probe's report lists at its §1 check 4.
+- *(Third run: H5 is the eleven of §0A item 3.)*
 - **H5. The ten guards the split turned red**, which this run makes pass:
   `tools/audit/decisions/gen_true_half_reach.py`, `tools/audit/decisions/gen_true_half_reach_rows.py`,
   `tools/audit/gen_specification_document_set.py`, `tools/audit/gen_l0_l1_outgoing_population.py`,
@@ -162,6 +373,8 @@ STOP comes after act 2 has edited files but before its commit, say which files a
 
 Every shell command carries `; echo "exit:$?"` (`CLAUDE.md`, the bash-rules section, Rule 1). A command whose output may
 be long is redirected to a file in your session scratchpad, and that file is read with the Read tool (Rule 2).
+
+*(Third run: check 0 also needs §0A item 12; checks 4 and 5 use §0A items 1 and 5; check 6 is retired, §0A item 4.)*
 
 0. **The banner.** This file's banner must record that a Cowork sitting other than its writer has checked it, naming
    that sitting's handoff entry. **It must also record that a Cowork sitting other than the one whose handoff entry is
@@ -200,6 +413,7 @@ be long is redirected to a file in your session scratchpad, and that file is rea
      be listed too: report it, never stage it. **Any other tracked modification under `tools/` or of `CLAUDE.md` or
      `CLAUDE_ARCHIVE.md`: STOP and report.** Any other tracked modification: report it, go on, never stage it.
      **Record the set of tracked modifications this check finds**; act 5 compares against it.
+*(Third run: check 6 below is RETIRED and not run, §0A item 4. Its text is kept as it stood.)*
 6. **Who imports the boot-pack tool, and whether any importer reaches what E2 changes.** E2 adds printed lines to that
    tool's `build_subject`, changes its docstring and two places inside `build`, and adds one module-level table and two
    functions, which an import defines and does not run; an importer that calls those functions, or reads the docstring,
@@ -238,6 +452,7 @@ be long is redirected to a file in your session scratchpad, and that file is rea
    each. You may read size and modification time with PowerShell `Get-Item`; declare it.
 4. **`DEFECT_TYPES.md` whole**, for the self-check (`CLAUDE.md`, its last section).
 5. **The probe's report**, `records/cc/reports/cc_report_split_staleness_probe_2026_11_30.md`, §3 and §4 only.
+*(Third run: item 6 is not read, §0A item 4.)*
 6. **Each file E1 to E5 edits, at the lines the edit names**, before editing it, with the Read tool. Read nothing else
    of the tools' source unless an expected result fails and the report cannot state the failure without it; then say
    so and name the lines read.
@@ -256,6 +471,8 @@ be long is redirected to a file in your session scratchpad, and that file is rea
 
 ### Act 1 — land the writing side's files
 
+*(Third run: the paths, subject and listing are §0A item 2's.)*
+
 Exactly the paths H3 names, each by name (never `git add` on a folder or with a pattern). **Immediately before
 staging:** run §1 check 2 again, and hash this file again, which must equal its §1 check 3 hash. Any check failing:
 STOP, nothing staged. Subject: H3's, exactly. PUSH; verify at `.git/refs/remotes/origin/master` that it equals the new
@@ -264,6 +481,8 @@ exactly H3's paths, each `A` except the tracked modification, which is `M`, and 
 commit**.
 
 ### Act 2 — the authored edits, then their commit
+
+*(Third run: NOT RUN. Act 2 is done; its commit is `1550468dc52b012515a8e0ae224da977a0f1eb35`, §0A item 4. Go from act 1 to act 3.)*
 
 Make each edit with the Edit tool. **Each "old" text below must occur exactly once in its file; if it does not, STOP**
 and report which edit and how many times the text occurs. Every edit keeps the former wording in a comment, as written
@@ -579,6 +798,8 @@ wording kept in that tool. The judgments above are not changed; they are kept as
 
 ### Act 3 — the writing runs, in this order, each followed by its check
 
+*(Third run: act 3 is §0A item 6 in place of the text below, which is kept as it stood.)*
+
 For each tool below, in this order: run its writing form, `python <tool> > "<your scratchpad>/write_<n>.txt" 2>&1; echo "exit:$?"`
 (no argument; every one of the ten writes with no argument), then its checking form,
 `python <tool> --check > "<your scratchpad>/check_<n>.txt" 2>&1; echo "exit:$?"`. Read both outputs. **Expected: the
@@ -613,6 +834,8 @@ run's change is the tool re-deriving the tree as it stands after the split; this
 
 ### Act 4 — the guard runner, then the classification
 
+*(Third run: H5 and item 5's staged paths as §0A item 7.)*
+
 1. **Checking form.** `python tools/audit/gen_guard_state.py --check > "<your scratchpad>/guard_check.txt" 2>&1; echo "exit:$?"`
    (§2 item 7). **Expected:** every H5 guard printed `[PASS]`; each H4 pair printed `[FAIL]`; no other `[FAIL]`; no line
    beginning `STOP: derived candidate(s) with no authored invocation`; exit 1 (its own artifact does not yet re-derive)
@@ -643,6 +866,8 @@ run's change is the tool re-deriving the tree as it stands after the split; this
 
 ### Act 5 — nothing else moved
 
+*(Third run: §0A item 8.)*
+
 Run `tools/audit/changed_paths.py` again as §1 check 5. The tracked modifications must be exactly §1 check 5's set less
 the one act 1 landed; there must be no untracked path that §1 check 5 did not list. If
 `tools/audit/changed_paths_establishment.json` is listed, write `git diff -- tools/audit/changed_paths_establishment.json`
@@ -650,6 +875,8 @@ to your scratchpad, report its added and removed line counts, then `git restore 
 and enumerate again, which must now hold. Any other path moved: STOP and report it; restore nothing else.
 
 ### Act 6 — the report
+
+*(Third run: the report path and subjects are §0A item 9's.)*
 
 Write `records/cc/reports/cc_report_split_staleness_repair_second_run_2026_11_30.md`, carrying §4. **This is also the
 report §4 item 12 writes after a stop.** *(Path corrected 2026-11-30, handoff entry 1339: the first run's report is
@@ -660,6 +887,8 @@ committed at the former path, which is left untouched. Former wording: "Write
 commit**.
 
 ## 4. What the report states, and the same in your closing message to the user
+
+*(Third run: items 1, 3, 4 and 12 as §0A item 10.)*
 
 1. §1's results (checks 0 to 6), each value as printed; the pin and its declared departure; the checks repeated
    immediately before staging act 1; §2 item 3's result for each of the three files.
@@ -690,6 +919,8 @@ commit**.
     committed.
 
 ## 5. Stop conditions, gathered in one place
+
+*(Third run: also §0A item 11; and §1 check 6's STOP does not apply, check 6 being retired.)*
 
 STOP and report at once, and do nothing further except the report of §4 item 12, when:
 - this file's banner does not record the check by another Cowork sitting, or the check of the correction of 2026-11-30
@@ -725,3 +956,11 @@ standing file §6 item 2 and entry 1338 §3. Check 6's two expected outputs, the
 the place of `the_STOPS` inside `build` were read at staged copies of the working tree, whose three importer files have
 the git blob identities entry 1338 read at H1's parent; the tip was read at `.git/HEAD` and both references. E1 to E5
 were not changed.*
+
+*Second correction provenance: Cowork, 2026-11-30, the sitting booted on entry 1341, whose handoff entry is 1342, under
+the standing file §6 item 2 and entry 1341 §3. The tip was read at `.git/HEAD` and both references; the ten artifacts,
+`guard_state.json`, `guard_classification.json`, `period_stratum_split.json` and its three inputs were read at staged
+copies of the working tree, and their git blob identities computed there; the period tool's `build` and `render` were run
+with `python3 -I` over container copies; the search for readers covered the `.py` files directly under `tools/audit/` and
+`tools/audit/decisions/`, and not the older subfolders under `tools/audit/` or anything outside it. Only §0A, the banner
+record, the notes naming §0A and this line were added; nothing was deleted, and E1 to E5 were not changed.*
