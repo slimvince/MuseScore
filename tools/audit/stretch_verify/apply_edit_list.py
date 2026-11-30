@@ -2,8 +2,13 @@
 
 Usage: python3 -I apply_edit_list.py <edit list> <base folder> <report file>
 
-NOT YET ESTABLISHED (README, "The applier"): nothing may rest on this script until a Cowork
-sitting has verified its pilot (#19).
+ESTABLISHED by the Cowork verification of its pilot, recorded in
+records/cowork/handoff/cowork_handoff_entry_one_thousand_two_hundred_and_ninety_five.md §2,
+within the bound stated there (README, "The applier"). The refusal of a colon in a path was
+added in the first applier run (2026-11-30); it rests on that run's negative test and on the
+Cowork verification of that run (#19).
+(Former wording, kept (#12): "NOT YET ESTABLISHED (README, "The applier"): nothing may rest on
+this script until a Cowork sitting has verified its pilot (#19).")
 
 THE EDIT-LIST FORMAT IT READS
   The edit list is read as UTF-8 text with line feeds only.
@@ -15,7 +20,7 @@ THE EDIT-LIST FORMAT IT READS
       rest of the line is ignored;
     - "**File:** as Edit <number> ..." : the same path as that earlier edit.
   A path is relative to the base folder, uses forward slashes, does not start with "/", and has
-  no ".." part and no backslash.
+  no ".." part, no backslash and no colon (so no Windows drive prefix such as "C:").
   In each edit a fence is a line that is exactly four backticks. There must be exactly two
   fenced blocks: the first is the CURRENT TEXT, the second is the NEW TEXT. A block's text is
   the lines between its fences joined by line feeds, with no line feed after the last line.
@@ -34,8 +39,9 @@ WHAT IT DOES
     C4 the files changed are exactly the files the edits name.
   Only then does it write each changed file, as UTF-8 with line feeds, and the report.
 
-WHAT IT REFUSES (the whole list; refusal is total: no file under the base folder is written,
-only the report)
+WHAT IT REFUSES (the whole list; a refusal changes no file under the base folder and writes
+only the report, except as LIMITS below states: two cases where files can be changed although
+the run does not end "applied", and cases where temporary files can be left behind)
   - a carriage return anywhere in the edit list or in a named file;
   - an edit list or a named file that is missing or is not valid UTF-8;
   - an edit list with no edit, or edit numbers that do not run 1, 2, 3, ... without a gap;
@@ -49,6 +55,21 @@ only the report)
     (one edit rewriting another's text is outside what this script can check);
   - any of the checks C1 to C4 failing;
   - any other error while reading, applying or writing.
+
+LIMITS (not closed in code; stated so that nothing above claims more than the code does)
+  - If moving the changed files into place fails after one or more has been moved, the files
+    already moved stay changed, the temporary files not yet moved (named
+    "<file>.apply_edit_list.tmp") stay beside their files, and the run ends "refused" with an
+    unexpected error; the report then shows "after" as null for every file, although some
+    were written.
+  - If writing the report fails after the files were moved into place, the files stay
+    changed; the run prints that the report could not be written and exits 2.
+  - Temporary files can be left behind with no file changed: if the first move into place
+    fails, every temporary file stays; and if writing a temporary file fails, the temporary
+    files written before it are removed, a removal that fails is not reported, and the
+    temporary file whose writing failed, if it was created, is not removed.
+  So a run that exits 2 is followed by a check of the working tree for changed files and for
+  files named "<file>.apply_edit_list.tmp".
 
 THE REPORT (JSON, UTF-8), written in every outcome
   edit_list   : the path as given, its git blob identity (SHA-1 of "blob <size>", a zero byte,
@@ -107,6 +128,9 @@ def check_path(path, number):
         raise Refusal('Edit %d: the file path %r begins with "/"' % (number, path))
     if '..' in path.split('/'):
         raise Refusal('Edit %d: the file path %r contains a ".." part' % (number, path))
+    if ':' in path:
+        raise Refusal('Edit %d: the file path %r contains a colon (a Windows drive prefix such as "C:" is refused)'
+                      % (number, path))
 
 
 def parse_edit_list(text):
