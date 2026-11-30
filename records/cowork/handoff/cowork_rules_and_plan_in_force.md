@@ -284,6 +284,31 @@ kept as it stood. **The L3 ratification act** (the *"Now first"* item below), cl
    in act 5 (c). For H6, `<N>` is 1331. **Next:** the user hands the run to Claude Code with the long opening line of
    2026-10-26, naming the standing instruction; then a Cowork sitting verifies the run's commits at the objects before
    the second list is written. Nothing in item 2's earlier wording was removed.
+   **The first run stopped at act 3** (added 2026-11-30, entry 1332) [checked at the objects]: the landing commit
+   `7184dbed8a` and the report commit `105b1839e8` are verified; the edit list was not applied. Two act-3 checks
+   (`gen_defense_share.py`, `gen_per_session_reading.py`) stop on staleness the `CLAUDE.md` split commit `500e20b16a`
+   left behind, not on anything the landing changed (entry 1332 §2 item 4). **Next:** a Cowork sitting writes the
+   repair (the re-authored end-anchor table, the artifacts needing a writing run, how it goes to Claude Code given act
+   3's admission rule, and the edit list's header for the rerun), a sitting that did not write it checks it, and then
+   the run goes again. Nothing in item 2's earlier wording was removed.
+   **The staleness is wider; a read-only probe comes first** (added 2026-11-30, entry 1333) [checked at the staged
+   files, [reading] where entry 1333 §2 says so]: `gen_defense_share.py` needs three authored parts redone (its
+   end-anchor table, its marker table, whose `Evidence:` and `Founding instance` rows now match nothing, and its known
+   miss, which no longer occurs), and many guards mention `CLAUDE.md`; the last guard run was at `d7b7756b66`, before the
+   split. So a probe is written, not checked:
+   `records/cc/instructions/cc_instruction_split_staleness_probe_2026_11_30.md` (lands the writing side's files, runs
+   the guard runner in its checking form, runs alone each guard newly failing, changes nothing else). **Next:** a sitting
+   that did not write it checks it and tells the user to hand it over; a sitting verifies its commits and writes the
+   repair from its report and entry 1333 §2, as a separate run, the standing instruction unchanged; a sitting that did
+   not write the repair checks it; the repair runs; then the applier run goes again. Nothing in item 2's earlier wording
+   was removed.
+   **The probe is checked** (added 2026-11-30, entry 1334) [checked at the objects, as its banner records]: nothing in
+   its orders changed; two notes added to its banner (the guard runner will end act 2 with its *"no authored
+   invocation"* line, naming `tools/audit/gen_claude_md_split_2026_11_29.py`, and exit 1; act 3 runs guards from the
+   repository root). For H3, `<N>` is 1334. **Next:** the user hands the probe to Claude Code with the long opening line
+   of 2026-10-26; then a sitting verifies its commits at the objects and writes the repair as above. That the split's
+   script is not in the runner's list is one more item for the repair [reading]. Nothing in item 2's earlier wording
+   was removed.
 3. **The later applier runs**, family by family, each verified before the next edit list is written.
 
 **Now first, before item 2 above (placed by Ruling 1 of the 2026-11-29 first-applier-run record; added 2026-11-29,
@@ -594,4 +619,8 @@ and §6 item 2 the record that it is begun, with surface 9 added to the act's so
 the sitting booted on entry 1328, 2026-11-30, on the user's word "D": §6 item 2 gained the record that the cut is
 ruled; nothing was removed. Updated by the sitting booted on entry 1329, 2026-11-30: §6 item 2 gained the record that
 the first edit list and the standing instruction are written; nothing was removed. Updated by the sitting booted on
-entry 1330, 2026-11-30: §6 item 2 gained the record that both are checked; nothing was removed.*
+entry 1330, 2026-11-30: §6 item 2 gained the record that both are checked; nothing was removed. Updated by the sitting
+booted on entry 1331, 2026-11-30: §6 item 2 gained the record that the first run stopped at act 3; nothing was removed
+(this line added by the sitting booted on entry 1332, which found it missing). Updated by the sitting booted on entry
+1332, 2026-11-30: §6 item 2 gained the record that a read-only probe comes first; nothing was removed. Updated by the
+sitting booted on entry 1333, 2026-11-30: §6 item 2 gained the record that the probe is checked; nothing was removed.*
