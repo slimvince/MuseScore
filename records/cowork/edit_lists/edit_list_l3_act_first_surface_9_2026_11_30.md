@@ -36,6 +36,54 @@
 > writing side runs the standing self-check too*): principles #6, #10, #12, #14, #19 and #23 touched, conforming; the
 > conventions held, no new label; every figure here cited to its object; working-tree content read through staged
 > copies and the file tools; no comparison of measured quantities, so #24 does not arise.
+>
+> **CORRECTED 2026-11-30 FOR THE RERUN, NOT YET CHECKED.** Corrected by the Cowork sitting booted on
+> `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_forty_four.md`, whose handoff entry is
+> **1345**. That sitting wrote neither this file nor the standing instruction, and did not check either before. **The
+> check of entry 1331 above covers the header as it stood before this correction, not the corrected header.** A Cowork
+> sitting other than 1345 checks the corrected header and records its check below this record, naming its own handoff
+> entry; Claude Code runs this list only if that later check is recorded (the standing instruction, §1 check 0, as
+> corrected with this record). Why: the first run stopped at act 3 (entry 1332) on staleness the `CLAUDE.md` split left
+> behind; the split-staleness repair has ended (entry 1344), and the tip is now `5c57d177…`. What changed, each marked
+> at its place, the former wording kept (#12): **H2** names the new start commit; **H6** is replaced for the rerun,
+> because the first run's landing commit `7184dbed8a` already landed every path the former H6 names (this list and the
+> standing instruction are now tracked); a note under **H7** gives this rerun's report path. **Unchanged, and found to
+> hold at the new start commit** [checked]: H1; H3 (the three values equal the files' size and modification time now);
+> H4 (the L3 file is `b4397e72…` in the start commit's root tree, read by `gitobj.py` with each hash recomputed, and
+> the working-tree file hashes to the same blob); H5 (the two edits replayed in memory by a read-only script over that
+> copy: each current text found once, at lines 1816 and 1504, and the result is `9a78f4bd…`, 221,531 bytes, 2,134 line
+> feeds); H7's subject; H8; §1, §2 and §4; and §3, whose three start blobs (`d86ac8ab…`, `678727e2…`, `d994c92f…`) are the
+> blobs of `tools/audit/stretch_verify/` in the start commit's tree and of the working-tree files.
+>
+> **CHECKED AFTER THE CORRECTION, 2026-11-30**, by the Cowork sitting booted on
+> `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_forty_five.md`, whose handoff entry is
+> **1346** (`records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_forty_six.md`). That sitting wrote
+> neither this file, nor its first check, nor the correction of entry 1345. Nothing above is replaced, and **nothing in
+> this file was changed by this check** apart from this record. **For H6 (in force), `<N>` is 1346**: act 1 lands the
+> handoff entries 1344, 1345 and 1346 with their logs, and the three tracked modifications H6 names; no further file is
+> added to H6. Checked for coherence, completeness, correctness and words that claim too much, each fact at its object
+> [checked]:
+> - H2: `.git/refs/heads/master` and `.git/refs/remotes/origin/master` both read `5c57d177…`; the commit, its root tree
+>   and the trees down to the L3 file, the four record folders, `records/cc/reports`, `ratification_surfaces`,
+>   `tools/audit` and `tools/audit/stretch_verify` read by `gitobj.py`, each hash recomputed. H3's three values equal
+>   the listing.
+> - H4 and H5: the L3 file is `b4397e72…` in the root tree and on disk (220,485 bytes, no carriage returns). Replayed
+>   in memory by a read-only script of this sitting's own, from this list's own blocks: each current text found once,
+>   at lines 1816 and 1504, current text 1 line, new text 2 and 4 lines, each new text opening with its current text
+>   whole; the result is `9a78f4bd…`, 221,531 bytes, 2,134 line feeds.
+> - H6 (in force): untracked in `records/cowork/handoff/` at this check are exactly entries 1344 and 1345 with their
+>   logs (the folder's listing against the tree); this sitting's entry 1346 and its log are added before the run. None
+>   untracked in `records/cowork/edit_lists/` (it and the pilot's list, both tracked); in `records/cc/instructions/`
+>   only the excepted duplicate; in `records/cowork/rulings/` and `ratification_surfaces/` no file is newer than the
+>   cut ruling record and the cut surface the first run landed, both in the tree. The three tracked modifications are
+>   at the blobs H6 gives in the tree (`cbdf1fa6…`, `2ea96098…`, `80908521…`).
+> - H7: the first run's report is `bbcb06a9…` in `records/cc/reports/` and no `…_run_2.md` is there.
+> - §3: the eleven old texts each occur once in the working-tree applier and README, which equal `d86ac8ab…` and
+>   `678727e2…`; replaying the eleven changes from this list's blocks gives `1b54c76d…` (17,238 bytes) and `7efbdcf2…`
+>   (10,224 bytes), as (a) expects; `rebuild.py` is `d994c92f…`; `---` occurs 10 times in the L3 file as a substring.
+> The writing side's self-check, recorded: principles #6, #12, #14, #19 touched, conforming; the conventions held, no
+> new label; every figure here read at its object; working-tree content read through staged copies and the file tools;
+> no comparison of measured quantities, so #24 does not arise.
 
 ## 0. The run's header (read by Claude Code under the standing instruction, §1)
 
@@ -47,8 +95,11 @@
   `records/cowork/rulings/cowork_rulings_2026_11_08_l3_chord_span_pair_group_sitting.md`; Ruling 2 of
   `records/cowork/rulings/cowork_rulings_2026_11_03_l3_key_areas_sitting.md`. The cut into two lists: Ruling 1 of the
   2026-11-30 record named in the banner. **Documentation only; no algorithm is defined, decided or changed.**
-- **H2. Expected start commit:** `500e20b16ac6836f1f396835c6ad62cf71ff707d` (`.git/refs/heads/master` and
-  `.git/refs/remotes/origin/master` both).
+- **H2. Expected start commit:** `5c57d177e33c322876875e36783f7b73c17d2da0` (`.git/refs/heads/master` and
+  `.git/refs/remotes/origin/master` both): the report commit of the split-staleness repair's third run.
+  *(★ Corrected 2026-11-30 for the rerun by the sitting whose handoff entry is 1345. Former wording, kept (#12): "**H2.
+  Expected start commit:** `500e20b16ac6836f1f396835c6ad62cf71ff707d` (`.git/refs/heads/master` and
+  `.git/refs/remotes/origin/master` both).")*
 - **H3. The three session-start values (ruling 2 of 2026-11-27):**
   - `STATUS.md`: 12,041 bytes, modification time 1795856653795;
   - `DECISIONS.md`: 120,603 bytes, modification time 1794081137207;
@@ -61,7 +112,35 @@
 - **H5. The applier's expected output for this list:** exit 0; outcome `applied`; checks C1 to C4 all `true`; Edit 1 at
   line 1816, current text 1 line, new text 2 lines, occurrence count 1; Edit 2 at line 1504, current text 1 line, new
   text 4 lines, occurrence count 1.
-- **H6. What act 1 of the standing instruction lands** (each path UNTRACKED at the start commit, except the one
+- **H6. What act 1 of the standing instruction lands in this rerun — IN FORCE** (corrected 2026-11-30 for the rerun by
+  the sitting whose handoff entry is 1345; the first run's H6 is kept below it, marked FORMER):
+  - **untracked at the start commit:** the handoff entries 1344 to `<N>` with their logs, where `<N>` is the handoff
+    entry of the Cowork sitting that checks the corrected header, named in its check record in the banner: for each
+    number from 1344 to `<N>`, the file `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_<number
+    in words>.md` and the file of the same name with `_log` before `.md` (the number in words as the folder already
+    writes it, for example `forty_four`, `forty_five`). No other path is untracked in `records/cowork/handoff/`,
+    `records/cowork/rulings/`, `records/cowork/edit_lists/`, `records/cc/instructions/` or `ratification_surfaces/` at
+    the time of this correction, apart from the duplicate the standing instruction excepts [checked: the listings of
+    the four record folders against the start commit's trees, read by `gitobj.py`; for `ratification_surfaces/`, no
+    file there is newer than the cut surface the first run landed, and entry 1331 found that folder's untracked files
+    to be exactly those the former H6 names];
+  - **three tracked modifications**, each with its blob at the start commit, each changed in place by Cowork sittings
+    since, each with no expected value (its hash is recorded at §1 check 3 or check 5):
+    - `records/cowork/handoff/cowork_rules_and_plan_in_force.md`, at the start commit
+      `cbdf1fa63b58f63dae8f35e5acb02716698ddb0e`;
+    - the standing instruction, `records/cc/instructions/cc_instruction_applier_run_standing_2026_11_30.md`, at the
+      start commit `2ea96098c38d4805e39bc1b56fa3e36ddd7806d5`;
+    - this edit list, `records/cowork/edit_lists/edit_list_l3_act_first_surface_9_2026_11_30.md`, at the start commit
+      `809085211e0a5f7ba7301ede7f4805f567381b76`;
+  - any further file the checking sitting adds to this list, in its check record in the banner.
+
+  **Act 1's subject, exactly** (with `<N>` as above):
+  `record: handoff entries 1344 to <N>, the standing file, and the standing applier-run instruction and the first L3-act edit list as corrected for the rerun landed`
+
+- **H6 (FORMER — the first run's; NOT IN FORCE, kept (#12)).** Every path below was landed by the first run's landing
+  commit `7184dbed8a6a2f0a039f87411db83f28366d455e` (entry 1332 §2 item 2). Its text follows, as it stood, with only
+  the words *"(FORMER, NOT IN FORCE …)"* added in front of its heading and its subject:
+- *(FORMER, NOT IN FORCE:)* **H6. What act 1 of the standing instruction lands** (each path UNTRACKED at the start commit, except the one
   tracked modification named last):
   - the handoff entries 1308 to `<N>` with their logs, where `<N>` is the handoff entry of the Cowork sitting that
     checks this file, named in this banner's check record: for each number from 1308 to `<N>`, the file
@@ -111,10 +190,15 @@
     value, its hash is recorded).
   - Any further file the checking sitting adds to this list, in its check record in the banner.
 
-  **Act 1's subject, exactly** (with `<N>` as above):
+  *(FORMER, NOT IN FORCE — the first run's subject:)* **Act 1's subject, exactly** (with `<N>` as above):
   `record: handoff entries 1308 to <N>, the 2026-11-29 and 2026-11-30 ruling records and surfaces, the external audit report, the standing file, the standing applier-run instruction and the first L3-act edit list landed`
 - **H7. The application commit's subject, exactly:**
   `apply: the L3 ratification act, first list — surface 9's two staleness fixes in the L3 derived specification (documentation only)`
+  *(Added 2026-11-30 for the rerun by the sitting whose handoff entry is 1345.)* **This is the second run on this edit
+  list.** The first run's report, `records/cc/reports/cc_report_applier_run_edit_list_l3_act_first_surface_9_2026_11_30.md`,
+  is tracked at the start commit (blob `bbcb06a9…`), so under the standing instruction's act 7, as corrected, this run's
+  report is `records/cc/reports/cc_report_applier_run_edit_list_l3_act_first_surface_9_2026_11_30_run_2.md`, and its
+  commit subject is `report: the applier run on edit_list_l3_act_first_surface_9_2026_11_30.md, run 2`.
 - **H8. One-off acts for this run: YES** — §3 below, done at the standing instruction's act 4.
 
 ## 1. How the texts are given, and what this side chose — declared
@@ -465,3 +549,12 @@ surface; the standing file; surface 9 at §3 and §4 and its ruling record whole
 `records/cowork/rulings`, `records/cowork/edit_lists`, `records/cc/instructions`, `ratification_surfaces` and
 `tools/audit/stretch_verify`, by `gitobj.py`; the applier and its README whole; the pilot edit list and the pilot
 dispatch at §0 to §2 and §4 to §6; the reading-list surface §2; entry 1262 §2 item 2.*
+
+*Correction provenance: Cowork, 2026-11-30 (Stockholm), the sitting booted on entry 1344 (its handoff entry 1345).
+Objects read: this file whole; the standing instruction whole; entries 1332 and 1344; the first run's report (§1 to
+§5) and the repair's third run report; the start commit `5c57d177…`, its root tree and the trees down to
+`records/cowork/handoff`, `records/cowork/rulings`, `records/cowork/edit_lists`, `records/cc/instructions`,
+`records/cc/reports`, `ratification_surfaces`, `tools/audit` and `tools/audit/stretch_verify`, by `gitobj.py`; the
+listings on disk of the four record folders, `ratification_surfaces`, `tools/audit/stretch_verify` and the repository's
+top folder; and the working-tree L3 file, the three `stretch_verify` files and
+`tools/audit/guard_state.json`, through staged copies.*

@@ -389,6 +389,35 @@ kept as it stood. **The L3 ratification act** (the *"Now first"* item below), cl
    the user hands the repair to Claude Code with the long opening line of 2026-10-26; nothing is written under
    `records/cowork/handoff/` or `records/cowork/rulings/` while it runs (§2 item 12); then a sitting verifies its commits at the objects; then the applier run goes again.
    Nothing in item 2's earlier wording was removed.
+   **The repair's third run ended; its commits are verified** (added 2026-11-30, entry 1344) [checked at the objects]:
+   the landing commit `7971142109` (exactly §0A item 2's eight paths, `<N>` 1343), the regeneration commit `9e2295d303`
+   (exactly the twelve paths of §0A item 7; ten of its eleven artifacts at the blobs §0A items 5 and 6.1 give, the
+   per-session one rewritten as §0A item 6.2 expects) and the report commit `5c57d177e3`, pushed. The new guard state
+   lists as failing exactly the thirteen tools of the baseline guard state `e824dc01…` (H4). **The repair ends here.**
+   **Next:** the applier run goes again. A new sitting checks the standing applier-run instruction and the first edit
+   list against the current tip and corrects what needs it (entry 1332 named the edit list's header for the rerun); a
+   sitting that did not write the correction checks it and tells the user to hand the run to Claude Code with the long
+   opening line of 2026-10-26; then a sitting verifies its commits before the second list is written. Nothing in item
+   2's earlier wording was removed.
+   **The standing instruction and the first edit list are corrected for the rerun, not checked** (added 2026-11-30,
+   entry 1345) [checked at the staged files and the tip's objects]: the edit list's H2 is now `5c57d177…`; its H6 is
+   replaced (entries 1344 to `<N>` with their logs, untracked; the standing file, the instruction and the edit list as
+   tracked modifications), the first run's H6 kept below it marked FORMER; a note under H7 names this run's report,
+   `…_run_2.md`. The instruction now finds an edit list that is tracked and modified as well as an untracked one (§0,
+   §1 checks 0 and 5), requires a check recorded after a banner's latest correction (§1 check 0), and writes a rerun's
+   report under a new name instead of over the earlier one (act 7, §4 item 11). H3, H4, H5, H8 and the one-off acts'
+   start blobs hold unchanged at the new tip. Former wordings are kept in place. **Next:** a sitting that did not write
+   the correction checks both, names `<N>` in the edit list's banner, and tells the user to hand the run to Claude
+   Code with the long opening line of 2026-10-26; then a sitting verifies its commits before the second list is
+   written. Nothing in item 2's earlier wording was removed.
+   **The corrections are checked** (added 2026-11-30, entry 1346) [checked at the objects, as both banners record]:
+   nothing in either file changed but the check records; the tip `5c57d177…` and its trees hold, the untracked set in
+   the record folders is entries 1344 and 1345 with their logs (and the excepted duplicate), the three tracked
+   modifications are at H6's blobs, H4 and H5 and §3's expected blobs were reproduced in memory. For H6, `<N>` is 1346.
+   **Next:** the user hands the run to Claude Code with the long opening line of 2026-10-26, naming the standing
+   instruction; nothing is written under `records/cowork/handoff/` or `records/cowork/rulings/` while it runs (§2 item
+   12); then a sitting verifies its commits at the objects before the second list is written. Nothing in item 2's
+   earlier wording was removed.
 3. **The later applier runs**, family by family, each verified before the next edit list is written.
 
 **Now first, before item 2 above (placed by Ruling 1 of the 2026-11-29 first-applier-run record; added 2026-11-29,
@@ -715,4 +744,10 @@ which found it missing). Updated by the sitting booted on entry 1339, 2026-11-30
 correction is checked; nothing was removed. Updated by the sitting booted on entry 1340, 2026-11-30: §6 item 2 gained
 the record that the repair's second run stopped at act 4 item 1, its commits verified; nothing was removed. Updated by
 the sitting booted on entry 1341, 2026-11-30: §6 item 2 gained the record that the repair instruction is corrected a
-second time; nothing was removed.*
+second time; nothing was removed. Updated by the sitting booted on entry 1342, 2026-11-30: §6 item 2 gained the record
+that the second correction is checked; nothing was removed (this line added by the sitting booted on entry 1343, which
+found it missing). Updated by the sitting booted on entry 1343, 2026-11-30: §6 item 2 gained the record that the
+repair's third run ended, its commits verified; nothing was removed. Updated by the sitting booted on entry 1344,
+2026-11-30: §6 item 2 gained the record that the standing instruction and the first edit list are corrected for the
+rerun; nothing was removed. Updated by the sitting booted on entry 1345, 2026-11-30: §6 item 2 gained the record
+that the corrections are checked; nothing was removed.*
