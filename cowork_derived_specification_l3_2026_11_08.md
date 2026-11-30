@@ -1503,6 +1503,9 @@ which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and a
 
 > a key area is a maximal run of consecutive spans of L2's segmentation sharing one tonality in L2's principal reading, closed and a new one opened at every change of tonality; it decides nothing beyond L2's reading. Each rival whole reading L2 publishes gives its own sequence of key areas, carrying whatever L2 publishes for that reading (this side's proposal, put with A and ruled with it).
 
+- *Beside K2 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_key_areas_sitting.md, Ruling 2).*
+  > **What this supersedes, stated exactly:** **D-472** — key areas are not formed by its smoothing pass; a key area closes at every change of tonality in L2's principal reading. As that record states, D-472 is not edited at its home (`ARCHITECTURE.md`); its register status, decided against by Ruling 2, is for the register's own route.
+
 ### Added — records/cowork/rulings/cowork_rulings_2026_11_04_l3_display_sitting.md, Ruling 1, part A
 
 *Part A, as `ratification_surfaces/cowork_l3_tier3_display_surface_2026_11_04.md` states it after the check:*
@@ -1814,6 +1817,7 @@ which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and a
 
 - *In short (records/cowork/rulings/cowork_rulings_2026_11_04_l3_span_kinds_sitting.md, Ruling 1):*
   > **C (2 row-parts: 38.83 (ii), 57.354) — ADOPTED.** For each pair of kinds of span the specification states whether one nests in the other or the two cut across, and never states containment where they cut across. As the surface §4 states them: harmonic spans nest in key areas and phrase units nest in sections (settled by the rulings); key areas cut across phrase units and across sections (this side's reading, joining two rulings each); **whether a phrase end may fall inside a harmonic span is NOT decided by this ruling** — Row 19.39 (ii), UNPLACED, tier item 14's; the specification states that relation once item 14 places it.
+- *Staleness note (the L3 ratification act, surface 9, 2026-11-29).* Point 2 above quotes L3-S22's former body, *"sections at one level tile the level above"*. Since face (d) Ruling 3 of 2026-11-29, L3-S22 reads that a section either contains no smaller section or is tiled by two or more sections lying directly inside it. Phrase units still nest in sections, and sections in sections, under both wordings. Point 5, and the clause of the ruling above that leaves the relation of harmonic spans and phrase units undecided, are overtaken: chord-span pair Ruling 1 of 2026-11-08, the next block, places it.
 
 ### Added — records/cowork/rulings/cowork_rulings_2026_11_08_l3_chord_span_pair_group_sitting.md, Ruling 1, the relation of harmonic spans and phrase units (beside span-kinds part C)
 
