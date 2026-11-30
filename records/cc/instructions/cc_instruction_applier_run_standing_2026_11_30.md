@@ -69,6 +69,75 @@
 > it, and it is not a STOP. The writing side's self-check, recorded: principles #6, #12, #14, #15, #19 touched,
 > conforming; the conventions held, no new label; every figure here read at its object; working-tree content read
 > through staged copies and the file tools; no comparison of measured quantities, so #24 does not arise.
+>
+> **CORRECTED 2026-11-30, NOT YET CHECKED.** Corrected by the Cowork sitting booted on
+> `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_forty_nine.md`, whose handoff entry is
+> **1350**; that sitting did not write or check this file before, and it wrote part 3 of the second L3-act edit list.
+> **The checks above cover this file as it stood before this correction, not the corrected file.** A Cowork sitting
+> other than 1350, and other than the writers of the second edit list, checks the correction and records its check
+> below this record, naming its own handoff entry; §1 check 0 refuses to run without that later check. Why: the
+> repository's guard refuses act 5's working-tree `git diff -- <file>`, which has no commit in it, and the first
+> list's second run took the diff with the commit act 5 starts from as a declared departure (its report,
+> `records/cc/reports/cc_report_applier_run_edit_list_l3_act_first_surface_9_2026_11_30_run_2.md`, §6 item 2;
+> entry 1347 §2 item 4 (a)) [checked at the report]. What changed: act 5's last item, marked at its place, the former
+> wording kept (#12). Nothing else changed. A staleness fix under the user's rule of 2026-09-22.
+>
+> **THE CORRECTION OF ENTRY 1350 IS CHECKED, AND THIS FILE IS CORRECTED AGAIN, NOT YET CHECKED (2026-11-30).** By the
+> Cowork sitting booted on `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_fifty.md`, whose
+> handoff entry is **1351**; that sitting wrote no part of this file, of its corrections, or of the second L3-act edit
+> list. **The check of entry 1350's correction, found to hold** [checked]: act 5's diff now names the commit act 5
+> starts from, read at `.git/refs/heads/master`, which is the form the first list's second run took as its declared
+> departure (its report §6 item 2, read at the object); the `git rev-parse` before it proves each H4 file at that commit
+> is H4's start blob, so the diff compares the start blob with the applied file, as the former command meant to; for the
+> second list that commit is act 4's, whose one-off acts touch no H4 file. **The new correction, act 5's last item**
+> [checked]: the diff was to show the edits *"at the line numbers H5 gives"*. H5 records each edit's line after the
+> EARLIER-NUMBERED edits to its file, which is a line of the diff only when the edits stand in file order, as the
+> first list's did. The second list's do not (its §1 item 6), and a read-only replay of its sixty edits shows that for
+> 46 of them H5's line equals neither the start-file line nor the final-file line. Read literally, the item would have
+> stopped a correct run. So the diff is now read at the lines the header gives for it (the second list's new H5a), and
+> at H5's lines only where the edits stand in file order. Marked at its place, the former words kept (#12). Nothing else
+> in this file changed. **Because this is a correction, §1 check 0 refuses to run until a Cowork sitting other than
+> 1351, and other than the writers of the second edit list, checks it and records its check below this record, naming
+> its own handoff entry.** Self-check: principles #12, #14, #15 and #19 touched, conforming; no new label; every figure
+> here read at its object or produced by the replay named; working-tree content read through staged copies and the file
+> tools; no comparison of measured quantities, so #24 does not arise.
+>
+> **NOTE, SAME SITTING (1351), 2026-11-30, ON THE USER'S WORD OF 16:07.** This sitting finished its check of the second
+> L3-act edit list (that list's banner). Nothing in this file changed by this note. **Before any run on this file, the
+> user has ordered a decision surface on a lighter applier route** (entry 1351 §3); its ruling may replace or reduce
+> this file. Until then, the correction above still needs its check by another sitting, and §1 check 0 still refuses to
+> run without it.
+
+>
+> **CORRECTED 2026-11-30 ON THE USER'S RULING "E", NOT YET CHECKED.** By the Cowork sitting booted on
+> `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_fifty_one.md`, whose handoff entry is
+> **1352**; that sitting wrote no part of this file before. The ruling (`records/cowork/rulings/cowork_rulings_2026_11_30_lighter_applier_route_sitting.md`;
+> surface `ratification_surfaces/cowork_lighter_applier_route_surface_2026_11_30.md`, alternative E) runs the second
+> L3-act edit list under this file with act 5's line-by-line diff reading dropped; later runs go by a lighter
+> instruction still to be written. Changed, each marked at its place, the former wording kept (#12): act 5's last item
+> (the diff is read whole and reported, not compared with header lines and not a STOP) and §5's act-5 stop item. Nothing
+> else changed. **The checks above cover this file before this correction.** §1 check 0 refuses to run until a Cowork
+> sitting other than 1352 checks this correction and entry 1351's, and records its check below this record, naming its
+> own handoff entry.
+>
+> **CHECKED AFTER THE CORRECTIONS OF ENTRIES 1351 AND 1352, 2026-11-30.** By the Cowork sitting booted on
+> `records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_fifty_two.md`, whose handoff entry is
+> **1353** (`records/cowork/handoff/cowork_handoff_entry_one_thousand_three_hundred_fifty_three.md`). That sitting
+> wrote no part of this file, of its corrections, or of the second L3-act edit list. This is the check §1 check 0 asks
+> for after the latest correction. Nothing above is replaced, and **nothing in this file was changed by this check**
+> apart from this record. **Found to hold** [checked], against Ruling 1 (a) and (b) of
+> `records/cowork/rulings/cowork_rulings_2026_11_30_lighter_applier_route_sitting.md`: act 5's last item now keeps the
+> check that each H4 file is at H4's start blob at the commit act 5 starts from, takes the diff with that commit, reads
+> it whole and writes its added and removed lines into the report (§4 item 4 already asks for them), and no longer
+> compares it with the header's lines or stops on it; the two superseded sentences are marked in place and kept, and
+> they are exactly the two before the mark; the hash checks of (a) and (b) and the enumeration of (c) stay STOPs, as the
+> ruling keeps them. §5's act-5 item matches act 5, its former end kept. §2 item 4 and §4 item 8 do not contradict the
+> change: they read the diff, and neither compares it with header lines. Entry 1351's correction (reading the diff at
+> H5a's lines) is superseded by this one and needs no check as an expected value; H5a was nonetheless reproduced by a
+> read-only replay, as orientation for the verifying sitting (the edit list's banner). The edit list's own check is
+> recorded in its banner, with `<N>` for H6 named there as 1353. Self-check: principles #12, #14, #15 and #19 touched,
+> conforming; no new label; working-tree content read through staged copies and the file tools; no comparison of
+> measured quantities, so #24 does not arise.
 
 ## 0. What this file is
 
@@ -262,9 +331,26 @@ your session scratchpad.
      behind); after an exit 0 there must be none; after an exit 2, report each and restore nothing. *(★ Added
      2026-11-30 by the checking sitting, entry 1331, with the third *LIMITS* item it added to the edit list's Change 4.
      Nothing was replaced.)*
-   - Then `git diff -- <each H4 file> > "<your scratchpad>/run/apply_diff.txt"; echo "exit:$?"` and read it whole with
-     the Read tool. It must show only the edits' insertions and replacements at the line numbers H5 gives, and nothing
-     else. Anything other than expected in (b), (c) or the diff: STOP.
+   - Then read `.git/refs/heads/master` with the Read tool: that is the commit act 5 starts from (act 4's commit, or
+     act 3's, or the landing commit). For each H4 file, `git rev-parse <that commit>:<path>; echo "exit:$?"` must print
+     H4's start blob. Then, with the commit's full hash as read,
+     `git diff <that commit> -- <each H4 file> > "<your scratchpad>/run/apply_diff.txt"; echo "exit:$?"` and read it
+     whole with the Read tool. It must show only the edits' insertions and replacements, at the lines the header gives
+     for the diff (its H5a where it has one; otherwise H5's lines, which then equal them because the edits stand in file
+     order), and nothing else. Anything other than expected in (b), (c) or the diff: STOP. **★ THE TWO SENTENCES BEFORE
+     THIS MARK ARE NOT IN FORCE (corrected 2026-11-30 by the sitting whose handoff entry is 1352, on the user's ruling
+     "E" recorded in `records/cowork/rulings/cowork_rulings_2026_11_30_lighter_applier_route_sitting.md`). In their
+     place: the diff is read whole and its added and removed lines go into the report (§4 item 4) for the verifying
+     sitting; it is not compared with the header's lines and is not a STOP. Anything other than expected in (b) or (c):
+     STOP.** Why: once each changed file hashes to H4's expected blob, the diff reading adds nothing, because that blob
+     came from a replay a second sitting checked. *(★ Corrected 2026-11-30 by
+     the checking sitting whose handoff entry is 1351: H5's line is an edit's line after the earlier-numbered edits, which
+     for an edit list not in file order is neither side of the diff. Former words, kept (#12): "at the line numbers H5
+     gives, and nothing else.")* *(★ Corrected 2026-11-30 by the
+     sitting whose handoff entry is 1350: the repository's guard refuses a working-tree `git diff` with no commit in
+     it. Former wording, kept (#12): "Then `git diff -- <each H4 file> > "<your scratchpad>/run/apply_diff.txt"; echo
+     "exit:$?"` and read it whole with the Read tool. It must show only the edits' insertions and replacements at the
+     line numbers H5 gives, and nothing else. Anything other than expected in (b), (c) or the diff: STOP.")*
 6. **Commit the application.** Stage exactly H4's files, by name. Subject: H7's, exactly. PUSH; verify at
    `.git/refs/remotes/origin/master`; `git show --stat <the new tip>; echo "exit:$?"` must show exactly H4's files,
    modified. This is **the application commit**.
@@ -339,12 +425,18 @@ STOP and report at once, and do nothing further except the report of §4 item 11
 - at act 3: `gen_status_batch_bound.py` is red, a tool exits 2, a second `--check` fails, or a movement is not admitted;
 - a check or an expected result in the one-off section fails (act 4);
 - at act 5: the copy run differs from H5 or H4's expected blob; the working-tree run differs from H5, from the copy run
-  or from H4's expected blob; (c) shows a file it should not; or the diff shows anything besides the edits;
+  or from H4's expected blob; or (c) shows a file it should not; *(★ corrected 2026-11-30 by the sitting whose handoff
+  entry is 1352, on the ruling "E": the diff is no longer a STOP (act 5). Former wording of this item's end, kept (#12):
+  "(c) shows a file it should not; or the diff shows anything besides the edits;")*
 - a push cannot be verified at `.git/refs/remotes/origin/master`;
 - this file seems to conflict with `CLAUDE.md`, with the header, or with itself on anything not settled here.
 
 **Not a STOP:** an end-state guard result other than expected at act 8 (reported, the artifact not committed); an
 untracked file under `ratification_surfaces/` that H6 does not name (reported, not landed).
+
+*Correction provenance (the second correction): Cowork, 2026-11-30 (Stockholm), the sitting booted on entry 1349 (its handoff
+entry 1350), under the user's rule of 2026-09-22 that staleness is fixed without asking. Objects read: this file whole;
+entry 1347 whole; the first list's second run's report at §4 to §7.*
 
 *Correction provenance: Cowork, 2026-11-30 (Stockholm), the sitting booted on entry 1344 (its handoff entry 1345),
 under the standing file of ruling 3 of 2026-11-27, §6 item 2, and the user's rule of 2026-09-22 that staleness is fixed

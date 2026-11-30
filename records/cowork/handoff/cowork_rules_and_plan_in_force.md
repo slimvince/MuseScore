@@ -133,6 +133,14 @@
    that the family ruling records carry no exact wordings, does not hold for this source. Ruling 1 (a) of the
    application-approach record says the user's ruling covers the words themselves. Where an amendment's ruling adopted
    no exact wording, the edit-list writer flags it and does not author words. The sentence above is kept as it stood.
+8. **The lighter route for applier runs, ruled "E"** (Ruling 1 of
+   `records/cowork/rulings/cowork_rulings_2026_11_30_lighter_applier_route_sitting.md`; surface
+   `ratification_surfaces/cowork_lighter_applier_route_surface_2026_11_30.md`; added 2026-11-30, entry 1352) [checked]:
+   act 5's line-by-line diff reading is dropped for every run; the second L3-act edit list runs under the present
+   standing instruction so corrected; from the list after it, a run lands only its edit list, any ruling records and
+   surfaces not yet in git and a modified instruction, the header is cut to H1, H3, H4, a short H5, H7 and H8, the other
+   writing-side files go by a landing run the user calls, and verification is the first act of the next writing
+   sitting. It amends no earlier ruling; the record's words govern, this is a pointer. Items 1 to 7 above stand.
 
 ## 4. The algorithm, as currently decided (stated because a ruling question must say whether it changes it)
 
@@ -418,6 +426,80 @@ kept as it stood. **The L3 ratification act** (the *"Now first"* item below), cl
    instruction; nothing is written under `records/cowork/handoff/` or `records/cowork/rulings/` while it runs (§2 item
    12); then a sitting verifies its commits at the objects before the second list is written. Nothing in item 2's
    earlier wording was removed.
+   **The run's commits are verified; item 2 is done** (added 2026-11-30, entry 1347) [checked at the objects]: the
+   landing `8862583ca6` (exactly H6's nine paths, `<N>` 1346), the regeneration `89fe23583a`
+   (`tools/audit/per_session_reading.json` alone, every moved field traced to the landing), act 4's commit `d048d8c540`
+   (the applier at `1b54c76d…`, the README at `7efbdcf2…`, `rebuild.py` removed), the application `d9b609ce6d` (the L3
+   file alone, at `9a78f4bd…`, which the edit list's own blocks give when replayed on the start blob), the report
+   `f77a0b509b` and the end-state guard run `7bf1245075` (the guard summary unchanged, so no guard turned red when
+   `rebuild.py` was removed), pushed. **Next:** a new sitting writes the second edit list against the L3 text at
+   `7bf1245075`, and with it corrects act 5's diff command in the standing instruction, which the repository's guard
+   refuses (entry 1347 §2 item 4). Nothing in item 2's earlier wording was removed.
+   **The second list is begun, in three parts in one file** (added 2026-11-30, entry 1348) [checked at the landed
+   copy]: `records/cowork/edit_lists/edit_list_l3_act_second_2026_11_30.md`. Judged out loud under §2 item 5, the
+   whole list did not fit one sitting, so it is written in parts: **part 1 is written** (the declarations and fifteen
+   edits for faces (a) to (c), each current text found once and each ruled wording found once in a read-only replay
+   over the L3 file at `9a78f4bd…`); **part 2** is faces (d) to (h) and surface 10; **part 3** is surface 11 parts 1
+   and 2, the header §0, the count table, and the points the file's §3 carries (the item j marks, a ratification
+   banner, the reading file's §15 line, act 5's diff command, and entry 1347 §2 item 4 (b) and (c)). **Next:** a new
+   sitting writes part 2. No check and no Claude Code run until all three parts are written. Nothing in item 2's
+   earlier wording was removed.
+   **Part 2 of the second list is written** (added 2026-11-30, entry 1349) [checked at the landed copy]: §1 items 8 to
+   12 and Edits 16 to 41, for faces (d) to (h) and surface 10, in the same file; a read-only replay of all forty-one
+   edits over the L3 file at `9a78f4bd…` finds each current text once at its turn, with nothing overlapping, and each
+   of part 2's ruled wordings once in the result. The file's §3 gains two points for the checking sitting or part 3:
+   Edit 19's mark on a *Ruled* line, which face (d) Ruling 3 orders without words, and face (f) Ruling 1's unratified
+   `V6 V65` sentence, which only a ratification banner would show. **Next:** a new sitting writes part 3. No check and
+   no Claude Code run until it is written. Nothing in item 2's earlier wording was removed.
+   **Part 3 of the second list is written; the whole list is written, not checked** (added 2026-11-30, entry 1350)
+   [checked at the landed copies]: the header §0 (H1 to H8, with H4's three after-blobs and H5's sixty lines from a
+   read-only replay of all sixty edits over container copies of the L3 file, `FRAMEWORK.md` and IC-L1), §1 items 13 to
+   19, Edits 42 to 60 (surface 11 parts 1 and 2; face (b) Ruling 1's item j marks; the L3 file's banner recording the
+   act, a staleness fix), §3's points each marked settled or open, the count table, and §5's one-off acts (the
+   applier's docstring and README name the run that made the colon refusal). Act 5's diff command in the standing
+   instruction is corrected in place. Settled from the record: no line in the reading file's §15; the bare reserved
+   words of the first list stay for the reserved-word cleanup, its own work item to be ratified. Still open for the checking sitting: Edit 6's words, Edit 19's
+   mark with Edits 58 and 59, and the points of the list's §3 item 8. **Next:** a sitting that wrote none of the list
+   and not the instruction's correction checks both, names `<N>` for H6, and tells the user to hand the run to Claude
+   Code with the long opening line of 2026-10-26; then a sitting verifies its commits at the objects. Nothing in item
+   2's earlier wording was removed.
+   **The check is split in two; the first half is done, with two corrections** (added 2026-11-30, entry 1351)
+   [checked at the landed copies]: judged out loud under §2 item 5, the whole check did not fit one sitting. Checked
+   and found to hold: the header's H2, H3, H4's start blobs and H6's blobs and untracked set; a read-only replay of all
+   sixty edits giving H5 exactly; §5's one-off changes and blobs; entry 1350's correction of act 5's diff command; and
+   the new words of Edits 42 to 60 against their surfaces and records. §3 item 8's three points are accepted as
+   written. Corrected, former wordings kept: Edit 60's opening claim (so H4's L3 after-blob is now `c22cedeb…`), and a
+   new H5a with the standing instruction's act 5, because H5's lines are not the diff's lines when the edits do not
+   stand in file order. **Next:** a second checking sitting, which wrote no part of the list or of any correction,
+   checks the words of Edits 1 to 41, settles §3 items 1 and 6 (Edits 6 and 19, with Edits 58 and 59), checks entry
+   1351's corrections, records the full check in both banners, names `<N>` for H6, and only then tells the user to hand
+   the run to Claude Code. Nothing in item 2's earlier wording was removed.
+   **The check is finished by the same sitting, and a decision surface comes first** (added 2026-11-30, entry 1351,
+   on the user's word of 16:07) [checked at the landed copies]: the words of Edits 1 to 41 hold; §3 items 1 and 6 are
+   settled from the record (Edit 6 writes the ratified line exactly; the marks of Edits 19, 58 and 59 are this side's
+   form, a reading the user may overrule). Still owed before any run: a check of entry 1351's two corrections by
+   another sitting, and `<N>` for H6. **Next, before any Claude Code run:** a decision surface on a lighter applier
+   route (entry 1351 §3 B), written, checked and put to the user. The paragraph above, whose *Next* this replaces, is
+   kept as it stood.
+   **The decision surface is ruled "E"** (added 2026-11-30, entry 1352) [checked at the landed copies]: §3 item 8
+   above. Done in this sitting, each marked at its place with the former wording kept: the standing instruction's act 5
+   and §5 (the diff reported, not compared with header lines and not a STOP); the second list's H5a made orientation
+   only, its H6 gaining the ruling record and the surface, and act 1's subject naming them. **Next:** a sitting that
+   made neither entry 1351's corrections nor this sitting's checks entry 1351's Edit 60 correction (with H4's L3
+   after-blob `c22cedeb…`) and this sitting's corrections, records its check in both banners naming its own entry, names
+   `<N>` for H6 as that entry, and tells the user to hand the run to Claude Code with the long opening line of
+   2026-10-26; then a sitting verifies its commits; then the lighter instruction and the landing-run instruction are
+   written, and checked by another sitting, before the next list's run. Nothing in item 2's earlier wording was removed.
+   **The corrections are checked; the run is ready** (added 2026-11-30, entry 1353) [checked at the objects, as both
+   banners record]: Edit 60's corrected opening holds against the granularity ruling; a read-only replay of the sixty
+   edits reproduces H4 (the L3 file's after-blob `c22cedeb…` included), H5 and H5a; entry 1352's corrections hold
+   against the ruling "E"; the untracked set at the tip `7bf1245075…` is entries 1347 to 1352 with their logs, the
+   second list, the ruling record and its surface, and the excepted duplicate. Nothing in either file changed but the
+   check records. For H6, `<N>` is 1353. **Next:** the user hands the run to Claude Code with the long opening line of
+   2026-10-26, naming the standing instruction; nothing is written under `records/cowork/handoff/` or
+   `records/cowork/rulings/` while it runs (§2 item 12); then a sitting verifies its commits at the objects; then the
+   lighter instruction and the landing-run instruction are written and checked before the next list's run. Nothing in
+   item 2's earlier wording was removed.
 3. **The later applier runs**, family by family, each verified before the next edit list is written.
 
 **Now first, before item 2 above (placed by Ruling 1 of the 2026-11-29 first-applier-run record; added 2026-11-29,
@@ -750,4 +832,14 @@ found it missing). Updated by the sitting booted on entry 1343, 2026-11-30: §6 
 repair's third run ended, its commits verified; nothing was removed. Updated by the sitting booted on entry 1344,
 2026-11-30: §6 item 2 gained the record that the standing instruction and the first edit list are corrected for the
 rerun; nothing was removed. Updated by the sitting booted on entry 1345, 2026-11-30: §6 item 2 gained the record
-that the corrections are checked; nothing was removed.*
+that the corrections are checked; nothing was removed. Updated by the sitting booted on entry 1346, 2026-11-30: §6
+item 2 gained the record that the run's commits are verified; nothing was removed (this line added by the sitting
+booted on entry 1347, which found it missing). Updated by the sitting booted on entry 1347, 2026-11-30: §6 item 2
+gained the record that the second list is begun in three parts, part 1 written; nothing was removed. Updated by the
+sitting booted on entry 1348, 2026-11-30: §6 item 2 gained the record that part 2 is written; nothing was removed. Updated by the sitting booted on entry 1349, 2026-11-30: §6 item 2 gained the record that part 3 is written; nothing was
+removed. Updated by the sitting booted on entry 1350, 2026-11-30: §6 item 2 gained the record that the check is split
+and its first half done, and, after the user's word of 16:07, that the check is finished and a decision surface on a
+lighter applier route comes first; nothing was removed. Updated by the sitting booted on entry 1351, 2026-11-30, on the
+user's word "E": §3 gained item 8, and §6 item 2 the record that the surface is ruled; nothing was removed. Updated by the sitting booted on entry
+1352, 2026-11-30: §6 item 2 gained the record that the corrections are checked and the run is ready; nothing was
+removed.*
