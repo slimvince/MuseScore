@@ -309,6 +309,54 @@ kept as it stood. **The L3 ratification act** (the *"Now first"* item below), cl
    of 2026-10-26; then a sitting verifies its commits at the objects and writes the repair as above. That the split's
    script is not in the runner's list is one more item for the repair [reading]. Nothing in item 2's earlier wording
    was removed.
+   **The probe ran; its commits are verified and its report is read** (added 2026-11-30, entry 1335) [checked at the
+   objects]: the landing commit `69d71a3e7f` and the report commit `c132e659a1`, pushed. Ten guards fail now that did
+   not fail at the last guard run: seven are stale artifacts, and three stop on content the split moved
+   (`gen_defense_share.py`, `gen_per_session_reading.py`, `gen_derivation_boot_pack.py`). Part of what each needs is
+   established at the desk in entry 1335 §2 items 4 to 6; the split script goes in the runner as NOT RUN, an applier,
+   with a verdict in `gen_guard_classification.py` [reading, settled from the record]. **Next:** a new sitting writes
+   the repair (split off on capacity under §2 item 5); a sitting that did not write it checks it; the repair runs; then
+   the applier run goes again. Nothing in item 2's earlier wording was removed.
+   **The repair is written, not checked** (added 2026-11-30, entry 1336) [checked at the staged files, [reading]
+   where entry 1336 §2 says so]: `records/cc/instructions/cc_instruction_split_staleness_repair_2026_11_30.md`. The
+   boot-pack question is settled from the record: a frozen subject's withheld passage whose opening left `CLAUDE.md`
+   for `CLAUDE_ARCHIVE.md` is printed and never compared, its record kept (removing the passages would misdescribe the
+   frozen packs; the historical class is excluded by D-646). **Next:** a sitting that wrote no part of it checks it and
+   tells the user to hand it over; a sitting verifies its commits; then the applier run goes again. Nothing in item
+   2's earlier wording was removed.
+   **The repair is checked** (added 2026-11-30, entry 1337) [checked at the staged files, as its banner records]: the
+   "old" texts hold and E1 to E5 apply; corrected in place, former wordings kept, were the classification steps
+   (`tools/audit/gen_guard_classification.py` already stops at the start commit, five live guards having no verdict
+   there, so the repair now expects that stop exactly and neither writes nor stages its artifact), act 4 item 2's
+   contradiction with item 1, E1.1's comment, a new E1.5 (the tool's count of anchors that wrap across a line break),
+   and act 3's artifact names. For H3, `<N>` is 1337. **Next:** the user hands the repair to Claude Code with the long
+   opening line of 2026-10-26; then a sitting verifies its commits at the objects; then the applier run goes again.
+   **Owed, not placed** [reading]: the five missing verdicts in `gen_guard_classification.py`
+   (`gen_l0_l1_outgoing_population.py`, `gen_l2_withheld_documents.py`, `gen_l3_outgoing_population.py`,
+   `gen_per_session_reading.py`, `gen_withheld_family_reading.py`), each a judgment under the user's ruling R4 of
+   2026-08-04. Nothing in item 2's earlier wording was removed.
+   **The repair stopped at its first checks** (added 2026-11-30, entry 1338) [checked at the objects]: one commit,
+   the report `a7f276bfea`, pushed; nothing landed, edited or regenerated. It stopped at §1 check 6, which expects no
+   tool to import `gen_derivation_boot_pack.py`: three do (`gen_l2_outgoing_population.py`,
+   `gen_l2_withheld_documents.py`, `gen_withheld_family_reading.py`). The check's own reason, that an importer would
+   carry the printed lines E2 adds to `build`, does not hold for any of them: none calls `build` or `build_subject`
+   (entry 1338 §2 items 3 and 4). **Next:** a new sitting corrects check 6 and what it reaches; a sitting that did not
+   write the correction checks it and tells the user to hand the repair over again; a sitting verifies its commits;
+   then the applier run goes again. Nothing in item 2's earlier wording was removed.
+   **The repair instruction is corrected, not checked** (added 2026-11-30, entry 1339) [checked at the staged files,
+   and at the landed copy]: §1 check 6 now expects the three importers and two non-import mentions, then that no
+   importer calls the module's `build`, `build_subject`, `main` or `withhold_passage`, or reads its docstring, each with
+   an exact expected output; H1 is the report commit `a7f276bfea`, the hashes in §1 checks 4 and 5 and in act 3 follow
+   it; §1 check 0 requires the correction's check; act 6 writes a new report path. Former wordings are kept in place.
+   `<N>` of H3 is named by the checking sitting. **Next:** a sitting that did not write the correction checks it and
+   tells the user to hand the repair to Claude Code with the long opening line of 2026-10-26; a sitting verifies its
+   commits; then the applier run goes again. Nothing in item 2's earlier wording was removed.
+   **The correction is checked** (added 2026-11-30, entry 1340) [checked at the objects, as the instruction's banner
+   records]: nothing in the instruction changed but the check record; the difference to the file the first run pinned
+   is exactly the declared correction, E1 to E5 unchanged; H1's tree differs from its parent's only by the first run's
+   report; check 6's two expected outputs hold at the staged copies. For H3, `<N>` is 1340. **Next:** the user hands the
+   repair to Claude Code with the long opening line of 2026-10-26; then a sitting verifies its commits at the objects;
+   then the applier run goes again. Nothing in item 2's earlier wording was removed.
 3. **The later applier runs**, family by family, each verified before the next edit list is written.
 
 **Now first, before item 2 above (placed by Ruling 1 of the 2026-11-29 first-applier-run record; added 2026-11-29,
@@ -623,4 +671,13 @@ entry 1330, 2026-11-30: §6 item 2 gained the record that both are checked; noth
 booted on entry 1331, 2026-11-30: §6 item 2 gained the record that the first run stopped at act 3; nothing was removed
 (this line added by the sitting booted on entry 1332, which found it missing). Updated by the sitting booted on entry
 1332, 2026-11-30: §6 item 2 gained the record that a read-only probe comes first; nothing was removed. Updated by the
-sitting booted on entry 1333, 2026-11-30: §6 item 2 gained the record that the probe is checked; nothing was removed.*
+sitting booted on entry 1333, 2026-11-30: §6 item 2 gained the record that the probe is checked; nothing was removed.
+Updated by the sitting booted on entry 1334, 2026-11-30: §6 item 2 gained the record that the probe ran and its commits
+are verified; nothing was removed. Updated by the sitting booted on entry 1335, 2026-11-30: §6 item 2 gained the
+record that the repair is written; nothing was removed. Updated by the sitting booted on entry 1336, 2026-11-30: §6
+item 2 gained the record that the repair is checked, and the owed classification verdicts; nothing was removed.
+Updated by the sitting booted on entry 1337, 2026-11-30: §6 item 2 gained the record that the repair stopped at its
+first checks; nothing was removed. Updated by the sitting booted on entry 1338, 2026-11-30: §6 item 2 gained the record
+that the repair instruction is corrected; nothing was removed (this line added by the sitting booted on entry 1339,
+which found it missing). Updated by the sitting booted on entry 1339, 2026-11-30: §6 item 2 gained the record that the
+correction is checked; nothing was removed.*
