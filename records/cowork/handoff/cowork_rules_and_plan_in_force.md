@@ -113,6 +113,13 @@
    `ratification_surfaces/cowork_reading_list_surface_applier_work_2026_11_28.md` (Claude Code for a later applier run;
    the Cowork edit-list writer; the Cowork verifier). They stand unless the user overrules them; the one standing
    applier-run instruction with a per-run header in each edit-list file is labelled a reading there [checked].
+   **They cover the L3 ratification act's edit lists too, so ruling 5 of 2026-11-27 (§2 item 9) asks for no new
+   standing-reads surface there** (settled from the record; added 2026-11-29, entry 1328) [reading]: writing edit lists
+   and running the applier is the kind of work ruling 5 was already met for; only the source differs. For the act, the
+   writer reads the act's ruling records whole (§2.3 item 1) and each act surface at the exact wordings its ruling
+   adopted, in place of a family surface's table of rows (§2.3 item 2). Whether the act also writes a line in the
+   reading file's §15 (the *"Now first"* item below: *"§15 of the reading file still reads NOTHING"*) is not settled
+   here; the writer settles it from the record first. Nothing in this item's earlier wording was removed.
 6. **A lesson for every edit list** (entry 1295 §2 item 1) [checked]: its declarations section states any choice about
    how much of a ruling is quoted, not only how a quotation is laid out.
 7. **The two pilot-only rulings** — the edit lists' new texts from the wordings ratified at the L3 release
@@ -121,6 +128,11 @@
    pilot [relayed through entries 1289 and 1290 §0; the two records not re-read]. Whether the ground of the first (the family ruling records carry no exact wordings) also governs where later
    edit lists take their new texts is **UNSETTLED** here; the sitting that writes the first later edit list settles it
    from the record first, and puts it to the user only if a real choice remains [reading].
+   **Settled from the record for the L3 ratification act's amendments** (added 2026-11-29, entry 1328) [reading]: their
+   new texts are the exact wordings each act surface gives, as its ruling adopted them. The pilot-only ruling's ground,
+   that the family ruling records carry no exact wordings, does not hold for this source. Ruling 1 (a) of the
+   application-approach record says the user's ruling covers the words themselves. Where an amendment's ruling adopted
+   no exact wording, the edit-list writer flags it and does not author words. The sentence above is kept as it stood.
 
 ## 4. The algorithm, as currently decided (stated because a ruling question must say whether it changes it)
 
@@ -151,13 +163,24 @@ measurement block of entry 1262 §0, ended with Task 3; the Task 4 and Task 5 re
 object with the tool named; and a waiting instruction run only if its banner records its check as made — bind any
 Claude Code instruction that does not read the protocol. The sitting that writes the standing applier-run instruction
 decides which of them it carries, from the record first [reading].
+**Decided from the record: it carries all four** (added 2026-11-29, entry 1328) [reading]. The paragraph above says they
+bind any instruction that does not read the protocol, and the reading-list surface §2.1 item 9, kept by §2.2, keeps the
+protocol out of an applier run. The pilot dispatch (`records/cc/instructions/cc_instruction_pilot_applier_l3_cadence_mass_2026_11_28.md`)
+carried (i) (its §1, the P-2 departure with `git hash-object -w`), (iii) (its §5 item 10) and (iv) (its §1 check 0, the
+banner) [checked at those lines]. It carried (ii) only in part: its §5 item 8 checks the principles, the conventions and
+`DEFECT_TYPES.md`, but names neither the figure-citation item (D-431), nor the file-tools item (D-253), nor uncertainty on
+any comparison (#24) [checked at that item]. So the standing instruction gives (ii)'s five items whole.
 
 ## 6. The plan
 
 **Done, so not listed further:** the pilot (applier established, entry 1295); this standing file (entry 1297); the
 split's decision surface and its two rulings (entry 1298); the split's step a, the classification of all six sections,
 in `ratification_surfaces/cowork_claude_md_split_classification_2026_11_29.md` (entries 1298 to 1304, the last part
-landed by the sitting that wrote entry 1305).
+landed by the sitting that wrote entry 1305); **the `CLAUDE.md` split itself, item 1 below** (updated 2026-11-29,
+entry 1308): run by Claude Code in commits `32579802cc` (the writing-side files) and `500e20b16a` (the split), pushed,
+and verified at the objects by the sitting booted on entry 1307; the detail is in entry 1308. Item 1's text below is
+kept as it stood. **The L3 ratification act** (the *"Now first"* item below), closed with surface 11 part 2 ruled
+(updated 2026-11-29, entry 1327); its text below is kept as it stood.
 
 **Next, in this order** (Ruling 2 of the reading-list record, "2b"; entry 1296 §2 item 1) [checked]:
 1. **The `CLAUDE.md` split of ruling 4 of 2026-11-27, as ruled on 2026-11-29** (updated 2026-11-29, entry 1298). How it
@@ -190,7 +213,7 @@ landed by the sitting that wrote entry 1305).
       its second is the split. Nothing in B's earlier wording was removed;
    C. **a sitting that did not write the dispatch checks it**, tells the user to hand it to Claude Code with the long
       opening line of 2026-10-26, stays open while Claude Code runs, and verifies the commit at the objects before
-      writing its handoff entry.
+      writing its handoff entry. **C is done** (updated 2026-11-29, entry 1308); see the *Done* line.
    **For every split sitting from now on:** it reads only what its work uses (the classification file's §0 and the
    section it works on, this file's §2 and §6, `CLAUDE.md` at the target lines), nothing whole by default whatever an
    earlier entry says; and a classification writes only the table row, the exact searched ends of each moving passage
@@ -222,19 +245,299 @@ landed by the sitting that wrote entry 1305).
    prefix; it gives the applier's usage as established (pilot dispatch line 77, relayed through entry 1295 §3); it pushes
    to the central repository. Before it, the first family's edit list must exist; `records/cowork/edit_lists/` holds
    only the pilot's [checked at the folder's listing, 2026-11-29].
+   **Placed after the L3 ratification act, and written with its first family edit list** (Ruling 1 of
+   `records/cowork/rulings/cowork_rulings_2026_11_29_first_applier_run_sitting.md`, the user's word "A"; added
+   2026-11-29, entry 1309) [checked]: no family ruling was waiting to be applied, so the first edit list comes from that
+   act. The sitting that takes the act's first family ruling writes that edit list (Ruling 1 (a) of 2026-11-28) and the
+   standing instruction with it. If the act produces no amendments, this item waits for the next source of family
+   rulings. Nothing in item 2's earlier wording was removed.
+   **Begun** (added 2026-11-29, entry 1328): three of the four points entry 1327 §3 step 2 named are settled from the
+   record (§3 items 5 and 7, §5's last paragraph). The fourth, **how the act's amendments are cut into edit lists**
+   (one, or a few at a time; Ruling 1 (c) of 2026-11-28 allows either), is a real choice and goes to the user on a
+   decision surface first. The act's sources are faces (a) to (h), **surface 9** (its two staleness fixes, the surface 9
+   record §2: *"Each fix goes by the new route with the act's other amendments"*), surface 10 and surface 11 parts 1 and
+   2. Surface 9 is missing from the list of sources in the act's item below, in the part 2 record §2 and in entry 1327
+   §3 step 3; this line corrects that omission [checked at the surface 9 record]. The list of amendments itself is not
+   yet written.
+   **The cut is ruled "D"** (added 2026-11-30, entry 1329) [checked]: surface
+   `ratification_surfaces/cowork_l3_act_edit_list_cut_surface_2026_11_30.md`, ruling in
+   `records/cowork/rulings/cowork_rulings_2026_11_30_l3_act_edit_list_cut_sitting.md`. Two edit lists: **the first
+   applier run** carries the standing instruction, the `rebuild.py` removal with the README update, the applier-limits
+   work with the drive-prefix negative test, and a small first list of **surface 9's two staleness fixes**; **after
+   that commit is verified, one second list** carries all the act's other amendments. Open, for the writer: whether the
+   first run closes the applier's limits in code or only states them; the reading file's §15 line; the applier's
+   docstring, which still says *"NOT YET ESTABLISHED"*. Nothing in item 2's earlier wording was removed.
+   **The first edit list and the standing instruction are written, not yet checked** (added 2026-11-30, entry 1330)
+   [checked at the landed copies]: `records/cowork/edit_lists/edit_list_l3_act_first_surface_9_2026_11_30.md` (surface
+   9's two fixes; its §0 is the run's header, its §3 the one-off acts) and
+   `records/cc/instructions/cc_instruction_applier_run_standing_2026_11_30.md` (the same file every run; a run's edit
+   list is the one untracked file under `records/cowork/edit_lists/`). The three open points are settled from the record
+   in the edit list's §3 [reading]: the drive prefix closed in code (a colon refused), the two non-total places stated
+   in the docstring, not closed; the docstring's staleness fixed in the same commit; the reading file's §15 line left to
+   the second list's writer. **Next:** a sitting that wrote neither checks both, then tells the user to hand the run to
+   Claude Code. Nothing in item 2's earlier wording was removed.
+   **Both are checked** (added 2026-11-30, entry 1331) [checked at the objects, as both banners record]: the edits,
+   the expected blobs, the landing list and the eleven one-off changes hold; corrected in place, former wordings kept,
+   were the applier's docstring text in Changes 3 and 4 (a refusal can leave temporary files behind, a third *LIMITS*
+   item, so the applier's expected blob is now `1b54c76d…`), two over-wide sentences in the edit list's §3, act 4's
+   commit subject, and in the instruction one self-contradicting STOP item, one act number, and a temporary-file check
+   in act 5 (c). For H6, `<N>` is 1331. **Next:** the user hands the run to Claude Code with the long opening line of
+   2026-10-26, naming the standing instruction; then a Cowork sitting verifies the run's commits at the objects before
+   the second list is written. Nothing in item 2's earlier wording was removed.
 3. **The later applier runs**, family by family, each verified before the next edit list is written.
 
+**Now first, before item 2 above (placed by Ruling 1 of the 2026-11-29 first-applier-run record; added 2026-11-29,
+entry 1309) [checked]:**
+- **The L3 ratification act** (Task 3 (d): §15 of the reading file still reads NOTHING [relayed]). The user ratifies the
+  L3 derived specification as a whole, on a decision surface over its text. Entry 1254 §2 items 2 and 3 route to it the
+  audit's L3 findings 1, 5, 6 (its L3 side), 7, 8 and L3's half of 16 [checked]. Any amendment it produces goes by the
+  new route (Ruling 2 of each 2026-11-28 record). **Ruling 5 reaches the act, and its standing reads are ruled**
+  (updated 2026-11-29, entry 1310) [checked]. They are set by
+  `ratification_surfaces/cowork_l3_ratification_standing_reads_surface_2026_11_29.md` §1 items 1 to 7, which stand
+  unoverruled, and by `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_standing_reads_sitting.md`
+  (the user's word "B"). Under that ruling, the user attaches the external audit report once, to the first act sitting
+  whose part carries one of the six findings; that sitting lands it under `ratification_surfaces/` and proves the
+  landing. **The act's steps, in order:**
+  a. **the granularity surface**: how the L3 file is cut into surfaces. The L3 route record §2 step 3 says *"its
+     granularity decided first"*; L2's precedent is one face at a time. The L3 file adds two parts L2 lacked, *Statements
+     added by the L3 family rulings* and *Notes*. That sitting also establishes whether any rows the L3 application
+     could not place remain, and where they go;
+  b. the ratification surfaces, as step a rules.
+  **Step a is done; it is ruled "A"** (updated 2026-11-29, entry 1311) [checked]: eleven surfaces, set by
+  `ratification_surfaces/cowork_l3_ratification_granularity_surface_2026_11_29.md` and
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_granularity_sitting.md`. In order: faces (a) to (h),
+  one each, each pointing to the added blocks on its subject; the added statements at lines 1496–1823; the added
+  statements at lines 1824–2043; and a closing surface for §0, §1, §2, §4 and §5 with the *Notes*, where the display-list
+  fix for Row 3.5 (iii)'s remainder is shown without a question. **Step b begins with face (a)**, whose sitting receives
+  and lands the audit report. Of the rows the application could not place, nothing else remains for the act. Nothing
+  in steps a and b above was removed.
+  **The audit report is landed** (updated 2026-11-29, entry 1312) [checked]: the user attached it to the sitting booted on
+  entry 1311, which wrote it unchanged to `ratification_surfaces/external_audit_report_2026_11_27.md` (28,568 bytes,
+  SHA-256 `f09e25b5d4ae1495afb6dd2038ac4e85fd3d7239d4ca390a36d2d2b83a081949`) and proved the landing by staging it back
+  and comparing. Each act sitting reads it at the range of its findings, beside entry 1254 §2 item 2. Its links to
+  `FRAMEWORK.md` give line numbers of 2026-11-27, before that file grew; find a passage by its words, not its line.
+  **Face (a), surface 1, is ruled** (updated 2026-11-29, entry 1313) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_face_a_surface_2026_11_29.md`, rulings in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_a_sitting.md`, all three "Yes":
+  - Ruling 1: L3-S1, S3, S4 and S5 (i), (iii), (iv) are ratified as derived;
+  - Ruling 2: L3-S6's mass sentence and falsifier are amended to follow ruled L3-S34, which is the act's first
+    amendment and goes by the new route;
+  - Ruling 3: L3-S6's principal rule is kept.
+
+  L3-S2, S5 (ii) and S7 were confirmed against their rulings. **Next: face (b), surface 2.** Nothing in this item's
+  earlier wording was removed.
+  **Face (b), surface 2, is ruled** (updated 2026-11-29, entry 1314) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_face_b_surface_2026_11_29.md`, rulings in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md`, both "Yes":
+  - Ruling 1: L3-S10, S11 and S13 are ratified as derived;
+  - Ruling 2: L3-S9 is ratified with its body, premise, falsifier and defense amended to name the two ruled terms (the
+    restatement relation; accelerating harmonic rhythm), the act's second amendment.
+
+  L3-S8, S12 and S14 were confirmed against their rulings. Two staleness fixes were shown without a question: L3-S8's
+  status (OQ-L3-3 answered; L3's half of finding 16 on this face) and a bracket at line 443. **Next: face (c), surface
+  3.** Nothing in this item's earlier wording was removed.
+  **Face (c), surface 3, is ruled** (updated 2026-11-29, entry 1315) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_face_c_surface_2026_11_29.md`, rulings in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md`:
+  - Ruling 1 ("Yes"): L3-S16 (apart from feature (3)), L3-S18 and L3-S21 ratified as derived;
+  - Ruling 2 ("C"): L3-S16's feature (3) published as two relations named apart, against the phrase's first span and
+    against the last span before the phrase. It adds one published feature;
+  - Ruling 3 ("Yes"): L3-S19's mass sentence and falsifier amended to say the mass includes the phrase-end doubt, as its
+    ruling decided (finding 7, second half). Documentation;
+  - Ruling 4 ("B"): L3-S17 amended so that view (i) does not publish a vocabulary's perfect/imperfect subtype where that
+    vocabulary's definition needs the melody (finding 8). It changes the algorithm.
+
+  L3-S15, L3-S19's body and L3-S20 were confirmed against their rulings. **Carried to the closing surface:** release
+  Ruling 23 sends the IC-L1 S-50 rewording, the charter's phrase-boundary sentence and the charter half of one type per
+  vocabulary to this act; this corrects the reading of entry 1314 §2 item 2. **Carried to face (g):** whether a cadence
+  also carries a mass given L2's principal reading (UNSETTLED). **Next: face (d), surface 4.** Nothing in this item's
+  earlier wording was removed.
+  **Face (d), surface 4, is ruled** (updated 2026-11-29, entry 1316) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_face_d_surface_2026_11_29.md`, rulings in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md`, all three "yes":
+  - Ruling 1: L3-S23's Defense, Source class, Premise and Falsifier ratified as derived. Documentation;
+  - Ruling 2: L3-S23's family (ii) amended to read every declared vocabulary's type (view (i); view (ii) once
+    established) and both tonality relations, (3a) and (3b), following face (c) Ruling 2 and cadence-type Rulings 1 and 2.
+    It changes the algorithm;
+  - Ruling 3: finding 5, alternative A. In L3-S22 no two sections of one reading share an extent, a section is either
+    undivided or tiled by two or more sections, and branches may end at different depths. It changes the algorithm.
+
+  L3-S22 apart from finding 5, L3-S23's body and L3-S24 whole were confirmed against their rulings. One staleness fix
+  was shown without a question: the bracket at line 870. **Carried to surface 9:** span-kinds part C's quotation of
+  L3-S22's former wording. **Carried to surface 11:** §0's term *Section* against L3-S22's units. **Next: face (e),
+  surface 5.** Nothing in this item's earlier wording was removed.
+  **Face (e), surface 5, is ruled** (updated 2026-11-29, entry 1317) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_face_e_surface_2026_11_29.md`, rulings in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_e_sitting.md`, both "yes":
+  - Ruling 1: L3-S25, L3-S26, L3-S27 and L3-S29 ratified as derived. Documentation;
+  - Ruling 2: L3-S28's continuo-grain figure under a bass note with nothing sounding above it is the empty figure,
+    published as a value; its Falsifier gains a *Not falsified by* clause. It changes the algorithm.
+
+  L3-S28 whole and OQ-L3-7 were confirmed against their rulings. One staleness fix was shown without a question: a
+  bracket after L3-S28's Defense's first sentence (IC-L1 S-50 now lists the per-slice spelled intervals). **Carried to
+  surface 11:** §0's term *Figured bass* against L3-S28. The held bass note stays with the coherence review (finding 4).
+  **Next: face (f), surface 6.** Nothing in this item's earlier wording was removed.
+  **Face (f), surface 6, is written and checked, not yet ruled** (updated 2026-11-29, entry 1318) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_face_f_surface_2026_11_29.md`, delivered, then checked with fourteen
+  corrections marked in place. Its three questions are not yet put; a new sitting puts them, one per turn, from the
+  checked surface's §7:
+  1. L3-S30 ratified as derived, apart from point 2 and the Defense sentence on `V6 V65`, which goes with finding 9 to
+     the coherence review. Documentation only;
+  2. L3-S30's span durations where a harmonic span crosses a phrase unit's edge, alternative P (the part inside, marked
+     as cut). It changes the algorithm;
+  3. L3-S31 and audit finding 1, alternative A (the count of any class from the marginals; counts by class from the
+     covering multi-span forms, with unaccounted mass, as ruled L3-S34 requires). It changes the algorithm.
+
+  The ruling beside L3-S30 was confirmed against its record. **Carried to face (g):** how the per-phrase-unit records'
+  mass is formed, since they also rest on L3's phrase decision. Nothing in this item's earlier wording was removed.
+  **Face (f), surface 6, is ruled** (updated 2026-11-29, entry 1319) [checked]: rulings in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md`, all three "yes":
+  - Ruling 1: L3-S30 ratified as derived, apart from the edge case of Ruling 2 and the `V6 V65` Defense sentence, which
+    stays as written and goes with finding 9 to the coherence review. Documentation;
+  - Ruling 2: alternative P. A phrase unit's series of span durations lists the parts of L2's spans inside the unit,
+    a part cut at the unit's edge marked as cut; the Falsifier gains its two clauses. It changes the algorithm;
+  - Ruling 3: alternative A for L3-S31 and finding 1. Counts by class come from the covering multi-span forms with
+    unaccounted mass (ruled L3-S34); the count of boundaries of any class comes from the per-span marginals and is
+    published per bar. It changes the algorithm.
+
+  **Carried to face (g):** finding 1's share on face (g)'s list; how the per-phrase-unit records' mass is formed; and
+  whether a cadence also carries a mass given L2's principal reading (UNSETTLED). **Next: face (g), surface 7.** Nothing
+  in this item's earlier wording was removed.
+  **Face (g), surface 7, is ruled** (updated 2026-11-29, entry 1320) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_face_g_surface_2026_11_29.md`, delivered, then checked with seven
+  corrections marked in place; rulings in `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md`,
+  all three "yes". L3-S32 to L3-S36 were confirmed against Ruling 2 of the 2026-11-03 mass-and-status record. All three
+  rulings amend L3-S34:
+  - Ruling 1: alternative A. A view read at a position an L3 decision fixes (the cadence, a phrase unit's
+    harmonic-rhythm record) has its mass composed with L3's phrase readings as L3-S35 composes them, unaccounted
+    remainder published. It changes the algorithm (the per-phrase-unit record gains a defined mass);
+  - Ruling 2: confirmed. Each such view and each of its rivals carries both masses, given L2's principal reading and
+    over L2's published readings. It changes the algorithm; closes face (c)'s UNSETTLED point;
+  - Ruling 3: alternative A. L3-S34's falsifier refutes a multi-span mass formed from per-span marginals in any way, not
+    only as a product. Documentation only; closes finding 1 for the L3 file.
+
+  **Carried to surface 11:** the L3 file's §1 point 1 sentence that face (g) *"splits in two"*. **Next: face (h),
+  surface 8.** Nothing in this item's earlier wording was removed.
+  **Face (h), surface 8, is written and checked, not yet ruled** (updated 2026-11-29, entry 1321) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md`, delivered, then checked with nine
+  corrections marked in place. All six statements, L3-S37 to L3-S42, were confirmed against their rulings. Two
+  staleness fixes are shown without a question: L3-S37's sentence that the charter's table has no L0 → L3 row (the
+  row is in `FRAMEWORK.md` since 2026-11-28, boundaries Ruling 1), with its Defense, Source class, Status (which
+  cited a §7 the file lacks), and Premise; and L3-S40's last sentence, still putting OQ-L3-10 as a question (L3's
+  half of finding 16). **One question, not yet put:** a new sitting puts it from the checked surface's §7 — what L3
+  reads beyond the edge when it asks for more music (the open point (b) of edge-of-span Ruling 1), alternative A as a
+  confirmation: an enlargement L3 asks for widens the span L0, L1 and L2 publish over, and L3 publishes only over its
+  own working span. It changes the algorithm. **Carried to surface 11:** the file's §1 item 4 and line 89 (*"repeated
+  in §7"*); the glossary's *working span* against A's two spans. Nothing in this item's earlier wording was removed.
+  **Face (h), surface 8, is ruled** (updated 2026-11-29, entry 1322) [checked]: ruling in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md`, the user's word "yes":
+  - Ruling 1: alternative A, confirmed. When L3 asks for more music, the caller runs L0, L1 and L2 over the enlarged
+    span; L2 publishes over it, asking for its own context beyond it (L2-S22); L3 reads that publication and still
+    publishes only over its own working span, the rest being evidence (D-260). It changes the algorithm; L3-S40 gains
+    the sentences and Falsifier clauses of the surface §5. Closes the open point (b) of edge-of-span Ruling 1.
+
+  The record also notes that the two staleness fixes (L3-S37 and the charter's table; L3-S40's last sentence) were shown
+  without a question. All eight faces are ruled. **Next: surface 9**, the added statements at lines 1496–1823. Nothing
+  in this item's earlier wording was removed.
+  **Surface 9 is done, with no question put** (updated 2026-11-29, entry 1323) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_surface_9_added_statements_2026_11_29.md`, delivered, then checked with
+  four corrections marked in place; record `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_9_sitting.md`,
+  which holds no new ruling (the user's word after the check: "continue", no objection raised). The key-areas,
+  display, span-kinds and chord-span pair blocks are confirmed word for word against their rulings. Two staleness
+  fixes were shown without a question, both going by the new route:
+  - a note after span-kinds part C: point 2 quotes L3-S22's former body; point 5 is overtaken by the chord-span pair
+    ruling;
+  - a *"What this supersedes"* line after the key-areas block: D-472 is decided against by key-areas Ruling 2. The
+    register is not edited by the act; D-472's status is for the register's own route.
+
+  **Carried to surface 11:** span-kinds part A's list of spans L3 reads and part C's closing sentence, as pointers beside
+  the *working span* point. **Next: surface 10**, the added statements at lines 1824–2043. Nothing in this item's
+  earlier wording was removed.
+  **Surface 10 is written and checked, not yet ruled** (updated 2026-11-29, entry 1324) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_surface_10_added_statements_2026_11_29.md`, delivered, then checked with
+  eight corrections marked in place (its §8). All ten blocks (architecture rules A to F; literature facts; the
+  suggestion tool; modal counts; bass role) were confirmed word for word against their rulings, and no staleness fix is
+  owed. **One question, not yet put:** a new sitting puts it from the checked surface's §4 and §7. It asks whether the
+  modal counts are also published for the key areas of L2's rival readings, which modal-counts Ruling 1 left
+  undecided; it is put as a confirmation of alternative B (every key area of every whole reading L2 publishes), with A
+  (the principal reading only) stated. It changes the algorithm. **Carried to surface 11:** three L3 outputs missing
+  from the charter's L3 *Publishes* list (the modal counts, the bass role per slice, the catalog matches), which the
+  application left to the user (surface §5); and the suggestion-tool record's Ruling 1 list in the *Notes*. Nothing in
+  this item's earlier wording was removed.
+  **Surface 10 is ruled** (updated 2026-11-29, entry 1325) [checked]: ruling in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_10_sitting.md`, the user's word "yes":
+  - Ruling 1: alternative B, confirmed. L3 publishes D-276's modal counts for every key area of every whole reading L2
+    publishes, each set with its reading. It changes the algorithm; the modal-counts block gains one sentence (the
+    record §1), without the optional mass clause, which L3-S34 already covers. Closes the open point of modal-counts
+    Ruling 1.
+
+  The two items carried to surface 11 stand as above. **Next: surface 11**, the closing surface. Nothing in this item's
+  earlier wording was removed.
+  **Surface 11 is in two parts; part 1 is ruled** (updated 2026-11-29, entry 1326) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md`, delivered, then checked with
+  seven corrections marked in place (its §6); ruling in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md`, the user's word "yes":
+  - Ruling 1: the L3 file's §0, §1, §2, §4, §5 and *Notes* ratified as derived, with seven staleness fixes by the
+    applier route (§0's *Section*, *Figured bass* and *Working span*, with two span-kinds notes; §1 items 1 and 4 and
+    line 89; Row 3.5 (iii)'s remainder added to the display list). Documentation only.
+
+  The split into two parts is this side's derivation from release Ruling 23 and the granularity ruling's split clause
+  (the surface §0), not a ruling. **Next: surface 11, part 2**, the items about files other than the L3 file: release
+  Ruling 23's three remaining points; the three charter *Publishes* items carried from surface 10; whether the
+  application dispatch's Task 4 *Not written* items 5, 6 and 8 join them, settled from the record first; and how the act
+  closes. Nothing in this item's earlier wording was removed.
+  **Surface 11, part 2, is ruled, and the act closes** (updated 2026-11-29, entry 1327) [checked]: surface
+  `ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_2_2026_11_29.md`, delivered, then checked with
+  seven corrections marked in place (its §7); ruling in
+  `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_2_sitting.md`, the user's word "Yes":
+  - Ruling 1: nine items, in the surface's words as corrected: IC-L1 S-50's highest-pitch item confirmed as written; in
+    `FRAMEWORK.md`, the phrase-boundary paragraph (both sentences), one cadence type per vocabulary (L3 *Publishes* and
+    §3.2), the catalog matches (L3 *Consumes* and *Publishes*), the modal counts, the chord member of the lowest sounding
+    note per slice, §3.2's last sentence, and the highest sounding pitch at the L1 list; IC-L1 S-49's sub-item. All by
+    the applier route, former wordings kept. Documentation only.
+
+  Task 4 *Not written* items 5 and 8 joined part 2, settled from the record; item 6 stays with OQ-L3-1. **The act
+  closes** with this part, on the L2 act's precedent (this side's derivation, the surface §5). Its amendments (faces (a)
+  to (h), surface 10, surface 11 parts 1 and 2) go by the applier route. **Next: item 2 above**, the first edit list with
+  the standing applier-run instruction. Nothing in this item's earlier wording was removed.
+  *Former wording of this item's last sentence, kept (2026-11-29, entry 1310):* "Whether ruling 5 of 2026-11-27 (§2
+  item 9) reaches the act, so that its standing reads are put to the user first, is settled from the record by the
+  sitting that prepares it [reading]."
+
 **Owed, not yet placed in that order:**
-- **The L3 ratification act** (Task 3 (d): §15 of the reading file still reads NOTHING). Where it falls among the steps
-  above is not decided; any amendment it produces goes by the new route (Ruling 2 of each 2026-11-28 record) [checked].
+- *Former wording of the L3 ratification act's line, kept (2026-11-29, entry 1309):* "**The L3 ratification act** (Task
+  3 (d): §15 of the reading file still reads NOTHING). Where it falls among the steps above is not decided; any
+  amendment it produces goes by the new route (Ruling 2 of each 2026-11-28 record) [checked]."
+- **Carried by the L3 ratification act's close, owed, not placed** (added 2026-11-29, entry 1327) [reading, from the
+  surface 11 part 2 §4]: the catalog's final content, which catalog rows (among them 46.14 and 57.453) wait on, *"confirmed
+  at the ratification act"* though the L3 file holds none to confirm, where it is confirmed UNSETTLED; D-406 and D-341,
+  sent *"by L2 Ruling 1 to the ratification act"*, which act UNSETTLED; the register status of D-033 and D-034 (with
+  D-472's) for the register's own route; Δ7 (what earns a layer) for the coherence review.
 - **After the L3 application's close, owed:** the documentation-only corrections of entry 1254 §2 item 3
-  (findings 9, 10, 11 and 16), as staleness fixes in a dispatch of their own; and B6, with the L3 ratification act's
+  (findings 9, 10, 11 and 16), as staleness fixes in a dispatch of their own, with the reading file's missing §10 entry
+  for Row 3.5 (iii)'s remainder (the granularity surface §3 (ii); added 2026-11-29, entry 1311); and B6, with the L3 ratification act's
   decision on L3-S6 (entry 1254 §3 step 3) [relayed: carried by pointer through entries 1260 §3 item 8 and 1276 §3 step
   3, and not named since; whether they are done was not re-checked].
 
 **After the L3 cycle** (entry 1259 §2 item 4; entry 1254 §3 step 4) [checked at those entries]: the whole-architecture
 coherence review that ends the detail phase; the measurement-design phase; the voice-leading second axis, *"with its own
 layers"*, *"not ready"*; the boundary contracts. The plan does not say how many sittings these take.
+**Input to the coherence review, and a routing to the measurement-design phase** (the user's ruling "Agree with B",
+22:42 on 2026-11-29, recorded in `records/cowork/rulings/cowork_rulings_2026_11_29_antigravity_placement_sitting.md`;
+added 2026-11-29 by the sitting booted on entry 1323) [checked at the record]: the research compilation at
+`C:\s\ms-antigravity` is considered at the whole-architecture coherence review that closes the detail-specification
+phase, triggered by the compilation's own handover with its research-map ↔ software-architecture compatibility
+appendix, and read through that handover. Its empirical comparisons go to the measurement-design phase, each measured
+before anything is adopted (the user's rule of 2026-10-07). It is a placement only: it changes no algorithm and pauses
+nothing; the L3 ratification act continues. Declined: A (now, pausing the act) and C (after measurement design).
+*Former wording of this paragraph, kept (2026-11-29, entry 1323): the paragraph ended at "The plan does not say how
+many sittings these take." and named no input to the coherence review.*
+**For the measurement-design phase** (Ruling 3 of the face (a) record, 2026-11-29, entry 1313) [checked]: test whether
+publishing, as the principal chord symbol, the merged symbol with the greatest total mass would improve chord-symbol
+accuracy. It may not be adopted before it is measured (#18 to #20).
+Also for that phase (added 2026-11-29, entry 1323) [reading]: key-areas Ruling 2's named later route, a nested, weighed
+key-area grouping, *"a question opened by measurement, not decided"* (the 2026-11-03 key-areas record §2b) [checked at
+the record].
 
 **Open with the user, not ruled** [relayed, through entries 1211 §3 step 2, 1192 §3 step 3 and 1218 §2 item 5; not
 re-checked whether each still stands]: entry 1185 §3 step 4; the four overrulable choices of entry 1191 §2 item 3;
@@ -254,4 +557,41 @@ and step a's text changed, its former wording kept beside it. Updated again by t
 2026-11-29, 12:16: §2 item 11 and §6 item 1's steps b to d replaced, their former wordings kept beside them. Updated
 by the sitting booted on entry 1305, 2026-11-29: §6 item 1 step B gained the record that its check is done and that its
 dispatch writing goes to the next sitting; nothing was removed. Updated by the sitting booted on entry 1306,
-2026-11-29: §6 item 1 step B gained the record that its dispatch is written; nothing was removed.*
+2026-11-29: §6 item 1 step B gained the record that its dispatch is written; nothing was removed. Updated by the
+sitting booted on entry 1307, 2026-11-29: §6's Done line gained the split, and step C the record that it is done;
+nothing was removed. Updated by the sitting booted on entry 1308, 2026-11-29, on the user's ruling "A": §6 gained the
+L3 ratification act as the next item and item 2 its placement; the act's former line is kept under "Owed". Updated by
+the sitting booted on entry 1309, 2026-11-29, on the user's ruling "B": the act's item gained its ruled standing reads
+and its steps a and b; its former last sentence is kept beside them. Updated by the sitting booted on entry 1310,
+2026-11-29, on the user's ruling "A": the act's item gained the record that step a is done and how step b runs, and
+the *Owed* line gained the Row 3.5 (iii) §10 entry; nothing was removed. Updated by the sitting booted on entry 1311,
+2026-11-29: the act's item gained the record that the audit report is landed; nothing was removed. Updated by the sitting
+booted on entry 1312, 2026-11-29: the act's item gained the record that face (a) is ruled, and *After the L3 cycle*
+gained the measurement question of Ruling 3; nothing was removed. Updated by the sitting booted on entry 1313,
+2026-11-29: the act's item gained the record that face (b) is ruled; nothing was removed. Updated by the sitting booted on entry
+1314, 2026-11-29: the act's item gained the record that face (c) is ruled; nothing was removed. Updated by the sitting booted on
+entry 1315, 2026-11-29: the act's item gained the record that face (d) is ruled; nothing was removed. Updated by the sitting booted on entry 1316, 2026-11-29: the act's item gained the record that face (e) is ruled;
+nothing was removed. Updated by the sitting booted on entry 1317, 2026-11-29: the act's item gained the record that the
+face (f) surface is written and checked, its questions not yet put; nothing was removed. Updated by the sitting booted
+on entry 1318, 2026-11-29: the act's item gained the record that face (f) is ruled; nothing was removed. Updated by the
+sitting booted on entry 1319, 2026-11-29: the act's item gained the record that face (g) is ruled; nothing was removed.
+Updated by the sitting booted on entry 1320, 2026-11-29: the act's item gained the record that the face (h) surface is
+written and checked, its question not yet put; nothing was removed. Updated by the sitting booted on entry 1321,
+2026-11-29: the act's item gained the record that face (h) is ruled; nothing was removed. Updated by the sitting booted
+on entry 1322, 2026-11-29: the act's item gained the record that surface 9 is done, and the measurement-design line
+gained the key-area grouping route; nothing was removed. Updated by the sitting booted on entry 1323, 2026-11-29, on
+the user's ruling "Agree with B" (22:42): *After the L3 cycle* gained the research compilation's placement at the
+coherence review and the routing of its empirical comparisons to the measurement-design phase; nothing was removed.
+Updated again by the same sitting, at its handoff (entry 1324): the act's item gained the record that the surface 10
+surface is written and checked, its question not yet put; nothing was removed. Updated by the sitting booted on entry
+1324, 2026-11-29, on the user's word "yes": the act's item gained the record that surface 10 is ruled; nothing was
+removed. Updated by the sitting booted on entry 1325, 2026-11-29, on the user's word "yes": the act's item gained the
+record that surface 11 is in two parts and part 1 is ruled; nothing was removed. Updated by the sitting booted on entry
+1326, 2026-11-29, on the user's word "Yes": the act's item gained the record that part 2 is ruled and the act closes, the
+*Done* line gained the act, and *Owed* gained the act's carried points; nothing was removed. Updated by the sitting
+booted on entry 1327, 2026-11-29: §3 items 5 and 7 and §5's last paragraph gained the points settled from the record,
+and §6 item 2 the record that it is begun, with surface 9 added to the act's sources; nothing was removed. Updated by
+the sitting booted on entry 1328, 2026-11-30, on the user's word "D": §6 item 2 gained the record that the cut is
+ruled; nothing was removed. Updated by the sitting booted on entry 1329, 2026-11-30: §6 item 2 gained the record that
+the first edit list and the standing instruction are written; nothing was removed. Updated by the sitting booted on
+entry 1330, 2026-11-30: §6 item 2 gained the record that both are checked; nothing was removed.*
