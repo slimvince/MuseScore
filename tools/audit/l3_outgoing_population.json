@@ -192,7 +192,7 @@
     "resolves_at_the_path_as_written": true,
     "in_the_specification_document_set": false,
     "inventory_class": "governing-documents",
-    "bytes": 170510
+    "bytes": 162011
    },
    {
     "name_as_written": "cowork_layer5_engagement_design.md",
@@ -264,7 +264,7 @@
     "resolves_at_the_path_as_written": true,
     "in_the_specification_document_set": false,
     "inventory_class": "governing-documents",
-    "bytes": 170510
+    "bytes": 162011
    },
    {
     "name_as_written": "records/cowork/rulings/cowork_rulings_2026_08_09_second_stop.md",
@@ -300,7 +300,7 @@
     "resolves_at_the_path_as_written": true,
     "in_the_specification_document_set": false,
     "inventory_class": "governing-documents",
-    "bytes": 170510,
+    "bytes": 162011,
     "named_in_sections": [
      "#### Layer 5 — the function/cadence layer",
      "#### Layer 6 — the grouping layer"
@@ -498,11 +498,11 @@
    "paths_in_more_than_one_searched_class": [],
    "hits_per_term": {
     "cadence": 979,
-    "phrase": 579,
+    "phrase": 576,
     "inversion": 518,
     "grouping": 242,
     "chord symbol": 208,
-    "contradiction": 149,
+    "contradiction": 148,
     "chordsymbol": 141,
     "harmonicrhythm": 132,
     "cadential": 113,
@@ -19124,150 +19124,126 @@
       "governing-documents"
      ],
      "in_the_specification_document_set": false,
-     "hit_lines_distinct": 24,
-     "hits": 24,
+     "hit_lines_distinct": 20,
+     "hits": 20,
      "the_statement": "hit, outside the specification document set, not dispositioned by this comparison; reachable by the mining map",
      "hit_records": [
       {
-       "line_number": 209,
-       "term": "contradiction",
-       "tier": "admitting",
-       "line": "corpus outside that set is a finding rather than a contradiction.\" *Why it was replaced:* its"
-      },
-      {
-       "line_number": 211,
-       "term": "phrase",
-       "tier": "admitting",
-       "line": "phrase at two widths that give the sentence opposite truth values; read at the wider width, the"
-      },
-      {
-       "line_number": 216,
-       "term": "phrase",
-       "tier": "admitting",
-       "line": "because it would place a narrow reading of *this repertoire* below the same phrase used at a wide"
-      },
-      {
-       "line_number": 318,
+       "line_number": 289,
        "term": "contradiction",
        "tier": "admitting",
        "line": "found 91 open items scattered across 12 surfaces with 11 status contradictions; split into"
       },
       {
-       "line_number": 518,
-       "term": "phrase",
-       "tier": "admitting",
-       "line": "specifications among them, on the accident of how a pointer happens to be phrased, and would make (h) retroactively destructive"
-      },
-      {
-       "line_number": 534,
+       "line_number": 468,
        "term": "phrase",
        "tier": "admitting",
        "line": "that. This also retires the phrase *\"stable enough to be cited\"* wherever it survives: it is a"
       },
       {
-       "line_number": 785,
+       "line_number": 685,
        "term": "inversion",
        "tier": "admitting",
        "line": "cd C:\\s\\MS && python tools/analyze_inversion_errors.py"
       },
       {
-       "line_number": 793,
+       "line_number": 693,
        "term": "inversion",
        "tier": "admitting",
        "line": "If a change intentionally alters chord output (e.g. a new inversion gate fires),"
       },
       {
-       "line_number": 865,
+       "line_number": 765,
        "term": "bass note",
        "tier": "admitting",
        "line": "2026-08-04 on the user's ruling, READ WAVE 5).** A chord's root and its bass note are **largely"
       },
       {
-       "line_number": 868,
+       "line_number": 768,
        "term": "inversion",
        "tier": "admitting",
        "line": "numeral** and some of its **inversions** are all corrupted by that same misreading. The corpus"
       },
       {
-       "line_number": 873,
+       "line_number": 773,
        "term": "chord symbol",
        "tier": "admitting",
        "line": "chord symbols and Roman numerals (`docs/key_detection_baroque_partial_signature.md`). *Why it is"
       },
       {
-       "line_number": 885,
+       "line_number": 785,
        "term": "harmonicrhythm",
        "tier": "admitting",
        "line": "seams P0–P7 record path), NOT the legacy `analyzeHarmonicRhythm`/`analyzeChord` path. **The migration state"
       },
       {
-       "line_number": 1005,
+       "line_number": 905,
        "term": "root pitch class",
        "tier": "admitting",
        "line": "mechanically enforced 2026-07-12, OI-33). A cell where our analysis carries no root pitch class is"
       },
       {
-       "line_number": 1099,
+       "line_number": 999,
        "term": "cadence",
        "tier": "admitting",
        "line": "**MASKS**; and the affected cases are overwhelmingly cadence-confirmed local keys of substantial"
       },
       {
-       "line_number": 1189,
+       "line_number": 1089,
        "term": "cadence",
        "tier": "admitting",
        "line": "so the +1 is irreducible at Layer 3. **Retires when Layer 4 (function/cadence) pins the rotation/center** —"
       },
       {
-       "line_number": 1271,
+       "line_number": 1171,
        "term": "inversion",
        "tier": "admitting",
        "line": "notated-spelling root pin), and most of the rest is **bass/inversion**, **local voice-leading**, or plain"
       },
       {
-       "line_number": 1302,
+       "line_number": 1202,
        "term": "inversion",
        "tier": "admitting",
        "line": "(`tools/analyze_inversion_errors.py` is a *separate* secondary metric: its three-way"
       },
       {
-       "line_number": 1319,
+       "line_number": 1219,
        "term": "inversion",
        "tier": "admitting",
        "line": "**Preset scoring caps — corrected 2026-06-10:** `maxTotalInversionContextBonus` is"
       },
       {
-       "line_number": 1321,
+       "line_number": 1221,
        "term": "inversion",
        "tier": "admitting",
        "line": "currently non-binding (the four inversion bonuses sum to 1.85 Baroque/default, 0.75"
       },
       {
-       "line_number": 1323,
+       "line_number": 1223,
        "term": "inversion",
        "tier": "admitting",
        "line": "never implemented. Jazz's inversion behavior comes from its **reduced individual"
       },
       {
-       "line_number": 1324,
+       "line_number": 1224,
        "term": "inversion",
        "tier": "admitting",
        "line": "inversion bonuses** (0.20/0.20/0.15/0.20 in `batch_analyze.cpp`), not the cap. Full"
       },
       {
-       "line_number": 1467,
+       "line_number": 1367,
        "term": "chord-symbol",
        "tier": "admitting",
        "line": "### Chord-symbol parser \"sussus\" fix — `ParsedChord::parse` (applied 2026-04-15; recorded 2026-08-02)"
       },
       {
-       "line_number": 1475,
+       "line_number": 1375,
        "term": "chord-symbol",
        "tier": "admitting",
        "line": "\"sussus\" double-rendering defect in chord-symbol display. Found unrecorded by the phase-1f"
       },
       {
-       "line_number": 1569,
+       "line_number": 1463,
        "term": "phrase",
        "tier": "admitting",
        "line": "and a phrase the prose cannot supply is a hole), and **defined terms, plain vocabulary, no"
@@ -33022,7 +32998,7 @@
   "item_2_listed_not_compared_whole": [
    {
     "name": "CLAUDE.md",
-    "bytes": 170510,
+    "bytes": 162011,
     "inventory_class": "governing-documents",
     "in_the_residue": true,
     "the_statement": "named inside the six item-1 spans; LISTED and not compared whole under the named-documents derivation; the lines that name it are tabulated inside item 1"
@@ -36395,7 +36371,7 @@
   "item_2": {
    "distinct_names": 12,
    "distinct_names_that_resolve": 12,
-   "summed_bytes_of_the_distinct_names_that_resolve": 844399,
+   "summed_bytes_of_the_distinct_names_that_resolve": 835900,
    "distinct_names_that_are_specification_set_members": 4
   },
   "item_3": {

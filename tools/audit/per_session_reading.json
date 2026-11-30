@@ -14,15 +14,15 @@
   "the_ordinary_session_start_read_imported": {
    "its_one_home": "`tools/audit/session_start_read_size.json`, written by `tools/audit/gen_session_start_read_size.py`; what stands here is that tool's own `measure` called at the tree, and its total is checked against that artifact on every run",
    "characters_per_member": {
-    "CLAUDE.md": 105441,
+    "CLAUDE.md": 96851,
     "STATUS.md": 11926,
     "DECISIONS.md": 118132,
     "tools/audit/nongating_apparatus_rows.json → ★_the_live_gating_answer → gating_ids": 2826
    },
-   "total_characters": 238325,
+   "total_characters": 229735,
    "the_reading_of_claude_md": {
     "regime": "ruled membership",
-    "characters": 105441
+    "characters": 96851
    }
   },
   "the_further_members": [
@@ -34,8 +34,8 @@
     "read_by": "Claude Code, per batch — DECLARED by the executing sessions in their reports, not established by this tool (#18)",
     "the_mandate_class": "unwritten practice",
     "the_record_that_mandates_it": "no clause of `CLAUDE.md` names the injection; the dispatches' clause \"injected context does not stand in for this read\" carries no stated ground in the record (entry 461 §2, item (a)); the membership block's own provenance paragraph records that until 2026-09-07 the whole-file read was PRACTICE mandated by no clause",
-    "characters": 169182,
-    "characters_the_six_spans_read_with_the_file_tool_add_on_top_of_it": 105441,
+    "characters": 160592,
+    "characters_the_six_spans_read_with_the_file_tool_add_on_top_of_it": 96851,
     "characters_of_the_file_outside_the_six_spans": 63741
    },
    {
@@ -1380,28 +1380,28 @@
      "the_writing_sides_read": "unwritten practice"
     },
     "the_record_that_mandates_it": "the standing clause `Every dispatch's read-first block names the CURRENT HANDOVER BLOCK`, which this repository carries as numbered entry files; the writing side's three is its own practice",
-    "the_population_count": 1213,
+    "the_population_count": 1310,
     "the_three": [
      {
-      "name": "cowork_handoff_entry_one_thousand_two_hundred_and_ninety_one.md",
-      "added_in_commit": "595939af18e0595e4b0e30cf2b8db6a38b3b7fef",
-      "added_at_unix_time": 1795909247,
-      "characters": 10341
+      "name": "cowork_handoff_entry_one_thousand_three_hundred_forty_three_log.md",
+      "added_in_commit": "7971142109e2cf76e76996f2a4d38d400c9d79e8",
+      "added_at_unix_time": 1796041596,
+      "characters": 2319
      },
      {
-      "name": "cowork_handoff_entry_one_thousand_two_hundred_and_ninety_three.md",
-      "added_in_commit": "595939af18e0595e4b0e30cf2b8db6a38b3b7fef",
-      "added_at_unix_time": 1795909247,
-      "characters": 11162
+      "name": "cowork_handoff_entry_one_thousand_three_hundred_forty_two.md",
+      "added_in_commit": "7971142109e2cf76e76996f2a4d38d400c9d79e8",
+      "added_at_unix_time": 1796041596,
+      "characters": 7207
      },
      {
-      "name": "cowork_handoff_entry_one_thousand_two_hundred_and_ninety_two.md",
-      "added_in_commit": "595939af18e0595e4b0e30cf2b8db6a38b3b7fef",
-      "added_at_unix_time": 1795909247,
-      "characters": 11384
+      "name": "cowork_handoff_entry_one_thousand_three_hundred_forty_two_log.md",
+      "added_in_commit": "7971142109e2cf76e76996f2a4d38d400c9d79e8",
+      "added_at_unix_time": 1796041596,
+      "characters": 1673
      }
     ],
-    "characters": 32887
+    "characters": 11199
    }
   ],
   "totals_by_side": {
@@ -1409,7 +1409,7 @@
     "the_members_it_sums": [
      {
       "member": "the ordinary session-start read (imported)",
-      "characters": 238325
+      "characters": 229735
      },
      {
       "member": "BUILD_AND_TEST.md",
@@ -1429,21 +1429,21 @@
      },
      {
       "member": "the three handoff entry files with the latest add-commits",
-      "characters": 32887
+      "characters": 11199
      }
     ],
-    "without_the_injected_copy_of_CLAUDE_md": 686268,
-    "with_it": 855450,
-    "the_injected_copy_added_in_with_it": "CLAUDE.md, the whole file, 169182 characters",
-    "under_ruling_2_of_2026_11_01": 750009,
-    "how_ruling_2_moves_it": "Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_11_01_pruning_iteration_sitting.md`: the injected copy is the read of the six spans, so their file-tool read (105441 characters) leaves the sum and the injected copy stays; the eight-line check's own reads are not sized here",
+    "without_the_injected_copy_of_CLAUDE_md": 655990,
+    "with_it": 816582,
+    "the_injected_copy_added_in_with_it": "CLAUDE.md, the whole file, 160592 characters",
+    "under_ruling_2_of_2026_11_01": 719731,
+    "how_ruling_2_moves_it": "Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_11_01_pruning_iteration_sitting.md`: the injected copy is the read of the six spans, so their file-tool read (96851 characters) leaves the sum and the injected copy stays; the eight-line check's own reads are not sized here",
     "left_out_and_said_so": "the previous report at the portions a dispatch orders, the reading file at its ordered portions, the ruling records a dispatch orders — varies per dispatch and is not sized here"
    },
    "Cowork, per sitting, in the shape of the sitting of entry 461": {
     "the_members_it_sums": [
      {
       "member": "the ordinary session-start read (imported)",
-      "characters": 238325
+      "characters": 229735
      },
      {
       "member": "entry 118, the bridge-fault section",
@@ -1463,7 +1463,7 @@
      },
      {
       "member": "the three handoff entry files with the latest add-commits",
-      "characters": 32887
+      "characters": 11199
      },
      {
       "member": "the latest report of the arc, whole: cc_report_l3_comparison_tabulation_thirtieth_2026_10_31.md",
@@ -1474,7 +1474,7 @@
       "characters": 151805
      }
     ],
-    "characters": 984648,
+    "characters": 954370,
     "left_out_and_said_so": "the verification reads at the objects (the reading file at its sections, the guard state, the ref files, the away-returns close) — varies per batch and is not sized here"
    }
   }
@@ -1489,42 +1489,34 @@
   "the_spans": [
    {
     "name": "Guiding principles",
-    "characters": 26908,
-    "characters_given_to_the_finer_cut": 26909,
+    "characters": 24809,
+    "characters_given_to_the_finer_cut": 24810,
     "characters_of_the_blank_lines_between_sub_blocks": 9,
-    "sub_block_count": 44,
+    "sub_block_count": 42,
     "by_kind": {
      "block": {
       "sub_blocks": 9,
-      "characters": 6116
+      "characters": 6096
      },
      "numbered-principle sub-block": {
       "sub_blocks": 24,
       "characters": 8024
      },
      "star-marked sub-block": {
-      "sub_blocks": 11,
-      "characters": 12760
+      "sub_blocks": 9,
+      "characters": 10681
      }
     },
     "by_class": {
      "operative-rule-text": {
-      "sub_blocks": 43,
-      "characters": 24995
-     },
-     "preserved-former-wording": {
-      "sub_blocks": 1,
-      "characters": 1905
+      "sub_blocks": 42,
+      "characters": 24801
      }
     },
     "by_shape_element": {
      "archive_pointer_lines_inside_this_span": {
       "sub_blocks": 3,
       "characters": 2529
-     },
-     "ruled_date_header": {
-      "sub_blocks": 11,
-      "characters": 13997
      },
      "accepted_costs_paragraph_REFUSED_as_pointer_carried": {
       "sub_blocks": 1,
@@ -1534,24 +1526,24 @@
       "sub_blocks": 1,
       "characters": 845
      },
-     "former_wording_marker": {
-      "sub_blocks": 1,
-      "characters": 1905
+     "ruled_date_header": {
+      "sub_blocks": 9,
+      "characters": 11803
      }
     },
     "star_marked_sub_blocks": {
-     "sub_blocks": 11,
-     "characters": 12760
+     "sub_blocks": 9,
+     "characters": 10681
     },
     "sub_blocks_carrying_a_ruled_date_header": {
-     "sub_blocks": 11,
-     "characters": 13997
+     "sub_blocks": 9,
+     "characters": 11803
     },
-    "archive_class_characters": 1905,
-    "doubt_defaulted_characters": 24973,
+    "archive_class_characters": 0,
+    "doubt_defaulted_characters": 24779,
     "settled_sub_blocks": {
-     "sub_blocks": 2,
-     "characters": 2750
+     "sub_blocks": 1,
+     "characters": 845
     },
     "sub_blocks": [
      {
@@ -1720,8 +1712,8 @@
      {
       "kind": "star-marked sub-block",
       "first_line_at_the_tree": 28,
-      "last_line_at_the_tree": 34,
-      "characters_with_line_endings": 657,
+      "last_line_at_the_tree": 35,
+      "characters_with_line_endings": 861,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -1729,32 +1721,14 @@
       },
       "the_amendment_record_shape": [],
       "carries_a_ruled_date_header": false,
-      "text_sha256": "a604f1f2af4d0d31602ee4b2f923a4d876647e0428995aa4ee6cb5b0fe40874a",
+      "text_sha256": "b9c7ea92b38eaf77730694df6e29d3115188a7b1da1504d20d5c4a8637ad1d15",
       "the_opening": "   **★ THIS PRINCIPLE POINTS AT ITS OPERATIONAL HALF — D-592 AND D-593 (written 2026-08-04 on the\n   user's ruling; a POINTER, never a copy, because both are al",
       "settled_at_an_earlier_sitting": []
      },
      {
-      "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 35,
-      "last_line_at_the_tree": 39,
-      "characters_with_line_endings": 491,
-      "the_class": "operative-rule-text",
-      "the_doubt_default_decided_it": true,
-      "the_classifiers_evidence": {
-       "no_recognizer_placed_it": true
-      },
-      "the_amendment_record_shape": [
-       "ruled_date_header"
-      ],
-      "carries_a_ruled_date_header": true,
-      "text_sha256": "8116815b75b96e803f9b832283e38f46fb1009288c4adf0948aaeec0f846ad11",
-      "the_opening": "   **★ AND THE ENTRY IS D-172, ONCE (user's ruling, 2026-08-04, `OPEN_ITEMS.md` OI-329).** The\n   widening above briefly gave this one principle two live regist",
-      "settled_at_an_earlier_sitting": []
-     },
-     {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 40,
-      "last_line_at_the_tree": 40,
+      "first_line_at_the_tree": 36,
+      "last_line_at_the_tree": 36,
       "characters_with_line_endings": 76,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1769,8 +1743,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 41,
-      "last_line_at_the_tree": 52,
+      "first_line_at_the_tree": 37,
+      "last_line_at_the_tree": 48,
       "characters_with_line_endings": 1159,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1787,8 +1761,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 53,
-      "last_line_at_the_tree": 60,
+      "first_line_at_the_tree": 49,
+      "last_line_at_the_tree": 56,
       "characters_with_line_endings": 845,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1829,8 +1803,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 61,
-      "last_line_at_the_tree": 65,
+      "first_line_at_the_tree": 57,
+      "last_line_at_the_tree": 61,
       "characters_with_line_endings": 420,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1845,8 +1819,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 66,
-      "last_line_at_the_tree": 66,
+      "first_line_at_the_tree": 62,
+      "last_line_at_the_tree": 62,
       "characters_with_line_endings": 92,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1861,8 +1835,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 67,
-      "last_line_at_the_tree": 69,
+      "first_line_at_the_tree": 63,
+      "last_line_at_the_tree": 65,
       "characters_with_line_endings": 236,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1877,9 +1851,9 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 70,
-      "last_line_at_the_tree": 79,
-      "characters_with_line_endings": 942,
+      "first_line_at_the_tree": 66,
+      "last_line_at_the_tree": 73,
+      "characters_with_line_endings": 833,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -1887,14 +1861,14 @@
       },
       "the_amendment_record_shape": [],
       "carries_a_ruled_date_header": false,
-      "text_sha256": "0c3daf906a5e04b154727bd30b32f7e4cb719da80f7ce82583aae82fb93bbb4b",
+      "text_sha256": "f99555cfc7f3067d1be9f097d96c3a1eadd20572a1f34303df0d8b0df68dfd4c",
       "the_opening": "    **★ THE RECOMPUTABLE CLAUSE ABOVE REACHES EVERY COLLAPSE, NOT ONLY AN EXCLUSION (2026-07-06;\n    the record states no ratifier).** The *unless* is written f",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 80,
-      "last_line_at_the_tree": 80,
+      "first_line_at_the_tree": 74,
+      "last_line_at_the_tree": 74,
       "characters_with_line_endings": 93,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1909,8 +1883,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 81,
-      "last_line_at_the_tree": 81,
+      "first_line_at_the_tree": 75,
+      "last_line_at_the_tree": 75,
       "characters_with_line_endings": 93,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1925,8 +1899,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 82,
-      "last_line_at_the_tree": 83,
+      "first_line_at_the_tree": 76,
+      "last_line_at_the_tree": 77,
       "characters_with_line_endings": 126,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1941,8 +1915,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 84,
-      "last_line_at_the_tree": 85,
+      "first_line_at_the_tree": 78,
+      "last_line_at_the_tree": 79,
       "characters_with_line_endings": 150,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1957,8 +1931,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 86,
-      "last_line_at_the_tree": 99,
+      "first_line_at_the_tree": 80,
+      "last_line_at_the_tree": 93,
       "characters_with_line_endings": 1216,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -1973,9 +1947,9 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 100,
-      "last_line_at_the_tree": 109,
-      "characters_with_line_endings": 961,
+      "first_line_at_the_tree": 94,
+      "last_line_at_the_tree": 101,
+      "characters_with_line_endings": 868,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -1985,14 +1959,14 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "d34765c2a714c2a6ddee724f9eace4e813d23afa981fa6d5fb1748e1e361e3fd",
+      "text_sha256": "5e9448e1ec279748b3fa27930a5ea69f52395a2a764d4bb225ac3508690eb818",
       "the_opening": "    **★ WHAT A DESK SIMULATION'S TABLE VALUES ARE, AND WHAT THEY MAY NEVER BECOME (user-ratified\n    2026-07-19).** Every table value a desk simulation under (c",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 110,
-      "last_line_at_the_tree": 115,
+      "first_line_at_the_tree": 102,
+      "last_line_at_the_tree": 107,
       "characters_with_line_endings": 517,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2009,8 +1983,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 116,
-      "last_line_at_the_tree": 121,
+      "first_line_at_the_tree": 108,
+      "last_line_at_the_tree": 113,
       "characters_with_line_endings": 481,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2025,8 +1999,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 122,
-      "last_line_at_the_tree": 129,
+      "first_line_at_the_tree": 114,
+      "last_line_at_the_tree": 121,
       "characters_with_line_endings": 655,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2041,8 +2015,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 130,
-      "last_line_at_the_tree": 133,
+      "first_line_at_the_tree": 122,
+      "last_line_at_the_tree": 125,
       "characters_with_line_endings": 363,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2057,8 +2031,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 134,
-      "last_line_at_the_tree": 138,
+      "first_line_at_the_tree": 126,
+      "last_line_at_the_tree": 130,
       "characters_with_line_endings": 405,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2073,8 +2047,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 139,
-      "last_line_at_the_tree": 156,
+      "first_line_at_the_tree": 131,
+      "last_line_at_the_tree": 148,
       "characters_with_line_endings": 1666,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2091,8 +2065,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 157,
-      "last_line_at_the_tree": 177,
+      "first_line_at_the_tree": 149,
+      "last_line_at_the_tree": 169,
       "characters_with_line_endings": 2032,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2109,9 +2083,9 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 178,
-      "last_line_at_the_tree": 201,
-      "characters_with_line_endings": 2324,
+      "first_line_at_the_tree": 170,
+      "last_line_at_the_tree": 193,
+      "characters_with_line_endings": 2639,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -2121,41 +2095,14 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "c98c686f679116035e657a55fb521a58799dc74f1880c818ab8d72f8e164f801",
+      "text_sha256": "c9309de3c3ca5e6ee8a86be15274674c194b92587f29972938cb125137707232",
       "the_opening": "    **★ AND THE CONTACT ROUTE CLOSED BY ANSWER, NOT BY SILENCE — WITH THE ANSWER THAT THE ONE\n    LOCALLY HELD CANDIDATE CANNOT SUPPLY THE QUANTITY EITHER (user",
       "settled_at_an_earlier_sitting": []
      },
      {
-      "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 202,
-      "last_line_at_the_tree": 221,
-      "characters_with_line_endings": 1905,
-      "the_class": "preserved-former-wording",
-      "the_doubt_default_decided_it": false,
-      "the_classifiers_evidence": {
-       "the_marker_matched": "FORMER WORDING",
-       "the_quotation_that_places_it": "\"**The consequence for this principle: the\n    ceiling is not obtainable from inside any single corpus in this repertoir"
-      },
-      "the_amendment_record_shape": [
-       "former_wording_marker",
-       "ruled_date_header"
-      ],
-      "carries_a_ruled_date_header": true,
-      "text_sha256": "5a2f8532d2e5681276c15f0e86b02716babec157e07a50e9f4e9ade189a79aa2",
-      "the_opening": "    **★ THAT PARAGRAPH REPLACED A NARROWER ONE, AND THE FORMER WORDING STANDS IN PLACE (#12;\n    user-ruled 2026-08-11 on a surface carrying three alternatives ",
-      "settled_at_an_earlier_sitting": [
-       {
-        "artifact": "tools/audit/claude_md_finer_archive.json",
-        "field": "the_left_at_site_by_the_reading",
-        "how": "by hash — the sub-block stands unchanged",
-        "the_sentence_the_prune_backlog_carries": "re-proposing it is forbidden"
-       }
-      ]
-     },
-     {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 222,
-      "last_line_at_the_tree": 226,
+      "first_line_at_the_tree": 194,
+      "last_line_at_the_tree": 198,
       "characters_with_line_endings": 399,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2170,8 +2117,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 227,
-      "last_line_at_the_tree": 230,
+      "first_line_at_the_tree": 199,
+      "last_line_at_the_tree": 202,
       "characters_with_line_endings": 336,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2186,8 +2133,8 @@
      },
      {
       "kind": "numbered-principle sub-block",
-      "first_line_at_the_tree": 231,
-      "last_line_at_the_tree": 238,
+      "first_line_at_the_tree": 203,
+      "last_line_at_the_tree": 210,
       "characters_with_line_endings": 659,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2202,8 +2149,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 240,
-      "last_line_at_the_tree": 243,
+      "first_line_at_the_tree": 212,
+      "last_line_at_the_tree": 215,
       "characters_with_line_endings": 344,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2218,8 +2165,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 245,
-      "last_line_at_the_tree": 249,
+      "first_line_at_the_tree": 217,
+      "last_line_at_the_tree": 221,
       "characters_with_line_endings": 451,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2234,9 +2181,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 251,
-      "last_line_at_the_tree": 264,
-      "characters_with_line_endings": 1226,
+      "first_line_at_the_tree": 223,
+      "last_line_at_the_tree": 235,
+      "characters_with_line_endings": 1206,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -2246,14 +2193,14 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "28aed9aeab8968519a891bec3ff071ca7905a730112553a102cc0bc752c125d2",
+      "text_sha256": "4ab7a11359228f1b8afddf7dd580dceab4d96f719987464d00f6c85d02fdc99c",
       "the_opening": "*Fact-publication corollary to #6/#7/#12 (ratified by the user, 2026-07-10):* every derived\nanalytical fact is **published exactly once, on the producing layer'",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 266,
-      "last_line_at_the_tree": 278,
+      "first_line_at_the_tree": 237,
+      "last_line_at_the_tree": 249,
       "characters_with_line_endings": 1132,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2270,8 +2217,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 280,
-      "last_line_at_the_tree": 290,
+      "first_line_at_the_tree": 251,
+      "last_line_at_the_tree": 261,
       "characters_with_line_endings": 1001,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2286,8 +2233,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 292,
-      "last_line_at_the_tree": 303,
+      "first_line_at_the_tree": 263,
+      "last_line_at_the_tree": 274,
       "characters_with_line_endings": 1084,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2304,8 +2251,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 305,
-      "last_line_at_the_tree": 311,
+      "first_line_at_the_tree": 276,
+      "last_line_at_the_tree": 282,
       "characters_with_line_endings": 659,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2324,42 +2271,30 @@
    },
    {
     "name": "The open-items register",
-    "characters": 14816,
-    "characters_given_to_the_finer_cut": 14817,
+    "characters": 12494,
+    "characters_given_to_the_finer_cut": 12495,
     "characters_of_the_blank_lines_between_sub_blocks": 16,
     "sub_block_count": 17,
     "by_kind": {
      "block": {
       "sub_blocks": 10,
-      "characters": 5985
+      "characters": 4634
      },
      "star-marked sub-block": {
       "sub_blocks": 7,
-      "characters": 8816
+      "characters": 7845
      }
     },
     "by_class": {
      "operative-rule-text": {
-      "sub_blocks": 16,
-      "characters": 11848
-     },
-     "defense-and-declined-alternatives": {
-      "sub_blocks": 1,
-      "characters": 2953
+      "sub_blocks": 17,
+      "characters": 12479
      }
     },
     "by_shape_element": {
      "ruled_date_header": {
       "sub_blocks": 6,
-      "characters": 7017
-     },
-     "accepted_costs_paragraph": {
-      "sub_blocks": 1,
-      "characters": 2953
-     },
-     "declined_alternatives_paragraph": {
-      "sub_blocks": 1,
-      "characters": 2953
+      "characters": 6046
      },
      "archive_pointer_lines_inside_this_span": {
       "sub_blocks": 2,
@@ -2376,23 +2311,23 @@
     },
     "star_marked_sub_blocks": {
      "sub_blocks": 7,
-     "characters": 8816
+     "characters": 7845
     },
     "sub_blocks_carrying_a_ruled_date_header": {
      "sub_blocks": 6,
-     "characters": 7017
+     "characters": 6046
     },
-    "archive_class_characters": 2953,
-    "doubt_defaulted_characters": 11400,
+    "archive_class_characters": 0,
+    "doubt_defaulted_characters": 12031,
     "settled_sub_blocks": {
      "sub_blocks": 1,
-     "characters": 2953
+     "characters": 1982
     },
     "sub_blocks": [
      {
       "kind": "block",
-      "first_line_at_the_tree": 313,
-      "last_line_at_the_tree": 313,
+      "first_line_at_the_tree": 284,
+      "last_line_at_the_tree": 284,
       "characters_with_line_endings": 114,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": false,
@@ -2410,8 +2345,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 315,
-      "last_line_at_the_tree": 336,
+      "first_line_at_the_tree": 286,
+      "last_line_at_the_tree": 307,
       "characters_with_line_endings": 2048,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2426,9 +2361,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 338,
-      "last_line_at_the_tree": 343,
-      "characters_with_line_endings": 528,
+      "first_line_at_the_tree": 309,
+      "last_line_at_the_tree": 309,
+      "characters_with_line_endings": 213,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -2436,15 +2371,15 @@
       },
       "the_amendment_record_shape": [],
       "carries_a_ruled_date_header": false,
-      "text_sha256": "c928b8ef1b309ef1ff68e480535e5b7ed9fbc2e988c20a667db735e56951d819",
-      "the_opening": "*★ RULE (a) AMENDED 2026-08-17 on the user's Ruling 1 of\n`records/cowork/rulings/cowork_rulings_2026_08_17_session_start_read_sitting.md`, executed by\n`records/",
+      "text_sha256": "2861baa1d50850227d2781764e14b5a6d3bb4493bfcefb59202aff43ac7e641b",
+      "the_opening": "*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M2-1 — history: rule (a) amended 2026-08-17, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_08_17_sessio",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 345,
-      "last_line_at_the_tree": 350,
-      "characters_with_line_endings": 599,
+      "first_line_at_the_tree": 311,
+      "last_line_at_the_tree": 311,
+      "characters_with_line_endings": 210,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -2452,14 +2387,14 @@
       },
       "the_amendment_record_shape": [],
       "carries_a_ruled_date_header": false,
-      "text_sha256": "bcca5e9200459a3dd30d528e9cb23832e9270cc18e52f64ebe0b9f36e5ea7720",
-      "the_opening": "*★ AND RULE (a)'s POINTER NARROWED AGAIN 2026-08-18, on the user's Ruling 3 of\n`records/cowork/rulings/cowork_rulings_2026_08_17_ninth_return.md`, executed by `",
+      "text_sha256": "223922ef606b0184b0348c10d7dafe1068cd971d88c559f9798e67094ac3d80b",
+      "the_opening": "*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M2-2 — history: rule (a)'s pointer narrowed 2026-08-18, Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_0",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 352,
-      "last_line_at_the_tree": 362,
+      "first_line_at_the_tree": 313,
+      "last_line_at_the_tree": 323,
       "characters_with_line_endings": 1054,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2474,8 +2409,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 364,
-      "last_line_at_the_tree": 386,
+      "first_line_at_the_tree": 325,
+      "last_line_at_the_tree": 347,
       "characters_with_line_endings": 2137,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2492,22 +2427,19 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 388,
-      "last_line_at_the_tree": 418,
-      "characters_with_line_endings": 2953,
-      "the_class": "defense-and-declined-alternatives",
-      "the_doubt_default_decided_it": false,
+      "first_line_at_the_tree": 349,
+      "last_line_at_the_tree": 366,
+      "characters_with_line_endings": 1982,
+      "the_class": "operative-rule-text",
+      "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
-       "the_marker_matched": "was declined",
-       "which_part": "a declined-alternatives record"
+       "no_recognizer_placed_it": true
       },
       "the_amendment_record_shape": [
-       "accepted_costs_paragraph",
-       "declined_alternatives_paragraph",
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "bb181b6bae1916746af070c653151144093666c92b8692b31dbfb8c859508675",
+      "text_sha256": "f6ac748ccb3dc16034198697d6bbe8636d3fa61a864f5713c6de42b6e709fac5",
       "the_opening": "**★ AND WHAT SUCH A ROW IS OWED — IT STOPS BEING OWED, WITH A PER-ROW LAPSE RECORD (user-ruled\n2026-08-11; the ruling record is `records/cowork/rulings/cowork_r",
       "settled_at_an_earlier_sitting": [
        {
@@ -2520,8 +2452,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 420,
-      "last_line_at_the_tree": 428,
+      "first_line_at_the_tree": 368,
+      "last_line_at_the_tree": 376,
       "characters_with_line_endings": 847,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2538,8 +2470,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 430,
-      "last_line_at_the_tree": 435,
+      "first_line_at_the_tree": 378,
+      "last_line_at_the_tree": 383,
       "characters_with_line_endings": 556,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2554,9 +2486,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 437,
-      "last_line_at_the_tree": 446,
-      "characters_with_line_endings": 941,
+      "first_line_at_the_tree": 385,
+      "last_line_at_the_tree": 386,
+      "characters_with_line_endings": 294,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -2564,14 +2496,14 @@
       },
       "the_amendment_record_shape": [],
       "carries_a_ruled_date_header": false,
-      "text_sha256": "9db6257d16ca2e9b3ec7e60ce38c2a7a7472c0a6d952d81e2ecf9f6ce1ee3faa",
-      "the_opening": "*Why the rule is worth a lettered place beside the others.* It is one cause with three faces, and\neach face was found separately: a cell that mentioned another ",
+      "text_sha256": "316691543ca2c455c6dcce690a59127b2b0608aace25fbfa19b8148d3afc3af5",
+      "the_opening": "*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M2-4 — reason: why this rule has a lettered place: the three faces of its one cause, why the parser stops, and th",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 448,
-      "last_line_at_the_tree": 456,
+      "first_line_at_the_tree": 388,
+      "last_line_at_the_tree": 396,
       "characters_with_line_endings": 799,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2588,8 +2520,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 458,
-      "last_line_at_the_tree": 463,
+      "first_line_at_the_tree": 398,
+      "last_line_at_the_tree": 403,
       "characters_with_line_endings": 541,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2604,8 +2536,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 465,
-      "last_line_at_the_tree": 470,
+      "first_line_at_the_tree": 405,
+      "last_line_at_the_tree": 410,
       "characters_with_line_endings": 511,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2620,8 +2552,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 472,
-      "last_line_at_the_tree": 475,
+      "first_line_at_the_tree": 412,
+      "last_line_at_the_tree": 415,
       "characters_with_line_endings": 324,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2636,8 +2568,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 477,
-      "last_line_at_the_tree": 477,
+      "first_line_at_the_tree": 417,
+      "last_line_at_the_tree": 417,
       "characters_with_line_endings": 167,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": false,
@@ -2657,8 +2589,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 479,
-      "last_line_at_the_tree": 479,
+      "first_line_at_the_tree": 419,
+      "last_line_at_the_tree": 419,
       "characters_with_line_endings": 167,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": false,
@@ -2677,8 +2609,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 481,
-      "last_line_at_the_tree": 486,
+      "first_line_at_the_tree": 421,
+      "last_line_at_the_tree": 426,
       "characters_with_line_endings": 515,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2695,14 +2627,14 @@
    },
    {
     "name": "The decisions register",
-    "characters": 17109,
-    "characters_given_to_the_finer_cut": 17110,
+    "characters": 15287,
+    "characters_given_to_the_finer_cut": 15288,
     "characters_of_the_blank_lines_between_sub_blocks": 2,
     "sub_block_count": 3,
     "by_kind": {
      "block": {
       "sub_blocks": 2,
-      "characters": 15606
+      "characters": 13784
      },
      "star-marked sub-block": {
       "sub_blocks": 1,
@@ -2712,7 +2644,7 @@
     "by_class": {
      "operative-rule-text": {
       "sub_blocks": 3,
-      "characters": 17108
+      "characters": 15286
      }
     },
     "by_shape_element": {
@@ -2722,7 +2654,7 @@
      },
      "former_wording_marker": {
       "sub_blocks": 1,
-      "characters": 15510
+      "characters": 13688
      }
     },
     "star_marked_sub_blocks": {
@@ -2734,7 +2666,7 @@
      "characters": 1598
     },
     "archive_class_characters": 0,
-    "doubt_defaulted_characters": 17012,
+    "doubt_defaulted_characters": 15190,
     "settled_sub_blocks": {
      "sub_blocks": 0,
      "characters": 0
@@ -2742,8 +2674,8 @@
     "sub_blocks": [
      {
       "kind": "block",
-      "first_line_at_the_tree": 488,
-      "last_line_at_the_tree": 488,
+      "first_line_at_the_tree": 428,
+      "last_line_at_the_tree": 428,
       "characters_with_line_endings": 96,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": false,
@@ -2761,9 +2693,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 490,
-      "last_line_at_the_tree": 649,
-      "characters_with_line_endings": 15510,
+      "first_line_at_the_tree": 430,
+      "last_line_at_the_tree": 562,
+      "characters_with_line_endings": 13688,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -2777,14 +2709,14 @@
        "former_wording_marker"
       ],
       "carries_a_ruled_date_header": false,
-      "text_sha256": "27b50e758dd3d8ff0e2c37dcf8035d63edce3367c976675a5eae7da5cd7c1a63",
+      "text_sha256": "fb1414bfa5f7c0717b0c1733f9c8039ba07fd63db05a06aed2e097ca1250d41e",
       "the_opening": "**The register is `DECISIONS.md` (the lean INDEX) + `decisions/group_<X>.md` (full entries: the\nverbatim decision, plain restatement, why, status, home, provena",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 651,
-      "last_line_at_the_tree": 665,
+      "first_line_at_the_tree": 564,
+      "last_line_at_the_tree": 578,
       "characters_with_line_endings": 1502,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2803,18 +2735,18 @@
    },
    {
     "name": "This block",
-    "characters": 5213,
-    "characters_given_to_the_finer_cut": 5214,
-    "characters_of_the_blank_lines_between_sub_blocks": 10,
-    "sub_block_count": 20,
+    "characters": 4321,
+    "characters_given_to_the_finer_cut": 4322,
+    "characters_of_the_blank_lines_between_sub_blocks": 11,
+    "sub_block_count": 21,
     "by_kind": {
      "block": {
       "sub_blocks": 9,
-      "characters": 3889
+      "characters": 2583
      },
      "star-marked sub-block": {
-      "sub_blocks": 1,
-      "characters": 244
+      "sub_blocks": 2,
+      "characters": 657
      },
      "table-row": {
       "sub_blocks": 10,
@@ -2823,26 +2755,26 @@
     },
     "by_class": {
      "operative-rule-text": {
-      "sub_blocks": 20,
-      "characters": 5204
+      "sub_blocks": 21,
+      "characters": 4311
      }
     },
     "by_shape_element": {
      "ruled_date_header": {
       "sub_blocks": 3,
-      "characters": 1928
+      "characters": 1056
      }
     },
     "star_marked_sub_blocks": {
-     "sub_blocks": 1,
-     "characters": 244
+     "sub_blocks": 2,
+     "characters": 657
     },
     "sub_blocks_carrying_a_ruled_date_header": {
      "sub_blocks": 3,
-     "characters": 1928
+     "characters": 1056
     },
     "archive_class_characters": 0,
-    "doubt_defaulted_characters": 5204,
+    "doubt_defaulted_characters": 4311,
     "settled_sub_blocks": {
      "sub_blocks": 0,
      "characters": 0
@@ -2850,8 +2782,8 @@
     "sub_blocks": [
      {
       "kind": "block",
-      "first_line_at_the_tree": 704,
-      "last_line_at_the_tree": 708,
+      "first_line_at_the_tree": 617,
+      "last_line_at_the_tree": 621,
       "characters_with_line_endings": 392,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2866,8 +2798,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 710,
-      "last_line_at_the_tree": 712,
+      "first_line_at_the_tree": 623,
+      "last_line_at_the_tree": 625,
       "characters_with_line_endings": 260,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2882,9 +2814,25 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 714,
-      "last_line_at_the_tree": 720,
-      "characters_with_line_endings": 681,
+      "first_line_at_the_tree": 627,
+      "last_line_at_the_tree": 627,
+      "characters_with_line_endings": 246,
+      "the_class": "operative-rule-text",
+      "the_doubt_default_decided_it": true,
+      "the_classifiers_evidence": {
+       "no_recognizer_placed_it": true
+      },
+      "the_amendment_record_shape": [],
+      "carries_a_ruled_date_header": false,
+      "text_sha256": "611bde3b75418a2ee6608b068bae395bf70e19fedb05263526daf882c5b592ae",
+      "the_opening": "*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M4-1 — history: `BUILD_AND_TEST.md` demoted to a conditional read 2026-08-17, Ruling 3 of `records/cowork/rulings",
+      "settled_at_an_earlier_sitting": []
+     },
+     {
+      "kind": "block",
+      "first_line_at_the_tree": 629,
+      "last_line_at_the_tree": 631,
+      "characters_with_line_endings": 269,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -2894,30 +2842,14 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "4970c7fb12355a427bb2a2a904f20ec631e4ff709049bff55eb22a3d1385c800",
-      "the_opening": "*★ `BUILD_AND_TEST.md` WAS DEMOTED from an unconditional session-start read to a conditional one on\n2026-08-17, on the user's Ruling 3 of `records/cowork/ruling",
-      "settled_at_an_earlier_sitting": []
-     },
-     {
-      "kind": "block",
-      "first_line_at_the_tree": 722,
-      "last_line_at_the_tree": 729,
-      "characters_with_line_endings": 680,
-      "the_class": "operative-rule-text",
-      "the_doubt_default_decided_it": true,
-      "the_classifiers_evidence": {
-       "no_recognizer_placed_it": true
-      },
-      "the_amendment_record_shape": [],
-      "carries_a_ruled_date_header": false,
-      "text_sha256": "7b9ae1d2d939aad89487fc6408a48b6306f4ee6255d5d45c2c1cef5e42998907",
-      "the_opening": "*★ AND `DECISIONS.md` WAS CONSIDERED FOR THE SAME TREATMENT AND RULED OUT, the ground recorded here\nbecause a later ruling may revisit it and must have the grou",
+      "text_sha256": "7846973f0ab4923b4cf60f46f71a1c29ec431c0b54d2b69dff1f4053ca1bb42b",
+      "the_opening": "*(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M4-2 — reason: `DECISIONS.md` was considered for the same demotion and ruled out; the ground.)* **Nothing about\n`",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 731,
-      "last_line_at_the_tree": 733,
+      "first_line_at_the_tree": 633,
+      "last_line_at_the_tree": 635,
       "characters_with_line_endings": 244,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2934,8 +2866,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 735,
-      "last_line_at_the_tree": 735,
+      "first_line_at_the_tree": 637,
+      "last_line_at_the_tree": 637,
       "characters_with_line_endings": 39,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2950,8 +2882,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 737,
-      "last_line_at_the_tree": 743,
+      "first_line_at_the_tree": 639,
+      "last_line_at_the_tree": 645,
       "characters_with_line_endings": 419,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2966,8 +2898,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 745,
-      "last_line_at_the_tree": 745,
+      "first_line_at_the_tree": 647,
+      "last_line_at_the_tree": 647,
       "characters_with_line_endings": 63,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2982,8 +2914,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 747,
-      "last_line_at_the_tree": 747,
+      "first_line_at_the_tree": 649,
+      "last_line_at_the_tree": 649,
       "characters_with_line_endings": 31,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -2998,8 +2930,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 748,
-      "last_line_at_the_tree": 748,
+      "first_line_at_the_tree": 650,
+      "last_line_at_the_tree": 650,
       "characters_with_line_endings": 10,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3014,8 +2946,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 749,
-      "last_line_at_the_tree": 749,
+      "first_line_at_the_tree": 651,
+      "last_line_at_the_tree": 651,
       "characters_with_line_endings": 118,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3030,8 +2962,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 750,
-      "last_line_at_the_tree": 750,
+      "first_line_at_the_tree": 652,
+      "last_line_at_the_tree": 652,
       "characters_with_line_endings": 186,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3046,8 +2978,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 751,
-      "last_line_at_the_tree": 751,
+      "first_line_at_the_tree": 653,
+      "last_line_at_the_tree": 653,
       "characters_with_line_endings": 155,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3062,8 +2994,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 752,
-      "last_line_at_the_tree": 752,
+      "first_line_at_the_tree": 654,
+      "last_line_at_the_tree": 654,
       "characters_with_line_endings": 188,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3078,8 +3010,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 753,
-      "last_line_at_the_tree": 753,
+      "first_line_at_the_tree": 655,
+      "last_line_at_the_tree": 655,
       "characters_with_line_endings": 121,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3094,8 +3026,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 754,
-      "last_line_at_the_tree": 754,
+      "first_line_at_the_tree": 656,
+      "last_line_at_the_tree": 656,
       "characters_with_line_endings": 50,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3110,8 +3042,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 755,
-      "last_line_at_the_tree": 755,
+      "first_line_at_the_tree": 657,
+      "last_line_at_the_tree": 657,
       "characters_with_line_endings": 127,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3126,8 +3058,8 @@
      },
      {
       "kind": "table-row",
-      "first_line_at_the_tree": 756,
-      "last_line_at_the_tree": 756,
+      "first_line_at_the_tree": 658,
+      "last_line_at_the_tree": 658,
       "characters_with_line_endings": 85,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3142,9 +3074,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 758,
-      "last_line_at_the_tree": 768,
-      "characters_with_line_endings": 1003,
+      "first_line_at_the_tree": 660,
+      "last_line_at_the_tree": 663,
+      "characters_with_line_endings": 543,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -3154,14 +3086,30 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "208db46e4164f9e00ddb57d6a7f9f7b2a2ca7a72dff01cce40f93700dfa6c010",
-      "the_opening": "**Provenance, and what this act did and did not do.** The membership is the user's ruling of\n2026-09-07, taken on a self-contained surface delivered in its own ",
+      "text_sha256": "a74acb6f81dc24956d3668cf56ac18ff80d70104a4c4bcbf6246c3e465d6a2b1",
+      "the_opening": "**Provenance, and what this act did and did not do.** *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M4-3 — history and reason: how this membership was ruled on",
+      "settled_at_an_earlier_sitting": []
+     },
+     {
+      "kind": "star-marked sub-block",
+      "first_line_at_the_tree": 665,
+      "last_line_at_the_tree": 668,
+      "characters_with_line_endings": 413,
+      "the_class": "operative-rule-text",
+      "the_doubt_default_decided_it": true,
+      "the_classifiers_evidence": {
+       "no_recognizer_placed_it": true
+      },
+      "the_amendment_record_shape": [],
+      "carries_a_ruled_date_header": false,
+      "text_sha256": "8809a88cf1f37c73fea3d69a48eb24efd0af65c59605677695e7abf3454def07",
+      "the_opening": "**★ AND ONE CONDITIONAL READ OF ANOTHER FILE (2026-11-29; ruling 4 of 2026-11-27 and Ruling 1 of\n`records/cowork/rulings/cowork_rulings_2026_09_08_defense_satel",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 770,
-      "last_line_at_the_tree": 772,
+      "first_line_at_the_tree": 670,
+      "last_line_at_the_tree": 672,
       "characters_with_line_endings": 352,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3178,59 +3126,63 @@
    },
    {
     "name": "Conventions",
-    "characters": 40636,
-    "characters_given_to_the_finer_cut": 40637,
+    "characters": 39181,
+    "characters_given_to_the_finer_cut": 39182,
     "characters_of_the_blank_lines_between_sub_blocks": 11,
-    "sub_block_count": 20,
+    "sub_block_count": 21,
     "by_kind": {
      "block": {
       "sub_blocks": 12,
-      "characters": 22630
+      "characters": 21921
      },
      "star-marked sub-block": {
-      "sub_blocks": 8,
-      "characters": 17996
+      "sub_blocks": 9,
+      "characters": 17250
      }
     },
     "by_class": {
      "operative-rule-text": {
-      "sub_blocks": 18,
-      "characters": 31650
+      "sub_blocks": 19,
+      "characters": 30223
+     },
+     "self-declared-historical-or-superseded": {
+      "sub_blocks": 1,
+      "characters": 6959
      },
      "preserved-former-wording": {
-      "sub_blocks": 2,
-      "characters": 8976
+      "sub_blocks": 1,
+      "characters": 1989
      }
     },
     "by_shape_element": {
      "ruled_date_header": {
       "sub_blocks": 16,
-      "characters": 32362
+      "characters": 30162
      },
      "former_wording_marker": {
-      "sub_blocks": 2,
-      "characters": 8976
+      "sub_blocks": 3,
+      "characters": 10323
      }
     },
     "star_marked_sub_blocks": {
-     "sub_blocks": 8,
-     "characters": 17996
+     "sub_blocks": 9,
+     "characters": 17250
     },
     "sub_blocks_carrying_a_ruled_date_header": {
      "sub_blocks": 16,
-     "characters": 32362
+     "characters": 30162
     },
-    "archive_class_characters": 8976,
-    "doubt_defaulted_characters": 31635,
+    "archive_class_characters": 8948,
+    "doubt_defaulted_characters": 30208,
     "settled_sub_blocks": {
      "sub_blocks": 3,
-     "characters": 7294
+     "characters": 6072
     },
     "sub_blocks": [
      {
       "kind": "block",
-      "first_line_at_the_tree": 1536,
-      "last_line_at_the_tree": 1536,
+      "first_line_at_the_tree": 1436,
+      "last_line_at_the_tree": 1436,
       "characters_with_line_endings": 15,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": false,
@@ -3246,9 +3198,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1538,
-      "last_line_at_the_tree": 1615,
-      "characters_with_line_endings": 7103,
+      "first_line_at_the_tree": 1438,
+      "last_line_at_the_tree": 1509,
+      "characters_with_line_endings": 6711,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -3258,14 +3210,14 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "5e03c41cdaf854995a1900fb84b0b6ef66574212752e0bbc2f7053f88e259c34",
+      "text_sha256": "d01462072a5c7d36049d397bc2d91a3055b02eb0ebec353f349e39c9d8b2dd23",
       "the_opening": "- American English throughout — \"analyzer\" not \"analyser\"\n- No confirmation prompts between analyse → implement → build → test steps\n- Commit only when explicit",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 1616,
-      "last_line_at_the_tree": 1639,
+      "first_line_at_the_tree": 1510,
+      "last_line_at_the_tree": 1533,
       "characters_with_line_endings": 2268,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3282,9 +3234,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1641,
-      "last_line_at_the_tree": 1653,
-      "characters_with_line_endings": 1247,
+      "first_line_at_the_tree": 1535,
+      "last_line_at_the_tree": 1545,
+      "characters_with_line_endings": 1158,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -3294,14 +3246,30 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "77fa69043178ddb106f44a20ac2975ac91a32b20ebe6bfa051a973163f14094c",
+      "text_sha256": "c88ec1200010f282d7d315c11acad221261f65f22e7baad573175858130512c8",
       "the_opening": "- **EVERY DESIGN DECISION CARRIES ITS DEFENSE AT ITS HOME (user-directed, 2026-08-01, at the\n  decisions-register ratification review).** Wherever a design deci",
       "settled_at_an_earlier_sitting": []
      },
      {
+      "kind": "star-marked sub-block",
+      "first_line_at_the_tree": 1546,
+      "last_line_at_the_tree": 1554,
+      "characters_with_line_endings": 833,
+      "the_class": "operative-rule-text",
+      "the_doubt_default_decided_it": true,
+      "the_classifiers_evidence": {
+       "no_recognizer_placed_it": true
+      },
+      "the_amendment_record_shape": [],
+      "carries_a_ruled_date_header": false,
+      "text_sha256": "e530b42c19d42487165a9ed1c29524ff4667ccdbd34dde9bf7249af408832893",
+      "the_opening": "  **★ AND FOR A RULE OF THIS FILE, ITS DEFENSE MAY STAND IN `CLAUDE_ARCHIVE.md` BEHIND A POINTER (2026-11-29;\n  ruling 4 of 2026-11-27, with Ruling 1 (\"1a\") of\n",
+      "settled_at_an_earlier_sitting": []
+     },
+     {
       "kind": "block",
-      "first_line_at_the_tree": 1655,
-      "last_line_at_the_tree": 1657,
+      "first_line_at_the_tree": 1556,
+      "last_line_at_the_tree": 1558,
       "characters_with_line_endings": 238,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3318,8 +3286,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 1658,
-      "last_line_at_the_tree": 1686,
+      "first_line_at_the_tree": 1559,
+      "last_line_at_the_tree": 1587,
       "characters_with_line_endings": 2708,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3343,9 +3311,9 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 1687,
-      "last_line_at_the_tree": 1706,
-      "characters_with_line_endings": 1960,
+      "first_line_at_the_tree": 1588,
+      "last_line_at_the_tree": 1604,
+      "characters_with_line_endings": 1847,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -3355,14 +3323,14 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "d2c09f5283fe11a97a29822545c5c2e9e85cb43442303485458ca5b6fce9fc20",
+      "text_sha256": "cecb5ba7f9a6392334252c8b463f6ca5aabd40be7c944bf9c91740d9005b5cf8",
       "the_opening": "  **★ HOW FAR THE DOC-SYNC HALF REACHES INTO A DOCUMENT'S ACCOUNT OF ITSELF (user-ruled 2026-08-04;\n  D-639).** The sentence above says *\"states something false",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 1707,
-      "last_line_at_the_tree": 1713,
+      "first_line_at_the_tree": 1605,
+      "last_line_at_the_tree": 1611,
       "characters_with_line_endings": 663,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3377,9 +3345,9 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 1714,
-      "last_line_at_the_tree": 1752,
-      "characters_with_line_endings": 3724,
+      "first_line_at_the_tree": 1612,
+      "last_line_at_the_tree": 1646,
+      "characters_with_line_endings": 3480,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -3389,14 +3357,14 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "3ad3193abfb075b491412c1f75e5eab4afe0451312be87a6f15ebec39af68e86",
+      "text_sha256": "b04adf3fec147c4a2e472833de234da24643aa0a1cae3593f2306b03f67b0cd6",
       "the_opening": "  **★ WHEN PHASE 1 IS COMPLETE — THE FINISH LINE IS CUT BY D-438'S TEST, AND THE APPARATUS RESIDUE\n  DOES NOT GATE THE COMPLETION (user-ruled 2026-08-11; the ru",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 1753,
-      "last_line_at_the_tree": 1774,
+      "first_line_at_the_tree": 1647,
+      "last_line_at_the_tree": 1668,
       "characters_with_line_endings": 2087,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3413,33 +3381,38 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 1775,
-      "last_line_at_the_tree": 1804,
-      "characters_with_line_endings": 2597,
+      "first_line_at_the_tree": 1669,
+      "last_line_at_the_tree": 1683,
+      "characters_with_line_endings": 1375,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
-       "no_recognizer_placed_it": true
+       "no_recognizer_placed_it": true,
+       "a_former_wording_marker_was_found_and_did_NOT_place_it": {
+        "the_marker_matched": "the former text",
+        "why_it_did_not_place_it": "no quotation accompanies it, so the span POINTS AT a former wording preserved elsewhere rather than carrying one. This is finding F33's largest mis-class answered: the coarse pass placed 15,395 characters of live governing rule text on exactly this signal."
+       }
       },
       "the_amendment_record_shape": [
+       "former_wording_marker",
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "2cdd98eb81b111dc9982dee1691740a363fc9821c3f1d3f3a23ecb850c426253",
+      "text_sha256": "8ce66669be56087fbe9f3d74ff5964408f66140929abec568673812992a9e093",
       "the_opening": "  **★ NOTE ON PHASE 2 — THE ENUMERATION THIS CLAUSE POINTS AT IS RATIFIED (user, 2026-08-03;\n  D-439).** `cowork_oi200_perspective_inventory.md` §4 is the ONE h",
       "settled_at_an_earlier_sitting": [
        {
         "artifact": "tools/audit/claude_md_prune_backlog.json",
         "field": "the_left_at_site_by_the_reading",
-        "how": "by hash — the sub-block stands unchanged",
+        "how": "by its opening only — the same sub-block, amended since",
         "the_sentence_the_prune_backlog_carries": "re-proposing it is forbidden"
        }
       ]
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1806,
-      "last_line_at_the_tree": 1814,
+      "first_line_at_the_tree": 1685,
+      "last_line_at_the_tree": 1693,
       "characters_with_line_endings": 802,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3456,8 +3429,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1816,
-      "last_line_at_the_tree": 1825,
+      "first_line_at_the_tree": 1695,
+      "last_line_at_the_tree": 1704,
       "characters_with_line_endings": 937,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3474,9 +3447,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1827,
-      "last_line_at_the_tree": 1834,
-      "characters_with_line_endings": 775,
+      "first_line_at_the_tree": 1706,
+      "last_line_at_the_tree": 1711,
+      "characters_with_line_endings": 663,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -3486,15 +3459,15 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "738d596da3d0744549587d056c61009674edf95037d0fefac00d369286e829e8",
+      "text_sha256": "2a2ad46827fb31d3bb6ffcec876df99b15e3296e165c5b666ded15b015302897",
       "the_opening": "- **ONE FIX IS DESIGNED ONCE OVER THE WHOLE ENUMERATED FAMILY, NEVER PER SYMPTOM (user-ruled\n  2026-07-28, at the OI-199 pass-2 session).** When several observe",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1836,
-      "last_line_at_the_tree": 1848,
-      "characters_with_line_endings": 1250,
+      "first_line_at_the_tree": 1713,
+      "last_line_at_the_tree": 1724,
+      "characters_with_line_endings": 1222,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -3504,33 +3477,32 @@
        "ruled_date_header"
       ],
       "carries_a_ruled_date_header": true,
-      "text_sha256": "17bb3ba20643c92474cf2e9d45c0d7ae490f72c7c152d2236391451150b8b9f4",
+      "text_sha256": "a39f7b4e8ae963f32a90ae89d6fc48ab4934eec17bc8eaf4ec7b71e7fb730423",
       "the_opening": "- **THE WHOLE DECISION SURFACE IS DELIVERED AS USER-VISIBLE TEXT BEFORE ANY CHOICE QUESTION (user\n  mandate 2026-07-05; homed here 2026-08-02 from `records/cowo",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1850,
-      "last_line_at_the_tree": 1924,
-      "characters_with_line_endings": 6987,
-      "the_class": "preserved-former-wording",
+      "first_line_at_the_tree": 1726,
+      "last_line_at_the_tree": 1799,
+      "characters_with_line_endings": 6959,
+      "the_class": "self-declared-historical-or-superseded",
       "the_doubt_default_decided_it": false,
       "the_classifiers_evidence": {
-       "the_marker_matched": "Former wording",
-       "the_quotation_that_places_it": "\"I cannot think of any example of decision\n     surface that should exclude a recommendation.\""
+       "the_marker_matched": "SUPERSEDED by"
       },
       "the_amendment_record_shape": [
        "former_wording_marker"
       ],
       "carries_a_ruled_date_header": false,
-      "text_sha256": "957f6b5039c181f8ead45794414427f259cecc9b22fab12b64ffd01595aaefaf",
+      "text_sha256": "8229bd24bf4fc01ecd401d57369b8cbb71d38fd09d20540d461d0b8dd7bfa296",
       "the_opening": "- **HOW A DECISION SURFACE IS WRITTEN, AND IN WHAT ORDER ITS RULES APPLY (consolidated here on the\n  user's direction, 2026-09-21; each part keeps its own home ",
       "settled_at_an_earlier_sitting": []
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1926,
-      "last_line_at_the_tree": 1944,
+      "first_line_at_the_tree": 1801,
+      "last_line_at_the_tree": 1819,
       "characters_with_line_endings": 1867,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3547,8 +3519,8 @@
      },
      {
       "kind": "star-marked sub-block",
-      "first_line_at_the_tree": 1945,
-      "last_line_at_the_tree": 1967,
+      "first_line_at_the_tree": 1820,
+      "last_line_at_the_tree": 1842,
       "characters_with_line_endings": 1989,
       "the_class": "preserved-former-wording",
       "the_doubt_default_decided_it": false,
@@ -3574,8 +3546,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1969,
-      "last_line_at_the_tree": 1976,
+      "first_line_at_the_tree": 1844,
+      "last_line_at_the_tree": 1851,
       "characters_with_line_endings": 810,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3592,9 +3564,9 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1978,
-      "last_line_at_the_tree": 1983,
-      "characters_with_line_endings": 599,
+      "first_line_at_the_tree": 1853,
+      "last_line_at_the_tree": 1857,
+      "characters_with_line_endings": 539,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
       "the_classifiers_evidence": {
@@ -3602,7 +3574,7 @@
       },
       "the_amendment_record_shape": [],
       "carries_a_ruled_date_header": false,
-      "text_sha256": "9c7f9d9c7da55decf4c13c694797644b056cdd27310fe42ed8af1790aca157c2",
+      "text_sha256": "0a7c2039f806ec63017b2a603268ddd59e0eb51ed16e22bb674aa72ce793d876",
       "the_opening": "- **THE ORDINARY SESSION-START READ BINDS EVEN WHEN THE OPENING INSTRUCTION NAMES A SINGLE FILE\n  (ratified 2026-08-29, Ruling 5 of `records/cowork/rulings/cowo",
       "settled_at_an_earlier_sitting": []
      }
@@ -3649,8 +3621,8 @@
     "sub_blocks": [
      {
       "kind": "block",
-      "first_line_at_the_tree": 1985,
-      "last_line_at_the_tree": 1985,
+      "first_line_at_the_tree": 1859,
+      "last_line_at_the_tree": 1859,
       "characters_with_line_endings": 74,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": false,
@@ -3668,8 +3640,8 @@
      },
      {
       "kind": "block",
-      "first_line_at_the_tree": 1987,
-      "last_line_at_the_tree": 1994,
+      "first_line_at_the_tree": 1861,
+      "last_line_at_the_tree": 1868,
       "characters_with_line_endings": 685,
       "the_class": "operative-rule-text",
       "the_doubt_default_decided_it": true,
@@ -3686,15 +3658,15 @@
    }
   ],
   "totals": {
-   "characters_of_the_six_spans": 105441,
-   "characters_given_to_the_finer_cut": 105447,
-   "characters_of_the_blank_lines_between_sub_blocks": 49,
+   "characters_of_the_six_spans": 96851,
+   "characters_given_to_the_finer_cut": 96857,
+   "characters_of_the_blank_lines_between_sub_blocks": 50,
    "sub_block_count": 106,
    "how_the_two_counts_relate": "each span is given to the finer cut as its lines joined by newlines with one closing newline added, so the characters given exceed the six spans' own count by one per span",
    "by_kind": {
     "block": {
      "sub_blocks": 44,
-     "characters": 54985
+     "characters": 49777
     },
     "numbered-principle sub-block": {
      "sub_blocks": 24,
@@ -3702,7 +3674,7 @@
     },
     "star-marked sub-block": {
      "sub_blocks": 28,
-     "characters": 41318
+     "characters": 37935
     },
     "table-row": {
      "sub_blocks": 10,
@@ -3711,26 +3683,22 @@
    },
    "by_class": {
     "operative-rule-text": {
-     "sub_blocks": 102,
-     "characters": 91564
+     "sub_blocks": 104,
+     "characters": 87859
+    },
+    "self-declared-historical-or-superseded": {
+     "sub_blocks": 1,
+     "characters": 6959
     },
     "preserved-former-wording": {
-     "sub_blocks": 3,
-     "characters": 10881
-    },
-    "defense-and-declined-alternatives": {
      "sub_blocks": 1,
-     "characters": 2953
+     "characters": 1989
     }
    },
    "by_shape_element": {
     "archive_pointer_lines_inside_this_span": {
      "sub_blocks": 5,
      "characters": 2863
-    },
-    "ruled_date_header": {
-     "sub_blocks": 39,
-     "characters": 56976
     },
     "accepted_costs_paragraph_REFUSED_as_pointer_carried": {
      "sub_blocks": 2,
@@ -3740,38 +3708,34 @@
      "sub_blocks": 2,
      "characters": 1012
     },
+    "ruled_date_header": {
+     "sub_blocks": 37,
+     "characters": 50739
+    },
     "former_wording_marker": {
      "sub_blocks": 4,
-     "characters": 26391
-    },
-    "accepted_costs_paragraph": {
-     "sub_blocks": 1,
-     "characters": 2953
-    },
-    "declined_alternatives_paragraph": {
-     "sub_blocks": 1,
-     "characters": 2953
+     "characters": 24011
     }
    },
    "star_marked_sub_blocks": {
     "sub_blocks": 28,
-    "characters": 41318
+    "characters": 37935
    },
    "sub_blocks_carrying_a_ruled_date_header": {
-    "sub_blocks": 39,
-    "characters": 56976
+    "sub_blocks": 37,
+    "characters": 50739
    },
-   "archive_class_characters": 13834,
-   "doubt_defaulted_characters": 90909,
+   "archive_class_characters": 8948,
+   "doubt_defaulted_characters": 87204,
    "settled_sub_blocks": {
-    "sub_blocks": 6,
-    "characters": 12997
+    "sub_blocks": 5,
+    "characters": 8899
    }
   },
   "the_settled_spans": {
-   "found_by_hash": 4,
-   "found_by_opening_only": 2,
-   "not_found": 2,
+   "found_by_hash": 2,
+   "found_by_opening_only": 3,
+   "not_found": 3,
    "how_a_match_is_taken": "by hash when a sub-block's text_sha256 equals the entry's; else by opening when the first 120 characters of the sub-block's text, whitespace collapsed as the settled-span artifacts collapse it, equal the first 120 of the entry's opening. None of the three outcomes is a STOP.",
    "the_entries": [
     {
@@ -3779,10 +3743,8 @@
      "field": "the_left_at_site_by_the_reading",
      "text_sha256": "5a2f8532d2e5681276c15f0e86b02716babec157e07a50e9f4e9ade189a79aa2",
      "the_opening": "**★ THAT PARAGRAPH REPLACED A NARROWER ONE, AND THE FORMER WORDING STANDS IN PLACE (#12; user-ruled 2026-08-11 on a surface carrying three alternatives with the",
-     "found_at_the_tree": "by hash — the sub-block stands unchanged",
-     "the_sub_blocks_it_matched_first_line_at_the_tree": [
-      202
-     ]
+     "found_at_the_tree": "not found",
+     "the_sub_blocks_it_matched_first_line_at_the_tree": []
     },
     {
      "artifact": "tools/audit/claude_md_finer_archive.json",
@@ -3791,7 +3753,7 @@
      "the_opening": "**★ WHAT IT SUPERSEDES — A POINTER, NEVER A COPY (#6).** R3's clause that an apparatus finding's row is **mandatory** no longer holds for a finding the worth te",
      "found_at_the_tree": "by hash — the sub-block stands unchanged",
      "the_sub_blocks_it_matched_first_line_at_the_tree": [
-      53
+      49
      ]
     },
     {
@@ -3801,7 +3763,7 @@
      "the_opening": "**★ AND WHAT SUCH A ROW IS OWED — IT STOPS BEING OWED, WITH A PER-ROW LAPSE RECORD (user-ruled 2026-08-11; the ruling record is `cowork_rulings_2026_08_11_fifte",
      "found_at_the_tree": "by its opening only — the same sub-block, amended since",
      "the_sub_blocks_it_matched_first_line_at_the_tree": [
-      388
+      349
      ]
     },
     {
@@ -3827,7 +3789,7 @@
      "the_opening": "**★ THE RULE COVERS EVERY READ MECHANISM AND EVERY DIALECT (recorded 2026-08-08 on the user's direction, at the third measured instance family).** The restricti",
      "found_at_the_tree": "by hash — the sub-block stands unchanged",
      "the_sub_blocks_it_matched_first_line_at_the_tree": [
-      1945
+      1820
      ]
     },
     {
@@ -3837,7 +3799,7 @@
      "the_opening": "**★ THE THREE-PHASE STRUCTURE BELOW IS SUPERSEDED AND ITS TRUTH HALF IS REPLACED (user-ruled 2026-08-15; the ruling record is `cowork_rulings_2026_08_15_phase_d",
      "found_at_the_tree": "by its opening only — the same sub-block, amended since",
      "the_sub_blocks_it_matched_first_line_at_the_tree": [
-      1658
+      1559
      ]
     },
     {
@@ -3845,9 +3807,9 @@
      "field": "the_left_at_site_by_the_reading",
      "text_sha256": "2cdd98eb81b111dc9982dee1691740a363fc9821c3f1d3f3a23ecb850c426253",
      "the_opening": "**★ NOTE ON PHASE 2 — THE ENUMERATION THIS CLAUSE POINTS AT IS RATIFIED (user, 2026-08-03; D-439).** `cowork_oi200_perspective_inventory.md` §4 is the ONE home ",
-     "found_at_the_tree": "by hash — the sub-block stands unchanged",
+     "found_at_the_tree": "by its opening only — the same sub-block, amended since",
      "the_sub_blocks_it_matched_first_line_at_the_tree": [
-      1775
+      1669
      ]
     }
    ]
@@ -3855,44 +3817,44 @@
   "the_marked_defense_clauses_imported": {
    "from": "`tools/audit/gen_defense_share.py` → `build()`, called at the tree",
    "the_totals": {
-    "marked_clauses": 34,
-    "characters_those_clauses_hold": 12957,
-    "characters_had_every_clause_been_closed_at_the_next_marked_clause": 51684,
-    "characters_had_every_clause_run_to_its_paragraph_end": 160906,
-    "share_of_the_six_session_start_spans": 12.29,
-    "share_of_the_whole_ordinary_session_start_read": 5.44
+    "marked_clauses": 23,
+    "characters_those_clauses_hold": 6695,
+    "characters_had_every_clause_been_closed_at_the_next_marked_clause": 35032,
+    "characters_had_every_clause_run_to_its_paragraph_end": 79083,
+    "share_of_the_six_session_start_spans": 6.91,
+    "share_of_the_whole_ordinary_session_start_read": 2.91
    },
    "per_span": [
     {
      "name": "Guiding principles",
-     "characters": 26908,
-     "marked_clauses": 7,
-     "characters_those_clauses_hold": 3099,
-     "characters_had_every_clause_been_closed_at_the_next_marked_clause": 12530,
-     "characters_had_every_clause_run_to_its_paragraph_end": 47148,
-     "share_of_this_span": 11.52
+     "characters": 24809,
+     "marked_clauses": 5,
+     "characters_those_clauses_hold": 1763,
+     "characters_had_every_clause_been_closed_at_the_next_marked_clause": 10273,
+     "characters_had_every_clause_run_to_its_paragraph_end": 26181,
+     "share_of_this_span": 7.11
     },
     {
      "name": "The open-items register",
-     "characters": 14816,
-     "marked_clauses": 6,
-     "characters_those_clauses_hold": 3041,
-     "characters_had_every_clause_been_closed_at_the_next_marked_clause": 4015,
-     "characters_had_every_clause_run_to_its_paragraph_end": 4631,
-     "share_of_this_span": 20.53
+     "characters": 12494,
+     "marked_clauses": 4,
+     "characters_those_clauses_hold": 1038,
+     "characters_had_every_clause_been_closed_at_the_next_marked_clause": 1381,
+     "characters_had_every_clause_run_to_its_paragraph_end": 1997,
+     "share_of_this_span": 8.31
     },
     {
      "name": "The decisions register",
-     "characters": 17109,
-     "marked_clauses": 11,
-     "characters_those_clauses_hold": 3345,
-     "characters_had_every_clause_been_closed_at_the_next_marked_clause": 13058,
-     "characters_had_every_clause_run_to_its_paragraph_end": 75156,
-     "share_of_this_span": 19.55
+     "characters": 15287,
+     "marked_clauses": 7,
+     "characters_those_clauses_hold": 1647,
+     "characters_had_every_clause_been_closed_at_the_next_marked_clause": 9968,
+     "characters_had_every_clause_run_to_its_paragraph_end": 34333,
+     "share_of_this_span": 10.77
     },
     {
      "name": "This block",
-     "characters": 5213,
+     "characters": 4321,
      "marked_clauses": 0,
      "characters_those_clauses_hold": 0,
      "characters_had_every_clause_been_closed_at_the_next_marked_clause": 0,
@@ -3901,12 +3863,12 @@
     },
     {
      "name": "Conventions",
-     "characters": 40636,
-     "marked_clauses": 10,
-     "characters_those_clauses_hold": 3472,
-     "characters_had_every_clause_been_closed_at_the_next_marked_clause": 22081,
-     "characters_had_every_clause_run_to_its_paragraph_end": 33971,
-     "share_of_this_span": 8.54
+     "characters": 39181,
+     "marked_clauses": 7,
+     "characters_those_clauses_hold": 2247,
+     "characters_had_every_clause_been_closed_at_the_next_marked_clause": 13410,
+     "characters_had_every_clause_run_to_its_paragraph_end": 16572,
+     "share_of_this_span": 5.73
     },
     {
      "name": "The self-check after every coding exercise",
@@ -3919,8 +3881,8 @@
     }
    ],
    "the_two_denominators": {
-    "the_six_session_start_spans": 105441,
-    "the_whole_ordinary_session_start_read": 238325
+    "the_six_session_start_spans": 96851,
+    "the_whole_ordinary_session_start_read": 229735
    },
    "how_these_relate_to_the_sums_above": "a marked clause lies INSIDE a sub-block, so these values overlap table 2's sums and are never added to them"
   }
