@@ -5,7 +5,8 @@ Usage: python3 -I apply_edit_list.py <edit list> <base folder> <report file>
 ESTABLISHED by the Cowork verification of its pilot, recorded in
 records/cowork/handoff/cowork_handoff_entry_one_thousand_two_hundred_and_ninety_five.md §2,
 within the bound stated there (README, "The applier"). The refusal of a colon in a path was
-added in the first applier run (2026-11-30); it rests on that run's negative test and on the
+added in the first applier run (2026-11-30; made by its second run, commit d048d8c540, its first run
+having stopped before this change); it rests on that run's negative test and on the
 Cowork verification of that run (#19).
 (Former wording, kept (#12): "NOT YET ESTABLISHED (README, "The applier"): nothing may rest on
 this script until a Cowork sitting has verified its pilot (#19).")

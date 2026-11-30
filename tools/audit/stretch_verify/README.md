@@ -18,7 +18,7 @@
 > established once, then staged and run by every verifying sitting instead of being rewritten each time. Until the
 > establishment below has been run and recorded in a handoff entry, nothing may rest on these scripts (#19).")*
 >
-> *(Brought up to date 2026-11-30 in the first applier run: the applier, `apply_edit_list.py`, is established (see
+> *(Brought up to date 2026-11-30 in the first applier run (its second run, commit `d048d8c540`): the applier, `apply_edit_list.py`, is established (see
 > The applier below), and `rebuild.py` is removed, its job done by the applier. The folder now holds seven files, six
 > scripts and this README; the paragraph above, which says "the seven files", was written when it held `rebuild.py`
 > and not yet the applier.)*
@@ -35,7 +35,7 @@ arguments; none has a repository path built in.
 | `treediff.py` | compares pairs of tree objects, one level each, printing the entries that differ |
 | `blobhash.py` | the git blob identity of files as they are, with size, line-feed count and carriage-return flag |
 | `blobout.py` | writes a blob's content (hash recomputed first) to a file, e.g. the Task 2 commit's reading file |
-| `rebuild.py` | **Removed 2026-11-30** in the first applier run, by the transition in *The applier* below; `apply_edit_list.py` does its job. Former row, kept (#12): "rebuilds the reading file from a committed base blob and the instruction's own text; optionally compares with the file on disk" |
+| `rebuild.py` | **Removed 2026-11-30** in the first applier run (its second run, commit `d048d8c540`), by the transition in *The applier* below; `apply_edit_list.py` does its job. Former row, kept (#12): "rebuilds the reading file from a committed base blob and the instruction's own text; optionally compares with the file on disk" |
 | `counts.py` | the six standard line counts, *as proposed*, any record names given, and added/deleted lines against other files |
 | `apply_edit_list.py` | applies an edit list (one family ruling's edits) to the files under a base folder; refuses the whole list unless each current text is found exactly once; writes a short report. **Established**: see *The applier* below (former wording, kept: "**Not yet established**: see *The applier* below") |
 
@@ -89,7 +89,7 @@ Unlike the other scripts in this folder, it writes files: the changed files unde
 
 **It absorbs `rebuild.py` (Ruling 1 (b), #6), by a declared transition (#23).** `rebuild.py` stands, unchanged, until the applier is established. It is then removed in the first applier run after that, and this section and the `rebuild.py` row are updated in the same commit. Until then the two stand side by side, and only `rebuild.py` may be relied on.
 
-**Established, and the transition done** (2026-11-30, the first applier run). The pilot was verified at the objects by the Cowork sitting whose handoff entry is `records/cowork/handoff/cowork_handoff_entry_one_thousand_two_hundred_and_ninety_five.md`, within the bound stated in its §2. `rebuild.py` was removed in the first applier run, under the standing applier-run instruction `records/cc/instructions/cc_instruction_applier_run_standing_2026_11_30.md`, in the same commit as this paragraph. The same commit made the applier refuse a colon in a path (a Windows drive prefix such as `C:`), with a negative test in that run, and stated in the applier's docstring the two places where a run that does not end "applied" can still leave files changed. The heading of this section formerly read *"(written 2026-11-28 by the pilot; NOT YET ESTABLISHED)"*; the three paragraphs above are kept as they stood.
+**Established, and the transition done** (2026-11-30, the first applier run, in its second run, commit `d048d8c540`; its first run stopped before this change). The pilot was verified at the objects by the Cowork sitting whose handoff entry is `records/cowork/handoff/cowork_handoff_entry_one_thousand_two_hundred_and_ninety_five.md`, within the bound stated in its §2. `rebuild.py` was removed in the first applier run (its second run), under the standing applier-run instruction `records/cc/instructions/cc_instruction_applier_run_standing_2026_11_30.md`, in the same commit as this paragraph. The same commit made the applier refuse a colon in a path (a Windows drive prefix such as `C:`), with a negative test in that run, and stated in the applier's docstring the two places where a run that does not end "applied" can still leave files changed. The heading of this section formerly read *"(written 2026-11-28 by the pilot; NOT YET ESTABLISHED)"*; the three paragraphs above are kept as they stood.
 
 ## Limits — where the scripts STOP or do not reach
 
