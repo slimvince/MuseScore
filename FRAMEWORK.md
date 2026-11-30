@@ -215,8 +215,21 @@ the key signature as a weak prior per C-2.
 
 Per harmonic span: the tonality; the chord as degree, quality, figure and applied target; the
 chord-tone assignment for every sounding note; and the rivals with their mass. Per phrase end: the
-cadence and its type. Over the whole: the phrase and section grouping, the chord symbols as a derived
-view, the figured bass, and the harmonic rhythm.
+cadence, with its type in each declared cadence vocabulary. Over the whole: the phrase and section
+grouping, the chord symbols as a derived view, the figured bass, the harmonic rhythm, the modal counts
+per key area, and the catalog matches.
+
+**★ AMENDED ON THE USER'S RULINGS OF 2026-11-03, 2026-11-06, 2026-11-07 AND 2026-11-29, WITH THE FORMER WORDING
+PRESERVED IN PLACE (#12.)** Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_type_sitting.md`,
+Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_06_l3_catalog_key_sitting.md`, Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_11_07_l3_modal_counts_family_sitting.md` and Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_10_sitting.md`, with the wording ratified by
+Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_2_sitting.md` (items 3
+and 7), written by the applier run on `records/cowork/edit_lists/edit_list_l3_act_second_2026_11_30.md`. **THE FORMER
+WORDING WAS:** *"Per harmonic span: the tonality; the chord as degree, quality, figure and applied target; the
+chord-tone assignment for every sounding note; and the rivals with their mass. Per phrase end: the cadence and its
+type. Over the whole: the phrase and section grouping, the chord symbols as a derived view, the figured bass, and the
+harmonic rhythm."* — the paragraph whole.
 
 ### 3.3 What it explicitly does not depend on
 
@@ -340,6 +353,8 @@ only for input this analysis does not take:**
     eligible note;
   - per slice, the **lowest sounding pitch** of its sounding set, published under that name (Ruling 2 of
     the 2026-10-08 structural-bass record);
+  - per slice, the **highest sounding pitch** of its sounding set, published under that name (Ruling 2 of
+    the 2026-11-03 cadence-features record);
   - a **restatement relation** over the notes (Ruling 1 of the 2026-11-03 thematic-parallelism record);
   - per slice, the **spelled intervals** above its lowest sounding pitch (Ruling 1 of the 2026-11-03
     figured-bass record);
@@ -377,6 +392,20 @@ of the 2026-10-08 structural-bass record); per change point, its **metric streng
 the **notated boundary evidence** at it: bar line, fermata, rest, repeat sign, double bar; the **local cadence
 cues**: a falling-fifth or rising-fourth bass motion, a leading-tone resolution, the sounding together of the
 fourth and seventh degrees of a candidate tonality in the approach."* — the list's five bullets, in order.
+
+**★ AMENDED ON THE USER'S RULINGS OF 2026-11-03 AND 2026-11-29, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)**
+Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_features_sitting.md`, with the wording
+ratified by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_2_sitting.md`
+(item 8), written by the applier run on `records/cowork/edit_lists/edit_list_l3_act_second_2026_11_30.md`. **THE FORMER
+WORDING WAS:** *"the ordered, covering, gapless and non-overlapping list of **slices** — the stretches between
+consecutive change points, where a change point is every onset **and every release** of an eligible note; per slice,
+the **lowest sounding pitch** of its sounding set, published under that name (Ruling 2 of the 2026-10-08
+structural-bass record); a **restatement relation** over the notes (Ruling 1 of the 2026-11-03 thematic-parallelism
+record); per slice, the **spelled intervals** above its lowest sounding pitch (Ruling 1 of the 2026-11-03 figured-bass
+record); per change point, its **metric strength class**; per change point, the **notated boundary evidence** at it:
+bar line, fermata, rest, repeat sign, double bar; the **local cadence cues**: a falling-fifth or rising-fourth bass
+motion, a leading-tone resolution, the sounding together of the fourth and seventh degrees of a candidate tonality in
+the approach."* — the list's seven bullets, in order.
 
 **Why a layer.** The alternative is a grid, and the ledger records what a grid does: a context window
 defined as a fixed number of beats does not respect harmonic or metrical boundaries, so evidence
@@ -490,12 +519,21 @@ mechanisms:**
 
 - **Question:** given a settled tonal reading, what else does a harmonic analysis of this music say?
 - **Consumes:** L2's published facts, plus L0's and L1's. **It may not consume anything L2 did not
-  publish, and it may not revise L2.**
-- **Publishes:** the **cadence** at each phrase end, with its type; the **phrase and section
+  publish, and it may not revise L2.** It also reads the **catalog of named progressions**, as fixed
+  reference knowledge L3 reads and not input about the piece, so §3.1's "And nothing else", which
+  concerns the notated record of the music under analysis, is not read against it (Ruling 1 of the
+  2026-11-06 catalog-key record).
+- **Publishes:** the **cadence** at each phrase end, with its type in each declared cadence vocabulary,
+  none principal (Ruling 2 of the 2026-11-03 cadence-type record); the **phrase and section
   grouping**; the **chord symbol** — root (spelled), with its pitch class, quality and bass note; the
   **figured bass**; the **harmonic rhythm**; the **form-function names** (Ruling 3 of the 2026-11-03
   sections record); the **key areas** (Ruling 1 of the 2026-11-03 key-areas record); the **pivot
-  label** (Ruling 1 of the 2026-11-03 pivot-label record).
+  label** (Ruling 1 of the 2026-11-03 pivot-label record); the **catalog matches** — which entries of
+  the catalog of named progressions fit which stretches of L2's decided chords (Ruling 1 of the
+  2026-11-06 catalog-key record); the **modal counts** per key area, with no mode label (Ruling 1 of
+  the 2026-11-07 modal-counts record, as Ruling 1 of surface 10 of the L3 ratification act widened it);
+  per slice, the **chord member of the lowest sounding note**, named apart from the chord symbol's bass
+  note (Ruling 1 of the 2026-11-08 bass-role record).
 
 **★ AMENDED 2026-11-28 ON THE USER'S RULINGS OF 2026-11-03, WITH THE FORMER WORDING PRESERVED IN PLACE
 (#12.)** Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_chord_symbol_sitting.md`, Ruling 3 of
@@ -505,6 +543,21 @@ mechanisms:**
 `records/cc/instructions/cc_instruction_l3_application_2026_11_08.md` (Task 4). **THE FORMER WORDING WAS:**
 *"**Publishes:** the **cadence** at each phrase end, with its type; the **phrase and section grouping**; the
 **chord symbol** — root pitch class, quality and bass note; the **figured bass**; the **harmonic rhythm**."*
+
+**★ AMENDED ON THE USER'S RULINGS OF 2026-11-03, 2026-11-06, 2026-11-07, 2026-11-08 AND 2026-11-29, WITH THE FORMER
+WORDING PRESERVED IN PLACE (#12.)** Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_type_sitting.md`,
+Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_06_l3_catalog_key_sitting.md`, Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_11_07_l3_modal_counts_family_sitting.md` with Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_10_sitting.md`, and Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_11_08_l3_bass_role_per_event_group_sitting.md`, with the wording ratified by
+Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_2_sitting.md` (items 3
+to 6), written by the applier run on `records/cowork/edit_lists/edit_list_l3_act_second_2026_11_30.md`. **THE FORMER
+WORDING WAS:** *"**Consumes:** L2's published facts, plus L0's and L1's. **It may not consume anything L2 did not
+publish, and it may not revise L2.** **Publishes:** the **cadence** at each phrase end, with its type; the **phrase
+and section grouping**; the **chord symbol** — root (spelled), with its pitch class, quality and bass note; the
+**figured bass**; the **harmonic rhythm**; the **form-function names** (Ruling 3 of the 2026-11-03 sections record);
+the **key areas** (Ruling 1 of the 2026-11-03 key-areas record); the **pivot label** (Ruling 1 of the 2026-11-03
+pivot-label record)."* — the *Consumes* and *Publishes* lines, in order.
 
 **Why cadence type is here while the cadence cues are at L1.** A cadence type is a claim about what
 the decided chords do at a decided phrase end. One study takes the cadence category as already given
@@ -518,10 +571,23 @@ for one fact and a second chance to disagree with it — which is exactly the in
 systems that predict the parts of a chord label independently (§9, DP-A).
 
 **Why the phrase reading is a decision here and its evidence is a fact at L1.** The notated phrase
-evidence — fermata, rest, repeat, double bar — is read at L1. Which of those are phrase ends, and how
-they group into sections, is decided here, because the decisive further evidence is cadential. Note
-that defining a phrase span by its cadence and then aligning cadences to that span is circular; the
-span's boundaries come from the notated cues, and the cadence is aligned to them.
+evidence — fermata, rest, repeat, double bar — is read at L1. Where phrases end, at a notated cue or not,
+and how they group into sections, is decided here, because the decisive further evidence is cadential.
+Note that defining a phrase span by its cadence and then aligning cadences to that span would be
+circular. It is not, because the cadential evidence weighed at a candidate position reads only L2's
+decided spans and never a phrase end (L3-S9 (ii)): the notated cues lead among the evidence, a boundary
+may fall where the page marks nothing, and the cadence is aligned to the boundaries so decided (Rulings
+1 and 2 of the 2026-11-02 phrase-ends record).
+
+**★ AMENDED ON THE USER'S RULINGS OF 2026-11-02 AND 2026-11-29, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)**
+Rulings 1 and 2 of `records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_ends_sitting.md`, with the wording
+ratified by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_2_sitting.md`
+(item 2), written by the applier run on `records/cowork/edit_lists/edit_list_l3_act_second_2026_11_30.md`. **THE FORMER
+WORDING WAS:** *"**Why the phrase reading is a decision here and its evidence is a fact at L1.** The notated phrase
+evidence — fermata, rest, repeat, double bar — is read at L1. Which of those are phrase ends, and how they group into
+sections, is decided here, because the decisive further evidence is cadential. Note that defining a phrase span by its
+cadence and then aligning cadences to that span is circular; the span's boundaries come from the notated cues, and the
+cadence is aligned to them."* — the paragraph whole.
 
 ### The second axis — voice leading, and why it is an axis rather than a layer
 

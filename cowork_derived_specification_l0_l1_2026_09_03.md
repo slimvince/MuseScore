@@ -1441,6 +1441,11 @@ slice's lowest sounding pitch — so that a consumer can read the motion of the 
   pitch. Not falsified by: the same set being published for two slices with different event sets.
 - *Reworded under Ruling 74 (§3cc): the anchor named as Ruling 42 (§3aw) reserves the word *bass* for
   L3; the derived wording stands at the derivation, S-49.*
+- *Amended by Ruling 1 of cowork_rulings_2026_11_03_l3_figured_bass_sitting.md (OQ-L3-7) — the spelled intervals
+  above the lowest sounding pitch per slice.* "L1 publishes, at every slice, the spelled intervals above its lowest
+  sounding pitch." Since that ruling, the interval content this statement publishes at Y and at Z is the semitone form
+  of the spelled intervals S-50 publishes for those two slices; both are L1's, one producer (D-100). S-49's statement,
+  Premise and Falsifier are unchanged.
 
 ### 3.7 Face (g) — the form of what is published, and the bar on deciding
 

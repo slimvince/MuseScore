@@ -15,6 +15,22 @@
 > questions of §4 stand with their ANSWERED marks where a ruling answered them (OQ-L3-2, OQ-L3-3, OQ-L3-4, OQ-L3-5, OQ-L3-6, OQ-L3-7, OQ-L3-8 and OQ-L3-10) and open
 > otherwise. Apart from the wordings marked *text ratified*, nothing in this file is ratified; the ratification act
 > over the file is the user's, on a decision surface over this text.
+>
+> **★ THE L3 RATIFICATION ACT, 2026-11-29, SURFACE BY SURFACE — added by the applier run on
+> `records/cowork/edit_lists/edit_list_l3_act_second_2026_11_30.md`.** This file's statements and sections have since
+> been through the L3 ratification act's eleven surfaces, set by
+> `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_granularity_sitting.md`: faces (a) to (h); the
+> statements added by the L3 family rulings, on surfaces 9 and 10; and §0, §1, §2, §4, §5 and the *Notes*, on surface 11,
+> in two parts. The records are `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_a_sitting.md` to
+> `…_face_h_sitting.md`, `…_surface_9_sitting.md` (no question was put on surface 9, and its record holds no new
+> ruling), `…_surface_10_sitting.md`, `…_surface_11_part_1_sitting.md` and `…_surface_11_part_2_sitting.md`. The
+> amendments and staleness fixes those records name are written in place by the applier runs on
+> `records/cowork/edit_lists/edit_list_l3_act_first_surface_9_2026_11_30.md` and on the list named above, each mark
+> naming the record that ordered it, every former wording kept (#12). **One sentence is held out:** L3-S30's Defense
+> sentence on `V6 V65` stays as written and unratified, and goes with audit finding 9 to the whole-architecture
+> coherence review (face (f) Ruling 1). The *Ruled* lines beside L3-S11 and L3-S13 that say those statements stand as
+> derived until ratified with them are discharged by face (b) Ruling 1. The sentences above that say nothing in this
+> file is ratified are kept as the record of the state before the act. (added; staleness fix, not shown, under the user's rule of 2026-09-22; records/cowork/edit_lists/edit_list_l3_act_second_2026_11_30.md, Edit 60)
 
 ---
 
@@ -35,7 +51,7 @@ tonality; *bar* is the metric unit; bare *score* is a musical score, and the num
 | **IC-L1** | The ratified L0/L1 specification, cut for this session (`the_l0_l1_specification_the_input_contract.md`). Its statements are cited **IC-L1 S-n**. Given. |
 | **IC-L2** | The ratified L2 specification, cut for this session (`the_l2_specification_the_input_contract.md`). Its statements are cited **L2-Sn**. Given. |
 | **Event, onset, release, change point, slice, sounding set** | As IC-L1 §0 defines them. A change point is an onset or release of an eligible event. A slice is the half-open stretch between consecutive change points. |
-| **Working span** | The stretch of music the caller asks the analysis to read (IC-L1 S-32; L2-S48). |
+| **Working span** | The stretch of music the caller asks the analysis to read (IC-L1 S-32; L2-S48). When L3 asks for more music, the layers beneath read and publish over an enlarged span; L3 reads that publication as evidence, and L3's working span stays the caller's, the only span L3 publishes over (L3-S40). (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 3) |
 | **Harmonic span** (or *span*) | One stretch of L2's segmentation, carrying one tonality and one chord (charter; IC-L2 §0). |
 | **Chord, as L2 decides it** | Four fields (IC-L2 §0): **degree** (with alteration), **quality**, **figure** (which chord member is in the bass, together with the seventh or other added members), **applied target** (a chain, possibly empty). |
 | **Structural bass** | The chord member L2's figure names as the bass of a span. By L2-S28 it is not necessarily the lowest pitch sounding at any slice of the span. |
@@ -50,8 +66,8 @@ tonality; *bar* is the metric unit; bare *score* is a musical score, and the num
 | **Phrase end** | The last moment of a phrase as L3 decides it, given as a position in the record (a change point or span edge). |
 | **Cadential arrival** | The position at which the final harmony of a cadential progression begins. It lies at or before the phrase end it closes, and need not coincide with it (L3-S10). |
 | **Elided phrase boundary** | A position that is both the cadential arrival closing one phrase and the beginning of the next phrase. |
-| **Section** | A group of consecutive phrases that L3 publishes as a unit of the grouping. Sections may nest. |
-| **Figured bass** | In this file: the thoroughbass figures (the intervals above a bass, with accidentals, and with suspension and resolution figures) describing the harmony L2 decided, published by L3. It is distinct from the **composer's figures**, the figures the notation itself carries. IC-L1 S-8 makes those annotation. |
+| **Section** | A run of consecutive units of the phrase reading (phrases, and the stretches between them, L3-S12) that L3 publishes as a unit of the grouping. Sections nest as L3-S22 states. (was: "A group of consecutive phrases that L3 publishes as a unit of the grouping. Sections may nest."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md, Ruling 3; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.1, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 1) |
+| **Figured bass** | In this file: the thoroughbass figures (the intervals above a bass, with accidentals, and with suspension and resolution figures) published by L3 in two forms: the span figure, describing the harmony L2 decided (L3-S25), and the figure at the continuo grain, giving what sounds above each bass note (L3-S28). (was: "describing the harmony L2 decided, published by L3"; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.2, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 2) It is distinct from the **composer's figures**, the figures the notation itself carries. IC-L1 S-8 makes those annotation. |
 | **Harmonic rhythm** | The pattern in time of the changes of harmony. Its published form is L3-S30. |
 | **Exemplar 1, 2, 3** | The staged files of the brief §3.2. Exemplar 1 is `K545-1.mscx` with its inline analysis. Exemplar 2 is `analysis_DT.txt`, a second analysis of the same movement. Exemplar 3 is `op01n08a.mscx` with its inline analysis and its notated figures. They are **met as cases and never counted**. |
 | **FACT / THEORY / CONJECTURE / RULED** | **This session fetched no paper.** Every FACT from the literature is therefore a *relayed* FACT: stated in pack member 08's extract, which records that it was read at the object. It is labelled **FACT (relayed, 08)**. A FACT read at a staged file is labelled **FACT at the file**. **THEORY** is established published theory, and none of its sources was fetched this session, which each THEORY label says. **CONJECTURE** is this session's own reasoning. **RULED** is a claim fixed by the charter or by one of the two input-contract files, cited by its identifier. |
@@ -86,14 +102,16 @@ and L2 publish, in what form does it publish each fact and its uncertainty, and 
 
 **Finding on the decomposition.** Faces (a) to (h) work as a checklist, and every face receives
 statements in §3. Five things the faces leave out, or split in a way that hides something, are
-recorded here and repeated in §7.
+recorded here; the derivation's §7 repeats them, with three more (§5 below). (was: "recorded here and repeated in §7."; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.6, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 6)
 
 1. **L3 holds two kinds of fact, and the faces mix them.** The chord symbol, the figured bass and the
    harmonic rhythm (faces (a), (e), (f)) are *views*: deterministic functions of L2's decided facts and
    of L0 and L1 facts. The phrase ends and the section grouping (faces (b), (d)) are *decisions* that L3
    makes among rivals. The cadence type (face (c)) is a view of L2's chords, read at a position that an
-   L3 decision fixes. Face (g) therefore splits in two: a view inherits all its uncertainty from L2
-   (L3-S34), and a decision adds uncertainty of its own (L3-S35).
+   L3 decision fixes. Face (g) therefore splits in three: a view inherits all its uncertainty from L2
+   (L3-S34); a view read at a position an L3 decision fixes also carries that decision's uncertainty,
+   its mass composed with L3's phrase readings (L3-S34, as face (g) Ruling 1 of the L3 ratification act
+   amended it); and a decision adds uncertainty of its own (L3-S35). (was: "Face (g) therefore splits in two: a view inherits all its uncertainty from L2 (L3-S34), and a decision adds uncertainty of its own (L3-S35)."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.4, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 4)
 2. **A phrase end and a cadential arrival are two positions, not one.** Face (b) asks where a phrase
    ends and face (c) asks for the cadence. The charter's alignment rule couples the two. Exemplar 1
    places a cadence label at one chord and the phrase-end sign at a later one (bars 11 and 12, and
@@ -103,8 +121,9 @@ recorded here and repeated in §7.
    Face (c) asks *which cadence types are read* as though one answer existed. The published traditions
    differ on whether an inverted-dominant close, a plagal close and a deceptive close are cadences at
    all. This is written at L3-S17 and OQ-L3-2.
-4. **The charter's boundary table has no L0 → L3 row**, although L3's consume line names L0. L3-S37
-   reads the consume line as governing.
+4. **The charter's boundary table had no L0 → L3 row**, although L3's consume line names L0. The row is
+   in the table since 2026-11-28 (boundaries Ruling 1), and the consume line remains the governing text
+   (L3-S37). (was: "**The charter's boundary table has no L0 → L3 row**, although L3's consume line names L0. L3-S37 reads the consume line as governing."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.5, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 5)
 5. **Harmonic rhythm risks being a second home for L2's segmentation.** The faces do not say what
    harmonic rhythm adds beyond the span list. L3-S30 answers that, so the segmentation is not published
    twice.
@@ -276,11 +295,12 @@ expresses neither. Both stay on L2's chord, which the chord symbol stands beside
   receives a root; if any elaboration's pitch changes a chord symbol with L2's chord fields held fixed;
   or if a silent span carries a root. **Not falsified by:** a display layer showing its own respelling.
 
-**L3-S6. Chord-symbol rivals are read off L2's rivals, one for each published L2 span-rival, rival
-object and whole reading. L2 rivals that give the same chord symbol over the same stretch (same start,
-same end) are merged into one chord-symbol rival, whose mass is the sum of theirs and which references
-each of them. The principal chord symbol of a stretch is always the one read off L2's principal
-reading, even where a merged rival carries more mass.**
+**L3-S6. Chord-symbol rivals are read off L2's span-rivals, one for each published span-rival. Span-rivals
+that give the same chord symbol over the same stretch (same start, same end) are merged into one
+chord-symbol rival, whose mass is the sum of their marginals (L3-S34) and which references each of them.
+Each chord-symbol rival also references the L2 rival objects and whole readings that contain it, as
+explanation; their mass is not added again. The principal chord symbol of a stretch is always the one
+read off L2's principal reading, even where a merged rival carries more mass.** (was: "Chord-symbol rivals are read off L2's rivals, one for each published L2 span-rival, rival object and whole reading. L2 rivals that give the same chord symbol over the same stretch (same start, same end) are merged into one chord-symbol rival, whose mass is the sum of theirs and which references each of them."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_a_sitting.md, Ruling 2)
 - *Defense.* The chord symbol forgets the tonality and the applied target (L3-S5 (iv)). Readings that
   differ only there therefore share one symbol. Relative major and minor name the same collection, so
   the chord read under one is the chord read under the other [FACT — ledger C11]. Exemplar 2 bar 41
@@ -307,8 +327,10 @@ reading, even where a merged rival carries more mass.**
 - *Falsifier.* CODE. **Observable:** chord-symbol rivals over a pivot span and over a span with
   tonicisation-against-modulation rivals. **Decision rule:** falsified if two rivals with identical
   stretch and identical symbol are published separately; if a merged rival's mass differs from the sum
-  of the L2 masses it references; or if the principal chord symbol differs from the one read off L2's
-  principal reading. **Not falsified by:** a merged rival's mass exceeding the principal symbol's mass.
+  of the marginals of the span-rivals it merges, or if the mass of a rival object or whole reading is
+  added to a marginal that already contains it; or if the principal chord symbol differs from the one
+  read off L2's principal reading. **Not falsified by:** a merged rival's mass exceeding the principal
+  symbol's mass. (was: "if a merged rival's mass differs from the sum of the L2 masses it references"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_a_sitting.md, Ruling 2)
 - *Recorded (records/cowork/rulings/cowork_rulings_2026_11_03_l3_chord_symbol_sitting.md, §2 (i)).* Stands as derived — recorded by the record as this side's derivation, not ruled; challengeable.
   > L3-S6's merging rule stands as derived; DP-N is not decided here.
 
@@ -368,8 +390,9 @@ absent phrase end.**
   cannot be restricted to L2's harmonic boundaries either.
 - *Source class.* Given — charter (it is decided here, with mass) and IC-L1 (absent is not absent).
   Derived (the candidate set).
-- *Status.* Settled, with one charter question open: how the charter's *"the span's boundaries come
-  from the notated cues"* reads at an elision with no cue (OQ-L3-3 ★).
+- *Status.* Settled. OQ-L3-3 is answered: a phrase end may fall at a cadence with no notated cue
+  (phrase-ends record, Ruling 2). That ruling also orders the charter sentence quoted in the former
+  wording to be reworded; the rewording is the charter's own act. (was: "Settled, with one charter question open: how the charter's *"the span's boundaries come from the notated cues"* reads at an elision with no cue (OQ-L3-3 ★)."; records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_ends_sitting.md, Ruling 2; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_b_surface_2026_11_29.md §5, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md §2 item 1)
 - *Premise.* The evidence of L3-S9 separates phrase ends from other positions well enough for a fitted
   model to rank them. **False-negative path:** a phrase end with no notated cue and no cadential
   evidence (an open, non-cadential phrase ending). It gets low mass and appears only as a rival.
@@ -385,7 +408,7 @@ absent phrase end.**
   > - **D-481**, at its L3 home: no marker is a phrase end unconditionally.
   > - **D-477** survives only in the narrower reading, as a rule on the cue evidence computed from the written page, and not on the L3 decision, which uses cadential evidence (L3-S9 (ii)) [this side's reading, put to the user on the surface].
 
-**L3-S9. The evidence bearing on a phrase end at a candidate position p falls into four families.**
+**L3-S9. The evidence bearing on a phrase end at a candidate position p falls into five families.** (was: "four families"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2)
 (i) **L1's notated evidence at and near p:** the boundary flags with their scope (FERMATA,
 REST-BEGINS by voice, ALL-SILENT, REPEAT, BAR-LINE with its type, TIME-SIGNATURE-CHANGE,
 KEY-SIGNATURE-CHANGE, BREATH-MARK, CAESURA, TEMPO-CHANGE); the positioned marks list, including section
@@ -395,7 +418,7 @@ strength class. (ii) **Cadential-progression evidence read off each L2 reading:*
 spans ending at or just before p form a cadential progression in their tonality, as L3-S16 describes
 it. It is computed with no phrase end as input. (iii) **A phrase-length term** on the distance in bars
 from the preceding phrase end. (iv) **Slurs and dynamics from L0**, which enter only if a held-out
-measurement repays them. Each family enters as fitted terms, and none is a rule.
+measurement repays them. (v) **Two further terms read off published facts:** the restatement relation L1 publishes over the notes (thematic-parallelism record, Ruling 1), and the acceleration of harmonic rhythm before p, read from L2's published boundaries, which enters only if a held-out measurement repays it (phrase-units record, Ruling 2 item d). (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2) Each family enters as fitted terms, and none is a rule.
 - *Defense.* (i) is L1's published list [RULED — IC-L1 S-39, S-41, S-50, beside S-39 Rulings 48, 49,
   50, 61]. The charter routes *"Notated phrase evidence"* from L1 to L3 [RULED — charter, contract
   table]. The fermata delineates the phrase and not necessarily the exact arrival [FACT (relayed, 08)
@@ -418,19 +441,19 @@ measurement repays them. Each family enters as fitted terms, and none is a rule.
   term and not a rule, by the same argument L2-S7 makes for harmonic rhythm [RULED — L2-S7, charter's
   "a hard constraint lets one wrong answer delete the other question's right one"]. (iv) IC-L1 admits
   neither a dynamic nor a slur as boundary evidence at L1, and leaves *"if measured to help"* to the
-  consumer's measurement [RULED — IC-L1 beside S-39, Ruling 50]. L0 supplies both [RULED — IC-L1 S-7].
+  consumer's measurement [RULED — IC-L1 beside S-39, Ruling 50]. L0 supplies both [RULED — IC-L1 S-7]. (v) is the two rulings named. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2)
 - *Source class.* Given — IC-L1 (what (i) contains) and charter ((ii) as cadential). Derived (the
   four families, non-circularity, (iii)). *Measured* (every weight; whether (iv) enters), UNESTABLISHED.
 - *Status.* Settled in shape. **Open** on values (OQ-L3-11).
-- *Premise.* The four families carry most of what separates phrase ends. **False-negative path:**
+- *Premise.* The five families carry most of what separates phrase ends. (was: "four families"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2) **False-negative path:**
   thematic parallelism, a grouping cue of its own [THEORY — Lerdahl & Jackendoff's parallelism rule; no
   source fetched], whose published computational form lacks a clear definition of similarity [FACT
   (relayed, 08) — Hamanaka et al. 2013, p. 210]. L1 publishes it as a restatement relation over the notes, which the phrase-end evidence may read (OQ-L3-5
   ANSWERED — thematic-parallelism record, Ruling 1). (was: "No layer beneath publishes it (OQ-L3-5)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_thematic_parallelism_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_application_release_edit_order_2026_11_14.md)
 - *Falsifier.* CODE. **Observable:** the inputs of the phrase model's terms. **Decision rule:**
   falsified if any term reads a quantity not published by L0, L1 or L2; if the cadential-progression
-  term at p reads a phrase end; or if a slur or dynamic enters a fitted term before a held-out
-  measurement admits it. **Not falsified by:** a fitted weight near zero on any family.
+  term at p reads a phrase end; or if a slur, a dynamic or the harmonic-rhythm term enters a fitted term
+  before a held-out measurement admits it. **Not falsified by:** a fitted weight near zero on any family. (was: "if a slur or dynamic enters a fitted term before a held-out measurement admits it"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2)
 - *Beside L3-S9 (records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_units_sitting.md, Ruling 2).*
   > **c.** Rows 36.74 (i) and 36.146 — the phrase-length term (L3-S9 family (iii)) is in the model from the start as a fitted weight; the old text's own words *"they raise accuracy"* are the reason to suspect a gain (the 2026-10-07 ruling); its costs answered by L3-S14 and #20 and, on this side's reading, by Ruling 1's whole-span decision. Metric parallelism goes with item k. Algorithm: changes against the old documents, which deferred it.
 - *Beside L3-S9 (records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_units_sitting.md, Ruling 2).*
@@ -440,7 +463,7 @@ measurement repays them. Each family enters as fitted terms, and none is a rule.
 - *Beside L3-S9 (records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_units_sitting.md, Ruling 2).*
   > **h.** Rows 8.45 (ii), 57.259 — the notated evidence and its scope stay at L1 (relayed through L3-S9 (i)); L3 does not copy them onto its units (#6); on this side's reading D-485 loses its subject at L3 under Ruling 1. Documentation only.
 - *Beside L3-S9 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_thematic_parallelism_sitting.md, Ruling 1).*
-  > L3-S9's phrase-end evidence (premise at lines 394–397) may read it
+  > L3-S9's phrase-end evidence (premise at lines 394–397) may read it *[lines of the derivation; in this file, L3-S9's premise]* (added; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_b_surface_2026_11_29.md §5, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md §2 item 2)
 
 **L3-S10. A phrase end and its cadential arrival are published as two positions. The phrase end is the
 last moment of the phrase as L3 decides it. The cadential arrival is the start of the L2 harmonic span
@@ -498,7 +521,7 @@ that position.**
   if the arrival span is owned by both units or by neither, or if the closing phrase loses its cadence.
   **Not falsified by:** a rival reading the position as an ordinary phrase end with no elision.
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_units_sitting.md, Ruling 2).* Stands as derived.
-  > L3-S11 and L3-S13 have no DIFFERS rows and stand as derived until ratified with their statements.
+  > L3-S11 and L3-S13 have no DIFFERS rows and stand as derived until ratified with their statements. *Discharged by records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 1.*
 
 **L3-S12. The phrase reading tiles the working span. Its units are phrases and the stretches that lie
 between phrases (a post-cadential codetta, an introduction before the first phrase). Each unit carries
@@ -539,7 +562,7 @@ from L2's rivals and L3's own model as L3-S35 states.**
   readings differing only in one phrase end's position cannot both appear. **Not falsified by:** a
   rival below a declared cut-off being withheld with its mass published.
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_units_sitting.md, Ruling 2).* Stands as derived.
-  > L3-S11 and L3-S13 have no DIFFERS rows and stand as derived until ratified with their statements.
+  > L3-S11 and L3-S13 have no DIFFERS rows and stand as derived until ratified with their statements. *Discharged by records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 1.*
 
 **L3-S14. Every weight of the phrase model is fitted from annotated phrase boundaries, held out by
 piece, with its capacity declared before the fit, on licence-clear music only. No value is given here.**
@@ -618,8 +641,8 @@ status.**
 (1) the arrival position (L3-S10) and its metric strength class (IC-L1 S-35); (2) the chords of the
 progression's last spans, normally the final, the penultimate and, where present, the pre-dominant
 span, each with L2's four fields, in the arrival span's tonality, with the chord symbols of L3-S1;
-(3) the relation of the arrival's tonality to the tonality before the phrase (the same, or a change, by
-degree); (4) the suspensions and appoggiaturas sounding at the arrival or on the penultimate chord, as
+(3a) the relation of the arrival's tonality to the tonality of the phrase's first span; (3b) its relation to the
+tonality of the last span before the phrase (each the same, or a change, by degree) (was: "(3) the relation of the arrival's tonality to the tonality before the phrase (the same, or a change, by degree)"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md, Ruling 2); (4) the suspensions and appoggiaturas sounding at the arrival or on the penultimate chord, as
 L2 assigns them (a 4–3 over the dominant, for example); (5) whether the phrase end is elided (L3-S11);
 (6) **the scale degree of the highest sounding pitch at the arrival, read off the highest sounding pitch per slice that L1 publishes (OQ-L3-4 ANSWERED — cadence-features
 record, Ruling 2).** (was: "which carries a named reason ("not computable: no layer beneath publishes it") until OQ-L3-4 is ruled."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_features_sitting.md, Ruling 2; staleness fix shown, ratification_surfaces/cowork_l3_application_release_edit_order_2026_11_14.md)
@@ -656,12 +679,12 @@ record, Ruling 2).** (was: "which carries a named reason ("not computable: no la
   > **The D-599 test of the six 2026-11-02 rulings, for L3-S16 (entry 484 §2 item 2), recorded as derivation, ratified with Ruling 1:** feature (1) is at a phrase end L3 has decided (phrase-ends Ruling 1; cadence-placement Ruling 1); feature (5) rests on the same decided end; feature (2) reads L2's decided chords (cadence-placement Ruling 2 item a); a cadence at a rival phrase reading's end is published as cadence-placement Ruling 1 says; nothing in the six touches feature (4). Documentation only.
 - *Beside L3-S16 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_features_sitting.md, Ruling 1).*
   > **Carried, UNSETTLED (not decided by this ruling):**
-  > - Feature (3)'s wording: "the tonality before the phrase" may mean the end of the preceding unit (now possibly a codetta or introduction, phrase-units Ruling 1) or the phrase's own opening, which can differ (phrase-units Ruling 2 item g). For the application act to bring back to the user.
-  > - Whether a cadence's chords also carry L2's rival chord readings; L3-S16 says *"with L2's four fields"* and no ruling read settles principal-only.
+  > - Feature (3)'s wording: "the tonality before the phrase" may mean the end of the preceding unit (now possibly a codetta or introduction, phrase-units Ruling 1) or the phrase's own opening, which can differ (phrase-units Ruling 2 item g). For the application act to bring back to the user. *Answered by records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md, Ruling 2.*
+  > - Whether a cadence's chords also carry L2's rival chord readings; L3-S16 says *"with L2's four fields"* and no ruling read settles principal-only. *Answered by L3-S19: each cadence carries the chords of the L2 reading it is read off, L2's rival chords appearing in the rival cadences (records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md, Ruling 1).*
   > - Whether `FRAMEWORK.md`'s charter is later than D-336's dates (2026-06-26; 2026-08-02) and D-584's (2026-06-26; 2026-08-04).
 
 **L3-S17. The cadence type is a view of the defining features under a declared vocabulary. No cadence vocabulary is principal at L3 (OQ-L3-2 ANSWERED — cadence-type record,
-Ruling 2).** (was: "Which vocabulary is principal is not decided here (OQ-L3-2 ★)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_type_sitting.md, Ruling 2; staleness fix shown, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_third_sitting.md) **Every type of the declared vocabularies is a
+Ruling 2).** (was: "Which vocabulary is principal is not decided here (OQ-L3-2 ★)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_type_sitting.md, Ruling 2; staleness fix shown, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_third_sitting.md) **View (i) is named for its criterion, the bass-derived inversion. Where a vocabulary's own definition of perfect and imperfect needs the melody, view (i) publishes what the bass-derived inversion establishes (for example, a root-position authentic progression) and gives that vocabulary's perfect/imperfect subtype as *type not computable*, with the reason that view (i) does not read the highest sounding pitch. It never publishes it as that vocabulary's perfect or imperfect type.** (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md, Ruling 4) **Every type of the declared vocabularies is a
 deterministic function of L3-S16's features, and a type that cannot be computed carries a named reason.
 The cases where the traditions disagree are named, not settled.**
 - *Defense.* The traditions differ on what is a cadence at all. A published chorale study uses perfect
@@ -726,8 +749,11 @@ which feature is missing.**
 **L3-S19. The principal cadence is read off L2's principal reading at L3's principal phrase end.
 Rival cadences are read off L2's rivals at that phrase end, and off L3's rival phrase ends. Because a
 cadence reads several spans together, its mass is computed from L2's rival objects and ranked whole
-readings, never by multiplying per-span marginals. The mass L2 does not publish is carried as
-unaccounted.**
+readings, never by multiplying per-span marginals, and is composed with L3's phrase readings as L3-S35
+composes them. The mass is that of a cadence with these features occurring at this position: it includes
+the doubt over whether a phrase ends there, and is not the mass of its type given that a phrase ends there
+(cadence-mass record, Ruling 1). The mass L2 does not publish is carried as
+unaccounted.** (was: "Because a cadence reads several spans together, its mass is computed from L2's rival objects and ranked whole readings, never by multiplying per-span marginals."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md, Ruling 3)
 - *Defense.* The bar on revision fixes the principal [RULED — charter, contract table, L3 → L2].
   Multiplying per-span marginals gives mass to *"mixtures no analyst writes, the 'incoherent composite'"*
   [RULED — L2-S41, citing charter DP-A]. A type reads at least two spans (L3-S16 (2)), so its mass is a
@@ -748,8 +774,9 @@ unaccounted.**
 - *Falsifier.* CODE. **Observable:** cadence rivals and masses over a passage with a multi-span L2
   rival. **Decision rule:** falsified if a cadence's mass equals the product of its spans' marginals
   where a covering rival object exists; if the principal cadence differs from the one read off L2's
-  principal reading at L3's principal phrase end; or if unaccounted mass is not published. **Not
-  falsified by:** a rival cadence carrying more mass than the principal.
+  principal reading at L3's principal phrase end; or if unaccounted mass is not published; or if a
+  cadence's mass is computed as though its phrase end were certain where L3 publishes a phrase reading
+  that does not end there. **Not falsified by:** a rival cadence carrying more mass than the principal. (was: "or if unaccounted mass is not published."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md, Ruling 3)
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_mass_sitting.md, Ruling 1).* Stands as derived.
   > **Algorithmic (decided against the older documents):** a cadence's mass comes only from the doubt already carried — L2's rival objects and ranked whole readings, and L3's rival phrase ends — never from a product of per-span marginals; mass L2 does not publish is carried as unaccounted. **No cadence type carries a fixed, by-rule lowering of its confidence, and the top note does not nudge the mass.**
 - *Beside L3-S19 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_mass_sitting.md, Ruling 1).*
@@ -805,9 +832,11 @@ established.**
 ### 3d. Face (d) — the grouping of phrases into sections
 
 **L3-S22. The section grouping is an L3 decision. It is a nested grouping over the units of the phrase
-reading: each section is a run of consecutive units, sections at one level tile the level above, and
-the top level covers the working span. A section boundary is always a boundary of the phrase reading.
-The grouping is published with rivals and their mass, composed as L3-S35 states.**
+reading: each section is a run of consecutive units; a section either contains no smaller section or is
+tiled by two or more sections lying directly inside it, so that one branch of the nesting may go deeper
+than another; the top level covers the working span; and no two sections of one reading have the same
+extent. A section boundary is always a boundary of the phrase reading. The grouping is published with
+rivals and their mass, composed as L3-S35 states.** (was: "It is a nested grouping over the units of the phrase reading: each section is a run of consecutive units, sections at one level tile the level above, and the top level covers the working span."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md, Ruling 3)
 - *Defense.* The charter: *"how they group into sections, is decided here"* [RULED — charter, L3].
   Exemplar 2's `Form:` labels nest. *Exposition* opens at bar 1 and *second theme* at bar 14 inside it,
   *development* at bar 29, *recapitulation* at bar 42, and *second theme* again at bar 59 inside it
@@ -817,7 +846,9 @@ The grouping is published with rivals and their mass, composed as L3-S35 states.
   the grouping is built from. That is a sign that the phrase reading or the section reading is wrong,
   so both are read as one consistent object [CONJECTURE]. A published thesis distinguishes
   phrase-structure segmentation from global segmentation into sections, as two tasks [FACT (relayed,
-  08) — Lazzari 2023, §6.1.1].
+  08) — Lazzari 2023, §6.1.1]. A section with its parent's extent adds no boundary. None of L3-S23's
+  evidence can tell the two descriptions apart, and L3-S24's premise bars the names from doing so, so
+  counting both would spread L3-S35's mass over descriptions of one division. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md, Ruling 3)
 - *Source class.* Given — charter (decided here). Derived (the nesting, the coincidence with phrase
   boundaries).
 - *Status.* Settled in form.
@@ -827,17 +858,20 @@ The grouping is published with rivals and their mass, composed as L3-S35 states.
   boundary too, with the arrival span owned by the section it opens.
 - *Falsifier.* CODE. **Observable:** the published sections and phrase units. **Decision rule:**
   falsified if a section boundary falls inside a phrase unit, if sections at one level overlap, or if
-  the top level leaves part of the working span uncovered. **Not falsified by:** a one-section reading.
+  the top level leaves part of the working span uncovered; falsified if two sections of one reading have
+  the same extent, or if the sections lying directly inside a section do not tile it. **Not falsified
+  by:** branches of different depth; a one-section reading. (was: "uncovered. **Not falsified by:** a one-section reading."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md, Ruling 3)
 - *Beside L3-S22 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_sections_sitting.md, Ruling 1).*
   > **As ratified:** (1) sections are decided at L3, as the charter says; on this point the charter overtakes D-454 and D-456 [a derivation on the shape the phrase-ends record used — *"overtaken by the charter … a consequence recorded under D-599"* — not a ruling written about these two decisions before today]; (2) a section boundary is always a phrase boundary, phrases and sections read as one consistent grouping (L3-S22; the derivation's §7 point 6; rows 57.352 and 19.39(iii) agree); (3) the evidence for a section boundary is L3-S23's four families, each a weighed term, and no single item forces or forbids a section boundary — the phrase-ends Rulings 1 and 2 extended from phrases to sections, this side's reading, now ratified; (4) family (iv) reads the restatement relation L1 publishes, its weight measured, UNESTABLISHED until then. **Whether sections may contain sections is NOT part of this ruling** (Decision 1).
-- *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_sections_sitting.md, Ruling 2).* Stands as derived.
+- *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_sections_sitting.md, Ruling 2).* Stands as derived. *Amended by records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md, Ruling 3.*
   > sections may contain sections to any depth, each level tiling the level above, the top level covering the working span; a one-level reading stays reachable; how many levels a passage has is left to the evidence and the measured weights, UNESTABLISHED until measured.
 
 **L3-S23. The evidence bearing on a section boundary falls into four families, each entering as fitted
 terms.** (i) **Notated section evidence** from L1: REPEAT flags and the junction adjacencies, final and
 double bar lines, key- and time-signature changes, tempo changes, and section labels or rehearsal
 letters in the marks list. (ii) **Cadential evidence** from L3's own cadences: the type of the cadence
-closing the preceding phrase and its tonality relation (L3-S16 (3)). (iii) **Tonal evidence** from L2:
+closing the preceding phrase under each declared vocabulary, in view (i), and in view (ii) only once a
+measurement establishes it; and that cadence's two tonality relations (L3-S16 (3a) and (3b)). (was: "(ii) **Cadential evidence** from L3's own cadences: the type of the cadence closing the preceding phrase and its tonality relation (L3-S16 (3))."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md, Ruling 2) (iii) **Tonal evidence** from L2:
 where the tonality changes and how far, across the candidate boundary. (iv) **Thematic return**, the
 restatement of earlier material. It reads the restatement relation L1 publishes (OQ-L3-5 ANSWERED — thematic-parallelism record, Ruling 1), its
 weight measured, UNESTABLISHED until then (sections record, Ruling 1 item (4)). (was: "No layer beneath publishes it, and it is written as OQ-L3-5 and not filled."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_thematic_parallelism_sitting.md, Ruling 1; records/cowork/rulings/cowork_rulings_2026_11_03_l3_sections_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_fourth_sitting.md, Ruling 15)
@@ -867,7 +901,7 @@ weight measured, UNESTABLISHED until then (sections record, Ruling 1 item (4)). 
   reads a quantity no layer beneath or L3 itself publishes, in particular a melodic-repetition relation
   computed at L3. **Not falsified by:** weights near zero.
 - *Beside L3-S23 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_thematic_parallelism_sitting.md, Ruling 1).*
-  > L3-S23's family (iv), *thematic return*, changes from *"not filled"* to reading the published relation; L3-S9's phrase-end evidence (premise at lines 394–397) may read it; L3-S42's premise (lines 1186–1188) is answered — the relation is published by L1, not the axis. The weights stay measured and UNESTABLISHED (OQ-L3-11). L3's bar on computing the relation itself stands as written.
+  > L3-S23's family (iv), *thematic return*, changes from *"not filled"* to reading the published relation; L3-S9's phrase-end evidence (premise at lines 394–397) may read it; L3-S42's premise (lines 1186–1188) is answered — the relation is published by L1, not the axis. The weights stay measured and UNESTABLISHED (OQ-L3-11). L3's bar on computing the relation itself stands as written. *[lines of the derivation; in this file, L3-S9's premise and L3-S42's premise]* (added; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_d_surface_2026_11_29.md §6, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md §1b)
 - *Beside L3-S23 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_sections_sitting.md, Ruling 1).*
   > **As ratified:** (1) sections are decided at L3, as the charter says; on this point the charter overtakes D-454 and D-456 [a derivation on the shape the phrase-ends record used — *"overtaken by the charter … a consequence recorded under D-599"* — not a ruling written about these two decisions before today]; (2) a section boundary is always a phrase boundary, phrases and sections read as one consistent grouping (L3-S22; the derivation's §7 point 6; rows 57.352 and 19.39(iii) agree); (3) the evidence for a section boundary is L3-S23's four families, each a weighed term, and no single item forces or forbids a section boundary — the phrase-ends Rulings 1 and 2 extended from phrases to sections, this side's reading, now ratified; (4) family (iv) reads the restatement relation L1 publishes, its weight measured, UNESTABLISHED until then. **Whether sections may contain sections is NOT part of this ruling** (Decision 1).
 
@@ -1010,7 +1044,8 @@ accidental rule and L3-S27's full-figure rule. L3 does not compute that interval
 L3-S25 is unchanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was: "A figured bass at the continuo grain, where every bass note including passing bass notes is figured by the sonority actually sounding above it, needs the spelled interval content above the lowest sounding pitch at every slice. No layer beneath publishes it. L3 does not compute it, and the want is OQ-L3-7, naming IC-L1 S-49 and S-50."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17)
 - *Defense.* IC-L1 publishes the interval content above the lowest sounding pitch only at the two
   slices of a cue, Y and Z, as unspelled semitone distances [RULED — IC-L1 S-49], and the lowest
-  sounding pitch at every slice [RULED — IC-L1 S-50]. S-50 is exhaustive [RULED — IC-L1 beside S-50,
+  sounding pitch at every slice [RULED — IC-L1 S-50]. *[as IC-L1 stood before the figured-bass record's Ruling 1; IC-L1 S-50 now also lists, per slice, the spelled intervals above the lowest sounding pitch]* (added; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_e_surface_2026_11_29.md §5, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_e_sitting.md §2)
+  S-50 is exhaustive [RULED — IC-L1 beside S-50,
   Ruling 60]. The quantity wanted is S-49's quantity, spelled, at every slice. Computing it here would
   re-derive an L1-defined quantity. The input contract records exactly this shape for L2's want of the
   lowest sounding pitch per slice: L2 *"writes the want instead"*, and the ruling that answered it
@@ -1035,7 +1070,7 @@ L3-S25 is unchanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was
   by L3-S26's and L3-S27's rules; if the two figured basses are published under one name; or if adding the
   continuo-grain output changes any span figure of L3-S25 (the same music analysed with and without it). **Not
   falsified by:** L3 computing an interval between two events that L2's facts name, such as a suspended event and the
-  structural bass (L3-S25). (was: "CODE. **Observable:** L3's figured bass inputs. **Decision rule:** falsified if L3 computes interval content over the sounding set itself. **Not falsified by:** L3 computing an interval between two events that L2's facts name, such as a suspended event and the structural bass (L3-S25)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17)
+  structural bass (L3-S25). (was: "CODE. **Observable:** L3's figured bass inputs. **Decision rule:** falsified if L3 computes interval content over the sounding set itself. **Not falsified by:** L3 computing an interval between two events that L2's facts name, such as a suspended event and the structural bass (L3-S25)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17) **Not falsified by:** an empty figure under a bass note with nothing sounding above it. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_e_sitting.md, Ruling 2)
 
 **L3-S29. L3 never reads the composer's figures, and publishes no comparison between its figured bass
 and them. A comparison is the measurement layer's act or a display's.**
@@ -1063,7 +1098,9 @@ and them. A comparison is the measurement layer's act or a display's.**
 boundaries inside it, each referenced by identity and carrying its metric strength class and period
 (IC-L1 S-35) and the classes of what changed across it: root, quality, figure, applied target,
 tonality. It also gives the count of boundaries per class in each bar. Per phrase unit it adds the
-series of its span durations in beats of the notated meter. It does not republish the segmentation.**
+series of the durations, in beats of the notated meter, of the parts of L2's spans that lie inside it;
+where a span runs past the unit's edge, its part inside the unit is given and marked as cut at that edge.
+It does not republish the segmentation.** (was: "Per phrase unit it adds the series of its span durations in beats of the notated meter."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2)
 - *Defense.* Harmonic rhythm is the rhythm of the changes of harmony, read against the meter, at the
   grain of the bar and the beat [THEORY — standard harmony; no source fetched]. Harmonic change is
   measured to follow the metrical hierarchy: 71.5% of the beats at the level above the tactus carry a
@@ -1084,22 +1121,31 @@ series of its span durations in beats of the notated meter. It does not republis
   published per-bar lists, which is a consumer's view and not a re-derivation of an L3 fact.
 - *Falsifier.* CODE. **Observable:** the harmonic-rhythm record of a bar. **Decision rule:** falsified
   if a listed boundary is not one of L2's, if its metric class differs from L1's, if a change class is
-  wrong for the two adjacent spans, or if the record restates a span's chord fields. **Not falsified
-  by:** a bar with no boundary, published as an empty list with its reason.
+  wrong for the two adjacent spans, or if the record restates a span's chord fields; or if a phrase
+  unit's durations do not add up to its length. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2) **Not falsified by:** a bar
+  with no boundary, published as an empty list with its reason; a first or last duration shorter than
+  its span, marked as cut at the unit's edge. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2)
 - *Beside L3-S30 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_harmonic_rhythm_sitting.md, Ruling 1).*
   > L3 publishes no separate grouping of L2's spans by root and quality. The coarse view is formed by a consumer from L3-S30's change classes (the changes marked root or quality changed), a view and not a re-derivation.
 - *Recorded (records/cowork/rulings/cowork_rulings_2026_11_03_l3_harmonic_rhythm_sitting.md, §2 (e)).* Stands as derived — recorded by the record as this side's derivation, not ruled; challengeable.
   > L3-S30 and L3-S31 stand as derived; §9 point 5 is answered by L3-S30.
 
 **L3-S31. The harmonic rhythm's uncertainty is read off L2's boundary rivals. The expected count of
-boundaries of each class in a bar is the sum, over the change points in it, of the mass of L2 readings
-that place a boundary of that class there. That sum is computable from L2's per-span marginals alone.
-The distribution of counts needs the whole readings and rival objects (L3-S34). L2 reads none of it.**
+boundaries in a bar is the sum, over the change points in it, of the mass of L2 readings that place a
+boundary there; that sum is computable from L2's per-span marginals alone. The expected count of
+boundaries of each class is the same sum taken over the readings that place a boundary of that class
+there. A class is read off the two spans on either side of the boundary together, so that sum is
+computed from the rival form that covers both, rival objects or ranked whole readings, and the mass
+they do not cover is published as unaccounted (L3-S34). The distribution of counts needs the whole
+readings and rival objects (L3-S34). L2 reads none of it.** (was: "The expected count of boundaries of each class in a bar is the sum, over the change points in it, of the mass of L2 readings that place a boundary of that class there. That sum is computable from L2's per-span marginals alone."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 3)
 - *Defense.* An expectation is linear, so the expected count is the sum of per-position boundary
   probabilities, and the mass of readings with a boundary at p is the total marginal mass of the span
   rivals that start at p [THEORY — elementary probability]. The span marginal is *"the total mass of
   all whole readings that contain that span, with that start, that end and that reading of it"*
-  [RULED — L2-S40]. A count's distribution is not linear and needs the joint, as the cadence does
+  [RULED — L2-S40]. A boundary's class is not computable from the marginals: it depends on the readings
+  of both adjacent spans jointly, and two distributions with the same per-span marginals can give
+  different expected counts by class [THEORY — elementary probability; the counterexample of the external
+  audit's finding 1]. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 3) A count's distribution is not linear and needs the joint, as the cadence does
   (L3-S19). L2 consumes nothing L3 publishes, *harmonic rhythm* named among them [RULED — L2-S49].
   IC-L2 records that a harmonic-rhythm term rated per competing reading *inside L2* is a candidate for a
   later measurement [RULED — L2-S31, beside, nothing-from-L3 Ruling 4]. Such a term would be L2's own,
@@ -1108,11 +1154,13 @@ The distribution of counts needs the whole readings and rival objects (L3-S34). 
 - *Status.* Settled.
 - *Premise.* L2's boundary rivals carry the boundary uncertainty. **False-negative path:** rivals
   withheld below a cut-off. Their mass is published per span (L2-S42), and the expected counts carry it
-  as unaccounted.
+  as unaccounted, with, for counts by class, the mass beyond the ranked list. (was: "Their mass is published per span (L2-S42), and the expected counts carry it as unaccounted."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 3)
 - *Falsifier.* CODE. **Observable:** expected counts against the per-span marginals. **Decision rule:**
-  falsified if the expected count differs from the sum of boundary marginals; if a count distribution
-  is formed as a product of marginals where a covering rival object exists; or if L2 reads the record.
-  **Not falsified by:** expected counts that are not integers.
+  falsified if the expected count of boundaries differs from the sum of boundary marginals; if an
+  expected count by class, or a count distribution, is formed from per-span marginals where a covering
+  rival object or whole reading exists; or if L2 reads the record.
+  **Not falsified by:** expected counts that are not integers; a large unaccounted mass on a count by
+  class. (was: "falsified if the expected count differs from the sum of boundary marginals; if a count distribution is formed as a product of marginals where a covering rival object exists; or if L2 reads the record. **Not falsified by:** expected counts that are not integers."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 3)
 - *Recorded (records/cowork/rulings/cowork_rulings_2026_11_03_l3_harmonic_rhythm_sitting.md, §2 (e)).* Stands as derived — recorded by the record as this side's derivation, not ruled; challengeable.
   > L3-S30 and L3-S31 stand as derived; §9 point 5 is answered by L3-S30.
 
@@ -1165,16 +1213,26 @@ fact read at a position an L3 decision fixes, is provisional.**
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_mass_and_status_sitting.md, Ruling 2).* Stands as derived.
   > L3-S32, L3-S33, L3-S34 and L3-S36 as derived
 
-**L3-S34. The mass of a view is the total mass of the L2 readings that give it. It is computed from the
-L2 rival form that covers the view's extent: per-span marginals for a fact read off one span (the chord
-symbol, the span figure), and rival objects or ranked whole readings for a fact read off several spans
-(the cadence, a count distribution). The mass not covered is published as unaccounted: L2's withheld
-mass (L2-S42) and, where whole readings are needed, the mass beyond the ranked list.**
+**L3-S34. The mass of a view read at positions L2's reading fixes is the total mass of the L2 readings
+that give it. It is computed from the L2 rival form that covers the view's extent: per-span marginals
+for a fact read off one span (the chord symbol, the span figure), and rival objects or ranked whole
+readings for a fact read off several spans (a count distribution). A view read at a position an L3
+decision fixes (the cadence, a phrase unit's harmonic-rhythm record) has its mass composed with L3's
+phrase readings as L3-S35 composes them: the total mass, over L2's published readings and L3's phrase
+readings given each, of the pairs that give it. Each such view, and each of its rivals, is published
+with both masses, under distinct names, as L3-S35's rivals are: its mass given L2's principal reading,
+and its mass over L2's published readings. The mass not covered is published as unaccounted: L2's
+withheld mass (L2-S42), where whole readings are needed the mass beyond the ranked list, and, for a
+view read at a position an L3 decision fixes, L3-S35's unaccounted remainder.** (was: "The mass of a view is the total mass of the L2 readings that give it. It is computed from the L2 rival form that covers the view's extent: per-span marginals for a fact read off one span (the chord symbol, the span figure), and rival objects or ranked whole readings for a fact read off several spans (the cadence, a count distribution). The mass not covered is published as unaccounted: L2's withheld mass (L2-S42) and, where whole readings are needed, the mass beyond the ranked list."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 2)
 - *Defense.* A view is a function of the reading, so its probability is the sum of the probabilities of
   the readings mapping to it [THEORY — elementary probability]. Products of per-span marginals assign
   mass to combinations no reading contains [RULED — L2-S41, citing charter DP-A]. L2 publishes the
   forms this needs, and publishes what it withholds [RULED — L2-S40, L2-S41, L2-S42, L2-S45]. An absence
   with no reason is a hidden fact [RULED — IC-L1 beside S-52, Ruling 62 item 7, as L2-S42 applies it].
+  A view read at a position an L3 decision fixes depends on that decision as well as on L2's reading, so
+  its probability is a sum over pairs of an L2 reading and an L3 reading [THEORY — elementary
+  probability; the law of total probability, as in L3-S35]; for the cadence this is already decided
+  [RULED — L3-S19, cadence-mass Ruling 1, as amended by face (c) Ruling 3]. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1)
 - *Source class.* Derived.
 - *Status.* Settled.
 - *Premise.* L2's ranked list and rival objects cover the multi-span alternatives that carry mass.
@@ -1182,9 +1240,14 @@ mass (L2-S42) and, where whole readings are needed, the mass beyond the ranked l
   unaccounted mass is then large and published, and a consumer sees that it is.
 - *Falsifier.* CODE. **Observable:** masses of single-span and multi-span views. **Decision rule:**
   falsified if a single-span view's mass differs from the sum of the span marginals giving it; if a
-  multi-span view's mass is a product of marginals where a covering rival object or whole reading
-  exists; or if a view's published masses and its unaccounted mass do not sum to one for the stretch.
-  **Not falsified by:** a large unaccounted mass.
+  multi-span view's mass is formed from per-span marginals, as a product or otherwise, where a covering
+  rival object or whole reading exists (was: "if a multi-span view's mass is a product of marginals where a covering rival object or whole reading exists"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 3); or if a view's published masses and its
+  unaccounted mass do not sum to one for the stretch; or if a view read at a position an L3 decision
+  fixes carries a mass taken from L2's readings alone where L3 publishes a rival phrase reading that
+  changes it (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1); or if a view read at a position an L3 decision fixes lacks either
+  of the two masses. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 2)
+  **Not falsified by:** a large unaccounted mass; a cadence's mass below the mass of its type given its
+  phrase end. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1)
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_mass_and_status_sitting.md, Ruling 2).* Stands as derived.
   > L3-S32, L3-S33, L3-S34 and L3-S36 as derived
 
@@ -1238,19 +1301,23 @@ tie is flagged.**
 
 **L3-S37. L3 consumes what L0, L1 and L2 publish, and nothing else. From L2 that means the charter's
 list and its rivals (L2-S45), never a term value, term weight, partial candidate score or other
-intermediate quantity of L2's scoring. The charter's boundary table has no L0 → L3 row, while L3's
-consume line names L0. This file reads the consume line as governing.**
+intermediate quantity of L2's scoring. The charter's consume line governs, and its boundary table
+summarises it; the table's L0 → L3 row lists the L0 facts L3 reads (boundaries Ruling 1, written into the
+charter on 2026-11-28).** (was: "The charter's boundary table has no L0 → L3 row, while L3's consume line names L0. This file reads the consume line as governing."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
 - *Defense.* *"Consumes: L2's published facts, plus L0's and L1's. It may not consume anything L2 did
   not publish"* [RULED — charter, L3]. *"No term value, term weight, partial candidate score or other
   intermediate quantity of L2's own scoring crosses"* [RULED — L2-S45]. The table's L2 → L3 row bars
   *"in particular no intermediate quantity of L2's own scoring"* [RULED — charter, contract table]. L3
   reads three L0 facts directly in this file: the key signature's value (L3-S26), the spelled pitches of
-  events L2's facts reference (L3-S25), and, if measured to help, slurs and dynamics (L3-S9 (iv)). None
-  of them is in the table's L1 → L3 row.
-- *Source class.* Given — charter and IC-L2. Derived (the reading of the table's missing row).
-- *Status.* Settled, with the missing row recorded as a finding (§7, item 4).
-- *Premise.* The consume line governs the table. **False-negative path:** the table is meant to be
-  exhaustive. L3-S25 and L3-S26 then need a charter amendment.
+  events L2's facts reference (L3-S25), and, if measured to help, slurs and dynamics (L3-S9 (iv)). All
+  three are in the table's L0 → L3 row (boundaries Ruling 1). (was: "None of them is in the table's L1 → L3 row."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
+- *Source class.* Given — charter (the consume line, and the boundary table as boundaries Ruling 1 amended it)
+  and IC-L2. (was: "Given — charter and IC-L2. Derived (the reading of the table's missing row)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
+- *Status.* Settled. The missing row this file found (§1, item 4; the derivation's §7, item 4) is in the
+  charter's table since 2026-11-28 (boundaries Ruling 1). (was: "Settled, with the missing row recorded as a finding (§7, item 4)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
+- *Premise.* The consume line governs the table, as boundaries Ruling 1 states: *"The consume lines remain the
+  governing text; the table summarises them."* **False-negative path:** none remaining for the L0 facts this
+  file reads. An L0 fact L3 came to read later would need its row added to the table. (was: "The consume line governs the table. **False-negative path:** the table is meant to be exhaustive. L3-S25 and L3-S26 then need a charter amendment."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
 - *Falsifier.* CODE. **Observable:** L3's inputs. **Decision rule:** falsified if L3 reads any value
   not published by L0, L1 or L2, or any intermediate quantity of L2. **Not falsified by:** L3 reading an
   L0 fact directly.
@@ -1309,13 +1376,18 @@ span edge is published with a mark saying it is cut by the span. L3's in-span fa
 beyond the span: a phrase that ends after the edge, or a section whose identity rests on earlier
 material. Where they do, L3 asks for a larger span from the caller, as L2 does. It stops when its
 in-span publication stops changing, under the same safety cap, and marks the publication truncated if
-the cap ends the loop. Whether L3 may act as such a requester is a question for the user (OQ-L3-10 ★).**
+the cap ends the loop. L3 acts as such a requester (OQ-L3-10, answered by edge-of-span Ruling 1).** (was: "Whether L3 may act as such a requester is a question for the user (OQ-L3-10 ★)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_edge_of_span_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §4, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 2) **When L3 asks for more music, the caller runs L0, L1 and L2 over the enlarged span as for any
+request of that size: L2 publishes its reading over the enlarged span, asking for its own context beyond
+it (L2-S22), and L3 reads that publication. L3 still publishes only over its own working span; what the
+layers beneath publish beyond it is evidence for L3, never a result of the analysis (D-260).** (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md, Ruling 1)
 - *Defense.* *"The analysis output covers exactly the selection, and music beyond it is evidence"*
   [RULED — D-260 as relayed in L2-S22]. A layer *"extends until 'the layer's in-selection output stops
   changing'"* [RULED — D-261 as relayed in L2-S22]. *"The decision to enlarge, the increment and the
   stop test belong to the requester, never to L0 or L1"* [RULED — IC-L1 beside S-53, Ruling 46 (v)].
   L2-S22 makes L2 *"the layer that asks for more music"* [RULED — IC-L2], and its publication covers
-  exactly the working span [RULED — L2-S48], so L3 receives no L2 reading of the context. A phrase's end
+  exactly the working span [RULED — L2-S48], so L3 receives no L2 reading of the context. So an
+  enlargement L3 asks for widens the span L2 publishes over, not only the context L2 reads [RULED —
+  L2-S48, unchanged; applied to L3's request by the L3 ratification act, face (h)]. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md, Ruling 1) A phrase's end
   beyond the edge is therefore invisible to L3 unless the span grows. The cut mark follows IC-L1's
   pattern for events cut by the span [RULED — IC-L1 S-32]. Sections pose the hardest case. Exemplar 2's
   recapitulation at bar 42 is identified against an exposition 41 bars earlier [FACT at the file], so
@@ -1330,8 +1402,10 @@ the cap ends the loop. Whether L3 may act as such a requester is a question for 
   at every selection smaller than the piece.
 - *Falsifier.* CODE. **Observable:** L3's publication after successive enlargements. **Decision rule:**
   falsified if an edge-crossing unit lacks its mark, if L3 stops while its in-span publication still
-  changes and the cap has not been reached, or if a cap stop is unmarked. **Not falsified by:** a marked
-  stop at the cap or at the record's own edge.
+  changes and the cap has not been reached, or if a cap stop is unmarked; or if, after L3 asks for more
+  music, L3 reads any L2 fact beyond its working span other than L2's publication over the enlarged
+  span. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md, Ruling 1) **Not falsified by:** a marked stop at the cap or at the record's own
+  edge; L2's principal reading inside L3's working span differing from a run without L3's request. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md, Ruling 1)
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_edge_of_span_sitting.md, Ruling 1).* Stands as derived.
 
 **L3-S41. L3 is deterministic. Its publication after any sequence of enlargements, or after an edit,
@@ -1709,6 +1783,7 @@ which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and a
 >     new one opened at every change of tonality"*);
 >   - L3 reads two kinds it does not decide: the **harmonic span**, bounded by L2's decision (one chord and one tonality
 >     each, the glossary line 29), and the **working span**, bounded by the caller's request (glossary line 28).
+- *Staleness fix (the L3 ratification act, surface 11, 2026-11-29).* Since face (h) Ruling 1 of the L3 ratification act (2026-11-29), L3 also reads L2's publication over an enlarged span when it asks for more music, as evidence (L3-S40). This passage speaks of the span L3 publishes over, its working span. (added; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 3)
 >
 >   So the rule names, at the level of a principle, what the rulings did kind by kind.
 > - **The derivation does not use "region" as the name of a span.** A search of it for *region* finds one line (382
@@ -1807,6 +1882,7 @@ which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and a
 > reading, and so its harmonic spans and the key areas read off them, is a reading *"for the working span"* (glossary line
 > 33, from L2 **[relayed]**). *[Corrected by the check, §9 item 7. Former wording: "All of the kinds above lie inside the
 > working span, and the phrase reading and the top level of sections each cover it (L3-S12, L3-S22 [checked])."]*
+- *Staleness fix (the L3 ratification act, surface 11, 2026-11-29).* Since face (h) Ruling 1 of the L3 ratification act (2026-11-29), L3 also reads L2's publication over an enlarged span when it asks for more music, as evidence (L3-S40). This passage speaks of the span L3 publishes over, its working span. (added; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 3)
 >
 > **Weak points:**
 > 1. Points 3 and 4 are this side's readings joining two rulings each. Neither ruling states the relation in those words.
@@ -2038,6 +2114,8 @@ which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and a
 
 > For each key area of L2's principal reading (a key area as the key-areas Ruling 2 defines it), L3 publishes D-276's counts: for each scale degree 1..7, the sounding duration and onset count of every chromatic inflection of that degree observed in the key area, computed from L1's published note facts relative to L2's tonic and mode, un-rounded, with their establishment status. No mode label is published (D-276).
 
+*Beside Ruling 1 (the L3 ratification act, surface 10, 2026-11-29).* The counts are published for every key area of every whole reading L2 publishes, the principal reading and each rival reading, each set of counts with the reading whose key area it is counted over. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_10_sitting.md, Ruling 1)
+
 ### Added — records/cowork/rulings/cowork_rulings_2026_11_08_l3_bass_role_per_event_group_sitting.md, Ruling 1
 
 *Ruling 1, the sentence the record rules as the row's proposal (its lines 32–35):*
@@ -2113,6 +2191,13 @@ which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and a
 > - **Outside every charter, carried for a display's own specification (1):** Row 57.373 (i), *the presentation layer may
 >   format a reading* — the display-family Ruling 1's placement (2026-11-07) applied to this row, the writing side's
 >   reading, now ratified for it; listed with the display list in the amended L3 specification's notes.
+
+ ### records/cowork/rulings/cowork_rulings_2026_11_11_l3_application_release_part2_sitting.md, Ruling 2 (applying Ruling 2 of cowork_rulings_2026_11_11_l3_application_release_part1_sitting.md)
+
+*The row the record adds to the display-family record's list above, and its words, as the record gives them:* (added; records/cowork/rulings/cowork_rulings_2026_11_11_l3_application_release_part2_sitting.md, Ruling 2; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.7, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 7)
+
+> - Row 3.5 (iii)'s remainder: **RELOCATED — outside the framework** — to a display's own specification, listed with
+>   the display list in the amended L3 specification's notes.
 
 ### records/cowork/rulings/cowork_rulings_2026_11_07_l3_decomposition_rules_family_sitting.md, Ruling 1
 
