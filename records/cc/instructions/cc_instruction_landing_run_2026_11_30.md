@@ -1,0 +1,151 @@
+# CC instruction — THE LANDING RUN: put the Cowork side's handoff entries, their logs, the standing file, and any ruling records and surfaces not yet in git into git; the same file for every landing run
+
+> **STATUS: WRITTEN 2026-11-30, CHECKED 2026-11-30 (the line below).** Written by the Cowork sitting whose handoff entry is 1355. Run by Claude
+> Code when the user calls it; the Cowork side never runs it. A Cowork sitting that did not write it checks it and adds
+> one line below, naming its own handoff entry; a later correction gets one line here and a check after it, by the same
+> rule. The history of each is kept in the handoff entry named, not here. **If any expected result does not appear,
+> stop at that step and report it.**
+>
+> **Checked 2026-11-30** by the Cowork sitting whose handoff entry is 1356, which wrote no part of this file: at the
+> tools and the guard state it names; no correction made.
+
+## 0. What this file is
+
+**The ruling it carries out.** Ruling 1 (c) of `records/cowork/rulings/cowork_rulings_2026_11_30_lighter_applier_route_sitting.md`
+(the user's word "E"): handoff entries, their logs and the standing file are landed by a separate short landing run,
+when the user calls it. **It also lands every ruling record and ratification surface not yet in git**, because a ruling
+record is landed in git by the next Claude Code run's first act (the standing clause P-4, as the ruling records'
+banners state it), and this run may be that next run.
+
+**It has no header.** What it lands is what it finds, by the sanctioned enumeration, and every path is listed in the
+report.
+
+**Why it is needed before an applier run** [checked by the writing side at the tools]:
+`tools/audit/gen_per_session_reading.py` lists `records/cowork/handoff/` from the disk and stops, exit 2, on any file
+there that no commit added; `tools/audit/gen_evidence_pin_membership.py` lists the ruling records from the disk. So
+untracked files there turn guards red, and the lighter applier run
+(`records/cc/instructions/cc_instruction_applier_run_lighter_2026_11_30.md`) stops if a handoff file is untracked.
+
+**What this file does NOT do.** It changes no specification and no code, lands no edit list and no applier-run
+instruction, ratifies nothing, decides no algorithm, writes no decisions-register entry, no open-items row, no
+recommendation. It is not a repair.
+
+**Orders carried from `cowork_audit_protocol.md`, because this run does not read it:** (i) this file is pinned with
+`git hash-object -w` and proven unmoved before act 1; (ii) the report's self-check covers all five items: the
+guiding principles touched and conformance; the conventions (American English, no self-invented labels, music-theory
+words in their musical sense only, every non-musical use qualified); every number and premise cited to its object
+(D-431); the file-tools rule (D-253); uncertainty on any comparison (#24); (iii) every number in the report is read at
+its object in this session with the command named; (iv) this file runs only if its banner records its check.
+
+**ON ANY STOP: restore nothing that is committed.**
+
+## 1. First checks
+
+Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad file read with the Read tool
+(`CLAUDE.md`, the bash-rules section).
+
+0. **The banner** must record a check by a Cowork sitting other than its writer, made after its latest correction if it
+   records one. Missing: STOP.
+1. **The start time.** `date -Iseconds; echo "exit:$?"`.
+2. **The tip.** `.git/HEAD` reads `ref: refs/heads/master`; `.git/refs/heads/master` and
+   `.git/refs/remotes/origin/master` read the same hash, recorded as **the start commit**. Otherwise STOP.
+3. **The pin.** Declare that this file was read before it was pinned; then
+   `git hash-object -w records/cc/instructions/cc_instruction_landing_run_2026_11_30.md; echo "exit:$?"`.
+4. **The working tree.** `python tools/audit/changed_paths.py > "<your scratchpad>/paths_start.txt" 2>&1; echo "exit:$?"`
+   (the sanctioned enumeration; the guard refuses `git status`), read with the Read tool, not piped, no repository path
+   inside a `python -c` string.
+   - **The landing set:** every untracked file under `records/cowork/handoff/`, `records/cowork/rulings/` and
+     `ratification_surfaces/` (subfolders included); `records/cowork/handoff/cowork_rules_and_plan_in_force.md` if it
+     is listed as modified; and this file, if it is untracked or modified. The set must hold at least one path;
+     otherwise STOP ("nothing to land").
+   - **Any other tracked modification under `records/cowork/handoff/` or `records/cowork/rulings/`:** STOP.
+   - **Not landed, not a STOP:** an untracked or modified file under `records/cowork/edit_lists/` (its applier run
+     lands it); the lighter applier-run instruction, untracked or modified;
+     `records/cc/instructions/cc_instruction_l3_application_session_18_task_3_stretch_9_2026_11_24-1.md`.
+     Any other untracked or modified file under `records/cc/instructions/`: STOP.
+   - **Untracked paths elsewhere expected:** those earlier sessions reported and did not land (under
+     `scratch_artifacts/`; `Claude outputs/`; `Codex research inventory/`; `docs/research_papers/polyph9-release/`;
+     `docs/research_papers/desktop.ini`; `docs/research_papers/rowe`; the two PDFs under `external resarch summary/`;
+     `tools/audit/derivation_exemplars/l0-l1/bwv1049_03_presto.mscx`). List any other in the report; not landed, not a
+     STOP.
+   - **Other tracked modifications:** `tools/audit/claude_md_finer_archive.json` may be listed; `git hash-object` on it
+     must print `1df4f20771b6782cbb965c293db4d445bc7ec892` and `git ls-tree <the start commit> --
+     tools/audit/claude_md_finer_archive.json; echo "exit:$?"` the same blob, and then it is not a modification.
+     `tools/audit/changed_paths_establishment.json` may be listed: report it, never stage it. A tracked modification of
+     an artifact act 2 may rewrite (`tools/audit/evidence_pin_membership.json`, `tools/audit/per_session_reading.json`,
+     `tools/audit/guard_state.json`, or the artifact of any other act-2 tool): STOP. Any other: report it, never stage
+     it. **Record the set of tracked modifications.**
+
+## 2. What you read
+
+This file first, alone. `CLAUDE.md` is loaded as a memory file; not read again; if absent, STOP. **The session-start
+read by size and modification time (ruling 2 of 2026-11-27):** of the handoff entries in the landing set, read the
+newest (the highest number) at its §1 only, where it records the three values; list the repository's top folder and
+`tools/audit/` with the file tools and compare `STATUS.md`, `DECISIONS.md` and `tools/audit/nongating_apparatus_rows.json`
+with them. A file equal in both is not read; a file that differs is read in full (`DECISIONS.md` in ranges of about 150
+lines; of the gating answer only `★_the_live_gating_answer` → `gating_ids`). Report each. If the landing set holds no
+handoff entry, read all three in full, in those ranges. `DEFECT_TYPES.md` whole, for
+the self-check (ruling "1a" of `records/cowork/rulings/cowork_rulings_2026_11_28_reading_list_sitting.md`). Beyond that one §1,
+the files it lands are **not** read. The guard runner: `python tools/audit/gen_guard_state.py` runs every guard and writes
+`tools/audit/guard_state.json`.
+
+## 3. The acts
+
+1. **The landing commit.** Immediately before staging: §1 check 2 again (the same hash); this file hashed again, equal
+   to its pin. Stage exactly the landing set, each path by name (never a folder or a pattern). Subject exactly:
+   `record: the Cowork side's handoff entries, logs, standing file, ruling records and surfaces landed`. PUSH; verify
+   that `.git/refs/remotes/origin/master` equals the new tip; `git show --stat <the new tip>; echo "exit:$?"` must show
+   exactly the landing set: the standing file and this file as modified where they were tracked, every other path added.
+2. **The artifacts the landing may turn red.** Run `tools/audit/changed_paths.py` again: no untracked file may remain
+   under `records/cowork/handoff/`, `records/cowork/rulings/` or `ratification_surfaces/`, and the tracked
+   modifications must be the recorded set less what act 1 landed; otherwise STOP. Then run with `--check`, each in its
+   own call: `tools/audit/gen_status_batch_bound.py`, `tools/audit/gen_evidence_pin_membership.py`,
+   `tools/audit/gen_session_start_read_size.py`, `tools/audit/gen_defense_share.py`,
+   `tools/audit/gen_l3_outgoing_population.py`, `tools/audit/gen_per_session_reading.py`. Exit 0: nothing more. Exit 1,
+   except `gen_status_batch_bound.py`: run the writing form, then `--check` again, which must give 0; then
+   `git diff <the landing commit> -- <its artifact> > "<your scratchpad>/<tool>_diff.txt"; echo "exit:$?"`, read it, and
+   report the movement by field. **A movement is admitted only where every moved field is caused by a path the landing
+   commit added or modified**; name it. Otherwise, or on exit 1 from `gen_status_batch_bound.py`, exit 2 from any, or a
+   failing second `--check`: STOP. If any artifact was rewritten: stage exactly those by name, subject exactly
+   `record: artifacts regenerated after the landing run's landing commit`, PUSH, verify, `git show --stat` showing those
+   artifacts alone.
+3. **The report**, `records/cc/reports/cc_report_landing_run_<the first ten characters of the landing commit's hash>.md`,
+   carrying §4 items 1 to 6. Stage it alone, subject exactly `report: the landing run of <those ten characters>`. PUSH;
+   verify; `git show --stat` showing that path alone.
+4. **The end-state guard run.** `python tools/audit/gen_guard_state.py > "<your scratchpad>/guard_out.txt" 2>&1; echo "exit:$?"`.
+   Compare `tools/audit/guard_state.json` → `summary` and `the_population` → `unclassified_candidates` with the same
+   fields at the start commit (`git show <the start commit>:tools/audit/guard_state.json > "<your
+   scratchpad>/guard_start.json"; echo "exit:$?"`). Expected: `run`, `passing`, `failing` and the set of
+   `failing_tools` equal, `unclassified_candidates` empty. If all hold: stage that file alone, subject exactly
+   `close: end-state guard run after the landing run of <those ten characters>`, PUSH, verify. If not: do not commit
+   it; `git restore tools/audit/guard_state.json; echo "exit:$?"`, and report the difference tool by tool.
+
+## 4. What the report states, and the same in your closing message
+
+1. §1's results as printed; the pin and its declared departure; §2's session-start result for each of the three
+   files; the landing set, path by path; every path listed as not
+   landed, with the reason §1 check 4 gives.
+2. The landing commit by full hash, verified, and `origin/master` at it; act 2's results per tool (exit codes; any
+   movement by field and its cause; the regeneration commit's hash if one was made).
+3. Every departure from this file, declared; a sentence that no recommendation is written anywhere.
+4. **The self-check** (`CLAUDE.md`, its last section, with order (ii)): re-read the diff of every artifact you
+   regenerated, and the report itself, against the five items and `DEFECT_TYPES.md`; say what you checked and found.
+5. Every value read at its object in this session, with the command named.
+6. The start time and `date -Iseconds` before the report, with the difference.
+7. **In the closing message only:** the report commit and the end-state commit by full hash, verified, and
+   `origin/master` at the last; act 4's result. Last sentence, exactly: *"The landing run ends here. The landing, the
+   report and the end-state guard run are committed and pushed. Nothing else was done."* If it stopped, write *"The
+   landing run stopped as the report says"* in place of the second sentence; if the report was not yet written, write it
+   with what was done, commit it alone with the subject
+   `report: the landing run of <those ten characters>, stopped as the report says` (or, before any landing commit,
+   `report: the landing run, stopped before landing as the report says`, at
+   `records/cc/reports/cc_report_landing_run_stopped_<the start commit's first ten characters>.md`), and push.
+
+## 5. Stop conditions
+
+STOP and do nothing further except §4 item 7 when: the banner lacks its check; any §1 check fails or a file §1 check 4
+names as a STOP appears; the landing set is empty; `CLAUDE.md` is absent; a check before act 1 fails or act 1's commit
+shows another path; act 2 finds an untracked file left, a different set of modifications, `gen_status_batch_bound.py`
+red, an exit 2, a failing second `--check`, or a movement not admitted; a push cannot be verified; this file seems to
+conflict with `CLAUDE.md` or itself. **Not a STOP:** an end-state guard result other than expected (reported, not
+committed).
