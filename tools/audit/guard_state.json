@@ -1247,8 +1247,8 @@
         "  arc dispatches 30, 4982224 characters; arc reports 30, 3741155 characters",
         "  invariant share: dispatches 32.35 %, reports 19.00 %",
         "  reports with an appendix beside them 10: reports proper 296208, appendices 1281838 characters",
-        "  Claude Code, per batch, in the thirtieth dispatch's shape: 655990",
-        "  Cowork, per sitting, in the shape of the sitting of entry 461: 954370",
+        "  Claude Code, per batch, in the thirtieth dispatch's shape: 655071",
+        "  Cowork, per sitting, in the shape of the sitting of entry 461: 953451",
         "  six spans 96851 characters, 106 sub-blocks, archive-class 8948, doubt-defaulted 87204",
         "  settled spans: 2 by hash, 3 by opening only, 3 not found"
       ],
