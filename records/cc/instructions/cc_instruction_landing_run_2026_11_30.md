@@ -8,6 +8,26 @@
 >
 > **Checked 2026-11-30** by the Cowork sitting whose handoff entry is 1356, which wrote no part of this file: at the
 > tools and the guard state it names; no correction made.
+>
+> **Corrected 2026-12-02** by the Cowork sitting whose handoff entry is 1413: the run also lands the voice-leading axis
+> draft at the repository root and the untracked and modified files under `reading_pass/` (§0, §1 check 4, §3 acts 1
+> and 2), each change marked at its place with its former wording. **Not yet checked; the run waits for a check by a
+> Cowork sitting other than 1413 (§1 check 0).**
+>
+> **Checked and corrected 2026-12-02** by the Cowork sitting whose handoff entry is 1414, which wrote no part of this
+> file: the five changes of 1413 hold against Ruling 1 (c) of the lighter-route record and the surface's alternatives
+> B and C it adopts, and no other clause still excludes what they include. One correction: §0's new sentence said every
+> writing-side file other than an edit list goes by this run, wider than the ruling (an applier run lands a modified
+> applier-run instruction) and in conflict with §1 check 4, which leaves that instruction to the applier run; narrowed
+> at its place, former wording kept. **Not yet checked; the run waits for a check by a Cowork sitting other than 1413
+> and 1414 (§1 check 0).**
+>
+> **Checked 2026-12-02** by the Cowork sitting whose handoff entry is 1415, which wrote no part of this file and made
+> neither correction: §0's corrected sentence agrees with Ruling 1 (c) of the lighter-route record read through the
+> surface's alternative C it adopts (C is *"As B"*, B gives all writing-side files to this run, C keeps an applier run's
+> own edit list and a modified standing instruction with that run), and with §0's *"does NOT do"* paragraph, §1 check 4,
+> act 2 and §5; ruling records and surfaces, which C lets an applier run land too, are landed here on §0's own P-4
+> ground, which is an overlap and not a conflict. No correction made.
 
 ## 0. What this file is
 
@@ -15,7 +35,12 @@
 (the user's word "E"): handoff entries, their logs and the standing file are landed by a separate short landing run,
 when the user calls it. **It also lands every ruling record and ratification surface not yet in git**, because a ruling
 record is landed in git by the next Claude Code run's first act (the standing clause P-4, as the ruling records'
-banners state it), and this run may be that next run.
+banners state it), and this run may be that next run. **It also lands the other writing-side files a Cowork sitting writes outside those
+folders** — the voice-leading axis draft, `cowork_derived_specification_voice_leading_axis_2026_12_02.md`, and the
+reading-pass files under `reading_pass/` — because under Ruling 1 (c) every writing-side file goes by this run except an
+edit list and a modified applier-run instruction, which an applier run lands, and nothing else lands these (corrected 2026-12-02, entry 1413; before, this paragraph ended at *"this run
+may be that next run."* Corrected again 2026-12-02, entry 1414; the former wording was: *"because Ruling 1 (c) gives
+every writing-side file other than an edit list to this run, and nothing else lands them"*).
 
 **It has no header.** What it lands is what it finds, by the sanctioned enumeration, and every path is listed in the
 report.
@@ -56,8 +81,11 @@ Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad
    inside a `python -c` string.
    - **The landing set:** every untracked file under `records/cowork/handoff/`, `records/cowork/rulings/` and
      `ratification_surfaces/` (subfolders included); `records/cowork/handoff/cowork_rules_and_plan_in_force.md` if it
-     is listed as modified; and this file, if it is untracked or modified. The set must hold at least one path;
-     otherwise STOP ("nothing to land").
+     is listed as modified; every untracked file under `reading_pass/` (subfolders included) and every file there
+     listed as modified; `cowork_derived_specification_voice_leading_axis_2026_12_02.md` if it is untracked or
+     modified; and this file, if it is untracked or modified. The set must hold at least one path; otherwise STOP
+     ("nothing to land"). *(Corrected 2026-12-02, entry 1413; the former wording was: "…`records/cowork/handoff/cowork_rules_and_plan_in_force.md`
+     if it is listed as modified; and this file, if it is untracked or modified. The set must hold…")*
    - **Any other tracked modification under `records/cowork/handoff/` or `records/cowork/rulings/`:** STOP.
    - **Not landed, not a STOP:** an untracked or modified file under `records/cowork/edit_lists/` (its applier run
      lands it); the lighter applier-run instruction, untracked or modified;
@@ -73,8 +101,8 @@ Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad
      tools/audit/claude_md_finer_archive.json; echo "exit:$?"` the same blob, and then it is not a modification.
      `tools/audit/changed_paths_establishment.json` may be listed: report it, never stage it. A tracked modification of
      an artifact act 2 may rewrite (`tools/audit/evidence_pin_membership.json`, `tools/audit/per_session_reading.json`,
-     `tools/audit/guard_state.json`, or the artifact of any other act-2 tool): STOP. Any other: report it, never stage
-     it. **Record the set of tracked modifications.**
+     `tools/audit/guard_state.json`, or the artifact of any other act-2 tool): STOP. Any other not in the landing set:
+     report it, never stage it. *(Corrected 2026-12-02, entry 1413: "not in the landing set" added.)* **Record the set of tracked modifications.**
 
 ## 2. What you read
 
@@ -93,11 +121,14 @@ the files it lands are **not** read. The guard runner: `python tools/audit/gen_g
 
 1. **The landing commit.** Immediately before staging: §1 check 2 again (the same hash); this file hashed again, equal
    to its pin. Stage exactly the landing set, each path by name (never a folder or a pattern). Subject exactly:
-   `record: the Cowork side's handoff entries, logs, standing file, ruling records and surfaces landed`. PUSH; verify
-   that `.git/refs/remotes/origin/master` equals the new tip; `git show --stat <the new tip>; echo "exit:$?"` must show
-   exactly the landing set: the standing file and this file as modified where they were tracked, every other path added.
+   `record: the Cowork side's handoff entries, logs, standing file, ruling records, surfaces and other writing-side files landed`.
+   PUSH; verify that `.git/refs/remotes/origin/master` equals the new tip; `git show --stat <the new tip>; echo "exit:$?"`
+   must show exactly the landing set: each path that was tracked as modified, every other path added. *(Corrected
+   2026-12-02, entry 1413; the former subject ended "…ruling records and surfaces landed`", and the former last
+   clause read "the standing file and this file as modified where they were tracked, every other path added".)*
 2. **The artifacts the landing may turn red.** Run `tools/audit/changed_paths.py` again: no untracked file may remain
-   under `records/cowork/handoff/`, `records/cowork/rulings/` or `ratification_surfaces/`, and the tracked
+   under `records/cowork/handoff/`, `records/cowork/rulings/`, `ratification_surfaces/` or `reading_pass/`, nor the axis
+   draft (corrected 2026-12-02, entry 1413: `reading_pass/` and the axis draft added), and the tracked
    modifications must be the recorded set less what act 1 landed; otherwise STOP. Then run with `--check`, each in its
    own call: `tools/audit/gen_status_batch_bound.py`, `tools/audit/gen_evidence_pin_membership.py`,
    `tools/audit/gen_session_start_read_size.py`, `tools/audit/gen_defense_share.py`,

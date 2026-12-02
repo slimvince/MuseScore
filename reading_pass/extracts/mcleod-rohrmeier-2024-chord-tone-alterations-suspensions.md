@@ -75,3 +75,44 @@ full table in the fetched content record.
 ## Verification targets touched
 
 - None of V1–V13 originates here. No divergence to report.
+
+## ★ The voice-leading axis's slice, row 186 — an axis section added 2026-12-02, AT THE OBJECT, in the lean form
+
+> **Why a section here, not a new extract** [checked]: the commission requires *"Per paper, one extraction file"*
+> (`cowork_reading_pass_commission_2026_08_30.md` §4), and the axis progress file §2 left the form to be settled when
+> this row was reached. Everything above this heading is the first pass of 2026-08-30, read through prompted extraction
+> calls, and is untouched. **Grade of this section: AT THE OBJECT**, at the text layer, the manuscript held as
+> `docs/research_papers/reading_pass_2026_08/chord-sus-jnmr.pdf` (14 PDF pages; page 1's footnote gives the version of
+> record, *Journal of New Music Research*, 11 October 2024, DOI 10.1080/09298215.2024.2412595): pp. 1–4 (abstract,
+> introduction, §2.1 with the input features), the data paragraph (§3.1.1, p. 5), the Figure 4 paragraph (p. 8), the discussion
+> and the conclusion (pp. 10–12). **Not read here:** §2.2–§2.3's post-processing in detail, the results tables, the
+> references. **Not viewed:** the figures. The derivation admitted the row on the doubt default: whether a suspension
+> the method adds *"is a fact the spine publishes as part of the label, or a fact of the axis's part-writing"*.
+
+**What the method decides, and from what** [checked at pp. 2–4, 12]:
+- **Its output is part of the chord label.** It *"adds chord tone alterations such as suspensions"* to given labels
+  (abstract); a note-level model marks each note in a chord's span as chord tone or not, then a pitch-class vector per
+  window is turned into *"a specific alteration"* (p. 2), as in Figure 1's G64 (p. 3).
+- **Its input carries no voices** [checked at pp. 3–4]: notes in order of onset, lower pitch first; per note, its pitch
+  class in fifths from the root, octave, metrical levels, onset and offset as proportions of the chord, duration, and
+  distances to the previous and next onsets; plus the previous, current and next chords. No voice, stream or
+  part feature is listed. So a suspension here is found without its preparation or resolution in a voice.
+- **The authors name that as a gap** [checked at p. 8]: one error was a note read as *"a suspension of a C rather than
+  as an added tone"*, and *"explicitly searching for a resolution for such 'suspensions' might lead to improved
+  performance"*. The first pass above records this as a CONJECTURE; it is located here at the page.
+- **Its own words** [checked at p. 1]: suspensions are *"voice-leading transformations"*, the cadential 64 its example.
+
+**What it settles for the derivation's question** [reading, open to the user]: **in this paper, the suspension is a
+fact of the chord label**, decided after the label from pitch content and timing, with no voice representation. That
+places it with the spine's publication under the boundary row: the axis would consume it, not re-derive it. What it
+does **not** settle is whether a suspension, checked as prepared and resolved in one voice, should be a fact the axis
+publishes instead; the paper's own future-work sentence points at that check and does not make it.
+
+**Coupling facts for the axis** [reading]: needs the spine's labels (root, quality, inversion, local-key mode) as
+input; hands back altered labels. Nothing in it needs or produces a voice.
+
+**Centrality for the axis: NOT CENTRAL** [reading, open to the user]. Its method is a spine-side label refinement. **The
+doubt, stated:** if the coupling design makes a prepared-and-resolved suspension an axis fact, this paper is the
+measured comparator for the label-side reading, and its non-default accuracy (first pass above) is the bound it would
+carry. Its earlier CENTRAL grading for the spine is untouched. **No falsifier, so no STOP.** No second extraction is
+owed for the axis while NOT CENTRAL.

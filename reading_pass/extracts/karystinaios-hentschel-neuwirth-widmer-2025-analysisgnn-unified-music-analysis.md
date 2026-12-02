@@ -876,3 +876,39 @@ from bridge-staged copies; no shell read repository content or any staged copy o
 this project's own measurement is restated (#17f, D-431); every value above is this paper's own, or
 is derived here from this paper's own tables with the sign convention stated, or is cited to the row
 50 extract where it is that paper's.*
+
+## ★ The voice-leading axis's slice, row 34 — an axis section added 2026-12-02, AT THE OBJECT, in the lean form
+
+> **Why a section here, not a new extract** [checked]: the commission requires *"Per paper, one extraction file"*
+> (`cowork_reading_pass_commission_2026_08_30.md` §4), and the axis progress file §2 left the form to be settled when
+> this row was reached. Everything above this heading is the L2 slice's first pass and is untouched. **Grade of this
+> section:** `docs/research_papers/analysisgnn_2025_arxiv.pdf`, read again at the text layer at pp. 2–3 (§1's
+> contributions, §2.1–§2.3), p. 8 (§4.3, *Tasks*) and pp. 11–12 (§5.4, §6); the rest relies on the first pass above.
+> The derivation admitted the row on the doubt default: *"If it holds one"* of the axis's tasks, *"a joint model across
+> the axes would be a rival to the boundary row"*.
+
+**Is any of its tasks one of the axis's four named objects?** [checked at p. 8, reading for the verdict] §4.3 lists the
+twenty: cadence presence and type, phrase and section boundaries, pedal points, metrical strength, harmony onsets or
+changes, the AugmentedNet harmonic features (local key, tonicization key, root, bass, harmonic rhythm, inversion,
+quality, pitch-class set, common Roman numeral, chord degree), and note-level booleans for bass, root and *"part of the
+expected chordal structure"*. **None is chord voicing and arrangement, part-writing, or a stock outer-voice pattern.**
+Phrase boundaries come nearest to the accepted melodic phrase, but the paper treats them with cadences and sections,
+as a segmentation label (p. 12), not as the acceptance of a melodic phrase. The word "voice" appears once in the text layer, as a reason
+graph models are used: serialized models risk *"losing voice-leading details"* (p. 3). **So the derivation's
+condition does not hold, and the paper is not a joint model across the axes; it is a joint model within the spine's
+facts.**
+
+**What bears on the coupling** [checked at pp. 2, 8, 12; reading where marked]:
+- **The non-chord-tone flag.** Every note gets a chord-tone or non-chord-tone label, which at inference may gate which
+  notes reach the other heads (first pass above, §3.2). It is decided with the harmony, inside one model, from the
+  same graph; the paper calls the excluded notes *"passing and non-functional notes"* (p. 2). Which of the two axes
+  publishes such a flag in this project is the boundary row's to decide [reading]; this paper decides it jointly with
+  the harmony and with no voice representation, so it gives no ground either way.
+- **The graph carries voice-like edges without voices.** Consecutive-note edges, same-onset edges and overlap edges
+  (Fig. 2's caption, p. 11); in the pages read here and in the first pass's coupling facts above, no voice assignment is
+  input or output. A voice-leading fact would have to come from
+  elsewhere.
+
+**Centrality for the axis: NOT CENTRAL** [reading, open to the user]. It holds none of the axis's tasks, so it is not
+the rival the derivation asked about. Its L2 centrality above stands unchanged. **No falsifier, so no STOP.** No second
+extraction is owed for the axis while NOT CENTRAL.
