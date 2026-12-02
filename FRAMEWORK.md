@@ -358,6 +358,10 @@ only for input this analysis does not take:**
   - a **restatement relation** over the notes (Ruling 1 of the 2026-11-03 thematic-parallelism record);
   - per slice, the **spelled intervals** above its lowest sounding pitch (Ruling 1 of the 2026-11-03
     figured-bass record);
+  - per onset change point and per notated voice, the **per-voice relations** — the silence before the onset in that
+    voice, the time since that voice's preceding attack, and the spelled melodic interval from that voice's preceding
+    note — and the **chordal count**, how many pitches that voice sounds at that onset, each with its witnesses
+    (Rulings 49 and 61 of the L0/L1 ratification act, written beside S-39 of the L0/L1 specification);
   - per change point, its **metric strength class**;
   - per change point, the **notated boundary evidence** at it: bar line, fermata, rest, repeat sign,
     double bar;
@@ -406,6 +410,15 @@ record); per change point, its **metric strength class**; per change point, the 
 bar line, fermata, rest, repeat sign, double bar; the **local cadence cues**: a falling-fifth or rising-fourth bass
 motion, a leading-tone resolution, the sounding together of the fourth and seventh degrees of a candidate tonality in
 the approach."* — the list's seven bullets, in order.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-02, A STALENESS FIX SHOWN AND NOT ASKED, WITH THE FORMER WORDING PRESERVED
+IN PLACE (#12.)** With Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_02_axis_consume_line_sitting.md`,
+under the user's rule of 2026-09-22, with the wording ratified by Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_axis_consume_and_profiles_2026_12_02.md`. The list gains the per-voice relations
+and the chordal count, which the ratified L0/L1 specification records as published by L1 beside its S-39. **THE FORMER
+WORDING WAS:** the list as it stands above without the bullet on the per-voice relations; nothing else in it was
+removed or reworded.
 
 **Why a layer.** The alternative is a grid, and the ledger records what a grid does: a context window
 defined as a fixed number of beats does not respect harmonic or metrical boundaries, so evidence
@@ -522,7 +535,11 @@ mechanisms:**
   publish, and it may not revise L2.** It also reads the **catalog of named progressions**, as fixed
   reference knowledge L3 reads and not input about the piece, so §3.1's "And nothing else", which
   concerns the notated record of the music under analysis, is not read against it (Ruling 1 of the
-  2026-11-06 catalog-key record).
+  2026-11-06 catalog-key record). It also reads, across the spine ↔ voice-leading axis row, one fact the axis
+  publishes: the three weight-free per-voice local-change profiles — of the pitch interval, the time since the
+  preceding attack and the silence before the onset, each normalised over the voice's working span — as fitted terms,
+  in place of computing them; it keeps its own weights, its own eligibility of voices, its own sum over voices into the
+  texture strength and its own phrase decision (Ruling 1 of the 2026-12-02 melodic-phrase record).
 - **Publishes:** the **cadence** at each phrase end, with its type in each declared cadence vocabulary,
   none principal (Ruling 2 of the 2026-11-03 cadence-type record); the **phrase and section
   grouping**; the **chord symbol** — root (spelled), with its pitch class, quality and bass note; the
@@ -558,6 +575,15 @@ and section grouping**; the **chord symbol** — root (spelled), with its pitch 
 **figured bass**; the **harmonic rhythm**; the **form-function names** (Ruling 3 of the 2026-11-03 sections record);
 the **key areas** (Ruling 1 of the 2026-11-03 key-areas record); the **pivot label** (Ruling 1 of the 2026-11-03
 pivot-label record)."* — the *Consumes* and *Publishes* lines, in order.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-02, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md`, with the wording ratified by Ruling
+1 of `records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_axis_consume_and_profiles_2026_12_02.md`. **THE FORMER WORDING WAS:** the
+*Consumes* line as it stands above without its last sentence, the one beginning *"It also reads, across the spine ↔
+voice-leading axis row"*; nothing else in it was removed or reworded. **For the whole-architecture coherence review:**
+of the tension it carries — that neither L2's nor L3's *Consumes* line named the axis while the boundary row allows
+either direction — this one fact is settled; whether the spine may read any other fact of the axis is not.
 
 **Why cadence type is here while the cadence cues are at L1.** A cadence type is a claim about what
 the decided chords do at a decided phrase end. One study takes the cadence category as already given
@@ -604,6 +630,17 @@ construction and tile only *within* one voice. A catalogue of spans in which eve
 whole texture cannot hold them. *(This is adopted from this project's material; the first-stage draft
 had no second axis and placed phrase structure on the spine. Appendix A item 5, change 2.)*
 
+- **Consumes:** L0's notated record, and the spine's published facts across the boundary row. Nothing else. It also
+  reads a declared catalogue of the stock outer-voice patterns, as fixed reference knowledge and not input about the
+  piece.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-02, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_axis_consume_line_sitting.md` (the wording is that surface's §3 A,
+ruled as written), with this note's wording ratified by Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_axis_consume_and_profiles_2026_12_02.md`. **THE FORMER WORDING WAS:** the
+section's two paragraphs alone, as they stand above; nothing in them was removed or reworded.
+
 ### NOT A LAYER — three things, named so silence claims nothing
 
 - **The uncertainty surface.** Every published fact carries its own mass and its own establishment
@@ -625,6 +662,7 @@ had no second axis and placed phrase structure on the spine. Appendix A item 5, 
 | L3 → L2 | **Nothing.** | — | A read-off fact may not revise the decision it was read off. §8.4 states what happens instead. |
 | L1 → L3 | Notated phrase evidence; the restatement relation (OQ-L3-5); the highest sounding pitch per slice (OQ-L3-4); the spelled intervals above the lowest sounding pitch per slice (OQ-L3-7) | forward only | — |
 | L0 → L3 | The key-signature value; the spellings of the notes L2's facts reference; slurs and dynamics only if measured to help (L3-S9 (iv)) | forward only | — |
+| L0 → voice-leading axis | The notated record, whole | forward only | Nothing derived. The axis may not treat the key signature as the tonality. |
 | spine ↔ voice-leading axis | Published facts only, in either direction, each carrying its establishment status | either | Neither axis may re-derive a fact the other publishes. |
 
 **★ AMENDED 2026-11-28 ON THE USER'S RULINGS OF 2026-11-03, WITH THE FORMER WORDING PRESERVED IN PLACE
@@ -639,6 +677,13 @@ table's rows, whole, each as it stood, in order:
 `| L3 → L2 | **Nothing.** | — | A read-off fact may not revise the decision it was read off. §8.4 states what happens instead. |`;
 `| L1 → L3 | Notated phrase evidence | forward only | — |`;
 `| spine ↔ voice-leading axis | Published facts only, in either direction, each carrying its establishment status | either | Neither axis may re-derive a fact the other publishes. |`.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-02, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_axis_consume_line_sitting.md` (the row is that surface's §3 A, ruled
+as written), with this note's wording ratified by Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_axis_consume_and_profiles_2026_12_02.md`. **THE FORMER WORDING WAS:** the table
+as it stands above without the row *"L0 → voice-leading axis"*; no other row was changed.
 
 **The contract that carries the most weight, stated plainly:** L2 receives **candidates** and
 **evidence**, never **decisions**. Everything the analysis settles about the music is settled in L2, or

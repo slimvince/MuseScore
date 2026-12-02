@@ -1425,8 +1425,9 @@ equals a single fresh run over the final span and the edited record.**
 
 **L3-S42. Two dependencies on out-of-scope subjects are stated as statements in their own right.** (i)
 **The voice-leading axis.** L3's phrase is the harmonic spine's phrase, which tiles. The accepted melodic
-phrase, which overlaps across voices, is the axis's, and L3 reads no fact of the axis in this
-specification. (ii) **The measurement of the analysis.** How an annotation's phrase signs, cadence
+phrase, which overlaps across voices, is the axis's. L3 reads one fact of the axis: the three weight-free per-voice
+local-change profiles the axis publishes for every notated voice, as fitted terms in place of computing them; it reads
+no other fact of the axis in this specification. (was: "The accepted melodic phrase, which overlaps across voices, is the axis's, and L3 reads no fact of the axis in this specification."; records/cowork/rulings/cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md, Ruling 1) (ii) **The measurement of the analysis.** How an annotation's phrase signs, cadence
 labels, gaps and elisions are mapped onto L3's tiling and its features for grading is the
 measurement-design stage's (OQ-L3-12).
 - *Defense.* (i) The charter places *"the accepted melodic phrase"* on the second axis, whose phrase
@@ -1444,6 +1445,14 @@ measurement-design stage's (OQ-L3-12).
 - *Falsifier.* RESIDUAL — a modelling premise.
 - *Beside L3-S42 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_thematic_parallelism_sitting.md, Ruling 1).*
   > L3-S42's premise (lines 1186–1188) is answered — the relation is published by L1, not the axis.
+- *Beside L3-S42 (records/cowork/rulings/cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md, Ruling 1).*
+  > L3's evidence terms of the former phrase-boundary primitive's per-voice half — the three weight-free per-voice
+  > local-change profiles — are read from the voice-leading axis, which computes and publishes them for every notated
+  > voice from L1's facts alone; L3 keeps its own weights, its own eligibility of voices, its own sum over voices into
+  > the texture strength and its own phrase decision (L3-S9 (i)). Register entry D-479's texture half is L3's; its
+  > per-voice half is the axis's. With this, L3's *Consumes* line names one fact of the axis, so the tension the
+  > Defense above quotes from beside L2-S24 is settled for this one fact only; whether the spine may read any other
+  > fact of the axis stays with the whole-architecture coherence review.
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_04_l3_fit_and_rest_sitting.md, Ruling 1).* Stands as derived.
   > **The statements, as ratified (the derivation's wording, unchanged; …):**
 
