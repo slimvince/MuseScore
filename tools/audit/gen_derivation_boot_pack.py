@@ -163,7 +163,12 @@ THE STOPS, so this cannot silently stop being a derivation:
      pair, STOPS it; an EXTRA's cut heading not found exactly once, or not terminated by a
      further heading at its own level, STOPS it; two of a part's filters overlapping STOPS it;
      and EITHER DIRECTION of the extras' verification failing STOPS it -- filtered text still
-     present, or re-inserting what was removed not reproducing the source;
+     present, or re-inserting what was removed not reproducing the source.  ★ SINCE 2026-12-02
+     (E2 of `cc_instruction_frozen_extra_append_repair_2026_12_02.md`): a cut that declares
+     `runs_to_end` and is now followed by a further heading at its level is printed and never
+     compared for a FROZEN subject, and taken to the end of the text as declared; for every other
+     subject it STOPS as before.  FORMER WORDING, PRESERVED (#12): the item ended "… not
+     reproducing the source;" with nothing after it;
  11. the ruled six not intact, in their ruled order, at the head of a subject's rendered members
      STOPS it;
  12. a FROZEN subject whose directory does not hold EXACTLY the recorded files, or one of whose
@@ -8103,7 +8108,8 @@ def _removal_spans(text: str, removals: list[dict], rel: str) -> list[dict]:
     return spans
 
 
-def _cut_spans(text: str, cuts: list[dict], rel: str) -> list[dict]:
+def _cut_spans(text: str, cuts: list[dict], rel: str,
+               frozen_subject: str | None = None) -> list[dict]:
     """The offsets of each authored section cut, located by what its HEADING contains.
 
     A cut that declares `runs_to_end` may be the file's last section at its level, and runs to
@@ -8129,8 +8135,20 @@ def _cut_spans(text: str, cuts: list[dict], rel: str) -> list[dict]:
             raise Stop(f"{rel}: the section {lines[h]!r} is not terminated by a further {level!r} "
                        f"heading, and the cut does not declare runs_to_end")
         if nxt is not None and runs_to_end:
-            raise Stop(f"{rel}: the section {lines[h]!r} declares runs_to_end, but a further "
-                       f"{level!r} heading follows it: {lines[nxt]!r}")
+            if frozen_subject is None:
+                raise Stop(f"{rel}: the section {lines[h]!r} declares runs_to_end, but a further "
+                           f"{level!r} heading follows it: {lines[nxt]!r}")
+            # ★ ADDED 2026-12-02 by `cc_instruction_frozen_extra_append_repair_2026_12_02.md`, E2.  A section
+            # appended to an extract AFTER its subject was FROZEN (the voice-leading axis sections of
+            # 2026-12-02) now follows a cut declared to run to the end.  For a FROZEN subject that is drift of
+            # its sources, which is printed and never compared (Ruling 2 of the sitting recorded at handoff
+            # entry 220 §3; the same class as E2.1 and E2.2 of 2026-11-30): the cut is taken to the end of
+            # the text as declared, and the manifest's record of it is unchanged, `frozen_from_disk` dropping
+            # the measured fields.  Every other case stops as before.
+            print(f"FROZEN SOURCES: {frozen_subject}: {rel}: the section {lines[h]!r} declares "
+                  f"runs_to_end, and a further {level!r} heading now follows it: {lines[nxt]!r}. "
+                  f"Cut to the end of the text as declared. NOT COMPARED; sets no exit code.")
+            nxt = None
         a = starts[h]
         b = starts[nxt] if nxt is not None else len(text)
         record = {"kind": "cut", "heading": lines[h], "heading_contains": needle,
@@ -8147,7 +8165,8 @@ def _cut_spans(text: str, cuts: list[dict], rel: str) -> list[dict]:
     return spans
 
 
-def filter_part(text: str, part: dict, rel: str) -> tuple[str, list[dict]]:
+def filter_part(text: str, part: dict, rel: str,
+                frozen_subject: str | None = None) -> tuple[str, list[dict]]:
     """Apply one part's authored filters, and VERIFY IN BOTH DIRECTIONS or STOP.
 
     The two directions, which are the ruling's own verification and not this tool's invention:
@@ -8157,7 +8176,7 @@ def filter_part(text: str, part: dict, rel: str) -> tuple[str, list[dict]]:
     verification is that the rendered text equals the source with exactly these spans deleted.
     """
     spans = (_removal_spans(text, part.get("removals", []), rel)
-             + _cut_spans(text, part.get("cuts", []), rel))
+             + _cut_spans(text, part.get("cuts", []), rel, frozen_subject))
     spans.sort(key=lambda s: s["start"])
     for prev, nxt in zip(spans, spans[1:]):
         if nxt["start"] < prev["end"]:
@@ -8194,7 +8213,7 @@ def filter_part(text: str, part: dict, rel: str) -> tuple[str, list[dict]]:
     return out, spans
 
 
-def render_extra(extra: dict) -> tuple[str, dict]:
+def render_extra(extra: dict, frozen_subject: str | None = None) -> tuple[str, dict]:
     """One extra member: its parts, each taken by anchor and filtered, joined and verified."""
     texts, part_records = [], []
     for part in extra["parts"]:
@@ -8205,7 +8224,7 @@ def render_extra(extra: dict) -> tuple[str, dict]:
             span_records.append(srec)
             bodies.append("\n".join(body))
         text = "\n\n".join(bodies)
-        text, filters = filter_part(text, part, rel)
+        text, filters = filter_part(text, part, rel, frozen_subject)
         texts.append(text)
         part_records.append({
             "source": rel,
@@ -8925,7 +8944,7 @@ def build_subject(subject: str, sort_entries: list[dict], backbone: dict) -> tup
     extras_leaks: list[dict] | None = (
         None if subject in RENDERED_BEFORE_THE_SCOPING_RULINGS else [])
     for x in extras:
-        text, rec = render_extra(x)
+        text, rec = render_extra(x, subject if subject in FROZEN else None)
         files[x["filename"]] = text
         rec["characters"] = len(text)
         if extras_leaks is not None:
@@ -9254,7 +9273,8 @@ def build() -> tuple[dict, dict[str, dict[str, str]], list[dict]]:
             "an EXTRA's removal anchor not found exactly once or not sitting inside its own "
             "delimiter pair; an EXTRA's cut heading not found exactly once, or not terminated by "
             "a further heading at its own level unless the cut declares `runs_to_end`, or "
-            "declaring it while one follows; two of a part's filters overlapping; and EITHER "
+            "declaring it while one follows -- except, since 2026-12-02, for a FROZEN subject, "
+            "printed and never compared; two of a part's filters overlapping; and EITHER "
             "DIRECTION of the extras' verification failing — filtered text still present, or "
             "re-inserting what was removed not reproducing the source",
             "the ruled six not intact, in their ruled order, at the head of a subject's rendered "
