@@ -28,6 +28,21 @@
 > own edit list and a modified standing instruction with that run), and with §0's *"does NOT do"* paragraph, §1 check 4,
 > act 2 and §5; ruling records and surfaces, which C lets an applier run land too, are landed here on §0's own P-4
 > ground, which is an overlap and not a conflict. No correction made.
+>
+> **Corrected 2026-12-02** by the Cowork sitting whose handoff entry is 1416, which wrote no earlier part of this file:
+> the landing set also takes every untracked or modified `cowork_*.md` file at the repository root and the two
+> bibliography files under `docs/research_papers/` when modified (§0, §1 check 4, §3 act 2), each change marked at its
+> place with its former wording. The run of 2026-12-02 left `cowork_axis_slice_derivation_2026_12_01.md` and those two
+> files behind, as this file then said to; Ruling 1 (c) of the lighter-route record, through alternative C's *"As B"*,
+> gives this run all writing-side files. **Not yet checked; the run waits for a check by a Cowork sitting other than
+> 1416 (§1 check 0).**
+>
+> **Checked 2026-12-02** by the Cowork sitting whose handoff entry is 1417, which wrote no part of this file and made
+> no correction to it: the correction of entry 1416 agrees with Ruling 1 (c) of the lighter-route record read through
+> the surface's alternative C (*"as B"*, B landing all writing-side files), with §0's *"does NOT do"* paragraph,
+> §1 check 4, act 2 and §5. At the tip, the root `cowork_*.md` file the next applier run edits,
+> `cowork_derived_specification_l3_2026_11_08.md`, hashes to its committed blob (so does `FRAMEWORK.md`, that run's other
+> target), so the new clause does not take it; the slice derivation is not in the tip's tree. No correction made.
 
 ## 0. What this file is
 
@@ -41,6 +56,11 @@ reading-pass files under `reading_pass/` — because under Ruling 1 (c) every wr
 edit list and a modified applier-run instruction, which an applier run lands, and nothing else lands these (corrected 2026-12-02, entry 1413; before, this paragraph ended at *"this run
 may be that next run."* Corrected again 2026-12-02, entry 1414; the former wording was: *"because Ruling 1 (c) gives
 every writing-side file other than an edit list to this run, and nothing else lands them"*).
+**It also lands every `cowork_*.md` file at the repository root that is untracked or modified, and
+`docs/research_papers/BIBLIOGRAPHY.md` and `docs/research_papers/README.md` when modified**, because the axis sittings
+write there too (the slice derivation at the root; the voice-leading branch of the bibliography and its README, the
+standing file's §6 notes of entries 1364 and 1365) and the same ruling gives them to this run (corrected 2026-12-02,
+entry 1416; before, this paragraph ended at the sentence above).
 
 **It has no header.** What it lands is what it finds, by the sanctioned enumeration, and every path is listed in the
 report.
@@ -83,8 +103,12 @@ Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad
      `ratification_surfaces/` (subfolders included); `records/cowork/handoff/cowork_rules_and_plan_in_force.md` if it
      is listed as modified; every untracked file under `reading_pass/` (subfolders included) and every file there
      listed as modified; `cowork_derived_specification_voice_leading_axis_2026_12_02.md` if it is untracked or
-     modified; and this file, if it is untracked or modified. The set must hold at least one path; otherwise STOP
-     ("nothing to land"). *(Corrected 2026-12-02, entry 1413; the former wording was: "…`records/cowork/handoff/cowork_rules_and_plan_in_force.md`
+     modified; every other file at the repository root whose name begins `cowork_` and ends `.md`, if it is untracked
+     or modified; `docs/research_papers/BIBLIOGRAPHY.md` and `docs/research_papers/README.md` if listed as modified;
+     and this file, if it is untracked or modified. The set must hold at least one path; otherwise STOP
+     ("nothing to land"). *(Corrected 2026-12-02, entry 1416: the root `cowork_*.md` files and the two bibliography
+     files added; the former wording ran "…`cowork_derived_specification_voice_leading_axis_2026_12_02.md` if it is
+     untracked or modified; and this file…")* *(Corrected 2026-12-02, entry 1413; the former wording was: "…`records/cowork/handoff/cowork_rules_and_plan_in_force.md`
      if it is listed as modified; and this file, if it is untracked or modified. The set must hold…")*
    - **Any other tracked modification under `records/cowork/handoff/` or `records/cowork/rulings/`:** STOP.
    - **Not landed, not a STOP:** an untracked or modified file under `records/cowork/edit_lists/` (its applier run
@@ -128,7 +152,8 @@ the files it lands are **not** read. The guard runner: `python tools/audit/gen_g
    clause read "the standing file and this file as modified where they were tracked, every other path added".)*
 2. **The artifacts the landing may turn red.** Run `tools/audit/changed_paths.py` again: no untracked file may remain
    under `records/cowork/handoff/`, `records/cowork/rulings/`, `ratification_surfaces/` or `reading_pass/`, nor the axis
-   draft (corrected 2026-12-02, entry 1413: `reading_pass/` and the axis draft added), and the tracked
+   draft (corrected 2026-12-02, entry 1413: `reading_pass/` and the axis draft added), nor any `cowork_*.md` file at the
+   repository root (corrected 2026-12-02, entry 1416), and the tracked
    modifications must be the recorded set less what act 1 landed; otherwise STOP. Then run with `--check`, each in its
    own call: `tools/audit/gen_status_batch_bound.py`, `tools/audit/gen_evidence_pin_membership.py`,
    `tools/audit/gen_session_start_read_size.py`, `tools/audit/gen_defense_share.py`,

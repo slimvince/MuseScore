@@ -878,6 +878,25 @@ instructions now carry the checks their banners ask for. The landing run and the
 user for Claude Code (entry 1415 §4). No algorithm and no specification changes.
 **Next within item 0:** the two runs, landing run first; then the next writing sitting verifies both as its first act
 (§3 item 8).
+**Progress on item 0, continued** (added 2026-12-02, entry 1416) [checked]: the landing run is verified at its report
+and its commits (`8f7482a55f`, `fb591a1786`, report `d27afe341d`); its end-state guard run was restored, not committed.
+The cause: an axis section appended to the McLeod–Rohrmeier extract now follows a cut that `gen_derivation_boot_pack.py`
+declares to run to the end, for the frozen subjects `l2` and `l3`. The repair dispatch
+`records/cc/instructions/cc_instruction_frozen_extra_append_repair_2026_12_02.md` makes the tool print, not stop, for a
+frozen subject only, and then runs the landing run in the same Claude Code session, whose act 4 brings the guard record
+back in line. The landing instruction is corrected to land the root `cowork_*.md` files (the slice derivation was left
+behind) and the two bibliography files. The applier run was NOT run and waits. No algorithm and no specification
+changes. **The user's rule of 2026-12-02 (entry 1416 log):** one and only one instruction at a time.
+**Next within item 0:** a NEW Cowork sitting checks the dispatch and the correction and hands the dispatch alone; on the
+run's closing message it hands the applier run alone, writing nothing (entry 1416 §3 and §4).
+*That Next line is done in its checking half* (added 2026-12-02, entry 1417).
+**Progress on item 0, continued** (added 2026-12-02, entry 1417) [checked]: the repair dispatch and the landing
+instruction's correction were checked at the objects by a sitting that wrote neither; no correction to either; each
+banner records the check. The repair dispatch was handed to the user alone (entry 1417 §4). No algorithm and no
+specification changes.
+**Next within item 0:** the repair run, which runs the landing run in the same session; on its closing message this
+sitting compares the last sentence and, if it matches, hands the applier run alone, writing nothing; then the next
+writing sitting verifies all three runs as its first act (§3 item 8).
 **The order as it stood before, kept:**
 1. **What comes next is put to the user** as a decision surface, by a new writing sitting (added 2026-11-30, entry
    1357) [reading]. The choice is among the items under *Owed* below and the work *After the L3 cycle*. Since that
