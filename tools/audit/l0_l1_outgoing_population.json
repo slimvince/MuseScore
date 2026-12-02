@@ -2451,67 +2451,67 @@
     "recorded_hit_count": 37,
     "admitting_hits": [
      {
-      "line_number": 611,
+      "line_number": 613,
       "term": "MusicXML",
       "tier": "admitting",
       "line": "- The catalog XML (`chordanalyzer_catalog.musicxml`) needs to be modified"
      },
      {
-      "line_number": 804,
+      "line_number": 806,
       "term": "key signature",
       "tier": "admitting",
       "line": "key SIGNATURE's own collection, `pcInMask(diatonicMaskFromFifths(fifths), pc)` — no tonic, no mode scale."
      },
      {
-      "line_number": 1116,
+      "line_number": 1118,
       "term": "leading-tone",
       "tier": "admitting",
       "line": "leading-tone/submediant rooting, fixed in `tools/dcml_parser.py`) corrupted the WiR roots"
      },
      {
-      "line_number": 1172,
+      "line_number": 1174,
       "term": "change-point",
       "tier": "admitting",
       "line": "**segmentation over-grab** the change-point slicer (Layer 2) removes by construction (e.g. `bwv10.7@36000` — a 5-note"
      },
      {
-      "line_number": 1196,
+      "line_number": 1198,
       "term": "barline",
       "tier": "admitting",
       "line": "`53/24`→`52/24/52` gate was measured at **batch (cross-barline) region** granularity; the user-visible"
      },
      {
-      "line_number": 1249,
+      "line_number": 1251,
       "term": "leading-tone",
       "tier": "admitting",
       "line": "(B1 leading-tone ambiguity, B2 ×4, B3 rotation-selector bypass)."
      },
      {
-      "line_number": 1327,
+      "line_number": 1329,
       "term": "MusicXML",
       "tier": "admitting",
       "line": "### MusicXML declared-mode import fix (Stage 4a, applied 2026-06-14)"
      },
      {
-      "line_number": 1329,
+      "line_number": 1331,
       "term": "MusicXML",
       "tier": "admitting",
       "line": "**File:** `src/importexport/musicxml/internal/import/importmusicxmlpass2.cpp`"
      },
      {
-      "line_number": 1335,
+      "line_number": 1337,
       "term": "key signature",
       "tier": "admitting",
       "line": "`setConcertKey(Key::C)`), so a **0-fifths** key signature carrying an explicit"
      },
      {
-      "line_number": 1339,
+      "line_number": 1341,
       "term": "MusicXML",
       "tier": "admitting",
       "line": "(`exportmusicxml.cpp:2473`), so this broke export/import round-trip of `<mode>` and,"
      },
      {
-      "line_number": 1382,
+      "line_number": 1384,
       "term": "MusicXML",
       "tier": "admitting",
       "line": "and consistent with the §1.2 contribution intent (contrast the MusicXML mode-import patch above,"
@@ -2519,223 +2519,223 @@
     ],
     "recorded_hits": [
      {
-      "line_number": 99,
+      "line_number": 101,
       "term": "tie",
       "tier": "recorded",
       "line": "flip within the plausible range of a provisional value is reported as a **NEAR-TIE with the"
      },
      {
-      "line_number": 135,
+      "line_number": 137,
       "term": "release",
       "tier": "recorded",
       "line": "music. TAVERN released duplicate annotations but published no such number; ABC split its pieces"
      },
      {
-      "line_number": 240,
+      "line_number": 242,
       "term": "tie",
       "tier": "recorded",
       "line": "the cost of making existing code obsolete, are SECONDARY — they may break ties between designs"
      },
      {
-      "line_number": 293,
+      "line_number": 295,
       "term": "tie",
       "tier": "recorded",
       "line": "of record**. Rules: (a) **read the LIST OF GATING ROW IDENTITIES at session start —"
      },
      {
-      "line_number": 849,
+      "line_number": 851,
       "term": "tie",
       "tier": "recorded",
       "line": "(added/removed `stem@runStartTick` runs, each tagged with its two-tier class). Zero-new-case cannot"
      },
      {
-      "line_number": 854,
+      "line_number": 856,
       "term": "tie",
       "tier": "recorded",
       "line": "sonorities destabilized\" carry-over), never an automatic stop; class-(b) is the hard stop above. On"
      },
      {
-      "line_number": 869,
+      "line_number": 871,
       "term": "tie",
       "tier": "recorded",
       "line": "research-tier-on-entry rule is stated on the corpus side at `cowork_score_census.md`'s decision-tier block."
      },
      {
-      "line_number": 1049,
+      "line_number": 1051,
       "term": "tie",
       "tier": "recorded",
       "line": "### (B) The two-tier per-cell class policy — CARRIED OVER, LIVE"
      },
      {
-      "line_number": 1058,
+      "line_number": 1060,
       "term": "tie",
       "tier": "recorded",
       "line": "**Two-tier refinement (user-ratified 2026-06-22) — class-(b) functional regression vs class-(a)"
      },
      {
-      "line_number": 1074,
+      "line_number": 1076,
       "term": "tie",
       "tier": "recorded",
       "line": "increase trips mandatory investigation** (a change destabilizing many symmetric sonorities is a"
      },
      {
-      "line_number": 1075,
+      "line_number": 1077,
       "term": "tie",
       "tier": "recorded",
       "line": "signal even when each case is individually class-(a)); (4) **case identities recorded** (stem@tick +"
      },
      {
-      "line_number": 1077,
+      "line_number": 1079,
       "term": "tie",
       "tier": "recorded",
       "line": "bridge pending the Stage-5/6 spelling-aware (two-tier) gate, which retires this exception. Applies"
      },
      {
-      "line_number": 1122,
+      "line_number": 1124,
       "term": "tie",
       "tier": "recorded",
       "line": "fully-diminished-7th** sonorities (root pitch-class-undefined by construction; ≈53% of"
      },
      {
-      "line_number": 1125,
+      "line_number": 1127,
       "term": "tie",
       "tier": "recorded",
       "line": "structurally unresolvable by pitch class and are the seed of a future **two-tier /"
      },
      {
-      "line_number": 1133,
+      "line_number": 1135,
       "term": "tie",
       "tier": "recorded",
       "line": "(`−4 / +1 / −4`) — the two-tier-gate prose above describes that delta, but these integer tables were never updated."
      },
      {
-      "line_number": 1141,
+      "line_number": 1143,
       "term": "tie",
       "tier": "recorded",
       "line": "- **Baroque = 52** with identities (stem@tick):"
      },
      {
-      "line_number": 1151,
+      "line_number": 1153,
       "term": "tie",
       "tier": "recorded",
       "line": "- **Jazz = 24** with identities (stem@tick):"
      },
      {
-      "line_number": 1162,
+      "line_number": 1164,
       "term": "tie",
       "tier": "recorded",
       "line": "the Default identities above may be relied on.)*"
      },
      {
-      "line_number": 1172,
+      "line_number": 1174,
       "term": "slice",
       "tier": "recorded",
       "line": "**segmentation over-grab** the change-point slicer (Layer 2) removes by construction (e.g. `bwv10.7@36000` — a 5-note"
      },
      {
-      "line_number": 1304,
+      "line_number": 1306,
       "term": "release",
       "tier": "recorded",
       "line": "`**★ SUPERSEDED UPSTREAM (YYYY-MM-DD):** <what upstream did>; upstream <commit-or-release>.` The"
      },
      {
-      "line_number": 1305,
+      "line_number": 1307,
       "term": "release",
       "tier": "recorded",
       "line": "marking must name the upstream commit or release that supersedes the patch; a marking without one"
      },
      {
-      "line_number": 1405,
+      "line_number": 1407,
       "term": "repeat",
       "tier": "recorded",
       "line": "demotion this act repeats, which superseded a wording that was TRUE of a live obligation, which is"
      },
      {
-      "line_number": 1457,
+      "line_number": 1459,
       "term": "repeat",
       "tier": "recorded",
       "line": "in the repository; if it has none, describe it in plain words. (User-directed, repeatedly;"
      },
      {
-      "line_number": 1483,
+      "line_number": 1485,
       "term": "tie",
       "tier": "recorded",
       "line": "pitch event), *mode* (operating mode vs musical mode), *tie* (score tie-break vs notated tie),"
      },
      {
-      "line_number": 1498,
+      "line_number": 1500,
       "term": "tie",
       "tier": "recorded",
       "line": "full. Bare *tie* is the notated tie — the other is *tie-break*, always compound. Bare *dynamics*"
      },
      {
-      "line_number": 1515,
+      "line_number": 1517,
       "term": "tie",
       "tier": "recorded",
       "line": "order — both are settled here. **A RESEARCH-TIED NAME IS NOT RENAMED (#1/#2), AND IS GOVERNED BY"
      },
      {
-      "line_number": 1515,
+      "line_number": 1517,
       "term": "tied",
       "tier": "recorded",
       "line": "order — both are settled here. **A RESEARCH-TIED NAME IS NOT RENAMED (#1/#2), AND IS GOVERNED BY"
      },
      {
-      "line_number": 1516,
+      "line_number": 1518,
       "term": "tie",
       "tier": "recorded",
       "line": "TWO TIERS.** *(i)* At the **INTRODUCTION SITE** — where the public research is actually"
      },
      {
-      "line_number": 1521,
+      "line_number": 1523,
       "term": "tie",
       "tier": "recorded",
       "line": "and an **unannotated repeat use is a flag**. *Why the second tier is the load-bearing one:* a"
      },
      {
-      "line_number": 1521,
+      "line_number": 1523,
       "term": "repeat",
       "tier": "recorded",
       "line": "and an **unannotated repeat use is a flag**. *Why the second tier is the load-bearing one:* a"
      },
      {
-      "line_number": 1524,
+      "line_number": 1526,
       "term": "tie",
       "tier": "recorded",
       "line": "the term at its fiftieth use never meets the introduction site. **AND THE ORDER OF THE CLEANUP IS"
      },
      {
-      "line_number": 1527,
+      "line_number": 1529,
       "term": "tie",
       "tier": "recorded",
       "line": "specifications), with **code identifiers** and **research-tied names** each a named LATER"
      },
      {
-      "line_number": 1527,
+      "line_number": 1529,
       "term": "tied",
       "tier": "recorded",
       "line": "specifications), with **code identifiers** and **research-tied names** each a named LATER"
      },
      {
-      "line_number": 1601,
+      "line_number": 1603,
       "term": "repeat",
       "tier": "recorded",
       "line": "the *\"stable enough to be cited\"* failure repeating — a criterion that reads as mechanical and"
      },
      {
-      "line_number": 1668,
+      "line_number": 1670,
       "term": "repeat",
       "tier": "recorded",
       "line": "declaration, where that clause is stated once and is not repeated here (#6)."
      },
      {
-      "line_number": 1804,
+      "line_number": 1806,
       "term": "tie",
       "tier": "recorded",
       "line": "through the file tools (Read / Grep / Glob), never through shell text utilities — no `cat`, `wc`,"
      },
      {
-      "line_number": 1825,
+      "line_number": 1827,
       "term": "repeat",
       "tier": "recorded",
       "line": "2026-08-07/08, self-reported at the user's challenge after repeated use for row statuses,"
