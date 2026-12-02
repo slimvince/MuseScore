@@ -18,6 +18,8 @@ override convenience.
 5. **Investigate when facts may be scarce.** If we are unsure whether facts are scarce,
    gather more facts.
 6. **Total unification — no duplication of any code.** One path per concern.
+   *How #6 reads beside parallel methods behind the one entry to inference is homed at `FRAMEWORK.md` §8.7 (Ruling 4
+   of `records/cowork/rulings/cowork_rulings_2026_12_02_principle_six_sitting.md`; a pointer, never a copy).*
 7. **Adhere to layers.** Enhance a layer only with algorithms/methods that belong to it,
    nothing else. Worst case, this forces a layer redesign rather than a cross-layer patch.
 8. **No inference-problem-driven coding until the refactoring, the architectural design and the

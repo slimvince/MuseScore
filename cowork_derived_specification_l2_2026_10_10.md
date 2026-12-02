@@ -1489,6 +1489,8 @@ working span sum to one. No span's alternatives are normalised against each othe
   confidence-weighted forward-recompute mechanism") has no site in L2: inside L2 key, boundaries, notes'
   roles and chord are one decision scored over the whole loaded music; at L2's boundary the contract table
   reads "L3 → L2: **Nothing.**" The framework's general admission of the act (§8.4, Δ8) is untouched."
+- *Beside L2-S35 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
+  our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
 
 **L2-S36. The search is exact, or it prunes only by a bound that provably cannot discard a reading
 whose final candidate score could exceed a kept reading's. No beam that discards readings on partial
@@ -1558,6 +1560,8 @@ is what must give way, and that is a ruling (OQ-L2-8 ★).**
   falsifier for L2-S36 excuses only readings of zero mass. So the second speed-up above may be available for
   the principal reading and not for the rivals' masses. This bears on OQ-L2-8 and L2-S35; it is recorded, not
   decided." Section numbers inside these quotations are the sizing's.
+- *Beside L2-S36 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
+  our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
 
 **L2-S37. L2 may read L1's cadence cues as evidence only as their establishment status allows. The
 leading-tone cue (IC S-46) is *computed* and may carry load. The falling-fifth cue (IC S-45) and the
@@ -1639,6 +1643,8 @@ every recorded analyst variant as an acceptable answer. No value is given here.*
   constants, and L2 has none."
 - *Beside L2-S38 (cowork_rulings_2026_10_05_l2_fit_sitting.md, Ruling 3).* The interim ruled for OQ-L2-13,
   which this statement's *Premise* names, is quoted beneath OQ-L2-13 in §4; the question stays open.
+- *Beside L2-S38 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
+  our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
 
 **L2-S39. A distance or profile taken from published theory (Lerdahl's tonal pitch space, Weber's
 table, a scale-degree profile) enters the candidate score as a feature whose single weight is fitted.
@@ -1732,6 +1738,8 @@ publication and may not read them as frequencies of being right.**
   classes is true of the contract's text as it stood when this statement was derived. Ruling 1 orders a
   third kind, the model's own distribution, added to the contract at D-267's home; once that amendment is
   made, the sentence describes the contract's former text. The derived wording stands.
+- *Beside L2-S40 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
+  our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
 
 **L2-S41. A rival that differs from the principal reading over several consecutive spans is
 published as one rival object, with its extent (first and last position), its own spans and fields,

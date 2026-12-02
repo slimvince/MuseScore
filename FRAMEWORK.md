@@ -175,7 +175,15 @@ measurement, or an annotation practice, does not decide a design point by itself
 constraint's second limb, which binds untouched.)*
 
 **C-4 — One concern has one home.** No fact is published in two places, and no question is answered in
-two places.
+two places. Two methods' readings of one question, each carrying its method's name, are two facts with one producer each
+(§8.7).
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-02, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md`, with the wording ratified by Ruling
+7 of `records/cowork/rulings/cowork_rulings_2026_12_02_admission_statement_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_admission_statement_2026_12_02.md`. **THE FORMER WORDING WAS:** the constraint as
+it stands above without its last sentence, the one beginning *"Two methods' readings of one question"*; nothing else
+in it was removed or reworded.
 
 **C-5 — Nothing may be discarded.** A reading the analysis considered and rejected is carried, not
 dropped, unless the exclusion is recomputable from what is kept.
@@ -753,8 +761,8 @@ The shapes this document fixes:
   selection or is only surrounding context is derived by the consumer, because cutting the music where
   the sounding set changes involves no judgment about what a user selected.
 - **A harmonic span** is a run of slices, identified by its first and last change point.
-- **A reading of a span** carries the tonality, the chord, the per-note chord-tone assignment, and a
-  mass.
+- **A reading of a span** carries the tonality, the chord, the per-note chord-tone assignment, a mass,
+  and the name of the method that produced it (§8.7).
 - **A rival set** is a set of readings over a stretch of music. **Its members need not share a
   segmentation.** This is the single most consequential shape decision in this section, and it is
   taken because the ground truth's own alternatives differ in the number of chords they contain: one
@@ -782,6 +790,13 @@ face (g) (`records/cowork/rulings/cowork_rulings_2026_10_14_l2_face_g_ratificati
 WORDING WAS:** *"is declared to be either a ranking margin or a calibrated probability,"*. *Why it was
 amended:* the ruling's ground as put — a consumer is told what the weight is (#10), in the words of the option
 D-425 adopted, "model probabilities … NOT calibrated"; no reading changes (#4).
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-02, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md`, with the wording ratified by Ruling
+7 of `records/cowork/rulings/cowork_rulings_2026_12_02_admission_statement_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_admission_statement_2026_12_02.md`. **THE FORMER WORDING WAS:** the bullet on a
+reading of a span, *"carries the tonality, the chord, the per-note chord-tone assignment, and a mass."*; no other
+bullet was changed.
 
 ---
 
@@ -827,6 +842,30 @@ Exact score ties between candidate readings are real, not a theoretical concern.
 
 **8.6 What is not evidence.** No user-written analytical content — chord symbols, Roman numerals,
 function, cadence or tonality annotations — enters the analysis in any storage form (§3.1).
+
+**8.7 One entry to inference; more than one method may stand behind it.** The product has one entry to inference.
+Behind it, more than one method, or more than one building block, may be admitted, even where their readings exclude
+each other. Every published reading carries the name of the method that produced it. Until a measurement decides how
+readings from different methods are weighed, masses are compared only between readings of the same method. Each
+method is bound by the product-wide rules (among them, no language model in the product) and by the guiding
+principles, and not by another method's own design statements. At present the only method specified is the one the
+derived L0 to L3 specifications state.
+
+Any future combination of readings from different methods converts them through a fitted, declared map (rule U3 of
+`cowork_confidence_contract.md`: two confidences are compared only within one class and one declared frame). It also
+accounts for the evidence the methods share, so that one piece of evidence is not counted once per method.
+
+Parallel methods are compatible with #6. Each method's named reading is its own fact. A parallel method reads the
+facts the lower layers publish and does not re-derive them. A building block two methods share is implemented once.
+
+**★ ADDED ON THE USER'S RULINGS OF 2026-12-02 (#12.)** Rulings 2 and 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md` and Ruling 4 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_principle_six_sitting.md`, with the wording ratified by Ruling 7 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_admission_statement_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_admission_statement_2026_12_02.md`. The third paragraph is Ruling 4's sentence
+word for word. **THE FORMER WORDING WAS:** none; this section ended at 8.6, and nothing in 8.1 to 8.6 was removed or
+reworded. **Left open, for the whole-architecture coherence review:** whether a parallel method may span several
+layers, and how such a method sits with principle #7 (Ruling 2 of the research-protection record).
 
 ---
 
