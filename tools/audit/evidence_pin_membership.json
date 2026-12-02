@@ -17,7 +17,7 @@
  },
  "counts": {
   "generated_ratification_documents": 7,
-  "ruling_records_read": 300,
+  "ruling_records_read": 305,
   "members": 7,
   "members_pinned": 5,
   "members_unresolved": 0,
@@ -434,13 +434,18 @@
   "records/cowork/rulings/cowork_rulings_2026_11_30_l3_act_edit_list_cut_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_11_30_lighter_applier_route_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_11_30_next_work_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_02_admission_statement_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_axis_consume_line_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_axis_specification_route_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_next_work_after_axis_draft_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_outer_lines_surface_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_02_parallel_paths_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_02_principle_six_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_02_research_comparison_procedure_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md",
   "records/cowork/rulings/cowork_rulings_oi345_oi342_2026_08_07.md"
  ],
  "named_in_a_ruling_record_but_not_generated": {
