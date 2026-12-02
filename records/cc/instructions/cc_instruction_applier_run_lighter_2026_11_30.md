@@ -8,6 +8,30 @@
 >
 > **Checked 2026-11-30** by the Cowork sitting whose handoff entry is 1356, which wrote no part of this file: at the
 > tools, the applier's usage and the guard state it names; no correction made.
+>
+> **Corrected 2026-12-02** by the Cowork sitting whose handoff entry is 1418: §2 item 3's permission to use `Get-Item`,
+> which the shell guard refuses, replaced by the route the applier run of 2026-12-02 used. NOT YET CHECKED.
+>
+> **Checked and corrected 2026-12-02** by the Cowork sitting whose handoff entry is 1425, which wrote no earlier part of
+> this file: entry 1418's correction holds in its ground (the guard lists `get-item` among the PowerShell reading
+> commands it refuses on a repository path, and the applier run's report records that refusal), but it gave the goal
+> and not the route it said it gave: the working-tree size differs from the blob size by the carriage returns, so
+> *"its size equals H3's"* could not be shown as written. §2 item 3 now gives the four steps that run used, with the
+> former wordings kept at the place. **Not yet checked; the run waits for a check by a Cowork sitting other than 1418
+> and 1425 (§1 check 0).**
+>
+> **Checked 2026-12-02** by the Cowork sitting whose handoff entry is 1426, which wrote no part of this file and made
+> neither correction: §2 item 3 as entry 1425 corrected it gives, step for step, the route the applier run's report
+> records (`records/cc/reports/cc_report_applier_run_edit_list_axis_consume_and_profiles_2026_12_02.md` §1, the
+> session-start read, and §6 item 2): blob equality by `git rev-parse` and `git hash-object`, the blob's size by
+> `git cat-file -s`, carriage returns counted with the Grep tool on `\r$`, their sum compared with H3's size, the
+> modification time not read and declared. The guard lists `get-item` among the PowerShell reading commands it refuses
+> (`tools/audit/shell_read_guard.py`, `POWERSHELL_UTILITIES`) and exempts `git cat-file` given an explicit hash
+> (`GIT_OBJECT_READ`), so step (2) is a route the guard admits. Against this file's committed blob `c05d6b22f8…`, it
+> differs only by the banner paragraphs of entries 1418 and 1425 and by §2 item 3. One wording noted, not corrected:
+> step (1)'s *"the file's content equals the start commit's"* holds with line ends normalized as git normalizes
+> them, which steps (3) and (4) account for; what the run does and concludes does not change with it. No correction
+> made.
 
 ## 0. What this file is
 
@@ -109,7 +133,21 @@ be long is redirected to a file in your session scratchpad and read with the Rea
    and `tools/audit/` with the file tools; compare `STATUS.md`, `DECISIONS.md` and
    `tools/audit/nongating_apparatus_rows.json` with H3. A file equal in both is not read. A file that differs is read in
    full (`DECISIONS.md` in ranges of about 150 lines; of the gating answer only `★_the_live_gating_answer` →
-   `gating_ids`). Report each. PowerShell `Get-Item` may be used for size and time; declare it.
+   `gating_ids`). Report each. The project's shell guard refuses PowerShell `Get-Item` aimed at a repository path, and
+   the file tools report neither size nor modification time. So where size and modification time cannot be read by a
+   route the guard admits, use this route, the one the applier run of 2026-12-02 used, for each of the three files, each
+   command in its own call: (1) `git rev-parse <the start commit>:<path>; echo "exit:$?"` and `git hash-object <path>;
+   echo "exit:$?"` must print the same blob, which shows the file's content equals the start commit's; (2) `git cat-file
+   -s <that blob>; echo "exit:$?"` gives the blob's size; (3) the Grep tool, in count mode, with the pattern `\r$` on
+   the file gives the number of lines that end in a carriage return (the working tree may keep CRLF line ends where the
+   blob has LF ones); (4) the blob's size plus that count must equal H3's size. All four holding: the file is equal and
+   is not read. Any one not holding: the file differs and is read in full, as above. This route does not read the
+   modification time; declare that, as a check narrower than H3's on the time field. Do not route around the guard.
+   *(Corrected 2026-12-02, entry 1425; the wording of entry 1418's correction was: "The project's shell guard refuses
+   PowerShell `Get-Item` aimed at a repository path, so where size and modification time cannot be read by a route the
+   guard admits, show instead that each file's content equals its blob at the start commit and that its size equals
+   H3's; declare it.")* (was: "PowerShell `Get-Item` may be used
+   for size and time; declare it.")
 4. **The edit list's banner and §0**, and its one-off section if H8 says YES. Its edits are not read as prose; their
    effect is read once, as the diff, in act 4 and the self-check.
 5. **The applier's usage:** `python -I tools/audit/stretch_verify/apply_edit_list.py <edit list> <base folder> <report file>`;
