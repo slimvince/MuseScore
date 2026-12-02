@@ -43,6 +43,45 @@
 > §1 check 4, act 2 and §5. At the tip, the root `cowork_*.md` file the next applier run edits,
 > `cowork_derived_specification_l3_2026_11_08.md`, hashes to its committed blob (so does `FRAMEWORK.md`, that run's other
 > target), so the new clause does not take it; the slice derivation is not in the tip's tree. No correction made.
+>
+> **Corrected 2026-12-02** by the Cowork sitting whose handoff entry is 1425, which wrote no earlier part of this file:
+> §2's session-start read gains the route the lighter applier instruction now gives for when the guard refuses
+> `Get-Item` (it refused it in the applier run of 2026-12-02; the two landing runs of that day used it), marked at its
+> place. **Not yet checked; the run waits for a check by a Cowork sitting other than 1425 (§1 check 0).**
+>
+> **Checked 2026-12-02** by the Cowork sitting whose handoff entry is 1426, which wrote no part of this file and made
+> no correction to it: §2's added passage gives the same four steps as the lighter applier instruction's §2 item 3,
+> which agree step for step with the applier run's report (§1, the session-start read, and §6 item 2); each step ran
+> under the guard in that run, and the guard's code exempts `git cat-file` given an explicit hash (`GIT_OBJECT_READ` in
+> `tools/audit/shell_read_guard.py`, where `get-item` stands in `POWERSHELL_UTILITIES`); step (4) compares with the
+> size the newest handoff entry's §1 records, which is where this file's §2 already takes the three values from. Against this file's committed blob
+> `66972403d9…`, it differs only by entry 1425's banner paragraph and the added passage, which ends at *"Do not route
+> around the guard."* (the sentence on `DEFECT_TYPES.md` after it is the former text; its end is not marked at the
+> place). Two points noted, not corrected, neither changing what the run does: that end marker, and step (1)'s
+> *"the file's content equals the start commit's"*, which holds with line ends normalized as git normalizes them.
+> The banner's statement that the two landing runs of 2026-12-02 used `Get-Item` was not re-read by this sitting
+> (entry 1425 read it at their reports). No correction made.
+>
+> **Corrected 2026-12-02** by the Cowork sitting whose handoff entry is 1427, which wrote no earlier part of this file,
+> after the landing run of 2026-12-02 stopped at §1 check 4 before landing anything (report
+> `records/cc/reports/cc_report_landing_run_stopped_9a3a154692.md`, commit `ac7d32ee4f`): the run also lands the
+> research-repository run's instruction and its two reports (§0, §1 check 4), each change marked at its place with its
+> former wording. That instruction's §0 says *"The report is landed by the next landing run"*, and entry 1423 §1 gives
+> the instruction and both reports to the next landing run; this file had not been widened to take them, and its §1
+> check 4 made the untracked instruction a STOP. **Not yet checked; the run waits for a check by a Cowork sitting other
+> than 1427 (§1 check 0).**
+>
+> **Checked 2026-12-02** by the Cowork sitting whose handoff entry is 1428, which wrote no part of this file and made
+> no correction to it: against the file as entry 1426 left it (the run's pin, blob `f25e46453c…`, written out with
+> `blobout.py`, SHA-1 `3523a7a477…`), the file differs only at the four places entry 1427 names: its banner paragraph,
+> §0's added paragraph, and §1 check 4's two changes, each former wording as marked. Against the stopped run's report
+> (`records/cc/reports/cc_report_landing_run_stopped_9a3a154692.md` §1 check 4): the instruction that caused the STOP
+> and the two reports it listed as other untracked paths are now in the landing set; every other path it lists keeps
+> its class (landed, not landed and not a STOP, or expected), so none it lists would still be a STOP. The
+> research-repository instruction's §0 says the report is landed by the next landing run, and entry 1423 §1 gives all
+> three to it. Noted, not corrected: that instruction names a third report path for a stop of a second run,
+> `cc_report_research_repository_stopped_second_run.md`, which the stopped run's report does not list; it is not in the
+> landing set and, under `records/cc/reports/`, would be listed and not a STOP. No correction made.
 
 ## 0. What this file is
 
@@ -61,6 +100,12 @@ every writing-side file other than an edit list to this run, and nothing else la
 write there too (the slice derivation at the root; the voice-leading branch of the bibliography and its README, the
 standing file's §6 notes of entries 1364 and 1365) and the same ruling gives them to this run (corrected 2026-12-02,
 entry 1416; before, this paragraph ended at the sentence above).
+**It also lands the research-repository run's instruction,
+`records/cc/instructions/cc_instruction_research_repository_2026_12_02.md`, and its two reports,
+`records/cc/reports/cc_report_research_repository_stopped.md` and
+`records/cc/reports/cc_report_research_repository_8ce517e56f.md`, if untracked or modified**, because that run committed
+nothing in this repository and its instruction gives its report to the next landing run (its §0), and entry 1423 §1
+gives all three to it (corrected 2026-12-02, entry 1427; before, this paragraph ended at the sentence above).
 
 **It has no header.** What it lands is what it finds, by the sanctioned enumeration, and every path is listed in the
 report.
@@ -105,8 +150,13 @@ Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad
      listed as modified; `cowork_derived_specification_voice_leading_axis_2026_12_02.md` if it is untracked or
      modified; every other file at the repository root whose name begins `cowork_` and ends `.md`, if it is untracked
      or modified; `docs/research_papers/BIBLIOGRAPHY.md` and `docs/research_papers/README.md` if listed as modified;
-     and this file, if it is untracked or modified. The set must hold at least one path; otherwise STOP
-     ("nothing to land"). *(Corrected 2026-12-02, entry 1416: the root `cowork_*.md` files and the two bibliography
+     the research-repository run's instruction `records/cc/instructions/cc_instruction_research_repository_2026_12_02.md`
+     and its two reports `records/cc/reports/cc_report_research_repository_stopped.md` and
+     `records/cc/reports/cc_report_research_repository_8ce517e56f.md`, each if untracked or modified; and this file, if
+     it is untracked or modified. The set must hold at least one path; otherwise STOP ("nothing to land").
+     *(Corrected 2026-12-02, entry 1427: the research-repository instruction and its two reports added; the former
+     wording ran "…`docs/research_papers/README.md` if listed as modified; and this file, if it is untracked or
+     modified.")* *(Corrected 2026-12-02, entry 1416: the root `cowork_*.md` files and the two bibliography
      files added; the former wording ran "…`cowork_derived_specification_voice_leading_axis_2026_12_02.md` if it is
      untracked or modified; and this file…")* *(Corrected 2026-12-02, entry 1413; the former wording was: "…`records/cowork/handoff/cowork_rules_and_plan_in_force.md`
      if it is listed as modified; and this file, if it is untracked or modified. The set must hold…")*
@@ -114,7 +164,8 @@ Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad
    - **Not landed, not a STOP:** an untracked or modified file under `records/cowork/edit_lists/` (its applier run
      lands it); the lighter applier-run instruction, untracked or modified;
      `records/cc/instructions/cc_instruction_l3_application_session_18_task_3_stretch_9_2026_11_24-1.md`.
-     Any other untracked or modified file under `records/cc/instructions/`: STOP.
+     Any other untracked or modified file under `records/cc/instructions/` not in the landing set: STOP. *(Corrected
+     2026-12-02, entry 1427: "not in the landing set" added.)*
    - **Untracked paths elsewhere expected:** those earlier sessions reported and did not land (under
      `scratch_artifacts/`; `Claude outputs/`; `Codex research inventory/`; `docs/research_papers/polyph9-release/`;
      `docs/research_papers/desktop.ini`; `docs/research_papers/rowe`; the two PDFs under `external resarch summary/`;
@@ -136,7 +187,17 @@ newest (the highest number) at its §1 only, where it records the three values; 
 `tools/audit/` with the file tools and compare `STATUS.md`, `DECISIONS.md` and `tools/audit/nongating_apparatus_rows.json`
 with them. A file equal in both is not read; a file that differs is read in full (`DECISIONS.md` in ranges of about 150
 lines; of the gating answer only `★_the_live_gating_answer` → `gating_ids`). Report each. If the landing set holds no
-handoff entry, read all three in full, in those ranges. `DEFECT_TYPES.md` whole, for
+handoff entry, read all three in full, in those ranges. *(Added 2026-12-02, entry 1425:)* The file tools report neither
+size nor modification time, and the project's shell guard refuses PowerShell `Get-Item` aimed at a repository path.
+Where size and modification time cannot be read by a route the guard admits, use this route for each of the three files,
+each command in its own call: (1) `git rev-parse <the start commit>:<path>; echo "exit:$?"` and `git hash-object <path>;
+echo "exit:$?"` must print the same blob, which shows the file's content equals the start commit's; (2) `git cat-file -s
+<that blob>; echo "exit:$?"` gives the blob's size; (3) the Grep tool, in count mode, with the pattern `\r$` on the file
+gives the number of lines that end in a carriage return (the working tree may keep CRLF line ends where the blob has LF
+ones); (4) the blob's size plus that count must equal the size the newest handoff entry's §1 records. All four holding:
+the file is equal and is not read. Any one not holding: the file differs and is read in full, as above. This route does
+not read the modification time; declare that, as a check narrower than the recorded one on the time field. Do not route
+around the guard. `DEFECT_TYPES.md` whole, for
 the self-check (ruling "1a" of `records/cowork/rulings/cowork_rulings_2026_11_28_reading_list_sitting.md`). Beyond that one §1,
 the files it lands are **not** read. The guard runner: `python tools/audit/gen_guard_state.py` runs every guard and writes
 `tools/audit/guard_state.json`.
