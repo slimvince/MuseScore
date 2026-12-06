@@ -19,6 +19,8 @@ WHAT IT READS.  `VERDICTS[subject]`, `CRITERION[subject]`, the keyword tuple and
 imported from the boot-pack generator, so there is no second copy of any of them here; the
 subject's candidate-list artifact, for each candidate's register group, title and the sizing; and
 `FRAMEWORK.md`, to locate the subject's charter sentence and STOP if it is no longer there once.
+★ Since the pin of 2026-12-05, every one of them is read at the git objects of the subject's
+pin commit, not in the working tree; the reason and the commits are at `PINS` below.
 
 WHAT IT DOES NOT DO.  It authors no verdict, withholds nothing, renders no pack, boots no session,
 edits no table, and makes no recommendation on any UNPLACED entry (D-658).  Every STOP below is a
@@ -27,7 +29,9 @@ halt, never a warning.
 import argparse
 import json
 import os
+import subprocess
 import sys
+import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -41,6 +45,64 @@ import gen_derivation_boot_pack as boot_pack         # noqa: E402  (path set abo
 
 class Stop(Exception):
     """An input is missing, a table and its candidate list disagree, or an anchor drifted."""
+
+
+# ── ★ THE PIN (user, 2026-12-05, Ruling 6 of
+#    `records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md`: "Pinned, and live").
+#    Each rendered file is a document put to the user for a ruling, so under Ruling 1 of
+#    `cowork_rulings_2026_08_17_ninth_return.md` this generator reads its inputs at the git objects of a
+#    fixed commit: the verdict table, the criterion and `group_title()` (the boot-pack generator's
+#    source, executed as it stood at that commit), the backbone `group_title()` reads, the subject's
+#    candidate list, and the charter file.  THE COMMIT, per subject, is the one that holds the file AS
+#    RULED: the ruling write-back commit, which wrote the user's rulings into the table and re-rendered
+#    the file, and the last commit to change the file.  The ruling records name the tip at which the
+#    lists were PUT; the file at that tip is not the file as ruled (the write-back moved verdicts and
+#    the banner), so that tip cannot re-render the committed file — the case Ruling 6's point 1 names,
+#    and its own reading of which commit to pin is the one taken here (declared in
+#    `records/cc/instructions/cc_instruction_sweep_and_owed_run_2026_12_06.md`, Task 6).
+#    ★ WHAT IS NOT PINNED: this tool's own code and authored prose, and the working-tree verdict table
+#    and candidate lists, which continue to re-derive.  A later ruling can unpin this in one edit.
+L2_PINNED_AT = "f0982b5237d37c8bc18b0a96f57595ffb9d6888e"
+L2_PINNED_AT_IS = (
+    "the commit of `cc_instruction_l2_ruling_writeback_2026_09_05.md` Task 2, which re-rendered "
+    "`ratification_surfaces/cowork_withheld_family_l2_reading.md` as RULED after the rulings of "
+    "`cowork_rulings_2026_09_05_l2_withheld_family_sitting.md` were written into the table; the last "
+    "commit to change that file")
+L3_PINNED_AT = "d6157746f4d098222b03dd5119080b3de275bb2d"
+L3_PINNED_AT_IS = (
+    "the commit of `cc_instruction_l3_ruling_writeback_2026_10_15.md` Task 2, which re-rendered "
+    "`ratification_surfaces/cowork_withheld_family_l3_reading.md` as RULED after the rulings of "
+    "`cowork_rulings_2026_10_15_l3_withheld_family_lists_sitting.md` were written into the table; the "
+    "last commit to change that file")
+PINS = {"l2": L2_PINNED_AT, "l3": L3_PINNED_AT}
+BOOT_PACK_REL = "tools/audit/gen_derivation_boot_pack.py"
+
+
+def git_blob(commit: str, rel: str) -> str:
+    """One file's content at a commit, read at the git object by explicit hash (the reason is at the pin)."""
+    proc = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{rel}"],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if proc.returncode != 0:
+        raise Stop(f"{rel} could not be read at {commit[:10]}: "
+                   f"{proc.stderr.decode('utf-8', 'replace').strip()}")
+    return proc.stdout.decode("utf-8")
+
+
+def pinned_boot_pack(pin: str):
+    """The boot-pack generator AS IT STOOD AT THE PIN: its source read at the git object and executed as
+    a module of its own, with the one file `render()` reaches through it (`group_title()`'s backbone,
+    read by its `read_json`) answered from the same commit."""
+    mod = types.ModuleType("gen_derivation_boot_pack_at_" + pin[:10])
+    mod.__file__ = os.path.join(ROOT, *BOOT_PACK_REL.split("/"))
+    sys.modules[mod.__name__] = mod
+    exec(compile(git_blob(pin, BOOT_PACK_REL), f"{BOOT_PACK_REL}@{pin[:10]}", "exec"), mod.__dict__)
+
+    def read_json_at_pin(path):
+        rel = os.path.relpath(os.path.abspath(path), ROOT).replace("\\", "/")
+        return json.loads(git_blob(pin, rel))
+
+    mod.read_json = read_json_at_pin
+    return mod
 
 
 # ── AUTHORED, per subject: where its candidate list is, where the reading file goes, the prose ──
@@ -448,13 +510,15 @@ def render(subject: str) -> str:
     if subject not in SUBJECTS:
         raise Stop(f"no authored reading-file entry for subject {subject!r}")
     spec = SUBJECTS[subject]
+    pin = PINS[subject]
+    boot_pack = pinned_boot_pack(pin)   # a LOCAL name: every `boot_pack.` below is the module at the pin
     if subject not in boot_pack.VERDICTS:
         raise Stop(f"the boot-pack generator carries no VERDICTS table for {subject!r}")
     if subject not in boot_pack.CRITERION:
         raise Stop(f"the boot-pack generator carries no CRITERION entry for {subject!r}")
     verdicts = boot_pack.VERDICTS[subject]
     criterion = boot_pack.CRITERION[subject]
-    art = read_json(spec["candidate_list"])
+    art = json.loads(git_blob(pin, spec["candidate_list"]))
     cands = art["the_candidates"]
     by_id = {c["id"]: c for c in cands}
 
@@ -474,7 +538,7 @@ def render(subject: str) -> str:
             raise Stop(f"the verdict for {cid} lacks its verdict, its finding or its reason")
 
     # ── the charter sentence, located at its home ──────────────────────────────────────────────
-    framework = read_text(spec["charter_file"]).replace("\r\n", "\n")
+    framework = git_blob(pin, spec["charter_file"]).replace("\r\n", "\n")
     locate_once(framework, spec["charter_heading"], f"{spec['charter_file']} heading")
     locate_once(framework, spec["charter_label"] + spec["charter_sentence"],
                 f"{spec['charter_file']} charter sentence under its bold label")
