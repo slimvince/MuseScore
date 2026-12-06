@@ -1,0 +1,156 @@
+THE COHERENCE REVIEW SEARCH HITS — Ruling 1 ("B") of records/cowork/rulings/cowork_rulings_2026_12_06_coherence_review_sweep_route_sitting.md
+Run by Claude Code under records/cc/instructions/cc_instruction_sweep_and_owed_run_2026_12_06.md, Task 3.
+
+Start commit of the run: 3a57bf4cfdf6f5d13ada2aff9186f4f463302759
+Tree searched: the working tree at fc7842aaebb97371ea32d4844eba66e04489895c (after Task 2's landing run; the landed files are in it).
+
+Tool: Claude Code's Grep tool (never a shell grep). Four calls, parameters identical except path and output_mode:
+  pattern     coherence[\s>-]+review|whole[\s>-]+architecture|rival[\s>-]+chain|ratified[\s>-]+jointly|jointly[\s>-]+ratif|joint[\s>-]+ratification
+  -i          true
+  multiline   true
+  -n          true
+  head_limit  0 (no limit)
+  Call 1: path records/cowork/rulings, output_mode files_with_matches -> 25 files
+  Call 2: path records/cowork/handoff, output_mode files_with_matches -> 36 files
+  Call 3: path records/cowork/rulings, output_mode content
+  Call 4: path records/cowork/handoff, output_mode content
+
+Completeness check: neither call reported truncation; the set of files in each content output equals that folder's
+files_with_matches list (rulings 25 = 25; handoff 36 = 36). No split by glob was needed.
+
+Count of files with a hit: records/cowork/rulings 25; records/cowork/handoff 36.
+
+Every hit below is exactly as the tool printed it (file:line:matched text), unedited, in the tool's order. Nothing is
+judged, dropped or summarized.
+
+=== records/cowork/rulings (Call 3) ===
+records\cowork\rulings\cowork_rulings_2026_08_30_detail_phase_opening_sitting.md:123:6. **A whole-architecture coherence review is added at the phase's end** — the surface on which
+records\cowork\rulings\cowork_rulings_2026_08_30_detail_phase_opening_sitting.md:125:   chain against rival chains.
+records\cowork\rulings\cowork_rulings_2026_10_04_l2_route_sitting.md:119:whole-architecture coherence review at the phase's end — *"the surface on which the derived specification
+records\cowork\rulings\cowork_rulings_2026_10_05_l2_assignment_evidence_sitting.md:130:names the axis. That tension is the charter's own and is left for the whole-architecture coherence review
+records\cowork\rulings\cowork_rulings_2026_10_14_next_subject_sitting.md:44:3. **The boundary contracts join the other subjects**, and the whole-architecture coherence review that ends
+records\cowork\rulings\cowork_rulings_2026_11_29_antigravity_placement_sitting.md:32:**The compilation is considered at the whole-architecture coherence review that closes the detail-specification
+records\cowork\rulings\cowork_rulings_2026_11_29_antigravity_placement_sitting.md:48:- **Documentation only:** the standing file's §6, *After the L3 cycle*, gains the coherence review's input and the
+records\cowork\rulings\cowork_rulings_2026_11_29_l3_ratification_face_a_sitting.md:93:owed by the standing file's *Owed* line and by entry 1254 §2 item 3's route to the whole-architecture coherence review;
+records\cowork\rulings\cowork_rulings_2026_11_29_l3_ratification_face_e_sitting.md:51:note) stays with the whole-architecture coherence review (audit finding 4; entry 1254 §2 item 3); points 3 and 4 were
+records\cowork\rulings\cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md:24:  whole-architecture coherence review (entry 1254 §2 item 3), which corrects it with L2-S14's example.
+records\cowork\rulings\cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md:98:act's; would go to the whole-architecture coherence review); D, left as derived (keeps a refuted sentence, against ruled
+records\cowork\rulings\cowork_rulings_2026_11_29_l3_ratification_surface_11_part_2_sitting.md:49:  with the whole-architecture coherence review [reading].
+records\cowork\rulings\cowork_rulings_2026_11_30_axis_slice_sitting.md:51:is new, without reaching into the compilation before the coherence review it is placed at. Towards the principles: #2 and
+records\cowork\rulings\cowork_rulings_2026_11_30_next_work_sitting.md:14:detail-specification phase follows — A, the voice-leading axis next and the coherence review after it; B, the review
+records\cowork\rulings\cowork_rulings_2026_11_30_next_work_sitting.md:18:## 1. Ruling 1 — THE VOICE-LEADING AXIS IS THE NEXT SUBJECT OF THE DETAIL-SPECIFICATION PHASE; THE COHERENCE REVIEW FOLLOWS IT
+records\cowork\rulings\cowork_rulings_2026_11_30_next_work_sitting.md:24:whole-architecture coherence review** (Ruling 2 item 6 of 2026-08-30), with the boundary contracts and the inputs routed
+records\cowork\rulings\cowork_rulings_2026_11_30_next_work_sitting.md:45:3. The two questions the surface §3 found, for the axis and the coherence review: whether VL-A/VL-B facts overlap L1's
+records\cowork\rulings\cowork_rulings_2026_11_30_next_work_sitting.md:48:4. The spine ↔ axis tension already carried beside L2-S24 for the coherence review (Ruling 2 of 2026-10-05).
+records\cowork\rulings\cowork_rulings_2026_12_02_admission_statement_sitting.md:99:sitting's draft, including Note C's last sentence (*"Left open, for the whole-architecture coherence review: whether a
+records\cowork\rulings\cowork_rulings_2026_12_02_axis_consume_line_sitting.md:15:axis; B, leave it and record a reading in the new specification file; C, carry it to the coherence review and derive as
+records\cowork\rulings\cowork_rulings_2026_12_02_axis_consume_line_sitting.md:55:coherence review). It derives no object, writes no edit list or dispatch, and allocates **no decisions-register
+records\cowork\rulings\cowork_rulings_2026_12_02_axis_specification_route_sitting.md:31:including the coherence review after the axis. The 2026-11-30 record is not edited; this record carries the amendment.
+records\cowork\rulings\cowork_rulings_2026_12_02_axis_specification_route_sitting.md:34:user's direction of 2026-12-01 asks for, at the cost his rule of 2026-12-02 asks for, reaching the coherence review
+records\cowork\rulings\cowork_rulings_2026_12_02_edit_list_wordings_sitting.md:17:the coherence-review sentence placed in P4 and P8), landed, proved, and delivered whole as text asking nothing. At the
+records\cowork\rulings\cowork_rulings_2026_12_02_edit_list_wordings_sitting.md:24:including the placement of the sentence for the whole-architecture coherence review in the amendment note on L3's
+records\cowork\rulings\cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md:35:3. **`FRAMEWORK.md`** (ratified): L3's *Consumes* line names this axis fact; the coherence review (the tension carried
+records\cowork\rulings\cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md:45:D-479's per-voice half and pre-empts the coherence review for one fact.
+records\cowork\rulings\cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md:59:It does not settle whether the spine may read any other axis fact (the coherence review keeps that). It does not write
+records\cowork\rulings\cowork_rulings_2026_12_02_part_writing_voicing_sitting.md:46:It does not settle the conflicts §11 carries to the coherence review — the outgoing texture classifier against shape
+records\cowork\rulings\cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md:81:   about to carry weight", read there as "in practice at the measurement-design phase or the coherence review
+records\cowork\rulings\cowork_rulings_2026_12_03_sorting_procedure_sitting.md:68:procedure's step 6: "before it carries weight"), in practice at the measurement-design phase or the coherence review
+records\cowork\rulings\cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md:46:an object of the axis; whether it becomes one goes to the coherence review) are ratified as written. Ratifying shape
+records\cowork\rulings\cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md:48:inside the axis. `FRAMEWORK.md`'s *"with its own layers"* is not amended. The texture conflict C-27 stays the coherence
+records\cowork\rulings\cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md:49:review's.
+records\cowork\rulings\cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md:110:conflict (C-27), both for the coherence review; whether the dormant motion-profile code is the one path (C-22), for the
+records\cowork\rulings\cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md:93:texture conflict (for the coherence review); Quick & Hudak (2012). They write no edit list or dispatch, and allocate **no
+records\cowork\rulings\cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md:74:UNSETTLED, for the coherence review, as the charter's amendment record beside L3's *Consumes* line also says); §4's five
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_opening_sitting.md:1:# Rulings — the opening of the whole-architecture coherence review, 2026-12-06
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_opening_sitting.md:15:next turn: which procedure the review follows — A, item by item, then the joint ratification; B, chain first; C, the
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_opening_sitting.md:24:answered or placed with a reason (measurement design, the audit, or a bounded gap with its owner). Then the joint
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_opening_sitting.md:25:ratification: each layer's *Consumes* and *Publishes* checked against the boundary table by a small tool (every fact read
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_opening_sitting.md:26:has one publisher; no fact derived twice), and each rival chain from the research's placements named with where it went
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_opening_sitting.md:30:make the chain-level check the founding text requires; A makes that check once the items are settled, and places rival
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_opening_sitting.md:31:chains rather than judging at the desk what the rulings of 2026-12-02 leave to measurement. Towards the principles: it
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_opening_sitting.md:45:sweep) answered or placed with a reason before the joint ratification, the interface check passing or its failures
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_sweep_route_sitting.md:1:# Rulings — the route of the coherence review's sweep, 2026-12-06
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_sweep_route_sitting.md:45:file under `records/cowork/rulings/`, case-insensitive, for *coherence review*, *whole-architecture* / *whole
+records\cowork\rulings\cowork_rulings_2026_12_06_coherence_review_sweep_route_sitting.md:46:architecture*, *rival chain*, *ratified jointly* / *jointly ratified*, and *joint ratification*, any whitespace or a
+
+=== records/cowork/handoff (Call 4) ===
+records\cowork\handoff\cowork_handoff_archive.md:1521:COMPLETE** — the whole architecture is designed, structure-only, moratorium (#8) held (no `src/`, no build,
+records\cowork\handoff\cowork_handoff_archive.md:2593:**Why this block exists.** A fresh Cowork session (a stronger model) will **review the whole architecture and its
+records\cowork\handoff\cowork_handoff_entry_five_hundred_and_sixty.md:46:   reaches rules of the whole architecture (the precedents carried a tool, a display, the application and the build);
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_five.md:30:   breaks joined, for the phrases of entry 1534 §2 item 2 plus *jointly ratif…*, whitespace or a hyphen allowed between the
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_five_log.md:12:From `C:\s\MS`: entries 1532, 1533 and 1534 and entry 1534's log; entry 1533's log; the standing file; the coherence review
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_four.md:1:# Cowork handoff entry 1534 — 2026-12-06 — THE COHERENCE REVIEW'S SWEEP: THE RULING RECORDS DONE, TWO ITEMS FOUND; THE HANDOFF FILES NEXT
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_four.md:30:   staged, 322 in all. They were searched in the container for *coherence review*, *whole-architecture*,
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_four.md:31:   *whole architecture*, *rival chain*, *ratified jointly* and *joint ratification* (case-insensitive). The search hit 24
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_four.md:37:     contracts *"join the other subjects, and the whole-architecture coherence review that ends the phase … covers
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_four.md:43:     (lines 50 to 51): *"Point 1 (the held bass note) stays with the whole-architecture coherence review (audit finding
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_four.md:51:   items: claims traced *"in practice at the measurement-design phase or the coherence review"* (the sorting-procedure
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_four.md:69:1. **The coherence review's step (0) continues**, as the standing file's Next line gives it: stage and search, in
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_four_log.md:11:From `C:\s\MS`: entry 1533 and its log; the standing file; the coherence review opening surface and its ruling record; all
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_nine.md:49:   - **Task 3 step 1:** the declaration now also names that `jointly[\s>-]+ratif` finds *jointly ratification*, which
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_three.md:1:# Cowork handoff entry 1533 — 2026-12-06 — THE COHERENCE REVIEW OPENED: ITS SURFACE GATHERED AND PUT, PROCEDURE A RULED, ITS STANDING READS, MODEL AND AMBITION RATIFIED; THE SWEEP NEXT
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_three.md:24:   `records/cowork/rulings/cowork_rulings_2026_08_30_detail_phase_opening_sitting.md` — the joint ratification of the
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_three.md:25:   derived specification set, *"the chosen chain evaluated as a chain against rival chains"*; the L2 route record
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_three.md:53:1. **The coherence review's step (0)**, as the standing file's Next line gives it (§2 item 31): a tool sweep of every
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_three.md:64:labels, among them its §2 item 4 (what "against rival chains" means under the rulings of 2026-12-02) and the judgment that
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_two.md:1:# Cowork handoff entry 1532 — 2026-12-06 — THE AXIS RATIFICATION ACT CLOSED: SURFACE 6 RATIFIED WHOLE, THE AXIS FILE RATIFIED; THE COHERENCE REVIEW'S OPENING SURFACE NEXT
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_two.md:41:   to 5 (for the coherence review, for L1's and L3's detail, for the audit, for the research comparison).
+records\cowork\handoff\cowork_handoff_entry_one_thousand_five_hundred_thirty_two.md:58:1. **The opening of the whole-architecture coherence review** (Ruling 1 ("A") of
+records\cowork\handoff\cowork_handoff_entry_one_thousand_four_hundred_eleven.md:32:   (C-26). Carried to the coherence review: the advisory's home (C-20); the outgoing texture classifier against shape
+records\cowork\handoff\cowork_handoff_entry_one_thousand_four_hundred_eleven.md:70:rule-set source (PW-3) and arrangement's home (VC-2), carried to the coherence review.
+records\cowork\handoff\cowork_handoff_entry_one_thousand_four_hundred_nineteen.md:44:   under Owed; two inputs to the coherence review from the axis file's §11 (C-20, C-27) and the settled per-voice input
+records\cowork\handoff\cowork_handoff_entry_one_thousand_four_hundred_ten.md:75:(the catalog's own text); §9's rule-set source and §10's arrangement home, carried to the coherence review.
+records\cowork\handoff\cowork_handoff_entry_one_thousand_four_hundred_thirteen.md:32:   were proposed (P1 to P8) on the wordings surface, with the coherence-review sentence placed in P4 and P8 because
+records\cowork\handoff\cowork_handoff_entry_one_thousand_four_hundred_thirteen.md:33:   `FRAMEWORK.md` has no coherence-review text [checked: *coherence* occurs there only inside *incoherence*]. Delivered
+records\cowork\handoff\cowork_handoff_entry_one_thousand_four_hundred_twenty_four.md:36:4. **Ruling 8** (17:34, "yes"): the three amendment notes, Note C's sentence on what is left open for the coherence
+records\cowork\handoff\cowork_handoff_entry_one_thousand_four_hundred_twenty_four.md:37:   review included. Documentation only.
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_eighteen.md:49:   ratification with that sentence held back for the coherence review, where entry 1254 routed finding 9 (its §5).
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_fifty_eight.md:40:   four staleness corrections for a dispatch of their own, finding 9 and B6 to the coherence review, the items outside
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_fifty_eight.md:90:  `FRAMEWORK.md`, at the lines that state it. That decides whether the coupling is a question for the coherence review,
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_fifty_nine.md:38:   pitches; the boundary-row tension is carried UNSETTLED to the coherence review. Two further questions found and
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_fifty_nine.md:44:   the voice-leading axis next, the coherence review after it. Recorded at
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_fifty_six.md:58:   L3-S30's `V6 V65` Defense sentence with audit finding 9 to the coherence review. This sitting added it as a pointer
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_nineteen.md:36:     which stays as written and goes with finding 9 to the whole-architecture coherence review. Documentation only;
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_ninety_one.md:56:   coherence review, where ruling "B" of 2026-11-29 placed its consideration; it is proposed as a scoping act that
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_seventeen.md:47:     sends to the whole-architecture coherence review.
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_seventeen.md:66:[checked]. Audit finding 9 echoes in L3-S30's defense but goes to the coherence review (entry 1254 §2 item 3)
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_sixteen.md:67:1254 to the whole-architecture coherence review, not to this act [checked at entry 1254 §2 item 3].
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_sixty.md:57:   `C:\s\ms-antigravity`, which Ruling 1 of the 2026-11-29 placement record places at the coherence review]. The
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_sixty.md:85:2. **First**, check from the record whether the user's placement of the research compilation at the coherence review
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_thirteen.md:51:   - which route carries the B6 edit (the owed documentation-only dispatch, or the whole-architecture coherence review,
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_twenty_four.md:54:   compilation at `C:\s\ms-antigravity` is considered at the whole-architecture coherence review, triggered by and read
+records\cowork\handoff\cowork_handoff_entry_one_thousand_three_hundred_twenty_seven.md:47:   register status of D-033 and D-034 (the register's own route); Δ7 (the coherence review).
+records\cowork\handoff\cowork_handoff_entry_one_thousand_two_hundred_and_fifty_five.md:84:4. **Carried to their acts (entry 1254 §2 item 3):** the L3 ratification act; the whole-architecture coherence review;
+records\cowork\handoff\cowork_handoff_entry_one_thousand_two_hundred_and_fifty_four.md:71:     files (2, 4, B6 in 6, 9, 10, 11, 13, the L2/L1 half of 16) to **the whole-architecture coherence review that ends
+records\cowork\handoff\cowork_handoff_entry_one_thousand_two_hundred_and_fifty_four.md:96:4. **Carried to their acts (§2 item 3):** the L3 ratification act; the whole-architecture coherence review; the
+records\cowork\handoff\cowork_handoff_entry_one_thousand_two_hundred_and_fifty_nine.md:105:   second axis, *"with its own layers"*, not counted, *"not ready"*; the boundary contracts; the whole-architecture
+records\cowork\handoff\cowork_handoff_entry_one_thousand_two_hundred_and_fifty_nine.md:106:   coherence review that ends the detail phase. **The plan does not say how many sittings these take, nor how many
+records\cowork\handoff\cowork_handoff_entry_three_hundred_and_ninety.md:23:  The route record also records that the detail phase ends with a whole-architecture coherence review on which the
+records\cowork\handoff\cowork_handoff_entry_three_hundred_and_ninety.md:24:  specification set is ratified jointly, so this is not the last ratification the L2 text faces **[checked, §2]**.
+records\cowork\handoff\cowork_handoff_entry_three_hundred_and_ninety_one.md:28:     contracts) is its own later decision. The phase's end also carries the whole-architecture coherence review
+records\cowork\handoff\cowork_handoff_entry_three_hundred_and_ninety_two.md:66:   first, then L2" fixes nothing after L2; the whole-architecture coherence review ends the phase). A question
+records\cowork\handoff\cowork_handoff_entry_two_hundred_and_eighty.md:61:derivation on the record; the detail-phase opening sitting's Ruling 2 item 6 adds a whole-architecture coherence
+records\cowork\handoff\cowork_handoff_entry_two_hundred_and_eighty.md:62:review at the phase's end; whether a measurement may run inside this phase is a question for the tractability
+records\cowork\handoff\cowork_handoff_entry_two_hundred_and_eighty_three.md:48:  axis, is left for the whole-architecture coherence review at the end of the detail phase **[relayed from
+records\cowork\handoff\cowork_handoff_entry_two_hundred_and_seventy_nine.md:68:whole-architecture coherence review at the phase's end, so the per-unit ratification is not the last
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:235:31. **How the whole-architecture coherence review is carried out** (the user's rulings "A", 22:25, and "yes", 22:26, on
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:239:    surface's §5 (a tool sweep first; the surface's §3 items in groups, each answered or placed; then the joint
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:240:    ratification with an interface check by tool and each rival chain named with where it went; then the phase's
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:398:  voice-leading axis next, the coherence review after it (Ruling 1 of
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1045:- **The coherence review opened** (Rulings 1 and 2 of
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1072:*Former wording, kept:* **Next:** the coherence review's step (0), by procedure A (§2 item 31), now by the route ruled "B" on 2026-12-06 (§2
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1074:search, case-insensitive, over every file under `records/cowork/handoff/` and `records/cowork/rulings/` for *coherence
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1075:review*, *whole-architecture* / *whole architecture*, *rival chain*, *ratified jointly* / *jointly ratified* and *joint
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1076:ratification*, any whitespace or a hyphen allowed between the words, writing its hits (file, line, matched text) to one
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1087:*Former wording, kept:* **Next:** the coherence review's step (0) continues, by procedure A (§2 item 31). Its ruling-record half is done: the
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1098:*Former wording, kept:* **Next:** the coherence review, by procedure A (§2 item 31), its step (0): a tool sweep of every ruling record under
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1106:`records/cowork/rulings/cowork_rulings_2026_11_30_next_work_sitting.md`, the whole-architecture coherence review follows
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1748:  D-472's) for the register's own route; Δ7 (what earns a layer) for the coherence review.
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1757:**After the L3 cycle** (entry 1259 §2 item 4; entry 1254 §3 step 4) [checked at those entries]: the whole-architecture
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1758:coherence review that ends the detail phase; the measurement-design phase; the voice-leading second axis, *"with its own
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1767:**One input to the coherence review from the L3 ratification act** (added 2026-11-30, entry 1356) [checked at the
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1771:**Inputs to the coherence review from the axis draft** (moved here from §6's former note of the sitting after entry
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1774:**Input to the coherence review, and a routing to the measurement-design phase** (the user's ruling "Agree with B",
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1777:`C:\s\ms-antigravity` is considered at the whole-architecture coherence review that closes the detail-specification
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1783:many sittings these take." and named no input to the coherence review.*
+records\cowork\handoff\cowork_rules_and_plan_in_force.md:1819:to 21) and two carried inputs to the coherence review and two open points placed; §1, §3, §4 and §5 and §2 items 1 to 17
