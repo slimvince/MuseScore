@@ -1324,6 +1324,22 @@ HISTORICAL: dict[str, str] = {
         "renumbers members: the 2026-10-14 ratification application's ordered edit of "
         "`cowork_confidence_contract.md` would exchange positions 51 and 52. Re-deriving it would change "
         "what those records name. The artifact stays on disk as committed (#12, D-646).",
+    # ── FOUR POINT-IN-TIME TOOLS ───────────────────────────────────────────────────────────────
+    # RECLASSIFIED on the user's Rulings 2 to 5 of
+    # `records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md`, after the reader
+    # enumeration Ruling 1 of 2026-10-14 orders came back with no live reader.
+    "tools/audit/gen_l0_l1_outgoing_population.py":
+        "HISTORICAL RECORD: the L0/L1 comparison's population, numbered by position partly by hit counts, "
+        "and the finished reading file cites documents by position. The artifact stays on disk as committed (#12).",
+    "tools/audit/gen_l2_withheld_documents.py":
+        "HISTORICAL RECORD: the home documents of the IN entries, derived for the user's confirmation (L2 "
+        "2026-09-21, L3 2026-10-15); homes move as ordinary work. The artifacts stay on disk as committed (#12).",
+    "tools/audit/gen_l3_outgoing_population.py":
+        "HISTORICAL RECORD: the L3 comparison's members, numbered partly by hit counts, cited by number in "
+        "the L3 reading file; the L3 ratification act closed 2026-11-29. The artifact stays on disk as committed (#12).",
+    "tools/audit/gen_per_session_reading.py":
+        "HISTORICAL RECORD: a measurement only, by its own description; its populations include every handoff "
+        "entry, so it measured the clock. The artifact stays on disk as committed (#12).",
 }
 
 

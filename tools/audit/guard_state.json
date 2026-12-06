@@ -165,6 +165,14 @@
         "what_it_checked": "the outstanding-delegation population still derives at HEAD from the delegation grades and the home data (D-640/OI-335). Its own STOPs ride with it: a write-list member with no authored state label, a label for a non-member, and a class-C document with no authored draft each stop it, so the derived view cannot drift away from the write list in either direction"
       },
       {
+        "tool": "tools/audit/gen_l0_l1_outgoing_population.py",
+        "retired_invocation": [
+          "--check"
+        ],
+        "why": "HISTORICAL RECORD: the L0/L1 comparison's population, numbered by position partly by hit counts, and the finished reading file cites documents by position. The artifact stays on disk as committed (#12).",
+        "what_it_checked": "the L0/L1 outgoing population re-derives from Ruling 32's named members, the term search over the three prose classes of the artifact inventory, and the cut to the ruled specification document set (Ruling 33). What it guards is not the term list, which is authored and says so, but that every named member is present at its path, that the searched population is the inventory's and not the file system's, that the cut reads the specification set as it stands, and that the residue is published whole — so a document moving under it, or a member leaving the specification set, halts the run rather than moving the population silently"
+      },
+      {
         "tool": "tools/audit/gen_claude_md_finer_archive.py",
         "retired_invocation": [
           "--check"
@@ -181,12 +189,46 @@
         "what_it_checked": "where every span of Ruling 2's own population actually stands: the spans the ruled archivability test PLACES across the five mandatory-read files at this act's pin, the reading verdict authored for each, and — per file, in both directions — that every moved span is byte-present in its companion exactly once and absent from its parent, and that every span the reading LEFT AT SITE is still byte-present at site exactly once and in the companion not at all. The second direction is the load-bearing one here, because eighteen of the nineteen proposals stayed: a check that only proved the one move would be green at a tree where a refusal had been overridden. The population is DERIVED on every run from the imported span cut and recognizers, with three ruled exclusions each derived rather than listed — a span a previous act already archived, the six `CLAUDE.md` spans the two return sittings settled, and a span classified by text inside an archive pointer. A proposed span with no authored reading verdict, and an authored verdict naming a span the derivation does not carry, each STOP it. ★ WHAT IT DOES NOT ASSERT: that any span left at site is unarchivable; only what the imported reading test asks of each"
       },
       {
+        "tool": "tools/audit/gen_per_session_reading.py",
+        "retired_invocation": [
+          "--check"
+        ],
+        "why": "HISTORICAL RECORD: a measurement only, by its own description; its populations include every handoff entry, so it measured the clock. The artifact stays on disk as committed (#12).",
+        "what_it_checked": "what a session reads before its work, member by member with size and mandate, and `CLAUDE.md`'s six session-start spans partitioned by the ruled classes, re-measured at the tree. Its subject is the tree AS IT STANDS: the ordinary session-start read, the six spans, the finer cut, the classes and the marked defense are IMPORTED from the tools that own them, and the dispatch, report and handoff populations are derived from the file system on every run. It goes red when `STATUS.md`, a governing surface, a handoff entry or an arc document changes, which is the invariant working rather than noise. Its STOPs are what make it a guard rather than a record: the protocol heading or a boot-chain anchor found other than exactly once, the protocol section's portions not summing to the section, a span's sub-blocks not summing to the span, an authored path the tree does not have, a derived member with no add-commit, the imported total disagreeing with its committed artifact, or the defense-share denominator disagreeing with the reader's six-span total each halt it. ★ WHAT IT DOES NOT ASSERT: that the membership of its first table is complete — it is AUTHORED; that any mandate class is right; that any sub-block's class is right — the imported recognizers' reach is UNMEASURED (D-673); or that any text should move"
+      },
+      {
+        "tool": "tools/audit/gen_l2_withheld_documents.py",
+        "retired_invocation": [
+          "--check"
+        ],
+        "why": "HISTORICAL RECORD: the home documents of the IN entries, derived for the user's confirmation (L2 2026-09-21, L3 2026-10-15); homes move as ordinary work. The artifacts stay on disk as committed (#12).",
+        "what_it_checked": "the L2 withheld-document derivation still re-derives from the ruled verdict table and the register's data file — the set of home documents of the entries `VERDICTS[\"l2\"]` grades IN, read through that module's own VERDICT_IN token and never re-authored here (#6, D-431), over a backbone assembled exactly as the boot pack's own `build()` assembles it so the two derivations cannot disagree. Its four STOPs are what make it a guard rather than a print: an IN identity the register's data file does not carry halts it, so a verdict cannot outlive its entry; a home that is absent, empty, or whose leading token is not a document path halts it, so no document is ever taken from a home that has drifted and none is repaired by guess; either direction of the reconciliation failing halts it — every IN identity accounted to exactly one document, every listed document named by at least one — so neither a lost identity nor an orphan document can pass as a field; and an IN count other than the 111 the user ruled halts it, so the derivation can never run over a family he did not rule. ★ WHAT IT DOES NOT ASSERT: that any document in the set SHOULD be withheld — that judgment is the user's and Ruling 6 reserves it (D-661, #24) — or that any verdict in the table it reads is right. ★ AND IT AUTHORS NOTHING: not `WITHHELD`, not `EXTRAS`, not `VERDICTS`, not `CRITERION`, and no pack directory"
+      },
+      {
+        "tool": "tools/audit/gen_l2_withheld_documents.py",
+        "retired_invocation": [
+          "--subject",
+          "l3",
+          "--check"
+        ],
+        "why": "HISTORICAL RECORD: the home documents of the IN entries, derived for the user's confirmation (L2 2026-09-21, L3 2026-10-15); homes move as ordinary work. The artifacts stay on disk as committed (#12).",
+        "what_it_checked": "the L3 withheld-document derivation re-derives: the home documents of the entries the ruled L3 verdict table grades IN, under Ruling 5 of the 2026-10-15 L3 boot-list record, printed for the user's confirmation and authored into nothing; it STOPs on a count other than 22, an IN identity the backbone lacks, a home that is not a document path, or a reconciliation failing in either direction"
+      },
+      {
         "tool": "tools/audit/gen_l2_outgoing_population.py",
         "retired_invocation": [
           "--check"
         ],
         "why": "HISTORICAL RECORD: the population the finished L2 comparison tabulated, numbered by position, and records cite members by those positions (member 52, the confidence contract). The tool re-derives the population from the live tree, so an ordered amendment of a member text renumbers members: the 2026-10-14 ratification application's ordered edit of `cowork_confidence_contract.md` would exchange positions 51 and 52. Re-deriving it would change what those records name. The artifact stays on disk as committed (#12, D-646).",
         "what_it_checked": "the L2 outgoing population re-derives under the ruling of 2026-09-27 (Option B): the four named ARCHITECTURE.md sections located by heading text, the .md names inside them, the forty-two ruled terms read from their one home and searched over the three prose classes with the residue published whole, and the 111 confirmed decision passages read at their homes. Its STOPs are what make it a guard: a heading that moves, a term list that is not forty-two long, an identity count other than 111, a home of unreadable shape or past its file's end, or a grouping that disagrees with the confirmed withheld-document artifact halts it. WHAT IT DOES NOT ASSERT: that the term search reaches every passage about L2's subject — its reach is stated on the artifact as a lower bound"
+      },
+      {
+        "tool": "tools/audit/gen_l3_outgoing_population.py",
+        "retired_invocation": [
+          "--check"
+        ],
+        "why": "HISTORICAL RECORD: the L3 comparison's members, numbered partly by hit counts, cited by number in the L3 reading file; the L3 ratification act closed 2026-11-29. The artifact stays on disk as committed (#12).",
+        "what_it_checked": "the L3 outgoing population re-derives under the rulings of 2026-10-17 (Option B, four items) and 2026-10-18 (Option B, the 26-term keyword list): the six named ARCHITECTURE.md places located by heading text, the .md names inside them, the 26 ruled terms read from their one home in the tool and searched over the three prose classes with the residue published whole, and the 22 confirmed decision passages read at their homes. Its STOPs are what make it a guard: a heading that moves, two spans overlapping, a term list that is not 26 long or that carries an excluded term, an identity count other than 22, a home of unreadable shape or past its file's end, or a grouping that disagrees with the confirmed withheld-document artifact halts it. WHAT IT DOES NOT ASSERT: that the term search reaches every passage about L3's subject — its reach is stated on the artifact as a lower bound; nor which of item 2's documents are compared whole, a later ruling"
       },
       {
         "tool": "tools/audit/decisions/gen_phase1n_reading_regime.py",
@@ -667,19 +709,6 @@
       ],
       "stderr": [],
       "what_it_checks": "the specification document set re-derives from `ARCHITECTURE.md`'s admitted delegations (Ruling 6 of 2026-08-21). What it guards is not the grades, which are authored judgments about what a naming delegates, but four demands on the record as it stands. Every target the scan finds in `ARCHITECTURE.md` carries an authored grade, and every authored grade names a target the scan finds — so a document named by a later edit halts the run rather than entering the set unclassified, and a grade cannot outlive the naming it was made on. Every citation it emits is LOCATED in its file on every run — the governing naming, the five deciding clauses in `CLAUDE.md`, each limb-1 region heading and each member's two property quotes — with a missing or ambiguous anchor halting it, so no coordinate drifts into a stale citation. Every ADMITTED anchor must sit on a line that names its own target. And the delegation seed is reconciled in BOTH directions, so a seed-admitted delegation the text no longer carries halts it rather than being quietly dropped"
-    },
-    {
-      "tool": "tools/audit/gen_l0_l1_outgoing_population.py",
-      "args": [
-        "--check"
-      ],
-      "exit_code": 0,
-      "verdict": "PASS",
-      "stdout": [
-        "l0_l1_outgoing_population.json re-derives"
-      ],
-      "stderr": [],
-      "what_it_checks": "the L0/L1 outgoing population re-derives from Ruling 32's named members, the term search over the three prose classes of the artifact inventory, and the cut to the ruled specification document set (Ruling 33). What it guards is not the term list, which is authored and says so, but that every named member is present at its path, that the searched population is the inventory's and not the file system's, that the cut reads the specification set as it stands, and that the residue is published whole — so a document moving under it, or a member leaving the specification set, halts the run rather than moving the population silently"
     },
     {
       "tool": "tools/audit/gen_withheld_family_reading.py",
@@ -1232,31 +1261,6 @@
       "what_it_checks": "how much of the session-start read of `CLAUDE.md` is explicitly-marked defense, re-measured at the tree. Its subject is the tree AS IT STANDS: the spans are IMPORTED from `gen_session_start_read_size.py`, which parses them out of `CLAUDE.md`'s own membership block, so an amendment of that membership moves this measurement without the tool being edited, and every character count is re-derived on every run. It goes red when the six session-start spans change, which is the invariant working rather than noise. Its STOPs are what make it a guard rather than a record: other than SIX session-start spans halts it, so a share is never taken over the wrong denominator; a marker row matching NOTHING halts it, which is the check that would have caught the dead row an earlier issue of this arc shipped; a clause falling outside the span it is attributed to, two clauses overlapping after the closing rule, a clause left holding nothing by that rule, and a span's clause characters exceeding the span's own count each halt it, so a double-counting total cannot be published; the six spans' re-derived total must equal the reader's own; and the known unemphasised miss must stay locatable exactly once, so a named miss that has moved is not asserted. ★ WHAT IT DOES NOT ASSERT: that the marker table is COMPLETE — its reach is UNMEASURED, which is why the artifact publishes a LOWER BOUND and declares that of itself (D-673); that any marked clause is MOVABLE, which is Ruling 1's question and not this tool's; or that any unmarked passage is not a defense"
     },
     {
-      "tool": "tools/audit/gen_per_session_reading.py",
-      "args": [
-        "--check"
-      ],
-      "exit_code": 0,
-      "verdict": "PASS",
-      "stdout": [
-        "the per-session reading measurement re-derives",
-        "  the ordinary session-start read (imported) 229962",
-        "    CLAUDE.md, the whole file as the executing sessions report it injected   160819",
-        "    BUILD_AND_TEST.md                                                         27236",
-        "    cowork_audit_protocol.md, the dispatch-protocol section                  108389",
-        "    the blind derivation of L3, whole                                        127626",
-        "  arc dispatches 30, 4982224 characters; arc reports 30, 3741155 characters",
-        "  invariant share: dispatches 32.35 %, reports 19.00 %",
-        "  reports with an appendix beside them 10: reports proper 296208, appendices 1281838 characters",
-        "  Claude Code, per batch, in the thirtieth dispatch's shape: 656171",
-        "  Cowork, per sitting, in the shape of the sitting of entry 461: 954551",
-        "  six spans 97078 characters, 106 sub-blocks, archive-class 8948, doubt-defaulted 87431",
-        "  settled spans: 2 by hash, 3 by opening only, 3 not found"
-      ],
-      "stderr": [],
-      "what_it_checks": "what a session reads before its work, member by member with size and mandate, and `CLAUDE.md`'s six session-start spans partitioned by the ruled classes, re-measured at the tree. Its subject is the tree AS IT STANDS: the ordinary session-start read, the six spans, the finer cut, the classes and the marked defense are IMPORTED from the tools that own them, and the dispatch, report and handoff populations are derived from the file system on every run. It goes red when `STATUS.md`, a governing surface, a handoff entry or an arc document changes, which is the invariant working rather than noise. Its STOPs are what make it a guard rather than a record: the protocol heading or a boot-chain anchor found other than exactly once, the protocol section's portions not summing to the section, a span's sub-blocks not summing to the span, an authored path the tree does not have, a derived member with no add-commit, the imported total disagreeing with its committed artifact, or the defense-share denominator disagreeing with the reader's six-span total each halt it. ★ WHAT IT DOES NOT ASSERT: that the membership of its first table is complete — it is AUTHORED; that any mandate class is right; that any sub-block's class is right — the imported recognizers' reach is UNMEASURED (D-673); or that any text should move"
-    },
-    {
       "tool": "tools/audit/gen_epoch_write_path.py",
       "args": [
         "--check"
@@ -1327,47 +1331,6 @@
       ],
       "stderr": [],
       "what_it_checks": "which tools are RECOGNIZERS OVER A POPULATION, and for each whether an INDEPENDENTLY-KNOWN population exists to reconcile against — the test the user ruled as a class on 2026-08-19. The population is DERIVED on every run from the tools' own syntax trees and never listed, so a tool that becomes or stops being a recognizer over a population moves the artifact on the day it happens. What it guards is not the verdicts, which are a reading returned to the user, but three demands on the tree AS IT STANDS: the three establishment seeds — one member per verdict, each read at its own tool and its own artifact — must still derive to the side the record establishes for them, so a recognizer that has stopped recognizing the shape it was built for HALTS rather than publishing a smaller population; the members it CANNOT place must reconcile with the authored reasons in BOTH directions, so a new unrecognised shape cannot enter silently and an authored reason cannot outlive its subject; and — the one peculiar to this tool — IT IS A MEMBER OF ITS OWN POPULATION, so the status it declares about itself must AGREE with the verdict its own test derives for it. All three were shown both to FIRE and to stay QUIET when it was built (#19). ★ WHAT IT DOES NOT ASSERT: that a member on the no-external-population side is wrong, that an ESTABLISHED member's individual verdicts are right, or that the member list is complete — the membership recognizer's reach beyond the three seeds is UNMEASURED, which is why the artifact publishes a LOWER BOUND and declares that of itself. ★ AND IT AUTHORIZES NOTHING: the ruling it exists for says in its own words that the result authorizes NOTHING."
-    },
-    {
-      "tool": "tools/audit/gen_l2_withheld_documents.py",
-      "args": [
-        "--check"
-      ],
-      "exit_code": 0,
-      "verdict": "PASS",
-      "stdout": [
-        "the L2 withheld-document derivation re-derives"
-      ],
-      "stderr": [],
-      "what_it_checks": "the L2 withheld-document derivation still re-derives from the ruled verdict table and the register's data file — the set of home documents of the entries `VERDICTS[\"l2\"]` grades IN, read through that module's own VERDICT_IN token and never re-authored here (#6, D-431), over a backbone assembled exactly as the boot pack's own `build()` assembles it so the two derivations cannot disagree. Its four STOPs are what make it a guard rather than a print: an IN identity the register's data file does not carry halts it, so a verdict cannot outlive its entry; a home that is absent, empty, or whose leading token is not a document path halts it, so no document is ever taken from a home that has drifted and none is repaired by guess; either direction of the reconciliation failing halts it — every IN identity accounted to exactly one document, every listed document named by at least one — so neither a lost identity nor an orphan document can pass as a field; and an IN count other than the 111 the user ruled halts it, so the derivation can never run over a family he did not rule. ★ WHAT IT DOES NOT ASSERT: that any document in the set SHOULD be withheld — that judgment is the user's and Ruling 6 reserves it (D-661, #24) — or that any verdict in the table it reads is right. ★ AND IT AUTHORS NOTHING: not `WITHHELD`, not `EXTRAS`, not `VERDICTS`, not `CRITERION`, and no pack directory"
-    },
-    {
-      "tool": "tools/audit/gen_l2_withheld_documents.py",
-      "args": [
-        "--subject",
-        "l3",
-        "--check"
-      ],
-      "exit_code": 0,
-      "verdict": "PASS",
-      "stdout": [
-        "the L3 withheld-document derivation re-derives"
-      ],
-      "stderr": [],
-      "what_it_checks": "the L3 withheld-document derivation re-derives: the home documents of the entries the ruled L3 verdict table grades IN, under Ruling 5 of the 2026-10-15 L3 boot-list record, printed for the user's confirmation and authored into nothing; it STOPs on a count other than 22, an IN identity the backbone lacks, a home that is not a document path, or a reconciliation failing in either direction"
-    },
-    {
-      "tool": "tools/audit/gen_l3_outgoing_population.py",
-      "args": [
-        "--check"
-      ],
-      "exit_code": 0,
-      "verdict": "PASS",
-      "stdout": [
-        "l3_outgoing_population.json re-derives"
-      ],
-      "stderr": [],
-      "what_it_checks": "the L3 outgoing population re-derives under the rulings of 2026-10-17 (Option B, four items) and 2026-10-18 (Option B, the 26-term keyword list): the six named ARCHITECTURE.md places located by heading text, the .md names inside them, the 26 ruled terms read from their one home in the tool and searched over the three prose classes with the residue published whole, and the 22 confirmed decision passages read at their homes. Its STOPs are what make it a guard: a heading that moves, two spans overlapping, a term list that is not 26 long or that carries an excluded term, an identity count other than 22, a home of unreadable shape or past its file's end, or a grouping that disagrees with the confirmed withheld-document artifact halts it. WHAT IT DOES NOT ASSERT: that the term search reaches every passage about L3's subject — its reach is stated on the artifact as a lower bound; nor which of item 2's documents are compared whole, a later ruling"
     },
     {
       "tool": "tools/audit/decisions/gen_decisions_register.py",
@@ -1797,8 +1760,8 @@
     }
   ],
   "summary": {
-    "run": 83,
-    "passing": 70,
+    "run": 78,
+    "passing": 65,
     "failing": 13,
     "failing_tools": [
       {
@@ -1881,6 +1844,6 @@
       }
     ],
     "not_run": 5,
-    "historical_records": 20
+    "historical_records": 25
   }
 }

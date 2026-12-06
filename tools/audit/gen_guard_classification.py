@@ -173,6 +173,37 @@ VERDICTS: dict[str, tuple[str, str, str]] = {
         "of a completed act, R4's point-in-time side. The reader enumeration the ruling orders found no "
         "live reader (cc_report_l3_criterion_write_2026_10_14.md). Before this date the tool carried NO "
         "verdict in this table."),
+    # ---- CLASSIFIED 2026-12-05, on the user's Rulings 2 to 6 of
+    # records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md, under R4 of 2026-08-04.
+    "tools/audit/gen_l0_l1_outgoing_population.py": (
+        POINT, "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §2",
+        "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his word \"point-in-time\"). It numbers the L0/L1 "
+        "comparison's population in an order partly set by current hit counts, and the finished reading file "
+        "`ratification_surfaces/cowork_comparison_l0_l1_reading.md` cites documents by position, so a correct "
+        "edit can renumber it. A record of a completed act, on the same ground as Ruling 1 of 2026-10-14."),
+    "tools/audit/gen_l2_withheld_documents.py": (
+        POINT, "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §3",
+        "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his words \"point-in-time (again)\"), both subjects. "
+        "It derived, for the user's confirmation, the home documents of the IN entries; the L2 set was "
+        "confirmed 2026-09-21 and the L3 set 2026-10-15. Homes move as ordinary work, so a correct tree turns "
+        "the check red. A record of a completed act."),
+    "tools/audit/gen_l3_outgoing_population.py": (
+        POINT, "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §4",
+        "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his word \"point-in-time\"). It numbers the L3 "
+        "comparison's members, partly by current hit counts, and `ratification_surfaces/cowork_comparison_l3_reading.md` "
+        "cites members by number; the comparison fed the L3 ratification act, closed 2026-11-29. A record of a "
+        "completed act."),
+    "tools/audit/gen_per_session_reading.py": (
+        POINT, "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §5",
+        "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his word \"point-in-time\"). Its own description says "
+        "it is a measurement only; its populations include every handoff entry, so it goes red after every "
+        "sitting, which is R4's measuring of the clock."),
+    "tools/audit/gen_withheld_family_reading.py": (
+        LIVE, "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §6",
+        "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his words \"Pinned, and live\"), both subjects. Both "
+        "rendered files are generated documents put to the user for a ruling, so they are of the pinned kind "
+        "(Ruling 1 of cowork_rulings_2026_08_17_ninth_return.md); pinned, the check asserts that each file is "
+        "still what the user ruled from, a demand about the tree."),
     "tools/audit/gen_phase1_completion_inventory.py": (
         POINT, "gen_phase1_completion_inventory.py:11-26; "
                "cowork_rulings_2026_08_16_preparation_return.md §4",

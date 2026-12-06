@@ -26,11 +26,11 @@
     "what_this_does_NOT_do": "It repairs nothing and discharges nothing. The six artifacts stay on disk exactly as their waves wrote them; the registered bands and every measured yield are preserved (#12); `OPEN_ITEMS.md` OI-309 and OI-330 stay open on their own subjects."
   },
   "counts": {
-    "tools_classified": 87,
-    "re_derives_a_live_invariant": 69,
-    "records_a_point_in_time_measurement": 16,
-    "neither_not_a_guard": 2,
-    "live_tools_that_FAIL_at_the_committed_tree_and_STAY": 4
+    "tools_classified": 98,
+    "re_derives_a_live_invariant": 71,
+    "records_a_point_in_time_measurement": 24,
+    "neither_not_a_guard": 3,
+    "live_tools_that_FAIL_at_the_committed_tree_and_STAY": 13
   },
   "tools_that_leave_the_live_guard_list": [
     "tools/audit/decisions/gen_finish_line_item1_routes.py",
@@ -47,14 +47,31 @@
     "tools/audit/decisions/gen_reads4_yield.py",
     "tools/audit/decisions/gen_reads5_yield.py",
     "tools/audit/decisions/gen_reads6_yield.py",
+    "tools/audit/gen_claude_md_finer_archive.py",
+    "tools/audit/gen_claude_md_prune_backlog.py",
+    "tools/audit/gen_l0_l1_outgoing_population.py",
+    "tools/audit/gen_l2_outgoing_population.py",
+    "tools/audit/gen_l2_withheld_documents.py",
+    "tools/audit/gen_l3_outgoing_population.py",
+    "tools/audit/gen_per_session_reading.py",
     "tools/audit/gen_phase1_completion_inventory.py",
-    "tools/audit/gen_phase1_finish_line.py"
+    "tools/audit/gen_phase1_finish_line.py",
+    "tools/audit/gen_post_split_archive.py"
   ],
   "live_tools_that_fail_and_stay": [
     "tools/audit/decisions/apply_residue_discard.py",
     "tools/audit/decisions/apply_soft_discard.py",
-    "tools/audit/gen_derivation_boot_pack.py",
-    "tools/audit/gen_filing_convention_application.py"
+    "tools/audit/decisions/gen_cluster_dispositions.py",
+    "tools/audit/decisions/gen_home_classification.py",
+    "tools/audit/decisions/gen_phase1p_delegation_bar.py",
+    "tools/audit/gen_artifact_inventory.py",
+    "tools/audit/gen_artifact_inventory_surface.py",
+    "tools/audit/gen_epoch_write_path.py",
+    "tools/audit/gen_filing_convention_application.py",
+    "tools/audit/gen_phase3_gate_partition.py",
+    "tools/audit/gen_recognizer_establishment_sort.py",
+    "tools/audit/gen_retirement_caller_check.py",
+    "tools/audit/gen_test_construction_evidence.py"
   ],
   "rows": [
     {
@@ -103,7 +120,7 @@
       "evidence": "gen_cluster_dispositions.py:28-41 (the Usage block), :43-56 (why producibility is separate from --check)",
       "why": "ALL THREE invocations are live. `--verify` locates every backbone verbatim IN THE FILE IT IS CITED TO and checks the cited START LINE — the drift check every home-document edit exercises. `--check` RE-READS the emitted artifacts and proves the coverage bijection over all clusters; it is live because that bijection is a property of the artifacts as they stand. `--producible` (authored 2026-08-07 on the user's ruling, `OPEN_ITEMS.md` OI-333) compiles every register pattern and runs the whole derivation in memory, writing nothing — a demand about the register as it stands today, since a pattern entered tomorrow that does not compile fails it tomorrow. Its detection was measured before it was authored here: on the clean tree it passes, and with one OI-333-shaped pattern re-introduced it names the entry and exits non-zero. ★ THE EVIDENCE STRING FORMERLY READ, in part: *'`--check` re-derives the dispositions from the current backbone and proves the bijection over all clusters'* — which was wrong about the first half in exactly the way OI-333 records, since `--check` re-reads and never re-derives. Corrected here with the former wording preserved (#12), because a classification's own evidence may not restate the error the row it classifies is about.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/decisions/gen_decision_clusters.py",
@@ -135,7 +152,7 @@
       "evidence": "gen_home_classification.py:35-49",
       "why": "★ CLASSIFIED LIVE DESPITE FAILING. It APPLIES the criteria in force to the WHOLE current home population and writes each entry's class; `--check` re-derives both the classification and its artifact. Its STOP — home documents with no authored delegation scope — fires because the population grows as waves enter entries, which is the tool asking for the authored input it refuses to guess. That is a live demand about today's register, not a dated reading. It stays, failing.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/decisions/gen_item1_rehome_blocker.py",
@@ -191,7 +208,7 @@
       "evidence": "gen_phase1p_delegation_bar.py:22-27, :39-49",
       "why": "★ THE CASE THAT REFUTES THE ASSUMPTION THIS TASK WAS GIVEN, and the clearest demonstration of why R4 required a per-tool check. `OPEN_ITEMS.md` OI-309 names it \"the clearest candidate\" for the historical reading, on its own docstring's words — \"THIS ARTIFACT IS A PRE-APPLY RECORD, AND IT STAYS ONE\". But the frozen half was ALREADY SOLVED, by reading each entry's `class_before_phase1q` rather than its current class; and the LIVE half is load-bearing — the FORMS table is imported by `gen_home_classification.py` to classify against the delegations that exist TODAY, and every anchor is LOCATED in its surface, with a moved, missing or ambiguous one stopping the tool. It asserts a live invariant, it PASSES at the committed tree, and it stays.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/decisions/gen_phase1q_snapshot_establishment.py",
@@ -335,7 +352,7 @@
       "evidence": "gen_artifact_inventory.py:36-46 (the four STOPs), and its `--check` branch",
       "why": "LIVE, and the verdict turns on a design choice made to earn it. An inventory of a tree is a dated thing by nature: re-derive it at the CURRENT commit and it fails the moment anyone commits anything, which is the OI-301/OI-305 shape exactly. So `--check` re-derives at the commit the committed artifact RECORDS -- that half passes indefinitely and fails only if the artifact or the table was edited by hand -- and then runs the classification AGAIN over the tree as it stands. That second run asserts a property of the repository TODAY: every file it carries is named by some rule. It is the `claude_md_rule_triage.py` shape -- a DERIVED population that grows as the tree grows, with an unclassified member a STOP. The last rule in the table is deliberately bounded rather than a catch-all so that STOP can fire, and the artifact carries probes that establish both halves: that a path in an unnamed top-level directory comes back unclassified, and that the tool then raises. ★ WHAT IT DOES NOT ASSERT: that any file is in the RIGHT class. The table is authored and only its coverage is checked, which the artifact states of itself.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/gen_artifact_inventory_surface.py",
@@ -343,7 +360,7 @@
       "evidence": "gen_artifact_inventory_surface.py:40-49 (the four STOPs), and its `build()` two-way reconciliation against the inventory's class list",
       "why": "LIVE, and for the same reason `gen_july_screen.py` is: what it re-derives is not the verdicts, which are authored judgments about how artifacts should be used, but that the surface and the inventory still describe the same population. Its POPULATION is IMPORTED from the inventory artifact on every run and reconciled with the authored proposals in BOTH directions, so a class entering or leaving the inventory halts it rather than being left unproposed or proposed for nothing. Its citation split is RE-SCANNED at the governing record on every run, so a document that stops being cited moves side rather than staying where a dated reading put it. Neither is a point-in-time reading. Its vocabulary STOPs ride with it: a role or mining verdict outside the closed set the user's direction names halts it, and so does a proposal with no reason.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/gen_census_movement_classification.py",
@@ -355,11 +372,11 @@
     },
     {
       "tool": "tools/audit/gen_claude_md_finer_archive.py",
-      "verdict": "re-derives-a-live-invariant",
+      "verdict": "records-a-point-in-time-measurement",
       "evidence": "gen_claude_md_finer_archive.py, THE STOPS of its module docstring; `build()`, which re-reads both live files on every run; `ruled_population()`, which re-derives the ruled archive and refused sets from the pinned artifact's own conflict evidence",
-      "why": "LIVE. Every one of its claims is re-answered against the tree AS IT STANDS on every run — each moved span byte-present in `CLAUDE_ARCHIVE.md` exactly once and absent from `CLAUDE.md`, each span the reading flagged and each span the ruling REFUSED still present at site exactly once and in the companion not at all. At this tree the safeguard returned STAY on both archive candidates, so nothing moved, and the flagged and refused directions are what the check is actually holding: a later act that archived a refused span would fail on the day it happened, which is the direction the ruled doubt default exists to protect. The population is DERIVED on every run rather than listed, and its own STOPs fire against the tree — an unverdicted archive candidate, a verdict naming a span the derivation does not carry, or a derived shape that disagrees with Ruling 1's own words. ★ ONE HALF IS DELIBERATELY FIXED AND IT IS NOT A DATED READING EITHER: WHICH spans the ruling is about is a statement about the measurement the user ruled on, so it is read from that artifact's pinned commit rather than from a file later acts may legitimately edit. ★ WHAT IT DOES NOT ASSERT: that either flagged span is unarchivable, or that `CLAUDE.md` is small enough to read — the first is a later ruling's, the second is [[OI-370]]'s own subject.",
-      "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "why": "RECORDS A POINT-IN-TIME MEASUREMENT — reclassified 2026-09-17 on the user's ruling (Alternative A1, handoff entry 193 §1). ★ THE FORMER VERDICT, PRESERVED (#12): LIVE. Every one of its claims is re-answered against the tree AS IT STANDS on every run — each moved span byte-present in `CLAUDE_ARCHIVE.md` exactly once and absent from `CLAUDE.md`, each span the reading flagged and each span the ruling REFUSED still present at site exactly once and in the companion not at all. At this tree the safeguard returned STAY on both archive candidates, so nothing moved, and the flagged and refused directions are what the check is actually holding: a later act that archived a refused span would fail on the day it happened, which is the direction the ruled doubt default exists to protect. The population is DERIVED on every run rather than listed, and its own STOPs fire against the tree — an unverdicted archive candidate, a verdict naming a span the derivation does not carry, or a derived shape that disagrees with Ruling 1's own words. ★ ONE HALF IS DELIBERATELY FIXED AND IT IS NOT A DATED READING EITHER: WHICH spans the ruling is about is a statement about the measurement the user ruled on, so it is read from that artifact's pinned commit rather than from a file later acts may legitimately edit. ★ WHAT IT DOES NOT ASSERT: that either flagged span is unarchivable, or that `CLAUDE.md` is small enough to read — the first is a later ruling's, the second is [[OI-370]]'s own subject.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "HISTORICAL"
     },
     {
       "tool": "tools/audit/gen_claude_md_finer_spans.py",
@@ -378,6 +395,30 @@
       "state_at_the_committed_tree": "PASS"
     },
     {
+      "tool": "tools/audit/gen_claude_md_growth.py",
+      "verdict": "re-derives-a-live-invariant",
+      "evidence": "gen_claude_md_growth.py, THE STOPS of its module docstring; `chain()`, which walks the history one parent link at a time out of the commit objects; `build()`, which re-derives every figure and re-checks the closing sum",
+      "why": "LIVE, and the distinction is worth stating because its RANGE is fixed. What is fixed is the two ends — a range whose ends moved would attribute a different growth — and that is the epoch pattern rather than a dated reading. Everything the tool ASSERTS about that range is re-derived from the git objects on every run: the chain is re-walked, every blob identity re-taken, every numstat re-run and the closing sum re-checked, so a rewritten history, an unreachable object or an attribution that stops accounting for the net fails on the day it happens rather than being carried as a record. ★ WHAT IT DOES NOT ASSERT: that two omissions could not cancel. The sum closing proves the enumeration accounts for the net, and the blob-identity comparison is what bounds the rest — a residual the artifact publishes of itself rather than leaving to be discovered.",
+      "in_the_live_guard_list_after_this_classification": true,
+      "state_at_the_committed_tree": "PASS"
+    },
+    {
+      "tool": "tools/audit/gen_claude_md_prune_backlog.py",
+      "verdict": "records-a-point-in-time-measurement",
+      "evidence": "gen_claude_md_prune_backlog.py, THE STOPS of its module docstring; `candidates()`, which re-cuts and re-classes the file at every run and re-derives the exclusions; `build()`, which re-reads both live files; `coarse_reconciliation()`, which places every coarse archive-class span against this act's own population",
+      "why": "RECORDS A POINT-IN-TIME MEASUREMENT — reclassified 2026-09-17 on the user's ruling (Alternative A1, handoff entry 193 §1). ★ THE FORMER VERDICT, PRESERVED (#12): LIVE. Three of its four reconciliation directions are re-answered against the tree AS IT STANDS on every run, and the two that matter most here are the KEEP directions: this act's reading kept both of its candidates, so a later edit that archived a flagged span anyway, or that removed one from the file, fails on the day it happens. Its population is re-derived rather than listed — the cut and the classifier are imported and re-run, the six settled spans are re-read from the committed record of the acts that settled them, and the fresh coarse decomposition is re-reconciled span by span with a STOP on any span it cannot place. ★ ONE HALF IS DELIBERATELY FIXED AND IT IS NOT A DATED READING EITHER: WHICH spans this act read, and their text, are statements about the file as it stood when the act ran, so both are read from git objects rather than from a file that legitimately grows — the same epoch pattern the split and the residue move use (D-646). ★ WHAT IT DOES NOT ASSERT: that a span left at site is unarchivable, or that the backlog is cleared. The reading verdicts are authored judgments published beside the spans they kept.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "HISTORICAL"
+    },
+    {
+      "tool": "tools/audit/gen_claude_md_split_2026_11_29.py",
+      "verdict": "neither — not a guard",
+      "evidence": "gen_claude_md_split_2026_11_29.py, its module docstring, steps 1 and 6",
+      "why": "An APPLIER, not a guard: a one-off that moved 29 passages of `CLAUDE.md` into `CLAUDE_ARCHIVE.md`. Its `--check` refuses unless both files equal the blobs of commit d7b7756b66, so it returns no verdict about the tree as it stands. R4's question does not arise — there is no invariant and no measurement, only an edit.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "NOT RUN"
+    },
+    {
       "tool": "tools/audit/gen_deciding_act_recovery.py",
       "verdict": "re-derives-a-live-invariant",
       "evidence": "gen_deciding_act_recovery.py, the `THE STOPS` list of its module docstring; `reconcile()`, which is called on the imported population in both directions; `locate_ruling()`, which locates every sentence of the ruling in its record",
@@ -394,12 +435,20 @@
       "state_at_the_committed_tree": "PASS"
     },
     {
+      "tool": "tools/audit/gen_defense_share.py",
+      "verdict": "re-derives-a-live-invariant",
+      "evidence": "gen_defense_share.py, WHERE THE SPANS COME FROM and THE STOPS of its module docstring; `build()`, which re-measures every character on every run; `clauses_in()`, which re-matches every marker against the file as it stands",
+      "why": "LIVE. Its subject is the tree AS IT STANDS. Nothing about the spans is listed here: they are IMPORTED from `gen_session_start_read_size.py`, which parses them out of `CLAUDE.md`'s own membership block, so an amendment of that membership moves this measurement without the tool being edited — the same property that keeps its sibling on this side of the ruling. Every match, every extent and every count is re-derived on every run, and its STOPs are demands about the tree rather than a dated reading: other than six session-start spans, a marker row matching nothing, a clause outside its span, two clauses overlapping, a span's clause characters exceeding the span, a re-derived total disagreeing with the reader's, and the known unemphasised miss no longer locatable exactly once. It goes red when the six spans change, which is the invariant working rather than noise: the defense share moved and the record does not yet say so. ★ WHAT IT DOES NOT ASSERT: that the marker table is COMPLETE — its reach is UNMEASURED, which is why the artifact publishes a LOWER BOUND and declares that of itself (D-673); that any marked clause is MOVABLE, which is the 2026-09-08 satellite ruling's question and not this tool's; or that any unmarked passage is not a defense.",
+      "in_the_live_guard_list_after_this_classification": true,
+      "state_at_the_committed_tree": "PASS"
+    },
+    {
       "tool": "tools/audit/gen_derivation_boot_pack.py",
       "verdict": "re-derives-a-live-invariant",
       "evidence": "gen_derivation_boot_pack.py, THE STOPS and WHAT THIS DOES NOT ASSERT paragraphs of its module docstring; `locate()`, which requires an anchor to match exactly one line; `withhold_passage()`, which locates the withheld passage by its own text inside the bullet the ruling scopes it to; `build_subject()`, which reconciles the authored verdicts against the derived candidate population in both directions; `check_all()`, which compares the manifest and every pack file byte for byte and the directory's membership both ways",
       "why": "LIVE. Everything it asserts is a demand about the record AS IT STANDS, and each becomes false the moment the record moves under it. Its member spans are not stored: each is LOCATED BY ITS OWN ANCHOR TEXT on every run, in five governing documents, and an anchor that is missing or matches twice HALTS it — so a heading moving under one of those documents is reported on the day it moves rather than silently re-cutting a span from a drifted coordinate, which is the whole reason the boot list was ruled by anchor and never by line number. The withheld PASSAGE is located the same way and halts on the same conditions. Its population is live too: the candidate list is re-derived from the rulings sort and the decisions register's data file on every run, and the authored verdicts and that population must agree in BOTH directions, so an entry entering or leaving the DESIGN-INTENT class halts it instead of being graded by silence or quietly dropped (D-671). The `ARCHITECTURE.md` spans the criterion reads are located by their own text on every run as well. It carries no recorded commit and reads none, so the OI-301 shape does not arise for it: it is not a record of a completed act but a rendering of the current record, and it is MEANT to move when its sources move. ★ WHAT IT DOES NOT ASSERT: that any withheld-family verdict is RIGHT — every verdict is AUTHORED and clears no guard until the user rules the reviewed set (D-655); that the candidate criterion is COMPLETE — its reach is a pattern match over the register's own text, UNMEASURED, and stated as such on the artifact under D-673, whose test is met because no analysis decision consumes the enumeration; and that the members rendered whole carry no other leak — the leak check is scoped to the two members this tool GENERATES and the artifact says so of itself. ★ AND IT BOOTS NO SESSION: rendering the pack is not opening it.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "FAIL"
+      "state_at_the_committed_tree": "PASS"
     },
     {
       "tool": "tools/audit/gen_discard_reach_split.py",
@@ -431,7 +480,7 @@
       "evidence": "gen_epoch_write_path.py, HOW THE POPULATION IS DERIVED and THE BOUND paragraphs of its module docstring; `build()`, which re-parses every tool under `tools/` on every run; the seed and unplaced reconciliations in `main()`",
       "why": "LIVE. Its population is the TOOL TREE, re-parsed on every run from the tools' own syntax trees: a pass that gains the epoch shape enters the artifact the day it gains it, and one that loses it leaves. Every one of its STOPs is a demand about the tree as it stands rather than a dated reading — an establishment seed that stops deriving to the side the record establishes for it halts the run, and the members the recognizers cannot place must reconcile with the authored reasons in BOTH directions, so a new unrecognised shape cannot enter silently and an authored reason cannot outlive its subject. It carries no recorded commit of its own and reads none, so the OI-301 shape does not arise for it. ★ WHAT IT DOES NOT ASSERT: that an ASYMMETRIC member is broken, that a SYMMETRIC one needs nothing, or that the population is complete — the recognizers' reach beyond the two seeds is UNMEASURED and the artifact states it. ★ AND IT AUTHORIZES NOTHING: the ruling it exists for (user, 2026-08-19, Ruling 3) says each pass is corrected only when a ruled act needs its write path, and the enumeration is the standing input to that act rather than a work list.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/gen_evidence_pin_membership.py",
@@ -498,12 +547,52 @@
       "state_at_the_committed_tree": "PASS"
     },
     {
+      "tool": "tools/audit/gen_l0_l1_outgoing_population.py",
+      "verdict": "records-a-point-in-time-measurement",
+      "evidence": "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §2",
+      "why": "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his word \"point-in-time\"). It numbers the L0/L1 comparison's population in an order partly set by current hit counts, and the finished reading file `ratification_surfaces/cowork_comparison_l0_l1_reading.md` cites documents by position, so a correct edit can renumber it. A record of a completed act, on the same ground as Ruling 1 of 2026-10-14.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "HISTORICAL"
+    },
+    {
+      "tool": "tools/audit/gen_l2_outgoing_population.py",
+      "verdict": "records-a-point-in-time-measurement",
+      "evidence": "gen_l2_outgoing_population.py:4-10, :38-41; records/cowork/rulings/cowork_rulings_2026_10_14_l2_outgoing_population_check_sitting.md §1",
+      "why": "★ CLASSIFIED 2026-10-14, ON THE USER'S RULING (his word \"C\"). Its artifact numbers the members the finished L2 comparison tabulated, and records cite members by position; the tool re-derives from the live tree, so an ordered amendment of a member text renumbers them — the 2026-10-14 edit of the confidence contract would exchange positions 51 and 52. That is a record of a completed act, R4's point-in-time side. The reader enumeration the ruling orders found no live reader (cc_report_l3_criterion_write_2026_10_14.md). Before this date the tool carried NO verdict in this table.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "HISTORICAL"
+    },
+    {
+      "tool": "tools/audit/gen_l2_withheld_documents.py",
+      "verdict": "records-a-point-in-time-measurement",
+      "evidence": "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §3",
+      "why": "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his words \"point-in-time (again)\"), both subjects. It derived, for the user's confirmation, the home documents of the IN entries; the L2 set was confirmed 2026-09-21 and the L3 set 2026-10-15. Homes move as ordinary work, so a correct tree turns the check red. A record of a completed act.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "HISTORICAL"
+    },
+    {
+      "tool": "tools/audit/gen_l3_outgoing_population.py",
+      "verdict": "records-a-point-in-time-measurement",
+      "evidence": "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §4",
+      "why": "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his word \"point-in-time\"). It numbers the L3 comparison's members, partly by current hit counts, and `ratification_surfaces/cowork_comparison_l3_reading.md` cites members by number; the comparison fed the L3 ratification act, closed 2026-11-29. A record of a completed act.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "HISTORICAL"
+    },
+    {
       "tool": "tools/audit/gen_nongating_apparatus_rows.py",
       "verdict": "re-derives-a-live-invariant",
       "evidence": "gen_nongating_apparatus_rows.py:13-21",
       "why": "It PARSES `OPEN_ITEMS.md` on every run for the row population and which rows are open, and STOPS if any candidate has no authored verdict or any verdict names a row the index no longer carries open. Both stops are about the register as it stands today.",
       "in_the_live_guard_list_after_this_classification": true,
       "state_at_the_committed_tree": "PASS"
+    },
+    {
+      "tool": "tools/audit/gen_per_session_reading.py",
+      "verdict": "records-a-point-in-time-measurement",
+      "evidence": "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §5",
+      "why": "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his word \"point-in-time\"). Its own description says it is a measurement only; its populations include every handoff entry, so it goes red after every sitting, which is R4's measuring of the clock.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "HISTORICAL"
     },
     {
       "tool": "tools/audit/gen_period_stratum_split.py",
@@ -543,15 +632,15 @@
       "evidence": "gen_phase3_gate_partition.py:4-16",
       "why": "★ A REGISTERED PREDICTION, and still live — the case R4's per-tool condition exists for. Its artifact carries verdicts fixed before the classified items run, but its --check LOCATES every source quote IN THE FILE IT CITES and STOPS on one that has drifted, and its per-item check column is filled in as each item runs. It is a LIVING register with a frozen prediction inside it, not a dated measurement, and the drift check is a live invariant nothing else asserts.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/gen_post_split_archive.py",
-      "verdict": "re-derives-a-live-invariant",
+      "verdict": "records-a-point-in-time-measurement",
       "evidence": "gen_post_split_archive.py, THE STOPS of its module docstring; `build()`, which re-reads every live parent and companion on every run; `proposals()`, which re-derives the placed population from the imported cut and recognizers and takes the three ruled exclusions by derivation rather than from a list",
-      "why": "LIVE. Every one of its claims is re-answered against the tree AS IT STANDS on every run, per file and in both directions: each moved span byte-present in its companion exactly once and absent from its parent, and each span the reading LEFT AT SITE still present at site exactly once and in the companion not at all. Eighteen of its nineteen proposals stayed, so the second direction is what the check is actually holding: a later act that archived one of them would fail on the day it happened, which is the direction the ruled doubt default exists to protect. Its own STOPs fire against the tree — a proposed span with no authored reading verdict, an authored verdict naming a span the derivation does not carry, a move span not byte-present exactly once, a move span already in its companion. The line-ending form is normalised before any comparison decides, which is the declared caveat that would otherwise make it red at a clean tree. ★ ONE HALF IS DELIBERATELY FIXED AND IT IS NOT A DATED READING EITHER: the five files are read at this act's own pin, so the act's own writes cannot move the measurement under it — the defect the split's own pinning comment records. ★ WHAT IT DOES NOT ASSERT: that any span left at site is unarchivable, or that the recognizers' reach is measured — the first is a later ruling's and the second is the imported measurement's own stated bound.",
-      "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "why": "RECORDS A POINT-IN-TIME MEASUREMENT — reclassified 2026-09-17 on the user's ruling (Alternative A1, handoff entry 193 §1). ★ THE FORMER VERDICT, PRESERVED (#12): LIVE. Every one of its claims is re-answered against the tree AS IT STANDS on every run, per file and in both directions: each moved span byte-present in its companion exactly once and absent from its parent, and each span the reading LEFT AT SITE still present at site exactly once and in the companion not at all. Eighteen of its nineteen proposals stayed, so the second direction is what the check is actually holding: a later act that archived one of them would fail on the day it happened, which is the direction the ruled doubt default exists to protect. Its own STOPs fire against the tree — a proposed span with no authored reading verdict, an authored verdict naming a span the derivation does not carry, a move span not byte-present exactly once, a move span already in its companion. The line-ending form is normalised before any comparison decides, which is the declared caveat that would otherwise make it red at a clean tree. ★ ONE HALF IS DELIBERATELY FIXED AND IT IS NOT A DATED READING EITHER: the five files are read at this act's own pin, so the act's own writes cannot move the measurement under it — the defect the split's own pinning comment records. ★ WHAT IT DOES NOT ASSERT: that any span left at site is unarchivable, or that the recognizers' reach is measured — the first is a later ruling's and the second is the imported measurement's own stated bound.",
+      "in_the_live_guard_list_after_this_classification": false,
+      "state_at_the_committed_tree": "HISTORICAL"
     },
     {
       "tool": "tools/audit/gen_ratification_surface_set.py",
@@ -575,7 +664,7 @@
       "evidence": "gen_recognizer_establishment_sort.py, THE TEST and THE BOUND paragraphs of its module docstring; `build()`, which re-walks and re-parses every tool under `tools/` on every run; the seed, unplaced and self-status reconciliations in `main()`",
       "why": "LIVE. Its population is the TOOL TREE, re-walked and re-parsed on every run: a tool that becomes a recognizer over a population enters the sort the day it does, and one that stops being one leaves. Its STOPs are demands about the tree as it stands rather than a dated reading, and all three were shown BOTH to fire and to stay quiet when it was built (#19): an establishment seed that stops deriving to the side the record establishes for it halts the run; the members the derivation cannot place must reconcile with the authored reasons in BOTH directions, so a new unrecognised shape cannot enter silently and an authored reason cannot outlive its subject; and — the one peculiar to this tool — IT IS A MEMBER OF ITS OWN POPULATION, so its declared status about itself must AGREE with the verdict its own test derives for it, and a disagreement halts it rather than letting the artifact claim something its own derivation does not support. It carries no recorded commit of its own and reads none, so the OI-301 shape does not arise for it. ★ WHAT IT DOES NOT ASSERT: that a member on the no-external-population side is WRONG, that an ESTABLISHED member's individual verdicts are right, or that the member list is COMPLETE — the membership recognizer's reach beyond the three seeds is UNMEASURED, which is why the artifact publishes a LOWER BOUND and says so of itself. ★ AND IT AUTHORIZES NOTHING: the ruling it exists for (user, 2026-08-19, Ruling 1) says in its own words that the result authorizes NOTHING, and the sort is the standing input to a later ruled act rather than a work list.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/gen_reserved_word_scanner.py",
@@ -591,7 +680,7 @@
       "evidence": "gen_retirement_caller_check.py, the `WHY THE READING IS PINNED TO A COMMIT` paragraph of its module docstring and its `THE STOPS` list; `candidacies()`'s two-way reconciliation of the derived flags against the authored conditions",
       "why": "LIVE, on the same ground `gen_test_construction_evidence.py` is. The REFERENCE reading is a statement about one tree and is taken at the commit the committed artifact RECORDS, so it re-derives forever instead of going red the first time anybody writes a file that names a flagged one — the OI-301/OI-305 shape avoided by construction rather than tolerated. What is LIVE is the POPULATION, and it is live twice over: the retirement flags are re-imported from `gen_artifact_inventory_surface.py`'s own authored table on every run, so this check and the ruling surface cannot disagree about what is flagged (#6); and the citation split that decides which members of a mixed class are flagged is RE-SCANNED at the governing record, so a document that starts or stops being cited moves side here exactly as it does there. Its STOPs are demands of the same kind — a flagged class the inventory does not carry, a mixed class it publishes no members for, a derived member count disagreeing with the count the inventory publishes, the authored conditions and the derived candidacies disagreeing in either direction, a condition whose quoted sentence is no longer in the ruling record, a verdict outside the closed vocabulary, and a tally that does not account for the candidacies. ★ WHAT IT DOES NOT ASSERT, and its own artifact says so: that NONE FOUND means nothing depends on a file. A reference built at run time carries no literal to find and a binary blob is not searched, so the reading is generous in the safe direction and its limits are published above its first use.",
       "in_the_live_guard_list_after_this_classification": true,
-      "state_at_the_committed_tree": "PASS"
+      "state_at_the_committed_tree": "FAIL"
     },
     {
       "tool": "tools/audit/gen_retirement_census_movement.py",
@@ -663,6 +752,14 @@
       "evidence": "gen_test_construction_evidence.py, the `★ WHY EVERY READ IS PINNED` paragraph of its module docstring and its `THE STOPS` list; `build()`'s two-way reconciliation against the inventory's class membership",
       "why": "★ TASK 3's OWN TOOL, CLASSIFIED IN THE ACT THAT CREATES IT — the practice the two entries above exist because two earlier acts did not follow. LIVE on the same ground `gen_period_stratum_split.py` is: its input is a committed artifact and its output a derived view of that artifact, so it passes indefinitely and fails exactly when the input moves without the view being regenerated. Every reading of a test — the file's own text, its commit subjects, the specification-document name set — is taken from GIT OBJECTS at the commit the committed inventory RECORDS, so editing a test does not turn it red, which is the OI-301/OI-305 shape avoided by construction. What is LIVE is the POPULATION: it is re-read from that inventory on every run and reconciled with the graded set in BOTH directions, so a member entering or leaving the class halts it rather than being graded silently or quietly dropped. Its other STOPs are demands of the same kind — a member with no verdict, a verdict outside the closed two-value vocabulary the user's ruling fixes, a SPEC-DERIVED-EVIDENCE verdict resting on no located statement, and a distribution that does not reconcile. ★ WHAT IT DOES NOT ASSERT, and its own artifact says so: that the recognizers are complete. Their reach is UNMEASURED, and what bounds the error is the ruling's own default — an unestablished construction is treated as code-built, so a missed statement errs toward exclusion, which the ruling records as the recoverable direction.",
       "in_the_live_guard_list_after_this_classification": true,
+      "state_at_the_committed_tree": "FAIL"
+    },
+    {
+      "tool": "tools/audit/gen_withheld_family_reading.py",
+      "verdict": "re-derives-a-live-invariant",
+      "evidence": "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md §6",
+      "why": "★ CLASSIFIED 2026-12-05, ON THE USER'S RULING (his words \"Pinned, and live\"), both subjects. Both rendered files are generated documents put to the user for a ruling, so they are of the pinned kind (Ruling 1 of cowork_rulings_2026_08_17_ninth_return.md); pinned, the check asserts that each file is still what the user ruled from, a demand about the tree.",
+      "in_the_live_guard_list_after_this_classification": true,
       "state_at_the_committed_tree": "PASS"
     },
     {
@@ -710,6 +807,14 @@
       "verdict": "re-derives-a-live-invariant",
       "evidence": "process_check.py:28",
       "why": "The invocation in the guard list is `--establish --check`, which RE-MEASURES the check's own detection and false-positive rates against its fixtures and compares them with the recorded ones. An establishment obligation (#19) re-derived at HEAD, not a dated reading.",
+      "in_the_live_guard_list_after_this_classification": true,
+      "state_at_the_committed_tree": "PASS"
+    },
+    {
+      "tool": "tools/audit/prune_at_amendment_lint.py",
+      "verdict": "re-derives-a-live-invariant",
+      "evidence": "prune_at_amendment_lint.py, WHAT IT FAILS ON AND WHAT IT PASSES and THE STOPS of its module docstring; `scan()`, which re-cuts and re-scans each governing file at the tree on every run; `build()`, which places every hit against the rule's own ruling date",
+      "why": "LIVE, and it is the plainest live invariant in this set: it asserts a property of the governing documents AS THEY STAND — that none of them uses the preserve-in-place pattern rule (D) supersedes with a date after that rule was ruled. Nothing is read at a pinned commit and nothing is compared against a stored artifact: the files are re-read, re-cut and re-scanned on every run, and its `--check` writes nothing at all, so its verdict cannot be confused with an artifact's freshness. An amendment landing tomorrow that keeps its superseded wording at the site fails it that day, which is the whole point of it. ★ WHAT IT DOES NOT ASSERT: that the pre-rule backlog is cleared — those hits are reported and stay; that a flagged span should move, which an archiving act decides by reading the span whole; or that its recognizer's reach is complete — the near misses it publishes per file are the bound, stated rather than assumed (#19).",
       "in_the_live_guard_list_after_this_classification": true,
       "state_at_the_committed_tree": "PASS"
     },
