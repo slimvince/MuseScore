@@ -17,10 +17,10 @@
  },
  "counts": {
   "generated_ratification_documents": 7,
-  "ruling_records_read": 305,
-  "members": 7,
+  "ruling_records_read": 319,
+  "members": 8,
   "members_pinned": 5,
-  "members_unresolved": 0,
+  "members_unresolved": 1,
   "tools_carrying_a_pin_constant": 8,
   "pinned_tools_outside_this_class": 3
  },
@@ -130,6 +130,21 @@
     "PINNED_COMMIT": "0a2cc3f86a2b212851b2e7324fcae31deaac7ac6"
    },
    "state": "PINNED — by the route the tool's own pin constant records"
+  },
+  "tools/audit/gen_withheld_family_reading.py": {
+   "route": "B — a ruling record names the TOOL itself as PINNED",
+   "document": null,
+   "generator": "tools/audit/gen_withheld_family_reading.py",
+   "ruling_records_naming_it": [
+    "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md"
+   ],
+   "the_naming": [
+    "## 6. Ruling 6 — `tools/audit/gen_withheld_family_reading.py` (both subjects): PINNED, AND LIVE (\"Pinned, and live\", 14:37)"
+   ],
+   "the_commit_a_record_states": null,
+   "where_the_record_states_it": null,
+   "pin_constants_the_generator_carries": {},
+   "state": "UNRESOLVED — a STOP-and-report: no record states the commit it was ruled at, and a pin may not be guessed"
   }
  },
  "generated_ratification_documents": {
@@ -446,6 +461,20 @@
   "records/cowork/rulings/cowork_rulings_2026_12_02_principle_six_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_research_comparison_procedure_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_03_sorting_procedure_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_05_file_26_point_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_05_file_batches_check_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_05_guard_verdicts_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_academia_procedure_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_coherence_review_opening_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_06_coherence_review_sweep_route_sitting.md",
   "records/cowork/rulings/cowork_rulings_oi345_oi342_2026_08_07.md"
  ],
  "named_in_a_ruling_record_but_not_generated": {
