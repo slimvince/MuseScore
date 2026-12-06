@@ -178,25 +178,25 @@
    "CLAUDE.md": 97078,
    "STATUS.md": 11926,
    "DECISIONS.md": 118132,
-   "tools/audit/nongating_apparatus_rows.json → ★_the_live_gating_answer → gating_ids": 2826
+   "tools/audit/nongating_apparatus_rows.json → ★_the_live_gating_answer → gating_ids": 2839
   },
-  "total_characters": 229962,
+  "total_characters": 229975,
   "further_spans_of_the_same_artifact_NOT_counted_into_the_read": {
    "tools/audit/nongating_apparatus_rows.json → ★_the_live_gating_answer → the_gating_rows": {
-    "characters": 62498,
+    "characters": 62792,
     "what_it_is": "the 216 gating rows, each carrying its recorded ground — the GROUNDS a session opens when it challenges a verdict, and the third of the five figures Ruling 3 orders corrected"
    },
    "tools/audit/nongating_apparatus_rows.json → ★_the_live_gating_answer → ★_the_frozen_enumeration_measured_against_this_one": {
-    "characters": 4951,
+    "characters": 4965,
     "what_it_is": "the comparison with the frozen record — retrospective evidence for the phase's retrospective, and the fifth of the five figures Ruling 3 orders corrected"
    }
   },
   "the_section_that_carries_the_pointer": {
    "key": "★_the_live_gating_answer",
-   "characters": 76868,
+   "characters": 77203,
    "what_it_is": "the whole section the artifact carries at that key — the answer TOGETHER with the grounds that establish it. A session reads the answer at boot and opens the rest to challenge a verdict."
   },
-  "characters_the_section_carries_beyond_the_answer": 74042
+  "characters_the_section_carries_beyond_the_answer": 74364
  },
  "at_earlier_commits": [
   {
@@ -276,9 +276,9 @@
    "from_commit": "1760d9a4a87f82a6bdbc7cb17e99ccdd8ae4c433",
    "from_total": 367121,
    "from_regime": "whole-file practice",
-   "to_total": 229962,
+   "to_total": 229975,
    "to_regime": "ruled membership",
-   "change_in_characters": -137159,
+   "change_in_characters": -137146,
    "change_percent": -37.36,
    "★_this_comparison_crosses_a_regime_boundary": true,
    "what_that_means_here": "the two sides answer DIFFERENT questions — one side counts the whole of `CLAUDE.md` because that was the practice there, the other counts only the spans the ruled membership names — so the change is not a saving one act made, and must not be read as one"
@@ -287,10 +287,10 @@
    "from_commit": "594074e1e1900079e449d2b79a38920d21bca6e6",
    "from_total": 296832,
    "from_regime": "whole-file practice",
-   "to_total": 229962,
+   "to_total": 229975,
    "to_regime": "ruled membership",
-   "change_in_characters": -66870,
-   "change_percent": -22.53,
+   "change_in_characters": -66857,
+   "change_percent": -22.52,
    "★_this_comparison_crosses_a_regime_boundary": true,
    "what_that_means_here": "the two sides answer DIFFERENT questions — one side counts the whole of `CLAUDE.md` because that was the practice there, the other counts only the spans the ruled membership names — so the change is not a saving one act made, and must not be read as one"
   }
