@@ -1,15 +1,20 @@
 # The derived specification of the voice-leading axis — the accepted melodic phrase, the stock outer-voice patterns, part-writing, chord voicing and arrangement
 
-> **STATUS: DERIVED SPECIFICATION, BEING WRITTEN; NOT RATIFIED.** Written by Cowork under Ruling 1 ("B") of
+> **STATUS: DERIVED SPECIFICATION, RATIFIED 2026-12-06; THE RATIFICATION ACT CLOSED (surfaces 1 to 6).** Later changes go
+> by an edit list and an applier run, as for every ratified file (Ruling 1 ("B") of the route record, steps (4) and (6)).
+> Part-writing and chord voicing beyond their baseline facts stay bounded gaps. (was: "DERIVED SPECIFICATION, BEING
+> WRITTEN; NOT RATIFIED."; Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, the act's close) Written by Cowork under Ruling 1 ("B") of
 > `records/cowork/rulings/cowork_rulings_2026_12_02_axis_specification_route_sitting.md`: one file, object by object,
 > in the six-field form, the outgoing axis design and the axis study not opened while deriving, each object's comparison
-> against them written inside this file after that object's statements. **This first part is the axis's shape** (that
+> against them written inside this file after that object's statements. **This first portion is the axis's shape** (that
 > ruling's step 1): for each of the four objects, what it receives, what it delivers, and whether it is a method or a
 > bounded gap; and one placement statement each for texture and for stream separation. **No object has yet been
-> derived; no comparison has yet been made; nothing here has been put to the user.** The user's rulings will be written
+> derived; no comparison has yet been made; nothing here has been put to the user.** (since overtaken: every object
+> is derived, §5, §7, §9 and §10; each is compared, §6, §8 and §11; and the whole was put to the user in the ratification
+> act below; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix) The user's rulings will be written
 > in place, former wording kept (#12). Ruling 2 ("b") of the same record applies: where a statement rests on a paper's
 > claim, the page is read afresh and the claim written from it, then compared with the first extract (§4 records the
-> comparisons made for this part).
+> comparisons made for the shape). (was: "This first part" and "for this part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes)
 >
 > **The accepted melodic phrase is derived (§5), 2026-12-02, entry 1405's next sitting**: six statements MP-1 to MP-6,
 > a baseline (LBDM's change-and-proximity strength over L1's per-voice relations, at provisional values, with Simple
@@ -36,24 +41,39 @@
 > **Part-writing and chord voicing and arrangement are derived (§9, §10), 2026-12-02, entry 1409's next sitting**, both
 > as the bounded gaps the ruling "c" made them: PW-1 to PW-4 and VC-1 to VC-3 state the domain each gap receives, what
 > it must deliver, what it would have to decide, and the candidates the rows offer, none adopted; dissonance treatment
-> is read from L2's elaboration relation (PW-4). Each finds a part that needs no decision and reads only what the axis
+> is read from L2's elaboration relation (PW-4). Each finds a portion that needs no decision and reads only what the axis
 > receives — relative motion and vertical intervals (PW-2), and the per-slice distribution, doubling, omission and spacing
-> (VC-1) — recorded and not published, since shape statements 6 and 7 as ruled publish nothing beyond the stand-in: open
+> (VC-1) — recorded and not published, since shape statements 6 and 7 as then drafted published nothing beyond the stand-in
+> (§11, *Open questions 6 and 7 — is there a real choice?*, item 1) (was: "a part" and "as ruled publish"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix and a staleness fix): open
 > questions 6 and 7, for the user. **Their comparison with the outgoing documents is written (§11, entry 1410's next
 > sitting)**: no paper claim contested; additions marked in PW-2, PW-3 and VC-2; the texture conflict (C-27) and the
 > advisory's home (C-20) carried to the coherence review. Open questions 6 and 7 judged to leave no real choice: the
-> derivation is that the decision-free parts be published as a method and the rest stay a gap, for the user to ratify
-> or overrule (§11, the closing part); no decision surface with alternatives; nothing changed until he speaks.
-> **Ruled 2026-12-02 ("yes")**: the decision-free parts are published at the baseline (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`); written at shape
+> derivation is that the decision-free portions be published as a method and the remainder stay a gap, for the user to ratify
+> or overrule (§11, the closing section) (was: "parts", "the rest" and "the closing part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes); no decision surface with alternatives; nothing changed until he speaks.
+> **Ruled 2026-12-02 ("yes")**: the decision-free portions (was: "parts"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) are published at the baseline (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`); written at shape
 > statements 6 and 7, PW-2 and VC-1, former wording kept. (was: "Their comparison with the outgoing documents and their
 > decision surface are not yet written.")
 >
 > **Ruled 2026-12-02 ("A").** The axis gets a *Consumes* line and an L0 → axis row in `FRAMEWORK.md` (Ruling 1 of
 > `records/cowork/rulings/cowork_rulings_2026_12_02_axis_consume_line_sitting.md`), to be written there by an applier
-> run; open question 1 is answered and shape statement 2 (a) settled. (was: "**One part of this shape waits on the
+> run (since written, by the applier run on `records/cowork/edit_lists/edit_list_axis_consume_and_profiles_2026_12_02.md`
+> [checked at `FRAMEWORK.md`, the second-axis section and the boundary table, 2026-12-06]; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix); open question 1 is answered and shape statement 2 (a) settled. (was: "**One part of this shape waits on the
 > user.** Shape statement 2 names what the axis reads from L0, and the charter gives the axis no consume line and no row
 > from L0 (open question 1). A surface proposing the amendment to `FRAMEWORK.md` is owed before the derivation of the
 > first object begins."; that record, Ruling 1)
+
+>
+> **The ratification act (Ruling 1 ("B") of 2026-12-02, step 5), begun 2026-12-06**, surface by surface: surface 1, the
+> shape (`ratification_surfaces/cowork_axis_ratification_surface_1_shape_2026_12_06.md`). **Shape statements 2, 3, 6 and 7
+> ratified** with three staleness fixes (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`); **shape statements 1 and 8 ratified** as written (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`); **shape statements 4 and 5 ratified** with conforming amendments (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`). **The shape (§2) is ratified whole.** (was: "; shape statements 1, 4, 5 and 8 not yet ruled.", then "; shape statements 4 and 5 not yet ruled.") Surface 2, the accepted melodic phrase (`ratification_surfaces/cowork_axis_ratification_surface_2_melodic_phrase_2026_12_06.md`): **MP-3 (e), MP-6's sentence on L3's phrase ends, §5's closing section (was: "closing part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) and §6 confirmed** with four staleness fixes (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`); **MP-1 and MP-2 ratified**, MP-2 with the edge rule (a) (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`); **MP-3 and MP-4 ratified** as written (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`); **MP-5 ratified** with its count corrected and the pitch-profile sentence added, and **MP-6 ratified** as written (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). **The accepted melodic phrase (§5, with §6) is ratified whole.** (was: "; MP-5 and the rest of MP-6 not yet ruled."; before that, "; MP-1 to MP-6 otherwise not yet ruled.", then "; MP-3 (a) to (d), MP-4, MP-5 and the rest of MP-6 not yet ruled.")
+>
+> Surface 3, the stock outer-voice patterns (`ratification_surfaces/cowork_axis_ratification_surface_3_stock_patterns_2026_12_06.md`): **SP-1 and open question 3 confirmed** as fixed by Ruling 1 ("A") of the outer-lines record, and **§8 confirmed** as the record of the comparison, with two staleness fixes and six reserved-word fixes (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`); **the answer to open question 5 ratified** (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`); **SP-2 ratified** with the held-note sentence added, and **SP-3 ratified** as written (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`); **SP-4 ratified** as written, **SP-5 ratified** with the equal-share wording corrected, **SP-6 and §7's closing section ratified** (was: "closing part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) as written (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`). **The stock outer-voice patterns (§7, with §8) are ratified whole.** (was: "; open question 5, SP-2 to SP-6 and §7's closing part not yet ruled.", then "; SP-2 to SP-6 and §7's closing part not yet ruled.", then "; SP-4 to SP-6 and §7's closing part not yet ruled.")
+>
+> Surface 4, part-writing (`ratification_surfaces/cowork_axis_ratification_surface_4_part_writing_2026_12_06.md`): **PW-2's decision-free portion and open question 6 confirmed** as fixed by Ruling 1 ("yes") of the part-writing and voicing record, and **the surface's share of §11 confirmed** as the record of the comparison, with six staleness fixes and fourteen reserved-word fixes (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`); **PW-1 ratified** with the voice-pair and relative-motion term rows conformed (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`); **PW-2 ratified** with its held-note citation corrected and the completion (a) with its falsifier added (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`); **PW-3 ratified** with the rule-set term row conformed, **PW-4 ratified** with its premise corrected, and **§9's closing section ratified** (was: "closing part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). **Part-writing (§9, with its share of §11) is ratified whole.** (was: "; PW-3, PW-4 and §9's closing part not yet ruled.", then: "; PW-2 to PW-4 otherwise and §9's closing part not yet ruled.", then: "; PW-1 to PW-4 otherwise and §9's closing part not yet ruled.")
+>
+> Surface 5, chord voicing and arrangement (`ratification_surfaces/cowork_axis_ratification_surface_5_voicing_2026_12_06.md`): **VC-1's decision-free portion and open question 7 confirmed** as fixed by Ruling 1 ("yes") of the part-writing and voicing record, and **C-26 and C-28's last sentence confirmed** as the record of the comparison, with seven staleness fixes and one reserved-word fix (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`); **VC-1 ratified** with the member lookup, the held-note span and the lowest-note rule written into its statement, the spacing premise added and the falsifier for the baseline (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`); **VC-2 ratified, VC-3 ratified** as written, and **§10's closing section ratified** (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`). **Chord voicing and arrangement (§10, with its share of §11) is ratified whole.** (was: "; VC-1 to VC-3 otherwise and §10's closing section not yet ruled.", then: "; VC-2, VC-3 and §10's closing section not yet ruled.")
+>
+> Surface 6, the closing surface (`ratification_surfaces/cowork_axis_ratification_surface_6_closing_2026_12_06.md`): **§3's answered items 1, 2, 3, 5, 6 and 7 confirmed** as carrying their rulings, and **§4's first record confirmed** as carried and applied, with ten staleness fixes and thirty-seven reserved-word fixes (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`); **§0 ratified** with its *Method* row conformed, and **§1 ratified** with its reach corrected to every statement (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`); **§3 item 4 and §4 ratified** as recorded, and **the ratification act closed** (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`). **§0, §1, §3 and §4 are ratified whole; every section of the axis file is ratified, and the act is closed.** (was: "; §0, §1, §3 item 4 and §4 otherwise not yet ruled.", then: "; §3 item 4 and §4 otherwise not yet ruled.")
 
 ---
 
@@ -76,8 +96,8 @@ a musical part, bare *voice* is a voice of the music; the numerical sense of *sc
 | **IC S-n** | A statement of the ratified L0/L1 specification, `cowork_derived_specification_l0_l1_2026_09_03.md`. |
 | **L2-Sn, L3-Sn** | Statements of the L2 and L3 specifications, `cowork_derived_specification_l2_2026_10_10.md` and `cowork_derived_specification_l3_2026_11_08.md`. |
 | **Mass, rival, establishment status** | As the spine uses them: every published fact carries its own mass and its own establishment status, and an alternative reading is published in the same stream as the principal one (the charter, *NOT A LAYER*, first item). |
-| **Method** | An object, or a part of one, for which the read sources give a procedure the derivation can choose as the baseline. |
-| **Bounded gap** | An object, or a part of one, for which no read source gives a usable procedure. It is written in four parts: what it receives, what it must deliver, what it would have to decide, and a stand-in that marks the material unknown rather than guessing (the user's direction of 2026-12-01, as the standing file records it). |
+| **Method** | An object, or a portion of one, published by a procedure the derivation chooses as the baseline: either one a read source gives, or one that computes a fact from what the axis receives by the standard definitions, with no decision beyond a convention the statement declares (PW-2, with the one convention C-21 settles; VC-1). (was: "An object, or a part of one, for which the read sources give a procedure the derivation can choose as the baseline."; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, conformed to the derivation Ruling 1 ("yes") of the part-writing and voicing record ratified, that the decision-free portions are *"published as a method at the baseline"* (§11's closing section, item 5)) |
+| **Bounded gap** | An object, or a portion of one, for which no read source gives a usable procedure. It is written in four clauses: what it receives, what it must deliver, what it would have to decide, and a stand-in that marks the material unknown rather than guessing (the user's direction of 2026-12-01, in the four clauses the route surface `ratification_surfaces/cowork_axis_specification_route_surface_2026_12_02.md` states under *What you directed on 2026-12-01* and names in its ambition, ratified with Ruling 1 ("B") of `records/cowork/rulings/cowork_rulings_2026_12_02_axis_specification_route_sitting.md`; the standing file's §2 item 19 now carries the direction without the four clauses). (was: "a part of one", "four parts" and "as the standing file records it"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes and a staleness fix) |
 | **Row n** | A paper of the axis's reading slice, by its row in `reading_pass/axis_slice_reading_progress.md` §3. **CENTRAL rows**: 1, 2, 3, 7, 8, 62, 67 (the melodic phrase) and 16, 17, 18 (the stock patterns). |
 | **FACT (page)** | Read at the paper's page by this sitting, as Ruling 2 of 2026-12-02 requires for a load-bearing claim. |
 | **FACT (extract)** | Stated in the row's first extract, which records that it was read at the object; not re-read here. |
@@ -88,7 +108,8 @@ a musical part, bare *voice* is a voice of the music; the numerical sense of *sc
 
 ## 1. How a statement is written
 
-The shape statements below carry the six fields of the L3 file's §2: **Statement**; **Defense**, each load-bearing
+Every statement of this file, the shape statements below and the derived statements of §5, §7, §9 and §10, carries
+the six fields of the L3 file's §2 (was: "The shape statements below carry"; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, its reach corrected; all 27 statements carry the six fields [checked by script, 2026-12-06]): **Statement**; **Defense**, each load-bearing
 claim labelled; **Source class** (*derived*, or *given* from the charter or a ratified specification); **Status**;
 **Premise**, with its false-negative path; **Falsifier** — CODE (an observable, a decision rule, and a near-miss that
 does not falsify) for a statement about behaviour, RESIDUAL for a modelling premise.
@@ -110,7 +131,7 @@ layers inside the axis.
   statements 4 to 7 as written]. What the axis's layers are was carried, unsettled, by the 2026-11-30 record §2 item 2
   [RULED — carried].
 - *Source class.* Derived.
-- *Status.* Proposed by this shape; not ruled.
+- *Status.* **Ratified 2026-12-06** (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`); for this phase the axis has no layers inside it, which settles the 2026-11-30 record §2 item 2. (was: "Proposed by this shape; not ruled.")
 - *Premise.* The four objects are separable at the baseline. **False-negative path:** a stock pattern whose
   recognition needs the melodic phrase's ends (a pattern placed at a phrase opening or close). Then statement 5 would
   read statement 4's fact, declared there.
@@ -150,8 +171,8 @@ between attacks and the silence before an onset are read from L1's per-voice rel
   *Consumes* line reads *"L0's notated record, and the spine's published facts across the boundary row. Nothing else."*,
   with a declared catalogue of the stock patterns as fixed reference knowledge, and the row *"L0 → voice-leading axis |
   The notated record, whole | forward only | Nothing derived. The axis may not treat the key signature as the
-  tonality."* — to be written into `FRAMEWORK.md` by an applier run. (was: "(a) **open** (open question 1)."; that
-  record, Ruling 1)
+  tonality."* — written into `FRAMEWORK.md` by the applier run of 2026-12-02 (was: "to be written into `FRAMEWORK.md` by an applier run."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`, a staleness fix). (was: "(a) **open** (open question 1)."; that
+  record, Ruling 1) **Ratified 2026-12-06** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`).
 - *Premise.* The per-voice relations are the per-line quantities the axis's methods need. **False-negative path:** a
   method that needs a per-line quantity L1 does not publish (for example a pitch contour over several notes, or a
   duration ratio). Such a quantity is computed by the axis from L0 under (a), as a consumer's transform, and declared at
@@ -177,8 +198,8 @@ meets it, not repaired by a separation stage.
   (23, 26, 27, 30) separate a note list into voices and were graded L0's by this placement, NOT CENTRAL [FACT
   (extract) — progress file §3, rows 30, 26, 23 and 27].
 - *Source class.* Given (charter; IC).
-- *Status.* Settled by the charter and IC S-13. Whether D-389's register line or Ruling 61's wording governs stream
-  inference is carried for the coherence review, not settled here [RULED — carried, 2026-11-30 record §2 item 3].
+- *Status.* Settled by the charter and IC S-13; the built line by Ruling 1 ("A") of the outer-lines record (was: "Settled by the charter and IC S-13."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`, a staleness fix). Whether D-389's register line or Ruling 61's wording governs stream
+  inference is carried for the coherence review, not settled here [RULED — carried, 2026-11-30 record §2 item 3]. **Ratified 2026-12-06** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`).
 - *Premise.* The notated voice is a usable line [RULED — IC S-13, premise]. **False-negative path:** keyboard writing
   with a chordal or compound line in one notated voice. Each object states what it does there (statements 4 and 5).
 - *Falsifier.* CODE. **Observable:** the axis's line identities. **Decision rule:** falsified if any axis fact rests
@@ -192,7 +213,7 @@ meets it, not repaired by a separation stage.
 **Statement.** **Receives:** per notated voice, that voice's notes from L0; its per-voice relations from L1; the
 metric strength class and the notated boundary evidence at its onsets from L1; and, as published facts it may read,
 L3's phrase ends and L2's tonality. **Delivers:** per notated voice, phrase spans that tile that voice, with rival
-segmentations and their mass. Spans of different voices may overlap and need not align. **Method or gap: a method.** A
+segmentations and their mass, and, for every notated voice, the three weight-free per-voice local-change profiles, which L3 reads (MP-3 (e); Ruling 1 ("D") of the melodic-phrase record). Spans of different voices may overlap and need not align. (was: "…with rival segmentations and their mass. Spans…"; Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`) **Method or gap: a method.** A
 baseline is chosen at this object's derivation among the CENTRAL rows' methods (rows 1, 2, 3, 7, 8, 62, 67), the
 others recorded as rivals. Where a voice is chordal at an onset, the per-voice interval there is absent, and the
 object declares what it publishes for that stretch.
@@ -206,17 +227,21 @@ object declares what it publishes for that stretch.
   published successor [RULED — L2-S24]. Row 67's input is tonic-relative, which L0 does not give [FACT (extract) — row
   67, coupling]; if chosen, it reads L2's published tonality under statement 2 (c).
 - *Source class.* Derived.
-- *Status.* Proposed; the method is chosen at the derivation.
+- *Status.* Proposed; the baseline was chosen at §5 (MP-2, MP-4). **Ratified 2026-12-06**, with the amendments marked here (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`). (was: "Proposed; the method is chosen at the derivation.")
 - *Premise.* Phrase boundaries in one notated voice are decidable from that voice's own evidence with the published
   notated cues. **False-negative path:** a phrase end marked only by another voice or by harmony; the relation to L3's
-  phrase ends (open question 2) is where that would be weighed.
+  phrase ends (open question 2, answered by Ruling 1 ("D"): L3's phrase ends may enter only the axis's weighted strength,
+  as a candidate term (MP-6), never the published profiles) is where that would be weighed. (was: "…phrase ends (open
+  question 2) is where that would be weighed."; Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`)
 - *Falsifier.* RESIDUAL, for the premise; a measurement on this project's material is owed to measurement design (#9,
   #21).
 
 ### Shape statement 5 — the stock outer-voice patterns: a method for a baseline, with a bounded gap in its rival
 
-**Statement.** **Receives:** the notes and per-voice relations of the notated voices taken as the outer voices (which
-those are is open question 3); L1's metric strength class; L2's tonality per span (for scale degrees) and, as a
+**Statement.** **Receives:** the upper and lower outer lines, built from L1's highest and lowest sounding pitch per slice and its
+sounding set, the notated voice of each note carried beside it (SP-1; open question 3 answered by Ruling 1 ("A") of the
+outer-lines record) (was: "the notes and per-voice relations of the notated voices taken as the outer voices (which
+those are is open question 3)"; Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`); L1's metric strength class; L2's tonality per span (for scale degrees) and, as a
 published fact it may read, L2's chord-tone assignment. **The axis infers no tonality of its own.** **Delivers:**
 located instances — which pattern of a declared catalogue, over which stretch, carried by which voices — each with
 mass and rivals. **Method or gap:** a method for a baseline, in the two-step shape of row 18 (reduce each voice to its
@@ -240,10 +265,11 @@ stand-in publishes no derivation and marks the stretch unanalysed by that route.
   analysis with high plausibility for a given non-trivial piece"* [FACT (page) — row 17, p. 223]; the scoring of rival
   derivations is measured only on 14 analyses of the thesis's own examples [FACT (extract) — row 17, chapter 9].
 - *Source class.* Derived.
-- *Status.* Proposed; the baseline and the extension to two voices are derived at this object.
+- *Status.* Proposed; derived at §7 (SP-1 to SP-6). **Ratified 2026-12-06**, with the amendments marked here (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`). (was: "Proposed; the baseline and the extension to two voices are derived at this object.")
 - *Premise.* An outer-voice pattern can be located from the outer voices' structural tones and the published
-  tonality. **False-negative path:** a pattern whose voices move between notated voices, or whose bass is carried by a
-  chordal or arpeggiated voice; row 55's recorded misses are of that kind for subjects [FACT (extract) — progress file,
+  tonality. **False-negative path:** an arpeggiated or Alberti lower texture, a melody crossing below an inner pedal, a doubled
+  upper line an octave higher, or a bass carried by a chordal voice (was: "a pattern whose voices move between notated
+  voices, or whose bass is carried by a chordal or arpeggiated voice"; Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`); row 55's recorded misses are of that kind for subjects [FACT (extract) — progress file,
   row 55].
 - *Falsifier.* RESIDUAL; measurement owed to measurement design.
 
@@ -254,7 +280,7 @@ relations of every notated voice (L1); L2's chord per span and chord-tone assign
 spelled pitch. **Must deliver:** for each pair of notated voices, across each change of L2's chord, how the two voices
 move relative to each other and what that motion is under a declared rule set, with mass and status. **Would have to
 decide:** which pairs of voices and which moments count; which style's rules apply; and whether a departure from a rule
-is published as a fact about the music or not at all. **Method part (ruled 2026-12-02, "yes"):** for each pair of
+is published as a fact about the music or not at all. **Method portion (ruled 2026-12-02, "yes"; was: "Method part", Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix):** for each pair of
 notated voices, at every onset of either voice where neither is chordal, the object publishes the relative motion (by the
 semitone convention) and the two spelled vertical intervals before and after, read from L1 with no reading of L2 (PW-2).
 **Stand-in:** for what the gap would decide, for each working span the object publishes that it was not analysed, with
@@ -266,11 +292,11 @@ analysed, with status *provisional*, and nothing else."; Ruling 1 ("yes") of `re
   The option the user chose has part-writing *"written up as bounded gaps in the detail specification"* [RULED — the
   ruling "c", as the standing file records the option]. A narrowing, not adopted here: the relative motion of two voices
   (parallel, similar, contrary, oblique) follows from their two published melodic intervals without a decision, so that
-  part could later be written as a view [CONJECTURE].
+  portion could later be written as a view [CONJECTURE]. (adopted by Ruling 1 ("yes") of the part-writing and voicing record, as the method portion above (was: "that part" and "the method part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes); added by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`, a staleness fix)
 - *Source class.* Derived.
 - *Status.* Settled as a gap by the ruling "c". Derived at §9 (PW-1 to PW-4), still a gap; whether its decision-free
-  part is lifted out is open question 6 (added 2026-12-02, entry 1409's next sitting). **Ruled "yes"** (2026-12-02): the
-  decision-free part is a method at the baseline, the rest stays a gap (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`).
+  portion is lifted out is open question 6 (added 2026-12-02, entry 1409's next sitting). **Ruled "yes"** (2026-12-02): the
+  decision-free portion is a method at the baseline, the remainder stays a gap (was: "part", "part" and "the rest"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes) (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`). **Ratified 2026-12-06** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`).
 - *Premise.* No read source gives a usable procedure. **False-negative path:** a source in the research compilation
   not yet seen; its place is the coherence review [RULED — the user's ruling "B" of 2026-11-29, as the route surface
   §5 relays it].
@@ -286,7 +312,7 @@ sounding pitch per slice; and L3's chord member of the lowest sounding note, as 
 not recompute. **Must deliver:** per span, how the chord's members are spread over the notated voices — which member
 each voice carries, which members are doubled or omitted, and the spacing — with mass and status. **Would have to
 decide:** whether anything beyond that distribution is published (a named type of voicing, a role of each part in the
-arrangement), and by what rule. **Method part (ruled 2026-12-02, "yes"):** per slice of L1 and per reading of L2, the
+arrangement), and by what rule. **Method portion (ruled 2026-12-02, "yes"; was: "Method part", Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix):** per slice of L1 and per reading of L2, the
 object publishes the distribution, the doubled and omitted members and the spacing (VC-1). **Stand-in:** for what the
 gap would decide, for each working span the object publishes that it was not analysed, with status *provisional*.
 (was: "**Stand-in:** for each working span, the object publishes that voicing was not analysed, with status
@@ -296,11 +322,11 @@ gap would decide, for each working span the object publishes that it was not ana
   [RULED]. L1 publishes the spelled intervals above the lowest sounding pitch, and L3 the chord member of the lowest
   sounding note [RULED — the charter, L1 and L3 *Publishes*]. A narrowing, not adopted here: which member each voice
   carries follows from L2's assignment and L0's voices without a decision, so the distribution could later be written
-  as a view [CONJECTURE].
+  as a view [CONJECTURE]. (adopted by Ruling 1 ("yes") of the part-writing and voicing record, as the method portion above (was: "the method part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix); added by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`, a staleness fix)
 - *Source class.* Derived.
 - *Status.* Settled as a gap by the ruling "c". Derived at §10 (VC-1 to VC-3), still a gap; whether its per-slice
-  decision-free part is lifted out is open question 7 (added 2026-12-02, entry 1409's next sitting). **Ruled "yes"**
-  (2026-12-02): the per-slice part is a method at the baseline, the rest stays a gap (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`).
+  decision-free portion is lifted out is open question 7 (added 2026-12-02, entry 1409's next sitting). **Ruled "yes"**
+  (2026-12-02): the per-slice portion is a method at the baseline, the remainder stays a gap (was: "part", "part" and "the rest"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes) (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`). **Ratified 2026-12-06** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`).
 - *Premise.* As statement 6.
 - *Falsifier.* CODE, for the stand-in, as statement 6, with VC-1's facts in place of PW-2's (added with Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`).
 
@@ -311,10 +337,10 @@ axis as an object**. The facts the texture rows offer — parallel and doubled l
 are recorded as candidate inputs to the melodic phrase and to chord voicing, each to be declared at that object if
 used. Whether texture becomes an object of its own is carried to the whole-architecture coherence review.
 - *Defense.* The charter's four objects do not include texture [RULED — the charter, *The second axis*]. The three
-  texture rows (19, 20, 21) were graded NOT CENTRAL; row 19 bears on the axis in part as a fact-finder for parallels and
+  texture rows (19, 20, 21) were graded NOT CENTRAL; row 19 bears on the axis partly (was: "in part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) as a fact-finder for parallels and
   doublings, and row 21 on which line carries the melodic phrase [FACT (extract) — progress file, rows 19 to 21].
 - *Source class.* Given (charter), with a derived routing.
-- *Status.* Proposed; not ruled.
+- *Status.* **Ratified 2026-12-06** (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* No object needs a texture fact at the baseline. **False-negative path:** the melodic phrase needing to
   know which voice is the melody; that would be declared at statement 4's derivation.
 - *Falsifier.* CODE. **Observable:** the axis's published fact kinds. **Decision rule:** falsified if a texture fact
@@ -329,15 +355,17 @@ used. Whether texture becomes an object of its own is carried to the whole-archi
    `FRAMEWORK.md` is owed on a surface of its own before the first object is derived (Ruling 1 of 2026-12-02, step 1).
    **ANSWERED** — the surface `ratification_surfaces/cowork_axis_consume_line_surface_2026_12_02.md`, the user's word
    "A" (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_02_axis_consume_line_sitting.md`): amend, as statement
-   2's *Status* quotes.
+   2's *Status* quotes. Since written, by the applier run on
+   `records/cowork/edit_lists/edit_list_axis_consume_and_profiles_2026_12_02.md` [checked at `FRAMEWORK.md`, the second-axis
+   section and the boundary table, 2026-12-06] (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix).
 2. **Per-voice melodic boundaries and L3's phrase ends** (statement 4). Read as a published fact across the boundary
    row, or kept apart, and why [routed from row 1's extract, finding 3, through rows 2, 3 and 7]. **Put, not settled**
-   (§5, the closing part): the per-voice strength of MP-2 is in substance the per-voice half of the phrase-boundary
+   (§5, the closing section; was: "the closing part", Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix): the per-voice strength of MP-2 is in substance the per-voice half of the phrase-boundary
    primitive L3 holds as evidence (D-479), so the question is which side computes and publishes it. For a decision
    surface. (was: "Settled at statement 4's derivation."; the derivation, 2026-12-02)
    **ANSWERED** — the surface `ratification_surfaces/cowork_melodic_phrase_surface_2026_12_02.md`, the user's word "D"
    (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md`): the axis computes
-   and publishes the three per-voice profiles; L3 reads them. Written at MP-3 (e) and at §5's closing part.
+   and publishes the three per-voice profiles; L3 reads them. Written at MP-3 (e) and at §5's closing section (was: "closing part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix).
 3. **Which notated voices are the outer voices** (statement 5). The highest and lowest notated voice, or the voices
    carrying the highest and lowest sounding pitch, which L1 publishes per slice. Settled at statement 5's derivation.
    **Derived, subject to ruling** (§7, SP-1): the outer lines are L1's highest and lowest sounding pitch per slice, read
@@ -356,24 +384,24 @@ used. Whether texture becomes an object of its own is carried to the whole-archi
 5. **The declared catalogue of the stock patterns and L3's catalog of named progressions** (§7, *What this section
    leaves open*). One catalogue read by both sides, or two. Put, not settled; for the stock patterns' decision surface.
    **Answered from the record** (§8 C-17), subject to the user saying otherwise: D-408 (LIVE) keeps voice-leading out of
-   the harmonic vocabulary, and D-507's home retires the chords-only mark per entry. So two catalogues — the catalog of
-   named progressions keeps each pattern's chord half, the axis's declared catalogue its outer-line half — and a pattern
-   held by both carries one entry identity in both. Not put as a choice question.
-6. **Lift the decision-free part of part-writing out of its gap?** (§9, PW-2; added 2026-12-02, entry 1409's next
+   the harmonic vocabulary, and D-507's home retires the chords-only mark per entry. So two catalogues — the catalog of named progressions keeps each pattern's chord half, the axis's declared catalogue its outer-line half — and a pattern held by both carries one entry identity in both. Not put as a choice question.
+   **RATIFIED 2026-12-06** (the user's word "ratified"; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`): as answered above, put on surface 3 of the ratification act as a derivation of the record.
+6. **Lift the decision-free portion of part-writing out of its gap?** (was: "part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) (§9, PW-2; added 2026-12-02, entry 1409's next
    sitting). The relative motion of a voice pair and the vertical intervals between its two voices follow from what the axis
-   receives from L1 with no decision (L0's notated record for a held note, as PW-2 records); shape statement 6, as ruled, publishes nothing beyond the stand-in. Put, not
-   settled; for the decision surface of §9 and §10.
-7. **Lift the per-slice part of chord voicing out of its gap?** (§10, VC-1; added the same sitting). The distribution,
+   receives from L1 with no decision (L0's notated record for a held note, as PW-2 records); shape statement 6, as then drafted, published nothing beyond the stand-in (§11, *Open questions 6 and 7 — is there a real choice?*, item 1). Put, then
+   answered without a decision surface (below). (was: "as ruled, publishes" and "Put, not settled; for the decision
+   surface of §9 and §10."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix)
+7. **Lift the per-slice portion of chord voicing out of its gap?** (was: "part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) (§10, VC-1; added the same sitting). The distribution,
    doubling, omission and spacing per slice follow from L2's, L1's and L3's published facts and L0's notated voices with no decision; one
-   voicing per span does need one. Shape statement 7, as ruled, publishes nothing beyond the stand-in. Put, not
-   settled; for the same surface.
+   voicing per span does need one. Shape statement 7, as then drafted, published nothing beyond the stand-in (§11, *Open questions 6 and 7 — is there a real choice?*, item 1). Put, then
+   answered with question 6 (below). (was: "as ruled, publishes" and "Put, not settled; for the same surface."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix)
    **Compared and judged (§11; added 2026-12-02, entry 1410's next sitting), for questions 6 and 7 together:** the
-   ruling "c" made both objects gaps because no read row gave a method; the decision-free parts need no method, and the
+   ruling "c" made both objects gaps because no read row gave a method; the decision-free portions (was: "parts"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) need no method from a read source (was: "need no method"; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, conformed with §0's *Method* row), and the
    principles (#12, the fact-publication corollary and its amendment of 2026-07-12) favour publishing them, so no real
    choice is found. For the user to ratify (D-599) or overrule; not put as a choice question with alternatives. The
    one convention, the unit of "kept" in parallel motion, is settled by publishing the spelled intervals (C-21).
-   **ANSWERED** — the user's word "yes" (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`): both decision-free parts are published at the baseline, the rest of
-   each object stays a gap. Written at shape statements 6 and 7, PW-2 and VC-1.
+   **ANSWERED** — the user's word "yes" (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`): both decision-free portions are published at the baseline, the remainder of
+   each object stays a gap (was: "parts" and "the rest"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes). Written at shape statements 6 and 7, PW-2 and VC-1.
 
 ## 4. Findings and comparisons, recorded and not applied
 
@@ -381,8 +409,10 @@ used. Whether texture becomes an object of its own is carried to the whole-archi
   records as published at the L0/L1 ratification act (Rulings 49 and 61) [RULED at IC; the list read at the charter, L1;
   no hit for *chordal*, *silence before* or *per-voice relation* anywhere in `FRAMEWORK.md`]. A staleness of the
   charter's summary, for the amendment surface of open question 1 to carry as a staleness fix shown. **Shown on that
-  surface (§1) and carried with Ruling 1 of the 2026-12-02 consume-line record**, for the same applier run.
-- **Ruling 2 comparisons made for this part.** Row 1, pp. 1–2: the input (pitch, IOI and rest profiles of one line)
+  surface (§1) and carried with Ruling 1 of the 2026-12-02 consume-line record**, for the same applier run. Since applied by
+  that run: the charter's L1 *Publishes* list carries the per-voice relations and the chordal count [checked at
+  `FRAMEWORK.md`, L1, 2026-12-06] (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix).
+- **Ruling 2 comparisons made for the shape (§2).** (was: "for this part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) Row 1, pp. 1–2: the input (pitch, IOI and rest profiles of one line)
   and the output (a graded strength per interval; peaks are potential boundaries) agree with the first extract. Row 17,
   p. 223: the statement that no practically feasible parser exists agrees with the first extract. Row 18, [3.1]–[3.5],
   [4.6], [4.8], [6.4]: content agrees with the first extract; **one citation differs** — the first extract cites [3.5]
@@ -408,7 +438,10 @@ used. Whether texture becomes an object of its own is carried to the whole-archi
 - **Register entry D-479 has no statement at its relocated home.** D-479, LIVE, publishes the phrase-boundary primitive's
   per-voice and texture boundaries; IC beside S-39 (Ruling 48) relocated D-476 to D-485 to L3; the L3 file names D-478 and
   D-481 and not D-479 [checked by search of the L3 file], while L3-S42 gives the per-voice phrase to the axis. Carried with
-  open question 2; not applied.
+  open question 2; not applied. Since settled: by Ruling 1 ("D") of
+  `records/cowork/rulings/cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md`, D-479's per-voice half is homed at
+  MP-3 (e) and its texture half at L3, in the entry beside L3-S42, which names D-479 [checked at both, 2026-12-06]; open
+  question 2 is answered (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix).
 
 ---
 
@@ -447,7 +480,7 @@ note and carries no strength.
   closes each interval [CONJECTURE — the identification; each side read at its object]. The axis computes none of L1's
   facts (shape statement 2).
 - *Source class.* Given (IC, the quantities); derived (their use as LBDM's profiles).
-- *Status.* Proposed; not ruled.
+- *Status.* Proposed. **Ratified 2026-12-06** (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* L1's *time since the preceding attack* and *silence before the onset* are LBDM's IOI and rest for notated
   input. **False-negative path:** LBDM was stated for performed timing as well as quantised notation [FACT (extract) — row
   1, §2.1]; on notation the quantities are notated durations, which lack performed lengthening. The cue then sees only
@@ -460,7 +493,9 @@ note and carries no strength.
 **Statement.** For each of the three quantities separately, at each onset *i* of the voice with size *x_i*: the degree
 of change to the next interval is *r(i, i+1) = |x_i − x_{i+1}| / (x_i + x_{i+1})*, and 0 when both are 0; the strength
 is *s_i = x_i · (r(i−1, i) + r(i, i+1))*; each quantity's strengths are normalised to [0, 1] over the working span of the
-voice; the boundary strength is their weighted average. **Provisional values, each declared and none fitted:** weights
+voice; the boundary strength is their weighted average. Where an onset has no interval of the voice on one side within
+the working span, that side's degree of change counts as 0 [CONJECTURE — row 1, p. 2, prints no rule for the ends] (added
+2026-12-06, edge rule (a), Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). **Provisional values, each declared and none fitted:** weights
 pitch 0.25, time since attack 0.50, silence 0.25; caps at the octave for pitch and at the whole-note duration for the
 two times, larger sizes truncated to the cap; 1 semitone added to every pitch size. Their provenance is row 1's
 *"weights used in current experiments"* and its examples for the caps and the added value. The weights, the caps and the
@@ -484,7 +519,7 @@ added value are fitted only under the fit gates (#20), on this project's materia
   [FACT — `cowork_phrase_boundary_design.md` §4.1; row 1, p. 2], so the weights depend on the corpus and on the choice,
   which is why they are provisional here.
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled. Every value UNESTABLISHED (#19).
+- *Status.* Proposed. **Ratified 2026-12-06**, with the edge rule (a) added (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). Every value UNESTABLISHED (#19). (was: "Proposed; not ruled. Every value UNESTABLISHED (#19).")
 - *Premise.* Local change in the three quantities separates melodic-phrase boundaries from other onsets in this
   project's repertoire. **False-negative path:** a phrase boundary with no local change in any of the three (a phrase
   that begins after an even run of equal notes; an elided boundary in a continuous line). Row 67's author conjectures
@@ -523,7 +558,7 @@ its stand-in is that every boundary is before its onset and none is marked elide
   rows 3, 7, 8, 62 and 67, and the hand-off sections of rows 1 and 2];
   so the mass offered is the strength, and its status says what it is not (#19).
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled.
+- *Status.* Proposed. **Ratified 2026-12-06**: (a) to (d) and the two bounded gaps as written (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`); (e) confirmed against Ruling 1 ("D") of the melodic-phrase record (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). (was: "Proposed; not ruled. (e) **confirmed 2026-12-06** … ; (a) to (d) not yet ruled.")
 - *Premise.* A local peak in the strength is the right place for a candidate. **False-negative path:** two boundaries
   one onset apart, of which the peak rule keeps one; row 3 keeps both when cues disagree by one note [FACT (extract) —
   row 3, §3.2].
@@ -559,7 +594,7 @@ enter beside LBDM as further terms only if a held-out measurement repays them.
   project holds no per-voice melodic-phrase annotation is not checked here [CONJECTURE]; the harmonic corpora's …"; §6
   C-8, a staleness fix)
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled.
+- *Status.* Proposed. **Ratified 2026-12-06** as written (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* The baseline loses no inference the rivals would give before they can be measured. **False-negative path:**
   a rival that beats LBDM on this repertoire; the comparison is measurement design's (#9, #20).
 - *Falsifier.* RESIDUAL.
@@ -567,9 +602,11 @@ enter beside LBDM as further terms only if a held-out measurement repays them.
 ### Melodic-phrase statement MP-5 — a chordal voice
 
 **Statement.** At an onset where L1's chordal count for the voice is above one, or where the preceding onset's was, the
-pitch interval has no single value, and the pitch quantity is left out of the weighted average at the two strengths it
-would enter; the other two quantities enter with their weights rescaled to sum to one. The strength there is published
-with the mark *pitch left out (chordal)*. Where the voice is chordal at every onset of a stretch, the stretch is published
+pitch interval has no single value, and the pitch quantity is left out of the weighted average at every strength it
+would enter (by MP-2's formula, an interval enters the strength at its own onset and at the onset on each side of it)
+(was: "at the two strengths it would enter"; a corrected count, Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`); the other two quantities enter with their weights rescaled to sum to one. The strength there is published
+with the mark *pitch left out (chordal)*. At those strengths the pitch profile of MP-3 (e) carries no value, with the
+same mark; the time and silence profiles are published as usual (added 2026-12-06, Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). Where the voice is chordal at every onset of a stretch, the stretch is published
 as melodic-phrase unanalysed for its pitch, its strengths from time and silence alone. *(Added 2026-12-02, §6 C-7.)*
 **Recorded as a rival, not built:** the pitch interval of the chordal voice's highest note (the outgoing design's one
 declared reduction, top-note), entering only if a held-out measurement repays it; it needs a per-voice highest-note
@@ -579,7 +616,7 @@ interval, which this file has not established among L1's published facts, and th
   at the object that meets it, not repaired by separation [this file, §2]. The rescaling is this file's [CONJECTURE]; LBDM
   is stated for single notes and says nothing on chords [FACT (extract) — row 1, coupling].
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled.
+- *Status.* Proposed. **Ratified 2026-12-06**, with the count corrected and the pitch-profile sentence added (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* Time and silence alone still carry boundary evidence in a chordal voice. **False-negative path:** keyboard
   writing in which the notated voice holds an accompaniment pattern whose rhythm is even; the strengths there are flat and
   no candidate appears, which is the declared loss, not an error.
@@ -602,20 +639,21 @@ to open question 2 decides whether they do).")
   .98 [FACT (extract) — row 7, Table 1], and rests and bar beginnings carried most of row 62's result [FACT (page) — row
   62, Table 5]; row 1 leaves slurs out as a stance [FACT (extract) — row 1, §2.2]. So their worth is measured, not assumed,
   in the same form L3 uses for slurs and dynamics [RULED — L3-S9 (iv)]. LBDM's silence quantity already reads the rest
-  [FACT (page) — row 1, p. 2], so a rest flag would count part of the same evidence twice [CONJECTURE].
+  [FACT (page) — row 1, p. 2], so a rest flag would count a portion (was: "part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) of the same evidence twice [CONJECTURE].
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled.
+- *Status.* Proposed. **Ratified 2026-12-06** as written (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`); its sentence on L3's phrase ends confirmed against Ruling 1 ("D") (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). (was: "Proposed; not ruled. Its sentence … confirmed …; the rest not yet ruled.")
 - *Premise.* The baseline without the flags is a usable starting point. **False-negative path:** a fermata ending a
   phrase on a long note followed by an onset with no silence and an ordinary interval; LBDM sees the time since attack.
 - *Falsifier.* CODE. **Observable:** the terms of the strength. **Decision rule:** falsified if a flag or the metric
   class enters before a held-out measurement admits it. **Not falsified by:** a consumer reading the flags beside the
   strength.
 
-### The relation to L3's phrase ends — open question 2, put and not settled
+### The relation to L3's phrase ends — open question 2, put and not settled; answered by Ruling 1 ("D") (was: "… put and not settled"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`)
 
 The facts found, each read at its object:
 - L3 decides the texture-wide phrase, which tiles; *"The accepted melodic phrase, which overlaps across voices, is the
-  axis's, and L3 reads no fact of the axis in this specification"* [RULED — L3-S42 (i)].
+  axis's, and L3 reads no fact of the axis in this specification"* [RULED — L3-S42 (i)] (since amended by Ruling 1 ("D"): L3
+  reads the three per-voice profiles and no other fact of the axis; L3-S42 (i) as now written; staleness fix, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`).
 - L3's phrase-end evidence includes L1's per-voice relations as fitted terms, and *"The re-homed primitive's strength
   profile and the notated markers stay, as evidence entering as fitted terms (L3-S9 (i)), not as rules"* [RULED — L3-S8,
   Ruling 1 of the 2026-11-02 phrase-ends record; L3-S9 (i)].
@@ -638,8 +676,10 @@ Each of the first two changes a specification's algorithm as defined, not only i
 a fourth placement, put on the surface as D. The axis computes and publishes the three weight-free per-voice profiles
 (MP-3 (e)); L3 reads them as fitted terms and keeps its own weights, eligibility of voices, texture sum and decision.
 The decided method's arithmetic is unchanged; L3's algorithm as specified changes where its input comes from. L3-S42 (i)
-and L3's *Consumes* line in `FRAMEWORK.md` are amended by an applier run from a Cowork edit list, with the next landing
-run.
+and L3's *Consumes* line in `FRAMEWORK.md` were amended by the applier run of 2026-12-02, in the words ratified by Ruling 1
+of `records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md`. (was: "are amended by an applier run
+from a Cowork edit list, with the next landing run."; staleness fix, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`)
+**Confirmed 2026-12-06** against the ruling's words, with MP-3 (e) and MP-6's sentence on L3's phrase ends (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`).
 
 ---
 
@@ -687,12 +727,13 @@ was contested by the sections read, so no extract or paper was re-read.*
 - **C-9. Cadence — §5 lacked a statement; added.** The outgoing design defines the melodic phrase as *"conventionally closed
   by a cadence or breath/gesture"* and leaves cadence detection to the spine (§0) [checked]. Shape statement 4 lets the
   axis read L3's phrase ends, but no statement of §5 said how they enter. Added to MP-6 as a candidate term, with the
-  acyclicity condition, which open question 2's answer decides (see the outgoing §9 D6, acyclicity by declaration
+  acyclicity condition, which open question 2's answer decides (decided by Ruling 1 ("D"); MP-6 as now written; staleness
+  fix, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`) (see the outgoing §9 D6, acyclicity by declaration
   [checked], here as a precedent only).
 - **C-10. The idiom study** has no section on the melodic phrase [checked by search]; nothing to compare.
 
-**What the comparison leaves for the user:** open question 2 only. **Ruled "D"** (2026-12-02, the record named at §5's
-closing part). C-2, C-7, C-8 and C-9 are written into §5 as draft text
+**Confirmed 2026-12-06 as the record of the comparison** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). **What the comparison leaves for the user:** open question 2 only. **Ruled "D"** (2026-12-02, the record named at §5's
+closing section; was: "closing part", Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix). C-2, C-7, C-8 and C-9 are written into §5 as draft text
 of an unratified file, and none changes a ratified specification or the decided algorithm.
 
 ---
@@ -745,12 +786,12 @@ held-out measurement of statement SP-6.
   voices a rival.
 - *Source class.* Given (IC, the two pitches and the sounding set); derived (their use as the outer lines).
 - *Status.* **Ruled 2026-12-02 ("A")** (Ruling 1 ("A") of `records/cowork/rulings/cowork_rulings_2026_12_02_outer_lines_surface_sitting.md`): the sounding extremes are the outer lines at the baseline; the
-  notated voices are the recorded rival; shape statement 3 reworded to admit this line. (was: "Proposed; not ruled.
+  notated voices are the recorded rival; shape statement 3 reworded to admit this line. **Confirmed 2026-12-06** at the ratification act, surface 3 (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`). (was: "Proposed; not ruled.
   **Settles open question 3** at the baseline, subject to the user's ruling.")
 - *Premise.* The sounding extremes are the outer lines a stock pattern is written in. **False-negative path:** an
   arpeggiated or Alberti lower texture, where the lowest pitch of a short slice is not the line's note — the same path
   IC states for its own use of the lowest sounding pitch [RULED — IC S-44, *Premise*]; a melody crossing below an inner
-  pedal; a doubled upper line an octave higher. The reduction of SP-2 absorbs part of the first (it chooses one tone
+  pedal; a doubled upper line an octave higher. The reduction of SP-2 absorbs some of the first (was: "absorbs part of the first"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`) (it chooses one tone
   per window), not all.
 - *Falsifier.* CODE. **Observable:** the notes of each outer line. **Decision rule:** falsified if a note of a line is
   not the extreme of its slice, or if a notated voice is read to build a line at the baseline. **Not falsified by:** a
@@ -761,13 +802,11 @@ held-out measurement of statement SP-6.
 **Statement.** Per outer line, each note earns points: **onset**, 1 point when the metric strength class of its onset
 change point is 0 or 1 (the bar level or the level next below it); **contiguity**, then, 1 point for each note already
 holding an onset point, in the window immediately before or after (not the same window), that lies 1 or 2 semitones
-from it. In each window the note with the most points is the structural tone; notes tied at the most points are all
-carried, one principal (the earlier onset, a provisional rule) and the rest as rival structural tones. A window in which
-the line sounds no note has no structural tone. **The baseline windows are L2's principal segmentation: one window per
+from it. In each window the note with the most points is the structural tone; notes sharing the most points are all carried, one principal (the earlier onset, a provisional rule) and the others as rival structural tones (was: "notes tied at the most points … and the rest as rival structural tones"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`). A window in which the line sounds no note has no structural tone. A note belongs to every window in which it sounds and carries the same points in each; for its own contiguity point, the windows adjacent to it are the one before the first window it belongs to and the one after the last (a provisional rule) [CONJECTURE — row 18, [3.4] and [5.3], does not say how a held note is placed]. (added 2026-12-06, Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`) **The baseline windows are L2's principal segmentation: one window per
 span of L2's principal reading.** Windows from the segmentation of L2's rival readings are not built at the baseline;
 SP-3's degrees under a rival reading are read over the principal windows. **Recorded rivals, published at the baseline as further reductions:** windows of
 fixed length at the level of metric strength class 1, and at the bar. **Every value is provisional:** the two classes
-that earn onset points, the 1-or-2-semitone step, the point per feature, the tie rule; each fitted only under the fit
+that earn onset points, the 1-or-2-semitone step, the point per feature, the tie-break rule (was: "the tie rule"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`); each fitted only under the fit
 gates (#20) on this project's material (#9).
 - *Defense.* The features and their order: onset location; pitch contour; durational contour; contiguity, a note *"a
   minor or major 2nd above or below (+/– 1 or 2 semitones) a note that is close in time and has already been awarded
@@ -783,12 +822,12 @@ gates (#20) on this project's material (#9).
   they chord changes"* [FACT (page) — row 18, [6.3]–[6.4]]. L2 publishes segmentation [RULED — the charter, L2 → L3 row],
   so windows from L2's spans read a published fact for that remedy, untested by the authors [CONJECTURE]. The fixed
   windows are kept as rivals because the authors searched several reductions and let recurrence choose among them
-  [FACT (page) — row 18, [5.7], [7.2]]. The tie: row 18 names a case where two notes would tie and gives no rule
+  [FACT (page) — row 18, [5.7], [7.2]]. The tie-break: row 18 names a case where two notes would reach the same points and gives no rule (was: "The tie: … two notes would tie …"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`)
   [FACT (page) — row 18, [5.3]]; carrying both follows #12. Points are salience, not chord-tone status: the authors
   invoke *"harmonic and tonal factors only to a limited extent"* [FACT (page) — row 18, [3.2]]; so this is not L2's
   chord-tone assignment recomputed [CONJECTURE, as at shape statement 5].
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled. Every value UNESTABLISHED (#19).
+- *Status.* **Ratified 2026-12-06**, with the held-note sentence added (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`). Every value UNESTABLISHED (#19). (was: "Proposed; not ruled. Every value UNESTABLISHED (#19).")
 - *Premise.* A note's metric position and stepwise neighbours mark it as structural in these lines. **False-negative
   path:** row 17's measurement points the other way for single-note properties: in its classifier, *"duration and
   metric weight (both properties that are taken from each note in isolation) play little to no role"*, and the role
@@ -816,7 +855,7 @@ chromatic to that tonality, the degree carries its inflection.
   follows the spine's form for facts read off L2 [RULED — the counts of L3's modal-counts ruling are published for every
   whole reading, as beside that ruling in the L3 file].
 - *Source class.* Given (the tonality); derived (the degree as a transform).
-- *Status.* Proposed; not ruled.
+- *Status.* **Ratified 2026-12-06** as written (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* L2's span tonality is the tonality a stock pattern is heard in. **False-negative path:** a pattern that
   carries a passing tonicization L2 does not separate, or spans L2's change of tonality (a pattern used as a pivot).
   Then its degrees mix two tonalities and it matches under neither reading alone.
@@ -835,7 +874,7 @@ same rule, is published as a rival of the same kind, marked as such. Overlapping
 removed for overlapping another. Which entries the catalogue holds is not decided here (open question 5).
 **Added at §8 C-17:** the declared catalogue holds each pattern's outer-line half only; a pattern the catalog of named
 progressions also holds (by its chord half) carries the same entry identity in both, so the two halves can be combined
-(open question 5, answered from the record, subject to the user).
+(open question 5, answered from the record; **ratified 2026-12-06**, Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`) (was: "(open question 5, answered from the record, subject to the user).").
 - *Defense.* The two-step shape — reduce each voice, then match scale-degree skeletons — is row 18's [FACT (page) —
   row 18, [2.3], [4.6]–[4.8], [5.9]], which the authors leave single-voice and say schemata are contrapuntal and need
   vertical considerations [FACT (page) — row 18, [6.4]]; row 17's prototypes are written as two voices, one note per
@@ -855,7 +894,7 @@ progressions also holds (by its chord half) carries the same entry identity in b
   a deviation may go before the match is a different pattern; its stand-in is exact matching only, and an instance
   missed for a deviation is not marked.
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled.
+- *Status.* **Ratified 2026-12-06** as written (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`); its addition from §8 C-17 ratified by Ruling 2 of the same record. (was: "Proposed; not ruled.")
 - *Premise.* A stock pattern's stages fall one per window in the reduction. **False-negative path:** stages whose
   harmonic rhythm is not L2's span rhythm (a stage spread over two of L2's spans, or two stages in one); the stage
   delayed by an appoggiatura (SP-2).
@@ -865,8 +904,7 @@ progressions also holds (by its chord half) carries the same entry identity in b
 
 ### Stock-pattern statement SP-5 — the mass of an instance: a uniform stand-in; row 17's classifier is the recorded rival
 
-**Statement.** Each instance and each rival of SP-4 carries, as its mass, an equal share of one among all matches that
-overlap it in time, with the establishment status *uniform stand-in: no scoring of instances exists on this project's
+**Statement.** Each instance and each rival of SP-4 carries, as its mass, an equal share of one among itself and all matches that overlap it in time (was: "among all matches that overlap it in time"; Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`), with the establishment status *uniform stand-in: no scoring of instances exists on this project's
 material; not a probability*. **Recorded rival scoring, not published at the baseline:** row 17's classifier — a
 logistic regression over its features — harmonic profile, regularity, displacement, octave jumps, onset count,
 duration and metric weight — across an instance's stages and lines — fitted under the fit gates (#20) on annotated instances of this project's repertoire
@@ -883,11 +921,10 @@ derivation of rows 16 and 17, as shape statement 5 states it, unchanged.
   route: no practically feasible parser [FACT (page) — row 17, p. 223]; *"any non-trivial piece takes far too long to
   parse exhaustively"* [FACT (page) — row 16, p. 194].
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled. The mass is a stand-in by declaration.
+- *Status.* **Ratified 2026-12-06**, with the equal-share wording corrected (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`). The mass is a stand-in by declaration. (was: "Proposed; not ruled. The mass is a stand-in by declaration.")
 - *Premise.* An equal share says nothing beyond the count of overlapping readings. **False-negative path:** none is
   claimed, since the stand-in asserts nothing about an instance; the cost is that a consumer cannot rank instances at the baseline.
-- *Falsifier.* CODE. **Observable:** the masses. **Decision rule:** falsified if a mass is not the equal share among the
-  matches overlapping it, or if any mass is labelled a probability. **Not falsified by:** an instance with low share
+- *Falsifier.* CODE. **Observable:** the masses. **Decision rule:** falsified if a mass is not the equal share among itself and the matches overlapping it (was: "among the matches overlapping it"; Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`), or if any mass is labelled a probability. **Not falsified by:** an instance with low share
   that an analyst accepts.
 
 ### Stock-pattern statement SP-6 — further terms are candidates, admitted by measurement; the melodic phrase is not read at the baseline
@@ -912,9 +949,9 @@ for one repertoire only (#9 for any other), its annotators' agreement not known 
   points, for the K. 545 Meyer, *"too artificial and case-specific"* [FACT (page) — row 18, [3.1], [5.11]]. Admission by measurement follows the form of
   MP-6 [§5, MP-6] and the user's ruling of 2026-10-07 (`CLAUDE.md`, *Conventions*, step 4).
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled.
+- *Status.* **Ratified 2026-12-06** as written (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* The baseline is not already the best reading these facts allow. **False-negative path:** a candidate term
-  that helps only in a part of the repertoire the held-out data lacks.
+  that helps only in a portion of the repertoire (was: "in a part of the repertoire"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`) the held-out data lacks.
 - *Falsifier.* RESIDUAL; measurement owed to measurement design, its ground truth's agreement itself measured (#21).
 
 ### What this section leaves open
@@ -925,10 +962,11 @@ for one repertoire only (#9 for any other), its annotators' agreement not known 
   bass lines"*, recognised by their chord skeleton alone with a *chords-only* mark [RULED — D-507, LIVE, at its
   `DECISIONS.md` row; D-406, LIVE: *"The catalog owns the NAMED progressions"*]. The axis's *Consumes* line names a
   declared catalogue of the stock patterns as fixed reference knowledge [RULED — shape statement 2, *Status*]. Whether
-  the two are one catalogue read by both sides, or two, is not settled by the record read [UNSETTLED]; one catalogue
+  the two are one catalogue read by both sides, or two, is not settled by the record read [UNSETTLED] (since answered from the record at §8 C-17, subject to the user; put on surface 3 of the ratification act — staleness fix, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`); one catalogue
   would keep one home for the entries (#6) [CONJECTURE]. The two published facts differ — L3's a fit of chords, the axis's a fit of outer lines — so neither
   re-derives the other [CONJECTURE]. For a decision surface, with the comparison.
 - **Open question 3** is settled at SP-1, subject to ruling. **Ruled "A"** (Ruling 1 ("A") of `records/cowork/rulings/cowork_rulings_2026_12_02_outer_lines_surface_sitting.md`).
+- **This closing section ratified 2026-12-06** (was: "This closing part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`); open question 5 ratified by Ruling 2 of the same record.
 
 ---
 
@@ -1017,7 +1055,7 @@ contested by the sections read, so no extract or paper was re-read.*
   Baroque, galant and Classical music share one harmonic idiom (v1.3) [checked], which no statement of §7 rests on.
   Nothing to compare.
 
-**What the comparison leaves for the user:** open question 3, with the conflict of C-12 inside it. Open question 5 is
+**What the comparison leaves for the user:** open question 3, with the conflict of C-12 inside it (answered by Ruling 1 ("A") of the outer-lines record — staleness fix, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`). Open question 5 is
 answered from the record (C-17), subject to his overruling. C-13, C-14 and C-17 are written into §7 as marked additions
 to draft text of an unratified file; none changes a ratified specification or the decided algorithm.
 
@@ -1037,9 +1075,9 @@ FACT (extract). The comparison with the outgoing documents is not yet made.*
 | Term | Meaning in this section |
 |---|---|
 | **Chord change** | An onset change point at which a reading of L2 begins a span whose chord differs from the span before it (statement PW-1). |
-| **Voice pair** | Two notated voices, taken together at one chord change (statement PW-1). |
-| **Relative motion** | Of a voice pair across a chord change: parallel, similar, contrary or oblique, as the standard theory names them (statement PW-2). |
-| **Rule set** | A declared list of part-writing rules for one style, each stated over voice pairs, melodic intervals, vertical intervals, note values and metric position (statement PW-3). |
+| **Voice pair** | Two notated voices, taken together at one chord change (statement PW-1), or at one onset of either voice (PW-2, at the baseline). (was: "Two notated voices, taken together at one chord change (statement PW-1)."; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) |
+| **Relative motion** | Of a voice pair across a chord change (PW-1), or from the slice before an onset of either voice to the slice after it (PW-2, at the baseline): parallel, similar, contrary or oblique, as the standard theory names them, parallel counted by the semitone convention (statement PW-2). (was: "Of a voice pair across a chord change: parallel, similar, contrary or oblique, as the standard theory names them (statement PW-2)."; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) |
+| **Rule set** | A declared list of part-writing rules for one style, each stated over voice pairs, melodic intervals, vertical intervals, note values and metric position (statement PW-3); and, by §11 C-24, scale degrees, chord members and one voice's melodic interval (added 2026-12-06, Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). |
 
 ### Part-writing statement PW-1 — the domain the gap receives: every voice pair at every chord change, under each of L2's readings
 
@@ -1059,18 +1097,17 @@ at the onset concerned, or sounds no note there; the loss is declared, as shape 
   *Method*]; on this axis the notated voice is the line (shape statement 3), so the
   assumption of rows 14 and 77 is met by L0 and costs the chordal and compound cases declared above [CONJECTURE].
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled.
+- *Status.* **Ratified 2026-12-06** at the ratification act, surface 4 (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* A chord change of L2 is the moment at which part-writing is judged. **False-negative path:** motion
   between voices inside one span (a passing or neighbouring motion that forms parallels with another voice off the
   chord change), which row 14's dissonance rules and its parallels rule both reach [FACT (extract) — row 14, *Method*];
-  a domain of chord changes alone misses it. Whether the domain is widened to every onset change point is part of
-  PW-3's decision.
+  a domain of chord changes alone misses it. Whether the domain is widened to every onset change point belongs to PW-3's decision (was: "is part of PW-3's decision"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`).
 - *Falsifier.* CODE, for a later method. **Observable:** the items such a method publishes. **Decision rule:**
   falsified if an item lies outside PW-1's domain without the widening being declared at PW-3. **Not falsified by:** a
   pair with no item where one voice is chordal or silent. At the baseline the stand-in is published per working span
   (shape statement 6), so this falsifier has nothing to test there.
 
-### Part-writing statement PW-2 — what the gap must deliver; the part of it that needs no decision is recorded, not published
+### Part-writing statement PW-2 — what the gap must deliver; the portion of it that needs no decision is published at the baseline (was: "the part of it that needs no decision is recorded, not published"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`, a staleness fix)
 
 **Statement.** For each item of PW-1 the gap must deliver: the relative motion of the pair; the vertical interval
 between the two voices before and after the chord change; and, under a declared rule set, which rules the item meets
@@ -1079,40 +1116,38 @@ follows from L1's published spelled intervals above the lowest sounding pitch of
 follows from the two voices' published melodic intervals with those two vertical intervals (parallel and similar motion
 differ by whether the vertical interval is kept). **They are published
 at the baseline**, over the domain the addition below states, where neither voice is chordal at the onset concerned;
-the rest of the gap is not. (was: "**They are recorded here and not published**, because shape statement 6, as ruled,
+the remainder of the gap is not (was: "the rest of the gap is not"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). At an onset, *before* and *after* are the slice that ends there and the slice that begins there; a voice with no onset there is read from the note it is sounding, and is chordal if the chordal count at that note's onset exceeds one. No item is published at an onset where either voice sounds no note in either of the two slices, or where neither voice's pitch changes; the vertical intervals there stay recomputable from what L1 publishes, so nothing is lost (#12). The motion class is taken by the semitone convention (C-21), as the ruling states [CONJECTURE — a completion of the ruled method; the outgoing design likewise drops samples where neither voice moves, §11 C-22]. (added 2026-12-06, Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) (was: "**They are recorded here and not published**, because shape statement 6, as ruled,
 publishes nothing beyond the stand-in. Whether this decision-free part is lifted out of the gap is open question 6 (§3),
 for the user."; Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`)
 - *Defense.* Shape statement 6 records the same narrowing for the relative motion as *"not adopted here"*, and its
   falsifier is met if the object *"publishes any part-writing fact beyond the stand-in"* [RULED — shape statement 6,
-  by the ruling "c"]; so lifting any part out of the gap changes a ruled statement and is the user's decision, not this
+  by the ruling "c"]; so lifting any portion out of the gap (was: "any part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) changes a ruled statement and is the user's decision, not this
   derivation's. That narrowing says the motion follows from the two melodic intervals alone; telling parallel from
   similar motion needs the vertical intervals as well, so the narrowing as worded there is too narrow [CONJECTURE];
-  shape statement 6 is not edited here. L1 publishes per notated voice the spelled melodic interval from the preceding note [RULED — IC beside
+  shape statement 6 is not edited here. (since edited: Ruling 1 ("yes") of the part-writing and voicing record lifted the decision-free portion out of the gap and reworded shape statement 6's stand-in and falsifier, ratified on surface 1; added 2026-12-06, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) L1 publishes per notated voice the spelled melodic interval from the preceding note [RULED — IC beside
   S-39, Ruling 49], and per slice the spelled intervals above the lowest sounding pitch [RULED — shape statement 7, from
   the charter's L1 *Publishes*]. The interval between two notes of a slice as the difference of their two intervals
   above the lowest is a transform of a published fact, not a re-derivation [CONJECTURE, on the falsifier of shape
   statement 2]. A voice that holds a note across the chord change makes oblique motion; whether L1's per-voice
   relations carry an item for a voice with no onset at that change point is not checked here, so the held case may need
-  L0's notated record under shape statement 2 (a) [CONJECTURE]. Parallel fifths and octaves, which both checkers list
+  L0's notated record under shape statement 2 (a) [CONJECTURE]. (since checked: L1 publishes each slice's sounding set by event identity, IC S-50, so a held note is in every slice it sounds in; see the addition below; added 2026-12-06, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) Parallel fifths and octaves, which both checkers list
   first in that group, are stated over exactly these two quantities [FACT (extract) — row 14, *Method*, harmonic group; row 15,
   voice leading category].
 - *Source class.* Derived.
 - *Added 2026-12-02, entry 1410's next sitting (§11 C-21, C-22).* **The convention for "kept".** The motion class
   depends on the unit in which the vertical interval is kept — semitone distance, spelled interval, or generic size —
   and the three differ on some pairs (C-21). Publishing the two spelled vertical intervals beside the class makes each
-  reading recomputable; the semitone convention keeps parity with the measured study [reading]. **The domain of the
-  decision-free part.** Relative motion and vertical intervals need no L2 reading, so their widest domain is every
-  onset of either voice of the pair, with a held note read from its onset and duration in L1's note model as oblique
-  motion, and it is the same under every reading of L2 (C-22) [reading]. The chord-change domain of PW-1 is a narrowing
+  reading recomputable; the semitone convention keeps parity with the measured study [reading]. **The domain of the decision-free portion.** (was: "decision-free part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) Relative motion and vertical intervals need no L2 reading, so their widest domain is every
+  onset of either voice of the pair, with a held note read as oblique motion from the sounding set L1 publishes per slice by event identity (IC S-50), the note's notated voice and spelled pitch being L0's (shape statement 2 (a)) (was: "with a held note read from its onset and duration in L1's note model as oblique motion"; Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`), and it is the same under every reading of L2 (C-22) [reading]. The chord-change domain of PW-1 is a narrowing
   of it.
-- *Status.* The decision-free part RULED "yes" (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`); the rest proposed, not ruled. (was: "Proposed; not ruled.
+- *Status.* The decision-free portion RULED "yes" (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`); the remainder proposed, not ruled (was: "The decision-free part RULED …; the rest proposed"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). The decision-free portion confirmed 2026-12-06 at the ratification act, surface 4 (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). **PW-2 ratified 2026-12-06**, with its held-note citation corrected and the completion (a) with its falsifier added (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`); what it lists beyond the baseline stays a gap. (was: "Proposed; not ruled.
   The decision-free part waits on open question 6.")
 - *Premise.* The relative motion and the vertical intervals are what the candidate rule sets' rules about two voices
   are stated over.
   **False-negative path:** a rule stated over something else — a voice's range, the spacing of three or more voices,
   a cross relation between a note and a later one in another voice; row 15 lists range, spacing and cross relation
   [FACT (extract) — row 15, *What it checks*]. Those are recorded for PW-3, not delivered here.
-- *Falsifier.* CODE, for the stand-in, as shape statement 6.
+- *Falsifier.* For the baseline: CODE. **Observable:** the items published for a pair of notated voices. **Decision rule:** falsified if an item's motion class differs from the class the two melodic intervals and the two vertical intervals give by the semitone convention, if an item is missing at an onset of the domain, or if an item is published where the domain excludes it. **Not falsified by:** no item where either voice is chordal or silent, or where neither pitch changes. For what stays a gap: CODE, for the stand-in, as shape statement 6. (was: "CODE, for the stand-in, as shape statement 6."; Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`)
 
 ### Part-writing statement PW-3 — what the gap would have to decide, and the candidates the rows offer for each
 
@@ -1130,13 +1165,13 @@ primary source of the one sourced rule list was not read.
   in harmonic, melodic and rhythmic groups, with no algorithm beyond the rule statements and no measurement; its
   extract reads it as *"the axis's object, read in reverse"*, adoptable as a style-fit cue or as definitions, and says
   the source of any adoption is the textbook, not the report [FACT (extract) — row 14, *Method*, *Measured results* and
-  adopt-or-argue]. Row 15 lists five categories, ties them to no source, and describes no method [FACT (extract) — row
+  adopt-or-argue]. Row 15 lists five categories, links them to no source (was: "ties them"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`), and describes no method [FACT (extract) — row
   15, *What it checks*, *Method*, adopt-or-argue]. Row 77 encodes each voice's motion between quarter-beat-sampled
   simultaneities of 185 Bach chorales, finds 32 shortest significant patterns covering 142 pieces, mostly cadential
   formulae by its abstract, with no recognition test, and samples accented non-harmonic tones by its own statement
   [FACT (extract) — row 77, *Measured results* and coupling]. A source that could not be fetched is flagged with no equation carried out of it [RULED — `CLAUDE.md`, the
   theory-grounding corollary to #1/#2, paraphrased]; the extract names Benjamin (1979) as the primary source [FACT
-  (extract) — row 14, findings], and this sitting did not read it; whether the project holds it is not checked. Benjamin's subject is modal counterpoint; whether its rules fit the gate repertoire of four-part chorales
+  (extract) — row 14, findings], and this sitting did not read it; whether the project holds it is not checked (since checked in part: no file named for it is in `docs/research_papers/`, by listing, 2026-12-06; held elsewhere not examined; added by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). Benjamin's subject is modal counterpoint; whether its rules fit the gate repertoire of four-part chorales
   is not settled here (#9) [CONJECTURE]. Item (c) follows from the analysis inferring on finished pieces, which both
   checkers' extracts state as the reversal [FACT (extract) — rows 14 and 15, adopt-or-argue]. Row 77's patterns are
   routed to the stock patterns as well as to this object [FACT (extract) — row 77, findings]; a corpus-found cadential
@@ -1154,7 +1189,7 @@ primary source of the one sourced rule list was not read.
   part-writing validation data are built, by transcribing published Bach-chorale instances and by injected violations;
   the instances caused by a non-chord tone are PW-1's false-negative case; injected violations measure a checker, not an
   analysis of a finished piece (C-25) [relayed through the outgoing design §15 item 10].
-- *Status.* Proposed; not ruled. Every item is a decision of the gap, not taken.
+- *Status.* Every item is a decision of the gap, not taken. **Ratified 2026-12-06** at the ratification act, surface 4 (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). (was: "Proposed; not ruled. Every item is a decision of the gap, not taken.")
 - *Premise.* No source read gives a usable procedure (shape statement 6, *Premise*). **False-negative path:** a source
   not yet seen, in the research compilation the user's frame names for the upcoming comparison [relayed through entry
   1409 §2 item 5] or elsewhere; its place is the coherence review [RULED — shape statement 6, *Premise*].
@@ -1166,7 +1201,7 @@ primary source of the one sourced rule list was not read.
 neighbouring, anticipating), the gap reads L2's published chord-tone assignment and elaboration relation of the note
 concerned and does not classify the note itself. What is left to the gap is the relation between voices that such a
 treatment involves — for a suspension, that the preparation, the dissonance and the resolution lie in one notated voice
-and form the dissonance against another — and that relation is part of the gap, not delivered at the baseline.
+and form the dissonance against another — and that relation belongs to the gap (was: "is part of the gap"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`), not delivered at the baseline.
 - *Defense.* L2 publishes the chord-tone assignment and the elaboration relation per note [RULED — shape statement 2
   (c), from the charter's list of L2's publications]; neither axis may re-derive a fact the other publishes [RULED —
   the charter, the boundary table's spine ↔ axis row]. Row 14 defines four dissonance treatments by note value, metric
@@ -1177,20 +1212,18 @@ and form the dissonance against another — and that relation is part of the gap
   §3, the one-line account of row 186]. Row 77's stated limit — sampling at beats keeps accented non-harmonic tones —
   is what reading L2's assignment would avoid [FACT (extract) — row 77, coupling; the avoidance CONJECTURE].
 - *Source class.* Derived (from the boundary row).
-- *Status.* Proposed; not ruled.
-- *Premise.* L2's elaboration relation distinguishes the treatments a rule set names. **False-negative path:** a
-  treatment L2's vocabulary of elaboration relations does not separate (the anticipation from the neighbour, say);
-  then the gap would need a finer class. Whether L2's vocabulary holds each of row 14's four treatments is not checked
-  here [UNSETTLED].
+- *Status.* **Ratified 2026-12-06** at the ratification act, surface 4 (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). (was: "Proposed; not ruled.")
+- *Premise.* L2's elaboration relation distinguishes the treatments a rule set names. **False-negative path:** a treatment a rule set names that L2's vocabulary of elaboration relations does not separate; then the gap would need a finer class. Row 14's four treatments (the suspension, the neighbour note, the passing tone and the anticipation) are each a relation L2-S8 admits [checked at L2-S8 and at row 14's extract, 2026-12-06]; whether a later rule set names one L2-S8 lacks is that rule set's question. (was: "a treatment L2's vocabulary of elaboration relations does not separate (the anticipation from the neighbour, say); then the gap would need a finer class. Whether L2's vocabulary holds each of row 14's four treatments is not checked here [UNSETTLED]."; Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`)
 - *Falsifier.* CODE, for a later method. **Observable:** the axis's inputs. **Decision rule:** falsified if the object
   computes a chord-tone or elaboration class for a note. **Not falsified by:** the object relating two voices' notes
   that L2 has classed.
 
 ### What this section leaves open
 
-- **Open question 6 (new, §3): lift the decision-free part of part-writing out of the gap?** **Answered "yes"** (§3; added 2026-12-02). PW-2's relative motion and
-  vertical intervals need no decision and read only what the axis receives (shape statement 2); shape statement 6, as ruled, publishes none of
-  them. For a decision surface, with the comparison.
+*Ratified 2026-12-06 at the ratification act, surface 4 (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`).*
+
+- **Open question 6 (new, §3): lift the decision-free portion of part-writing out of the gap?** (was: "decision-free part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) **Answered "yes"** (§3; added 2026-12-02). PW-2's relative motion and
+  vertical intervals need no decision and read only what the axis receives (shape statement 2); shape statement 6, as then drafted, published none of them (§11, *Open questions 6 and 7 — is there a real choice?*, item 1). Answered without a decision surface (§11's closing section; Ruling 1 ("yes") of the part-writing and voicing record). (was: "For a decision surface, with the comparison."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) (was: "as ruled, publishes" and "§11's closing part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix and a reserved-word fix)
 - **The rule set's source** (PW-3 (b)): no primary source is read. Carried to the comparison with the research
   compilation the user named and to the coherence review, by shape statement 6's *Premise*.
 
@@ -1202,7 +1235,7 @@ and form the dissonance against another — and that relation is part of the gap
 not opened. Labels as §0. Chord voicing and arrangement is a bounded gap by the ruling "c" (shape statement 7). The four
 rows graded to it (10, 13, 89, 128) were all graded NOT CENTRAL, and none analyses the voicing of a chord in a score
 [FACT (extract) — progress file §3, their one-line accounts]; the statements below have the form of §9. No page was
-re-read, for §9's reason. The comparison with the outgoing documents is not yet made.*
+re-read, for §9's reason. The comparison with the outgoing documents is not yet made (since made: §11; added by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix).*
 
 | Term | Meaning in this section |
 |---|---|
@@ -1212,35 +1245,32 @@ re-read, for §9's reason. The comparison with the outgoing documents is not yet
 | **Voicing type** | A named class of a voicing — close or open position, say — as the standard theory names them (statement VC-2). |
 | **Arrangement role** | A role assigned to a notated voice or a group of them (melody, rhythm, harmony, as row 13's taxonomy names them) (statement VC-2). |
 
-### Voicing statement VC-1 — per slice, the distribution, doubling, omission and spacing need no decision; recorded, not published
+### Voicing statement VC-1 — per slice, the distribution, doubling, omission and spacing need no decision; published at the baseline (was: "recorded, not published"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix)
 
-**Statement.** Per slice of L1 and per reading of L2, the distribution follows from L2's chord-tone assignment of each
-sounding note, with L0's notated voice beside it; doubling and omission follow from counting the distribution against
+**Statement.** Per slice of L1 and per reading of L2, the distribution follows from L2's chord-tone assignment of each sounding note within the span of that reading that contains the slice (a slice lies in one span of each reading, L2's span boundaries being a subset of L1's change points), with L0's notated voice beside it: a note assigned as an elaboration carries no member, and a note assigned as a chord tone carries the member of the span's chord whose spelled pitch class matches its own (L2-S10, under whatever enharmonic allowance OQ-L2-1 admits); doubling and omission follow from counting the distribution against
 L2's chord for that span; the spacing is read from L1's spelled intervals above the lowest sounding pitch of the slice;
-the chord member of the lowest sounding note is L3's, read. **These need no decision per slice, and are published at
+the chord member of the lowest sounding note is L3's, read, under every reading for which L3 publishes it; under a reading for which L3 publishes none, it is found by the same lookup as every other note's (L3's bass-role addition does not say which of L2's readings it covers) [CONJECTURE — a completion of the ruled method]. (was: "Per slice of L1 and per reading of L2, the distribution follows from L2's chord-tone assignment of each sounding note, with L0's notated voice beside it;" and "the chord member of the lowest sounding note is L3's, read."; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`) **These need no decision per slice, and are published at
 the baseline**, per slice and per reading of L2. (was: "…, and are recorded here, not published**, because shape
 statement 7, as ruled, publishes nothing beyond the stand-in."; Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`) **Per span they do need a
 decision**: inside one span the sounding notes change (elaborations, an arpeggiated accompaniment), so one voicing per
-span is a reduction of several slices, which VC-2 lists among the gap's decisions. Whether the per-slice part is lifted
+span is a reduction of several slices, which VC-2 lists among the gap's decisions. Whether the per-slice portion (was: "part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a reserved-word fix) is lifted
 out of the gap was open question 7 (§3), answered "yes".
 - *Defense.* Shape statement 7 records the narrowing that the distribution *"follows from L2's assignment and L0's
-  voices without a decision"* as not adopted, and its falsifier is statement 6's [RULED — shape statement 7, by the
-  ruling "c"]. L2 publishes the chord per span and the chord-tone assignment per note; L1 the spelled intervals above
+  voices without a decision"* as not adopted, and its falsifier is statement 6's [RULED — shape statement 7, by the ruling "c"]. (since edited: Ruling 1 ("yes") of the part-writing and voicing record adopted the narrowing as shape statement 7's method, ratified on surface 1; added by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix) L2 publishes the chord per span and the chord-tone assignment per note; L1 the spelled intervals above
   the lowest sounding pitch per slice; L3 the chord member of the lowest sounding note [RULED — shape statement 7,
   *Defense*, from the charter's *Publishes* lines]. A note L2 classes as an elaboration carries no chord member, so a
   member it would seem to supply is not counted [CONJECTURE, from what a chord-tone assignment is]. The per-slice and
   per-span difference is this file's [CONJECTURE].
 - *Source class.* Derived.
-- *Status.* RULED "yes" (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`). (was: "Proposed; not ruled. Waits on open question 7.")
+- *Status.* RULED "yes" (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`). (was: "Proposed; not ruled. Waits on open question 7.") **The decision-free portion confirmed 2026-12-06** as carrying that ruling (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`). **Ratified 2026-12-06** with the member lookup, the held-note span and the lowest-note rule written into its statement, the spacing premise added and the falsifier for the baseline (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`).
 - *Premise.* L2's assignment is the membership a voicing is described by. **False-negative path:** a chord member
   sounded only by an elaborating note that L2 does not assign (an arpeggiation whose notes L2 reads partly as
-  elaborations); then a member counts as omitted that a listener hears.
-- *Falsifier.* CODE, for the stand-in, as shape statement 6.
+  elaborations); then a member counts as omitted that a listener hears. The spacing assumes that L1's spelled intervals above the lowest sounding pitch keep their octave, as the figured-bass ruling's reading that octave reduction *"loses 9 against 2"* implies (its §2 (c)); S-50 does not say so [checked at S-50 and its amendment, 2026-12-06]. **False-negative path:** if they are published reduced to within an octave, the spacing cannot be read from them; it is then read from the spelled pitches L0 gives the notes of the slice's sounding set (L1, by event identity), and that reading is declared here. (added by Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`)
+- *Falsifier.* CODE. **Observable:** the items VC-1 publishes for a slice under a reading of L2. **Decision rule:** falsified if a note assigned as an elaboration is given a member; if a chord tone's member is not the member of the span's chord its spelled pitch class matches (L2-S10); if a doubling or omission differs from the count of the distribution against the chord; if the spacing differs from the successive intervals of the slice's sounding pitches from lowest to highest; or if the lowest note's member differs from L3's where L3 publishes it. **Not falsified by:** a member counted as omitted that sounds only in a note L2 assigns as an elaboration (the premise's false-negative path). For what stays a gap: CODE, for the stand-in, as shape statement 6. (was: "CODE, for the stand-in, as shape statement 6."; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`)
 
 ### Voicing statement VC-2 — what the gap would have to decide, and the candidates the rows offer for each
 
-**Statement.** The gap would have to decide four things, none decided here. **(a) The unit**: per slice, or one voicing
-per span by a declared reduction of the span's slices (VC-1). **(b) Voicing types**: whether a voicing type is published
+**Statement.** The gap would have to decide five things (was: "four", before C-26 added (e); recorded with Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a count fixed to its own list), none decided here. **(a) The unit beyond the slice**: whether one voicing per span is also published, by a declared reduction of the span's slices; the per-slice facts are published at the baseline (VC-1). (was: "**(a) The unit**: per slice, or one voicing per span by a declared reduction of the span's slices (VC-1)."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix) **(b) Voicing types**: whether a voicing type is published
 for a slice or a span, and by what rule. **(c) Arrangement roles**: whether a role is published for a notated voice or a
 group of voices, and whether arrangement is this object's or texture's (shape statement 8). **(d) A rating of an
 observed voicing**: whether any mass beyond a stand-in is given to a voicing, and from what model. The candidates the
@@ -1252,8 +1282,7 @@ decisions. **No candidate is adopted**, because none is measured on this project
 observed voicing.
 *Added 2026-12-02, entry 1410's next sitting (§11 C-26):* **(e) The dictionary's exclusion.** The outgoing design says
 the harmonic dictionary's declared exclusion — upper-structure and voicing substitution, its §5.3 — waits on this
-object; whether this object hosts it is a fifth thing the gap would have to decide [relayed through the outgoing design
-§5.4; the dictionary's §5.3 not opened].
+object; whether this object hosts it is a fifth thing the gap would have to decide [relayed through the outgoing design §5.4; the dictionary's §5.3 not opened] (since opened: `cowork_progression_schema_dictionary.md` §5.3 lists upper-structure and voicing substitution as a voicing device outside that component, 2026-12-06; that it waits on this object is the outgoing design's placement, not the dictionary's; added by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix).
 - *Defense.* Row 10 generates a jazz organ voicing from a given chord symbol; its network could in principle rate an
   observed voicing, which the paper never does; it is judged only by expert ratings with no agreement between raters,
   and its Table 2 counts do not match its stated design [FACT (extract) — row 10, *Measured results*, adopt-or-argue,
@@ -1267,11 +1296,11 @@ object; whether this object hosts it is a fifth thing the gap would have to deci
   the principled method, not followed [FACT (extract) — rows 89 and 128, adopt-or-argue and findings]. Item (c)'s
   placement is shape statement 8's, carried to the coherence review [RULED — shape statement 8, *Status*].
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled. Every item is a decision of the gap, not taken.
+- *Status.* **Ratified 2026-12-06** (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`). Every item is a decision of the gap, not taken. (was: "Proposed; not ruled. Every item is a decision of the gap, not taken.")
 - *Premise.* As shape statement 6: no source read gives a usable procedure. **False-negative path:** a source not yet
   seen, Quick & Hudak (2012) among the leads named; its place is the coherence review and the comparison with the
   research compilation.
-- *Falsifier.* RESIDUAL; nothing beyond the stand-in is published at the baseline.
+- *Falsifier.* RESIDUAL; nothing beyond VC-1's facts and the stand-in is published at the baseline. (was: "RESIDUAL; nothing beyond the stand-in is published at the baseline."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix)
 
 ### Voicing statement VC-3 — a voicing's outer members are read from L1's sounding extremes, as SP-1's lines are; no within-axis dependency
 
@@ -1285,7 +1314,7 @@ declared (shape statement 1).
   facts; a voicing is a fact of one slice or one span and needs no line [CONJECTURE]. Shape statement 1 requires a
   dependency between objects to be declared where one reads another's fact [RULED — shape statement 1].
 - *Source class.* Derived.
-- *Status.* Proposed; not ruled.
+- *Status.* **Ratified 2026-12-06** as written (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* A voicing's outer members are fixed per slice. **False-negative path:** a later method that rates the
   continuity of the outer members across spans (row 10's linked top and bottom nodes); that would read SP-1's lines or
   rebuild them, and the dependency would then be declared there.
@@ -1294,9 +1323,10 @@ declared (shape statement 1).
 
 ### What this section leaves open
 
+*Ratified 2026-12-06 at the ratification act, surface 5 (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`).*
+
 - **Open question 7 (new, §3): lift the per-slice distribution, doubling, omission and spacing out of the gap?** **Answered "yes"** (§3; added 2026-12-02). They
-  need no decision and read only what the axis receives (shape statement 2); shape statement 7, as ruled, publishes none of them. For a decision
-  surface, with the comparison.
+  need no decision and read only what the axis receives (shape statement 2); shape statement 7, as then drafted, published none of them (§11, *Open questions 6 and 7 — is there a real choice?*, item 1). Answered without a decision surface (the same paragraph; Ruling 1 ("yes") of the part-writing and voicing record). (was: "shape statement 7, as ruled, publishes none of them. For a decision surface, with the comparison."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix)
 - **Arrangement's home** (VC-2 (c)), carried with shape statement 8 to the coherence review.
 
 ---
@@ -1307,7 +1337,7 @@ declared (shape statement 1).
 `cowork_voiceleading_axis_design.md` at its banner, §0, §1, §3, §4, §5.1, §5.2, §5.3, §5.4 (VL-G and VL-H), §9 (D1 to
 D7), §11, §14, §15 and §16; `cowork_idiom_discovery_findings.md`, searched for *parallel*, *voicing*, *doubling*,
 *spacing*, *part-writing* and *voice leading*, and read at its v2.0 section; the standing file's account of the ruling
-"c" (its §6, the progress note of entry 1401); `DECISIONS.md` rows D-466 and D-599. The outgoing design names layers by
+"c" (its §6, the progress record of entry 1401; was: "progress note", Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`); `DECISIONS.md` rows D-466 and D-599. The outgoing design names layers by
 the former numbering (L3 for the key); each is read here through its present home. No claim of §9 or §10 resting on a
 paper was contested by the sections read, so no extract or paper was re-read. The outgoing design's statements about
 its built code are relayed, not checked at the code; under the rule of 2026-08-15 a difference between specification
@@ -1362,7 +1392,7 @@ and code is evidence for the audit, not a correction here.*
   fifths and octaves, sorted into three categories, fermata, non-chord tone and chordal; and 18 parallel-fifth
   passages) and a corpus of injected violations (§15 item 10) [checked at the design; relayed for the ruling at
   `cowork_union_search_record.md` §5, not opened]. Two things follow [reading]: the instances caused by a non-chord tone
-  are the case PW-1's false-negative path names, so a domain of chord changes alone would miss part of the one
+  are the case PW-1's false-negative path names, so a domain of chord changes alone would miss some of the one (was: "part of"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`)
   real-music set the record names; and the injected-violation corpus measures a checker, which on finished pieces
   (PW-3 (c)) is not what the analysis delivers. **Added to PW-3**, marked.
 - **C-26. Home of voicing and arrangement — agree; one claimed content §10 did not name, added to VC-2.** The outgoing
@@ -1374,9 +1404,9 @@ and code is evidence for the audit, not a correction here.*
   outgoing design's one judgment component, VL-C, classifies the texture of a span into four classes from the motion
   and interval profiles, and is described as signed and built, dormant (banner; §5.3; D4) [checked at the design;
   relayed for the build]. So the outgoing design has on the axis an object the derived shape does not have, and its
-  input is the same per-pair motion that C-22 finds decision-free. Shape statement 8 is *Proposed; not ruled* and
+  input is the same per-pair motion that C-22 finds decision-free. Shape statement 8 is *Proposed; not ruled* (since ratified as written, Ruling 2 of the surface-1 record; the conflict stays carried; added 2026-12-06, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) and
   already carried to the coherence review; this difference goes there with it. Not changed here.
-- **C-28. The rest — agree.** The two-tier voice model (a notated voice is a fact, an inferred line is a stream) (§9,
+- **C-28. The remaining points — agree.** (was: "The rest"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) The two-tier voice model (a notated voice is a fact, an inferred line is a stream) (§9,
   D3) [checked] is what PW-1 and VC-1 use. The idiom study's measured finding is that how voices move together, not
   interval size, organizes texture (v2.0) [checked]; no statement of §9 or §10 rests on it. The study's class name
   *contrapuntal part-writing* is a texture class, not the charter's part-writing object; §9's statements use the word in the
@@ -1388,16 +1418,16 @@ and code is evidence for the audit, not a correction here.*
 
 1. **What the ruling "c" decided.** The user's ruling of 2026-12-02, 09:14, chose to stop the reading for the axis and
    to have *"part-writing and chord voicing … written up as bounded gaps in the detail specification"* [checked at the
-   standing file §6, the progress note of entry 1401]. The ground put to him was that no read row gave either object a
-   method (the same note). The stand-in clauses of shape statements 6 and 7 (*"… with status *provisional*, and nothing
+   standing file §6, the progress record of entry 1401]. The ground put to him was that no read row gave either object a
+   method (the same record; was: "progress note" and "the same note", Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). The stand-in clauses of shape statements 6 and 7 (*"… with status *provisional*, and nothing
    else"*) are the shape-writing sitting's drafting of what a gap publishes; they were not on a surface [checked: this file's banner
    says nothing in the shape had been put to the user, and no surface for shape statements 6 or 7 is named in §3 or in
    the banner]. So §9's and §10's phrase *"as ruled, publishes nothing beyond the stand-in"* attributes to the ruling a
    wording it did not take [reading]. Not edited; recorded here.
-2. **What the decision-free parts are.** Relative motion and vertical intervals (PW-2, as C-21 and C-22 correct it) and
+2. **What the decision-free portions are.** (was: "parts"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) Relative motion and vertical intervals (PW-2, as C-21 and C-22 correct it) and
    the per-slice distribution, doubling, omission and spacing (VC-1) are computed from published facts by the standard
    definitions, with no source method needed and no judgment taken beyond the one convention C-21 settles. The reason the ruling "c" gave for a gap — no
-   method in the rows read — does not reach them. The part that does need a method (a domain narrowed to chosen
+   method in the rows read — does not reach them. The portion that does need a method (was: "The part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) (a domain narrowed to chosen
    moments, a rule set, a voicing per span, a type, a role, a rating) stays a gap, which is the shape the file already
    uses for the stock patterns (shape statement 5: a method for a baseline, with a bounded gap in its rival).
 3. **What the principles say.** #12 (no information loss), and the fact-publication corollary with its amendment of
@@ -1409,8 +1439,7 @@ and code is evidence for the audit, not a correction here.*
    spelled intervals beside the class, which loses nothing.
 4. **The act's level.** It acts on what the analysis publishes, not on the project's own record-keeping.
 5. **Conclusion** [reading]: **no real choice remains** for either open question. What remains for the user is to
-   ratify the derivation (D-599) — that the decision-free parts are published as a method at the baseline and the rest
-   stays a gap — or to overrule it. No decision surface with alternatives is written. Shape statements 6 and 7, PW-2 and
+   ratify the derivation (D-599) — that the decision-free portions are published as a method at the baseline and the remainder stays a gap (was: "parts" and "the rest"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) — or to overrule it. No decision surface with alternatives is written. Shape statements 6 and 7, PW-2 and
    VC-1 are not changed until he has spoken, because they would change the published facts of an object he ruled to be
    a gap.
    **Ruled "yes"** (2026-12-02, Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`): written in place.
@@ -1449,7 +1478,7 @@ named in §4; IC S-39 and beside it; L3-S8, L3-S9 and L3-S42; `DECISIONS.md` row
 `cowork_idiom_discovery_findings.md`.*
 
 *Provenance: Cowork, 2026-12-02 (Stockholm), the sitting booted on
-`records/cowork/handoff/cowork_handoff_entry_one_thousand_four_hundred_four.md`. Sources read for this part: the
+`records/cowork/handoff/cowork_handoff_entry_one_thousand_four_hundred_four.md`. Sources read for the shape (was: "for this part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix): the
 ruling record of 2026-12-02; the route surface §1, §3 B and §5; the charter's L0, L1, L3, *The second axis*, *NOT A
 LAYER* and boundary table; the progress file §2 and §3; the ten CENTRAL extracts at their coupling, adopt-or-argue and
 centrality sections; L2-S24 and Ruling 2 of 2026-10-05; IC S-13 and the items beside S-39; the L3 file's §0 to §2; the

@@ -1,0 +1,60 @@
+typ,från,till,vikt
+Samförfattarskap,Maddy Bowers,Martin Rohrmeier,1
+Samförfattarskap,Maddy Bowers,Xinyi Guan,1
+Samförfattarskap,Maddy Bowers,Zeng Ren,1
+Samförfattarskap,Martin Rohrmeier,Xinyi Guan,1
+Samförfattarskap,Martin Rohrmeier,Zeng Ren,1
+Samförfattarskap,Xinyi Guan,Zeng Ren,1
+Samförfattarskap,Daniel Harasim,Martin Rohrmeier,2
+Samförfattarskap,Daniel Harasim,Timothy J. O’Donnell,2
+Samförfattarskap,Martin Rohrmeier,Timothy J. O’Donnell,2
+Samförfattarskap,Fabian C. Moss,Martin Rohrmeier,1
+Samförfattarskap,Gérard Assayag,Jérôme Nika,2
+Samförfattarskap,Gérard Assayag,Marc Chemillier,1
+Samförfattarskap,Jérôme Nika,Marc Chemillier,1
+Samförfattarskap,Emmanuel Vincent,Gérard Assayag,1
+Samförfattarskap,Emmanuel Vincent,Jérôme Nika,1
+Samförfattarskap,Emmanuel Vincent,Ken Déguernel,1
+Samförfattarskap,Gérard Assayag,Ken Déguernel,1
+Samförfattarskap,Jérôme Nika,Ken Déguernel,1
+Samförfattarskap,Lorraine A. K. Ayad,Marc Chemillier,1
+Samförfattarskap,Lorraine A. K. Ayad,Solon P. Pissis,1
+Samförfattarskap,Marc Chemillier,Solon P. Pissis,1
+Samförfattarskap,John Koslovsky,Marie-Francine Moens,1
+Samförfattarskap,John Koslovsky,Ruben Cartuyvels,1
+Samförfattarskap,Marie-Francine Moens,Ruben Cartuyvels,1
+Samförfattarskap,Antonio Rodà,Marcella Mandanici,1
+Samförfattarskap,Antonio Rodà,Sergio Canazza,1
+Samförfattarskap,Marcella Mandanici,Sergio Canazza,1
+Samförfattarskap,Adriano Baratè,Federico Avanzini,2
+Samförfattarskap,Adriano Baratè,Luca A. Ludovico,2
+Samförfattarskap,Adriano Baratè,Marcella Mandanici,2
+Samförfattarskap,Federico Avanzini,Luca A. Ludovico,2
+Samförfattarskap,Federico Avanzini,Marcella Mandanici,2
+Samförfattarskap,Luca A. Ludovico,Marcella Mandanici,2
+Samförfattarskap,Adriano Baratè,Mauro Cottini,1
+Samförfattarskap,Federico Avanzini,Mauro Cottini,1
+Samförfattarskap,Luca A. Ludovico,Mauro Cottini,1
+Samförfattarskap,Marcella Mandanici,Mauro Cottini,1
+Samförfattarskap,Albert Meroño-Peñuela,Andrea Poltronieri,1
+Samförfattarskap,Albert Meroño-Peñuela,Jacopo de Berardinis,1
+Samförfattarskap,Albert Meroño-Peñuela,Valentina Presutti,1
+Samförfattarskap,Andrea Poltronieri,Jacopo de Berardinis,1
+Samförfattarskap,Andrea Poltronieri,Valentina Presutti,1
+Samförfattarskap,Jacopo de Berardinis,Valentina Presutti,1
+Samförfattarskap,Adriano N. Raposo,Vasco N. G. J. Soares,1
+Temasamförekomst,Funktionsharmonik,Pedagogik,5
+Temasamförekomst,Funktionsharmonik,Visualisering,5
+Temasamförekomst,Pedagogik,Visualisering,5
+Temasamförekomst,Funktionsharmonik,Grammatikinlärning,2
+Temasamförekomst,Funktionsharmonik,Hierarki,4
+Temasamförekomst,Grammatikinlärning,Hierarki,6
+Temasamförekomst,Funktionsharmonik,Substitution,2
+Temasamförekomst,Hierarki,Substitution,2
+Temasamförekomst,Grammatikinlärning,Återanvändbara mönster,1
+Temasamförekomst,Hierarki,Återanvändbara mönster,1
+Temasamförekomst,Hierarki,Realtid,3
+Temasamförekomst,Realtid,Substitution,1
+Temasamförekomst,Realtid,Återanvändbara mönster,1
+Temasamförekomst,Grammatikinlärning,Realtid,1
+Temasamförekomst,Funktionsharmonik,Återanvändbara mönster,2

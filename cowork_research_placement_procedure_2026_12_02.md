@@ -122,6 +122,15 @@ A retired item leaves the product, not the record: it stays in the ledger with t
 ## 6. Not yet established
 
 - The form of the research's indexes the ledger script would read (step 2).
+  *Established 2026-12-02 for the first batch (entry 1433): the method map's §4 table and its composite rule, the
+  component registry's §2 table, and the internal atom index's rows; the script is
+  `reading_pass/tools/gen_research_ledger.py`, its output `reading_pass/research_ledger.md`. The research inventory and
+  the other identifier families the script lists are the next batch. The line above is kept as it stood.*
+  *Second and third batches, 2026-12-02/03 (entry 1434): the falsification protocol's strata and comparisons, the
+  blind-spot register, the interface contracts, the P-R0-CBP0 profile, the corpus candidate register (candidates,
+  paper micro-cases, exclusions, paper examples), the research inventory's one own proposal, and the eight P-X0
+  owner decisions; 163 entries. The inventory's rows for papers are sources for step 6, not entries [reading]. Research
+  files that no source the script reads indexes are not yet covered.*
 
 ## 7. How it sits with the rulings already made
 
