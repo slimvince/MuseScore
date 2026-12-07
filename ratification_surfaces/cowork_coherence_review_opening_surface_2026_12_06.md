@@ -1,6 +1,10 @@
 # The opening surface of the whole-architecture coherence review — its procedure, standing reads, model and ambition, 2026-12-06
 
-> **STATUS: DECISION SURFACE, nothing ruled.** Written by the Cowork sitting booted on
+> **STATUS: RULED 2026-12-06 — procedure A (Ruling 1) and §6 as proposed (Ruling 2) of
+> `records/cowork/rulings/cowork_rulings_2026_12_06_coherence_review_opening_sitting.md`. §2 item 3, §3 and §4 AMENDED
+> 2026-12-07 by the Cowork sitting booted on `records/cowork/handoff/cowork_handoff_entry_one_thousand_five_hundred_forty.md`,
+> which completed step (0); each amendment is marked where it stands, with the former wording kept (#12).**
+> *Former status line, kept:* **STATUS: DECISION SURFACE, nothing ruled.** Written by the Cowork sitting booted on
 > `records/cowork/handoff/cowork_handoff_entry_one_thousand_five_hundred_thirty_two.md`, model `claude-opus-5-5`.
 > Asked for by that entry's §3 item 1 and by the standing file's *Next* line
 > (`records/cowork/handoff/cowork_rules_and_plan_in_force.md` §6): the review is a new kind of work, so before it begins
@@ -48,6 +52,13 @@ standing reads, model and ambition proposed for it. Two questions follow, each i
    *Counts* and *Coverage* sections]. Each entry's class and destination is written in `reading_pass/research_sorting.md`,
    not in the ledger, whose own count therefore reads *"not yet sorted: 375"* [checked]; whether every one of the 375
    now carries a class in the sorting file was **not established by this sitting**.
+   *Amended 2026-12-07 (step (0)):* **established** — every one of the ledger's 375 identifiers has at least one row in
+   `reading_pass/research_sorting.md` whose *Class* cell holds one or more of the placement procedure's seven classes
+   (its §3), and none is left *Not yet sorted* [checked by a container script over the staged ledger and sorting file,
+   matching each identifier against the first cell of the sorting file's tables; the parse checked by hand at Batch 1's
+   table]. Rows are cited by identifier (the standing file §2 item 29). This does not say any entry's claim about a paper
+   is traced: by Ruling 3 of the sorting-procedure record, a claim stays *not yet traced* until its entry is about to
+   carry weight.
 4. **Later rulings change what "against rival chains" can mean** [reading, yours to overrule]. Your rulings of
    2026-12-02 do not forbid parallel methods inside the product (Ruling 2 of
    `records/cowork/rulings/cowork_rulings_2026_12_02_parallel_paths_sitting.md`); they admit them behind the product's
@@ -107,6 +118,24 @@ the axis act's surface 6 §4. Each item names its home; nothing here restates or
     among them (9, 10, 11, 16, and B6) staleness fixes to be made after the L3 application closed, and the standing file
     lists those as still owed, adding *"whether they are done was not re-checked"* [checked at both]. So two routes are
     on record for the same five; which has been taken is **not settled here**.
+    *Amended 2026-12-07 (step (0)), two additions:*
+    - **Point 1 of finding 4, the held bass note** (one continuo figure, or a succession over a held bass; L3-S28), is
+      named as staying with this review by
+      `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_e_sitting.md` lines 50 to 51 [checked].
+    - **The route of the five documentation-only ones is settled from the record.** A later record splits them:
+      `ratification_surfaces/cowork_next_work_after_l3_cycle_surface_rewrite_2026_11_30.md` §2 items 3 and 4, a list
+      of what the record settles and not a ruled question [checked]. Findings 10, 11 and the L2 half of 16 (finding 16
+      as entry 1254 §2 item 2 checked it names the L2 banner and two L3 statements), with the comparison reading file's
+      missing §10 entry for Row 3.5 (iii)'s remainder, go by a Claude Code dispatch of their own as staleness fixes
+      under the user's rule of 2026-09-22. **Finding 9** (with L3-S30's held-out sentence, item 9) **and B6** (against
+      L3-S6 as ratified, which keeps the principal chord symbol even where a merged rival carries more mass [relayed from
+      that surface]) **come here**, because choosing B6's new wording is not mechanical. That dispatch has not been run: at the current files,
+      S-41's falsifier still reads *"falsified if a mark appears in both or in neither"* (the L0/L1 file), `FRAMEWORK.md`
+      still has *"the sounding together of the fourth and seventh degrees"* in four places, and the L2 file's opening
+      status paragraph still says *"NOT RATIFIED"* above the ratification paragraph [checked by search on staged
+      copies, 2026-12-07]; the Row 3.5 (iii) entry was not checked. So of the five, **9 and B6 are items of this
+      review**; 10, 11 and 16's L2 half are owed staleness fixes and not items here. Findings 2, 4 and 13 stay items as
+      entry 1254 routed them.
 
 **D. Gaps whose sources may be in the research**
 11. **Part-writing's and chord voicing's remaining gaps**: their *Premise* says no read source gives a usable procedure,
@@ -118,6 +147,13 @@ the axis act's surface 6 §4. Each item names its home; nothing here restates or
 **E. The joint ratification itself**
 12. **The specification set ratified jointly**, the chosen chain against rival chains (§2 items 1, 2 and 4 above), with
     the research read through its handover and the ledger's placements (§2 item 3).
+13. **The boundary contracts** (`FRAMEWORK.md` §5) — *added 2026-12-07 (step (0))*. Ruling 3 of
+    `records/cowork/rulings/cowork_rulings_2026_10_14_next_subject_sitting.md` (lines 44 to 45): the boundary contracts
+    *"join the other subjects, and the whole-architecture coherence review that ends the phase … covers them"*; Ruling 1
+    of `records/cowork/rulings/cowork_rulings_2026_11_30_next_work_sitting.md` (lines 23 to 25): the review follows
+    *"with the boundary contracts and the inputs routed to it"* [checked at both]. Procedure A's interface check tests
+    each layer's *Consumes* and *Publishes* against the boundary table; this item makes the contracts themselves a
+    subject of the review, not only the table the check reads [reading]. Found by entry 1534 §2 item 2 (a).
 
 **Not sent here, for completeness of the account** [checked at surface 6 §4 and the standing file §6]: the points kept
 for other files' own detail (L3's unstated eligibility of voices; L3's lack of its own catalogue-matching statement;
@@ -134,6 +170,22 @@ at the object in the ruling records the standing file and those hits name, entry
 the ruling records under `records/cowork/rulings/` as a whole, and handoff entries other than those named. An item routed
 there and written nowhere in the five specification files or the standing file could be missing from §3. The first step
 of every alternative below closes that gap by a tool sweep.
+
+*Amended 2026-12-07 — the sweep, done.* The tool sweep of step (0) was made by Claude Code's Grep tool over every file
+under `records/cowork/rulings/` and `records/cowork/handoff/` (Ruling 1 ("B") of
+`records/cowork/rulings/cowork_rulings_2026_12_06_coherence_review_sweep_route_sitting.md`), case-insensitive, for
+*coherence review*, *whole architecture*, *rival chain*, *ratified jointly*, *jointly ratif…* and *joint ratification*,
+whitespace, a line break or a hyphen allowed between the words. Its hits are in
+`records/cc/reports/cc_coherence_review_sweep_hits_2026_12_06.txt`: 25 ruling records and 36 files under the handoff
+folder. The sitting booted on entry 1540 read every hit at its source, with the lines around it [checked]. Besides the
+items already in §3, it found the two entry 1534 had found in the ruling records (now item 10's held bass note and
+item 13) and nothing else routed here. Hits that are not items: the order-of-work and procedure records (the review's
+own opening, sweep-route and placement records, and the handoff entries and standing-file lines that relay them); the
+declined alternative C of the face (f) record (*"would go to the whole-architecture coherence review"*, lines 97 to 98),
+which was not chosen and so routes nothing; two hits in `cowork_handoff_archive.md` (lines 1521 and 2593, July 2026)
+about an earlier review of the architecture of that time, not this one; and entry 560 line 46, where *"whole
+architecture"* is a phrase about the reach of rules, not a routing. **Bound:** the search was by those phrases; a record
+that sends something here without any of them would still be missed.
 
 ## 5. The procedure — three ways, weighed
 
