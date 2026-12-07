@@ -10,6 +10,11 @@ having stopped before this change); it rests on that run's negative test and on 
 Cowork verification of that run (#19).
 (Former wording, kept (#12): "NOT YET ESTABLISHED (README, "The applier"): nothing may rest on
 this script until a Cowork sitting has verified its pilot (#19).")
+The admission of edits that build on one another (WHAT IT DOES, its second paragraph) was added on
+Ruling 1 of records/cowork/rulings/cowork_rulings_2026_12_07_applier_chained_edits_sitting.md by the
+run of records/cc/instructions/cc_instruction_applier_extension_and_landing_2026_12_07.md, with its
+tests in test_apply_edit_list.py. It is NOT YET ESTABLISHED: nothing may rest on it until a Cowork
+sitting has verified that run at the objects (#19).
 
 THE EDIT-LIST FORMAT IT READS
   The edit list is read as UTF-8 text with line feeds only.
@@ -31,11 +36,17 @@ WHAT IT DOES
   Each named file is read under the base folder as UTF-8. The edits are applied in number
   order, each to its file's text as it stands after the earlier edits: the one occurrence of
   the current text is replaced by the new text, and the 1-based line number where the current
-  text began is recorded. Before anything is written it checks:
-    C1 each edit's new text stands in the final text of its file at the place the edit put it;
-    C2 replacing every placed new text by its edit's current text, the last placement in the
-       file first, gives back the file's text before any edit, character for character;
-    C3 each file's length after equals its length before plus, over its edits, the length of
+  text began is recorded.
+  An edit whose current text lies inside, or across, new text that earlier edits of the same run
+  placed in the same file is admitted: the edits concerned become one combined change, whose
+  current text is the stretch of the file's text before the run that they replace together, and
+  whose new text is what stands there after this edit. Each edit's own current text must still
+  occur exactly once in its turn. A change is an edit that was not combined, or a combined change.
+  Before anything is written it checks:
+    C1 each change's new text stands in the final text of its file at the place the change put it;
+    C2 replacing every change's new text by its current text, the last in the file first, gives
+       back the file's text before any edit, character for character;
+    C3 each file's length after equals its length before plus, over its changes, the length of
        the new text minus the length of the current text, in characters;
     C4 the files changed are exactly the files the edits name.
   Only then does it write each changed file, as UTF-8 with line feeds, and the report.
@@ -52,8 +63,6 @@ the run does not end "applied", and cases where temporary files can be left behi
   - an edit without exactly two fenced blocks, or with an empty current text;
   - a current text that occurs other than exactly once (overlapping occurrences counted) in
     its file's text at the time it is applied;
-  - a current text whose span overlaps the new text an earlier edit placed in the same file
-    (one edit rewriting another's text is outside what this script can check);
   - any of the checks C1 to C4 failing;
   - any other error while reading, applying or writing.
 
@@ -82,7 +91,10 @@ THE REPORT (JSON, UTF-8), written in every outcome
                 written);
   edits       : per edit, its number, its file, the line counts of its current and new texts,
                 the occurrence count found and the line number recorded (null where the run
-                stopped before reaching that edit);
+                stopped before reaching that edit), and combined_with: the earlier edits it was
+                combined with in its turn (empty when none);
+  combined    : each combined change as the list of its edit numbers, or null when the run stopped
+                before the checks;
   checks      : C1 to C4, each true or false, or null when the run stopped before the checks.
 It also prints one line per edit, one line per file, then the outcome. The report file is tested
 for writing before anything else is done, and written before anything is printed.
@@ -211,7 +223,7 @@ def run(edit_list_path, base, report):
         report['edits'].append({'number': e['number'], 'file': e['file'],
                                 'current_text_lines': e['current_lines'],
                                 'new_text_lines': e['new_lines'],
-                                'occurrences': None, 'line': None})
+                                'occurrences': None, 'line': None, 'combined_with': []})
     # A1: read every named file
     order = []
     files = {}
@@ -239,22 +251,43 @@ def run(edit_list_path, base, report):
             raise Refusal('Edit %d: the current text occurs %d time(s) in %s, not exactly once'
                           % (e['number'], n, e['file']))
         end = idx + len(cur)
-        for p in f['placements']:
-            ps, pe = p['start'], p['start'] + len(p['new'])
-            if max(idx, ps) < min(end, pe) or (ps == pe and idx < ps < end):
-                raise Refusal('Edit %d: its current text overlaps the new text Edit %d placed in %s'
-                              % (e['number'], p['number'], e['file']))
+        # the earlier placements in this file whose new text this edit's current text lies inside or across
+        hit = [p for p in f['placements']
+               if max(idx, p['start']) < min(end, p['start'] + len(p['new']))
+               or (len(p['new']) == 0 and idx < p['start'] < end)]
         rep['line'] = t.count('\n', 0, idx) + 1
         f['text'] = t[:idx] + new + t[end:]
         delta = len(new) - len(cur)
+        if hit:
+            # one combined change: the span [a, b) of the text before this edit that covers this edit's current
+            # text and every placement it touches, measured back to the file's text before the run
+            a = min([idx] + [p['start'] for p in hit])
+            b = max([end] + [p['start'] + len(p['new']) for p in hit])
+            for p in f['placements']:
+                if any(p is q for q in hit):
+                    continue
+                if not (p['start'] + len(p['new']) <= a or p['start'] >= b):
+                    raise Refusal('Edit %d: internal position error against Edit %d' % (e['number'], p['number']))
+            before_run = t[a:b]
+            for p in sorted(hit, key=lambda q: q['start'], reverse=True):
+                s = p['start'] - a
+                before_run = before_run[:s] + p['current'] + before_run[s + len(p['new']):]
+            numbers = sorted([e['number']] + [n for p in hit for n in p['numbers']])
+            f['placements'] = [p for p in f['placements'] if not any(p is q for q in hit)]
+            placed = {'number': e['number'], 'numbers': numbers, 'start': a, 'current': before_run,
+                      'new': f['text'][a:b + delta]}
+            rep['combined_with'] = [n for n in numbers if n != e['number']]
+        else:
+            a, b = idx, end
+            placed = {'number': e['number'], 'numbers': [e['number']], 'start': idx, 'current': cur, 'new': new}
         for p in f['placements']:
-            if p['start'] + len(p['new']) <= idx:
+            if p['start'] + len(p['new']) <= a:
                 continue
-            if p['start'] >= end:
+            if p['start'] >= b:
                 p['start'] += delta
             else:
                 raise Refusal('Edit %d: internal position error against Edit %d' % (e['number'], p['number']))
-        f['placements'].append({'number': e['number'], 'start': idx, 'current': cur, 'new': new})
+        f['placements'].append(placed)
     # C1 to C4
     c1 = all(f['text'][p['start']:p['start'] + len(p['new'])] == p['new']
              for f in files.values() for p in f['placements'])
@@ -270,6 +303,7 @@ def run(edit_list_path, base, report):
              for f in files.values())
     changed = set(p for p, f in files.items() if f['text'] != f['original'])
     c4 = changed == set(files)
+    report['combined'] = [p['numbers'] for f in files.values() for p in f['placements'] if len(p['numbers']) > 1]
     report['checks'] = {'C1': c1, 'C2': c2, 'C3': c3, 'C4': c4}
     failed = [k for k, v in report['checks'].items() if not v]
     if failed:
@@ -304,7 +338,8 @@ def main(argv):
     edit_list_path, base, report_path = argv[1:4]
     report = {'edit_list': {'path': edit_list_path, 'blob': None, 'size': None},
               'base_folder': base, 'outcome': None, 'refusal': None,
-              'files': [], 'edits': [], 'checks': {'C1': None, 'C2': None, 'C3': None, 'C4': None}}
+              'files': [], 'edits': [], 'combined': None,
+              'checks': {'C1': None, 'C2': None, 'C3': None, 'C4': None}}
     # the report file must be writable before any file under the base folder can be written
     try:
         with open(report_path, 'w', encoding='utf-8', newline='\n') as fh:
