@@ -17,7 +17,7 @@
  },
  "counts": {
   "generated_ratification_documents": 7,
-  "ruling_records_read": 319,
+  "ruling_records_read": 335,
   "members": 8,
   "members_pinned": 6,
   "members_unresolved": 0,
@@ -478,11 +478,45 @@
   "records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_06_coherence_review_opening_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_06_coherence_review_sweep_route_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_applier_chained_edits_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_13_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_joint_ratification_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_kind_3_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_07_leaner_working_method_sitting.md",
   "records/cowork/rulings/cowork_rulings_oi345_oi342_2026_08_07.md"
  ],
  "named_in_a_ruling_record_but_not_generated": {
   "what_this_is": "documents a ruling record states it was taken from that NO tool writes. The class rule reaches a GENERATED document only, so these are outside it — recorded rather than dropped (#12).",
   "documents": {
+   "cowork_coherence_review_closing_surface_2026_12_07.md": [
+    "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md"
+   ],
+   "cowork_coherence_review_edit_list_wordings_surface_2026_12_07.md": [
+    "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md"
+   ],
+   "cowork_coherence_review_group_c_item_10_finding_13_surface_2026_12_07.md": [
+    "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_13_sitting.md"
+   ],
+   "cowork_coherence_review_group_c_item_10_finding_2_surface_2026_12_07.md": [
+    "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md"
+   ],
+   "cowork_coherence_review_joint_ratification_surface_2026_12_07.md": [
+    "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_joint_ratification_sitting.md"
+   ],
+   "cowork_coherence_review_second_edit_list_wordings_surface_2026_12_07.md": [
+    "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md"
+   ],
    "cowork_comparison_harmony_boundary_reading.md": [
     "records/cowork/rulings/cowork_rulings_2026_08_24_method_ruling_sitting.md"
    ],
@@ -521,6 +555,9 @@
    ],
    "cowork_l2_score_decomposition_surface_2026_10_06.md": [
     "records/cowork/rulings/cowork_rulings_2026_10_07_l2_score_decomposition_sitting.md"
+   ],
+   "cowork_leaner_working_method_surface_2026_12_07.md": [
+    "records/cowork/rulings/cowork_rulings_2026_12_07_leaner_working_method_sitting.md"
    ],
    "cowork_phase_definition_surface_2026_08_15.md": [
     "records/cowork/rulings/cowork_rulings_2026_08_15_phase_definition_sitting.md",
