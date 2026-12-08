@@ -1507,10 +1507,10 @@ working span sum to one. No span's alternatives are normalised against each othe
   which branch wins but not how much mass flows into the branch. That is the defect.
   **A worked example, with hand-declared values** (declared for the example only, never a fitted value;
   principle #17's desk-simulation rule): three whole readings R1, R2 and R3 with candidate scores 2.0, 1.5
-  and 1.0. At scale 1 their masses are .506, .307 and .186, and the marginal of a span found in R2 and R3
-  only is .494. At scale ½ (every score doubled) they are .665, .245 and .090, and that marginal is .335.
-  R1 wins at both scales, but the masses and the marginal differ: with a cut-off at .40 under L2-S42, the
-  span in R2 and R3 is kept at the first scale and could be withheld at the second. So the scale is part
+  and 1.0. With divisor 1 their masses are .506, .307 and .186, and the marginal of a span found in R2 and R3
+  only is .494. With divisor ½ (every score doubled) they are .665, .245 and .090, and that marginal is .335.
+  R1 wins with both divisors, but the masses and the marginal differ: with a cut-off at .40 under L2-S42, the
+  span in R2 and R3 is kept with the first divisor and could be withheld with the second. So the divisor is a component
   of the rule (beside this statement, below). (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3)
 - *Source class.* Derived.
 - *Status.* Settled.
@@ -1528,12 +1528,12 @@ working span sum to one. No span's alternatives are normalised against each othe
 - *Beside L2-S35 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
   our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
 - *Beside L2-S35 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — added to the statement, written beside it and not into its bold text.* The mass of a whole
-  reading is the exponential of its candidate score divided by the scale (named in the next entry), divided
+  reading is the exponential of its candidate score divided by the divisor (named in the next entry), divided
   by the sum of the same quantity over every whole reading of the working span that the admission rule
   admits [FACT at the papers — Masada and Bunescu, PDF p. 2, Eqs. 1–2; Sarawagi and Cohen, p. 2, Eq. 3]. A
   span-rival's mass is the sum of the masses of the whole readings that contain it (L2-S40).
-- *Beside L2-S35 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — added to the statement, written beside it and not into its bold text.* The scale is one
-  positive number and part of the rule in the entry above; how it is fitted is stated beside L2-S38. It
+- *Beside L2-S35 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — added to the statement, written beside it and not into its bold text.* The divisor is one
+  positive number and a component of the rule in the entry above; how it is fitted is stated beside L2-S38. It
   changes the spread of the masses, never which reading carries the greatest mass.
 
 **L2-S36. The search is exact, or it prunes only by a bound that provably cannot discard a reading
@@ -1696,11 +1696,11 @@ every recorded analyst variant as an acceptable answer. No value is given here.*
   which this statement's *Premise* names, is quoted beneath OQ-L2-13 in §4; the question stays open.
 - *Beside L2-S38 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
   our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
-- *Beside L2-S38 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3).* The scale of L2-S35's score-to-mass rule is fitted after the combination
-  weights: once they are fitted and frozen, one positive number, the scale, is fitted on held-out music that
-  took no part in fitting the weights or in evaluation, chosen to make the recorded readings as likely as
+- *Beside L2-S38 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3).* The divisor of L2-S35's score-to-mass rule is fitted after the combination
+  weights: once they are fitted and frozen, one positive number, the divisor, is fitted on held-out music that
+  was not used in fitting the weights or in evaluation, chosen to make the recorded readings as likely as
   possible, the masses of several recorded acceptable readings counting together. Its value is not given
-  here. The scale does not make the masses calibrated: L2-S40's reliability map is still needed before a
+  here. The divisor does not make the masses calibrated: L2-S40's reliability map is still needed before a
   mass is read as a frequency of being right.
 
 **L2-S39. A distance or profile taken from published theory (Lerdahl's tonal pitch space, Weber's
@@ -2398,7 +2398,7 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   *A repeat junction closes a loop (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 1, item 4;
   wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3):* a repeat junction closes a loop in the pair
   terms (the section's last span, or its first ending, paired with its first span), so the search is no
-  longer over a chain. Whether exact search over such loops fits is part of this question; the search sizing
+  longer over a chain. Whether exact search over such loops fits belongs to this question; the search sizing
   did not count it.
 - **OQ-L2-9 (face (d); L2-S24) — successor note in a chordal voice.** L1 publishes, per notated voice,
   the relation to the preceding note and a chordal count. In a voice that sounds several pitches, no

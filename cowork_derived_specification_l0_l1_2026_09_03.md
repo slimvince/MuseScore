@@ -191,7 +191,7 @@ means: not a tonality, a chord, a function, a boundary, a phrase, or a degree.**
   D-450) is in conflict with the charter's §8.6 and C-2, and that conflict is L2's to resolve at its
   own derivation and surface — flagged, not decided."* *(Resolved since at L2: the ruled entry beside L2-S17
   of the L2 specification, Ruling 1 of the 2026-10-05 key-signature-prior record, says that L2 does not read
-  the tag at all; the tag stays carried at L0, labelled as read, for a reader outside the analysis.)* (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 3)
+  the tag at all; the tag stays carried at L0, labeled as read, for a reader outside the analysis.)* (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 3)
 - *Beside S-1 and S-2 (Ruling 57, §3bl), clause (iii) — a visual property, and the property-system
   test.* *"A note's color, visibility or other visual property is on the page, reproducible by a
   copyist and no claim about the music: an L0 fact under Ruling 50's lossless list, which a reader may

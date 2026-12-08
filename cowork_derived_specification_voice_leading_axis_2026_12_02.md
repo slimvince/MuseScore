@@ -1405,7 +1405,7 @@ and code is evidence for the audit, not a correction here.*
   that the outgoing design keeps the advisory on the axis as a component, while §9 places no advisory output anywhere
   [reading]. Not changed here: where an advisory consumer of the axis's facts lives is a question of the whole
   architecture, carried to the coherence review beside shape statement 8.
-  **Settled at the coherence review:** checking is not analysis, and the axis is part of the analysis, so an advisory
+  **Settled at the coherence review:** checking is not analysis, and the axis is a component of the analysis, so an advisory
   consumer such as a part-writing checker is neither an object of the axis nor a layer. Its home is outside the
   analysis, as a consumer of what the analysis publishes, specified in a design of its own when the product
   commissions it; a fact it needs that nobody publishes is decided at the object that would own it. This does not

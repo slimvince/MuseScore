@@ -1138,7 +1138,7 @@ Under every bass note, passing bass notes included, it gives what actually sound
 spelled intervals above the lowest sounding pitch that L1 publishes at every slice, and written by L3-S26's
 accidental rule and L3-S27's full-figure rule. L3 does not compute that interval content itself. Where the sound above one
 bass note changes while the bass note is held, it carries a succession of continuo-grain figures, one for each slice
-over which it sounds, each placed at its slice's start and lasting its slice's duration; merging equal neighbouring
+over which it sounds, each placed at its slice's start and lasting its slice's duration; merging equal neighboring
 figures is a view (L3-S27).** (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) **The span figure of
 L3-S25 is unchanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was: "A figured bass at the continuo grain, where every bass note including passing bass notes is figured by the sonority actually sounding above it, needs the spelled interval content above the lowest sounding pitch at every slice. No layer beneath publishes it. L3 does not compute it, and the want is OQ-L3-7, naming IC-L1 S-49 and S-50."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17)
 - *Defense.* IC-L1 publishes the interval content above the lowest sounding pitch only at the two
@@ -1405,7 +1405,7 @@ profiles the voice-leading axis publishes (L3-S42 (i)) and the catalog of named 
 fixed reference knowledge and not input about the piece; and nothing else. From L2 that means the charter's
 list and its rivals (L2-S45), never a term value, term weight, partial candidate score or other
 intermediate quantity of L2's scoring. The charter's consume line governs, and its boundary table
-summarises it; the table's L0 → L3 row lists the L0 facts L3 reads (boundaries Ruling 1, written into the
+summarizes it; the table's L0 → L3 row lists the L0 facts L3 reads (boundaries Ruling 1, written into the
 charter on 2026-11-28).** (was: "L3 consumes what L0, L1 and L2 publish, and nothing else."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) (was: "The charter's boundary table has no L0 → L3 row, while L3's consume line names L0. This file reads the consume line as governing."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
 - *Defense.* *"Consumes: L2's published facts, plus L0's and L1's. It may not consume anything L2 did
   not publish"* [RULED — charter, L3]. *"No term value, term weight, partial candidate score or other

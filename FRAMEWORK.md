@@ -354,7 +354,7 @@ visible; and with them the rests (S-4 of the L0/L1 specification), each note's s
 marks and the performance and phrasing marks on the page, each with its position and what it is attached to (S-7).
 S-3 to S-7 of that specification give these items in detail. A fact present in a record file but failing S-1's (i) or
 (ii), the file's declared-mode tag among them, is not part of L0; it may be carried beside L0 as annotation, so
-labelled, and no layer may consume it as evidence about the music (S-2).
+labeled, and no layer may consume it as evidence about the music (S-2).
 
 **★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
 `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 2), with the wording ratified by Ruling 2 of
@@ -672,7 +672,7 @@ either direction — this one fact is settled; whether the spine may read any ot
 `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md`, with the wording ratified by
 Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written
 by the applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE
-FORMER WORDING WAS:** none; this note is added, and nothing above it was removed or reworded. **The question the note
+FORMER WORDING WAS:** none; this remark is added, and nothing above it was removed or reworded. **The question the note
 above leaves open — whether the spine may read any other fact of the axis — is settled:** a fact, read or derived, that
 helps the spine is made available to it where it is already produced, by naming it in the reading layer's *Consumes*
 line; where nothing produces it yet, whether it could be produced is investigated. Two qualifications go with it. A fact
@@ -757,7 +757,7 @@ had no second axis and placed phrase structure on the spine. Appendix A item 5, 
   structural tones and scale degrees they are read from, each instance with its rivals and mass (SP-2 to SP-5); for
   each pair of notated voices, the **relative motion** and the two spelled **vertical intervals** (PW-2); per slice and
   per reading of L2, the **voicing** — the distribution, the doubled and omitted members and the spacing (VC-1); and,
-  for part-writing and for voicing, a **stand-in** for each working span saying it was not analysed (shape
+  for part-writing and for voicing, a **stand-in** for each working span saying it was not analyzed (shape
   statements 6 and 7). Each statement named lists the items.
 
 **★ AMENDED ON THE USER'S RULING OF 2026-12-02, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
@@ -1322,8 +1322,8 @@ layer publishing a contradiction as its own fact.
 **B6 — Where rivals are published, the committed reading is among them, and no other whole reading
 carries a greater mass.** *Observable:* the rival set and the committed reading. *Decision rule:*
 membership, and the ordering of whole readings by mass. *Not falsified by:* an empty rival set where the
-reading is uncontested; another whole reading of equal mass, where the tie is flagged (L2-S43); a rival
-of a fact read off part of the committed reading, such as a span-rival or a merged chord-symbol rival,
+reading is uncontested; another whole reading of equal mass, where the equality is flagged (L2-S43); a rival
+of a fact read off a portion of the committed reading, such as a span-rival or a merged chord-symbol rival,
 carrying more mass than the fact read off the committed reading (L3-S6).
 
 **★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 3 of

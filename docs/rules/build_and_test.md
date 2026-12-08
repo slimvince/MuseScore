@@ -5,7 +5,7 @@
 
 ## Build and test commands
 
-**Always read these two files at the start of every session:** *(Note, 2026-12-08: the core standing instructions of that date do not carry these two reads at the start of every session; the core says when each file is read.)*
+**Always read these two files at the start of every session:** *(Remark, 2026-12-08: the core standing instructions of that date do not carry these two reads at the start of every session; the core says when each file is read.)*
 - `C:\s\MS\STATUS.md` — lean since the 2026-07-18 doc split: the current entries, active iteration/next
   action, and pointers to the ratified baselines (gate block (A) below)
 - `C:\s\MS\DECISIONS.md` — the decisions register's INDEX (see the register section above); rulings
@@ -25,7 +25,7 @@ answered.**
 ONLY WHEN THE SESSION'S WORK TOUCHES THEM (user-ruled 2026-09-07).** Every span is named by its
 HEADING and never by a line number (**D-307**).
 
-**READ AT SESSION START — six spans:** *(Note, 2026-12-08: the core standing instructions of that date do not carry this list of spans; the spans are now in the rule files, and the core says when each is read.)*
+**READ AT SESSION START — six spans:** *(Remark, 2026-12-08: the core standing instructions of that date do not carry this list of spans; the spans are now in the rule files, and the core says when each is read.)*
 
 - **Guiding principles**, from its heading through the *Delegation pointer* paragraph that closes it.
 - **The open-items register**, whole.
