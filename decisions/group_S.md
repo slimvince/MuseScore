@@ -18,7 +18,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:9`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:12`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:9-11, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -33,7 +33,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:12`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:15`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:12-13, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -49,7 +49,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:14`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:17`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:14-16, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -63,7 +63,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:17`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:20`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:17, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -78,7 +78,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:18`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:21`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:18-19, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -92,7 +92,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:20`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:23`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:20, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -107,7 +107,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:21`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:26`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:21-22, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -126,7 +126,7 @@
 
 **Entry ratified.** 2026-08-04 · by user
 
-**Home.** `CLAUDE.md:23-26`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:28-31`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:23-26, the user's standing list. ★ WIDENED 2026-08-04 on the user's ruling (READ WAVE 5, dispatch `cc_instruction_reads_5.md` §0a ruling R2), which homed the build-it-right-before-tune-precision rule here in the fuller form **D-557** carried. The verbatim above is re-taken at the widened text. **THE FORMER VERBATIM, PRESERVED (#12):** "8. **No inference-problem-driven coding until all methods and algorithms are implemented    in their correct layer.**" **★ THE WIDENED RULE WAS NOT DECIDED ON 2026-08-04 — IT WAS USER-RATIFIED 2026-06-25 AND WAS LIVING IN THE WRONG DOCUMENT (carried here 2026-08-04 on the user's ruling R3, READ WAVE 6, dispatch `cc_instruction_reads_6.md` Task 3).** The date is verified at this entry's own home rather than taken from the dispatch: CLAUDE.md:30-32 states that `cowork_l1l3_stabilization_plan.md` "has carried the fuller three-clause form — refactoring + architectural design + algorithmic completion — user-ratified 2026-06-25". The 2026-08-04 act moved that already-ratified form into the governing document and widened the narrower statement standing here; it decided nothing about the rule's content. The `date` field stays "not stated" because it dates THE PRINCIPLE, which CLAUDE.md:120-132 records as part of the user's undated standing list 1-11 — the 2026-06-25 ratification is of the widened WIDTH and is recorded here, where the record can carry it without asserting a date the principle does not have. **★ THE DUPLICATION IS RESOLVED (user's ruling R3, same act; `OPEN_ITEMS.md` OI-329):** D-557 was re-homed to this same principle on 2026-08-04, so two live entries recorded one rule at one home — the duplication #6 forbids. **D-172 SURVIVES as #8's entry and D-557 is `superseded-by D-172`**, with D-557's former home (`cowork_l1l3_stabilization_plan.md:14-22`) and its former verbatim preserved in its own provenance (#12). Nothing about either DECISION changed. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review. **★ #8 POINTS at D-592 (what FINISHED means for a layer) and D-593 (the line inside the build-it-right firewall) as of 2026-08-04, ruling R2 — a pointer, never a copy (#6): the principle states WHEN inference work may start, D-592 states what "done" means per layer, and D-593 states what may still be fixed while the gate holds.**
 
@@ -140,7 +140,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:40`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:41`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:25, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -164,7 +164,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:41-51`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:42-52`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md, the user's standing list. CLAUDE.md's provenance paragraph records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review. ★ AMENDED 2026-08-11 ON THE USER'S RULING 68 of `cowork_rulings_2026_08_11_sixteenth_stop.md`, which gives #10 its second half: what being in sync is FOR, and that purpose as the test of what is worth fixing. Applied by `cc_instruction_worth_test.md` Task 1. The verbatim above is RE-TAKEN at the amended text. **THE FORMER VERBATIM, PRESERVED (#12):** "10. **Documentation always in sync with code.**" ★ WHY THIS RATIFICATION LANDS AS AN AMENDMENT TO THIS ENTRY RATHER THAN AS A NEW ONE, recorded because it is a filing decision and the excluded alternative is evidence about it: Ruling 68's own words are that "Principle #10 gains its second half", so what is ruled is ONE principle with two halves at ONE home, and the user has already ruled on exactly this shape — at `OPEN_ITEMS.md` OI-329 (2026-08-04), where widening principle #8 briefly gave one principle two live register entries and the ruling was that D-172 SURVIVES as #8's entry with its verbatim re-taken and the duplicate recorded superseded into it, the duplication #6 forbids. The excluded alternative is a new entry carrying the second half beside this one, which would reproduce that duplication at a second principle; it is one line for the user to rule the other way if the shape is meant to differ from #8's. Rule (c) is discharged HERE — the ratification's register record lands in the commit that records it. ★ WHAT THE AMENDMENT SUPERSEDES, a POINTER and not a copy (#6): R3's clause that an apparatus finding's row is MANDATORY no longer holds for a finding the worth test discards; R3 is otherwise untouched and its own #19 sentence is reinforced rather than weakened. That supersession is recorded at R3's own clause in `cowork_audit_protocol.md` (register entry **D-641**). ★ THE THREE ALTERNATIVES DECLINED, at the ruling: keeping rows for the discarded class, which achieves nothing **D-676** had not already achieved; placing the test at R3, declined on #6 as above; and doing nothing and letting **D-675** and **D-676** drain, declined because it changes the backlog and not the rate. ★ THE COSTS THE USER ACCEPTED, recorded because an accepted cost is not a discharged one: #12 is weakened, a discarded finding being harder to retrieve than a row — mitigated, not erased, by the discard record carrying the finding and its reason; and it amends a standing principle, which is the heaviest change available. ★ THE ENTRY ITSELF CARRIES NO SEPARATE RATIFICATION EVENT (#14) — the user ruled the rule, and this entry's text was written afterwards. ★ WHAT THE RULING DOES NOT DO: it authorizes no fix, no design and no inference change; it moves neither **D-231**'s phases nor #8's three-clause gate; it touches no measured value, no golden, no corpus of scores and nothing under `tools/robust_stop/`; and it does NOT retroactively discard the open population — what the test does to rows already on the books is a separate act. Cross-ref **D-641** (R3, whose mandatory-row clause this supersedes for one class), **D-676** (an apparatus row stops being owed — the ruling this one was declined as merely repeating), **D-675** (when phase 1 completes), **D-438** (the bearing test that sorts a finding in the first place), **D-231** (the three phases, whose doc-sync half this principle is the purpose of), **D-172** (the precedent for a widened principle keeping ONE entry with its verbatim re-taken).
 
@@ -178,7 +178,7 @@
 
 **Status.** LIVE · date not stated · ratified by user
 
-**Home.** `CLAUDE.md:66`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:67`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:27, the user's standing list. CLAUDE.md:120-132 records the provenance of the whole list: principles 1-11 are the user's standing list; #12-#16 were ratified by the user 2026-07-06; #17-#19 and the surprise-scope rule 2026-07-10; #20-#24 and the constrained-optimum ledger corollary 2026-07-18 at the joint-estimator plan review.
 
@@ -192,7 +192,7 @@
 
 **Status.** LIVE · decided 2026-07-06 · ratified by user
 
-**Home.** `CLAUDE.md:80`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:79`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:31; ratified by the user 2026-07-06 (CLAUDE.md:120-122).
 
@@ -206,7 +206,7 @@
 
 **Status.** LIVE · decided 2026-07-06 · ratified by user
 
-**Home.** `CLAUDE.md:81`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:80`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:32; ratified by the user 2026-07-06 (CLAUDE.md:120-122).
 
@@ -221,7 +221,7 @@
 
 **Status.** LIVE · decided 2026-07-06 · ratified by user
 
-**Home.** `CLAUDE.md:82`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:81`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:33-34; ratified by the user 2026-07-06 (CLAUDE.md:120-122).
 
@@ -236,7 +236,7 @@
 
 **Status.** LIVE · decided 2026-07-06 · ratified by user
 
-**Home.** `CLAUDE.md:84`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:83`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:35-36; ratified by the user 2026-07-06 (CLAUDE.md:120-122).
 
@@ -263,7 +263,7 @@
 
 **Status.** LIVE · decided 2026-07-10 · ratified by user
 
-**Home.** `CLAUDE.md:86`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:85`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:37-50; ratified by the user 2026-07-10, analysis in `cowork_premise_gate_reflection.md` (CLAUDE.md:122-125).
 
@@ -282,7 +282,7 @@
 
 **Status.** LIVE · decided 2026-07-10 · ratified by user
 
-**Home.** `CLAUDE.md:116`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:113`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:51-52; ratified by the user 2026-07-10, analysis in `cowork_premise_gate_reflection.md` (CLAUDE.md:122-125).
 
@@ -303,7 +303,7 @@
 
 **Status.** LIVE · decided 2026-07-10 · ratified by user
 
-**Home.** `CLAUDE.md:122`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:119`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:53-56; ratified by the user 2026-07-10, analysis in `cowork_premise_gate_reflection.md` (CLAUDE.md:122-125).
 
@@ -320,7 +320,7 @@
 
 **Status.** LIVE · decided 2026-07-18 · ratified by user
 
-**Home.** `CLAUDE.md:130`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:127`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:57-60; ratified by the user 2026-07-18 at the joint-estimator plan review, analysis `cowork_joint_estimator_architecture.md` §6/§7 (CLAUDE.md:125-129). The ratified protocols are open_items/OI-176 and OI-177.
 
@@ -338,7 +338,7 @@
 
 **Status.** LIVE · decided 2026-07-18 · ratified by user
 
-**Home.** `CLAUDE.md:134`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:131`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:61-65; ratified by the user 2026-07-18 (CLAUDE.md:125-129). Sharpens #9.
 
@@ -356,7 +356,7 @@
 
 **Status.** LIVE · decided 2026-07-18 · ratified by user
 
-**Home.** `CLAUDE.md:222`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:199`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:66-70; ratified by the user 2026-07-18 (CLAUDE.md:125-129).
 
@@ -373,7 +373,7 @@
 
 **Status.** LIVE · decided 2026-07-18 · ratified by user
 
-**Home.** `CLAUDE.md:227`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:204`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:71-74; ratified by the user 2026-07-18 (CLAUDE.md:125-129).
 
@@ -394,7 +394,7 @@
 
 **Status.** LIVE · decided 2026-07-18 · ratified by user
 
-**Home.** `CLAUDE.md:231`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:208`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:75-78; ratified by the user 2026-07-18 (CLAUDE.md:125-129).
 
@@ -411,7 +411,7 @@
 
 **Status.** LIVE · decided 2026-07-18 · ratified by user
 
-**Home.** `CLAUDE.md:240`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:217`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:80-83; ratified with #20-#24 by the user 2026-07-18 (CLAUDE.md:125-129).
 
@@ -429,7 +429,7 @@
 
 **Status.** LIVE · decided 2026-07-10 · ratified by user
 
-**Home.** `CLAUDE.md:245`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:222`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:85-89; ratified with #17-#19 by the user 2026-07-10 (CLAUDE.md:122-125).
 
@@ -455,7 +455,7 @@
 
 **Status.** LIVE · decided 2026-07-26 · ratified by user
 
-**Home.** `CLAUDE.md:266`  — a project-wide convention with no owning layer; this is its correct home.
+**Home.** `docs/rules/guiding_principles.md:242`  — a project-wide convention with no owning layer; this is its correct home.
 
 **Provenance.** CLAUDE.md:106-118; user-ratified 2026-07-26 at the notation-layer adoption increment's decision surface, analysis `cowork_notation_adoption_increment.md` §2 (CLAUDE.md:129-131).
 
@@ -471,7 +471,7 @@
 
 **Status.** LIVE · decided 2026-07-28 · ratified by user
 
-**Home.** `CLAUDE.md:1806-1808`  — a decision about how the work is done, not about the system; this is its correct home.
+**Home.** `docs/rules/conventions.md:255-257`  — a decision about how the work is done, not about the system; this is its correct home.
 
 **Provenance.** Re-homed 2026-08-02 (the phase-1 specification-completion pass): formerly recorded only at cowork_handoff.md (the user's rulings at the analysis-cost session, 2026-07-28), a session handoff block that ages into an archive outside the session-start read. It corrects a Cowork misreading of 'implementation efficiency is not very relevant', which meant BUILD effort, not runtime. OPEN_ITEMS OI-240 closes on this move
 
@@ -517,7 +517,7 @@
 
 **Status.** LIVE · decided 2026-07-28 · ratified by user
 
-**Home.** `CLAUDE.md:1816-1818`  — a decision about how the work is done, not about the system; this is its correct home.
+**Home.** `docs/rules/conventions.md:265-267`  — a decision about how the work is done, not about the system; this is its correct home.
 
 **Provenance.** Re-homed 2026-08-02 (the phase-1 specification-completion pass): formerly recorded only at cowork_handoff.md, the user's ruling at the OI-199 pass-2 session, 2026-07-28. Homed beside #8 in CLAUDE.md because it is a ruling about what #8 permits; what the admission rule IS, and that it has no specified form, is in the estimator's own specification (D-098) and at OPEN_ITEMS OI-226. Cross-read with STATUS.md's earlier note that the classification 'is the user's to settle' - this row records that it was settled. OPEN_ITEMS OI-240 closes on this move
 
@@ -533,7 +533,7 @@
 
 **Status.** LIVE · decided 2026-07-28 · ratified by user
 
-**Home.** `CLAUDE.md:1827-1829`  — a decision about how the work is done, not about the system; this is its correct home.
+**Home.** `docs/rules/conventions.md:276-278`  — a decision about how the work is done, not about the system; this is its correct home.
 
 **Provenance.** Re-homed 2026-08-02 (the phase-1 specification-completion pass): formerly recorded only at cowork_handoff.md, recorded at the OI-199 pass-2 session, 2026-07-28. OPEN_ITEMS OI-240 closes on this move
 

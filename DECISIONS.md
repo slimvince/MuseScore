@@ -214,8 +214,8 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-376 | The joint key-and-chord step was designed as a BOUNDED COUPLING over the two existing decoders, and the unified single-state alternative was REJECTED — the option later adopted as the production architecture | SHELVED WITH EVIDENCE ⚠LEGACY | 2026-08-02 · user | `cowork_joint_key_chord_design.md` “§1.1 The decision: a BOUNDED coupling step, NOT a unified `(key,chord)` hidden state” |
 | D-449 | Factor granularity is fixed: the bass factor is evaluated per event, the missing-tone penalty per event of segment length, the emission per tone, and the boundary-family factors per boundary | LIVE | 2026-08-04 · user | `ARCHITECTURE.md` |
 | D-450 | The key-signature and declared-mode prior conditions the INITIAL key state only, re-entering only at a notated signature change | LIVE | 2026-08-04 · user | `ARCHITECTURE.md` |
-| D-451 | A desk simulation's table values are provisional, enter no fit, and a verdict that would flip inside a provisional value's plausible range is reported as a near-tie, never as a win | LIVE | 2026-08-04 · user | `CLAUDE.md` |
-| D-452 | Every desk-simulation trace runs at identity weights — the ratified ablation baseline — so the trace tests the structure and the tables, not the weighting | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-451 | A desk simulation's table values are provisional, enter no fit, and a verdict that would flip inside a provisional value's plausible range is reported as a near-tie, never as a win | LIVE | 2026-08-04 · user | `docs/rules/guiding_principles.md` |
+| D-452 | Every desk-simulation trace runs at identity weights — the ratified ablation baseline — so the trace tests the structure and the tables, not the weighting | LIVE | 2026-08-04 · user | `docs/rules/guiding_principles.md` |
 | D-453 | The desk simulation's verdict: the ratified factorization passes nine of ten traces and no finding reopens the structure | LIVE | 2026-08-04 · user | `cowork_factorization_desk_simulation.md` §7 ⚠gap |
 | D-524 | The joint state's mode axis is TWO modes — major and composite minor; modal and chromatic colour lives in the pitch emission, and the un-rounded reading is published | LIVE | — | `cowork_joint_estimator_architecture.md` §5a |
 | D-525 | The fit is STAGED: the factor tables are counted from ground truth and frozen, and only a small vector of combination weights is fit discriminatively — with an all-weights-equal ablation arm that must be beaten | LIVE | — | `cowork_joint_estimator_architecture.md` §5a |
@@ -265,11 +265,11 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-035 | The effort setting - every cost-driving choice is a setting, never a hardcoded constant | LIVE | — | `ARCHITECTURE.md` |
 | D-099 | Negative evidence is information - a ruled-out possibility is carried, not dropped | LIVE | — | `ARCHITECTURE.md` |
 | D-100 | Every derived fact is published exactly once, on the producing layer's output surface | LIVE | — | `ARCHITECTURE.md` |
-| D-115 | The regression stop is the granularity-robust unit; root governs, key and Roman numeral ride beside | LIVE | — | `CLAUDE.md` |
-| D-191 | The two-tier regression class policy - functional regression stops, rotation churn is tracked | LIVE | — | `CLAUDE.md` |
-| D-210 | An exotic mode is graded against its parent collection's minor key, not its own tonic triad | LIVE | — | `CLAUDE.md` |
-| D-211 | Key agreement is reported against both the global home key and the local key | LIVE | — | `CLAUDE.md` |
-| D-212 | The regression stop is abstain-aware: an abstention counts as disagreement on root | LIVE | — | `CLAUDE.md` |
+| D-115 | The regression stop is the granularity-robust unit; root governs, key and Roman numeral ride beside | LIVE | — | `docs/rules/gate_and_preset_policy.md` |
+| D-191 | The two-tier regression class policy - functional regression stops, rotation churn is tracked | LIVE | — | `docs/rules/gate_and_preset_policy.md` |
+| D-210 | An exotic mode is graded against its parent collection's minor key, not its own tonic triad | LIVE | — | `docs/rules/gate_and_preset_policy.md` |
+| D-211 | Key agreement is reported against both the global home key and the local key | LIVE | — | `docs/rules/gate_and_preset_policy.md` |
+| D-212 | The regression stop is abstain-aware: an abstention counts as disagreement on root | LIVE | — | `docs/rules/gate_and_preset_policy.md` |
 | D-260 | Analysis output covers exactly the selection; everything loaded beyond it is evidence, never a result | LIVE | 2026-08-02 · user | `cowork_bounded_context_design.md` §2 |
 | D-261 | A layer never guesses how much context it needs - the amount is discovered by convergence | LIVE | 2026-08-02 · user | `cowork_bounded_context_design.md` §3 |
 | D-262 | The extension increment is chosen by the requesting layer, not by the layer that supplies the notes | LIVE | 2026-08-02 · user | `cowork_bounded_context_design.md` §3 |
@@ -286,38 +286,38 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-288 | Beam widening is SHELVED - a wider search cannot fix the failure class it was proposed for | LIVE ⚠LEGACY | 2026-08-02 · user | `ARCHITECTURE.md` |
 | D-289 | Meta-principle: precision lives in the evidence and the functional labelling, not in the search | SUPERSEDED BY D-284 (and through it D-036 with D-001/D-010), with D-288 and D-287 | 2026-08-02 · user | `records/cowork/handoff/cowork_handoff_archive.md` ⚠tracking-surface-only |
 | D-293 | Fitted values are fitted per IDIOM, never for a user preset; presets are regression surfaces and delivery carriers | LIVE | 2026-08-02 · user | `ARCHITECTURE.md` |
-| D-294 | The only ground truth is the human annotation; the algorithmic analysis is a filter, and no self-annotation ever enters a measurement | LIVE | 2026-08-02 · user | `CLAUDE.md` |
+| D-294 | The only ground truth is the human annotation; the algorithmic analysis is a filter, and no self-annotation ever enters a measurement | LIVE | 2026-08-02 · user | `docs/rules/gate_and_preset_policy.md` |
 | D-297 | Correction of record: never computing a possibility is not information loss; only discarding a computed one is | LIVE | 2026-08-02 · user | `ARCHITECTURE.md` |
 | D-313 | A confidence map is monotone or it is not fitted — a non-monotone curve is an upstream finding, not a mapping target | LIVE | 2026-08-02 · user | `cowork_stage5_fitter_design.md` §9 |
 | D-339 | A confident earlier decision can be overturned by decisive later evidence, through ONE confidence-weighted forward-recompute mechanism — architecture-wide | LIVE | 2026-08-02 · user | `cowork_layer5_function_design.md` §9 |
 | D-422 | The jazz fit is deferred to the jazz ground-truth conversion; only the classical common-practice idiom is fitted now | DEFERRED | 2026-08-03 · user | `cowork_score_census.md` §5 |
 | D-466 | Forward-only is a strong DEFAULT, not dogma — a backward edge is admissible only as a deliberate, surfaced, measured, documented exception | LIVE | 2026-08-04 · user | `ARCHITECTURE.md` |
-| D-468 | The pinned block-(A) instrument declares which inference arm its baselines were measured on, and refuses a corpus whose stamp disagrees | LIVE | — | `CLAUDE.md` |
-| D-474 | No published study reports per-axis inter-annotator agreement for Roman-numeral analysis of Baroque/classical symbolic music — the ground-truth ceiling principle #21 demands is unmeasured by the entire field | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-468 | The pinned block-(A) instrument declares which inference arm its baselines were measured on, and refuses a corpus whose stamp disagrees | LIVE | — | `docs/rules/gate_and_preset_policy.md` |
+| D-474 | No published study reports per-axis inter-annotator agreement for Roman-numeral analysis of Baroque/classical symbolic music — the ground-truth ceiling principle #21 demands is unmeasured by the entire field | LIVE | 2026-08-04 · user | `docs/rules/guiding_principles.md` |
 | D-475 | The BCMH chorale annotations are NOT established as an instrument: one named annotator with no independent second annotation, the annotations sit on a reduction, and they reached the repository through a machine translation | LIVE | 2026-08-04 · user | `cowork_term_theory_grounding.md` §2 ⚠gap |
-| D-486 | A measurement publishes its coverage denominator and its per-corpus breakdown; a single aggregate number that hides which corpus moved is not reported | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-486 | A measurement publishes its coverage denominator and its per-corpus breakdown; a single aggregate number that hides which corpus moved is not reported | LIVE | 2026-08-04 · user | `docs/rules/gate_and_preset_policy.md` |
 | D-497 | RATIFIED AMENDMENT A-7: the empirically-unvalidated mark must be APPLIED to the Jazz preset constants and the unvalidated idioms, with the validation path named | LIVE | 2026-08-04 · user | `ARCHITECTURE.md` |
 | D-500 | The user ratified CORPUS EXPANSION at the architecture review: gate-grade jazz ground truth, chromatic material of the Wagner class, and more non-Bach, non-Baroque annotation generally | LIVE | 2026-08-04 · user | `cowork_score_census.md` §5 |
 | D-521 | The general law of the circularity map: an abstract circle becomes acyclic in the concrete by one of four named conditions — and every alleged circle in this system fell to one of them | LIVE | — | `cowork_evidence_inventory.md` §8 ⚠gap |
 | D-522 | Explaining an inference to the end user is a late-bound DISPLAY consumer of facts that already exist — not a new analysis | LIVE | — | `cowork_evidence_inventory.md` §8b ⚠gap |
 | D-531 | The hand-built emission is CONFIRMED and the learned replacement is NOT triggered — retained as an explicit fallback with a concrete trigger, and scoped to one repertoire with a named re-check gate | LIVE | — | `ARCHITECTURE.md` |
 | D-539 | The standing method for every error slice: decompose it into structural, fitted and ceiling BEFORE building anything — derive, never assert | LIVE | — | `cowork_engage_arc_plan.md` |
-| D-564 | Correction of record: the 'function-only' share of the legacy residual was overstated, because over-grabbed segmentation corrupts the BASS and not only the pitch-class window | LIVE ⚠LEGACY | 2026-08-04 · user | `CLAUDE.md` |
+| D-564 | Correction of record: the 'function-only' share of the legacy residual was overstated, because over-grabbed segmentation corrupts the BASS and not only the pitch-class window | LIVE ⚠LEGACY | 2026-08-04 · user | `docs/rules/gate_and_preset_policy.md` |
 | D-568 | The two-track remedy: the chord axis is completed by hand-built rules, the key axis by soft-evidence quality and calibration — and NOT by a wider search on either | LIVE ⚠LEGACY | 2026-08-04 · user | `cowork_engage_arc_plan.md` |
-| D-576 | The corpus root-agreement measurement UNDERSTATES the real-world quality impact of a wrong key, because root and bass are largely key-independent | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-576 | The corpus root-agreement measurement UNDERSTATES the real-world quality impact of a wrong key, because root and bass are largely key-independent | LIVE | 2026-08-04 · user | `docs/rules/gate_and_preset_policy.md` |
 | D-581 | Information not yet consumed is NOT automatically a defect: every site is classified preserved-awaiting-consumer, lost, should-already, or unclear — and unclear is recorded for adjudication, never guessed | LIVE | 2026-08-04 · user | `cowork_audit_protocol.md` |
-| D-582 | A collapse that is RECOMPUTABLE from what is kept is not information loss — not every collapse is a defect | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-582 | A collapse that is RECOMPUTABLE from what is kept is not information loss — not every collapse is a defect | LIVE | 2026-08-04 · user | `docs/rules/guiding_principles.md` |
 | D-600 | The quality-overwrite information-loss violation is TOLERATED until the gate-dissolution step and stays VISIBLE in the open-items register — tolerated is not forgotten | LIVE | 2026-08-04 · user | `docs/scoring_model.md` |
 | D-601 | Before any constant that would make two differently-scaled confidences comparable is fitted, the premise that a fitted constant CAN do so must itself pass a premise ledger and a desk simulation | LIVE | 2026-08-04 · user | `cowork_confidence_contract.md` §4 |
-| D-604 | A defensible modal reading the major/minor ground truth cannot represent is a GROUND-TRUTH LIMITATION, not a defect to optimise away | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-604 | A defensible modal reading the major/minor ground truth cannot represent is a GROUND-TRUTH LIMITATION, not a defect to optimise away | LIVE | 2026-08-04 · user | `docs/rules/gate_and_preset_policy.md` |
 | D-608 | The symmetric-root spelling pin's entry premise was measured FALSE — it is unreachable because the scorer rarely chooses the diminished quality; the remedy is enumerated and NOT decided | LIVE | 2026-08-04 · user | `ARCHITECTURE.md` |
 | D-609 | The abstention rate rides on an arbitrary, never-fitted seed constant — a whole probe's metric-moving behaviour sat downstream of an unestablished value | LIVE | 2026-08-04 · user | `ARCHITECTURE.md` |
 | D-624 | The hard bound and the score start are SAFETY CAPS for a loop that never settles — never the amount of context a layer needs | LIVE | — | `ARCHITECTURE.md` |
 | D-628 | The finest meaningful extension step is the change-point — within a slice the sounding set is constant, so a finer request loads no note and changes no answer | LIVE | — | `ARCHITECTURE.md` |
 | D-630 | Minimality sets the default and the burden — do not add a component; a new one is earned only by exhibiting a residual class a separable criterion resolves | LIVE | — | `cowork_uncertain_resolver_investigation.md` |
 | D-635 | Reach-back is a REAL product requirement, currently MASKED by the whole-score load — it must land WITH selection-based loading or selection-edge key inference breaks | LIVE | — | `ARCHITECTURE.md` |
-| D-651 | The ground-truth ceiling measurement is COMMISSIONED in two halves, and silence on the laboratory contact route is recorded as the route EXHAUSTED | LIVE | — | `CLAUDE.md` |
-| D-656 | The crediting rule is NOT amended to count a tonicization label as agreeing with the annotator's modulated numeral; only a diagnostic partial-sub-split is defensible | LIVE | — | `CLAUDE.md` |
+| D-651 | The ground-truth ceiling measurement is COMMISSIONED in two halves, and silence on the laboratory contact route is recorded as the route EXHAUSTED | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-656 | The crediting rule is NOT amended to count a tonicization label as agreeing with the annotator's modulated numeral; only a diagnostic partial-sub-split is defensible | LIVE | — | `docs/rules/gate_and_preset_policy.md` |
 
 ## D. Layer 1 — the note model — [full entries](decisions/group_D.md)
 
@@ -327,7 +327,7 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-040 | The tie-unresolved atoms are republished additively for the joint estimator | LIVE | — | `ARCHITECTURE.md` |
 | D-569 | Collecting, filtering and weighting are THREE separate responsibilities; the collection layer collects and annotates, and does nothing else | LIVE | 2026-08-04 · user | `cowork_layer1_tone_collection_design.md` the opening block (above the first section heading) ⚠gap |
 | D-570 | An upstream layer's correctness oracle is the SCORE, not the Roman-numeral ground truth | LIVE | 2026-08-04 · user | `cowork_layer1_tone_collection_design.md` “§5” ⚠gap |
-| D-606 | The binding metric for the modulation detector is modulation CORRECTNESS — explicitly not the agreement percentage, which the change under test can game | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-606 | The binding metric for the modulation detector is modulation CORRECTNESS — explicitly not the agreement percentage, which the change under test can game | LIVE | 2026-08-04 · user | `docs/rules/gate_and_preset_policy.md` |
 | D-625 | Spelling presence is tested with the validity predicate, never with a non-negative test — the flat side of the line of fifths is negative and a non-negative guard silently drops it | LIVE | — | `ARCHITECTURE.md` |
 
 ## E. Layer 2 — the slicer — [full entries](decisions/group_E.md)
@@ -420,7 +420,7 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-538 | A multi-signal scoring change lands one signal at a time, with the corpus check re-run after each step and any increase in errors a hard stop before the next | SUPERSEDED BY D-177 and D-115 ⚠LEGACY | 2026-08-07 · user | `docs/iter92_joint_bass_chord_scoring.md` “Implementation insertion point” ⚠gap |
 | D-580 | Two of the twelve post-scoring gates are purely-local vertical refinements and MUST survive the dissolution; the other ten dissolve into the competition | DEFERRED ⚠LEGACY | 2026-08-04 · user | `docs/scoring_model.md` |
 | D-583 | A known deferred loss is KEPT only while it stays characterized EXACTLY, and is re-adjudicated the moment its form changes | LIVE ⚠LEGACY | 2026-08-04 · user | `cowork_audit_protocol.md` |
-| D-638 | The symmetric-rotation churn is a chord-layer root ambiguity SURFACED, not caused, by a key change — the proper fix is spelling-aware root selection, never a key-layer change | LIVE | — | `CLAUDE.md` |
+| D-638 | The symmetric-rotation churn is a chord-layer root ambiguity SURFACED, not caused, by a key change — the proper fix is spelling-aware root selection, never a key-layer change | LIVE | — | `docs/rules/gate_and_preset_policy.md` |
 
 ## H. Layer 5 and Layer 6 — function, cadence, grouping — [full entries](decisions/group_H.md)
 
@@ -522,31 +522,31 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-109 | The open-items register is the one home for every unresolved issue, and the index is the status of record | LIVE | — | `OPEN_ITEMS.md` |
 | D-110 | The decisions register records what was decided and its status - nothing else | LIVE | — | `open_items/OI-208.md` |
 | D-111 | A decision belongs in the owning layer's specification; the register is an index | LIVE | — | `open_items/OI-208.md` |
-| D-112 | Never work from memory instead of documented facts | LIVE | — | `CLAUDE.md` |
-| D-113 | Music-theory words are reserved for their music-theory meaning | LIVE | — | `CLAUDE.md` |
-| D-193 | The writing standards live in one place, and predicates must be qualified | LIVE | — | `CLAUDE.md` |
-| D-194 | No self-invented labels, abbreviations, numbering schemes or jargon | LIVE | — | `CLAUDE.md` |
+| D-112 | Never work from memory instead of documented facts | LIVE | — | `docs/rules/conventions.md` |
+| D-113 | Music-theory words are reserved for their music-theory meaning | LIVE | — | `docs/rules/conventions.md` |
+| D-193 | The writing standards live in one place, and predicates must be qualified | LIVE | — | `docs/rules/conventions.md` |
+| D-194 | No self-invented labels, abbreviations, numbering schemes or jargon | LIVE | — | `docs/rules/conventions.md` |
 | D-195 | Every design decision carries its defense at its home | LIVE | — | `CLAUDE.md` |
-| D-230 | The decisions register is a mandatory session-start read, and a new ruling lands in the register in the commit that records it | LIVE | — | `CLAUDE.md` |
+| D-230 | The decisions register is a mandatory session-start read, and a new ruling lands in the register in the commit that records it | LIVE | — | `docs/rules/decisions_register.md` |
 | D-255 | Every design document follows one fourteen-section structure, synthesized from three published standards | LIVE | 2026-08-02 · user | `cowork_design_doc_template.md` |
 | D-256 | Every design document opens with one of four declared status banners | LIVE | 2026-08-02 · user | `cowork_design_doc_template.md` |
 | D-257 | A specification carries a locator to its code and tests; code mechanics never do the explaining | LIVE | 2026-08-02 · user | `cowork_design_doc_template.md` |
 | D-307 | A specification cites code by function or section anchor, never by raw line number | LIVE | 2026-08-02 · user | `cowork_design_doc_template.md` |
 | D-420 | One cross-layer extension specification, and the duplicate written the same day is killed into it | LIVE | 2026-08-03 · user | `docs/implementation_roadmap.md` |
 | D-424 | A decision surface names the principle behind every pro and con, and rates every option on two axes | LIVE | — | `cowork_notation_adoption_increment.md` the opening block (above the first section heading) |
-| D-430 | The contract-home criterion's unit is a SECTION of a document, not the document | LIVE | — | `CLAUDE.md` |
-| D-432 | What counts as a delegation, graded by form — the clause the section-level criterion did not touch | LIVE | — | `CLAUDE.md` |
-| D-433 | A shelved section can be a home — shelving is a status, not a kind | LIVE | — | `CLAUDE.md` |
-| D-435 | Delegating to a document and being a home are different tests with different subjects | LIVE | — | `CLAUDE.md` |
+| D-430 | The contract-home criterion's unit is a SECTION of a document, not the document | LIVE | — | `docs/rules/decisions_register.md` |
+| D-432 | What counts as a delegation, graded by form — the clause the section-level criterion did not touch | LIVE | — | `docs/rules/decisions_register.md` |
+| D-433 | A shelved section can be a home — shelving is a status, not a kind | LIVE | — | `docs/rules/decisions_register.md` |
+| D-435 | Delegating to a document and being a home are different tests with different subjects | LIVE | — | `docs/rules/decisions_register.md` |
 | D-499 | RATIFIED AMENDMENT A-10: four documentation riders — a consolidated ownership page for the notation-derived views, the membership tie-breaker recorded as idiom-calibrated, and the producer-agnostic seam pinned as a design property | LIVE | 2026-08-04 · user | `cowork_architecture_review_2026_07.md` §9 ⚠gap |
 | D-546 | A delegation reaches only the members it names explicitly — a glob and a trailing ellipsis confer nothing; with the two confirmations ruled beside it | LIVE | — | `CLAUDE.md` |
-| D-652 | How the decisions register's same-commit rule is discharged once it has already been missed | LIVE | — | `CLAUDE.md` |
+| D-652 | How the decisions register's same-commit rule is discharged once it has already been missed | LIVE | — | `docs/rules/decisions_register.md` |
 | D-659 | Document-structure conformance is kind-scoped, and the kind list is enumerated with a STOP on an unlisted kind | LIVE | — | `cowork_design_doc_template.md` |
-| D-660 | A research-tied name is not renamed but is governed by a two-tier rule, and the terminology cleanup runs in a fixed order with no tree-wide rename | LIVE | — | `CLAUDE.md` |
-| D-662 | Every open-items index status cell begins with one canonical token, with a lint and a parser STOP behind it | LIVE | — | `CLAUDE.md` |
-| D-664 | Re-homing is the default closing route where no delegation admits an entry's home, and only the user may except a document — before its entries are re-homed, never after | LIVE | — | `CLAUDE.md` |
-| D-666 | An event a mechanism exists to produce is not a rule needing a home — the entry closes as the event, its evidence pointed at the surface the mechanism wrote to | LIVE | — | `CLAUDE.md` |
-| D-667 | A per-corpus establishment verdict is a STATUS, so the decisions register is its home — and writing one into a rule-stating section is the mirror of the findings-table error | LIVE | — | `CLAUDE.md` |
+| D-660 | A research-tied name is not renamed but is governed by a two-tier rule, and the terminology cleanup runs in a fixed order with no tree-wide rename | LIVE | — | `docs/rules/conventions.md` |
+| D-662 | Every open-items index status cell begins with one canonical token, with a lint and a parser STOP behind it | LIVE | — | `docs/rules/open_items_register.md` |
+| D-664 | Re-homing is the default closing route where no delegation admits an entry's home, and only the user may except a document — before its entries are re-homed, never after | LIVE | — | `docs/rules/decisions_register.md` |
+| D-666 | An event a mechanism exists to produce is not a rule needing a home — the entry closes as the event, its evidence pointed at the surface the mechanism wrote to | LIVE | — | `docs/rules/decisions_register.md` |
+| D-667 | A per-corpus establishment verdict is a STATUS, so the decisions register is its home — and writing one into a rule-stating section is the mirror of the findings-table error | LIVE | — | `docs/rules/decisions_register.md` |
 | D-674 | The filing convention for a document the record has OVERTAKEN — a dated report is re-bannered and never rewritten, a live governing surface has its body corrected | LIVE | — | `cowork_design_doc_template.md` |
 
 ## L. Licensing, contribution, and coding standards — [full entries](decisions/group_L.md)
@@ -557,7 +557,7 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-119 | The MuseScore contributor licence agreement is signed before any pull request | LIVE | — | `ARCHITECTURE.md` |
 | D-123 | Every non-obvious scoring weight or threshold explains its musical reasoning | LIVE | — | `ARCHITECTURE.md` |
 | D-292 | The fitting-pool licence constraint - values that ship are fitted only on freely-licensed music | LIVE | 2026-08-02 · user | `ARCHITECTURE.md` |
-| D-315 | A one-line fix was made to MuseScore's own chord-symbol parser and is live in the fork | LIVE | 2026-08-02 · user | `CLAUDE.md` |
+| D-315 | A one-line fix was made to MuseScore's own chord-symbol parser and is live in the fork | LIVE | 2026-08-02 · user | `docs/rules/local_patches.md` |
 | D-489 | The snapshot sources are hash-pinned rather than copied in-tree, because their licences make an in-tree copy incompatible with this project's licence | LIVE | 2026-08-04 · user | `docs/score_inventory.md` |
 | D-614 | Every real difficulty-grade label source is research-only or proprietary at origin — a commercial grading feature needs a licence path or its own labels | LIVE | — | `cowork_score_census.md` §8c |
 
@@ -611,7 +611,7 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 
 | ID | Decision | Status | Entry ratified | Home |
 |---|---|---|---|---|
-| D-308 | A newly acquired corpus enters as research material; the frozen regression corpus stays the gate until a deliberate re-baseline | LIVE | 2026-08-02 · user | `CLAUDE.md` |
+| D-308 | A newly acquired corpus enters as research material; the frozen regression corpus stays the gate until a deliberate re-baseline | LIVE | 2026-08-02 · user | `docs/rules/gate_and_preset_policy.md` |
 | D-365 | A corpus search driven by the SUM of all needs is worth running, but it is step 3 of 3 — the needs list and the re-scoring of what is already enumerated come first | LIVE | 2026-08-02 · user | `cowork_score_census.md` §8c |
 | D-367 | A corpus found FOR one need is scored against the WHOLE needs list at intake, and every annotation layer it carries is inventoried — never tagged to the purpose that found it | LIVE | 2026-08-02 · user | `cowork_score_census.md` §8c |
 | D-368 | When new material bears on an already-settled conclusion, the rework question is settled by a recorded protocol — record, measure cheaply, then fork on whether it CONTRADICTS or merely enriches | LIVE | 2026-08-02 · user | `cowork_score_census.md` §8c |
@@ -628,37 +628,37 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 
 | ID | Decision | Status | Entry ratified | Home |
 |---|---|---|---|---|
-| D-165 | #1 - build only on established fact and theory | LIVE | — | `CLAUDE.md` |
-| D-166 | #2 - target the specific open question, not the general topic | LIVE | — | `CLAUDE.md` |
-| D-167 | #3 - an unexpected finding is a failure to diagnose, not a curiosity | LIVE | — | `CLAUDE.md` |
-| D-168 | #4 - the long-term goal is maximum-precision inference | LIVE | — | `CLAUDE.md` |
-| D-169 | #5 - when facts may be scarce, investigate | LIVE | — | `CLAUDE.md` |
-| D-170 | #6 - total unification: one path per concern | LIVE | — | `CLAUDE.md` |
-| D-171 | #7 - a layer is enhanced only with what belongs to it | LIVE | — | `CLAUDE.md` |
-| D-172 | #8 - no inference-problem-driven coding until the refactoring, the architectural design and the algorithmic completion are done | LIVE | 2026-08-04 · user | `CLAUDE.md` |
-| D-173 | #9 - measure only on corpora known to be non-stale and accurate | LIVE | — | `CLAUDE.md` |
-| D-174 | #10 - documentation is kept in sync with code SO THAT code can always be compared against its specification, and that purpose is the test of what is worth fixing | LIVE | — | `CLAUDE.md` |
-| D-175 | #11 - regression tests in sync with code, and run between iterations | LIVE | — | `CLAUDE.md` |
-| D-176 | #13 - surface a surprise as a stop before building around it | LIVE | — | `CLAUDE.md` |
-| D-177 | #14 - every behavior change is one user-ratified, revertible, provenance-stamped commit | LIVE | — | `CLAUDE.md` |
-| D-178 | #15 - verify at the objects on the full output surface, never at an assertion | LIVE | — | `CLAUDE.md` |
-| D-179 | #16 - every measurement is stamped to its corpus and its tooling, and the outgoing reference is snapshotted | LIVE | — | `CLAUDE.md` |
-| D-180 | #17 - the Premise Gate | LIVE | — | `CLAUDE.md` |
-| D-181 | #18 - an unverified causal premise is forbidden (Class A) | LIVE | — | `CLAUDE.md` |
-| D-182 | #19 - an unestablished measurement tool is forbidden (Class B) | LIVE | — | `CLAUDE.md` |
-| D-183 | #20 - fit and evaluation are separated | LIVE | — | `CLAUDE.md` |
-| D-184 | #21 - ground truth is a measurement tool too, and its accuracy is measured | LIVE | — | `CLAUDE.md` |
-| D-185 | #22 - every hard gate declares in advance how it handles the largest change it will meet | LIVE | — | `CLAUDE.md` |
-| D-186 | #23 - an end-state principle needs a lawful transition | LIVE | — | `CLAUDE.md` |
-| D-187 | #24 - every reported figure carries its uncertainty | LIVE | — | `CLAUDE.md` |
-| D-188 | The constrained-optimum ledger corollary | LIVE | — | `CLAUDE.md` |
-| D-189 | The scope of surprise, and the three-stage funnel | LIVE | — | `CLAUDE.md` |
-| D-190 | The decision-neutrality corollary - what exists carries no weight in choosing a design | LIVE | — | `CLAUDE.md` |
-| D-200 | Make it work first; compromise on performance only if performance proves a problem | LIVE | — | `CLAUDE.md` |
+| D-165 | #1 - build only on established fact and theory | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-166 | #2 - target the specific open question, not the general topic | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-167 | #3 - an unexpected finding is a failure to diagnose, not a curiosity | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-168 | #4 - the long-term goal is maximum-precision inference | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-169 | #5 - when facts may be scarce, investigate | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-170 | #6 - total unification: one path per concern | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-171 | #7 - a layer is enhanced only with what belongs to it | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-172 | #8 - no inference-problem-driven coding until the refactoring, the architectural design and the algorithmic completion are done | LIVE | 2026-08-04 · user | `docs/rules/guiding_principles.md` |
+| D-173 | #9 - measure only on corpora known to be non-stale and accurate | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-174 | #10 - documentation is kept in sync with code SO THAT code can always be compared against its specification, and that purpose is the test of what is worth fixing | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-175 | #11 - regression tests in sync with code, and run between iterations | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-176 | #13 - surface a surprise as a stop before building around it | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-177 | #14 - every behavior change is one user-ratified, revertible, provenance-stamped commit | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-178 | #15 - verify at the objects on the full output surface, never at an assertion | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-179 | #16 - every measurement is stamped to its corpus and its tooling, and the outgoing reference is snapshotted | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-180 | #17 - the Premise Gate | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-181 | #18 - an unverified causal premise is forbidden (Class A) | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-182 | #19 - an unestablished measurement tool is forbidden (Class B) | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-183 | #20 - fit and evaluation are separated | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-184 | #21 - ground truth is a measurement tool too, and its accuracy is measured | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-185 | #22 - every hard gate declares in advance how it handles the largest change it will meet | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-186 | #23 - an end-state principle needs a lawful transition | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-187 | #24 - every reported figure carries its uncertainty | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-188 | The constrained-optimum ledger corollary | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-189 | The scope of surprise, and the three-stage funnel | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-190 | The decision-neutrality corollary - what exists carries no weight in choosing a design | LIVE | — | `docs/rules/guiding_principles.md` |
+| D-200 | Make it work first; compromise on performance only if performance proves a problem | LIVE | — | `docs/rules/conventions.md` |
 | D-201 | Very large scores must be handled, and are expected to be more common than our corpora | LIVE | — | `ARCHITECTURE.md` |
 | D-202 | The effort control is one setting with several dials, and it must bound the time taken | DEFERRED | — | `ARCHITECTURE.md` |
-| D-203 | Candidate admission is completion, not refinement - so #8 permits fixing it now | LIVE | — | `CLAUDE.md` |
-| D-204 | One fix is designed once over the whole enumerated family, never per symptom | LIVE | — | `CLAUDE.md` |
+| D-203 | Candidate admission is completion, not refinement - so #8 permits fixing it now | LIVE | — | `docs/rules/conventions.md` |
+| D-204 | One fix is designed once over the whole enumerated family, never per symptom | LIVE | — | `docs/rules/conventions.md` |
 | D-205 | A human acts as ground truth where no formal ground truth exists | LIVE | — | `ARCHITECTURE.md` |
 | D-206 | Intonation is held as a future feature, and is a declared future consumer of the analysis | DEFERRED | — | `ARCHITECTURE.md` |
 | D-277 | Measure before build - and a byte-identical structural refactor is exempt, because byte-identity is its prediction | LIVE | 2026-08-02 · user | `cowork_engage_arc_plan.md` |
@@ -669,41 +669,41 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 
 | ID | Decision | Status | Entry ratified | Home |
 |---|---|---|---|---|
-| D-196 | The self-check: re-read the diff against the principles before reporting | LIVE | — | `CLAUDE.md` |
-| D-197 | The distribution constraint - the import-fix patch is fork-local and never goes upstream | LIVE | — | `CLAUDE.md` |
-| D-198 | The Windows snap fix in the muse submodule is intentional and must not be reverted | LIVE | — | `CLAUDE.md` |
-| D-199 | The MusicXML declared-mode import fix is intentional and must not be reverted | LIVE | — | `CLAUDE.md` |
+| D-196 | The self-check: re-read the diff against the principles before reporting | LIVE | — | `docs/rules/self_check.md` |
+| D-197 | The distribution constraint - the import-fix patch is fork-local and never goes upstream | LIVE | — | `docs/rules/local_patches.md` |
+| D-198 | The Windows snap fix in the muse submodule is intentional and must not be reverted | LIVE | — | `docs/rules/local_patches.md` |
+| D-199 | The MusicXML declared-mode import fix is intentional and must not be reverted | LIVE | — | `docs/rules/local_patches.md` |
 | D-208 | A withheld finding never enters a mandatory session-start read | LIVE | — | `cowork_audit_protocol.md` |
 | D-209 | Code that is about to be deleted gets no audit - only the no-information-loss check at deletion | LIVE | — | `cowork_audit_protocol.md` |
-| D-231 | Issue-exhaustion and specification completion before any fix design - the three-phase sequencing rule | LIVE | — | `CLAUDE.md` |
+| D-231 | Issue-exhaustion and specification completion before any fix design - the three-phase sequencing rule | LIVE | — | `docs/rules/conventions.md` |
 | D-249 | The whole decision surface is delivered as user-visible text before any choice question | LIVE | 2026-08-02 · user | `CLAUDE.md` |
 | D-250 | Dispatches are written only when they are next; a parked instruction is revalidated first | LIVE | 2026-08-02 · user | `cowork_audit_protocol.md` |
 | D-251 | A running dispatch is never interrupted or steered mid-flight; every instruction is self-sufficient | LIVE | 2026-08-02 · user | `cowork_audit_protocol.md` |
 | D-252 | One side writes the instruction files and the other executes them, never the reverse | LIVE | 2026-08-02 · user | `cowork_audit_protocol.md` |
-| D-253 | Working-tree files are read with the file tools; bash is limited to git object queries by explicit hash | LIVE | 2026-08-02 · user | `CLAUDE.md` |
-| D-254 | Investigate by default; never ask the user whether to investigate or proceed | LIVE | 2026-08-02 · user | `CLAUDE.md` |
+| D-253 | Working-tree files are read with the file tools; bash is limited to git object queries by explicit hash | LIVE | 2026-08-02 · user | `docs/rules/conventions.md` |
+| D-254 | Investigate by default; never ask the user whether to investigate or proceed | LIVE | 2026-08-02 · user | `docs/rules/conventions.md` |
 | D-258 | A prune and tidy pass runs before any publish of the fork, and nothing on its list is acted on before it | DEFERRED | 2026-08-02 · user | `cowork_prune_pass_checklist.md` |
 | D-279 | The Stage-3 entry gate - seven conditions before any engagement wiring reaches production | LIVE | 2026-08-02 · user | `cowork_engage_arc_plan.md` “The stages” |
 | D-298 | The layer-by-layer audit - each layer is audited once its pieces are in place | LIVE | 2026-08-02 · user | `cowork_audit_protocol.md` |
 | D-314 | A correction rule kept for structural reasons must keep producing evidence that it still fires | LIVE | 2026-08-02 · user | `cowork_stage5_fitter_design.md` “§15 Open items & ratification asks” |
-| D-316 | The chord-symbol parser sussus fix is a recorded local patch with an UPSTREAMABLE distribution disposition | LIVE | — | `CLAUDE.md` |
+| D-316 | The chord-symbol parser sussus fix is a recorded local patch with an UPSTREAMABLE distribution disposition | LIVE | — | `docs/rules/local_patches.md` |
 | D-415 | An item on the roadmap may be marked done only with the evidence its own verify column names | LIVE | 2026-08-03 · user | `docs/implementation_roadmap.md` |
 | D-417 | The engage criteria — six gates that must all hold, a staged plan, and the user ratification event | LIVE | 2026-08-03 · user | `docs/implementation_roadmap.md` |
 | D-418 | The retirement map — nothing retires by silence; ten named retirements, each with its trigger and its order | LIVE | 2026-08-03 · user | `docs/implementation_roadmap.md` |
 | D-431 | A figure enters a dispatch or a report by citation to a generated artifact, never by transcription — and so does a premise | LIVE | — | `cowork_audit_protocol.md` |
 | D-434 | The writing side runs the standing self-check before a dispatch is released, and records its output | LIVE | — | `cowork_audit_protocol.md` |
 | D-436 | A mechanism is judged on three measured conditions — automatic, detection rate, false-positive rate — and a failing one is REPORTED, not automatically removed | LIVE | — | `cowork_audit_protocol.md` |
-| D-437 | Phase 3 waits on the phase-2 items that could find another member of the family being designed for, not on all of phase 2 | LIVE | — | `CLAUDE.md` |
-| D-438 | Open-items register rows whose subject is this project's own tracking and documentation apparatus gate nothing — but an establishment obligation always gates | LIVE | — | `CLAUDE.md` |
-| D-439 | The perspective inventory's §4 is the one home for the enumerated discovery channels, and CLAUDE.md's phase-2 clause points at it instead of listing its own subjects | LIVE | — | `CLAUDE.md` |
-| D-473 | A theory-grounding pass labels every load-bearing claim FACT / THEORY / CONJECTURE, cross-checks its central sources independently, and carries no equation out of a text it could not fetch | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-437 | Phase 3 waits on the phase-2 items that could find another member of the family being designed for, not on all of phase 2 | LIVE | — | `docs/rules/conventions.md` |
+| D-438 | Open-items register rows whose subject is this project's own tracking and documentation apparatus gate nothing — but an establishment obligation always gates | LIVE | — | `docs/rules/open_items_register.md` |
+| D-439 | The perspective inventory's §4 is the one home for the enumerated discovery channels, and CLAUDE.md's phase-2 clause points at it instead of listing its own subjects | LIVE | — | `docs/rules/conventions.md` |
+| D-473 | A theory-grounding pass labels every load-bearing claim FACT / THEORY / CONJECTURE, cross-checks its central sources independently, and carries no equation out of a text it could not fetch | LIVE | 2026-08-04 · user | `docs/rules/guiding_principles.md` |
 | D-547 | An audit's scope is generated mechanically from the code and every row gets a disposition — the auditor never chooses what to look at | LIVE | 2026-08-04 · user | `cowork_audit_protocol.md` |
 | D-548 | The audit's verdict set is closed with no silent escape, and 'no issue' is itself a recorded claim with a stated reason | LIVE | 2026-08-04 · user | `cowork_audit_protocol.md` |
 | D-549 | An audit runs in BOTH directions — from the contract to the code as well as from the code to the reader's judgment — because an absence is findable only from the contract side | LIVE | 2026-08-04 · user | `cowork_audit_protocol.md` |
 | D-550 | Every mechanism in the audit inventory carries a MEASURED fire rate beside what it claims — reading answers what it claims, counting answers what it does | LIVE | 2026-08-04 · user | `cowork_audit_protocol.md` |
 | D-551 | The audit is itself established with a MEASURED residual-error rate; an audit whose error rate is unknown certifies nothing | LIVE | 2026-08-04 · user | `cowork_audit_protocol.md` |
 | D-552 | An audit is TWO runs in a fixed order — blind enumeration first, then the known-problem signature sweep — and certification requires both | LIVE | 2026-08-04 · user | `cowork_audit_protocol.md` |
-| D-557 | Build-it-right comes BEFORE tune-precision, strictly — no inference-problem fixing anywhere until the refactoring, the architectural design and the algorithmic completion are done | SUPERSEDED BY D-172 | 2026-08-04 · user | `CLAUDE.md` |
+| D-557 | Build-it-right comes BEFORE tune-precision, strictly — no inference-problem fixing anywhere until the refactoring, the architectural design and the algorithmic completion are done | SUPERSEDED BY D-172 | 2026-08-04 · user | `docs/rules/guiding_principles.md` |
 | D-566 | STRUCTURAL fixes come before correctness fixes: never tune an inference decision while a responsibility is still in the wrong place | LIVE | 2026-08-04 · user | `cowork_audit_obligation_map.md` |
 | D-567 | An audit document labels each claim TRUTH or PROVISIONAL — a claim read from the source this session stands; any quantity carried from memory of an earlier investigation does not | LIVE | 2026-08-04 · user | `cowork_audit_obligation_map.md` |
 | D-573 | A floor measurement that collapses is a FINDING, not a failure — it is reported, not papered over | LIVE | 2026-08-04 · user | `docs/stage4b_design.md` |
@@ -712,8 +712,8 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-593 | The line inside the build-it-right firewall: plain correctness bugs are allowed now, accuracy on hard cases is not — and a KNOWN WRONG ANSWER on the key axis is on the forbidden side | LIVE | 2026-08-04 · user | `cowork_l1l4_completion_ledger.md` |
 | D-596 | The north star: BEST means CORRECT — every obligation is judged against the ground-truth oracle and never against whether it passes a proxy gate | LIVE | 2026-08-04 · user | `docs/layer_audit_plan.md` |
 | D-599 | Adjudication method: apply the standing principles FIRST, and only where they do not decide is there a genuine user choice — what remains for the user is ratifying the derivation, not picking an option | LIVE | 2026-08-04 · user | `cowork_adjudication_dossier.md` |
-| D-602 | A layer's measurement is judged on coverage-matched accuracy AND correct abstention, never on raw coverage — abstaining on a genuinely undecidable case is a RIGHT outcome | LIVE | 2026-08-04 · user | `CLAUDE.md` |
-| D-603 | While the pipeline is being rebuilt, a behaviour-changing increment is graded DIRECTIONALLY and not against a fixed bar — meaningful comparison happens only against the fully reconstructed pipeline | LIVE | 2026-08-04 · user | `CLAUDE.md` |
+| D-602 | A layer's measurement is judged on coverage-matched accuracy AND correct abstention, never on raw coverage — abstaining on a genuinely undecidable case is a RIGHT outcome | LIVE | 2026-08-04 · user | `docs/rules/gate_and_preset_policy.md` |
+| D-603 | While the pipeline is being rebuilt, a behaviour-changing increment is graded DIRECTIONALLY and not against a fixed bar — meaningful comparison happens only against the fully reconstructed pipeline | LIVE | 2026-08-04 · user | `docs/rules/gate_and_preset_policy.md` |
 | D-611 | The tidy guardrails, in three tiers — and the dormant path and its staged scaffolding are DEFERRED-ENGAGEMENT, not dead code: removing them is a STOP | LIVE | 2026-08-04 · user | `cowork_l1l4_review_charter.md` |
 | D-626 | A scoring term lands together with its tuning — a dormant weight-zero term is code with no effect and no test that exercises its effect | LIVE | — | `cowork_tpc_capability_design.md` |
 | D-640 | A count of outstanding work is derived from state at HEAD, never taken from the membership of a list of asks or from an authored disposition beside a row | LIVE | — | `cowork_audit_protocol.md` |
@@ -740,9 +740,9 @@ THE HOME CLASS OF EVERY NON-SPECIFICATION ENTRY IS SET BY ONE PASS, and the fiel
 | D-671 | A derivation, a measurement or a sizing over a derived population is published WHOLE or not at all, and a subset only under a scope that NAMES its members | LIVE | — | `cowork_audit_protocol.md` |
 | D-672 | A per-entry pass may be stopped at any member boundary, and the stop is RECORDED — what was done, what was not, and that the remainder is untouched | LIVE | — | `cowork_audit_protocol.md` |
 | D-673 | An enumerating pattern whose reach is unmeasured may STATE its bound on its own artifact, and the test is whether an analysis decision consumes it | LIVE | — | `cowork_audit_protocol.md` |
-| D-675 | Phase 1 completes when the INFERENCE-BEARING obligations are discharged — the finish line is cut by D-438's test, the apparatus residue does not gate the completion, and the cut carries a falsification test | LIVE | — | `CLAUDE.md` |
-| D-676 | An apparatus row STAYS OPEN, STOPS GATING and STOPS BEING OWED — with a per-row lapse record naming the derivation that graded it, and no row lapses without one | LIVE | — | `CLAUDE.md` |
-| D-677 | A DISCARD verdict on an already-rowed item is an INPUT to the derivation that decides gating, never an edit to a gating verdict — the row stays open, draws no capacity, and a record lacking finding, date or reason does not reach the cut | LIVE | — | `CLAUDE.md` |
+| D-675 | Phase 1 completes when the INFERENCE-BEARING obligations are discharged — the finish line is cut by D-438's test, the apparatus residue does not gate the completion, and the cut carries a falsification test | LIVE | — | `docs/rules/conventions.md` |
+| D-676 | An apparatus row STAYS OPEN, STOPS GATING and STOPS BEING OWED — with a per-row lapse record naming the derivation that graded it, and no row lapses without one | LIVE | — | `docs/rules/open_items_register.md` |
+| D-677 | A DISCARD verdict on an already-rowed item is an INPUT to the derivation that decides gating, never an edit to a gating verdict — the row stays open, draws no capacity, and a record lacking finding, date or reason does not reach the cut | LIVE | — | `docs/rules/open_items_register.md` |
 | D-678 | The derivation method is ruled USABLE for v1 on the user's ground - a first specification cannot be the ultimate one, so the best derivable from everything held except the code is good enough by construction; this supersedes the method's VOIDED status | LIVE | — | `records/cowork/rulings/cowork_rulings_2026_08_25_v1_sufficiency_sitting.md` |
 | D-679 | A deriving session's independence from the shipped code is evidenced by the ten DIFFERS rows of the harmony-boundary comparison reading, not by the held-out test | LIVE | — | `records/cowork/rulings/cowork_rulings_2026_08_25_v1_sufficiency_sitting.md` |
 | D-680 | The framework and detail-specification phases are no longer HELD; E and C are neither the next act nor owed, and the empirical findings ledger remains owed before the framework phase | LIVE | — | `records/cowork/rulings/cowork_rulings_2026_08_25_v1_sufficiency_sitting.md` |
