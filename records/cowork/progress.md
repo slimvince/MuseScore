@@ -5,45 +5,42 @@ of the working-method redesign is R1 to R3 of `ratification_surfaces/cowork_work
 Handoff entry 1591 was the last numbered entry. The rules and the plan: `records/cowork/handoff/cowork_rules_and_plan_in_force.md`
 (and, once the swap lands, its rewrite). History is in git and in the files named here.
 
-## State (2026-12-08, written by the seventh Cowork sitting of the redesign)
+## State (2026-12-08, written by the eighth Cowork sitting of the redesign)
 
-- Current commit `4d7ae28d30b34f9fb91cf5a5b0e0eb4731fd8e4b`, `origin/master` the same.
-- **The first run of repair part 1 STOPPED at its act 6.** It landed only R1 `fd4072f4ff` (its dispatch, edit list and
-  the previous `progress.md`) and its report `4d7ae28d30`
-  (`records/cc/reports/cc_report_working_method_stage1_repair_part1_2026_12_08.md`). Verified by this sitting at the
-  git objects: both SHA-1s recomputed, parents in order from `b1403bcadb`, each tree changing only the files the report
-  names, and the landed files equal to their blobs. The report was read in full. By the report, everything its acts 3
-  to 5 changed was undone; checked here against their start blobs: the backbone, `DECISIONS.md`, the sort artifact,
-  and the four tools below with their artifacts.
-- **Why it stopped, established by this sitting at the code and the data.** Its trial regenerated the register and
-  three artifacts, and four checks the dispatch did not regenerate read them:
-  `gen_session_start_read_size.py` and `gen_defense_share.py` (the regenerated `DECISIONS.md` is longer: 83 rows show
-  a `docs/rules/…` file instead of `CLAUDE.md`); `gen_period_stratum_split.py` (it records a SHA-256 of
-  `specification_document_set.json`); and `gen_derivation_boot_pack.py` (its L2 candidate cut has a home-document term
-  naming `CLAUDE.md`, and nine entries were candidates only through it). **All four are mechanical:** the first three
-  need regeneration only, the fourth one edit (add `docs/rules/` to that term) and a regeneration. None is a check
-  whose subject the new layout removes, so nothing goes to the user. All 15 design-intent entries homed in `CLAUDE.md`
-  are among the 83 moved and none was homed under `docs/rules/`, so the edited term gives the same candidates. The 69
-  guarded tools were searched for the four artifacts' and tools' names: three name one, and none reads a value the
-  change moves (`gen_july_screen.py` takes only the period split's population; `gen_withheld_family_reading.py` runs the
-  boot-pack generator as it stood at a pinned commit; `gen_status_batch_bound.py` names old dispatch files only).
-- **Written and checked by this sitting:** the second run —
-  `records/cc/instructions/cc_instruction_working_method_stage1_repair_part1_second_run_2026_12_08.md` and its one-edit
-  list `records/cc/instructions/cc_instruction_working_method_stage1_repair_part1_second_run_edit_list_2026_12_08.md`.
-  It repeats the first run's acts by reference to the landed first dispatch, applies the landed 13-edit list and then
-  the new one, and adds the four regenerations, each with every changing value stated in advance (including the new
-  `DECISIONS.md` blob `f12b0e2d…`). **It does not swap.**
+- Current commit `73b7ab67b245b15ad22c000d9400c12bccbfb95b`, `origin/master` the same.
+- **The second run of repair part 1 STOPPED at its act 2** (the baseline guard run). It landed only S1 `ec5ff71d63`
+  (its dispatch, edit list and the previous `progress.md`) and its report `73b7ab67b2`
+  (`records/cc/reports/cc_report_working_method_stage1_repair_part1_second_run_2026_12_08.md`). Verified by this
+  sitting at the git objects: both SHA-1s recomputed, parents in order from `4d7ae28d30`, each tree changing only the
+  files the report names, and the landed report and `progress.md` equal to their blobs. The report was read in full.
+  Acts 3 to 7 never started; nothing was undone.
+- **Why it stopped, established by this sitting at the code and the data.** In the baseline, one run went from PASS
+  (first run) to FAIL: `gen_period_stratum_split.py --check`. Its function `sha256_of` hashes the raw bytes of
+  `specification_document_set.json`. The working-tree copy now has 2,644 lines ending in CR and SHA-256 `4589703b…`;
+  with the CRs removed it is `b65a3932…`, the value recorded. Cause: the first run's undo used `git restore`, and with
+  `core.autocrlf=true` and `.gitattributes` leaving `*.json` under `text=auto` (only `*.py` is `eol=lf`), it wrote five
+  JSON artifacts back in CRLF; both runs' restore of `guard_state.json` did the same. The blobs are unchanged.
+  **No decision for the user:** the alternative Claude Code offered — accept the failure as a known baseline difference
+  — would leave act 2's equality guard and act 6's "period split equal in both" rule both broken, and needs further
+  exceptions; writing the six files back from their blobs is blob-neutral and gives them the bytes their generators write
+  (for `specification_document_set.json`, the bytes the first run's passing baseline read). Re-running the second dispatch unchanged is not possible either (its start commit, act 1 and record count
+  are spent).
+- **Written and checked by this sitting:** the third run —
+  `records/cc/instructions/cc_instruction_working_method_stage1_repair_part1_third_run_2026_12_08.md`. It writes the
+  six files back with `git cat-file -p` (act 1b), then does the second dispatch's acts 2 to 8 with the start commit
+  `73b7ab67b2`, and restores JSON artifacts and `guard_state.json` with `git cat-file -p` instead of `git restore`.
+  Expected blobs of the six taken from tree `73b7ab67b2` (`tools/audit` tree `8ece9c39…`). **It does not swap.**
 
 ## The step in hand and its progress
 
-Redesign stage 1: R1, R2, R3 drafted and landed; the swap not yet done. Repair part 1 written, its first run stopped,
-its second run written; part 2 and the swap to follow. Seven sittings so far.
+Redesign stage 1: R1, R2, R3 drafted and landed; the swap not yet done. Repair part 1 written; its first and second
+runs stopped; its third run written. Part 2 and the swap to follow. Eight sittings so far.
 
 ## Next
 
-1. **Claude Code runs the second-run dispatch** (who does what, below).
+1. **Claude Code runs the third-run dispatch** (who does what, below).
 2. **Then a new Cowork sitting, model `claude-opus-5-5`,** verifies the run at the git objects, reads its report
-   (`records/cc/reports/cc_report_working_method_stage1_repair_part1_second_run_2026_12_08.md`), and, if it landed,
+   (`records/cc/reports/cc_report_working_method_stage1_repair_part1_third_run_2026_12_08.md`), and, if it landed,
    writes **repair part 2**: the exact edit for each check still to be pointed — `gen_session_start_read_size.py`,
    `gen_defense_share.py`, `gen_derivation_boot_pack.py` (its member (2) spans and withheld passages in `CLAUDE.md`),
    `decisions/gen_phase1p_delegation_bar.py` (with `gen_home_classification.py` and `gen_retired_subject_moves.py`,
@@ -54,8 +51,9 @@ its second run written; part 2 and the swap to follow. Seven sittings so far.
    because that was not done. **A decision goes to the user only for a check whose subject the new layout removes.**
    The likeliest are `gen_session_start_read_size.py` and `gen_defense_share.py`: they measure the six session-start
    spans of `CLAUDE.md`, a membership the core no longer has (the membership block now in `docs/rules/build_and_test.md`
-   still names those spans). Establish that at the tools before putting anything to the user. If the second run
-   stopped, diagnose it instead, as this sitting did.
+   still names those spans). Establish that at the tools before putting anything to the user. **Every restore in
+   part 2's dispatch follows the third run's rules 6 and 7** (JSON artifacts and `guard_state.json` by `git cat-file -p`,
+   markdown by `git restore`). If the third run stopped, diagnose it instead.
 3. **After the swap is in git:** measure work per sitting on the next real step against 6 to 9 edits per sitting.
    Then R4 to R10.
 4. **Carried:** the Owed list and the measurement-design inputs are in the rewritten standing file's §4. The
@@ -66,8 +64,12 @@ its second run written; part 2 and the swap to follow. Seven sittings so far.
    clauses at `docs/rules/decisions_register.md` (renaming a key is a change to the artifact's shape); the landed edit
    list keeps the variable names `CLAUDE_MD` / `CLAUDE` in `local_patches_check.py`, `gen_true_half_reach.py` and
    `gen_specification_document_set.py` while pointing them at `docs/rules/` files (first run's report §9: no result
-   changes, but a reader is misled); and once S2 lands, `DECISIONS.md`'s size changes, so the next dispatch's
-   session-start-read check takes its expected size from the second run's report, not from the old 120,603.
+   changes, but a reader is misled); once S2's successor (T2) lands, `DECISIONS.md`'s size changes, so the next
+   dispatch's session-start-read check takes its expected size from the third run's report, not from the old 120,603;
+   and a `.gitattributes` line giving the generated JSON under `tools/audit/` `eol=lf` (as the file already does for
+   the snapshot goldens) would stop any `git restore` or checkout from writing them in CRLF — not every JSON there is
+   LF on disk today (`nongating_apparatus_rows.json` is CRLF and the session-start size check counts its CRs), so the
+   line would need its own reading of which files it covers.
 
 ## Who does what
 
@@ -76,7 +78,7 @@ Now, in this order:
 1. Open ONE NEW Claude Code session in `C:\s\MS`, model `claude-opus-5-5`, and paste exactly:
 
    ```
-   Read and execute `records/cc/instructions/cc_instruction_working_method_stage1_repair_part1_second_run_2026_12_08.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
+   Read and execute `records/cc/instructions/cc_instruction_working_method_stage1_repair_part1_third_run_2026_12_08.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
    ```
 
 2. Wait for its closing message. Do not start a Cowork session while it runs.
