@@ -77,6 +77,25 @@
     sitting is measured on the next real step against 6 to 9 edits per sitting; R4 to R10 come after that. The
     retrospective's P-2 to P-6 are held until the redesign is done; P-1 stands (Ruling 1 "A" of
     `records/cowork/rulings/cowork_rulings_2026_12_08_redesign_first_sitting.md`).
+21. **Rulings are appended to one log**, `records/cowork/rulings/cowork_rulings_log.md`, one dated entry per ruling,
+    in the form its header gives (R4, begun 2026-12-08); no new per-sitting ruling-record file is written. Like any
+    ruling record, the log is landed by the next Claude Code run's first act (item 13).
+22. **A decision surface only where an algorithm changes or a real choice remains** (R6 of
+    `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md`, adopted with Ruling 1 "B" of
+    `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`). A working-method or
+    documentation change in which no real choice remains is made and reported, not put to the user as a surface; this is
+    step 2 of the decision-surface order in `docs/rules/conventions.md` (its lines 311 to 316) applied, so that file is
+    not changed. The full form of that order's steps 3 to 6 (all alternatives, the three grounds, a recommendation, the
+    question alone in a later turn, one decision per turn) stays for algorithm decisions and for anything the user names;
+    item 9's standing reads are one he named (ruling 5 of 2026-11-27). **Unsettled:** for a real choice that changes no
+    algorithm and that he has not named, R6 does not say which parts of the full form fall away; until he rules, the full
+    form is used.
+23. **Model routing** (R8 of the same surface, adopted with the same ruling). Opus (`claude-opus-5-5`) for design,
+    derivation and decisions; Claude Code with Sonnet, or Codex with Sol 6.2 (the user's words of 2026-12-03: *"For
+    mechanical work Sol 6.2 is sufficient"*), for mechanical batches; paper reading by a subagent that returns a short
+    summary, checked at the paper where a claim carries load (item 15). The handover line names the model the next
+    session is to run on (the user's rule of 2026-12-02 that the model is chosen for the task). What Codex delivers is an
+    untrusted draft, checked at the files before anything rests on it (item 18).
 
 Rules of the user's that stand in his saved preferences, in `CLAUDE.md` (with `docs/rules/`, once R1 lands) and in
 `cowork_audit_protocol.md` stand at those homes and are not listed here.
@@ -132,7 +151,12 @@ working method is being redesigned first (Ruling 1 "A" of the redesign-first rec
 
 1. **Done — redesign stage 1 landed.** R1 (the `CLAUDE.md` core and `docs/rules/`), R2 (this file) and R3
    (`records/cowork/progress.md`) stand in the tree of commit `d947e06242` (read at the git objects, 2026-12-08).
-2. **Now — measure** work per sitting on the next real step against 6 to 9 edits per sitting; then R4 to R10.
+2. **Now — R4 to R10.** The measurement is done: two sittings of located documentation fixes, 18 and 8 edits, both
+   landed as written and verified at the git objects (`records/cowork/progress.md`). R4 is in place (§1 item 21). R5
+   is ruled: Option 1, Claude Code keeps every git act (the rulings log's entry of 2026-12-08, 22:23; §1 item 2
+   unchanged). R6 and R8 are in place as written rules (§1 items 22 and 23). R7, R9 and R10 go to the user as a
+   decision surface before any Claude Code run carries them, because each leaves a real choice
+   (`records/cowork/progress.md`, "Next").
 3. **Then the measurement-design phase opens**, its standing reads put to the user as a decision surface first (§1
    item 9; the retrospective's §6). The retrospective's §3 guides what goes to Academia and Codex. Its inputs are listed
    under *For the measurement-design phase* below.
@@ -165,8 +189,8 @@ is the standing route of item 5 above.
    DP-O's unnamed sources; Tsushima and others' *"only while the models are small"* (entries 1471 to 1473 §2, which hold
    the pages). Whether the coherence review's edit lists took any of them was not re-checked.
 5. **Three staleness fixes from the external audit** (finding 10's S-41 row, finding 11 and the L2 half of 16;
-   `ratification_surfaces/cowork_next_work_after_l3_cycle_surface_rewrite_2026_11_30.md` §4 item 3): written into
-   `records/cc/instructions/cc_instruction_documentation_fixes_part2_2026_12_08.md`, not yet run. Finding 10's other two
+   `ratification_surfaces/cowork_next_work_after_l3_cycle_surface_rewrite_2026_11_30.md` §4 item 3): done, commit
+   `010ad22011`, verified at the git objects 2026-12-08. Finding 10's other two
    rows (S-9 with S-43, S-10 with S-13) were not taken by that surface and are not checked. **The reading file's §10
    entry for Row 3.5 (iii)'s remainder is not a staleness fix:** Ruling 2 of
    `records/cowork/rulings/cowork_rulings_2026_11_11_l3_application_release_part2_sitting.md` (its lines 76 to 77) leaves
@@ -185,6 +209,18 @@ is the standing route of item 5 above.
    and 57.453 wait on; D-406 and D-341; the register status of D-033, D-034 and D-472; Δ7 (what earns a layer). Whether
    the coherence review took Δ7 was not re-checked.
 10. **The retrospective's P-2 to P-6**, held until the redesign is done (§1 item 20).
+11. **Two findings of the part-2 run's report** (`records/cc/reports/cc_report_documentation_fixes_part2_2026_12_08.md`
+    §6), both checked at the file, both to the next gathered specification-edit run: (A) edit 4 added *"Every part of
+    the file has since been through a ratification act"* to the L2 file's banner (its line 16), a bare *part* in the
+    sense *portion*, a new collision that `docs/rules/conventions.md` forbids (its lines 49, 58 and 74 to 75); the
+    wording was ours. The same bare *part* in the block below it (line 20) is older. (B) British spellings
+    (*normalised*, *normalisation*, *normaliser*, *normalisers*) at ten lines of the L2 file: 1499, 1500, 1501, 1506,
+    1517, 1713, 1750, 1759, 1776 and 2452, against the American English of `docs/rules/conventions.md` line 8; older
+    text. Whether OI-229 (the reserved-word cleanup) covers spelling is not checked.
+12. **The standing landing run is out of date under R3:** `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`
+    does not take `records/cowork/progress.md` into its landing set (§1 check 4 would report it and not stage it), and
+    its §2 reads the newest handoff entry, which no longer exists. Until it is brought up to date, the Cowork files are
+    landed by the first act of a dispatch written for the step, as in the two documentation-fix runs of 2026-12-08.
 
 ### For the measurement-design phase
 
