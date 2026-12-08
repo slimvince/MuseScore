@@ -12,8 +12,8 @@
 > ruling record it names (Rulings 12 to 17, `records/cowork/rulings/`, 2026-11-13 and 2026-11-14); one that says
 > *staleness fix shown* marks a correction the writing side made and showed the user without a question (the user's
 > rule of 2026-09-22). Statements under *Statements added by the L3 family rulings* carry no L3-S number. The open
-> questions of §4 stand with their ANSWERED marks where a ruling answered them (OQ-L3-2, OQ-L3-3, OQ-L3-4, OQ-L3-5, OQ-L3-6, OQ-L3-7, OQ-L3-8 and OQ-L3-10) and open
-> otherwise. Apart from the wordings marked *text ratified*, nothing in this file is ratified; the ratification act
+> questions of §4 stand with their ANSWERED marks where a ruling answered them (OQ-L3-1, OQ-L3-2, OQ-L3-3, OQ-L3-4, OQ-L3-5, OQ-L3-6, OQ-L3-7, OQ-L3-8 and OQ-L3-10) and open
+> otherwise. (was: "(OQ-L3-2, OQ-L3-3, OQ-L3-4, OQ-L3-5, OQ-L3-6, OQ-L3-7, OQ-L3-8 and OQ-L3-10)"; staleness fix shown, ratification_surfaces/cowork_coherence_review_edit_list_wordings_surface_2026_12_07.md §24.8, following records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) Apart from the wordings marked *text ratified*, nothing in this file is ratified; the ratification act
 > over the file is the user's, on a decision surface over this text.
 >
 > **★ THE L3 RATIFICATION ACT, 2026-11-29, SURFACE BY SURFACE — added by the applier run on
@@ -26,9 +26,11 @@
 > ruling), `…_surface_10_sitting.md`, `…_surface_11_part_1_sitting.md` and `…_surface_11_part_2_sitting.md`. The
 > amendments and staleness fixes those records name are written in place by the applier runs on
 > `records/cowork/edit_lists/edit_list_l3_act_first_surface_9_2026_11_30.md` and on the list named above, each mark
-> naming the record that ordered it, every former wording kept (#12). **One sentence is held out:** L3-S30's Defense
-> sentence on `V6 V65` stays as written and unratified, and goes with audit finding 9 to the whole-architecture
-> coherence review (face (f) Ruling 1). The *Ruled* lines beside L3-S11 and L3-S13 that say those statements stand as
+> naming the record that ordered it, every former wording kept (#12). **One sentence was held out, and is now
+> ratified:** L3-S30's Defense sentence on `V6 V65` stayed as written and unratified at the act, and went with audit
+> finding 9 to the whole-architecture coherence review (face (f) Ruling 1). There it was corrected and ratified with the
+> rest of L3-S30 (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md`).
+> (was: "**One sentence is held out:** L3-S30's Defense sentence on `V6 V65` stays as written and unratified, and goes with audit finding 9 to the whole-architecture coherence review (face (f) Ruling 1)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 4) The *Ruled* lines beside L3-S11 and L3-S13 that say those statements stand as
 > derived until ratified with them are discharged by face (b) Ruling 1. The sentences above that say nothing in this
 > file is ratified are kept as the record of the state before the act. (added; staleness fix, not shown, under the user's rule of 2026-09-22; records/cowork/edit_lists/edit_list_l3_act_second_2026_11_30.md, Edit 60)
 
@@ -53,7 +55,7 @@ tonality; *bar* is the metric unit; bare *score* is a musical score, and the num
 | **Event, onset, release, change point, slice, sounding set** | As IC-L1 §0 defines them. A change point is an onset or release of an eligible event. A slice is the half-open stretch between consecutive change points. |
 | **Working span** | The stretch of music the caller asks the analysis to read (IC-L1 S-32; L2-S48). When L3 asks for more music, the layers beneath read and publish over an enlarged span; L3 reads that publication as evidence, and L3's working span stays the caller's, the only span L3 publishes over (L3-S40). (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 3) |
 | **Harmonic span** (or *span*) | One stretch of L2's segmentation, carrying one tonality and one chord (charter; IC-L2 §0). |
-| **Chord, as L2 decides it** | Four fields (IC-L2 §0): **degree** (with alteration), **quality**, **figure** (which chord member is in the bass, together with the seventh or other added members), **applied target** (a chain, possibly empty). |
+| **Chord, as L2 decides it** | Four fields (IC-L2 §0): **degree** (with alteration; in a minor tonality the steps are counted on the natural-minor collection, and a raised sixth or seventh degree carries ♯), **quality**, **figure** (which chord member is in the bass; whether the chord has a seventh is its quality), **applied target** (a chain, possibly empty; each target is read as a temporary tonic in the mode of its own quality). (was: "Four fields (IC-L2 §0): **degree** (with alteration), **quality**, **figure** (which chord member is in the bass, together with the seventh or other added members), **applied target** (a chain, possibly empty)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md, Ruling 1, for the degree and the applied target; staleness fix shown, ratification_surfaces/cowork_coherence_review_edit_list_wordings_surface_2026_12_07.md §14.2, following records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md, Ruling 1, for the figure; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 4) |
 | **Structural bass** | The chord member L2's figure names as the bass of a span. By L2-S28 it is not necessarily the lowest pitch sounding at any slice of the span. |
 | **Assignment, elaboration relation** | L2's per-event, per-span decision: chord tone, or elaboration with one of passing, neighbour, suspension, anticipation, appoggiatura, escape tone, pedal point, or unclassified elaboration (L2-S8). |
 | **Reading, principal reading, rival** | A reading is one complete candidate answer of L2 for the working span. The principal reading is the one L2 commits. A rival is an alternative L2 publishes beside it (L2-S40 to L2-S42). |
@@ -195,22 +197,20 @@ projection.**
   two; exemplar 3 writes chains of depth one, such as `V(4)/iv` and `#viio6/iv` [FACT at the file].
 - *Source class.* Given — charter (the transposition). Derived (spelling, the chain order, the
   projection).
-- *Status.* Settled in shape. **Open** on one input: how a degree numeral in the minor mode reads the
-  sixth and seventh degrees (OQ-L3-1).
+- *Status.* Settled. OQ-L3-1 is answered: in a minor tonality L2's degree counts its steps on the
+  natural-minor collection, a raised sixth or seventh carrying ♯, and an applied chord's target is read
+  in the mode of its own quality (finding 4 part (i) record, Ruling 1). (was: "Settled in shape. **Open** on one input: how a degree numeral in the minor mode reads the sixth and seventh degrees (OQ-L3-1)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 4)
 - *Premise.* L2's degree field, with its alteration, names one scale step against one reference
-  collection. **False-negative path:** IC-L2 defines the degree as *"the scale step of the chord's root
-  relative to the span's tonality, with any chromatic alteration, such as ♭II or ♯IV"* (IC-L2 §0). In
-  the composite minor, whose sixth and seventh degrees *"may each be raised or not"* (L2-S21), the file
-  does not say which form an unaltered VI or VII names. Exemplar 3 writes `viio/VII` (an applied chord
-  whose target is an unaltered VII) and `#viio` in C minor, in the same bar [FACT at the file]. That
-  shows a tradition in which unaltered VII is the lowered form and `#` marks the raised one, but it
-  fixes nothing for L2's field. A wrong reading here moves a root by a
-  semitone. It is written as OQ-L3-1, naming IC-L2 §0 and L2-S21, and is not filled.
+  collection. **False-negative path:** an applied chord whose target is neither a major nor a minor
+  chord: its mode is not settled (finding 4 part (i) record, Ruling 1, item 3), so where the next
+  degree of the chain depends on that mode, the root is not fixed by IC-L2 §0. The minor-mode reading of the sixth and seventh degrees, the
+  path written here before, is settled at IC-L2 §0 by that ruling (OQ-L3-1, answered). (was: "IC-L2 defines the degree as *"the scale step of the chord's root relative to the span's tonality, with any chromatic alteration, such as ♭II or ♯IV"* (IC-L2 §0). In the composite minor, whose sixth and seventh degrees *"may each be raised or not"* (L2-S21), the file does not say which form an unaltered VI or VII names. Exemplar 3 writes `viio/VII` (an applied chord whose target is an unaltered VII) and `#viio` in C minor, in the same bar [FACT at the file]. That shows a tradition in which unaltered VII is the lowered form and `#` marks the raised one, but it fixes nothing for L2's field. A wrong reading here moves a root by a semitone. It is written as OQ-L3-1, naming IC-L2 §0 and L2-S21, and is not filled."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 4)
 - *Falsifier.* CODE. **Observable:** roots of applied and minor-mode chords. **Decision rule:**
   falsified if the root of V7/IV/III in C minor is not E♭ (the dominant of A♭, which is the subdominant
   of E♭, the mediant of C minor);
-  if a spelled root is replaced by an enharmonic equivalent; or if the published pitch class is not the
-  spelled root's projection. **Not falsified by:** two different spelled roots that share one pitch
+  if a spelled root is replaced by an enharmonic equivalent; if the published pitch class is not the
+  spelled root's projection; or if, in C minor, the root of `VII` is not B♭, of `#viio` not B, of
+  `viio/VII` not A, or of `#viio6/iv` not E. (was: "or if the published pitch class is not the spelled root's projection."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 4) **Not falsified by:** two different spelled roots that share one pitch
   class in two different spans.
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_chord_symbol_sitting.md, Ruling 1).* Stands as derived.
   > L3's chord symbol publishes the root spelled — the span's spelled tonic transposed by the degree's diatonic interval, the degree's alteration applied, applied chains resolved from the far end (L3-S2) — with the pitch class the charter names published in the same item as its projection.
@@ -382,8 +382,8 @@ absent phrase end.**
   phrase signal, so an absent flag is never read as an absent boundary"* [RULED — IC-L1 beside S-39,
   Ruling 48]. A candidate set restricted to flagged positions would read absence as absence. All
   change points are therefore candidates, which also matches the charter's L1 construction, where the
-  candidate set is exhaustive so that *"a real harmony change can never be missed"* [RULED — charter,
-  L1]. The exemplars show phrase ends at positions with almost no notated cue: exemplar 3's `}{` at
+  candidate set is exhaustive over the sounding set, so that *"no change in the sounding set is ever
+  missed"* [RULED — charter, L1]. (was: "where the candidate set is exhaustive so that *"a real harmony change can never be missed"* [RULED — charter, L1]."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_13_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 4) The exemplars show phrase ends at positions with almost no notated cue: exemplar 3's `}{` at
   bar 12 beat 3 and exemplar 1's `}{` at bar 42 (L3-S11) [FACT at the files]. The ground truth also
   writes a phrase boundary where the harmony does not change [RULED — charter, DP-J]. Exemplar 1 bar 58
   shows it: a bare `{` with no chord, inside a span of V [FACT at the file]. So phrase-end candidates
@@ -686,19 +686,25 @@ record, Ruling 2).** (was: "which carries a named reason ("not computable: no la
 **L3-S17. The cadence type is a view of the defining features under a declared vocabulary. No cadence vocabulary is principal at L3 (OQ-L3-2 ANSWERED — cadence-type record,
 Ruling 2).** (was: "Which vocabulary is principal is not decided here (OQ-L3-2 ★)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_type_sitting.md, Ruling 2; staleness fix shown, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_third_sitting.md) **View (i) is named for its criterion, the bass-derived inversion. Where a vocabulary's own definition of perfect and imperfect needs the melody, view (i) publishes what the bass-derived inversion establishes (for example, a root-position authentic progression) and gives that vocabulary's perfect/imperfect subtype as *type not computable*, with the reason that view (i) does not read the highest sounding pitch. It never publishes it as that vocabulary's perfect or imperfect type.** (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md, Ruling 4) **Every type of the declared vocabularies is a
 deterministic function of L3-S16's features, and a type that cannot be computed carries a named reason.
-The cases where the traditions disagree are named, not settled.**
+The cases where the traditions disagree are named, not settled.** **Three cadence vocabularies are declared: Caplin's typology, as Sears
+states it; that of Aldwell, Schachter and Cadwallader, *Harmony and Voice Leading* (2011); and that of Illescas,
+Rizo and Iñesta (2007, Table 4). Every type of each is computed from L3-S16's features under rules R1 to R6. The
+rules and each vocabulary's definitions stand beside this statement.** (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Rulings 1 and 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5)
 - *Defense.* The traditions differ on what is a cadence at all. A published chorale study uses perfect
   authentic, imperfect authentic, half, Phrygian, plagal, deceptive, a reinstated *subdominant stop*,
   and *no cadence*. It states that readers with Schenkerian leanings may deny that the subdominant
-  stop, the plagal and the deceptive are cadences [FACT (relayed, 08) — de Clercq, pp. 194, 200]. A
+  stop, the plagal and the deceptive are cadences [FACT at the paper — de Clercq, pp. 194, 195, 200]. A
   perceptual study uses Caplin's categories, perfect authentic, imperfect authentic, half, deceptive
-  and evaded [FACT (relayed, 08) — Sears et al. 2018, §5.1]. A rule-based system uses perfect authentic,
-  imperfect, interrupted, plagal, dominant half and subdominant half [FACT (relayed, 08) — Illescas et
-  al., Table 4]. The disagreement the exemplars show is the inverted dominant. Exemplar 1 bar 4 carries
-  `V6 V65 I}`, a phrase end with no cadence label [FACT at the file]. Under the American textbook
-  convention an inverted V–I close is an imperfect authentic cadence, while Caplin's theory requires a
-  root-position dominant for an authentic cadence [THEORY — Kostka & Payne; Caplin 1998; neither
-  fetched]. This is DP-N's shape. *"The three readings are different theoretical claims about the same
+  and evaded [FACT at the paper — Sears et al. 2018, §2 and Table 1]. Caplin's typology is read
+  through Sears's thesis, which gives it as its Table 2.1 and requires the dominant and the tonic of an
+  authentic cadence both in root position [FACT at the thesis — Sears 2016, Table 2.1, pp. 54 to 57,
+  quoting Caplin 2004, p. 70]. A rule-based system uses perfect authentic, imperfect, interrupted,
+  plagal, dominant half and subdominant half [FACT at the paper — Illescas et al., Table 4]. The
+  disagreement the exemplars show is the inverted dominant. Exemplar 1 bar 4 carries `V6 V65 I}`, a
+  phrase end with no cadence label [FACT at the file]. Aldwell, Schachter and Cadwallader (2011) define
+  perfect and imperfect by the soprano over root-position V–I and treat V4/2–I6 as a means of evading an
+  authentic cadence (pp. 117, 128, 151); that an inverted V–I is an imperfect authentic cadence is
+  attributed to Kostka and Payne, not fetched. (was: "stop, the plagal and the deceptive are cadences [FACT (relayed, 08) — de Clercq, pp. 194, 200]. A perceptual study uses Caplin's categories, perfect authentic, imperfect authentic, half, deceptive and evaded [FACT (relayed, 08) — Sears et al. 2018, §5.1]. A rule-based system uses perfect authentic, imperfect, interrupted, plagal, dominant half and subdominant half [FACT (relayed, 08) — Illescas et al., Table 4]. The disagreement the exemplars show is the inverted dominant. Exemplar 1 bar 4 carries `V6 V65 I}`, a phrase end with no cadence label [FACT at the file]. Under the American textbook convention an inverted V–I close is an imperfect authentic cadence, while Caplin's theory requires a root-position dominant for an authentic cadence [THEORY — Kostka & Payne; Caplin 1998; neither fetched]."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5) This is DP-N's shape. *"The three readings are different theoretical claims about the same
   notes … A framework that picked one silently would be deciding a question of theory on no evidence"*
   [RULED — charter, DP-N, by analogy]. Publishing the features and the type as a view keeps every
   tradition's type recoverable from one fact, as the chord symbol keeps the chord.
@@ -708,7 +714,10 @@ The cases where the traditions disagree are named, not settled.**
   **False-negative path:** a type whose definition needs something none of the features holds, such as
   the evaded cadence's expectation (L3-S16's premise), or a half cadence that Caplin distinguishes from
   a mere dominant arrival by the presence of a cadential progression before it [THEORY — Caplin 1998; no
-  source fetched]. Feature (2)'s pre-dominant span holds the latter. The former stays a named reason.
+  source fetched]. Feature (2)'s pre-dominant span holds the latter. The former stays a named reason. The source read marks a dominant
+  arrival by an inverted V or a V7 [FACT at the thesis — Sears 2016, Table 2.1], which feature (2)
+  holds; whether Caplin also requires a cadential progression before a half cadence stays as written
+  above, its source not read. (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5)
 - *Falsifier.* CODE. **Observable:** the type against the features. **Decision rule:** falsified if
   two cadences with identical features receive different types under one vocabulary, or if a type
   depends on anything but the features. **Not falsified by:** two vocabularies giving different types
@@ -727,6 +736,91 @@ The cases where the traditions disagree are named, not settled.**
   > **d.** Rows 8.37 (i) and 8.38 (i): follow from Ruling 1c of the 2026-11-03 cadence-features record.
 - *Beside L3-S17 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_type_sitting.md, Ruling 3).*
   > **e.** Rows 7.109, 7.110 (i), 7.111, 7.113, 7.114 (i) and 7.97 (i) **ADOPTED — proposed** as types or rules of the declared vocabularies; each wording written from its source when that vocabulary is declared.
+  >
+  > *Placed (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2):* Row 7.109, the half cadence, is a type in all three declared
+  > vocabularies. Row 7.110 (i), an inverted or seventh dominant as a half cadence, holds for Illescas, is
+  > Caplin's *dominant arrival* rather than his half cadence, and is not computable under
+  > Aldwell–Schachter–Cadwallader (R3). Row 7.111, the Phrygian, is a type of its own only in
+  > Aldwell–Schachter–Cadwallader; the other two publish the same case as a half cadence. Row 7.113, the
+  > deceptive, is a type in all three (Illescas calls it *Interrupted*). Row 7.114 (i), the plagal, is a
+  > type in Aldwell–Schachter–Cadwallader and Illescas, and Caplin has none.
+  > Row 7.97 (i), no seventh required, holds in all three. (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5)
+- *Beside L3-S17 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5).*
+  > **Six rules govern how every declared vocabulary's types are computed from L3-S16's features**, ratified as a
+  > derivation from what was already ruled:
+  > - **R1. Every type is named with its vocabulary**, as *Caplin: perfect authentic*, never as a bare *perfect
+  >   authentic*. Two of the sources use the same names for different things: Illescas's *Perfect authentic* needs
+  >   neither root position nor 1̂, and his *Imperfect* is vii°→I. Without the prefix, two implementations could
+  >   publish different types from identical features by name alone (the external audit of 2026-11-27, finding 4).
+  > - **R2. A cadence that matches no type of a vocabulary is published as "none of this vocabulary's types"**,
+  >   never as *type not computable*. L3-S17 already separates "not computable" (a missing feature) from a computed
+  >   answer, and de Clercq's NC is this answer under another name.
+  > - **R3. Where the source read does not state a case, the type is "type not computable: the source read does not
+  >   state this case"**, and is never filled by analogy (#1, #18; *"written from sources actually read"*, the
+  >   cadence-type record's Ruling 1, beside this statement above).
+  > - **R4. In view (i), any type whose source definition needs the top degree is published as what the progression
+  >   establishes**, with the melody-dependent type marked *type not computable: view (i) does not read the highest
+  >   sounding pitch*. This is the sentence L3-S17 already carries for the perfect/imperfect split (Ruling 4 of the
+  >   face (c) record), applied to the one other type that needs the melody, Caplin's deceptive cadence.
+  > - **R5. Types defined by what the music does instead of arriving** (Caplin's evaded and abandoned cadences) are
+  >   *type not computable* until OQ-L3-5, as ruled for the evaded cadence (the cadence-type record's Ruling 3, item
+  >   c, beside this statement above).
+  > - **R6. Degrees are read in the arrival span's tonality, as L2 decides it**
+  >   (L3-S16, feature (2)). So a tonicized IV that L2 does not read as a new key is IV, which is how de Clercq
+  >   hears his subdominant stop.
+- *Beside L3-S17 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5).*
+  > **L3 declares three cadence vocabularies, each type a function of L3-S16's features under rules R1 to R6, as the
+  > tables below give them.** "V" means dominant harmony, as a triad or a seventh chord, unless the source says
+  > otherwise [reading: Sears 2016, p. 57, speaks of the dominant harmony; Aldwell–Schachter–Cadwallader, p. 122,
+  > puts V7 in authentic cadences]. Two further candidates are carried, not declared (OQ-L3-2).
+  >
+  > **1. Caplin's typology, as Sears states it** (Sears 2016, Table 2.1 and pp. 54 to 57; Sears and others 2018, §2
+  > and Table 1).
+  >
+  > | Type | Penultimate → arrival | Top degree (view (ii)) |
+  > |---|---|---|
+  > | Perfect authentic | V in root position → I in root position | 1̂ |
+  > | Imperfect authentic | the same | 3̂ or 5̂ |
+  > | Half | arrival a root-position V triad | 5̂, 7̂ or 2̂ (any member, so never decisive) |
+  > | Dominant arrival (a failed cadence) | arrival an inverted V, or a V7 | 4̂, 5̂, 7̂ or 2̂ (any member) |
+  > | Deceptive (a failed cadence) | V in root position → an arrival that is neither a root-position I nor a dominant | 1̂ or 3̂ |
+  > | Evaded, abandoned | not computable (R5) | — |
+  >
+  > Root-position V–I with a top degree other than 1̂, 3̂ or 5̂ gets "none" (Sears 2016, p. 57: then *"not an authentic
+  > cadence"*). Under view (i), root-position V→I is published as *authentic, root position*, and V→non-tonic as
+  > *dominant to a non-tonic arrival*, with the perfect/imperfect and deceptive types not computable (R4).
+  >
+  > **2. Aldwell, Schachter and Cadwallader, *Harmony and Voice Leading*, 4th edition (2011).**
+  >
+  > | Type | Penultimate → arrival | Top degree (view (ii)) |
+  > |---|---|---|
+  > | Perfect authentic | V → I, both in root position | 1̂ |
+  > | Imperfect authentic | the same | 3̂ or 5̂ |
+  > | Half (semicadence) | arrival a root-position V | — |
+  > | Phrygian (a half cadence) | IV6 → V, in minor | — |
+  > | Plagal | IV → I | — |
+  > | Deceptive | V → VI | — |
+  >
+  > Phrygian takes precedence over Half, being its named special case (pp. 200–201). V4/2→I6 gets "none" (p. 151).
+  > Every other inverted V→I, an arrival on an inverted V, and a leading-tone chord → I are *not computable* (R3: no
+  > page read states them). Its capitals cover both qualities, so IV→I takes in iv→i and V→VI takes in V→vi
+  > [reading, from its notation].
+  >
+  > **3. Illescas, Rizo and Iñesta (2007), Table 4.** Read on the penultimate chord's and the arrival's degrees and
+  > qualities alone; inversion and melody play no part, so every type is computable in view (i).
+  >
+  > | Type | Penultimate → arrival |
+  > |---|---|
+  > | Perfect authentic | V → I or i |
+  > | Imperfect | vii → I; vii° → i |
+  > | Interrupted | V → vi or VI |
+  > | Plagal | IV, iv, VI, vi, ii° or ii → I or i |
+  > | Dominant half cadence | I, i, II, ii, III, iii, IV, iv, VI or vi → V, v, vii or vii° |
+  > | Subdominant half cadence | I, i, ii, III, iii, IV, iv, VI or vi → II, IV, iv, VI or vi |
+  >
+  > Lower case marks a minor chord and ° a diminished one, and a chord's degree is its root's degree (Definition
+  > 2.16). Table 4 writes *vii→I* without the diminished mark its *vii°→i* carries; the leading-tone triad is read as
+  > meant in both modes [reading, a slip in the table].
 
 **L3-S18. At a phrase end where no type of the declared vocabulary applies, the cadence field is
 published as *no cadence* with its reason. That is distinct from *type not computable*, which states
@@ -1040,7 +1134,10 @@ names when it asks for one.**
 **L3-S28. L3 publishes a second figured bass, at the continuo grain, named apart from the span figure of L3-S25.
 Under every bass note, passing bass notes included, it gives what actually sounds above it. It is read off the
 spelled intervals above the lowest sounding pitch that L1 publishes at every slice, and written by L3-S26's
-accidental rule and L3-S27's full-figure rule. L3 does not compute that interval content itself. The span figure of
+accidental rule and L3-S27's full-figure rule. L3 does not compute that interval content itself. Where the sound above one
+bass note changes while the bass note is held, it carries a succession of continuo-grain figures, one for each slice
+over which it sounds, each placed at its slice's start and lasting its slice's duration; merging equal neighbouring
+figures is a view (L3-S27).** (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) **The span figure of
 L3-S25 is unchanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was: "A figured bass at the continuo grain, where every bass note including passing bass notes is figured by the sonority actually sounding above it, needs the spelled interval content above the lowest sounding pitch at every slice. No layer beneath publishes it. L3 does not compute it, and the want is OQ-L3-7, naming IC-L1 S-49 and S-50."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17)
 - *Defense.* IC-L1 publishes the interval content above the lowest sounding pitch only at the two
   slices of a cue, Y and Z, as unspelled semitone distances [RULED — IC-L1 S-49], and the lowest
@@ -1058,8 +1155,8 @@ L3-S25 is unchanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was
 - *Source class.* Given — IC-L1 (the spelled intervals above the lowest sounding pitch at every slice, which IC-L1 gains by the
   figured-bass record, Ruling 1) and IC-L2 (the precedent). Derived (the continuo-grain figure written from them). (was: "Given — IC-L1 (what is published) and IC-L2 (the precedent). Derived (the want)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17)
 - *Status.* Settled (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1). The record gives the output no name beyond *"named apart
-  from the span figure"*, and does not state whether a bass note held under moving upper voices carries one figure or
-  one at each slice. No staged case of a figured passing bass note was met (OQ-L3-14, which the record carries as a
+  from the span figure"*. A bass note held under moving upper voices carries a succession of figures, one for each
+  slice over which it sounds (finding 4 parts (iii) and (iv) record, Ruling 2; the statement above). (was: ", and does not state whether a bass note held under moving upper voices carries one figure or one at each slice."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) No staged case of a figured passing bass note was met (OQ-L3-14, which the record carries as a
   measurement matter). (was: "**Open** (OQ-L3-7)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17)
 - *Premise.* The continuo grain is part of what the charter's *figured bass* means. **False-negative path:** the charter means
   only the span figure. The second output is then an addition to L3's *Publishes* list, which the figured-bass record
@@ -1067,8 +1164,10 @@ L3-S25 is unchanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was
 - *Falsifier.* CODE. **Observable:** L3's figured bass inputs and outputs. **Decision rule:** falsified if L3 computes interval
   content over the sounding set itself; if a bass note, a passing bass note included, carries no continuo-grain figure;
   if a continuo-grain figure differs from the spelled intervals L1 publishes above the lowest sounding pitch, as written
-  by L3-S26's and L3-S27's rules; if the two figured basses are published under one name; or if adding the
-  continuo-grain output changes any span figure of L3-S25 (the same music analysed with and without it). **Not
+  by L3-S26's and L3-S27's rules; if the two figured basses are published under one name; if adding the
+  continuo-grain output changes any span figure of L3-S25 (the same music analysed with and without it); or if a held
+  bass note over which the sound changes carries one continuo-grain figure only, or a figure at a slice that differs
+  from that slice's spelled intervals. (was: "or if adding the continuo-grain output changes any span figure of L3-S25 (the same music analysed with and without it)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) **Not
   falsified by:** L3 computing an interval between two events that L2's facts name, such as a suspended event and the
   structural bass (L3-S25). (was: "CODE. **Observable:** L3's figured bass inputs. **Decision rule:** falsified if L3 computes interval content over the sounding set itself. **Not falsified by:** L3 computing an interval between two events that L2's facts name, such as a suspended event and the structural bass (L3-S25)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17) **Not falsified by:** an empty figure under a bass note with nothing sounding above it. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_e_sitting.md, Ruling 2)
 
@@ -1109,8 +1208,8 @@ It does not republish the segmentation.** (was: "Per phrase unit it adds the ser
   differ in harmonic rhythm enough that a published detector changes its beat unit from the quarter for
   Haydn to the eighth for Bach *"to cope with the faster harmonic rhythm"* [FACT (relayed, 08) — Bigo et
   al. 2018, §2.3]. The change classes are published separately because analysts differ on what counts
-  as a change. Exemplar 1 bar 4 writes `V6 V65`, a figure-only change, where exemplar 2 writes one
-  `V6/5` [FACT at the files; L2-S14]. A single count would choose one definition. Referencing L2's
+  as a change. Exemplar 1 bar 4 writes `V6 V65`, a change of quality over the same bass, where
+  exemplar 2 writes one `V6/5` [FACT at the files; L2-S14]. (was: "Exemplar 1 bar 4 writes `V6 V65`, a figure-only change, where exemplar 2 writes one `V6/5` [FACT at the files; L2-S14]."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) A single count would choose one definition. Referencing L2's
   boundaries rather than restating them follows the one-producer rule: *"published exactly once, on the
   producing layer's output surface; consumers read, never re-derive"* [RULED — pack principles,
   fact-publication corollary; D-100].
@@ -1453,6 +1552,15 @@ measurement-design stage's (OQ-L3-12).
   > per-voice half is the axis's. With this, L3's *Consumes* line names one fact of the axis, so the tension the
   > Defense above quotes from beside L2-S24 is settled for this one fact only; whether the spine may read any other
   > fact of the axis stays with the whole-architecture coherence review.
+- *Beside L3-S42 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) — the entry above settled.*
+  > The question the entry above leaves to the whole-architecture coherence review, whether the spine may read any
+  > other fact of the voice-leading axis, is settled: a fact, read or derived, that helps the spine is made available
+  > to it where it is already produced, by naming it in the reading layer's *Consumes* line; where nothing produces it
+  > yet, whether it could be produced is investigated. Two qualifications go with it. A fact built from L2's own
+  > decision is not handed back to L2 after that decision, which would be circular; where such a fact would help, it
+  > is weighed inside L2's one decision. And a fact made available carries weight only once a held-out measurement
+  > shows that it improves the reading. No *Consumes* line changes by this settlement: L3 still reads the three
+  > per-voice profiles and no other fact of the axis. It opens no investigation now. The entry above stays as written.
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_04_l3_fit_and_rest_sitting.md, Ruling 1).* Stands as derived.
   > **The statements, as ratified (the derivation's wording, unchanged; …):**
 
@@ -1469,6 +1577,15 @@ ruling, and each carries the question it would ask.
   mode whose sixth and seventh degrees *"may each be raised or not"*. Neither says which form an
   unaltered VI or VII names. *The input-contract statements concerned:* IC-L2 §0 (the Chord row) and
   L2-S21. A root computed under the wrong convention is a semitone off.
+
+  **ANSWERED (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6):**
+  > 1. In a minor tonality, L2's degree field counts its scale steps on the natural-minor collection, the collection of the
+  >    tonality's key signature. In C minor, `VII` is B♭ and `VI` is A♭.
+  > 2. A raised sixth or seventh degree carries the alteration ♯ (`#vio` is A, `#viio` is B in C minor); it is a form of
+  >    the minor mode, not a change of tonality (L2-S21).
+  > 3. An applied chord's target is read as a temporary tonic in the mode of its own quality, major for a major chord and
+  >    minor for a minor one (`#viio6/iv` is E, `viio/VII` is A in C minor). A target that is neither a major nor a minor
+  >    chord is not settled by this ruling.
 - **OQ-L3-2 ★ (face (c); L3-S17) — the principal cadence vocabulary.** *Question for the user:* which
   theory of cadence names the principal type? The candidates are Caplin's typology, which needs a
   root-position dominant for an authentic cadence and has an evaded category; the American textbook
@@ -1481,6 +1598,13 @@ ruling, and each carries the question it would ask.
   > **No cadence vocabulary is principal at L3. Every declared vocabulary's types are published side by side, each a view of L3-S16's features; which vocabulary a display shows first is a presentation setting, not an analysis decision.**
   >
   > - **NOT decided:** which vocabularies are declared, and each one's definitions (written from sources actually read, surface §A.5).
+  >
+  > *Answered (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2):* L3 declares three cadence vocabularies, each type a function of L3-S16's
+  > features under rules R1 to R6: Caplin's typology, as Sears states it; Aldwell, Schachter and Cadwallader, *Harmony
+  > and Voice Leading*, 2011; and Illescas, Rizo and Iñesta 2007, Table 4. Each one's definitions stand beside L3-S17.
+  > **Carried, not declared:** de Clercq's chorale vocabulary (its six core types are defined by reference to textbooks
+  > he does not name), and the inverted-dominant convention attributed to Kostka and Payne (not held); each is declared
+  > only when its source is read. (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6)
 - **OQ-L3-3 ★ (face (b); L3-S8, L3-S11) — a phrase end with no notated cue.** *Question for the user:*
   the charter says *"the span's boundaries come from the notated cues, and the cadence is aligned to
   them"*. At an elided cadence such as exemplar 1 bar 42 or exemplar 3 bar 12 beat 3, the only notated

@@ -51,7 +51,7 @@ the metric unit. The numerical sense of "score" is always written *candidate sco
 | **Harmonic span** (or just *span*) | The charter's unit of L2's segmentation: a stretch of the working span between two boundaries, carrying one tonality and one chord. The input contract names it the same way ("L2's harmonic span", IC §0). |
 | **Boundary** | A change point that L2 decides is the start of a new harmonic span. By the charter, the boundaries are a subset of L1's change points, plus the two span edges. |
 | **Tonality** | Tonic, with its spelling, and mode. |
-| **Chord** (as L2 decides it) | Four fields, following the charter. **Degree**: the scale step of the chord's root relative to the span's tonality, with any chromatic alteration, such as ♭II or ♯IV. **Quality**: major, minor, diminished, augmented, and the seventh-chord and augmented-sixth qualities. **Figure**: which chord member is in the bass, together with the seventh or other added members. **Applied target**: for an applied chord (V/V, viiø7/ii), the degree it is applied to, possibly recursively (V7/IV/III). |
+| **Chord** (as L2 decides it) | Four fields, following the charter. **Degree**: the scale step of the chord's root relative to the span's tonality, with any alteration, such as ♭II or ♯IV. In a minor tonality the steps are counted on the natural-minor collection, the collection of the tonality's key signature; a raised sixth or seventh degree carries the alteration ♯ (as ♯VI or ♯VII), and is a form of the minor mode, not a change of tonality (L2-S21). (was: "the scale step of the chord's root relative to the span's tonality, with any chromatic alteration, such as ♭II or ♯IV."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) **Quality**: major, minor, diminished, augmented, and the seventh-chord and augmented-sixth qualities. **Figure**: which chord member is in the bass (L2-S28). Whether the chord has a seventh is its quality, so a seventh chord's inversion symbol (65, 43, 42) is read off quality and figure together. (was: "which chord member is in the bass, together with the seventh or other added members."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) **Applied target**: for an applied chord (V/V, viiø7/ii), the degree it is applied to, possibly recursively (V7/IV/III); each target is read as a temporary tonic in the mode of its own quality, major for a major chord and minor for a minor one. (was: "possibly recursively (V7/IV/III)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_i_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) |
 | **Chord tone / elaboration** | A sounding event within a span is a chord tone of that span's chord or an elaboration. The elaboration relations L2 admits are passing, neighbour, suspension, anticipation, appoggiatura, escape tone, pedal point, and an explicit unclassified elaboration (L2-S8). (was: "The charter's elaboration relations are passing, neighbour, suspension and anticipation."; cowork_rulings_2026_10_05_l2_elaboration_relations_sitting.md, Ruling 1) |
 | **Assignment** | The chord-tone or elaboration decision for one event within one span, with its relation where it is an elaboration. |
 | **Reading** | One complete candidate answer for the working span. It consists of a segmentation into harmonic spans, and per span a tonality, a chord, and an assignment for every event sounding in it. |
@@ -548,8 +548,10 @@ chord or after it.**
   [RULED — IC, beside S-28, Ruling 55].
 - *Source class.* Given — charter (repeated by the input contract).
 - *Status.* Settled.
-- *Premise.* The change-point set is exhaustive, so no real harmony change falls between change
-  points. **False-negative path:** none by construction [RULED — charter, L1 "Why a layer"; IC S-26].
+- *Premise.* The change-point set is exhaustive over the sounding set, so no change in the sounding set falls
+  between change points [RULED — charter, L1 "Why a layer"; IC S-26]. **False-negative path:** an analyst's
+  boundary at a position where nothing begins or ends (IC-L1 S-26's bar line inside a tie, or a held sound read
+  anew); L2 cannot place a boundary there. Counted by OQ-L2-1. (was: "The change-point set is exhaustive, so no real harmony change falls between change points. **False-negative path:** none by construction [RULED — charter, L1 "Why a layer"; IC S-26]."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_13_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3)
 - *Falsifier.* CODE. **Observable:** the published boundaries. **Decision rule:** falsified if a
   boundary lies at a position that is not a change point or span edge, or if the boundary set is
   computed by a pass that does not see candidate chords. **Not falsified by:** a boundary at a change
@@ -627,16 +629,18 @@ boundary. No flag forces or forbids a boundary.**
   both wordings unchanged)".
 
 **L2-S14. Two adjacent spans never carry the same tonality and the same chord (degree, quality,
-figure and applied target all equal). A change of figure alone, such as V6 to V65, is a change of
+figure and applied target all equal). A change of figure alone, such as V to V6, is a change of
 chord and may be a boundary. A change in which notes are elaborations, with the chord unchanged, is
-not a boundary.**
+not a boundary.** (was: "such as V6 to V65"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3)
 - *Defense.* The published enumerate-then-filter system discards any interpretation in which "the
   same chord is identified in two successive slices", because another sub-segmentation covers it [FACT
   (relayed, 08) — Condit-Schultz, Ju & Fujinaga, §3.2.2, step 7]. Allowing two identical adjacent spans
   would make one musical reading appear as several rivals, which spreads its mass and breaks L2-S40.
-  Figure is a field of the charter's chord [RULED — charter], and the two published readings of
-  exemplar 1's piece disagree at bar 4 on exactly this. One writes `V6 … V65 … I` and the other
-  `V6/5 b3 I` [FACT at the files — exemplars 1 and 2]. So a figure-only boundary is a real rival. The
+  Figure is a field of the charter's chord [RULED — charter], so a change in it alone is a change of
+  chord. The two published readings of exemplar 1's piece show that a boundary over one bass is a real
+  rival: at bar 4 one writes `V6 … V65 … I` and the other `V6/5 b3 I` [FACT at the files — exemplars 1
+  and 2]. That change adds the seventh over the same bass, so it is a change of quality, not of figure
+  alone (§0; L2-S28). (was: "Figure is a field of the charter's chord [RULED — charter], and the two published readings of exemplar 1's piece disagree at bar 4 on exactly this. One writes `V6 … V65 … I` and the other `V6/5 b3 I` [FACT at the files — exemplars 1 and 2]. So a figure-only boundary is a real rival."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) The
   elaboration clause follows from the charter placing elaborations on events, not in the chord
   (L2-S1). **A consequence recorded rather than hidden:** exemplar 3's analysis writes a new label
   where a suspension resolves (`V7(4)/iv` then `V7/iv`). In L2's publication that is one span with a
@@ -1070,6 +1074,29 @@ Rulings 49 and 61).**
   harmonic layers and the axis, while neither L2's nor L3's consume line names the axis. That tension is the
   charter's own and is left for the whole-architecture coherence review the detail phase ends with (the
   2026-08-30 opening sitting, Ruling 2 item 6, as the route record relays it)."
+- *Beside L2-S24 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — the entry above settled.* The tension the entry above leaves to the coherence
+  review, whether the spine may read a fact of the voice-leading axis, is settled: a fact, read or derived,
+  that helps the spine is made available to it where it is already produced, by naming it in the reading
+  layer's *Consumes* line; where nothing produces it yet, whether it could be produced is investigated. Two
+  qualifications go with it. A fact built from L2's own decision is not handed back to L2 after that
+  decision, which would be circular; where such a fact would help, it is weighed inside L2's one decision.
+  And a fact made available carries weight only once a held-out measurement shows that it improves the
+  reading. No *Consumes* line changes by this settlement: L2 still reads no fact of the axis. It opens no
+  investigation now. The entry above stays as written.
+- *Beside L2-S24 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3).* The loss the *Premise* above declares for a voice that sounds several pitches
+  at once (no elaboration evidence for its notes) stays declared. The voice-leading axis as ratified
+  publishes nothing that gives L2 a note-to-note successor inside such a voice, so reading an axis fact
+  cannot repair it. Two possible routes to repairing it are named here: the chordal voice's highest note,
+  the rival recorded at the axis's MP-5 (its input not established among L1's facts; admitted only by
+  measurement), and the stream route of the next entry. Whether any axis fact that a spine layer could read
+  without a cycle improves that layer's reading is placed with the measurement-design phase.
+- *Beside L2-S24 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md, Ruling 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3).* Ruling 61 of the L0/L1 file (*"the analysis never inferring a line"*) governs
+  this statement as it stands, and D-389 keeps governing the typing: a notated voice is a fact, an inferred
+  line a judgment, never conflated. Stream inference is named as a candidate method for the
+  measurement-design phase, aimed at the loss declared above (keyboard writing with chords in one notated
+  voice; one notated line carrying two, as in solo string writing). Its output would be typed as a stream,
+  never as a notated voice, and it enters only if a held-out measurement shows that it improves the
+  reading. Nothing in this statement changes now.
 
 **L2-S25. Duration and metric position bear on an assignment as terms (covariates). Neither decides
 it: no duration cut and no metric position makes a note a chord tone or an elaboration.**
@@ -1476,6 +1503,13 @@ working span sum to one. No span's alternatives are normalised against each othe
   optimum [RULED — charter, L2; ledger C45]. Evidence after a moment is often the separating evidence
   [FACT — ledger C41, C2]. A model whose masses are normalised per span would let later evidence change
   which branch wins but not how much mass flows into the branch. That is the defect.
+  **A worked example, with hand-declared values** (declared for the example only, never a fitted value;
+  principle #17's desk-simulation rule): three whole readings R1, R2 and R3 with candidate scores 2.0, 1.5
+  and 1.0. At scale 1 their masses are .506, .307 and .186, and the marginal of a span found in R2 and R3
+  only is .494. At scale ½ (every score doubled) they are .665, .245 and .090, and that marginal is .335.
+  R1 wins at both scales, but the masses and the marginal differ: with a cut-off at .40 under L2-S42, the
+  span in R2 and R3 is kept at the first scale and could be withheld at the second. So the scale is part
+  of the rule (beside this statement, below). (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3)
 - *Source class.* Derived.
 - *Status.* Settled.
 - *Premise.* Whole-reading normalisation is computable (L2-S36). **False-negative path:** none on the
@@ -1491,6 +1525,14 @@ working span sum to one. No span's alternatives are normalised against each othe
   reads "L3 → L2: **Nothing.**" The framework's general admission of the act (§8.4, Δ8) is untouched."
 - *Beside L2-S35 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
   our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
+- *Beside L2-S35 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — added to the statement, written beside it and not into its bold text.* The mass of a whole
+  reading is the exponential of its candidate score divided by the scale (named in the next entry), divided
+  by the sum of the same quantity over every whole reading of the working span that the admission rule
+  admits [FACT at the papers — Masada and Bunescu, PDF p. 2, Eqs. 1–2; Sarawagi and Cohen, p. 2, Eq. 3]. A
+  span-rival's mass is the sum of the masses of the whole readings that contain it (L2-S40).
+- *Beside L2-S35 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — added to the statement, written beside it and not into its bold text.* The scale is one
+  positive number and part of the rule in the entry above; how it is fitted is stated beside L2-S38. It
+  changes the spread of the masses, never which reading carries the greatest mass.
 
 **L2-S36. The search is exact, or it prunes only by a bound that provably cannot discard a reading
 whose final candidate score could exceed a kept reading's. No beam that discards readings on partial
@@ -1562,6 +1604,13 @@ is what must give way, and that is a ruling (OQ-L2-8 ★).**
   decided." Section numbers inside these quotations are the sizing's.
 - *Beside L2-S36 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
   our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
+- *Beside L2-S36 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — in place of item (d) of the search-sizing entry above, "Limit 1 — masses", which
+  stays as written there as the former reading (#12).* "At the top effort setting, the committed reading is found
+  by the maximum, where a bound that provably cannot discard a reading that could win may prune (this
+  statement); the masses and the marginals are found by the sum over every admitted whole reading, and no
+  such bound prunes that sum. Below the top setting, a shortcut that leaves readings out of the sum is an
+  effort setting (D-035), never a quiet one; the mass it leaves out, or a bound on it, is published beside
+  the masses, as L2-S42 publishes withheld mass."
 
 **L2-S37. L2 may read L1's cadence cues as evidence only as their establishment status allows. The
 leading-tone cue (IC S-46) is *computed* and may carry load. The falling-fifth cue (IC S-45) and the
@@ -1645,6 +1694,12 @@ every recorded analyst variant as an acceptable answer. No value is given here.*
   which this statement's *Premise* names, is quoted beneath OQ-L2-13 in §4; the question stays open.
 - *Beside L2-S38 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
   our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
+- *Beside L2-S38 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3).* The scale of L2-S35's score-to-mass rule is fitted after the combination
+  weights: once they are fitted and frozen, one positive number, the scale, is fitted on held-out music that
+  took no part in fitting the weights or in evaluation, chosen to make the recorded readings as likely as
+  possible, the masses of several recorded acceptable readings counting together. Its value is not given
+  here. The scale does not make the masses calibrated: L2-S40's reliability map is still needed before a
+  mass is read as a frequency of being right.
 
 **L2-S39. A distance or profile taken from published theory (Lerdahl's tonal pitch space, Weber's
 table, a scale-degree profile) enters the candidate score as a feature whose single weight is fitted.
@@ -2012,8 +2067,10 @@ order is graded, is a question for the user (OQ-L2-16 ★).**
   harmony differs by pass. The volta's two endings are different spans, so it is expressible. A span
   *before* the junction whose reading changes because of what follows on the second pass is not.
 - *Falsifier.* CODE. **Observable:** pair terms at a junction. **Decision rule:** falsified if the span
-  after an end-repeat is scored against one predecessor only. **Not falsified by:** the two
-  predecessors' contributions being combined by a declared rule.
+  a repeat returns to is scored against one predecessor only; or if an adjacency of the written order that
+  no pass realises carries a pair term; or if a pair term at a junction enters the candidate score with a
+  weight other pair terms do not carry. (was: "falsified if the span after an end-repeat is scored against one predecessor only."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3)
+  **Not falsified by:** the two predecessors' contributions being combined by a declared rule.
 - *Ruled (cowork_rulings_2026_10_05_l2_working_order_sitting.md, Ruling 1).* Stands as derived. "For L2's
   specification, L2 decides over notated order: each notated position carries one reading, and at each
   repeat junction L1 publishes, the span on either side has one neighbour per pass, the pair terms taken
@@ -2029,6 +2086,12 @@ order is graded, is a question for the user (OQ-L2-16 ★).**
   (measurement design, the same kind as OQ-L2-7); the declared rule combining a junction span's two
   neighbours' contributions (the candidate score's detail); whether a segno or coda sign belongs with the
   junction list (the L0/L1 record's own open reading at OQ-9's answer)."
+- *Beside L2-S46 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — the second clause of the entry above settled; that entry stays as written, its
+  other two clauses still open.* The declared rule (audit finding 4): each adjacency that some pass realises,
+  as L1's junction list gives it (IC-L1 S-27, S-42), carries its own pair term, and every pair term enters
+  the candidate score once and with the same weight (L2-S31). An adjacency of the written order that no
+  pass realises, such as the last span of a first ending followed in the score by the first span of the
+  second ending, carries no pair term.
 - *Beside L2-S46's last sentence (cowork_rulings_2026_10_05_l2_working_order_sitting.md, Ruling 1; written at
   the ratification of face (h), cowork_rulings_2026_10_14_l2_face_h_ratification_sitting.md, correction 2).*
   The statement's last sentence states the question as the derivation left it. The working-order record's
@@ -2181,6 +2244,11 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   *L2-S10's share stays open (cowork_rulings_2026_10_07_l2_chord_tone_membership_sitting.md, Ruling 1):* the
   record's sentence that L2-S10's share of OQ-L2-1 stays open and commissions nothing, and the named gap it
   records for scores whose spelling was not written by a person, are quoted beside L2-S10.
+  *Unreachable positions counted apart (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_13_sitting.md, Ruling 1; wording
+  ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3):* it also lists, apart from the unreachable readings,
+  every annotated span whose start is neither a change point nor a span edge — a position no reading can
+  express — so that an unreachable position is counted separately from an unreachable reading. How such a
+  span's reading is then graded is for the measurement design to set. (Audit finding 13.)
 - **OQ-L2-2 ★ (face (a), (c); L2-S6) — modes.** *Question for the user:* does L2 admit modal readings
   (Dorian, Phrygian, Mixolydian) as tonalities, or read modal passages as major or minor with altered
   degrees, as the grading ground truth does? The literature on chorale melodies is split (L2-S6).
@@ -2323,6 +2391,11 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   setting (beside L2-S36); which dials exist and their defaults are decided when the effort setting is built
   (D-202 DEFERRED). OQ-L2-8 stays open until then. *(Recorded at the ratification of the ninth surface,
   cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 3.)*
+  *A repeat junction closes a loop (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 1, item 4;
+  wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3):* a repeat junction closes a loop in the pair
+  terms (the section's last span, or its first ending, paired with its first span), so the search is no
+  longer over a chain. Whether exact search over such loops fits is part of this question; the search sizing
+  did not count it.
 - **OQ-L2-9 (face (d); L2-S24) — successor note in a chordal voice.** L1 publishes, per notated voice,
   the relation to the preceding note and a chordal count. In a voice that sounds several pitches, no
   note-to-note successor is published. *The input-contract statements concerned:* S-50's list, with

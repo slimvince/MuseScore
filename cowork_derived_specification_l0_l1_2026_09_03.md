@@ -784,15 +784,16 @@ evidence is then not attached to a change point but to the positioned marks list
 metric class of the bar's start is published there too.**
 - *Defense.* Change points are onsets and releases only [RULED — charter]; a sustained sound crosses
   the bar line without either. The chorale file has such ties (a dotted half tied into a fermata half
-  in the next bar) [FACT — §6]. Nothing about the music is lost: a harmony cannot begin where nothing
+  in the next bar) [FACT — §6]. Nothing in the sounding set is lost: a harmony cannot begin where nothing
   begins, so the bar line is not a candidate; but the notation's *fact* that a bar began there is
   information for L2's weighing of the next change point and for L3's phrase reading, so it is
-  published where it can be found (S-41). [CONJECTURE on the consumers.]
+  published where it can be found (S-41). [CONJECTURE on the consumers.] (was: "Nothing about the music is lost"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_13_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 2)
 - *Source class.* Derived.
 - *Status.* Settled.
 - *Premise.* Premise: a harmony never changes with no note beginning or ending. It is the charter's
-  own premise, and its false-negative path is the one the charter names as impossible by construction
-  (*"a real harmony change can never be missed"*); this derivation adds none.
+  own premise. **False-negative path:** an analyst who writes a new reading at the bar line, over
+  the held sound; that position is not a candidate, as the charter says (L1, *Why a layer*). Counted
+  by the closure measurement (OQ-L2-1 of the L2 specification). (was: "It is the charter's own premise, and its false-negative path is the one the charter names as impossible by construction (*"a real harmony change can never be missed"*); this derivation adds none."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_13_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 2)
 - *Falsifier.* CODE. Observable: change points at bar lines. Decision rule: falsified if a bar line with
   every voice tied across it is a change point. Not falsified by: a bar line where one voice's tie
   continues and another voice moves — that is a change point, with the bar-line flag on it.

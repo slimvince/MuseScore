@@ -268,6 +268,19 @@ require that each question have **one home**, so that it can be specified, measu
 Those pull in opposite directions only if a layer boundary is assumed to be a boundary in *time*. It
 is not. It is a boundary of **responsibility and of published fact**.
 
+**Which layers decide, and the one layer that does not.** A layer that decides must answer a question
+and must be able to be wrong about the music; so an evidence source and a view are not such layers. L1
+is a layer under the definition above, with a question of its own — at which moments may a harmony
+begin — and its own published facts, which every deciding layer reads; it is the one layer that
+publishes facts only, and it decides nothing (§4.3, move 1).
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 4 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md` (alternative A of that surface's
+§5.3), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written by the
+applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE FORMER
+WORDING WAS:** the section's two paragraphs alone, as they stand above; nothing in them was removed or reworded.
+
 ### 4.2 Why this shape and not another
 
 Four questions are entangled, and the entanglement is established rather than assumed:
@@ -431,12 +444,26 @@ removed or reworded.
 **Why a layer.** The alternative is a grid, and the ledger records what a grid does: a context window
 defined as a fixed number of beats does not respect harmonic or metrical boundaries, so evidence
 belonging to the next harmony is counted as evidence for the current one. [FACT — C37.] The change
-points are the right atoms, and the set is **exhaustive**: because every moment at which the sounding
-set changes opens a candidate, a real harmony change can never be missed, and over-grab is
-structurally impossible rather than merely discouraged. Published symbolic systems take note onsets
-and offsets as their partition points for the same reason, and a recent graph-based system replaces
-frame quantisation with exactly one representation per onset and reports it as the fix for what fixed
-windows lose. [FACT — both.]
+points are the right atoms, and the set is **exhaustive** over the sounding set: because every moment
+at which the sounding set changes opens a candidate, no change in the sounding set is ever missed, and
+over-grab is structurally impossible rather than merely discouraged. Published symbolic systems take
+note onsets and offsets as their partition points for the same reason, and a recent graph-based system
+replaces frame quantisation with exactly one representation per onset and reports it as the fix for
+what fixed windows lose. [FACT — both.] It does not follow that every harmonic boundary an analyst
+writes falls at a candidate: an analyst may write a new reading where nothing begins or ends, as at a
+bar line inside a tie (S-26 of the L0/L1 specification), and no reading can place a boundary there.
+How often the grading corpora do so is counted by the closure measurement (OQ-L2-1 of the L2
+specification).
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_13_sitting.md` (site 1; that
+surface's §3, item 1), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written by the
+applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE FORMER
+WORDING WAS:** *"the set is **exhaustive**: because every moment at which the sounding set changes opens a candidate, a
+real harmony change can never be missed, and over-grab is structurally impossible rather than merely discouraged."* —
+quoted with its own emphasis markers intact. The paragraph's last two sentences, from *"It does not follow"*, were
+added. Nothing else in the paragraph was removed or reworded.
 
 **Why *releases* are change points and not only onsets.** Because a note ending changes what is
 sounding, and the identity of a slice is the sounding **note** set rather than the octave-folded
@@ -592,6 +619,19 @@ pivot-label record)."* — the *Consumes* and *Publishes* lines, in order.
 voice-leading axis row"*; nothing else in it was removed or reworded. **For the whole-architecture coherence review:**
 of the tension it carries — that neither L2's nor L3's *Consumes* line named the axis while the boundary row allows
 either direction — this one fact is settled; whether the spine may read any other fact of the axis is not.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md`, with the wording ratified by
+Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written
+by the applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE
+FORMER WORDING WAS:** none; this note is added, and nothing above it was removed or reworded. **The question the note
+above leaves open — whether the spine may read any other fact of the axis — is settled:** a fact, read or derived, that
+helps the spine is made available to it where it is already produced, by naming it in the reading layer's *Consumes*
+line; where nothing produces it yet, whether it could be produced is investigated. Two qualifications go with it. A fact
+built from L2's own decision is not handed back to L2 after that decision, which would be circular; where such a fact
+would help, it is weighed inside L2's one decision. And a fact made available carries weight only once a held-out
+measurement shows that it improves the reading. No *Consumes* line changes by this settlement, and it opens no
+investigation now.
 
 **Why cadence type is here while the cadence cues are at L1.** A cadence type is a claim about what
 the decided chords do at a decided phrase end. One study takes the cadence category as already given
@@ -811,9 +851,18 @@ nobody reads is either declared dormant with its future consumer named, or remov
 in two places. *(§11 records one object this document assigns an owner to which the current
 arrangement leaves unowned.)*
 
-**8.3 Facts are style-agnostic; style lives only in calibration.** The layers that carry facts — L0 and
-L1 — are style-agnostic and lossless. Style-specificity enters only through the priors and weights of
-the layers that judge, and **never through the structure**.
+**8.3 Facts are style-agnostic; style lives only in calibration.** What carries facts — L0, the notated
+record, which is not a layer, and L1, the one layer that publishes facts only (§4.1) — is style-agnostic
+and lossless. Style-specificity enters only through the priors and weights of the layers that judge, and
+**never through the structure**.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 4 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md` (alternative A of that surface's
+§5.3), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written by the
+applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE FORMER
+WORDING WAS:** *"The layers that carry facts — L0 and L1 — are style-agnostic and lossless."*; nothing else in 8.3 was
+removed or reworded.
 
 **8.4 Negative evidence is information, and a contradiction is published rather than acted on.** A
 reading the analysis considered and rejected is carried at low mass. **Never computing a possibility is
@@ -866,6 +915,23 @@ facts the lower layers publish and does not re-derive them. A building block two
 word for word. **THE FORMER WORDING WAS:** none; this section ended at 8.6, and nothing in 8.1 to 8.6 was removed or
 reworded. **Left open, for the whole-architecture coherence review:** whether a parallel method may span several
 layers, and how such a method sits with principle #7 (Ruling 2 of the research-protection record).
+
+A parallel method may span several layers, as §4.1 allows two layers to be decided in one act, on three conditions. (i)
+Each answer it gives is published on the surface of the layer whose question it answers, under that layer's publication
+contract, carrying the method's name. (ii) It reads only facts that some layer below its lowest layer publishes, and
+re-derives none. (iii) It answers no question that no layer owns; a method that needs such a question is principle #7's
+worst case, a redesign of the layers at the framework by the user's ruling, and the method does not carry the new
+question on its own (§8.2). Inside such a method, §8.4's bar on a numeric override before a declared common scale holds.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md` (that surface's §4.2), with the
+wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written by the
+applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE FORMER
+WORDING WAS:** the section as it stands above without the paragraph beginning *"A parallel method may span several
+layers"*; nothing else in it was removed or reworded. The question the note above leaves open for the whole-architecture
+coherence review — whether a parallel method may span several layers, and how such a method sits with principle #7 — is
+answered by that paragraph. **For that review's interface check:** one publisher per fact is read per method.
 
 ---
 
@@ -1149,9 +1215,22 @@ rule:* equal for every span. *Not falsified by:* an enharmonic spelling differen
 layer runs. *Decision rule:* the earlier layer's facts are identical. *Not falsified by:* the later
 layer publishing a contradiction as its own fact.
 
-**B6 — Where rivals are published, the committed reading is among them and carries the greatest mass.**
-*Observable:* the rival set and the committed reading. *Decision rule:* membership, and the ordering by
-mass. *Not falsified by:* an empty rival set where the reading is uncontested.
+**B6 — Where rivals are published, the committed reading is among them, and no other whole reading
+carries a greater mass.** *Observable:* the rival set and the committed reading. *Decision rule:*
+membership, and the ordering of whole readings by mass. *Not falsified by:* an empty rival set where the
+reading is uncontested; another whole reading of equal mass, where the tie is flagged (L2-S43); a rival
+of a fact read off part of the committed reading, such as a span-rival or a merged chord-symbol rival,
+carrying more mass than the fact read off the committed reading (L3-S6).
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_9_sitting.md` (the statement in that
+record's words; that surface's §4.2), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written by the
+applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE FORMER
+WORDING WAS:** *"**B6 — Where rivals are published, the committed reading is among them and carries the greatest mass.**
+*Observable:* the rival set and the committed reading. *Decision rule:* membership, and the ordering by mass. *Not
+falsified by:* an empty rival set where the reading is uncontested."* — quoted with its own emphasis markers intact.
+Appendix B's first-stage B6 is not changed.
 
 **B7 — A rival that differs in segmentation is published as such, and not flattened onto the committed
 reading's boundaries.**
@@ -1524,10 +1603,20 @@ work started.*
 
 **Δ7 — What earns a layer.**
 The incumbent admits a new layer on three co-equal gates, of which separation of concerns is
-*sufficient on its own* at zero accuracy gain. The derived framework applies a stricter test: **a layer
-must answer a question and must be able to be wrong about the music.** Under that test an evidence
-source is not a layer, and a view is not a layer. This is a difference about what a layer *is*, not
-about the music, and it is why the derived decomposition names fewer of them.
+*sufficient on its own* at zero accuracy gain. The derived framework applies a stricter test, stated
+in the body at §4.1: **a layer that decides must answer a question and must be able to be wrong about
+the music.** Under that test an evidence source and a view are not layers that decide; L1, which
+publishes facts only, is the one layer that decides nothing (§4.1). This is a difference about what a
+layer *is*, not about the music, and it is why the derived decomposition names fewer of them.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 4 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md` (alternative A of that surface's
+§5.3), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written by the
+applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE FORMER
+WORDING WAS:** *"The derived framework applies a stricter test: **a layer must answer a question and must be able to be
+wrong about the music.** Under that test an evidence source is not a layer, and a view is not a layer."* — quoted with
+its own emphasis markers intact; Δ7's first and last sentences were not changed.
 
 **Δ8 — Where the forward-override is permitted.**
 The incumbent permits a later layer's decisive evidence to overturn an earlier layer's confident

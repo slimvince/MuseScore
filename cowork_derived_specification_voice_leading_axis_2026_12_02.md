@@ -198,8 +198,12 @@ meets it, not repaired by a separation stage.
   (23, 26, 27, 30) separate a note list into voices and were graded L0's by this placement, NOT CENTRAL [FACT
   (extract) — progress file §3, rows 30, 26, 23 and 27].
 - *Source class.* Given (charter; IC).
-- *Status.* Settled by the charter and IC S-13; the built line by Ruling 1 ("A") of the outer-lines record (was: "Settled by the charter and IC S-13."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`, a staleness fix). Whether D-389's register line or Ruling 61's wording governs stream
-  inference is carried for the coherence review, not settled here [RULED — carried, 2026-11-30 record §2 item 3]. **Ratified 2026-12-06** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`).
+- *Status.* Settled by the charter and IC S-13; the built line by Ruling 1 ("A") of the outer-lines record (was: "Settled by the charter and IC S-13."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`, a staleness fix). Ruling 61 of the L0/L1 file
+  (*"the analysis never inferring a line"*) governs this file as it stands, and D-389 keeps governing the typing: a
+  notated voice is a fact, an inferred line a judgment, never conflated. Stream inference is a candidate method for the
+  measurement-design phase, aimed at L2-S24's declared loss (keyboard writing with chords in one notated voice; one
+  notated line carrying two, as in solo string writing); its output would be typed as a stream, never as a notated
+  voice, and it enters only if a held-out measurement shows that it improves the reading. (was: "Whether D-389's register line or Ruling 61's wording governs stream inference is carried for the coherence review, not settled here [RULED — carried, 2026-11-30 record §2 item 3]."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md, Ruling 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 7) **Ratified 2026-12-06** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`).
 - *Premise.* The notated voice is a usable line [RULED — IC S-13, premise]. **False-negative path:** keyboard writing
   with a chordal or compound line in one notated voice. Each object states what it does there (statements 4 and 5).
 - *Falsifier.* CODE. **Observable:** the axis's line identities. **Decision rule:** falsified if any axis fact rests
@@ -297,9 +301,12 @@ analysed, with status *provisional*, and nothing else."; Ruling 1 ("yes") of `re
 - *Status.* Settled as a gap by the ruling "c". Derived at §9 (PW-1 to PW-4), still a gap; whether its decision-free
   portion is lifted out is open question 6 (added 2026-12-02, entry 1409's next sitting). **Ruled "yes"** (2026-12-02): the
   decision-free portion is a method at the baseline, the remainder stays a gap (was: "part", "part" and "the rest"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes) (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`). **Ratified 2026-12-06** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`).
-- *Premise.* No read source gives a usable procedure. **False-negative path:** a source in the research compilation
+- *Premise.* The textbook (Aldwell, Schachter and Cadwallader, *Harmony and Voice Leading*, 2011, pp. 93 to 110) gives
+  a rule set for four-voice chorale writing; no read source gives a procedure for free textures, where doublings and
+  chord fillers must first be reduced away (pp. 99 to 101). **False-negative path:** a source in the research compilation
   not yet seen; its place is the coherence review [RULED — the user's ruling "B" of 2026-11-29, as the route surface
-  §5 relays it].
+  §5 relays it]. Checked there against the research compilation: the textbook above is held in it and was read at that
+  check. (was: "No read source gives a usable procedure." and nothing after the false-negative path's citation; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 7)
 - *Falsifier.* CODE, for the stand-in. **Observable:** the object's output. **Decision rule:** falsified if it
   publishes any part-writing fact beyond PW-2's facts and the stand-in. **Not falsified by:** its absence of facts.
   (was: "falsified if it publishes any part-writing fact beyond the stand-in"; Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`)
@@ -327,7 +334,7 @@ gap would decide, for each working span the object publishes that it was not ana
 - *Status.* Settled as a gap by the ruling "c". Derived at §10 (VC-1 to VC-3), still a gap; whether its per-slice
   decision-free portion is lifted out is open question 7 (added 2026-12-02, entry 1409's next sitting). **Ruled "yes"**
   (2026-12-02): the per-slice portion is a method at the baseline, the remainder stays a gap (was: "part", "part" and "the rest"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, reserved-word fixes) (Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`). **Ratified 2026-12-06** (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`).
-- *Premise.* As statement 6.
+- *Premise.* As statement 6; the textbook also defines voicing types (close, open and keyboard position, p. 97). (was: "As statement 6."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 7)
 - *Falsifier.* CODE, for the stand-in, as statement 6, with VC-1's facts in place of PW-2's (added with Ruling 1 ("yes") of `records/cowork/rulings/cowork_rulings_2026_12_02_part_writing_voicing_sitting.md`).
 
 ### Shape statement 8 — texture: not an object of the axis
@@ -335,12 +342,18 @@ gap would decide, for each working span the object publishes that it was not ana
 **Statement.** Texture (melodic and accompanying layers, homorhythm, parallel and doubled lines) is **not placed on the
 axis as an object**. The facts the texture rows offer — parallel and doubled lines, and which line carries the melody —
 are recorded as candidate inputs to the melodic phrase and to chord voicing, each to be declared at that object if
-used. Whether texture becomes an object of its own is carried to the whole-architecture coherence review.
+used. Whether texture becomes an object of its own is carried to the whole-architecture coherence review. It was
+settled there; see the *Status* below. (was: nothing here; staleness fix shown, ratification_surfaces/cowork_coherence_review_edit_list_wordings_surface_2026_12_07.md §29.6, following records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 7)
 - *Defense.* The charter's four objects do not include texture [RULED — the charter, *The second axis*]. The three
   texture rows (19, 20, 21) were graded NOT CENTRAL; row 19 bears on the axis partly (was: "in part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a reserved-word fix) as a fact-finder for parallels and
   doublings, and row 21 on which line carries the melodic phrase [FACT (extract) — progress file, rows 19 to 21].
 - *Source class.* Given (charter), with a derived routing.
 - *Status.* **Ratified 2026-12-06** (Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`). (was: "Proposed; not ruled.")
+  **Settled at the coherence review:** texture stays off the axis, as the statement says. VL-C's texture classifier (the
+  outgoing design §5.3) and row 13's layer taxonomy are candidate methods for a possible texture object, entered in the
+  measurement-design phase's inputs. Texture becomes an object only when an object declares that it needs a texture
+  fact (the false-negative path below) or a held-out measurement shows that a texture judgment improves a reading.
+  Arrangement is the chord-voicing object's (statement 7). (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 7)
 - *Premise.* No object needs a texture fact at the baseline. **False-negative path:** the melodic phrase needing to
   know which voice is the melody; that would be declared at statement 4's derivation.
 - *Falsifier.* CODE. **Observable:** the axis's published fact kinds. **Decision rule:** falsified if a texture fact
@@ -381,6 +394,14 @@ used. Whether texture becomes an object of its own is carried to the whole-archi
    per-voice profiles (MP-3 (e)), and the coherence review is told so in `FRAMEWORK.md` and beside L3-S42, in the words
    ratified by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md`. Whether the
    spine may read any other fact of the axis stays UNSETTLED.
+   **ANSWERED** — the user's ruling in his own words, confirmed "ok, continue" (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md`; wording ratified by Ruling 7 of `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`):
+   a fact, read or derived, that helps the spine is made available to it where it is already produced, by naming it in
+   the reading layer's *Consumes* line; where nothing produces it yet, whether it could be produced is investigated. Two
+   qualifications go with it. A fact built from L2's own decision is not handed back to L2 after that decision, which
+   would be circular; where such a fact would help, it is weighed inside L2's one decision. And a fact made available
+   carries weight only once a held-out measurement shows that it improves the reading. No *Consumes* line changes by
+   this settlement: L2 still reads no fact of the axis, and L3 reads the three per-voice profiles and no other. It
+   opens no investigation now. The question above stays as it was put.
 5. **The declared catalogue of the stock patterns and L3's catalog of named progressions** (§7, *What this section
    leaves open*). One catalogue read by both sides, or two. Put, not settled; for the stock patterns' decision surface.
    **Answered from the record** (§8 C-17), subject to the user saying otherwise: D-408 (LIVE) keeps voice-leading out of
@@ -1189,10 +1210,23 @@ primary source of the one sourced rule list was not read.
   part-writing validation data are built, by transcribing published Bach-chorale instances and by injected violations;
   the instances caused by a non-chord tone are PW-1's false-negative case; injected violations measure a checker, not an
   analysis of a finished piece (C-25) [relayed through the outgoing design §15 item 10].
+- *Added 2026-12-07 at the coherence review (group D).* Two candidates from sources read there, recorded and not
+  adopted. For (b), the textbook's rules for four-voice chorale writing (Aldwell, Schachter and Cadwallader, *Harmony
+  and Voice Leading*, 2011, pp. 93 to 110), which take Bach's chorales as their models (pp. 93 and 94). For (d), Sears
+  and Widmer (2021), who find recurring voice-leading patterns with skip-grams in corpora of string quartets and piano
+  music, coding each onset by its intervals above the bass, the highest voice's interval above the bass and the bass's
+  melodic interval, with no distinction between chord tones and non-chord tones (p. 5 of the preprint). **Neither is
+  adopted**, because neither carries a measurement of recognising part-writing: the textbook states rules, and Sears
+  and Widmer judge their pipeline only by the rank it gives one known cadence pattern (pp. 1 and 3). Whether to adopt
+  the textbook's rule set is entered in the measurement-design phase's inputs, to be measured on the part-writing
+  validation data of the user's ruling of 2026-07-04 (item (d) of the entry above). (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 - *Status.* Every item is a decision of the gap, not taken. **Ratified 2026-12-06** at the ratification act, surface 4 (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`). (was: "Proposed; not ruled. Every item is a decision of the gap, not taken.")
-- *Premise.* No source read gives a usable procedure (shape statement 6, *Premise*). **False-negative path:** a source
-  not yet seen, in the research compilation the user's frame names for the upcoming comparison [relayed through entry
-  1409 §2 item 5] or elsewhere; its place is the coherence review [RULED — shape statement 6, *Premise*].
+- *Premise.* The textbook read at the coherence review gives a rule set for four-voice chorale writing; no source read
+  gives a procedure for free textures (shape statement 6, *Premise*). **False-negative path:** a source not yet seen,
+  in the research compilation the user's frame names for the upcoming comparison [relayed through entry 1409 §2 item
+  5] or elsewhere; its place is the coherence review [RULED — shape statement 6, *Premise*]. Checked there: Benjamin
+  (1979), the source of row 14's rule list, is not held in the research compilation either (the *Defense* above
+  records the same for `docs/research_papers/`). (was: "No source read gives a usable procedure" and nothing after the false-negative path's citation; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 - *Falsifier.* RESIDUAL; nothing beyond the stand-in is published at the baseline.
 
 ### Part-writing statement PW-4 — dissonance treatment is read from L2's elaboration relation, not reclassified
@@ -1226,6 +1260,9 @@ and form the dissonance against another — and that relation belongs to the gap
   vertical intervals need no decision and read only what the axis receives (shape statement 2); shape statement 6, as then drafted, published none of them (§11, *Open questions 6 and 7 — is there a real choice?*, item 1). Answered without a decision surface (§11's closing section; Ruling 1 ("yes") of the part-writing and voicing record). (was: "For a decision surface, with the comparison."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) (was: "as ruled, publishes" and "§11's closing part"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_6_sitting.md`, a staleness fix and a reserved-word fix)
 - **The rule set's source** (PW-3 (b)): no primary source is read. Carried to the comparison with the research
   compilation the user named and to the coherence review, by shape statement 6's *Premise*.
+  *Overtaken at the coherence review:* the textbook's unit on four-part writing (Aldwell, Schachter and Cadwallader,
+  2011, pp. 93 to 110) is read and recorded at PW-3 as a candidate for (b), not adopted; whether to adopt it is
+  entered in the measurement-design phase's inputs. (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 
 ---
 
@@ -1272,7 +1309,8 @@ out of the gap was open question 7 (§3), answered "yes".
 
 **Statement.** The gap would have to decide five things (was: "four", before C-26 added (e); recorded with Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a count fixed to its own list), none decided here. **(a) The unit beyond the slice**: whether one voicing per span is also published, by a declared reduction of the span's slices; the per-slice facts are published at the baseline (VC-1). (was: "**(a) The unit**: per slice, or one voicing per span by a declared reduction of the span's slices (VC-1)."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix) **(b) Voicing types**: whether a voicing type is published
 for a slice or a span, and by what rule. **(c) Arrangement roles**: whether a role is published for a notated voice or a
-group of voices, and whether arrangement is this object's or texture's (shape statement 8). **(d) A rating of an
+group of voices; arrangement itself is this object's, as the charter's *"chord voicing and arrangement"* puts it
+(shape statement 8, *Status*). (was: "and whether arrangement is this object's or texture's (shape statement 8)"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8) **(d) A rating of an
 observed voicing**: whether any mass beyond a stand-in is given to a voicing, and from what model. The candidates the
 rows offer, recorded and not adopted: for (b) and (d), row 10's split of a voicing into top, middle and bottom notes, and
 its Bayesian network, which defines a probability of a voicing given its chord, its melody and its neighbouring
@@ -1283,6 +1321,15 @@ observed voicing.
 *Added 2026-12-02, entry 1410's next sitting (§11 C-26):* **(e) The dictionary's exclusion.** The outgoing design says
 the harmonic dictionary's declared exclusion — upper-structure and voicing substitution, its §5.3 — waits on this
 object; whether this object hosts it is a fifth thing the gap would have to decide [relayed through the outgoing design §5.4; the dictionary's §5.3 not opened] (since opened: `cowork_progression_schema_dictionary.md` §5.3 lists upper-structure and voicing substitution as a voicing device outside that component, 2026-12-06; that it waits on this object is the outgoing design's placement, not the dictionary's; added by Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix).
+*Added 2026-12-07 at the coherence review (group D):* two candidates from sources read there, recorded and not
+adopted. For (b), the textbook's close, open and keyboard positions (Aldwell, Schachter and Cadwallader, *Harmony and
+Voice Leading*, 2011, p. 97), defined for four-voice writing. For (d), Kim and Park (2023), who give the probability
+of a voicing given its pitch-class set as a count with add-one smoothing (p. 486) and use it to measure how novel
+composers' voicings are, over 1,017 piano pieces in MIDI (p. 485); unlike row 10, they rate voicings observed in
+scores. **Neither is adopted**: neither is measured on this project's material; the textbook's positions are
+definitions, and Kim and Park rate a pitch-class set, not a chord of L2, do not separate chord tones from other tones,
+and measure novelty, not a recognition task. Whether to adopt the textbook's positions is entered in the
+measurement-design phase's inputs, with its rule set (PW-3). (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 - *Defense.* Row 10 generates a jazz organ voicing from a given chord symbol; its network could in principle rate an
   observed voicing, which the paper never does; it is judged only by expert ratings with no agreement between raters,
   and its Table 2 counts do not match its stated design [FACT (extract) — row 10, *Measured results*, adopt-or-argue,
@@ -1294,12 +1341,16 @@ object; whether this object hosts it is a fifth thing the gap would have to deci
   (extract) — row 13, adopt-or-argue and findings]. Row 89 discards pitch by design; row 128's voicing step is a
   nearest-inversion heuristic its author calls brittle, with no measurement, and it points to Quick & Hudak (2012) as
   the principled method, not followed [FACT (extract) — rows 89 and 128, adopt-or-argue and findings]. Item (c)'s
-  placement is shape statement 8's, carried to the coherence review [RULED — shape statement 8, *Status*].
+  placement was carried to the coherence review with shape statement 8 and settled there: arrangement is this
+  object's, and the roles stay a decision of this gap [RULED — shape statement 8, *Status*]. (was: "placement is shape statement 8's, carried to the coherence review"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 - *Source class.* Derived.
 - *Status.* **Ratified 2026-12-06** (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`). Every item is a decision of the gap, not taken. (was: "Proposed; not ruled. Every item is a decision of the gap, not taken.")
-- *Premise.* As shape statement 6: no source read gives a usable procedure. **False-negative path:** a source not yet
-  seen, Quick & Hudak (2012) among the leads named; its place is the coherence review and the comparison with the
-  research compilation.
+- *Premise.* As shape statements 6 and 7: the textbook read at the coherence review defines voicing types (close, open
+  and keyboard position) for four-voice writing, and no source read gives a procedure for free textures.
+  **False-negative path:** a source not yet seen, Quick & Hudak (2012) among the leads named; its place is the
+  coherence review and the comparison with the research compilation. Checked at the coherence review: Quick and Hudak
+  (2012) is not held; Harrison and Pearce (2020), which Kim and Park (2023) name as a computational model of voicing,
+  is a further lead, not held either. (was: "As shape statement 6: no source read gives a usable procedure." and nothing after the false-negative path; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 - *Falsifier.* RESIDUAL; nothing beyond VC-1's facts and the stand-in is published at the baseline. (was: "RESIDUAL; nothing beyond the stand-in is published at the baseline."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix)
 
 ### Voicing statement VC-3 — a voicing's outer members are read from L1's sounding extremes, as SP-1's lines are; no within-axis dependency
@@ -1328,6 +1379,8 @@ declared (shape statement 1).
 - **Open question 7 (new, §3): lift the per-slice distribution, doubling, omission and spacing out of the gap?** **Answered "yes"** (§3; added 2026-12-02). They
   need no decision and read only what the axis receives (shape statement 2); shape statement 7, as then drafted, published none of them (§11, *Open questions 6 and 7 — is there a real choice?*, item 1). Answered without a decision surface (the same paragraph; Ruling 1 ("yes") of the part-writing and voicing record). (was: "shape statement 7, as ruled, publishes none of them. For a decision surface, with the comparison."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix)
 - **Arrangement's home** (VC-2 (c)), carried with shape statement 8 to the coherence review.
+  *Settled there:* arrangement is the chord-voicing object's, and the roles stay a decision of its gap (shape
+  statement 8, *Status*; VC-2 (c)). (was: nothing here; staleness fix shown, ratification_surfaces/cowork_coherence_review_edit_list_wordings_surface_2026_12_07.md §34.8, following records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 
 ---
 
@@ -1351,6 +1404,12 @@ and code is evidence for the audit, not a correction here.*
   that the outgoing design keeps the advisory on the axis as a component, while §9 places no advisory output anywhere
   [reading]. Not changed here: where an advisory consumer of the axis's facts lives is a question of the whole
   architecture, carried to the coherence review beside shape statement 8.
+  **Settled at the coherence review:** checking is not analysis, and the axis is part of the analysis, so an advisory
+  consumer such as a part-writing checker is neither an object of the axis nor a layer. Its home is outside the
+  analysis, as a consumer of what the analysis publishes, specified in a design of its own when the product
+  commissions it; a fact it needs that nobody publishes is decided at the object that would own it. This does not
+  decide whether or when the checker named on 2026-07-03 is built; it moves its claim (A7 of the outgoing design) off
+  the axis. (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 - **C-21. What "parallel" means — §9 left a convention undeclared; added to PW-2.** The outgoing design defines
   parallel motion as both voices moving the same way with the *signed semitone* distance between them unchanged, and
   says this was settled by reproducing the exploratory study's motion classifier (§0, motion types; §5.2; §15 item 2)
@@ -1406,6 +1465,10 @@ and code is evidence for the audit, not a correction here.*
   relayed for the build]. So the outgoing design has on the axis an object the derived shape does not have, and its
   input is the same per-pair motion that C-22 finds decision-free. Shape statement 8 is *Proposed; not ruled* (since ratified as written, Ruling 2 of the surface-1 record; the conflict stays carried; added 2026-12-06, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) and
   already carried to the coherence review; this difference goes there with it. Not changed here.
+  **Settled at the coherence review:** texture stays off the axis, as shape statement 8 says; VL-C's texture
+  classifier and row 13's layer taxonomy are candidate methods for a possible texture object, entered in the
+  measurement-design phase's inputs (shape statement 8, *Status*). The cost accepted with the ruling: until texture is
+  an object, the dormant VL-C code is owned by no object of the derived architecture, a difference the audit meets. (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 - **C-28. The remaining points — agree.** (was: "The rest"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`) The two-tier voice model (a notated voice is a fact, an inferred line is a stream) (§9,
   D3) [checked] is what PW-1 and VC-1 use. The idiom study's measured finding is that how voices move together, not
   interval size, organizes texture (v2.0) [checked]; no statement of §9 or §10 rests on it. The study's class name
