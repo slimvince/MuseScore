@@ -39,7 +39,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-CLAUDE_MD = os.path.join(ROOT, "CLAUDE.md")
+CLAUDE_MD = os.path.join(ROOT, "docs", "rules", "conventions.md")
 OI332 = os.path.join(ROOT, "open_items", "OI-332.md")
 OUT = os.path.join(HERE, "true_half_reach.json")
 

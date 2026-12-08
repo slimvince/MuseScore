@@ -58,7 +58,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-CLAUDE_MD = os.path.join(ROOT, "CLAUDE.md")
+CLAUDE_MD = os.path.join(ROOT, "docs", "rules", "local_patches.md")
 ESTABLISH_OUT = os.path.join(HERE, "local_patches_establishment.json")
 
 sys.path.insert(0, HERE)

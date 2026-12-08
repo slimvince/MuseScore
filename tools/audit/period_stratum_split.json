@@ -2273,7 +2273,7 @@
   "★_the_inherited_establishment_caveat": "#19, INHERITED AND NOT DISCHARGED HERE. Every count below is a re-derivation over the two candidate artifacts, and the generator that produced those artifacts (`tools/audit/gen_doc_change_candidates.py`) has itself never been positively established — it was written in one batch, and its own artifact marks assumption A3 UNESTABLISHED for every generator family. What THIS tool establishes is that the split follows from those artifacts and reconciles with the totals they publish of themselves. It establishes nothing about whether the enumeration underneath them is complete or correct, and a reader may not take a clean re-derivation here as evidence that it is. What would settle the inherited half is an establishment pass over that generator — an act named here and not started.",
   "the_document_set": {
    "artifact": "tools/audit/specification_document_set.json",
-   "sha256": "b65a393262b77de6e434b8b6652f0171fb2ee434703c3c247494c5cb00f4489e",
+   "sha256": "1a3f7194abe1d691ac7f0477ac791100d2252be024f41e3d0b7fdb8a44847c81",
    "members": [
     "ARCHITECTURE.md",
     "cowork_bounded_context_design.md",

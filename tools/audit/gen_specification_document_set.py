@@ -107,7 +107,7 @@ use_utf8_output()
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ARCH = ROOT / "ARCHITECTURE.md"
-CLAUDE = ROOT / "CLAUDE.md"
+CLAUDE = ROOT / "docs" / "rules" / "decisions_register.md"
 OUT = ROOT / "tools" / "audit" / "specification_document_set.json"
 
 
@@ -125,7 +125,7 @@ NO_CONCERN = "naming-that-delegates-no-concern"
 ADMITTING = {CLAUSE, NAMED_SECTIONS}
 FORMS_VOCABULARY = {CLAUSE, NAMED_SECTIONS, BARE_CITATION, PROVENANCE, NO_CONCERN}
 
-# ── AUTHORED — the clauses of `CLAUDE.md` that decide a grade, located there on every run ─────────
+# ── AUTHORED — the clauses of `docs/rules/decisions_register.md` (formerly in `CLAUDE.md`) that decide a grade, located there on every run
 DECIDING_CLAUSES = {
     "rule_(i)_admitted": "**ADMITTED:** an **explicit",
     "rule_(i)_not_admitted": 'a **bare appended citation** — *"Full spec: X."*',
@@ -821,11 +821,12 @@ def build() -> dict:
     if stray:
         raise Stop(f"authored grade(s) for target(s) the scan does not find: {stray}")
 
-    # ── DERIVED: the deciding clauses, located in CLAUDE.md on every run ─────────────────────────
+    # ── DERIVED: the deciding clauses, located in docs/rules/decisions_register.md on every run ───
     clauses = {}
     for name, anchor in DECIDING_CLAUSES.items():
-        ln = locate(claude, anchor, f"CLAUDE.md deciding clause {name}")
-        clauses[name] = {"citation": f"CLAUDE.md:{ln}", "text": claude[ln - 1].strip()}
+        ln = locate(claude, anchor, f"docs/rules/decisions_register.md deciding clause {name}")
+        clauses[name] = {"citation": f"docs/rules/decisions_register.md:{ln}",
+                         "text": claude[ln - 1].strip()}
 
     # ── the grades, each with its governing naming located and quoted at HEAD ────────────────────
     graded = []

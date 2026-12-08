@@ -247,7 +247,7 @@ def build() -> dict:
 
     # The rule triage's population: every LIVE register entry homed in CLAUDE.md — the predicate
     # the tool itself uses, read from the tool rather than restated (#6).
-    claude_live = {e["id"] for e in live if home_document(e) == "CLAUDE.md"}
+    claude_live = {e["id"] for e in live if triage.is_governing_rules_home(home_document(e))}
 
     # The legacy verification's population: every LIVE entry carrying the legacy mark.
     legacy_live = {e["id"] for e in live if e.get("legacy_subject")}

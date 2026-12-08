@@ -3195,6 +3195,7 @@
         "the_home_documents": [
           "ARCHITECTURE.md",
           "CLAUDE.md",
+          "docs/rules/",
           "cowork_architecture_review_2026_07.md",
           "cowork_census_full_needs_audit.md",
           "cowork_engage_arc_plan.md",
@@ -4995,8 +4996,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md"
+              "matched": "docs/rules/",
+              "means": "docs/rules/conventions.md"
             },
             {
               "criterion": "keyword",
@@ -5096,8 +5097,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:17"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:20"
             }
           ],
           "verdict": "OUT",
@@ -5114,8 +5115,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:20"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:23"
             }
           ],
           "verdict": "OUT",
@@ -5132,8 +5133,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:21"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:26"
             }
           ],
           "verdict": "OUT",
@@ -5150,8 +5151,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:23-26"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:28-31"
             }
           ],
           "verdict": "OUT",
@@ -5168,8 +5169,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:86"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:85"
             }
           ],
           "verdict": "OUT",
@@ -5186,8 +5187,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:122"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:119"
             }
           ],
           "verdict": "OUT",
@@ -5204,8 +5205,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:222"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:199"
             }
           ],
           "verdict": "OUT",
@@ -5222,8 +5223,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:266"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:242"
             }
           ],
           "verdict": "OUT",
@@ -8192,8 +8193,8 @@
             },
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:100-102"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:99-101"
             }
           ],
           "verdict": "OUT",
@@ -8215,8 +8216,8 @@
             },
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:110-112"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:107-109"
             }
           ],
           "verdict": "OUT",
@@ -8737,8 +8738,8 @@
             },
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:139-149"
+              "matched": "docs/rules/",
+              "means": "docs/rules/guiding_principles.md:136-146"
             },
             {
               "criterion": "keyword",
@@ -10491,8 +10492,8 @@
             },
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:865-869"
+              "matched": "docs/rules/",
+              "means": "docs/rules/gate_and_preset_policy.md:69-73"
             },
             {
               "criterion": "keyword",
@@ -11067,8 +11068,8 @@
             },
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:1083-1092"
+              "matched": "docs/rules/",
+              "means": "docs/rules/gate_and_preset_policy.md:287-296"
             },
             {
               "criterion": "keyword",
@@ -11121,8 +11122,8 @@
           "matched_by": [
             {
               "criterion": "home-document",
-              "matched": "CLAUDE.md",
-              "means": "CLAUDE.md:1616-1627"
+              "matched": "docs/rules/",
+              "means": "docs/rules/conventions.md:80-91"
             }
           ],
           "verdict": "OUT",

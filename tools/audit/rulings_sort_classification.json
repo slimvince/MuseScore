@@ -872,7 +872,7 @@
    "id": "D-112",
    "group": "K",
    "title": "Never work from memory instead of documented facts",
-   "home": "CLAUDE.md",
+   "home": "docs/rules/conventions.md",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -895,7 +895,7 @@
    "id": "D-113",
    "group": "K",
    "title": "Music-theory words are reserved for their music-theory meaning",
-   "home": "CLAUDE.md",
+   "home": "docs/rules/conventions.md",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -936,7 +936,7 @@
    "id": "D-115",
    "group": "C",
    "title": "The regression stop is the granularity-robust unit; root governs, key and Roman numeral ride beside",
-   "home": "CLAUDE.md",
+   "home": "docs/rules/gate_and_preset_policy.md",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -950,7 +950,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md"
     }
    ]
   },
@@ -1000,7 +1000,7 @@
    "id": "D-165",
    "group": "S",
    "title": "#1 - build only on established fact and theory",
-   "home": "CLAUDE.md:9",
+   "home": "docs/rules/guiding_principles.md:12",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1023,7 +1023,7 @@
    "id": "D-166",
    "group": "S",
    "title": "#2 - target the specific open question, not the general topic",
-   "home": "CLAUDE.md:12",
+   "home": "docs/rules/guiding_principles.md:15",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1046,7 +1046,7 @@
    "id": "D-167",
    "group": "S",
    "title": "#3 - an unexpected finding is a failure to diagnose, not a curiosity",
-   "home": "CLAUDE.md:14",
+   "home": "docs/rules/guiding_principles.md:17",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1069,7 +1069,7 @@
    "id": "D-168",
    "group": "S",
    "title": "#4 - the long-term goal is maximum-precision inference",
-   "home": "CLAUDE.md:17",
+   "home": "docs/rules/guiding_principles.md:20",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1089,7 +1089,7 @@
    "id": "D-169",
    "group": "S",
    "title": "#5 - when facts may be scarce, investigate",
-   "home": "CLAUDE.md:18",
+   "home": "docs/rules/guiding_principles.md:21",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1112,7 +1112,7 @@
    "id": "D-170",
    "group": "S",
    "title": "#6 - total unification: one path per concern",
-   "home": "CLAUDE.md:20",
+   "home": "docs/rules/guiding_principles.md:23",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1135,7 +1135,7 @@
    "id": "D-171",
    "group": "S",
    "title": "#7 - a layer is enhanced only with what belongs to it",
-   "home": "CLAUDE.md:21",
+   "home": "docs/rules/guiding_principles.md:26",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1158,7 +1158,7 @@
    "id": "D-172",
    "group": "S",
    "title": "#8 - no inference-problem-driven coding until the refactoring, the architectural design and the algorithmic completion are done",
-   "home": "CLAUDE.md:23-26",
+   "home": "docs/rules/guiding_principles.md:28-31",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1178,7 +1178,7 @@
    "id": "D-173",
    "group": "S",
    "title": "#9 - measure only on corpora known to be non-stale and accurate",
-   "home": "CLAUDE.md:40",
+   "home": "docs/rules/guiding_principles.md:41",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1201,7 +1201,7 @@
    "id": "D-174",
    "group": "S",
    "title": "#10 - documentation is kept in sync with code SO THAT code can always be compared against its specification, and that purpose is the test of what is worth fixing",
-   "home": "CLAUDE.md:41-51",
+   "home": "docs/rules/guiding_principles.md:42-52",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1232,7 +1232,7 @@
    "id": "D-175",
    "group": "S",
    "title": "#11 - regression tests in sync with code, and run between iterations",
-   "home": "CLAUDE.md:66",
+   "home": "docs/rules/guiding_principles.md:67",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1252,7 +1252,7 @@
    "id": "D-176",
    "group": "S",
    "title": "#13 - surface a surprise as a stop before building around it",
-   "home": "CLAUDE.md:80",
+   "home": "docs/rules/guiding_principles.md:79",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1275,7 +1275,7 @@
    "id": "D-177",
    "group": "S",
    "title": "#14 - every behavior change is one user-ratified, revertible, provenance-stamped commit",
-   "home": "CLAUDE.md:81",
+   "home": "docs/rules/guiding_principles.md:80",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1299,7 +1299,7 @@
    "id": "D-178",
    "group": "S",
    "title": "#15 - verify at the objects on the full output surface, never at an assertion",
-   "home": "CLAUDE.md:82",
+   "home": "docs/rules/guiding_principles.md:81",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1322,7 +1322,7 @@
    "id": "D-179",
    "group": "S",
    "title": "#16 - every measurement is stamped to its corpus and its tooling, and the outgoing reference is snapshotted",
-   "home": "CLAUDE.md:84",
+   "home": "docs/rules/guiding_principles.md:83",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1345,7 +1345,7 @@
    "id": "D-180",
    "group": "S",
    "title": "#17 - the Premise Gate",
-   "home": "CLAUDE.md:86",
+   "home": "docs/rules/guiding_principles.md:85",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1365,7 +1365,7 @@
    "id": "D-181",
    "group": "S",
    "title": "#18 - an unverified causal premise is forbidden (Class A)",
-   "home": "CLAUDE.md:116",
+   "home": "docs/rules/guiding_principles.md:113",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1388,7 +1388,7 @@
    "id": "D-182",
    "group": "S",
    "title": "#19 - an unestablished measurement tool is forbidden (Class B)",
-   "home": "CLAUDE.md:122",
+   "home": "docs/rules/guiding_principles.md:119",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1408,7 +1408,7 @@
    "id": "D-183",
    "group": "S",
    "title": "#20 - fit and evaluation are separated",
-   "home": "CLAUDE.md:130",
+   "home": "docs/rules/guiding_principles.md:127",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1431,7 +1431,7 @@
    "id": "D-184",
    "group": "S",
    "title": "#21 - ground truth is a measurement tool too, and its accuracy is measured",
-   "home": "CLAUDE.md:134",
+   "home": "docs/rules/guiding_principles.md:131",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1454,7 +1454,7 @@
    "id": "D-185",
    "group": "S",
    "title": "#22 - every hard gate declares in advance how it handles the largest change it will meet",
-   "home": "CLAUDE.md:222",
+   "home": "docs/rules/guiding_principles.md:199",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1474,7 +1474,7 @@
    "id": "D-186",
    "group": "S",
    "title": "#23 - an end-state principle needs a lawful transition",
-   "home": "CLAUDE.md:227",
+   "home": "docs/rules/guiding_principles.md:204",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1497,7 +1497,7 @@
    "id": "D-187",
    "group": "S",
    "title": "#24 - every reported figure carries its uncertainty",
-   "home": "CLAUDE.md:231",
+   "home": "docs/rules/guiding_principles.md:208",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1520,7 +1520,7 @@
    "id": "D-188",
    "group": "S",
    "title": "The constrained-optimum ledger corollary",
-   "home": "CLAUDE.md:240",
+   "home": "docs/rules/guiding_principles.md:217",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1543,7 +1543,7 @@
    "id": "D-189",
    "group": "S",
    "title": "The scope of surprise, and the three-stage funnel",
-   "home": "CLAUDE.md:245",
+   "home": "docs/rules/guiding_principles.md:222",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1574,7 +1574,7 @@
    "id": "D-190",
    "group": "S",
    "title": "The decision-neutrality corollary - what exists carries no weight in choosing a design",
-   "home": "CLAUDE.md:266",
+   "home": "docs/rules/guiding_principles.md:242",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -1598,7 +1598,7 @@
    "id": "D-191",
    "group": "C",
    "title": "The two-tier regression class policy - functional regression stops, rotation churn is tracked",
-   "home": "CLAUDE.md:1158",
+   "home": "docs/rules/gate_and_preset_policy.md:362",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1612,7 +1612,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1158"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:362"
     }
    ]
   },
@@ -1620,7 +1620,7 @@
    "id": "D-193",
    "group": "K",
    "title": "The writing standards live in one place, and predicates must be qualified",
-   "home": "CLAUDE.md:1565",
+   "home": "docs/rules/conventions.md:29",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1634,7 +1634,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1565"
+     "the_home_it_names": "docs/rules/conventions.md:29"
     }
    ]
   },
@@ -1642,7 +1642,7 @@
    "id": "D-194",
    "group": "K",
    "title": "No self-invented labels, abbreviations, numbering schemes or jargon",
-   "home": "CLAUDE.md:1561",
+   "home": "docs/rules/conventions.md:25",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1656,7 +1656,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1561"
+     "the_home_it_names": "docs/rules/conventions.md:25"
     }
    ]
   },
@@ -1686,7 +1686,7 @@
    "id": "D-196",
    "group": "T",
    "title": "The self-check: re-read the diff against the principles before reporting",
-   "home": "CLAUDE.md:1979",
+   "home": "docs/rules/self_check.md:8",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1700,7 +1700,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1979"
+     "the_home_it_names": "docs/rules/self_check.md:8"
     }
    ]
   },
@@ -1708,7 +1708,7 @@
    "id": "D-197",
    "group": "T",
    "title": "The distribution constraint - the import-fix patch is fork-local and never goes upstream",
-   "home": "CLAUDE.md:1459",
+   "home": "docs/rules/local_patches.md:74",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1722,7 +1722,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1459"
+     "the_home_it_names": "docs/rules/local_patches.md:74"
     }
    ]
   },
@@ -1730,7 +1730,7 @@
    "id": "D-198",
    "group": "T",
    "title": "The Windows snap fix in the muse submodule is intentional and must not be reverted",
-   "home": "CLAUDE.md:1411",
+   "home": "docs/rules/local_patches.md:26",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1744,7 +1744,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1411"
+     "the_home_it_names": "docs/rules/local_patches.md:26"
     }
    ]
   },
@@ -1752,7 +1752,7 @@
    "id": "D-199",
    "group": "T",
    "title": "The MusicXML declared-mode import fix is intentional and must not be reverted",
-   "home": "CLAUDE.md:1432",
+   "home": "docs/rules/local_patches.md:47",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1766,7 +1766,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1432"
+     "the_home_it_names": "docs/rules/local_patches.md:47"
     }
    ]
   },
@@ -1774,7 +1774,7 @@
    "id": "D-200",
    "group": "S",
    "title": "Make it work first; compromise on performance only if performance proves a problem",
-   "home": "CLAUDE.md:1806-1808",
+   "home": "docs/rules/conventions.md:255-257",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1788,7 +1788,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1806-1808"
+     "the_home_it_names": "docs/rules/conventions.md:255-257"
     }
    ]
   },
@@ -1838,7 +1838,7 @@
    "id": "D-203",
    "group": "S",
    "title": "Candidate admission is completion, not refinement - so #8 permits fixing it now",
-   "home": "CLAUDE.md:1816-1818",
+   "home": "docs/rules/conventions.md:265-267",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1852,7 +1852,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1816-1818"
+     "the_home_it_names": "docs/rules/conventions.md:265-267"
     }
    ]
   },
@@ -1860,7 +1860,7 @@
    "id": "D-204",
    "group": "S",
    "title": "One fix is designed once over the whole enumerated family, never per symptom",
-   "home": "CLAUDE.md:1827-1829",
+   "home": "docs/rules/conventions.md:276-278",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -1874,7 +1874,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1827-1829"
+     "the_home_it_names": "docs/rules/conventions.md:276-278"
     }
    ]
   },
@@ -1989,7 +1989,7 @@
    "id": "D-210",
    "group": "C",
    "title": "An exotic mode is graded against its parent collection's minor key, not its own tonic triad",
-   "home": "CLAUDE.md:989-991",
+   "home": "docs/rules/gate_and_preset_policy.md:193-195",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -2003,7 +2003,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:989-991"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:193-195"
     }
    ]
   },
@@ -2011,7 +2011,7 @@
    "id": "D-211",
    "group": "C",
    "title": "Key agreement is reported against both the global home key and the local key",
-   "home": "CLAUDE.md:999-1001",
+   "home": "docs/rules/gate_and_preset_policy.md:203-205",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -2025,7 +2025,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:999-1001"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:203-205"
     }
    ]
   },
@@ -2033,7 +2033,7 @@
    "id": "D-212",
    "group": "C",
    "title": "The regression stop is abstain-aware: an abstention counts as disagreement on root",
-   "home": "CLAUDE.md:1004-1006",
+   "home": "docs/rules/gate_and_preset_policy.md:208-210",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -2047,7 +2047,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1004-1006"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:208-210"
     }
    ]
   },
@@ -2203,7 +2203,7 @@
    "id": "D-230",
    "group": "K",
    "title": "The decisions register is a mandatory session-start read, and a new ruling lands in the register in the commit that records it",
-   "home": "CLAUDE.md",
+   "home": "docs/rules/decisions_register.md",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -2217,7 +2217,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md"
+     "the_home_it_names": "docs/rules/decisions_register.md"
     }
    ]
   },
@@ -2225,7 +2225,7 @@
    "id": "D-231",
    "group": "T",
    "title": "Issue-exhaustion and specification completion before any fix design - the three-phase sequencing rule",
-   "home": "CLAUDE.md",
+   "home": "docs/rules/conventions.md",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -2239,7 +2239,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md"
+     "the_home_it_names": "docs/rules/conventions.md"
     }
    ]
   },
@@ -2291,7 +2291,7 @@
    "id": "D-253",
    "group": "T",
    "title": "Working-tree files are read with the file tools; bash is limited to git object queries by explicit hash",
-   "home": "CLAUDE.md:1918-1936",
+   "home": "docs/rules/conventions.md:371-389",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -2305,7 +2305,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1918-1936"
+     "the_home_it_names": "docs/rules/conventions.md:371-389"
     }
    ]
   },
@@ -2313,7 +2313,7 @@
    "id": "D-254",
    "group": "T",
    "title": "Investigate by default; never ask the user whether to investigate or proceed",
-   "home": "CLAUDE.md:1961-1968",
+   "home": "docs/rules/conventions.md:414-421",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -2327,7 +2327,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1961-1968"
+     "the_home_it_names": "docs/rules/conventions.md:414-421"
     }
    ]
   },
@@ -3141,7 +3141,7 @@
    "id": "D-294",
    "group": "C",
    "title": "The only ground truth is the human annotation; the algorithmic analysis is a filter, and no self-annotation ever enters a measurement",
-   "home": "CLAUDE.md:976-978",
+   "home": "docs/rules/gate_and_preset_policy.md:180-182",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -3155,7 +3155,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:976-978"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:180-182"
     }
    ]
   },
@@ -3268,7 +3268,7 @@
    "id": "D-308",
    "group": "Q",
    "title": "A newly acquired corpus enters as research material; the frozen regression corpus stays the gate until a deliberate re-baseline",
-   "home": "CLAUDE.md:962-964",
+   "home": "docs/rules/gate_and_preset_policy.md:166-168",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -3282,7 +3282,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:962-964"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:166-168"
     }
    ]
   },
@@ -3390,7 +3390,7 @@
    "id": "D-316",
    "group": "T",
    "title": "The chord-symbol parser sussus fix is a recorded local patch with an UPSTREAMABLE distribution disposition",
-   "home": "CLAUDE.md",
+   "home": "docs/rules/local_patches.md",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -3404,7 +3404,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md"
+     "the_home_it_names": "docs/rules/local_patches.md"
     }
    ]
   },
@@ -5072,7 +5072,7 @@
    "id": "D-430",
    "group": "K",
    "title": "The contract-home criterion's unit is a SECTION of a document, not the document",
-   "home": "CLAUDE.md:509",
+   "home": "docs/rules/decisions_register.md:27",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -5086,7 +5086,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:509"
+     "the_home_it_names": "docs/rules/decisions_register.md:27"
     }
    ]
   },
@@ -5116,7 +5116,7 @@
    "id": "D-432",
    "group": "K",
    "title": "What counts as a delegation, graded by form — the clause the section-level criterion did not touch",
-   "home": "CLAUDE.md:536",
+   "home": "docs/rules/decisions_register.md:48",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -5130,7 +5130,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:536"
+     "the_home_it_names": "docs/rules/decisions_register.md:48"
     }
    ]
   },
@@ -5138,7 +5138,7 @@
    "id": "D-433",
    "group": "K",
    "title": "A shelved section can be a home — shelving is a status, not a kind",
-   "home": "CLAUDE.md:530",
+   "home": "docs/rules/decisions_register.md:42",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -5152,7 +5152,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:530"
+     "the_home_it_names": "docs/rules/decisions_register.md:42"
     }
    ]
   },
@@ -5182,7 +5182,7 @@
    "id": "D-435",
    "group": "K",
    "title": "Delegating to a document and being a home are different tests with different subjects",
-   "home": "CLAUDE.md:559",
+   "home": "docs/rules/decisions_register.md:62",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -5196,7 +5196,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:559"
+     "the_home_it_names": "docs/rules/decisions_register.md:62"
     }
    ]
   },
@@ -5226,7 +5226,7 @@
    "id": "D-437",
    "group": "T",
    "title": "Phase 3 waits on the phase-2 items that could find another member of the family being designed for, not on all of phase 2",
-   "home": "CLAUDE.md:1753-1771",
+   "home": "docs/rules/conventions.md:217-235",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -5240,7 +5240,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1753-1771"
+     "the_home_it_names": "docs/rules/conventions.md:217-235"
     }
    ]
   },
@@ -5248,7 +5248,7 @@
    "id": "D-438",
    "group": "T",
    "title": "Open-items register rows whose subject is this project's own tracking and documentation apparatus gate nothing — but an establishment obligation always gates",
-   "home": "CLAUDE.md:364-385",
+   "home": "docs/rules/open_items_register.md:47-68",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -5262,7 +5262,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:364-385"
+     "the_home_it_names": "docs/rules/open_items_register.md:47-68"
     }
    ]
   },
@@ -5270,7 +5270,7 @@
    "id": "D-439",
    "group": "T",
    "title": "The perspective inventory's §4 is the one home for the enumerated discovery channels, and CLAUDE.md's phase-2 clause points at it instead of listing its own subjects",
-   "home": "CLAUDE.md:1775-1787",
+   "home": "docs/rules/conventions.md:239-251",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -5284,7 +5284,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1775-1787"
+     "the_home_it_names": "docs/rules/conventions.md:239-251"
     }
    ]
   },
@@ -5532,7 +5532,7 @@
    "id": "D-451",
    "group": "A",
    "title": "A desk simulation's table values are provisional, enter no fit, and a verdict that would flip inside a provisional value's plausible range is reported as a near-tie, never as a win",
-   "home": "CLAUDE.md:100-102",
+   "home": "docs/rules/guiding_principles.md:99-101",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -5552,7 +5552,7 @@
    "id": "D-452",
    "group": "A",
    "title": "Every desk-simulation trace runs at identity weights — the ratified ablation baseline — so the trace tests the structure and the tables, not the weighting",
-   "home": "CLAUDE.md:110-112",
+   "home": "docs/rules/guiding_principles.md:107-109",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -5886,7 +5886,7 @@
    "id": "D-468",
    "group": "C",
    "title": "The pinned block-(A) instrument declares which inference arm its baselines were measured on, and refuses a corpus whose stamp disagrees",
-   "home": "CLAUDE.md:830-831",
+   "home": "docs/rules/gate_and_preset_policy.md:34-35",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -5900,7 +5900,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:830-831"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:34-35"
     }
    ]
   },
@@ -5992,7 +5992,7 @@
    "id": "D-473",
    "group": "T",
    "title": "A theory-grounding pass labels every load-bearing claim FACT / THEORY / CONJECTURE, cross-checks its central sources independently, and carries no equation out of a text it could not fetch",
-   "home": "CLAUDE.md:280-282",
+   "home": "docs/rules/guiding_principles.md:256-258",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -6015,7 +6015,7 @@
    "id": "D-474",
    "group": "C",
    "title": "No published study reports per-axis inter-annotator agreement for Roman-numeral analysis of Baroque/classical symbolic music — the ground-truth ceiling principle #21 demands is unmeasured by the entire field",
-   "home": "CLAUDE.md:139-149",
+   "home": "docs/rules/guiding_principles.md:136-146",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -6295,7 +6295,7 @@
    "id": "D-486",
    "group": "C",
    "title": "A measurement publishes its coverage denominator and its per-corpus breakdown; a single aggregate number that hides which corpus moved is not reported",
-   "home": "CLAUDE.md:1021-1023",
+   "home": "docs/rules/gate_and_preset_policy.md:225-227",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -6309,7 +6309,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1021-1023"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:225-227"
     }
    ]
   },
@@ -7574,7 +7574,7 @@
    "id": "D-557",
    "group": "T",
    "title": "Build-it-right comes BEFORE tune-precision, strictly — no inference-problem fixing anywhere until the refactoring, the architectural design and the algorithmic completion are done",
-   "home": "CLAUDE.md:23-26",
+   "home": "docs/rules/guiding_principles.md:28-31",
    "status": "superseded-by",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -7588,7 +7588,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:23-26"
+     "the_home_it_names": "docs/rules/guiding_principles.md:28-31"
     }
    ]
   },
@@ -7596,7 +7596,7 @@
    "id": "D-564",
    "group": "C",
    "title": "Correction of record: the 'function-only' share of the legacy residual was overstated, because over-grabbed segmentation corrupts the BASS and not only the pitch-class window",
-   "home": "CLAUDE.md:1279-1281",
+   "home": "docs/rules/gate_and_preset_policy.md:483-485",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -7610,7 +7610,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1279-1281"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:483-485"
     }
    ]
   },
@@ -7838,7 +7838,7 @@
    "id": "D-576",
    "group": "C",
    "title": "The corpus root-agreement measurement UNDERSTATES the real-world quality impact of a wrong key, because root and bass are largely key-independent",
-   "home": "CLAUDE.md:865-869",
+   "home": "docs/rules/gate_and_preset_policy.md:69-73",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -7905,7 +7905,7 @@
    "id": "D-582",
    "group": "C",
    "title": "A collapse that is RECOMPUTABLE from what is kept is not information loss — not every collapse is a defect",
-   "home": "CLAUDE.md:70-72",
+   "home": "docs/rules/guiding_principles.md:71-73",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -8223,7 +8223,7 @@
    "id": "D-602",
    "group": "T",
    "title": "A layer's measurement is judged on coverage-matched accuracy AND correct abstention, never on raw coverage — abstaining on a genuinely undecidable case is a RIGHT outcome",
-   "home": "CLAUDE.md:1030-1032",
+   "home": "docs/rules/gate_and_preset_policy.md:234-236",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -8237,7 +8237,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1030-1032"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:234-236"
     }
    ]
   },
@@ -8245,7 +8245,7 @@
    "id": "D-603",
    "group": "T",
    "title": "While the pipeline is being rebuilt, a behaviour-changing increment is graded DIRECTIONALLY and not against a fixed bar — meaningful comparison happens only against the fully reconstructed pipeline",
-   "home": "CLAUDE.md:1039-1041",
+   "home": "docs/rules/gate_and_preset_policy.md:243-245",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -8259,7 +8259,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1039-1041"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:243-245"
     }
    ]
   },
@@ -8267,7 +8267,7 @@
    "id": "D-604",
    "group": "C",
    "title": "A defensible modal reading the major/minor ground truth cannot represent is a GROUND-TRUTH LIMITATION, not a defect to optimise away",
-   "home": "CLAUDE.md:1054-1067",
+   "home": "docs/rules/gate_and_preset_policy.md:258-271",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -8281,7 +8281,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1054-1067"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:258-271"
     }
    ]
   },
@@ -8310,7 +8310,7 @@
    "id": "D-606",
    "group": "D",
    "title": "The binding metric for the modulation detector is modulation CORRECTNESS — explicitly not the agreement percentage, which the change under test can game",
-   "home": "CLAUDE.md:1068-1077",
+   "home": "docs/rules/gate_and_preset_policy.md:272-281",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -8324,7 +8324,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1068-1077"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:272-281"
     }
    ]
   },
@@ -8548,7 +8548,7 @@
    "id": "D-638",
    "group": "G",
    "title": "The symmetric-rotation churn is a chord-layer root ambiguity SURFACED, not caused, by a key change — the proper fix is spelling-aware root selection, never a key-layer change",
-   "home": "CLAUDE.md:1179-1181",
+   "home": "docs/rules/gate_and_preset_policy.md:383-385",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -8562,7 +8562,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1179-1181"
+     "the_home_it_names": "docs/rules/gate_and_preset_policy.md:383-385"
     }
    ]
   },
@@ -8847,7 +8847,7 @@
    "id": "D-651",
    "group": "C",
    "title": "The ground-truth ceiling measurement is COMMISSIONED in two halves, and silence on the laboratory contact route is recorded as the route EXHAUSTED",
-   "home": "CLAUDE.md:157-177",
+   "home": "docs/rules/guiding_principles.md:154-174",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -8867,7 +8867,7 @@
    "id": "D-652",
    "group": "K",
    "title": "How the decisions register's same-commit rule is discharged once it has already been missed",
-   "home": "CLAUDE.md:651-665",
+   "home": "docs/rules/decisions_register.md:142-156",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -8881,7 +8881,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:651-665"
+     "the_home_it_names": "docs/rules/decisions_register.md:142-156"
     }
    ]
   },
@@ -8955,7 +8955,7 @@
    "id": "D-656",
    "group": "C",
    "title": "The crediting rule is NOT amended to count a tonicization label as agreeing with the annotator's modulated numeral; only a diagnostic partial-sub-split is defensible",
-   "home": "CLAUDE.md:1083-1092",
+   "home": "docs/rules/gate_and_preset_policy.md:287-296",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -9041,7 +9041,7 @@
    "id": "D-660",
    "group": "K",
    "title": "A research-tied name is not renamed but is governed by a two-tier rule, and the terminology cleanup runs in a fixed order with no tree-wide rename",
-   "home": "CLAUDE.md:1616-1627",
+   "home": "docs/rules/conventions.md:80-91",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "project-convention",
@@ -9083,7 +9083,7 @@
    "id": "D-662",
    "group": "K",
    "title": "Every open-items index status cell begins with one canonical token, with a lint and a parser STOP behind it",
-   "home": "CLAUDE.md:420-428",
+   "home": "docs/rules/open_items_register.md:90-98",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -9097,7 +9097,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:420-428"
+     "the_home_it_names": "docs/rules/open_items_register.md:90-98"
     }
    ]
   },
@@ -9127,7 +9127,7 @@
    "id": "D-664",
    "group": "K",
    "title": "Re-homing is the default closing route where no delegation admits an entry's home, and only the user may except a document — before its entries are re-homed, never after",
-   "home": "CLAUDE.md:594-605",
+   "home": "docs/rules/decisions_register.md:88-99",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -9141,7 +9141,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:594-605"
+     "the_home_it_names": "docs/rules/decisions_register.md:88-99"
     }
    ]
   },
@@ -9169,7 +9169,7 @@
    "id": "D-666",
    "group": "K",
    "title": "An event a mechanism exists to produce is not a rule needing a home — the entry closes as the event, its evidence pointed at the surface the mechanism wrote to",
-   "home": "CLAUDE.md:616-634",
+   "home": "docs/rules/decisions_register.md:110-128",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -9183,7 +9183,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:616-634"
+     "the_home_it_names": "docs/rules/decisions_register.md:110-128"
     }
    ]
   },
@@ -9191,7 +9191,7 @@
    "id": "D-667",
    "group": "K",
    "title": "A per-corpus establishment verdict is a STATUS, so the decisions register is its home — and writing one into a rule-stating section is the mirror of the findings-table error",
-   "home": "CLAUDE.md:635-649",
+   "home": "docs/rules/decisions_register.md:126-140",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -9205,7 +9205,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:635-649"
+     "the_home_it_names": "docs/rules/decisions_register.md:126-140"
     }
    ]
   },
@@ -9367,7 +9367,7 @@
    "id": "D-675",
    "group": "T",
    "title": "Phase 1 completes when the INFERENCE-BEARING obligations are discharged — the finish line is cut by D-438's test, the apparatus residue does not gate the completion, and the cut carries a falsification test",
-   "home": "CLAUDE.md:1714-1741",
+   "home": "docs/rules/conventions.md:182-209",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -9381,7 +9381,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:1714-1741"
+     "the_home_it_names": "docs/rules/conventions.md:182-209"
     }
    ]
   },
@@ -9389,7 +9389,7 @@
    "id": "D-676",
    "group": "T",
    "title": "An apparatus row STAYS OPEN, STOPS GATING and STOPS BEING OWED — with a per-row lapse record naming the derivation that graded it, and no row lapses without one",
-   "home": "CLAUDE.md:388-418",
+   "home": "docs/rules/open_items_register.md:71-101",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -9403,7 +9403,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:388-418"
+     "the_home_it_names": "docs/rules/open_items_register.md:71-101"
     }
    ]
   },
@@ -9411,7 +9411,7 @@
    "id": "D-677",
    "group": "T",
    "title": "A DISCARD verdict on an already-rowed item is an INPUT to the derivation that decides gating, never an edit to a gating verdict — the row stays open, draws no capacity, and a record lacking finding, date or reason does not reach the cut",
-   "home": "CLAUDE.md:448-496",
+   "home": "docs/rules/open_items_register.md:110-158",
    "status": "live",
    "home_is_layer_spec": false,
    "nonspec_kind": "process",
@@ -9425,7 +9425,7 @@
      "field": "nonspec_kind",
      "value": "process",
      "the_definition_quoted_from_the_header": "'process' (a decision about how the work is done, not about the system)",
-     "the_home_it_names": "CLAUDE.md:448-496"
+     "the_home_it_names": "docs/rules/open_items_register.md:110-158"
     }
    ]
   }

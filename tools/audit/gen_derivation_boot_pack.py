@@ -4703,6 +4703,12 @@ CRITERION = {
         "home_documents": (
             "ARCHITECTURE.md",
             "CLAUDE.md",
+            # The `docs/rules/` files `CLAUDE.md`'s sections moved to, unchanged, on 2026-12-08
+            # (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`).
+            # The register entries re-homed there are the same entries with the same words, so this
+            # term follows them, and the candidates this criterion picks stay the ones it picked
+            # before the move (checked by the stage-1 repair, part 1, second run).
+            "docs/rules/",
             "cowork_architecture_review_2026_07.md",
             "cowork_census_full_needs_audit.md",
             "cowork_engage_arc_plan.md",

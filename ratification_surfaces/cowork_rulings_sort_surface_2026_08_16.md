@@ -310,7 +310,7 @@ recorded act.
 
 ### D-113 — Music-theory words are reserved for their music-theory meaning
 
-- **Recorded at:** `CLAUDE.md` · **status:** `live` · **group:** K
+- **Recorded at:** `docs/rules/conventions.md` · **status:** `live` · **group:** K
 - **What the entry says the decision is:** In this project a score is a piece of music, a key is a tonality, and a measure is a bar. Where a word is needed in its everyday computing sense, it must be qualified - candidate score, map key, measurement.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
@@ -334,49 +334,49 @@ recorded act.
 
 ### D-168 — #4 - the long-term goal is maximum-precision inference
 
-- **Recorded at:** `CLAUDE.md:17` · **status:** `live` · **group:** S
+- **Recorded at:** `docs/rules/guiding_principles.md:20` · **status:** `live` · **group:** S
 - **What the entry says the decision is:** The objective the whole project is measured against is getting the analysis as accurate as it can be made.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
 ### D-170 — #6 - total unification: one path per concern
 
-- **Recorded at:** `CLAUDE.md:20` · **status:** `live` · **group:** S
+- **Recorded at:** `docs/rules/guiding_principles.md:23` · **status:** `live` · **group:** S
 - **What the entry says the decision is:** There is exactly one implementation of any given concern. No duplicated code, no second place the same question is answered.
 - **Decided by:** USER-RULED at the 2026-08-17 sitting — the rule returned this entry rather than guessing, and the user placed it at the 2026-08-17 rulings-sort sitting by the ruled criterion: an entry whose statement binds the SYSTEM (what the analysis is, does, or must satisfy) is DESIGN-INTENT; one whose statement binds the WORK (how we decide, verify, record, sequence) is IMPLEMENTATION-MANAGEMENT
 
 ### D-171 — #7 - a layer is enhanced only with what belongs to it
 
-- **Recorded at:** `CLAUDE.md:21` · **status:** `live` · **group:** S
+- **Recorded at:** `docs/rules/guiding_principles.md:26` · **status:** `live` · **group:** S
 - **What the entry says the decision is:** A stage of the analysis gets only the methods that are properly its own. If the right method does not belong there, the layers are redesigned rather than the method smuggled across.
 - **Decided by:** USER-RULED at the 2026-08-17 sitting — the rule returned this entry rather than guessing, and the user placed it at the 2026-08-17 rulings-sort sitting by the ruled criterion: an entry whose statement binds the SYSTEM (what the analysis is, does, or must satisfy) is DESIGN-INTENT; one whose statement binds the WORK (how we decide, verify, record, sequence) is IMPLEMENTATION-MANAGEMENT
 
 ### D-172 — #8 - no inference-problem-driven coding until the refactoring, the architectural design and the algorithmic completion are done
 
-- **Recorded at:** `CLAUDE.md:23-26` · **status:** `live` · **group:** S
+- **Recorded at:** `docs/rules/guiding_principles.md:28-31` · **status:** `live` · **group:** S
 - **What the entry says the decision is:** Work is not steered by whichever analysis error is currently visible. Until the system is built right - the refactoring carried out, the architecture designed, and every method and algorithm finished in its correct layer - no fix is made because an analysis result is wrong. All three must be done, not the last alone.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
 ### D-180 — #17 - the Premise Gate
 
-- **Recorded at:** `CLAUDE.md:86` · **status:** `live` · **group:** S
+- **Recorded at:** `docs/rules/guiding_principles.md:85` · **status:** `live` · **group:** S
 - **What the entry says the decision is:** Before anything that affects the analysis is built or even probed: every load-bearing causal claim is written down and labelled as an established fact, a published theory, or an assumption; every assumption gets a written numerical prediction BEFORE anything is measured; the mechanism is traced by hand through three to five real failing cases, asking first whether it fires at all and only then what it changes; any stand-in quantity must itself be justified; any claim that one thing cannot affect another must name how it could; and no number enters a document by being typed in by hand.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
 ### D-182 — #19 - an unestablished measurement tool is forbidden (Class B)
 
-- **Recorded at:** `CLAUDE.md:122` · **status:** `live` · **group:** S
+- **Recorded at:** `docs/rules/guiding_principles.md:119` · **status:** `live` · **group:** S
 - **What the entry says the decision is:** A measuring script, a corpus, a gate or a recorded figure is trusted only once it has been positively shown to be right - checked against an independent oracle, with a derivation of what its unit actually measures, and a reproduce-check. Never merely because nothing has contradicted it.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
 ### D-185 — #22 - every hard gate declares in advance how it handles the largest change it will meet
 
-- **Recorded at:** `CLAUDE.md:222` · **status:** `live` · **group:** S
+- **Recorded at:** `docs/rules/guiding_principles.md:199` · **status:** `live` · **group:** S
 - **What the entry says the decision is:** A rule that decides whether a change may ship must say, before the fact, what it does when the change is far bigger than the incremental ones it was written for. It must never be rewritten while such a change is sitting in front of it.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
 ### D-190 — The decision-neutrality corollary - what exists carries no weight in choosing a design
 
-- **Recorded at:** `CLAUDE.md:266` · **status:** `live` · **group:** S
+- **Recorded at:** `docs/rules/guiding_principles.md:242` · **status:** `live` · **group:** S
 - **What the entry says the decision is:** A design is chosen on the principles and the goal of the best possible analysis, and on nothing else. What it would cost to make existing code obsolete is a secondary consideration that can only break a tie between designs already equal; how many places downstream would have to change counts for nothing; and a change in what the user sees counts for nothing either - though every such change still needs ratifying and verifying exactly as before. The best design is chosen first, and what exists then either serves it or is retired.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
@@ -1012,13 +1012,13 @@ recorded act.
 
 ### D-451 — A desk simulation's table values are provisional, enter no fit, and a verdict that would flip inside a provisional value's plausible range is reported as a near-tie, never as a win
 
-- **Recorded at:** `CLAUDE.md:100-102` · **status:** `live` · **group:** A
+- **Recorded at:** `docs/rules/guiding_principles.md:99-101` · **status:** `live` · **group:** A
 - **What the entry says the decision is:** When a mechanism is traced by hand, the numbers used are stand-ins declared up front whose only job is to let the mechanism be followed. None of them may become a fitted value later. And if a trace's answer would change had a stand-in been chosen differently within its believable range, the trace reports a near-tie and names the deciding cell rather than claiming a winner.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
 ### D-452 — Every desk-simulation trace runs at identity weights — the ratified ablation baseline — so the trace tests the structure and the tables, not the weighting
 
-- **Recorded at:** `CLAUDE.md:110-112` · **status:** `live` · **group:** A
+- **Recorded at:** `docs/rules/guiding_principles.md:107-109` · **status:** `live` · **group:** A
 - **What the entry says the decision is:** Each hand trace is run with every weight set to one, which is the baseline the design already requires be measured. That way what the trace checks is whether the shape of the model and its tables behave, and not whether a weighting was chosen well.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
@@ -1132,7 +1132,7 @@ recorded act.
 
 ### D-474 — No published study reports per-axis inter-annotator agreement for Roman-numeral analysis of Baroque/classical symbolic music — the ground-truth ceiling principle #21 demands is unmeasured by the entire field
 
-- **Recorded at:** `CLAUDE.md:139-149` · **status:** `live` · **group:** C
+- **Recorded at:** `docs/rules/guiding_principles.md:136-146` · **status:** `live` · **group:** C
 - **What the entry says the decision is:** Principle #21 says the accuracy of the human annotation is itself something to measure, so that an error we cannot fix is told apart from two experts simply disagreeing. Searching the literature found that nobody has published such a figure for this repertoire — so the ceiling cannot be cited from anywhere and would have to be measured here.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
@@ -1492,7 +1492,7 @@ recorded act.
 
 ### D-576 — The corpus root-agreement measurement UNDERSTATES the real-world quality impact of a wrong key, because root and bass are largely key-independent
 
-- **Recorded at:** `CLAUDE.md:865-869` · **status:** `live` · **group:** C
+- **Recorded at:** `docs/rules/gate_and_preset_policy.md:69-73` · **status:** `live` · **group:** C
 - **What the entry says the decision is:** A chord's root and its lowest note can both be named correctly while the key is wrong. So a measurement built on root agreement barely moves when the tonality is misread — but the quality of the chord, its Roman numeral and some of its inversions are all corrupted. The measurement therefore reports less damage than a listener or reader would see.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
@@ -1606,13 +1606,13 @@ recorded act.
 
 ### D-656 — The crediting rule is NOT amended to count a tonicization label as agreeing with the annotator's modulated numeral; only a diagnostic partial-sub-split is defensible
 
-- **Recorded at:** `CLAUDE.md:1083-1092` · **status:** `live` · **group:** C
+- **Recorded at:** `docs/rules/gate_and_preset_policy.md:287-296` · **status:** `live` · **group:** C
 - **What the entry says the decision is:** Where our analysis names an applied chord relative to the home key and the human annotator has changed key, the accuracy comparison is not to be altered so that our label counts as agreeing. Only a diagnostic that splits such cases out and exposes the masking is defensible. This is the measurement half of a decision whose build half — leaving the labeller unwired — belongs to the function layer's specification.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
 ### D-660 — A research-tied name is not renamed but is governed by a two-tier rule, and the terminology cleanup runs in a fixed order with no tree-wide rename
 
-- **Recorded at:** `CLAUDE.md:1616-1627` · **status:** `live` · **group:** K
+- **Recorded at:** `docs/rules/conventions.md:80-91` · **status:** `live` · **group:** K
 - **What the entry says the decision is:** A term borrowed from the published research that collides with this project's vocabulary is not renamed. Instead: where the research is actually discussed, the collision is explained and our own synonym stated; and every later use of the borrowed term outside our vocabulary carries a short inline note pointing at the research, so an unannotated repeat use is a flag. The wider terminology cleanup runs in a fixed order — the derived inventory first, then per-word batches the user rules, governing surfaces first — and there is no tree-wide rename.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 

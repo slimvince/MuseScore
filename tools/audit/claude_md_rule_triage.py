@@ -638,6 +638,15 @@ RETIRED_TRIAGE: dict[str, tuple] = {
 }
 
 
+def is_governing_rules_home(document: str) -> bool:
+    """True for `CLAUDE.md` and for the `docs/rules/` files its sections moved to, unchanged, on
+    2026-12-08 (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`).
+    The rules this triage classifies are the same rules wherever they now stand, so the population
+    follows them. `decisions/gen_retired_subject_moves.py` imports this predicate rather than
+    restating it (#6)."""
+    return document == "CLAUDE.md" or document.startswith("docs/rules/")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -645,7 +654,7 @@ def main() -> int:
 
     b = json.loads(open(BACKBONE, encoding="utf-8").read())
     rules = [e for e in b["decisions"]
-             if e["home"].split(":")[0].replace("\\", "/") == "CLAUDE.md"]
+             if is_governing_rules_home(e["home"].split(":")[0].replace("\\", "/"))]
     rules.sort(key=lambda e: int(e["id"].split("-")[1]))
 
     live_ids = {e["id"] for e in rules}
@@ -692,7 +701,8 @@ def main() -> int:
                    "KNOWLEDGE. A PROPOSAL — nothing here is executed, and this tool does not "
                    "edit CLAUDE.md. Retiring ratified text is a change to what the governing "
                    "document says, and that is the user's.",
-        "population_derivation": "Every register entry whose home is CLAUDE.md, taken from "
+        "population_derivation": "Every register entry whose home is CLAUDE.md or one of the "
+                                 "docs/rules/ files its sections moved to on 2026-12-08, taken from "
                                  "tools/audit/decisions/backbone_decisions.json. The register "
                                  "enumerated that document in full, so the population is "
                                  "derived rather than searched for (protocol P1).",

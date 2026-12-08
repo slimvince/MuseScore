@@ -70,7 +70,10 @@ THE_FAMILY = [
 # source is located in its file by the tool.
 # --------------------------------------------------------------------------------------
 RULE_SOURCE = {
-    "file": "CLAUDE.md",
+    "file": "docs/rules/conventions.md",
+    # Re-aimed 2026-12-08: CLAUDE.md's Conventions section moved, unchanged, to docs/rules/conventions.md
+    # (the working-method redesign, stage 1); the quote stands there at line 207 (in CLAUDE.md it stood at
+    # line 1639, while this record still expected 1149).
     # Re-aimed 2026-08-03 from the generator's own drift report (1002 -> 1026), per citation and
     # never by an assumed shift: this session's register-section insertion moved every line below
     # it in CLAUDE.md, and the same file also carries a second insertion with a different offset.
@@ -79,7 +82,7 @@ RULE_SOURCE = {
     # Re-aimed again 2026-08-04 (the delegations-and-corrections wave) from the same drift report
     # (1044 -> 1149), per citation: ruling R1's qualification was written into the phase-1 clause
     # of this same rule, immediately above the phase-2 sentence this anchor points at.
-    "expected_line": 1149,
+    "expected_line": 207,
     "quote": "**Phase 2 - issue-finding is EXHAUSTED with measured coverage:** the remaining audit partitions",
     "what_it_is": (
         "The defining source for phase 2. The user-directed three-phase rule (register entry "
@@ -540,12 +543,14 @@ ITEMS = [
         "named_by_the_rule": True,
         "rule_phrase": "each search reporting its detection power, ending in the bounded trust statement",
         "source": {
-            "file": "CLAUDE.md",
+            "file": "docs/rules/conventions.md",
+            # re-aimed 2026-12-08 to docs/rules/conventions.md line 212, where the Conventions section
+            # moved unchanged (in CLAUDE.md the quote stood at line 1644, while this record still expected 1154);
             # re-aimed 2026-08-03 from the drift report (1029 -> 1031), and again 2026-08-04
             # at phase 1z from the same report (1031 -> 1049); and again 2026-08-04 at the
             # delegations-and-corrections wave (1049 -> 1154), per citation, ruling R1's
             # qualification having been written into the phase-1 clause above this sentence
-            "expected_line": 1154,
+            "expected_line": 212,
             "quote": "each search reporting its detection power, ending in the bounded trust statement - every",
         },
         "scope_basis": (
