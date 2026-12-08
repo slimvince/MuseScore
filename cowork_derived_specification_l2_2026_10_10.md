@@ -2,7 +2,8 @@
 
 > **STATUS: DERIVED SPECIFICATION — THE BLIND DERIVATION OF L2 AS AMENDED BY THE FORTY-THREE L2 FAMILY
 > RULING RECORDS OF 2026-10-04 TO 2026-10-10 (`records/cowork/rulings/`, listed in
-> `records/cc/instructions/cc_instruction_l2_application_2026_10_10.md` §L); NOT RATIFIED.** Written
+> `records/cc/instructions/cc_instruction_l2_application_2026_10_10.md` §L); RATIFIED SINCE, FACE BY FACE (THE BLOCK
+> BELOW).** Written
 > 2026-10-12 or later by Claude Code under that dispatch's Task 1, from the derivation
 > `cowork_blind_derivation_l2_2026_09_27.md` at blob `d78ac530992860d38d1f605a77a2961d5440a2f6`, which stands
 > untouched as the record of the blind act (D-674; the L2 route ruling of 2026-10-04, §2 step 2). Every
@@ -12,8 +13,8 @@
 > challengeable, as the forms section of the dispatch fixes; a sub-item opening *Ruled* or *Beside* carries
 > the user's word at the record named.** The open questions of §4
 > stand with their ANSWERED marks where a ruling answered them (OQ-L2-2, OQ-L2-4, OQ-L2-5, OQ-L2-6, OQ-L2-9,
-> OQ-L2-10, OQ-L2-11, OQ-L2-14, OQ-L2-16) and open otherwise. Nothing in this file is ratified; the
-> ratification act is the user's, on a decision surface over this text.
+> OQ-L2-10, OQ-L2-11, OQ-L2-14, OQ-L2-16) and open otherwise. Every part of the file has since been
+> through a ratification act on the user's word, as the block below records.
 >
 > **★ RATIFIED 2026-10-13 AND 2026-10-14, FACE BY FACE — added by
 > `records/cc/instructions/cc_instruction_l2_ratification_application_2026_10_14.md`, Task 1.** Every part of
@@ -26,9 +27,8 @@
 > (2026-10-14). The corrections those records name are written in place by that dispatch, each line naming the
 > record that ordered it, every former wording kept (#12). None of the nine acts changed what L2 computes. The specification
 > set is ratified jointly again at the whole-architecture coherence review that ends the detail phase
-> (`records/cowork/rulings/cowork_rulings_2026_10_04_l2_route_sitting.md` §2). The sentences above that say
-> nothing in this file is ratified are kept as the record of the state before those acts and no longer
-> describe the file.
+> (`records/cowork/rulings/cowork_rulings_2026_10_04_l2_route_sitting.md` §2). The banner's former wording,
+> written before those acts, which called the file not ratified, is kept by git.
 
 ---
 
@@ -1508,7 +1508,7 @@ working span sum to one. No span's alternatives are normalised against each othe
   **A worked example, with hand-declared values** (declared for the example only, never a fitted value;
   principle #17's desk-simulation rule): three whole readings R1, R2 and R3 with candidate scores 2.0, 1.5
   and 1.0. With divisor 1 their masses are .506, .307 and .186, and the marginal of a span found in R2 and R3
-  only is .494. With divisor ½ (every score doubled) they are .665, .245 and .090, and that marginal is .335.
+  only is .494. With divisor ½ (every candidate score doubled) they are .665, .245 and .090, and that marginal is .335.
   R1 wins with both divisors, but the masses and the marginal differ: with a cut-off at .40 under L2-S42, the
   span in R2 and R3 is kept with the first divisor and could be withheld with the second. So the divisor is a component
   of the rule (beside this statement, below). (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3)

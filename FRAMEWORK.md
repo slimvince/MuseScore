@@ -407,8 +407,8 @@ only for input this analysis does not take:**
   - per change point, the **notated boundary evidence** at it: bar line, fermata, rest, repeat sign,
     double bar;
   - the **local cadence cues**: a falling-fifth or rising-fourth bass motion, a leading-tone
-    resolution, the sounding together of the fourth and seventh degrees of a candidate tonality in
-    the approach;
+    resolution, the presence of both the fourth and the seventh degree of a candidate tonality
+    somewhere in the approach, not necessarily sounding together (S-47 of the L0/L1 specification);
   - and the further facts S-50 of the L0/L1 specification lists, which says exactly what L1 publishes: the
     notated boundary evidence of the further kinds S-39 and S-43 list, every flag with the scope it was read at, and the
     **positioned marks list** the flags reference (S-41); with the metric strength class, its level's period (S-35);
@@ -672,7 +672,7 @@ either direction — this one fact is settled; whether the spine may read any ot
 `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md`, with the wording ratified by
 Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written
 by the applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE
-FORMER WORDING WAS:** none; this remark is added, and nothing above it was removed or reworded. **The question the note
+FORMER WORDING WAS:** none; this remark is added, and nothing above it was removed or reworded. **The question the amendment
 above leaves open — whether the spine may read any other fact of the axis — is settled:** a fact, read or derived, that
 helps the spine is made available to it where it is already produced, by naming it in the reading layer's *Consumes*
 line; where nothing produces it yet, whether it could be produced is investigated. Two qualifications go with it. A fact
@@ -1033,7 +1033,7 @@ wording ratified by Ruling 2 of
 `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md`, written by the
 applier run on `records/cowork/edit_lists/edit_list_coherence_review_joint_ratification_2026_12_07.md`. **THE FORMER
 WORDING WAS:** the section as it stands above without the paragraph beginning *"A parallel method may span several
-layers"*; nothing else in it was removed or reworded. The question the note above leaves open for the whole-architecture
+layers"*; nothing else in it was removed or reworded. The question the addition above leaves open for the whole-architecture
 coherence review — whether a parallel method may span several layers, and how such a method sits with principle #7 — is
 answered by that paragraph. **For that review's interface check:** one publisher per fact is read per method.
 

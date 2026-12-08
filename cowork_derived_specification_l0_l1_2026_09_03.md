@@ -1200,8 +1200,12 @@ is placed in the list under the same test.**
   only the per-change-point flags misses every mark under a held chord. Declared; the alternative
   (attaching to the next change point with a "displaced" mark) was considered and declined because it
   places a mark at a moment the page does not show it.
-- *Falsifier.* CODE. Observable: both outputs. Decision rule: falsified if a mark appears in both or in
-  neither. Not falsified by: the list being empty on a score where every mark is at a change point.
+- *Falsifier.* CODE. Observable: both outputs. Decision rule: falsified if a notated mark of this face is
+  missing from the positioned marks list, if it stands in the list more than once, or if a flag carries a
+  mark instead of referencing one in the list by identity. Not falsified by: a mark at a change point
+  standing in the list and referenced by that change point's flag, because the flag is a reference
+  (Ruling 51). Acceptance example: a fermata at a change point gives one positioned mark and one flag
+  referencing it.
 - *Reworded under Ruling 73 (§3cb) as Ruling 51 widened it; the derived wording stands at the
   derivation, S-41.*
 - *Beside S-41 (Ruling 51, §3bf) — one home for every mark; the list is the complete one.* *"At the
