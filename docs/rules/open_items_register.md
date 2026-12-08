@@ -26,7 +26,7 @@ dated resolution note, never a status of its own); (e) tracking an owed/deferred
 prose only, without a register row, is a doc-sync violation (#10). "Deal with everything
 discovered" means: every item has ONE index row, an owning layer, and a blocking gate — fixed at its
 #8-correct stage, never silently forgotten. (The byte-level split reconciliation instrument is
-`tools/open_items_split_check.py` → `open_items/split_reconciliation.json`.)
+`tools/open_items_split_check.py` → `open_items/split_reconciliation.json`.) *(Note, 2026-12-08: the core standing instructions of that date do not carry rule (a)'s read at session start; the core says when this file is read.)*
 
 *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M2-1 — history: rule (a) amended 2026-08-17, Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_08_17_session_start_read_sitting.md`, and how it was executed.)*
 
