@@ -120,7 +120,7 @@ ratified at the L3 ratification act of 2026-11-29 (L3-S30's Defense sentence on 
 review's rulings of 2026-12-07 added to L2 and L3 as their specifications define them, without changing any earlier
 decision, and entered the five specification files by the two edit lists applied in commits `35549dc3f0…` and
 `f1787735cb…` (verified at the objects, entry 1590): the rule turning candidate scores into masses, with one fitted
-scale; L2's rule combining pair terms at a repeat junction; L3's continuo-grain figure under a held bass note; L2's
+divisor; L2's rule combining pair terms at a repeat junction; L3's continuo-grain figure under a held bass note; L2's
 degree counts on the natural-minor collection in minor; and L3's three declared cadence vocabularies. The rulings are
 the group C item 10 records of 2026-12-07 under `records/cowork/rulings/`. **The five specification files at the second
 list's H4 blobs are the currently decided method.**
@@ -130,12 +130,9 @@ list's H4 blobs are the currently decided method.**
 **Where we are:** the detail-specification phase is closed, with its retrospective ratified (2026-12-08, 09:32). The
 working method is being redesigned first (Ruling 1 "A" of the redesign-first record), stage 1 under way.
 
-1. **Now — redesign stage 1 landed.** R1 (the `CLAUDE.md` core and `docs/rules/`), R2 (this file) and R3 (the progress
-   file) are written and not in git. One Claude Code dispatch lands every file not in git, restores P-1's two frozen
-   records, replaces `CLAUDE.md` and this file with their drafts, re-points every tool that reads `CLAUDE.md` by section
-   or quote, runs those checks, commits and pushes. A Cowork sitting verifies it at the objects. The detail is in
-   `records/cowork/progress.md`.
-2. **Then measure** work per sitting on the next real step against 6 to 9 edits per sitting; then R4 to R10.
+1. **Done — redesign stage 1 landed.** R1 (the `CLAUDE.md` core and `docs/rules/`), R2 (this file) and R3
+   (`records/cowork/progress.md`) stand in the tree of commit `d947e06242` (read at the git objects, 2026-12-08).
+2. **Now — measure** work per sitting on the next real step against 6 to 9 edits per sitting; then R4 to R10.
 3. **Then the measurement-design phase opens**, its standing reads put to the user as a decision surface first (§1
    item 9; the retrospective's §6). The retrospective's §3 guides what goes to Academia and Codex. Its inputs are listed
    under *For the measurement-design phase* below.
@@ -160,17 +157,22 @@ is the standing route of item 5 above.
    intervals, voicing, stand-in): each gets a reader named or is declared dormant with its future reader named, at
    measurement design (Ruling 1 "A" of
    `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_joint_ratification_sitting.md`).
-3. **Convention fixes in the five specification files**, documentation only, to the next edit list: British spellings
-   (*summarises* in the L3 file among them) and bare *scale*, *tie*, *part*, *note* (entry 1590 §3 item 2; entry 1354 §2
-   item 6). The reserved-word cleanup as a whole stays at OI-229.
+3. *(Done: the convention fixes in text the coherence review added, commit `bf49da3cc6`, verified at the git objects
+   2026-12-08. The reserved-word cleanup as a whole stays at OI-229.)*
 4. **Six wordings of ours wider than, or not matching, the papers they cite**, wording only, to the next gathered
    specification-edit run: Koops and others (`FRAMEWORK.md` §S2, DP11, §S7); Och's development-corpus figure
    (`FRAMEWORK.md` DP-P, DP16, L2-S38); the Rocher and others sentence given to Catteau; Raphael and Stoddard's voices;
    DP-O's unnamed sources; Tsushima and others' *"only while the models are small"* (entries 1471 to 1473 §2, which hold
    the pages). Whether the coherence review's edit lists took any of them was not re-checked.
-5. **Three staleness fixes from the external audit** (findings 10, 11 and the L2 half of 16) and the reading file's
-   missing §10 entry for Row 3.5 (iii)'s remainder, by an edit list (`ratification_surfaces/cowork_next_work_after_l3_cycle_surface_rewrite_2026_11_30.md`
-   §2 items 3 and 4; the three wordings stood as found on 2026-12-07, the Row 3.5 entry not checked).
+5. **Three staleness fixes from the external audit** (finding 10's S-41 row, finding 11 and the L2 half of 16;
+   `ratification_surfaces/cowork_next_work_after_l3_cycle_surface_rewrite_2026_11_30.md` §4 item 3): written into
+   `records/cc/instructions/cc_instruction_documentation_fixes_part2_2026_12_08.md`, not yet run. Finding 10's other two
+   rows (S-9 with S-43, S-10 with S-13) were not taken by that surface and are not checked. **The reading file's §10
+   entry for Row 3.5 (iii)'s remainder is not a staleness fix:** Ruling 2 of
+   `records/cowork/rulings/cowork_rulings_2026_11_11_l3_application_release_part2_sitting.md` (its lines 76 to 77) leaves
+   whether an entry is made open, *"not decided here"*, the same open point as its working list's item (xxxvii). It is
+   an open point, not an edit-list item; whether the working list's item (xxxvii) settles it or it waits on the user is
+   not checked. The surface relayed it as a correction without opening that record.
 6. **The lighter applier-run instruction** changed to carry §2 item 4's regeneration rule before its next use (ruling
    2 of 2026-12-02, 23:50).
 7. **The grading tool's reading of a sharp before a lower-case vi or vii in minor** (`tools/dcml_parser.py`,
