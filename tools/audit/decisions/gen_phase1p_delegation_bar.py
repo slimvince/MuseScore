@@ -92,7 +92,14 @@ use_utf8_output()   # OI-297 — the findings must survive a non-console stdout
 
 # The three surfaces whose USER ratification is not in question — the same three phases 1l
 # and 1m searched, and the only places a delegation can come from under the criterion.
-RATIFIED_SURFACES = ["ARCHITECTURE.md", "CLAUDE.md", "cowork_engage_arc_plan.md"]
+# Since 2026-12-08 (the stage-1 repair, part 2b) the `CLAUDE.md` surface is read in the
+# `docs/rules/` files its ruled text was moved to unchanged (Ruling 1 of
+# `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`). The
+# file set comes from `claude_md_rule_triage.governing_rules_files()`, its one home (#6).
+import claude_md_rule_triage as rule_files       # noqa: E402  (path set above)
+
+RATIFIED_SURFACES = ["ARCHITECTURE.md", *rule_files.governing_rules_files(),
+                     "cowork_engage_arc_plan.md"]
 
 # The bar's four forms.  The first two admit; the last two do not.  NOT_NAMED is not one of
 # the bar's forms — it is clause (a) failing before the bar is reached, and is kept separate
@@ -140,7 +147,7 @@ FORMS: dict[str, tuple[str, str, str, str]] = {
         "the fitting event's own design contract is",
         "A delegation clause of the 'the X for this Y is Z' shape."),
     "docs/scoring_model.md": (
-        CLAUSE, "CLAUDE.md",
+        CLAUSE, "docs/rules/scoring_model_rules.md",
         "Read `docs/scoring_model.md` at the start of any session",
         "A whole standing section that makes the document a mandatory read, calls it the "
         "authoritative reference for the scoring pipeline, and binds a same-commit sync "
@@ -215,7 +222,7 @@ FORMS: dict[str, tuple[str, str, str, str]] = {
         "'A parenthetical recording where a ruling was made. Its `CLAUDE.md` naming "
         "(\"analysis in `…` §2\") is the same form.'"),
     "cowork_engage_arc_plan.md": (
-        CLAUSE, "CLAUDE.md",
+        CLAUSE, "docs/rules/guiding_principles.md",
         "The ratified contract for the ORDER OF WORK from here to the precision phase",
         "The bar's first named form. WRITTEN 2026-08-03 on the user's direction (the "
         "OI-293 write list), in `CLAUDE.md` beside the citation list it supplements. Until "

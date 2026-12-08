@@ -647,6 +647,16 @@ def is_governing_rules_home(document: str) -> bool:
     return document == "CLAUDE.md" or document.startswith("docs/rules/")
 
 
+def governing_rules_files() -> list[str]:
+    """The `docs/rules/` files, sorted, as they stand in the tree: the files that `CLAUDE.md`'s
+    ruled text was moved to, unchanged, on 2026-12-08 (the same ruling as above). The one place a
+    tool takes this file set from (#6): `decisions/gen_phase1p_delegation_bar.py` reads its
+    user-ratified surfaces through it, and `prune_at_amendment_lint.py` its enrolled scope. Added
+    in the stage-1 repair, part 2b."""
+    folder = os.path.join(ROOT, "docs", "rules")
+    return sorted(f"docs/rules/{name}" for name in os.listdir(folder) if name.endswith(".md"))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")

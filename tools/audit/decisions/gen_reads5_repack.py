@@ -102,6 +102,7 @@ use_utf8_output()   # OI-297 — the findings must survive a non-console stdout
 
 import gen_phase1n_reading_regime as regime_gen  # noqa: E402
 import gen_phase1m_measurements as p1m           # noqa: E402
+import gen_phase1p_delegation_bar as bar         # noqa: E402  the user-ratified surfaces (#6)
 
 COMPLETED_YIELD_ARTIFACTS = [f"reads{i}_yield.json" for i in (1, 2, 3, 4)]
 
@@ -153,7 +154,7 @@ def measure_the_proxy_contamination(regime: dict) -> dict:
     def named_now(doc: str) -> int:
         base = doc.split("/")[-1]
         n = 0
-        for s in p1m.RATIFIED_SURFACES:
+        for s in bar.RATIFIED_SURFACES:
             with open(os.path.join(ROOT, s), encoding="utf-8", errors="replace") as fh:
                 for line in fh.read().splitlines():
                     if base in line:
@@ -227,7 +228,9 @@ def measure_the_proxy_contamination(regime: dict) -> dict:
         "why_it_moved": (
             "Delegations WRITTEN INTO USER-RATIFIED SURFACES. `named_in_a_user_ratified_surface_"
             "count` counts the lines of `ARCHITECTURE.md`, `CLAUDE.md` and "
-            "`cowork_engage_arc_plan.md` that name a document. The user wrote six delegations on "
+            "`cowork_engage_arc_plan.md` that name a document; since 2026-12-08 the lines of "
+            "`CLAUDE.md`'s ruled text are counted in the `docs/rules/` files it was moved to "
+            "unchanged. The user wrote six delegations on "
             "2026-08-03 (the OI-293 write list) and three more on 2026-08-04 (OI-327), and each "
             "one increments that count for the document it names."),
         "why_this_is_a_defect_and_not_a_curiosity": (

@@ -41,6 +41,13 @@ The user's order of 2026-09-07 names `CLAUDE.md`; the other four governing docum
 it.  So the exit code is decided by the scope file, and every hit in the other four is REPORTED as
 a finding for the user to rule on.  Widening the scope is the user's.
 
+★ `CLAUDE.md`'S RULED TEXT NOW STANDS IN `docs/rules/` (the stage-1 repair, part 2b, 2026-12-08).
+It was moved there unchanged by Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`, so those
+files are scanned too, cut at `CLAUDE.md`'s own finer unit, and their breaches count in the
+`CLAUDE.md` scope: the check follows the text the order named rather than widening the scope.
+The file set comes from `claude_md_rule_triage.governing_rules_files()`, its one home (#6).
+
 ★ WHAT IT DOES NOT DO.  It asserts no cause and proposes no remedy.  It does not say a flagged
 span should move — an archiving act reads a span whole before anything moves, and that reading is
 a different question from whether the pattern is present.  It edits no document.
@@ -84,6 +91,16 @@ OUT = os.path.join(HERE, "prune_at_amendment_lint.json")
 # The scope the user's order of 2026-09-07 names. A hit outside it is reported, never acted on.
 ENROLLED_SCOPE = "CLAUDE.md"
 
+# The files that carry `CLAUDE.md`'s ruled text since 2026-12-08 (see the docstring).
+import claude_md_rule_triage as rule_files               # noqa: E402  the docs/rules file set (#6)
+RULE_FILES = tuple(rule_files.governing_rules_files())
+
+
+def enrolled(scope: str) -> tuple[str, ...]:
+    """The files whose breaches decide the exit code: the scope file and, for `CLAUDE.md`, the
+    `docs/rules/` files that carry its ruled text."""
+    return (scope, *RULE_FILES) if scope == "CLAUDE.md" else (scope,)
+
 BACKLOG_VERDICT = "PRE-RULE BACKLOG — reported, not failed"
 BREACH_VERDICT = "BREACH — the preserve-in-place pattern used after rule (D) was ruled"
 UNDATED_VERDICT = "BREACH — the span carries no date, so it cannot be placed before the rule"
@@ -119,7 +136,7 @@ def spans_of(name: str, text: str) -> list[dict]:
     (finding F33). Using the coarse unit here would reproduce that over-grab inside this check's
     own report, so each file is cut at the unit its own record settled on.
     """
-    mod = finer if name == "CLAUDE.md" else coarse
+    mod = finer if name == "CLAUDE.md" or name in RULE_FILES else coarse
     spans, _blank = mod.spans_of(text)
     return spans
 
@@ -172,7 +189,9 @@ def scan(name: str) -> dict:
 
 
 def build(scope: str) -> dict:
-    per_file = {name: scan(name) for name in coarse.FILES}
+    names = ("CLAUDE.md", *RULE_FILES, *(f for f in coarse.FILES if f != "CLAUDE.md"))
+    per_file = {name: scan(name) for name in names}
+    in_scope = enrolled(scope)
     breaches = {name: [h for h in f["hits"] if h["the_verdict"] != BACKLOG_VERDICT]
                 for name, f in per_file.items()}
     return {
@@ -240,15 +259,16 @@ def build(scope: str) -> dict:
         },
         "the_verdict": {
             "scope": scope,
-            "breaches_in_the_enrolled_scope": len(breaches[scope]),
-            "passes": not breaches[scope],
+            "the_files_the_scope_covers": list(in_scope),
+            "breaches_in_the_enrolled_scope": sum(len(breaches[n]) for n in in_scope),
+            "passes": not any(breaches[n] for n in in_scope),
             "★_what_a_pass_says_and_what_it_does_not":
                 "SAYS: no span of the scope file uses the superseded preserve-in-place pattern "
                 "with a date after the rule was ruled. DOES NOT SAY: that the pre-rule backlog is "
                 "cleared — it is reported above and stays; nor that a flagged span should move, "
                 "which an archiving act decides by reading the span whole.",
             "breaches_in_the_other_governing_documents":
-                {name: len(b) for name, b in breaches.items() if name != scope and b},
+                {name: len(b) for name, b in breaches.items() if name not in in_scope and b},
         },
         "the_findings": {
             name: {
@@ -280,7 +300,7 @@ def main() -> int:
 
     reach = art["the_reach_measured_in_both_directions"]["per_file"]
     for name, cell in reach.items():
-        mark = "  <= enrolled scope" if name == args.scope else ""
+        mark = "  <= enrolled scope" if name in enrolled(args.scope) else ""
         print(f"  {name:<20} hits {cell['hits']:>2} "
               f"(backlog {cell['of_which_pre_rule_backlog']}, breach {cell['of_which_breaches']}), "
               f"near misses {cell['near_misses']:>2}, "
