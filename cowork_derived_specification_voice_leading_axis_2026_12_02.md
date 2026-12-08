@@ -156,11 +156,11 @@ between attacks and the silence before an onset are read from L1's per-voice rel
   them are the consumer's"* [RULED — IC beside S-39]. The melodic-phrase methods read exactly these three quantities
   per line: LBDM converts a melodic sequence into *"independent numeric interval profiles"* for pitch, IOI and rest,
   the rest *"calculated as the interval between current offset and next onset"* [FACT (page) — row 1, p. 2, the
-  algorithm box]. (a): the charter's L0 lists these as given [RULED — the charter, L0, *Given*]; **but the charter
-  gives the axis no consume line, and the boundary table has no row from L0 to the axis** [RULED — read at the charter,
-  *The second axis* and the boundary table]. The spine ↔ axis row speaks of published facts; L0 is headed *"NOT A
+  algorithm box]. (a): the charter's L0 lists these as given [RULED — the charter, L0, *Given*]; **but when this
+  statement was derived, the charter gave the axis no consume line, and the boundary table had no row from L0 to the
+  axis** [RULED — read at the charter, *The second axis* and the boundary table]; both have since been written (*Status*). (was: "**but the charter gives the axis no consume line, and the boundary table has no row from L0 to the axis** [RULED — read at the charter, *The second axis* and the boundary table]."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 6) The spine ↔ axis row speaks of published facts; L0 is headed *"NOT A
   LAYER; the input contract"*, while L2's consume line speaks of *"everything L0 and L1 publish"* [RULED — the charter,
-  L0's heading and L2's *Consumes*]. Whether that row reaches L0 is therefore not settled by the text (open question 1).
+  L0's heading and L2's *Consumes*]. Whether that row reached L0 was therefore not settled by the text (open question 1, since settled by ruling: *Status*). (was: "Whether that row reaches L0 is therefore not settled by the text (open question 1)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 6)
   *(was: "The spine ↔ axis row speaks of published facts, and L0 is the input contract, not a layer that publishes
   [RULED — the charter, L0's heading]."; corrected by the check of the open question's surface, the same sitting.)* The L3 specification met the same shape for its own reading of L0 and the row
   was added by ruling [RULED — L3 file §1 item 4].
@@ -958,7 +958,8 @@ annotation of stock patterns, with the annotation's agreement measured — is ow
 **Added at §8 C-13:** a candidate term taken from L3 (its phrase ends, cadences or catalog matches) is admitted only if
 L3 reads no fact of this object that the term would feed, checked at admission (the acyclicity condition of the outgoing
 design's D6, here as a precedent; MP-6 states its own for its L3 term). If L3 comes to read this object's instances, to retire
-its chords-only mark, L3's catalog matches cannot enter. **Added at §8 C-14:** an expert annotation of stock patterns is
+the chords-only mark carried by the entries of the catalog of named progressions that are defined by their melodic or bass
+lines (D-507; L3 reads that catalog), L3's catalog matches cannot enter. (was: "its chords-only mark"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 6) **Added at §8 C-14:** an expert annotation of stock patterns is
 held — the DCML schema annotations of the Mozart sonatas, onboarded 2026-07-03 [relayed through the outgoing design] —
 for one repertoire only (#9 for any other), its annotators' agreement not known to this file (#21).
 - *Defense.* Shape statement 1's false-negative path names a pattern placed at a phrase opening or close; the
@@ -1391,7 +1392,7 @@ declared (shape statement 1).
 D7), §11, §14, §15 and §16; `cowork_idiom_discovery_findings.md`, searched for *parallel*, *voicing*, *doubling*,
 *spacing*, *part-writing* and *voice leading*, and read at its v2.0 section; the standing file's account of the ruling
 "c" (its §6, the progress record of entry 1401; was: "progress note", Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_4_sitting.md`); `DECISIONS.md` rows D-466 and D-599. The outgoing design names layers by
-the former numbering (L3 for the key); each is read here through its present home. No claim of §9 or §10 resting on a
+the former numbering (L1 for the note model, L2 for the slices, L3 for the key) (was: "(L3 for the key)"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 6); each is read here through its present home. No claim of §9 or §10 resting on a
 paper was contested by the sections read, so no extract or paper was re-read. The outgoing design's statements about
 its built code are relayed, not checked at the code; under the rule of 2026-08-15 a difference between specification
 and code is evidence for the audit, not a correction here.*

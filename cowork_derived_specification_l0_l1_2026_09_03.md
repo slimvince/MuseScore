@@ -108,7 +108,9 @@ derivation's terms (§0) gain the two naming clauses above."* In the ruling's ow
   evidence and not phrases; the grouping object is the punctuation span; the phrase-boundary
   primitive's code name is an inherited collision for OI-229, that primitive being L3's under
   Ruling 48."* *(The ruling's own sentence uses* bar *in its prohibiting sense; it is carried as the
-  ruling wrote it.)* The outgoing collided uses go to OI-229's per-word batch under Ruling 30; nothing
+  ruling wrote it.)* *(Its* notated punctuation evidence *is the fact `FRAMEWORK.md`'s L1 charter publishes
+  as* notated boundary evidence*; its* punctuation span *is not a charter name, the grouping L3's charter
+  publishes being the* phrase and section grouping*.)* (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 3) The outgoing collided uses go to OI-229's per-word batch under Ruling 30; nothing
   is renamed by that ruling.
 
 ---
@@ -187,7 +189,9 @@ means: not a tonality, a chord, a function, a boundary, a phrase, or a degree.**
   tonality; L0 carries it labelled as read — Row 27.3's form — and no layer of the analysis consumes
   it as evidence about the music. The ratified L2 architecture's use of it as a fitted prior (D-528,
   D-450) is in conflict with the charter's §8.6 and C-2, and that conflict is L2's to resolve at its
-  own derivation and surface — flagged, not decided."*
+  own derivation and surface — flagged, not decided."* *(Resolved since at L2: the ruled entry beside L2-S17
+  of the L2 specification, Ruling 1 of the 2026-10-05 key-signature-prior record, says that L2 does not read
+  the tag at all; the tag stays carried at L0, labelled as read, for a reader outside the analysis.)* (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 3)
 - *Beside S-1 and S-2 (Ruling 57, §3bl), clause (iii) — a visual property, and the property-system
   test.* *"A note's color, visibility or other visual property is on the page, reproducible by a
   copyist and no claim about the music: an L0 fact under Ruling 50's lossless list, which a reader may
@@ -1322,7 +1326,8 @@ cue is not computed when no such Y exists in the window.**
 - *Beside S-45 (Ruling 62, §3bq, item 7).* S-45's *"not computed when no such Y exists"* **gains the
   named-reason form** the ruling states beside S-52: *"every L1 item that is not computed or is empty
   carries a named reason."* S-45 itself *"stands as L1's"* (Ruling 53), Row 11.8's *"not in the first
-  structure"* being L2's choice not to consume it.
+  structure"* being, in the outgoing record, L2's choice not to consume it; L2 as now specified reads the
+  cue once its window is established (L2-S37 of the L2 specification). (was: "Row 11.8's *"not in the first structure"* being L2's choice not to consume it."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 3)
 
 **S-46. LEADING-TONE-RESOLVES: at onset change point Z, the cue is true when some eligible event in the
 slice before Z, in a notated voice, is a semitone below Z's lowest sounding pitch class (modulo

@@ -48,7 +48,7 @@ tonality; *bar* is the metric unit; bare *score* is a musical score, and the num
 | Term | Meaning in this file |
 |---|---|
 | **The analysis** | The harmonic-analysis software this project builds. |
-| **L0, L1, L2, L3** | The layers of the ratified charter (pack member 07). L0 is the notated record. L1 publishes slices, the lowest sounding pitch per slice, metric strength, notated boundary evidence, per-voice relations and cadence cues. L2 makes the one entangled decision: segmentation, tonality, chord, chord-tone assignment, with rivals. **L3 is this file's subject.** |
+| **L0, L1, L2, L3** | The layers of the ratified charter (pack member 07). L0 is the notated record. L1 publishes the facts `FRAMEWORK.md`'s L1 *Publishes* line lists, among them slices, the lowest and the highest sounding pitch per slice, metric strength, notated boundary evidence, per-voice relations, the chordal count, the restatement relation, the spelled intervals and cadence cues; IC-L1 S-50 says exactly what L1 publishes. L2 makes the one entangled decision: segmentation, tonality, chord, chord-tone assignment and elaboration relation, with rivals; `FRAMEWORK.md`'s L2 *Publishes* line lists what it publishes. (was: "L1 publishes slices, the lowest sounding pitch per slice, metric strength, notated boundary evidence, per-voice relations and cadence cues. L2 makes the one entangled decision: segmentation, tonality, chord, chord-tone assignment, with rivals."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) **L3 is this file's subject.** |
 | **The charter** | Pack member 07: each layer's question, inputs and outputs. Given. |
 | **IC-L1** | The ratified L0/L1 specification, cut for this session (`the_l0_l1_specification_the_input_contract.md`). Its statements are cited **IC-L1 S-n**. Given. |
 | **IC-L2** | The ratified L2 specification, cut for this session (`the_l2_specification_the_input_contract.md`). Its statements are cited **L2-Sn**. Given. |
@@ -64,7 +64,7 @@ tonality; *bar* is the metric unit; bare *score* is a musical score, and the num
 | **Withheld mass** | The total mass L2 does not publish below its effort-setting cut-off, which L2 publishes per span (L2-S42). |
 | **Establishment status** | The status every published item carries: *notated*, *computed*, *provisional* at L1 (IC-L1 S-52), and on L2's items (L2-S45). This file adds the L3 values at L3-S33. |
 | **Read-off fact (a view)** | An L3 fact computed from facts L2 has already decided. Nothing new is decided in computing it. The charter's example is the chord symbol. |
-| **L3 decision** | An L3 fact that is not fixed by L2's facts and that L3 settles among rivals. The charter's case is the phrase reading: which notated phrase evidence marks a phrase end, and how phrases group into sections. |
+| **L3 decision** | An L3 fact that is not fixed by L2's facts and that L3 settles among rivals. The charter's case is the phrase reading: where phrases end, at a notated cue or not, and how phrases group into sections. (was: "which notated phrase evidence marks a phrase end, and how phrases group into sections."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) |
 | **Phrase end** | The last moment of a phrase as L3 decides it, given as a position in the record (a change point or span edge). |
 | **Cadential arrival** | The position at which the final harmony of a cadential progression begins. It lies at or before the phrase end it closes, and need not coincide with it (L3-S10). |
 | **Elided phrase boundary** | A position that is both the cadential arrival closing one phrase and the beginning of the next phrase. |
@@ -374,8 +374,8 @@ grouping units (L3-S12) whose boundaries are positions in the record, and publis
 partition with its rivals and their mass. Every change point and both span edges are candidate phrase
 ends. No item of evidence forces or forbids a phrase end, and an absent flag is never read as an
 absent phrase end.**
-- *Defense.* The charter: *"Which of those are phrase ends, and how they group into sections, is
-  decided here, because the decisive further evidence is cadential"* [RULED — charter, L3]. Every
+- *Defense.* The charter: *"Where phrases end, at a notated cue or not, and how they group into
+  sections, is decided here, because the decisive further evidence is cadential"* [RULED — charter, L3]. (was: "*"Which of those are phrase ends, and how they group into sections, is decided here, because the decisive further evidence is cadential"*"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) Every
   published fact carries its own mass, and there is no separate uncertainty layer [RULED — charter,
   "NOT A LAYER"]. So the decision is published with rivals, as L2's is. IC-L1 states that the notated
   boundary evidence *"may be empty or near-empty over a passage and is systematically incomplete as a
@@ -414,14 +414,15 @@ REST-BEGINS by voice, ALL-SILENT, REPEAT, BAR-LINE with its type, TIME-SIGNATURE
 KEY-SIGNATURE-CHANGE, BREATH-MARK, CAESURA, TEMPO-CHANGE); the positioned marks list, including section
 labels and rehearsal letters; the per-voice relations (the silence before an onset, the time since
 that voice's preceding attack, the spelled melodic interval) with the chordal count; and the metric
-strength class. (ii) **Cadential-progression evidence read off each L2 reading:** whether the decided
+strength class. Family (i)'s per-voice terms are the three weight-free per-voice local-change profiles the voice-leading axis publishes for every notated voice, read across the spine ↔ axis row as fitted terms in place of computing them (L3-S42 (i)). (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) (ii) **Cadential-progression evidence read off each L2 reading:** whether the decided
 spans ending at or just before p form a cadential progression in their tonality, as L3-S16 describes
 it. It is computed with no phrase end as input. (iii) **A phrase-length term** on the distance in bars
 from the preceding phrase end. (iv) **Slurs and dynamics from L0**, which enter only if a held-out
 measurement repays them. (v) **Two further terms read off published facts:** the restatement relation L1 publishes over the notes (thematic-parallelism record, Ruling 1), and the acceleration of harmonic rhythm before p, read from L2's published boundaries, which enters only if a held-out measurement repays it (phrase-units record, Ruling 2 item d). (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2) Each family enters as fitted terms, and none is a rule.
 - *Defense.* (i) is L1's published list [RULED — IC-L1 S-39, S-41, S-50, beside S-39 Rulings 48, 49,
-  50, 61]. The charter routes *"Notated phrase evidence"* from L1 to L3 [RULED — charter, contract
-  table]. The fermata delineates the phrase and not necessarily the exact arrival [FACT (relayed, 08)
+  50, 61]. Its per-voice terms are read from the axis, which computes them from L1's facts [RULED — charter, L3's
+  *Consumes* line; Ruling 1 of the 2026-12-02 melodic-phrase record]. (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) The charter routes *"Notated boundary evidence"* from L1 to L3 [RULED — charter, contract
+  table]. (was: "*"Notated phrase evidence"*"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) The fermata delineates the phrase and not necessarily the exact arrival [FACT (relayed, 08)
   — de Clercq, p. 192]. A local detector's rhythmic and break features, among them a strong beat at
   the arrival and rests after it, are reported by its authors to bring an improvement *"especially for
   HC"* [FACT (relayed, 08) — Bigo et al. 2018, §4.4, Table 4, `R-Z-strong-beat`, `R-after-Z-rest-*`]. The per-voice relations are the surface cues that grouping theory names: rest,
@@ -430,8 +431,8 @@ measurement repays them. (v) **Two further terms read off published facts:** the
   content from a terminal event to the next event [FACT (relayed, 08) — Sears et al. 2018, §6.3]. (ii)
   is the charter's *"decisive further evidence is cadential"* [RULED — charter]. It avoids the
   circularity the charter names, *"defining a phrase span by its cadence and then aligning cadences to
-  that span is circular"* [RULED — charter, L3], because the evidence at p reads only L2's spans and
-  never a phrase end. The cadence fact itself is read only at a decided phrase end (L3-S15). Grouping
+  that span would be circular"* [RULED — charter, L3], because the evidence at p reads only L2's spans and
+  never a phrase end. (was: "that span is circular"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) The cadence fact itself is read only at a decided phrase end (L3-S15). Grouping
   is downstream of tonality and harmony in the most developed computational grouping implementation,
   whose most influential grouping rule needs region and chord distances supplied from outside [FACT
   (relayed, 08) — Hamanaka, Hirata & Tojo 2013, pp. 214–217, 220]. That is the charter's ordering of L2
@@ -442,7 +443,7 @@ measurement repays them. (v) **Two further terms read off published facts:** the
   "a hard constraint lets one wrong answer delete the other question's right one"]. (iv) IC-L1 admits
   neither a dynamic nor a slur as boundary evidence at L1, and leaves *"if measured to help"* to the
   consumer's measurement [RULED — IC-L1 beside S-39, Ruling 50]. L0 supplies both [RULED — IC-L1 S-7]. (v) is the two rulings named. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2)
-- *Source class.* Given — IC-L1 (what (i) contains) and charter ((ii) as cadential). Derived (the
+- *Source class.* Given — IC-L1 and the charter's L3 *Consumes* line (what (i) contains), and charter ((ii) as cadential). (was: "Given — IC-L1 (what (i) contains) and charter ((ii) as cadential)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) Derived (the
   four families, non-circularity, (iii)). *Measured* (every weight; whether (iv) enters), UNESTABLISHED.
 - *Status.* Settled in shape. **Open** on values (OQ-L3-11).
 - *Premise.* The five families carry most of what separates phrase ends. (was: "four families"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2) **False-negative path:**
@@ -451,7 +452,7 @@ measurement repays them. (v) **Two further terms read off published facts:** the
   (relayed, 08) — Hamanaka et al. 2013, p. 210]. L1 publishes it as a restatement relation over the notes, which the phrase-end evidence may read (OQ-L3-5
   ANSWERED — thematic-parallelism record, Ruling 1). (was: "No layer beneath publishes it (OQ-L3-5)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_thematic_parallelism_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_application_release_edit_order_2026_11_14.md)
 - *Falsifier.* CODE. **Observable:** the inputs of the phrase model's terms. **Decision rule:**
-  falsified if any term reads a quantity not published by L0, L1 or L2; if the cadential-progression
+  falsified if any term reads a quantity not published by L0, L1 or L2, other than the three per-voice local-change profiles the voice-leading axis publishes (L3-S42 (i)); (was: "falsified if any term reads a quantity not published by L0, L1 or L2;"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) if the cadential-progression
   term at p reads a phrase end; or if a slur, a dynamic or the harmonic-rhythm term enters a fitted term
   before a held-out measurement admits it. **Not falsified by:** a fitted weight near zero on any family. (was: "if a slur or dynamic enters a fitted term before a held-out measurement admits it"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2)
 - *Beside L3-S9 (records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_units_sitting.md, Ruling 2).*
@@ -470,8 +471,8 @@ last moment of the phrase as L3 decides it. The cadential arrival is the start o
 that sounds at the phrase's last moment, when that span completes a cadential progression. The cadence
 is aligned to the phrase, never the phrase to the cadence. The arrival lies at or before the phrase end,
 and the two may be bars apart when the final harmony is prolonged.**
-- *Defense.* The charter: *"the span's boundaries come from the notated cues, and the cadence is
-  aligned to them"* [RULED — charter, L3]. A published chorale study took *"the cadential arrival (if
+- *Defense.* The charter: *"the cadence is aligned to the boundaries so decided"* [RULED — charter,
+  L3]. (was: "*"the span's boundaries come from the notated cues, and the cadence is aligned to them"*"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) A published chorale study took *"the cadential arrival (if
   any) as the last change of harmony at or before the fermata"*, with the arrival shifting to the strong
   beat before a weak-beat fermata when the melody allows [FACT (relayed, 08) — de Clercq, pp. 192–193].
   Reading "the last change of harmony" as the start of the L2 span sounding at the phrase's end gives
@@ -961,9 +962,10 @@ rivals and their mass, composed as L3-S35 states.** (was: "It is a nested groupi
   > sections may contain sections to any depth, each level tiling the level above, the top level covering the working span; a one-level reading stays reachable; how many levels a passage has is left to the evidence and the measured weights, UNESTABLISHED until measured.
 
 **L3-S23. The evidence bearing on a section boundary falls into four families, each entering as fitted
-terms.** (i) **Notated section evidence** from L1: REPEAT flags and the junction adjacencies, final and
+terms.** (i) **Notated evidence at section level** from L1, drawn from its notated boundary evidence, its
+junction adjacencies and its positioned marks list: REPEAT flags and the junction adjacencies, final and
 double bar lines, key- and time-signature changes, tempo changes, and section labels or rehearsal
-letters in the marks list. (ii) **Cadential evidence** from L3's own cadences: the type of the cadence
+letters in the marks list. (was: "(i) **Notated section evidence** from L1:"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) (ii) **Cadential evidence** from L3's own cadences: the type of the cadence
 closing the preceding phrase under each declared vocabulary, in view (i), and in view (ii) only once a
 measurement establishes it; and that cadence's two tonality relations (L3-S16 (3a) and (3b)). (was: "(ii) **Cadential evidence** from L3's own cadences: the type of the cadence closing the preceding phrase and its tonality relation (L3-S16 (3))."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md, Ruling 2) (iii) **Tonal evidence** from L2:
 where the tonality changes and how far, across the candidate boundary. (iv) **Thematic return**, the
@@ -1398,14 +1400,19 @@ tie is flagged.**
 
 ### 3h. Face (h) — the boundaries of the layer
 
-**L3-S37. L3 consumes what L0, L1 and L2 publish, and nothing else. From L2 that means the charter's
+**L3-S37. L3 consumes what L0, L1 and L2 publish; beyond them, only the three per-voice local-change
+profiles the voice-leading axis publishes (L3-S42 (i)) and the catalog of named progressions, which is
+fixed reference knowledge and not input about the piece; and nothing else. From L2 that means the charter's
 list and its rivals (L2-S45), never a term value, term weight, partial candidate score or other
 intermediate quantity of L2's scoring. The charter's consume line governs, and its boundary table
 summarises it; the table's L0 → L3 row lists the L0 facts L3 reads (boundaries Ruling 1, written into the
-charter on 2026-11-28).** (was: "The charter's boundary table has no L0 → L3 row, while L3's consume line names L0. This file reads the consume line as governing."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
+charter on 2026-11-28).** (was: "L3 consumes what L0, L1 and L2 publish, and nothing else."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) (was: "The charter's boundary table has no L0 → L3 row, while L3's consume line names L0. This file reads the consume line as governing."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
 - *Defense.* *"Consumes: L2's published facts, plus L0's and L1's. It may not consume anything L2 did
   not publish"* [RULED — charter, L3]. *"No term value, term weight, partial candidate score or other
-  intermediate quantity of L2's own scoring crosses"* [RULED — L2-S45]. The table's L2 → L3 row bars
+  intermediate quantity of L2's own scoring crosses"* [RULED — L2-S45]. The same consume line reads the
+  catalog of named progressions as fixed reference knowledge, to which §3.1's *"And nothing else"* is not
+  read, and the axis's three per-voice local-change profiles [RULED — charter, L3; catalog-key Ruling 1;
+  Ruling 1 of the 2026-12-02 melodic-phrase record]. (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) The table's L2 → L3 row bars
   *"in particular no intermediate quantity of L2's own scoring"* [RULED — charter, contract table]. L3
   reads three L0 facts directly in this file: the key signature's value (L3-S26), the spelled pitches of
   events L2's facts reference (L3-S25), and, if measured to help, slurs and dynamics (L3-S9 (iv)). All
@@ -1418,7 +1425,8 @@ charter on 2026-11-28).** (was: "The charter's boundary table has no L0 → L3 r
   governing text; the table summarises them."* **False-negative path:** none remaining for the L0 facts this
   file reads. An L0 fact L3 came to read later would need its row added to the table. (was: "The consume line governs the table. **False-negative path:** the table is meant to be exhaustive. L3-S25 and L3-S26 then need a charter amendment."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_face_h_surface_2026_11_29.md §3, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_h_sitting.md §2 item 1)
 - *Falsifier.* CODE. **Observable:** L3's inputs. **Decision rule:** falsified if L3 reads any value
-  not published by L0, L1 or L2, or any intermediate quantity of L2. **Not falsified by:** L3 reading an
+  not published by L0, L1 or L2, other than the three per-voice local-change profiles the voice-leading
+  axis publishes and an entry of the catalog of named progressions, or any intermediate quantity of L2. (was: "falsified if L3 reads any value not published by L0, L1 or L2, or any intermediate quantity of L2."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) **Not falsified by:** L3 reading an
   L0 fact directly.
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md, Ruling 2).* Stands as derived.
   > L3-S37 and L3-S39 as derived
@@ -1692,8 +1700,16 @@ ruling, and each carries the question it would ask.
   L3-S17's types. A figured bass over a pedal point (L3-S25's pedal clause). A figured passing bass
   note, the continuo grain of L3-S28. A continuo part with no written upper voices (IC-L1 S-8's
   recorded cost, L3-S29).
+- **OQ-L3-15 (face (h); L3-S38) — the contradiction L3 owes.** `FRAMEWORK.md` says that where L3's own
+  evidence contradicts the chords L2 decided, L3 publishes the contradiction as its own fact and does not act
+  on it (§6.8, §S7), and L3's charter lists that fact as owed and not yet defined. This file defines none.
+  *To be settled by a later derivation, which passes the premise gate (#17):* which L3 evidence counts, what
+  it is compared against, and how, within `FRAMEWORK.md` §8.4's bar on a numeric comparison of quantities
+  not on a declared common scale. *The statements concerned:* L3-S38 (L3 never revises L2), L3-S16 (a
+  cadence as features read off L2's chords) and L3-S18 (*no cadence*, a positive reading, which is not this
+  fact). Nothing is computed for it until it is defined. (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_kind_3_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1)
 
-**Questions for the user, counted from the ★ marks: 5 of 14** (OQ-L3-2, 3, 6, 8, 10); all five are now ANSWERED, each by the record its ANSWERED mark names. (was: "(OQ-L3-2, 3, 6, 8, 10)."; staleness fix shown, records/cc/instructions/cc_instruction_l3_application_session_3_task_1_stretch_2_2026_11_22.md, §3 item 6) DP-N and DP-Q,
+**Questions for the user, counted from the ★ marks: 5 of 15** (was: "5 of 14"; staleness fix shown, ratification_surfaces/cowork_coherence_review_second_edit_list_wordings_surface_2026_12_07.md §2.12, following records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_kind_3_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 1) (OQ-L3-2, 3, 6, 8, 10); all five are now ANSWERED, each by the record its ANSWERED mark names. (was: "(OQ-L3-2, 3, 6, 8, 10)."; staleness fix shown, records/cc/instructions/cc_instruction_l3_application_session_3_task_1_stretch_2_2026_11_22.md, §3 item 6) DP-N and DP-Q,
 which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and are not counted here.
 
 ---
@@ -2246,6 +2262,10 @@ which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and a
 *Ruling 1, as ruled:*
 
 > For each key area of L2's principal reading (a key area as the key-areas Ruling 2 defines it), L3 publishes D-276's counts: for each scale degree 1..7, the sounding duration and onset count of every chromatic inflection of that degree observed in the key area, computed from L1's published note facts relative to L2's tonic and mode, un-rounded, with their establishment status. No mode label is published (D-276).
+
+*(The ruling's* L1's published note facts *is not a charter name: the spelled pitch and duration of each note are
+on `FRAMEWORK.md`'s L0* Given *line, and L1 publishes each slice's* sounding set *by event identity (IC-L1 S-50);
+L3 reads both.)* (added; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5)
 
 *Beside Ruling 1 (the L3 ratification act, surface 10, 2026-11-29).* The counts are published for every key area of every whole reading L2 publishes, the principal reading and each rival reading, each set of counts with the reading whose key area it is counted over. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_10_sitting.md, Ruling 1)
 

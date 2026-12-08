@@ -225,7 +225,9 @@ Per harmonic span: the tonality; the chord as degree, quality, figure and applie
 chord-tone assignment for every sounding note; and the rivals with their mass. Per phrase end: the
 cadence, with its type in each declared cadence vocabulary. Over the whole: the phrase and section
 grouping, the chord symbols as a derived view, the figured bass, the harmonic rhythm, the modal counts
-per key area, and the catalog matches.
+per key area, the catalog matches, the form-function names, the key areas, the pivot label, and the chord member of
+the lowest sounding note in each slice. Owed and not yet defined: the contradiction between L3's own evidence and
+L2's decided chords, a finding for a human (§S7; L3's *Publishes* line in §5).
 
 **★ AMENDED ON THE USER'S RULINGS OF 2026-11-03, 2026-11-06, 2026-11-07 AND 2026-11-29, WITH THE FORMER WORDING
 PRESERVED IN PLACE (#12.)** Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_type_sitting.md`,
@@ -238,6 +240,13 @@ WORDING WAS:** *"Per harmonic span: the tonality; the chord as degree, quality, 
 chord-tone assignment for every sounding note; and the rivals with their mass. Per phrase end: the cadence and its
 type. Over the whole: the phrase and section grouping, the chord symbols as a derived view, the figured bass, and the
 harmonic rhythm."* — the paragraph whole.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 2), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the paragraph as it stands above with *"and the catalog matches."* where it now lists the catalog matches and
+four facts more, and without its last sentence, the one beginning *"Owed and not yet defined"*; nothing else in
+it was removed or reworded.
 
 ### 3.3 What it explicitly does not depend on
 
@@ -341,7 +350,18 @@ of the most-cited published systems in this field build stages for facts that ar
 
 **Given:** spelled pitch, duration, voice membership, metric position and bar, time signature, key
 signature, bar lines, repeats, fermatas, ties, pedal marks, and whether each note sounds and is
-visible.
+visible; and with them the rests (S-4 of the L0/L1 specification), each note's stem direction (S-3), and the tremolo
+marks and the performance and phrasing marks on the page, each with its position and what it is attached to (S-7).
+S-3 to S-7 of that specification give these items in detail. A fact present in a record file but failing S-1's (i) or
+(ii), the file's declared-mode tag among them, is not part of L0; it may be carried beside L0 as annotation, so
+labelled, and no layer may consume it as evidence about the music (S-2).
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 2), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the *Given* line as it stands above without its words from *"and with them the rests"* to its end; the
+line ended with a full stop after *"visible"*, where it now has a semicolon, and nothing else in it was removed or
+reworded.
 
 **What may be assumed about it:** that it is what the notation says, and nothing more. The key
 signature is a weak prior (C-2), never a fact about the tonality.
@@ -388,7 +408,15 @@ only for input this analysis does not take:**
     double bar;
   - the **local cadence cues**: a falling-fifth or rising-fourth bass motion, a leading-tone
     resolution, the sounding together of the fourth and seventh degrees of a candidate tonality in
-    the approach.
+    the approach;
+  - and the further facts S-50 of the L0/L1 specification lists, which says exactly what L1 publishes: the
+    notated boundary evidence of the further kinds S-39 and S-43 list, every flag with the scope it was read at, and the
+    **positioned marks list** the flags reference (S-41); with the metric strength class, its level's period (S-35);
+    each slice's **sounding set** by event identity; the working span's **edges**; the **junction adjacencies**; with
+    each cue, its **interval content** above the lowest sounding pitch; the **PEDAL-HELD attribute**; the **ornamental
+    attachments**; the **silent-notes and annotation carriers**; and the **defect flags** — every predicate with its
+    witnesses, its establishment status, its provenance and, where it is not computed or is empty, a named reason
+    (S-50).
 - **Decides nothing about the music.** It bounds the search and hands the next layer its covariates.
 
 **★ AMENDED 2026-10-13 ON THE USER'S RULING OF 2026-10-08, WITH THE FORMER WORDING PRESERVED IN PLACE
@@ -440,6 +468,13 @@ under the user's rule of 2026-09-22, with the wording ratified by Ruling 1 of
 and the chordal count, which the ratified L0/L1 specification records as published by L1 beside its S-39. **THE FORMER
 WORDING WAS:** the list as it stands above without the bullet on the per-voice relations; nothing else in it was
 removed or reworded.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 2), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the list as it stands above without its last bullet, the one beginning *"and the further facts S-50"*;
+the bullet before it, on the local cadence cues, ended with a full stop where it now ends with a semicolon, and
+nothing else in the list was removed or reworded.
 
 **Why a layer.** The alternative is a grid, and the ledger records what a grid does: a context window
 defined as a fixed number of beats does not respect harmonic or metrical boundaries, so evidence
@@ -520,7 +555,11 @@ circular.
     relation** — passing, neighbour, suspension, anticipation, appoggiatura, escape tone, pedal point, and an
     explicit unclassified elaboration;
   - per span, the **rivals** with their mass — **including rivals that differ in where the boundaries
-    fall and not only in the label**.
+    fall and not only in the label**;
+  - and with the rivals, the further items L2-S45 of the L2 specification lists: the **rival objects** that cover
+    several consecutive spans and the ranked **whole readings**, each with its mass (L2-S41); the cut-off and the
+    **withheld mass** per span (L2-S42); the **tie flag** with its named rule (L2-S43); and the provenance of
+    D-275.
 - **May not:** answer a question outside that sentence; consume a fact no layer has published; or
   discard a rival before the whole sequence of spans has been scored. The last is C45's first reading
   made operational — a wrong reading can be a local optimum, so a decision taken at a moment on
@@ -542,6 +581,13 @@ to be a chord tone, "which then changes the chord", without giving one relation 
 class carries a note's foreignness rather than dropping it (#12); the charter's list, D-527's label list and
 D-207's class become one vocabulary (#6); standard names, each defined by approach and departure, or by a tone
 held against changing harmony (#1).
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 2), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the list as it stands above without its last bullet, the one beginning *"and with the rivals, the further
+items"*; the bullet before it, on the rivals, ended with a full stop where it now ends with a semicolon, and
+nothing else in the list was removed or reworded.
 
 **Not decided here, and deliberately:** how the score over candidate readings is formed, what its terms
 are, what tables they read, and how any weight is fitted. Those are this layer's **detail
@@ -577,7 +623,7 @@ mechanisms:**
   texture strength and its own phrase decision (Ruling 1 of the 2026-12-02 melodic-phrase record).
 - **Publishes:** the **cadence** at each phrase end, with its type in each declared cadence vocabulary,
   none principal (Ruling 2 of the 2026-11-03 cadence-type record); the **phrase and section
-  grouping**; the **chord symbol** — root (spelled), with its pitch class, quality and bass note; the
+  grouping**, with the phrase ends that bound its phrases (L3-S8 of the L3 specification); the **chord symbol** — root (spelled), with its pitch class, quality and bass note; the
   **figured bass**; the **harmonic rhythm**; the **form-function names** (Ruling 3 of the 2026-11-03
   sections record); the **key areas** (Ruling 1 of the 2026-11-03 key-areas record); the **pivot
   label** (Ruling 1 of the 2026-11-03 pivot-label record); the **catalog matches** — which entries of
@@ -585,7 +631,9 @@ mechanisms:**
   2026-11-06 catalog-key record); the **modal counts** per key area, with no mode label (Ruling 1 of
   the 2026-11-07 modal-counts record, as Ruling 1 of surface 10 of the L3 ratification act widened it);
   per slice, the **chord member of the lowest sounding note**, named apart from the chord symbol's bass
-  note (Ruling 1 of the 2026-11-08 bass-role record).
+  note (Ruling 1 of the 2026-11-08 bass-role record); and the **contradiction** between L3's own evidence and L2's
+  decided chords, a fact owed and not yet defined, its content left open at OQ-L3-15 of the L3 file; nothing is
+  computed for it until a later derivation defines it (Ruling 1 of the 2026-12-07 kind 3 record).
 
 **★ AMENDED 2026-11-28 ON THE USER'S RULINGS OF 2026-11-03, WITH THE FORMER WORDING PRESERVED IN PLACE
 (#12.)** Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_chord_symbol_sitting.md`, Ruling 3 of
@@ -633,6 +681,21 @@ would help, it is weighed inside L2's one decision. And a fact made available ca
 measurement shows that it improves the reading. No *Consumes* line changes by this settlement, and it opens no
 investigation now.
 
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_kind_3_sitting.md` (the kind 3 surface's §3 A), with the wording ratified by Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the *Publishes* line as it stands above without its last item, the one beginning
+*"and the **contradiction**"*; the item before it, on the chord member of the lowest sounding note, ended with a full
+stop where it now ends with a semicolon, and nothing else in the line was removed or reworded. **What it owes, and
+where:** the passages that promise this fact — §4.3's third move, the L3 → L2 row of the boundary table, §6.8, §8.4's
+heading, B5 in §10.2 and in §S8, and §S7 — stand as they were; §6.8 and §S7, which say what L3 publishes, point here.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 2), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the *Publishes* line as it stands above without the words *"with the phrase ends that bound its phrases
+(L3-S8 of the L3 specification)"* and the comma before them; nothing else in the line was removed or reworded.
+
 **Why cadence type is here while the cadence cues are at L1.** A cadence type is a claim about what
 the decided chords do at a decided phrase end. One study takes the cadence category as already given
 from the harmony and studies what follows from it; two others take the cues and reach the authentic
@@ -644,7 +707,7 @@ interval. Nothing is settled in computing it. Publishing it as a decision would 
 for one fact and a second chance to disagree with it — which is exactly the incoherence measured in
 systems that predict the parts of a chord label independently (§9, DP-A).
 
-**Why the phrase reading is a decision here and its evidence is a fact at L1.** The notated phrase
+**Why the phrase reading is a decision here and its evidence is a fact at L1.** The notated boundary
 evidence — fermata, rest, repeat, double bar — is read at L1. Where phrases end, at a notated cue or not,
 and how they group into sections, is decided here, because the decisive further evidence is cadential.
 Note that defining a phrase span by its cadence and then aligning cadences to that span would be
@@ -662,6 +725,13 @@ evidence — fermata, rest, repeat, double bar — is read at L1. Which of those
 sections, is decided here, because the decisive further evidence is cadential. Note that defining a phrase span by its
 cadence and then aligning cadences to that span is circular; the span's boundaries come from the notated cues, and the
 cadence is aligned to them."* — the paragraph whole.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 3), with the wording ratified by Ruling 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the paragraph as it stands above with *"The notated phrase evidence"* where its second sentence now begins
+*"The notated boundary evidence"*, the name L1's *Publishes* line gives the fact; nothing else in it was removed or
+reworded.
 
 ### The second axis — voice leading, and why it is an axis rather than a layer
 
@@ -681,6 +751,14 @@ had no second axis and placed phrase structure on the spine. Appendix A item 5, 
 - **Consumes:** L0's notated record, and the spine's published facts across the boundary row. Nothing else. It also
   reads a declared catalogue of the stock outer-voice patterns, as fixed reference knowledge and not input about the
   piece.
+- **Publishes:** per notated voice, the **melodic-phrase boundaries** — the boundary strength, the candidate
+  boundaries, a principal set and rival boundaries, each with its mass — and the three weight-free **per-voice
+  local-change profiles** (MP-3 of the voice-leading axis specification); the **stock-pattern instances**, with the
+  structural tones and scale degrees they are read from, each instance with its rivals and mass (SP-2 to SP-5); for
+  each pair of notated voices, the **relative motion** and the two spelled **vertical intervals** (PW-2); per slice and
+  per reading of L2, the **voicing** — the distribution, the doubled and omitted members and the spacing (VC-1); and,
+  for part-writing and for voicing, a **stand-in** for each working span saying it was not analysed (shape
+  statements 6 and 7). Each statement named lists the items.
 
 **★ AMENDED ON THE USER'S RULING OF 2026-12-02, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
 `records/cowork/rulings/cowork_rulings_2026_12_02_axis_consume_line_sitting.md` (the wording is that surface's §3 A,
@@ -688,6 +766,12 @@ ruled as written), with this note's wording ratified by Ruling 1 of
 `records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md`, written by the applier run on
 `records/cowork/edit_lists/edit_list_axis_consume_and_profiles_2026_12_02.md`. **THE FORMER WORDING WAS:** the
 section's two paragraphs alone, as they stand above; nothing in them was removed or reworded.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 2), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** none; the *Publishes* line is added after the *Consumes* line, and nothing in the section was removed or
+reworded.
 
 ### NOT A LAYER — three things, named so silence claims nothing
 
@@ -708,10 +792,10 @@ section's two paragraphs alone, as they stand above; nothing in them was removed
 | L1 → L2 | Slices; metric strength; notated boundary evidence; cadence cues | forward only | No decided boundary — L1 decides none. No tonality claim. |
 | L2 → L3 | Segmentation; tonality per span; chord per span; chord-tone assignment and elaboration relation per note; rivals with mass | forward only | Nothing L2 did not publish — in particular no intermediate quantity of L2's own scoring. |
 | L3 → L2 | **Nothing.** | — | A read-off fact may not revise the decision it was read off. §8.4 states what happens instead. |
-| L1 → L3 | Notated phrase evidence; the restatement relation (OQ-L3-5); the highest sounding pitch per slice (OQ-L3-4); the spelled intervals above the lowest sounding pitch per slice (OQ-L3-7) | forward only | — |
+| L1 → L3 | Notated boundary evidence; the restatement relation (OQ-L3-5); the highest sounding pitch per slice (OQ-L3-4); the spelled intervals above the lowest sounding pitch per slice (OQ-L3-7) | forward only | — |
 | L0 → L3 | The key-signature value; the spellings of the notes L2's facts reference; slurs and dynamics only if measured to help (L3-S9 (iv)) | forward only | — |
 | L0 → voice-leading axis | The notated record, whole | forward only | Nothing derived. The axis may not treat the key signature as the tonality. |
-| spine ↔ voice-leading axis | Published facts only, in either direction, each carrying its establishment status | either | Neither axis may re-derive a fact the other publishes. |
+| spine ↔ voice-leading axis | Published facts only, in either direction, each carrying its establishment status | either | Neither axis may re-derive a fact the other publishes. A committed output of one side is read by the other *"only where the combined dependency graph stays acyclic"* (Ruling 62, quoted beside S-53 of the L0/L1 specification); the voice-leading axis specification states the condition for its own reads of L3 at MP-6 and SP-6. |
 
 **★ AMENDED 2026-11-28 ON THE USER'S RULINGS OF 2026-11-03, WITH THE FORMER WORDING PRESERVED IN PLACE
 (#12.)** Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md` and Ruling 1 of
@@ -732,6 +816,19 @@ as written), with this note's wording ratified by Ruling 1 of
 `records/cowork/rulings/cowork_rulings_2026_12_02_edit_list_wordings_sitting.md`, written by the applier run on
 `records/cowork/edit_lists/edit_list_axis_consume_and_profiles_2026_12_02.md`. **THE FORMER WORDING WAS:** the table
 as it stands above without the row *"L0 → voice-leading axis"*; no other row was changed.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 2), with the wording ratified by Ruling 2 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the row *"spine ↔ voice-leading axis"* as it stands above without its last cell's second
+sentence, the one beginning *"A committed output"*; nothing else in the table was removed or reworded.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 3), with the wording ratified by Ruling 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the row *"L1 → L3"* as it stands above with *"Notated phrase evidence"* where its second cell now begins
+*"Notated boundary evidence"*, the name L1's *Publishes* line gives the fact; nothing else in the table was removed or
+reworded.
 
 **The contract that carries the most weight, stated plainly:** L2 receives **candidates** and
 **evidence**, never **decisions**. Everything the analysis settles about the music is settled in L2, or
@@ -784,7 +881,14 @@ a tonality established over a stretch of earlier music is what fixes it. [FACT �
 
 **6.8 A contradiction found downstream.** A cadential figure at L3 makes no sense against the chords
 L2 committed. **L3 publishes the contradiction as its own fact and does not act on it.** §8.4 gives
-the ground and the residual risk.
+the ground and the residual risk. What the fact holds is owed and not yet defined (L3's *Publishes* line in §5; OQ-L3-15
+of the L3 file).
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_kind_3_sitting.md` (the kind 3 surface's §3 A), with the wording ratified by Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the paragraph as it stands above without its last sentence, the one beginning *"What the fact
+holds"*; nothing else in it was removed or reworded.
 
 ---
 
@@ -1289,18 +1393,27 @@ mechanism that is in fact sound, and the cost of forbidding it is unmeasured. Re
 resolved, because the alternative — permitting a comparison whose meaning is undefined — is what C-6
 forbids.
 
-**R-4 — One analysis object this document gives an owner is currently unowned.** The **type** of an
-elaboration — passing, neighbour, suspension, anticipation, appoggiatura, escape tone, pedal point, or an
-explicit unclassified elaboration, as the L2 charter's list now reads — is assigned here to L2, published beside
-the chord-tone assignment it depends on. Stage two established that no current layer charter claims it:
-the chord layer explicitly does not own it, the function layer does not claim it, and the publication of
-such labels stands as an open increment. **An unowned object is how one concern gets built twice**
+**R-4 — One analysis object this document gives an owner is unowned in the existing design.** The **type** of an
+elaboration — the L2 charter's **elaboration relation**: passing, neighbour, suspension, anticipation, appoggiatura,
+escape tone, pedal point, or an explicit unclassified elaboration, as the L2 charter's list now reads — is assigned
+here to L2, published beside the chord-tone assignment it depends on. Stage two established that no layer charter
+of the existing design claims it (Appendix A.4, Δ6): its chord layer explicitly does not own it, its function layer
+does not claim it, and the publication of such labels stands there as an open increment. **An unowned object is how one concern gets built twice**
 (§8.2), so the assignment is made rather than left. *It is a claim with an owner, not work started.*
 
 **★ AMENDED 2026-10-14, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** R-4's list of elaboration types,
 brought into line with the L2 charter's amended publication list (see the amendment in the L2 section) by
 `records/cc/instructions/cc_instruction_l2_ratification_application_2026_10_14.md` (Task 2), on the user's word
 of 2026-10-14. **THE FORMER WORDING WAS:** *"passing, neighbour, suspension, anticipation"*.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 3), with the wording ratified by Ruling 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** R-4's heading ended *"is currently unowned."* where it now ends *"is unowned in the existing design."*; its
+body named the object *"The **type** of an elaboration — passing, …"* without the words *"the L2 charter's
+**elaboration relation**:"*, and read *"no current layer charter claims it: the chord layer explicitly does not own
+it, the function layer does not claim it, and the publication of such labels stands as an open increment."*;
+nothing else in R-4 was removed or reworded.
 
 **R-5 — The reachability of the search bounds every ceiling claim.** A rule that decides which readings
 a span may consider is part of L2's specification and carries its own defense (§5, L2). Where such a
@@ -1637,11 +1750,12 @@ noted at change 3.**
    unison or octave shrink is a real change though the pitch classes are unchanged. **This corrects a
    reading error of mine, not a design difference:** the published partition-point construction stage
    one cited does say onsets *and offsets*, and the draft took onsets alone.
-2. **A second axis was added for voice leading, and phrase structure moved off the harmonic spine.**
+2. **A second axis was added for voice leading, and the melodic phrase moved off the harmonic spine onto it.**
    *Reason:* melodic phrases run concurrently and out of step across voices, so they overlap by
    construction and tile only within one voice — a catalogue of spans whose members tile the whole
    texture cannot hold them; and the two axes were measured near-independent on this repertoire. The
-   first-stage draft had no second axis and put phrase structure in its read-off layer.
+   first-stage draft had no second axis and put phrase structure in its read-off layer. The phrase and section
+   grouping stays in the read-off layer, L3 (§5).
 3. **The prohibition on revision was narrowed** (§8.4, DP-M). *Reason:* the first-stage draft forbade
    any later layer from revising an earlier one, resting that on a ledger entry whose **ruled width**
    covers cycling and re-ranking over already-published ranked lists and expressly does not reach
@@ -1678,6 +1792,13 @@ noted at change 3.**
 **Nothing else changed.** The three underived design points (DP-N, DP-O, DP-Q) remain underived; the
 grain-of-a-unit finding (§9.0) is unchanged and is still put to the user; and no choice made at stage
 one was reversed at stage two.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 3), with the wording ratified by Ruling 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** item 2's heading read *"and phrase structure moved off the harmonic spine."* where it now reads *"and the
+melodic phrase moved off the harmonic spine onto it."*, and item 2 ended at *"put phrase structure in its read-off
+layer."*, without the sentence that now follows it; nothing else in the list was removed or reworded.
 
 ## A.6 — The sealed files
 
@@ -2162,7 +2283,7 @@ They are named here so that silence does not read as an omission.
 | L1 → L2 | Candidate onsets; metric strength; notated boundary evidence; cadence features | forward only | No decided boundary — L1 decides none; no tonality claim |
 | L2 → L3 | Segmentation; tonality per span; chord per span; chord-tone assignment per note; rivals with mass | forward only | Nothing L2 did not publish; in particular no intermediate quantity of L2's own scoring |
 | L3 → L2 | **Nothing.** | — | A later fact may not revise an earlier decision (C44's class, and the ordering that makes L2's answer measurable at all) |
-| L1 → L3 | Notated phrase evidence; the restatement relation (OQ-L3-5); the highest sounding pitch per slice (OQ-L3-4); the spelled intervals above the lowest sounding pitch per slice (OQ-L3-7) | forward only | — |
+| L1 → L3 | Notated boundary evidence; the restatement relation (OQ-L3-5); the highest sounding pitch per slice (OQ-L3-4); the spelled intervals above the lowest sounding pitch per slice (OQ-L3-7) | forward only | — |
 | L0 → L3 | The key-signature value; the spellings of the notes L2's facts reference; slurs and dynamics only if measured to help (L3-S9 (iv)) | forward only | — |
 
 **★ AMENDED 2026-11-28 ON THE USER'S RULINGS OF 2026-11-03, WITH THE FORMER WORDING PRESERVED IN PLACE
@@ -2176,6 +2297,13 @@ table's rows, whole, each as it stood, in order:
 `| L2 → L3 | Segmentation; tonality per span; chord per span; chord-tone assignment per note; rivals with mass | forward only | Nothing L2 did not publish; in particular no intermediate quantity of L2's own scoring |`;
 `| L3 → L2 | **Nothing.** | — | A later fact may not revise an earlier decision (C44's class, and the ordering that makes L2's answer measurable at all) |`;
 `| L1 → L3 | Notated phrase evidence | forward only | — |`.
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md` (the closing surface's §4 item 3), with the wording ratified by Ruling 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the row *"L1 → L3"* as it stands above with *"Notated phrase evidence"* where its second cell now begins
+*"Notated boundary evidence"*, the name L1's *Publishes* line in §5 gives the fact; nothing else in the table was
+removed or reworded.
 
 **The one contract that carries the most weight, stated plainly:** L2 receives *candidates* and
 *evidence*, never *decisions*. Everything the analysis settles about the music is settled in L2 or in
@@ -2300,7 +2428,8 @@ more. Specifically:
 
 - L3 may assume L2's chord is L2's best reading; it may **not** assume it is right, and it may not
   revise it. Where L3's own evidence contradicts it — a cadential figure that makes no sense against
-  the decided chords — L3 publishes the contradiction as a fact, and the contradiction is a finding
+  the decided chords — L3 publishes the contradiction as a fact (owed and not yet defined: L3's *Publishes* line
+  in §5), and the contradiction is a finding
   for a human, not a trigger for a re-decode. [Ground: C44's class, and the ledger's **C7** — a
   residual disagreement between reading a sonority vertically and reading it by its role is a
   legitimate divergence between two readings, not a defect.]
@@ -2310,6 +2439,12 @@ more. Specifically:
   chord-tone assignment at a passing sonority — the analysis publishes its rivals rather than raising
   its confidence.** [Ground: the agreement figures at §S2; and Koops's finding that systems scoring
   above human agreement are fitting an annotator.]
+
+**★ AMENDED ON THE USER'S RULING OF 2026-12-07, WITH THE FORMER WORDING PRESERVED IN PLACE (#12.)** Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_kind_3_sitting.md` (the kind 3 surface's §3 A), with the wording ratified by Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md`, written by the applier run on
+`records/cowork/edit_lists/edit_list_coherence_review_second_2026_12_07.md`. **THE FORMER WORDING WAS:** the list's first item without the parenthesis *"(owed and not yet defined: L3's
+*Publishes* line in §5)"*; nothing else in the list was removed or reworded.
 
 ---
 

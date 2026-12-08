@@ -43,7 +43,7 @@ the metric unit. The numerical sense of "score" is always written *candidate sco
 | Term | Meaning in this file |
 |---|---|
 | **The analysis** | The harmonic-analysis software this project builds. |
-| **L0, L1, L2, L3** | The layers of the ratified charter (pack member 07). L0 is the notated record, the input contract. L1 publishes slices, the lowest sounding pitch per slice, metric strength, notated boundary evidence and cadence cues. (was: "L1 publishes slices, metric strength, notated boundary evidence and cadence cues."; cowork_rulings_2026_10_08_l2_structural_bass_sitting.md, Ruling 2) L2 is this file's subject. L3 reads further facts off L2's settled reading. |
+| **L0, L1, L2, L3** | The layers of the ratified charter (pack member 07). L0 is the notated record, the input contract. L1 publishes the facts `FRAMEWORK.md`'s L1 *Publishes* line lists, among them slices, the lowest sounding pitch per slice, metric strength, notated boundary evidence, cadence cues, and the per-voice relations and chordal count L2-S24 reads; IC S-50 says exactly what L1 publishes. (was: "L1 publishes slices, the lowest sounding pitch per slice, metric strength, notated boundary evidence and cadence cues."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 4) (was: "L1 publishes slices, metric strength, notated boundary evidence and cadence cues."; cowork_rulings_2026_10_08_l2_structural_bass_sitting.md, Ruling 2) L2 is this file's subject. L3 reads further facts off L2's settled reading. |
 | **The charter** | Pack member 07, the ratified statement of each layer's question, inputs and outputs. Given. |
 | **The input contract** | The ratified specification of L0 and L1, cut for this session. Its statements are cited as **IC S-n**. Given. |
 | **Event, onset, release, change point, slice, sounding set, silent slice** | As the input contract defines them (IC §0). An event is one sounding pitch from onset to release, with a tied group counting as one event. A change point is an onset or release of an eligible event. A slice is the half-open stretch between consecutive change points. The sounding set of a slice is the set of events sounding over it. |
@@ -139,8 +139,8 @@ reading, not a span.**
 - *Premise.* The charter's four parts are everything a reading contains. **False-negative path:** a
   reading element an analyst writes that none of the four holds. The exemplars show two. The first is a
   suspension or retardation written *into the chord label*: exemplar 3's `V7(4)/iv` followed by
-  `V7/iv`, and exemplar 1's `V2(4)`. Under L1 these become one chord plus an elaboration assignment, so
-  nothing is lost, but the annotation's boundary where the suspension resolves has no L2 counterpart.
+  `V7/iv`, and exemplar 1's `V2(4)`. Under L2 these become one chord plus an elaboration assignment, so
+  nothing is lost, but the annotation's boundary where the suspension resolves has no L2 counterpart. (was: "Under L1 these become one chord plus an elaboration assignment"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 4)
   See L2-S14 and OQ-L2-7. The second is a pivot chord written in two tonalities: exemplar 2, bar 41,
   `N6 F: IV6`, and exemplar 5, bar 1, `V2/IV F: V2`. See L2-S19.
 - *Falsifier.* CODE. **Observable:** L2's published record for any working span. **Decision rule:**
@@ -840,7 +840,9 @@ principal reading, is a question for the user (OQ-L2-5 ★).**
   "Where a consumer wants the label "this chord is in both tonalities", it is the decided chord re-expressed
   in the neighbouring span's tonality (the surface's reading). Whether and where that label is published —
   at L3, or as a display view — is **not decided by this ruling** and is carried to L3's own specification.
-  L3's charter list is not amended."
+  L3's charter list is not amended." *(Settled since at L3: Ruling 1 of the 2026-11-03 pivot-label record has L3
+  publish the pivot label as a view (L3-S7 of the L3 specification), and `FRAMEWORK.md`'s L3* Publishes
+  *line now carries it.)* (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 4)
 - *Beside L2-S19 (cowork_rulings_2026_10_05_l2_pivot_chord_sitting.md, Ruling 1) — carried.* "A consumer
   that wants "this chord is a hinge" as one fact must compute it, and the masses of the two rivals express
   "either", not "both" (L2-S19's own premise). Which chord an analyst names the pivot is a judgment a fixed
@@ -1175,8 +1177,8 @@ publishes a relation for a grace attachment, such as "appoggiatura to its host",
 ### 3e. Face (e) — the chord read over each span
 
 **L2-S27. L2 decides the chord as degree, quality, figure and applied target, read against the span's
-tonality. It publishes no chord symbol (root pitch class, quality and bass note). That is L3's
-read-off.**
+tonality. It publishes no chord symbol (root (spelled), with its pitch class, quality and bass note). That is
+L3's read-off.** (was: "(root pitch class, quality and bass note)"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 4)
 - *Defense.* The charter [RULED — charter, L2 "Publishes"; L3; DP-L]. Its reason: "The root is the tonic
   transposed by the degree's interval … Publishing it as a decision would create a second home for one
   fact", the incoherence measured in systems that predict chord parts independently [RULED — charter,
@@ -2174,8 +2176,8 @@ enlargements equals a single fresh run over the final loaded span.**
   (D-624); how it is computed is the build's (D-200)."
 
 **L2-S49. L2 consumes nothing L3 publishes: no cadence type, phrase or section grouping, chord symbol,
-figured bass or harmonic rhythm. Where a statement above would have wanted one, it reads the L1
-evidence it is decided from instead. The dependency is one-way: L3 reads L2.**
+figured bass, harmonic rhythm or other fact `FRAMEWORK.md`'s L3 *Publishes* line lists. Where a statement above would have wanted one, it reads the L1
+evidence it is decided from instead. The dependency is one-way: L3 reads L2.** (was: "figured bass or harmonic rhythm."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 4)
 - *Defense.* "L3 → L2: Nothing. A read-off fact may not revise the decision it was read off" [RULED —
   charter, contract table]. The places where a want arose are L2-S13 (the phrase-shaped notated
   evidence is read as L1 evidence, not as L3's phrase decision), L2-S34 (cadential confirmation is read
@@ -2189,7 +2191,7 @@ evidence it is decided from instead. The dependency is one-way: L3 reads L2.**
   08) — Chew, pp. 9–11]. L2 cannot use the phrase reading, and its boundary rival carries the
   expert's placement with its mass.
 - *Falsifier.* CODE. **Observable:** L2's inputs. **Decision rule:** falsified if L2 reads any L3
-  output. **Not falsified by:** L2 reading L1's notated phrase evidence.
+  output. **Not falsified by:** L2 reading L1's notated boundary evidence. (was: "L1's notated phrase evidence"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 4)
 - *Beside L2-S49 (cowork_rulings_2026_10_07_l2_nothing_from_l3_sitting.md, Ruling 1) — carried, the remedy
   named.* "**Carried, not dropped (#12):** the musical idea — a harmonic sequence found in the chords L2
   itself proposes, read as evidence about key and mode. If the measurement-design stage finds L2's key or
@@ -2201,7 +2203,9 @@ evidence it is decided from instead. The dependency is one-way: L3 reads L2.**
   ruling, not ruled.* "Stated with the question, so the placement is not read as dropping evidence:
   cadential confirmation enters L2 through the progression term over the chords L2 proposes (L2-S34 Ruling
   2's ground); L1's notated phrase evidence enters as L1's flags (L2-S13); a progression longer than two
-  chords is seen link by link, and whether L2 should see it whole is DP-O, open."
+  chords is seen link by link, and whether L2 should see it whole is DP-O, open." *(Its* notated phrase evidence
+  *is the fact `FRAMEWORK.md`'s L1* Publishes *line names* notated boundary evidence*, the name L2-S13 uses.)* (was:
+  nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 4)
 - *Beside L2-S49 (cowork_rulings_2026_10_07_l2_nothing_from_l3_sitting.md, Ruling 3) — the condition.*
   "Claim (ii) of Row 21.46 and claim (ii) of Row 46.42: **HISTORICAL as far as they reach L2.** L2 is
   designed forward-only: nothing from L3 flows back to L2." "**The condition stated with it, in the user's
