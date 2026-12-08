@@ -17,7 +17,7 @@
  },
  "counts": {
   "generated_ratification_documents": 7,
-  "ruling_records_read": 335,
+  "ruling_records_read": 339,
   "members": 8,
   "members_pinned": 6,
   "members_unresolved": 0,
@@ -494,6 +494,10 @@
   "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_kind_3_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_07_leaner_working_method_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_08_redesign_first_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_08_retrospective_ratification_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_08_retrospective_route_sitting.md",
+  "records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md",
   "records/cowork/rulings/cowork_rulings_oi345_oi342_2026_08_07.md"
  ],
  "named_in_a_ruling_record_but_not_generated": {
@@ -568,6 +572,9 @@
    ],
    "cowork_restructuring_period_start_decision_surface.md": [
     "records/cowork/rulings/cowork_rulings_2026_08_15_period_start.md"
+   ],
+   "cowork_retrospective_route_surface_2026_12_08.md": [
+    "records/cowork/rulings/cowork_rulings_2026_12_08_retrospective_route_sitting.md"
    ],
    "cowork_sizing_pack_leak_list_reading.md": [
     "records/cowork/rulings/cowork_rulings_2026_08_24_sizing_leak_list_sitting.md"
