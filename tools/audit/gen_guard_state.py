@@ -1340,6 +1340,18 @@ HISTORICAL: dict[str, str] = {
     "tools/audit/gen_per_session_reading.py":
         "HISTORICAL RECORD: a measurement only, by its own description; its populations include every handoff "
         "entry, so it measured the clock. The artifact stays on disk as committed (#12).",
+    # ── THE TWO SESSION-START MEASUREMENTS ─────────────────────────────────────────────────────
+    # RECLASSIFIED on the user's Ruling 1 of
+    # `records/cowork/rulings/cowork_rulings_2026_12_08_session_start_tools_sitting.md` (his answer "1").
+    "tools/audit/gen_session_start_read_size.py":
+        "HISTORICAL RECORD: what an ordinary session read at session start, derived from rule (a), the "
+        "\"Always read these two files\" list and the six-span membership block of `CLAUDE.md`. The core "
+        "`CLAUDE.md` of 2026-12-08 carries none of the three, so the subject is removed. The artifact stays "
+        "on disk as committed (#12).",
+    "tools/audit/gen_defense_share.py":
+        "HISTORICAL RECORD: the share of marked defense inside the six session-start spans of `CLAUDE.md`, "
+        "whose spans it took from `gen_session_start_read_size.py`; retired with that tool, its subject "
+        "removed in the same way. The artifact stays on disk as committed (#12).",
 }
 
 

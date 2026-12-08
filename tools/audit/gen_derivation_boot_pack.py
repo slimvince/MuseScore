@@ -295,14 +295,25 @@ MEMBERS = [
         "number": 2,
         "filename": "02_the_guiding_principles_and_the_conventions.md",
         "title": "The guiding principles and the conventions",
-        "source": "CLAUDE.md",
-        "rendered_from": "the file itself, quoted — TWO spans only",
+        # ★ 2026-12-08: the two ruled spans of `CLAUDE.md` moved, unchanged, to `docs/rules/` (Ruling 1 of
+        # `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`), and the
+        # core `CLAUDE.md` carries neither. Each span now names its own file. The second ruled span ran
+        # from "## Conventions" to the end of `CLAUDE.md`, which closed with the self-check section; that
+        # section is now its own file, so the span is taken in two parts. Joined, the three render the
+        # same text the two did (checked by the writer of the stage-1 repair, part 2a).
+        "source": "docs/rules/guiding_principles.md + docs/rules/conventions.md + docs/rules/self_check.md",
+        "rendered_from": "the files themselves, quoted — the two ruled spans, as they stand in docs/rules/",
         "spans": [
             {"kind": "heading-to-paragraph",
+             "file": "docs/rules/guiding_principles.md",
              "start": "## Guiding principles",
              "end": "**Delegation pointer"},
             {"kind": "heading-to-eof",
+             "file": "docs/rules/conventions.md",
              "start": "## Conventions"},
+            {"kind": "heading-to-eof",
+             "file": "docs/rules/self_check.md",
+             "start": "## The self-check after every coding exercise"},
         ],
     },
     {
@@ -8903,7 +8914,10 @@ def build_subject(subject: str, sort_entries: list[dict], backbone: dict) -> tup
         else:
             parts, spans = [], []
             for spec in m["spans"]:
-                body, srec = span_lines(m["source"], spec)
+                # A span may name its own file (member (2), since 2026-12-08); otherwise the member's.
+                body, srec = span_lines(spec.get("file", m["source"]), spec)
+                if "file" in spec:
+                    srec = {"file": spec["file"], **srec}
                 spans.append(srec)
                 parts.append("\n".join(body))
             text = "\n\n".join(parts) + "\n"

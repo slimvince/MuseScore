@@ -2642,17 +2642,25 @@
           "member": 2,
           "file": "02_the_guiding_principles_and_the_conventions.md",
           "title": "The guiding principles and the conventions",
-          "source": "CLAUDE.md",
-          "rendered_from": "the file itself, quoted — TWO spans only",
+          "source": "docs/rules/guiding_principles.md + docs/rules/conventions.md + docs/rules/self_check.md",
+          "rendered_from": "the files themselves, quoted — the two ruled spans, as they stand in docs/rules/",
           "spans": [
             {
+              "file": "docs/rules/guiding_principles.md",
               "kind": "heading-to-paragraph",
               "opens_at": "## Guiding principles",
               "closes_at_the_end_of_the_paragraph_opening": "**Delegation pointer"
             },
             {
+              "file": "docs/rules/conventions.md",
               "kind": "heading-to-eof",
               "opens_at": "## Conventions",
+              "closes_at": "the end of the file"
+            },
+            {
+              "file": "docs/rules/self_check.md",
+              "kind": "heading-to-eof",
+              "opens_at": "## The self-check after every coding exercise",
               "closes_at": "the end of the file"
             }
           ],
@@ -2851,17 +2859,25 @@
           "member": 2,
           "file": "02_the_guiding_principles_and_the_conventions.md",
           "title": "The guiding principles and the conventions",
-          "source": "CLAUDE.md",
-          "rendered_from": "the file itself, quoted — TWO spans only",
+          "source": "docs/rules/guiding_principles.md + docs/rules/conventions.md + docs/rules/self_check.md",
+          "rendered_from": "the files themselves, quoted — the two ruled spans, as they stand in docs/rules/",
           "spans": [
             {
+              "file": "docs/rules/guiding_principles.md",
               "kind": "heading-to-paragraph",
               "opens_at": "## Guiding principles",
               "closes_at_the_end_of_the_paragraph_opening": "**Delegation pointer"
             },
             {
+              "file": "docs/rules/conventions.md",
               "kind": "heading-to-eof",
               "opens_at": "## Conventions",
+              "closes_at": "the end of the file"
+            },
+            {
+              "file": "docs/rules/self_check.md",
+              "kind": "heading-to-eof",
+              "opens_at": "## The self-check after every coding exercise",
               "closes_at": "the end of the file"
             }
           ],
@@ -11208,17 +11224,25 @@
           "member": 2,
           "file": "02_the_guiding_principles_and_the_conventions.md",
           "title": "The guiding principles and the conventions",
-          "source": "CLAUDE.md",
-          "rendered_from": "the file itself, quoted — TWO spans only",
+          "source": "docs/rules/guiding_principles.md + docs/rules/conventions.md + docs/rules/self_check.md",
+          "rendered_from": "the files themselves, quoted — the two ruled spans, as they stand in docs/rules/",
           "spans": [
             {
+              "file": "docs/rules/guiding_principles.md",
               "kind": "heading-to-paragraph",
               "opens_at": "## Guiding principles",
               "closes_at_the_end_of_the_paragraph_opening": "**Delegation pointer"
             },
             {
+              "file": "docs/rules/conventions.md",
               "kind": "heading-to-eof",
               "opens_at": "## Conventions",
+              "closes_at": "the end of the file"
+            },
+            {
+              "file": "docs/rules/self_check.md",
+              "kind": "heading-to-eof",
+              "opens_at": "## The self-check after every coding exercise",
               "closes_at": "the end of the file"
             }
           ],
@@ -19678,17 +19702,25 @@
           "member": 2,
           "file": "02_the_guiding_principles_and_the_conventions.md",
           "title": "The guiding principles and the conventions",
-          "source": "CLAUDE.md",
-          "rendered_from": "the file itself, quoted — TWO spans only",
+          "source": "docs/rules/guiding_principles.md + docs/rules/conventions.md + docs/rules/self_check.md",
+          "rendered_from": "the files themselves, quoted — the two ruled spans, as they stand in docs/rules/",
           "spans": [
             {
+              "file": "docs/rules/guiding_principles.md",
               "kind": "heading-to-paragraph",
               "opens_at": "## Guiding principles",
               "closes_at_the_end_of_the_paragraph_opening": "**Delegation pointer"
             },
             {
+              "file": "docs/rules/conventions.md",
               "kind": "heading-to-eof",
               "opens_at": "## Conventions",
+              "closes_at": "the end of the file"
+            },
+            {
+              "file": "docs/rules/self_check.md",
+              "kind": "heading-to-eof",
+              "opens_at": "## The self-check after every coding exercise",
               "closes_at": "the end of the file"
             }
           ],
@@ -21132,17 +21164,25 @@
           "member": 2,
           "file": "02_the_guiding_principles_and_the_conventions.md",
           "title": "The guiding principles and the conventions",
-          "source": "CLAUDE.md",
-          "rendered_from": "the file itself, quoted — TWO spans only",
+          "source": "docs/rules/guiding_principles.md + docs/rules/conventions.md + docs/rules/self_check.md",
+          "rendered_from": "the files themselves, quoted — the two ruled spans, as they stand in docs/rules/",
           "spans": [
             {
+              "file": "docs/rules/guiding_principles.md",
               "kind": "heading-to-paragraph",
               "opens_at": "## Guiding principles",
               "closes_at_the_end_of_the_paragraph_opening": "**Delegation pointer"
             },
             {
+              "file": "docs/rules/conventions.md",
               "kind": "heading-to-eof",
               "opens_at": "## Conventions",
+              "closes_at": "the end of the file"
+            },
+            {
+              "file": "docs/rules/self_check.md",
+              "kind": "heading-to-eof",
+              "opens_at": "## The self-check after every coding exercise",
               "closes_at": "the end of the file"
             }
           ],
