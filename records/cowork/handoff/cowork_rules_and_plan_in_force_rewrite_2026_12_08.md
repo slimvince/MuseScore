@@ -1,0 +1,207 @@
+# The rules and the plan in force — present state only
+
+> **What this file is.** The standing file of ruling 3 of 2026-11-27, rewritten 2026-12-08 as the present state only,
+> under R2 of Ruling 1 ("B") of `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`
+> (surface `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md`). Every rule is a pointer: the
+> home named governs, and nothing here restates it (#6). The plan is a short numbered list. Former wordings, the stacked
+> Next and Added lines, the Done lists and the per-sitting trailer are in git: the file's last full version is the blob
+> committed just before this rewrite replaced it. **No algorithm is defined, decided or changed by this file.**
+>
+> **How it is kept.** Overwritten in place with the present state; history goes to git, not into the text (the leaner
+> method's point (3), Ruling 1 "B" of `records/cowork/rulings/cowork_rulings_2026_12_07_leaner_working_method_sitting.md`).
+> The current state of the work in hand is in `records/cowork/progress.md` (R3), which replaces the numbered handoff
+> entries; entry 1591 was the last.
+
+---
+
+## 1. Standing rules for every Cowork sitting (pointers)
+
+1. **One question or one handover per message, never both** (entry 1215 §0).
+2. **Who does what.** Cowork writes and checks dispatches and never runs them; the user hands them to Claude Code
+   (2026-09-27, D-252). Claude Code does every git act, pushing included (entry 1235 §0). The handover uses the long
+   opening line of 2026-10-26 and comes only from the sitting that wrote and checked the dispatch (2026-10-26).
+3. **A sitting is read only once its handover is landed** (2026-10-14). Under R3 the handover is the progress file
+   [reading].
+4. **Degradation.** Hand over at a verified stop when two of the seven tells of
+   `records/cowork/rulings/cowork_rulings_2026_08_15_session_length.md` (lines 15 to 28) appear; only those count, and
+   every error found is recorded and classed (the user's addendum of 2026-12-05, 19:44, part B).
+5. **Capacity is judged out loud** before work of unclear size; a sitting finishes a whole step where its real weight
+   allows (the leaner method's point (1), which amends the split-by-habit practice).
+6. **Session-start comparison** (ruling 2 of 2026-11-27, entry 1260 §0 item 2): `STATUS.md`, `DECISIONS.md` and
+   `tools/audit/nongating_apparatus_rows.json` compared by size and modification time with the last recorded values; a
+   changed file is read in full. Under R3 the values are recorded in the progress file [reading].
+7. **Reading lists hold only what the work needs**, records read at the ranges the work quotes or applies (2026-11-27,
+   20:45, entry 1265 §0 item 1; entry 1264 §6 item 3). For the ledger work: the user's addendum of 2026-12-05, 19:44,
+   part A.
+8. **Decided context-saving acts go in as soon as they fit** (2026-11-27, 20:22, entry 1264 §6).
+9. **When a new kind of work begins, its standing reads go to the user as a decision surface first** (ruling 5 of
+   2026-11-27, entry 1260 §0 item 5). With it, **every change of task character is optimized** for procedure, reading,
+   model and ambition, mechanical work moved into tools ("trust the tools", the user's rule of 2026-12-02, 00:48, entry
+   1395), a tool checked once against hand results before it carries load (#19).
+10. **Established scripts are run, not read** (`tools/audit/stretch_verify/`; Decision 1 of 2026-11-24; entry 1259 §2
+    item 6). Records state what was established and at which object, never counts of the sitting's own reads
+    (2026-09-27).
+11. **The shell.** Each sitting's opening line states what it may run; anything beyond it is asked for first (Ruling 1
+    (1)(c) of `records/cowork/rulings/cowork_rulings_2026_11_29_split_speed_sitting.md`, widened by the leaner method's
+    point (5) to the applier on container copies).
+12. **Nothing is written under `records/cowork/handoff/` or `records/cowork/rulings/` while a Claude Code batch that
+    lists those folders runs** (entry 1284 §2).
+13. **Ruling records are landed by the next Claude Code run's first act** (the P-4 clause, at the banners of the
+    application-approach, reading-list and `rebuild.py`-transition ruling records).
+14. **A landing is proved by staging back and comparing**; if the commit tool lands an old copy, commit again guarded by
+    the new modification time, and if that still fails, commit from a fresh container file name (entries 1298 §2 and
+    1396).
+15. **The external research is this project's** (Ruling 2 of
+    `records/cowork/rulings/cowork_rulings_2026_12_02_research_comparison_procedure_sitting.md`). Research claims are
+    checked at the paper when a specification statement first rests on them; a summary is a pointer, never evidence
+    (`records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md` §2).
+16. **One instruction at a time** (the user's rule of 2026-12-02, entry 1416's log).
+17. **How reading of papers is done** (entry 1395): `reading_pass/tools/paper_digest.py` does the mechanical reading,
+    nothing quoted from its map, papers in batches.
+18. **The sorting and ledger work** follows its rulings: the ledger first (ruling 1 of 2026-12-02, 23:50, given to the
+    sitting booted on entry 1431); the sorting procedure (Rulings 1 to 3 of
+    `records/cowork/rulings/cowork_rulings_2026_12_03_sorting_procedure_sitting.md`); Codex's file batches (Ruling 1 of
+    `records/cowork/rulings/cowork_rulings_2026_12_05_file_batches_check_sitting.md`, with the lighter treatment for
+    files with no offer, the user's ruling of 2026-12-05, 17:55, whose words are in this file's last full version, §2
+    item 27); rows of `reading_pass/research_sorting.md` cited by identifier only (2026-12-05, 20:03); Academia's work
+    taken in by Rulings 1 and 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_academia_procedure_sitting.md`.
+19. **The leaner working method** (Ruling 1 "B" of
+    `records/cowork/rulings/cowork_rulings_2026_12_07_leaner_working_method_sitting.md`, on
+    `ratification_surfaces/cowork_leaner_working_method_surface_2026_12_07.md`, with the limits of its §3 B): whole
+    steps per sitting; documentation-only staleness fixed without a wordings surface, never reaching a verdict, a
+    measured value, a finding or an algorithm; history in git once a file is in git; mechanical checks folded into
+    tools, an independent check kept where judgment is needed; Claude Code for every mechanical batch, landing at the
+    end of each step.
+20. **The redesign of the working method** (Ruling 1 "B" of
+    `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`): stage 1 is R1 to R3; work per
+    sitting is measured on the next real step against 6 to 9 edits per sitting; R4 to R10 come after that. The
+    retrospective's P-2 to P-6 are held until the redesign is done; P-1 stands (Ruling 1 "A" of
+    `records/cowork/rulings/cowork_rulings_2026_12_08_redesign_first_sitting.md`).
+
+Rules of the user's that stand in his saved preferences, in `CLAUDE.md` (with `docs/rules/`, once R1 lands) and in
+`cowork_audit_protocol.md` stand at those homes and are not listed here.
+
+## 2. Standing rules for applying rulings to the specifications (pointers)
+
+1. **The application approach:** an edit list per ruling, one applier, a short Claude Code run per list, each run
+   verified at the objects before the next list is written against the amended text (Ruling 1 of
+   `records/cowork/rulings/cowork_rulings_2026_11_28_application_approach_sitting.md`).
+2. **The applier** is `tools/audit/stretch_verify/apply_edit_list.py`, established within one declared bound (entry
+   1295 §2), its limits stated in its docstring under *LIMITS*, extended to admit chained edits (Ruling 1 of
+   `records/cowork/rulings/cowork_rulings_2026_12_07_applier_chained_edits_sitting.md`; commit `64af623557…`, verified at
+   the objects, entry 1587).
+3. **Route C, the lighter applier route** (Ruling 1 "E" of
+   `records/cowork/rulings/cowork_rulings_2026_11_30_lighter_applier_route_sitting.md`): the edit-list header H1, H3, H4,
+   short H5, H7, H8; the instructions `records/cc/instructions/cc_instruction_applier_run_lighter_2026_11_30.md` and
+   `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`; verification at the git objects as the first act
+   of the next writing sitting. Files not yet in git are landed before an applier run (the surface's §7 as settled at
+   entry 1355; under the leaner method, at the end of each step).
+4. **The applier run regenerates what its own application makes stale**, in the same run (ruling 2 of 2026-12-02,
+   23:50). **Specification edits from the research work are gathered** and landed together every so often (ruling 3 of
+   the same time), as amended by the leaner method's point (5).
+5. **New texts of an edit list** are the exact wordings the ruling adopted; where none was adopted, the writer flags it
+   and does not author words (entry 1328) — except documentation-only staleness under the leaner method's point (2).
+6. **`DEFECT_TYPES.md` is read whole** in the self-check after each such Claude Code run (Ruling 1 "1a" of the
+   reading-list record); the reading lists for this kind of work are §2 of
+   `ratification_surfaces/cowork_reading_list_surface_applier_work_2026_11_28.md`.
+7. **The four protocol orders** of entry 1262 §2 item 2 (the pin with `git hash-object -w`; the report's five-item
+   self-check, uncertainty included; every reported number read at its object with the tool named; a waiting
+   instruction run only if its banner records its check) bind every Claude Code instruction that does not read the
+   protocol (entry 1328).
+8. **A dispatch's checks are the guard's live checks only:** a tool listed under `historical_records` in
+   `tools/audit/guard_state.json` is never run as a live check, and its artifact is frozen (entry 1589 §2; the
+   retrospective's P-1). *P-2's mechanism is held under item 20 of §1.*
+
+## 3. The algorithm, as currently decided
+
+Nothing in this file changes an algorithm. The L3 method is `FRAMEWORK.md` §5's L3 block, as amended by the 55 L3
+family ruling records of 2026-11-02 to 2026-11-08, written into `cowork_derived_specification_l3_2026_11_08.md` and
+ratified at the L3 ratification act of 2026-11-29 (L3-S30's Defense sentence on `V6 V65` held out). The coherence
+review's rulings of 2026-12-07 added to L2 and L3 as their specifications define them, without changing any earlier
+decision, and entered the five specification files by the two edit lists applied in commits `35549dc3f0…` and
+`f1787735cb…` (verified at the objects, entry 1590): the rule turning candidate scores into masses, with one fitted
+scale; L2's rule combining pair terms at a repeat junction; L3's continuo-grain figure under a held bass note; L2's
+degree counts on the natural-minor collection in minor; and L3's three declared cadence vocabularies. The rulings are
+the group C item 10 records of 2026-12-07 under `records/cowork/rulings/`. **The five specification files at the second
+list's H4 blobs are the currently decided method.**
+
+## 4. The plan
+
+**Where we are:** the detail-specification phase is closed, with its retrospective ratified (2026-12-08, 09:32). The
+working method is being redesigned first (Ruling 1 "A" of the redesign-first record), stage 1 under way.
+
+1. **Now — redesign stage 1 landed.** R1 (the `CLAUDE.md` core and `docs/rules/`), R2 (this file) and R3 (the progress
+   file) are written and not in git. One Claude Code dispatch lands every file not in git, restores P-1's two frozen
+   records, replaces `CLAUDE.md` and this file with their drafts, re-points every tool that reads `CLAUDE.md` by section
+   or quote, runs those checks, commits and pushes. A Cowork sitting verifies it at the objects. The detail is in
+   `records/cowork/progress.md`.
+2. **Then measure** work per sitting on the next real step against 6 to 9 edits per sitting; then R4 to R10.
+3. **Then the measurement-design phase opens**, its standing reads put to the user as a decision surface first (§1
+   item 9; the retrospective's §6). The retrospective's §3 guides what goes to Academia and Codex. Its inputs are listed
+   under *For the measurement-design phase* below.
+4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
+   1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
+   each block specified, built, tested and proved before the next (§3 of
+   `records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md`). #8's gate is unmoved.
+5. **The route for any later ruling that carries an edit list** is §2: the list written and checked, landed and applied
+   by Claude Code at the end of the step, verified at the objects.
+
+**The former "Steps still owed" list, corrected** (a staleness fix under the user's rule of 2026-09-22): its step 1,
+the comparison with the external research, is done as far as its ruled procedure "A" goes — the five interface
+questions answered (entry 1420), P-X0 and P-A0 compared with our L2 (entry 1421), the rest deferred, the matched
+comparison C7 sent to measurement design. Its step 2, the axis file's ratification act, is done (entry 1532). Its step 3
+is the standing route of item 5 above.
+
+### Owed, not yet placed
+
+1. **P-1:** `tools/audit/l3_outgoing_population.json` and `tools/audit/per_session_reading.json` back to the blobs they
+   held when their tools were retired; carried by the landing dispatch of plan item 1.
+2. **The axis's six unread facts** (melodic-phrase boundaries, stock-pattern instances, relative motion, vertical
+   intervals, voicing, stand-in): each gets a reader named or is declared dormant with its future reader named, at
+   measurement design (Ruling 1 "A" of
+   `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_joint_ratification_sitting.md`).
+3. **Convention fixes in the five specification files**, documentation only, to the next edit list: British spellings
+   (*summarises* in the L3 file among them) and bare *scale*, *tie*, *part*, *note* (entry 1590 §3 item 2; entry 1354 §2
+   item 6). The reserved-word cleanup as a whole stays at OI-229.
+4. **Six wordings of ours wider than, or not matching, the papers they cite**, wording only, to the next gathered
+   specification-edit run: Koops and others (`FRAMEWORK.md` §S2, DP11, §S7); Och's development-corpus figure
+   (`FRAMEWORK.md` DP-P, DP16, L2-S38); the Rocher and others sentence given to Catteau; Raphael and Stoddard's voices;
+   DP-O's unnamed sources; Tsushima and others' *"only while the models are small"* (entries 1471 to 1473 §2, which hold
+   the pages). Whether the coherence review's edit lists took any of them was not re-checked.
+5. **Three staleness fixes from the external audit** (findings 10, 11 and the L2 half of 16) and the reading file's
+   missing §10 entry for Row 3.5 (iii)'s remainder, by an edit list (`ratification_surfaces/cowork_next_work_after_l3_cycle_surface_rewrite_2026_11_30.md`
+   §2 items 3 and 4; the three wordings stood as found on 2026-12-07, the Row 3.5 entry not checked).
+6. **The lighter applier-run instruction** changed to carry §2 item 4's regeneration rule before its next use (ruling
+   2 of 2026-12-02, 23:50).
+7. **The grading tool's reading of a sharp before a lower-case vi or vii in minor** (`tools/dcml_parser.py`,
+   `_compute_root_pc`; found at entry 1548): an open-items row (index row and detail file, its gating left to the
+   derivation) with a read-only check of how music21 roots `#viio` in minor under RomanText's four settings and whether
+   the gate's ground truth writes such numerals. A dispatch of its own; no fix, no re-measurement (entry 1588 §2 item 5).
+8. **Why the shell guard admitted `Get-Item`** in the two landing runs of 2026-12-02 is not established (entries 1418
+   §2 item 5 and 1425 §2).
+9. **Carried by the L3 ratification act's close, unsettled** (entry 1327): the catalog's final content that rows 46.14
+   and 57.453 wait on; D-406 and D-341; the register status of D-033, D-034 and D-472; Δ7 (what earns a layer). Whether
+   the coherence review took Δ7 was not re-checked.
+10. **The retrospective's P-2 to P-6**, held until the redesign is done (§1 item 20).
+
+### For the measurement-design phase
+
+Each is measured before anything is adopted (#18 to #20; the user's rule of 2026-10-07):
+- the greatest-mass merged chord symbol as the principal symbol (Ruling 3 of the face (a) record, entry 1313);
+- a nested, weighed key-area grouping (key-areas Ruling 2, the 2026-11-03 record §2b);
+- the three rival routes for weighing readings of different inference methods (Ruling 3 of
+  `records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md`);
+- principle 21's ceiling (OI-179): the candidate brackets of entry 1524 §2 item 3, desk simulation first;
+- Aldwell, Schachter and Cadwallader's four-part rules and voicing types for PW-3 (b) and VC-2 (b) (Ruling 1 of the
+  group D item 11 record of 2026-12-07);
+- the per-moment coupling of axis facts to spine layers; stream inference for L2-S24's declared loss; VL-C's texture
+  classifier and row 13's layer taxonomy (the group A and group B records of 2026-12-07);
+- the research compilation's empirical comparisons, C7 among them, read through its handover
+  `C:\s\ms-antigravity\PHASE6_SOFTWARE_PROJECT_HANDOFF_2026_12_02.md` (the antigravity placement record of 2026-11-29);
+- the axis's six unread facts (Owed item 2).
+
+### Open with the user, not ruled
+
+The items listed in this file's last full version under *"Open with the user, not ruled"* (entries 1185, 1191, 1205,
+1208, 1210 and 1218; the slice's centrality verdicts, entries 1376 to 1403; row 16's re-grading, entry 1394). Whether
+each still stands was not re-checked.
