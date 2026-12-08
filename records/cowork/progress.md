@@ -5,48 +5,55 @@ of the working-method redesign is R1 to R3 of `ratification_surfaces/cowork_work
 Handoff entry 1591 was the last numbered entry. The rules and the plan: `records/cowork/handoff/cowork_rules_and_plan_in_force.md`
 (and, once the swap lands, its rewrite). History is in git and in the files named here.
 
-## State (2026-12-08, written by the fifth Cowork sitting of the redesign)
+## State (2026-12-08, written by the sixth Cowork sitting of the redesign)
 
-- Current commit `44303d1e0f7341a8538f11100f3e207247115f40`, `origin/master` the same.
-- **The resumed run** landed R1 `ec5b65e449`, R2 `029785a689` (the evidence-pin artifact brought up to date), the
-  guard state `31ee8f7449` and its report `44303d1e0f`
-  (`records/cc/reports/cc_report_working_method_stage1_landing_2026_12_08.md`). Verified by this sitting at the git
-  objects: each SHA-1 recomputed, each tree changing only the files the report names. **The swap was not committed:**
-  twelve checks change their result and could not be pointed at `docs/rules` by a one-line path change (report §6).
-- **Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_08_check_sort_sitting.md` (14:28): alternative 1** —
-  sort the twelve under the 2026-08-04 rule (live checks stay and are pointed; point-in-time ones move to the
-  historical list). **At the object, all twelve already carry the verdict "live"** in
-  `tools/audit/gen_guard_classification.py` → `VERDICTS`, so all twelve are to be pointed; reported to the user, who
-  said "continue".
-- **Established in the container:** 87 register entries have `CLAUDE.md` as home. 83 have their quoted words in exactly
-  one `docs/rules` file (the 24 principles in `guiding_principles.md`; the core draft also repeats the principles and
-  is excluded); 4 (D-195, D-249, D-546, D-639) are found nowhere, as at the start. The re-homing script in the probe
-  dispatch gives backbone blob `c0b0c984…` with only those 83 `home` fields changed.
-- **Written and checked:** `records/cc/instructions/cc_instruction_working_method_stage1_check_probe_2026_12_08.md` — a
-  read-only probe: lands three Cowork files, measures a baseline, the re-home alone, and the re-home with the swap, and
-  records for each affected check exactly where and how it reaches `CLAUDE.md`. It commits nothing else.
-- **Known, fixed by the next run:** the evidence-pin artifact is stale again (this sitting wrote a ruling record).
-  Every new ruling record does this until R4 changes how rulings are recorded.
+- Current commit `b1403bcadb41b620920faeccfea15a45fe736355`, `origin/master` the same.
+- **The probe run** landed P1 `0535465402` and its report `b1403bcadb`
+  (`records/cc/reports/cc_report_working_method_stage1_check_probe_2026_12_08.md`). Verified by this sitting at the git
+  objects: both SHA-1s recomputed, parents in order, each tree changing only the files the report names, and the three
+  landed files equal to their blobs. The report was read in full. Nothing uncommitted was left behind (report §8).
+- **What the probe established:** the trial re-home of the 83 register entries gives backbone blob `c0b0c984…`
+  (reproduced by this sitting in the container); it alone fixes `gen_cluster_dispositions.py --verify` and
+  `reaim_home_anchors.py`, and breaks four passing checks that record homes (`claude_md_rule_triage.py`,
+  `gen_rulings_sort.py`, `gen_retired_subject_moves.py`, `gen_decisions_register.py`). With the swap, 19 runs differ.
+- **Written and checked by this sitting:** the repair, part 1 —
+  `records/cc/instructions/cc_instruction_working_method_stage1_repair_part1_2026_12_08.md` and its edit list
+  `records/cc/instructions/cc_instruction_working_method_stage1_repair_part1_edit_list_2026_12_08.md` (13 edits to 6
+  tools, applied by the established applier to container copies, each resulting blob stated). It re-homes the 83
+  entries, regenerates the register, points six checks at `docs/rules` and regenerates the artifacts that record homes,
+  brings the evidence-pin artifact up to date, and commits the guard state. **It does not swap.**
+- **Why the repair is in two parts (this sitting's judgment):** part 1 holds everything that is independent of the
+  swap and could be fixed to exact edits from what was read here. The six checks left (below) each need their own
+  reading — `gen_derivation_boot_pack.py` alone is about 700 KB — and two of them may have lost their subject. Writing
+  their edits here as well would have risked the degradation the standing rule warns about.
 
 ## The step in hand and its progress
 
-Redesign stage 1: R1, R2, R3 drafted; landed in git; the swap not yet done (twelve checks to point first). Five
-sittings so far.
+Redesign stage 1: R1, R2, R3 drafted and landed; the swap not yet done. Repair part 1 written; part 2 and the swap to
+follow. Six sittings so far.
 
 ## Next
 
-1. **Claude Code runs the probe dispatch** (who does what, below).
+1. **Claude Code runs the repair part-1 dispatch** (who does what, below).
 2. **Then a new Cowork sitting, model `claude-opus-5-5`,** verifies the run at the git objects, reads its report
-   (`records/cc/reports/cc_report_working_method_stage1_check_probe_2026_12_08.md`), and writes the repair dispatch:
-   the re-home of the 83 entries and the register regenerated; the exact edit for each check still differing; the
-   evidence-pin artifact regenerated; then the swap of `CLAUDE.md` and the standing file. No decision is owed unless
-   the report shows a check whose subject the new layout removes (then that one goes to the user).
+   (`records/cc/reports/cc_report_working_method_stage1_repair_part1_2026_12_08.md`), and writes **repair part 2**: the
+   exact edit for each check still to be pointed — `gen_session_start_read_size.py`, `gen_defense_share.py`,
+   `gen_derivation_boot_pack.py`, `decisions/gen_phase1p_delegation_bar.py` (with `gen_home_classification.py` and
+   `gen_retired_subject_moves.py`, which import it), `decisions/gen_reads5_repack.py` and `prune_at_amendment_lint.py`
+   (probe report §7 has, for each, where and how it reaches `CLAUDE.md`); the evidence-pin artifact; then the swap of
+   `CLAUDE.md` and the standing file. **A decision goes to the user only for a check whose subject the new layout
+   removes.** The likeliest are `gen_session_start_read_size.py` and `gen_defense_share.py`: they measure the six
+   session-start spans of `CLAUDE.md`, a membership the core no longer has (the membership block now in
+   `docs/rules/build_and_test.md` still names those spans). Establish that at the tools before putting anything to
+   the user.
 3. **After the swap is in git:** measure work per sitting on the next real step against 6 to 9 edits per sitting.
    Then R4 to R10.
 4. **Carried:** the Owed list and the measurement-design inputs are in the rewritten standing file's §4. The
    retrospective's P-2 to P-6 stay held until the redesign is done. Noted for later, not acted on: the moved
    session-start rules (rule (a) in `docs/rules/open_items_register.md`, the six-span membership in
-   `docs/rules/build_and_test.md`) still speak of reading spans of `CLAUDE.md`, which the core no longer has.
+   `docs/rules/build_and_test.md`) still speak of reading spans of `CLAUDE.md`, which the core no longer has; and
+   `specification_document_set.json` keeps its key `the_deciding_clauses_located_in_CLAUDE.md` after part 1 points the
+   clauses at `docs/rules/decisions_register.md` (renaming a key is a change to the artifact's shape, left out of part 1).
 
 ## Who does what
 
@@ -55,7 +62,7 @@ Now, in this order:
 1. Open ONE NEW Claude Code session in `C:\s\MS`, model `claude-opus-5-5`, and paste exactly:
 
    ```
-   Read and execute `records/cc/instructions/cc_instruction_working_method_stage1_check_probe_2026_12_08.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
+   Read and execute `records/cc/instructions/cc_instruction_working_method_stage1_repair_part1_2026_12_08.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
    ```
 
 2. Wait for its closing message. Do not start a Cowork session while it runs.
