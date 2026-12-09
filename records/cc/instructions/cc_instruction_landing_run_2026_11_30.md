@@ -82,6 +82,18 @@
 > three to it. Noted, not corrected: that instruction names a third report path for a stop of a second run,
 > `cc_report_research_repository_stopped_second_run.md`, which the stopped run's report does not list; it is not in the
 > landing set and, under `records/cc/reports/`, would be listed and not a STOP. No correction made.
+>
+> **Corrected 2026-12-09** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 1) that wrote
+> `records/cc/instructions/cc_instruction_redesign_close_2026_12_09.md`, for the standing file's Owed items 12 and
+> 13 (c). The former wordings are in git, in the blob this file had before the correction, and are not marked at their
+> places (the leaner method's point (3)). Five changes: (1) §0 and §1 check 4 take `records/cowork/progress.md` and the
+> rulings log `records/cowork/rulings/cowork_rulings_log.md` into the landing set when listed as modified, since
+> `progress.md` replaced the numbered handoff entries (R3) and rulings are appended to the log (R4); (2) §1 gains
+> check 2a, the size-cap check of R10 and the push-address check of R9; (3) §2's session-start read takes its three
+> values from `progress.md`; (4) act 2 runs only the two of its six tools that are live guard checks, the other four
+> being listed under `historical_records` in `tools/audit/guard_state.json` (the standing file §2 item 8); (5) §0's
+> reason sentence follows (4). **Not yet checked; the run waits for a check by a Cowork sitting other than the one that
+> made this correction (§1 check 0).**
 
 ## 0. What this file is
 
@@ -100,6 +112,9 @@ every writing-side file other than an edit list to this run, and nothing else la
 write there too (the slice derivation at the root; the voice-leading branch of the bibliography and its README, the
 standing file's §6 notes of entries 1364 and 1365) and the same ruling gives them to this run (corrected 2026-12-02,
 entry 1416; before, this paragraph ended at the sentence above).
+**It also lands `records/cowork/progress.md` and the rulings log `records/cowork/rulings/cowork_rulings_log.md` when
+modified**, because `progress.md` replaced the numbered handoff entries (R3 of the working-method redesign) and every
+ruling is appended to the log (R4), and nothing else lands them.
 **It also lands the research-repository run's instruction,
 `records/cc/instructions/cc_instruction_research_repository_2026_12_02.md`, and its two reports,
 `records/cc/reports/cc_report_research_repository_stopped.md` and
@@ -111,9 +126,8 @@ gives all three to it (corrected 2026-12-02, entry 1427; before, this paragraph 
 report.
 
 **Why it is needed before an applier run** [checked by the writing side at the tools]:
-`tools/audit/gen_per_session_reading.py` lists `records/cowork/handoff/` from the disk and stops, exit 2, on any file
-there that no commit added; `tools/audit/gen_evidence_pin_membership.py` lists the ruling records from the disk. So
-untracked files there turn guards red, and the lighter applier run
+`tools/audit/gen_evidence_pin_membership.py` lists the ruling records from the disk, so an untracked or changed ruling
+record moves its artifact, and the lighter applier run
 (`records/cc/instructions/cc_instruction_applier_run_lighter_2026_11_30.md`) stops if a handoff file is untracked.
 
 **What this file does NOT do.** It changes no specification and no code, lands no edit list and no applier-run
@@ -139,14 +153,19 @@ Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad
 1. **The start time.** `date -Iseconds; echo "exit:$?"`.
 2. **The tip.** `.git/HEAD` reads `ref: refs/heads/master`; `.git/refs/heads/master` and
    `.git/refs/remotes/origin/master` read the same hash, recorded as **the start commit**. Otherwise STOP.
+2a. **The two standing checks** (R10 and R9 of the working-method redesign; the rulings log, 2026-12-09, 08:09 and
+   08:05), each in its own call: `python tools/audit/size_cap_check.py; echo "exit:$?"` and
+   `python tools/audit/upstream_push_disabled_check.py; echo "exit:$?"`. Each must exit 0; otherwise STOP and report its
+   whole output.
 3. **The pin.** Declare that this file was read before it was pinned; then
    `git hash-object -w records/cc/instructions/cc_instruction_landing_run_2026_11_30.md; echo "exit:$?"`.
 4. **The working tree.** `python tools/audit/changed_paths.py > "<your scratchpad>/paths_start.txt" 2>&1; echo "exit:$?"`
    (the sanctioned enumeration; the guard refuses `git status`), read with the Read tool, not piped, no repository path
    inside a `python -c` string.
    - **The landing set:** every untracked file under `records/cowork/handoff/`, `records/cowork/rulings/` and
-     `ratification_surfaces/` (subfolders included); `records/cowork/handoff/cowork_rules_and_plan_in_force.md` if it
-     is listed as modified; every untracked file under `reading_pass/` (subfolders included) and every file there
+     `ratification_surfaces/` (subfolders included); `records/cowork/handoff/cowork_rules_and_plan_in_force.md`,
+     `records/cowork/progress.md` and `records/cowork/rulings/cowork_rulings_log.md`, each if it is listed as modified;
+     every untracked file under `reading_pass/` (subfolders included) and every file there
      listed as modified; `cowork_derived_specification_voice_leading_axis_2026_12_02.md` if it is untracked or
      modified; every other file at the repository root whose name begins `cowork_` and ends `.md`, if it is untracked
      or modified; `docs/research_papers/BIBLIOGRAPHY.md` and `docs/research_papers/README.md` if listed as modified;
@@ -182,23 +201,24 @@ Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad
 ## 2. What you read
 
 This file first, alone. `CLAUDE.md` is loaded as a memory file; not read again; if absent, STOP. **The session-start
-read by size and modification time (ruling 2 of 2026-11-27):** of the handoff entries in the landing set, read the
-newest (the highest number) at its §1 only, where it records the three values; list the repository's top folder and
+read by size and modification time (ruling 2 of 2026-11-27):** read `records/cowork/progress.md` at the one
+line of its *State* section that records the session-start comparison values (that file replaced the numbered handoff
+entries, R3); list the repository's top folder and
 `tools/audit/` with the file tools and compare `STATUS.md`, `DECISIONS.md` and `tools/audit/nongating_apparatus_rows.json`
 with them. A file equal in both is not read; a file that differs is read in full (`DECISIONS.md` in ranges of about 150
-lines; of the gating answer only `★_the_live_gating_answer` → `gating_ids`). Report each. If the landing set holds no
-handoff entry, read all three in full, in those ranges. *(Added 2026-12-02, entry 1425:)* The file tools report neither
+lines; of the gating answer only `★_the_live_gating_answer` → `gating_ids`). Report each. Where `progress.md` records no
+value for one of the three, read that one in full, in those ranges. *(Added 2026-12-02, entry 1425:)* The file tools report neither
 size nor modification time, and the project's shell guard refuses PowerShell `Get-Item` aimed at a repository path.
 Where size and modification time cannot be read by a route the guard admits, use this route for each of the three files,
 each command in its own call: (1) `git rev-parse <the start commit>:<path>; echo "exit:$?"` and `git hash-object <path>;
 echo "exit:$?"` must print the same blob, which shows the file's content equals the start commit's; (2) `git cat-file -s
 <that blob>; echo "exit:$?"` gives the blob's size; (3) the Grep tool, in count mode, with the pattern `\r$` on the file
 gives the number of lines that end in a carriage return (the working tree may keep CRLF line ends where the blob has LF
-ones); (4) the blob's size plus that count must equal the size the newest handoff entry's §1 records. All four holding:
+ones); (4) the blob's size plus that count must equal the size `progress.md` records. All four holding:
 the file is equal and is not read. Any one not holding: the file differs and is read in full, as above. This route does
 not read the modification time; declare that, as a check narrower than the recorded one on the time field. Do not route
 around the guard. `DEFECT_TYPES.md` whole, for
-the self-check (ruling "1a" of `records/cowork/rulings/cowork_rulings_2026_11_28_reading_list_sitting.md`). Beyond that one §1,
+the self-check (ruling "1a" of `records/cowork/rulings/cowork_rulings_2026_11_28_reading_list_sitting.md`). Beyond that one line,
 the files it lands are **not** read. The guard runner: `python tools/audit/gen_guard_state.py` runs every guard and writes
 `tools/audit/guard_state.json`.
 
@@ -216,9 +236,8 @@ the files it lands are **not** read. The guard runner: `python tools/audit/gen_g
    draft (corrected 2026-12-02, entry 1413: `reading_pass/` and the axis draft added), nor any `cowork_*.md` file at the
    repository root (corrected 2026-12-02, entry 1416), and the tracked
    modifications must be the recorded set less what act 1 landed; otherwise STOP. Then run with `--check`, each in its
-   own call: `tools/audit/gen_status_batch_bound.py`, `tools/audit/gen_evidence_pin_membership.py`,
-   `tools/audit/gen_session_start_read_size.py`, `tools/audit/gen_defense_share.py`,
-   `tools/audit/gen_l3_outgoing_population.py`, `tools/audit/gen_per_session_reading.py`. Exit 0: nothing more. Exit 1,
+   own call: `tools/audit/gen_status_batch_bound.py`, `tools/audit/gen_evidence_pin_membership.py`. Never run a tool
+   listed under `historical_records` in `tools/audit/guard_state.json`. Exit 0: nothing more. Exit 1,
    except `gen_status_batch_bound.py`: run the writing form, then `--check` again, which must give 0; then
    `git diff <the landing commit> -- <its artifact> > "<your scratchpad>/<tool>_diff.txt"; echo "exit:$?"`, read it, and
    report the movement by field. **A movement is admitted only where every moved field is caused by a path the landing
