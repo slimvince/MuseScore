@@ -94,6 +94,18 @@
 > being listed under `historical_records` in `tools/audit/guard_state.json` (the standing file §2 item 8); (5) §0's
 > reason sentence follows (4). **Not yet checked; the run waits for a check by a Cowork sitting other than the one that
 > made this correction (§1 check 0).**
+>
+> **Checked 2026-12-09** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 2), which wrote
+> no part of this file and made no correction to it: against the blob this file had before the correction
+> (`49fb3026ae…`), the file differs only at the five places the correction names, and each agrees with its source.
+> (1) R3 and R4: the standing file's header and its §1 item 21. (2) Check 2a: the rulings log's entries of 08:05 and
+> 08:09; the two checks it runs are committed in `e8b432f003` and each exited 0 on the repository in the run that
+> committed them. (3) §2: the standing file's §1 item 6. (4) The four tools taken out of act 2 all stand under
+> `historical_records` in `tools/audit/guard_state.json` at commit `6ca1896e17`, and the two kept are live runs there.
+> (5) §0's reason sentence follows (4). Under `records/cc/instructions/` the only file not in the tree of commit
+> `1d0aac6a02` is the one §1 check 4 lists as not a STOP. Noted, not corrected: §2 reads `progress.md` "at the one
+> line" that records the comparison values, and `progress.md` keeps those values on one physical line so that the
+> wording holds. No correction made.
 
 ## 0. What this file is
 

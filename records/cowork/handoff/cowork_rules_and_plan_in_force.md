@@ -103,11 +103,13 @@
 25. **Rules enforced by hook or guard** (R9; the rulings log, 2026-12-09, 08:05). The working-tree read rule is the
     armed hook `tools/audit/shell_read_guard.py`, checked by `tools/audit/guard_armed_check.py`. The push ban toward
     `musescore/MuseScore` (`docs/rules/local_patches.md`) is enforced by `pushurl = disabled` for the `upstream` remote
-    in the local `.git/config`, which is not in the record; a check that the setting stands is owed (§4, Owed item 13).
+    in the local `.git/config`, which is not in the record; `tools/audit/upstream_push_disabled_check.py` checks that the
+    setting stands (commit `e8b432f003`), run as check 2a of the standing landing run. One form of `.git/config` it
+    misreads is owed a fix (§4, Owed item 14).
     The exit-code rule of `docs/rules/bash_rules.md` stays a written rule.
 26. **Size caps, checked by tool** (R10; the rulings log, 2026-12-09, 08:09). `CLAUDE.md` at most 200 lines;
-    `records/cowork/progress.md` at most 10,000 bytes; the check runs among the first checks of every Claude Code
-    landing, once built and established (§4, Owed item 13). A new standing rule names the rule it replaces.
+    `records/cowork/progress.md` at most 10,000 bytes; checked by `tools/audit/size_cap_check.py` (commit
+    `e8b432f003`), run as check 2a of the standing landing run. A new standing rule names the rule it replaces.
 
 Rules of the user's that stand in his saved preferences, in `CLAUDE.md` (with `docs/rules/`, once R1 lands) and in
 `cowork_audit_protocol.md` stand at those homes and are not listed here.
@@ -159,17 +161,19 @@ list's H4 blobs are the currently decided method.**
 ## 4. The plan
 
 **Where we are:** the detail-specification phase is closed, with its retrospective ratified (2026-12-08, 09:32). The
-working method is being redesigned first (Ruling 1 "A" of the redesign-first record), stage 1 under way.
+redesign of the working method (Ruling 1 "A" of the redesign-first record) is done, verified at the git objects
+2026-12-09. The measurement-design phase opens (item 3).
 
 1. **Done — redesign stage 1 landed.** R1 (the `CLAUDE.md` core and `docs/rules/`), R2 (this file) and R3
    (`records/cowork/progress.md`) stand in the tree of commit `d947e06242` (read at the git objects, 2026-12-08).
-2. **Now — R4 to R10.** The measurement is done: two sittings of located documentation fixes, 18 and 8 edits, both
+2. **Done — R4 to R10.** The measurement is done: two sittings of located documentation fixes, 18 and 8 edits, both
    landed as written and verified at the git objects (`records/cowork/progress.md`). R4 is in place (§1 item 21). R5
    is ruled: Option 1, Claude Code keeps every git act (the rulings log's entry of 2026-12-08, 22:23; §1 item 2
    unchanged). R6 and R8 are in place as written rules (§1 items 22 and 23), R6's open point ruled 2026-12-09. R7, R9
-   and R10 are ruled (the rulings log, 2026-12-09) and written as §1 items 24 to 26. What remains is mechanical: Owed
-   item 13. When it is landed and verified, the redesign is done and item 3 below opens.
-3. **Then the measurement-design phase opens**, its standing reads put to the user as a decision surface first (§1
+   and R10 are ruled (the rulings log, 2026-12-09) and written as §1 items 24 to 26. The mechanical close (formerly
+   Owed items 12 and 13) landed in commits `ffb495d744` to `6ca1896e17` and was verified at the git objects on
+   2026-12-09, the corrected standing landing run checked against its banner the same day.
+3. **Now — the measurement-design phase opens**, its standing reads put to the user as a decision surface first (§1
    item 9; the retrospective's §6). The retrospective's §3 guides what goes to Academia and Codex. Its inputs are listed
    under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
@@ -220,7 +224,8 @@ is the standing route of item 5 above.
 9. **Carried by the L3 ratification act's close, unsettled** (entry 1327): the catalog's final content that rows 46.14
    and 57.453 wait on; D-406 and D-341; the register status of D-033, D-034 and D-472; Δ7 (what earns a layer). Whether
    the coherence review took Δ7 was not re-checked.
-10. **The retrospective's P-2 to P-6**, held until the redesign is done (§1 item 20).
+10. **The retrospective's P-2 to P-6**, held until the redesign was done (§1 item 20). The redesign is done
+    (2026-12-09), so the hold no longer applies; where each goes is not yet placed.
 11. **Two findings of the part-2 run's report** (`records/cc/reports/cc_report_documentation_fixes_part2_2026_12_08.md`
     §6), both checked at the file, both to the next gathered specification-edit run: (A) edit 4 added *"Every part of
     the file has since been through a ratification act"* to the L2 file's banner (its line 16), a bare *part* in the
@@ -229,20 +234,21 @@ is the standing route of item 5 above.
     (*normalised*, *normalisation*, *normaliser*, *normalisers*) at ten lines of the L2 file: 1499, 1500, 1501, 1506,
     1517, 1713, 1750, 1759, 1776 and 2452, against the American English of `docs/rules/conventions.md` line 8; older
     text. Whether OI-229 (the reserved-word cleanup) covers spelling is not checked.
-12. **The standing landing run is out of date under R3:** `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`
-    does not take `records/cowork/progress.md` into its landing set (§1 check 4 would report it and not stage it), and
-    its §2 reads the newest handoff entry, which no longer exists. Until it is brought up to date, the Cowork files are
-    landed by the first act of a dispatch written for the step, as in the two documentation-fix runs of 2026-12-08.
-13. **The redesign's mechanical close** (R9 and R10 as ruled 2026-12-09; §1 items 25 and 26), one Claude Code dispatch:
-    (a) a check that fails when the `upstream` remote's push address is not disabled, built like
-    `tools/audit/guard_armed_check.py`; (b) the size-cap check of §1 item 26; each established before anything rests
-    on it (#19); (c) the standing landing run (item 12 above) brought up to date and given check (b) among its first
-    checks; (d) `tools/audit/evidence_pin_membership.json` regenerated. On (d): since commit `bfa277fff1` its check
-    fails because `tools/audit/gen_evidence_pin_membership.py` reads every `cowork_rulings_*.md`, the rulings log
-    included (342 records against 341); checked at the tool by the sitting of 2026-12-08 to 09, the log names no
-    generated document, no pinned tool and no commit, so no member and no pin changes. A staleness fix (the user's rule
-    of 2026-09-22). Whether a guard state is then committed follows `docs/rules/gate_and_preset_policy.md`, not
-    checked by that sitting.
+12. *(Done: the standing landing run brought up to date under R3, R9 and R10, and checked against its banner,
+    2026-12-09.)*
+13. *(Done: the redesign's mechanical close, commits `ffb495d744` to `6ca1896e17`, verified at the git objects
+    2026-12-09.)*
+14. **Two findings of the redesign-close run's report** (`records/cc/reports/cc_report_redesign_close_2026_12_09.md`
+    §7), for the next Claude Code run that edits a tool. (A) `tools/audit/upstream_push_disabled_check.py` skips
+    whatever stands after the `]` on a section-header line (its lines 112 to 120, read at the file), so a `pushurl`
+    written on the header line of the `upstream` section is not seen. Git reads such a line (the run's test, relayed),
+    and with a `pushurl = disabled` line below it the check passes while git would also push to the real address. The
+    repository's own `.git/config` is not affected: both routes agreed on it. The fix is to read the rest of a header
+    line as an entry of that section, established on the run's two extra test copies beside the seven of the
+    redesign-close dispatch; stating it as a blind spot instead would leave a known false pass in an established check
+    (#19), at no saving. (B) New non-musical uses of reserved words (`docs/rules/conventions.md`): bare *key* in that
+    check's docstring (line 18), and the option `--root` with its docstring in `tools/audit/size_cap_check.py` (lines
+    25 and 60). The `ROOT` constant in other tools is older and stays with OI-229.
 
 ### For the measurement-design phase
 

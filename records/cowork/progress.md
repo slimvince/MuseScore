@@ -1,51 +1,52 @@
 # Progress — the one current-state file (replaces the numbered handoff entries; overwritten each time)
 
-Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md` (B, 12:00): stage 1
-of the working-method redesign is R1 to R3 of `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md`,
-then work per sitting is measured on the next real step against 6 to 9 edits per sitting, then R4 to R10. The rules and
-the plan: `records/cowork/handoff/cowork_rules_and_plan_in_force.md`. Rulings from 2026-12-08 on:
+The rules and the plan: `records/cowork/handoff/cowork_rules_and_plan_in_force.md`. Rulings from 2026-12-08 on:
 `records/cowork/rulings/cowork_rulings_log.md`. History is in git.
 
-## State (2026-12-09, written by the twenty-first Cowork sitting of the redesign)
+## State (2026-12-09, written by the Cowork sitting that verified the redesign's mechanical close)
 
-- Current commit `12ac232d9aa78c5499c5c1cbbe01dc0c9c461efc`, `origin/master` the same (both refs read at the staged
-  files this sitting; the commit object read by `gitobj.py`).
-- **The dispatch for the standing file's Owed item 13 is written and checked:**
-  `records/cc/instructions/cc_instruction_redesign_close_2026_12_09.md`. It lands the three files the twentieth sitting
-  wrote (the standing file and the rulings log as that sitting left them; this file as rewritten here), establishes the
-  two new checks, `tools/audit/size_cap_check.py` (R10) and `tools/audit/upstream_push_disabled_check.py` (R9), lands
-  them with the corrected standing landing run, regenerates `tools/audit/evidence_pin_membership.json` against a
-  predicted blob, and commits the guard state if the end-state run equals the trial. **Algorithm: none.**
-- **One routing decision made and reported, not put as a surface** (R6): both checks run among the first checks of the
-  standing landing run (its new check 2a), not in the guard runner. Ground: for the size check the user ruled the landing
-  run over the guard runner (R10 "A"); registering a guard would also change `gen_guard_state.py` and need a verdict in
-  `gen_guard_classification.py`. If the user wants R9's check in the guard runner instead, that is a later act.
-- **Whether a guard state is committed after (d):** `docs/rules/gate_and_preset_policy.md` does not say (read at the
-  file: it names neither the guard runner nor `guard_state.json`). The dispatch follows the last practice, act 4 of the
-  documentation-fixes part-2 run: committed when the end-state run equals the trial and differs from the base.
-- **The standing landing run corrected** (Owed items 12 and 13 (c)): progress.md and the rulings log in its landing set;
-  check 2a; its session-start read from this file; act 2 down to its two live guard checks (four were historical, the
-  standing file §2 item 8). Its banner records the correction as not yet checked (its §1 check 0).
-- **Session-start comparison values**, read this sitting at the device folder listings: `STATUS.md` 12,041;
-  `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409. All equal to the last recorded.
-- Container-side remark: this sitting ran `gitobj.py` and `blobhash.py` and its own read-only `python3 -I` checks
-  (a replay of the filing-convention tool's closing-line test on its own files; `py_compile` on the four new scripts),
-  and edited container copies with `python3 -I`. **The two new checks and the test-file maker were not run here**:
-  they are not on the opening line's list. Their first run is the dispatch's act 2. No device-shell call was made.
+- **The working-method redesign is done.** Claude Code's run of
+  `records/cc/instructions/cc_instruction_redesign_close_2026_12_09.md` was verified at the git objects: commits
+  `ffb495d744` (Z1), `e8b432f003` (Z2), `6ca092e9fc` (Z3), `6ca1896e17` (Z4) and the report `1d0aac6a02`, each hash
+  recomputed by `gitobj.py`, a single parent chain from the start commit `12ac232d9a`, subjects as the dispatch gives
+  them. Each commit's tree changes exactly the paths the dispatch names, with every predicted blob (`treediff.py`).
+  The regenerated `tools/audit/evidence_pin_membership.json` differs from its base at the three predicted places; the
+  committed guard state differs from its base at one line, the evidence-pin check's *"ruling records read 341"* →
+  *"342"*. The files on disk equal their committed blobs (`blobhash.py`). `refs/heads/master` and
+  `refs/remotes/origin/master` both read `1d0aac6a02846e084cab31508fe8bd850b1f39d8` (the local refs; GitHub itself
+  was not read). Not checked here: the checks' outputs on the test copies, the untracked count and the trial run,
+  which are Claude Code's report, relayed.
+- **The corrected standing landing run is checked** against its banner (its §1 check 0): its banner now records the
+  check. It is ready to run.
+- **Two findings of the run's report**, both confirmed at the files, are the standing file's Owed item 14, for the next
+  Claude Code run that edits a tool: the push-address check misses a `pushurl` written on the section-header line (a
+  false pass is possible; the repository's own configuration is unaffected), and two new bare uses of reserved words.
+- The run was made on `claude-opus-5-5` (the report's banner and the commit trailers), not on Sonnet as the handover
+  named. Nothing in the run depends on that.
+- Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409.
+- This sitting wrote three files to the disk, not yet in git: this file, the standing file (§1 items 25 and 26; §4
+  items 2 and 3; Owed items 10, 12, 13, 14) and the landing run's banner. The standing landing run lands all three.
+- Container-side remark: this sitting ran `gitobj.py`, `treediff.py`, `blobhash.py` and `blobout.py` with
+  `python3 -I`, read-only searches and comparisons, and edited container copies with `python3 -I`. No device-shell
+  call was made.
 
 ## The step in hand and its progress
 
-Redesign stage 2, R4 to R10: all ruled. Owed item 13 is now one dispatch, ready for Claude Code. When it is landed and
-verified, the redesign is done and the measurement-design phase opens (the standing file §4 item 3).
+The measurement-design phase opens (the standing file §4 item 3). Its first act is a decision surface on its standing
+reads, put to the user before any of its work starts (the standing file §1 item 9; the full form, since the user named
+this kind of surface in ruling 5 of 2026-11-27). This sitting did not start it: the surface is a new kind of work that
+needs its own reading (the retrospective's §6 and the inputs under *For the measurement-design phase*), and is better
+done from a fresh start than at the end of a verification sitting.
 
 ## Next
 
-1. **Claude Code, model Sonnet,** runs `records/cc/instructions/cc_instruction_redesign_close_2026_12_09.md`.
-2. **Then a new Cowork sitting, model `claude-opus-5-5`:** verifies that run at the git objects; checks the corrected
-   landing run against its banner (its §1 check 0); if both hold, records the redesign as done in the standing file
-   (§4 item 2, Owed items 12 and 13) and in this file. Then the measurement-design phase opens, its standing reads put
-   to the user as a decision surface first (the standing file §1 item 9).
-3. **Carried:** the standing file's §4 and its Owed list.
+1. **Claude Code, model Sonnet,** runs the standing landing run,
+   `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Expected landing set: this file, the standing
+   file and the landing run itself, all three modified.
+2. **Then a new Cowork sitting, model `claude-opus-5-5`:** verifies that landing at the git objects; then writes the
+   measurement-design phase's standing-reads surface and puts it to the user (the question in a later turn, one
+   decision per turn).
+3. **Carried:** the standing file's §4 and its Owed list, Owed item 14 among them.
 
 ## Who does what
 
@@ -54,7 +55,7 @@ Now, in this order:
 1. Open ONE NEW Claude Code session in `C:\s\MS`, model Sonnet, and paste:
 
    ```
-   Read and execute `records/cc/instructions/cc_instruction_redesign_close_2026_12_09.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
+   Read and execute `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
    ```
 
 2. Wait for its closing message. Do not start a Cowork session while it runs.
