@@ -176,8 +176,12 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
 3. **Now — the measurement-design phase is open.** Its standing reads were ruled "A" on 2026-12-09, 09:33 (the rulings
    log; surface `ratification_surfaces/cowork_measurement_design_standing_reads_surface_2026_12_09.md`): the sittings'
    reads are that surface's §1, and a sitting that writes specification statements reads the ten conventions first and
-   the rest of today's measurement design only after its own statement is written. **Next in the phase:** the surface
-   that decides how the phase is cut into pieces of work (that surface's §1 item 10). The retrospective's §3 guides
+   the rest of today's measurement design only after its own statement is written. The phase's cut was ruled "B" on
+   2026-12-09, 09:53 (the rulings log; surface `ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md`):
+   one specification file in six chapters, written and ratified in the order 1 (the ground truth), 2 (the common rules
+   of every measurement), 3 (chord root, Roman numeral, local key and its mode), 4 (the ceiling of OI-179: desk
+   simulation, then design), 5 (the other published facts), 6 (the routed inputs below, each given its metric and
+   ground truth). **Next in the phase:** chapter 1, derived by a deriving sitting. The retrospective's §3 guides
    what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
@@ -257,7 +261,9 @@ is the standing route of item 5 above.
     item 7). In the run of 2026-12-09 the regenerated `tools/audit/guard_state.json` equaled its committed blob, so
     there was nothing to commit, and Claude Code changed the closing sentence and declared it. Verified at the git
     objects by the next Cowork sitting: the file on disk hashes to blob `b9b74ce522…`, which stands in the trees of
-    the start commit `1d0aac6a02` and of the tip `ef0440729f`. The fix is one clause in act 4 and a second form of
+    the start commit `1d0aac6a02` and of the tip `ef0440729f`. The same happened in the landing run of 2026-12-09 with
+   landing commit `76374a32a1` (the blob unchanged at its start commit `ef0440729f` and its tip `d1c4378fbf`, read at
+   the git objects). The fix is one clause in act 4 and a second form of
     the closing sentence, at the next correction of that file, which then needs its check by another sitting (its §1
     check 0). Documentation only.
 

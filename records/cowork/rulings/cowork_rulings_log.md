@@ -159,3 +159,28 @@ the standing file's section 3 states.
 *Provenance:* the decision surface named above (a hand-written surface, not a generated one), written by the Cowork
 sitting that verified the landing commit `d322790894`; the phase definition it rests on is section 3.5 and section 3.8
 of `ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md`.
+
+## 2026-12-09, 09:53: how the measurement-design phase is cut into chapters, and where the ceiling's desk simulation sits
+
+The question, put in plain text after the decision surface
+`ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md` had been delivered and checked by a
+fresh reader: where the desk simulation of the ground-truth ceiling (open item OI-179) sits. A, first, before any
+chapter, on a unit of measurement assumed in advance; B, after chapters 1 (the ground truth), 2 (the common rules of
+every measurement) and 3 (chord root, Roman numeral, local key and its mode), as chapter 4 with the ceiling's design,
+followed by chapters 5 and 6; or C, the whole ceiling last, after chapters 5 and 6. Cowork recommended B.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. The measurement-design specification is written as one file in six chapters, in the order 1, 2,
+3, 4, 5, 6; chapter 4 opens with the desk simulation, traced on the unit and agreement rule chapters 2 and 3 define,
+and then designs the ceiling measurement. The surface's section 1 (one file; the six chapters and what each covers;
+each chapter ratified before the chapters resting on it are derived; chapter 6 names a metric and a ground truth for
+each routed input and leaves each input's full premise ledger to its build; literature questions to Academia first;
+the model) stands with it, not overruled.
+
+**Algorithm:** none. This sets the order of work only. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the decision surface named above (a hand-written surface, not a generated one), written by the Cowork
+sitting that verified the landing commit `76374a32a1`; it rests on section 3.5 of
+`ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md` and on `open_items/OI-179.md`.
