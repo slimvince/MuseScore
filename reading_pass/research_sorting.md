@@ -22,7 +22,7 @@
 
 ## Counts
 
-- Batches sorted: 28 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
+- Batches sorted: 29 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
   blocks; the internal atom index's 23 parts; the protocol's 8 strata and 8 comparisons; the corpus register's 29
   entries; the 5 blind spots; 48 papers' texts kept outside the paper folders, which carry no entry; the 8 interface
   contracts; the 8 P-X0 owner decisions; the Baroque profile and the historical L2 blueprint; group 5 of the
@@ -75,7 +75,7 @@
   fourth part, 5 readings of that draft batch with no new item; Batch 25's fifth part, 5 readings of that draft
   batch with 2 new items; Batch 25's sixth part, 5 readings of that draft batch with no new item; Batch 25's
   seventh part, 5 readings of that draft batch with no new item; Batch 25's eighth part, 5 readings of that draft
-  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with no new item; Batch 26's third part, 5 readings of that draft batch with no new item; Batch 26's fourth part, 5 readings of that draft batch with no new item; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry).
+  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with no new item; Batch 26's third part, 5 readings of that draft batch with no new item; Batch 26's fourth part, 5 readings of that draft batch with no new item; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry).
 - Entries sorted: 375 of 375 in the ledger; not yet sorted: 0. Corrections made after a batch was written are listed,
   with their former wordings, in the last section of this file.
 - **How a new item from a file batch enters the ledger** (Ruling 1 of
@@ -9043,6 +9043,100 @@ reports routed from their claim tables, one routing row each, no ledger entry)."
 so that no line above a batch heading moves.*
 
 *Batch 28, written 2026-12-06 by the Cowork sitting booted on entry 1526, model `claude-opus-5-5`.*
+
+## Batch 29 — Academia's answers to the four chapter 1 questions, routed from their claim tables (Ruling 1 item 1 of the Academia procedure record)
+
+**What this batch is.** The routing of Academia's answers to the four questions written on 2026-12-09 for chapter 1
+(the ground truth) of the measurement-design specification, sent from `reading_pass/academia_question_queue.md`, by
+the procedure of Batches 27 and 28. Like them it is not a ledger batch: its heading names no research file and it has
+no new-item table, so the ledger script reads nothing from it. **Procedure only: nothing here changes a specification
+text or an algorithm.** **Nothing in Academia's files is fact here.** Each claim is checked at its source when a
+statement of ours first rests on it (Ruling 1 item 2; the standing file §2 item 26). The rows below route; they do not
+admit.
+
+**The sources.** Placed by the user in `C:\s\ms-antigravity\academia_chat_2026_12_09\`: `md-ch1-question-1-claims.md`
+to `md-ch1-question-4-claims.md`, in the requested names, and `harmonic-annotation-source-archive.zip`. The archive
+holds a folder `sources/` with 62 saved sources (papers as PDF, web pages as HTML, repository files as Markdown, text,
+Python, TSV and JSON) and Academia's `source-manifest.md` and `source-manifest.json`. **The archive against its
+manifest [checked by script]:** the manifest lists 62 files with a SHA-256 checksum each; all 62 are in the archive and
+each checksum agrees; the archive holds no other file besides the two manifest files. The reports cite 38 of the 62,
+and every cited file is present. The manifest also records Academia's own checks (DCML documentation pages compared
+byte for byte with a documentation commit; the DLC metadata compared with the v3.1 commit); those are Academia's
+statements and were not repeated here.
+
+**How the four tables were read (the standing file §2 item 16, "trust the tools").** A container script parsed every
+claim row; each of the 161 rows split into the eight requested columns, and none was rejected. The claim numbers run
+without gap in each report. A row has `none` as its quoted sentence exactly when its support is `inferred` (67 rows),
+as the request defines. The answer-in-brief sections and the claim column of all 161 rows were read by eye; the source
+and page columns were read where this batch names a row.
+
+**The quotation check.** A second script compared each quoted sentence with its saved source after removing case,
+spacing and typographic marks: for a PDF, the text of the cited page (pdftotext, one text per page); for any other
+file, the whole file's text, with HTML tags removed. **Establishment of the script (#19), before its output was used:**
+a negative test, in which one letter was changed in four quotes (one each from a Markdown, an HTML, a PDF and a text
+source), made the script report each of the four as not found and left every other row's result unchanged; and two
+matches drawn at random (Q2-C3, Q4-C15) were read at their place in the source text, at the section the row cites, and
+agree. **Results, over the 94 rows that give a quotation:** 92 give a sentence; every one of the 92 is in its source
+word for word, under the comparison above. Of the 31 on a PDF, 30 were found by the script on the cited page; the
+31st, Q3-C31, cites "PDF pp.5–6", a form the script did not read as a page range, and the sentence was found on those
+two pages by direct extraction. Each of the 92 is at most 40 words (the longest is 36), and the word count Academia
+gives equals the quote's own count in all 92. Two rows give a table: Q3-C29 cites Table 1 of Hentschel and others
+2021, whose label is on the cited PDF p. 5 and whose six change counts (5,333; 2,511; 574; 89; 14; 3) are the ones
+the row gives; Q4-C12 cites Table 1 of Beauguitte, Duggan and Kelleher 2017, whose label is on the cited p. 5 and
+whose Lerdahl and Lerdahl⋆ rows give the eight values the row gives. **What the check reaches:** that the quoted words
+are in the cited source, on the cited page for a PDF. For the other sources it does not reach the cited section, only
+the file. It does not reach whether the sentence supports the claim; that is judged at first use.
+
+**Seven counts in `inferred` rows, recomputed from the saved files [checked by script].** These rows report counts
+Academia took from corpus metadata, and chapter 1's question of which corpora qualify may come to rest on them, so
+they were recomputed now rather than at first use: Q1-C2 (all 70 ABC rows declare `harmony_version` 1.0.0), Q1-C6
+(the Mozart metadata has 54 rows and no `harmony_version` column), Q1-C8 (among the 1,283 DLC v3.1 pieces with a label
+count above 0: 909 at 2.3.0, 134 at 2.1.0, 61 at 2.1.1, 8 at 2.2.0, 70 at 1.0.0, 101 missing), Q3-C3 (1 of 70 ABC rows
+has a reviewer), Q3-C4 (all 70 ABC rows name Markus Neuwirth as annotator), Q3-C15 (all 54 Mozart rows name Johannes
+Hentschel and Markus Neuwirth as reviewers) and Q3-C21 (904 of the 1,283 annotated DLC pieces have a reviewer). Each
+agrees. **Academia's finding of an inconsistency in a source, checked [checked in the page text]:** Q3-C30 says the
+caption of the Corelli Table 1 (Hentschel and others 2021, p. 5) gives 8,542 verified labels while its rows sum to
+8,524 and the next page says 8,524. The caption reads "For 8542 verified labels"; the six counts sum to 8,524; p. 6
+reads "the 8524 labels of 85 movements". The inconsistency is in the source, as Academia says.
+
+**What Academia delivered, by count (counted by the script, not by hand):**
+
+| Report | claim rows | `stated` | `partly` | `inferred` | a quoted sentence | of these, on a PDF | a table | on no source | naming a source not saved |
+|---|---|---|---|---|---|---|---|---|---|
+| question 1 | 50 | 24 | 10 | 16 | 34 | 11 | 0 | 1 | 0 |
+| question 2 | 36 | 15 | 8 | 13 | 23 | 1 | 0 | 1 | 0 |
+| question 3 | 45 | 17 | 12 | 16 | 28 | 14 | 1 | 1 | 0 |
+| question 4 | 30 | 4 | 4 | 22 | 7 | 5 | 1 | 4 | 2 |
+| all four | 161 | 60 | 34 | 67 | 92 | 31 | 2 | 7 | 2 |
+
+The 7 rows on no source are Academia's recommendations for our measurement design (Q1-C48, Q2-C34, Q3-C45, Q4-C26 to
+Q4-C28) and its search record (Q4-C24); the request asked for such rows to be marked so. They are proposals, not
+findings, and none is taken up here. The 2 rows naming a source not saved (Q4-C2, Q4-C23) concern a 2011 TU Ilmenau
+dissertation (Gatzsche and Mehnert) whose full text Academia could not reach; only its catalogue page is saved.
+
+**Where each answer bears, and contradiction.** All four answers serve chapter 1 of the measurement-design
+specification, not yet written, so each is "read at" that chapter's derivation (`records/cowork/progress.md`, *The
+step in hand*). Contradiction was judged against the ruled grading conventions of `docs/rules/gate_and_preset_policy.md`
+lines 175 to 313, read in full this sitting; no specification statement was read.
+
+| Report | The question | The answer in one sentence | Sources it rests on, and saved | Bears on | Contradiction |
+|---|---|---|---|---|---|
+| MD1-Q1 | What the DCML standard and RomanText say they label: span, global and local key, which modes a key label may name, applied chord against change of key, what is not annotated | Both mark a key as major or minor by letter case, and their documented key syntax names no other mode (the DCML tutorial writes a C Lydian or C Mixolydian piece under the C-major global key); a DCML label runs to the next label, a RomanText chord to the next chord or an explicit no-chord mark, neither by barline; both separate tonicization from change of key by qualitative criteria with no length threshold (DCML: change key when the music stays in the new key, placed as early as consistently possible); DCML has a global and a local key, RomanText only a prevailing absolute key; ornaments are not labelled; and the three DCML corpora follow different versions of the standard, the DLC within itself. | DCML standard documentation 2.3.0 and README, the ABC, Mozart and DLC papers and repository files, the RomanText paper 2019, the *When in Rome* paper 2023 and syntax guide; all saved | Chapter 1: what counts as the standard; conventions 2 and 3 (how a modal reading is graded; global and local key), convention 8's premise; the modulation-correctness convention (where a change of key is placed) | none against the conventions read. **Two points for chapter 1** [reading]: (a) the annotators' own standard writes Lydian and Mixolydian under the same-tonic major key, which bears on how our non-exotic modal emissions are compared; convention 2 governs only the five dominant-family exotic modes, so this neither confirms nor contradicts it; (b) RomanText has no separate global key, so how the global-key column of convention 3 is filled for a *When in Rome* annotation is a question for chapter 1 |
+| MD1-Q2 | Which *When in Rome* analyses are native RomanText and which converted, by what process and by whom, and how conversion was checked | *When in Rome* mixes native analyses (Tymoczko and colleagues' collections, among them 371 Bach chorales, and new ones by Gotham and colleagues) with conversions from DCML, kern sources and BPS-FH done with music21's converter; the Bach chorales come by two routes, the native 371 and the 100-chorale BCMH set translated automatically; the paper says conversion can lose information, and manual checking is reported only for the original ABC conversion, with no error rate anywhere. | The *When in Rome* paper 2023, README, collector and converter code, two Bach 001 analysis files, the BCMH README, the RomanText paper 2019; all saved | Chapter 1: which corpora qualify (#9) and convention 1's "published human analyses" for converted files | none |
+| MD1-Q3 | How the DCML corpora and *When in Rome* were reviewed and corrected, per piece, and in released versions | ABC was cross-checked by its two annotators, the Mozart sonatas reviewed in full by two further experts, the DLC cross-reviewed to consensus with automatic checks, and *When in Rome* proofread per source with automatic assistance; corrections are released as versions, but per-piece review records are incomplete (1 of 70 ABC pieces, 904 of 1,283 DLC pieces name a reviewer), a changed label is not necessarily a corrected error, and none of the inspected sources gives a count or rate of corrected errors over a whole corpus; the one rate found (1.2 % of Corelli labels syntactically wrong at some point) is about syntax over one corpus's history. | The ABC 2018 paper and release notes, the Mozart 2021 paper and release notes, the DLC 2025 paper, the workflow paper 2021, the corpora's metadata, *When in Rome* files; all saved | Chapter 1: which corpora qualify (#9, #21: the accuracy of ground truth is a measured quantity) | none |
+| MD1-Q4 | How published studies grade a modal reading against a major/minor key annotation | No study was found that grades a system naming several modes against a major/minor-only annotation; the nearest practice runs the other way, mapping the annotation's modes onto the same-tonic major or minor (Noland and Sandler 2006: Lydian and Mixolydian to major, Dorian and Aeolian to minor) or grouping modes into same-tonic families from the outset (Beauguitte and others 2017); no source gives a rule for Phrygian dominant. | Noland and Sandler 2006, Beauguitte and others 2017, Bouquillard and Jacquemard 2026, PARC code and abstract; all saved except the TU Ilmenau dissertation and the PARC full paper | Chapter 1: convention 2 (the exotic mode graded against its parent collection's minor key) and the grading of the other modes | none: convention 2 rests on our own measurement (67 % against 0 %), not on a published convention, and Academia finds no published convention it would contradict. **A point for chapter 1** [reading]: the nearest published practice keeps the tonic (same-tonic family), while convention 2 maps to the parent collection; the two cover different modes and are not in conflict, but chapter 1 states which mapping each mode receives and its defense |
+
+**What follows from this batch.** Chapter 1 can be derived with these answers as its independent sources, each claim
+checked at its source when a chapter 1 statement first rests on it. No further request to Academia arises from this
+batch; the dissertation lead of Q4-C22 and Q4-C23 is recorded, not pursued [reading: whether it is worth a request is
+for the sitting that derives chapter 1, if a statement comes to need it]. Codex: nothing.
+
+*Former wording of the Counts section's first item, kept (2026-12-09, before Batch 29): its opening read "Batches
+sorted: 28 (" and its last clause ended "Batch 28, Academia's task 2 routed, the papers its reports named but had not
+saved, no ledger entry)." Kept here, not in the Counts section, so that no line above a batch heading moves.*
+
+*Batch 29, written 2026-12-09 by the Cowork sitting that verified the landing run of `a6751007a0`, model
+`claude-opus-5-5`.*
 
 ## Corrections of 2026-12-05, former wordings kept
 

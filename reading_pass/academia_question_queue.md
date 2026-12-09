@@ -22,7 +22,19 @@
 
 ## Waiting to be sent
 
+
+
+---
+
+
+## Sent
+
 ### The measurement-design phase, chapter 1 (the ground truth), four questions, written 2026-12-09
+
+**Sent 2026-12-09; answered the same day; routed in Batch 29 of `reading_pass/research_sorting.md`.** *(Added
+2026-12-09 by the Cowork sitting that routed the answers, as a staleness fix under the user's rule of 2026-09-22: the
+user moved this section under* Sent *without a date. The date is taken from the answers' folder,
+`C:\s\ms-antigravity\academia_chat_2026_12_09\`, whose files were written on 2026-12-09.)*
 
 **What they serve.** Chapter 1 of the measurement-design specification, ruled "B" on 2026-12-09, 09:53 (the rulings
 log; surface `ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md` §1 item 2). That
@@ -83,10 +95,3 @@ against a ground truth whose key labels are major or minor, how do they map the 
 truth's key (for example to the parallel major or minor, to the relative major or minor, to the major or minor key
 from whose scale the mode is formed, or by some other mapping), and what reasons or results do they give for that
 choice? If no study does this, please say so and give the nearest practice you find.
-
----
-
-
-## Sent
-
-(none)
