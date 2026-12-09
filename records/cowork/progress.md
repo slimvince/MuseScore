@@ -3,47 +3,55 @@
 The rules and the plan: `records/cowork/handoff/cowork_rules_and_plan_in_force.md`. Rulings from 2026-12-08 on:
 `records/cowork/rulings/cowork_rulings_log.md`. History is in git.
 
-## State (2026-12-09, written by the Cowork sitting that checked chapter 1 and had it ratified, model `claude-opus-5-5`)
+## State (2026-12-09, written by the Cowork sitting that derived chapter 2, model `claude-opus-5-5`)
 
-- **Chapter 1 of the measurement-design specification (the ground truth) is RATIFIED**, "A" on all four questions of
-  `ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md` (the rulings log,
-  2026-12-09, 15:31, 15:33, 15:36, 15:37): M-S5 as derived (no global key from a RomanText analysis); OQ-M3 left open,
-  to the audit with A3, convention 2 unamended; the file keeps the L2/L3 form, the template's fourteen-section
-  question open for all derived specifications together; chapter 1 ratified as corrected after its fresh-reader check
-  (its §C1.6). The rulings are written into the chapter and the surface's banner, former wordings kept.
-- **Batch 29's point (a) corrected** in `reading_pass/research_sorting.md` (Dorian and Phrygian added, checked at
-  `dcml-reference.html`), former wording kept in its closing section *Corrections of 2026-12-09*.
-- **Errors made and classed this sitting:** two, both found by its own checks before landing, neither a degradation
-  tell: a re-wrapping pass that touched unchanged lines (redone on changed paragraphs only, word stream compared
-  equal); an insertion in M-S3 (e) that made "its" refer to the wrong corpus (reordered).
+- **Chapter 2 is RATIFIED** (the rulings log, 2026-12-09, 17:20, 17:24 and 17:25; surface
+  `ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md`): statements M-S11 to
+  M-S22 of `cowork_derived_specification_measurement_design_2026_12_09.md`, M-S12 (the pooled share leads) and M-S20 (a)
+  (L2's combination weights fitted to the whole label's acceptable agreement) as ruled; OQ-M1 answered by M-S15; OQ-M4
+  new; §C2.4's nine findings and audit questions A4 to A8 for the audit phase. The ruling of 17:24 fills L2-S38's open
+  point on what the weights are fitted to, changing no ratified wording.
+- **A finding checked at the paper:** `FRAMEWORK.md` DP-P's "12.2 against 19.6" are Och's development-corpus BLEU
+  figures (Table 2); the test-corpus figures are 11.3 and 17.2 (Table 3). The wording fix stays with the standing file's
+  Owed item 4.
+- **Errors made and classed this sitting** (only the seven tells of 2026-08-15 count): the fresh reader found two
+  statements in contradiction (arms chosen on test pieces), a wrong citation (MD2-Q1-C22 in M-S12, close to "asserting
+  what was never derived", **counted as one tell**), a wrong [reading] on convention 6, and over-wide wordings; all
+  corrected before the surface (§C2.6). No second tell. Handed over at the end of the step.
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409.
-- **Five files are on the disk, not yet in git,** each written through the commit tool and proved by staging back:
-  `cowork_derived_specification_measurement_design_2026_12_09.md` (new since `604c172476…`), the surface above (new),
-  `reading_pass/research_sorting.md` (modified), the rulings log (modified) and this file (modified). The standing
-  landing run's landing set takes all five (its §1 check 4) [checked at the instruction's text].
-- Container side only: searches, `pdftotext` and `python3 -I` scripts on staged copies; no device-shell call was made.
+- **Files on the disk, not yet in git,** each written through the commit tool and proved by staging back: the
+  specification file (chapter 2 added and ratified), the chapter 2 surface (new), the rulings log (three entries
+  appended), `reading_pass/research_sorting.md` and `reading_pass/academia_question_queue.md` (modified by the previous
+  sitting), and this file. All are in the standing landing run's landing set.
 
 ## The step in hand and its progress
 
-Chapter 1: done (derived, checked, ratified). Next in the phase: chapter 2, the common rules of every measurement (the
-unit, declined cases and denominators under conventions 4 to 6, grading by direction under convention 7, uncertainty
-#24, held-out data #20, what L2's score weights are fitted to, the observables of B1 to B9), derived on the ratified
-chapter 1 under the standing reads (conventions first, then independent sources, then today's design for comparison).
-OQ-M1 is chapter 2's.
+Chapter 2: ratified. **The step closes with the standing landing run**
+(`records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`, unchanged; no new dispatch is needed), then the
+next sitting verifies the landing at the git objects and opens chapter 3: chord root, Roman numeral, local key and its
+mode, on the unit and rules of chapter 2 (the parts of a label, M-S14; strict and acceptable agreement, M-S15;
+modulation correctness, convention 9; tonicization against modulation, convention 10 and M-S6).
+
+**Offered to the user, not yet put:** (a) a decision surface on whether the comparison with the external research can
+resume after chapters 1 to 3 rather than after all six (the user's question of 2026-12-09, 16:25); (b) one follow-up
+question to Academia, on how published studies guard against a language model having seen the test annotations.
+Chapter 3 may need literature questions to Academia first (the granularity ruling's section 1); the next sitting judges
+that before deriving.
 
 ## Next
 
-1. **Claude Code, model Sonnet:** the standing landing run, `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`,
-   which lands the five files above.
-2. **A new Cowork sitting, model `claude-opus-5-5`:** first verifies the landing at the git objects (the five paths in
-   the new commit's tree, the chapter and the surface at the blobs written here), then derives chapter 2. Literature
-   questions for chapter 2 go to Academia first (the standing file §1 item 15).
-3. **Carried:** the standing file's §4 and its Owed list, items 14 and 15 among them; the audit questions of chapter 1
-   (§C1.4's nine findings, A1 to A3, OQ-M3) wait for the audit phase.
+1. **Claude Code, model Sonnet:** the standing landing run, with the long opening line naming
+   `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`.
+2. **A new Cowork sitting, model `claude-opus-5-5`:** verifies that run at the git objects (every path above landed,
+   each blob equal to the file on disk; `tools/audit/guard_state.json` not modified), then takes up chapter 3, judging
+   capacity out loud first and deciding whether Academia questions come first.
+3. **Carried:** the standing file's §4 and its Owed list, items 4, 14 and 15 among them; the audit questions of chapters
+   1 and 2 (§C1.4, §C1.5, §C2.4, §C2.5) wait for the audit phase.
 
 ## Who does what
 
-1. Start a new Claude Code session with model Sonnet and paste exactly: Read and execute `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
-2. Wait for it to finish, then start a new Cowork session and paste: Read and follow C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section.
-3. Do not start the new Cowork session before the landing run has finished, and do not change any file in `C:\s\MS`
-   in between.
+1. Start a Claude Code session on Sonnet in `C:\s\MS` and paste the opening line this sitting gave in its closing
+   message. Wait for its closing message.
+2. Then start a new Cowork session on Opus 5.5 (`claude-opus-5-5`), connect `C:\s\MS` and `C:\s\ms-antigravity`, and
+   paste the opening text this sitting gave.
+3. Do not change any file in `C:\s\MS` between the two.

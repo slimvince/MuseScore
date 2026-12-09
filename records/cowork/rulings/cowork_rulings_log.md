@@ -280,3 +280,75 @@ file's section 3 states (the five specification files at the blobs of commit `f1
 
 *Provenance:* the ratification surface named above and the chapter at sha256 `a201597c…` (before the rulings were
 written into it), both written by the Cowork sitting that verified `refs/heads/master` = `604c172476…`.
+
+## 2026-12-09, 17:20: which corpus figure leads, the pooled share or the mean over pieces (M-S12)
+
+The question, put in plain text as question 1 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md`, after the surface had
+been delivered: A, the pooled duration share over the corpus leads, the mean over pieces published beside it, per
+corpus (M-S12 as derived); B, the mean over pieces leads, the pooled share beside it; or C, no headline, both always
+given together and every later decision stating which it rests on. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. M-S12 of `cowork_derived_specification_measurement_design_2026_12_09.md` stands as derived: a
+corpus figure is the agreeing duration summed over the corpus's graded pieces divided by their graded duration summed;
+the mean over pieces, each piece one equal weight, is published beside it; both per corpus (convention 5).
+
+**Algorithm:** none of the analysis. This fixes how the measurement forms a corpus figure; no running measurement tool,
+gate, committed reference or ruled convention changes now. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the ratification surface named above (a hand-written surface, not a generated one) and chapter 2 of the
+specification file, both written by the Cowork sitting that derived chapter 2; neither is yet in git.
+
+## 2026-12-09, 17:24: what L2's combination weights are fitted to (M-S20 (a))
+
+The question, put in plain text as question 2 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md`: A, the duration-weighted
+acceptable agreement of the whole label, on the development pieces, computed by the measurement the specification
+defines (M-S20 (a) as derived); B, a weighted sum of the parts' acceptable agreements, the sum's weights ruled by the
+user; or C, left open until chapter 3 has defined the parts. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. M-S20 (a) of `cowork_derived_specification_measurement_design_2026_12_09.md` stands as derived:
+L2's combination weights are fitted to the duration-weighted acceptable agreement of the whole label (a whole label
+agreeing only where every graded part agrees; any recorded reading credited), on the development pieces, computed by the
+one measurement the specification defines. Which parts make up the whole label is chapter 3's. This answers L2-S38's
+unsettled point *"what exactly the graded measure is"*, as far as chapter 2 can.
+
+**Algorithm:** it bears on the algorithm as the specification defines it, without changing any ratified wording: it
+fills an open point of L2-S38, deciding what the combination weights will be fitted to. No weight is fitted now; no
+running measurement tool, gate, committed reference or ruled convention changes. The method currently decided is the
+one the standing file's section 3 states.
+
+*Provenance:* the ratification surface named above (a hand-written surface, not a generated one) and chapter 2 of the
+specification file, both written by the Cowork sitting that derived chapter 2; neither is yet in git.
+
+## 2026-12-09, 17:25: ratification of chapter 2 of the measurement-design specification (the common rules of every measurement)
+
+The question, put in plain text as question 3 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md`: A, ratify chapter 2 of
+`cowork_derived_specification_measurement_design_2026_12_09.md` as corrected after its fresh-reader check, with the
+rulings of 17:20 and 17:24; B, ratify with named statements held back; or C, do not ratify and re-derive. Cowork
+recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. Chapter 2 is ratified: statements M-S11 to M-S22 as written, M-S12 as ruled at 17:20 and M-S20 (a)
+as ruled at 17:24; OQ-M1 answered by M-S15; the new open question OQ-M4; the nine comparison findings of §C2.4 and the
+audit questions A4 to A8 of §C2.5, for the audit phase; and the check record of §C2.6. The six readings the surface
+named stand with it, not corrected: M-S15 (D-352's bar applied to every axis, as L2-S38 applies it); M-S18 (a) (the
+movements of one work, or the variations of one set, resampled as one unit); M-S20 (c) (the all-weights-one arm stays
+mandatory); M-S17 (correct abstention graded only on no-harmony passages until OQ-M4 is answered); M-S19 (c) (the split
+by work, a stricter form of L2-S38's split by piece, no L2 wording changed); M-S16 (a) (a "silent" span agrees with a
+no-harmony label). Chapter 3 may now be derived on it.
+
+**Algorithm:** none of the analysis beyond the ruling of 17:24, which fills L2-S38's open point on what the combination
+weights are fitted to without changing any ratified wording. No running measurement tool, gate, committed reference or
+ruled convention changes now. The method currently decided is the one the standing file's section 3 states (the five
+specification files at the blobs of commit `f1787735cb…`), with the ruling of 17:24.
+
+*Provenance:* the ratification surface named above and the chapter at sha256 `41947960…` (before this ruling was written
+into its banner), both written by the Cowork sitting that derived chapter 2; neither is yet in git.

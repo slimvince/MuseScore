@@ -22,7 +22,7 @@
 
 ## Counts
 
-- Batches sorted: 29 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
+- Batches sorted: 30 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
   blocks; the internal atom index's 23 parts; the protocol's 8 strata and 8 comparisons; the corpus register's 29
   entries; the 5 blind spots; 48 papers' texts kept outside the paper folders, which carry no entry; the 8 interface
   contracts; the 8 P-X0 owner decisions; the Baroque profile and the historical L2 blueprint; group 5 of the
@@ -75,7 +75,7 @@
   fourth part, 5 readings of that draft batch with no new item; Batch 25's fifth part, 5 readings of that draft
   batch with 2 new items; Batch 25's sixth part, 5 readings of that draft batch with no new item; Batch 25's
   seventh part, 5 readings of that draft batch with no new item; Batch 25's eighth part, 5 readings of that draft
-  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with no new item; Batch 26's third part, 5 readings of that draft batch with no new item; Batch 26's fourth part, 5 readings of that draft batch with no new item; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry).
+  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with no new item; Batch 26's third part, 5 readings of that draft batch with no new item; Batch 26's fourth part, 5 readings of that draft batch with no new item; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry).
 - Entries sorted: 375 of 375 in the ledger; not yet sorted: 0. Corrections made after a batch was written are listed,
   with their former wordings, in the last section of this file.
 - **How a new item from a file batch enters the ledger** (Ruling 1 of
@@ -9136,6 +9136,92 @@ sorted: 28 (" and its last clause ended "Batch 28, Academia's task 2 routed, the
 saved, no ledger entry)." Kept here, not in the Counts section, so that no line above a batch heading moves.*
 
 *Batch 29, written 2026-12-09 by the Cowork sitting that verified the landing run of `a6751007a0`, model
+`claude-opus-5-5`.*
+
+## Batch 30 — Academia's answers to the five chapter 2 questions, routed from their claim tables (Ruling 1 item 1 of the Academia procedure record)
+
+**What this batch is.** The routing of Academia's answers to the five questions written on 2026-12-09 for chapter 2
+(the common rules of every measurement) of the measurement-design specification, sent from
+`reading_pass/academia_question_queue.md`, by the procedure of Batches 27 to 29. Like them it is not a ledger batch: its
+heading names no research file and it has no new-item table, so the ledger script reads nothing from it. **Procedure
+only: nothing here changes a specification text or an algorithm.** **Nothing in Academia's files is fact here.** Each
+claim is checked at its source when a statement of ours first rests on it (Ruling 1 item 2; the standing file §2 item
+26). The rows below route; they do not admit.
+
+**The sources.** Placed by the user in `C:\s\ms-antigravity\academia_chat_2026_12_09_2\`: `md-ch2-question-1-claims.md`
+to `md-ch2-question-5-claims.md`, in the requested names; a folder `sources/` with 55 saved sources (papers as PDF,
+repository files as Python, two articles as XML); and `sources-index.md`, which lists each saved file with its full
+reference, the commit of each repository file, and the questions citing it. **The folder against its index [checked by
+script]:** the index names 55 files, all 55 are in `sources/`, and `sources/` holds no other file; the five reports cite
+55 distinct files, all present, and every saved file is cited. **Unlike Batch 29's archive, this folder has no
+checksum manifest**, so nothing establishes that a saved file is the one Academia read; the check below reaches the
+files as they now stand.
+
+**How the five tables were read (the standing file §2 item 16, "trust the tools").** A container script parsed every
+claim row; each of the 191 rows split into the eight requested columns, and none was rejected. The claim numbers run
+without gap in each report. The answer-in-brief sections were read by eye; the claim column was read where this batch
+names a row. **A departure from the requested format:** the request asks for `none` as the quoted sentence exactly when
+the support is `inferred`. 14 rows marked `inferred` give a quoted line all the same (MD2-Q1-C18, C19; MD2-Q2-C18, C31;
+MD2-Q3-C4, C5, C19, C20, C22; MD2-Q4-C23, C26, C27; MD2-Q5-C23, C32), most of them a line of code from which Academia
+infers what a program does. Their support stays `inferred`: the quoted line is present, the claim about it is
+Academia's reading.
+
+**The quotation check.** A script compared each quoted sentence with its saved source after removing case, spacing
+and typographic marks: for a PDF, the text of the cited page (pdftotext, one text per page); for any other file, the
+whole file's text, with XML tags removed. **Establishment of the script (#19), before its output was used:** a negative
+test, in which one letter was changed in four quotes (MD2-Q1-C1 and MD2-Q4-C1 on PDFs, MD2-Q1-C18 on a Python file,
+MD2-Q5-C46 on an XML file), made the script report each of the four as not found and left every other row's result
+unchanged; and one match (MD2-Q2-C1) was read at its place on the cited page and agrees. **Results, over the 166 rows
+that give a quotation:** 157 were found by the script, 135 on the cited PDF page and 22 in the cited Python or XML file.
+The other 9, all on PDFs, were found on the cited page by a second comparison that keeps only letters and digits, and
+each was read: in six the difference is in the text layer (bracketed reference numbers, a Greek letter, a word split
+by a line-end hyphen: MD2-Q1-C8, C9; MD2-Q2-C5; MD2-Q3-C6, C23; MD2-Q5-C7); in three (MD2-Q4-C9, C10, C17, on
+Burgoyne, de Haas and Pauwels 2014) the PDF sets *ACE*, *MIREX* and *GEEs* in small capitals that its text layer does
+not decode, the undecoded glyphs stand where those words go in matching number, and the page image of MD2-Q4-C17
+(p. 1) shows the sentence as quoted. So every one of the 166 is in its source word for word under the comparison
+above, the 144 on PDFs on the cited page. Each is at most 40 words (the longest is 38). **Nine rows give a table or
+figure** instead of a sentence (MD2-Q1-C27; MD2-Q2-C6, C12; MD2-Q4-C6, C23 to C27), each saying its values were read
+from a page image; they are not checked here, and are checked at first use. **What the check reaches:** that the quoted
+words are in the cited file, on the cited page for a PDF. It does not reach whether the sentence supports the claim;
+that is judged at first use.
+
+**What Academia delivered, by count (counted by the script, not by hand):**
+
+| Report | claim rows | `stated` | `partly` | `inferred` | a quoted sentence | of these, on a PDF | a table or figure | on no source | naming a source not saved |
+|---|---|---|---|---|---|---|---|---|---|
+| question 1 | 43 | 33 | 3 | 7 | 37 | 33 | 1 | 2 | 0 |
+| question 2 | 35 | 28 | 3 | 4 | 31 | 28 | 2 | 2 | 0 |
+| question 3 | 28 | 20 | 2 | 6 | 27 | 17 | 0 | 1 | 0 |
+| question 4 | 34 | 24 | 3 | 7 | 24 | 24 | 6 | 4 | 0 |
+| question 5 | 51 | 37 | 8 | 6 | 47 | 42 | 0 | 2 | 0 |
+| all five | 191 | 142 | 19 | 30 | 166 | 144 | 9 | 11 | 0 |
+
+The 11 rows on no source are, in nine cases, Academia's record of a search that found nothing (MD2-Q1-C22, C43;
+MD2-Q2-C16, C35; MD2-Q3-C17; MD2-Q4-C8, C34; MD2-Q5-C14, C43); MD2-Q4-C22 is Academia's inference of which test fits the
+dependence it reports, a proposal and not a finding; MD2-Q4-C7 says three named papers report single-split figures
+without intervals and cites none of them, so it is a claim with no source here. No row names a source in its file
+column that was not saved; MD2-Q2-C35 mentions in its claim text a paper Academia could not read (Ni and others 2013,
+on annotator subjectivity in audio), which is recorded, not pursued.
+
+**Where each answer bears, and contradiction.** All five answers serve chapter 2 of
+`cowork_derived_specification_measurement_design_2026_12_09.md`, not yet written, so each is read at that chapter's
+derivation. Contradiction was judged against the ruled grading conventions of `docs/rules/gate_and_preset_policy.md`
+lines 175 to 313 and against chapter 1's ratified statements, read this sitting; no other specification statement was
+read.
+
+| Report | The question | The answer in one sentence | Sources it rests on, and saved | Bears on | Contradiction |
+|---|---|---|---|---|---|
+| MD2-Q1 | The unit in which agreement is counted; boundaries; different harmonic rhythms | Symbolic Roman-numeral studies mostly count the share of duration on a fixed grid (32nd, 16th or 8th note), some count events, segments or onsets, averaging per piece or pooled; the reasons given are practical and one comparison of units reports no figures; boundaries are seldom scored apart (a chord-change F1, the audio directional Hamming distance, exact-boundary segment scores); no symbolic study defines how to score a reference and an output at different harmonic rhythms, and the nearest practice, from audio, reports duration agreement with over- and under-segmentation | 22 saved files, among them Chen and Su 2018, 2019 and 2021, Micchi and others 2020, Nápoles López and others 2021, Karystinaios and Widmer 2023, Masada and Bunescu 2019, Pardo and Birmingham 2002, the AugmentedNet and `mir_eval` code and two MIREX pages; all saved | chapter 2's unit, with what M-S2 hands on (the annotator's pace) | none: no convention fixes the unit, and convention 5's per-corpus breakdown is compatible with either averaging |
+| MD2-Q2 | Grading the parts of a Roman numeral; alternative readings; several annotators | The full label is scored as a conjunction of key, degree, quality and inversion with the parts reported beside it, full-label scores sitting 25 to 40 points below the parts and moving with the definition used; graded partial credit is proposed for chord symbols but not used for Roman numerals; no symbolic evaluation credits an alternative recorded in the reference, the code read drops alternatives, and several authors call the single reference a ceiling; with two annotators practice varies (first only, one at random, both as separate test files), with no comparison of rules | 19 saved files, among them Chen and Su 2018 and 2021, Micchi and others 2020, McLeod and Rohrmeier 2021, McLeod and others 2022, Nápoles López and others 2021, Hentschel and others 2026, Humphrey and Bello 2015, and the AugmentedNet and harmonic-inference code; all saved | OQ-M1; chapter 2's per-part grading; chapter 3; chapter 4 (the single reference as a ceiling) | none with the conventions; the published practice of dropping alternatives meets chapter 1's M-S3 (d), which keeps them (#12), and that statement stands |
+| MD2-Q3 | Passages with no harmony, unlabelled passages, a system that declines | The two open symbolic pipelines drop the DCML `@none` label and in effect score the span as the preceding chord (Academia's reading of the code), one paper fills gaps the same way on purpose, older work leaves such passages out; audio scores `N` as a label and treats unknown chords asymmetrically; no symbolic system has been graded with an output that declines, and the scripts read hide a gap; selective classification (risk at a stated coverage, or a fixed cost of rejecting) is defined in machine learning and used in MIR once, for jazz generation | 15 saved files, among them Pardo and Birmingham 2002, Masada and Bunescu 2019, Micchi and others 2020, Haviv Hakimi and others 2020, El-Yaniv and Wiener 2010, Geifman and El-Yaniv 2017, Bartlett and Wegkamp 2008, and the AugmentedNet, harmonic-inference and `mir_eval` code; all saved | chapter 2's declined cases and denominators; chapter 1's M-S3 (b) | none with the conventions: published practice hides declining, which conventions 4 and 6 exist to prevent, and no source gives a result against them; the practice of scoring `@none` as the preceding chord meets M-S3 (b), which reads `@none` as a value of the ground truth, and that statement stands |
+| MD2-Q4 | The uncertainty of an agreement figure; paired tests; the size of a detectable difference | Symbolic papers report single-split figures or spreads over folds or training seeds, never an interval from resampling pieces; in audio, Burgoyne and others show frames within a song are dependent and every system meets the same songs, and correct for it with logistic regression clustered by song, now cited by MIREX; symbolic tests seen are a t-test of unstated unit, an unpaired test on paired data and a two-standard-deviation rule; no symbolic study gives the smallest detectable difference, and the indirect evidence (about 6 points on 161 audio songs, fold spreads of 2 to 4 points on 24 to 32 pieces) is Academia's inference | 17 saved files, among them Burgoyne, de Haas and Pauwels 2014, Flexer 2005, Urbano, Schedl and Serra 2013, Koehn 2004, Berg-Kirkpatrick and others 2012, Dror and others 2018, Chen and Su 2021 and Micchi and others 2020; all saved | chapter 2's uncertainty (#24) and the comparison of two versions on the same pieces | none: the answer supports #24 and finds no practice that meets it in symbolic work |
+| MD2-Q5 | Splits; leakage; weights fitted to the measure; parameters against corpus size | Symbolic splits are random by file or movement within each sub-corpus, some studies have no separate test set, and none holds out composers or whole works; reported leakage includes sister movements of one work on both sides of a published split (Academia's reading of the repository), transposed copies of test clips, 99 pieces shared between two corpora, and a pretrained model whose training data includes the test sets; one system tunes its weights against the evaluation measure on validation data and reports a held-out test, but none compares that with likelihood-fitted or equal weights on held-out pieces; outside MIR, machine translation fits to the measure on development data, general machine learning warns of selection bias even with two settings, and medical prediction work sizes a fit by shrinkage and optimism rather than events per variable | 29 saved files, among them Masada and Bunescu 2019, McLeod and Rohrmeier 2021, Nápoles López and others 2021, Hentschel and others 2026, Flexer 2007, Kapoor and Narayanan 2023, Och 2003, Cawley and Talbot 2010, Riley and others 2019, van Smeden and others 2019, and the AugmentedNet and harmonic-inference code; all saved | chapter 2's held-out data (#20) and `FRAMEWORK.md` DP-P; principle #9 and chapter 1's M-S9 where one piece stands in two corpora | none: the answer supports #20; Och 2003 is now saved, and the standing file's Owed item 4 lists DP-P among the places that cite Och's development-corpus figure in wording wider than or not matching the paper, so that wording can be checked at the paper when chapter 2 rests on it |
+
+**What follows from this batch.** Chapter 2 can be derived with these answers as its independent sources, each claim
+checked at its source when a chapter 2 statement first rests on it, beside the research's measurement inputs that this
+file routes to measurement design. No further request to Academia arises from this batch. Codex: nothing.
+
+*Batch 30, written 2026-12-09 by the Cowork sitting that verified the landing run of `c69b240a40`, model
 `claude-opus-5-5`.*
 
 ## Corrections of 2026-12-05, former wordings kept

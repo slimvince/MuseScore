@@ -2,8 +2,13 @@
 
 > **STATUS: Chapter 1 (the ground truth) is RATIFIED by the user, 2026-12-09, 15:37, with the rulings of 15:31, 15:33
 > and 15:36 (`records/cowork/rulings/cowork_rulings_log.md`; surface
-> `ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md`); chapters 2 to 6 are
-> not written.** *Former wording, kept:* "DRAFT for sign-off. Chapter 1 (the ground truth) is DERIVED, CHECKED by a
+> `ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md`). Chapter 2 (the
+> common rules of every measurement) is RATIFIED by the user, 2026-12-09, 17:25, with the rulings of 17:20 and 17:24
+> (the same log; surface `ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md`);
+> chapters 3 to 6 are not written.** *Former wording, kept:* "Chapter 2 (the common rules of every measurement) is
+> DERIVED and NOT RATIFIED; chapters 3 to 6 are not written." *Earlier wording, kept:* "Chapter 1 (the ground truth) is
+> RATIFIED by the user, 2026-12-09, 15:37, with the rulings of 15:31, 15:33 and 15:36 (…); chapters 2 to 6 are not
+> written." *Earliest wording, kept:* "DRAFT for sign-off. Chapter 1 (the ground truth) is DERIVED, CHECKED by a
 > fresh reader (§C1.6) and NOT RATIFIED; chapters 2 to 6 are not written."
 > Cowork, 2026-12-09 (Stockholm), model `claude-opus-5-5`, the deriving sitting started on
 > `records/cowork/progress.md` ("Next", item 1) at `refs/heads/master` = `604c172476…`.
@@ -30,6 +35,20 @@
 > statements were written. Nothing from those lines is used as a reason below; where a statement meets the same subject,
 > the comparison section (§C1.4) says so (its preface lists where). Tool and function names and measured values that
 > stand inside the conventions passage are set aside as audit questions (§C1.5), as the rule requires.
+>
+> **How chapter 2 was derived (the same rule).** Cowork, 2026-12-09, model `claude-opus-5-5`, the deriving sitting
+> started on `records/cowork/progress.md` ("Next", item 1), at the session-start values that file records. Read before
+> the statements were written: the ten conventions again (lines 175 to 313); Academia's five answers in
+> `C:\s\ms-antigravity\academia_chat_2026_12_09_2\`, routed in Batch 30 of `reading_pass/research_sorting.md`, with
+> their saved sources where a statement says [checked]; the rows of `reading_pass/research_sorting.md` routed to
+> measurement-design inputs, extracted by script and read where they bear on this chapter (N-120, N-185, N-187, N-192,
+> N-197, N-210 among them); `FRAMEWORK.md` §10 and DP-P (lines 1267 to 1374); principles #20, #21 and #24 in
+> `docs/rules/guiding_principles.md`; L2-S38, L2-S40 and L2-S44 of the L2 specification; and
+> `EMPIRICAL_FINDINGS_LEDGER.md` at the entries cited. **Declared:** to read decisions-register entries D-352 and
+> D-271, which L2-S38 cites, their register rows in `DECISIONS.md` and their homes were opened: §10 of
+> `cowork_layer3_keymode_design.md` (lines 333 to 343, D-352's words) and the capacity-budget section of
+> `cowork_prefit_gates.md` (lines 62 to 100), which is part of today's fit design. D-352's words are used as L2-S38
+> uses them; nothing from the pre-fit gates is used as a reason, and §C2.4 item 5 compares it.
 >
 > **The file's name and form, proposed with chapter 1 (`records/cowork/progress.md`, *The step in hand*).** One file, as
 > the granularity ruling of 2026-12-09, 09:53 sets, named like the other derived specifications; a §0 terms table; the
@@ -86,6 +105,18 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **fact-gate** | The admission mechanism in front of `EMPIRICAL_FINDINGS_LEDGER.md` (defined in its header, line 61); a finding not admitted through it is not a ledger fact. |
 | **the church-mode increment** | The extension named beside L2-S6 of the L2 specification that would admit the church modes to the analysis's tonality vocabulary; not decided. |
 | **audit question** | A matter set aside for the audit phase, not used as design input here (§3.8 of the phase definition). |
+| **axis** | One kind of value graded separately: for example the chord root, the local key, the Roman numeral (chapter 3 defines each). |
+| **graded duration** | The duration of a piece over which an axis is graded: what the annotation covers on that axis, less what M-S16 and M-S17 leave out (statement M-S11). |
+| **notated time** | Duration measured in the score's note values (quarter notes, or ticks of the score), not in seconds. |
+| **over-segmentation, under-segmentation** | How much the analysis breaks up the annotation's spans, and how much it merges them, each measured as a share of the graded duration by the directional Hamming distance (statement M-S13). |
+| **contested moment** | On one axis, a moment where the ground truth records more than one reading (statement M-S15). |
+| **strict agreement, acceptable agreement** | Agreement with the main reading of the annotation named in advance; agreement with any recorded reading (statement M-S15). |
+| **work** | A composition as a whole: every movement of a multi-movement work, or every variation of a set, together (statement M-S19). |
+| **fit pieces, development pieces, test pieces** | Pieces on which a value is fitted; pieces on which a choice is made by grading; pieces graded once for the published figure (statement M-S19). |
+| **paired comparison** | A comparison of two versions of the analysis graded on the same pieces, with the difference resampled as a difference (statement M-S18). |
+| **arm** | One way of setting the combination weights, graded beside the others: fitted to the measure, fitted by likelihood, or all weights one (statement M-S20). |
+| **the rebuild, increment** | Convention 7's words: the period *"while the pipeline is being rebuilt"*, and a behavior-changing change made during it (statement M-S21). When the rebuild ends is not fixed by this file. |
+| **change point, slice, working span** | Terms of `FRAMEWORK.md` and the L0/L1 specification, used in their sense there; statement M-S22 uses them only as the observables of B1 and B8 name them. |
 
 ---
 
@@ -501,3 +532,513 @@ not kept here (the leaner method's point (3): history in git, from this file's f
   corrected; the finding itself (the DCML standard writes Dorian and Phrygian as minor keys) is unchanged.
 - **Left for the ratification, not judgeable from the chapter alone:** the support of the cited Academia claims beyond
   their quotations (which Batch 29 established), checked at the source only where this file says [checked].
+
+---
+
+## Chapter 2. The common rules of every measurement
+
+### C2.1 What this chapter settles, and what it leaves to later chapters
+
+This chapter states the rules every measurement of the analysis against the ground truth follows, whatever it grades:
+the unit in which agreement is counted, and how a corpus figure is formed from it (M-S11, M-S12); how the placement of
+harmonic boundaries is graded apart from the labels (M-S13); how a label is split into parts (M-S14); how agreement is
+credited against an annotation that carries more than one reading, which answers OQ-M1 (M-S15); passages with no
+harmony, passages the annotation does not cover, and labels the measurement cannot read (M-S16); what the analysis
+declines to answer (M-S17); the uncertainty of every figure and the comparison of two versions (M-S18); held-out data
+(M-S19); what L2's combination weights are fitted to, the question `FRAMEWORK.md` DP-P hands on (M-S20); grading by
+direction during the rebuild (M-S21); and how the nine behavioral statements B1 to B9 of `FRAMEWORK.md` §10.2 are
+checked (M-S22). It does not define the parts of the chord root, the Roman numeral and the local key, or how each is
+compared (chapter 3), or the ceiling (chapter 4).
+
+**What the decided method publishes, which these rules grade.** The analysis publishes, for every stretch of the piece,
+a committed reading made of spans, each span with a tonality (a spelled tonic in major or composite minor, L2-S6), a
+chord, and the span's start and end; it publishes rivals with their mass beside it (L2-S40). Over sounding music it
+always publishes a reading: *"there is no "uncertain" flag and no "no chord" answer over sounding music in the first
+specification"* (the ruling beside L2-S44) [checked at the L2 specification]. A silent span is published either with the
+neighbouring harmony extended through it or with a chord field carrying the named reason "silent" (L2-S44). These rules
+are written for any analysis graded against the ground truth, so they also cover what the decided method does not do
+(declining, the exotic modes); where a rule has no case under the decided method, the statement says so.
+
+### C2.2 The statements
+
+**M-S11. Agreement is counted in notated duration, at the exact edges of the annotation's and the analysis's spans.** On
+one axis, at every moment of the graded duration the analysis's value and the ground truth's value are compared; the
+agreement of a piece on that axis is the duration over which they agree, divided by the graded duration. Duration is
+measured in the score's notated time (quarter notes), not in seconds. The moments compared are the pieces of time
+between consecutive edges of either segmentation (every edge where an annotation span or an analysis span starts or
+ends), so no fixed grid is used. Every label is read under its own standard first (M-S3); the graded duration is the
+duration the annotation covers on that axis (M-S16, M-S17).
+- *Defense.* (1) *Not per label.* The annotator chooses the harmonic pace for each piece (M-S2), so a count per label
+  would let the annotator's pace decide how much each passage weighs; annotators differ in how many chord changes they
+  mark (MD2-Q1-C36). (2) *Not per note event or onset.* An event is the set of pitches sounding between consecutive note
+  onsets and offsets (MD2-Q1-C13), and event accuracy is the share of events (MD2-Q1-C14); by that definition a passage
+  of short notes holds more events than a sustained chord of the same length, so it weighs more [reading: the
+  consequence is drawn from the definition; Academia's row MD2-Q1-C15 says the same and is marked inferred]. (3)
+  *Duration is the most common published practice for Roman-numeral analysis of scores:* the proportion of time on which
+  labels match (MD2-Q1-C7, C8, C10), on grids of a 32nd, 16th or 8th note (MD2-Q1-C3, C5, C6). (4) *Why no grid.* The
+  grids are approximations chosen for practical reasons: to match the finest grid used before (MD2-Q1-C6), or because
+  the harmonic rhythm is almost always slower (MD2-Q1-C5); Academia found no symbolic study that justifies its unit on
+  musical grounds (MD2-Q1-C22). A notated score gives every span edge as an exact duration, so the exact edges can be
+  used, and a grid could only move an edge. (5) *Why notated time.* The annotation is written against the score's notes
+  and beats (M-S3 (a)), and the score is the object graded (M-S9 (c)); a tempo is not part of either.
+- *Source class.* Derived from M-S2 and M-S3 and the published practice; the choice of exact edges over a grid is
+  derived, not published.
+- *Status.* Settled as derived.
+- *Premise.* The annotation and the score are aligned on one timeline (M-S9 (c)). **False-negative path:** written
+  repeats that the annotation unfolds and the score does not, or the reverse; an anacrusis counted differently. The
+  alignment rule of M-S9 (c) governs, and a piece whose alignment is not established is not graded (M-S16 (c)).
+- *Falsifier.* A figure is falsified as an M-S11 figure if any moment is weighted other than by its notated duration, or
+  if any edge is moved to a grid.
+
+**M-S12. A corpus figure is the pooled duration share over its pieces, published with the mean over pieces beside it,
+per corpus.** The pooled figure is the agreeing duration summed over the corpus's graded pieces, divided by their graded
+duration summed. The mean over pieces gives each piece one equal weight. Both are published for each corpus separately
+(convention 5); a figure over several corpora is published only beside its per-corpus figures.
+- *Defense.* Both forms are in use: pooled duration in audio chord estimation, where *"we will weight the CSR by the
+  length of the song"* (MD2-Q1-C20; `mir_eval` weights by interval duration, MD2-Q1-C21), and one weight per piece in
+  symbolic work (MD2-Q1-C12). AugmentedNet's comparison script takes an unweighted mean over files [checked:
+  `AugmentedNet-46d3475-compare_rntxt.py` lines 77 to 83]. No source read compares the two for harmonic analysis
+  [reading: Academia was not asked this directly]. The pooled form keeps M-S11's unit through to the corpus: a quarter
+  note of music counts the same in a long movement as in a short chorale. The mean over pieces shows whether a few long
+  pieces carry the pooled figure. Publishing both keeps the information (#12); publishing per corpus is convention 5.
+- *Source class.* Derived. [reading: which of the two is the headline is this file's choice; the user may rule the other
+  way.]
+- *Status.* Settled: ruled "A" by the user, 2026-12-09, 17:20 (the rulings log), over the mean over pieces leading and
+  over no headline. *Former wording, kept:* "Settled as derived, with the choice of headline marked."
+- *Falsifier.* A corpus figure published without its per-corpus breakdown, or without the other form beside it.
+
+**M-S13. Where the analysis places its harmonic boundaries is graded apart from which labels it gives: by
+over-segmentation and under-segmentation, each a duration share, in both directions.** For each span of the annotation,
+the duration of it not covered by the analysis span that overlaps it most is summed over the piece and divided by the
+graded duration; this is large where the analysis breaks the annotation's spans into pieces, so it measures the
+analysis's over-segmentation. The same with the roles exchanged measures its under-segmentation. Both are published
+beside every label agreement figure. A boundary is not graded by an exact-match count of segments.
+- *Defense.* The measure is the directional Hamming distance of audio chord estimation: *"calculated by finding for each
+  annotated segment the maximally overlapping segment in the other annotation, and then summing the differences"*, over-
+  or under-segmentation by the order, normalized by the total duration [checked: the MIREX 2021 page, section *Chord
+  Segmentation*, `mirex-2021-audio-chord-estimation-wiki.pdf`]; Chen and Su (2021) used it on scores (MD2-Q1-C25). It is
+  in the same duration unit as M-S11 and needs no tolerance window. Mauch and Dixon introduced it partly because it is
+  less exposed to the annotator's subjective labels (MD2-Q1-C31). Exact-match segment scoring counts a segment only if
+  both edges and the label match (MD2-Q1-C26) and falls below event accuracy on the same output, by about 6 to 35 points
+  in one table (MD2-Q1-C27, a table not checked here), so it would mix boundary and label errors in one number. The
+  label figure of M-S11 does not show segmentation, while what separates an embellishment from a chord lies in where the
+  boundary falls (ledger C27), and Micchi, Gotham and Giraud report as the most common discrepancy of their own system
+  that it changes label more often than the human analysis (MD2-Q1-C37, C38).
+- *Different harmonic rhythms.* Academia found no symbolic study that defines how to grade an analysis at one label per
+  beat against an annotation at one per bar, or the reverse (MD2-Q1-C43). Under M-S11 and this statement the case needs
+  no rule of its own: the label figure grades each piece of time against the label in force, and the extra boundaries
+  show as over-segmentation. Part of that over-segmentation, and of the label disagreement inside it, can be the
+  annotator's pace rather than an error (M-S2, MD2-Q1-C36). It is not removed from either figure; it is read against the
+  ceiling (chapter 4).
+- *Key-change boundaries* are not graded here. Where the music changes key is graded by modulation correctness
+  (convention 9), chapter 3's.
+- *Source class.* Derived from the published audio practice; its transfer to scores is used by one symbolic study.
+- *Status.* Settled as derived.
+- *Falsifier.* A label agreement figure published without both segmentation figures beside it.
+
+**M-S14. A label is graded part by part, each part with its own denominator, and a whole label agrees only where every
+graded part agrees.** Each part (for example the root, the key, the degree, the quality, the inversion, the applied
+chord's target) is a separate agreement figure. A part that the ground truth's label does not carry at a moment (an
+applied chord's target where the label is not an applied chord) is graded only over the duration where the ground truth
+carries it. Which parts there are, and how each is compared, is chapter 3's; the definition of each part is pinned with
+the measurement and stated with it. The agreement figures are all-or-nothing per part at each moment; a graded distance
+between two labels, if published, is published beside them and never in their place.
+- *Defense.* The published practice for Roman numerals scores the parts and counts the whole correct only when all agree
+  (MD2-Q2-C1, C4, C11), and grades a part present only in some labels where the reference has it (MD2-Q2-C2). How the
+  parts are defined and combined moves the figure: about 5 points between two definitions of the whole label on one test
+  set (MD2-Q2-C6, a table not checked here), and two papers' part figures are not comparable (MD2-Q2-C9); so the
+  definition is a component of the measurement and is pinned (#16). Graded credit for near misses is proposed for chord
+  symbols (MD2-Q2-C14) and left to future work for Roman numerals (MD2-Q2-C10); all-or-nothing grading was chosen
+  deliberately for its clarity (MD2-Q2-C13). A graded distance answers a different question from agreement, so it is
+  kept apart from it (the research's row N-197 routes such distances beside key-aware grading).
+- *Source class.* Derived from the published practice.
+- *Status.* Settled; the parts handed to chapter 3.
+- *Falsifier.* A whole-label figure counted from fewer parts than chapter 3 defines, or any part figure whose definition
+  is not stated with it.
+
+**M-S15. Answer to OQ-M1. Where the ground truth records more than one reading, agreement with any recorded reading is
+credited, and agreement with the annotation's main reading is published beside it; the two never replace each other.**
+- (a) *Contested moments.* A moment is contested on an axis where the annotation records an alternative reading there (a
+  DCML alternative label, the ABC's `altchord` column, a RomanText optional key; M-S3 (d)), or where another human
+  annotation of the same piece that meets M-S9 gives a different value there. Every other moment is uncontested.
+- (b) *Two figures.* *Strict agreement* grades against the annotation named in advance (M-S10), at its main reading.
+  *Acceptable agreement* counts a contested moment as agreeing when the analysis's value equals any recorded reading
+  there. On uncontested moments the two are the same. Both are published, with the duration share of contested moments.
+- (c) *Several annotations.* Each annotation of a piece is also graded on its own, and those figures are published.
+  Acceptable agreement is taken moment by moment, so it can credit at one moment the reading of one annotator and at the
+  next the reading of another, a combination no single annotator wrote; the per-annotation figures show how much that
+  matters.
+- (d) *Which reading is main.* The main reading is the one the annotation's standard sets as the label, with the
+  alternative beside it. Where the standard does not say which of two readings is the main one, the measurement names
+  one in advance and states the rule (M-S3 (e)).
+- *Defense.* (b) That any recorded reading is an acceptable answer is ruled: L2-S38 *"treats every recorded analyst
+  variant as an acceptable answer"*, with the defense that *"the grading bar counts any recorded reading as defensible
+  [RULED — D-352]"* [checked at L2-S38; relayed: D-352's register row and its home were read for its words, which are a
+  bar for the key and mode, here applied to every axis as L2-S38 applies it]. A fit that rewards a reading the grading
+  would call wrong pushes the weights away from a reading the grading accepts (L2-S38's defense), so the grading and the
+  fit must credit the same set (M-S20). Micchi, Gotham and Giraud say several readings are often equally viable and
+  propose a list of viable options from corpora with several readings (MD2-Q2-C21, C22). Academia found no symbolic
+  evaluation that does this (MD2-Q2-C16); the code read keeps the first reading of a DCML label and drops the other
+  (MD2-Q2-C17), which M-S3 (d) forbids (#12). *Strict agreement is kept beside it* because acceptable agreement rises
+  with every reading added to the reference: a reference with more alternatives credits more, whatever the analysis
+  does. The research routes the same pair, strict agreement with the source and coverage of the permitted set reported
+  separately (row N-120). (c) With two annotators, published practice uses the first annotation only, one at random, or
+  both as separate test files (MD2-Q2-C27 to C31), and audio takes the best-matching reference for each track
+  (MD2-Q2-C33); Academia found no symbolic study comparing these rules (MD2-Q2-C35; one audio paper on annotator
+  subjectivity could not be read). Moment-by-moment crediting is finer than track by track, which is why the
+  per-annotation figures are published with it [reading]. (d) The annotation's own standard decides what its label is
+  (M-S3).
+- *Source class.* Ruled (D-352, through L2-S38) for crediting any recorded reading; derived for the pair of figures and
+  for several annotations.
+- *Status.* Settled as derived. OQ-M1 is answered.
+- *Falsifier.* An acceptable agreement figure published without the strict figure and the contested share beside it; or
+  a strict figure graded against an annotation that was not named before the measurement ran.
+
+**M-S16. Passages with no harmony, passages the annotation does not cover, and labels the measurement cannot read.**
+- (a) *No harmony in the ground truth.* A span the annotation marks as having no harmony (the DCML `@none`, the
+  RomanText `NC`) is in the graded duration (M-S3 (b)). The analysis agrees there only where it publishes no chord over
+  that span (a span it publishes with the chord field "silent", L2-S44, counts as no chord); a chord published there is
+  a disagreement on the chord axes. The duration of such spans, and the agreement over them, are published as a class of
+  their own. Under the decided method a chord is always published over sounding music (C2.1), so over a sounding
+  no-harmony span the analysis disagrees by construction; that is reported, not removed.
+- (b) *Silence in the analysis.* A span the analysis publishes with the chord field "silent" (L2-S44) is a value of the
+  analysis, graded like any other: against an annotation chord carried across a rest it disagrees on the chord axes.
+- (c) *Not covered.* Score duration that the annotation does not cover (before its first label; a passage it leaves out;
+  a piece whose alignment with the score is not established, M-S9 (c)) is outside the graded duration. Its duration is
+  published, per piece and per corpus, beside the coverage count of pieces (convention 5). No label is supplied there by
+  any rule of ours.
+- (d) *Labels the measurement cannot read on an axis.* A ground-truth label that the measurement cannot map onto an axis
+  (a parse failure, a chord outside the vocabulary of the comparison) is left out of that axis's graded duration, and
+  its duration is published with its cause. An output of the analysis that the measurement cannot map onto the axis is a
+  disagreement. The rule is asymmetric on purpose.
+- *Defense.* (a) M-S3 (b) reads a no-harmony label as a value of the ground truth. The two open pipelines Academia read
+  drop the `@none` label, so the span is in effect graded as the preceding chord (MD2-Q3-C3 to C5, Academia's reading of
+  the code), and one paper fills such gaps with the preceding chord on purpose (MD2-Q3-C1, C2); either supplies a
+  harmonic claim the annotator did not make (M-S1, M-S3 (a)). Audio chord estimation grades its no-chord label like any
+  other (MD2-Q3-C12, C14). Publishing the class apart keeps visible a disagreement the decided method cannot avoid
+  (#12), the same treatment M-S8 gives a modal reading. (b) L2-S44 publishes a named reason, which is a claim about the
+  span; annotators write a chord across a rest (L2-S44's defense). (c) Masada and Bunescu (2019) leave unlabeled
+  passages out of both the score and the counts (MD2-Q3-C8); counting what was left out keeps the denominator honest
+  (convention 5). (d) Audio chord estimation excludes an unmappable reference chord and counts an unmappable estimate as
+  a mismatch: *"the chord is excluded from the evaluation if it occurs in the ground-truth, and it is considered a
+  mismatch if it occurs in an estimated annotation"* (MD2-Q3-C13). Without the asymmetry, an analysis could raise its
+  figure by emitting labels the comparison cannot read. The research routes parser and vocabulary failures as coverage
+  outcomes to be counted (row N-120).
+- *Source class.* Derived.
+- *Status.* Settled as derived.
+- *Falsifier.* A no-harmony span left out of the graded duration, or graded as a neighbouring chord; an uncovered
+  stretch filled with a label; an unreadable output of the analysis left out of the denominator.
+
+**M-S17. What the analysis declines to answer is graded by conventions 4 and 6, and it is never filled in.** On the root
+axis a moment where the analysis gives no root counts as a disagreement; on the key axis it is left out of the
+denominator and its duration is published beside the figure, with any rise between two versions flagged (convention 4).
+A layer is judged on its accuracy over what it answered together with whether what it declined should have been
+declined, never on raw coverage (convention 6). No rule of the measurement supplies a value where the analysis gave
+none: a gap is never filled from a neighbouring label.
+- *Defense.* Conventions 4 and 6 (ruled; their reasons: an agreement share that ignores declining can be raised by
+  declining more often) [checked: lines 208 to 218 and 234 to 242]. Published symbolic evaluations do not grade
+  declining: Academia found no system graded with an output that declines (MD2-Q3-C17); AugmentedNet's comparison script
+  fills a gap in the output forward and then backward [checked: `compare_rntxt.py` lines 59 and 60] and leaves out of
+  its mean any file for which the output is missing or fails to parse [checked: lines 51 to 58], and another pipeline
+  divides by the whole duration with no separate count of unlabeled time (MD2-Q3-C20). Machine learning describes a
+  classifier that may decline by its risk at a stated coverage (MD2-Q3-C25, C26), or by a fixed cost of declining beside
+  the cost of an error (MD2-Q3-C28); convention 6's first quantity is that form's risk coordinate; its second, whether a
+  decline was right, has no counterpart in it, and convention 6 refuses raw coverage as a measure [reading].
+- *What convention 6 needs and the record does not hold.* *Whether what it declined should have been declined* needs a
+  reference for which moments ought to be declined. The annotations label every moment they cover, or mark it as having
+  no harmony (M-S3 (b)); they never mark a moment as undecidable. So the second quantity is graded only against what the
+  ground truth does hold: no-harmony spans (M-S16 (a)) [reading]. A decline on a contested moment (M-S15 (a)) is counted
+  and published as a class of its own, but it is not graded as right, since M-S15 credits either recorded reading there.
+  Beyond that it is not established (OQ-M4).
+- *Where it applies.* Under the decided method the analysis declines nothing over sounding music (C2.1), so the declined
+  class is empty, and conventions 4 and 6 bind for any analysis that does decline (a method admitted under
+  `FRAMEWORK.md` §8.7, or a later increment).
+- *Source class.* Ruled (conventions 4 and 6); derived for the bar on filling and for what grades the second quantity.
+- *Status.* Settled, except OQ-M4.
+- *Falsifier.* A declined moment given a value by the measurement; a key figure published without the declined duration
+  beside it.
+
+**M-S18. Every agreement figure carries an interval from resampling pieces, and two versions are compared on the same
+pieces by a paired comparison; a difference inside the uncertainty is not a finding.**
+- (a) *The unit of resampling* is the piece; where the corpus holds several movements of one work or several variations
+  of one set, the work. Moments inside a piece are never resampled as if independent.
+- (b) *The interval* of every figure of M-S11 to M-S17 is obtained by resampling those units with replacement (a
+  bootstrap), the method, the number of resamples and the random seed pinned with the measurement (#16). It is published
+  with the figure, per corpus.
+- (c) *Two versions on the same pieces.* The difference between them is resampled as a difference: the same resampled
+  units for both versions in each resample (a paired bootstrap), or a paired permutation test over per-unit figures. Its
+  interval is published. A difference whose interval includes zero is not a finding, and no decision rests on it (#24).
+- (d) *How large a difference can be seen* on a given corpus is computed on that corpus with this procedure, not taken
+  from elsewhere.
+- *Defense.* (a) Frames within a song are not independent, so tests over frames overstate certainty (MD2-Q4-C9, audio),
+  and every system is graded on the same songs, some harder than others, which calls for a paired analysis (MD2-Q4-C10).
+  Movements of one work share material and analyst; the same dependence argument reaches them [reading: no source tests
+  it for movements; Academia's leakage finding MD2-Q5-C15 treats a movement and its sister movements as dependent]. (b)
+  Confidence intervals should always be reported (MD2-Q4-C12); bootstrap resampling of test items gives usable assurance
+  even at 300 sentences in machine translation (MD2-Q4-C21); the decision tree of Dror and others surveys permutation
+  and bootstrap tests (MD2-Q4-C20). Published symbolic work reports single figures or spreads over folds or training
+  seeds, and Academia found none with an interval from resampling pieces (MD2-Q4-C1 to C8), so there is no symbolic
+  practice to follow and the general one is taken. (c) A paired test is recommended when systems are graded on the same
+  items (MD2-Q4-C18); audio chord estimation now uses a model for repeated measures by song (MD2-Q4-C16, C17); one
+  symbolic paper used an unpaired test on paired data (MD2-Q4-C14). #24 forbids a finding inside the uncertainty. (d) No
+  symbolic study gives the smallest difference distinguishable on a corpus of a given size; Academia's indirect
+  estimates (about 6 points on 161 audio songs, fold spreads of 2 to 4 points on 24 to 32 pieces) are its own inference
+  (MD2-Q4-C34), and test size matters most (MD2-Q4-C32). A borrowed threshold would be an unestablished figure (#19).
+- *Source class.* Derived from #24 and the general statistical practice; the transfer to works is a reading.
+- *Status.* Settled as derived.
+- *Premise.* A bootstrap over the pieces of a corpus gives an interval of about its stated coverage. **False-negative
+  path:** a corpus of few pieces, or one dominated by a few long pieces, where a bootstrap interval is too narrow.
+  Before an interval carries a decision, the procedure is checked on the corpus it is used on (#19), and a corpus too
+  small for it says so with its figures.
+- *Falsifier.* A figure published without its interval; a comparison of two versions resampled unpaired or over moments;
+  a decision resting on a difference whose interval includes zero.
+
+**M-S19. Every fitted value is graded only on pieces that helped fit nothing, and the split is made by work, after the
+same music has been found across every corpus.**
+- (a) *What is fitted.* Every value fitted from annotated music: L2's counted tables, its combination weights and the
+  divisor of its score-to-mass rule (L2-S38), and the reliability map of L2-S40 when it is fitted; any value of a later
+  layer fitted the same way.
+- (b) *Three kinds of piece, declared before any fit.* *Fit pieces*, on which a value is fitted; *development pieces*,
+  on which a choice is made by grading (a fit to the measure, M-S20; a selection between arms or settings); and *test
+  pieces*, graded once, for the figures that are published; no choice is made on them. Each fitting stage declares which
+  pieces it uses; the test pieces are used by none. The headline is the test figure (#20). Where L2-S38's ruling sets a
+  stage's pieces (the divisor on music used neither for the weights nor for evaluation), that ruling governs.
+- (c) *The unit of the split* is the work: every movement of a work, and every variation of a set, on one side. Before
+  the split, the same music is identified by content across every corpus and every annotation held (a chorale in a
+  native and in a converted annotation; one movement in two corpora), and each such group goes to one side. A transposed
+  or otherwise derived copy goes with its original.
+- (d) *A claim about new composers or a new repertoire* needs a split by composer or by corpus; a split by work supports
+  a claim about new works of the repertoire that was fitted. Splitting by work is a stricter form of the held-out split
+  by piece that L2-S38 names among what its fit needs; it changes no L2 wording [reading] (ledger C13: values fitted on
+  the chorales bound what they can say about other music).
+- (e) *The capacity budget* of #20 is justified against the number of fit pieces and works, not the number of moments or
+  labels.
+- *Defense.* (b) No value is graded on data that helped fit it; held-out data are declared before fitting; the headline
+  is the held-out figure (#20). A test set reused for tuning becomes a training set (MD2-Q5-C42); one published system
+  chose its stopping point and reported its best figure on the data it was graded on, which makes the figure optimistic
+  (MD2-Q5-C4); over-fitting in model selection can be large with only two settings tuned (MD2-Q5-C41). (c) In
+  AugmentedNet's published split, most test movements of three corpora have another movement of the same work in
+  training (MD2-Q5-C15, Academia's reading of the repository), and one published split keeps every variation of a theme
+  together (MD2-Q5-C10). Dependence between training and test data is leakage unless the claim is about data with the
+  same dependence (MD2-Q5-C29); letting one artist appear on both sides inflates accuracy and favors some methods
+  (MD2-Q5-C28, audio genre classification). The same piece stands in two corpora: 99 pieces were found in both the
+  AugmentedNet data and the DLC (MD2-Q5-C18); *When in Rome* converts every DCML analysis and avoids duplication only
+  *"wherever possible"* (MD2-Q5-C19, C20); ledger C15 pairs by content, never by number. One piece in two transpositions
+  is not two pieces (MD2-Q5-C17), and augmentation is kept out of the test set to prevent leakage (MD2-Q5-C16). (d)
+  Academia found no symbolic study holding out whole composers or whole multi-movement works (MD2-Q5-C14), and one that
+  keeps variation sets together (MD2-Q5-C10); the claim decides the dependence that is allowed (MD2-Q5-C29). (e) Frames
+  within a piece are dependent, so the effective sample for a few weights is nearer the number of pieces (MD2-Q5-C51,
+  Academia's inference from Burgoyne and others); Academia found no rule in music information retrieval that relates
+  parameters to pieces (MD2-Q5-C44); medical prediction work sets sample size by expected shrinkage and optimism rather
+  than a count per parameter (MD2-Q5-C47 to C49) [reading: the budget's form is left to the fit's own declaration under
+  #20; this statement fixes only what it is counted against].
+- *Source class.* Ruled (#20) for the separation; derived for the unit, the identification of the same music and the
+  count.
+- *Status.* Settled as derived.
+- *Premise.* The same music can be found by content across corpora. **False-negative path:** two editions of one piece
+  that differ enough to escape a content match (a different barring, an added repeat). The identification method is
+  established before the split (#19), with its misses estimated on pieces known to be shared.
+- *Falsifier.* A test figure from pieces that share a work, or the same music, with any fit or development piece; a
+  capacity budget justified by a count of moments or labels.
+
+**M-S20. L2's combination weights are fitted to the acceptable agreement of this chapter, with the strict figure
+reported beside it, on the development pieces and by the same measurement that grades the analysis; and the fit is
+compared with an all-weights-one arm and a likelihood-fitted arm.** This answers what DP-P and L2-S38 leave to this
+phase (*"what exactly the graded measure is"*), as far as chapter 2 can.
+- (a) *The objective* is the duration-weighted acceptable agreement of the whole label (M-S11, M-S14, M-S15), on the
+  development pieces, computed by the measurement this file specifies and by no second implementation of it. Which parts
+  make up the whole label is chapter 3's.
+- (b) *Every axis is reported for the fitted model*, on the test pieces, with intervals (M-S18): each part, the strict
+  figure, both segmentation figures (M-S13), the classes of M-S16, and modulation correctness (convention 9; chapter 3),
+  so that a fit gaining agreement by misplacing key changes is seen. A fit that raises its objective while another of
+  these falls by more than its uncertainty is a finding, and a STOP before the fitted values are adopted (#13).
+- (c) *Three arms:* the weights fitted to the measure; the weights fitted by likelihood; and every weight one (the plain
+  counted model). The arms are compared on the development pieces, and the choice between them is made there (M-S19
+  (b)). On the test pieces each arm is graded once and the differences are published with their intervals (M-S18 (c));
+  that comparison is reported and decides nothing.
+- (d) *The conventions that bar gaming bind the objective as they bind every figure:* the root axis counts declining as
+  disagreement (convention 4); the crediting rule is not amended to credit a tonicization label against a modulated
+  numeral (convention 10); a modulation detector is graded on modulation correctness, not on the agreement share
+  (convention 9).
+- *Defense.* (a) L2-S38 fits the combination weights *"discriminatively, to the graded measure"* and treats every
+  recorded variant as acceptable (ruled; its ruling of 2026-10-05 names minimum-error-rate training as the main route),
+  so the graded measure is acceptable agreement (M-S15). The whole label is the measure because the published practice
+  counts a Roman numeral correct only when every part agrees (M-S14), so a weight change that gains one part by losing
+  another is not rewarded [reading: a weighted sum of the parts is the alternative; the user may rule it]. One
+  implementation for both the fit and the grading is #6, and it keeps the fit from being tuned to a measure that differs
+  from the one published. (b) Och, who introduced minimum-error-rate training for statistical machine translation, warns
+  that *"weaknesses in the measure might be exploited that could yield better scores without improved translation
+  quality"* [checked: `och-2003-mert.pdf` p. 8]; in his own results the weights fitted to BLEU give the best BLEU on the
+  test corpus and the worst word error rate (17.2 BLEU and 76.1 % word error rate, against 11.3 and 68.0 for the
+  likelihood criterion) [checked: Table 3, p. 7] [reading: Och himself puts much of the differences down to translation
+  length and notes that his likelihood results lean toward word error rate by how he defined his references, p. 7; the
+  example shows that fitting to one measure can move others, not that BLEU was exploited]. The held-out figure of #20
+  catches a gain that does not carry to new music, not one that games the measure on new music too (the research's row
+  N-187), so the other axes are watched (#15: the full output surface). (c) Academia found no harmony or chord study
+  comparing weights fitted to the measure with likelihood-fitted or equal weights on held-out pieces (MD2-Q5-C43).
+  DP-P's ground is one measurement from machine translation, so the advantage of fitting to the measure on this task is
+  an ASSUMPTION (#18) until the comparison is made, and the comparison needs the arms (#17 (b), its prediction recorded
+  before the fit). L2-S38 carries the all-weights-one arm as unsettled (*"whether the plain counted model (all weights
+  one) remains a mandatory comparison arm"*); this statement keeps it, because without it the comparison cannot show
+  that the fitted weights add anything over the counted tables [reading: a derivation answering an L2 point left open;
+  the user's to rule]. (d) Conventions 4, 9 and 10 [checked: lines 208 to 218, 272 to 313].
+- *What DP-P's figure is, checked at the paper.* `FRAMEWORK.md` DP-P cites a fit by likelihood *"measured at 12.2
+  against 19.6 on the metric actually wanted"* [checked: lines 1267 to 1271]. Those two values are BLEU on Och's
+  development corpus, the corpus the weights were fitted on (Table 2, the rows MMI and BLEU); on the test corpus the
+  same two criteria give 11.3 and 17.2 (Table 3) [checked: `och-2003-mert.pdf` pp. 6 and 7]. So DP-P's figures are
+  fitted-and-self-measured, which #20 does not admit as a headline; the held-out pair supports the same direction. This
+  is the standing file's Owed item 4 (Och's development-corpus figure at DP-P, DP16 and L2-S38), now checked at the
+  paper; the wording fix belongs to that item, not to this file.
+- *Source class.* Ruled (L2-S38, D-352) for fitting to acceptable agreement; derived for the whole label, the arms and
+  the watch on every axis.
+- *Status.* (a) Settled: ruled "A" by the user, 2026-12-09, 17:24 (the rulings log), the whole label's acceptable
+  agreement, over a weighted sum of the parts and over leaving it open until chapter 3. The rest settled as derived, with
+  the reading on the all-weights-one arm marked. *Former wording, kept:* "Settled as derived, with the two readings
+  marked."
+- *Premise.* Fitting to the measure gains over the other two arms on held-out pieces of this repertoire. **Prediction
+  owed before the fit (#17 (b)):** the size and direction of each difference, written into the fit's declaration.
+  **False-negative path:** a gain inside the uncertainty (M-S18 (c)), which is no gain.
+- *Falsifier.* A fit whose objective differs from the published measure; a fitted model adopted without the three arms
+  compared on the development pieces and graded on the test pieces; a fitted model adopted while another axis fell
+  beyond its uncertainty.
+
+**M-S21. During the rebuild an increment is graded by direction, on the defects it declared before it was measured, and
+a direction inside the uncertainty is no direction.** Convention 7 governs: no fixed bar while the layers around an
+increment are being rebuilt; an increment is judged on whether it moved the specific defects it was meant to move, in
+the right direction. Three rules make that a measurement: (a) the defects the increment is meant to move, and the
+direction, are written before the measurement runs (#17 (b)); (b) a move counts only where its paired interval (M-S18
+(c)) excludes zero; (c) every other figure of this chapter is published for the increment too, and a fall beyond its
+uncertainty is reported as a finding (#15).
+- *Defense.* Convention 7 (the user, 2026-06-22) [checked: lines 243 to 253], whose own reason names #16 and #24.
+  Writing the target before measuring keeps a direction from being chosen after the figures are seen (#17 (b), #20's
+  rule of declaring first). A direction read inside the uncertainty is not a finding (#24). Grading only the targeted
+  defects would let an increment worsen what it did not target unseen; #15 asks for the full output surface.
+- *Source class.* Ruled (convention 7); derived for the three rules.
+- *Status.* Settled.
+- *Falsifier.* An increment judged on defects named after its measurement, on a move inside its interval, or without the
+  rest of the chapter's figures.
+
+**M-S22. The nine behavioral statements B1 to B9 are checked on the analysis's own output, on every piece run, as counts
+of violations with the pieces named; they are not agreement figures.**
+- (a) Each of B1 to B9 compares facts the analysis itself publishes (boundaries against change points, tonality against
+  span, chord-tone assignment against sounding notes, the symbol against its tonality and degree, a layer's facts before
+  and after a later layer, the committed reading against its rivals, rivals' boundaries, slices against the working
+  span, confidences against their declared class). None needs a human annotation, so each is checked on every piece the
+  analysis is run on, annotated or not.
+- (b) Each decision rule is universal, so one violation falsifies the statement for that piece. The result is the number
+  of pieces checked, the number of violations, and each violating piece and moment named. No sample is drawn and no
+  interval is computed; the result holds for the named pieces only, and no claim is made beyond them.
+- (c) Each statement's *Not falsified by* clause is applied as written; a case it names is not counted.
+- *Defense.* `FRAMEWORK.md` §10.2 [checked: lines 1293 to 1359]: each statement gives an observable, a decision rule and
+  what does not falsify it, and *"No statement below names a code site, and none says which part of the system it
+  binds"*, the fill-in being ruled to another side. The observables are all published facts of the analysis, so these
+  are checks of what it publishes, not of how well it reads the music. A universal rule needs no sample: one
+  counterexample is enough, and what the result covers is the pieces checked.
+- *Source class.* Derived from `FRAMEWORK.md` §10.2.
+- *Status.* Settled.
+- *Falsifier.* A B-statement reported as a share, or checked on a sample, or without the violating pieces named.
+
+### C2.3 Open questions this chapter hands on
+
+- **OQ-M1** is answered by M-S15.
+- **OQ-M4 (M-S17).** What establishes, beyond no-harmony spans, that a moment ought to have been declined, so that
+  convention 6's correct abstention can be graded. Needed when an analysis that declines is graded.
+
+### C2.4 Comparison with today's measurement design
+
+*Written after the statements above, as the standing-reads ruling "A" orders. Read for it: the remainder of
+`docs/rules/gate_and_preset_policy.md` (lines 1 to 174 and 314 to 529) and, of the draft
+`docs/precision_metric_design.md`, its headings, its §1.1 bucket table (lines 56 to 70), its §2.2 (the unit), its §3.3
+(the fit's objective, lines 289 to 311), its open questions (lines 360 to 376), and the lines a search for the terms of
+this chapter returned. No measuring tool's code was read; where a difference turns on what a tool does, it is an audit
+question (§C2.5). Declared, as the derivation note in the banner says: before the statements were written, the
+capacity-budget section of `cowork_prefit_gates.md` (lines 62 to 100) and §10 of `cowork_layer3_keymode_design.md`
+(lines 333 to 343) were opened, the first while reading decisions-register entry D-271 and the second for the words of
+D-352, which L2-S38 cites; nothing from the first is used as a reason above, and item 5 below makes the comparison.*
+*Each item is a finding for the user, not a change: nothing here changes a running measurement tool, gate or committed
+reference.*
+
+1. **In agreement: the unit.** Today's governing stop counts agreement over the union of both sides' boundaries,
+   weighted by duration (lines 15 to 17), and the draft recommends the union of boundaries over a fixed grid because a
+   grid approximates and adds a setting (its §2.2 and OQ-G1). This is M-S11. Both count in ticks of the score, which is
+   notated time [reading].
+2. **Segmentation is not graded apart today.** The governing unit is described as *"segmentation-invariant"* (line 16),
+   and no over-segmentation or under-segmentation figure stands beside the published percentages (lines 60 to 61, 320).
+   M-S11 keeps that invariance for the label figures; M-S13 adds the two segmentation figures beside them.
+3. **No interval on any published figure, and a hard stop with no allowance for uncertainty.** The ratified figures
+   carry no interval (lines 60 to 61, 320), against M-S18 and #24 (chapter 1's §C1.4 item 6 recorded the missing ceiling
+   bound on the same figures). The hard stop fails on any increase of one disagreement duration over the fixed corpus
+   (lines 145 to 147). That is a statement about those 326 chorales; whether a version is better on music of the
+   repertoire is what M-S18 (c)'s paired interval answers, and M-S21 counts a move only beyond it. Whether the stop
+   should keep its exact form as a regression check beside M-S18 is for the audit [reading].
+4. **Pooled or mean over pieces is not stated.** The published percentages do not say whether they pool duration or
+   average pieces (lines 60 to 61). M-S12 asks for both, per corpus (audit question A4).
+5. **The published figures may be fitted and graded on the same chorales.** The production decode uses *"the committed
+   all-326 tables + the direct-metric SELECTED weight vector"* (lines 56 to 57), and its figures are stated *"at 326/352
+   coverage"* (line 61). If the tables were counted from the 326 chorales graded, those figures are fitted and
+   self-measured, which #20 and M-S19 do not admit as a headline; on which pieces the weights were selected was not read
+   (audit question A5). The capacity budget of the pre-fit gates bounds free parameters by *"training tokens / 10"*
+   (`cowork_prefit_gates.md` line 75, item 3); M-S19 (e) counts the budget against pieces and works.
+6. **What the fit is aimed at.** The governing block names the robust unit, *"root governs"*, as *"the Stage-5
+   fitting-objective basis"* (line 316). M-S20 aims the combination weights at the acceptable agreement of the whole
+   label. The draft aims at duration-weighted `rn_agree` on a held-out split, with its parts kept visible so a trade
+   between them is seen (its §3.3), which meets M-S20 (b) in intent; but its `rn_agree` counts a label that agrees on
+   root and degree and differs in inversion or extension as agreeing (its *"exact + partial"*, lines 56 to 64), where
+   M-S14 counts a whole label as agreeing only if every graded part agrees.
+7. **Recorded alternative readings are not credited or reported today.** Neither the governing block nor the draft names
+   alternative readings, analyst variants, or a strict and an acceptable figure [checked: a search of the draft for
+   *variant* and *alternative* returns no such line]. The chorale ground truth carries analyst variants (ledger C16).
+   M-S15 credits any recorded reading and publishes the strict figure beside it. How today's measuring tool reads a
+   RomanText alternative is not read (audit question A6). The draft's open question on the held-out split (its OQ-C1) is
+   answered in form by M-S19, by work after finding the same music across corpora; which corpora go where is still open.
+8. **In agreement: declining.** Today the key decoder never declines and convention 4's counter reads zero (lines 61 to
+   62, 216 to 218); M-S17 says the same of the decided method, and conventions 4 and 6 stand as ruled. Whether today's
+   tool leaves out of its figures a piece whose output is missing or fails to read, as the published AugmentedNet script
+   does (M-S17's defense), is not read (audit question A7).
+9. **No-harmony spans and the draft's denominator.** The draft's `rn_agree` divides by *"matched"* (line 64); what is
+   left unmatched, and how today's tool grades a span the annotation marks `NC`, is not read (audit question A8). M-S16
+   keeps such spans in the graded duration.
+
+### C2.5 Audit questions set aside by this chapter
+
+- **A4.** Whether today's published percentages pool duration over the corpus or average pieces (§C2.4 item 4).
+- **A5.** On which chorales today's committed tables were counted and today's weight vector selected, and whether any of
+  them are among the 326 graded (§C2.4 item 5); whether an all-weights-one arm and a likelihood arm were graded beside
+  the selected vector (decisions-register entry D-525's arm).
+- **A6.** How today's measuring tool reads a RomanText optional key or an alternative analysis file (§C2.4 item 7).
+- **A7.** Whether a piece whose analysis output is missing or fails to read is left out of today's figures, and whether
+  that is published (§C2.4 item 8).
+- **A8.** What today's `matched` denominator leaves out, and how a span the annotation marks `NC` is graded (§C2.4 item
+  9).
+
+### C2.6 The fresh-reader check of chapter 2, and what was done with it
+
+*Done 2026-12-09 by a fresh subagent given only this file, the sources named in the chapter, and the question "is each
+statement supported by the defense and sources it cites, and is anything claimed wider than its check?" (the standing
+file §1 item 24). It was told not to read today's measurement design. Each finding was read at this file before anything
+was changed. The text above is the corrected text; the version checked is not in git (history in git from this chapter's
+first landing on).*
+
+- **Adopted, substance:** M-S19 (b) and M-S20 (c) disagreed: the arms were chosen on test pieces, which makes them
+  development pieces (MD2-Q5-C42). Now the choice is made on development pieces, and the test-piece comparison is
+  reported and decides nothing. M-S20's headline said the weights are fitted to strict and acceptable agreement at once,
+  against its own (a); corrected. M-S16 (a) did not say whether a "silent" span agrees with a no-harmony label; it now
+  does (it counts as no chord). M-S17 graded a decline on a contested moment as right, against M-S15, which credits
+  either reading there; a decline there is now counted as a class and not graded as right, and OQ-M4 narrowed with it.
+  M-S17's reading that convention 6's two quantities are the risk–coverage form's two coordinates was wrong (convention
+  6 refuses raw coverage); corrected. M-S19 now says that splitting by work is a stricter form of L2-S38's split by
+  piece, changing no L2 wording. M-S20 (b) now names modulation correctness among the figures watched, which is how
+  convention 9 binds the fit.
+- **Adopted, wording and width:** absolutes resting on searches that found nothing now say "Academia found no …", with
+  "symbolic" where the claim has it (M-S11, M-S13, M-S15, M-S17, M-S18, M-S19, M-S20); M-S12's wrong citation of
+  MD2-Q1-C22 removed and MD2-Q1-C7 dropped from the equal-weight practice; M-S11 "the most common published practice";
+  M-S13's "far below" given as the table's range and the "most common discrepancy" attributed to its one paper; M-S16
+  (c) names its one paper; M-S17 "do not grade declining"; M-S18's headline narrowed to agreement figures and its unit
+  widened to variation sets; Och described as introducing minimum-error-rate training for machine translation, with his
+  own explanation of his figures beside the example, marked [reading]; M-S22 "universal" for "every (or no)", and its
+  misuse of *declared bound* replaced; §0 rows for *the rebuild*, *increment*, *change point*, *slice* and *working
+  span*.
+- **Not adopted, with the reason:** the reader's note on ledger C13's wording: the sentence M-S19 (d) uses is C13's gate
+  verdict (*"it bounds what any held-out claim fitted here can say"*), so the citation stands. Tables read from page
+  images (MD2-Q1-C27, MD2-Q2-C6) stay unchecked, as the text says.
+
