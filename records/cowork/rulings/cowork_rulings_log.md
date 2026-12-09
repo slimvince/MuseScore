@@ -16,7 +16,11 @@
 > it) that names the surface or document ruled from and, for a generated document, the commit it was ruled at, written
 > as the words "at commit" followed by the hash in backticks. That paragraph is where
 > `tools/audit/gen_evidence_pin_membership.py` reads what a ruling was taken from, as it does in the per-sitting
-> records; it does not read a quoted block that stands below a heading.
+> records. It also reads the quoted block that stands before a file's first `##` heading, which in this file is this
+> header; it does not read a quoted block below a `##` heading. *(Corrected 2026-12-09: the sentence formerly ended
+> "as it does in the per-sitting records; it does not read a quoted block that stands below a heading", which was wrong
+> for this header, read by the tool because it stands before the first `##` heading; checked at the tool's
+> `own_statement_blocks`.)*
 
 ## Entries
 
@@ -38,3 +42,93 @@ first act, as before.
 *Provenance:* R5 of `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md` (a hand-written
 surface, not a generated one), under Ruling 1 "B" of
 `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`.
+
+## 2026-12-09, 08:01: R7, which checks become scripts
+
+The question, put in plain text after the decision surface for R7, R9, R10 and R6's open point had been given: A, no
+new script now, the whole-file convention checker (the retrospective's P-4) staying under the hold until the redesign
+is done; or B, lift that hold and build and establish the checker as part of the redesign. Cowork recommended A.
+
+**The user's words:** *"a"*
+
+**What is ruled:** A. R7's written part goes in: mechanical checks are scripts run by the writer; a check needing
+judgment goes to a fresh subagent or new session given only the artifact and the question; the labels [checked],
+[relayed] and [reading] are kept only on claims that carry a decision. No new script is built now; P-4 stays held
+until the redesign is done.
+
+**Algorithm:** none. This files and amends working-method documentation only.
+
+*Provenance:* R7 of `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md` (a hand-written
+surface, not a generated one), under Ruling 1 "B" of
+`records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`; the choice put in the Cowork
+sitting of 2026-12-08 to 09 that verified commit `bfa277fff1`.
+
+## 2026-12-09, 08:05: R9, which rules become hooks
+
+The question, put in plain text after the same surface: A, nothing new (the working-tree read rule is already a hook,
+armed; the push to `musescore/MuseScore` is already blocked by `pushurl = disabled` for the `upstream` remote in the
+local `.git/config`; the exit-code rule stays prose); B, A plus a small check in the record that the `upstream` push
+address stays disabled, built like `tools/audit/guard_armed_check.py` and established once; or C, B plus a hook that
+blocks or warns on a shell command without the exit echo. Cowork recommended B.
+
+**The user's words:** *"b"*
+
+**What is ruled:** B. The working-tree read rule and the upstream-push ban are recorded as enforced (the first by the
+armed hook, the second by the local git configuration); a check is built that fails when the `upstream` remote's push
+address is not disabled, and it is established before anything rests on it (#19). The exit-code rule of
+`docs/rules/bash_rules.md` stays a written rule; no hook is built for it.
+
+**Algorithm:** none. This files and amends working-method documentation and adds one checking tool.
+
+*Provenance:* R9 of `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md` (a hand-written
+surface, not a generated one), under Ruling 1 "B" of
+`records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`; the choice put in the Cowork
+sitting of 2026-12-08 to 09 that verified commit `bfa277fff1`.
+
+## 2026-12-09, 08:09: R10, the size cap
+
+The question, put in plain text after the same surface: A, a separate small check script run among the first checks of
+every Claude Code landing (written into the standing landing instruction, which is owed an update for R3 in any case);
+B, the same check as one more run of the guard runner; or C, no tool, the cap a written rule only. Cowork recommended
+A, with a cap of 10,000 bytes for `records/cowork/progress.md` (6,696 bytes when the question was put) beside the 200
+lines for `CLAUDE.md` (174 lines when the question was put), and asked whether 10,000 bytes was the right cap.
+
+**The user's words:** *"A. If we have not done that already, maybe claude can be a master that is always read and that
+points to satellite sub-laude.md:s that are read depending on task."*
+
+**What is ruled:** A. A check script fails when `CLAUDE.md` passes 200 lines or `records/cowork/progress.md` passes
+10,000 bytes; it is established before anything rests on it (#19) and runs among the first checks of every Claude Code
+landing. The cap of 10,000 bytes is the recommended value, which the user's "A" did not dispute; he did not name
+another. A new standing rule names the rule it replaces (R10's written part). The user's second sentence is a
+suggestion, answered in the sitting: `CLAUDE.md` is already such a core (R1, commit `d947e06242`), with its table
+*"Read when the task touches it"* pointing to the files under `docs/rules/`.
+
+**Algorithm:** none. This files and amends working-method documentation and adds one checking tool.
+
+*Provenance:* R10 of `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md` (a hand-written
+surface, not a generated one), under Ruling 1 "B" of
+`records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`; the choice put in the Cowork
+sitting of 2026-12-08 to 09 that verified commit `bfa277fff1`.
+
+## 2026-12-09, 08:10: R6's open point, the form of a surface for a real choice that changes no algorithm
+
+The question, put in plain text after the same surface: for a real choice that changes no algorithm and that the user
+has not named, A, always the full form; B, a short form (each alternative with one line per ground, the recommendation
+kept, the question still alone in a later turn, one decision per turn); or C, B's short form with the question in the
+same message as the surface. Cowork recommended B.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. For a real choice that changes no algorithm and that the user has not named, the surface gives
+every alternative with one line on each of the three grounds (towards the ultimate objective, towards the guiding
+principles, the meta level), and a recommendation; the question comes alone in a later turn, one decision per turn.
+Algorithm decisions, and anything the user names, keep the full form of `docs/rules/conventions.md`'s decision-surface
+order, steps 3 to 6.
+
+**Algorithm:** none. This files and amends working-method documentation only.
+
+*Provenance:* R6 of `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md` (a hand-written
+surface, not a generated one), under Ruling 1 "B" of
+`records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`; the point left unsettled at
+item 22 of §1 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md`; put in the Cowork sitting of 2026-12-08 to
+09 that verified commit `bfa277fff1`.

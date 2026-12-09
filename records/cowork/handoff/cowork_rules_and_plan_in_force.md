@@ -87,15 +87,27 @@
     step 2 of the decision-surface order in `docs/rules/conventions.md` (its lines 311 to 316) applied, so that file is
     not changed. The full form of that order's steps 3 to 6 (all alternatives, the three grounds, a recommendation, the
     question alone in a later turn, one decision per turn) stays for algorithm decisions and for anything the user names;
-    item 9's standing reads are one he named (ruling 5 of 2026-11-27). **Unsettled:** for a real choice that changes no
-    algorithm and that he has not named, R6 does not say which parts of the full form fall away; until he rules, the full
-    form is used.
+    item 9's standing reads are one he named (ruling 5 of 2026-11-27). For a real choice that changes no algorithm and
+    that he has not named, the short form: every alternative with one line on each of the three grounds, and a
+    recommendation; the question alone in a later turn, one decision per turn (the rulings log, 2026-12-09, 08:10).
 23. **Model routing** (R8 of the same surface, adopted with the same ruling). Opus (`claude-opus-5-5`) for design,
     derivation and decisions; Claude Code with Sonnet, or Codex with Sol 6.2 (the user's words of 2026-12-03: *"For
     mechanical work Sol 6.2 is sufficient"*), for mechanical batches; paper reading by a subagent that returns a short
     summary, checked at the paper where a claim carries load (item 15). The handover line names the model the next
     session is to run on (the user's rule of 2026-12-02 that the model is chosen for the task). What Codex delivers is an
     untrusted draft, checked at the files before anything rests on it (item 18).
+24. **Checks by tool, judgment by a fresh reader** (R7; the rulings log, 2026-12-09, 08:01). Mechanical checks are
+    scripts run by the writer; a check that needs judgment goes to a fresh subagent or new session given only the
+    artifact and the question; the labels [checked], [relayed] and [reading] are kept only on claims that carry a
+    decision. No new script now: the whole-file convention checker (the retrospective's P-4) stays held (item 20).
+25. **Rules enforced by hook or guard** (R9; the rulings log, 2026-12-09, 08:05). The working-tree read rule is the
+    armed hook `tools/audit/shell_read_guard.py`, checked by `tools/audit/guard_armed_check.py`. The push ban toward
+    `musescore/MuseScore` (`docs/rules/local_patches.md`) is enforced by `pushurl = disabled` for the `upstream` remote
+    in the local `.git/config`, which is not in the record; a check that the setting stands is owed (§4, Owed item 13).
+    The exit-code rule of `docs/rules/bash_rules.md` stays a written rule.
+26. **Size caps, checked by tool** (R10; the rulings log, 2026-12-09, 08:09). `CLAUDE.md` at most 200 lines;
+    `records/cowork/progress.md` at most 10,000 bytes; the check runs among the first checks of every Claude Code
+    landing, once built and established (§4, Owed item 13). A new standing rule names the rule it replaces.
 
 Rules of the user's that stand in his saved preferences, in `CLAUDE.md` (with `docs/rules/`, once R1 lands) and in
 `cowork_audit_protocol.md` stand at those homes and are not listed here.
@@ -154,9 +166,9 @@ working method is being redesigned first (Ruling 1 "A" of the redesign-first rec
 2. **Now — R4 to R10.** The measurement is done: two sittings of located documentation fixes, 18 and 8 edits, both
    landed as written and verified at the git objects (`records/cowork/progress.md`). R4 is in place (§1 item 21). R5
    is ruled: Option 1, Claude Code keeps every git act (the rulings log's entry of 2026-12-08, 22:23; §1 item 2
-   unchanged). R6 and R8 are in place as written rules (§1 items 22 and 23). R7, R9 and R10 go to the user as a
-   decision surface before any Claude Code run carries them, because each leaves a real choice
-   (`records/cowork/progress.md`, "Next").
+   unchanged). R6 and R8 are in place as written rules (§1 items 22 and 23), R6's open point ruled 2026-12-09. R7, R9
+   and R10 are ruled (the rulings log, 2026-12-09) and written as §1 items 24 to 26. What remains is mechanical: Owed
+   item 13. When it is landed and verified, the redesign is done and item 3 below opens.
 3. **Then the measurement-design phase opens**, its standing reads put to the user as a decision surface first (§1
    item 9; the retrospective's §6). The retrospective's §3 guides what goes to Academia and Codex. Its inputs are listed
    under *For the measurement-design phase* below.
@@ -221,6 +233,16 @@ is the standing route of item 5 above.
     does not take `records/cowork/progress.md` into its landing set (§1 check 4 would report it and not stage it), and
     its §2 reads the newest handoff entry, which no longer exists. Until it is brought up to date, the Cowork files are
     landed by the first act of a dispatch written for the step, as in the two documentation-fix runs of 2026-12-08.
+13. **The redesign's mechanical close** (R9 and R10 as ruled 2026-12-09; §1 items 25 and 26), one Claude Code dispatch:
+    (a) a check that fails when the `upstream` remote's push address is not disabled, built like
+    `tools/audit/guard_armed_check.py`; (b) the size-cap check of §1 item 26; each established before anything rests
+    on it (#19); (c) the standing landing run (item 12 above) brought up to date and given check (b) among its first
+    checks; (d) `tools/audit/evidence_pin_membership.json` regenerated. On (d): since commit `bfa277fff1` its check
+    fails because `tools/audit/gen_evidence_pin_membership.py` reads every `cowork_rulings_*.md`, the rulings log
+    included (342 records against 341); checked at the tool by the sitting of 2026-12-08 to 09, the log names no
+    generated document, no pinned tool and no commit, so no member and no pin changes. A staleness fix (the user's rule
+    of 2026-09-22). Whether a guard state is then committed follows `docs/rules/gate_and_preset_policy.md`, not
+    checked by that sitting.
 
 ### For the measurement-design phase
 
