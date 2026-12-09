@@ -1195,7 +1195,7 @@
       "verdict": "PASS",
       "stdout": [
         "the evidence pin's class membership re-derives",
-        "  generated ratification documents 7; ruling records read 341",
+        "  generated ratification documents 7; ruling records read 342",
         "  members 8 — pinned 6, UNRESOLVED 0",
         "  tools carrying a pin constant 9; outside this class 3",
         "    tools/audit/gen_artifact_inventory_surface.py        NOT PINNED — a record states the commit; the pin is not applied",
