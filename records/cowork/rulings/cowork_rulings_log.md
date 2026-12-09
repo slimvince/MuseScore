@@ -132,3 +132,30 @@ surface, not a generated one), under Ruling 1 "B" of
 `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`; the point left unsettled at
 item 22 of §1 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md`; put in the Cowork sitting of 2026-12-08 to
 09 that verified commit `bfa277fff1`.
+
+## 2026-12-09, 09:33: the measurement-design phase's standing reads, and what a sitting that writes specification statements may read first
+
+The question, put in plain text after the decision surface
+`ratification_surfaces/cowork_measurement_design_standing_reads_surface_2026_12_09.md` had been delivered: A, a sitting
+that writes statements of the measurement specification reads the ten ruled grading conventions (lines 175 to 313 of
+`docs/rules/gate_and_preset_policy.md`) and independent sources first, and opens the rest of today's measurement
+design only after its own statement and the defense of that statement are written; B, everything that exists as design
+input, which sets the blind-derivation rule aside for this phase by a second amendment in
+`PHASE_CONSTRAINTS_AND_STOP_RULES.md`; or C, A with the ten conventions first rewritten into a separate input file
+with the tool names and measured values removed. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. The surface's section 1 (items 1 to 10, the reads that follow from rules already made, which the
+user did not overrule) stands with it. The blind-derivation rule of section 3.8 of
+`ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md` binds the measurement-design phase as it stands;
+no amendment is made to `PHASE_CONSTRAINTS_AND_STOP_RULES.md`. Where the line runs inside
+`docs/rules/gate_and_preset_policy.md` (lines 175 to 313 are the conventions; the remainder is read after the derived
+statement is written) was put as the surface's reading and was not disputed.
+
+**Algorithm:** none. This files and amends working-method documentation only. The method currently decided is the one
+the standing file's section 3 states.
+
+*Provenance:* the decision surface named above (a hand-written surface, not a generated one), written by the Cowork
+sitting that verified the landing commit `d322790894`; the phase definition it rests on is section 3.5 and section 3.8
+of `ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md`.

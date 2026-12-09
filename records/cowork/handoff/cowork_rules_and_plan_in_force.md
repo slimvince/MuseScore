@@ -162,7 +162,7 @@ list's H4 blobs are the currently decided method.**
 
 **Where we are:** the detail-specification phase is closed, with its retrospective ratified (2026-12-08, 09:32). The
 redesign of the working method (Ruling 1 "A" of the redesign-first record) is done, verified at the git objects
-2026-12-09. The measurement-design phase opens (item 3).
+2026-12-09. The measurement-design phase is open (item 3).
 
 1. **Done — redesign stage 1 landed.** R1 (the `CLAUDE.md` core and `docs/rules/`), R2 (this file) and R3
    (`records/cowork/progress.md`) stand in the tree of commit `d947e06242` (read at the git objects, 2026-12-08).
@@ -173,9 +173,12 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    and R10 are ruled (the rulings log, 2026-12-09) and written as §1 items 24 to 26. The mechanical close (formerly
    Owed items 12 and 13) landed in commits `ffb495d744` to `6ca1896e17` and was verified at the git objects on
    2026-12-09, the corrected standing landing run checked against its banner the same day.
-3. **Now — the measurement-design phase opens**, its standing reads put to the user as a decision surface first (§1
-   item 9; the retrospective's §6). The retrospective's §3 guides what goes to Academia and Codex. Its inputs are listed
-   under *For the measurement-design phase* below.
+3. **Now — the measurement-design phase is open.** Its standing reads were ruled "A" on 2026-12-09, 09:33 (the rulings
+   log; surface `ratification_surfaces/cowork_measurement_design_standing_reads_surface_2026_12_09.md`): the sittings'
+   reads are that surface's §1, and a sitting that writes specification statements reads the ten conventions first and
+   the rest of today's measurement design only after its own statement is written. **Next in the phase:** the surface
+   that decides how the phase is cut into pieces of work (that surface's §1 item 10). The retrospective's §3 guides
+   what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
@@ -249,6 +252,14 @@ is the standing route of item 5 above.
     (#19), at no saving. (B) New non-musical uses of reserved words (`docs/rules/conventions.md`): bare *key* in that
     check's docstring (line 18), and the option `--root` with its docstring in `tools/audit/size_cap_check.py` (lines
     25 and 60). The `ROOT` constant in other tools is older and stays with OI-229.
+15. **The standing landing run has no branch for an end-state guard run that reproduces the committed file**
+    (`records/cc/instructions/cc_instruction_landing_run_2026_11_30.md` §3 act 4 and the last sentence of its §4
+    item 7). In the run of 2026-12-09 the regenerated `tools/audit/guard_state.json` equaled its committed blob, so
+    there was nothing to commit, and Claude Code changed the closing sentence and declared it. Verified at the git
+    objects by the next Cowork sitting: the file on disk hashes to blob `b9b74ce522…`, which stands in the trees of
+    the start commit `1d0aac6a02` and of the tip `ef0440729f`. The fix is one clause in act 4 and a second form of
+    the closing sentence, at the next correction of that file, which then needs its check by another sitting (its §1
+    check 0). Documentation only.
 
 ### For the measurement-design phase
 
