@@ -17,7 +17,7 @@
  },
  "counts": {
   "generated_ratification_documents": 7,
-  "ruling_records_read": 341,
+  "ruling_records_read": 342,
   "members": 8,
   "members_pinned": 6,
   "members_unresolved": 0,
@@ -500,6 +500,7 @@
   "records/cowork/rulings/cowork_rulings_2026_12_08_retrospective_route_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_08_session_start_tools_sitting.md",
   "records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md",
+  "records/cowork/rulings/cowork_rulings_log.md",
   "records/cowork/rulings/cowork_rulings_oi345_oi342_2026_08_07.md"
  ],
  "named_in_a_ruling_record_but_not_generated": {
@@ -586,6 +587,9 @@
    ],
    "cowork_withheld_family_l2_reading.md": [
     "records/cowork/rulings/cowork_rulings_2026_09_05_l2_withheld_family_sitting.md"
+   ],
+   "cowork_working_method_redesign_surface_2026_12_08.md": [
+    "records/cowork/rulings/cowork_rulings_log.md"
    ]
   }
  },
