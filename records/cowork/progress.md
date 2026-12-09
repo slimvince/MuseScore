@@ -3,82 +3,47 @@
 The rules and the plan: `records/cowork/handoff/cowork_rules_and_plan_in_force.md`. Rulings from 2026-12-08 on:
 `records/cowork/rulings/cowork_rulings_log.md`. History is in git.
 
-## State (2026-12-09, written by the Cowork sitting that verified the landing run of `a6751007a0` and routed Academia's chapter 1 answers)
+## State (2026-12-09, written by the Cowork sitting that checked chapter 1 and had it ratified, model `claude-opus-5-5`)
 
-- **The landing run of 2026-12-09 (fourth) is verified at the git objects.** Commits `a6751007a0` (the landing) and
-  `7b6f09a3df` (the report) each recompute to their own hash, in one parent chain from the start commit `b077755083`,
-  subjects as the instruction gives them. The landing commit changes exactly `records/cowork/progress.md` and
-  `reading_pass/academia_question_queue.md`; the report commit the report alone; neither touches `tools/`. No
-  regeneration commit and no end-state commit: `tools/audit/guard_state.json` on disk is blob `b9b74ce522…`, unchanged
-  (the fourth run to meet Owed item 15). The landed progress file and the report equal their committed blobs on disk
-  (`blobhash.py`); the queue file was changed after the landing by the user (below). `refs/heads/master` and
-  `refs/remotes/origin/master` both read `7b6f09a3df…` (local refs; GitHub not read). The report was read in full; it
-  agrees with the objects, with one slip of no consequence: it calls `progress.md` "98 lines", and the landed blob has
-  85 line feeds (the report's own stat line gives 98 as that file's changed-line count, which was not checked here).
-- **Academia's four answers are routed: Batch 29 of `reading_pass/research_sorting.md`.** 161 claim rows, all parsed;
-  the 62 saved sources match Academia's manifest checksums; all 92 quoted sentences are in their sources word for word
-  (script established by a negative test and two reads by eye); the two table citations and seven metadata counts
-  were recomputed and agree. No answer contradicts a ruled grading convention. Three points are recorded there for
-  chapter 1 [reading]: (a) the DCML documentation writes Lydian and Mixolydian pieces under the same-tonic major key;
-  (b) RomanText has no separate global key, which bears on convention 3's global-key column for *When in Rome*; (c) the
-  nearest published practice for grading modes keeps the tonic, while convention 2 maps the five exotic modes to their
-  parent collection's minor key; these cover different modes and do not conflict, but chapter 1 states the mapping for
-  every mode with its defense.
-- **The queue file:** the user had moved the chapter 1 questions under *Sent* without a date; this sitting added the
-  sent date and the routing pointer (a staleness fix).
-- **Chapter 1 was judged not to fit this sitting and was not begun** (see *The step in hand*).
+- **Chapter 1 of the measurement-design specification (the ground truth) is RATIFIED**, "A" on all four questions of
+  `ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md` (the rulings log,
+  2026-12-09, 15:31, 15:33, 15:36, 15:37): M-S5 as derived (no global key from a RomanText analysis); OQ-M3 left open,
+  to the audit with A3, convention 2 unamended; the file keeps the L2/L3 form, the template's fourteen-section
+  question open for all derived specifications together; chapter 1 ratified as corrected after its fresh-reader check
+  (its §C1.6). The rulings are written into the chapter and the surface's banner, former wordings kept.
+- **Batch 29's point (a) corrected** in `reading_pass/research_sorting.md` (Dorian and Phrygian added, checked at
+  `dcml-reference.html`), former wording kept in its closing section *Corrections of 2026-12-09*.
+- **Errors made and classed this sitting:** two, both found by its own checks before landing, neither a degradation
+  tell: a re-wrapping pass that touched unchanged lines (redone on changed paragraphs only, word stream compared
+  equal); an insertion in M-S3 (e) that made "its" refer to the wrong corpus (reordered).
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409.
-- **This sitting wrote three files to the disk, not yet in git:** this file, `reading_pass/research_sorting.md` and
-  `reading_pass/academia_question_queue.md` (all modified). The landing run lands them.
-- The sitting ran on `claude-opus-5-5`. Container-side only: `gitobj.py`, `treediff.py`, `blobout.py`, `blobhash.py`
-  with `python3 -I`, pdftotext and `python3 -I` scripts on staged copies. No device-shell call was made.
+- **Five files are on the disk, not yet in git,** each written through the commit tool and proved by staging back:
+  `cowork_derived_specification_measurement_design_2026_12_09.md` (new since `604c172476…`), the surface above (new),
+  `reading_pass/research_sorting.md` (modified), the rulings log (modified) and this file (modified). The standing
+  landing run's landing set takes all five (its §1 check 4) [checked at the instruction's text].
+- Container side only: searches, `pdftotext` and `python3 -I` scripts on staged copies; no device-shell call was made.
 
 ## The step in hand and its progress
 
-The measurement-design phase: its standing reads and its cut are ruled; no chapter is written yet. Chapter 1 (the
-ground truth) now has its independent sources: Academia's answers, routed in Batch 29, at
-`C:\s\ms-antigravity\academia_chat_2026_12_09\` (the four `md-ch1-question-*-claims.md` files and the source archive,
-whose `sources/` folder holds every cited file). One sitting derives chapter 1 under the standing-reads ruling "A": it
-reads the ten ruled grading conventions (`docs/rules/gate_and_preset_policy.md` lines 175 to 313) and the independent
-sources first (the answers, each claim checked at its saved source where a statement rests on it;
-`EMPIRICAL_FINDINGS_LEDGER.md`), writes its statements and their defense, and only then opens the rest of today's
-measurement design and compares, each difference a finding for the user. Its other reads are the standing-reads
-surface's §1 (the phase definition's §3.5 and §3.8 at lines 326 to 347 and 385 to 394; `docs/score_inventory.md` at the
-corpora concerned; `cowork_design_doc_template.md` and `docs/rules/conventions.md`). The new specification file's name
-and form are that sitting's to propose with chapter 1. Batch 29's three points for chapter 1 are among its inputs.
-**Why not this sitting:** the verification and the routing used most of its context; a derivation whose every
-statement is checked at its source, followed by the comparison, would run past what it could carry safely.
+Chapter 1: done (derived, checked, ratified). Next in the phase: chapter 2, the common rules of every measurement (the
+unit, declined cases and denominators under conventions 4 to 6, grading by direction under convention 7, uncertainty
+#24, held-out data #20, what L2's score weights are fitted to, the observables of B1 to B9), derived on the ratified
+chapter 1 under the standing reads (conventions first, then independent sources, then today's design for comparison).
+OQ-M1 is chapter 2's.
 
 ## Next
 
-1. **Claude Code, model Sonnet,** runs the standing landing run,
-   `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Expected landing set: this file,
-   `reading_pass/research_sorting.md` and `reading_pass/academia_question_queue.md` (each modified). Expected and not a
-   STOP: the end-state guard run may again reproduce the committed `guard_state.json`, so that no end-state commit
-   exists (Owed item 15).
-2. **Then a new Cowork sitting, model `claude-opus-5-5`, with `C:\s\MS` and `C:\s\ms-antigravity` connected:** verifies
-   item 1's landing at the git objects, then derives chapter 1 as *The step in hand* says; if, after the verification,
-   it judges chapter 1 will not fit, it says so and hands over before beginning. Its first message states the model it
-   runs on; if that is not `claude-opus-5-5`, it says so before any work.
-3. **Carried:** the standing file's §4 and its Owed list, items 14 and 15 among them.
+1. **Claude Code, model Sonnet:** the standing landing run, `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`,
+   which lands the five files above.
+2. **A new Cowork sitting, model `claude-opus-5-5`:** first verifies the landing at the git objects (the five paths in
+   the new commit's tree, the chapter and the surface at the blobs written here), then derives chapter 2. Literature
+   questions for chapter 2 go to Academia first (the standing file §1 item 15).
+3. **Carried:** the standing file's §4 and its Owed list, items 14 and 15 among them; the audit questions of chapter 1
+   (§C1.4's nine findings, A1 to A3, OQ-M3) wait for the audit phase.
 
 ## Who does what
 
-Now, in this order:
-
-1. Open ONE NEW Claude Code session in `C:\s\MS`. **Choose the model `claude-sonnet-5-5` in the model picker before
-   you paste anything.** Then paste:
-
-   ```
-   Read and execute `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
-   ```
-
-2. Wait for its closing message. Do not change any file in `C:\s\MS` while it runs.
-3. Connect BOTH `C:\s\MS` and `C:\s\ms-antigravity` to ONE NEW Cowork session. **Choose the model `claude-opus-5-5`
-   in the model picker before you paste anything.** Then paste:
-
-   ```
-   Read and follow C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section. Make the device-info call first. Allowed in the container on staged copies: read-only searches; tools\audit\stretch_verify\gitobj.py, blobout.py, blobhash.py and treediff.py, run with python3 -I; pdftotext and python3 -I scripts for checking claims at their saved sources; cp into the container's own folders; a python3 -I editing copies in the container; writing only in the container. Nothing in the device shell, and nothing on the device's disk except through the commit tool: stage files and use the file tools.
-   ```
-
-This file is this session's handover. This Cowork session is read only from now on.
+1. Start a new Claude Code session with model Sonnet and paste exactly: Read and execute `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Your first tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it gives.
+2. Wait for it to finish, then start a new Cowork session and paste: Read and follow C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section.
+3. Do not start the new Cowork session before the landing run has finished, and do not change any file in `C:\s\MS`
+   in between.

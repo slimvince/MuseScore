@@ -184,3 +184,99 @@ section 3 states.
 *Provenance:* the decision surface named above (a hand-written surface, not a generated one), written by the Cowork
 sitting that verified the landing commit `76374a32a1`; it rests on section 3.5 of
 `ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md` and on `open_items/OI-179.md`.
+
+## 2026-12-09, 15:31: whether a RomanText analysis can be graded on the key of the whole piece (M-S5)
+
+The question, put in plain text after the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md` (question 1 of four) had
+been delivered: whether the key of the whole piece (the global key) has a ground truth in a RomanText analysis, which
+writes only a sequence of keys. A, adopt M-S5 of chapter 1 as derived: only DCML analyses are graded on the global
+key, and a RomanText piece counts as not covered in that comparison; B, take a RomanText analysis's first key as its
+global key, as a declared assumption; or C, derive a global key from the whole key sequence by a stated rule of ours,
+as a declared assumption. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. M-S5 of `cowork_derived_specification_measurement_design_2026_12_09.md` stands as derived: no
+global key is taken from a RomanText analysis by any rule of ours; the global-key comparison runs only on annotations
+whose own standard writes a global key; a RomanText-annotated piece enters that comparison's coverage denominator as
+not covered. Convention 3's two reported key columns stay; the local-key column runs on RomanText analyses as before.
+What today's governing measurement takes as the chorales' global key is an audit question (§C1.4 item 1 of the
+chapter), not changed now.
+
+**Algorithm:** none of the analysis. This decides the measurement's ground-truth rule; no running measurement tool,
+gate or committed reference changes now. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the ratification surface named above, written by the Cowork sitting that verified `refs/heads/master` =
+`604c172476…`; the statement rests on the DCML documentation and the *When in Rome* syntax guide as cited in M-S5.
+
+## 2026-12-09, 15:33: convention 2's rule or its explanation, for three of the five dominant-family exotic modes (OQ-M3)
+
+The question, put in plain text as question 2 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md`: convention 2
+(`docs/rules/gate_and_preset_policy.md` lines 193 to 197) grades an exotic mode against *"the minor key of the
+collection it belongs to"* and explains this as *"the key it is the dominant of"*; the two agree for the Phrygian
+dominant and the Mixolydian ♭6 and differ for the altered scale, the Lydian dominant and the Lydian augmented. A, leave
+OQ-M3 open, to the audit with the convention's own measurement report (audit question A3 of chapter 1); B, the rule
+governs now and the explanation is corrected; or C, the explanation governs now and the rule is corrected. Cowork
+recommended A. (The user first answered *"continue"*; Cowork asked again for the choice.)
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. OQ-M3 of `cowork_derived_specification_measurement_design_2026_12_09.md` stays open and goes to
+the audit phase together with A3. Convention 2 stands as ruled, unamended. Chapter 1 is ratified without settling
+OQ-M3 (subject to question 4 of the same surface).
+
+**Algorithm:** none of the analysis; the decided method produces none of the five modes (L2-S6). No running
+measurement tool, gate, committed reference or ruled convention changes. The method currently decided is the one the
+standing file's section 3 states.
+
+*Provenance:* the ratification surface named above; the convention's text read at its file by the same sitting.
+
+## 2026-12-09, 15:36: the form of the measurement-design specification file, against the template's fourteen sections
+
+The question, put in plain text as question 3 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md`:
+`cowork_design_doc_template.md` binds every specification to its fourteen sections *"in full"* (its lines 77 to 85),
+while the ratified L2 and L3 derived specifications use their own form (terms, subject, how to read a statement, the
+statements, open questions, the derivation's record) and neither mentions the template. A, the L2 and L3 form for this
+file, the fourteen-section question kept open for all the derived specifications together; B, this file follows the
+fourteen sections; or C, the L2 and L3 form plus one closing section mapping the fourteen. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. `cowork_derived_specification_measurement_design_2026_12_09.md` keeps the form its banner states
+(one file; a §0 terms table; six chapters in order; statements M-S1 onward across all chapters, each with Defense,
+Source class, Status and, where it carries load, Premise and Falsifier; open questions OQ-M1 onward). Whether and how
+the derived specifications meet the template's fourteen sections stays an open point for all of them together; it is
+recorded as open, neither met nor waived.
+
+**Algorithm:** none. This rules the documentation's form only. The method currently decided is the one the standing
+file's section 3 states.
+
+*Provenance:* the ratification surface named above; the template's kind list read at its file, and the L2 and L3 files
+searched for "template" and "fourteen", by the same sitting.
+
+## 2026-12-09, 15:37: ratification of chapter 1 of the measurement-design specification (the ground truth)
+
+The question, put in plain text as question 4 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md`: A, ratify chapter 1 of
+`cowork_derived_specification_measurement_design_2026_12_09.md` as corrected after its fresh-reader check, with the
+rulings of 15:31, 15:33 and 15:36; B, ratify with named statements held back; or C, do not ratify and re-derive.
+Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. Chapter 1 is ratified: statements M-S1 to M-S10 as written, M-S5 as ruled at 15:31; open
+questions OQ-M1 (to chapter 2), OQ-M2 (for when the church modes are admitted) and OQ-M3 (open, to the audit with A3,
+as ruled at 15:33); the nine comparison findings of §C1.4, for the audit phase; the audit questions A1 to A3 of §C1.5;
+and the check record of §C1.6. The two readings the surface named stand with it, not corrected: M-S4 (b) and M-S7 (b),
+that a Dorian or Phrygian passage the DCML standard writes as a minor key is minor on the same tonic; and M-S1, that
+principle #21 presupposes a human analysis. Chapter 2 may now be derived on it.
+
+**Algorithm:** none of the analysis. This fixes the measurement's ground-truth rules; no running measurement tool,
+gate, committed reference or ruled convention changes now. The method currently decided is the one the standing
+file's section 3 states (the five specification files at the blobs of commit `f1787735cb…`).
+
+*Provenance:* the ratification surface named above and the chapter at sha256 `a201597c…` (before the rulings were
+written into it), both written by the Cowork sitting that verified `refs/heads/master` = `604c172476…`.
