@@ -352,3 +352,84 @@ specification files at the blobs of commit `f1787735cb…`), with the ruling of 
 
 *Provenance:* the ratification surface named above and the chapter at sha256 `41947960…` (before this ruling was written
 into its banner), both written by the Cowork sitting that derived chapter 2; neither is yet in git.
+
+## 2026-12-09, 21:55: the cadential six-four in grading (M-S26)
+
+The question, put in plain text as question 1 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md`: A, the strict share
+grades the label as written and the acceptable share also credits either of L2-S29's two readings (tonic in second
+inversion, dominant in root position over the same bass) at a cadential six-four, its duration published as a class
+(M-S26 as derived, a named widening of M-S15 (b)); B, graded as written in both shares; or C, every cadential six-four
+converted to one theory before grading. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. M-S26 of `cowork_derived_specification_measurement_design_2026_12_09.md` stands as derived. At a
+cadential six-four as M-S26 (c) defines it (a DCML `V(64)`; a RomanText `Cad64`; or a RomanText `I64` whose next label in
+the same key is a root-position dominant over the same bass), the strict share grades the label as written, and the
+acceptable share also credits the analysis's chord if it is either of L2-S29's two readings. This widens chapter 2's
+M-S15 (b) for this one named case. It answers, for grading, the point the ruling beside L2-S29 left to measurement
+design, *"whether the grading accepts either rival"*. DP-N stays open.
+
+**Algorithm:** it bears on the algorithm as the specification defines it, without changing any ratified wording of the
+analysis: through M-S20 (a), what the combination weights are fitted towards at cadential six-fours. No weight is fitted
+now; no running measurement tool, gate, committed reference or ruled convention changes. The method currently decided
+is the one the standing file's section 3 states (the five specification files at the blobs of commit `f1787735cb…`).
+
+*Provenance:* the ratification surface named above (a hand-written surface, at sha256 `4c917e61e4944760…`) and chapter 3
+of the specification file at sha256 `3f6ed93a9637cdae…`, both written by the Cowork sitting that derived chapter 3;
+neither is yet in git.
+
+## 2026-12-09, 21:58: augmented sixths in the root share (M-S25 (c))
+
+The question, put in plain text as question 2 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md`: A, a moment the ground
+truth labels as an augmented sixth is left out of the root share's graded duration and its duration published as a
+class, its quality, bass note and whole label graded as M-S24 defines them (M-S25 (c) as derived); or B, such moments
+counted as root disagreements, their duration published as a class. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. M-S25 (c) of `cowork_derived_specification_measurement_design_2026_12_09.md` stands as derived. The
+root share is graded where both the annotation's standard and the theory of the chord name a root; ground-truth
+augmented sixths are a published class outside it. An augmented sixth the analysis publishes where the ground truth
+labels another chord stays a root disagreement (M-S16 (d)).
+
+**Algorithm:** documentation only. It changes how the root share is reported; it does not change what the combination
+weights are fitted to (the whole label, where the root is not a condition) or any ratified wording of the analysis. No
+running measurement tool, gate, committed reference or ruled convention changes. The method currently decided is the
+one the standing file's section 3 states.
+
+*Provenance:* the ratification surface named above (a hand-written surface, at sha256 `4c917e61e4944760…`) and chapter 3
+of the specification file, both written by the Cowork sitting that derived chapter 3; neither is yet in git.
+
+## 2026-12-09, 21:59: ratification of chapter 3 of the measurement-design specification (chord root, Roman numeral, local key and its mode)
+
+The question, put in plain text as question 3 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md`: A, ratify chapter 3 of
+`cowork_derived_specification_measurement_design_2026_12_09.md` as corrected after its fresh-reader check, with the
+rulings of 21:55 and 21:58; B, ratify with named statements held back; or C, do not ratify and re-derive. Cowork
+recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. Chapter 3 is ratified: statements M-S23 to M-S30 as written, M-S26 as ruled at 21:55 and M-S25 (c)
+as ruled at 21:58; the new open question OQ-M5; the ten new terms of §0; the eight comparison findings of §C3.4 and the
+audit questions A9 to A11 of §C3.5, for the audit phase; and the check record of §C3.6. OQ-L2-7 and the finding 13
+entry beside OQ-L2-1 of the L2 specification are answered for grading (M-S30). The nine readings the question named
+stand with it, not corrected: M-S24 (a) 3 (the degree counted from the innermost key the chord is read in); M-S27 (c)
+(convention 3 read as the analysis's local key graded against each of the annotation's two keys); M-S27 (d) (the
+constant-key reference taken from the annotation's own most-used local key); M-S28 (d) (exact, one beat and one bar as
+the three tolerances); M-S28 (f) (at a pivot the strict share grades against the new key, a named widening of M-S15
+(a)); M-S29 (b) (crediting either reading where the annotation records both is not the amendment convention 10
+forbids); M-S24 (a) (an augmented sixth's degree and inversion replaced by the interval from the tonic to its bass
+note); M-S26 (a) (`Cad64` read as `I64`); M-S30 (a) (equal-valued edges merged on both sides, refining M-S13). Chapter 4
+may now be designed on it.
+
+**Algorithm:** none of the analysis beyond the ruling of 21:55, which decides, through M-S20 (a), what the combination
+weights are fitted towards at cadential six-fours without changing any ratified wording. No running measurement tool,
+gate, committed reference or ruled convention changes now. The method currently decided is the one the standing file's
+section 3 states (the five specification files at the blobs of commit `f1787735cb…`), with the ruling of 21:55.
+
+*Provenance:* the ratification surface named above (a hand-written surface, at sha256 `4c917e61e4944760…`) and chapter 3
+of the specification file, both written by the Cowork sitting that derived chapter 3; neither is yet in git.

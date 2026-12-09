@@ -22,7 +22,7 @@
 
 ## Counts
 
-- Batches sorted: 30 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
+- Batches sorted: 31 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
   blocks; the internal atom index's 23 parts; the protocol's 8 strata and 8 comparisons; the corpus register's 29
   entries; the 5 blind spots; 48 papers' texts kept outside the paper folders, which carry no entry; the 8 interface
   contracts; the 8 P-X0 owner decisions; the Baroque profile and the historical L2 blueprint; group 5 of the
@@ -75,7 +75,7 @@
   fourth part, 5 readings of that draft batch with no new item; Batch 25's fifth part, 5 readings of that draft
   batch with 2 new items; Batch 25's sixth part, 5 readings of that draft batch with no new item; Batch 25's
   seventh part, 5 readings of that draft batch with no new item; Batch 25's eighth part, 5 readings of that draft
-  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with no new item; Batch 26's third part, 5 readings of that draft batch with no new item; Batch 26's fourth part, 5 readings of that draft batch with no new item; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry).
+  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with no new item; Batch 26's third part, 5 readings of that draft batch with no new item; Batch 26's fourth part, 5 readings of that draft batch with no new item; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry).
 - Entries sorted: 375 of 375 in the ledger; not yet sorted: 0. Corrections made after a batch was written are listed,
   with their former wordings, in the last section of this file.
 - **How a new item from a file batch enters the ledger** (Ruling 1 of
@@ -9223,6 +9223,86 @@ file routes to measurement design. No further request to Academia arises from th
 
 *Batch 30, written 2026-12-09 by the Cowork sitting that verified the landing run of `c69b240a40`, model
 `claude-opus-5-5`.*
+
+## Batch 31 — Academia's answers to the four chapter 3 questions, routed from their claim tables (Ruling 1 item 1 of the Academia procedure record)
+
+**What this batch is.** The routing of Academia's answers to the four questions written on 2026-12-09 for chapter 3
+(chord root, Roman numeral, local key and its mode) of the measurement-design specification, sent from
+`reading_pass/academia_question_queue.md`, by the procedure of Batches 27 to 30. Like them it is not a ledger batch: its
+heading names no research file and it has no new-item table, so the ledger script reads nothing from it. **Procedure
+only: nothing here changes a specification text or an algorithm.** **Nothing in Academia's files is fact here.** Each
+claim is checked at its source when a statement of ours first rests on it (Ruling 1 item 2; the standing file §2 item
+26). The rows below route; they do not admit.
+
+**The sources.** Placed by the user in `C:\s\ms-antigravity\academia_chat_2026_12_09_2\`, the folder of Batch 30:
+`md-ch3-question-1-claims.md` to `md-ch3-question-4-claims.md`, in the requested names; 33 new saved sources in the same
+`sources/` folder (papers as PDF, web pages as HTML, repository files as Python, Markdown and JSON, one abstract as text);
+and `sources-index.md`, rewritten to list the sources of both chapters, with the commit of each repository file and the
+questions citing each. **The folder against its index [checked by script]:** the index names 88 files, `sources/` holds
+the same 88 and no other; the four reports cite 47 distinct files, all present, and they are exactly the 47 the index
+marks as cited by chapter 3. 33 of them are new; the other 14 were in the folder at Batch 30 and keep the modification
+times they had then, as do all 55 of Batch 30's files, so no file Batch 30 checked has been replaced [checked by the
+device's file listing: a modification time, not a checksum]. **Like Batch 30's folder, this one has no checksum
+manifest**, so nothing establishes that a saved file is the one Academia read; the check below reaches the files as they
+now stand. The commit or tag each repository row gives agrees with the index's for that file.
+
+**How the four tables were read (the standing file §1 item 9, "trust the tools").** A container script parsed every
+claim row; each of the 130 rows split into the eight requested columns, and none was rejected. The claim numbers run
+without gap in each report. A row has `none` as its quoted sentence exactly when its support is `inferred` (6 rows), as
+the request defines; Batch 30's departure from that format does not recur. The answer-in-brief sections were read by eye;
+the claim column was read where this batch names a row.
+
+**The quotation check.** A script compared each quoted sentence with its saved source after removing case, spacing and
+typographic marks: for a PDF, the text of the cited page (pdftotext, one text per page); for any other file, the whole
+file's text, with HTML tags removed and, for a JSON file, its string values joined. For the 36 rows on a code or text
+file that cite a line number, it also checked that the quotation begins within three lines of the cited line.
+**Establishment of the script (#19), before its output was used:** a negative test, in which one letter was changed in
+four quotes (MD3-Q1-C3 on a PDF, MD3-Q1-C14 on an HTML page, MD3-Q1-C45 on a Python file, MD3-Q1-C42 on a JSON file),
+made the script report each of the four as not found and left every other row's result unchanged; and two matches drawn
+at random (MD3-Q1-C4, MD3-Q2-C20) were read at their place on the cited page and agree. **Results, over the 110 rows that
+give a quotation:** 109 were found word for word by the script, 59 on the cited PDF page and 50 in the cited file, and
+all 36 line numbers hold. **One quotation is not exact.** MD3-Q1-C51 quotes Micchi, Gotham and Giraud 2020 (PDF p. 10)
+as *"enharmonically equivalent keys like G and A♭"*; the page image shows *"G♯ and A♭"*, the sharp being a glyph the PDF's
+text layer does not decode. The words otherwise agree; the dropped sharp turns the paper's enharmonic pair into a pair
+that is not enharmonic, so the row is read at the page, not at its quotation, if a statement rests on it. Each quotation
+is at most 40 words (the longest is 37). **Fourteen rows give a table or figure** instead of a sentence (MD3-Q1-C1, C2,
+C12; MD3-Q2-C3, C6, C8, C9, C10, C12, C21; MD3-Q3-C19; MD3-Q4-C3, C17, C20); they are not checked here, and are checked
+at first use. **What the check reaches:** that the quoted words are in the cited file, on the cited page for a PDF and
+near the cited line for code. It does not reach whether the sentence supports the claim; that is judged at first use.
+
+**What Academia delivered, by count (counted by the script, not by hand):**
+
+| Report | claim rows | `stated` | `partly` | `inferred` | a quoted sentence | of these, on a PDF | a table or figure | on no source | naming a source not saved |
+|---|---|---|---|---|---|---|---|---|---|
+| question 1 | 55 | 44 | 8 | 3 | 49 | 16 | 3 | 2 | 0 |
+| question 2 | 28 | 25 | 2 | 1 | 20 | 14 | 7 | 1 | 0 |
+| question 3 | 23 | 20 | 2 | 1 | 21 | 16 | 1 | 1 | 0 |
+| question 4 | 24 | 23 | 0 | 1 | 20 | 14 | 3 | 1 | 0 |
+| all four | 130 | 112 | 12 | 6 | 110 | 60 | 14 | 5 | 0 |
+
+The 5 rows on no source are, in four cases, Academia's record of a search that found nothing (MD3-Q1-C30, MD3-Q2-C16,
+MD3-Q3-C6, MD3-Q4-C22); MD3-Q1-C49 is Academia's inference of what follows for grading from its rows C31 to C48, a
+proposal and not a finding. No row names a source that was not saved.
+
+**Where each answer bears, and contradiction.** All four answers serve chapter 3 of
+`cowork_derived_specification_measurement_design_2026_12_09.md`, not yet written, so each is read at that chapter's
+derivation. Contradiction was judged against the ruled grading conventions of `docs/rules/gate_and_preset_policy.md`
+lines 175 to 313 and against chapters 1 and 2's ratified statements M-S6 and M-S13 to M-S15, read this sitting; no other
+specification statement was read. The answers are Academia's, relayed.
+
+| Report | The question | The answer in one sentence | Sources it rests on, and saved | Bears on | Contradiction |
+|---|---|---|---|---|---|
+| MD3-Q1 | The chord root: how it is obtained from a label and its key, spelled or as a pitch class; chords whose root is disputed; the sixth and seventh degrees in minor | Published evaluations grade the root either as a spelled pitch (McLeod and Rohrmeier, Micchi and others, AugmentedNet) or not at all, since it follows from degree and key (RNBert, ChordGNN), and their "Root" columns differ in whether an applied chord counts in the root or in the key; for disputed roots, DCML and music21 agree on the augmented sixths but not on the cadential six-four (DCML `V(64)` a dominant root, music21's reading of RomanText `Cad64` a tonic one), and nothing gives credit for an alternative root; in minor, DCML numbers vi and vii on the natural minor, while music21 has three settings used by different readers (QUALITY, CAUTIONARY, FLAT), a 2022 to 2026 error merged raised and lowered VI and VII, and every pipeline read patches this locally, so Academia proposes parsing both corpora by one stated rule before grading the root | 27 saved files, among them McLeod and Rohrmeier 2021, Micchi and others 2020, Nápoles López and others 2021, Nápoles López 2022, Sailor 2024, Masada and Bunescu 2019, the DCML reference and tutorial, the *When in Rome* syntax guide and converter, and the music21, ms3, AugmentedNet and harmonic-inference code and issue records; all saved | chapter 3's root part (M-S14 hands the parts to chapter 3); the standing file's Owed item 7, which keeps its own dispatch | none with the conventions or the ratified statements. **Three points for chapter 3** [reading]: (a) whether the root is compared spelled or as a pitch class, and whether an applied chord's root sits in the root part or the key part, is to be stated, since published columns of the same name differ (C3, C4, C50 to C55); (b) one chord can carry a different root in each standard (the cadential six-four, C18 to C21), and a reference converted from one standard to the other changes it (C21); (c) how a RomanText numeral on the sixth or seventh degree in minor is rooted depends on a music21 setting (C31 to C48), the question of Owed item 7 |
+| MD3-Q2 | The local key and its mode: how agreement is counted, enharmonic keys, global against local key, mode graded apart | Symbolic studies count exact tonic and mode over duration (per onset, beat or frame); a main-key-everywhere baseline is strong (50.0 % against the best system's 84.8 % in Feisthauer and others; in Nápoles López and others a global key on every onset beat every local-key model on one textbook); no symbolic Roman-numeral study grades the mode apart from the tonic, the nearest practice (audio, and one MIDI study of global key) reporting tonic, mode and their conjunction separately; wrong-mode labels occur in references (*When in Rome* issue 44) and converters change local keys (a DCML `vii` in A minor read as G, the RomanText reading giving G♯) | 16 saved files, among them Nápoles López and others 2020, Feisthauer and others 2020, McLeod and Rohrmeier 2021, Micchi and others 2020, Nápoles López 2022, Sailor 2024, Chai and Vercoe 2005, Aljanaki 2011, Wang and others 2022, Weiß and others 2021, the *When in Rome* issue record and the music21, AugmentedNet and harmonic-inference code; all saved | chapter 3's local-key part; convention 3 (home and local key both reported); chapter 1's M-S7 (how a mode is graded) and M-S10 (the ground truth's accuracy), chapter 4 | none: the strong main-key baseline is the kind of difference convention 3 keeps both columns to show; no source grades the mode apart, and convention 2 governs only how an exotic mode is reduced. **A point for chapter 3** [reading]: whether enharmonically equivalent keys agree, and whether the mode is published as its own figure beside the joint one, are to be stated; the reported converter difference (C24, C25) bears on M-S3 and on Owed item 7 |
+| MD3-Q3 | Where the key changes: placement graded as precision and recall with a tolerance, segment comparison, misplaced and mis-keyed changes, tonicizations | No symbolic Roman-numeral study scores the position of key changes apart, so duration-weighted key agreement charges a misplaced change only the time between the two positions; DCML places a change as early as consistently possible, while music21 keeps the old key on a RomanText pivot chord and stores the new reading apart, so pipelines reading the key from music21 put a pivot one chord later (Academia's inference); symbolic form analysis uses exact coincidence or a tolerance in notated duration, and audio key-change detection uses precision and recall with a window in seconds or bars, with over- and under-segmentation beside it and late starts costing more than early ones | 13 saved files, among them Nápoles López and others 2020, Feisthauer and others 2020, Chew 2002, Giraud, Groult and Levé 2016, Chai and Vercoe 2005, Papadopoulos and Peeters 2009, Izmirli 2007, Gotham and others 2021, the DCML reference, the *When in Rome* syntax guide, music21's RomanText reader and `mir_eval`; all saved | convention 9 (modulation correctness, precision and recall); chapter 2's M-S13, which hands key-change boundaries to chapter 3; chapter 1's M-S6 | none: convention 9 names precision and recall and fixes no tolerance, and no symbolic source gives one. **Two points for chapter 3** [reading]: (a) the tolerance, in notated duration, and how a change to the right key at the wrong place and to the wrong key at the right place are counted, are chapter 3's to state; (b) the two standards place a change at a pivot differently (C1 to C5), which moves the local-key column of a RomanText annotation by one chord at each pivot as read through music21, a question of reading under M-S3 |
+| MD3-Q4 | A tonicization written against a modulation: how it is counted, a figure that does not depend on the key, how often it arises, the key an applied chord points to | Only Nápoles López and others (2020) score the same outputs against a modulation reading and a tonicization reading of the same annotations, finding the two readings almost identical on three textbooks and far apart on the two rich in tonicization, with models nearer the tonicization reading; published systems differ in whether an applied chord counts as a key change (McLeod and Rohrmeier, harmonic-inference) or in the degree (Micchi and others); RNBert shows the key accounting for most of the degree error (0.749 to 0.859 with the true key); Nápoles López's pitch-class-set grading is neutral to the choice; and no study measures how often independent annotators split on this case in scores | 13 saved files, among them Nápoles López and others 2020, Nápoles López 2022, McLeod and Rohrmeier 2021, Micchi and others 2020, Sailor 2024, Gotham and others 2021, Weiß and others 2021, the key-modulation dataset README and code, and the AugmentedNet and harmonic-inference code; all saved | convention 10 (no crediting of a tonicization label as the modulated numeral); chapter 1's M-S6; chapter 2's M-S15; chapter 4 (the ceiling) | none: scoring the same output against both readings and reporting the figures side by side is a diagnostic beside the Roman-numeral figure, the kind convention 10 allows; crediting a tonicization reading the annotation does not record would be what it forbids. **A point for chapter 3** [reading]: where an annotation itself records both readings (a RomanText pivot), M-S15's acceptable agreement credits either, and chapter 3 states how that meets convention 10; that the case has not been measured between annotators (C22) is for chapter 4 |
+
+**What follows from this batch.** Chapter 3 can be derived with these answers as its independent sources, each claim
+checked at its source when a chapter 3 statement first rests on it, beside the ruled conventions 3, 9 and 10. No further
+request to Academia arises from this batch. Codex: nothing.
+
+*Batch 31, written 2026-12-09 by the Cowork sitting started on `records/cowork/progress.md` item 2 of its "Next"
+section, model `claude-opus-5-5`.*
 
 ## Corrections of 2026-12-05, former wordings kept
 

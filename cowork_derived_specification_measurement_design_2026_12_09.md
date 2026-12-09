@@ -4,9 +4,14 @@
 > and 15:36 (`records/cowork/rulings/cowork_rulings_log.md`; surface
 > `ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md`). Chapter 2 (the
 > common rules of every measurement) is RATIFIED by the user, 2026-12-09, 17:25, with the rulings of 17:20 and 17:24
-> (the same log; surface `ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md`);
-> chapters 3 to 6 are not written.** *Former wording, kept:* "Chapter 2 (the common rules of every measurement) is
-> DERIVED and NOT RATIFIED; chapters 3 to 6 are not written." *Earlier wording, kept:* "Chapter 1 (the ground truth) is
+> (the same log; surface `ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md`).
+> Chapter 3 (chord root, Roman numeral, local key and its mode) is RATIFIED by the user, 2026-12-09, 21:59, with the
+> rulings of 21:55 and 21:58 (the same log; surface
+> `ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md`); chapters 4 to 6 are not
+> written.** *Former wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
+> chapters 4 to 6 are not written." *Earlier wording, kept:* "(…); chapters 3 to 6 are not written." *Earlier wording,
+> kept:* "Chapter 2 (the common rules of every measurement) is DERIVED and NOT RATIFIED; chapters 3 to 6 are
+> not written." *Earlier wording, kept:* "Chapter 1 (the ground truth) is
 > RATIFIED by the user, 2026-12-09, 15:37, with the rulings of 15:31, 15:33 and 15:36 (…); chapters 2 to 6 are not
 > written." *Earliest wording, kept:* "DRAFT for sign-off. Chapter 1 (the ground truth) is DERIVED, CHECKED by a
 > fresh reader (§C1.6) and NOT RATIFIED; chapters 2 to 6 are not written."
@@ -49,6 +54,17 @@
 > `cowork_layer3_keymode_design.md` (lines 333 to 343, D-352's words) and the capacity-budget section of
 > `cowork_prefit_gates.md` (lines 62 to 100), which is part of today's fit design. D-352's words are used as L2-S38
 > uses them; nothing from the pre-fit gates is used as a reason, and §C2.4 item 5 compares it.
+>
+> **How chapter 3 was derived (the same rule).** Cowork, 2026-12-09, model `claude-opus-5-5`, the deriving sitting
+> started on `records/cowork/progress.md` ("Next", item 1), at the session-start values that file records. Read before
+> the statements were written: the ten conventions (lines 175 to 313); chapters 1 and 2 of this file whole; Academia's
+> four answers `md-ch3-question-1-claims.md` to `-4-` in `C:\s\ms-antigravity\academia_chat_2026_12_09_2\`, routed in
+> Batch 31 of `reading_pass/research_sorting.md`, with their saved sources where a statement says [checked]; and, as
+> the decided method these rules grade, L2-S4, S5, S6, S8, S16, S18, S19, S27, S29 and S45 with the rulings beside
+> them, OQ-L2-7 and the finding 13 entry beside OQ-L2-1 of the L2 specification, and L3-S1 to L3-S7 of the L3
+> specification. **Declared:**
+> chapters 1 and 2 include their comparison sections, which quote today's design at places chapter 3 meets; §C3.4's
+> preface lists them, and nothing from them is used as a reason in chapter 3.
 >
 > **The file's name and form, proposed with chapter 1 (`records/cowork/progress.md`, *The step in hand*).** One file, as
 > the granularity ruling of 2026-12-09, 09:53 sets, named like the other derived specifications; a §0 terms table; the
@@ -116,6 +132,16 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **paired comparison** | A comparison of two versions of the analysis graded on the same pieces, with the difference resampled as a difference (statement M-S18). |
 | **arm** | One way of setting the combination weights, graded beside the others: fitted to the measure, fitted by likelihood, or all weights one (statement M-S20). |
 | **the rebuild, increment** | Convention 7's words: the period *"while the pipeline is being rebuilt"*, and a behavior-changing change made during it (statement M-S21). When the rebuild ends is not fixed by this file. |
+| **component** | One of the six values a label is graded on, separately (statement M-S24); what M-S14 calls a *part*. |
+| **degree** | The spelled interval from the tonic of the key a chord is read in (its innermost applied target, or else the local key) up to its root (statement M-S24). |
+| **applied target** | The chain of keys an applied chord is applied to, each a spelled tonic and a mode; or none (statement M-S24). |
+| **whole label, chord share** | Agreement of the local key, applied target, degree, quality and inversion together; agreement of the root, quality and inversion together (statement M-S24). |
+| **agreement share** | The duration over which two sides agree on a component or a combination of components, divided by the graded duration (statement M-S11). |
+| **tonicized key** | The key a chord is read in: its innermost applied target, or the local key where it has none (statement M-S29). |
+| **key change, hit** | An edge where the local key changes; a matched pair of key changes of the analysis and the ground truth that arrive at the same key (statement M-S28). |
+| **tolerance** | The largest distance in notated time at which a key change of the analysis is matched to one of the ground truth (statement M-S28). |
+| **cadential six-four** | In this file, the moments statement M-S26 (c) names. |
+| **pivot** | A chord the annotation writes in two keys at once, RomanText's `\|\|` (statement M-S28 (f)). |
 | **change point, slice, working span** | Terms of `FRAMEWORK.md` and the L0/L1 specification, used in their sense there; statement M-S22 uses them only as the observables of B1 and B8 name them. |
 
 ---
@@ -1042,3 +1068,490 @@ first landing on).*
   verdict (*"it bounds what any held-out claim fitted here can say"*), so the citation stands. Tables read from page
   images (MD2-Q1-C27, MD2-Q2-C6) stay unchecked, as the text says.
 
+---
+
+## Chapter 3. Chord root, Roman numeral, local key and its mode
+
+### C3.1 What this chapter settles, and what it leaves to later chapters
+
+This chapter defines the components of a label that M-S14 hands on (it calls them *parts*) and how each is compared:
+how a label of either standard is read into those components before anything is compared (M-S23); which components
+there are and when a whole label agrees (M-S24); the chord root (M-S25); the cadential six-four, which the two
+standards write with different roots (M-S26); the local key and its mode, with the global-key column of convention 3
+(M-S27); where the key changes, graded by modulation correctness under convention 9 (M-S28); and a tonicization
+written where the annotation writes a modulation, under convention 10 (M-S29). It also answers two questions the L2
+specification hands to this phase: annotation labels that change inside one harmony (OQ-L2-7) and annotated positions
+no reading of the analysis can express (L2's audit finding 13), in M-S30. It does not grade the elaborations (the
+suspensions and other non-chord tones the analysis holds as assignments), cadences, phrases or any other published
+fact (chapter 5), or measure the ceiling (chapter 4).
+
+**What the decided method publishes, which these rules grade.** Per span, a tonality (a spelled tonic in major or
+composite minor, L2-S6) and a chord, decided as four fields read against the tonality: degree, quality, figure (which
+chord member is in the bass) and applied target, the target a chain whose depth two is admitted and whose maximum
+depth is open (L2-S5, L2-S27, OQ-L2-1) [checked at the L2 specification]. In minor the degree counts its steps on the
+natural-minor collection, a raised sixth or seventh
+carrying ♯, and an applied chord's target is read in the mode of its own quality (L3-S2, *Status*, OQ-L3-1 answered)
+[checked at the L3 specification]. L3 reads off it the chord symbol: the spelled root with its pitch class, the
+quality, and the bass note as the chord member L2's figure names (L3-S2 to L3-S4); for an augmented sixth the root
+field carries a named reason and no root (L3-S5 (i)); suspensions, retardations and sounding ninths are not in the
+chord (L3-S5 (ii)) [checked]. An applied reading and a diatonic reading in a new tonality are both admitted and carried
+as rivals (L2-S18); a pivot is published as one span with one tonality, the other tonality's reading as a rival
+(L2-S19), and L3 publishes a pivot label as a view (L3-S7); the cadential six-four is admitted as a tonic six-four and
+as a dominant with the sixth and fourth as elaborations, carried as rivals, no theory principal (L2-S29) [checked].
+No statement of L2 or L3 lists a global or home key among what is published [reading: L2-S45's list read, and a
+search of both files for *home key* and *global key* found no such item].
+
+### C3.2 The statements
+
+**M-S23. Every label is read into the values it states under its own standard before anything is compared; a numeral
+is never compared as text.**
+- (a) *What reading gives.* A label states values about the music: spelled pitches, keys (a spelled tonic and a mode),
+  spelled intervals, chord qualities and chord members. Reading turns the label into those values by the rules of its
+  standard at the version pinned for its corpus (M-S3). After reading, two labels written differently, under one
+  standard or under two, that name the same chord in the same key with the same applied target, agree.
+- (b) *The sixth and seventh degrees in minor.* The DCML standard numbers them on the natural-minor collection: an A
+  minor chord in C minor is `#vi`, and the root distances of iii, III, vi, VI, vii and VII from the tonic are minor
+  intervals in minor keys; accidentals in parentheses are also relative to the local major or natural minor scale
+  [checked: `dcml-standards-7b85a06-reference.html`, *Roman numerals* and *Suspensions and retardations*]. The *When in
+  Rome* syntax guide follows music21's "quality" rule: in A minor `vii` is G♯ minor and `VII` is G major [checked:
+  `when-in-rome-1c61fe4-syntax.md`, *Spotlight on 6^ and 7^ in minor mode*]. So `vi` in C minor names A♭ minor in a
+  DCML annotation and A minor in a *When in Rome* annotation (MD3-Q1-C49, Academia's inference, which the two sources
+  above bear out). A DCML local key is written as a Roman numeral relative to the global key [checked: the DCML
+  reference, *Indication
+  of key*], and is read by the same natural-minor rule [reading: the reference states the rule for numerals and does
+  not restate it for local keys].
+  The RomanText paper of 2019 states another default (M-S3 (e), MD1-Q1-C47); the rule for each corpus is pinned and
+  stated with the measurement, as M-S3 (e) already requires.
+- (c) *A program's reading is not the rule.* music21 offers four settings for these degrees, with different defaults
+  in different readers (MD3-Q1-C36 to C40), a fault from 2022 to 2026 gave raised and lowered major chords on these
+  degrees one numeral (MD3-Q1-C42 to C44), two published pipelines patch the reading locally and *When in Rome*'s own
+  converter
+  flags its handling as unreviewed (MD3-Q1-C45, C46, C48) [relayed]. A program is used to read labels only after it has
+  been shown, on labels whose values the
+  standard fixes, to give the pinned rule's values (#19). The standing file's Owed item 7 (how a sharp before a
+  lower-case vi or vii in minor is read by today's grading tool) is one case of this.
+- (d) *The analysis's own numerals* count the sixth and seventh degrees in minor as the DCML standard does (C3.1). The
+  comparison does not depend on that: both sides are compared as read values.
+- *Defense.* (a) M-S3 reads each label under its own standard; comparing the text of two numerals would compare two
+  notations, which can differ where the music they name does not (b). (b) and (c) as cited. A wrong reading of these
+  degrees moves a root by a semitone (the L3 specification's former wording of OQ-L3-1 beside L3-S2, which names the
+  same risk) [checked].
+- *Source class.* Derived from M-S3 and the standards' documentation.
+- *Status.* Settled as derived.
+- *Premise.* The reader used for each corpus gives the standard's values. **False-negative path:** a label whose value
+  depends on which setting is used. The *When in Rome* guide's tables show that the "quality" and "cautionary"
+  settings already differ on a single accidental in the expected direction (`#vii` in A minor is G𝄪 minor under
+  "quality" and G♯ minor under "cautionary"; `bVII` is G♭ against G), and agree in the other direction [checked:
+  `when-in-rome-1c61fe4-syntax.md`, the two tables after *Spotlight on 6^ and 7^ in minor mode*]. Academia's row
+  MD3-Q1-C38, which says the two differ only for doubled or wrong-direction accidentals, is wrong on this point. The
+  case is the one of the standing file's Owed item 7. The reader is checked against every cell of those tables, and
+  against the examples of each standard's documentation, before it carries load; a form it cannot read is counted under
+  M-S16 (d).
+- *Falsifier.* An agreement share computed by comparing numeral strings, or by a reading of the minor sixth and seventh
+  degrees not stated with it.
+
+**M-S24. A label has six components, each graded with its own denominator; a whole label agrees where the local key,
+the applied target, the degree, the quality and the inversion all agree; the root and the chord (root, quality and
+inversion) are graded beside it.** This defines the components M-S14 hands to this chapter (it calls them *parts*).
+- (a) *The components.*
+  1. *Local key*: a spelled tonic and a mode, major or minor. The analysis's composite minor is graded as minor (M-S7
+     (a)).
+  2. *Applied target*: the chain of keys the chord is applied to, each link a spelled tonic and a mode, from the
+     outermost to the innermost; or none. Where a link's target chord is neither major nor minor, so that its mode is
+     not fixed (the L3 specification, L3-S2 *Premise*), that link is compared by its spelled tonic alone, and such
+     moments are counted.
+  3. *Degree*: the spelled interval from the tonic of the key the chord is read in (the innermost applied target, or
+     the local key where there is none) up to the root.
+  4. *Quality*: one of the chord qualities of L2-S4 (the four triad qualities, the five seventh qualities, the three
+     augmented sixths; the Neapolitan is a major triad on the lowered second degree).
+  5. *Inversion*: which chord member is in the bass.
+  6. *Root*: a spelled pitch (M-S25).
+
+  For an augmented sixth, which has no root in the theory that names it (L3-S5 (i)), the degree and the inversion are
+  replaced by one component, the spelled interval from the tonic of the key the chord is read in to its bass note; L3
+  publishes that bass note (L3-S5 (i)) [reading].
+- (b) *The whole label* (the Roman-numeral share) agrees at a moment where components 1 to 5 all agree, an applied
+  target of "none" agreeing only with "none". The root is fixed by the local key, the target and the degree (L3-S2's
+  chain rule), so it is not a further condition; its own share is published (M-S25).
+- (c) *The chord share*: root, quality and inversion together, the content of L3's chord symbol (L3-S1 to L3-S4); for an
+  augmented sixth, quality and spelled bass note. It does not depend on the key the chord is read in, so a chord written
+  as applied in one key and as diatonic in another
+  agrees there (M-S29 (c)).
+- (d) *The applied target's own share* is graded only where the ground truth carries a target (M-S14); the whole label
+  still requires "none" against "none", so an applied reading against an annotation's plain numeral is a whole-label
+  disagreement.
+- (e) *Not components.* Suspensions, retardations and the other changes written in parentheses in the DCML standard, or
+  as added or removed notes in RomanText, are not components here. The decided method holds suspensions, retardations
+  and sounding ninths as elaboration assignments, not in the chord (L2-S8, L3-S5 (ii)); how those are graded is chapter
+  5's. A note the label marks as missing (`IV(-1)`) changes none of the chord's components (M-S25 (b)).
+- *Defense.* (a) and (b): the published practice for Roman numerals counts a label correct only when its components
+  all agree (M-S14), and the components differ between papers: one system counts the conjunction of degree, quality,
+  inversion and key, and calls the root redundant, *"a deterministic function of the degree and key"* [checked:
+  `sailor-2024-rnbert.pdf` p. 5]; another moves applied chords into its key column, where the paper it compares with
+  keeps them in its root and degree columns [checked: `mcleod-rohrmeier-2021-modular-system.pdf` p. 5, footnotes 1 and
+  2]. So where an applied chord counts must be stated. Here it follows both standards, in which an applied chord is not
+  a change of key: the DCML standard writes a tonicization with slash notation and changes the local key only when the
+  music stays in the new key, and *"the key indications of applied chords always relate to the local key"* [checked:
+  the DCML reference, *Indication of key* and the note after its *Example*]; the *When in Rome* guide: *"Slashes are
+  required for tonicizations"*
+  [checked: line 116]. The decided method publishes tonality and applied target as two fields (L2-S18, L2-S27), so the
+  two are two components. The degree is counted from the innermost key the chord is read in so that it is not a
+  restatement of the root [reading]. (c) The chord share is the key-independent value convention 10's diagnostic needs
+  (M-S29). (e) L2-S8 and L3-S5 (ii) [checked at L3-S5].
+- *Source class.* Derived from M-S14, the standards and the published practice.
+- *Status.* Settled as derived, with the reading in the defense marked.
+- *Falsifier.* A whole-label share that counts agreement where any of components 1 to 5 differs; any component share
+  published without its definition (M-S14).
+
+**M-S25. The root is compared spelled, with its pitch class beside it; a ground-truth root is the one its standard's
+label names; a moment the ground truth labels as an augmented sixth is left out of the root share and published as a
+class.**
+- (a) *Spelled and pitch class.* The root share compares spelled roots. Beside it, the same comparison with both roots
+  reduced to pitch classes is published, which shows how much of the disagreement is spelling alone.
+- (b) *The ground truth's root* is the root the label names when read under its standard (M-S23), also where that root
+  does not sound: the DCML standard keeps the nominal root of a chord whose root is missing, `IV(-1)` [checked: the DCML
+  reference, *Added and missing notes*]. M-S2 already reads the annotation as a functional reading.
+- (c) *Augmented sixths.* The DCML standard gives each augmented sixth a root by its applied-chord reading: the Italian
+  and German sixths as `vii/V`, the French sixth as `V/V` [checked: the DCML reference, *Augmented sixth chords*]. The
+  *When in Rome* guide gives the shorthands `It6`, `Fr43` and `Ger65` and names no root [checked: lines 104 to 105]. The
+  decided method publishes no root for an augmented sixth, a named reason instead, because the theory that names these
+  chords assigns them none (L3-S5 (i)). So on the root share a moment the ground truth labels as an augmented sixth is
+  left out of the graded duration, as a label the comparison cannot map onto that component (M-S16 (d)); its duration
+  is published as a class of its own. Its quality, its bass and its whole label are graded as M-S24 defines them for an
+  augmented sixth. An augmented sixth the analysis publishes where the ground truth labels another
+  chord is a disagreement on the root share (M-S16 (d)).
+- *Defense.* (a) Published systems grade the root spelled (35 classes) or as a pitch class (12), (MD3-Q1-C3, C5 to C7,
+  C50 to C53, relayed), so values
+  of the two kinds are not comparable [reading]; both the annotations and the decided method
+  spell (L3-S2), and the spelling is information (#12), so spelled leads and the pitch class is shown beside. (c) A
+  published symbolic evaluation leaves augmented sixths out of its root accuracies *"as augmented 6th chords
+  technically do not contain a root note"* [checked: `masada-bunescu-2019-segmental-crf.pdf` p. 9]. Counting them as
+  root disagreements would charge the analysis, on every augmented sixth, for a root that one standard assigns by
+  convention and its own theory does not [reading: the alternative, counting them as disagreements and publishing the
+  class, is the treatment M-S16 (a) gives sounding no-harmony spans; the user may rule it].
+- *Source class.* Derived.
+- *Status.* Settled; (c) ruled "A" by the user, 2026-12-09, 21:58 (the rulings log). *Former wording, kept:*
+  "Settled as derived, except (c), which is proposed [reading] and is a choice for the user at ratification."
+- *Falsifier.* A root share published without the pitch-class share beside it; a ground-truth augmented sixth's root
+  graded against the analysis; a ground-truth root taken from the sounding notes rather than from the label.
+
+**M-S26. The cadential six-four: graded as written in the strict share, and credited under either of L2-S29's two
+readings in the acceptable share; its duration published as a class.**
+- (a) *How each standard writes it.* The DCML standard writes it *"as V(64) to distinguish it from a passing I64"*
+  [checked: the DCML reference, *Replacement from above*]: a dominant in root position, with the sixth and fourth as
+  suspensions. The *When in Rome* guide writes it `Cad64` or `I64`: *"Both 'I64' and 'Cad64' are supported (note the
+  capital C); the resolution to V is required"* [checked: line 119], and calls it the six-four *"suspension"* written
+  `I64` [checked: *Additional syntax hints*, line 136]. The guide names no root for `Cad64`; it lists it beside `I64` as
+  the same chord, and
+  music21 parses `Cad64` as `I64` (MD3-Q1-C19, relayed). So `I64` read under RomanText is a tonic chord in second
+  inversion, and `Cad64` is pinned to the same reading under M-S3 (e) [reading]. The same passage is then a dominant
+  chord
+  in root position in one corpus and a tonic chord in second inversion in the other: the root, the degree and the
+  inversion differ, the bass note is the same.
+- (b) *The decided method* admits both readings, publishes the one the evidence favours and carries the other as its
+  rival; no theory is principal (L2-S29 and its ruling, the charter's DP-N open). That ruling leaves to measurement
+  design *"whether the grading accepts either rival"* [checked: beside L2-S29].
+- (c) *Which moments.* A ground-truth cadential six-four is a DCML `V(64)`, or a RomanText `Cad64`, or a RomanText
+  `I64` (`i64` in minor) whose next label in the same key is a dominant in root position (`V` or `V7`) over the same
+  bass note. A tonic six-four not so followed is not one.
+- (d) *Grading.* The strict share grades the label as written. The acceptable share (M-S15 (b)) also credits, as a
+  named widening of M-S15 (b), which otherwise credits only readings the annotation records, at such a
+  moment, the analysis's chord if it is either of L2-S29's two readings of that cadential six-four: the tonic in second
+  inversion, or the dominant in root position over the same bass. The duration of such moments is published as a class,
+  with its strict and acceptable shares.
+- *Defense.* Graded as written only, the fit of the combination weights, which is aimed at the acceptable share (M-S20
+  (a)), would push the analysis towards the six-four theory of whichever standard its fit pieces happen to be written
+  in, and so decide DP-N by a corpus's notation, which the L2-S29 ruling keeps open. At these moments the two standards
+  write one cadential six-four under two theories; crediting either theory's reading credits no chord the annotator
+  did not identify. The strict share keeps the comparison as written (#12). This is not the crediting convention 10
+  forbids, which concerns a tonicization against a modulation (M-S29) [reading].
+- *Source class.* Derived from L2-S29's ruling and the standards' documentation.
+- *Status.* Settled: ruled "A" by the user, 2026-12-09, 21:55 (the rulings log). *Former wording, kept:* "Proposed
+  [reading]. Two other ways stand open: grading as written only, so that the fit follows each corpus's convention; or
+  converting every cadential six-four to one theory before grading, which would decide DP-N in the measurement. This is
+  a choice for the user at ratification."
+- *Premise.* (c)'s rule finds the cadential six-fours of a RomanText annotation. **False-negative path:** a cadential
+  six-four written `I64` and followed, on a later beat over the same bass, by a dominant with a further label between
+  them
+  (a passing chord written in the middle). Its rate is counted when the rule is first run on a corpus (#19).
+- *Falsifier.* An acceptable share that credits at a cadential six-four any chord other than L2-S29's two readings; a
+  passing tonic six-four credited as cadential.
+
+**M-S27. The local key: tonic and mode both, spelled, over duration; tonic alone, mode alone and the pitch-class key
+beside it; against the global key on DCML annotations (convention 3); and a constant-key reference value beside.**
+- (a) *The local-key share.* At each moment of the graded duration, the analysis's tonality against the ground truth's
+  local key read under its standard (M-S23): agreement only where the spelled tonic and the mode both agree. This is the
+  headline.
+- (b) *Beside it:* the tonic alone (the mode ignored); the mode alone; and the tonic and mode with enharmonically
+  equivalent tonics counted as one.
+- (c) *The global-key column (convention 3).* The analysis's tonality at each moment against the annotation's global
+  key, on DCML annotations only (M-S5), reported beside the local-key share wherever that appears. The decided method
+  publishes no global key of its own (C3.1), so convention 3's *"reported against BOTH the global home key and the local
+  key"* is read as the analysis's tonality graded against each of the annotation's two keys [reading].
+- (d) *A constant-key reference value.* For each piece, the share the annotation's own local key that covers the most
+  duration would reach if held over the whole piece; published beside per corpus. It is a reference and grades nothing.
+- (e) An applied chord does not move the local key (M-S24).
+- *Defense.* (a) Symbolic studies count exact tonic and mode, with each onset weighted by its duration in quarter notes
+  in one of them (MD3-Q2-C1, C2, relayed; *"We opted for onsets"* [checked: `napoles-lopez-et-al-2020-…pdf` p. 4]);
+  M-S11
+  gives the unit. Spelled leads for the reason M-S25 (a) gives. (b) No symbolic Roman-numeral study Academia found
+  grades the mode apart (MD3-Q2-C16); the nearest practice reports tonic, mode and their conjunction separately: in
+  one symbolic study of global key, *"mode prediction accuracy"* beside the tonic's [checked:
+  `aljanaki-2011-key-detection-thesis.pdf` p. 40], and an audio study the same (MD3-Q2-C20, relayed). One symbolic study
+  finds minor keys harder, from the variable sixth and seventh degrees (MD3-Q2-C15, relayed); a mode share shows that.
+  Published work treats enharmonic keys both ways: one study's random baseline collapses them and a dissertation
+  counts 24 classes when they are collapsed against 38 when spelling is kept (MD3-Q2-C5, C11, relayed); so the collapsed
+  value is shown beside. (c) Convention 3 [checked: lines 203 to 207]. (d) A model that held one global key on
+  every onset scored better than every local-key model that study tested, on one textbook's examples [checked:
+  `napoles-lopez-et-al-2020-…pdf` p. 8]; a local-key share
+  means little without such a reference. That model was an algorithm's estimate of the global key; here the constant is
+  taken from the annotation, so no algorithmic analysis enters (M-S1), and it is a reference, not a ground truth
+  [reading].
+- *Source class.* Ruled (convention 3) for (c); derived for the rest.
+- *Status.* Settled as derived, with the reading of convention 3 marked.
+- *Falsifier.* A local-key share that credits a wrong mode or a wrong spelling of the tonic; a global-key share on a
+  RomanText annotation; a local-key share published without the global-key share beside it on a DCML corpus.
+
+**M-S28. Where the key changes is graded by modulation correctness: each change of the analysis and of the ground
+truth matched one to one within a tolerance in notated time, with precision and recall, at three tolerances fixed in
+advance; a change to the wrong key at the right place counted apart; signed offsets, pivots and the key segmentation
+published beside.**
+- (a) *Changes.* A ground-truth key change is an edge where its local key changes after reading; an applied chord is
+  not one (M-S24). An analysis key change is a span edge where its tonality changes (L2-S16).
+- (b) *Matching.* Each change of either side is matched to at most one change of the other, nearest first in notated
+  time, within the tolerance. A matched pair whose two changes arrive at the same key (tonic and mode) is a hit. A
+  matched pair that arrives at different keys is counted as *right place, wrong key*: it is not a hit, and its count is
+  published. Unmatched changes of the analysis are false; unmatched changes of the ground truth are missed.
+- (c) *Precision* is hits over the analysis's changes; *recall* is hits over the ground truth's changes; both per
+  corpus with the uncertainty range of M-S18.
+- (d) *Tolerances.* Exact coincidence, one beat and one bar, all three published, fixed before any measurement (#17
+  (b)). A beat and a bar are the score's notated beat and bar at the ground truth's change, the beat by the rule the
+  measurement pins for each metre (the *When in Rome* guide counts 6/8 as two beats, lines 102 and 132). A value at one
+  tolerance chosen after the results are seen is not published as the result (by analogy with #20's rule of declaring
+  first).
+- (e) *Signed offsets.* For every hit, whether the analysis's change is earlier or later than the annotation's and by
+  how much, per corpus and per standard.
+- (f) *Pivots.* Where the reading pinned for a corpus reads `||` as a pivot, as the *When in Rome* guide does (one chord
+  written in both keys, the prevailing key's numeral first [checked: `when-in-rome-1c61fe4-syntax.md` line 96]; the 2019
+  paper reads `||` otherwise, M-S3 (e)), the ground-truth change is taken to lie at the pivot's span: a change of the
+  analysis at either edge of that span, within the tolerance, matches it. On the local-key share (M-S27) the pivot's
+  span
+  is added to the contested moments of M-S15 (a), a named widening of that list: the acceptable share credits either
+  key. The RomanText guide does not say which key is main, so under M-S15 (d) the measurement names the new key in
+  advance [reading: chosen so that the strict shares of the two standards place a change alike, the DCML standard
+  placing
+  it "as early as consistently possible"; the prevailing key, written first, is the alternative].
+- (g) *Key segmentation.* Over-segmentation and under-segmentation (M-S13's measurement) of the local-key column,
+  beside.
+- (h) A change of the analysis that decides where the music changes key is judged on (b) to (g), never on the
+  local-key agreement share (convention 9); that share is still published (M-S27). Convention 9 also names *"the track
+  rate together with the de-masked partial split"* and a de-masking diagnostic; those are quantities of today's
+  measuring
+  tool, defined outside the conventions passage, so they are set aside as an audit question (A10) and not taken as
+  design input; M-S28 takes convention 9's precision and recall, and M-S29 (c) gives the de-masking its counterpart
+  [reading].
+- *Defense.* Convention 9: modulation correctness is precision and recall of the key changes, not the agreement share,
+  which the change under test can game [checked: lines 272 to 285]. A duration-weighted key share charges a misplaced
+  change only the time between the two positions (MD3-Q3-C6, Academia's inference) and does not see boundaries
+  (MD3-Q3-C13, relayed). (b) and (c): audio key-change detection counts a detected change within a window of a
+  reference change as a hit and reports precision and recall [checked: `chai-vercoe-2005-key-change.pdf` p. 4]; counting
+  right place, wrong key apart keeps the two errors apart (#12). (d) Academia found no symbolic Roman-numeral study that
+  grades the position of key changes (MD3-Q3-C6); one reports all modulations of one movement *"at most within 2 beats"*
+  [checked: `feisthauer-et-al-2020-keys-modulations.pdf` p. 8]; symbolic boundaries may be required to coincide exactly,
+  *"or, for symbolic data, in terms of notated duration ("two quarter notes", "one measure")"* [checked:
+  `giraud-groult-leve-2016-computational-analysis-form.pdf` p. 18]. With no published value for this task, three are
+  published rather than one chosen [reading: the three values are this file's choice]. (e) The DCML standard writes a
+  change *"at the latest when a chord cannot be interpreted in the old, but in the new key"* and *"as early as
+  consistently possible"* [checked: the DCML reference, *Example*], while one published encoding keeps the departure key
+  on every onset until the destination key is reached, and its authors observe that where an analyst puts the arrival
+  inside an ambiguous zone can vary [checked: `napoles-lopez-et-al-2020-…pdf` p. 5]; so an offset's sign depends on the
+  standard, and is published. (f) music21 keeps the old key on a pivot chord and stores the new reading apart
+  [checked: `music21-v10.5.2-romanText-translate.py` lines 919 to 920], so a reader that takes music21's key places
+  every pivot one chord later (MD3-Q3-C3, Academia's inference): the pivot is a case M-S23 (c) covers. (g) MD3-Q3-C23
+  (relayed); M-S13 gives the measurement.
+- *Source class.* Ruled (convention 9: precision and recall, not the agreement share); derived for the matching, the
+  tolerances, the offsets and the pivot rule.
+- *Status.* Settled as derived, with the two readings marked.
+- *Premise.* The edges of a key change are exact in notated time on both sides (M-S11). **False-negative path:** a
+  ground-truth change placed by an annotator in an ambiguous zone, which the tolerances bound but do not remove; how
+  far annotators differ there is the ceiling's (chapter 4).
+- *Falsifier.* A change of the analysis judged on the agreement share; precision and recall at one tolerance only, or
+  at a tolerance not fixed in advance; a right place, wrong key pair counted as a hit.
+
+**M-S29. A tonicization written against a modulation: the crediting is not amended (convention 10); where the
+annotation itself records both readings either is credited in the acceptable share; three diagnostic values are
+published beside.**
+- (a) *No amendment.* Where the annotation changes key and the analysis labels the passage as applied chords in the
+  earlier key, the local-key and whole-label shares count it as disagreement, and the comparison is not changed so that
+  such a label counts as agreeing (convention 10). The reverse case, where the annotation writes applied chords and the
+  analysis changes key, is graded the same way (derived: the same masking argument).
+- (b) *Both readings recorded.* Where the annotation itself records both (a RomanText pivot, M-S28 (f); a DCML
+  alternative label; a RomanText optional key, M-S3 (d)), the acceptable share credits either and the strict share
+  grades the main reading (M-S15). This credits a reading the annotation records and no other, so it is not the
+  amendment convention 10 forbids [reading].
+- (c) *Diagnostic values, beside, never in place of the shares above:*
+  1. the chord share (M-S24 (c)), the same whichever way the passage is written;
+  2. the *tonicized-key share*: at each moment, the key each side reads the chord in (the innermost applied target, or
+     the local key where there is none), the analysis's against the ground truth's. `V/V` in C and `V` in G are both
+     read in G, so this share does not depend on which way the passage is written;
+  3. the class of moments where the two local keys differ while one side's tonicized key equals the other side's local
+     key (one side wrote an applied chord where the other changed key), its duration published for each direction,
+     with the chord share over it.
+- (d) The analysis carries the other way of writing as a rival (L2-S18); these rules grade the principal reading. How
+  rivals are graded is not this chapter's.
+- *Defense.* Convention 10: *"only a DIAGNOSTIC partial-sub-split (expose the masking) is defensible"*, and its reason:
+  an amended crediting rule would raise the Roman-numeral agreement while the key reading stayed wrong, and would
+  corrupt that column for every measurement [checked: lines 287 to 313]. (c) 2 and 3 are such a split [reading: what
+  today's tool computes as its partial split is
+  audit question A10]. One published
+  study scores the same outputs against a modulation reading and a tonicization reading of the same annotations
+  [checked: `napoles-lopez-et-al-2020-…pdf` p. 5], its tonicization column repeating the modulation label *"unless
+  there is a tonicization"* [checked: p. 8, footnote 8], which is (c) 2's definition. The two readings differ most where
+  tonicizations are frequent, on 41.63 % and 15.97 % of onsets in two textbooks [checked: p. 6]. An annotator's brief
+  modulation and a system's tonicization of the same half cadence leave *"nearly all labels"* in disagreement *"in
+  spite of being arguably correct"* [checked: `sailor-2024-rnbert.pdf` p. 6]. So the class in (c) 3 is the disagreement
+  the shares in (a) hold that a reader needs to see apart. How often two annotators split on this case has not been
+  measured in scores (MD3-Q4-C22); that is the ceiling's (chapter 4).
+- *Source class.* Ruled (convention 10) for (a)'s first case; derived for its reverse, (b) and (c).
+- *Status.* Settled as derived, with (b)'s reading marked.
+- *Falsifier.* A local-key or whole-label share that credits an applied label against a key change the annotation does
+  not record as an alternative; a diagnostic value published in place of the share it accompanies.
+
+**M-S30. Labels that change inside one harmony, and annotated positions no reading can express.**
+- (a) *Labels that change inside one harmony (OQ-L2-7).* The DCML standard writes a new label where a suspension
+  resolves: *"write the sounding chord without the change, e.g. V(4) V7 or V65(4) V65"* [checked: the DCML reference,
+  *Suspensions and retardations*]. The decided method publishes one span with a suspension assignment (L2-S8). On each
+  share, the segmentation of each side for M-S13 is made of the edges where the values graded on that share change
+  after reading, on the annotation's side and on the analysis's alike; two adjacent labels whose graded components are
+  equal (`V65(4) V65`) are one span there. This refines M-S13, which reads "each span of the annotation", for every
+  share
+  graded under it, the key column of M-S28 (g) included. Where a
+  component does change (`V(4) V7`, a triad becoming a seventh chord), the edge stays. How the assignment is graded is
+  chapter 5's. OQ-L2-7's second case, a restatement after a phrase end, follows the same rule once `||` is read under
+  the
+  version pinned for the corpus (M-S3 (e)).
+- (b) *Annotated positions no reading can express* (L2's audit finding 13, beside OQ-L2-1). An annotated label that
+  starts where the analysis has neither a change point nor a span edge needs no rule of its own: M-S11 grades every
+  stretch between consecutive edges of either side, so the stretch before the label's start is graded against the
+  earlier label and the stretch after against the later one, and the cost shows in the label shares and in
+  under-segmentation (M-S13). Counting such positions is OQ-L2-1's measurement, not this file's.
+- *Defense.* (a) An edge where nothing graded on a share changes is not a boundary of that share's values; counting it
+  would charge the analysis under-segmentation, or over-segmentation for its own such edges, for a difference the share
+  does not grade [reading]. OQ-L2-7 [checked
+  at the L2 specification]. (b) M-S11 and M-S13 as ratified; L2's entry beside OQ-L2-1 [checked].
+- *Source class.* Derived.
+- *Status.* Settled as derived. OQ-L2-7 and L2's finding 13 entry are answered for grading.
+- *Falsifier.* An over- or under-segmentation value that counts an edge across which no graded component changes.
+
+### C3.3 Open questions this chapter hands on
+
+- **OQ-M5 (M-S28; chapter 4).** How far two annotators differ in placing a key change inside an ambiguous zone, and how
+  often one writes a tonicization where the other writes a modulation (MD3-Q4-C22: not measured in scores). Both are
+  quantities of the ceiling.
+
+### C3.4 Comparison with today's measurement design
+
+*Written after the statements above, as the standing-reads ruling "A" orders. Read for it: of
+`docs/rules/gate_and_preset_policy.md` outside the conventions passage, the lines a search for this chapter's terms
+returned (root, local key, home, modulation, tonicization, six-four, augmented, enharmonic, spelling, pitch class,
+pivot, precision, recall, minor), with lines 13 to 24, 66 to 84, 353 to 386 and 415 to 431 read in full; of the draft
+`docs/precision_metric_design.md`, its headings and lines 54 to 66, 110 to 135, 240 to 262 and 362 to 366. No measuring
+tool's code was read; where a difference turns on what a tool does, it is an audit question (§C3.5). Declared: before
+the statements were written, chapters 1 and 2 were read whole, including their comparison sections, which quote today's
+design at places this chapter meets (§C1.4 items 5 and 8 on today's ground-truth roots and on the draft's line 248;
+§C1.4 item 9 on the root column's caveat; §C2.4 item 6 on the draft's `rn_agree`). Nothing from them is used as a
+reason above.*
+*Each item is a finding for the user, not a change: nothing here changes a running measurement tool, gate or committed
+reference.*
+
+1. **What governs.** Today the root governs the hard stop, with the Roman numeral and the key tracked beside it (lines
+   16 to 17, 316). M-S24 grades every component with its own denominator and names the whole label as the Roman-numeral
+   share; M-S20 (ratified) aims the fit at its acceptable share. Whether the regression stop keeps the root as its
+   governing value is for the audit (§C2.4 item 3 already sends the stop's form there).
+2. **In agreement: the root does not see a wrong key.** The governing block's caveat (D-576, lines 68 to 82) says the
+   root and the bass are largely independent of the key, while quality, numeral and some inversions are corrupted by a
+   misread key, so the root share understates what a wrong key costs; that is why the Roman numeral and key are tracked
+   beside it. M-S24 builds on the same property of the root and bass (the chord share does not depend on the key the
+   chord is read in, and M-S29 (c) uses it as a diagnostic), and the whole label of M-S24 (b) carries the key.
+3. **Today's root comparison is by pitch class; M-S25 compares spelled roots.** The class policy speaks of
+   *"pitch-class-decidable"* roots and calls the pitch-class analyzer *"spelling-blind"*, so that it *"cannot pick the
+   spelling-correct rotation"* of a symmetric chord (line 372), as an interim bridge until a *"spelling-aware (two-tier)
+   gate"* (lines 365 to 381); the draft
+   states that the root is compared as a pitch class on both sides (its line 66). Under M-S25 both sides are spelled
+   (the decided method spells its roots, L3-S2), so the reason the policy gives for class (a) does not arise for the
+   spelled share; the pitch-class share is published beside. Whether the class policy is retired, and when, is for the
+   audit.
+4. **How the ground truth's roots are obtained today.** Today's roots of the *When in Rome* chorales are computed by
+   today's parser, after fixes to its applied-chord and minor-key rooting, and called *"oracle-correct"* against
+   music21's `RomanNumeral`, *"100% on all gate cases"* (lines 418 to 423). M-S23 (c) admits a program only once shown
+   to give the pinned rule's values on labels the standard fixes; agreement between two programs is not agreement with
+   the standard (#19), and the guide's tables show music21's settings differ on single accidentals (M-S23 *Premise*)
+   [reading]. Already recorded as §C1.4 item 5 and the standing file's Owed
+   item 7.
+5. **The cadential six-four in the draft.** The draft says DCML writes the cadential six-four as `I64` *"within a
+   `Cad`-marked context"* (its line 244) and frames its open question OQ-L1 as a mapping onto *"DCML's notation `I64`"*
+   (lines 257 to 262). The DCML reference writes it *"as V(64) to distinguish it from a passing I64"* (M-S26 (a))
+   [checked]. The draft's open question is otherwise the one M-S26 answers for grading; the analysis's side of it is
+   already settled by L2-S29's ruling (both readings carried as rivals).
+6. **Augmented sixths and the Neapolitan in the draft.** The draft records that today's parser reads `It6` as a major
+   tonic and lets `Ger65`, `Fr43` and `N6` fall back to a root-only reading (its lines 131 to 135 and 245 to 246), and
+   proposes parsing augmented sixths *"to their correct roots"* (line 251). M-S25 (c) leaves augmented sixths out of the
+   root share and grades their quality and bass note (M-S24); M-S23 requires every label read under its standard before
+   comparison. What today's tool does with these labels now is an audit question (A9).
+7. **Tonicization against modulation in the draft.** The draft's buckets put a pair with root_pc equal, degree-base
+   differing and
+   coarse quality agreeing (its line 60) in `key_disagree`, which it reads as *"key/mode-context + tonicization (V↔I,
+   II↔V/V)"* (line
+   60), and plans to measure tonicization as movement out of that bucket (line 248). That bucket is close in content
+   to the class of M-S29 (c) 3, but it also holds other disagreements with the same root and quality (a wrong key with
+   no applied chord on either side). M-S29 separates them through the tonicized-key share. The draft's flag
+   *"DCML `localkey` ≠ `globalkey`"* was recorded in §C1.4 item 8.
+8. **Not found in the lines read of today's design.** No tonic-alone, mode-alone or pitch-class key share; no
+   constant-key reference value; no
+   precision and recall of key changes with a tolerance, no signed offsets, no key segmentation values (the
+   conventions passage names a *"track rate"* and a *"de-masked partial split"* for convention 9, lines 275 to 281,
+   which this chapter did not take as design input, §C3.5 A10). Whether today's home/global key column on the chorales
+   has a ground truth was recorded in §C1.4 item 1.
+
+### C3.5 Audit questions set aside by this chapter
+
+- **A9.** How today's measuring tool reads augmented sixths, the Neapolitan and the cadential six-four of DCML and
+  RomanText labels, and the sixth and seventh degrees in minor (§C3.4 items 4 to 6; Owed item 7).
+- **A10.** What convention 9's *"track rate"* and *"de-masked partial split"* (and the de-masking diagnostic convention
+  9 and 10 name) compute in today's tool, and how they relate to M-S28's precision and recall and M-S29's diagnostic
+  values.
+- **A11.** Whether today's tool reads a RomanText pivot with the old key or the new on the pivot chord (M-S28 (f)).
+
+### C3.6 The fresh-reader check of chapter 3, and what was done with it
+
+*Done 2026-12-09 by a fresh subagent given only this file, the sources named in the chapter, and the question "is each
+statement supported by the defense and sources it cites, and is anything claimed wider than its check?" (the standing
+file §1 item 24), with the reserved words to watch for. It was told not to read today's measurement design beyond the
+lines §C3.4 cites. Each finding was read at this file and, where it named one, at the cited object before anything was
+changed. The text above is the corrected text; the version checked is not in git.*
+
+- **Adopted, substance:** M-S23's premise rested on Academia's row MD3-Q1-C38, which says music21's "quality" and
+  "cautionary" settings differ only for doubled or wrong-direction accidentals; the *When in Rome* guide's own tables
+  show they differ on a single accidental in the expected direction (`#vii`, `bVII`) and agree in the other direction
+  [checked at the tables]; the premise is rewritten from the tables, and the row is recorded as wrong on this point.
+  M-S23 (b)'s rule for DCML local keys no longer rests on a program's reading (MD3-Q2-C24). M-S24 now defines the degree,
+  inversion and chord share of an augmented sixth (by its bass note), and the applied target where a target's mode is not
+  fixed; (e) is narrowed to what L2-S8 and L3-S5 (ii) name, and says where a missing note goes. M-S26 (a) marks the
+  tonic reading of `Cad64` as pinned, not stated by the guide; (d) declares itself a named widening of M-S15 (b). M-S28
+  (f)'s pivot rule is made conditional on the pinned reading of `||`, declares its widening of M-S15 (a), and names the
+  main reading under M-S15 (d) as a reading with its alternative. M-S28 (h) says why convention 9's "track rate" and
+  "de-masked partial split" are not taken. M-S29 (a)'s reverse case is marked derived. M-S30 (a) merges equal-valued
+  edges on both sides and declares itself a refinement of M-S13. C3.1's applied-chain depth corrected (L2-S5's maximum
+  is open). §C3.4 item 2 narrowed to the root and bass; items 3 and 4 reworded to what lines 372 and 418 to 423 say.
+- **Adopted, wording and width:** M-S23 (c)'s "every pipeline … patches"; M-S25's "not comparable" marked [reading] and
+  its status aligned with M-S26's (proposed, a choice at ratification); M-S26 (c)'s dominant "in root position" and its
+  premise's wording; M-S27's enharmonic sources described as what they are, and its p. 8 citation given its file; M-S28
+  (d)'s beat and bar defined in notated time, #17 (b) cited and the #20 rule marked as an analogy; M-S29's split marked
+  [reading]; the reserved words *parts*, *note* and *measured* replaced; the banner's list of L2 statements completed;
+  §C3.4 item 7's quotation replaced by a paraphrase with its line, and item 8 narrowed to the lines read; the *Example*
+  note cited for the DCML sentence on applied chords.
+- **Not adopted:** none.
+- **Left for the ratification, not judgeable by the reader in its folders:** the standing file's Owed item 7 and the
+  chapter 1 comparison items §C3.4 cites; MD1-Q1-C47 and C50; the music21, AugmentedNet, harmonic-inference and *When in
+  Rome* converter files behind MD3-Q1-C39 to C46, C48 and MD3-Q2-C24, checked as rows only; Figure 3 of Nápoles López
+  and others, an image, on which nothing rests.

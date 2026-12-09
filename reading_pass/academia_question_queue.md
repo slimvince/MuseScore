@@ -22,11 +22,100 @@
 
 ## Waiting to be sent
 
-
----
+None at present.
 
 
 ## Sent
+
+### The measurement-design phase, chapter 3 (chord root, Roman numeral, local key and its mode), four questions, written 2026-12-09
+
+**Sent 2026-12-09; answered the same day; routed in Batch 31 of `reading_pass/research_sorting.md`.** *(Moved here
+2026-12-09 by the Cowork sitting that routed the answers, as a staleness fix under the user's rule of 2026-09-22.)*
+
+**What they serve.** Chapter 3 of `cowork_derived_specification_measurement_design_2026_12_09.md`, next in the order
+ruled "B" on 2026-12-09, 09:53 (the rulings log; surface
+`ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md` §1 item 2). That chapter defines the
+components a Roman-numeral label is graded on and how each is compared (handed on by chapter 2's M-S14); the chord root
+and the local key with its mode, the axes open item OI-179 names for the ceiling; and the ruled grading conventions 3
+(home key and local key both reported), 9 (a modulation finder judged on modulation correctness) and 10 (a tonicization
+label not credited as the annotator's modulated numeral) of `docs/rules/gate_and_preset_policy.md`, lines 203 to 207 and
+272 to 313. Question 1 serves the root component; question 2 the local-key component and convention 3; question 3
+convention 9; question 4 convention 10 and chapter 1's M-S6 (the choice between a key change and an applied chord is the
+annotator's). Question 1 (3) also bears on the standing file's Owed item 7 (how the grading tool roots a sharpened vi
+or vii in minor), which keeps its own dispatch. Not asked again, because earlier answers hold them: what the DCML
+standard and RomanText say about tonicization against modulation (MD1-Q1-C17 to C22, C40 to C42); the MIREX rule of
+partial credit between keys (MD1-Q4-C14); mapping a modal reading onto a major/minor key (MD1-Q4); how a label is split
+into components and counted correct as a whole (MD2-Q2). Each answer is checked at its source when a chapter 3 statement
+first rests on it. **Procedure only: nothing here changes a specification text or an algorithm.**
+
+**The text to send, below the line, unchanged.**
+
+---
+
+Four questions for our measurement design, continuing the earlier ones. We grade a harmonic-analysis program for
+symbolic scores against published human Roman-numeral annotations, chiefly the DCML corpora (the Annotated Beethoven
+Corpus, the Annotated Mozart Sonatas, the Distant Listening Corpus) and the *When in Rome* corpus in RomanText. We must
+now define how the chord root, the Roman numeral and the local key with its mode are compared. Please answer each
+question in its own Markdown file, `md-ch3-question-1-claims.md` to `md-ch3-question-4-claims.md`, in this fixed
+format: **the answer in brief**, then **one table row per claim**, with the columns id (`MD3-Q1-C1`, `MD3-Q1-C2`, …
+for question 1, `MD3-Q2-C1`, … for question 2, and so on), report section, claim (one sentence, in your words), paper
+or document (authors, year, title; for a web page or repository document, its title, its URL and the date you read
+it), file (the file name of your saved copy, or `not saved`), page (PDF page counting the first page of the file as
+1, and the printed page if it differs; for a web page, the section heading), quoted sentence (copied exactly, at most
+40 words; if no sentence of at most 40 words supports the claim, the shortest exact passage that does, with its word
+count; or a table or figure number), and support (`stated`, `partly` or `inferred`; for `inferred`, write `none` as
+the quoted sentence). List claims that rest on no source as rows with `none` as the source and `none` in the file,
+page and quoted-sentence columns. **Please save a copy of each source you cite that you can reach, web pages,
+repository documents and evaluation code included** (a PDF of the page is enough), so that we can check each
+quotation; mark the others `not saved`. Where a documentation page, repository file or evaluation script has changed
+over time, give the date, release or commit of the version you read. Where a study gives a figure, give it with what it
+was computed over (which corpus, how many pieces). Your earlier answers on what the DCML standard and RomanText say
+about tonicization against modulation, on the MIREX rule of partial credit between keys, on mapping a modal reading
+onto a major or minor key, and on how a Roman-numeral label is split into components and counted correct as a whole,
+are not to be repeated. For each question, where you find no study on symbolic scores, please say so and give the
+nearest practice, for example from key or chord estimation on audio, and say that it is from audio.
+
+**Question 1 — the chord root.** Where published evaluations of Roman-numeral analysis or chord labelling of symbolic
+scores report agreement on the chord root: (1) how is the root obtained from a Roman-numeral label and its key (by which
+rule or code), and is it compared as a pitch class, so that enharmonically equivalent roots such as F♯ and G♭ agree, or
+as a spelled note name? (2) How are chords whose root is disputed or not defined treated, in the annotation standards
+and in the evaluations: the cadential six-four (written in one tradition as a tonic chord in second inversion and in
+another as a dominant with suspended sixth and fourth), the augmented-sixth chords (Italian, French, German), the
+Neapolitan sixth, the fully diminished seventh chord (whose four tones can each be read as its root), and a chord whose
+root tone is absent? (3) In minor keys, relative to which form of the minor scale do the DCML standard and RomanText
+(as music21 parses it) number the sixth and seventh degrees, and what does each write for a chord on the raised or the
+lowered sixth or seventh degree; which settings does music21 offer for this; and do evaluation scripts that compare the
+two kinds of annotation convert such numerals to roots consistently, or has an error from mismatched conventions been
+reported?
+
+**Question 2 — the local key and its mode.** (1) When studies on symbolic scores grade a program's local key against an
+annotated local key that changes within a piece, how do they count agreement: exact agreement of tonic and mode, the
+tonic alone, partial credit between related keys applied moment by moment, or otherwise; are enharmonically equivalent
+keys such as F♯ major and G♭ major counted as agreeing; and what figures and reasons do they give? (2) Do any studies
+report key agreement against both the key of the whole piece and the local key in force, and what difference between
+the two do they find? (3) Where an annotation allows key labels in modes other than major and minor, how do studies
+grade the mode, separately from the tonic or together with it?
+
+**Question 3 — where the key changes.** How do published studies grade where an analysis places changes of key
+(modulations), as distinct from moment-by-moment key agreement: (1) by counting detected key changes against annotated
+ones, as precision and recall, with what tolerance in time (in beats, bars or seconds), or by comparing the key segments
+as wholes (for example segment overlap, or over-segmentation and under-segmentation figures), or otherwise? (2) How is a
+detected change to the right key at the wrong place counted, and a change at the right place to the wrong key? (3) How
+are the annotation's tonicizations treated when key changes are graded: left out, counted as key changes, or reported
+separately? (4) What reasons do the studies give for preferring such a grading to moment-by-moment key agreement, and
+what figures do they report?
+
+**Question 4 — a tonicization written against a modulation.** Where an analysis writes an applied chord within the
+current key (for example V/V in C major) and the annotation has changed key and writes the same chord as a chord of the
+new key (V in G major), or the reverse: (1) how do published evaluations count the case: as an error on the Roman
+numeral, with partial credit, as agreement, or reported separately? (2) Do any report, beside the key-relative Roman
+numeral, a figure that does not depend on the key, such as the chord's root and quality as pitch classes, so that a key
+error and a chord error can be told apart; and what do the two figures show when set side by side? (3) Has the share of
+disagreements arising from this case been measured, between a program and an annotation or between two annotators, and
+on what corpus? (4) Has any study compared the key that an applied chord points to (G major in V/V in C major) with the
+annotator's local key at that moment, as a grading of the key reading itself?
+
+---
 
 ### The measurement-design phase, chapter 2 (the common rules of every measurement), five questions, written 2026-12-09
 
