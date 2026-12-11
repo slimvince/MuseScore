@@ -22,7 +22,7 @@
 
 ## Counts
 
-- Batches sorted: 31 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
+- Batches sorted: 32 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
   blocks; the internal atom index's 23 parts; the protocol's 8 strata and 8 comparisons; the corpus register's 29
   entries; the 5 blind spots; 48 papers' texts kept outside the paper folders, which carry no entry; the 8 interface
   contracts; the 8 P-X0 owner decisions; the Baroque profile and the historical L2 blueprint; group 5 of the
@@ -74,7 +74,7 @@
   fourth part, 5 readings of that draft batch with no new item; Batch 25's fifth part, 5 readings of that draft
   batch with 4 new items; Batch 25's sixth part, 5 readings of that draft batch with 1 new item; Batch 25's
   seventh part, 5 readings of that draft batch with 1 new item; Batch 25's eighth part, 5 readings of that draft
-  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with 1 new item; Batch 26's third part, 5 readings of that draft batch with 3 new items; Batch 26's fourth part, 5 readings of that draft batch with 3 new items; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry).
+  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with 1 new item; Batch 26's third part, 5 readings of that draft batch with 3 new items; Batch 26's fourth part, 5 readings of that draft batch with 3 new items; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry; Batch 32, Academia's answers to the five chapter 5 questions routed from their claim tables, one routing row each, no ledger entry).
 - Entries sorted: 375 of 375 in the ledger; not yet sorted: 0. Corrections made after a batch was written are listed,
   with their former wordings, in the last section of this file.
 - **How a new item from a file batch enters the ledger** (Ruling 1 of
@@ -10806,6 +10806,123 @@ checked at its source when a chapter 3 statement first rests on it, beside the r
 request to Academia arises from this batch. Codex: nothing.
 
 *Batch 31, written 2026-12-09 by the Cowork sitting started on `records/cowork/progress.md` item 2 of its "Next"
+section, model `claude-opus-5-5`.*
+
+## Batch 32 — Academia's answers to the five chapter 5 questions, routed from their claim tables (Ruling 1 item 1 of the Academia procedure record)
+
+**What this batch is.** The routing of Academia's answers to the five questions written on 2026-12-11 for chapter 5
+(the elaborations and the other published facts) of the measurement-design specification, sent from
+`reading_pass/academia_question_queue.md`, by the procedure of Batches 27 to 31. Like them it is not a ledger batch: its
+heading names no research file and it has no new-item table, so the ledger script reads nothing from it. **Procedure
+only: nothing here changes a specification text or an algorithm.** **Nothing in Academia's files is fact here.** Each
+claim is checked at its source when a statement of ours first rests on it (Ruling 1 item 2; the standing file §2 item
+26). The rows below route; they do not admit.
+
+**How the questions were sent [relayed: the user's account of 2026-12-11].** Not as the queue entry's single text, but as
+five standalone texts, one per new Academia chat, run in parallel, each carrying the entry's context paragraph and fixed
+answer format with four changes; the queue entry, now under "Sent", records them. Two bear on this batch: each chat put
+its answer and sources in a folder of its own, and each answer was to end with a last line `COMPLETE`, or `INCOMPLETE:`
+with what was left out and why. **All five end with the line `COMPLETE`** [checked at the files], so no question is
+rerun.
+
+**The sources.** Placed by the user in `C:\s\ms-antigravity\academia_chat_2026-12-11\`: five folders `ch5-q1` to
+`ch5-q5`, each holding `md-ch5-question-N-claims.md` in the requested name and a `sources/` folder (27, 42, 38, 30 and
+28 files, 165 in all; papers as PDF, web pages as HTML or PDF, repository files as Python, Markdown, reStructuredText and
+TSV, and Academia's own corpus counts as text or Markdown with their scripts); no archive. **The folders against the
+tables [checked by script]:** the five tables cite 164 distinct files, every one present in its question's `sources/`
+folder; one saved file is cited by no row, `q4-gerhardt-kirsch-2024-choralbuecher-tismir.pdf`, which question 4's own
+list of sources considered marks "partial, not cited". One file departs from the requested name, its prefix written
+`Q4-` (`Q4-barthelemy-bonardi-2001-figured-bass-tonality-ismir.pdf`); rows cite it by that name. **No folder has an index
+or a checksum manifest**, so nothing establishes that a saved file is the one Academia read; the check below reaches the
+files as they now stand.
+
+**How the five tables were read (the standing file §1 item 9, "trust the tools").** A script in the device shell parsed
+every claim row; each of the 358 rows split into the eight requested columns, and none was rejected. The claim numbers
+run without gap or repeat in each report. A row has `none` as its quoted sentence exactly when its support is
+`inferred` (31 rows), as the request defines; the 27 rows on no source are all among them. The answer-in-brief sections
+were read by eye; the claim column was read where this batch names a row.
+
+**The quotation check.** A script compared each quoted sentence with its saved source after removing case, spacing and
+typographic marks, by the method of Batch 31: for a PDF, the text of the cited page (pdftotext in reading order, one text
+per page), and the whole file's text when the page does not hold it; for any other file, the whole file's text, with
+HTML tags removed. For the 36 rows on a code or text file that cite line numbers, it checked that the quotation begins
+within three lines of a cited line or inside a cited range. **Establishment of the script (#19), before its output was
+used:** (i) its first run read PDF pages with their layout kept, which interleaves the two columns of a two-column page;
+160 quotations then failed, and one of them (MD5-Q1-C1) was read at its page and found there split across the columns,
+so the script was corrected to reading order before any result was used; (ii) a negative test, in which one letter was
+changed in six quotes on six kinds of file (MD5-Q1-C1 on a PDF, MD5-Q5-C13 on an HTML page, MD5-Q1-C55 on a Python file,
+MD5-Q2-C54 on a reStructuredText file, MD5-Q2-C20 on a Markdown file, MD5-Q2-C34 on a text file), made the script report
+each as not found and left every other row's result unchanged; (iii) two matches drawn at random (MD5-Q3-C60,
+MD5-Q2-C6) were read in the text of their cited page, around the match, and agree. **Results, over the 300 rows that
+give a quotation:** 292 were found by the script on the cited page or in the cited file; 3 were found in the cited file
+on a page the row also cites (MD5-Q1-C53, MD5-Q5-C17) or names in a form the script misread (MD5-Q1-C49, whose page
+field opens with a section number); 5 were not matched by the script and were then found at their cited page by a
+search of its text, their words broken in the PDF's text layer by other matter: a table (MD5-Q3-C22), the interleaved
+second column of a Japanese paper (MD5-Q3-C15), a running header (MD5-Q4-C6), a footnote (MD5-Q4-C25), and a column break
+before the sentence's first word, which the row itself notes (MD5-Q4-C62). All 36 line citations hold, four of them at
+a second file, line or range the row cites (MD5-Q2-C73, MD5-Q5-C48, MD5-Q2-C51, MD5-Q4-C28). Each quotation is at most
+40 words once the note some rows add after it (a word count, or where a sentence breaks) is set aside. **Twenty-seven
+rows give a table, figure, docstring or file row** instead of a sentence; they are not checked here, and are checked at
+first use. **What the check reaches:** that the quoted words are in the cited file, on the cited page for a PDF and
+near a cited line for code. It does not reach whether the sentence supports the claim, which is judged at first use;
+and because it sets marks aside, a sign the text layer does not decode (the dropped ♯ Batch 31 found at MD3-Q1-C51) is
+not detected by it.
+
+**Academia's own counts.** Eight rows rest on counts Academia made itself on corpus files, saved with their scripts, not
+on a published source: MD5-Q2-C23, C34, C65, C67 and C74 (`q2-derived-corpus-checks.py` and its output, on DLC v3.2
+and *When in Rome* at `1c61fe4`) and MD5-Q3-C32, C69 and C74 (`q3-own-count-phrase-marks-script.py` and its
+output, DLC v3.2 and *When in Rome* at `1c61fe4`, run on clones Academia made). They are recorded figures under #19: a
+statement may rest on one only after it is reproduced on our held copies.
+
+**What Academia delivered, by count (counted by the script, not by hand):**
+
+| Report | claim rows | `stated` | `partly` | `inferred` | a quoted sentence | of these, on a PDF | a table or figure | on no source | naming a source not saved |
+|---|---|---|---|---|---|---|---|---|---|
+| question 1 | 62 | 49 | 6 | 7 | 47 | 43 | 8 | 4 | 0 |
+| question 2 | 75 | 57 | 11 | 7 | 65 | 38 | 3 | 6 | 0 |
+| question 3 | 79 | 66 | 9 | 4 | 68 | 55 | 7 | 4 | 0 |
+| question 4 | 88 | 77 | 6 | 5 | 76 | 70 | 7 | 5 | 0 |
+| question 5 | 54 | 36 | 10 | 8 | 44 | 38 | 2 | 8 | 0 |
+| all five | 358 | 285 | 42 | 31 | 300 | 244 | 27 | 27 | 0 |
+
+The 27 rows on no source are, by their claim column [read at its first words], Academia's record of a search that
+found nothing, a summary or consequence drawn from its other rows, or a design of its own: MD5-Q5-C21, C41 and C54
+propose designs (for harmonic rhythm, a duration-weighted calibration check, and calibration with a positional
+tolerance), proposals and not findings. Two papers question 4 names, the DLfM 2020 paper
+and Niitsuma and Saito 2007, could not be reached and are named in its list of sources considered, neither being the source of a claim row.
+
+**Where each answer bears, and contradiction.** All five answers serve chapter 5 of
+`cowork_derived_specification_measurement_design_2026_12_09.md`, not yet written, so each is read at that chapter's
+derivation. Where they bear in the layer specifications was found with `reading_pass/tools/gen_spec_index.py` (searches
+for cadence, phrase, figured, pedal, harmonic rhythm, calibrat, non-chord, suspension, section) and from §C3.1's account
+of what L3 publishes; the layer statements named are placed from the index's first lines, not read in full, except
+L3-S10 and L3-S29. Contradiction was judged against the statements read this sitting: of the
+measurement-design file, §C3.1 with its (a), M-S24, §0's *phrase boundary*, M-S3 (e) as amended (§C4.3), §C4.1, and
+the open questions of §C3.3 and §C4.4;
+of L3, L3-S10 and L3-S29. A search of the measurement-design file for "calibrat" found no statement, and a search of the
+ruled grading conventions (`docs/rules/gate_and_preset_policy.md` lines 175 to 313) for cadence, phrase, non-chord,
+suspension, pedal, figured, calibration, harmonic rhythm, bass, quality and section found no convention on grading these
+facts. No other statement was read. The answers are Academia's, relayed.
+
+| Report | The question | The answer in one sentence | Sources it rests on, and saved | Bears on | Contradiction |
+|---|---|---|---|---|---|
+| MD5-Q1 | Non-chord tones: what is counted and reported, a correct note given the wrong type; corpora annotated note by note and their agreement; the DCML changes and pedal marks | Seven symbolic studies grade non-chord tones as discrete events (the note, a voice in a slice, the sonority, or a label window), none by duration, reporting precision, recall and F1 for a binary class or per-type accuracy and F1, a wrongly typed note counting as a full error and no study publishing a confusion table or partial credit; two corpora are annotated by hand note by note (the Classical NCT Dataset of Takahashi and others 2026, 57 RWC pieces, and the Bach-chorale set of Illescas and others), neither reporting agreement between annotators; the DCML standard writes suspensions, retardations and added or missing tones as intervals above the root in parentheses and pedal points as `X[ … ]`, excludes passing and neighbour tones and other ornaments, and the one study using its marks as targets (McLeod and Rohrmeier) grades them per label window, not per note | 27 saved files, among them Ju and others 2017, Uehara and Tojo 2025, Kröger and others 2008, Hu and Arthur 2021, Illescas and others 2011 and Illescas 2016, Rizo, Illescas and Iñesta 2016, Takahashi and others 2026, McLeod and Rohrmeier 2024 (author manuscript), Finkensiep and others 2025, Neuwirth and others 2018, Hentschel and others 2021 and 2026, the DCML standard's pages at commit 7b85a06, a DCML harmony file, and the ms3, music21, AugmentedNet, harmonic-inference and GNN code records; all saved | chapter 5's elaborations part, which §C3.1 (a) and M-S24 (e) hand to it; L2-S8 (the elaboration relations admitted) and L2-S9 (an assignment per event per span); L3-S5 (ii); the chapter 5 census (the DCML `changes` and pedal columns) | none. **Three points for chapter 5** [reading]: (a) the DCML marks cover suspensions, retardations, added and missing tones and pedal points, so the passing and neighbour relations L2-S8 admits have no ground truth in the DCML corpora, and whether either hand-annotated note-level corpus is held is not established (neither is in the census's list); (b) the unit (note, onset or duration) and whether a wrongly typed elaboration earns anything are chapter 5's to state, published practice giving no partial credit; (c) a DCML label written anew where a suspension resolves is already one span on the shares that do not change (§C3.1 (a)), so chapter 5 grades the suspension itself, not the second label |
+| MD5-Q2 | Cadences: place and tolerance, which moment is the place, type graded exactly or with partial credit, agreement between annotators, what the DCML standard and RomanText say | No symbolic study found matches predicted cadences to annotated ones as events within a tolerance: they classify each beat, onset or note at the arrival and report F1, the type as an exact class (per-class or macro F1; one confusion table, Sears 2016, for clustering known cadences), with no partial credit and no grading of the DCML half-cadence subtypes; agreement is measured only as raw percentages (de Clercq 2015, over 95 % on about a tenth of 371 Bach chorales with the place fixed by the fermata; Brown, Tan and Lin 2021, 69 of 70 half cadences against a published list and 60 % against the Annotated Mozart Sonatas on one movement), none corrected for chance; the DCML standard writes the cadence on the ultima, at its completion when the ultima is suspended, with `}` at the structural position, and RomanText has no cadence syntax, *When in Rome* naming cadences only in free-text `Note:` lines | 42 saved files, among them Bigo and others 2018, Karystinaios and Widmer 2022 and 2024, Karystinaios, Foscarin and Widmer 2024, Karystinaios and others 2025 and 2026, Giraud and others 2015, Hernandez-Olivan and others 2023, Sears 2016 and Sears and others 2018, de Clercq 2015, Brown, Tan and Lin 2021, Raz, Chawin and Rom 2021, Hentschel and others 2021 and 2025, Hentschel, Neuwirth and Rohrmeier 2021, Visscher and Wiering 2024, van Kranenburg and Karsdorp 2014, Tymoczko and others 2019, the DCML standard at commits 7b85a06 and a125fc6 with two live pages, the Mozart sonatas' cadence README, the *When in Rome* syntax guide and converter, the ms3, music21, `mir_eval`, CADET and AnalysisGNN code, and Academia's own corpus count with its script; all saved | chapter 5's cadence part; L3-S15, L3-S16, L3-S17 and L3-S19 (a cadence published at a decided phrase end, as its defining features, its type a view under a declared vocabulary); L3-S10 (the cadential arrival and the phrase end as two positions); M-S3 (e) as amended | none. **Four points for chapter 5** [reading]: (a) L3-S10 places the arrival at the start of the L2 span sounding at the phrase's end, which for a suspended ultima comes before the DCML cadence label, written at the completion: the alignment is chapter 5's to state; (b) no published tolerance or partial credit between types is there to adopt, so both are chapter 5's to state; (c) RomanText carries no typed cadences, so *When in Rome* gives at most untyped phrase boundaries; which held corpora outside DCML carry cadences (`algomus-data` among them) is seen at the listing only (the census note in `records/cowork/progress.md`); (d) the DLC figure of C23 (79.8 % of 9,662 cadence labels on the label carrying `}`) is Academia's own count (#19, above) |
+| MD5-Q3 | Phrase ends and sections: boundary grading and tolerance, elided and nested phrases, section boundaries and labels and their hierarchy, agreement between annotators, what the DCML phrase marks and RomanText's `\|\|` denote | Symbolic studies grade phrase boundaries per note event by precision, recall and F1, with tolerances of none, one or two notes (newer polyphonic work one beat and one bar, or a per-measure hit rate), assume phrases do not overlap, and grade no elided phrase end as a case of its own; section boundaries are graded within a window of bars (at most three measures in Allegraud and others 2019, 32 Mozart quartet movements), labels as per-label F1 over time and hierarchies by tree edit distance (Gotham and Ireland 2019); agreement on scores is measured for melodies, makam, jazz, GTTM grouping, sonata-form sections and fugue subjects, not for the DCML or *When in Rome* phrase marks; the DCML `}` stands on the structural ending, `}{` marks one event ending a phrase and beginning the next, and the material between `}` and the next `{` belongs to the preceding phrase (the 2021 Mozart paper calls it part of neither), while RomanText's `\|\|` marks a phrase boundary with no time of its own, music21 storing it at the preceding chord's offset and the *When in Rome* tutorial also writing it before a pivot | 38 saved files, among them Thom, Spevak and Höthker 2002, Pearce, Müllensiefen and Wiggins 2010, Rodríguez-López and Volk 2012 and 2015, Rodríguez-López, Volk and Bountouridis 2014, Rodríguez-López 2016, Bozkurt and others 2014, Hamanaka, Hirata and Tojo 2007 and 2014, Hernandez-Olivan and Beltran 2026, Allegraud and others 2019, Giraud and others 2015, Gotham and Ireland 2019, Devaney and others 2015, McFee and others 2017, Smith and others 2011, Nieto and others 2014, Neuwirth and others 2018, Hentschel, Neuwirth and Rohrmeier 2021, Hentschel and others 2025, Tymoczko and others 2019, the DCML standard at commits 7b85a06 and 17cc364 with two live pages, the *When in Rome* syntax guide, the music21, dimcat and `mir_eval` code, and Academia's own count with its script; all saved | chapter 5's phrase and section parts; L3-S8, L3-S9 and L3-S10 (the phrase reading, its evidence, the phrase end and the arrival); L3-S22, L3-S23 and L3-S24 (the nested section grouping and what is published of it); §0's *phrase boundary* and M-S3 (e) as amended | none: M-S3 (e) as amended reads `\|\|` by its place in the line and sets a pivot's `\|\|` apart, which is the use the tutorial and Academia's count of 92 of 4,758 tokens before a pivot concern. **Three points for chapter 5** [reading]: (a) the tolerance and its unit, and how an interlocking `}{` and the material between `}` and the next `{` are counted, are chapter 5's to state, published practice handling neither; (b) L3-S22's nested grouping meets published practice only as tree edit distance or level-by-level scoring; (c) the counts of C32, C69 and C74 are Academia's own (#19, above) |
+| MD5-Q4 | The bass note and the quality as facts of their own; a quality differing by an added seventh or an extension; vocabularies; figured-bass programs graded against a composer's figures; figures compared with Roman numerals | Most symbolic studies grade the bass as an inversion class relative to the root and a few as a spelled pitch (AugmentedNet; BACHI, which reports 77.0 % on the DCML and *When in Rome* corpora after converting them with music21); a quality differing by an added seventh is counted wrong in most, with reduced credit in McLeod and Rohrmeier and in Masada and Bunescu; vocabularies are triads, sevenths and augmented sixths, ninths kept out; one figured-bass evaluation was found (Ju and others 2020, 120 Bach chorales with Bach's figures, per note-onset slice, figures equal when musically equivalent under rules after Arnold, 85.9 % at best against 3 % for exact strings); no study compares figures with Roman-numeral annotations of the same music, though the data for it exist (the DCML Corelli corpus, Beyond Ba(t)ch) | 30 saved files, among them Chen and Su 2018, Micchi, Gotham and Giraud 2020, Nápoles López and others 2021, Karystinaios and Widmer 2023, McLeod and Rohrmeier 2021, McLeod and others 2022, Masada and Bunescu 2019, Condit-Schultz and others 2018, Pauwels and Peeters 2013, Yao and others 2026, Tymoczko and others 2019 and 2024, Gotham and others 2023, Ju and others 2020, Ju 2021, Gerhardt and others 2026, Menke and others 2026, Barthélemy and Bonardi 2001, Wead and Knopke 2007, Trouwen, Lim 2026, the Mein Bach report of 2006, the MIREX 2021 page, the DCML Corelli page, and the ms3, `mir_eval` and harmonic-inference code; all saved | chapter 5's bass, quality and figured-bass parts; M-S24 (quality and inversion as components, the chord share); L3-S3 and L3-S4 (the bass note as the chord member L2's figure names); L3-S25, L3-S28 and L3-S29 (the figured bass L3 publishes; the comparison with the composer's figures is the measurement layer's act); OQ-L3-7; the held `corpora/gt/Bach_chorale_FB` (BCFB) | none: L3-S29 assigns the comparison with the composer's figures to the measurement layer, which is what the question asks about. **Three points for chapter 5** [reading]: (a) M-S24 already counts quality and inversion as components of the label; what chapter 5 adds for the bass note and the quality as facts of their own, and whether a quality differing by an added seventh earns anything there, is chapter 5's to state; (b) BCFB is held at the files of its release v2.0 (the clone stands one commit after the tag `v2.0`, a commit changing only the README), which the README describes as all 139 chorales, of which Ju and others 2020 used 120 [checked at the clone and the README by the chapter 5 sitting started 14:57; M-S42 (c)]; (c) the equivalence rules for figures (C51 to C54) are one study's, checked at first use |
+| MD5-Q5 | The harmonic rhythm as a fact of its own; calibration where several readings are acceptable, and how a probability spread over readings is weighted by duration; calibration of event probabilities when the place may be slightly off | No study on symbolic scores grades an analysis program's harmonic rhythm against an annotation as a quantity of its own (AugmentedNet's harmonic-rhythm output is scored per time step, mixing rate with placement; symbolic generation compares distributions of chord durations), and the annotated rate depends on the standard; no music study found checks calibration where several readings are acceptable or with a positional tolerance, the nearest practice being outside music (calibration against the majority label, against labels drawn by the annotators' shares, or against the annotators' distribution, calibrating against the majority penalising a model that reproduces human disagreement; object detection's overlap threshold; meteorology's time neighbourhood), and Academia proposes designs of its own (C21, C41, C54) | 28 saved files, among them Micchi, Gotham and Giraud 2020, Karystinaios and Widmer 2022 and 2023, Nápoles López and others 2021, Nápoles López 2022, Devaney and others 2015, Gotham and others 2023, Hentschel and others 2026, Korzeniowski and Widmer 2018, Pauwels and others 2019, Koops and others 2019, Xi and McFee 2021, Wu and others 2020 and 2021, Müller and Chiu 2024, Baan and others 2022, Wright and Augenstein 2025, Küppers and others 2020, Tan, Addison and Li 2026, Tao and others 2026, Duc, Saito and Seko 2013, a survey of generation metrics, the DCML tutorial page, and the ms3, `mir_eval` and harmonic-inference code; all saved | chapter 5's harmonic-rhythm and calibration parts; L3-S30 (the harmonic rhythm L3 publishes, per bar and per phrase unit); L2-S40 and L3-S32 (the mass each reading carries); OQ-L2-14; M-S15 (the acceptable readings of a moment) | none. **Two points for chapter 5** [reading]: (a) which recorded reading or readings a mass is checked against, where M-S15 records more than one, is chapter 5's to state, and the published policies outside music differ on it; (b) C21, C41 and C54 are Academia's proposals, not findings |
+
+**What follows from this batch.** Chapter 5 can be derived with these answers as its independent sources, each claim
+checked at its source when a chapter 5 statement first rests on it, beside the census of
+`records/cowork/measurement_design_ch5/`. Before a statement rests on one of Academia's own counts, the count is
+reproduced on our held copies. No further request to Academia arises from this batch. Codex: nothing.
+
+*Former wording of the Counts section's first item, kept (2026-12-11, before Batch 32): its opening read "Batches
+sorted: 31 (" and its last clause ended "Batch 31, Academia's answers to the four chapter 3 questions routed from their
+claim tables, one routing row each, no ledger entry)." Kept here, not in the Counts section, so that no line above a
+batch heading moves.*
+
+*Batch 32, written 2026-12-11 by the Cowork sitting started on `records/cowork/progress.md` item 2 of its "Next"
 section, model `claude-opus-5-5`.*
 
 ## Corrections of 2026-12-05, former wordings kept

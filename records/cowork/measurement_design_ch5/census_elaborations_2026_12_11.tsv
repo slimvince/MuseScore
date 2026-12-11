@@ -1,0 +1,55 @@
+corpus	files	label_rows	rows_changes	tok_above	tok_below	tok_octave	tok_added	tok_missing	tok_member	tok_other	rows_pedal	labels_opening_pedal	labels_closing_pedal	other_values
+ABC	70	28089	2832	2905	224	386	353	0	187	1	2616	345	347	#8=1
+bach_chorales	no harmonies folder
+bach_en_fr_suites	89	11312	884	774	97	268	55	0	0	2	760	89	89	8=2
+bach_solo	68	7181	556	704	32	22	1	0	1	4	259	23	23	1=4
+bartok_bagatelles	14	1191	714	108	136	588	99	0	143	21	36	5	5	#8=12;1=1;b8=8
+beethoven_piano_sonatas	64	21963	2722	2754	410	661	144	0	190	0	2474	239	239	-
+c_schumann_lieder	12	1326	202	202	34	75	16	0	2	0	248	35	35	-
+chopin_mazurkas	55	9125	2059	1622	228	822	17	0	122	2	1458	163	163	#8=1;1=1
+corelli	149	14314	2060	1738	39	479	7	1	0	5	16	2	2	5=3;v5=2
+couperin_clavecin	9	717	130	114	11	38	0	0	2	1	15	3	3	b8=1
+couperin_concerts	84	8755	415	365	8	129	0	0	0	0	56	7	7	-
+cpe_bach_keyboard	66	11191	1253	1281	216	139	25	0	56	11	525	79	79	3=1;5=1;b8=9
+debussy_suite_bergamasque	4	1013	229	115	20	0	123	0	4	0	62	10	10	-
+dvorak_silhouettes	12	1539	160	122	5	55	31	0	4	0	375	41	41	-
+frescobaldi_fiori_musicali	48	5318	915	1003	21	109	9	0	0	0	132	17	17	-
+grieg_lyric_pieces	66	8236	2236	1128	239	881	451	0	194	8	1785	210	210	#8=1;b8=7
+handel_keyboard	6	350	19	23	0	4	0	0	0	0	15	3	3	-
+jc_bach_sonatas	29	5063	517	633	70	62	42	0	15	0	436	56	56	-
+kleine_geistliche_konzerte	55	11709	1142	1294	6	73	22	0	0	0	23	5	5	-
+kozeluh_sonatas	49	16598	1283	1521	157	134	135	0	89	0	4797	583	583	-
+liszt_pelerinage	19	5070	1355	797	213	411	213	0	110	8	1465	108	108	b8=8
+mahler_kindertotenlieder	5	595	149	64	29	63	11	0	23	4	158	20	20	#8=1;^8=3
+medtner_tales	19	6508	1760	1001	235	740	95	0	241	4	573	51	51	#8=1;b8=3
+mendelssohn_quartets	24	14758	1917	1915	129	546	119	0	65	5	1502	169	169	#8=1;1=3;b8=1
+monteverdi_madrigals	19	3289	414	407	9	34	62	0	0	0	121	22	22	-
+mozart_piano_sonatas	54	15272	1733	2342	228	222	18	0	140	4	1194	151	151	1=3;v5=1
+pergolesi_stabat_mater	7	1189	206	208	28	37	18	1	7	0	43	6	6	-
+peri_euridice	6	2884	334	348	11	19	17	0	0	0	6	2	2	-
+pleyel_quartets	6	1567	211	243	34	25	20	0	13	3	116	12	12	b8=3
+poulenc_mouvements_perpetuels	3	278	156	78	40	107	10	0	0	0	0	0	0	-
+rachmaninoff_piano	22	1141	258	106	33	90	38	0	38	2	73	14	14	#8=1;b8=1
+ravel_piano	3	861	446	50	20	220	234	0	67	8	109	17	17	#8=8
+scarlatti_sonatas	69	12490	1668	1933	103	249	191	0	10	4	466	44	44	3=1;5=1;b8=2
+schubert_winterreise	48	6200	1142	1216	90	246	82	0	68	0	904	104	104	-
+schulhoff_suite_dansante_en_jazz	6	488	382	74	61	351	65	0	59	2	7	3	3	#8=1;^#8=1
+schumann_kinderszenen	13	948	166	138	15	56	8	0	2	0	126	19	19	-
+schumann_liederkreis	12	892	152	143	8	29	17	0	12	2	131	24	24	#8=2
+sweelinck_keyboard	1	501	24	23	0	2	2	0	0	0	15	1	1	-
+tchaikovsky_seasons	12	3059	714	554	209	142	44	0	52	0	526	58	58	-
+wagner_overtures	2	1433	335	181	57	107	3	0	52	1	196	8	8	#8=1
+wf_bach_sonatas	9	1753	226	224	27	51	4	0	8	0	109	19	19	-
+when_in_rome	no harmonies folder
+
+when_in_rome_folder	files	files_with_pedal	pedal_lines	add	no	sharp_flat	Cad64	V54	54_other	fig_9	fig_11_13
+Chamber_Other	197	0	0	1946	1453	0	154	0	0	1	0
+Early_Choral	560	30	35	0	1	2	54	0	0	3	0
+Keyboard_Other	262	29	74	9053	4731	15	605	1	0	71	0
+OpenScore-LiederCorpus	179	26	43	31	102	12	128	24	1	88	0
+Orchestral	2	1	13	0	10	2	0	0	0	3	0
+Piano_Sonatas	297	84	273	4509	2782	80	1959	0	0	87	0
+Quartets	106	11	41	2342	1503	11	769	0	0	32	0
+Tests	2	1	1	0	0	0	0	0	0	1	0
+Variations_and_Grounds	58	0	0	4	23	1	225	10	0	51	0
+(all)	1663	182	480	17885	10605	123	3894	35	1	337	0

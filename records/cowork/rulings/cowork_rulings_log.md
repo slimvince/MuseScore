@@ -2185,3 +2185,92 @@ put in chat as well. What is ratified is the terms as §C4.1 lists them; the cou
 **Algorithm:** none.
 
 *Provenance:* the entry of 12:39; §C4.1 of the specification file named above (not in git).
+
+## 2026-12-11, 17:38: question 1 of the chapter 5 ratification surface (bass notes with no written figure, M-S43 (b))
+
+The question, put in plain text as question 1 of
+`ratification_surfaces/cowork_measurement_design_chapter5_portion1_ratification_surface_2026_12_11.md`: A, leave a
+bass note with no written figure outside the graded duration of the figured-bass shares and publish its duration per
+piece and per corpus; B, read every unfigured bass note as 5/3; or C, as A, with a side share over unfigured bass notes
+read as 5/3, marked as resting on a rule of ours. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. M-S43 (b) of `cowork_derived_specification_measurement_design_2026_12_09.md` stands as derived:
+an unfigured bass note is outside the graded duration (read under M-S16 (c)), its duration published; the measurement
+supplies no figure there. Applied to M-S43 (b), its *Status* and its *Falsifier* in the specification file, each former
+wording kept where the file keeps one. No ratified rule of chapters 1 to 4 is amended.
+
+**Algorithm:** none of the analysis. The ruling decides which stretches the figured-bass shares are taken over; those
+shares can stop the adoption of fitted weights only if the widening of M-S20 (b) is ratified under question 3. The
+method currently decided is the one the standing file's section 3 states (the five specification files at the blobs of
+commit `f1787735cb…`), with the rulings of 2026-12-09, 21:55 and 2026-12-11, 12:33.
+
+*Provenance:* the chat of 2026-12-11 from 17:31; the surface named above, as checked and corrected by the Cowork
+session started 17:31; chapter 5 of the specification file (neither yet in git).
+
+## 2026-12-11, 17:39: question 2 of the chapter 5 ratification surface (grading against the labels' marks under OQ-L2-13's interim, M-S44 (f))
+
+The question, put in plain text as question 2 of
+`ratification_surfaces/cowork_measurement_design_chapter5_portion1_ratification_surface_2026_12_11.md`: which reading of
+the interim ruled for OQ-L2-13 on 2026-10-05 (Ruling 3 of `cowork_rulings_2026_10_05_l2_fit_sitting.md`) holds for
+grading the analysis's elaboration assignments against the marks annotators write. A, the first reading (marks written
+in the chord labels are grading "through the chord labels", so M-S45 and M-S46 stand against DCML; RomanText `Pedal:`
+lines, written outside the labels, are not graded); B, the first reading, and the interim widened to RomanText pedal
+lines; C, the second reading (the assignments graded only by what they do to the chord; M-S45 and M-S46 do not stand).
+Cowork recommended B.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. The first reading of the interim holds: grading the analysis's assignments against the DCML
+changes and pedal marks and against RomanText's bracketed notes, `V54` and `9` figures is grading through the chord
+labels. The interim's grading half is widened to RomanText's `Pedal:` lines; its rule for the fit (*"any counted table
+touching chord tones and elaborations is counted from roles derived from the chord labels"*) is unchanged, and
+OQ-L2-13 stays open. M-S45 and M-S46 stand as written. Applied in
+`cowork_derived_specification_measurement_design_2026_12_09.md` to M-S44 (f), the *Status* lines of M-S44, M-S45 and
+M-S46, and the chapter's banner, each former wording kept. **Owed to the next dispatch:** one sentence beneath OQ-L2-13
+in `cowork_derived_specification_l2_2026_10_10.md`, after the interim's quotation, recording that on 2026-12-11, 17:39
+the user widened the interim's grading half to RomanText `Pedal:` lines (M-S44 (f) of the measurement-design
+specification), its rule for the fit unchanged.
+
+**Algorithm:** no ratified statement of the analysis's algorithm changes, and the fit's objective and the interim's
+rule for the fit are unchanged. The ruling decides that M-S45 and M-S46 exist, so their values can stop the adoption of
+fitted weights if the widening of M-S20 (b) is ratified under question 3. The method currently decided is the one the
+standing file's section 3 states (the five specification files at the blobs of commit `f1787735cb…`), with the
+rulings of 2026-12-09, 21:55 and 2026-12-11, 12:33.
+
+*Provenance:* the chat of 2026-12-11 from 17:31; the surface named above, as checked and corrected by the Cowork
+session started 17:31; chapter 5 of the specification file (neither yet in git).
+
+## 2026-12-11, 17:40: ratification of chapter 5's first portion and the elaborations (question 3 of the surface)
+
+The question, put in plain text as question 3 of
+`ratification_surfaces/cowork_measurement_design_chapter5_portion1_ratification_surface_2026_12_11.md`: A, ratify §C5.1
+to §C5.12 of `cowork_derived_specification_measurement_design_2026_12_09.md` as checked and corrected, with the rulings
+of 17:38 and 17:39 and with the named rules and readings; B, ratify without the widening of M-S20 (b); C, ratify the
+first portion only and hold the elaborations for another check; D, do not ratify. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ratified:** A. Statements M-S40 to M-S46 as written, M-S43 (b) as ruled at 17:38 and M-S44 (f) as ruled at
+17:39; the new terms of §C5.1 and §C5.7, to be moved to §0; the open questions OQ-M9 to OQ-M12; the comparisons of
+§C5.4 and §C5.10 and the audit questions of §C5.5 and §C5.11, for the audit phase; the census scripts and outputs in
+`records/cowork/measurement_design_ch5/`; and the check records of §C5.6 and §C5.12. With it, named in the surface and
+ratified with the chapter: the widening of M-S20 (b) (the chapter's banner: every agreement value of chapter 5 that
+carries an uncertainty range is reported for a fitted model, and a fall beyond its uncertainty stops the adoption of
+fitted weights; durations, classes and tables stop nothing); the widening of M-S15 (b) at a cadential six-four and the
+choice among readings (both M-S45 (f)); the refinement of M-S11 (M-S45 (c)); and the readings the surface lists in
+question 3 (M-S41 (c) and (d), M-S42 (c), M-S43 (d), M-S44 (d), M-S45 (a), (b), (c) and (h), M-S46 (c)). Carried, not
+decided: OQ-M9 to OQ-M12, the audit questions, the readings left to each corpus's reader, and the two wording matters
+the surface names. Applied to the two status banners of chapter 5, each former wording kept; the move of the terms to
+§0 enters the file by an edit list applied by Claude Code (the standing file §2 item 1). Chapter 5's second portion may
+now be designed on chapters 1 to 4 and this portion.
+
+**Algorithm:** no ratified statement of the analysis's algorithm changes, and nothing is added to what L2's fit aims at
+(M-S20 (a)). The widening of M-S20 (b) bears on the method through which fitted weights are adopted; recorded in the
+standing file's §3. No running measurement tool, gate, committed reference or ruled convention changes now. The method
+currently decided is the one the standing file's section 3 states (the five specification files at the blobs of
+commit `f1787735cb…`), with the rulings of 2026-12-09, 21:55, 2026-12-11, 12:33 and this one.
+
+*Provenance:* the chat of 2026-12-11 from 17:31; the surface named above, as checked and corrected by the Cowork
+session started 17:31; chapter 5 of the specification file (neither yet in git).

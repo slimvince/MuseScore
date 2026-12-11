@@ -9,8 +9,11 @@
 > rulings of 21:55 and 21:58 (the same log; surface
 > `ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md`). Chapter 4 (the
 > ceiling) is RATIFIED by the user, 2026-12-11, 12:39, with the rulings of 11:30, 12:31, 12:33 and 12:38 (the same log;
-> surface `ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md`); chapters 5
-> and 6 are not written.** *Former wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
+> surface `ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md`); the first portion of chapter 5
+> (the bass note, the quality and the figured bass, §C5.1 to §C5.6) is DERIVED and CHECKED by a fresh reader, with
+> every finding answered (§C5.6), and NOT RATIFIED; its elaborations (§C5.7 to §C5.12) are DERIVED and CHECKED by a
+> fresh reader, with findings open (§C5.12), and NOT RATIFIED;
+> its other portions and chapter 6 are not written.** *Former wording, kept:* "(…); chapters 5 and 6 are not written." *Earlier wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
 > chapters 4 to 6 are not written." *Earlier wording, kept:* "(…); chapters 3 to 6 are not written." *Earlier wording,
 > kept:* "Chapter 2 (the common rules of every measurement) is DERIVED and NOT RATIFIED; chapters 3 to 6 are
 > not written." *Earlier wording, kept:* "Chapter 1 (the ground truth) is
@@ -2188,3 +2191,1105 @@ anything changed. The text above is the corrected text; the versions checked are
   statements it applies; carried with the whole-file reserved-word finding. M-S28 (f)'s question, whether the pivot's
   widening reaches the whole label, was put to the user with the ratification surface and ruled "B" (12:33). Whether M-S36 (c)'s corrected corpus file fits
   convention 1 (iii) (the second reader, not checkable in its folders): ruled at 10:41, not reopened here.
+
+## Chapter 5. The other published facts
+
+> **STATUS OF THIS CHAPTER: its first portion (§C5.1 to §C5.6: the bass note, the quality and the figured bass) and
+> the elaborations (§C5.7 to §C5.12) are RATIFIED, ruled "A" by the user on 2026-12-11, 17:40 (the rulings log), with
+> M-S43 (b) ruled "A" (17:38) and M-S44 (f) ruled "B" (17:39). The second portion (phrase ends, the cadence and its
+> type, the grouping into sections) and the third (the harmonic rhythm and the calibration of the published
+> uncertainty) are not written.** *Former wording of the first two sentences, kept:* "its first portion (§C5.1 to §C5.6:
+> the bass note, the quality and the figured bass) is DERIVED and CHECKED by a fresh reader (§C5.6), every finding
+> answered; it is NOT RATIFIED. The elaborations (§C5.7 to §C5.12) are DERIVED and CHECKED by three fresh readers in
+> turn, every finding answered (§C5.12); NOT RATIFIED." Cowork, 2026-12-11 (Stockholm), model
+> `claude-opus-5-5`, the deriving sitting started 14:57 on `records/cowork/progress.md` ("Next", item 1) at
+> `refs/heads/master` = `fdbce9ea8c`.
+>
+> **Why the chapter is cut into portions.** Chapter 5 covers eight facts, with Academia's five answers as its
+> independent sources (Batch 32 of `reading_pass/research_sorting.md`), which is more than one sitting derives with
+> each claim checked at its source. The granularity ruling's surface (§1 item 1 of
+> `ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md`) lets a chapter be split at that
+> chapter without a new ruling. The order: the facts of one chord first, closest to M-S24; then the events of the
+> phrase and the form; the harmonic rhythm and the calibration last, since the calibration reaches every fact the
+> other portions define.
+>
+> **Documentation and algorithm, kept apart.** This chapter specifies a portion of the measurement layer: how the bass
+> note, the quality and the figured bass the analysis publishes are graded. **It changes no ratified statement of the
+> analysis's algorithm**; through the widening of M-S20 (b) below, it bears on which fitted weights are adopted. None of
+> its rules changes the share L2's weights are fitted to (M-S20: the acceptable share of the whole label) [reading:
+> M-S40 to M-S43 add shares beside the label's components and change none of them]. The decided method stays the five
+> specification files at the blobs of commit `f1787735cb…` (the standing file §3). It changes no running measurement
+> tool, gate or committed reference. **A named widening of M-S20 (b), ratified with the chapter:** every agreement value
+> the chapter defines, each of which carries an uncertainty range, is added to the values reported for a fitted model,
+> so that a fall beyond its uncertainty range stops the adoption of fitted values as a fall of chapter 2's values does;
+> the durations, classes and tables the chapter publishes are reported beside them and stop nothing. M-S20 (b) lists
+> what chapter 2 could name, and #15 asks for the full output surface (finding 18 of §C5.12). The widening adds no term
+> to M-S20 (a)'s objective and changes no value the fit produces; **it can stop the adoption of a set of fitted weights,
+> so through M-S20 it bears on which weights the decided method adopts** [reading]. M-S45 and M-S46 stand under
+> OQ-L2-13's interim as the user ruled on 2026-12-11, 17:39 (M-S44 (f)), and are among those values. *Former wording,
+> kept:* "Under the second reading of OQ-L2-13's interim (M-S44 (f)), M-S45 and M-S46 would not stand unless the user
+> widens the interim to them, and would then not be among those values."
+>
+> **How the first portion was derived (the blind-derivation rule, as the rulings log's entry of 2026-12-09, 09:33
+> applies it).** Read before the statements were written: the ten conventions (`docs/rules/gate_and_preset_policy.md`
+> lines 175 to 313); of this file §0, M-S1, M-S2, M-S9, M-S10, §C2.1, M-S11 to M-S17, §C3.1, M-S23 to M-S25 and M-S30;
+> Academia's answer to question 4 (`C:\s\ms-antigravity\academia_chat_2026-12-11\ch5-q4\md-ch5-question-4-claims.md`),
+> routed in Batch 32, with its saved sources where a statement says [checked]; the DCML standard's reference page
+> (*Pedal points*, *Ninth chords*) and tutorial page and the ms3 manual as saved in `ch5-q1\sources\` of the same
+> folder; L3-S3 to L3-S5 and L3-S25 to L3-S29 of the L3 specification with OQ-L3-14; the rows N-247 and N-203 of the
+> research sorting and the chapter 5 file of the measurement list; the READMEs of the held BCFB, Corelli, Couperin
+> Concerts and Peri corpora; and the censuses in `records/cowork/measurement_design_ch5/` (the two this sitting added
+> are named in §C5.1). **Declared:** none of today's measurement design was opened before the statements were written;
+> the comparison (§C5.4) was written after them.
+>
+> **Labels** as in the file's banner: [checked] read at the object named by this sitting; [relayed] taken from a record
+> not re-read at its home; [reading] this sitting's inference, the user's to correct.
+
+### C5.1 What this chapter settles, and what it leaves
+
+Chapter 5 grades the facts the analysis publishes beside the chord root, the Roman numeral and the local key (chapter
+3), and for each fact states whether any held corpus annotates it (the granularity surface's §1 item 2). Its first
+portion, here: the bass note as a fact of its own (M-S40); the quality, with what a difference of a seventh alone earns,
+the qualities the analysis cannot write, and the ninth (M-S41); and the figured bass graded against the figures written
+in the score: what that reference is (M-S42) and how it is compared (M-S43). The elaborations (§C3.1, M-S24 (e), M-S30
+(a)) are graded in §C5.7 to §C5.12; this portion hands them the ninth (M-S41 (d)) and the pedal point (M-S40 (f)). The
+second portion grades phrase ends, the cadence and its type, and the grouping into sections; the third, the harmonic
+rhythm and the calibration of the published uncertainty.
+
+**What the decided method publishes, which these rules grade.** Beside L2's chord, L3 publishes a chord symbol whose
+quality is L2's quality field carried unchanged (L3-S3) and whose bass note is the chord member L2's figure names,
+spelled: the structural bass, not the lowest sounding pitch (L3-S4). For an augmented sixth it publishes the quality
+and the bass with a named reason in place of a root (L3-S5 (i)); suspensions, retardations and sounding ninths are not
+in the chord (L3-S5 (ii)). It publishes two figured basses, named apart: the span figure, per harmonic span the
+intervals of L2's chord above the structural bass, with the figures of the events L2 assigns as a suspension or an
+appoggiatura and of their resolutions, and, where the lowest sounding pitch of a slice has as its witness an event L2
+assigns as a pedal point, that event as the bass of the figures while it sounds (L3-S25);
+and the continuo-grain figure, under every bass note, passing bass notes included, the spelled intervals above the
+lowest sounding pitch that L1 publishes at every slice, one figure for each slice while a bass note is held (L3-S28).
+Both are written with accidentals relative to the key signature in force (L3-S26) and published in full, an
+abbreviation being a view under a declared convention (L3-S27). L3 never reads the composer's figures; a comparison
+with them is the measurement layer's act (L3-S29) [checked at the L3 specification].
+
+**Which held corpora carry these facts** [checked:
+`records/cowork/measurement_design_ch5/census_chapter5_marks_2026_12_11.tsv`, `census_chord_types_2026_12_11.tsv` and
+`census_figures_2026_12_11.tsv` in the same folder, each from the script beside it; the second and third added by this
+sitting, the third cross-checked by hand on one file of each kind]. The bass note and the quality: in each held DCML
+corpus with harmony tables a label writes both, through its numeral, its quality signs and its inversion figure (the
+tables' `chord_type` and `figbass` columns); the label rows with no chord type are counted in the census as `(none)`.
+*When in Rome*'s RomanText labels write both the same way (MD5-Q4-C11). The figured bass: written figures are held in
+BCFB (the Bach Chorales Figured Bass dataset; all 143 MusicXML files of its master folder) and in the `chords/` tables
+of three DCML corpora, Corelli's trio sonatas (all 149 files), Couperin's *Concerts* (82 of 91 files) and Peri's
+*Euridice* (all 6 files); no other held DCML corpus has them, and of the other held corpora searched only ChoCo's
+OpenScore copy holds figures, in one song (M-S42 (c)). Not all of them meet M-S9's provenance rules (M-S42 (b), (c)).
+The DCML `figbass` column is not a figured bass (M-S42 (d)).
+
+**Terms this portion adds** (to be moved to §0 at its application, as chapter 4's were): *bass-note share* (M-S40);
+*triad-reduced quality share* (M-S41); *written figures* (M-S42); *figure stretch*, *spelled figure share*,
+*figure-number share* (M-S43).
+
+### C5.2 The statements of the first portion
+
+**M-S40. The bass note is graded as a fact of its own: the spelled pitch of the chord member the label puts in the
+bass, compared over duration, with its pitch class beside it.**
+- (a) *The two values.* On the analysis's side, the bass note L3 publishes: the chord member L2's figure names, spelled
+  (L3-S4); for an augmented sixth, the spelled bass L3 publishes without a root (L3-S5 (i)). On the ground truth's side,
+  the chord member the label's inversion names, spelled from the label's root and quality as read under M-S23 (a), and
+  not the lowest sounding pitch. The DCML standard writes the inversion as a figure on the numeral (`6` and `64` for
+  triads; `7`, `65`, `43` and `2` for seventh chords), which the corpus tables carry in their `figbass` column and which
+  is *"decisive for which chord tone is in the bass"* [checked: `q1-ms3-44852c7-docs-manual-index.md`, *figbass*];
+  RomanText writes the same figures after the numeral (MD5-Q4-C11). A bass column a program derives from the label (the
+  ms3 tables' `bass_note`, a scale degree [checked: the same manual, *bass_note*]) is a program's reading, used only
+  after M-S23 (c)'s check.
+- (b) *A change on the bass member.* Where the label writes a change on the member its inversion names, the change is
+  read with it. A changed chord tone is spelled as changed: in `viio6(b3)/V` the bass is the lowered third. A member
+  that a suspension or retardation replaces stays the ground-truth bass, because the DCML label names the chord the
+  change resolves into (*"write the sounding chord without the change"*), and the standard notes that in `V6(4)` and
+  `V65(4)` the suspension is in the bass [checked: the DCML reference, *Suspensions and retardations*]. A member the
+  label marks as missing also stays the ground-truth bass (`IV(-1)` in two-voice counterpoint [checked: the DCML
+  reference, *Added and missing notes*]), as M-S25 (b) keeps such a root. RomanText writes a suspension as added and
+  removed notes (`V[add4][no3]`) [checked: `when-in-rome-1c61fe4-syntax.md` line 134], which leave the inversion as
+  written. The analysis likewise publishes the chord member, not the suspended note (L3-S4, L3-S5 (ii)). Moments
+  where the label's bass member is replaced or marked missing are graded like any other, and their duration and
+  bass-note share are also published as a class of their own.
+- (c) *Augmented sixths.* The DCML standard gives each augmented-sixth symbol an equivalent written with a change:
+  `It6` as `viio6(b3)/V`, `Ger6` as `viio65(b3)/V`, `Fr6` as `V43(b5)/V`; the forms with their standard figures
+  (`It6`, `Ger6` or `Ger65`, `Fr6` or `Fr43`) put scale degree ♭6 in the bass, other figures name inversions (`Ger7`
+  has ♯4 in the bass, `Fr7` scale degree 2), and `It` without a figure is the root position `viio(b3)/V` [checked: the
+  DCML reference, *Augmented sixth chords*]. The ground-truth bass is read through the equivalent with its change applied
+  under (b), which gives those degrees [checked: worked from the three equivalents in C major: A♭, A♭, A♭; ♯4 for
+  `viio7(b3)/V`, 2 for `V7(b5)/V`]. The *When in Rome* guide gives the shorthands `It6`, `Fr43` and `Ger65` and lets
+  other inversions be written *"in the normal way (e.g. 'Fr65')"* [checked: lines 104 and 105]; it names no root, so a
+  RomanText augmented sixth's bass is read by the reader pinned under M-S23 (c) and M-S3 (e), which is checked at those
+  forms before it carries load.
+- (d) *The share.* The bass-note share is the duration over which the two spelled bass notes agree, divided by the
+  graded duration (M-S11), formed per corpus as M-S12 sets. Beside it, the same comparison on pitch classes, as M-S25
+  (a) does for the root.
+- (e) *Beside the chord share, never in its place.* M-S24 grades the inversion (which member is in the bass) as a
+  component, and its chord share requires root, quality and inversion together. The bass-note share answers another
+  question: whether the two sides put the same pitch in the bass, whatever chord they build on it. The two diverge in both
+  directions: in C major an annotated `iii` and an analyzed `I6` both put E in the bass, so they agree on the
+  bass-note share and disagree on the inversion and the chord share; an annotated `i6` and an analyzed `I6` agree on the
+  inversion and disagree on the bass note, E♭ against E [reading: worked from the definitions].
+- (f) *Under a pedal point.* The DCML standard marks a pedal point with `[` and `]`, the numeral before `[` naming the
+  bass note's degree, and writes the inversion of each harmony above it by a rule of thumb: the inversion corresponding
+  to the pedal where the pedal is a member of the harmony, otherwise the inversion of the chord above, a rule the
+  annotator may set aside so that the progression above the pedal makes sense in itself [checked: the DCML reference,
+  *Pedal points (Organ points)*]. Under a ground-truth pedal point the label's bass member is therefore sometimes the
+  pedal and sometimes not. Those moments are graded like any other, and their duration and bass-note share are also
+  published as a class of their own. The pedal point itself, which L2 holds as an elaboration (L3-S25's pedal clause),
+  is graded with the elaborations.
+- (g) M-S16 governs no-harmony spans, uncovered stretches and unreadable labels, and M-S15's strict and acceptable
+  shares apply, as on every axis.
+- *Defense.* (a) Published symbolic practice grades the bass as an inversion class counted from the root (MD5-Q4-C1,
+  C3, C9, C11) or as a spelled pitch (AugmentedNet's bass task with 35 classes, MD5-Q4-C6; BACHI's slash-chord bass,
+  MD5-Q4-C14) [relayed]. The analysis publishes a spelled pitch (L3-S4), so a spelled pitch is graded, and the pitch
+  class beside it shows how much of the disagreement is spelling alone (#12, as M-S25 (a)). The annotated bass is not
+  always the lowest sounding pitch, a pedal point being one case [checked: `q4-chen-su-2018-functional-harmony.pdf` p. 3],
+  and the DCML tutorial warns that where the melody lies in the bass the next voice up often takes over the bass function
+  that decides the inversion [checked: `q1-dcml-standards-7b85a06-features.html`]. The label and L3 both name a
+  structural bass, which is a reading, so they are compared with each other; a lowest sounding pitch computed from the
+  notes would be a reading the annotator did not write (M-S1's defense). (b) and (c): the bass a label names is read
+  under its standard (M-S23 (a)), and the DCML standard defines the augmented sixths and the changes as cited; the
+  classes keep visible the moments where the label's bass member does not sound as such (#12) [reading]. (e) Inversion
+  is where a large-vocabulary system errs most (MD5-Q4-C10) [relayed]; a share of the bass pitch separates a wrong bass
+  from a right bass under another root, and one family of chord metrics rewards a matching bass where thoroughbass
+  principles govern (MD5-Q4-C17) [relayed]. Publishing it beside the chord share keeps both (#12).
+- *Source class.* Derived from M-S11, M-S23 to M-S25, the standards and the published practice.
+- *Status.* Settled as derived; the fresh reader's findings 3, 9, 11 and 20 are answered (§C5.6).
+- *Premise.* The label's inversion names the member the annotator heard as the bass. **False-negative path:** a moment
+  where a voice crosses below the bass (research row N-247: an annotated first-inversion tonic where the viola sounds
+  below the cello) [relayed: the row]. There the annotated member and the analysis's structural bass can differ for a
+  reason that is neither side's error; it is read against the ceiling (M-S10, chapter 4), not removed.
+- *Falsifier.* A bass-note share taken from the lowest sounding pitch on either side; one published without its
+  pitch-class share; one that reads the ground-truth bass through a program not checked under M-S23 (c); an
+  augmented sixth's ground-truth bass not read through its standard's definition.
+
+- Research. Rows the measurement list marks for the bass note (`reading_pass/research_measurement_list_chapter5.tsv`):
+  N-247, N-136, N-207, N-212 (a), N-155, BS-4 (a) and (c), L2-12a, L2-12, and with the quality N-203, N-198, N-271, C1,
+  P-AF, L2-05 (a) and (b), L2-05a/b, N-94 (b); several only partly, as the list marks them.
+
+**M-S41. The quality: M-S24's strict share stands; beside it, a share with each seventh reduced to its triad; a
+quality the analysis cannot write is handled by M-S16 (d) and graded on the reduced share; a ninth is not a component
+of the quality.**
+- (a) *Strict.* M-S24's quality component, all or nothing at each moment (M-S14), is the quality share. A dominant
+  seventh against a major triad disagrees there.
+- (b) *Triad-reduced, beside it.* Beside the strict share, the same comparison after both qualities are reduced to their
+  triads: the major and dominant sevenths to the major triad; the minor and minor-major sevenths to the minor triad; the
+  half-diminished and diminished sevenths to the diminished triad; the augmented minor and augmented major sevenths to
+  the augmented triad. The four triads and the augmented sixths are unchanged. The triad-reduced quality share is
+  published beside the strict share and never in its place (M-S14's rule for a graded distance), with the duration over
+  which the two sides differ only in whether, or which, seventh is present.
+- (c) *Qualities the analysis cannot write.* The DCML standard's tables give four triad types and eight seventh types,
+  three of them outside L2-S4's vocabulary: the minor-major seventh (`iiiM7`), the augmented minor seventh (`V+7`) and
+  the augmented major seventh (`I+M7`) [checked: the DCML reference, the tables of triads and of seventh chords]. ms3's
+  reading of the labels gives the same twelve types (its `features2type` [checked: `q4-ms3-v2.7.1-expand_dcml.py`
+  lines 353 to 364]), and its `chord_type` column also carries `Ger`, `It` and `Fr`. In the held DCML corpora 436 label
+  rows carry one of the three (236, 158 and 42) [checked: `census_chord_types_2026_12_11.tsv`; rows, not duration]. Such
+  a label cannot be mapped onto M-S24's quality component, whose values are L2-S4's (M-S24 (a) item 4), so M-S16 (d)
+  governs: it is left out of the graded duration of the strict quality share, and of the chord share and the whole
+  label, which require the quality (M-S24 (b), (c)) [reading: M-S16 (d) read for the two composite shares]; its
+  duration is published with its cause. It stays in the graded duration of every other component and of the bass-note
+  share. On the triad-reduced share it is readable and is graded there. A RomanText quality outside L2-S4's vocabulary
+  is treated the same way. Notes RomanText adds, alters or removes in square brackets (`add`, `#`, `b`, `no`) [checked:
+  `when-in-rome-1c61fe4-syntax.md` line 55], such as `[add6]` or `[no3]`, change no component (M-S24 (e)), so the
+  quality is the numeral's.
+- (d) *The ninth.* The DCML standard writes a dominant ninth as a change in parentheses on a seventh chord (`V7(9)`,
+  `V7(+9)` and their forms) [checked: the DCML reference, *Ninth chords*], so the quality is the seventh chord's and the
+  ninth is not a component (M-S24 (e)). A RomanText ninth chord (`V9`) is read the same way: the quality of the seventh
+  chord it contains, the ninth an added note [reading: *When in Rome* lists dropping the ninth, `V9` to `V7`, as a
+  simplification that yields one of its seventh types (MD5-Q4-C40), which presupposes that reading]. The decided method
+  holds a sounding ninth as an elaboration and not in the chord (L3-S5 (ii)), so how a ninth is graded is the
+  elaborations' matter.
+- *Defense.* (a) M-S24 and M-S14, ratified. (b) Published symbolic practice mostly counts a seventh-only difference as
+  wrong (MD5-Q4-C22, C33 to C36) [relayed]. In the studies Academia found, reduced credit appears in three forms, and
+  none is a reported share of quality beside a strict one. McLeod and Rohrmeier's code marks a wrong label "partially
+  correct" when it matches once the inversion is dropped and the types are reduced to triads by a table mapping each
+  seventh onto its triad [checked: `q4-harmonic-inference-b257424-eval_utils.py` lines 865 to 880,
+  `q4-harmonic-inference-b257424-data_types.py` lines 76 to 89], which colors the labels of a display. Masada and
+  Bunescu's labels carry one generic added seventh, so that a major seventh chord and a dominant seventh chord on the
+  same root are one label [checked: `q4-masada-bunescu-2019-segmental-crf.pdf` p. 4], which merges two seventh
+  qualities inside their full-chord accuracy; their root-only evaluation credits an added seventh against its triad
+  [checked: p. 7], which M-S25 already publishes. The reduction is kept as a share of its own because the line between a
+  chordal seventh and a dissonance is contested in some repertoire: in Bach's chorales chordal sevenths are nearly
+  always treated like dissonances (MD5-Q4-C37) [relayed], and the decided method draws that line between the chord and
+  its elaboration assignments (L2-S8, L3-S5 (ii)) [reading]. A seventh-only disagreement can be that line drawn
+  differently rather than a wrong chord; the reduced share shows how much of the disagreement is of that kind, without
+  crediting it (#12). (c) M-S24 (a) item 4 and M-S16 (d), ratified, applied as written: the label is left out where it
+  cannot be read and its duration published with its cause, so the disagreement the decided method cannot avoid stays
+  visible (#12), and the triad it contains is still graded. (d) As cited.
+- *Source class.* Derived from M-S14, M-S16, M-S24 and the published practice.
+- *Status.* Settled as derived; the fresh reader's findings 2, 14, 15 and 21 are answered (§C5.6).
+- *Falsifier.* A strict quality share in which a seventh-only difference counts as agreement; a triad-reduced share
+  published without the strict share or in its place; a ground-truth quality outside L2-S4's vocabulary kept in the
+  strict quality share, the chord share or the whole label, or left out of the triad-reduced share or the other
+  components; a ninth graded as a component of the quality.
+
+- Research. Rows the measurement list marks for the quality: N-62, N-203, N-151, N-198, N-271, C1, P-AF, L2-05 (a) and
+  (b), L2-05a/b, N-94 (b); several only partly, as the list marks them.
+
+**M-S42. The figured bass is graded against the figures written in the score by its composer or by a named editor:
+a reference of its own kind, held to M-S9's provenance rules and never read by the analysis.**
+- (a) *The reference.* Written figures are the thoroughbass figures written under a bass line in the score, by the
+  composer or by the editor of a named edition. They are not an annotation in §0's sense (they name no Roman numeral
+  and no key) and are the reference for the figured bass only. They are written by people and published, so M-S1 holds
+  of them; a figuring generated by a program (a rule set, a trained model, a realization program) is never the
+  reference.
+- (b) *Provenance.* M-S9 applies, read for figures: the record names who wrote the figures, the composer through a
+  named print or edition, or a named person who added them (a); the corpus pinned (b); the figures paired with the
+  score they are written in (c); the provenance class recorded, with the print or edition they were taken from and the
+  person or program that put them into the file, "not stated" where the corpus says nothing (d); where the original of
+  converted figures is held, the original is the reference and the conversion is not (e). Figures whose writer the
+  record does not name fail (a) and are not a reference until the writer is established at a source.
+- (c) *What is held* [checked: `census_figures_2026_12_11.tsv`, its script, and each corpus's README]. **BCFB** (the
+  Bach Chorales Figured Bass dataset of Ju and others): the held clone stands one commit after the tag `v2.0`, a commit
+  that changes only the README, so its files are those of v2.0, which the README describes as all 139 chorales with
+  figures from the Neue Bach-Ausgabe, in 143 files because four chorales come in two versions. The reference is the 143
+  MusicXML files at the top of `FB_source/musicXML_master`, every one carrying figures (5,737 elements). The folders
+  `translated_kern` and `translated_mei` hold conversions of those files: the authors converted the MusicXML to kern,
+  added the continuation lines to the kern by hand because a converter had dropped accidentals, slashes and continuation
+  lines, and converted the kern to MEI [checked: `q4-ju-et-al-2020-figured-bass-annotation-ismir.pdf` p. 3]; under (b)
+  they are not the reference. Two subfolders of the master folder, `editorial_FB_only` (210 files) and `editorial_ones`
+  (105), are not described in the README, so their provenance class is "not stated" and they are not the reference
+  [checked: the folder listing]. **Corelli's trio sonatas** (DCML): figures in all 149 files, added throughout by a
+  commissioned transcription service named in the README, working from the Pepusch prints and correcting against the
+  Rome first editions where obviously wrong. The music was converted from KernScores files before the figures were
+  added, so (e) does not reach the figures [reading: the README's lines 122 to 137 say the service added them]. The L3
+  derivation's exemplar 3, `op01n08a.mscx`, is a file of this corpus [checked: the L3 specification's term table names
+  it, and the corpus's `MS3` folder holds it]. **Couperin's *Concerts*** (DCML): figures in 82 of 91 files. The README
+  credits the figures of the *Concerts Royaux* to a named person who added them and corrected the scores, and names no
+  print they were taken from; under the *Nouveaux Concerts* it names only who typeset the scores [checked: lines 112 to
+  118]. So the 24 files of concerts 1 to 4 with figures meet (a) with their print "not stated", and the other 58 files
+  with figures do not meet (a) [reading: concerts 1 to 4 are the *Concerts Royaux*, the README heading them without
+  numbers; typesetting a score is not writing its figures]. **Peri's *Euridice*** (DCML): figures in all 6 files; the
+  README names no writer or source for them, so they do not meet (a). **Elsewhere:** no other held corpus carries
+  figures under a bass line in the files the census searched, except one song with continuo in ChoCo's copy of the
+  OpenScore Lieder files, Elisabetta de Gambarini's *Behold, Behold and Listen*, in two encodings, whose provenance is
+  not established here. The census's other hits are not written figures: Hooktheory's own `<fb>` element (11 files;
+  empty in the file read), and `<figured-bass>` elements in 4 piano scores of the ASAP set (in the one read, a Chopin
+  ballade, the element is empty). The DCML figures stand in the `chords/` tables as rows of the event `FiguredBass`, in
+  columns whose names begin `thoroughbass_level_`, with a `thoroughbass_duration` [checked:
+  `tools/dcml/corelli/chords/op01n01a.chords.tsv`].
+- (d) *Not a figured bass.* The DCML `figbass` column of the harmony tables is the inversion figure of the Roman-numeral
+  label [checked: the ms3 manual, *figbass*], read by M-S40; the column of that name in the chapter 5 census counts
+  labels that carry an inversion figure.
+- (e) *The reference's accuracy.* Bach's own figures vary in accidentals, in suspensions and in 6/4/2 against 4/2, so
+  that full agreement with them cannot be expected (MD5-Q4-C64) [relayed]. The agreement of two figurings of the same
+  music is this reference's ceiling (#21); until it is measured, every figured-bass share carries that as a declared
+  bound, as M-S10 sets for every axis. Which held pairs could give it is OQ-M9.
+- (f) *Never read by the analysis.* The input contract of L0 and L1 classes figures and chord symbols written by the
+  composer as marks on the page that carry a harmonic claim: they are carried beside the score, labelled as annotation
+  in the contract's wider sense of the word, and no layer of the analysis may consume them as evidence (IC-L1 S-2 and
+  S-8) [checked: the L0 and L1 specification at S-2 and S-8]. L3-S29 hands the comparison with them to the measurement
+  layer [checked at L3-S29]. A measurement run reads them on the measurement side only.
+- *Defense.* (a) L3-S29 hands the comparison with the composer's figures to this layer. The one evaluation of generated
+  figures against a composer's that Academia found is Ju and others (2020) (MD5-Q4-C74, inferred), on Bach's figures in
+  BCFB [checked: `q4-ju-et-al-2020-figured-bass-annotation-ismir.pdf` p. 3]; the realization programs Academia found are
+  judged by eye, against one analyst, or not at all (MD5-Q4-C68 to C73) [relayed]. A generated figuring is excluded for
+  M-S1's reason: graded against a program, the analysis would be measured against another analysis. (b) M-S9, ratified,
+  read for figures; requirement (a) is kept as a requirement, so figures with no named writer wait until it is
+  established (#19). (c) and (d) as cited. (e) #21 and M-S10.
+- *Source class.* Derived from M-S1, M-S9, M-S10 and L3-S29.
+- *Status.* Settled as derived; the fresh reader's findings 5, 6, 10, 11 and 23 are answered (§C5.6).
+- *Premise.* Written figures say what their writer meant to be played. **False-negative path:** a figure an editor or a
+  transcriber added or corrected without saying so; the provenance class records what the corpus states, and "not
+  stated" where it states nothing.
+- *Falsifier.* A figured-bass share graded against generated figures, or against the DCML `figbass` column, or against
+  figures whose writer the record does not name; one published without its reference's provenance class; a conversion
+  graded where its original is held; written figures read by any layer of the analysis.
+
+- Research. Rows the measurement list marks for the figured bass: S1 (partly).
+
+**M-S43. How the figured bass is compared: over the stretch each written figure holds, as spelled intervals above the
+bass once its conventional omissions are restored by rules fixed in advance, with the numbers alone beside it; L3's two
+figured basses graded apart.**
+- (a) *The figure stretch.* A written figure holds from its position to the next written figure or the next bass-note
+  onset, whichever comes first; a tied continuation of the same note is not an onset. The stretches are graded over
+  duration as M-S11 sets, against what the analysis publishes at each moment inside them. A bass note that repeats the
+  pitch before it with no figure of its own is an unfigured bass note under (b). A stretch covered by a continuation line
+  over a changed bass note is left out of the graded duration until OQ-M10 is answered, and its duration is published.
+  Where an encoding records a duration for a figure (the DCML `thoroughbass_duration`), whether that duration is the
+  writer's is not established, so the rule above holds, and the duration over which an encoded figure duration reaches
+  past a later bass onset is published.
+- (b) *Unfigured bass notes.* A bass note with no written figure is outside the graded duration (M-S16 (c)), and its
+  duration is published per piece and per corpus. **Settled: ruled "A" by the user, 2026-12-11, 17:38 (the rulings
+  log), over reading every unfigured bass note as 5/3 (B) and over A with a side share over unfigured notes read as 5/3
+  (C).** *Former wording, kept:* "Proposed [reading]; a choice for the user at ratification." The rejected
+  alternative was to read every unfigured bass note as 5/3, which is how players take one, except a note understood as
+  passing [checked: `q4-gerhardt-et-al-2026-beyond-batch-meta-corpus-tismir.pdf` p. 6]. They are left out because which
+  notes are passing is a reading the written figures do not record, and the measurement does not supply
+  a value the reference did not give (M-S16 (c): no label is supplied by any rule of ours). **Its cost, sized**
+  [checked: `size_unfigured_bass_2026_12_11.tsv` and its script, beside the census; a sizing, not a measurement]: the
+  unfigured share of the bass line's duration is 50.1 % in BCFB (of it, 121.2 quarter notes repeat the pitch before
+  them), 35.7 % in Corelli, 52.9 % in Couperin's *Concerts* (of it, 1,752.7 quarter notes lie inside an encoded figure
+  duration) and 56.4 % in Peri.
+- (c) *What is compared.* A written figure is restored to its full form by a declared set of equivalence rules, fixed
+  before any share is computed and stated with the measurement. The one set Academia found is that of Ju and others
+  (2020), after Arnold: a 3 may be omitted unless a fourth sounds or the third resolves a 4–3; a 5 unless a sixth
+  sounds, the fifth resolves a 6–5, or it carries an accidental; an 8 unless a ninth sounds, it resolves a 9–8, or it
+  carries an accidental; a 6 in 6/4/3 and 6/4/2 [checked: `q4-ju-et-al-2020-figured-bass-annotation-ismir.pdf` p. 3].
+  That set does not say how every written form is restored, so the declared set states it for each form the held figures
+  use, a lone accidental, a slashed or crossed numeral, a bare `2`, `4` or `7` and a continuation line among them; a
+  written form the declared set does not cover is a label the measurement cannot read (M-S16 (d)), left out with its
+  duration and cause published. The restored figure is read as spelled intervals above its bass note: each number at the
+  size the key signature gives, altered by any accidental written with it, which is the notation L3-S26 also writes. The
+  analysis's figure is already full (L3-S27). At a moment the two agree when their sets of spelled intervals are equal
+  once each interval is reduced to within the octave and octaves of the bass are left out of both. Under that reduction
+  the rule for an 8 matters only for an 8 with an accidental, which is then not an octave of the bass and stays, and a 9
+  and a 2 become one interval, the two figurings still differing in their other members [reading]. That is the *spelled
+  figure share*. Beside it, the *figure-number share* compares the interval numbers alone, and shows how much of the
+  disagreement is accidentals.
+- (d) *L3's two figured basses.* Both are graded against the same written figures and published apart under their own
+  names (L3-S28 names them apart). The continuo-grain figure states what sounds above every bass note (L3-S28), so its
+  shares show chiefly how far the notes as L1 publishes them, written by L3's rules, agree with the written figures.
+  The span figure states the decided harmony with its suspension and appoggiatura figures (L3-S25), so its shares
+  show the decision. Neither is named the headline [reading]. The span figure stands over the structural bass, and the
+  continuo-grain figure over the lowest sounding pitch (L3-S28), which can differ from the bass line the figures stand
+  under (a voice crossing below it, a rest in it while another part sounds); a stretch where either stands over another
+  note than the figured bass line is graded like any other, and its duration is also published as a class of its own.
+- (e) *No rule chosen by its result.* The equivalence rules and the stretch rule are fixed before any share is computed
+  and are not tuned to the shares (#20). Ju and others' improved rules for generating figures were chosen by their
+  agreement with the same figures they were then graded on [checked: p. 4, footnote 20], so their reported agreement is a
+  fitted value graded on its own data; this file takes their equivalence metric, not their generating rules or their
+  values.
+- (f) *The common rules.* M-S15 applies: where the same music carries more than one held figuring that meets M-S42,
+  each is a recorded reading (OQ-M9 asks whether any does); elsewhere the strict and acceptable shares are equal, and
+  that is stated. M-S13 applies with M-S30 (a)'s refinement: each side's segmentation for a figure share is made of the
+  edges where its restored figure changes, so a continuo-grain figure repeated slice by slice over one harmony is one
+  segment.
+- *Defense.* (a) and (c): the one evaluation Academia found compares each note-onset slice under equivalence rules
+  [checked: p. 3]. M-S11 sets duration for every measurement here, so the slice becomes the stretch a written figure
+  holds; a slice count would weigh a passage of short notes more than a held chord (M-S11's defense (2)). That the end
+  of a written figure is rarely written, and even its start can be unclear, is noted by the editors of a chorale
+  meta-corpus [checked: Gerhardt and others, p. 6], so a stretch rule has to be stated [reading]. Equivalence rather
+  than the written strings: generating every interval above the bass matched Bach's figures exactly in 3 % of cases,
+  which the authors put partly down to obvious intervals going unwritten [checked: Ju and others, p. 3]. The spelled
+  share leads and the numbers stand beside it, as M-S25 (a) does for the root, the spelling being information (#12); a
+  composer's accidentals are not consistent, and a sharp the score sounds can go unwritten (MD5-Q4-C63, C64) [relayed].
+  (b) As stated there. (d) L3 publishes two figured basses of different grain on purpose (L3-S28's *Status*), and one
+  share over both would hide which one moved. (f) M-S13, M-S15 and M-S30 (a), ratified, read for figures.
+- *Source class.* Derived from M-S11, M-S13 to M-S17, M-S30, principle #20 and the one evaluation Academia found.
+- *Status.* Settled as derived; (b) ruled "A" by the user, 2026-12-11, 17:38 (the rulings log). *Former wording,
+  kept:* "Settled as derived, except (b), which is proposed and is a choice for the user at ratification."
+- *Falsifier.* A figured-bass share counted per written string, per slice or per bass note rather than over duration;
+  equivalence rules not stated with the measurement, or chosen after a share was seen; a written form left to an
+  unstated reading; an unfigured bass note given a figure by the measurement; the two
+  figured basses merged into one share.
+
+- Research. Rows the measurement list marks for the figured bass: S1 (partly).
+
+### C5.3 Open questions the first portion hands on
+
+- **OQ-M9 (M-S42 (e)).** The ceiling of the figured bass: which held pairs of figurings of the same music exist. BCFB
+  holds four chorales in two Neue Bach-Ausgabe versions each [checked: its README]; whether the two versions differ in
+  their figures, in their music, or in both is not established. The chorale books of Beyond Ba(t)ch (MD5-Q4-C65 to C67,
+  C87) are not held.
+- **OQ-M10 (M-S43 (a)).** How a stretch covered by a continuation line over a changed bass note is graded: the line
+  holds the upper notes while the intervals above the new bass change.
+- **OQ-M11 (M-S42 (b), (c)).** Who wrote the figures held without a named writer, and from which print: Peri's
+  *Euridice* and the 58 files of Couperin's *Concerts* outside concerts 1 to 4 (DCML), and Gambarini's *Behold, Behold
+  and Listen* in ChoCo's OpenScore copy; and what BCFB's two undescribed subfolders `editorial_FB_only` and
+  `editorial_ones` hold. Until answered, none of them is a reference.
+
+### C5.4 Comparison with today's measurement design (written after the statements)
+
+Read for this comparison, after §C5.2 was written: `docs/rules/gate_and_preset_policy.md` at its uses of *inversion*,
+*bass*, *quality* and *figured* outside the conventions passage (lines 68 to 72 and 484 to 510); `tools/compare_rn.py`
+(its docstring, lines 1 to 40, and `extract_quality`, lines 160 to 200); `docs/precision_metric_design.md` (lines 136
+to 142 and 278 to 284); `docs/score_inventory.md` line 325; and a search of the tracked tools, the analysis's source and
+`docs/` for *thoroughbass*, *BCFB*, *Bach_chorale_FB* and *figured bass*. Nothing read here changed a statement above.
+
+1. **The quality.** Today `compare_rn.py` derives a coarse quality token from the numeral's text (its case, its signs
+and its seventh figures) and uses that token only where the case of the numerals differs: a pair whose root and case
+match and whose strings differ is `partial` (so `V` against `V7`), and `rn_agree` counts `exact` and `partial` together
+as agreement [checked: lines 7 to 22, 155 to 157 and 479 to 489, after the fresh reader's finding 1]. Today a
+seventh-only difference is therefore credited. M-S41 reads the quality as a value (M-S23) and grades it all or nothing
+(M-S14): a seventh-only difference is a disagreement on the strict share, and is shown, not credited, on the
+triad-reduced share. Whether §C3.4 already records the `partial` bucket against M-S14 was not read here. 2. **The
+bass.** Today has no share of the bass pitch. Its bass measurement is a split by whether the bass is the root
+(`bassIsRoot`), taken by `tools/analyze_inversion_errors.py` over the cases where music21 and the DCML annotation agree
+[checked: lines 506 to 510], a filtered count which convention 1 makes a lower bound, not ground-truth agreement. M-S40
+grades the spelled bass against the label alone. The policy's note D-576, that a chord's root and its bass note are
+largely key-independent, so their shares understate what a wrong key costs [checked: lines 68 to 72], meets M-S40 (e):
+the bass-note share is key-independent by construction, which is why it stands beside the chord share and the whole
+label and never in their place. 3. **The figured bass.** Today grades no figured bass against written figures [checked:
+the search above found no tracked file under `tools/` that names BCFB, `Bach_chorale_FB` or *thoroughbass*]. Where
+today's design says "figured bass" it means the label's own figures: `compare_rn.py` strips the parenthesized DCML
+changes it calls *"figured-bass tokens"* before comparing [checked: lines 34 to 37], and the precision-metric design's
+last step, "L4 — figured bass", is a sub-split of `partial` by inversion figure [checked: lines 139 to 142 and 282].
+That is M-S40's inversion, not M-S42's reference; M-S42 (d) names the same double sense for the DCML `figbass` column.
+The score inventory lists BCFB as figured-bass ground truth with 139 chorales in 143 files [checked: line 325], which
+M-S42 (c) bears out at the held clone. 4. **The ninth.** `compare_rn.py`'s stripping of parenthesized changes leaves a
+DCML `V7(9)` compared as `V7` [checked: lines 34 to 37], the reading M-S41 (d) states; today does not state how a
+RomanText `V9` is read.
+
+### C5.5 Audit questions set aside by the first portion
+
+None from the conventions passage: the ten conventions state no rule on the bass note, the quality's sevenths or the
+figured bass [checked: lines 175 to 313]. One question for the audit from §C5.4: whether today's `rn_agree`, which counts
+`partial` as agreement, may stand beside M-S14 and M-S41 (a), unless §C3.5 already carries it (not read here).
+
+### C5.6 The fresh-reader check of the first portion, and what was done with it
+
+A fresh subagent was given only this portion, the ratified statements and L3 statements it cites, and the staged
+sources, and asked to check correctness at the sources, coherence with the ratified chapters, completeness, overstatement,
+the reserved words and any change of algorithm. It returned 23 findings. The deriving sitting (started 14:57 on
+2026-12-11) fixed the local wordings it could check; the next sitting (started 15:20 the same day) checked the rest at
+their objects and reworked M-S40 to M-S43. Every finding is answered; none changes an algorithm of the analysis.
+
+- **Fixed by the deriving sitting:** 1 (§C5.4 item 1: in `compare_rn.py` a pair whose root and case match is `partial`,
+  which `rn_agree` counts as agreement, so today credits a seventh-only difference [checked: lines 155 to 157 and 479 to
+  489]); 4 (§C5.1's paraphrase of L3-S25's pedal clause dropped its condition on the lowest sounding pitch); 5
+  (Couperin's README credits a named person with the figures of the *Concerts Royaux* only, and names no edition
+  [checked: lines 112 to 118]); 7 (M-S43's source class cites principle #20); 8 (M-S43 (b) cites M-S16 (c)); 9
+  (M-S40 (e): the bass-note share and the inversion also diverge for one inversion under two qualities); 12 (the Ju and
+  others evaluation is the one Academia found, MD5-Q4-C74 being inferred); 13 (Ju and others say "partly because");
+  23 in part (a missing "which is"; bare *measure* replaced by *show*).
+- **2, answered by following the ratified statements.** M-S41 (c) had kept a DCML quality outside L2-S4's vocabulary
+  in the strict share as a disagreement, against M-S24 (a) item 4 and M-S16 (d). It now applies them: such a label is
+  left out of the strict quality share, the chord share and the whole label, its duration published with its cause, and
+  is graded on the triad-reduced share and on every other component. No amendment is put to the user: the duration
+  published with its cause keeps the information (#12), the label's triad is still graded, and a moment no weight can
+  make the analysis agree on does not change which weights M-S20's fit prefers [reading]. Its size: 436 of the held
+  DCML label rows.
+- **3 and 20, answered in M-S40 (b) and (c).** The DCML reference defines each augmented sixth by an equivalent with a
+  changed chord tone and states its bass degree (♭6 in the standard positions, ♯4 for `Ger7`, 2 for `Fr7`); the
+  ground-truth bass is read through that equivalent [checked: *Augmented sixth chords*]. A changed bass member is spelled
+  as changed; a member replaced by a suspension or retardation, or marked missing, stays the ground-truth bass, as the
+  standard's labels name the chord the change resolves into [checked: *Suspensions and retardations*, *Added and
+  missing notes*], and those moments are published as a class.
+- **6, answered in M-S42 (b) and (c).** M-S9 (a) and (e) are applied to figures as requirements: Peri's figures and
+  the 58 Couperin files outside concerts 1 to 4 have no named writer and are not a reference until OQ-M11 is answered;
+  BCFB's kern and MEI files are conversions of its MusicXML master [checked: Ju and others p. 3] and are not the
+  reference; Corelli's figures were added after the KernScores conversion, so (e) does not reach them [reading: the
+  README].
+- **10 and 11, answered by a rewritten census.** `census_figures.py` now counts, per DCML corpus, the files with the
+  columns and the files holding a figure apart, and searches the folders under `corpora/` and the *When in Rome*
+  clone for a figure encoding; its output `census_figures_2026_12_11.tsv` was regenerated in segments, as its docstring
+  says. The counts of the DCML corpora and BCFB are unchanged; elsewhere it found one song with continuo figures
+  (Gambarini, in ChoCo) and hits that are not figures, as M-S42 (c) records. The reader's "exemplar 3" is a Corelli
+  file. *When in Rome*'s row in §C5.1 still rests on its format for the bass and quality; the census found no figures
+  in its 1,174 score files.
+- **14, answered in M-S41's defense.** Masada and Bunescu's labels carry one generic added seventh [checked: p. 4].
+- **15, answered in M-S41 (c).** The twelve types are the DCML reference's own tables; ms3 gives the same list, and its
+  `chord_type` column also carries `Ger`, `It` and `Fr` [checked].
+- **16, answered in M-S43 (f).** M-S15 and M-S13, with M-S30 (a)'s refinement, apply to the figure shares.
+- **17, answered in M-S43 (a) and (c).** A repeated bass pitch with no figure is unfigured; a tied note is not an onset;
+  the declared rule set states each written form the held figures use, and a form it does not cover is counted under
+  M-S16 (d); the effect of leaving octaves out on the 8-rule and on 9 against 2 is stated.
+- **18, answered in M-S43 (d).** A stretch where the continuo-grain figure stands over another note than the figured
+  bass line is published as a class.
+- **19, answered in M-S43 (b).** The cost is sized: 35.7 % to 56.4 % of the bass line's duration is unfigured
+  [checked: `size_unfigured_bass_2026_12_11.tsv`, cross-checked on one file of each kind against its figure count].
+- **21, answered in M-S41 (c).** RomanText qualities outside L2-S4 follow M-S16 (d); its added, altered and removed
+  notes change no component (M-S24 (e)).
+- **22** is answered by this section's existence. **23's remainder:** BCFB is expanded at its first use in §C5.1 and
+  M-S42 (c); M-S42 (f) now names the input contract's wider sense of *annotation* and explains IC-L1 S-2 and S-8.
+- **Verified as standing by the reader:** the [checked] claims at the ms3 manual, the DCML reference and tutorial, Chen
+  and Su p. 3, `expand_dcml.py` lines 353 to 364, `eval_utils.py` and `data_types.py`, Masada and Bunescu p. 7, Ju and
+  others pp. 3 and 4 (footnote 20), Gerhardt and others p. 6, the BCFB, Corelli and Peri READMEs, the census of chord
+  types, the L3 statements other than L3-S25's pedal clause, today's design at the lines cited, the conventions passage,
+  and the research-row lists.
+
+### C5.7 The elaborations: what this portion settles, and what it leaves
+
+> **STATUS OF THE ELABORATIONS (§C5.7 to §C5.12): RATIFIED, ruled "A" by the user on 2026-12-11, 17:40 (the
+> rulings log), with M-S44 (f) ruled "B" (17:39).** *Former wording, kept:* "DERIVED; CHECKED by three fresh readers in
+> turn, every finding answered (§C5.12); NOT RATIFIED." Derived by the Cowork sitting started 16:00 on 2026-12-11 (Stockholm), model
+> `claude-opus-5-5`, on `records/cowork/progress.md` ("Next", item 1) at `refs/heads/master` = `fdbce9ea8c`; reworked
+> on the first reader's findings, and the second reader's answered, by the sitting started 16:34 the same day, the same
+> model, on the same file's next item 1, at the same commit; the third reader's findings answered by the sitting started
+> 17:03 the same day, the same model, on the same file's next item 1, at the same commit.
+>
+> **How the elaborations were derived (the blind-derivation rule, as the rulings log's entry of 2026-12-09, 09:33
+> applies it).** Read before the statements were written: the ten conventions (`docs/rules/gate_and_preset_policy.md`
+> lines 175 to 313); of this file M-S2, M-S11, M-S14 to M-S16, §C3.1, M-S24, M-S26, M-S30 and the first portion of this
+> chapter (§C5.1 to §C5.6); L2-S8 to L2-S10, OQ-L2-13 and OQ-L2-37 of the L2 specification; L3-S5 and L3-S25 of the L3
+> specification; Batch 32's row MD5-Q1 of `reading_pass/research_sorting.md` and its row 4 of the reconciliation notes
+> on the Classical NCT Dataset (line 730); Academia's answer
+> `C:\s\ms-antigravity\academia_chat_2026-12-11\ch5-q1\md-ch5-question-1-claims.md`, with its saved sources where a
+> statement says [checked]: the DCML reference (*General principles*, *Augmented sixth chords*, *Suspensions and
+> retardations* to *Added and missing notes*, *Pedal points (Organ points)*), the DCML tutorial page *Level of detail*,
+> the ms3 manual, Ju and others 2017 p. 3, McLeod and Rohrmeier's manuscript pp. 4 and 6, and Takahashi and others 2026
+> pp. 2 and 3; the *When in Rome* guide as saved in `ch5-q2\sources\` of the same folder; the chapter 5 file of the
+> measurement list; and the census this portion added (below). **Declared:** none of today's measurement design was
+> opened before the statements were written; the comparison (§C5.10) was written after them. **Also cited, and relied on
+> as ratified without being read before the statements were written** (finding 21 of §C5.12): M-S1, M-S3, M-S9, M-S10,
+> M-S12, M-S22, M-S23, M-S25 and M-S31.
+>
+> **What the rework read before it changed a statement:** the ten conventions again; of this file M-S10 to M-S16,
+> M-S18, M-S20, M-S22 to M-S26, M-S30, M-S40 (b) and (f) and M-S41 (d); L2-S8 to L2-S10, the cost
+> carried beside L2-S25 and OQ-L2-13 of the L2 specification; L3-S5 and L3-S25; of the DCML reference *General
+> principles*, and *Augmented sixth chords* to the end of *Summary of the full syntax*; the tutorial page *Level of
+> detail* whole; the *When in Rome* guide whole; Batch 32's row MD5-Q1 with its three points; and the census, whose
+> *When in Rome* count it corrected and ran again (below). Nothing of today's measurement design was opened by the
+> rework.
+
+This portion grades the elaborations: the non-chord tones the analysis holds as assignments and not in the chord (§C3.1,
+M-S24 (e)), with the two things the first portion hands on, the ninth (M-S41 (d)) and the pedal point (M-S40 (f)). M-S44
+states what the held annotations record of the elaborations, and so what is graded on agreement at all; M-S45 grades the
+tones a label marks beyond its chord, other than a pedal point in the bass; M-S46 grades the pedal point in the bass,
+and RomanText's pedal lines. The figures L3 writes for suspensions and appoggiaturas are graded inside the span figure
+against the written figures (M-S43 (d)) and get no grading of their own here. Like the first portion, this one **changes
+no ratified statement of the analysis's algorithm**: it changes no share L2's weights are fitted to (M-S20) [reading:
+M-S44 to M-S46 add values beside the label's components and change none of them; they are reported for a fitted model
+under the widening of M-S20 (b) the chapter's banner names, and can there stop the adoption of fitted weights], and no
+running measurement tool, gate or committed reference. The decided method stays the five specification files at the
+blobs of commit `f1787735cb…` (the standing file §3).
+
+**What the decided method publishes, which these rules grade.** Per event per span, L2 assigns either chord tone or
+one of eight relations: passing, neighbor, suspension (a retardation is a suspension that resolves upward), anticipation,
+appoggiatura, escape tone, pedal point (a tone held or restruck against changing harmony, in any voice), and an
+unclassified elaboration, a note the reading finds foreign to the chord that fits no named relation (L2-S8 and its
+ruling). An event that sounds across a span boundary receives one assignment in each span it sounds in (L2-S9). A
+member of the chord may be an elaboration, and a chord is admissible over a span whose sounding notes lack its root or
+its third (L2-S10). A sounding ninth is an elaboration and not a member of the chord (L3-S5 (ii)). L3 figures each
+suspension and appoggiatura with its resolution in the span figure, and takes an event assigned as a pedal point as
+the bass of the figures where it is the witness of the lowest sounding pitch (L3-S25) [checked at the L2 and L3
+specifications].
+
+**Which held corpora carry these facts** [checked:
+`records/cowork/measurement_design_ch5/census_elaborations_2026_12_11.tsv`, from `census_elaborations.py` beside it,
+added by this portion, its classing of the DCML changes checked by hand on `V(64)`, `ii6(9#4)`, `I(#2)`, `V7(+9)`,
+`i(4+2)` and the augmented sixths' `b3`, its *When in Rome* counts on one quartet movement and, after the correction
+below, its *When in Rome* file list and figure counts against a count by a separate script on the clone, which agree;
+label rows and occurrences, not duration]. Every held DCML corpus with harmony tables writes changes, and every one but
+`poulenc_mouvements_perpetuels` writes pedal points. The *When in Rome* clone writes bracketed notes and pedal lines in
+some of its collections and not in others (M-S44 (b)). No corpus annotated by people note by note is held (M-S44 (d)).
+
+**The census, corrected by the rework.** Its first run read the clone's file list with `git ls-files` without `-z`, so
+git quoted every path holding a non-ASCII character, and such a path failed the script's test for an analysis file:
+1,458 of the 1,663 analysis files were counted. The rework added `-z`, ran both of its counts again (the DCML count came
+out unchanged, line for line), and added two counts: a `54` written after a numeral other than `V`, and a figure holding
+9, 11 or 13 written after a numeral. Every *When in Rome* number below is the corrected run's.
+
+**Terms this portion adds** (to be moved to §0 at its application, as chapter 4's were): *marked tone*, *elaborated
+tone*, *marked-tone recall*, *marked-tone precision* (M-S45); *pedal recall*, *pedal precision*, *pedal stretch*
+(M-S46); *relation durations* (M-S44 (e)).
+
+### C5.8 The statements of the elaborations
+
+**M-S44. What the held annotations record of the elaborations: the DCML changes and pedal points, and RomanText's
+bracketed notes, its `V54` and its pedal lines. Of L2's relations only the pedal point has a mark of its own: in the
+DCML standard for a pedal in the bass only (`[ ]`; one in another voice is written as an added tone, M-S46 (a)), in
+RomanText in any voice (the `Pedal:` line); those two marks are graded under M-S46. The other marks record that a tone
+replaces a chord member from above or from below or is added to the chord, or that a note is added or removed; none
+tells a suspension from an appoggiatura or names a passing tone, an escape tone, an anticipation or an unclassified
+elaboration. So no relation other than the pedal point is graded on its own against a held label, no corpus annotated by
+people note by note is held, and for each relation the analysis's own durations are published as values of its output,
+never as agreement values.**
+- (a) *The DCML standard.* Its general principles: *"We annotate non-chord tones such as suspensions, retardations,
+  and additions, but not ornaments (neighbour notes, passing notes, embellishments)"* [checked: the DCML reference,
+  *General principles*]. In parentheses after the numeral it writes, as intervals counted in the scale from the root, a
+  tone replacing a chord member from above (2, 4 and 6, *"the upper neighbours of chord tones"* 1, 3 and 5) or from
+  below (7 for the root; `#2`, `#4` and `#6`, and the forms with `^`, for the third, the fifth and the seventh), one
+  replacing an octave doubling of a member that is itself present (9, 11, 13), and an added tone (`+` and the interval
+  from the root), the reference naming a pedal in a voice other than the bass as a typical added tone; `-` marks a
+  member that is missing and not implied [checked: *Suspensions and retardations* to *Added and missing notes*]. It
+  writes the lowest root replaced by its lower neighbor as `0` or `#0`, and says that `0` and `7` are equivalent in
+  nearly all cases, `0` being required in root position to tell it from the replacement of an octave doubling [checked:
+  *Replacement of the root by its lower neighbour*]. It writes a change on a member of the chord's own only in the
+  augmented sixths' equivalents (`b3` in `viio6(b3)/V` and `viio65(b3)/V`, `b5` in `V43(b5)/V`) [checked: *Augmented
+  sixth chords*], and an octave only as an added one (`+b8`, *"an added diminished octave"*) [checked: *Summary of the
+  full syntax*]. It marks a pedal point in the bass with `[` and `]` (M-S40 (f)): *"If several harmonies appear over
+  the same bass note"*, the start is marked by `[` and the end by `]`, and *"Two criteria must both apply for using the
+  pedal-point annotation"*: three or more distinct harmonic events share the bass note, and at least one harmony does
+  not contain it [checked: *Pedal points (Organ points)*].
+  *Neighboring motion.* The ornaments it leaves out include neighbor notes, yet it writes one neighboring motion as a
+  change: a 5/3–6/4–5/3 motion over one bass note *"is generally annotated as a simple neighboring motion: I I(64) I"*
+  [checked: *Pedal points (Organ points)*]. Its *"upper neighbours"* for 2, 4 and 6, and the tutorial's added upper
+  neighbor `V6(+6)` [checked: the tutorial, *Level of detail*, Solution 3], name the step above a chord tone, a
+  position, not the neighbor-note relation. So a tone a DCML label marks can be one L2 assigns as a neighbor; the label
+  records that the tone replaces or is added to a chord member, not which relation it is. Its headings call replacement
+  from above *suspensions* and replacement from below *retardations*, by direction; the direction does not tell a
+  suspension from an appoggiatura, which L2 separates by how the tone is approached (L2-S8's ruling).
+  *The pace.* What it leaves as an ornament follows the harmonic pace the annotator chose for the piece: at a coarse
+  pace *"Many eighth notes are interpreted as ornaments"*. Its review counts a change written in one place and not in a
+  like place as an inconsistency to be fixed: it lists `VI6` in one bar against `i(6) i` in another, and says that a
+  third bar would require `V(6)/iv V/iv` to be consistent with the remainder [checked: the tutorial, *Level of detail*].
+  *Tokens it does not define.* The census puts 102 change tokens of the held DCML corpora in its "other" class, which
+  holds tokens the reference does not define (`#8` and `b8` written without `+` most often), and 1,976 in its "member"
+  class, a root, third or fifth with an accidental (the script classes an altered seventh with the replacements from
+  below), of which the reference defines only the augmented sixths' `b3`
+  and `b5` [checked: the census's columns and its script's classes].
+- (b) *RomanText.* The *When in Rome* guide lets added, altered and removed notes be written in square brackets (`add`,
+  `#`, `b`, `no`); calls `V[add4][no3]` the safest way to write a suspension and accepts `V54` as its equivalent *"in
+  that specific case"*; writes `I64` or `Cad64` for the cadential six-four and `V54` for the five-four that follows; and
+  writes a pedal on a line of its own that names a pitch and a stretch (`Pedal: Ab m1 b1 m2 b1`), naming no voice
+  [checked: lines 55, 92 to 93, 119 and 134 to 136; line 136 writes the shorthand `Ca64`]. It names no form for passing
+  or neighbor tones, and none for a figure of 9, 11 or 13 or for a `54` on another numeral [checked: the guide read
+  whole]. Its brackets are permitted, not required (*"can be specified"*, line 55; the order of an entry lists them as
+  optional, lines 57 to 63). The held clone uses them unevenly: its folder `Early_Choral` (560 analysis files) carries
+  no `[add`, and 182 of its 1,663 files whose name holds *analysis* carry a pedal line (two of the 1,663 are test
+  resources outside its `Corpus/` folder, one of them holding one pedal line and one `V9`); a figure holding 9 is
+  written after a numeral 337 times, one holding 11 or 13 never, and a `54` after a numeral other than `V` once
+  [checked: the census, corrected].
+- (c) *What is graded on agreement.* The tones a label marks beyond its chord (M-S45) and the pedal points (M-S46). A
+  label records a replacement, an addition or a held bass; L2 assigns a relation. So a marked tone (a tone a label names
+  beyond its chord, M-S45 (a)) is matched by its pitch, whatever relation the analysis gives it (M-S45 (c)), and no
+  relation other than the pedal point is graded against a label: no held label writes a passing tone, an escape tone, an
+  anticipation or an unclassified elaboration as such, and none tells a suspension from an appoggiatura [reading: from
+  (a) and (b)]. A tone L2 assigns as a neighbor can be a DCML marked tone, as (a) shows; it is matched by pitch like
+  every other.
+- (d) *Annotations made note by note.* Two corpora annotated by hand note by note are known, and neither is held
+  [checked: `docs/score_inventory.md` searched for *non-chord*, *NCT*, *note-level* and the two corpora's names, and the
+  tracked file list for the names; neither is found, and the inventory names no other such corpus]. The Classical NCT
+  Dataset: 57 pieces of the RWC classical database, every note labeled as a chord tone or with one of seven
+  non-chord-tone types (neighbor, passing, appoggiatura, suspension, escape, anticipation, pedal), a retardation counted
+  as a suspension; each piece drafted by one of three experts and validated by the other two, every valid alternative
+  kept beside a primary label chosen by consensus; published for download [checked: Takahashi and others 2026, pp. 2
+  and 3]. The Alicante set: ten Bach chorales tagged by one musicologist (MD5-Q1-C27, C30) [relayed]. Neither reports
+  agreement between annotators (MD5-Q1-C26, C31, C34) [relayed]. Whether to hold either is OQ-M12. A held corpus that
+  marks each note's role and meets M-S9 is graded relation by relation as M-S45 (c) grades a marked tone: a note given
+  the wrong relation earns nothing on either relation, and the durations of each annotated relation against each
+  relation of the analysis are published beside, crediting nothing [reading: M-S45 (c) and (e) applied per relation].
+  Alternatives such a corpus records are readings under M-S15: the strict values grade its primary label, and the
+  acceptable values credit any recorded alternative (M-S15 (b), (d)).
+- (e) *Relation durations.* For each of the eight relations, the duration over which the analysis assigns it to a
+  sounding event is published per corpus, the unclassified elaboration's among them. These are values of the analysis's
+  own output, like the counts of M-S22, and never agreement values. A moment counts once for a relation, however many
+  sounding events are assigned that relation there.
+- (f) *The interim ruling on OQ-L2-13.* It has the assignments *"learned and graded only through the chord labels"*
+  until a collection marking chord tones and elaborations note by note, independently of the chord labels, is found or
+  commissioned [checked at the L2 specification, beneath OQ-L2-13]. Its words admit two readings here [reading: this
+  portion's], and the record does not choose between them [checked: OQ-L2-13 and the cost carried beside L2-S25]. Read
+  by its words, the DCML changes and pedal marks and RomanText's bracketed notes, `V54` and `9` figures are written in
+  the chord labels, so grading the analysis's assignments against them is grading through the chord labels, and M-S45
+  and M-S46's grading against a DCML corpus stand inside the interim. RomanText's `Pedal:` line stands on a line of its
+  own and not in a chord label (M-S44 (b); the guide, line 93), so M-S46's grading against it stands under neither
+  reading unless the user widens the interim to it [reading]. Read by the cost it takes over, *"fitted and graded only
+  through the chord"* (beside L2-S25), and by its rule for the fit, that *"any counted table touching chord tones and
+  elaborations is counted from roles derived from the chord labels"*, read here as reaching the grading too, the
+  assignments are graded only by what they do to the chord, and grading them against the marks goes beyond the interim.
+  **Settled: ruled "B" by the user, 2026-12-11, 17:39 (the rulings log): the first reading holds, and the interim's
+  grading half is widened to RomanText's `Pedal:` lines, its rule for the fit unchanged.** So M-S45 and M-S46 stand,
+  against DCML and RomanText corpora as they state. A sentence recording the widening beneath OQ-L2-13 in
+  the L2 specification is owed to the next dispatch (the rulings log, 17:39). Ruled over A (the first reading, RomanText pedal lines not graded) and C (the second reading, M-S45 and
+  M-S46 not standing). *Former wording, kept:* "**Which reading holds is put to the user at the ratification of this
+  portion.** Under the second, M-S45 and M-S46 stand only if the user widens the interim to them." It does not answer
+  OQ-L2-13.
+- *Defense.* (a) to (c): what a label claims is fixed by the standard it was written under (M-S2, M-S3). A relation no
+  held label writes has no ground truth here, and a role supplied to a note from its chord label by a rule of ours would
+  be a reading the annotator did not write (M-S1; convention 1, that an algorithm's output is never ground truth); one
+  study that derives such roles from chord labels says its labels are not validated against analyses by experts
+  (MD5-Q1-C7) [relayed], and that the other studies' roles are derived is Academia's inference (MD5-Q1-C33). Matching by
+  pitch and not by relation: the standard writes a neighboring motion under the same classes as a suspension (`I(64)`
+  beside `V(64)`), so matching by relation would grade a distinction the label does not draw [reading]. (d): M-S1 and
+  M-S9; all or nothing per relation, as M-S14 grades each component; Academia found no study giving a related role
+  partial credit (MD5-Q1-C23) [relayed; Academia's inference]; M-S15, ratified, for recorded alternatives. (e): L2-S8's
+  premise and the cost carried beside L2-S8 say how often the unclassified elaboration fires is unknown [checked]; its
+  duration is the cheapest measured answer (#5) and keeps the information (#12) [reading]. (f): OQ-L2-13 and the cost
+  beside L2-S25 as quoted.
+- *Batch 32's three points for MD5-Q1, answered* [checked: `reading_pass/research_sorting.md`, the row MD5-Q1]. Batch 32
+  routed the answer here with three points of its own: (a) the DCML marks cover suspensions, retardations, added and
+  missing tones and pedal points, so L2's passing and neighbor relations have no ground truth in the DCML corpora, and
+  whether either corpus annotated note by note is held is not established; (b) the unit, and whether a wrongly named
+  elaboration earns anything, are this chapter's to state; (c) a DCML label written anew where a suspension resolves is
+  already one span on the components that do not change (the row cites §C3.1 (a); the rule is M-S30 (a)'s), so this
+  chapter grades the suspension itself.
+  Answers: (a) neither corpus is held ((d)); the passing relation has no ground truth here; a tone L2 assigns as a
+  neighbor can be marked, as a replacement over a held bass ((a)), and is graded by pitch ((c)); the pedal point has a
+  mark of its own (M-S46). (b) The unit is
+  notated duration, each tone counted (M-S45 (c)); against a held label a marked tone cannot be wrongly named, since the
+  label names no relation, and against a corpus naming roles a wrong relation earns nothing ((d)). (c) M-S45 (g).
+- *Source class.* Derived from M-S1 to M-S3, M-S9, M-S14 to M-S16 and M-S22, the standards and the published practice.
+- *Status.* Derived; checked by three fresh readers in turn, every finding answered (§C5.12). (f) ruled "B" by the
+  user, 2026-12-11, 17:39 (the rulings log). *Former wording, kept:* "(f) holds a question for the user."
+- *Falsifier.* An agreement value for a relation no held label writes; a role supplied to a note from its chord label
+  by a rule and graded as ground truth; a relation duration published as an agreement value; a ground-truth marked tone
+  matched only when the analysis names a particular relation.
+
+- Research. Rows the measurement list marks for the elaborations: none, its chapter 5 facts not including them
+  [checked: the file's second column]. The rows the L2 specification lists at L2-S8 and at OQ-L2-13.
+
+**M-S45. The tones a label marks beyond its chord, other than a pedal point in the bass, are graded as spelled pitches
+over duration, by recall and precision; precision only against a standard read as requiring the marks.**
+- (a) *The ground truth's marked tones.* A *marked tone* is a spelled pitch a label names beyond the members of its
+  chord. In a DCML label: each change that replaces a member from above or from below, replaces an octave doubling, or
+  is added (M-S44 (a)). In a RomanText label: each `[add…]`; the fourth of `V54`; and the ninth of a `9` figure (`V9`),
+  which M-S41 (d) reads as an added tone on the seventh chord [reading: M-S41 (d)'s, not yet ratified; the guide defines
+  no `9` figure]. A `9` figure on another numeral (18 of the 337 figures holding 9 in the held clone, on `ii`, `IV`,
+  `iv`, `I`, `bII`, `iii` and `vii` [checked: a count on the clone]) is read the same way [reading], pinned with the
+  reader under M-S3 (e). Each is spelled from the label's root by the interval its standard writes, counted in the scale
+  and altered by its accidental (*"iv(4) translates to F B C in a C major context but to F Bb C in a C minor context"*
+  [checked: the DCML reference, the remark headed *Note* under *Suspensions and retardations*]), read under M-S23 (a)
+  and M-S3 (e). For an augmented sixth, which has no root in the theory that names it (M-S24 (a)), the reference says
+  the digit of an added tone counts *"from the root"*, yet its own example writes a pedal G over `Ger6` in C major as
+  `Ger6(+7)`, a seventh above the bass A♭ and not above F♯, the root of its equivalent `viio65(b3)/V` [checked: *Added
+  and missing notes*, *Augmented sixth chords*]; the point counted from is pinned with the reader under M-S3 (e) and
+  checked at that example before it carries load. A `0` or `#0` is spelled as the `7` or `#7` the reference calls
+  equivalent (M-S44 (a)); the two differ in register, which these values do not compare (below). The DCML reference
+  counts its intervals diatonically, so that they *"depend on the chord's position in the scale and the scale itself"*,
+  and reads its accidentals in *"the local major or (natural) minor scale"* [checked: the remarks headed *Note* under
+  *Suspensions and retardations* and under *Direction markers*]; for an applied chord, which scale that is, is pinned
+  under M-S3 (e), the reader checked under M-S23 (c) at applied labels with changes before it carries load. *What names
+  no marked tone.* A missing member (`-`, `[no…]`), which (h) treats. A DCML change on a member of the chord's own: the
+  reference defines it only for the augmented sixths, where it alters that member (`b3`, `b5`; M-S40 (b), (c)); the
+  other changes of that kind (the census's "member" class) are read the same way, as altering the member [reading: the
+  reference's one use carried to the class; pinned with the reader under M-S3 (e) and checked at labels before it
+  carries load]. How a DCML altered member enters M-S24's quality (M-S41) is pinned with the reader under M-S3 (e) and
+  checked under M-S23 (c); for RomanText, M-S41 (c) reads the quality as the numeral's, its bracketed notes changing no
+  component (M-S24 (e)). This portion grades no value of its own for the alteration, and the duration of labels writing
+  one is published per corpus. A RomanText `#` or `b` bracket on a member of the numeral's chord, which alters it; how
+  such a bracket on a degree outside the chord is read is pinned with the reader under M-S3 (e), the guide not saying
+  [checked: line 55]. *What cannot be read.* A token the DCML reference does not define (M-S44 (a), the census's "other"
+  class), a RomanText `54` on a numeral other than `V`, and a RomanText figure of 11 or 13 written after a numeral (no
+  such figure in the held clone [checked: the census, corrected]), none of which the DCML reference or the *When in
+  Rome* guide defines (the RomanText paper of 2019 and music21's documentation, to which the guide refers for details,
+  are not read here), make a label the measurement cannot read on these values (M-S16 (d)). *From the changes, not from
+  a program's columns.* ms3's `chord_tones` column already holds a replacing tone in place of the member it replaces
+  [checked: the ms3 manual, lines 1796 to 1804], so marked tones are read from the changes, and from a program's columns
+  only after M-S23 (c)'s check. *Where it holds.* A marked tone holds over the stretch of its label's span (M-S3 (a))
+  where a note of its pitch class sounds in the score; the duration over which a label marks a tone that does not sound
+  is published. *A spelled pitch* here is a letter name with its accidental and without octave, as M-S25 compares a
+  spelled root. Two marked tones of one label with the same spelled pitch are one marked tone.
+- (b) *The analysis's tones.* At each moment, an *elaborated tone* is the spelled pitch of a sounding event that L2
+  assigns, in the span holding that moment, any of the eight relations (L2-S8); several sounding events of one spelled
+  pitch are one elaborated tone, elaborated if any of them is, and the tone holds every relation any of those events is
+  assigned. *The analysis's marked tones* are the elaborated tones that hold a suspension (a retardation included), an
+  appoggiatura, or a pedal point. *Against a DCML corpus the pedal point in the bass is M-S46's alone:* a tone of the
+  analysis is left out of both of this statement's sets where one of its events is a pedal point that is the witness of
+  the lowest sounding pitch (the bass of the figures under L3-S25), or where it holds a pedal point and its spelled
+  pitch is that of a ground-truth DCML pedal point at that moment (M-S46 (b)'s class); a ground-truth marked tone of the
+  same spelled pitch at that moment is then left out of recall, with its duration published. So against a DCML corpus
+  each pedal point of the analysis is counted in at most one statement: under M-S46 where it is the witness of the
+  lowest sounding pitch, here otherwise, and in neither where M-S46 (b)'s class holds, its duration published there.
+  Against a RomanText corpus, graded for recall only, nothing is left out. The relations that make a marked tone of the
+  analysis are fixed before any value is computed (#20). They are the relations whose definitions are the kinds the DCML
+  standard says it annotates: a suspension and an appoggiatura each stand in for the chord member they resolve to, as a
+  replacement does, and they are the two relations L3-S25 figures; a pedal in a voice other than the bass is the
+  standard's typical added tone. The other relations stay out of the set because the standard draws no line that follows
+  them: it leaves passing notes out by name; it leaves neighbor notes out as ornaments, yet writes a neighboring motion
+  that forms a harmony over a held bass as a change (M-S44 (a)), a line drawn by the annotator's hearing at the chosen
+  pace and not by L2's neighbor relation; an escape tone and an anticipation stand in for no member of the chord they
+  sound against; the unclassified elaboration names no relation [reading: L2-S8's definitions set against the DCML
+  reference]. *The ninth:* a DCML `V7(9)` or `V7(+9)` marks the ninth (M-S41 (d)), and a RomanText `V9` marks it as (a)
+  reads it; whatever relation the analysis gives a sounding ninth, it is matched for recall by (c), and the relation
+  shows in (e).
+- (c) *The values.* *Marked-tone recall* is the duration over which a marked tone of the ground truth is matched by an
+  elaborated tone of the analysis with the same spelled pitch at the same moment, divided by the duration of the ground
+  truth's marked tones. *Marked-tone precision* is the duration over which a marked tone of the analysis is matched by a
+  marked tone of the ground truth with the same spelled pitch at the same moment, divided by the duration of the
+  analysis's marked tones. So a marked tone of the ground truth is matched whatever relation the analysis gives the
+  tone, passing, neighbor, escape tone, anticipation and unclassified included, since the label names none (M-S44 (c)),
+  while precision counts only the analysis's marked tones of (b). The two numerators therefore differ, and no value
+  combining recall and precision (an F1) is formed. Tones of different spelled pitch sounding at once each count their
+  own duration. *A named refinement of M-S11.* M-S11's unit (notated duration) and its exact edges stand. What changes
+  is the value compared at a moment, which is a set of tones and not one value, and the denominator, which is the summed
+  duration of one side's tones within the graded duration and not the graded duration itself. Tones of different spelled
+  pitch sounding at one moment each count, so such a moment weighs once per tone, and M-S11's falsifier (a moment
+  weighted other than by its notated duration) is read for these values with that exception. This refines M-S11 for
+  M-S45 and M-S46 only, as M-S30 (a) refines M-S13. *The graded duration* is M-S11's with M-S16: an uncovered stretch is
+  outside it; an `@none` or `NC` span is inside it, where any marked tone of the analysis is unmatched; a label the
+  measurement cannot read on these values is left out of it on both sides, with its duration published. *Per corpus and
+  per piece.* Each value is published with its pitch-class form beside it, which shows how much of the disagreement is
+  spelling (as M-S25 (a)), per corpus as M-S12 sets: pooled, with the mean over pieces beside it, the mean of recall
+  taken over the pieces that have marked tones of the ground truth and the mean of precision over the pieces that have
+  marked tones of the analysis, the number of pieces left out of each mean published (convention 5). Each carries its
+  uncertainty range from resampling works (M-S18), and M-S10's declared bound, its ceiling being unmeasured (*Premise*).
+  Recall and precision are published together wherever both are graded, neither in place of the other. **Precision is
+  graded only against a standard read as requiring the marks.** The DCML standard says it annotates the non-chord tones
+  it names, and its review counts a change missing where the annotator's own decisions call for it as an inconsistency
+  (M-S44 (a), *The pace*); so a DCML label without a change asserts that, at its annotator's pace, it marks none
+  [reading: the standard's principle and its review read together; the *Premise* states where this fails]. The RomanText
+  guide permits its brackets (M-S44 (b)), so a RomanText label without one asserts nothing about them: a RomanText
+  corpus is graded for recall only, and the duration of the analysis's marked tones there is published. Recall follows
+  the pattern of M-S24 (d), under which a component's own share is graded only where the ground truth carries it;
+  precision adds the grading of an absence, admitted only where the standard says it writes the mark.
+- (d) *Beside, where the chord agrees.* The same two values over the moments where the chord share agrees (M-S24 (c),
+  with M-S26 (d) in the acceptable values), with that duration. They show the decision between chord tone and
+  elaboration where both sides read the same chord.
+- (e) *What the analysis assigns, against what the label writes.* Per corpus, two tables of durations, which credit
+  nothing: each class of the ground truth's marked tones (from above, from below, an octave doubling, added; in
+  RomanText the `[add…]`, the fourth of `V54` and the ninth of `V9`) against what the analysis assigns the sounding
+  events of that spelled pitch (each of the eight relations, chord tone, or no sounding event of that spelling), each
+  relation and chord tone those events hold being counted, so that the columns of that table overlap and are published
+  as such; and the analysis's elaborated tones, by relation, against whether the label marks the tone, holds it as a
+  member of its chord, or neither, a tone holding several relations being counted under each, so that the rows of that
+  table overlap and are published as such. They show which relations meet which marks, where the values of (c) match by
+  pitch alone (#12).
+- (f) *The cadential six-four and other contested moments.* The strict values grade the main reading as written: a DCML
+  `V(64)` marks the sixth and the fourth above the dominant, a RomanText `I64` or `Cad64` marks none. *M-S15 applies,
+  read for these values:* a moment is contested where the annotation records an alternative reading there, or where
+  another human annotation of the piece that meets M-S9 gives different marked tones there (M-S15 (a)); the strict
+  values take the main reading's marked tones (M-S15 (d)). *A named widening, carried from M-S26 (d):* at a
+  ground-truth cadential six-four (M-S26 (c)) the readings credited also include the reading of L2-S29 that the
+  analysis's chord takes, whose marked tones are none under the tonic in second inversion, and the sixth and the fourth
+  above the bass under the dominant in root position; where the analysis's chord is neither, nothing is added. This
+  widens M-S15 (b), which credits only readings the annotation records, as M-S26 (d) widens it for the chord, and like
+  M-S26 (d) it adds to M-S15's readings and takes none away. It is carried because M-S26 (d) credits the chord under
+  either reading, and the two readings differ, among other things, in whether those two tones are chord members or
+  suspensions, so crediting the chord without its tones would grade one cadential six-four under both theories at once
+  [reading]. These moments are M-S26's class, and the values are published over it, strict and acceptable. *Which
+  reading the acceptable values take*, at a contested moment and at a cadential six-four, for each value apart: the main
+  reading if that value fully meets it there; else, of the other credited readings the value fully meets, the one with
+  the greatest marked-tone duration there, ties going to the annotation's order and the added reading of L2-S29 last;
+  else the main reading. Recall fully meets a reading every marked tone of which is matched by an elaborated tone;
+  precision, a reading that marks every marked tone of the analysis, so that for precision every fully met reading gives
+  the same value [reading: the order is fixed here, before any value is computed (#20)]. A reading met only in some of
+  its tones is not taken; the duration share of contested moments is published with both (M-S15 (b)).
+- (g) *No segmentation values.* These values compare the tones of each side at every moment, so no segmentation value
+  (M-S13) is published for them. A DCML label written anew where a suspension resolves (`V(4) V`) ends its marked tone
+  where its span ends, and the analysis's suspension ends where its assignment does; each is compared moment by moment.
+  So the suspension itself is graded, not the second label (Batch 32's point (c), M-S44). M-S30 (a)'s rule, under which
+  `V65(4) V65` is one span on the components that do not change, stands for those components.
+- (h) *Missing members are not graded.* A member a label marks as missing (DCML `-`; RomanText `[no…]`, written 10,605
+  times in the held clone [checked: the census, corrected]) names no marked tone and gets no value of its own. The
+  analysis publishes no counterpart: L2 admits a chord over a span lacking its root or its third (L2-S10) and publishes
+  no judgment that a member is absent and not implied, which is what the DCML `-` states (M-S44 (a)); a value computed
+  from the analysis's chord and the sounding notes would grade the score against the label, not a decision of the
+  analysis [reading]. The label's components are graded as M-S24 (e), M-S25 (b) and M-S40 (b) set, and the duration of
+  labels marking a missing member is published per corpus (#12). A RomanText `[no…]` written with an `[add…]`
+  (`V[add4][no3]`) leaves the `[add…]` a marked tone.
+- *Defense.* (a) and (b): what a label claims is read under its standard (M-S3), and the DCML standard defines its
+  changes and additions as cited; the analysis holds suspensions, appoggiaturas, pedal points and sounding ninths
+  outside the chord (L2-S8, L3-S5 (ii)). Recall needs no set of relations, since a mark is met by a tone and not by a
+  name; precision needs one, because only for the kinds the standard says it annotates does a missing mark say anything.
+  (c): the studies Academia found grade non-chord tones as discrete events (MD5-Q1-C22) [relayed]; Ju and others report
+  precision, recall and F1 for the rare class because, where only about 8 % of the dataset (voices in slices) are
+  non-chord tones, *"raw accuracy is not the best form of evaluation"* [checked: Ju and others 2017, p. 3]; none weighs
+  by duration (MD5-Q1-C22) [relayed; Academia's inference]. M-S11 sets duration for every value of this file, so recall
+  and precision are taken over duration; one share over all moments would be filled by the moments where neither side
+  marks a tone, the point Ju and others make about accuracy, which is why the refinement of M-S11 is needed [reading].
+  The nearest published comparison of the DCML changes, McLeod and Rohrmeier's, counts a window correct when the pitch
+  classes of the whole label with its changes match exactly [checked: their manuscript, p. 6]; that joins the grading of
+  the chord and of the marked tones into one value, so here the chord is graded by M-S24, the marked tones apart, and
+  (d) beside. Precision only against required marks: graded against an absence the standard does not assert, precision
+  would count as a false alarm every tone an annotator was free to leave unwritten; the folder `Early_Choral` of *When
+  in Rome*, which writes no `[add`, no `V54` and three `9` figures in 560 files [checked: the census, corrected], would
+  make nearly every suspension the analysis finds there one [reading]. (e): Academia found no study publishing such a
+  table or giving a related role partial credit (MD5-Q1-C23) [relayed; Academia's inference]; the tables keep the
+  information without crediting it (#12). (f): M-S26 and M-S15, ratified, read for these values, the widening's reason
+  stated with it. (g): M-S13 grades where labels change, and a set of tones over time is compared without labels' edges
+  [reading]. (h) as stated.
+- *Source class.* Derived from M-S3, M-S10 to M-S16, M-S18, M-S23 to M-S26, M-S30, M-S41 (d), the standards and the
+  published practice.
+- *Status.* Derived; checked by three fresh readers in turn, every finding answered (§C5.12). It stands under
+  OQ-L2-13's interim as M-S44 (f) was ruled ("B", 2026-12-11, 17:39). *Former wording, kept:* "Whether it stands under
+  OQ-L2-13's interim is M-S44 (f)'s question for the user."
+- *Premise.* A DCML label without a change asserts that, at its annotator's pace, no tone of the kinds the standard
+  names stands in for a member of its chord or is added to it, and its changes are the tones its annotator heard so.
+  **False-negative paths:** (1) *the pace*: a dissonance an annotator at a coarse pace leaves as an ornament, and the
+  analysis, reading shorter spans, assigns as a suspension, counts against precision though neither need be an error
+  (M-S2); the reverse counts against recall. (2) *The annotator's discretion*: the tutorial's Solution 3 is a fictional
+  annotator who *"wanted to use it everywhere"*, accepted *"only where the analytical decisions are traceable and
+  applied consistently"* [checked: the tutorial, *Level of detail*], so how many changes an annotator writes varies with
+  more than the pace. (3) *A pedal read into the chord*: a pedal in an upper voice that the label takes into its chord
+  (the reference's example writes `viio6` with the pedal G as `V43` [checked: *Added and missing notes*]) is a marked
+  tone of the analysis and a member of the label's chord, so it counts against precision; (e)'s second table shows it.
+  Each is read against the ceiling (M-S10), which for these values is not measured: Academia found no corpus reporting
+  agreement between annotators of non-chord tones (MD5-Q1-C34) [relayed; Academia's inference]. Chapter 4's pairs give
+  it once both annotations of a pair write marks (M-S31) [reading].
+- *Falsifier.* A marked-tone value counted per label, per window or per note rather than over duration; precision
+  graded against a RomanText corpus; a marked tone read from a program's column not checked under M-S23 (c); a
+  ground-truth marked tone matched only when the analysis names a particular relation; a tone that (b) leaves out against
+  a DCML corpus counted here; recall published without precision where both are graded, or the
+  reverse; the analysis's set of relations changed after any value was seen.
+
+- Research. As M-S44.
+
+**M-S46. The pedal point in the bass is graded as a spelled pitch held over a stretch, by recall and precision over
+duration; precision only against the DCML standard.**
+- (a) *The ground truth's pedal point.* A DCML pedal point is the bass note's degree written before `[`, spelled in the
+  local key under M-S23 (a), and it holds from the label that opens it to the end of the span of the label that closes
+  it [checked: *Pedal points (Organ points)*]. A RomanText pedal is the pitch and the stretch its `Pedal:` line names
+  [checked: the guide, lines 92 and 93]; whether its last position is included is pinned with the reader under M-S3 (e).
+  Either holds where a note of its pitch class sounds in the score, as a marked tone does (M-S45 (a)), and the duration
+  over which it is written and does not sound is published. The DCML standard has no mark of its own for a pedal in a
+  voice other than the bass: its reference names such a pedal as a typical added tone, reads it into the chord where a
+  harmony contains it or can be rewritten to contain it, and writes it with `+` where neither holds and it cannot be
+  read as a suspension; its example writes a middle-voice pedal on G under `I viio6 I6 ii6 I64 IV6 Ger6 V` as `I V43 I6
+  ii6(+4) I64 IV6(+2) Ger6(+7) V`, the `viio6` with the G becoming `V43` [checked: *Added and missing notes*]. Where it
+  is written with `+` it is a marked tone (M-S45).
+- (b) *The analysis's pedal point.* Against a DCML corpus: at each moment, the spelled pitch of every sounding event L2
+  assigns as a pedal point, in the span holding that moment, that is the witness of the lowest sounding pitch (the bass
+  of the figures under L3-S25); a pedal-point event in another voice is a marked tone of M-S45 (b). So against a DCML
+  corpus each pedal point of the analysis is counted in at most one statement: here where it is in the bass, under M-S45
+  otherwise, the class below aside (M-S45 (b)), as the standard writes the two with two marks. Against a RomanText
+  corpus, whose pedal line names no voice: every sounding event L2 assigns as a pedal point, in any voice. Where a DCML
+  pedal point's pitch is assigned as a pedal point in an event that is not the witness (another voice holds it, or a
+  voice crosses below it), it is not matched here, and that duration is published as a class.
+- (c) *The values.* *Pedal recall* and *pedal precision*, formed as M-S45 (c) forms the marked-tone values, with M-S45
+  (c)'s refinement of M-S11 and its graded duration, the pitch-class form beside, per corpus and per piece, each value
+  with its uncertainty range and M-S10's declared bound. Precision is graded against the DCML standard and against no
+  other. The RomanText guide shows how a pedal line is written and does not say when one must be (lines 92 and 93), so
+  its pedal lines are read as permitted, not required [reading], and a RomanText corpus is graded for recall only, and
+  the duration of the analysis's pedal points there is published. The DCML reference prescribes the mark where several
+  harmonies share a bass note and its two criteria hold (M-S44 (a)); it does not say in words that the mark must be
+  written wherever they hold, so that a DCML stretch without the mark asserts no pedal point is a reading [reading: the
+  reference's opening sentence read as prescribing the mark; the *Premise* states where this fails]. M-S15 applies as
+  M-S45 (f) reads it, a moment being contested where an alternative reading, or another annotation that meets M-S9,
+  gives a different pedal point there; M-S16 applies as in M-S45 (c). *A pedal stretch* of the analysis is a stretch of
+  time over which, at every moment, a sounding event of one spelled pitch is assigned as a pedal point in (b)'s sense;
+  (d) uses it.
+- (d) *Two classes.* Published as classes of their own, with their durations and values: the ground truth's pedal
+  moments where the analysis's chord contains the pedal's pitch class, where the analysis may hold the sounding pitch as
+  a chord tone (L2-S10) while the DCML pedal point runs on through harmonies that contain it; and, against a DCML
+  corpus, the analysis's pedal stretches that fail either criterion the standard sets, measured on the analysis's own
+  chords: fewer than three distinct chords over the stretch, a chord that returns not counted again (the reference counts
+  `i i(64) i` as two distinct events [checked: *Pedal points (Organ points)*]), or no chord over it lacking the pedal's
+  pitch class.
+- *Defense.* (a) The standards as cited. (b) The DCML standard writes a pedal in the bass and one above it with two
+  different marks, so the analysis's pedal points are divided the same way and each is graded once [reading]; the bass
+  is the witness L3-S25 already uses, so no new rule decides which voice is the bass. RomanText names no voice, so
+  against it the comparison is by pitch in any voice. (c) As M-S45 (c). (d) The DCML mark is a stretch with criteria,
+  L2's relation an assignment per event per span (L2-S9), so the two definitions differ where a harmony contains the
+  pedal and where the stretch is short; the classes keep that visible instead of counting it as error alone (#12).
+  Academia found no study grading a pedal point against the DCML marks (MD5-Q1-C61) [relayed; Academia's inference].
+- *Source class.* Derived from M-S40 (f), M-S45, the standards, L2-S8 to L2-S10 and L3-S25.
+- *Status.* Derived; checked by three fresh readers in turn, every finding answered (§C5.12). It answers what M-S40 (f)
+  hands on. It stands under OQ-L2-13's interim as M-S44 (f) was ruled ("B", 2026-12-11, 17:39), its RomanText half
+  by the widening ruled there. *Former wording, kept:* "Whether it stands under OQ-L2-13's interim is M-S44 (f)'s
+  question for the user."
+- *Premise.* The DCML pedal mark records every pedal point in the bass that meets its criteria. **False-negative
+  paths:** (1) a held bass the annotator hears as a chain of harmonies that all contain it (a 5/3–6/4–5/3 motion) is
+  written without the mark, so an analysis pedal point there counts against precision; the second class of (d) shows
+  it. (2) The mark is prescribed, not stated as obligatory ((c)), so an annotator may leave a pedal point that meets the
+  criteria unmarked; it is read against the ceiling as M-S45's *Premise* reads its own.
+- *Falsifier.* A pedal-point event of the analysis counted both here and under M-S45 against a DCML corpus; precision
+  graded against a RomanText corpus; a pedal stretch counted by labels rather than by duration; the class of (b)
+  missing.
+
+- Research. As M-S44.
+
+### C5.9 Open questions the elaborations hand on
+
+- **OQ-M12 (M-S44 (d); OQ-L2-13).** Whether to hold the Classical NCT Dataset or the Alicante set as ground truth for
+  L2's relations one by one. Each needs M-S9's provenance and its alignment with a score; the Classical NCT Dataset's
+  scores are those of the RWC classical database, and its harmony is taken from an earlier published annotation of
+  those pieces in the Kaneko-Sagayama notation [checked: Takahashi and others, pp. 2 and 3]; neither has a measured
+  agreement between annotators (M-S10, chapter 4). Whether their roles count as made *"independently of the chord
+  labels"* stays the L2 specification's question (OQ-L2-13).
+
+### C5.10 Comparison with today's measurement design (written after the statements)
+
+Read for this comparison, after §C5.8 was written: a search of the tracked tools, `docs/precision_metric_design.md` and
+`docs/rules/gate_and_preset_policy.md` for *non-chord*, *NCT*, *suspension*, *pedal*, *changes*, *chord_tones* and
+*added_tones*; `tools/cc_layer4_chord_baseline.py` (its docstring, lines 1 to 40, and `score_membership`, lines 151 to
+210); `tools/dcml_parser.py` lines 60 to 75; `tools/compare_rn.py` lines 30 to 37; and the headings and a search of
+`docs/nct_detection_design.md`. Nothing read here changed a statement above.
+
+1. **The changes.** Today strips them before comparing: `compare_rn.py` removes the parenthesized tokens it calls
+*"figured-bass tokens"*, so that a pair differing only there counts as `exact` [checked: lines 34 to 37]. On the label's
+components that is what M-S24 (e) states; nothing today grades the changes themselves, which M-S45 does. 2. **Non-chord
+tones.** A diagnostic harness grades, per sounding pitch class per slice, whether the analysis calls it a chord tone or
+a non-chord tone, against a chord-tone set taken from music21's parse of the *When in Rome* label, and reports precision
+and recall for both classes [checked: lines 17 to 23, 151 to 210 and 316 to 322]. Three differences from M-S44 and
+M-S45: its reference is a role derived from the chord label by a program, which M-S44 (c) does not admit as ground
+truth, the human label being read through a program (M-S23 (c)); it counts pitch classes per slice, not duration
+(M-S11); and it grades against RomanText labels for precision, which M-S45 (c) does not, the guide's brackets being
+optional. Whether music21's parse puts a bracketed added note among the chord tones was not checked here. 3. **The pedal
+point.** `dcml_parser.py` carries the DCML `pedal` column verbatim as *"the N20 pedal-point-span GT"*, read by no
+consumer, and its RomanText path carries none [checked: lines 62 to 74 and the search]. The *When in Rome* clone does
+write pedal lines (M-S44 (b)); today reads none of them. 4. **The analysis's own design.**
+`docs/nct_detection_design.md` is a design analysis of non-chord-tone detection that defers it and names measurement as
+a later step of its sequence [checked: its headings and line 141]; it predates L2-S8 and is not read further here.
+
+### C5.11 Audit questions set aside by the elaborations
+
+None from the conventions passage: the ten conventions state no rule on non-chord tones or pedal points [checked: lines
+175 to 313]. One question for the audit from §C5.10 item 2: whether the harness's membership metric, which grades
+against roles a program derives from RomanText labels, may stand beside M-S44 (c) and M-S45 (c) as a diagnostic, or
+must be retired.
+
+### C5.12 The fresh-reader check of the elaborations, and what is done with it
+
+A fresh subagent was given only §C5.7 to §C5.11, the ratified statements and the L2 and L3 statements they cite, and the
+staged sources, and asked to check correctness at the sources, coherence with the ratified chapters, completeness,
+overstatement, the reserved words and any change of algorithm. It confirmed at their objects the [checked] claims at the
+DCML reference and tutorial, the ms3 manual, the *When in Rome* guide, Ju and others p. 3, McLeod and Rohrmeier p. 6,
+Takahashi and others pp. 2 and 3, OQ-L2-13's interim, `compare_rn.py` and `dcml_parser.py`, and recomputed the census
+values quoted. It found no change of algorithm. It returned 31 findings. **The deriving sitting (started 16:00 on
+2026-12-11) fixed the local wordings listed first and handed the remainder to the next sitting**, for capacity and
+because two of its own errors were of the kinds the degradation rule names (finding 20, an identity asserted unchecked;
+finding 23, a count described as something it does not count). Numbers are the reader's.
+
+- **Fixed by the deriving sitting:** 5 (the Classical NCT Dataset labels every note as a chord tone or with one of seven
+  non-chord-tone types, not every note with a type); 6 (§C5.10 item 2 and §C5.11: the harness reads the human label
+  through a program, an M-S23 (c) matter, not convention 1's filtered count; its precision and recall are at lines 316 to
+  322); 20 (`Early_Choral` is named as a folder, not as Bach's chorales); 23 in part (102 is the census's "other" class);
+  24 (one study says its derived labels are unvalidated; the remainder is Academia's inference); 25 (only Ju and others'
+  precision, recall and F1 is checked); 26 (M-S16 (c) no longer cited beyond uncovered stretches); 27 (bare *note* for a
+  remark; *part* as a verb); 28 (*"Many"*; Ju's 8 % is of voices in slices); 29 (the unknown rate is in L2-S8's premise
+  and the cost beside it); 30 (this section now exists).
+- **Answered by the rework (the sitting started 16:34), each checked at its object; the rework is §C5.7 to §C5.9:**
+  - *The four errors of design.* **1** and **3**, in M-S45 (b) and (c) and M-S46 (b): a ground-truth marked tone is
+    matched by any elaborated tone of the analysis, whatever its relation, while precision counts the analysis's marked
+    tones, now a set from which a pedal point in the bass is removed and graded under M-S46 alone, so that no
+    pedal-point event is counted twice against a DCML corpus. **2**, in M-S44's headline, (a) and (c), and M-S45 (b):
+    the DCML standard's neighboring motion (`I I(64) I`, *"the upper neighbours"*, `V6(+6)`) is stated, the headline now
+    says that no label names a relation of L2's other than the pedal point, and the neighbor relation is kept out of
+    precision's set for a reason that no longer contradicts the source. **4**, in M-S45 (c): stated as a named
+    refinement of M-S11.
+  - *The gaps.* **7**, in M-S45 (c) and its *Premise*: the reading is labeled, grounded in the standard's principle and
+    the review's inconsistencies, set beside M-S24 (d)'s pattern, and Solution 3 is a false-negative path. **8**, in
+    M-S46 (c) and its *Premise*: the mark is prescribed, not stated as obligatory, and the reading is labeled. **10**,
+    in M-S45 (a) and M-S44 (b): `V9`'s ninth is a marked tone under M-S41 (d); `54` on another numeral and figures of 11
+    or 13 are labels the measurement cannot read on these values; the census now counts both (337 figures holding 9,
+    none holding 11 or 13; one `54` on another numeral). **11**, in M-S44 (d). **12**, in M-S45 (f): the case where the
+    analysis's chord is neither reading, the contested share, M-S15 (a)'s second source and the widening named. **13**,
+    in M-S45 (a) and (b): no octave; one tone per spelled pitch on each side. **14**, in M-S46 (a) and (c). **15**, in
+    M-S45 (c). **16**, in M-S45 (h). **17**, in M-S44 (Batch 32's three points, stated and answered) and M-S45 (g) (no
+    segmentation values for these values). **18**, in the chapter's banner: a named widening of M-S20 (b), ratified with
+    the chapter, under which every value of chapter 5 is reported for a fitted model and can stop the adoption of fitted
+    values; no value enters M-S20 (a)'s objective, so no algorithm changes. **19**, in M-S44 (f): the record's words
+    bear two readings, which are the rework's, and the record chooses neither, so it is **a question for the user at
+    ratification**. **21**, in §C5.7's banner. **22**, in M-S45 (a).
+  - *Wording.* **9**, in M-S46 (a). **23's remainder**, in M-S44 (a) and M-S45 (a): what the reference defines (`b3`,
+    `b5`; `+b8`) is stated, and the carrying of its one use to the census's "member" class is labeled as a reading.
+    **31**, in M-S45 (e), rewritten; Batch 32's points stated in M-S44; "graded duration" now names only M-S11's
+    denominator, the values' own denominators being named in M-S45 (c).
+- **Found by the rework.** The census's *When in Rome* count lost 205 of the clone's 1,663 analysis files, every one
+  whose path holds a non-ASCII character, because the file list was read without `-z`; the script was corrected and run
+  again, the DCML count coming out unchanged (§C5.7). The deriving sitting had checked the script by hand on one quartet
+  movement, which could not show the loss. Its class: a measurement tool trusted before its file list was established
+  against the full population (#19). M-S44 (b)'s pedal count and the count of `[no…]` that finding 16 quotes moved with
+  it; nothing else rested on the lost files.
+- **Errors of the deriving sitting, classed** (the degradation rule's record): an identity asserted unchecked (finding
+  20) and a count described as something it does not count (finding 23), the two tells it handed over for; a reading
+  contradicted by the very source cited (finding 2); a source misread (finding 5); a convention misapplied (finding 6);
+  three incoherences of design (findings 1, 3, 4); a measurement tool trusted before it was established (the census,
+  above).
+- **Not verifiable by the reader** (not given to it): `docs/nct_detection_design.md`, the measurement list,
+  `reading_pass/research_sorting.md`.
+- **The second fresh reader's check of the rework.** A fresh subagent was given only §C5.7 to §C5.12 as reworked, the
+  chapter's banner, the earlier reader's 31 findings, the statements cited at their places, and the sources, and asked
+  the same questions. It confirmed the DCML census sums, found no change of algorithm, and judged findings 1, 4, 7, 8,
+  11, 12, 14, 15, 16, 19, 22, 23's remainder and 31 answered. It returned 12 findings, each checked at its object and
+  answered in §C5.7 to §C5.9 by the sitting started 16:34, as follows. (1) A pedal point in the bass was still counted
+  in M-S45's recall, and a pedal doubled at the octave or crossed by a lower voice could be counted in both statements:
+  M-S45 (b) now leaves such tones out of both its sets against a DCML corpus. (2) M-S44's headline said no mark names a
+  relation, though the DCML `[ ]` and the RomanText `Pedal:` line name the pedal point, and *"upper neighbours"* and
+  `V6(+6)` name a position, not the neighbor relation: headline, (a), (c) and the answers to Batch 32 corrected. (3) A
+  tone whose events hold different relations had none defined: it holds every relation of its events (M-S45 (b), (e);
+  M-S44 (e)). (4) M-S45 (f) chose the recorded reading by precision's set for both values: it now chooses for each value
+  apart, by full match. (5) The census's "member" class was graded nowhere and described too widely: the class is stated
+  as its script defines it, and how an altered member enters the chord's components is pinned with the reader, its
+  duration published. (6) The M-S20 (b) sentence was an unnamed widening: it is named as one, ratified with the chapter.
+  (7) §C5.12 said the record holds two readings: they are the rework's; the Status lines of M-S45 and M-S46 now name the
+  dependence. (8) A headline wider than its reading, a folder said to mark nothing on one count, and "exactly" narrowed.
+  (9) Five citations: `Cad64` at line 119; the DCML counting rule at *Suspensions and retardations*; the pedal example's
+  `V43`; M-S24's defense no longer cited for a reason it does not give; Batch 32's points stated, not quoted, with the
+  row's own citation kept. (10) `V9`'s ninth rests on M-S41 (d)'s unratified reading, now labeled; the census now counts
+  9 apart from 11 and 13, and no figure of 11 or 13 is written after a numeral in the held clone (as bracketed notes,
+  `[add11]` and `[add13]` are). (11) M-S13 added to the rework's read list. (12) Bare *part* in the new text removed.
+  Left as they were: *reconciliation notes* in the banner, older text, with the reserved-word finding carried for
+  chapters 1 to 4. The fixes were checked by that sitting at the objects named.
+- **The third fresh reader's check** (the sitting started 17:03 on 2026-12-11, model `claude-opus-5-5`). A fresh
+  subagent was given only the chapter's banner, §C5.7 to §C5.12, the statements of this file and of L2 and L3 that they
+  cite, Batch 32's row MD5-Q1 and the saved sources, with read-only access to the *When in Rome* clone for the census,
+  and asked to check the 12 answers above for correctness, coherence and completeness and to sweep for overstatement. It
+  judged answers 1, 8, 9, 10, 11 and 12 met and 2 to 7 met in part; found no change of algorithm beyond the effect on the
+  adoption of fitted weights it names (N6); reproduced every *When in Rome* value of the corrected census; and returned
+  23 findings (N1 to N23). This sitting checked each at its object and fixed it in place: N1 (a RomanText pedal line
+  stands outside the chord labels, so M-S46's RomanText half stands under neither reading of M-S44 (f) unless the
+  interim is widened to it); N2 (the reference's `Ger6(+7)` counts from the bass, not from its equivalent's root: pinned,
+  M-S45 (a)); N3 and N4 (M-S45 (f): the reading added at a cadential six-four adds to M-S15's readings and takes none
+  away, and the choice among several fully met readings is fixed); N5 (each analysis pedal point in at most one
+  statement, in neither within M-S46 (b)'s class); N6 (the banner's widening reaches agreement values with an
+  uncertainty range only, and says it can stop the adoption of fitted weights); N7 (a RomanText bracket changes no
+  component, M-S41 (c)); N8 (M-S46 (d) counts distinct chords, as the reference counts `i i(64) i` as two events); N9,
+  N15 and N19 (counts and claims narrowed to their objects); N10 and N20 (M-S44's headline; *marked tone* explained at
+  its first use); N11, N12, N17 and N22 (labels and citations); N13 and N18 (the overlap in M-S45 (e)'s first table; a
+  moment weighing once per tone); N14 (the status lines); N16 (the reference's third route for a pedal in another
+  voice); N21 (*remainder*); N23 (a `9` figure on a numeral other than `V`, 18 of 337 [checked: a count on the clone]).
+  No further reader was run on these fixes.

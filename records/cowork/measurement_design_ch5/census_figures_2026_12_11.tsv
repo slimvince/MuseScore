@@ -1,0 +1,106 @@
+dcml_corpus	chords_files	files_with_thoroughbass_columns	files_with_a_figure	figured_rows
+dcml/ABC	70	0	0	0
+dcml/bach_chorales	no chords folder	0	0	0
+dcml/bach_en_fr_suites	89	0	0	0
+dcml/bach_solo	68	0	0	0
+dcml/bartok_bagatelles	14	0	0	0
+dcml/beethoven_piano_sonatas	91	0	0	0
+dcml/c_schumann_lieder	12	0	0	0
+dcml/chopin_mazurkas	56	0	0	0
+dcml/corelli	149	149	149	10893
+dcml/couperin_clavecin	9	0	0	0
+dcml/couperin_concerts	91	82	82	6074
+dcml/cpe_bach_keyboard	66	0	0	0
+dcml/debussy_suite_bergamasque	4	0	0	0
+dcml/dvorak_silhouettes	12	0	0	0
+dcml/frescobaldi_fiori_musicali	47	0	0	0
+dcml/grieg_lyric_pieces	66	0	0	0
+dcml/handel_keyboard	6	0	0	0
+dcml/jc_bach_sonatas	29	0	0	0
+dcml/kleine_geistliche_konzerte	56	0	0	0
+dcml/kozeluh_sonatas	49	0	0	0
+dcml/liszt_pelerinage	19	0	0	0
+dcml/mahler_kindertotenlieder	5	0	0	0
+dcml/medtner_tales	19	0	0	0
+dcml/mendelssohn_quartets	24	0	0	0
+dcml/monteverdi_madrigals	19	0	0	0
+dcml/mozart_piano_sonatas	54	0	0	0
+dcml/pergolesi_stabat_mater	12	0	0	0
+dcml/peri_euridice	6	6	6	1478
+dcml/pleyel_quartets	6	0	0	0
+dcml/poulenc_mouvements_perpetuels	3	0	0	0
+dcml/rachmaninoff_piano	22	0	0	0
+dcml/ravel_piano	5	0	0	0
+dcml/scarlatti_sonatas	69	0	0	0
+dcml/schubert_winterreise	24	0	0	0
+dcml/schulhoff_suite_dansante_en_jazz	6	0	0	0
+dcml/schumann_kinderszenen	13	0	0	0
+dcml/schumann_liederkreis	12	0	0	0
+dcml/sweelinck_keyboard	1	0	0	0
+dcml/tchaikovsky_seasons	12	0	0	0
+dcml/wagner_overtures	2	0	0	0
+dcml/wf_bach_sonatas	9	0	0	0
+dcml/when_in_rome	no chords folder	0	0	0
+
+bcfb_folder	files	files_with_a_figured_bass_element	figured_bass_elements
+BCFB/musicXML_master	143	143	5737
+
+other_folder	score_files	files_with_a_figure_encoding	unreadable	first_such_file
+corpora/annot/essen-folksong-collection	8473	0	0	
+corpora/annot/schema_annotation_data	108	0	0	
+corpora/annot/symbolic-texture-dataset	0	0	0	
+corpora/expl/chordonomicon	0	0	0	
+corpora/expl/curated_mxl	49	0	0	
+corpora/expl/dcml_beethoven	140	0	0	
+corpora/expl/dcml_mozart	112	0	0	
+corpora/expl/dcml_romantic	551	0	0	
+corpora/expl/dcml_scarlatti	138	0	0	
+corpora/expl/hooktheory_hlsd	20	11	0	datasets/xml/x/xi/freedom-dive/intro.xml
+corpora/expl/improvisor	0	0	0	
+corpora/expl/jazz_harmony_treebank	0	0	0	
+corpora/expl/pop909	0	0	0	
+corpora/gt/Bach_chorale_FB	753	750	0	FB_encoding_and_translation_experiment/BWV_33.06_FB.krn
+corpora/gt/CoCoPops	243	0	0	
+corpora/gt/Flexible_harmonic_chorale_annotations	572	0	0	
+corpora/gt/Mikrokosmos-difficulty	151	0	0	
+corpora/gt/OpenEWLD	0	0	0	
+corpora/gt/algomus-data	0	0	0	
+corpora/gt/batik_plays_mozart	72	0	0	
+corpora/gt/figured-bass	0	0	0	
+corpora/gt/guitarset	0	0	0	
+corpora/gt/key_modulation_dataset	201	0	0	
+corpora/gt/mcma	475	0	0	
+corpora/gt/piano_svsep	2	0	0	
+corpora/gt/protovoice-annotations	64	0	0	
+corpora/gt/schenker41	0	0	0	
+corpora/gt/vocsep_ijcai2023	0	0	0	
+corpora/gt/weimar-jazz-database	0	0	0	
+corpora/jht	0	0	0	
+corpora/plain	4633	4	0	asap-dataset/Chopin/Ballades/3/xml_score.musicxml
+corpora/ship/McGill-Billboard	0	0	0	
+corpora/ship/choco/assets	0	0	0	
+corpora/ship/choco/choco	0	0	0	
+corpora/ship/choco/notebooks	0	0	0	
+corpora/ship/choco/tests	0	0	0	
+corpora/ship/choco/partitions/biab-internet-corpus	0	0	0	
+corpora/ship/choco/partitions/billboard	0	0	0	
+corpora/ship/choco/partitions/chordify	0	0	0	
+corpora/ship/choco/partitions/ireal-pro	0	0	0	
+corpora/ship/choco/partitions/isophonics	0	0	0	
+corpora/ship/choco/partitions/jaah	0	0	0	
+corpora/ship/choco/partitions/jazz-corpus	0	0	0	
+corpora/ship/choco/partitions/mozart-piano-sonatas	0	0	0	
+corpora/ship/choco/partitions/nottingham	0	0	0	
+corpora/ship/choco/partitions/real-book	0	0	0	
+corpora/ship/choco/partitions/robbie-williams	0	0	0	
+corpora/ship/choco/partitions/rock-corpus	0	0	0	
+corpora/ship/choco/partitions/rwc-pop	0	0	0	
+corpora/ship/choco/partitions/schubert-winterreise	0	0	0	
+corpora/ship/choco/partitions/uspop2002	0	0	0	
+corpora/ship/choco/partitions/weimar	0	0	0	
+corpora/ship/choco/partitions/when-in-rome	2698	2	0	raw/OpenScore-LiederCorpus/Gambarini,_Elisabetta_de/_/Behold,_Behold_and_Listen/lc6604420.mscz
+corpora/ship/choco/partitions/wikifonia	6059	0	0	
+corpora/ship/iRb_v1-0	0	0	0	
+corpora/ship/lda_tpcs	0	0	0	
+corpora/ship/nottingham	0	0	0	
+tools/dcml/when_in_rome	1174	0	0	

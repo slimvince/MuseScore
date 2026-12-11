@@ -162,7 +162,8 @@ list's H4 blobs are the currently decided method**; the research lines written i
 (the ruling of 2026-12-09, 22:21) are documentation only. Two measurement-design rulings bear on the method through
 M-S20 (a), which fits L2's combination weights to the acceptable share of the whole label, without changing any
 ratified wording of the analysis: M-S26 (the rulings log, 2026-12-09, 21:55) and M-S28 (f) as amended (2026-12-11,
-12:33).
+12:33). Through M-S20 (b), the widening ratified with chapter 5's first portion and elaborations (2026-12-11, 17:40)
+lets chapter 5's agreement values stop the adoption of fitted weights; it adds nothing to what the fit aims at.
 
 ## 4. The plan
 

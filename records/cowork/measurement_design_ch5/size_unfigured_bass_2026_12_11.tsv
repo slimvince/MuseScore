@@ -1,0 +1,5 @@
+corpus	files	bass_qn	figured_qn	unfigured_classes_qn
+BCFB	143	8354.8	4166.2	tied=3.5 repeated=121.2 other=4063.8
+dcml/corelli	149	16591.2	10668.2	inside=52.2 other=5870.8
+dcml/couperin_concerts	91	8768.5	4133.8	inside=1752.7 other=2882.0
+dcml/peri_euridice	6	8174.0	3561.5	inside=111.0 other=4501.5

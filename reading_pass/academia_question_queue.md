@@ -27,6 +27,128 @@ None at present.
 
 ## Sent
 
+### The measurement-design phase, chapter 5 (the elaborations and the other published facts), five questions, written 2026-12-11
+
+**Sent 2026-12-11; answered the same day; routed in Batch 32 of `reading_pass/research_sorting.md`.** *(Moved here
+2026-12-11 by the Cowork sitting that routed the answers, as a staleness fix under the user's rule of 2026-09-22. Former
+wording of this line: "Written 2026-12-11 by the Cowork session started 13:52 (`claude-opus-5-5`), not yet sent.")*
+
+**How it was sent (the user's account of 2026-12-11, recorded at his request when the entry was moved; not in the text
+below) [relayed].** Not as the single text below the line. The five questions went out on 2026-12-11 as five
+standalone texts, one per new Academia chat, run in parallel, because each Academia chat starts with no context and
+cannot spawn subagents. Each text carried this entry's context paragraph and fixed answer format, with these changes:
+(a) the opening sentence "Five questions for our measurement design, continuing the earlier ones." became "A question
+for the design of how we measure the accuracy of a program."; (b) the sentence beginning "Your earlier answers on the
+unit of agreement…" was replaced by a list of what we already have answers on (the unit of agreement and how chord
+boundaries are graded; splitting a label into components; calibrating chord-root and key probabilities; uncertainty
+intervals and paired comparisons; the chord root and the cadential six-four), stated without reference to any earlier
+chat; (c) each chat was told to put everything in its own folder `ch5-qN`, the answer as
+`ch5-qN/md-ch5-question-N-claims.md`, saved sources under `ch5-qN/sources/` with names beginning `qN-`, or one archive
+`ch5-qN.zip`; (d) each answer had to end with a last line `COMPLETE`, or `INCOMPLETE:` followed by what was left out and
+why. The question paragraphs themselves were unchanged. The answers are in
+`C:\s\ms-antigravity\academia_chat_2026-12-11\ch5-q1\` to `ch5-q5\`, as folders (no archive), and each ends with the
+line `COMPLETE` [checked at the files].
+
+**What they serve.** Chapter 5 of `cowork_derived_specification_measurement_design_2026_12_09.md`, next in the order
+ruled "B" on 2026-12-09, 09:53 (the rulings log; surface
+`ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md` §1 item 2, whose item 5 sends each
+chapter's literature questions to Academia first). Its scope: the elaborations (the suspensions and other non-chord
+tones the analysis holds as assignments; ratified §C3.1 and §C4.1 of that file), the chord's quality and bass note,
+phrase ends, the cadence and its type, the grouping into sections, the figured bass, the harmonic rhythm, and the
+calibration of the published uncertainty; for each, whether any held corpus annotates it. Question 1 serves the
+elaborations; question 2 the cadence and its type; question 3 phrase ends and sections; question 4 the bass note, the
+quality and the figured bass; question 5 the harmonic rhythm and the calibration. Which held corpora carry each mark is
+established at the files, not asked (`records/cowork/measurement_design_ch5/census_chapter5_marks_2026_12_11.tsv` and
+its script). Not asked again, because earlier answers hold them: the unit of agreement, the grading of chord boundaries, and
+over- and under-segmentation (MD2-Q1); how a label is split into components, quality and inversion among them (MD2-Q2);
+calibration methods for chord-root and key probabilities, reliability diagrams and expected calibration error (question
+7 of 2026-12-04); uncertainty and paired comparisons (MD2-Q4); the chord root and the cadential six-four (MD3-Q1). Each
+answer is checked at its source when a chapter 5 statement first rests on it. **Procedure only: nothing here changes a
+specification text or an algorithm.**
+
+**The text to send, below the line, unchanged.**
+
+---
+
+Five questions for our measurement design, continuing the earlier ones. We grade a harmonic-analysis program for
+symbolic scores against published human annotations, chiefly the DCML corpora (the Annotated Beethoven Corpus, the
+Annotated Mozart Sonatas, the Distant Listening Corpus) and the *When in Rome* corpus in RomanText. Besides the Roman
+numeral, the local key and the chord root, which we have defined, the program publishes the non-chord tones it
+identifies (suspensions, retardations, passing and neighbor tones, appoggiaturas, pedal points), the chord's quality and
+bass note, phrase ends, cadences with their type, the grouping into sections, a continuo figure under a held bass, the
+harmonic rhythm, and a probability for each reading it retains. We must now define how each of these is compared with
+an annotation. Please answer each question in its own Markdown file, `md-ch5-question-1-claims.md` to
+`md-ch5-question-5-claims.md`, in this fixed format: **the answer in brief**, then **one table row per claim**, with the
+columns id (`MD5-Q1-C1`, `MD5-Q1-C2`, … for question 1, `MD5-Q2-C1`, … for question 2, and so on), report section, claim
+(one sentence, in your words), paper or document (authors, year, title; for a web page or repository document, its
+title, its URL and the date you read it), file (the file name of your saved copy, or `not saved`), page (PDF page
+counting the first page of the file as 1, and the printed page if it differs; for a web page, the section heading),
+quoted sentence (copied exactly, at most 40 words; if no sentence of at most 40 words supports the claim, the shortest
+exact passage that does, with its word count; or a table or figure number), and support (`stated`, `partly` or
+`inferred`; for `inferred`, write `none` as the quoted sentence). List claims that rest on no source as rows with
+`none` as the source and `none` in the file, page and quoted-sentence columns. **Please save a copy of each source you
+cite that you can reach, web pages, repository documents and evaluation code included** (a PDF of the page is enough),
+so that we can check each quotation; mark the others `not saved`. Where a documentation page, repository file or
+evaluation script has changed over time, give the date, release or commit of the version you read. Where a study gives
+a number, give it with what it was computed over (which corpus, how many pieces). Your earlier answers on the unit of
+agreement and the grading of chord boundaries, on splitting a label into components, on calibrating chord-root and key
+probabilities, on uncertainty and paired comparisons, and on the chord root and the cadential six-four, are not to be
+repeated. For each question, where you find no study on symbolic scores, please say so and give the nearest practice,
+for example from audio, and say that it is from audio.
+
+**Question 1 — non-chord tones.** (1) Where published studies grade a program's identification of non-chord tones in
+symbolic scores against a human annotation, what is counted (each note, each onset, or duration), and what is reported
+(accuracy, precision and recall, per type or pooled), and how is a correct note given the wrong type (a suspension
+called an appoggiatura, a passing tone called a neighbor tone) counted? (2) Which published corpora annotate non-chord
+tones note by note, under what definitions of the types, and with what reported agreement between annotators? (3) The
+DCML harmony files carry a field of changes to the chord written with the numeral, and a field for pedal points: what
+does the DCML standard's documentation say each such mark means and how it is written, and has any study used these marks as a
+ground truth for non-chord tones or pedal points, and how?
+
+**Question 2 — cadences.** (1) How do published studies grade where a program places cadences in symbolic scores: as
+events matched to annotated cadences, with what tolerance in time (exact onset, beat, bar), and what is reported? Which
+moment is the cadence's place in the annotation standards and in the evaluations: the onset of the arrival chord, the
+end of the cadential progression, or a span? (2) How is the cadence type graded once the place matches (perfect and
+imperfect authentic, half, deceptive, evaded and plagal cadences, and finer kinds such as the DCML standard's half-cadence
+subtypes): exact type, a confusion table, or partial credit between related types? (3) What agreement between
+annotators on the place and the type of cadences has been measured, on which repertoire, and how was it computed?
+(4) What do the DCML standard and RomanText each say about where and how a cadence is written?
+
+**Question 3 — phrase ends and sections.** (1) How do published studies grade phrase boundaries found by a program in
+symbolic scores: boundary precision and recall with what tolerance (in notes, beats or bars), or segment-level
+comparison; how are phrases that overlap or elide (one phrase's end being the next one's beginning) and nested phrases
+handled? (2) The same for the boundaries and labels of larger sections (for example the exposition, development and
+recapitulation of a sonata form, or the sections of a fugue): how are boundary placement and section labels graded, and how is a hierarchy of sections compared?
+(3) What agreement between annotators on phrase boundaries and on section boundaries has been measured in scores (for
+example on folk-song phrase marks, on grouping analyses after Lerdahl and Jackendoff, or on form annotations), on which
+repertoire, and how was it computed? (4) What do the DCML standard (its phrase marks, the older single mark and the
+newer opening, closing and elided marks) and RomanText (its double bar line within a line) each say a phrase mark
+denotes, and where in time it is placed? Audio structural segmentation practice, with its fixed tolerances in seconds,
+is wanted only as the nearest practice and marked as from audio.
+
+**Question 4 — the bass note, the quality, and the figured bass.** (1) Where studies on symbolic scores grade the chord's
+bass note and its quality as facts of their own, apart from the Roman numeral: is the bass compared as a pitch class, a
+spelled note name, or an inversion figure relative to the root; how is a chord whose annotated quality differs only by an
+added seventh or by an extension counted; and which vocabularies of qualities are used, with what reasons (the audio
+practice of reduced vocabularies, such as major and minor only, sevenths, or inversions, is wanted only as the nearest
+practice)? (2) How have programs that identify or realize figured bass been evaluated against a composer's or an
+editor's figures (for example the Bach chorales with figured bass): what is the unit, what counts as two figures
+agreeing (figures left implicit, such as an omitted 5 or 3; the order and the accidentals of the numerals; figures that
+change over a held bass), and what results do the studies report? (3) Has any study compared figured-bass figures with
+Roman-numeral annotations of the same music, and what did it find?
+
+**Question 5 — the harmonic rhythm and calibrated readings.** (1) Has any study on symbolic scores graded a program's
+harmonic rhythm as a fact in itself (for example the rate of chord change, or the distribution of chord durations,
+compared with an annotation's), rather than through boundary precision and recall, and how? (2) Where the ground truth records more
+than one acceptable reading at a moment (an annotation with alternative readings, or several annotators), how have
+studies checked the calibration of a program's probabilities over readings: against the main reading only, against any
+recorded reading, or against the share of annotators; and how is a probability spread over several readings, each
+holding for a stretch of the piece, weighted by duration in such a check? (3) How is the calibration of probabilities
+for events, such as a cadence or a phrase boundary at a given place, checked when the place itself may be off by a
+small distance?
+
+---
+
 ### The measurement-design phase, chapter 3 (chord root, Roman numeral, local key and its mode), four questions, written 2026-12-09
 
 **Sent 2026-12-09; answered the same day; routed in Batch 31 of `reading_pass/research_sorting.md`.** *(Moved here
