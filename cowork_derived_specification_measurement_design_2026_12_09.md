@@ -7,8 +7,10 @@
 > (the same log; surface `ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md`).
 > Chapter 3 (chord root, Roman numeral, local key and its mode) is RATIFIED by the user, 2026-12-09, 21:59, with the
 > rulings of 21:55 and 21:58 (the same log; surface
-> `ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md`); chapters 4 to 6 are not
-> written.** *Former wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
+> `ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md`). Chapter 4 (the
+> ceiling) is RATIFIED by the user, 2026-12-11, 12:39, with the rulings of 11:30, 12:31, 12:33 and 12:38 (the same log;
+> surface `ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md`); chapters 5
+> and 6 are not written.** *Former wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
 > chapters 4 to 6 are not written." *Earlier wording, kept:* "(…); chapters 3 to 6 are not written." *Earlier wording,
 > kept:* "Chapter 2 (the common rules of every measurement) is DERIVED and NOT RATIFIED; chapters 3 to 6 are
 > not written." *Earlier wording, kept:* "Chapter 1 (the ground truth) is
@@ -20,7 +22,10 @@
 >
 > **Documentation and algorithm, kept apart.** This file specifies the measurement layer: how the output of the
 > harmonic analysis is graded against human analyses, which human analyses count as the standard, and how good that
-> standard is. **It changes no algorithm of the analysis.** The analysis method as currently decided is the one the
+> standard is. **It changes no algorithm of the analysis.** Two of its rules bear on the algorithm as the specification
+> defines it, through M-S20 (a), which fits L2's combination weights to the acceptable share of the whole label: M-S26,
+> at cadential six-fours (the rulings log, 2026-12-09, 21:55), and M-S28 (f) as amended, at a human pivot chord
+> (2026-12-11, 12:33); neither changes a ratified wording of the analysis. The analysis method as currently decided is the one the
 > standing file `records/cowork/handoff/cowork_rules_and_plan_in_force.md` §3 states: the five specification files at
 > the blobs of the second coherence-review edit list, commit `f1787735cb…`. **It changes no running measurement tool,
 > gate or committed reference** (the phase definition's constraint, §3.5 of
@@ -143,8 +148,14 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **key change, hit** | An edge where the local key changes; a matched pair of key changes of the analysis and the ground truth that arrive at the same key (statement M-S28). |
 | **tolerance** | The largest distance in notated time at which a key change of the analysis is matched to one of the ground truth (statement M-S28). |
 | **cadential six-four** | In this file, the moments statement M-S26 (c) names. |
-| **pivot** | A chord the annotation writes in two keys at once, RomanText's `\|\|` (statement M-S28 (f)). |
+| **pivot** | A chord the annotation writes in two keys at once: in RomanText two numerals with no beat token between them (statement M-S28 (f)). |
 | **change point, slice, working span** | Terms of `FRAMEWORK.md` and the L0/L1 specification, used in their sense there; statement M-S22 uses them only as the observables of B1 and B8 name them. |
+| **pair** | Two human annotations of the same piece, each meeting M-S9, graded against each other (M-S32). |
+| **reference side, compared side** | In a pair, the annotation in the place of the ground truth, and the annotation in the place of the analysis (M-S33). |
+| **true annotator agreement** | Agreement between two annotators who worked independently under one standard (M-S32 (c)). |
+| **between-tradition agreement** | Agreement between two annotations made under different standards or by different projects, whose independence is unknown or absent (M-S32 (c)). |
+| **source** | Within a corpus that mixes origins, the origin M-S9 (d)'s provenance record names for an annotation (for example, in *When in Rome*: native, converted from DCML, translated from BCMH, converted from TAVERN). |
+| **phrase boundary** | RomanText's `\|\|` where it does not belong to a pivot (M-S3 (e) as amended, §C4.3). |
 
 ---
 
@@ -217,8 +228,14 @@ before it is compared with anything.** In particular:
   against an annotation that carries an alternative is chapter 2's (OQ-M1).
 - (e) *Version.* A DCML annotation is read under the standard version its corpus declares for that piece. Where the
   declaration is missing, or is known not to certify the syntax actually used, the reading rule is pinned for that
-  corpus before any measurement and stated with it. A RomanText annotation's reading of the sixth and seventh degrees
-  in minor, and of the `||` mark, is pinned the same way.
+  corpus before any measurement and stated with it. A RomanText annotation's reading of the sixth and seventh degrees in
+  minor, and of the `||` mark, is pinned the same way, and where a corpus holds annotations from several sources (*When
+  in Rome* does), it is pinned per source, the source being the one M-S9 (d)'s provenance record names, and checked at
+  that source's files before any measurement. Unless a source's pinned rule says otherwise, `||` is read by its place in
+  the line: between two numerals with no beat token between them, the second preceded by the new key's token, it belongs
+  to a pivot (M-S28 (f)); before a beat token, or at the end of a measure's line, it marks a phrase boundary and changes
+  no label, span or key. At any other place (between two numerals with no key token, or opening a line before a key
+  token or a numeral), the source's pinned rule states the reading.
 - *Defense.* (a) MD1-Q1-C10 (the DCML specification's half-open spans), MD1-Q1-C31 and C32 (RomanText's omitted beats
   and `NC`), MD1-Q1-C33 (a *When in Rome* Bach chorale label carried across the barline), MD1-Q1-C34 (*When in Rome*
   says RomanText analyses often stop at the final chord's arrival and pads them to the score's length); for the DCML
@@ -234,6 +251,8 @@ before it is compared with anything.** In particular:
   2019 and the *When in Rome* syntax guide differ on the default reading of the sixth and seventh degrees in minor and
   on the meaning of `||` (MD1-Q1-C47, C50). The reading of an annotation belongs to the measurement, so it is pinned and
   stated like any other component of it (#16, #19).
+  (e) as amended on 2026-12-11, 12:31 (the rulings log, "A"): its added defense, its former wording and what it does to
+  the algorithm stand in §C4.3.
 - *Source class.* Derived.
 - *Status.* Settled, except OQ-M1, handed to chapter 2.
 - *Falsifier.* A measurement is falsified if any label is read under a rule other than its standard's, or under an
@@ -1355,16 +1374,20 @@ published beside.**
   first).
 - (e) *Signed offsets.* For every hit, whether the analysis's change is earlier or later than the annotation's and by
   how much, per corpus and per standard.
-- (f) *Pivots.* Where the reading pinned for a corpus reads `||` as a pivot, as the *When in Rome* guide does (one chord
-  written in both keys, the prevailing key's numeral first [checked: `when-in-rome-1c61fe4-syntax.md` line 96]; the 2019
-  paper reads `||` otherwise, M-S3 (e)), the ground-truth change is taken to lie at the pivot's span: a change of the
-  analysis at either edge of that span, within the tolerance, matches it. On the local-key share (M-S27) the pivot's
-  span
-  is added to the contested moments of M-S15 (a), a named widening of that list: the acceptable share credits either
-  key. The RomanText guide does not say which key is main, so under M-S15 (d) the measurement names the new key in
-  advance [reading: chosen so that the strict shares of the two standards place a change alike, the DCML standard
-  placing
-  it "as early as consistently possible"; the prevailing key, written first, is the alternative].
+- (f) *Pivots.* A pivot is one chord written in two keys at once: two numerals with no beat token between them, the
+  second preceded by the new key's token (`b4 vi C: ii`), with or without `||` between the two numerals (`I || f: III`)
+  (M-S3 (e)). Both numerals hold the one span of that chord; the second has no onset or duration of its own. The first
+  is read in the prevailing key and the second in the new key, which holds from the pivot's span on. The ground-truth
+  change is taken to lie at the pivot's span: a change of the analysis at either edge of that span, within the
+  tolerance, matches it. On every share on which the pivot's two readings differ, the local-key share (M-S27) and the
+  whole label (M-S14, M-S24) among them, the pivot's span is added to the contested moments of M-S15 (a), a named
+  widening of that list: the acceptable share credits either of the two written readings, each with its own key. Neither
+  the RomanText paper nor the *When in Rome* guide says which key is main, so under M-S15 (d) the measurement names the
+  new key in advance [reading: chosen so that the strict shares of the two standards place a change alike, the DCML
+  standard placing it "as early as consistently possible"; the prevailing key, written first, is the alternative]. A
+  reader that keeps the prevailing key on the pivot and starts the new key at the next chord, as music21 does, places
+  every pivot one span later; it is not used for the local-key column until it has been shown to give this rule's values
+  (M-S23 (c)).
 - (g) *Key segmentation.* Over-segmentation and under-segmentation (M-S13's measurement) of the local-key column,
   beside.
 - (h) A change of the analysis that decides where the music changes key is judged on (b) to (g), never on the
@@ -1391,7 +1414,9 @@ published beside.**
   inside an ambiguous zone can vary [checked: `napoles-lopez-et-al-2020-…pdf` p. 5]; so an offset's sign depends on the
   standard, and is published. (f) music21 keeps the old key on a pivot chord and stores the new reading apart
   [checked: `music21-v10.5.2-romanText-translate.py` lines 919 to 920], so a reader that takes music21's key places
-  every pivot one chord later (MD3-Q3-C3, Academia's inference): the pivot is a case M-S23 (c) covers. (g) MD3-Q3-C23
+  every pivot one chord later (MD3-Q3-C3, Academia's inference): the pivot is a case M-S23 (c) covers. (f) as
+  amended on 2026-12-11, 12:33 (the rulings log, "B"): its added defense, its former wording and what it does to the
+  algorithm stand in §C4.3. (g) MD3-Q3-C23
   (relayed); M-S13 gives the measurement.
 - *Source class.* Ruled (convention 9: precision and recall, not the agreement share); derived for the matching, the
   tolerances, the offsets and the pivot rule.
@@ -1451,9 +1476,8 @@ published beside.**
   share
   graded under it, the key column of M-S28 (g) included. Where a
   component does change (`V(4) V7`, a triad becoming a seventh chord), the edge stays. How the assignment is graded is
-  chapter 5's. OQ-L2-7's second case, a restatement after a phrase end, follows the same rule once `||` is read under
-  the
-  version pinned for the corpus (M-S3 (e)).
+  chapter 5's. OQ-L2-7's second case, a restatement after a phrase end, follows the same rule once `||` is read as
+  M-S3 (e) pins it.
 - (b) *Annotated positions no reading can express* (L2's audit finding 13, beside OQ-L2-1). An annotated label that
   starts where the analysis has neither a change point nor a span edge needs no rule of its own: M-S11 grades every
   stretch between consecutive edges of either side, so the stretch before the label's start is graded against the
@@ -1588,8 +1612,9 @@ changed. The text above is the corrected text; the version checked is not in git
 > `ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md`), after two fresh-reader
 > checks (§C4.6). M-S34 ruled "C" (11:30, surface
 > `ratification_surfaces/cowork_measurement_design_chapter4_ceiling_basis_surface_2026_12_11.md`); §C4.3's M-S3 (e) "A"
-> (12:31) and M-S28 (f) "B" (12:33); M-S38 (c) "A" (12:38). §C4.3's wordings and the move of §C4.1's terms to §0 enter
-> the ratified chapters by edit list.** Cowork,
+> (12:31) and M-S28 (f) "B" (12:33); M-S38 (c) "A" (12:38). §C4.3's wordings and the move of §C4.1's terms to §0 entered
+> the ratified chapters by the edit list
+> `records/cowork/edit_lists/edit_list_measurement_design_chapter4_2026_12_11.md`.** Cowork,
 > 2026-12-11 (Stockholm), model `claude-opus-5-5`: derived by the sitting started 11:13 on `records/cowork/progress.md`
 > ("Next", item 4) at `refs/heads/master` = `027dad960f`; corrected by the sitting started 12:00 (§C4.6).
 >
@@ -1627,16 +1652,9 @@ figures are read against the ceiling (M-S38); and the two quantities chapter 3 h
 proposes amended wordings of two ratified statements, M-S3 (e) and M-S28 (f), with two wordings that follow from them
 (§C4.3). It does not grade elaborations, cadences or phrases (chapter 5).
 
-**Terms this chapter adds** (moved to §0 by the edit list that follows the ratification):
-
-| Term | Meaning in this chapter |
-|---|---|
-| **pair** | Two human annotations of the same piece, each meeting M-S9, graded against each other (M-S32). |
-| **reference side, compared side** | In a pair, the annotation in the place of the ground truth, and the annotation in the place of the analysis (M-S33). |
-| **true annotator agreement** | Agreement between two annotators who worked independently under one standard (M-S32 (c)). |
-| **between-tradition agreement** | Agreement between two annotations made under different standards or by different projects, whose independence is unknown or absent (M-S32 (c)). |
-| **source** | Within a corpus that mixes origins, the origin M-S9 (d)'s provenance record names for an annotation (for example, in *When in Rome*: native, converted from DCML, translated from BCMH, converted from TAVERN). |
-| **phrase boundary** | RomanText's `\|\|` where it does not belong to a pivot (M-S3 (e) as amended, §C4.3). |
+**Terms this chapter adds** stand in §0, moved there in their words by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter4_2026_12_11.md`: *pair*; *reference side, compared side*; *true annotator
+agreement*; *between-tradition agreement*; *source*; *phrase boundary*.
 
 ### C4.2 The statements
 
@@ -1654,7 +1672,7 @@ analysis is graded under the same exception (M-S38 (a)).
   proposed the same commensurability [relayed: OI-179's detail file, entry of 2026-08-09]. One implementation for both
   is #6, as M-S20 (a) applies it to the fit.
 - *Source class.* Derived from #21 and chapters 2 and 3.
-- *Status.* Proposed.
+- *Status.* Settled.
 - *Falsifier.* A ceiling figure computed by a rule of unit, crediting or reading other than the one that grades the
   analysis on the same axis, beyond the exception stated here.
 
@@ -1728,7 +1746,7 @@ recorded; the pairs held are classed by what they can show.**
   quantity, an ASSUMPTION whose validation is owed before a figure from it carries load [relayed: OI-179's detail file].
   A class recorded per pair keeps that distinction on the face of every figure (#24, second paragraph).
 - *Source class.* Derived.
-- *Status.* Proposed.
+- *Status.* Settled.
 - *Falsifier.* A ceiling figure from a pair one of whose annotations is not human by its record, or whose independence
   class is not stated with it.
 
@@ -1762,7 +1780,7 @@ alternatives, never with the reference's; every figure is published in both orie
   orientation only; and the directional figures of chapters 2 and 3 would hide which annotation segments more finely or places
   key changes earlier, which belongs to what the ceiling shows.
 - *Source class.* Derived from M-S10, M-S13, M-S15 and M-S28.
-- *Status.* Proposed; (a)'s choice of reference is a reading.
+- *Status.* Settled; (a)'s choice of reference is a reading.
 - *Falsifier.* An acceptable ceiling share that credits the compared side with a reading only it records, other than
   under M-S26 (d)'s named widening; a ceiling figure
   published in one orientation only.
@@ -1817,7 +1835,7 @@ gives, under M-S11; the rule's premise is counted before any figure carries load
   rule of ours that discounts passages. (d) M-S3 (e)'s reason, that the reading of an annotation belongs to the
   measurement, applies to BCMH's spines, which M-S3 (e) as ratified does not name.
 - *Source class.* Derived.
-- *Status.* Proposed.
+- *Status.* Settled.
 - *Falsifier.* A BCMH label moved by a rule of ours; a chorale figure carrying load before the onset count of (b), or
   published without the pinned reading of (d).
 
@@ -1841,7 +1859,7 @@ from one piece, and no piece or passage is left out because it looks wrong.**
   every reading difference in one chorale (§5 finding 3); a pooled figure alone hides how its disagreement is spread.
   (c) The two rulings.
 - *Source class.* Ruled (the rulings of 10:40 and 10:41) for (c); derived for the remainder.
-- *Status.* Proposed; (c) as ruled.
+- *Status.* Settled; (c) as ruled.
 - *Falsifier.* A ceiling quoted from one piece; a ceiling figure without its interval or its spread; a passage flagged
   or discounted by a rule of ours, or left out of a ceiling figure other than under M-S16 (c) or (d).
 
@@ -1857,7 +1875,7 @@ is not called annotator agreement, and an off-repertoire figure is not called th
   between two traditions and not an error rate of their corpus [relayed: OI-179's detail file, entry of 2026-08-12],
   is the same rule applied to one reader.
 - *Source class.* Derived from #24.
-- *Status.* Proposed.
+- *Status.* Settled.
 - *Falsifier.* A ceiling figure published without its pair's conditions, or under a name wider than they allow.
 
 **M-S38. The analysis's figures are read against the ceiling on the same pieces, axis by axis, as a paired
@@ -1891,7 +1909,7 @@ irreducible; a between-tradition ceiling carries neither verdict until its proxy
   a second reader. OI-179's entry of 2026-08-12 records that a between-tradition ceiling separates our error from
   between-tradition disagreement, a wider quantity [relayed], which M-S37 declares.
 - *Source class.* Derived from #21 and M-S18.
-- *Status.* Proposed.
+- *Status.* Settled.
 - *Falsifier.* A residual called irreducible on the ceiling; an analysis figure read against a ceiling taken on other
   pieces of the same corpus, or unpaired, or credited otherwise than the compared side; a verdict of (b) or (c) drawn
   from a between-tradition pair before the proxy premise is validated.
@@ -1911,16 +1929,17 @@ one writes a tonicization where the other writes a modulation, are measured on e
   written against a modulation (002 m1) [relayed: §3 item (e)]. (d) M-S32 (b)'s
   record of the conversion's remarks.
 - *Source class.* Derived.
-- *Status.* Proposed. OQ-M5 answered as to how; its values are measurements, not yet made.
+- *Status.* Settled. OQ-M5 answered as to how; its values are measurements, not yet made.
 
 ### C4.3 Amended wordings of ratified statements, proposed with this chapter for ratification
 
 *Ruled by the user on 2026-12-11 (the rulings log): M-S3 (e) as amended, "A" (12:31); M-S28 (f) as amended, its
-widening reaching the whole label, "B" (12:33). Not applied: chapters 1 and 3 stand as ratified until chapter 4 is. Finding 2 of the desk simulation
+widening reaching the whole label, "B" (12:33). Applied to chapters 1 and 3 and to §0 by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter4_2026_12_11.md`. Finding 2 of the desk simulation
 (`desk_simulation_2026_12_11.md` §5): in the five *When in Rome* chorale files it read, `||` marks a phrase end, and
 pivots are written as two numerals side by side (`b3 I A: V`), once with `||` between them (005 m8); M-S28 (f) as
-ratified does not fire on the side-by-side form, and M-S3 (e) pins the reading per corpus while *When in Rome* mixes
-sources.*
+first ratified did not fire on the side-by-side form, and M-S3 (e) as first ratified pinned the reading per corpus
+while *When in Rome* mixes sources.*
 
 **What was checked for them.** The RomanText paper of 2019 defines a pivot as one chord written in two keys with no
 beat token between the two numerals, the old key's numeral first: *"m112 IV6 b4 vi C: ii"*, *"(Note the lack of a beat
@@ -2091,8 +2110,9 @@ running measurement tool, gate or committed reference, or any algorithm.*
    name, to size the between-tradition shortfall there (M-S34). Read as a bracket, TAVERN's value would bound the
    chorales' value; M-S34's falsifier bars that, and bars applying the shortfall as a correction. Dilemmadata is not
    held as data (M-S32 (d) 5); the draft's *"84 dual-annotated pieces"*, taken from OI-179, is the count kept after
-   test pieces were removed, of which at most 29 are two readings (found item (g) of `progress.md`, owed to the edit
-   list).
+   test pieces were removed, of which at most 29 are two readings (found item (g) of `progress.md`; OI-179's detail
+   file given a dated correction by the edit list
+   `records/cowork/edit_lists/edit_list_measurement_design_chapter4_2026_12_11.md`).
 8. **Published values from other music: in agreement.** The draft recorded that the rock and pop agreement values in
    print may not serve as a ceiling here, keeping one regularity: root and key agree far more often than the full label
    (its "What exists"). Chapter 4 uses no value from music other than its pairs. The regularity is not stated in chapter

@@ -2670,7 +2670,7 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   marked as evidence, not a result, and with whether it is settled (a context that reaches the start or end of the
   score being settled there), so that a person can see what the reading rests on; L2-S45 admits evidence-class facts
   about the music without asking for these. A finer account of which music a claim rests on most would need a
-  defined measure, since every note bears on the whole-reading score. The user's view of 2026-12-10: being able to
+  defined measurement, since every note bears on the whole-reading score. The user's view of 2026-12-10: being able to
   present the evidence helps a person understand what has been inferred. The external research's candidate method
   P-X0 defines a display extent as the smallest interval holding the selection and the evidence for the reading's
   claims (research row T11 (b)).
@@ -2744,7 +2744,7 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   whether an implied, unsounded resolution may ever count, is not stated; how our reading behaves on the passage is
   not examined, and how often the unclassified elaboration fires is unknown (OQ-L2-13).
 
-**Questions the session would put to the user, counted from the ★ marks above: 5 of 18**
+**Questions the session would put to the user, counted from the ★ marks above: 5 of 37**
 (OQ-L2-2, 4, 5, 8, 16). DP-N and DP-Q, which L2-S29 and L2-S44 carry, are the charter's own open
 questions and are not counted here.
 
