@@ -19,6 +19,8 @@
 
 ---
 
+A bullet headed 'Research' under a statement names the rows of `reading_pass/research_sorting.md` that bear on it, by class (the ruling of 2026-12-09, 22:21). The classes are as sorted, some a reading; a row's claim about a paper is not yet traced unless the row says so. A candidate parallel method listed in `FRAMEWORK.md` §8.7 is not admitted; admitting one is a separate ruling that changes the algorithm.
+
 ## 0. Terms
 
 Standard music theory is used in its standard sense. Every project-specific term below is used only
@@ -223,6 +225,8 @@ it as evidence about the music.**
   analysis — D-522's explaining or editing consumer — may be handed annotation labelled as annotation
   for a purpose other than deciding the music, and may never feed it back in."* *(The ruling's own
   sentence uses* bar *in its prohibiting sense; it is carried as the ruling wrote it.)*
+
+- Research. Confirmation: N-129 (b). Our current method rules otherwise, unmeasured: N-19, N-287.
 
 ### 2.2 The list — the facts L0 supplies, each tested
 
@@ -492,6 +496,8 @@ bar starts and "unmetered" elsewhere.**
   falsified if any class other than "bar" or "unmetered" appears. Not falsified by: a later
   signature change re-enabling the hierarchy from its position.
 
+- Research. Our current method rules otherwise, unmeasured: P-M0 (a), S6 (b), BS-3 (b), I-02 (b), I-06 (b), N-76.
+
 **S-13. Where a score does not supply voice membership beyond "one voice per staff", L0 supplies the
 staff as the voice. L0 supplies *notated* voices only; a contrapuntal voice that the notation does not
 mark is derived, not given, and no L1 computation may need it.**
@@ -531,6 +537,8 @@ spelling is a required input and L0 does not infer it.**
 - *Beside S-3, S-6 and S-14 (Ruling 58, §3bm).* The three spelling clauses are written once beside S-3
   and reach this statement (#6); clause (i) confirms in terms that *"S-14's refusal of the absent case
   stands"*.
+
+- Research. Confirmation: N-3. Our current method rules otherwise, unmeasured: T3 (a), BS-2 (b), I-01 (a), N-6, N-14.
 
 ---
 
@@ -863,6 +871,8 @@ points, and the slice between them is a slice.**
 - *Beside S-28 (Ruling 62, §3bq, item 5) — the per-event unit.* *"The per-event unit is the change
   point (S-28); a beat-labelling engine is cited for the per-event shape only, never for the unit."*
 
+- Research. Confirmation: N-281.
+
 **S-29. A slice is the half-open interval from its change point to the next: a change point belongs
 to the slice it starts. The sounding set of the slice starting at t is the set of eligible events
 whose onset is at or before t and whose release is after t.**
@@ -1004,6 +1014,8 @@ division present in the score.**
   second. Not falsified by: a different number of halving levels below the beat, which depends on the
   score's finest division.
 
+- Research. Our current method rules otherwise, unmeasured: N-11, N-12, N-15. Alternative path or building block: N-77.
+
 **S-35. The metric strength class of a change point is the *highest* level of the hierarchy in force
 at which the change point's position is a beat of that level; it is published as an ordinal (0 for
 the bar, 1 for the next level down, and so on) together with the level's period, so that classes from
@@ -1094,6 +1106,8 @@ nothing about it: the disagreement is a reading of the music and belongs to a la
   positions but different beaming or stem direction. Not falsified by: the outputs differing when the
   signature is changed — that is the notated meter.
 
+- Research. Confirmation: N-296. Our current method rules otherwise, unmeasured: N-11, N-15. Measurement input: N-239, N-165.
+
 ### 3.5 Face (e) — the notated boundary evidence
 
 **S-39. Per change point, L1 publishes a set of boundary flags, each with its witnesses and each
@@ -1167,6 +1181,8 @@ of its span, placed as FERMATA is at the release — Ruling 50).**
   already — *"the mark's position and class (Ruling 51), the flag at the release (S-39), the class of
   every change point (Ruling 47)"* — and relating them is L2's cadence-factor covariate and L3's
   alignment window, to which Rows 11.12 and 13.14 are relocated.
+
+- Research. Measurement input: N-175.
 
 **S-40. Several marks at one change point are published as several flags in the set; nothing is
 collapsed to a single "boundary strength". A repeat sign coinciding with a double bar and a fermata
@@ -1332,6 +1348,8 @@ cue is not computed when no such Y exists in the window.**
   carries a named reason."* S-45 itself *"stands as L1's"* (Ruling 53), Row 11.8's *"not in the first
   structure"* being, in the outgoing record, L2's choice not to consume it; L2 as now specified reads the
   cue once its window is established (L2-S37 of the L2 specification). (was: "Row 11.8's *"not in the first structure"* being L2's choice not to consume it."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 3)
+
+- Research. Confirmation: N-212 (b). Measurement input: N-212 (a).
 
 **S-46. LEADING-TONE-RESOLVES: at onset change point Z, the cue is true when some eligible event in the
 slice before Z, in a notated voice, is a semitone below Z's lowest sounding pitch class (modulo
@@ -1576,6 +1594,8 @@ cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1)
   intervals above the lowest sounding pitch per slice.* "L1 publishes, at every slice, the spelled
   intervals above its lowest sounding pitch." *The derived list stands at the derivation, S-50.*
 
+- Research. Our current method rules otherwise, unmeasured: N-7 (b), N-52 (b). Candidate answer: N-54.
+
 **S-51. The test for whether an L1 output is a *claim* the charter forbids: an output is a candidate or
 evidence, not a claim, if and only if it is computable from L0 facts with no tonality, chord or
 boundary as input, and it is published under a name that states the pattern detected rather than a
@@ -1725,6 +1745,7 @@ ruling, with the question it would ask.
 - **OQ-7 (face (b); S-24).** A tie across an enharmonic respelling (same sounding pitch, different
   letter, typically across a key-signature change). S-24's same-spelling test splits it into two
   events with a flag. Should the test admit enharmonic equivalence for ties only?
+  - Research. Candidate answer: T3 (b).
 - **OQ-8 (face (d); S-34, S-36, S-37).** A time-signature change mid-bar; additive and irregular
   signatures beyond the bar and denominator levels; a short bar after a repeat or double bar that is
   neither clearly a tail nor a head.

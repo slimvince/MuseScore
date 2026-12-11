@@ -67,6 +67,8 @@
 
 ---
 
+A bullet headed 'Research' under a statement names the rows of `reading_pass/research_sorting.md` that bear on it, by class (the ruling of 2026-12-09, 22:21). The classes are as sorted, some a reading; a row's claim about a paper is not yet traced unless the row says so. A candidate parallel method listed in `FRAMEWORK.md` §8.7 is not admitted; admitting one is a separate ruling that changes the algorithm.
+
 ## 0. Terms — read this section first
 
 Standard music theory is used in its standard sense. Every other term this document uses is defined
@@ -170,6 +172,8 @@ one accidental short of modern practice, so the signature under-determines the t
 detecting signal is itself musical. [FACT — empirical findings ledger, entry C14.] The signature is a
 weak prior on the tonality at the start and at a notated signature change, and nothing else.
 
+- Research. Our current method rules otherwise, unmeasured: N-8 (b).
+
 **C-3 — Evidence is an input; the choice is made against the objective and the principles.** A
 measurement, or an annotation practice, does not decide a design point by itself. *(The phase
 constraint's second limb, which binds untouched.)*
@@ -203,6 +207,8 @@ stretch plus a bounded margin.
 differently-notated readings can be compared belongs only to the machinery that grades this project
 against a published corpus, and exists on no path a user's result travels.
 
+- Research. Confirmation: N-24 (a).
+
 ---
 
 ## 3. Context and scope — the external view
@@ -218,6 +224,8 @@ into the score. Chord symbols, Roman numerals, and function, cadence or tonality
 present in a score are **not** input to the analysis, in any storage form. They are comparison
 material only. Structural metadata — key signature, time signature, ties, pedal marks — is input,
 the key signature as a weak prior per C-2.
+
+- Research. Our current method rules otherwise, unmeasured: N-287.
 
 ### 3.2 What the analysis publishes
 
@@ -253,6 +261,8 @@ it was removed or reworded.
 It does not depend on any style identity, on any preset a user may have chosen, or on any presentation
 concern. Style-specificity reaches the analysis only through the **calibration** of the layers that
 judge — their priors and weights — and **never through the structure**.
+
+- Research. Confirmation: T19. Our current method rules otherwise, unmeasured: L2-10, OD-6 (b), OD-6 (c), N-109. Alternative path or building block: N-100.
 
 ### 3.4 Implementation and test locators
 
@@ -383,6 +393,8 @@ only for input this analysis does not take:**
 - **Voice membership is given.** One reference system proposed a per-voice dependency and could not
   add it, because it would have required voice separation first. [FACT.] Here the voices are in the
   file, so voice-leading evidence is available without a voice-separation stage.
+
+- Research. Confirmation: N-3, N-296. Our current method rules otherwise, unmeasured: P-M0 (a), L2-15, S6 (b), N-11, N-14, N-15, N-76.
 
 ### L1 — Change points, candidates and notated evidence
 
@@ -539,6 +551,8 @@ is variable. [FACT.] **The evidence that an authentic cadence is arriving can be
 harmony; a half cadence cannot be identified without it.** A further reason to keep the cue key-
 agnostic is that a cadence detector which reads a resolved tonality and then votes on that tonality is
 circular.
+
+- Research. Confirmation: N-260.
 
 ### L2 — The tonal reading. The one entangled decision.
 
@@ -733,6 +747,8 @@ cadence is aligned to them."* — the paragraph whole.
 *"The notated boundary evidence"*, the name L1's *Publishes* line gives the fact; nothing else in it was removed or
 reworded.
 
+- Research. Candidate answer: N-35.
+
 ### The second axis — voice leading, and why it is an axis rather than a layer
 
 The objects of **voice leading** — the accepted melodic phrase, chord voicing and arrangement,
@@ -796,6 +812,8 @@ reworded.
 | L0 → L3 | The key-signature value; the spellings of the notes L2's facts reference; slurs and dynamics only if measured to help (L3-S9 (iv)) | forward only | — |
 | L0 → voice-leading axis | The notated record, whole | forward only | Nothing derived. The axis may not treat the key signature as the tonality. |
 | spine ↔ voice-leading axis | Published facts only, in either direction, each carrying its establishment status | either | Neither axis may re-derive a fact the other publishes. A committed output of one side is read by the other *"only where the combined dependency graph stays acyclic"* (Ruling 62, quoted beside S-53 of the L0/L1 specification); the voice-leading axis specification states the condition for its own reads of L3 at MP-6 and SP-6. |
+
+- Research, for the rows L0 → L3 and L0 → voice-leading axis. Our current method rules otherwise, unmeasured: I-07.
 
 **★ AMENDED 2026-11-28 ON THE USER'S RULINGS OF 2026-11-03, WITH THE FORMER WORDING PRESERVED IN PLACE
 (#12.)** Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_boundaries_sitting.md` and Ruling 1 of
@@ -989,12 +1007,16 @@ argued rather than asserted:
   applied — the comparison is a causal claim about our own system, it is checkable, and until the
   scales are declared it is unchecked. **The residual risk is stated at §11.**
 
+- Research. Confirmation: I-08 (a).
+
 **8.5 Determinism.** Two readings that score exactly equally are resolved by a declared total order, so
 that the committed output does not depend on the floating-point library of the machine that ran it.
 Exact score ties between candidate readings are real, not a theoretical concern.
 
 **8.6 What is not evidence.** No user-written analytical content — chord symbols, Roman numerals,
 function, cadence or tonality annotations — enters the analysis in any storage form (§3.1).
+
+- Research. Our current method rules otherwise, unmeasured: N-287.
 
 **8.7 One entry to inference; more than one method may stand behind it.** The product has one entry to inference.
 Behind it, more than one method, or more than one building block, may be admitted, even where their readings exclude
@@ -1036,6 +1058,18 @@ WORDING WAS:** the section as it stands above without the paragraph beginning *"
 layers"*; nothing else in it was removed or reworded. The question the addition above leaves open for the whole-architecture
 coherence review — whether a parallel method may span several layers, and how such a method sits with principle #7 — is
 answered by that paragraph. **For that review's interface check:** one publisher per fact is read per method.
+
+A candidate parallel method listed in `FRAMEWORK.md` §8.7 is not admitted; admitting one is a separate ruling that changes the algorithm. Candidate parallel methods: T1 (b), T2 (a), T3 (a), T5 (b), T7 (a), T9 (a), T10 (a), T14 (a), T16 (b), T18, T20 (a), T24 (a), T25 (b), T25 (c), T27 (b), T28, T29 (b), T30 (b), T31 (a), T34, P-A0 (a), P-AF, P-B0, P-X0, P-MB0 (a), P-MB0 (b), P-H0, P-T0, P-R0 (a), P-R0 (b), P-G0 (a), P-M0 (a), P-M0 (b), P-N0, P-GNN0 (a), P-GNN0 (b), P-J0 (a), P-J0 (b), L2-04 (b), L2-05 (b), L2-07 (a), L2-11 (b), L2-15, L2-18, L2-21, L2-04a, L2-04b (b), L2-11a, PM-05 (b), BS-1 (c), BS-2 (b), BS-3 (b), I-01 (a), I-02 (b), I-06 (b), I-07, OD-1, OD-3a, OD-4 (b), OD-5 (c), OD-6 (a), OD-6 (b), N-7 (b), N-8 (b), N-9, N-17, N-10, N-21, N-131 (a), N-23, N-135 (a), N-140 (a), N-221 (a), N-25 (a), N-26 (b), N-146 (a), N-29, N-30, N-11, N-33, N-39 (b), N-40 (b), N-242 (b), N-243 (b), N-51, N-15, N-52 (b), N-56, N-58, N-59 (b), N-60 (b), N-63, N-255, N-64, N-65, N-66, N-68, N-73, N-75, N-76, N-82, N-83 (b), N-84 (a), N-277, N-88 (b), N-91 (b), N-92 (b), N-204 (a), N-220, N-282, N-97, N-288, N-295, N-298 (b). Candidate building blocks: P-AK (a), P-AP, P-AN, L2-02, L2-03, L2-05 (a), L2-06, L2-13, L2-14, L2-16, L2-17, L2-19, L2-20, L2-05a, L2-05b, L2-13a, L2-13b, L2-13c, L2-13d, L2-19a, L2-19b, L2-19a/b, L2-20a, L2-20b (a), L2-20b (b), BS-4 (d), BS-5 (a), I-03 (a), P-R0-CBP0 (a), P-R0-CBP0 (b), N-18, N-20, N-22, N-27, N-36, N-37, N-38, N-45, N-46, N-47, N-49 (b), N-50 (b), N-53, N-55, N-249, N-61, N-62, N-253, N-67, N-70 (a), N-74, N-77, N-81 (b), N-84 (b), N-87, N-279, N-98, N-99, N-100, N-101, N-102 (a).
+
+- **Open beside §8.7 — which method's reading is put first.** §8.7 lets more than one method stand behind the one
+  entry to inference, names each reading's method, and compares masses only between readings of one method until a
+  measurement decides how readings of different methods are weighed. It does not say which method's reading the
+  product puts first when several methods publish and no such measurement has been made. At present only one method
+  is specified, so the question has no case yet. The external research's answer is a fallback order of methods
+  declared in advance on development data, the first eligible method with a complete reading leading (research rows
+  C5 (a) and (b)).
+
+- Research. Confirmation: L2-08, L2-09 (a), L2-09b, L2-20a/b, I-08 (b), N-24 (a), N-28. Our current method rules otherwise, unmeasured: S6 (b), I-03 (b), N-6, N-12, N-14. Measurement input: N-152.
 
 ---
 
@@ -1104,10 +1138,14 @@ conditioning the degree head on the tonality, raising degree accuracy from .762 
 figure reported by the paper named.] **That literature is strong evidence about what an analysis must
 PUBLISH and evidence against dividing the DECIDING along the same lines.**
 
+- Research. Our current method rules otherwise, unmeasured: P-GNN0 (b), L2-05 (b). Alternative path or building block: L2-17. Measurement input: N-196.
+
 **DP-B — Divide by time scale: tonality first, then chord?**
 *Candidates:* yes (published, and measured against); no (published and measured). **CHOSEN: no.**
 *Rival's ground:* tonality constrains the chord vocabulary and is cheaper to decide. *Ground for
 excluding it:* the measured 5-point tonality and 2-point chord cost of separating them, and C36 (§4.2).
+
+- Research. Confirmation: N-258, N-270. Our current method rules otherwise, unmeasured: N-58, N-60 (b).
 
 **DP-C — Is segmentation decided before, with, or after chord identity?**
 *Candidates:* before (published; every fixed grid); with (semi-Markov, measured); after (nobody).
@@ -1165,6 +1203,8 @@ and its choice is unchanged:** its stated grounds are the ledger's **C27**, thre
 one formal result, and this sentence stands, then as now, as a further measurement worth carrying
 rather than as a ground.
 
+- Research. Confirmation: N-240.
+
 **DP-D — Where does the chord-tone assignment live?**
 *Candidates:* an input, from an elaboration detector running first (published; F .72); a layer of its
 own between boundaries and chords; **part of L2's one decision and published from it (CHOSEN)**; not
@@ -1178,6 +1218,8 @@ are plausible analytical choices, and a first-running detector's mistakes are un
 **CHOSEN: with the chords; a tonality change is located at a harmonic boundary.** *Rival:* an
 independent tonality track changing anywhere, which the output the analysis must produce cannot express.
 
+- Research. Confirmation: N-257, N-258, N-270, N-83 (a). Our current method rules otherwise, unmeasured: N-83 (b).
+
 **DP-F, DP-G, DP-H — Are spelling, meter and voice separation layers?**
 **CHOSEN: no, for notated input**, each with the boundary condition stated at L0. *Rivals:* the
 corresponding inference stages, which are required for unspelled or piano-roll input, and one of which
@@ -1187,6 +1229,8 @@ is the source of an acknowledged unsolved circularity in the systems that need i
 **CHOSEN: split — cues at L1, type at L3.** *Rivals:* wholly upstream, excluded because the half cadence
 is measured at F .29 and .41 without the harmony; wholly downstream, excluded because the cues
 measurably carry the authentic cadence and are computable from notation alone.
+
+- Research. Alternative path or building block: N-249.
 
 **DP-J — Are phrase boundaries the same as harmonic boundaries?**
 **CHOSEN: no.** [FACT — the ground truth writes a phrase boundary where the harmony does not change and
@@ -1231,6 +1275,8 @@ added rather than merely noted:* §7 calls the rival-set shape the single most c
 decision in that section, and the pass found evidence for it on this project's own repertoire where
 the charter had been resting on popular-music audio.
 
+- Research. Confirmation: N-259.
+
 **DP-L — Is the chord symbol a decision or a derivation?** **CHOSEN: a derivation, published as a view.**
 
 **DP-M — May a later layer revise an earlier one?** **CHOSEN: narrowly — see §8.4**, which states what
@@ -1252,6 +1298,8 @@ that the sonority is functionally folded into the dominant's approach and never 
 arrival, and that a published convention is followed for such variants generally — but no document
 states which label is emitted. Appendix A item 4.)*
 
+- Research. Candidate answer: T24 (b), L2-07 (b), BS-4 (c).
+
 **DP-O — Does the framework commit to a hierarchical reading of harmony?**
 **NONE CHOSEN — underived: open, and deliberately not foreclosed.** For it: a recursive grammar
 represents something a flat sequence cannot — the same surface chords functioning simultaneously as a
@@ -1263,6 +1311,8 @@ are small. [FACT — both.] **The decomposition neither adopts a hierarchy nor f
 chord follows what is inside L2's charter, and a grammar is one way to answer it. *The falsifier:* a
 tree model beating a matched-capacity sequence model on this repertoire's ground truth, measured on the
 same corpus and the same axis.
+
+- Research. Confirmation: N-161, N-256. Alternative path or building block: P-J0 (b), L2-14, N-36. Candidate answer: T29 (c), P-G0 (b), N-105, N-106, N-107 (a), N-35, N-41, N-108, N-93. Measurement input: N-304.
 
 **DP-P — How are the terms of L2's score combined and fitted?**
 **NOT DECIDED HERE — detail specification and measurement design.** Named because it is a real design
@@ -1277,6 +1327,8 @@ verdict; the three exemplar analyses contain neither. The question is whether *n
 record, from the other direction: one rule states that the decoder always commits on the tonality axis
 and never abstains, while a product target admits calibrated abstention when evidence is weak, and the
 record states that which governs is not settled. Appendix A item 3.)*
+
+- Research. Our current method rules otherwise, unmeasured: L2-04b (b). Candidate answer: T31 (b), N-41.
 
 ---
 
@@ -1384,6 +1436,8 @@ music or from figured bass. **Until that quantity exists, no target for any axis
 anything but provisional**, and a system measured above the unknown ceiling cannot be distinguished
 from a system fitted to one annotator.
 
+- Research. Confirmation: N-186. Measurement input: N-119, N-211.
+
 **R-2 — The code-site and arm-binding fill-in has not run.** §10's statements are checkable in
 principle and not yet checked in fact. **Declared, per the brief's own requirement.**
 
@@ -1444,6 +1498,8 @@ contain is not thereby excluded.** In particular the hierarchical and multi-reso
 that list — a tonality estimated at every window size at once, a time-span reduction tree, tonality in a
 transform space rather than as a discrete label — were **not read**, and DP-O is left open partly for
 that reason.
+
+- Research. Candidate answer: N-35.
 
 **R-8 — One primary source is not held.** The primary source for the tonality profiles is not on disk.
 Nothing in this document rests on a profile form; a detail specification of L2 that comes to rest on one

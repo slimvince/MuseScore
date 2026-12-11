@@ -88,6 +88,8 @@
 
 ---
 
+A bullet headed 'Research' under a statement names the rows of `reading_pass/research_sorting.md` that bear on it, by class (the ruling of 2026-12-09, 22:21). The classes are as sorted, some a reading; a row's claim about a paper is not yet traced unless the row says so. A candidate parallel method listed in `FRAMEWORK.md` §8.7 is not admitted; admitting one is a separate ruling that changes the algorithm.
+
 ## 0. Terms
 
 Every term below is standard music theory in its standard sense, defined here, or cited to the document that defines
@@ -185,6 +187,8 @@ annotation.
 - *Falsifier.* A measurement is falsified as a ground-truth measurement if any file it grades against is not a human
   annotation by its provenance record.
 
+- Research. Confirmation: NC-10 (b).
+
 **M-S2. The annotation is a reading of the music, made under its own standard's rules; a difference between it and the
 analysis can be a difference between two readings, not only an error of the analysis.** The annotator chooses a harmonic
 pace for each piece and keeps it; ornaments (neighbor tones, passing tones, embellishments) are not labeled, while
@@ -234,6 +238,8 @@ before it is compared with anything.** In particular:
 - *Status.* Settled, except OQ-M1, handed to chapter 2.
 - *Falsifier.* A measurement is falsified if any label is read under a rule other than its standard's, or under an
   unstated version.
+
+- Research. Confirmation: NC-10 (b).
 
 **M-S4. An annotation's key names a tonic and one of two modes, major or minor; music in another mode is written in the
 annotation as a major or minor key, and only the DCML standard says which, for Dorian, Phrygian, Lydian and Mixolydian
@@ -404,6 +410,8 @@ own beside the measurement it belongs to.
   who ran each conversion or check). Where the record cannot settle it, the provenance class says "not stated", and the
   annotation enters with that on its face.
 
+- Research. Measurement input: N-226, N-289.
+
 **M-S10. The ground truth's accuracy is a measured quantity, per axis; until it is measured, every reported agreement
 carries that as a declared bound.** The record holds that no published study reports per-axis agreement between
 annotators for Roman-numeral or key annotation of Baroque and classical symbolic music (ledger pointer C17), and none of
@@ -432,6 +440,8 @@ other is evidence for the ceiling (chapter 4).
 - *Status.* Settled. The measurement is chapter 4's.
 - *Falsifier.* A reported agreement without the declared bound while the ceiling is unmeasured; or a residual called
   irreducible before the ceiling is measured (#21).
+
+- Research. Measurement input: N-247, N-254, N-286.
 
 ### C1.3 Open questions this chapter hands on
 
@@ -662,6 +672,8 @@ beside every label agreement figure. A boundary is not graded by an exact-match 
 - *Status.* Settled as derived.
 - *Falsifier.* A label agreement figure published without both segmentation figures beside it.
 
+- Research. Measurement input: N-245.
+
 **M-S14. A label is graded part by part, each part with its own denominator, and a whole label agrees only where every
 graded part agrees.** Each part (for example the root, the key, the degree, the quality, the inversion, the applied
 chord's target) is a separate agreement figure. A part that the ground truth's label does not carry at a moment (an
@@ -681,6 +693,8 @@ between two labels, if published, is published beside them and never in their pl
 - *Status.* Settled; the parts handed to chapter 3.
 - *Falsifier.* A whole-label figure counted from fewer parts than chapter 3 defines, or any part figure whose definition
   is not stated with it.
+
+- Research. Measurement input: N-197.
 
 **M-S15. Answer to OQ-M1. Where the ground truth records more than one reading, agreement with any recorded reading is
 credited, and agreement with the annotation's main reading is published beside it; the two never replace each other.**
@@ -754,6 +768,8 @@ credited, and agreement with the annotation's main reading is published beside i
 - *Status.* Settled as derived.
 - *Falsifier.* A no-harmony span left out of the graded duration, or graded as a neighbouring chord; an uncovered
   stretch filled with a label; an unreadable output of the analysis left out of the denominator.
+
+- Research. Measurement input: N-210.
 
 **M-S17. What the analysis declines to answer is graded by conventions 4 and 6, and it is never filled in.** On the root
 axis a moment where the analysis gives no root counts as a disagreement; on the key axis it is left out of the
@@ -867,6 +883,8 @@ same music has been found across every corpus.**
 - *Falsifier.* A test figure from pieces that share a work, or the same music, with any fit or development piece; a
   capacity budget justified by a count of moments or labels.
 
+- Research. Measurement input: N-236, N-246.
+
 **M-S20. L2's combination weights are fitted to the acceptable agreement of this chapter, with the strict figure
 reported beside it, on the development pieces and by the same measurement that grades the analysis; and the fit is
 compared with an all-weights-one arm and a likelihood-fitted arm.** This answers what DP-P and L2-S38 leave to this
@@ -927,6 +945,8 @@ phase (*"what exactly the graded measure is"*), as far as chapter 2 can.
 - *Falsifier.* A fit whose objective differs from the published measure; a fitted model adopted without the three arms
   compared on the development pieces and graded on the test pieces; a fitted model adopted while another axis fell
   beyond its uncertainty.
+
+- Research. Confirmation: NC-10 (b).
 
 **M-S21. During the rebuild an increment is graded by direction, on the defects it declared before it was measured, and
 a direction inside the uncertainty is no direction.** Convention 7 governs: no fixed bar while the layers around an
@@ -1203,6 +1223,8 @@ inversion) are graded beside it.** This defines the components M-S14 hands to th
 - *Falsifier.* A whole-label share that counts agreement where any of components 1 to 5 differs; any component share
   published without its definition (M-S14).
 
+- Research. Measurement input: N-271.
+
 **M-S25. The root is compared spelled, with its pitch class beside it; a ground-truth root is the one its standard's
 label names; a moment the ground truth labels as an augmented sixth is left out of the root share and published as a
 class.**
@@ -1276,6 +1298,8 @@ readings in the acceptable share; its duration published as a class.**
   (a passing chord written in the middle). Its rate is counted when the rule is first run on a corpus (#19).
 - *Falsifier.* An acceptable share that credits at a cadential six-four any chord other than L2-S29's two readings; a
   passing tonic six-four credited as cadential.
+
+- Research. Candidate answer: BS-4 (c). Measurement input: N-197.
 
 **M-S27. The local key: tonic and mode both, spelled, over duration; tonic alone, mode alone and the pitch-class key
 beside it; against the global key on DCML annotations (convention 3); and a constant-key reference value beside.**

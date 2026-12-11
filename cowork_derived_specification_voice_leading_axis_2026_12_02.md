@@ -77,6 +77,8 @@
 
 ---
 
+A bullet headed 'Research' under a statement names the rows of `reading_pass/research_sorting.md` that bear on it, by class (the ruling of 2026-12-09, 22:21). The classes are as sorted, some a reading; a row's claim about a paper is not yet traced unless the row says so. A candidate parallel method listed in `FRAMEWORK.md` §8.7 is not admitted; admitting one is a separate ruling that changes the algorithm.
+
 ## 0. Terms
 
 Standard music theory is used in its standard sense. The reserved-word rule binds the whole file: bare *note* is a
@@ -212,6 +214,8 @@ meets it, not repaired by a separation stage.
   falsified if any axis fact rests on a line that is not a notated voice."; reworded under (Ruling 1 ("A") of `records/cowork/rulings/cowork_rulings_2026_12_02_outer_lines_surface_sitting.md`), after §8 C-12
   found SP-1 falsified it.)
 
+- Research. Confirmation: N-281. Our current method rules otherwise, unmeasured: N-73, N-75, N-277. Alternative path or building block: N-87. Measurement input: N-224.
+
 ### Shape statement 4 — the accepted melodic phrase: a method
 
 **Statement.** **Receives:** per notated voice, that voice's notes from L0; its per-voice relations from L1; the
@@ -239,6 +243,8 @@ object declares what it publishes for that stretch.
   question 2) is where that would be weighed."; Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_1_sitting.md`)
 - *Falsifier.* RESIDUAL, for the premise; a measurement on this project's material is owed to measurement design (#9,
   #21).
+
+- Research. Confirmation: N-69, N-88 (a), N-92 (a).
 
 ### Shape statement 5 — the stock outer-voice patterns: a method for a baseline, with a bounded gap in its rival
 
@@ -358,6 +364,8 @@ settled there; see the *Status* below. (was: nothing here; staleness fix shown, 
   know which voice is the melody; that would be declared at statement 4's derivation.
 - *Falsifier.* CODE. **Observable:** the axis's published fact kinds. **Decision rule:** falsified if a texture fact
   is published without an object declaring it. **Not falsified by:** an object reading notated voices only.
+
+- Research. Our current method rules otherwise, unmeasured: N-220. Alternative path or building block: N-87. Measurement input: N-199.
 
 ---
 
@@ -548,6 +556,8 @@ added value are fitted only under the fit gates (#20), on this project's materia
 - *Falsifier.* RESIDUAL; a measurement on this project's material is owed to measurement design, and its ground truth's
   agreement is itself measured (#21).
 
+- Research. Measurement input: N-209.
+
 ### Melodic-phrase statement MP-3 — what is published: the strength, the candidates, a principal set and its rivals
 
 **Statement.** Per notated voice the object publishes: **(a)** the boundary strength at every onset of the voice after its first, with
@@ -587,6 +597,8 @@ its stand-in is that every boundary is before its onset and none is marked elide
   published candidate is not a local peak, or a principal boundary fails the picker's test at the declared *k*.
   **Not falsified by:** a principal set that disagrees with an annotation; that is the RESIDUAL of MP-2.
 
+- Research. Confirmation: N-86. Measurement input: N-201.
+
 ### Melodic-phrase statement MP-4 — the other six methods are recorded as rivals, with what each would need
 
 **Statement.** Recorded as rivals, not built at the baseline: **(i)** information content of each onset under a
@@ -619,6 +631,8 @@ enter beside LBDM as further terms only if a held-out measurement repays them.
 - *Premise.* The baseline loses no inference the rivals would give before they can be measured. **False-negative path:**
   a rival that beats LBDM on this repertoire; the comparison is measurement design's (#9, #20).
 - *Falsifier.* RESIDUAL.
+
+- Research. Our current method rules otherwise, unmeasured: N-88 (b), N-92 (b). Alternative path or building block: N-61, N-279.
 
 ### Melodic-phrase statement MP-5 — a chordal voice
 
@@ -818,6 +832,8 @@ held-out measurement of statement SP-6.
   not the extreme of its slice, or if a notated voice is read to build a line at the baseline. **Not falsified by:** a
   line that changes notated voice from one slice to the next.
 
+- Research. Confirmation: N-153.
+
 ### Stock-pattern statement SP-2 — each outer line is reduced to one structural tone per window, by row 18's points
 
 **Statement.** Per outer line, each note earns points: **onset**, 1 point when the metric strength class of its onset
@@ -859,6 +875,8 @@ gates (#20) on this project's material (#9).
 - *Falsifier.* CODE for the procedure. **Observable:** the points and structural tones. **Decision rule:** falsified
   if a published structural tone is not a most-pointed note of its window at the declared values. **Not falsified
   by:** a structural tone an analyst would not choose; that is the RESIDUAL of SP-6.
+
+- Research. Measurement input: NC-05.
 
 ### Stock-pattern statement SP-3 — scale degrees are read against L2's tonality; the axis infers none
 
@@ -923,6 +941,8 @@ progressions also holds (by its chord half) carries the same entry identity in b
   published instance's tones do not have its entry's degrees, or a run of windows that does is not published. **Not
   falsified by:** an instance an analyst would reject; that is the RESIDUAL of SP-6.
 
+- Research. Confirmation: N-153.
+
 ### Stock-pattern statement SP-5 — the mass of an instance: a uniform stand-in; row 17's classifier is the recorded rival
 
 **Statement.** Each instance and each rival of SP-4 carries, as its mass, an equal share of one among itself and all matches that overlap it in time (was: "among all matches that overlap it in time"; Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`), with the establishment status *uniform stand-in: no scoring of instances exists on this project's
@@ -975,6 +995,8 @@ for one repertoire only (#9 for any other), its annotators' agreement not known 
 - *Premise.* The baseline is not already the best reading these facts allow. **False-negative path:** a candidate term
   that helps only in a portion of the repertoire (was: "in a part of the repertoire"; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_3_sitting.md`) the held-out data lacks.
 - *Falsifier.* RESIDUAL; measurement owed to measurement design, its ground truth's agreement itself measured (#21).
+
+- Research. Measurement input: N-166.
 
 ### What this section leaves open
 
@@ -1306,6 +1328,8 @@ out of the gap was open question 7 (§3), answered "yes".
   elaborations); then a member counts as omitted that a listener hears. The spacing assumes that L1's spelled intervals above the lowest sounding pitch keep their octave, as the figured-bass ruling's reading that octave reduction *"loses 9 against 2"* implies (its §2 (c)); S-50 does not say so [checked at S-50 and its amendment, 2026-12-06]. **False-negative path:** if they are published reduced to within an octave, the spacing cannot be read from them; it is then read from the spelled pitches L0 gives the notes of the slice's sounding set (L1, by event identity), and that reading is declared here. (added by Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`)
 - *Falsifier.* CODE. **Observable:** the items VC-1 publishes for a slice under a reading of L2. **Decision rule:** falsified if a note assigned as an elaboration is given a member; if a chord tone's member is not the member of the span's chord its spelled pitch class matches (L2-S10); if a doubling or omission differs from the count of the distribution against the chord; if the spacing differs from the successive intervals of the slice's sounding pitches from lowest to highest; or if the lowest note's member differs from L3's where L3 publishes it. **Not falsified by:** a member counted as omitted that sounds only in a note L2 assigns as an elaboration (the premise's false-negative path). For what stays a gap: CODE, for the stand-in, as shape statement 6. (was: "CODE, for the stand-in, as shape statement 6."; Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`)
 
+- Research. Confirmation: N-280. Measurement input: N-207.
+
 ### Voicing statement VC-2 — what the gap would have to decide, and the candidates the rows offer for each
 
 **Statement.** The gap would have to decide five things (was: "four", before C-26 added (e); recorded with Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a count fixed to its own list), none decided here. **(a) The unit beyond the slice**: whether one voicing per span is also published, by a declared reduction of the span's slices; the per-slice facts are published at the baseline (VC-1). (was: "**(a) The unit**: per slice, or one voicing per span by a declared reduction of the span's slices (VC-1)."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix) **(b) Voicing types**: whether a voicing type is published
@@ -1353,6 +1377,8 @@ measurement-design phase's inputs, with its rule set (PW-3). (was: nothing here;
   (2012) is not held; Harrison and Pearce (2020), which Kim and Park (2023) name as a computational model of voicing,
   is a further lead, not held either. (was: "As shape statement 6: no source read gives a usable procedure." and nothing after the false-negative path; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 8)
 - *Falsifier.* RESIDUAL; nothing beyond VC-1's facts and the stand-in is published at the baseline. (was: "RESIDUAL; nothing beyond the stand-in is published at the baseline."; Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_5_sitting.md`, a staleness fix)
+
+- Research. Measurement input: N-199.
 
 ### Voicing statement VC-3 — a voicing's outer members are read from L1's sounding extremes, as SP-1's lines are; no within-axis dependency
 

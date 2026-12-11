@@ -32,6 +32,8 @@
 
 ---
 
+A bullet headed 'Research' under a statement names the rows of `reading_pass/research_sorting.md` that bear on it, by class (the ruling of 2026-12-09, 22:21). The classes are as sorted, some a reading; a row's claim about a paper is not yet traced unless the row says so. A candidate parallel method listed in `FRAMEWORK.md` §8.7 is not admitted; admitting one is a separate ruling that changes the algorithm.
+
 ## 0. Terms
 
 Standard music theory is used in its standard sense. A reader who knows music theory and not this
@@ -67,6 +69,8 @@ the metric unit. The numerical sense of "score" is always written *candidate sco
 | **RULED** | A claim fixed by the charter, by the input contract or by a design-intent entry, cited by its identifier. |
 | **Source class** | *derived*, *given* (split below as *given — charter*, *given — input contract*, *given — design intent*), or *measured*. A *measured* statement rests on a measurement or fit this session cannot make, and carries no value. |
 | **OQ-L2-n** | An open question, collected in §4. |
+
+- Research, for the term Reading. Confirmation: N-49 (a).
 
 ---
 
@@ -159,6 +163,8 @@ reading, not a span.**
   "elaboration together with its relation" is decided inside the candidate score or read off the decided
   reading afterwards.
 
+- Research. Confirmation: L2-01, L2-04 (a), L2-04b (a), N-270, N-96 (a). Our current method rules otherwise, unmeasured: T2 (a), L2-21, OD-1. Measurement input: N-203, N-207, N-214.
+
 **L2-S2. The admission rule is specified as a closure test before it is specified as a list. Every
 reading a published analysis writes for a passage of the grading repertoire must be admissible,
 whether that analysis's principal reading or a recorded variant. A reading type that some analyst
@@ -203,6 +209,8 @@ it imposes.**
   L2-S2 is met whether or not a graded collection turns out to write a no-chord label (unsettled; surface
   §3). **Its cost, as stated:** such a label would never be matched; the cost is not counted."
 
+- Research. Confirmation: N-284, N-225. Our current method rules otherwise, unmeasured: T24 (a), T28, L2-05 (b), N-66. Alternative path or building block: L2-05b. Measurement input: L2-12.
+
 **L2-S3. No chord is excluded under any tonality. A chord whose pitches are foreign to the span's
 tonality is admitted and costs more in the candidate score.**
 - *Defense.* The charter fixes the coupling between tonality and chord as a cost, never a veto, and
@@ -229,6 +237,8 @@ tonality is admitted and costs more in the candidate score.**
 - *Pointer (written at the ratification of face (a), cowork_rulings_2026_10_13_l2_face_a_ratification_sitting.md,
   C6).* The structural-bass item under OQ-L2-3 in §4 (cowork_rulings_2026_10_08_l2_structural_bass_sitting.md,
   Ruling 3) records that the old bass-degree rule's "never a gate" survives under this statement.
+
+- Research. Confirmation: T17, OD-5 (d), N-50 (a), N-266. Our current method rules otherwise, unmeasured: T31 (a), L2-04b (b), N-146 (a).
 
 **L2-S4. The chord vocabulary the admission rule ranges over contains at least these classes:
 (i) the four triad qualities on every diatonic and chromatically altered degree; (ii) the five
@@ -311,6 +321,8 @@ position, the inversions, and for sevenths the three inversions with the seventh
   the "bass". It must not be any specific instrument - could be a pianist's/accordeonists/
   harpists/organist's/cembalist's left hand, an upright bass, a guitar, a basssoon or whatever."
 
+- Research. Confirmation: N-81 (a). Our current method rules otherwise, unmeasured: T34, N-288. Alternative path or building block: P-AF, N-62, N-98. Candidate answer: N-268, N-300. Measurement input: N-151.
+
 **L2-S5. The applied target is a chain, not a single field. A chord may be applied to a degree that
 is itself taken as a temporary tonic of another applied reading (V7/IV/III), and the admission rule
 fixes the chain's maximum depth as a ceiling decision under L2-S2.**
@@ -328,6 +340,8 @@ fixes the chain's maximum depth as a ceiling decision under L2-S2.**
   it.
 - *Ruled (cowork_rulings_2026_10_05_l2_chord_vocabulary_sitting.md, Ruling 1).* Stands as derived. The
   ruling is quoted beside L2-S4 (#6).
+
+- Research. Our current method rules otherwise, unmeasured: T34, P-MB0 (b), L2-21, OD-5 (c), P-R0-CBP0 (b).
 
 **L2-S6. The tonality vocabulary is the spelled tonics (seven letters, each natural, sharp or flat)
 in two modes, major and composite minor. A mode other than these is not admitted until the named
@@ -398,6 +412,8 @@ increment's gate is passed (beside this statement).**
   major and minor. A mode other than these is not admitted until the question is ruled (OQ-L2-2)." The derived
   wording stands at the derivation, L2-S6.
 
+- Research. Confirmation: N-104, N-26 (a), N-223. Our current method rules otherwise, unmeasured: T16 (b), N-26 (b). Alternative path or building block: N-84 (b). Candidate answer: N-233. Measurement input: N-216, N-234, N-147, N-150.
+
 **L2-S7. Any subset of L1's change points may be the boundary set of a reading. No regularity of
 harmonic rhythm or segment length is an admission rule. Each such regularity is a term of the
 candidate score. If a maximum span length is imposed for tractability, it is an admission rule, it
@@ -425,6 +441,8 @@ the grading repertoire writes.**
   — which this statement's *Status* names, is quoted beneath OQ-L2-3 in §4.
 - *Ruled (cowork_rulings_2026_10_07_l2_any_boundary_set_sitting.md, Ruling 1).* "L2's algorithm as its
   statements define it is unchanged; L2-S7's wording is unchanged."
+
+- Research. Confirmation: T6 (a), T12, T13, N-232, OD-5 (d), N-40 (a), N-50 (a). Our current method rules otherwise, unmeasured: T7 (a), T31 (a), L2-21, L2-04a, L2-04b (b), BS-1 (c), N-39 (b), N-40 (b). Alternative path or building block: L2-19, L2-19a. Candidate answer: N-228. Measurement input: N-168, N-177.
 
 **L2-S8. The elaboration relations admitted are passing, neighbour, suspension, anticipation,
 appoggiatura, escape tone, pedal point, and an explicit unclassified elaboration. Retardation is a
@@ -471,6 +489,8 @@ suspension that resolves upward — a kind of suspension, not a name of its own.
   a held-out measurement: the crossing-elaborations item under OQ-L2-3 in §4
   (cowork_rulings_2026_10_09_l2_crossing_elaborations_sitting.md, Ruling 2).
 
+- Research. Confirmation: T25 (a), OD-4 (a), N-49 (a). Our current method rules otherwise, unmeasured: T25 (b), T25 (c), OD-4 (b).
+
 **L2-S9. An assignment is made per event per span, not per event. An event that sounds across a
 span boundary receives one assignment in each span it sounds in. A suspension, for example, is a
 chord tone in the span where it is prepared and a suspension in the span where it dissonates.**
@@ -493,6 +513,8 @@ chord tone in the span where it is prepared and a suspension in the span where i
   new event in the resolving voice.
 - *Ruled (cowork_rulings_2026_10_07_l2_four_agreeing_statements_sitting.md, Ruling 1).* "L2's algorithm as its
   statements define it is unchanged; no wording of L2-S3, L2-S9, L2-S15 or L2-S21 is changed by this ruling."
+
+- Research. Confirmation: N-43. Measurement input: N-163 (b).
 
 **L2-S10. An event is a chord tone of a span only if its spelled pitch class is a member of the
 span's chord, spelled. Membership does not imply chord tone, since a consonant elaboration is admitted
@@ -536,6 +558,8 @@ its root, or lacks its third.**
   "Carried: the phantom-root failure stays on record at Row 14.18 (proposed QUARANTINED); whether weighing
   alone keeps phantom roots away is a question for the measurement stage (this side's reading)."
 
+- Research. Confirmation: N-285. Our current method rules otherwise, unmeasured: T3 (a), T28, I-01 (a). Candidate answer: T3 (b), BS-2 (c), I-01 (b), N-95.
+
 ### 3b. Face (b) — where one harmony gives way to the next
 
 **L2-S11. A boundary is one of L1's change points, and where the boundaries fall is decided together
@@ -559,6 +583,8 @@ chord or after it.**
 - *Recorded (cowork_rulings_2026_10_06_l2_one_decision_sitting.md, §1d).* Stands as derived — recorded by
   the record as this side's derivation, not ruled; challengeable. "**The family is placed whole.** L2-S11
   stands as derived; no wording change is proposed."
+
+- Research. Confirmation: T4, L2-04 (a), L2-04b (a), I-04, SPEC_PROPOSAL_L2, N-270, N-88 (a). Our current method rules otherwise, unmeasured: N-68, N-82. Measurement input: N-177, N-201, N-205.
 
 **L2-S12. The metric strength class of a change point enters the candidate score as a term on
 reading a boundary there. No metric level forbids a boundary. The term reads the class and its period
@@ -592,6 +618,8 @@ as L1 publishes them. Its weights are fitted per class, and none is set here.**
   weight on weak classes.
 - *Ruled (cowork_rulings_2026_10_07_l2_metric_strength_sitting.md, Ruling 1).* "L2's algorithm as its
   statements define it is unchanged; no statement's wording changes."
+
+- Research. Confirmation: T4, T13, I-02 (a). Our current method rules otherwise, unmeasured: T5 (b), N-33.
 
 **L2-S13. L1's notated boundary evidence enters as terms on a boundary reading: the flags with their
 scope, the positioned marks and the per-voice relations. An absent flag is never read as an absent
@@ -628,6 +656,8 @@ boundary. No flag forces or forbids a boundary.**
   define it (L2-S13 reads L1's boundary flags; L2-S49 reads nothing L3 publishes, harmonic rhythm included;
   both wordings unchanged)".
 
+- Research. Confirmation: T4, T13, N-44. Alternative path or building block: I-03 (a).
+
 **L2-S14. Two adjacent spans never carry the same tonality and the same chord (degree, quality,
 figure and applied target all equal). A change of figure alone, such as V to V6, is a change of
 chord and may be a boundary. A change in which notes are elaborations, with the chord unchanged, is
@@ -661,6 +691,8 @@ not a boundary.** (was: "such as V6 to V65"; records/cowork/rulings/cowork_rulin
   surface's reading and not ruled separately: "This side found no reason to suspect L2-S14 costs precision at
   the two places looked at (§A.5 point 3), and proposes no open measurement."
 
+- Research. Confirmation: N-40 (a), N-163 (a), N-57, N-102 (b). Alternative path or building block: N-62.
+
 **L2-S15. Rivals that differ only in where a boundary falls are carried as rivals, with their mass,
 exactly as rivals that differ in label are.**
 - *Defense.* The charter: "per span, the rivals with their mass — including rivals that differ in
@@ -679,6 +711,8 @@ exactly as rivals that differ in label are.**
 - *Ruled (cowork_rulings_2026_10_07_l2_four_agreeing_statements_sitting.md, Ruling 1).* "L2's algorithm as its
   statements define it is unchanged; no wording of L2-S3, L2-S9, L2-S15 or L2-S21 is changed by this ruling."
 
+- Research. Confirmation: L2-08, N-102 (b). Our current method rules otherwise, unmeasured: N-109, N-68. Measurement input: N-205.
+
 ### 3c. Face (c) — the tonality at each moment
 
 **L2-S16. Each span has exactly one tonality, and the tonality can change only at a span boundary.**
@@ -696,6 +730,8 @@ exactly as rivals that differ in label are.**
   quoted once, beside L2-S19 (#6); its last sentence names L2-S16.
 - *Ruled (cowork_rulings_2026_10_07_l2_one_tonality_per_span_sitting.md, Ruling 1).* "L2's algorithm as its
   statements define it is unchanged; L2-S16's wording does not change."
+
+- Research. Confirmation: N-257. Our current method rules otherwise, unmeasured: PM-05 (b), N-83 (b). Alternative path or building block: N-55.
 
 **L2-S17. The written key signature enters as one term of the candidate score, a weak prior over the
 spans' tonalities that acts at the start and at each notated signature change, and nowhere else. It
@@ -765,6 +801,8 @@ tonality or mode tag the record file declares is not read at all.**
   signature-influence rate, measured by ablation and published at every fit with the expectation that it is
   small, is carried as stated there. The older detect-and-reinterpret fix (D-575) stays retired."
 
+- Research. Confirmation: N-8 (a), N-72 (a). Our current method rules otherwise, unmeasured: T18, N-8 (b).
+
 **L2-S18. Wherever a span can be read as an applied chord in the prevailing tonality, it can also be
 read as a diatonic chord in a new tonality, and the reverse (V/V in C against V in G). Both readings
 are admitted, and both are carried as rivals with their mass. Which one is principal is decided by the
@@ -807,6 +845,8 @@ candidate score over the whole sequence, not by a rule.**
   (cowork_rulings_2026_10_06_l2_tonality_and_progression_terms_sitting.md, Ruling 2).
 - *Ruled (cowork_rulings_2026_10_07_l2_applied_or_new_tonality_sitting.md, Rulings 1, 2 and 3).* "L2's
   algorithm as its statements define it is unchanged; L2-S18's wording does not change."
+
+- Research. Confirmation: PM-03 (b), N-79. Our current method rules otherwise, unmeasured: N-243 (b). Measurement input: PM-03 (a), PM-05 (a), N-154.
 
 **L2-S19. A pivot chord, read by an analyst in two tonalities at once, is published as one span
 with one tonality. The other tonality's reading of the same span is published as a rival with its
@@ -851,6 +891,8 @@ principal reading, is a question for the user (OQ-L2-5 ★).**
   ratification of face (c), cowork_rulings_2026_10_13_l2_face_c_ratification_sitting.md, correction 2(a)).*
   The statement's last sentence states the question as the derivation left it. Ruling 1 has since answered it
   (OQ-L2-5 ANSWERED). The derived wording stands.
+
+- Research. Our current method rules otherwise, unmeasured: PM-05 (b), N-10, N-21. Candidate answer: N-95.
 
 **L2-S20. The tonality terms read the chords the reading proposes (degree, function, cadential
 progressions) and a recency-weighted account of which spelled scale degrees have sounded. They do not
@@ -904,6 +946,8 @@ read a global pitch-class profile of the span.**
 - *Beside L2-S20 (cowork_rulings_2026_10_06_l2_tonality_evidence_sitting.md, Ruling 5) — carried, cost
   accepted.* "an incomplete or ambiguous dominant sonority helps the key only as much as its chord readings
   carry mass."
+
+- Research. Confirmation: T16 (a), N-70 (b), N-80, N-83 (a), N-89. Our current method rules otherwise, unmeasured: P-AK (a), L2-02, N-33, N-58, N-83 (b), N-84 (a). Alternative path or building block: P-AP, L2-03, L2-13d, N-70 (a), N-97, N-101. Measurement input: N-147, N-148 (b), N-156, N-214.
 
 **L2-S21. The minor mode is one mode whose sixth and seventh degrees may each be raised or not. A
 reading in minor may use either form of each without a change of tonality. The tonic chord in major
@@ -999,6 +1043,8 @@ is then marked as truncated (D-263).**
   words.") states what the derivation could derive from the rulings it held. Ruling 2 has since decided the
   rule; see the amended last sentence of the statement. The derived wording stands.
 
+- Research. Confirmation: T8, N-43. Our current method rules otherwise, unmeasured: T10 (a).
+
 ### 3d. Face (d) — which sounding notes belong to the harmony, and which elaborate it
 
 **L2-S23. The assignments are part of the one decision. They are made inside the candidate score,
@@ -1037,6 +1083,8 @@ relative to each candidate reading's chord, and never by a detector that runs fi
   correction 1).* The crossing-elaborations item under OQ-L2-3 in §4
   (cowork_rulings_2026_10_09_l2_crossing_elaborations_sitting.md, Ruling 2), where that ruling's words on this
   statement's wording and its measurement stand quoted.
+
+- Research. Confirmation: T1 (a), L2-11 (a), L2-11b, BS-4 (b), O-1, N-39 (a), N-40 (a). Our current method rules otherwise, unmeasured: T1 (b), L2-11 (b), L2-11a, N-39 (b), N-243 (b), N-56, N-63, N-64. Alternative path or building block: N-23, N-46. Measurement input: C7, N-174.
 
 **L2-S24. The voice-leading evidence an elaboration relation needs is read from L1's per-voice
 relations. These are, per onset change point and notated voice, the silence before the onset, the
@@ -1100,6 +1148,8 @@ Rulings 49 and 61).**
   never as a notated voice, and it enters only if a held-out measurement shows that it improves the
   reading. Nothing in this statement changes now.
 
+- Research. Confirmation: T4, T26 (a), T27 (a), N-43, N-88 (a). Our current method rules otherwise, unmeasured: T9 (a), T27 (b), OD-3a, N-277. Measurement input: N-173, N-175.
+
 **L2-S25. Duration and metric position bear on an assignment as terms (covariates). Neither decides
 it: no duration cut and no metric position makes a note a chord tone or an elaboration.**
 - *Defense.* "Duration weight cannot separate a long non-chord tone from a genuine added tone; both sit
@@ -1133,6 +1183,8 @@ it: no duration cut and no metric position makes a note a chord tone or an elabo
   weights must be fitted, and no annotated corpus with per-note chord-tone labels is known to the derivation
   (OQ-L2-13), so until one is found or the user rules otherwise they are fitted and graded only through the
   chord; a fixed rule needed no fit. D-333's fixed structure is set aside."
+
+- Research. Our current method rules otherwise, unmeasured: T5 (b). Alternative path or building block: L2-19.
 
 **L2-S26. Grace notes (published as ornamental attachments of a host event) and ornament signs
 (published as attributes of an event) are evidence for the assignment of their host and for the
@@ -1194,6 +1246,8 @@ L3's read-off.** (was: "(root pitch class, quality and bass note)"; records/cowo
 - *Ruled (cowork_rulings_2026_10_08_l2_chord_as_degree_sitting.md, Ruling 1).* "L2's algorithm as its
   statements define it is unchanged; L2-S27's wording does not change."
 
+- Research. Confirmation: N-243 (a). Our current method rules otherwise, unmeasured: T29 (b), L2-05 (b). Alternative path or building block: L2-05a, L2-05b, N-253. Measurement input: N-196.
+
 **L2-S28. The figure is decided in the reading. It is the chord member the reading takes as the
 span's structural bass, which is not necessarily the lowest pitch sounding at the span's first slice.
 The candidate score has a term relating the figure to the lowest sounding pitch of each slice of the
@@ -1246,6 +1300,8 @@ by L1 for every slice, which is OQ-L2-11, naming IC S-44 and S-50.**
 - *Ruled (cowork_rulings_2026_10_08_l2_structural_bass_sitting.md, Ruling 1).* "L2's algorithm as its
   statements define it is unchanged; L2-S28's wording does not change."
 
+- Research. Confirmation: T15, OD-5 (b), N-13. Our current method rules otherwise, unmeasured: N-109, N-66. Alternative path or building block: N-101. Candidate answer: N-262, N-292. Measurement input: N-247, N-207.
+
 **L2-S29. The cadential six-four is admitted under at least the two readings the exemplars write: a
 tonic chord in second inversion, and a dominant with the sixth and fourth above its bass as
 elaborations. The two are carried as rivals. Which theory is principal is not decided here. The
@@ -1279,6 +1335,8 @@ charter records it as underived (DP-N).**
   grading corpus uses, piece by piece (the framework's §S9 settling route for DP-N). All measurement
   design."
 
+- Research. Confirmation: T24 (c). Our current method rules otherwise, unmeasured: T24 (a), L2-07 (a). Candidate answer: T24 (b), L2-07 (b), BS-4 (c). Measurement input: L2-12, N-175.
+
 **L2-S30. No chord term decides a chord from the pitch-class content of the span alone. The chord
 terms also read the neighbouring spans' readings (the progression), the assignments (which notes
 count), and the voice-leading evidence of L2-S24.**
@@ -1305,6 +1363,8 @@ count), and the voice-leading evidence of L2-S24.**
 - *Beside L2-S30 (cowork_rulings_2026_10_09_l2_context_in_chord_terms_sitting.md, §2) — carried, not decided.*
   "No source held measures the gain from context over content alone on the same data with its uncertainty
   (surface §A.2); the size of that gain is what the fitted weights show (L2-S38)."
+
+- Research. Alternative path or building block: N-18. Candidate answer: N-268.
 
 ### 3f. Face (f) — the candidate score, and how its parts combine
 
@@ -1362,6 +1422,8 @@ reading, not a fixed grid.**
 - *Ruled (cowork_rulings_2026_10_07_l2_score_decomposition_sitting.md, Rulings 1 and 3).* "L2-S31's wording
   does not change."
 
+- Research. Confirmation: T19, N-243 (a). Our current method rules otherwise, unmeasured: N-25 (a). Alternative path or building block: N-37, N-38. Measurement input: N-149, N-235.
+
 **L2-S32. The span content term rates how the span's events, under the reading's assignments, fit
 the chord in its spelled form. It counts both what sounds and does not belong (purity) and what
 belongs and does not sound (coverage), each with duration-weighted and metric-weighted forms. Chord
@@ -1392,6 +1454,8 @@ never a requirement (L2-S10).**
   correction 2).* The observation recorded with score decomposition Ruling 3
   (cowork_rulings_2026_10_07_l2_score_decomposition_sitting.md), quoted beside L2-S31, bears on this
   statement's terms.
+
+- Research. Confirmation: BS-1 (b). Our current method rules otherwise, unmeasured: T5 (b), T14 (a). Candidate answer: N-78. Measurement input: N-163 (b).
 
 **L2-S33. The elaboration term for an event whose anchor, the preparing or resolving note, lies in an
 adjacent span reads that adjacent span's candidate reading. The candidate score is therefore not the
@@ -1429,6 +1493,8 @@ term also carries the elaborations that cross the boundary.**
   correction 2).* The notated-boundary-flag item under OQ-L2-3 in §4
   (cowork_rulings_2026_10_07_l2_notated_boundary_evidence_sitting.md, Ruling 2) measures a term in this
   statement's pair term.
+
+- Research. Confirmation: T22. Our current method rules otherwise, unmeasured: T9 (a), OD-3a. Measurement input: C7.
 
 **L2-S34. The candidate score carries three families of terms relating the four fields across spans.
 (i) Tonality persistence and distance: a cost for a tonality change, graded by the distance between
@@ -1496,6 +1562,8 @@ the cadential progressions that confirm a tonality. Each family's weights are fi
   published-theory record's Ruling 2 (2026-10-09), both quoted beneath OQ-L2-3 in §4. The derived wording
   stands.
 
+- Research. Confirmation: T16 (a), T17, OD-5 (d), N-4, N-57, N-60 (a), N-79, N-80, N-266, N-223. Our current method rules otherwise, unmeasured: N-51, N-58, N-66, N-204 (a), N-288. Alternative path or building block: L2-19b, N-62, N-253, N-100, N-101. Candidate answer: N-184, N-251, N-291. Measurement input: N-204 (b), N-229, N-214.
+
 **L2-S35. The candidate score is normalised over whole readings: the masses of all readings of the
 working span sum to one. No span's alternatives are normalised against each other alone.**
 - *Defense.* Per-state normalisation creates the label-bias problem. The transitions leaving a state
@@ -1535,6 +1603,8 @@ working span sum to one. No span's alternatives are normalised against each othe
 - *Beside L2-S35 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_2_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 3) — added to the statement, written beside it and not into its bold text.* The divisor is one
   positive number and a component of the rule in the entry above; how it is fitted is stated beside L2-S38. It
   changes the spread of the masses, never which reading carries the greatest mass.
+
+- Research. Confirmation: N-71, N-96 (a). Measurement input: N-215.
 
 **L2-S36. The search is exact, or it prunes only by a bound that provably cannot discard a reading
 whose final candidate score could exceed a kept reading's. No beam that discards readings on partial
@@ -1614,6 +1684,8 @@ is what must give way, and that is a ruling (OQ-L2-8 ★).**
   effort setting (D-035), never a quiet one; the mass it leaves out, or a bound on it, is published beside
   the masses, as L2-S42 publishes withheld mass."
 
+- Research. Confirmation: N-241, N-50 (a), N-71, N-225. Our current method rules otherwise, unmeasured: T7 (a), P-MB0 (a), L2-04 (b), L2-21, L2-04a, N-66. Alternative path or building block: N-46. Candidate answer: N-72 (b). Measurement input: N-115.
+
 **L2-S37. L2 may read L1's cadence cues as evidence only as their establishment status allows. The
 leading-tone cue (IC S-46) is *computed* and may carry load. The falling-fifth cue (IC S-45) and the
 fourth-and-seventh cue (IC S-47) rest on the stand-in cue window and are *provisional*. No term of the
@@ -1637,6 +1709,8 @@ fitted candidate score reads them until the window is established.**
   score without it — is quoted beneath OQ-L2-3 in §4.
 - *Ruled (cowork_rulings_2026_10_09_l2_cadence_cues_sitting.md, Ruling 1).* "Algorithm: unchanged. L2-S37's
   wording does not change."
+
+- Research. Confirmation: N-44.
 
 **L2-S38. Every weight of the candidate score is fitted from annotated music, not set by hand. The
 tables are counted from annotated music, once, and frozen; the short list of combination weights is
@@ -1703,6 +1777,8 @@ every recorded analyst variant as an acceptable answer. No value is given here.*
   here. The divisor does not make the masses calibrated: L2-S40's reliability map is still needed before a
   mass is read as a frequency of being right.
 
+- Research. Confirmation: NC-11 (b), O-1, N-34, N-242 (a), N-59 (a), N-185 (a), N-261. Our current method rules otherwise, unmeasured: T20 (a), P-R0 (b), L2-20, L2-20b (b), OD-6 (a), OD-6 (b), N-9, N-221 (a), N-242 (b), N-59 (b), N-255. Alternative path or building block: N-45, N-47. Measurement input: NC-01, NC-06 (a), NC-08, Flexible Harmonic Chorale Annotations, N-179, N-182, N-246, N-187, N-189, N-197, N-206, N-210.
+
 **L2-S39. A distance or profile taken from published theory (Lerdahl's tonal pitch space, Weber's
 table, a scale-degree profile) enters the candidate score as a feature whose single weight is fitted.
 Its internal constants are the published ones, unchanged, and are not tuned on evaluation music.**
@@ -1744,6 +1820,8 @@ Its internal constants are the published ones, unchanged, and are not tuned on e
   correction 2).* The bass-scale-degree item under OQ-L2-3 in §4
   (cowork_rulings_2026_10_08_l2_structural_bass_sitting.md, Ruling 3) says a published form of the Rule of the
   Octave would enter under this statement.
+
+- Research. Confirmation: N-34, N-59 (a), N-223. Candidate answer: N-184, N-251, N-202 (b).
 
 ### 3g. Face (g) — the rivals, their mass, and the bar on early discarding
 
@@ -1798,6 +1876,8 @@ publication and may not read them as frequencies of being right.**
 - *Beside L2-S40 (cowork_rulings_2026_12_02_research_protection_sitting.md, Ruling 2).* This statement governs
   our current method. A method admitted under `FRAMEWORK.md` §8.7 is not bound by it.
 
+- Research. Confirmation: T32, L2-09 (a), N-28. Our current method rules otherwise, unmeasured: T2 (a). Alternative path or building block: N-48. Measurement input: N-145, N-236, N-215.
+
 **L2-S41. A rival that differs from the principal reading over several consecutive spans is
 published as one rival object, with its extent (first and last position), its own spans and fields,
 and its whole-reading mass. Each principal span it overlaps refers to it. A consumer therefore sees
@@ -1830,6 +1910,8 @@ the best whole readings, ranked, down to the bound the effort setting sets.**
   clause.* "**L2-S41's clause "down to the threshold of L2-S42"** is to read "down to the bound the effort
   setting sets"." (was: "down to the threshold of L2-S42.";
   cowork_rulings_2026_10_05_l2_rival_publication_sitting.md, Ruling 1)
+
+- Research. Confirmation: L2-08, I-04, N-79, N-94 (a), N-96 (a). Our current method rules otherwise, unmeasured: OD-1. Alternative path or building block: N-27.
 
 **L2-S42. At the top effort setting L2 withholds no span-rival from publication. Below it, the effort
 setting sets how deep the cut-off lies, continuously across settings: a span-rival below the cut-off may
@@ -1889,6 +1971,8 @@ grouping by root being internal to L2 and nothing extra published.**
   side's wording for the application act; not ruled here)." *The derived wording stands at the derivation,
   L2-S42.*
 
+- Research. Confirmation: T8, L2-08.
+
 **L2-S43. No reading is discarded before the whole working span, context included, has been scored.
 Where two readings have equal candidate scores to the precision computed, both are published with
 equal mass. The principal is chosen between them by a declared, deterministic rule that the
@@ -1930,6 +2014,8 @@ publication names, and the tie is flagged.**
   correction 3).* Read with the silence record's Ruling 1 (2026-10-05): a near-tie is reported by the two
   readings' masses; no flag is published for it. The one flag is the exact-tie flag of the statement. The
   derived wording stands.
+
+- Research. Confirmation: T30 (a). Our current method rules otherwise, unmeasured: T7 (a), T30 (b), L2-04 (b), L2-04a.
 
 ### 3h. Face (h) — the boundaries of the layer
 
@@ -1989,6 +2075,8 @@ not decided here.**
   UNSETTLED.* "**Left for the application, not ruled:** which side a harmony may extend from into a silence;
   which tonality a silent stretch carries (L2-S16 gives every span exactly one)."
 
+- Research. Our current method rules otherwise, unmeasured: T31 (a). Alternative path or building block: N-98. Candidate answer: T31 (b). Measurement input: N-210.
+
 **L2-S45. L2 publishes to L3 the charter's list — the segmentation, the tonality per span, the chord per
 span, the assignments per event, and the rivals with their mass (the per-span rivals of L2-S40 and the
 rival objects and ranked whole readings of L2-S41, each with its mass; the cut-off the effort setting
@@ -2046,6 +2134,8 @@ establishment status.**
 - *Beside L2-S45 (cowork_rulings_2026_10_06_l2_publication_to_next_layer_sitting.md, Ruling 1) — carried.*
   "no L2 fact beyond the list is named in these rows, so the wording adds a permission with no present
   content, and telling a later "evidence fact" from an "intermediate quantity" will take judgment."
+
+- Research. Confirmation: T29 (a), I-05, N-28, N-94 (a). Our current method rules otherwise, unmeasured: N-25 (a), N-298 (b).
 
 **L2-S46. L2 works over the record's own positions, in notated order. At each repeat junction L1
 publishes, the span following the junction has more than one predecessor, one per pass, and the pair
@@ -2175,6 +2265,8 @@ enlargements equals a single fresh run over the final loaded span.**
   edit's effect reaches, found as the context at a selection's edge is (D-261), under the same safety cap
   (D-624); how it is computed is the build's (D-200)."
 
+- Research. Confirmation: T11 (a), L2-01. Alternative path or building block: N-27.
+
 **L2-S49. L2 consumes nothing L3 publishes: no cadence type, phrase or section grouping, chord symbol,
 figured bass, harmonic rhythm or other fact `FRAMEWORK.md`'s L3 *Publishes* line lists. Where a statement above would have wanted one, it reads the L1
 evidence it is decided from instead. The dependency is one-way: L3 reads L2.** (was: "figured bass or harmonic rhythm."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 4)
@@ -2223,6 +2315,8 @@ evidence it is decided from instead. The dependency is one-way: L3 reads L2.** (
 - *Ruled (cowork_rulings_2026_10_07_l2_nothing_from_l3_sitting.md, Rulings 1 and 3).* "L2-S49's wording does
   not change."
 
+- Research. Confirmation: T33, I-08 (a), I-08 (b), N-44, N-161, N-89, N-230. Our current method rules otherwise, unmeasured: P-J0 (a), L2-18, I-03 (b), N-12, N-91 (b). Alternative path or building block: N-74, N-77, N-100. Candidate answer: N-41, N-93. Measurement input: S7, N-138.
+
 ---
 
 ## 4. Open questions
@@ -2253,6 +2347,7 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   every annotated span whose start is neither a change point nor a span edge — a position no reading can
   express — so that an unreachable position is counted separately from an unreachable reading. How such a
   span's reading is then graded is for the measurement design to set. (Audit finding 13.)
+  - Research. Candidate answer: BS-2 (c), I-01 (b), N-268, N-300.
 - **OQ-L2-2 ★ (face (a), (c); L2-S6) — modes.** *Question for the user:* does L2 admit modal readings
   (Dorian, Phrygian, Mixolydian) as tonalities, or read modal passages as major or minor with altered
   degrees, as the grading ground truth does? The literature on chorale melodies is split (L2-S6).
@@ -2350,6 +2445,7 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   L2-S39 keep their wording. If the counted table ever beats the published distances beyond the comparison's
   uncertainty (#24), L2-S34 (i)'s words "in a published tonal space" are amended by their own ruling then;
   an asserted benefit overrides nothing (L2-S10 record, Ruling 6)."
+  - Research. Confirmation: N-80. Alternative path or building block: N-97. Candidate answer: N-233, N-148 (a), N-184, N-251, N-262, N-78, N-228, N-291, N-292. Measurement input: N-229.
 - **OQ-L2-4 ★ (face (a), (d); L2-S8) — the elaboration relations.** *Question for the user:* is the
   charter's list (passing, neighbour, suspension, anticipation) exhaustive? Or are appoggiatura, escape
   tone, pedal point, retardation, and an "unclassified elaboration" admitted as well?
@@ -2400,6 +2496,7 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   terms (the section's last span, or its first ending, paired with its first span), so the search is no
   longer over a chain. Whether exact search over such loops fits belongs to this question; the search sizing
   did not count it.
+  - Research. Confirmation: N-241, N-71. Candidate answer: T7 (b), T9 (b), N-72 (b). Measurement input: N-115.
 - **OQ-L2-9 (face (d); L2-S24) — successor note in a chordal voice.** L1 publishes, per notated voice,
   the relation to the preceding note and a chordal count. In a voice that sounds several pitches, no
   note-to-note successor is published. *The input-contract statements concerned:* S-50's list, with
@@ -2409,6 +2506,7 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   "**OQ-L2-9 is answered:** L1 publishes no note-to-note link inside a voice that sounds several pitches,
   because pairing chord members into lines is the voice separation S-13 (as Ruling 61 left it) and D-389 say
   the analysis never infers; the elaboration term is inactive there, the loss declared at L2-S24's premise."
+  - Research. Our current method rules otherwise, unmeasured: T27 (b). Measurement input: N-176.
 - **OQ-L2-10 (face (d); L2-S26) — relations for grace notes.** Does L2 publish an elaboration relation
   for a grace attachment (such as "appoggiatura to host"), given D-295's "every inferred object must be
   displayable"?
@@ -2448,6 +2546,7 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   elaborations is counted from roles derived from the chord labels. **OQ-L2-13 stays open as a search for
   the measurement-design stage**, not as a choice now." *What the record leaves open:* "Whether a
   later-found collection would change the fit or only the grading"
+  - Research. Confirmation: NC-11 (b). Our current method rules otherwise, unmeasured: OD-6 (a). Candidate answer: NC-03 (b), N-221 (b). Measurement input: NC-03 (a), Auto_NCT / TAVERN-based work, #154 Willingham, N-157, N-158, N-159.
 - **OQ-L2-14 (face (g); L2-S40) — naming mass against D-267.** Is the un-calibrated whole-reading
   distribution declared as Class M (with its squash to 0..1 being the normalisation itself), or does
   D-267 need a third named class? The session holds that it behaves as a margin for comparison purposes
@@ -2479,9 +2578,11 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   - "**The ground truth's alignment:** not ruled. It is a fact about each corpus (Ruling 70's own words, "a
     fact about the corpora not established by anything read (#19)"), to be established per corpus where the
     grading is designed."
+  - Research. Measurement input: NC-08.
 - **OQ-L2-17 (face (a)–(e), a case the staged set does not supply).** An enharmonic modulation, such
   as a German sixth reinterpreted as a dominant seventh. Spelled tonalities (L2-S1, S6) make the pivot a
   respelling. None of the exemplars read carries one, so how a reading crosses it is not derived here.
+  - Research. Candidate answer: N-95.
 - **OQ-L2-18 (face (e), a case the staged set does not supply).** A chord over a pedal point, where the
   pedal is not a chord member for several spans. It is admitted as a relation only if OQ-L2-4 admits
   "pedal point". The staged exemplars read here carry no clear instance (exemplar 6's music was not
@@ -2489,6 +2590,159 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   *Condition met (cowork_rulings_2026_10_05_l2_elaboration_relations_sitting.md, Ruling 1):* "**OQ-L2-18's
   condition** ("only if OQ-L2-4 admits 'pedal point'") **is met**; its case still has no example, and
   OQ-L2-18 otherwise stays as the derivation leaves it."
+  - Research. Measurement input: NC-01, PM-02.
+- **OQ-L2-19 (L2-S9, S32) — an event sounding in two spans.** L2-S9 gives an event that sounds across a span
+  boundary one assignment in each span, and L2-S32's content term counts each span's events in duration-weighted and
+  metric-weighted forms. Neither says whether such an event's attack counts in both spans or only in the span where
+  it is struck, nor how its duration is shared between them. One published answer counts the attack once and
+  apportions the duration (research row N-42). Its melodic links are read once, by the elaboration evidence (L2-S24),
+  not by this term. Any answer must allow for the instrument: a struck note, such as a piano's, decays, so, depending on the tempo, it
+  may no longer be heard against the other sounding notes, while an organ or a violin note sounds for as long as it is
+  held.
+- **OQ-L2-20 (L2-S32) — the content term's size in dense textures.** L2-S32 counts purity and coverage in
+  duration-weighted and metric-weighted forms, but does not say whether those counts are sums over the span's events
+  or proportions of them. If they are sums, the term grows with the number of sounding events, and in a dense texture
+  it can outweigh the other terms of the candidate score. Whether, and how, the term is normalised for the number of
+  events is not stated (research row N-244). The whole-reading normalisation of L2-S35 is a different matter: it makes
+  the masses of all readings sum to one, and does not set one term's weight against another's.
+- **OQ-L2-21 (L2-S24) — repeated attacks of one pitch.** L2-S24 reads an event's following note as the relation
+  published at the next onset in the same voice, so a pitch struck again in the same voice has the repeated attack as
+  its following note, at a unison. Whether repeated attacks of one pitch in a voice are grouped as one note when the
+  elaboration relations are tested is not stated (research rows N-264 and N-194). Grouping them could let a relation
+  be seen that the repetition now hides; taking one attack as the note could hide that the others were struck, and an
+  anticipation is itself a pitch struck again.
+- **OQ-L2-22 (L2-S29, L2-S1, L2-S41) — one convention through a whole reading.** L2-S29 carries the cadential six-four
+  under two readings, a tonic chord in second inversion (`I6/4`) and a dominant with the sixth and fourth as
+  elaborations (`V(64)`), the decision publishing at each occurrence the one the evidence favours, with no theory
+  principal (DP-N). Nothing says whether one whole reading may use one theory at one cadence and the other at the
+  next, or whether a whole reading's successive choices follow one analytical convention, nor how such a convention
+  would be carried beyond L2-S41's consecutive spans (research row N-96 (b)).
+- **OQ-L2-23 (L2-S6, the modal increment) — melodic motion as evidence for a mode.** The modal increment beside L2-S6
+  admits a mode once a theory-built pitch profile and chord-expectation table for it is read on our side, so a mode is
+  recognised by its pitch collection and the chords it expects. Whether the way a mode's melodies move, beside the
+  hierarchy of its pitches, is also evidence for it, as one published study of North Indian rāgas treats it, is not
+  stated (research row N-112, with N-111, N-104 and N-216).
+- **OQ-L2-24 (L2-S34 (iii), L2-S28, L2-S31) — the figure in the progression term.** L2-S34 (iii) puts a
+  progression term on the pair of adjacent chords read as degrees in their tonalities, and its falsifier names root
+  intervals and a continuing root, not the figure. L2-S31 lets a pair term read both spans' fields, so the figure
+  (which chord member the reading takes as the bass, L2-S28) may enter the pair, but no statement says whether it
+  does. If it does not, two readings that differ only in figure, such as V to I against V to I6, receive the same
+  value from this term. Whether the progression term reads the figure is not stated (research row N-290).
+- **OQ-L2-25 (L2-S45, L2-S38) — the training repertoire named with a published reading.** L2-S38 fits every weight
+  from annotated, freely licensed music and shows the fit pool in the fit record. L2-S45 publishes the provenance of
+  D-275, which `cowork_notation_output_contract.md` §2 defines as the table set's source-artifact hashes, the selected
+  weight-vector identity and the decoder's version. No statement says whether a published reading names, in terms a
+  reader recognises, the repertoire its tables and weights were fitted on, or only identifies the fitted values.
+  Published work reports that models fitted on different repertoires give different key readings of one passage
+  (research row N-298).
+- **OQ-L2-26 (face (g); L2-S1, L2-S40, L2-S45) — a harmony-only mass, and role readings inside one harmony.** L2-S1
+  makes each event's assignment part of a reading, so two readings that differ only in one note's assignment are two
+  readings. L2-S40 gives a span-rival's mass as the total mass of the whole readings that contain that span "with
+  that start, that end and that reading of it", and does not say whether a span's reading there includes the
+  assignments of its events. No statement says whether L2 also publishes a mass for each harmonic reading summed over
+  all its assignments, ranks the assignment readings inside one harmonic reading, or publishes, per assignment, the
+  partner note that supports it and the status of that relation; L2-S45 admits such a record as an evidence-class
+  fact about the music without asking for one. The external research's candidate method P-X0 ranks harmonic readings
+  by mass summed over their role assignments and ranks role readings only inside each (research rows T2 (b) and
+  T29 (d)).
+- **OQ-L2-27 (face (b), (d), (e), (f); L2-S12, L2-S25, L2-S29, L2-S32, L2-S38) — one piece of evidence in several
+  terms.** Metric strength enters the boundary term (L2-S12), metric position and duration enter assignments as terms
+  (L2-S25), and the span content term has metric-weighted and duration-weighted forms (L2-S32); the weights are fitted
+  together (L2-S38). No statement says whether one piece of evidence may enter several terms or must have one owner.
+  At the cadential six-four (L2-S29) the 4–3 or 6–5 motion is credited in the dominant rival, whose sixth and fourth
+  are suspension-class elaborations; no statement says whether the `I6/4` rival receives the same contribution from
+  that motion, or whether the motion has one owner. The external research's candidate methods give each piece of
+  evidence one owner, and its decision on the six-four counts the motion once, with the same declared contribution
+  for either reading (research rows T5 (a) and OD-2).
+- **OQ-L2-28 (face (a), (c), (h); L2-S1, L2-S22, L2-S45) — the status of an elaboration's relation.** An assignment
+  names an elaboration together with its relation (L2-S1), and every published item carries its establishment status
+  (L2-S45); where the enlargement loop ends at the safety cap, the publication is marked truncated (L2-S22, D-263). No
+  statement says whether an assignment also records, per relation, whether the partner note the relation needs was
+  observed, lay outside the music read, or is known absent, nor what those statuses are called. The external
+  research's candidate method P-X0 keeps five exclusive statuses per relation (observed, censored, not established
+  within its search horizon, absent, and overflow) and withdraws all of a role's credit when a relation it requires
+  is absent, overflowed or unreached (research rows T10 (b) and OD-3b).
+- **OQ-L2-29 (face (c), (h); L2-S22, L2-S45, L2-S48; D-260) — the evidence outside the selection, shown with the
+  reading.** L2's publication covers exactly the working span, and the music it reads beyond it is evidence, never a
+  result (L2-S48, D-260); L2 stops asking for context when its in-span publication stops changing (L2-S22), which
+  settles the reading of the selection but not that of the context. No statement says whether L2 publishes, as
+  evidence for its reading of the selection, how far the music it read reaches and its readings of that music, each
+  marked as evidence, not a result, and with whether it is settled (a context that reaches the start or end of the
+  score being settled there), so that a person can see what the reading rests on; L2-S45 admits evidence-class facts
+  about the music without asking for these. A finer account of which music a claim rests on most would need a
+  defined measure, since every note bears on the whole-reading score. The user's view of 2026-12-10: being able to
+  present the evidence helps a person understand what has been inferred. The external research's candidate method
+  P-X0 defines a display extent as the smallest interval holding the selection and the evidence for the reading's
+  claims (research row T11 (b)).
+- **OQ-L2-30 (face (d); L2-S1, L2-S24, L2-S33) — a relation repeated in doubled voices.** Each event has its own
+  assignment (L2-S1 (iv)), and its voice-leading evidence is read per notated voice (L2-S24), so two notated voices
+  moving in parallel, as in doubling at the octave, two events by the definition of an event, carry two copies of one
+  elaboration relation. No statement says whether each copy earns its own elaboration credit or whether the copies
+  share one; a fitted weight (L2-S38) scales every copy alike and does not decide it. The external research's
+  candidate method P-X0 counts a literally shared piece of evidence once and divides a relation's credit equally among
+  the surviving parallel copies (research row T23).
+- **OQ-L2-31 (face (a), (d); L2-S8, L2-S24) — what counts as a step on the spelled interval.** L1 publishes each
+  voice's spelled melodic interval (L2-S24). The ruling beside L2-S8 defines the appoggiatura and the escape tone by
+  step and leap ("leapt to and left by step; stepped to and left by leap"); passing, neighbour, suspension and
+  anticipation are defined by approach and departure in one line, as theory (L2-S24's defense). No statement says
+  what a step is on the spelled interval. The known case is a same-letter chromatic inflection, such as C to C♯, as
+  in a chromatic passing or neighbour note. The external research's candidate method P-X0 measures steps in spelled
+  diatonic degrees and reports the inflection as unknown; its own first freeze review notes that chromatic passing
+  and neighbour notes then match no template (research rows T26 (a) and (b)).
+- **OQ-L2-32 (face (f); L2-S38, with L3-S14; D-292) — which licences the fit pool admits.** D-292's rule in
+  `ARCHITECTURE.md` restricts the pool a shipped value is fitted on to "public-domain, CC0 and CC-BY sources", and
+  L2-S38's and L3-S14's Defense repeat that list; the constraint's own detailed block, `cowork_score_census.md` §8c,
+  gives the pool as "PD / CC0 / CC-BY(-SA)" and places the When in Rome analyses in it, and D-292's plain words say
+  "permissively-licensed". The two Falsifiers catch only "a non-commercial or unstated licence". Whether the pool
+  admits CC-BY-SA, and whether it admits other licences that may permit distribution with a GPL v3 product (MIT, as
+  S3 and Taking-Form carry; GPLv3, as the Flexible Harmonic Chorale Annotations carry), is not decided; it is a
+  licensing question before it is a measurement one. Once it is decided, the Falsifiers are aligned with the list
+  (research rows NC-04 (a) and (b)).
+- **OQ-L2-33 (L2-S45) — a key for the whole piece.** L2 publishes the tonality per span with its rivals and their
+  mass (L2-S45). It publishes no key for the whole piece, and the measurement design records that the decided method
+  publishes no global key of its own (M-S27 (c)). Whether a key for the whole piece is published, by which layer, and
+  how it would be read from the per-span tonalities (for example, the tonality whose mass, summed over the piece's
+  whole duration, is largest) is not stated. Publishing one would add an item to the charter's list, which is a
+  separate ruling (research row N-252, with N-150 and N-267 (b)).
+- **OQ-L2-34 (L2-S34) — the highest sounding pitch at a cadential arrival as evidence for the tonality.** L2-S34's
+  three families read the distance between tonalities, the tonality–chord cost and the pair of adjacent chords read
+  as degrees in their tonalities. None reads the highest sounding pitch. L3 publishes that pitch's scale degree at
+  the arrival as a feature of the cadence, in the tonality L2 has decided, and sends nothing back (L3-S16 (6),
+  Ruling 1 a). One corpus study of the Bach chorales, as its extract reports it, finds the soprano note at the
+  fermata, read against the chorale's global tonic, set mostly as scale degree 1, 2 or 3 of the tonic or a closely
+  related key (1,420 of 1,761 internal cadences; the rule was proposed from and scored on the same chorales). Whether
+  L2's choice of tonality should weigh the scale degree of the highest sounding pitch at the arrival of a cadential
+  progression that L2-S34 (iii) reads, taken from L1's highest sounding pitch per slice, as a fitted term, is not
+  stated (research row N-110, with N-257).
+- **OQ-L2-35 (L2-S6, the modal increment) — the final, the range and the initial as evidence for a mode.** The modal
+  increment beside L2-S6 admits a mode once a theory-built pitch profile and chord-expectation table for it is read
+  on our side. Whether the melody's final note, its range and its first note are also evidence for a mode, as the
+  textbook procedure for the church modes holds, is not stated. One study of plainchant reports these three features
+  reaching F1 scores of 90% and 86% on two genres, against 93% and 95% for a model built on melodic units, which does
+  best with units taken from the notation's neumes or the sung text's syllables and words; the text's units are
+  barred as evidence by L0/L1 S-2. The study classifies a whole monophonic chant, not a local mode. Melodic motion as
+  evidence is OQ-L2-23 (research row N-111, with N-104 and N-216).
+- **OQ-L2-36 (L2-S46, L2-S18) — a return from the end to the opening, and closure at the end, declared rather than
+  assumed.** A repeat junction that L1 publishes from notated repeats and endings closes a loop in the pair terms
+  (L2-S46; L0/L1 S-27, S-42); a piece with no notated return has no adjacency from its last span to its first, and the
+  principal reading is decided over the whole sequence by no ending rule (L2-S18). One published account of a system
+  analysing jazz chord sequences, from chord symbols that L0/L1 S-2 bars as evidence here, holds that the end of a
+  sequence implicitly turns back to its beginning and that this must be represented explicitly, its example being an
+  opening C read as I of C major only when the closing G7 is joined to it; the same account sets beside it a classical
+  assumption that endings resolve in the main tonality. Neither is measured there, and how our reading behaves on
+  such a piece is not examined. Whether an unnotated return may be declared for a piece, by what and at which layer
+  (L1's junction list or an input declaration), and whether an expected closure ever enters as evidence, is not
+  stated (research row N-113; the carried clause on segno and coda signs beside L2-S46 is the notated case).
+- **OQ-L2-37 (L2-S8, L2-S10; OQ-L2-13) — an elaboration whose expected resolution never sounds.** L2-S8 defines the
+  appoggiatura as leapt to and left by step and the unclassified elaboration as a note the reading finds foreign to
+  the chord that fits no named relation; L2-S10 admits a chord whose root or third does not sound, but no statement
+  names a resolution that is implied and never sounded. One published and attributed reading (Noden-Skinner 1984, the
+  A-minor Mazurka, Op. 17 No. 4, with a different reading of the same piece by Thomson 1983) hears the F of a sounded
+  F-major first-inversion chord as an appoggiatura to E that never arrives, the piece ending on it. Three readings
+  of such a note are open: an appoggiatura whose resolution is implied; a note foreign to the A-minor chord under
+  another named relation or the unclassified one; a chord tone of the sounded chord. Which our reading takes, and
+  whether an implied, unsounded resolution may ever count, is not stated; how our reading behaves on the passage is
+  not examined, and how often the unclassified elaboration fires is unknown (OQ-L2-13).
 
 **Questions the session would put to the user, counted from the ★ marks above: 5 of 18**
 (OQ-L2-2, 4, 5, 8, 16). DP-N and DP-Q, which L2-S29 and L2-S44 carry, are the charter's own open
