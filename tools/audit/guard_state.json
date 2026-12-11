@@ -1191,21 +1191,10 @@
       "args": [
         "--check"
       ],
-      "exit_code": 0,
-      "verdict": "PASS",
+      "exit_code": 1,
+      "verdict": "FAIL",
       "stdout": [
-        "the evidence pin's class membership re-derives",
-        "  generated ratification documents 7; ruling records read 342",
-        "  members 8 — pinned 6, UNRESOLVED 0",
-        "  tools carrying a pin constant 9; outside this class 3",
-        "    tools/audit/gen_artifact_inventory_surface.py        NOT PINNED — a record states the commit; the pin is not applied",
-        "    tools/audit/gen_claude_md_finer_surface.py           PINNED — at the commit a ruling record states",
-        "    tools/audit/gen_ratified_document_check.py           PINNED — at the commit a ruling record states",
-        "    tools/audit/gen_governing_surface_readers.py         PINNED — at the commit a ruling record states",
-        "    tools/audit/gen_rulings_sort.py                      NOT PINNED — a record states the commit; the pin is not applied",
-        "    tools/audit/gen_deciding_act_recovery.py             PINNED — by the route the tool's own pin constant records",
-        "    tools/audit/gen_decisions_filter.py                  PINNED — by the route the tool's own pin constant records",
-        "    tools/audit/gen_withheld_family_reading.py           PINNED — by the route the tool's own pin constant records"
+        "STALE vs the derivation: evidence_pin_membership.json does not re-derive"
       ],
       "stderr": [],
       "what_it_checks": "who belongs to the evidence pin's ruled class, derived on every run from the ruling records themselves rather than listed: every ratification document a tool WRITES, every root-level ruling record, and what each record says in its own two structural blocks — its leading blockquote and its provenance paragraph — that it was taken from. Its live half is that the membership tracks the record: a ruling taken tomorrow from a generated document appears tomorrow, and a member the record stops naming leaves. Its STOPs are demands about the tree AS IT STANDS — a member this artifact records as PINNED whose generator no longer carries that commit in a pin constant, a tool carrying a pin constant the run does not account for in one of its two classes, and a generated ratification document with two writers (#6). ★ WHAT IT DOES NOT ASSERT: that a member SHOULD be pinned, or that an UNRESOLVED member has no discoverable commit — only that no record states one in the form the resolution uses, which is why an unresolved member is published to the user as data and never given a guessed pin"
@@ -1247,14 +1236,14 @@
         "  - l0-l1/03_the_writing_standards.md: the directory holds 15002 characters; today's sources would render 15048",
         "  - l0-l1/04_the_dispatch_protocol.md: the directory holds 103431 characters; today's sources would render 108389",
         "  - l0-l1/05_the_ratified_design_intent.md: the directory holds 295073 characters; today's sources would render 295142",
-        "  - l0-l1/07_the_charter_the_layers_and_the_decisions.md: the directory holds 29031 characters; today's sources would render 63053",
+        "  - l0-l1/07_the_charter_the_layers_and_the_decisions.md: the directory holds 29031 characters; today's sources would render 64255",
         "  - l0-l1/08_the_five_research_extracts.md: the directory holds 76722 characters; today's sources would render 103250",
         "  - l0-l1/09_the_empirical_findings_ledger.md: the directory holds 50666 characters; today's sources would render 50963",
         "  - l2/02_the_guiding_principles_and_the_conventions.md: the directory holds 64913 characters; today's sources would render 63375",
-        "  - l2/07_the_charter_the_layers_and_the_decisions.md: the directory holds 33067 characters; today's sources would render 63053",
+        "  - l2/07_the_charter_the_layers_and_the_decisions.md: the directory holds 33067 characters; today's sources would render 64255",
         "  - l2/08_the_fifty_six_research_extracts.md: the directory holds 832705 characters; today's sources would render 835880",
         "  - l3/02_the_guiding_principles_and_the_conventions.md: the directory holds 68743 characters; today's sources would render 64981",
-        "  - l3/07_the_charter_the_layers_and_the_decisions.md: the directory holds 36208 characters; today's sources would render 63053",
+        "  - l3/07_the_charter_the_layers_and_the_decisions.md: the directory holds 36208 characters; today's sources would render 64255",
         "  - scoring-model/02_the_guiding_principles_and_the_conventions.md: the directory holds 60536 characters; today's sources would render 64981",
         "  - scoring-model/03_the_writing_standards.md: the directory holds 15002 characters; today's sources would render 15048",
         "  - scoring-model/04_the_dispatch_protocol.md: the directory holds 99970 characters; today's sources would render 108389",
@@ -1582,8 +1571,8 @@
   ],
   "summary": {
     "run": 76,
-    "passing": 63,
-    "failing": 13,
+    "passing": 62,
+    "failing": 14,
     "failing_tools": [
       {
         "tool": "tools/audit/gen_phase3_gate_partition.py",
@@ -1629,6 +1618,12 @@
       },
       {
         "tool": "tools/audit/decisions/apply_residue_discard.py",
+        "args": [
+          "--check"
+        ]
+      },
+      {
+        "tool": "tools/audit/gen_evidence_pin_membership.py",
         "args": [
           "--check"
         ]
