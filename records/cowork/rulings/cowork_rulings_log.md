@@ -2006,3 +2006,182 @@ method is touched.
 
 *Provenance:* the question and the user's answer in chat on 2026-12-11 between 08:46 and 09:05; the ms-antigravity
 repository's file list read on the user's computer by the Cowork session started 08:46 that day.
+
+## 2026-12-11, 10:40: an error known for certain in the ground truth is corrected in our copy of the corpus files only
+
+The question, put in chat from 10:17 on 2026-12-11: finding 3 of the chapter 4 desk simulation
+(`records/cowork/measurement_design_ch4/desk_simulation_2026_12_11.md` §5): chorale 003's BCMH spine sets E minor at
+bar 5 and has no key token for the return to A minor at bar 7, so its labels from bar 7 name chords in E minor that do
+not sound. The Cowork side first proposed counting such passages in the main figures with a second, diagnostic figure
+without them, flagged by a rule of ours; the user rejected that, and the Cowork side then wrongly said convention 1
+would need amending.
+
+**The user's words:** *"Of course we cannot find errors in ground truth."* (10:35); *"IFF we KNOW for certain there is
+an error in the ground truth we use for testing and tuning - then we could correct our copy of ground truth."* (10:38);
+*"I an NOT saying we fix errors somewhere in our method/code/spec/implementation. Ideally - like if the annotators
+published a correction we would simply swap "files". IFF we know for sure that there is a correction to be made we
+would apply it in our copy of ground truth - and our implementation would not know (could not tell that we have
+corrected it)."* (10:40)
+
+**What is ruled:** no rule of ours flags or discounts passages of a ground-truth annotation inside a measurement; a
+difference between two annotations counts as disagreement, whatever its cause. Only where an error is known for certain
+is our copy of the corpus file corrected, as a publisher's corrected file would be swapped in; the method, the
+specifications and the implementation are unchanged and cannot tell. This fits M-S9 (b) of
+`cowork_derived_specification_measurement_design_2026_12_09.md` as ratified (differences from the release recorded with
+the measurement); each such correction is one recorded, revertible change put to the user (#14).
+
+**Algorithm:** none. No documentation is amended by this ruling, and no measurement method changes.
+
+*Provenance:* the chat of 2026-12-11 between 10:17 and 10:40; the desk simulation file named above (not in git when
+ruled); M-S9 (b) read at the specification file at commit `027dad960f`.
+
+## 2026-12-11, 10:41: how an error is known for certain is settled case by case
+
+The question, raised by the user at 10:41 after the entry above: how the correct answer is known when something in a
+ground-truth file looks wrong.
+
+**The user's words:** *"The question remains - how can we know the "correct" answer if we happen to find something
+"fishy"? Let us leave that to the actual cases when/if the appear."*
+
+**What is ruled:** no general rule for establishing that an error is certain is written now; it is settled for each
+case when one arises. Chapter 4 of the measurement design carries no such rule.
+
+**Algorithm:** none. Procedure only.
+
+*Provenance:* the chat of 2026-12-11 at 10:41.
+
+## 2026-12-11, 11:30: the ceiling's basis is a stated combination, each pair in a fixed role (M-S34, alternative C)
+
+The question, put in chat at 11:29 on 2026-12-11 after the decision surface
+`ratification_surfaces/cowork_measurement_design_chapter4_ceiling_basis_surface_2026_12_11.md` had been put at about
+11:28: which basis the ceiling of chapter 4 of `cowork_derived_specification_measurement_design_2026_12_09.md` uses
+(statement M-S34). A: TAVERN's two encoders only (true annotator agreement, on classical piano variations). B: the
+chorale pairs only (*When in Rome*'s native analyses against BCMH's own spines; between-tradition agreement of unknown
+independence, a proxy). C: a stated combination, each pair in a fixed role, no figure standing in for another.
+
+**The user's words:** *"C"*
+
+**What is ruled:** alternative C. (1) The chorale pairs give the ceiling the analysis's chorale figures are read
+against, declared as between-tradition agreement of unknown independence. (2) TAVERN's two encoders give true annotator
+agreement on classical piano music, published as its own figure and declared off-repertoire. (3) The Mozart sonata
+pairs (DCML against Tymoczko's native analyses) and the Beethoven sonata pairs (BPS against DCML) are graded the same
+way; set beside (2), they give a measured size for how far between-tradition agreement falls short of true annotator
+agreement on classical piano music, published as a reading aid to (1) and never applied to it as a correction. M-S34's
+*Status* in chapter 4 is set to this ruling.
+
+**Algorithm:** none. This decides a part of the measurement method in the measurement-design specification; the
+analysis's method (the five specification files at the blobs of commit `f1787735cb…`) is unchanged.
+
+*Provenance:* the chat of 2026-12-11 between 11:13 and 11:30; the surface named above; chapter 4 as written by the
+Cowork session started 11:13 (not in git when ruled).
+
+## 2026-12-11, 12:31: RomanText's `||` is read per source, by its place in the line (amended M-S3 (e), alternative A)
+
+The question, put in chat at about 12:29 on 2026-12-11 as question 1 of the surface
+`ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md` (delivered for reading at
+about 12:25): how the measurement reads RomanText's `||` mark (the amended wording of M-S3 (e) proposed in §C4.3 of
+`cowork_derived_specification_measurement_design_2026_12_09.md`). A: pinned per source, with the default rule by place
+in the line (between two numerals with the new key's token before the second, part of a pivot; before a beat token or at
+the end of a measure's line, a phrase boundary; at any other place, the source's pinned rule). B: keep the ratified
+wording, pinned per corpus. C: pinned per source with no default rule.
+
+**The user's words:** *"A"*
+
+**What is ruled:** alternative A. The amended wording of M-S3 (e) in §C4.3 is adopted as proposed, to be written into
+chapter 1 when chapter 4 is ratified (question 4 of the same surface).
+
+**Algorithm:** none. This amends how the measurement reads the human annotation; the analysis's method (the five
+specification files at the blobs of commit `f1787735cb…`) is unchanged. It decides which human marks are pivots, so how
+a pivot is credited (question 2 of the same surface) applies at the places it picks out.
+
+*Provenance:* the chat of 2026-12-11 from 12:00; the surface named above; chapter 4 as corrected by the Cowork session
+started 12:00 (not in git when ruled).
+
+## 2026-12-11, 12:33: a human pivot chord is credited with either of its two written readings on the whole label (amended M-S28 (f), alternative B)
+
+The question, put in chat at about 12:32 on 2026-12-11 as question 2 of the surface
+`ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md`: how a human pivot chord
+(one chord written in two keys at once) is credited under the amended wording of M-S28 (f) proposed in §C4.3 of
+`cowork_derived_specification_measurement_design_2026_12_09.md`. A: amended, the widening of M-S15 (a) on the local-key
+share only, so that the whole label is credited only at the main reading (the new key, named in advance). B: amended,
+the widening reaching every share the two readings differ on, the whole label included, so that either written reading
+is credited. C: the ratified wording kept, side-by-side pivots not recognised.
+
+**The user's words:** *"B"*
+
+**What is ruled:** alternative B. At a pivot's span, the acceptable share credits either of the two written readings,
+each with its own key, on every share on which they differ, the local-key share and the whole label among them. The
+strict share still grades against the main reading (the new key). §C4.3's amended M-S28 (f) is worded so, to be written
+into chapter 3 when chapter 4 is ratified (question 4 of the same surface).
+
+**Algorithm:** bears on the algorithm as the specification defines it. No ratified wording of the analysis changes
+(L2-S19 still publishes a pivot as one span with one tonality and the other reading as a rival), but chapter 2 fits L2's
+combination weights to the acceptable share of the whole label (M-S20 (a)), so this decides that the fit is pushed
+towards neither of the two written readings at a pivot. The decided method is otherwise the five specification files at
+the blobs of commit `f1787735cb…`.
+
+*Provenance:* the chat of 2026-12-11 from 12:00; the surface named above; chapter 4 as corrected by the Cowork session
+started 12:00 (not in git when ruled).
+
+## 2026-12-11, 12:38: no residual is called irreducible on the strength of agreement with one annotator (M-S38 (c), alternative A)
+
+The question, put in chat at about 12:35 on 2026-12-11 as question 3 of the surface
+`ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md`, in the short form:
+whether M-S38 (c) of chapter 4 of `cowork_derived_specification_measurement_design_2026_12_09.md` narrows what principle
+#21 and M-S10 expect. A: narrow as derived; a residual inside the ceiling is called not distinguishable from annotator
+disagreement, never irreducible. B: allow "irreducible" against a ceiling between two independent annotators on the
+same music.
+
+**The user's words:** *"A"*
+
+**What is ruled:** alternative A. M-S38 (c) stands as derived: no residual is called irreducible on the strength of
+agreement with one annotator; a residual inside the ceiling is called not distinguishable from annotator disagreement.
+This is a declared narrowing of what #21 and M-S10 expect; neither text is amended by this ruling.
+
+**Algorithm:** none. This decides how measured results are read in the measurement-design specification; the
+analysis's method (the five specification files at the blobs of commit `f1787735cb…`) is unchanged.
+
+*Provenance:* the chat of 2026-12-11 from 12:00; the surface named above; chapter 4 as corrected by the Cowork session
+started 12:00 (not in git when ruled).
+
+## 2026-12-11, 12:39: ratification of chapter 4 of the measurement-design specification (the ceiling)
+
+The question, put in plain text as question 4 of the ratification surface
+`ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md`: A, ratify chapter 4 of
+`cowork_derived_specification_measurement_design_2026_12_09.md` as corrected after its two fresh-reader checks, with the
+rulings of 12:31, 12:33 and 12:38; B, ratify with named statements held back; or C, do not ratify and re-derive. Cowork
+recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. Chapter 4 is ratified: statements M-S31 to M-S39 as written, M-S34 as ruled at 11:30 and M-S38 (c)
+as ruled at 12:38; the five new terms of §C4.1, to be moved to §0; the open questions OQ-M6 to OQ-M8 and the answer to
+OQ-M5 (M-S39); the ten comparison findings of §C4.5 and the audit question A12, for the audit phase; and the check record
+of §C4.6. With it, the amended wordings of §C4.3 are adopted for the ratified chapters: M-S3 (e) as ruled at 12:31
+(chapter 1), M-S28 (f) as ruled at 12:33 (chapter 3), §0's row *pivot* and the last sentence of M-S30 (a), each in the
+exact words §C4.3 gives. Those four, and the move of the five terms, enter the file by an edit list applied by Claude
+Code (the standing file §2 item 1). Two points stand as the record settles them, with no choice put: the chorales'
+reference side is *When in Rome*'s native analysis (M-S33 (a)); a between-tradition ceiling supports no verdict before
+OI-179's proxy premise is validated (M-S38 (e)). Chapter 5 may now be designed on chapters 1 to 4.
+
+**Algorithm:** none of the analysis beyond the ruling of 12:33, which decides, through M-S20 (a), that L2's combination
+weights are pushed towards neither written reading at a human pivot chord, without changing any ratified wording of the
+analysis. No running measurement tool, gate, committed reference or ruled convention changes now. The method currently
+decided is the one the standing file's section 3 states (the five specification files at the blobs of commit
+`f1787735cb…`), with the rulings of 2026-12-09, 21:55 and 2026-12-11, 12:33.
+
+*Provenance:* the ratification surface named above (a hand-written surface) and chapter 4 of the specification file,
+corrected by the Cowork sitting started 12:00; neither is yet in git.
+
+## 2026-12-11, 12:45: correction to the entry of 12:39 (the number of chapter 4's new terms)
+
+Not a ruling of the user's: a correction under the header's rule that an earlier entry is never edited. The entry of
+2026-12-11, 12:39 says "the five new terms of §C4.1" and "the move of the five terms". §C4.1 of
+`cowork_derived_specification_measurement_design_2026_12_09.md` holds six rows of terms (pair; reference side, compared
+side; true annotator agreement; between-tradition agreement; source; phrase boundary) [checked at the file]. The count
+was written without being derived, by the Cowork session started 12:00, in the ratification surface and in the question
+put in chat as well. What is ratified is the terms as §C4.1 lists them; the count changes nothing ruled.
+
+**Algorithm:** none.
+
+*Provenance:* the entry of 12:39; §C4.1 of the specification file named above (not in git).

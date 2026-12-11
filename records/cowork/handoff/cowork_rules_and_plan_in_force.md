@@ -158,7 +158,11 @@ decision, and entered the five specification files by the two edit lists applied
 divisor; L2's rule combining pair terms at a repeat junction; L3's continuo-grain figure under a held bass note; L2's
 degree counts on the natural-minor collection in minor; and L3's three declared cadence vocabularies. The rulings are
 the group C item 10 records of 2026-12-07 under `records/cowork/rulings/`. **The five specification files at the second
-list's H4 blobs are the currently decided method.**
+list's H4 blobs are the currently decided method**; the research lines written into them in commit `c3c0a8efbe`
+(the ruling of 2026-12-09, 22:21) are documentation only. Two measurement-design rulings bear on the method through
+M-S20 (a), which fits L2's combination weights to the acceptable share of the whole label, without changing any
+ratified wording of the analysis: M-S26 (the rulings log, 2026-12-09, 21:55) and M-S28 (f) as amended (2026-12-11,
+12:33).
 
 ## 4. The plan
 
@@ -183,7 +187,8 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    one specification file in six chapters, written and ratified in the order 1 (the ground truth), 2 (the common rules
    of every measurement), 3 (chord root, Roman numeral, local key and its mode), 4 (the ceiling of OI-179: desk
    simulation, then design), 5 (the other published facts), 6 (the routed inputs below, each given its metric and
-   ground truth). **Next in the phase:** chapter 1, derived by a deriving sitting. The retrospective's §3 guides
+   ground truth). **Next in the phase:** chapters 1 to 4 are ratified (the rulings log, 2026-12-09 and
+   2026-12-11); chapter 4's wordings enter chapters 1 and 3 by edit list, then chapter 5 (`records/cowork/progress.md`). The retrospective's §3 guides
    what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,

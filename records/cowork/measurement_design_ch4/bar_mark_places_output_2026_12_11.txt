@@ -1,0 +1,30 @@
+files 1457
+  3230  end of line
+           Corpus/Chamber_Other/Corelli,_Arcangelo/Op1No02/2/analysis_DT.txt :: m36 i ||
+           Corpus/Chamber_Other/Corelli,_Arcangelo/Op1No03/2/analysis_DT.txt :: m54 I ||
+           Corpus/Chamber_Other/Corelli,_Arcangelo/Op1No04/2/analysis_DT.txt :: m12 i ||
+           Corpus/Chamber_Other/Corelli,_Arcangelo/Op1No04/3/analysis_DT.txt :: m28 i ||
+  1380  before a beat token
+           Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/001/analysis.txt :: m4 V || b3 I
+           Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/001/analysis.txt :: m10 V || b3 vi
+           Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/001/analysis.txt :: m14 IV || b3 I
+           Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/001/analysis.txt :: m18 V || b3 I
+    75  between two numerals, key token after
+           Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/005/analysis.txt :: m8 D: ii b2 V7 b3 I || G: V b4 I
+           Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/007/analysis.txt :: m12 i || E: ii b3 V6/5
+           Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/007/analysis.txt :: m33 I || A: V b3 V6/vi
+           Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/015/analysis.txt :: m2 i b1.5 VI b2 ii/o6/5 b2.5 V b2.75 V7 b3 I || d: V b4 V6
+     3  between two numerals, no key token after
+           Corpus/Early_Choral/Monteverdi,_Claudio/Madrigals_Book_3/01/analysis.t :: m4 V || V
+           Corpus/Early_Choral/Monteverdi,_Claudio/Madrigals_Book_4/18/analysis.t :: m46 I || V/IV
+           Corpus/Early_Choral/Monteverdi,_Claudio/Madrigals_Book_5/02/analysis.t :: m21 I || I
+     3  before a beat token (opening the line)
+           Corpus/Early_Choral/Monteverdi,_Claudio/Madrigals_Book_3/13/analysis.t :: m17 || b4 vi
+           Corpus/Early_Choral/Monteverdi,_Claudio/Madrigals_Book_5/04/analysis.t :: m26var1 || b4 iv
+           Corpus/Early_Choral/Monteverdi,_Claudio/Madrigals_Book_5/04/analysis.t :: m55 || b3 c: III
+     3  opening the line, before a key token or numeral
+           Corpus/Early_Choral/Monteverdi,_Claudio/Madrigals_Book_3/14/analysis.t :: m6 || d: i b3 III
+           Corpus/Early_Choral/Monteverdi,_Claudio/Madrigals_Book_4/13/analysis.t :: m64 || v6 b3 iv6
+           Corpus/OpenScore-LiederCorpus/Hensel,_Fanny_(Mendelssohn)/3_Lieder/3_D :: m13 || e: VI b3 viio2[no5]
+     1  before a repeat sign
+           Corpus/OpenScore-LiederCorpus/Hensel,_Fanny_(Mendelssohn)/6_Lieder,_Op :: m14 I || :||

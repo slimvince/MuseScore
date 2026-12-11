@@ -1,0 +1,43 @@
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_65/analysis.txt:Note: moved Time Signature: 2/4 down to m361
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_65/analysis.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_65/analysis.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_65/analysis.txt:Note: moved Time Signature: 2/4 down to m441
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_65/analysis_B.txt:Note: moved Time Signature: 2/4 down to m361
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_65/analysis_B.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_65/analysis_B.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_65/analysis_B.txt:Note: moved Time Signature: 2/4 down to m441
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_71/analysis.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_71/analysis.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_71/analysis.txt:Note: Time Signature to accommodate 6/8 anacrusis issue.
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_71/analysis_B.txt:Note: Time Signature to accommodate 6/8 anacrusis issue.
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_73/analysis.txt:Note: Moved to Cb (replacing '/bII')
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_73/analysis_B.txt:Note: Moved to Cb (replacing '/bII')
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_75/analysis.txt:Note: removed Time Signature: 2/4
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_75/analysis.txt:Note: moved modulation to Bb earlier
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_75/analysis_B.txt:Note: removed Time Signature: 2/4
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_75/analysis_B.txt:Note: moved modulation to Bb earlier
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_78/analysis.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_78/analysis.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_78/analysis_B.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Beethoven,_Ludwig_van/_/WoO_78/analysis_B.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V'
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K025/analysis.txt:Note: 2/2-4/4 time signature changes removed (and beats adjusted).
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K025/analysis_B.txt:Note: 2/2-4/4 time signature changes removed (and beats adjusted).
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K265/analysis.txt:Note: Time Signature: 2/4 moved from here to start
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K354/analysis.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V' ||
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K354/analysis.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V' ||
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K354/analysis_B.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V' ||
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K354/analysis_B.txt:Note: replaced unsupported 'Cto7/V' with 'viio7/V' ||
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis.txt:Note: Moved to Ab for 8 measures (replacing '/bIII')
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis.txt:Note: difficulties with cadenza measure. Here following the xml score.
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis.txt:Note: difficulties with cadenza measure. Here following the xml score.
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis.txt:Note: V-V7 simplified to V7 due to beat ambiguity.
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis.txt:Note: difficulties with cadenza measures. Alignment difficult from here to the end.
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis_B.txt:Note: Moved to Ab for 5 measures (replacing '/bIII')
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis_B.txt:Note: difficulties with cadenza measure. Here following the xml score.
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis_B.txt:Note: difficulties with cadenza measure. Here following the xml score.
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis_B.txt:Note: V-V7 simplified to V7 due to beat ambiguity.
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis_B.txt:Note: difficulties with cadenza measures. Alignment difficult from here to the end.
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis_B.txt:Note: used to be m156 I64 b7 I64 b13 I64 b19 I64
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K398/analysis_B.txt:Note: used to be m161 I64 b5 I64 b9 I64 b11 I64 b15 I64
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K613/analysis.txt:Note: removed Time Signature: 3/4
+Corpus/Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K613/analysis_B.txt:Note: removed Time Signature: 3/4

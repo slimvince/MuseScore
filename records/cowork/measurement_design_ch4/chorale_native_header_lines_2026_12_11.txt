@@ -1,0 +1,100 @@
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/001 | Analyst: Andrew Jones | Proofreader: Dmitri Tymoczko and Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/002 | Analyst: Andrew Jones | Proofreader: Dmitri Tymoczko and Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/003 | Analyst: Andrew Jones | Proofreader: Dmitri Tymoczko and Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/004 | Analyst: Andrew Jones | Proofreader: Dmitri Tymoczko and Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/005 | Analyst: Andrew Jones | Proofreader: Dmitri Tymoczko and Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/006 | Analyst: Andrew Jones | Proofreader: Dmitri Tymoczko and Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/007 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/008 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/009 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/010 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/011 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/012 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/013 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/014 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/015 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/016 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/017 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/018 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/019 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/020 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/021 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/022 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/023 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/024 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/025 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/026 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/027 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/028 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/029 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/030 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/031 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/032 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/033 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/034 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/035 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/036 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/037 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/038 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/039 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/040 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/041 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/042 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/043 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/044 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/045 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/046 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/047 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/048 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/049 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/050 | Analyst: Dmitri Tymoczko | Proofreader: Hamish Robb
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/051 | Analyst: Luis Valencia | Proofreader: Dmitri Tymoczko
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/052 | Analyst: Dan O'Meara | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/053 | Analyst: Dmitri Tymoczko | Proofreader: Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/054 | Analyst: Mia Tsui  | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/055 | Analyst: Flannery Cunningham | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/056 | Analyst: Alexander Bourque | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/057 | Analyst: Dmitri Tymoczko  | Proofreader: Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/058 | Analyst: Simon Krauss | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/059 | Analyst: Saraswathi Shukla | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/060 | Analyst: Sean Murphy | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/061 | Analyst: Christopher Gupta | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/062 | Analyst: Theo Popov | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/063 | Analyst: Elizabeth Fildes  | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/064 | Analyst: Tim Keeler | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/065 | Analyst: Jonathan Russell | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/066 | Analyst: Brin Rosenthal | Proofreader: Dmitri Tymoczko and Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/067 | Analyst: Dmitri Tymoczko  | Proofreader: Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/068 | Analyst: Dmitri Tymoczko | Proofreader: Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/069 | Analyst: Dmitri Tymoczko | Proofreader: Luis Valencia
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/071 | Analyst: Dmitri Tymoczko | 
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/072 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/073 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/074 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/075 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/076 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/077 | Analyst: Chorale Composer | Proofreader: Dmitri Tymoczko
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/078 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/079 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/080 | Analyst: Dmitri Tymoczko | Proofreader: 
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/081 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/082 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/083 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/084 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/085 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/086 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/087 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/088 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/089 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/090 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/091 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/092 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/093 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/094 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/095 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/096 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/097 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/098 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/099 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/100 | Analyst: Dmitri Tymoczko | Proofreader:
+Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/101 | Analyst: Dmitri Tymoczko | Proofreader:

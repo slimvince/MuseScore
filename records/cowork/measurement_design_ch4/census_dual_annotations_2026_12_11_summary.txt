@@ -1,0 +1,16 @@
+when_in_rome HEAD aa7539f1cf480997a68998405c0783ebf6339c16
+folders with two or more analysis files: 338
+  48  Chamber_Other/Corelli,_Arcangelo  |  DCML (converted) + Tymoczko and his computer
+ 100  Early_Choral/Bach,_Johann_Sebastian  |  BCMH (translated) + named analyst(s), When in Rome
+  33  Keyboard_Other/Chopin,_Frédéric  |  DCML (converted) + Tymoczko and his computer
+  14  Piano_Sonatas/Beethoven,_Ludwig_van  |  BPS (converted or edited from it) + DCML (converted)
+   1  Piano_Sonatas/Beethoven,_Ludwig_van  |  BPS (converted or edited from it) + DCML (converted) + named analyst(s), When in Rome
+   6  Piano_Sonatas/Beethoven,_Ludwig_van  |  BPS (converted or edited from it) + DCML (converted) + not stated
+   4  Piano_Sonatas/Beethoven,_Ludwig_van  |  BPS (converted or edited from it) + not stated
+  29  Piano_Sonatas/Beethoven,_Ludwig_van  |  DCML (converted)
+   1  Piano_Sonatas/Beethoven,_Ludwig_van  |  DCML (converted) + Tymoczko and his computer
+  13  Piano_Sonatas/Beethoven,_Ludwig_van  |  DCML (converted) + not stated
+  11  Piano_Sonatas/Beethoven,_Ludwig_van  |  not stated
+  51  Piano_Sonatas/Mozart,_Wolfgang_Amadeus  |  DCML (converted) + named analyst(s), When in Rome
+  17  Variations_and_Grounds/Beethoven,_Ludwig_van  |  TAVERN encoder a + TAVERN encoder b
+  10  Variations_and_Grounds/Mozart,_Wolfgang_Amadeus  |  TAVERN encoder a + TAVERN encoder b
