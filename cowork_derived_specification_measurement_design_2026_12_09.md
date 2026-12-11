@@ -10,9 +10,9 @@
 > `ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md`). Chapter 4 (the
 > ceiling) is RATIFIED by the user, 2026-12-11, 12:39, with the rulings of 11:30, 12:31, 12:33 and 12:38 (the same log;
 > surface `ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md`); the first portion of chapter 5
-> (the bass note, the quality and the figured bass, §C5.1 to §C5.6) is DERIVED and CHECKED by a fresh reader, with
-> every finding answered (§C5.6), and NOT RATIFIED; its elaborations (§C5.7 to §C5.12) are DERIVED and CHECKED by a
-> fresh reader, with findings open (§C5.12), and NOT RATIFIED;
+> (the bass note, the quality and the figured bass, §C5.1 to §C5.6) and its elaborations (§C5.7 to §C5.12) are
+> RATIFIED by the user, 2026-12-11, 17:40, with the rulings of 17:38 and 17:39 (the same log; surface
+> `ratification_surfaces/cowork_measurement_design_chapter5_portion1_ratification_surface_2026_12_11.md`);
 > its other portions and chapter 6 are not written.** *Former wording, kept:* "(…); chapters 5 and 6 are not written." *Earlier wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
 > chapters 4 to 6 are not written." *Earlier wording, kept:* "(…); chapters 3 to 6 are not written." *Earlier wording,
 > kept:* "Chapter 2 (the common rules of every measurement) is DERIVED and NOT RATIFIED; chapters 3 to 6 are
@@ -28,7 +28,9 @@
 > standard is. **It changes no algorithm of the analysis.** Two of its rules bear on the algorithm as the specification
 > defines it, through M-S20 (a), which fits L2's combination weights to the acceptable share of the whole label: M-S26,
 > at cadential six-fours (the rulings log, 2026-12-09, 21:55), and M-S28 (f) as amended, at a human pivot chord
-> (2026-12-11, 12:33); neither changes a ratified wording of the analysis. The analysis method as currently decided is the one the
+> (2026-12-11, 12:33); neither changes a ratified wording of the analysis. Through M-S20 (b), the widening ratified with
+> chapter 5's first portion and elaborations (2026-12-11, 17:40) lets chapter 5's agreement values stop the adoption of
+> fitted weights; it adds nothing to what the fit aims at. The analysis method as currently decided is the one the
 > standing file `records/cowork/handoff/cowork_rules_and_plan_in_force.md` §3 states: the five specification files at
 > the blobs of the second coherence-review edit list, commit `f1787735cb…`. **It changes no running measurement tool,
 > gate or committed reference** (the phase definition's constraint, §3.5 of
@@ -159,6 +161,18 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **between-tradition agreement** | Agreement between two annotations made under different standards or by different projects, whose independence is unknown or absent (M-S32 (c)). |
 | **source** | Within a corpus that mixes origins, the origin M-S9 (d)'s provenance record names for an annotation (for example, in *When in Rome*: native, converted from DCML, translated from BCMH, converted from TAVERN). |
 | **phrase boundary** | RomanText's `\|\|` where it does not belong to a pivot (M-S3 (e) as amended, §C4.3). |
+| **bass-note share** | The duration over which the two spelled bass notes agree, divided by the graded duration (M-S11), formed per corpus as M-S12 sets, with the same comparison on pitch classes beside it; beside the chord share, never in its place (statement M-S40 (d), (e)). |
+| **triad-reduced quality share** | The same comparison as M-S41 (a)'s quality share, made after both qualities are reduced to their triads, the four triads and the augmented sixths unchanged; published beside the strict share and never in its place (statement M-S41 (b)). |
+| **written figures** | The thoroughbass figures written under a bass line in the score, by the composer or by the editor of a named edition: the reference for the figured bass only, never read by the analysis (statement M-S42). |
+| **figure stretch** | The stretch over which a written figure holds: from its position to the next written figure or the next bass-note onset, whichever comes first, a tied continuation of the same note not being an onset (statement M-S43 (a)). |
+| **spelled figure share** | Graded over duration across the figure stretches (M-S43 (a)): the agreement of a written figure, restored to its full form by a declared set of equivalence rules, with the analysis's figure; at a moment the two agree when their sets of spelled intervals above the bass note are equal once each interval is reduced to within the octave and octaves of the bass are left out of both (statement M-S43 (c)). |
+| **figure-number share** | Beside the spelled figure share, the same comparison on the interval numbers alone; it shows how much of the disagreement is accidentals (statement M-S43 (c)). |
+| **marked tone** | A spelled pitch a label names beyond the members of its chord; *the analysis's marked tones* are the elaborated tones that hold a suspension (a retardation included), an appoggiatura, or a pedal point; against a DCML corpus the pedal point in the bass is M-S46's alone (statement M-S45 (a), (b)). |
+| **elaborated tone** | At each moment, the spelled pitch of a sounding event that L2 assigns, in the span holding that moment, any of the eight relations (L2-S8); several sounding events of one spelled pitch are one elaborated tone (statement M-S45 (b)). |
+| **marked-tone recall, marked-tone precision** | The duration over which a marked tone of the ground truth is matched by an elaborated tone of the analysis with the same spelled pitch at the same moment, divided by the duration of the ground truth's marked tones; the duration over which a marked tone of the analysis is matched by a marked tone of the ground truth with the same spelled pitch at the same moment, divided by the duration of the analysis's marked tones; precision only against a standard read as requiring the marks (statement M-S45, its heading and (c)). |
+| **pedal recall, pedal precision** | The two values of M-S46, formed as M-S45 (c) forms the marked-tone values, from the ground truth's and the analysis's pedal points of M-S46 (a) and (b); precision is graded against the DCML standard and against no other (statement M-S46 (c)). |
+| **pedal stretch** | Of the analysis: a stretch of time over which, at every moment, a sounding event of one spelled pitch is assigned as a pedal point in M-S46 (b)'s sense (statement M-S46 (c)). |
+| **relation durations** | For each of the eight relations, the duration over which the analysis assigns it to a sounding event, published per corpus; values of the analysis's own output, never agreement values (statement M-S44 (e)). |
 
 ---
 
@@ -2283,7 +2297,8 @@ of three DCML corpora, Corelli's trio sonatas (all 149 files), Couperin's *Conce
 OpenScore copy holds figures, in one song (M-S42 (c)). Not all of them meet M-S9's provenance rules (M-S42 (b), (c)).
 The DCML `figbass` column is not a figured bass (M-S42 (d)).
 
-**Terms this portion adds** (to be moved to §0 at its application, as chapter 4's were): *bass-note share* (M-S40);
+**Terms this portion adds** stand in §0, moved there by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion1_2026_12_11.md`: *bass-note share* (M-S40);
 *triad-reduced quality share* (M-S41); *written figures* (M-S42); *figure stretch*, *spelled figure share*,
 *figure-number share* (M-S43).
 
@@ -2762,7 +2777,8 @@ git quoted every path holding a non-ASCII character, and such a path failed the 
 out unchanged, line for line), and added two counts: a `54` written after a numeral other than `V`, and a figure holding
 9, 11 or 13 written after a numeral. Every *When in Rome* number below is the corrected run's.
 
-**Terms this portion adds** (to be moved to §0 at its application, as chapter 4's were): *marked tone*, *elaborated
+**Terms this portion adds** stand in §0, moved there by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion1_2026_12_11.md`: *marked tone*, *elaborated
 tone*, *marked-tone recall*, *marked-tone precision* (M-S45); *pedal recall*, *pedal precision*, *pedal stretch*
 (M-S46); *relation durations* (M-S44 (e)).
 
@@ -2862,9 +2878,10 @@ never as agreement values.**
   assignments are graded only by what they do to the chord, and grading them against the marks goes beyond the interim.
   **Settled: ruled "B" by the user, 2026-12-11, 17:39 (the rulings log): the first reading holds, and the interim's
   grading half is widened to RomanText's `Pedal:` lines, its rule for the fit unchanged.** So M-S45 and M-S46 stand,
-  against DCML and RomanText corpora as they state. A sentence recording the widening beneath OQ-L2-13 in
-  the L2 specification is owed to the next dispatch (the rulings log, 17:39). Ruled over A (the first reading, RomanText pedal lines not graded) and C (the second reading, M-S45 and
-  M-S46 not standing). *Former wording, kept:* "**Which reading holds is put to the user at the ratification of this
+  against DCML and RomanText corpora as they state. A sentence recording the widening stands beneath OQ-L2-13 in the
+  L2 specification, written by the edit list
+  `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion1_2026_12_11.md`. Ruled over A (the first
+  reading, RomanText pedal lines not graded) and C (the second reading, M-S45 and M-S46 not standing). *Former wording, kept:* "**Which reading holds is put to the user at the ratification of this
   portion.** Under the second, M-S45 and M-S46 stand only if the user widens the interim to them." It does not answer
   OQ-L2-13.
 - *Defense.* (a) to (c): what a label claims is fixed by the standard it was written under (M-S2, M-S3). A relation no
@@ -2892,7 +2909,7 @@ never as agreement values.**
   notated duration, each tone counted (M-S45 (c)); against a held label a marked tone cannot be wrongly named, since the
   label names no relation, and against a corpus naming roles a wrong relation earns nothing ((d)). (c) M-S45 (g).
 - *Source class.* Derived from M-S1 to M-S3, M-S9, M-S14 to M-S16 and M-S22, the standards and the published practice.
-- *Status.* Derived; checked by three fresh readers in turn, every finding answered (§C5.12). (f) ruled "B" by the
+- *Status.* Settled as derived; checked by three fresh readers in turn, every finding answered (§C5.12). (f) ruled "B" by the
   user, 2026-12-11, 17:39 (the rulings log). *Former wording, kept:* "(f) holds a question for the user."
 - *Falsifier.* An agreement value for a relation no held label writes; a role supplied to a note from its chord label
   by a rule and graded as ground truth; a relation duration published as an agreement value; a ground-truth marked tone
@@ -2906,7 +2923,7 @@ over duration, by recall and precision; precision only against a standard read a
 - (a) *The ground truth's marked tones.* A *marked tone* is a spelled pitch a label names beyond the members of its
   chord. In a DCML label: each change that replaces a member from above or from below, replaces an octave doubling, or
   is added (M-S44 (a)). In a RomanText label: each `[add…]`; the fourth of `V54`; and the ninth of a `9` figure (`V9`),
-  which M-S41 (d) reads as an added tone on the seventh chord [reading: M-S41 (d)'s, not yet ratified; the guide defines
+  which M-S41 (d) reads as an added tone on the seventh chord [reading: M-S41 (d)'s, ratified 2026-12-11, 17:40; the guide defines
   no `9` figure]. A `9` figure on another numeral (18 of the 337 figures holding 9 in the held clone, on `ii`, `IV`,
   `iv`, `I`, `bII`, `iii` and `vii` [checked: a count on the clone]) is read the same way [reading], pinned with the
   reader under M-S3 (e). Each is spelled from the label's root by the interval its standard writes, counted in the scale
@@ -3063,7 +3080,7 @@ over duration, by recall and precision; precision only against a standard read a
   [reading]. (h) as stated.
 - *Source class.* Derived from M-S3, M-S10 to M-S16, M-S18, M-S23 to M-S26, M-S30, M-S41 (d), the standards and the
   published practice.
-- *Status.* Derived; checked by three fresh readers in turn, every finding answered (§C5.12). It stands under
+- *Status.* Settled as derived; checked by three fresh readers in turn, every finding answered (§C5.12). It stands under
   OQ-L2-13's interim as M-S44 (f) was ruled ("B", 2026-12-11, 17:39). *Former wording, kept:* "Whether it stands under
   OQ-L2-13's interim is M-S44 (f)'s question for the user."
 - *Premise.* A DCML label without a change asserts that, at its annotator's pace, no tone of the kinds the standard
@@ -3136,7 +3153,7 @@ duration; precision only against the DCML standard.**
   pedal and where the stretch is short; the classes keep that visible instead of counting it as error alone (#12).
   Academia found no study grading a pedal point against the DCML marks (MD5-Q1-C61) [relayed; Academia's inference].
 - *Source class.* Derived from M-S40 (f), M-S45, the standards, L2-S8 to L2-S10 and L3-S25.
-- *Status.* Derived; checked by three fresh readers in turn, every finding answered (§C5.12). It answers what M-S40 (f)
+- *Status.* Settled as derived; checked by three fresh readers in turn, every finding answered (§C5.12). It answers what M-S40 (f)
   hands on. It stands under OQ-L2-13's interim as M-S44 (f) was ruled ("B", 2026-12-11, 17:39), its RomanText half
   by the widening ruled there. *Former wording, kept:* "Whether it stands under OQ-L2-13's interim is M-S44 (f)'s
   question for the user."
