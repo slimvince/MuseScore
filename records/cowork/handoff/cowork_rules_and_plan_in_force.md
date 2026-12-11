@@ -94,7 +94,9 @@
     derivation and decisions; Claude Code with Sonnet, or Codex with Sol 6.2 (the user's words of 2026-12-03: *"For
     mechanical work Sol 6.2 is sufficient"*), for mechanical batches; paper reading by a subagent that returns a short
     summary, checked at the paper where a claim carries load (item 15). The handover line names the model the next
-    session is to run on (the user's rule of 2026-12-02 that the model is chosen for the task). What Codex delivers is an
+    session is to run on (the user's rule of 2026-12-02 that the model is chosen for the task), and the effort level
+    beside it (low, medium, high, xhigh or max), with one line on why that level fits the task; a dispatch to Claude
+    Code names both in its opening (the rulings log, 2026-12-09, 22:42). What Codex delivers is an
     untrusted draft, checked at the files before anything rests on it (item 18).
 24. **Checks by tool, judgment by a fresh reader** (R7; the rulings log, 2026-12-09, 08:01). Mechanical checks are
     scripts run by the writer; a check that needs judgment goes to a fresh subagent or new session given only the

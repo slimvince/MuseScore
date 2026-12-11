@@ -433,3 +433,1576 @@ section 3 states (the five specification files at the blobs of commit `f1787735c
 
 *Provenance:* the ratification surface named above (a hand-written surface, at sha256 `4c917e61e4944760…`) and chapter 3
 of the specification file, both written by the Cowork sitting that derived chapter 3; neither is yet in git.
+
+## 2026-12-09, 22:21: when the comparison with the external research resumes
+
+The question, put in plain text after a decision surface delivered in chat (not as a landed file) by the Cowork sitting
+that verified the landing commit `dbe32c3ab6…` at the git objects: when the sorted results of the external research
+(`reading_pass/research_sorting.md`, 31 batches) are written into the specifications. The record gave that writing no
+slot: the comparison procedure "A" of 2026-12-02 was carried out as far as it goes, the placement procedure sorted the
+research in 31 batches (whether they cover every research file is in `reading_pass/research_ledger.md`'s coverage
+section, not read when the question was put), and the sorting file says its destinations are "gathered for one later Claude Code run", with no time
+set. A, now, before chapter 4: one gathered edit list from the sorting file's destinations (confirmations beside our
+statements, alternatives as candidate parallel methods, candidate answers attached to their open questions), the "new
+question" items put to the user one per turn, and one measurement list built from every row that names it, rows needing
+chapter 5's facts marked as waiting for chapter 5; Claude Code applies the list in one run with the placement
+procedure's step 4 checking script; then chapters 4, 5 and 6, chapter 6 taking the whole measurement list as its input.
+B, chapters 4 to 6 first, then the writing. C, harmony and key rows now, the rest after chapter 6. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, as stated above. Before anything rests on it, the first sitting of this work establishes whether
+the placement procedure's step 7 (an independent spot-check of a sample of the sorting) has been done, and whether any
+sorted row has already been written into a specification by an earlier edit-list run; neither was checked when the
+question was put. Whether the per-row measurement list falls inside chapter 6 as the granularity ruling of 09:53 cut it
+was not established; under this ruling chapter 6 takes the whole list.
+
+**Algorithm:** none. This sets the order of work only. The work it schedules will raise algorithm questions (declaring a
+research method a parallel method changes the algorithm as the specification defines it); each is put to the user
+separately and labeled so. The method currently decided is the one the standing file's section 3 states, with chapters
+1 to 3 of the measurement-design specification ratified.
+
+*Provenance:* the surface delivered in chat at about 22:19 on 2026-12-09; the facts it rested on read at
+`records/cowork/rulings/cowork_rulings_2026_12_02_research_comparison_procedure_sitting.md`,
+`cowork_research_placement_procedure_2026_12_02.md` §2 to §3, the sorting file's banner and rows, and
+`ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md` §1 item 2.
+
+## 2026-12-09, 22:42: every handover names the effort level as well as the model
+
+No question was put; the user gave the instruction after the handover of the sitting that did the sorting's spot-check.
+
+**The user's words:** *"rewrite handoff so we also everytime specify LLM effort"*
+
+**What is ruled:** every handover, to a new Cowork session or to Claude Code (in the progress file's *Who does what*
+and *Next*, and in every dispatch's opening), names the effort level the next session is to run at, beside the model:
+one of low, medium, high, xhigh or max, with one line on why that level fits the task. It is chosen under the user's
+rule of 2026-12-02 that each change of task character is optimized (max progress speed, min tokens spent without too
+much sacrifice towards the prime objective). This widens item 23 of §1 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md`, which named only the model; it replaces no other rule.
+The handover of 22:40 was rewritten under it.
+
+**Algorithm:** none. This files and amends working-method documentation only.
+
+*Provenance:* the user's instruction in the Cowork sitting that did the spot-check of
+`reading_pass/research_sorting.md` (`reading_pass/research_sorting_spot_check_2026_12_09.md`); no surface.
+
+## 2026-12-09, 22:47: how much of the research sorting is re-checked
+
+The surface, a short-form one (a real choice that changes no algorithm), delivered in chat by the Cowork sitting started
+on `records/cowork/progress.md` ("Next", item 1): after step 7's spot-check
+(`reading_pass/research_sorting_spot_check_2026_12_09.md`), how many of the 441 placement rows of
+`reading_pass/research_sorting.md` are re-checked against the research text. A, the six batches the spot-check sends
+back (6, 7, 9, 13, 16 and 24; 154 rows), as step 7 says; B, every batch (441 rows), the six first; C, the six plus a
+second even sample of two rows from each of the other sixteen, a failure sending its batch back; D, the six whole plus
+every row classed "Our current method rules otherwise" or "Alternative path or building block" in the other sixteen
+(154 + 113 = 267 rows). The surface stated, checked at the sorting file by script, that the spot-check's sample favored
+those two classes (24 of the 33 drawn, against 157 of the 441 rows), with 5 failures in 24 there and 1 in 9 elsewhere,
+so its 18% is not a rate for the whole file. Cowork recommended B. The user answered after the surface, before the
+question was put in its own turn.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. Every batch of placement rows is re-checked against the research text, Batches 6, 7, 9, 13, 16
+and 24 first, then the other sixteen; each corrected row's former wording is kept in the sorting file's corrections
+section, capacity is judged out loud after each batch, and the judgment of each row goes to a fresh reader, as the
+progress file's "Next" item 1 states. Batches 27 to 31 (Academia's routing) are not placement rows and are outside this
+ruling; their check stays where the progress file places it.
+
+**Algorithm:** none. This files and amends working-method documentation only. The method currently decided is the one
+§3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the
+measurement-design specification ratified.
+
+*Provenance:* the surface delivered in chat at about 22:45 on 2026-12-09, resting on
+`reading_pass/research_sorting_spot_check_2026_12_09.md` §2 to §5, `cowork_research_placement_procedure_2026_12_02.md`
+§2 step 7, and the sorting file at SHA-256 `23d978e792cd142a…`, its rows counted by class and batch by a script written
+and run in the container (not kept).
+
+## 2026-12-10, 08:18: numbers past N-220 in the research ledger
+
+The surface, a short-form one (a real choice that changes no algorithm), delivered in chat at 08:17 by the Cowork
+sitting started 2026-12-10 08:16 on `records/cowork/progress.md` (the question it carried under "For the user, found
+2026-12-10"). Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_05_file_26_point_sitting.md` reads that any
+number past N-220 needs the user's ruling, and the header of `reading_pass/tools/gen_research_ledger.py` (line 39) says
+the same; N-221 and N-222 were entered by the re-check of 2026-12-09 with no such ruling in this log, and two new points
+of the re-check of Batch 24 parts 2 and 3 were held for it. A, N-221 and N-222 stand and the re-check gives each later
+new point the next free number, each listed in the re-check record with its source line and the reason no earlier row
+carries it; B, the user rules each number as it arises; C, new points are not numbered but held outside the ledger
+until the edit list. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. N-221 and N-222 stand. From this ruling on, a new item found by the re-check of the research
+sorting (the ruling of 2026-12-09, 22:47) that no earlier row carries is entered as a `| New item |` row with the next
+free number, N-223 first, numbers given by one writer only; the re-check record lists each with its research file and
+line and the reason no earlier row carries it. The two points held by the re-check of Batch 24 parts 2 and 3 (Mearns
+and others' comparison of theory-based against perception-based values; Davis's analyses of implied voices) are such
+items. The header sentence of `reading_pass/tools/gen_research_ledger.py` on the N-numbering and the sorting file's
+sentence on how a new item enters the ledger are amended to say so, their former wordings kept.
+
+**Algorithm:** none. This files and amends documentation only: the identifiers of the research ledger. The method
+currently decided is the one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1
+to 3 of the measurement-design specification ratified.
+
+*Provenance:* the surface delivered in chat at 08:17 on 2026-12-10, resting on the file-26 record's Ruling 1 (its
+lines 28 to 36), the ledger script's header (its lines 34 to 44), the ledger's rows N-220 to N-222, and
+`reading_pass/research_sorting_recheck_2026_12_09.md` (its "Found on the way, for the user" point of Batch 24 parts 2
+and 3).
+
+## 2026-12-10, 15:55: the form in which the research sorting's rows are written beside our statements
+
+The surface, a short-form one (a real choice that changes no algorithm), delivered in chat at 15:53 by the Cowork
+sitting started 2026-12-10 15:47 on `records/cowork/progress.md` ("Next", item 1): how a destination "beside" a statement
+in `reading_pass/research_sorting.md` is written into the specifications under the ruling of 2026-12-09, 22:21, no
+wording having been ruled (item 5 of §2 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md`). A, a short
+bullet under each named statement or open question, made only of the procedure's class names and the row identifiers,
+the explanation once near the top of each file; B, the same lines gathered in one section at the end of each
+specification file; C, a line that also says in words what the research says, taken from the row's reason; D, nothing in
+the specification files, a generated index beside the ledger with one pointer sentence per specification. Cowork
+recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wordings the surface proposed:
+- once per specification file, near its top: *"A bullet headed 'Research' under a statement names the rows of
+  `reading_pass/research_sorting.md` that bear on it, by class (the ruling of 2026-12-09, 22:21). The classes are as
+  sorted, some a reading; a row's claim about a paper is not yet traced unless the row says so. A candidate parallel
+  method listed in `FRAMEWORK.md` §8.7 is not admitted; admitting one is a separate ruling that changes the
+  algorithm."*
+- under a statement or open question: *"- Research. Confirmation: N-79, N-89. Our current method rules otherwise,
+  unmeasured: I-03. Alternative path or building block: P-AF. Candidate answer: N-95. Measurement input: NC-10."*
+  (the identifiers are the surface's example), naming only the classes that apply; a row sorted in parts names its
+  part, as "N-12 (b)";
+- in `FRAMEWORK.md` §8.7, one paragraph opening with the same sentence and listing the candidate identifiers in two
+  groups, parallel methods and building blocks;
+- "New question" rows are not written until the user rules each; "Outside our layers" rows stay in the ledger only.
+
+Stated on the surface as settled by the record, not put as a choice: a row written into §8.7 is listed as a candidate,
+not admitted, because the ruling of 2026-12-09, 22:21 adopted "alternatives as candidate parallel methods" and said that
+declaring one is put to the user separately as an algorithm question; the placement procedure's §3 wording "as a
+declared parallel method" is overtaken by it for this writing.
+
+**Algorithm:** none. This files and amends documentation only: the form of the research lines in the specifications.
+The method currently decided is the one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with
+chapters 1 to 3 of the measurement-design specification ratified; at present it is the only method specified.
+
+*Provenance:* the surface delivered in chat at 15:53 on 2026-12-10, resting on `cowork_research_placement_procedure_2026_12_02.md`
+§3 and §5, `FRAMEWORK.md` §8.7, the existing "Beside" bullets of the L2 specification (L2-S38's), and the sorting file at
+SHA-256 `4f5a859d4cf40e25…`, its destinations counted by a script written and run in the container (not kept): 180 rows
+naming §8.7, 367 rows whose destination says "beside".
+
+## 2026-12-10, 16:47: whether the charter's "Spelling is given" and "Meter is given" bind every method (new question 1)
+
+The surface, a short-form one, delivered in chat at about 16:44 by the Cowork sitting started 2026-12-10 16:23 on
+`records/cowork/progress.md` ("Next", item 2): new question 1 of Batch 9's re-check in `reading_pass/research_sorting.md`.
+Are the design points "Spelling is given, not inferred" and "Meter is given" (`FRAMEWORK.md` §5, the L0 block) product-wide
+rules that exclude any parallel method inferring spelling or meter, or design statements of our current method, so that
+such a method stays a candidate under `FRAMEWORK.md` §8.7, entering only through a redesign of the layers ruled under
+condition (iii)? A, product-wide rules: the six rows (I-01 (a), I-02 (b), I-06 (b), BS-2 (b), BS-3 (b), T3 (a)) stay as
+research lines beside §8.7, and the charter gets a sentence, its wording to be ruled. B, design statements of our method:
+the six are listed in §8.7 as candidate parallel methods, the charter unchanged. Cowork recommended B. The question was
+answered before it was put in a turn of its own.
+
+**The user's words:** *"B is probably better when also considering that is is not uncommon for composers (especially when
+using any notation software that of course does not know harmony -that is what we are trying to solve(!)) to misspell
+notes (sharps? flats?). It might be less common that time signatures are erroneous in a score, but I can imagine cases
+where the choice of time signature sometimes is a matter of "taste" or even something a medieval piece of music is forced
+into."*
+
+**What is ruled:** B. The two design points are design statements of our current method, not product-wide rules; a
+parallel method that infers spelling or meter is a candidate under §8.7, entering only through a redesign of the layers by
+the user's ruling (condition (iii)). The six rows are listed in §8.7's paragraph as candidate parallel methods, not
+admitted. Not ruled, recorded: the user's reasons bear on the charter's wording under the two design points, which says
+that for a notated score the question "does not arise"; a misspelled note or a time signature chosen by taste is a case
+where it does. Whether that wording is amended is not decided here.
+
+**Algorithm:** none. This files and amends documentation only: the status of two charter design points and the list in
+which six research rows stand. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: spelling read as written and never inferred (S-14), meter read from the time signature and bar
+lines, a score without one marked "unmetered" (S-12).
+
+*Provenance:* the surface delivered in chat at about 16:44 on 2026-12-10, resting on `FRAMEWORK.md` §8.7 (its first
+paragraph and conditions (i) to (iii)) and the L0 block's three design points, read at the file; Batch 9's re-check in
+the sorting file at SHA-256 `4f5a859d4cf40e25…`; and `reading_pass/research_edit_list_hand_decisions.tsv` at
+`59b0724e06cb255a…`.
+
+## 2026-12-10, 17:16: what condition (ii) of `FRAMEWORK.md` §8.7 lets a parallel method at L3 read (new question 2)
+
+The surface, a short-form one, delivered in chat at about 16:55 by the Cowork sitting started 2026-12-10 16:23 on
+`records/cowork/progress.md` ("Next", item 2): new question 2 of Batch 9's re-check in `reading_pass/research_sorting.md`.
+Condition (ii) reads *"It reads only facts that some layer below its lowest layer publishes, and re-derives none."* L0
+publishes "The notated record, whole" to L1 and to the voice-leading axis, but to L3 only the key-signature value, the
+spellings of the notes L2's facts reference, and slurs and dynamics only if measured to help (`FRAMEWORK.md` §5's
+contract table). A, any fact any lower layer publishes, so a method at L3 may read the whole notated record; B, only what
+the contract rows into its layer list; C, left open until a candidate parallel method at L3 needs a fact outside the
+contracts into L3, nothing written now, the question staying recorded at I-07's row. Stated on the surface: no row turns
+on it today, I-07 needing facts no layer publishes (condition (iii)) under either reading. Cowork recommended C.
+
+**The user's words:** *"C"*
+
+**What is ruled:** C. Condition (ii)'s reach is left open, nothing is written into a specification, and the question is put
+again when a candidate parallel method at L3 needs a fact outside the contract rows into L3. I-07's row in the sorting
+file keeps the question as it stands.
+
+**Algorithm:** none. Nothing is filed or amended. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified; its L3 reads only what the contract rows into L3 list.
+
+*Provenance:* the surface delivered in chat at about 16:55 on 2026-12-10, resting on `FRAMEWORK.md` §8.7's condition (ii)
+and §5's contract table (rows L0 → L1, L0 → L3, L1 → L3, L2 → L3, L0 → voice-leading axis), read at the file, and I-07's
+row in the sorting file at SHA-256 `4f5a859d4cf40e25…`.
+
+## 2026-12-10, 17:39: whether `FRAMEWORK.md` §2's C-2 binds every method (new question 3)
+
+The surface, a short-form one, delivered in chat at about 17:35 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2), with a clarification at 17:38 on the user's question whether key
+signature and tonality are kept apart: new question 3 of Batch 13's re-check in `reading_pass/research_sorting.md`. Is
+C-2 (*"The signature is a weak prior on the tonality at the start and at a notated signature change, and nothing
+else"*) a product-wide rule that excludes a parallel method using the key signature as more than a weak prior (N-8
+(b): the signature as a bounding envelope for the home key in Classical and Romantic scores, the prior conditioned on
+period), or a design statement of our current method? A, product-wide: N-8 (b) off the candidate list, C-2 to get a
+sentence, its wording to be ruled. B, our current method only: N-8 (b) stays a candidate parallel method under §8.7,
+listed and not admitted, nothing else changed. Cowork recommended B. The question was put alone at 17:39.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. C-2 is a design statement of our current method, not a product-wide rule. N-8 (b) stands in
+`FRAMEWORK.md` §8.7's paragraph as a candidate parallel method, not admitted; admitting it is a separate ruling that
+changes the algorithm. C-2's wording is unchanged. Stated in the clarification, not ruled: the key signature is the
+notated fact, the tonality (key and mode) is inferred from the music, and C-2 keeps the one from deciding the other.
+
+**Algorithm:** none. This files documentation only: the status of C-2 and the list in which one research row stands.
+The method currently decided is the one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with
+chapters 1 to 3 of the measurement-design specification ratified: the written signature is one term of the candidate
+score, a weak prior acting at the start and at each notated signature change, never constraining the tonalities, with
+weight on the tonalities one accidental either side of the signature, and no tonality or mode tag of the file read
+(L2-S17).
+
+*Provenance:* the surface delivered in chat at about 17:35 on 2026-12-10, resting on `FRAMEWORK.md` §2 (C-1, C-2) and
+§8.7's first paragraph, L2-S17 of `cowork_derived_specification_l2_2026_10_10.md`, read at the files; N-8's row and
+Batch 13's re-check in the sorting file at SHA-256 `4f5a859d4cf40e25…`; and
+`reading_pass/research_edit_list_hand_decisions.tsv` at `7f6a4991b2c40610…`.
+
+## 2026-12-10, 17:50: how readings of several methods are grouped for the user (new question 4)
+
+The surface, a short-form one, delivered in chat at about 17:45 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2): new question 4 of Batch 13's re-check in `reading_pass/research_sorting.md`
+(N-24 (b)). Our text does not say how the readings of several methods are grouped for the user, whether by the musical
+claims they make, and what follows from each relation between two readings; `FRAMEWORK.md` §8.7 and C-9 settle only the
+method label, the evidence the methods share and the lossy translation used in grading. A, write it now as an open
+question under §8.7, with a wording proposed on the surface; B, leave it open until a second method is admitted,
+nothing written, N-24 (b) keeping the question in the sorting file and the research line under §8.7 pointing to N-24.
+Cowork recommended B. The question was answered before it was put in a turn of its own.
+
+**The user's words:** *"B'"* (the apostrophe as typed).
+
+**What is ruled:** B. Nothing is written into a specification; the question is raised again when a parallel method is
+admitted, which is itself a separate ruling. N-24 (b)'s row keeps the question as it stands.
+
+**Algorithm:** none. Nothing is filed or amended. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified; it is the only method specified, each published reading carrying its method's name (§8.7),
+the cutting of a name back for comparison belonging only to grading (C-9).
+
+*Provenance:* the surface delivered in chat at about 17:45 on 2026-12-10, resting on `FRAMEWORK.md` §8.7 and C-9, read
+at the file, N-24's row and Batch 13's re-check in the sorting file at SHA-256 `4f5a859d4cf40e25…`, and
+`reading_pass/research_edit_list_2026_12_10.md` at `ed472fd73225dc4e…`.
+
+## 2026-12-10, 17:58: how an event sounding in two spans is counted (N-42, filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 17:52 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2), the question put alone at 17:55: N-42 of `reading_pass/research_sorting.md`,
+class New question. L2-S9 gives an event sounding across a span boundary one assignment in each span; L2-S32's content
+term counts each span's events in duration-weighted and metric-weighted forms; the L2 specification does not say whether
+such an event's attack counts in both spans, nor how its duration is shared. A, file it as OQ-L2-19 in the L2
+specification's §4 with the wording proposed; B, nothing in the specification, two counting conventions to the
+measurement list. Cowork recommended A.
+
+**The user's words:** *"A. and when we get to "solve" this we should remember that a note struck has different sustain
+depending on instrument. Tempo must also be considered to estimate where in a score a piano note in comparison to other
+sounding notes probably is actually not head anymore. An organ or violin sounds indefinetely."*
+
+**What is ruled:** A, with the wording proposed, written after the last open question of the L2 specification's §4
+(after OQ-L2-18):
+
+> - **OQ-L2-19 (L2-S9, S32) — an event sounding in two spans.** L2-S9 gives an event that sounds across a span
+>   boundary one assignment in each span, and L2-S32's content term counts each span's events in duration-weighted and
+>   metric-weighted forms. Neither says whether such an event's attack counts in both spans or only in the span where
+>   it is struck, nor how its duration is shared between them. One published answer counts the attack once and
+>   apportions the duration (research row N-42). Its melodic links are read once, by the elaboration evidence (L2-S24),
+>   not by this term.
+
+Recorded, not ruled, for when the question is answered: the user's point that a struck note's sustain depends on the
+instrument (a piano note decays, so with the tempo it may no longer be heard against other sounding notes, while an organ
+or a violin note sounds as long as it is held). Whether a sentence carrying it is added to OQ-L2-19 is not decided here.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: an event sounding across a span boundary receives one assignment in each span (L2-S9), the
+content term counts purity and coverage in duration-weighted and metric-weighted forms (L2-S32), and whether the attack
+counts in both spans is not decided.
+
+*Provenance:* the surface delivered in chat at about 17:52 on 2026-12-10, resting on L2-S9, L2-S24, L2-S32 and §4
+(OQ-L2-17 and OQ-L2-18) of `cowork_derived_specification_l2_2026_10_10.md`, read at the file, and N-42's row in the
+sorting file at SHA-256 `4f5a859d4cf40e25…`.
+
+## 2026-12-10, 17:59: a sentence on instrument sustain added to OQ-L2-19
+
+The question, put alone in chat at about 17:59 by the Cowork sitting started 2026-12-10 17:18, following the entry of
+17:58 (which it adds to, without correcting it): should a sentence carrying the user's point on sustain be added at the
+end of OQ-L2-19?
+
+**The user's words:** *"yes."*
+
+**What is ruled:** the sentence below is added at the end of OQ-L2-19, after *"not by this term."*:
+
+> Any answer must allow for the instrument: a struck note, such as a piano's, decays, so, depending on the tempo, it
+> may no longer be heard against the other sounding notes, while an organ or a violin note sounds for as long as it is
+> held.
+
+**Algorithm:** none. This files documentation only: one sentence in an open question. The method currently decided is
+as the entry of 17:58 states it.
+
+*Provenance:* the question put in chat at about 17:59 on 2026-12-10, resting on the user's words recorded in the entry of
+17:58.
+
+## 2026-12-10, 18:01: whether the content term grows with the number of notes (N-244, filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 18:00 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2): N-244 of `reading_pass/research_sorting.md`, class New question. L2-S32
+does not say whether its purity and coverage counts are sums over the span's events or proportions of them; as sums the
+term grows with the number of sounding events. A, file it as OQ-L2-20 in the L2 specification's §4, after OQ-L2-19, with
+the wording proposed; B, nothing in the specification, sums against proportions to the measurement list. Cowork
+recommended A. The question was answered before it was put in a turn of its own.
+
+**The user's words:** *"A  Might be a good candidate to give to Academia to try and answer"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-19 in the L2 specification's §4:
+
+> - **OQ-L2-20 (L2-S32) — the content term's size in dense textures.** L2-S32 counts purity and coverage in
+>   duration-weighted and metric-weighted forms, but does not say whether those counts are sums over the span's events
+>   or proportions of them. If they are sums, the term grows with the number of sounding events, and in a dense texture
+>   it can outweigh the other terms of the candidate score. Whether, and how, the term is normalised for the number of
+>   events is not stated (research row N-244). The whole-reading normalisation of L2-S35 is a different matter: it makes
+>   the masses of all readings sum to one, and does not set one term's weight against another's.
+
+Recorded, not ruled: the user's suggestion that the question might be given to Academia to try to answer. No
+question to Academia is written or sent by this entry.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: the content term counts purity and coverage in duration-weighted and metric-weighted forms
+(L2-S32), the masses of all whole readings of the working span sum to one (L2-S35), and whether the content term is a
+sum or a proportion is not decided.
+
+*Provenance:* the surface delivered in chat at about 18:00 on 2026-12-10, resting on L2-S32, L2-S35 and §4 of
+`cowork_derived_specification_l2_2026_10_10.md`, read at the file (with a search for "normalis", "normaliz",
+"proportion" and "density"), and N-244's row in the sorting file at SHA-256 `4f5a859d4cf40e25…`.
+
+## 2026-12-10, 18:03: repeated attacks of one pitch (N-264, filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 18:02 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2): N-264 of `reading_pass/research_sorting.md`, class New question, with
+N-194. L2-S24 reads an event's following note as the next onset in the same voice, so a repeated pitch is followed by
+itself at a unison; whether repeated attacks are grouped as one note when the elaboration relations are tested is not
+stated. A, file it as OQ-L2-21 in the L2 specification's §4, after OQ-L2-20, with the wording proposed; B, nothing in
+the specification, N-194 on the measurement list covering only one written part carrying two lines. Cowork
+recommended A. The question was answered before it was put in a turn of its own.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-20 in the L2 specification's §4:
+
+> - **OQ-L2-21 (L2-S24) — repeated attacks of one pitch.** L2-S24 reads an event's following note as the relation
+>   published at the next onset in the same voice, so a pitch struck again in the same voice has the repeated attack as
+>   its following note, at a unison. Whether repeated attacks of one pitch in a voice are grouped as one note when the
+>   elaboration relations are tested is not stated (research rows N-264 and N-194). Grouping them could let a relation
+>   be seen that the repetition now hides; taking one attack as the note could hide that the others were struck, and an
+>   anticipation is itself a pitch struck again.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: each attack is its own event, an event's following note is the next onset in the same voice
+(L2-S24), and nothing groups repeated attacks.
+
+*Provenance:* the surface delivered in chat at about 18:02 on 2026-12-10, resting on L2-S24 of
+`cowork_derived_specification_l2_2026_10_10.md` (its lines 1040 to 1046), read at the file, and the rows N-264 and N-194
+in the sorting file at SHA-256 `4f5a859d4cf40e25…`, whose record of the search for repeated attacks was relayed, not
+repeated.
+
+## 2026-12-10, 18:05: a cadence's place in the larger form (N-267 (b), filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 18:04 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2): N-267 (b) of `reading_pass/research_sorting.md`, class New question, with
+N-252. L3-S16 publishes a cadence in its arrival span's tonality with that tonality's relation to the phrase's first
+span and to the last span before the phrase; no statement relates it to the tonality of a containing section or of the
+piece, and the method publishes no global key of its own (M-S27 (c)). A, file it as OQ-L3-16 in the L3 specification's
+§4, after OQ-L3-15, with the wording proposed; B, nothing in the specification. Cowork recommended A. The question was
+answered before it was put in a turn of its own.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L3-15 in the L3 specification's §4:
+
+> - **OQ-L3-16 (L3-S16, L3-S24) — a cadence's place in the larger form.** L3-S16 publishes a cadence in its arrival
+>   span's tonality, with that tonality's relation to the tonality of the phrase's first span and of the last span
+>   before the phrase. No statement relates it to the tonality of a section that contains it, or of the piece, and the
+>   method publishes no global key of its own (M-S27 (c)). Whether a cadence also carries that relation, so that local
+>   closure (an authentic cadence in the dominant) and its role in the form (a departure from the home key still to be
+>   answered) are stated as two claims, each with the span and key it concerns, is not stated (research row N-267 (b),
+>   with N-252).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: a cadence is published in its arrival span's tonality with the two relations of L3-S16 (3a) and
+(3b); L3 publishes key areas and sections; no global key is published.
+
+*Provenance:* the surface delivered in chat at about 18:04 on 2026-12-10, resting on L3-S16, L3-S24, the key-areas
+entries (K1, K2) and §4 (OQ-L3-15 the last) of `cowork_derived_specification_l3_2026_11_08.md`, M-S27 (c) of
+`cowork_derived_specification_measurement_design_2026_12_09.md`, read at the files, and N-267's row in the sorting file
+at SHA-256 `4f5a859d4cf40e25…`.
+
+## 2026-12-10, 18:08: how retained readings relate to each other (N-90, nothing written)
+
+The surface, a short-form one, delivered in chat at about 18:07 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2): N-90 of `reading_pass/research_sorting.md`, class New question. L2-S41
+publishes each rival with its extent, spans, fields and whole-reading mass, and the best whole readings ranked; no
+statement says whether L2 also describes how two retained readings relate (for example by their tonal distance over
+time) or leaves that to a consumer. A, file it as OQ-L2-22 with the wording proposed; B, nothing written, every fact
+such a description needs being already published. Cowork recommended B. The question was answered before it was put in
+a turn of its own.
+
+**The user's words:** *"B Are you saying this belongs to the presentation layer, or is there still an interpretation to
+do first?"* (the question answered in chat, not ruled).
+
+**What is ruled:** B. Nothing is written into a specification; N-90's row keeps the suggestion.
+
+**Algorithm:** none. Nothing is filed or amended. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: L2 publishes rivals as whole objects with extent, spans, fields and mass, and the best whole
+readings ranked (L2-S41); tonal distance enters only as a cost inside the score (L2-S34 (i)).
+
+*Provenance:* the surface delivered in chat at about 18:07 on 2026-12-10, resting on L2-S34 and L2-S41 of
+`cowork_derived_specification_l2_2026_10_10.md`, read at the file, and N-90's row in the sorting file at SHA-256
+`4f5a859d4cf40e25…`.
+
+## 2026-12-10, 18:11: one analytical convention through a whole reading (N-96 (b), filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 18:10 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2): N-96 (b) of `reading_pass/research_sorting.md`, class New question.
+L2-S29 carries the cadential six-four under two readings as rivals, publishing at each occurrence the one the evidence
+favours, no theory principal (DP-N open); nothing says whether one whole reading may mix the two theories. A, file it as
+OQ-L2-22 in the L2 specification's §4, after OQ-L2-21, with the wording proposed; B, nothing written. Cowork recommended
+A. The question was answered before it was put in a turn of its own.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-21 in the L2 specification's §4:
+
+> - **OQ-L2-22 (L2-S29, L2-S1, L2-S41) — one convention through a whole reading.** L2-S29 carries the cadential six-four
+>   under two readings, a tonic chord in second inversion (`I6/4`) and a dominant with the sixth and fourth as
+>   elaborations (`V(64)`), the decision publishing at each occurrence the one the evidence favours, with no theory
+>   principal (DP-N). Nothing says whether one whole reading may use one theory at one cadence and the other at the
+>   next, or whether a whole reading's successive choices follow one analytical convention, nor how such a convention
+>   would be carried beyond L2-S41's consecutive spans (research row N-96 (b)).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: at each cadential six-four both readings are carried as rivals and the one the evidence favours
+is published (L2-S29; DP-N open); grading accepts either (M-S26); nothing ties the choices at different cadences
+together.
+
+*Provenance:* the surface delivered in chat at about 18:10 on 2026-12-10, resting on L2-S29 and its ruled entry
+(`cowork_rulings_2026_10_05_l2_cadential_six_four_sitting.md`, Ruling 1, as quoted in the L2 specification), L2-S41 of
+`cowork_derived_specification_l2_2026_10_10.md`, read at the file, this log's entry of 2026-12-09, 21:55 (M-S26), and
+N-96's row in the sorting file at SHA-256 `4f5a859d4cf40e25…`.
+
+## 2026-12-10, 18:13: melodic motion as evidence for a mode (N-112, its second part filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 18:12 by the Cowork sitting started 2026-12-10 17:18 on
+`records/cowork/progress.md` ("Next", item 2): N-112 of `reading_pass/research_sorting.md`, class New question, which asks
+whether rāga music is inside the product's repertoire and which of its features (melodic motion beside a pitch hierarchy)
+transfer to the evidence for an admitted mode. A, file only the second part as OQ-L2-23 in the L2 specification's §4,
+after OQ-L2-22, with the wording proposed, the repertoire question not written; B, file both parts; C, nothing written.
+Cowork recommended A. The question was answered before it was put in a turn of its own.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-22 in the L2 specification's §4:
+
+> - **OQ-L2-23 (L2-S6, the modal increment) — melodic motion as evidence for a mode.** The modal increment beside L2-S6
+>   admits a mode once a theory-built pitch profile and chord-expectation table for it is read on our side, so a mode is
+>   recognised by its pitch collection and the chords it expects. Whether the way a mode's melodies move, beside the
+>   hierarchy of its pitches, is also evidence for it, as one published study of North Indian rāgas treats it, is not
+>   stated (research row N-112, with N-111, N-104 and N-216).
+
+Not written, not ruled: whether rāga music is inside the product's repertoire, a question of the product's scope.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: two modes, major and composite minor; other modes only through the named increment, each needing
+a theory-built pitch profile and chord-expectation table read on our side (L2-S6); nothing names melodic motion as modal
+evidence.
+
+*Provenance:* the surface delivered in chat at about 18:12 on 2026-12-10, resting on L2-S6 and its entries (lines 331 to
+388) of `cowork_derived_specification_l2_2026_10_10.md`, read at the file, and N-112's row in the sorting file at SHA-256
+`4f5a859d4cf40e25…`; Jairazbhoy 1971 not read, the row resting on its research file.
+
+## 2026-12-10, 18:20: whether the figure enters the progression term (N-290, filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 18:19 by the Cowork sitting started 2026-12-10 18:15 on
+`records/cowork/progress.md` ("Next", item 2): N-290 of `reading_pass/research_sorting.md`, class New question. L2-S34
+(iii) puts the progression term on the pair of adjacent chords read as degrees in their tonalities; L2-S31 lets a pair
+term read both spans' fields; no statement says whether the figure enters the pair the progression term counts. A, file
+it as OQ-L2-24 in the L2 specification's §4, after OQ-L2-23, with the wording proposed; B, nothing written, N-290's row
+keeps it; C, decide now that the figure enters the term (an algorithm change). Cowork recommended A. The question was
+answered before it was put in a turn of its own.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-23 in the L2 specification's §4:
+
+> - **OQ-L2-24 (L2-S34 (iii), L2-S28, L2-S31) — the figure in the progression term.** L2-S34 (iii) puts a
+>   progression term on the pair of adjacent chords read as degrees in their tonalities, and its falsifier names root
+>   intervals and a continuing root, not the figure. L2-S31 lets a pair term read both spans' fields, so the figure
+>   (which chord member the reading takes as the bass, L2-S28) may enter the pair, but no statement says whether it
+>   does. If it does not, two readings that differ only in figure, such as V to I against V to I6, receive the same
+>   value from this term. Whether the progression term reads the figure is not stated (research row N-290).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: the progression term reads the pair of adjacent chords as degrees in their tonalities,
+including the cadential progressions, its weights fitted; it may not read root intervals without the tonality nor
+reward a continuing root (L2-S34 (iii) and its falsifier); whether it reads the figure is not decided.
+
+*Provenance:* the surface delivered in chat at about 18:19 on 2026-12-10, resting on the table of terms (line 54),
+L2-S28 (line 1197), L2-S31 (lines 1313 and 1314) and L2-S34 (lines 1430 to 1462) of
+`cowork_derived_specification_l2_2026_10_10.md`, read at the file, and N-290's row in the sorting file at SHA-256
+`4f5a859d4cf40e25…`; Ponsford, Wiggins and Mellish 1999 not read, the row resting on its research file's line 7.
+
+## 2026-12-10, 18:27: which of Batches 8, 17, 20 and 26 are re-checked (finding (g) of `records/cowork/progress.md`)
+
+The surface, a short-form one, delivered in chat at about 18:23 by the Cowork sitting started 2026-12-10 18:15 on
+`records/cowork/progress.md` ("Next", item 2). Batches 8, 17, 20 and 26 of `reading_pass/research_sorting.md` hold file
+rows only (48, 12, 1 and 38, counted by script), so the ruling of 2026-12-09, 22:47 does not reach them; in waves 6 and 7
+the re-check found missed offers in file rows that said "nothing new" (Batch 19's fifth part, file 27, from which N-267
+came; Batch 21's fourth part, files 11 and 13, from which N-277 came). Batch 8 is an inventory of papers' own texts,
+Batch 17 of run logs ("a record; no offer"), Batch 20 one second-pass extract, Batch 26 research extracts marked "nothing
+new" or "none" with reasons; Batch 26's second part, finding 3 (file 8, a stream-separation method) rests on Batch 21's
+fourth part's finding 1 and Batch 25's sixth part's finding 3, both since corrected to place such methods at N-277. A,
+re-check Batches 26 and 20 in the way of the waves, Batch 8 left to finding (b), Batch 17 as it is; B, re-check all four;
+C, no re-check, only Batch 26's second part, finding 3, corrected against its precedents. Cowork recommended A. Asked
+how much more B is than A, Cowork gave the research files' sizes, measured by script: A 39 files, about 54 KB; B 99
+files, about 2,624 KB, Batch 8 alone 2,551 KB of whole papers' texts, Batch 17 19 KB.
+
+**The user's words:** *"How much work is B over A?"*, then *"A"*
+
+**What is ruled:** A. Batches 26 and 20 of the sorting file are re-checked by fresh readers in the way of the re-check
+waves (record `reading_pass/research_sorting_recheck_2026_12_09.md`); Batch 8 is left to finding (b), whether a paper is
+a source and not a proposal; Batch 17 is not re-checked.
+
+**Algorithm:** none. The re-check corrects rows of the research sorting; whatever it finds comes to the user as
+questions in the usual way. The method currently decided is unchanged: §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md`, with chapters 1 to 3 of the measurement-design specification
+ratified.
+
+*Provenance:* the surface delivered in chat at about 18:23 on 2026-12-10, resting on the sorting file at SHA-256
+`4f5a859d4cf40e25…` (Batches 8, 17, 20 and 26 and their rows, counted and their files measured by script; Batch 26's
+second part, finding 3, read at the file) and the re-check record's wave 7 notes (lines 4425 to 4436), read at the file.
+
+## 2026-12-10, 18:31: how the §8.7 paragraph of candidates opens (the edit list's point 1)
+
+The surface, a short-form one, delivered in chat at about 18:30 by the Cowork sitting started 2026-12-10 18:15 on
+`records/cowork/progress.md` ("Next", item 2): point 1 of "Points the ruling does not settle, for the user" in
+`reading_pass/research_edit_list_2026_12_10.md`. The ruling of 15:55 placed in `FRAMEWORK.md` §8.7 "one paragraph opening
+with the same sentence"; the explanation that ruling gave has three sentences, and the edit list took the third, marked
+as a reading. A, the third sentence only, as built; B, the second and third; C, all three. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. The §8.7 paragraph of candidates opens with *"A candidate parallel method listed in `FRAMEWORK.md`
+§8.7 is not admitted; admitting one is a separate ruling that changes the algorithm."*, then lists the candidate
+identifiers in two groups, parallel methods and building blocks. The edit list's reading stands as ruled; its marker
+"[reading … open to the user's correction]" is overtaken, to be brought up to date when the edit list is next
+regenerated ("Next" item 3).
+
+**Algorithm:** none. This settles the wording of one documentation paragraph. The method currently decided is the one
+§3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified; no candidate in §8.7 is admitted.
+
+*Provenance:* the surface delivered in chat at about 18:30 on 2026-12-10, resting on the ruling of 15:55 in this log and
+the edit list (SHA-256 `ed472fd73225dc4e…`), its lines 28 to 32, 178 to 184 and 878 to 881, read at the file.
+
+## 2026-12-10, 18:32: research lines whose place is a table row (the edit list's point 2)
+
+The surface, a short-form one, delivered in chat at about 18:31 by the Cowork sitting started 2026-12-10 18:15 on
+`records/cowork/progress.md` ("Next", item 2): point 2 of "Points the ruling does not settle, for the user" in
+`reading_pass/research_edit_list_2026_12_10.md`. Three places named by the sorting are rows of tables: `FRAMEWORK.md` §5's
+contract rows L0 → L3 and L0 → voice-leading axis (one line, I-07) and the L2 specification's §0 term Reading (N-49 (a));
+a bullet cannot stand inside a table, so the edit list writes each line after its table, not naming the row. A, as
+built; B, the line after the table names its row; C, the text inside the row's last cell. Cowork recommended B.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B, with the wordings proposed. Where the place is a table row, the line follows the table and names
+its row after "Research":
+- after `FRAMEWORK.md` §5's table: *"- Research, for the rows L0 → L3 and L0 → voice-leading axis. Our current method
+  rules otherwise, unmeasured: I-07."*
+- after the L2 specification's table of terms: *"- Research, for the term Reading. Confirmation: N-49 (a)."*
+The edit list's generator is changed to write these when it is next regenerated ("Next" item 3).
+
+**Algorithm:** none. This settles where and how three documentation lines are written. The method currently decided is
+the one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the
+measurement-design specification ratified.
+
+*Provenance:* the surface delivered in chat at about 18:31 on 2026-12-10, resting on the ruling of 15:55 in this log and
+the edit list (SHA-256 `ed472fd73225dc4e…`), its lines 76 to 82, 256 to 262 and 881, read at the file.
+
+## 2026-12-10, 18:34: what "the harmonic rhythm" marks in the measurement list (its first general reading)
+
+The surface, a short-form one, delivered in chat at about 18:33 by the Cowork sitting started 2026-12-10 18:15 on
+`records/cowork/progress.md` ("Next", item 2): the first of the three general readings in the header of
+`reading_pass/research_measurement_list_2026_12_10.md`, "chord boundaries and chord durations are the harmonic rhythm",
+on which 20 rows were marked as waiting for chapter 5. M-S13 of chapter 2 of the measurement-design specification,
+ratified, already grades where the analysis places its harmonic boundaries (over- and under-segmentation, with its
+paragraph on different harmonic rhythms). Sorted by the reasons the hand-decision file gives [reading], 14 rows are about
+boundary placement (BS-1 (a), BS-1 (c), N-68, N-82, N-109, N-136, N-139, N-149, N-168, N-177, N-192, N-205, N-235, N-245)
+and 6 about a chord's own length (T6 (b), L2-19, L2-19a/b, P-H0, N-130, N-132). A, keep the reading; B, narrow it, the 14
+boundary rows losing the harmonic-rhythm mark, the 6 keeping it; C, drop all 20 marks. Cowork recommended B.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. In the measurement list, "the harmonic rhythm" is a chord's own length as a fact in itself; a row
+that measures where chord boundaries fall is not marked for it, M-S13 grading boundary placement. Done in this sitting:
+the 13 rows marked for the harmonic rhythm alone are removed from `reading_pass/research_measurement_list_chapter5.tsv`;
+N-136 keeps its bass-note mark; the generator's header sentence states the narrowed reading; the list was regenerated
+(row parts 387, waiting for chapter 5 now 71, harmonic rhythm 6), and a script comparing the former and new lists found
+exactly those 14 rows changed, in their chapter 5 column only. The sorting of the 14 rests on the stated reasons, not on
+the rows reread, and stands as a reading open to the user's correction.
+
+**Algorithm:** none. This changes marks in a documentation list that chapter 6 takes as its input; no metric or ground
+truth is chosen and no specification text changes. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified; boundary placement is graded by M-S13.
+
+*Provenance:* the surface delivered in chat at about 18:33 on 2026-12-10, resting on C2.1, M-S13 (lines 636 to 660) and
+C3.1 of `cowork_derived_specification_measurement_design_2026_12_09.md`, read at the file, and the hand-decision file at
+SHA-256 `b4bbfd0000a67c38…`, read at the file. After the change: the list `09e1808526920ead…`, the hand decisions
+`1d8f860091cbd271…`, the generator `411defc68d2bd591…`.
+
+## 2026-12-10, 18:36: which of Batches 27 to 31 (Academia's routing) are checked
+
+The surface, a short-form one, delivered in chat at about 18:35 by the Cowork sitting started 2026-12-10 18:15 on
+`records/cowork/progress.md` ("Next", item 2): "the check of Batches 27 to 31's routing", left not done by
+`reading_pass/research_sorting_spot_check_2026_12_09.md` (its line 126) and outside the ruling of 2026-12-09, 22:47.
+Batches 29 to 31 route Academia's answers for chapters 1 to 3, whose derivations cite the claim tables directly (M-S13,
+for example, cites MD2-Q1-C25 to C43, read at the measurement-design specification); Batches 27 and 28 route the eight
+evidence reports and task 2 to statements no chapter has yet worked through. A, check Batches 27 and 28 by a fresh
+reader (each routing row, the report's answer in brief, the statements it names: is a routing wrong or a statement
+missing); B, check all five; C, no check. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. The routing rows of Batches 27 and 28 of `reading_pass/research_sorting.md` are checked by a fresh
+reader as described; Batches 29 to 31 are not. Correction to the surface's figures: the surface said "about nineteen
+rows" for A and "about thirty" for B without a count; counted by script after the ruling, A is 18 routing rows (Batch 27:
+8 report rows and 5 rows of other pieces; Batch 28: 5) and B would have been 31.
+
+**Algorithm:** none. A check would correct routing rows of the sorting file only. The method currently decided is the
+one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the
+measurement-design specification ratified.
+
+*Provenance:* the surface delivered in chat at about 18:35 on 2026-12-10, resting on the spot-check record's lines 29 to
+32 and 126, Batches 27 to 31 of the sorting file at SHA-256 `4f5a859d4cf40e25…` (their tables counted by script), and
+M-S13 of `cowork_derived_specification_measurement_design_2026_12_09.md`, read at the files.
+
+## 2026-12-10, 18:46: whether a paper's own text offers (finding (b))
+
+The surface delivered in chat at about 18:45 by the Cowork sitting started 2026-12-10 18:38 on
+`records/cowork/progress.md` ("Next", item 2, finding (b)), the choice question put in the next turn. The reading of
+`reading_pass/research_sorting.md` Batch 8, part 1, "What follows for the procedure", item 1 ("A paper's text is a
+source, not a proposal."), marked open to the user's correction and relied on by Batch 15's sorting and by the ruling
+of 18:27 (Batch 8 left to this finding). A, the reading stands: only the research's own writing (its registries,
+specifications, audit reports and extracts) offers an entry; a paper's text is a source for checking the research's
+claims (step 6 of the placement procedure, ruling 26), and Batch 8 needs no re-check. B, a paper's own text can offer:
+Batch 8's 48 files (41 papers) read for offers by fresh readers before item 3's run. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. A paper's text is a source, not a proposal: it carries no entry and no class. Batch 8 is not
+re-checked. The research inventory's rows for papers are read the same way (the placement procedure's §6).
+
+**Algorithm:** none. The ruling decides which files the sorting treats as offering; no statement of the algorithm
+changes. The method currently decided is the one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md`
+states, with chapters 1 to 3 of the measurement-design specification ratified.
+
+*Provenance:* the surface delivered in chat at about 18:45 on 2026-12-10, resting on the sorting file's lines 845 to 856
+and 1682 to 1685, the placement procedure's line 139, and `reading_pass/extracts/pauwels-2016-prior-knowledge.md` and
+`mauch_2010_extract.txt` in `C:\s\ms-antigravity`, read at the files.
+
+## 2026-12-10, 20:29: the training repertoire named with a published reading (N-298 (a), filed as an open question)
+
+The surface delivered in chat before 20:29 by the Cowork sitting started 2026-12-10 19:48 on
+`records/cowork/progress.md` ("Who does what", item 1), the choice question to follow in a later turn; the user answered
+before it was put. N-298 (a) of `reading_pass/research_sorting.md`, class New question: whether a published reading
+names, in terms a reader recognises, the repertoire its tables and weights were fitted on. L2-S38 fits every weight from
+annotated, freely licensed music and shows the fit pool in the fit record; L2-S45 publishes the provenance of D-275,
+which `cowork_notation_output_contract.md` §2 defines as the embedded table set's source-artifact hashes, the selected
+weight-vector identity and the decoder's version; `FRAMEWORK.md` §8.7 names the method on each published reading; no
+statement settles the repertoire's name. A, file it as OQ-L2-25 in the L2 specification's §4, after OQ-L2-24, with the
+wording proposed; B, nothing written, N-298's row keeps it; C, add the repertoire's name to L2-S45's published list now
+(a change to what the specified method publishes). Cowork recommended A. N-298 (b) was not asked (its class, Our
+current method rules otherwise, stands, in both lists).
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-24 in the L2 specification's §4:
+
+> - **OQ-L2-25 (L2-S45, L2-S38) — the training repertoire named with a published reading.** L2-S38 fits every weight
+>   from annotated, freely licensed music and shows the fit pool in the fit record. L2-S45 publishes the provenance of
+>   D-275, which `cowork_notation_output_contract.md` §2 defines as the table set's source-artifact hashes, the selected
+>   weight-vector identity and the decoder's version. No statement says whether a published reading names, in terms a
+>   reader recognises, the repertoire its tables and weights were fitted on, or only identifies the fitted values.
+>   Published work reports that models fitted on different repertoires give different key readings of one passage
+>   (research row N-298).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: every table and weight is fitted from annotated, freely licensed music, the fit pool shown in
+the fit record (L2-S38); each published reading carries D-275's provenance and its method's name (L2-S45, `FRAMEWORK.md`
+§8.7); no intermediate quantity of L2's scoring is published (L2-S45); whether the training repertoire is named with
+the reading is not decided.
+
+*Provenance:* the surface delivered in chat before 20:29 on 2026-12-10, resting on L2-S38 (lines 1641 to 1645 and
+1665 to 1667) and L2-S45 (lines 1992 to 1999) of `cowork_derived_specification_l2_2026_10_10.md`, `DECISIONS.md` line
+243, `cowork_notation_output_contract.md` lines 52 to 57, `FRAMEWORK.md` lines 999 to 1005, read at the files, and
+N-298's row in the sorting file at SHA-256 `c0912cf0f387f015…`; White 2014 and White and Quinn 2018 not read, the item
+resting on the two research files' line 5 (`C:\s\ms-antigravity\reading_pass\extracts\`), read.
+
+## 2026-12-10, 21:16: a harmony-only mass and role readings inside one harmony (T2 (b) with T29 (d), filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 21:14 by the Cowork sitting started 2026-12-10 21:10 on
+`records/cowork/progress.md` ("Who does what", item 1, the user having said at 21:10 that the unruled New questions are
+put now), the question put alone at 21:16: T2 (b) and T29 (d) of `reading_pass/research_sorting.md`, class New question.
+L2-S1 makes each event's assignment part of a reading; L2-S40 gives a span-rival's mass as the total mass of the whole
+readings containing that span "with that start, that end and that reading of it", without saying whether that reading
+includes its events' assignments; L2-S45 admits an evidence-class fact about the music without asking for a
+per-assignment record of the supporting partner. A, file it as OQ-L2-26 in the L2 specification's §4, after OQ-L2-25,
+with the wording proposed; B, nothing written, the two rows keeping the question; C, decide now that L2 publishes a
+harmony-only mass (a change to what the specified method publishes). Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-25 in the L2 specification's §4:
+
+> - **OQ-L2-26 (face (g); L2-S1, L2-S40, L2-S45) — a harmony-only mass, and role readings inside one harmony.** L2-S1
+>   makes each event's assignment part of a reading, so two readings that differ only in one note's assignment are two
+>   readings. L2-S40 gives a span-rival's mass as the total mass of the whole readings that contain that span "with
+>   that start, that end and that reading of it", and does not say whether a span's reading there includes the
+>   assignments of its events. No statement says whether L2 also publishes a mass for each harmonic reading summed over
+>   all its assignments, ranks the assignment readings inside one harmonic reading, or publishes, per assignment, the
+>   partner note that supports it and the status of that relation; L2-S45 admits such a record as an evidence-class
+>   fact about the music without asking for one. The external research's candidate method P-X0 ranks harmonic readings
+>   by mass summed over their role assignments and ranks role readings only inside each (research rows T2 (b) and
+>   T29 (d)).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: L2 ranks whole readings, assignments included (L2-S1), publishes each span-rival's marginal mass
+and the best whole readings, ranked (L2-S40, L2-S41); whether a harmony-only mass, a ranking of role readings inside one
+harmony or a per-assignment supporting-partner record is published is not decided.
+
+*Provenance:* the surface delivered in chat at about 21:14 on 2026-12-10, resting on L2-S1 (line 120), L2-S40 (line
+1750), L2-S41, L2-S42 and L2-S45 (line 1992) of `cowork_derived_specification_l2_2026_10_10.md` at SHA-256
+`4958973dba0dc3d8…`, read at the file; the T2 and T29 rows and §7 item 2c of
+`cowork_research_methods_comparison_l2_2026_12_02.md`; and T2 (b) and T29 (d) in the sorting file at SHA-256
+`d3709c78ab458c0d…`. P-X0's own text not read: the item rests on the comparison file's reading of it.
+
+## 2026-12-10, 21:18: one piece of evidence in several terms (T5 (a) with OD-2, filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 21:17 by the Cowork sitting started 2026-12-10 21:10 on
+`records/cowork/progress.md` ("Who does what", item 1), the question put alone at 21:18: T5 (a) and OD-2 of
+`reading_pass/research_sorting.md`, class New question, OD-2's row naming T5 as its question. Metric and duration
+evidence enter the boundary term (L2-S12), the assignments (L2-S25) and the span content term (L2-S32), the weights fitted
+together (L2-S38); at the cadential six-four the 4–3 or 6–5 motion is credited in the dominant rival (L2-S29 and its
+ruling); no statement requires or bars one owner per piece of evidence, nor says whether the `I6/4` rival receives the
+same contribution. A, one open question, OQ-L2-27, with the wording proposed; B, two separate open questions; C,
+nothing written; D, a single-owner rule decided now (a change to the algorithm). Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-26 in the L2 specification's §4:
+
+> - **OQ-L2-27 (face (b), (d), (e), (f); L2-S12, L2-S25, L2-S29, L2-S32, L2-S38) — one piece of evidence in several
+>   terms.** Metric strength enters the boundary term (L2-S12), metric position and duration enter assignments as terms
+>   (L2-S25), and the span content term has metric-weighted and duration-weighted forms (L2-S32); the weights are fitted
+>   together (L2-S38). No statement says whether one piece of evidence may enter several terms or must have one owner.
+>   At the cadential six-four (L2-S29) the 4–3 or 6–5 motion is credited in the dominant rival, whose sixth and fourth
+>   are suspension-class elaborations; no statement says whether the `I6/4` rival receives the same contribution from
+>   that motion, or whether the motion has one owner. The external research's candidate methods give each piece of
+>   evidence one owner, and its decision on the six-four counts the motion once, with the same declared contribution
+>   for either reading (research rows T5 (a) and OD-2).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: metric and duration evidence enter the boundary term, the assignments and the span content
+term, all weights fitted together (L2-S12, L2-S25, L2-S32, L2-S38); the cadential six-four is carried as two rivals, the
+motion read as elaborations in the dominant rival (L2-S29); whether one piece of evidence must have one owner is not
+decided. T5 (b) stays on the measurement list.
+
+*Provenance:* the surface delivered in chat at about 21:17 on 2026-12-10, resting on L2-S12 (line 563), L2-S25 (line
+1103), L2-S29 and its ruling (lines 1249 to 1270), L2-S32 (line 1365) and L2-S38 (line 1641) of
+`cowork_derived_specification_l2_2026_10_10.md` at SHA-256 `4958973dba0dc3d8…`, read at the file; the T5 row of
+`cowork_research_methods_comparison_l2_2026_12_02.md`; and T5 (a), OD-2 and the re-check's T5 correction in the sorting
+file at SHA-256 `d3709c78ab458c0d…`. P-A0, P-X0 and the frozen P-X0 specification not read: the item rests on the
+comparison file and on OD-2's row.
+
+## 2026-12-10, 21:20: a limit on open partner searches (T9 (b), re-sorted as a candidate answer to OQ-L2-8)
+
+The surface, a short-form one, delivered in chat at about 21:19 by the Cowork sitting started 2026-12-10 21:10 on
+`records/cowork/progress.md` ("Who does what", item 1), the question put alone at 21:20: T9 (b) of
+`reading_pass/research_sorting.md`, class New question, whether partner search has a limit on open obligations (the
+research's capacity V, an obligation not admitted closing as overflow without its credit). Stated on the surface as a
+reading: our method keeps no open obligation, L2-S33 reading an elaboration's partner from the adjacent span's candidate
+reading, so a cap is one more result-changing reduction of the search, which OQ-L2-8 keeps open and D-202 defers. A, file
+it as a new open question, OQ-L2-28, beside L2-S33; B, re-sort the row to Candidate answer to OQ-L2-8, as one possible
+effort-setting dial; C, the row left as it stands, nothing written. Cowork recommended B.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. T9 (b)'s class becomes Candidate answer, its destination OQ-L2-8, as one possible effort-setting
+dial; corrected in the sorting file, former wording kept, its research line written beside OQ-L2-8 when the edit list is
+next regenerated. No open question is filed. OQ-L2-28 is not used.
+
+**Algorithm:** none. This amends documentation only: the class of one research row and one research line. The method
+currently decided is the one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1
+to 3 of the measurement-design specification ratified: an elaboration's partner is read from the adjacent span's
+candidate reading, with no count limit (L2-S33); whether exact search is affordable, and which result-changing dials
+the effort setting gets, is open (OQ-L2-8; D-202 deferred).
+
+*Provenance:* the surface delivered in chat at about 21:19 on 2026-12-10, resting on L2-S33 (lines 1396 to 1425) and
+OQ-L2-8 (lines 2377 to 2402) of `cowork_derived_specification_l2_2026_10_10.md` at SHA-256 `4958973dba0dc3d8…`, read at
+the file; the T9 row of `cowork_research_methods_comparison_l2_2026_12_02.md`; and T9 (b) in the sorting file at
+SHA-256 `d3709c78ab458c0d…`.
+
+## 2026-12-10, 21:21: the status of an elaboration's relation (T10 (b) with OD-3b, filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 21:21 by the Cowork sitting started 2026-12-10 21:10 on
+`records/cowork/progress.md` ("Who does what", item 1), the question put alone at 21:21: T10 (b) and OD-3b of
+`reading_pass/research_sorting.md`, class New question, OD-3b's row naming T10 (b) as the question it answers for P-X0.
+An assignment names an elaboration with its relation (L2-S1) and every published item carries its establishment status
+(L2-S45); a truncated publication is marked (L2-S22, D-263); no statement says whether an assignment records, per
+relation, whether the partner the relation needs was observed, lay outside the music read, or is known absent. A, file
+it as OQ-L2-28 with the wording proposed; B, nothing written; C, decide now that each assignment publishes a
+per-relation status (a change to what the specified method publishes). Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-27 in the L2 specification's §4:
+
+> - **OQ-L2-28 (face (a), (c), (h); L2-S1, L2-S22, L2-S45) — the status of an elaboration's relation.** An assignment
+>   names an elaboration together with its relation (L2-S1), and every published item carries its establishment status
+>   (L2-S45); where the enlargement loop ends at the safety cap, the publication is marked truncated (L2-S22, D-263). No
+>   statement says whether an assignment also records, per relation, whether the partner note the relation needs was
+>   observed, lay outside the music read, or is known absent, nor what those statuses are called. The external
+>   research's candidate method P-X0 keeps five exclusive statuses per relation (observed, censored, not established
+>   within its search horizon, absent, and overflow) and withdraws all of a role's credit when a relation it requires
+>   is absent, overflowed or unreached (research rows T10 (b) and OD-3b).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: each assignment names its relation and carries an establishment status (L2-S1, L2-S45); L2
+enlarges its context at the edge until its publication settles, a publication ended by the safety cap being marked
+truncated (L2-S22); whether a per-relation status of the partner is recorded is not decided.
+
+*Provenance:* the surface delivered in chat at about 21:21 on 2026-12-10, resting on L2-S1 (line 120), L2-S22 (lines
+930 to 937) and L2-S45 (lines 1992 to 2003) of `cowork_derived_specification_l2_2026_10_10.md` at SHA-256
+`4958973dba0dc3d8…`, read at the file; the T10 row of `cowork_research_methods_comparison_l2_2026_12_02.md`; and T10 (b)
+and OD-3b in the sorting file at SHA-256 `f8efbca2d7d63c3e…`. The frozen P-X0 specification not read: the item rests on
+OD-3b's row and the comparison file.
+
+## 2026-12-10, 21:33: the evidence outside the selection, shown with the reading (T11 (b), filed as an open question)
+
+The surface, a short-form one, delivered in chat at about 21:25 by the Cowork sitting started 2026-12-10 21:10 on
+`records/cowork/progress.md` ("Who does what", item 1): T11 (b) of `reading_pass/research_sorting.md`, class New
+question, the research's display extent. The user answered at 21:29 that inference made outside the selection should not
+be withheld, the presentation deciding what to do with it; Cowork set out at 21:30 that publishing context readings as
+results would revise D-260 (*"Analysis output covers exactly the selection; everything loaded beyond it is evidence,
+never a result"*, `cowork_bounded_context_design.md` §2 and §7) and offered a revised surface. The user rephrased at
+21:31 (*"in order for a human to better understand what has been inferred - is it not useful to also be able to present
+evidence?"*); Cowork answered that showing the context as evidence for the selection's reading fits D-260 as ruled and
+L2-S45's evidence-class facts, and put a second revision: A, file OQ-L2-29 with the wording proposed; B, decide now that
+L2 publishes the context's extent and its context readings marked as evidence (a change to what the specified method
+publishes, its wording on a full surface); C, nothing written. Cowork recommended A.
+
+**The user's words:** *"As long as it is presented as "evidence outside selection" and "inference inside selection" the
+user will understand how to interpret/use it. Yes, A."*
+
+**What is ruled:** A, with the wording proposed, written after OQ-L2-28 in the L2 specification's §4:
+
+> - **OQ-L2-29 (face (c), (h); L2-S22, L2-S45, L2-S48; D-260) — the evidence outside the selection, shown with the
+>   reading.** L2's publication covers exactly the working span, and the music it reads beyond it is evidence, never a
+>   result (L2-S48, D-260); L2 stops asking for context when its in-span publication stops changing (L2-S22), which
+>   settles the reading of the selection but not that of the context. No statement says whether L2 publishes, as
+>   evidence for its reading of the selection, how far the music it read reaches and its readings of that music, each
+>   marked as evidence, not a result, and with whether it is settled (a context that reaches the start or end of the
+>   score being settled there), so that a person can see what the reading rests on; L2-S45 admits evidence-class facts
+>   about the music without asking for these. A finer account of which music a claim rests on most would need a
+>   defined measure, since every note bears on the whole-reading score. The user's view of 2026-12-10: being able to
+>   present the evidence helps a person understand what has been inferred. The external research's candidate method
+>   P-X0 defines a display extent as the smallest interval holding the selection and the evidence for the reading's
+>   claims (research row T11 (b)).
+
+Recorded, not ruled, for when the question is answered: the user's point that the presentation keeps the two apart as
+"evidence outside selection" and "inference inside selection". Whether a sentence carrying it is added to OQ-L2-29 is
+not decided here. D-260 is not revised.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: L2 publishes over exactly the working span, the music read beyond it being evidence, never a
+result (L2-S48, D-260); it enlarges its context until its in-span publication settles (L2-S22); whether the context's
+extent or readings are published as evidence is not decided.
+
+*Provenance:* the surface and its two revisions delivered in chat between about 21:25 and 21:32 on 2026-12-10, resting
+on L2-S22 (lines 930 to 937), L2-S45 (lines 1992 to 2003) and L2-S48 (lines 2140 to 2165) of
+`cowork_derived_specification_l2_2026_10_10.md` at SHA-256 `4958973dba0dc3d8…`, L3-S40 of
+`cowork_derived_specification_l3_2026_11_08.md` (lines 1480 to 1500), `DECISIONS.md` lines 273 to 277,
+`cowork_bounded_context_design.md` §2, §3 and §7, and `cowork_notation_output_contract.md` (searched for "context",
+"extent" and "display"), read at the files; the T11 row of `cowork_research_methods_comparison_l2_2026_12_02.md`; and
+T11 (b) in the sorting file at SHA-256 `f8efbca2d7d63c3e…`.
+
+## 2026-12-10, 21:36: a sign constraint on a fitted weight (T21 (a), re-sorted as a measurement input)
+
+The surface, a short-form one, delivered in chat at about 21:35 by the Cowork sitting started 2026-12-10 21:10 on
+`records/cowork/progress.md` ("Who does what", item 1): T21 (a) of `reading_pass/research_sorting.md`, class New
+question, whether a fitted weight is constrained in sign (the research's role credit never negative). Stated on the
+surface as a reading: L2-S38 states no constraint, so the fit as written is unconstrained; a constraint is part of the
+fit's declared set-up under #20 and M-S19, and whether it helps is T21 (b)'s measurement. A, file it as OQ-L2-30 beside
+L2-S38; B, re-sort the row to Measurement input, joined to T21 (b); C, the row left as it stands. Cowork recommended B.
+The user answered before the question was put, asking that the turn between a surface and its question check the
+surface before putting it.
+
+**The user's words:** *"Since you do not do anything (check the decision surface again before presenting the actual
+question, you get my answer now: B"*
+
+**What is ruled:** B. T21 (a)'s path becomes "measurement only" and its class Measurement input, with T21 (b); corrected
+in the sorting file, former wording kept. No open question is filed; OQ-L2-30 is not used. Recorded with it, the
+user's instruction on the form: the turn between a surface and its choice question checks the surface against its
+sources, corrects it where needed, and then puts the question.
+
+**Algorithm:** none. This amends documentation only: the class of one research row. The method currently decided is
+the one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the
+measurement-design specification ratified: every weight of the candidate score is fitted from annotated music, no sign
+constraint stated (L2-S38); every fit declares its held-out data and capacity budget before fitting (M-S19, #20).
+
+*Provenance:* the surface delivered in chat at about 21:35 on 2026-12-10, resting on L2-S38 (line 1641) of
+`cowork_derived_specification_l2_2026_10_10.md` at SHA-256 `4958973dba0dc3d8…` and M-S19 (lines 822 to 841, in Chapter 2)
+of `cowork_derived_specification_measurement_design_2026_12_09.md`, read at the files, each also searched for "sign",
+"negative", "constrain" and "regulari"; the T21 row of `cowork_research_methods_comparison_l2_2026_12_02.md`; and T21 (a)
+and (b) in the sorting file at SHA-256 `f8efbca2d7d63c3e…`.
+
+## 2026-12-10, 21:45: a relation repeated in doubled voices (T23, filed as an open question)
+
+The surface delivered in chat at about 21:41 by the Cowork sitting started 2026-12-10 21:39 on
+`records/cowork/progress.md` ("Who does what", item 1), checked against its sources in the next turn (four corrections:
+the glossary's definition of an event, line 49, makes an octave doubling two events, a unison doubling not settled by
+it; "inactive" cited from L2-S24's *Status*, not its premise; the P-X0 quotation is its points 3 and 4; a time in
+`progress.md`), the question put at about 21:44: T23 of `reading_pass/research_sorting.md`, class New question. A, file
+it as OQ-L2-30 in the L2 specification's §4, after OQ-L2-29, with the wording proposed; B, a sentence added to OQ-L2-27
+instead; C, re-sorted as a Measurement input; D, a counting rule decided now (a change to the algorithm). Cowork
+recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed as corrected, written after OQ-L2-29 in the L2 specification's §4:
+
+> - **OQ-L2-30 (face (d); L2-S1, L2-S24, L2-S33) — a relation repeated in doubled voices.** Each event has its own
+>   assignment (L2-S1 (iv)), and its voice-leading evidence is read per notated voice (L2-S24), so two notated voices
+>   moving in parallel, as in doubling at the octave, two events by the definition of an event, carry two copies of one
+>   elaboration relation. No statement says whether each copy earns its own elaboration credit or whether the copies
+>   share one; a fitted weight (L2-S38) scales every copy alike and does not decide it. The external research's
+>   candidate method P-X0 counts a literally shared piece of evidence once and divides a relation's credit equally among
+>   the surviving parallel copies (research row T23).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: each event sounding in a span has an assignment (L2-S1 (iv)); voice-leading evidence is read per
+notated voice from L1's per-voice relations, the elaboration term inactive inside a chordal voice (L2-S24); an
+elaboration whose anchor lies in the adjacent span reads that span's candidate reading (L2-S33); every weight is fitted
+(L2-S38); how copies of one relation in doubled voices count is not decided.
+
+*Provenance:* the surface and its check delivered in chat between about 21:41 and 21:44 on 2026-12-10, resting on the
+glossary (line 49), L2-S1 (lines 120 to 125), L2-S24 and its entries (lines 1041 to 1094) and L2-S33 (lines 1396 to
+1432) of `cowork_derived_specification_l2_2026_10_10.md` at SHA-256 `4958973dba0dc3d8…`, read at the file and searched
+for copies, counted once, twice, duplicat, several voices, doubl, unison and parallel; OQ-L2-9 (line 2403); lines 176 to
+185 of `C:\s\ms-antigravity\PHASE6_PX0_CANDIDATE_SPECIFICATION_FROZEN_2026_11_23.md`; the T23 row (line 101) of
+`cowork_research_methods_comparison_l2_2026_12_02.md`; and T23 (line 366) with its corrections in the sorting file at
+SHA-256 `983b6a72d8cbba58…`.
+
+## 2026-12-10, 21:49: what counts as a step on the spelled interval (T26 (b), filed as an open question)
+
+The surface delivered in chat at about 21:46 by the Cowork sitting started 2026-12-10 21:39 on
+`records/cowork/progress.md` ("Who does what", item 1), checked against its sources in the next turn (two corrections:
+the L2 specification writes only the appoggiatura and the escape tone in terms of step, passing and neighbour being
+defined by approach and departure in one line as theory, L2-S24's defense, so the claim that a chromatic passing note
+"fits no named relation" was taken out of the wording; the freeze review's point m-3 also asks that the treatment be
+stated), the question put at about 21:48: T26 (b) of `reading_pass/research_sorting.md`, class New question. A, file it
+as OQ-L2-31 in the L2 specification's §4, after OQ-L2-30, with the wording proposed as corrected; B, re-sorted as a
+Measurement input; C, a same-letter chromatic inflection decided now to count as a step (a change to the algorithm).
+Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed as corrected, written after OQ-L2-30 in the L2 specification's §4:
+
+> - **OQ-L2-31 (face (a), (d); L2-S8, L2-S24) — what counts as a step on the spelled interval.** L1 publishes each
+>   voice's spelled melodic interval (L2-S24). The ruling beside L2-S8 defines the appoggiatura and the escape tone by
+>   step and leap ("leapt to and left by step; stepped to and left by leap"); passing, neighbour, suspension and
+>   anticipation are defined by approach and departure in one line, as theory (L2-S24's defense). No statement says
+>   what a step is on the spelled interval. The known case is a same-letter chromatic inflection, such as C to C♯, as
+>   in a chromatic passing or neighbour note. The external research's candidate method P-X0 measures steps in spelled
+>   diatonic degrees and reports the inflection as unknown; its own first freeze review notes that chromatic passing
+>   and neighbour notes then match no template (research rows T26 (a) and (b)).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: L1 publishes each voice's spelled melodic interval, read and not re-derived (L2-S24); the
+admitted relations are the eight of L2-S8 with the unclassified elaboration as the residue; the appoggiatura and the
+escape tone are defined by step and leap; what a step is on the spelled interval is not defined.
+
+*Provenance:* the surface and its check delivered in chat between about 21:46 and 21:48 on 2026-12-10, resting on L2-S8
+and its ruling (lines 429 to 470) and L2-S24 (lines 1041 to 1073) of `cowork_derived_specification_l2_2026_10_10.md` at
+SHA-256 `4958973dba0dc3d8…`, read at the file and searched for chromatic, semitone, augmented unison, same letter,
+inflection, diatonic step, augmented second, diminished third, enharmonic, stepwise and passing; OQ-L2-4 and OQ-L2-9
+(lines 2353 and 2403); lines 48 to 56 of `C:\s\ms-antigravity\PHASE6_PX0_CANDIDATE_SPECIFICATION_FROZEN_2026_11_23.md`
+and line 145 of `C:\s\ms-antigravity\INDEPENDENT_FREEZE_REVIEW_PX0_CANDIDATE_SPECIFICATION_2026_11_23.md`; the T26 row
+(line 114) of `cowork_research_methods_comparison_l2_2026_12_02.md`; and T26 (a) and (b) (lines 373 and 374) in the
+sorting file at SHA-256 `983b6a72d8cbba58…`.
+
+## 2026-12-10, 21:52: which method's reading is put first (C5 (b), filed as an open question beside `FRAMEWORK.md` §8.7)
+
+The surface delivered in chat at about 21:50 by the Cowork sitting started 2026-12-10 21:39 on
+`records/cowork/progress.md` ("Who does what", item 1), checked against its sources in the next turn (the research's
+two quotations read at its files, no longer relayed; the owner's ratification dated 19 November, not 18; ours already
+labels readings by method and does not combine scores across methods, so the lead is the only point of difference;
+`FRAMEWORK.md` §S9's list of open items noted, the place beside §8.7 kept as the row and the procedure give it), the
+question put at about 21:51: C5 (b) of `reading_pass/research_sorting.md`, class New question [reading]. A, file it as
+an open question beside §8.7 in `FRAMEWORK.md` with the wording proposed; B, nothing written; C, a fallback order of
+methods declared in advance decided now (a product-wide rule). Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written beside §8.7 of `FRAMEWORK.md`:
+
+> - **Open beside §8.7 — which method's reading is put first.** §8.7 lets more than one method stand behind the one
+>   entry to inference, names each reading's method, and compares masses only between readings of one method until a
+>   measurement decides how readings of different methods are weighed. It does not say which method's reading the
+>   product puts first when several methods publish and no such measurement has been made. At present only one method
+>   is specified, so the question has no case yet. The external research's answer is a fallback order of methods
+>   declared in advance on development data, the first eligible method with a complete reading leading (research rows
+>   C5 (a) and (b)).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: one entry to inference, the only method specified being the one the derived L0 to L3
+specifications state (§8.7); every reading names its method; masses are compared only within one method until a
+measurement decides; which method's reading leads when several publish is not decided.
+
+*Provenance:* the surface and its check delivered in chat between about 21:50 and 21:51 on 2026-12-10, resting on
+§8.7 (lines 999 to 1041) and §S9 (line 2487) of `FRAMEWORK.md` at SHA-256 `38b135a3fc26adb0…`, read at the file; line 135 (§6.4)
+of `C:\s\ms-antigravity\PHASE6_FALSIFICATION_AND_INTEGRATION_PROTOCOL.md` and line 60 of
+`C:\s\ms-antigravity\USER_RULING_ANALYSIS_SCOPE_AND_ALTERNATIVES_2026_11_18.md`, read at the files; and C5 (b) (line
+682), finding 5 (lines 656 to 661) and the output ruling's file row (line 1622) in the sorting file at SHA-256
+`983b6a72d8cbba58…`.
+
+## 2026-12-10, 21:57: which licences the fit pool admits (NC-04 (b), filed as an open question)
+
+The surface delivered in chat at about 21:54 by the Cowork sitting started 2026-12-10 21:39 on
+`records/cowork/progress.md` ("Who does what", item 1), checked against its sources in the next turn (one substantive
+correction: `cowork_score_census.md` §8c, which `ARCHITECTURE.md` names as the constraint's own detailed block and
+which is marked user-ratified 2026-07-04, gives the pool as "PD / CC0 / CC-BY(-SA)", so two ratified texts of D-292
+disagree on CC-BY-SA and the surface's "the binding text is the closed list" was wrong; Cowork's recommendation moved
+from B to A; smaller: L3-S14's Falsifier worded "holds music under"; the question filed in the L2 specification's §4
+only, naming L3-S14; the MIT examples relayed from finding 2), the question put at about 21:56: NC-04 (b) of
+`reading_pass/research_sorting.md`, class New question [reading]. A, file it as OQ-L2-32 with the wording proposed as
+corrected; B, as A and both Falsifiers aligned now with `ARCHITECTURE.md`'s list; C, D-292 widened now; D, nothing
+written. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed as corrected, written after OQ-L2-31 in the L2 specification's §4:
+
+> - **OQ-L2-32 (face (f); L2-S38, with L3-S14; D-292) — which licences the fit pool admits.** D-292's rule in
+>   `ARCHITECTURE.md` restricts the pool a shipped value is fitted on to "public-domain, CC0 and CC-BY sources", and
+>   L2-S38's and L3-S14's Defense repeat that list; the constraint's own detailed block, `cowork_score_census.md` §8c,
+>   gives the pool as "PD / CC0 / CC-BY(-SA)" and places the When in Rome analyses in it, and D-292's plain words say
+>   "permissively-licensed". The two Falsifiers catch only "a non-commercial or unstated licence". Whether the pool
+>   admits CC-BY-SA, and whether it admits other licences that may permit distribution with a GPL v3 product (MIT, as
+>   S3 and Taking-Form carry; GPLv3, as the Flexible Harmonic Chorale Annotations carry), is not decided; it is a
+>   licensing question before it is a measurement one. Once it is decided, the Falsifiers are aligned with the list
+>   (research rows NC-04 (a) and (b)).
+
+**Algorithm:** none. This files documentation only: one open question. D-292, the census block and both Falsifiers
+are not edited. The method currently decided is the one §3 of `records/cowork/handoff/cowork_rules_and_plan_in_force.md`
+states, with chapters 1 to 3 of the measurement-design specification ratified: every weight is fitted from annotated
+music, none set by hand (L2-S38, L3-S14); a shipped value is fitted only on the pool D-292 admits, whose two ratified
+texts differ on CC-BY-SA; which class the chorale analyses fall in stays open (OI-271, beside L2-S38).
+
+*Provenance:* the surface and its check delivered in chat between about 21:54 and 21:56 on 2026-12-10, resting on
+L2-S38 (lines 1641 to 1702) of `cowork_derived_specification_l2_2026_10_10.md` at SHA-256 `4958973dba0dc3d8…`; L3-S14 (lines 568
+to 593) of `cowork_derived_specification_l3_2026_11_08.md` at SHA-256 `53c574a132074b62…`; `ARCHITECTURE.md` lines 340 to 352;
+`decisions/group_L.md` D-292 (from line 53); `cowork_score_census.md` lines 291 to 296; `OPEN_ITEMS.md` OI-271 (line
+200), each read at the file; and NC-04 (a) and (b) (lines 750 and 751), Batch 6's finding 2 (lines 715 to 722) and its
+correction (line 10832) in the sorting file at SHA-256 `983b6a72d8cbba58…`.
+
+## 2026-12-10, 22:08: a key for the whole piece (N-252, filed as an open question)
+
+The surface delivered in chat at about 22:06 by the Cowork sitting started 2026-12-10 21:58 on
+`records/cowork/progress.md` ("Who does what", item 1): N-252 of `reading_pass/research_sorting.md`, class New question
+[reading], with N-150 and N-267 (b). The research's audit of Noland and Sandler 2006 (its lines 85 to 87) sums the
+per-moment key probabilities over the whole piece and takes the largest total as the piece's key; L2-S45 publishes the
+tonality per span with its rivals and their mass and no key for the whole piece, and M-S27 (c) records that the decided
+method publishes no global key of its own. A, file it as OQ-L2-33 in the L2 specification's §4 beside L2-S45, with the
+wording proposed; B, file it in the L3 specification's §4 after OQ-L3-16; C, nothing written. Cowork recommended A. In
+the next turn (about 22:07) the surface was checked against its sources and three points corrected (the source of "L3
+publishes key areas" is the key-areas ruling of 2026-11-03, K1, not OQ-L3-16's text; the search's reach is the L2 and
+L3 specifications, `FRAMEWORK.md` and the measurement design; that adding an L2 output takes a ruling of its own is a
+reading by L3-S24's defence), none changing the alternatives or the wording; then the question was put.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the wording proposed, written in the L2 specification's §4 after OQ-L2-32:
+
+> - **OQ-L2-33 (L2-S45) — a key for the whole piece.** L2 publishes the tonality per span with its rivals and their
+>   mass (L2-S45). It publishes no key for the whole piece, and the measurement design records that the decided method
+>   publishes no global key of its own (M-S27 (c)). Whether a key for the whole piece is published, by which layer, and
+>   how it would be read from the per-span tonalities (for example, the tonality whose mass, summed over the piece's
+>   whole duration, is largest) is not stated. Publishing one would add an item to the charter's list, which is a
+>   separate ruling (research row N-252, with N-150 and N-267 (b)).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: L2 publishes the segmentation, the tonality per span, the chord per span, the assignments per
+event and the rivals with their mass (L2-S45); L3 publishes sections and key areas (K1, K2); no key for the whole piece
+is published; key agreement is graded per moment against the annotation's local key and, on DCML annotations only, its
+global key (M-S27 (a) and (c); M-S5).
+
+*Provenance:* the surface and its check delivered in chat at about 22:06 and 22:07 on 2026-12-10, resting on
+`C:\s\ms-antigravity\AUDIT_REPORT_019_Noland_Sandler_KeyHMM_2006.md` lines 83 to 87, L2-S45 of
+`cowork_derived_specification_l2_2026_10_10.md` (its line 1992), M-S27 of
+`cowork_derived_specification_measurement_design_2026_12_09.md` (its lines 1280 to 1290), OQ-L3-16 (this log, 18:05),
+the key-areas section of `cowork_derived_specification_l3_2026_11_08.md` (its lines 1719 to 1727) and L3-S24's defence,
+read at the files, and N-252's row (line 2801 of the sorting file).
+
+## 2026-12-10, 22:12: an order of closure strength among cadence types (N-16 (b), filed as an open question)
+
+The surface delivered in chat at about 22:10 by the Cowork sitting started 2026-12-10 21:58 on
+`records/cowork/progress.md` ("Who does what", item 1): N-16 (b) of `reading_pass/research_sorting.md`, class New
+question [reading]. The research's audit of Sears, Pearce, Caplin and McAdams 2018 (its lines 39, 85 to 90 and 154)
+recommends the order perfect authentic, imperfect authentic, half, deceptive, evaded. In the next turn (about 22:11) the
+surface was checked against its sources and corrected: it had asserted, from L3-S23's first line only, that nothing
+there bears on how much a cadence counts; L3-S23 (ii), read whole, enters the type of the cadence closing the preceding
+phrase under each declared vocabulary as fitted terms, their weights measured (OQ-L3-11), so the wording proposed first
+was withdrawn and the question narrowed to publication. A, file the narrowed question as OQ-L3-17 in the L3
+specification's §4 after OQ-L3-16, with the corrected wording; B, nothing in the specification. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the corrected wording, written in the L3 specification's §4 after OQ-L3-16:
+
+> - **OQ-L3-17 (L3-S17, L3-S19, L3-S23) — an order of closure strength among cadence types.** L3-S17 declares three
+>   cadence vocabularies and makes none principal; no statement orders one vocabulary's types by how strongly they
+>   close. One study, as the research reports it, compares two orders of Caplin's five types and supports perfect
+>   authentic, imperfect authentic, half, deceptive, evaded over an order that places the half cadence last. Whether L3
+>   publishes such an order as a fact about a cadence, and under which vocabulary, is not stated. The order does not
+>   enter the method otherwise: a cadence's type is evidence for a section boundary through fitted terms whose weights
+>   are measured (L3-S23 (ii), OQ-L3-11), and L3-S19 bars any fixed, by-rule lowering of a cadence's mass by its type
+>   (research row N-16 (b), with the focused reading of Rosner and Narmour 1992 as a second pointer).
+
+Owed as sorting work, not ruled here: N-16's row to note the order as a measurement input beside OQ-L3-11 (a check on
+whether the fitted cadence-type weights come out in that order), and to name
+`C:\s\ms-antigravity\reading_pass\extracts\rosner_narmour_1992_music_perception_harmonic_closure.md` line 5 as a second
+pointer (already passed on by Batch 25's re-check).
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: a cadence's type is computed under each of three declared vocabularies, none principal
+(L3-S17); its mass comes only from L2's rival readings and L3's rival phrase ends, no type lowering it by rule (L3-S19);
+a section boundary reads the preceding cadence's type under each vocabulary as fitted terms, weights measured and open
+(L3-S23 (ii), OQ-L3-11); no order of closure strength is published or imposed.
+
+*Provenance:* the surface and its check delivered in chat at about 22:10 and 22:11 on 2026-12-10, resting on
+`C:\s\ms-antigravity\AUDIT_REPORT_021_Sears_CadenceExpectations_2018.md` lines 39, 80 to 90 and 150 to 154, L3-S17
+(line 687), L3-S19 with its ruled block (lines 844 to 885), L3-S23 (lines 964 to 1000) and OQ-L3-11 (line 1687) of
+`cowork_derived_specification_l3_2026_11_08.md`, read at the files, and N-16's row (line 2881 of the sorting file).
+
+## 2026-12-10, 22:21: the highest sounding pitch at a cadential arrival as evidence for the tonality (N-110, filed as an open question)
+
+The surface delivered in chat at about 22:17 by the Cowork sitting started 2026-12-10 22:14 on
+`records/cowork/progress.md` ("Who does what", item 1): N-110 of `reading_pass/research_sorting.md`, class New question
+[reading], with N-257. de Clercq 2015, read at its second extract, proposes that Bach sets the soprano note at a fermata
+mostly as scale degree 1, 2 or 3 of the tonic or a closely related key (1,420 of 1,761 internal cadences, the rule
+proposed from and scored on the same chorales); L2-S34's three families read no highest sounding pitch; L3-S16 (6)
+publishes that pitch's degree at the arrival in the tonality L2 decided and sends nothing back (Ruling 1 a). A, file it
+as OQ-L2-34 in the L2 specification's §4 beside L2-S34; B, file it in the L3 specification's §4; C, nothing written.
+Cowork recommended A. In the next turn (about 22:20) the surface was checked against its sources and four points
+corrected: the search claim narrowed (the L2 specification's line 1091 names "the chordal voice's highest note" as a
+repair route beside L2-S24, not as tonality evidence); L2-S13's Defense (line 606) already cites the paper for the
+arrival's place; "a candidate cadential arrival", a term L2 does not define, replaced by the arrival of a cadential
+progression that L2-S34 (iii) reads; the paper's degrees are read against the chorale's global tonic (extract item 12,
+Tables 5 and 6). None changed the alternatives; then the question was put.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the corrected wording, written in the L2 specification's §4 after OQ-L2-33:
+
+> - **OQ-L2-34 (L2-S34) — the highest sounding pitch at a cadential arrival as evidence for the tonality.** L2-S34's
+>   three families read the distance between tonalities, the tonality–chord cost and the pair of adjacent chords read
+>   as degrees in their tonalities. None reads the highest sounding pitch. L3 publishes that pitch's scale degree at
+>   the arrival as a feature of the cadence, in the tonality L2 has decided, and sends nothing back (L3-S16 (6),
+>   Ruling 1 a). One corpus study of the Bach chorales, as its extract reports it, finds the soprano note at the
+>   fermata, read against the chorale's global tonic, set mostly as scale degree 1, 2 or 3 of the tonic or a closely
+>   related key (1,420 of 1,761 internal cadences; the rule was proposed from and scored on the same chorales). Whether
+>   L2's choice of tonality should weigh the scale degree of the highest sounding pitch at the arrival of a cadential
+>   progression that L2-S34 (iii) reads, taken from L1's highest sounding pitch per slice, as a fitted term, is not
+>   stated (research row N-110, with N-257).
+
+Owed as sorting work, not ruled here: N-110's row (line 2983 of the sorting file) quotes the research's audit for the
+paper's model ("minimizes the difference in scale degree", the audit's line 39) and the audit counts "1,761 (approx.)"
+cadences "involving modulation" (its line 55); the second extract (items 28, 31 and 38) gives a default rule, not a
+minimized cost, and 1,761 internal cadences with 1,420 matches. The row's reason is corrected with its former wording
+kept.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: L2 decides the tonality with the chords (DP-E) through L2-S34's three fitted families, none of
+which reads the highest sounding pitch; L3 publishes that pitch's scale degree at each arrival as cadence feature (6),
+in L2's tonality, and sends nothing back (L3-S16, Ruling 1 a).
+
+*Provenance:* the surface and its check delivered in chat at about 22:17 and 22:20 on 2026-12-10, resting on
+`C:\s\ms-antigravity\AUDIT_REPORT_034_deClercq_2015.md` lines 31 to 55 and 81,
+`reading_pass/extracts_second_pass/declercq-2015-a-model-for-scale-degree-reinterpretation.md` items 12, 28, 31, 38 and
+41 and Tables 5 and 6, L2-S34 (lines 1433 to 1497), L2-S13's Defense (line 606) and the note beside L2-S24 (line 1091)
+of `cowork_derived_specification_l2_2026_10_10.md`, L3-S16 with its ruled blocks (lines 641 to 685) of
+`cowork_derived_specification_l3_2026_11_08.md`, DP-E (`FRAMEWORK.md` line 1177), read at the files, and N-110's row
+(line 2983 of the sorting file).
+
+## 2026-12-10, 22:25: the final, the range and the initial as evidence for a mode (N-111, filed as an open question)
+
+The surface delivered in chat at about 22:23 by the Cowork sitting started 2026-12-10 22:14 on
+`records/cowork/progress.md` ("Who does what", item 1): N-111 of `reading_pass/research_sorting.md`, class New question
+[reading], with N-104 and N-216. Cornelissen and others 2020, read at its held page text, classify the eight church modes
+in 20,865 plainchant melodies: the textbook features (final, range, initial) reach F1 scores of 90% and 86% on two
+genres, a model on melodic units 93% and 95%, contour alone 81–83%. The melodic-motion half of N-111 is already OQ-L2-23
+(ruled 18:13); the units from the sung text are barred as evidence by L0/L1 S-2. A, file the final, range and initial
+as OQ-L2-35 beside L2-S6's modal increment; B, widen OQ-L2-23's ruled wording instead; C, nothing new written. Cowork
+recommended A. In the next turn (about 22:24) the surface was checked against its sources and three points corrected:
+the paper's natural units are neumes, syllables and words (its §4.3), neumes a notation grouping, so S-2 bars only the
+text's units; the pages read (abstract, §4.1 to §4.3) do not attribute the 93–95% to one kind of unit, and the paper's 4- and 6-gram baselines also reach top scores on
+antiphons with pitch; OQ-L2-23 was ruled about four hours earlier, not three. None changed the alternatives; then the
+question was put.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the corrected wording, written in the L2 specification's §4 after OQ-L2-34:
+
+> - **OQ-L2-35 (L2-S6, the modal increment) — the final, the range and the initial as evidence for a mode.** The modal
+>   increment beside L2-S6 admits a mode once a theory-built pitch profile and chord-expectation table for it is read
+>   on our side. Whether the melody's final note, its range and its first note are also evidence for a mode, as the
+>   textbook procedure for the church modes holds, is not stated. One study of plainchant reports these three features
+>   reaching F1 scores of 90% and 86% on two genres, against 93% and 95% for a model built on melodic units, which does
+>   best with units taken from the notation's neumes or the sung text's syllables and words; the text's units are
+>   barred as evidence by L0/L1 S-2. The study classifies a whole monophonic chant, not a local mode. Melodic motion as
+>   evidence is OQ-L2-23 (research row N-111, with N-104 and N-216).
+
+Owed as sorting work, not ruled here: N-111's row (line 5165 of the sorting file) rests only on the research's short
+reading ("not traced: Cornelissen and others 2020 not read"); the paper's held page text has now been read for the
+figures above, and the row's trace column and reason are corrected with former wordings kept.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: two modes, major and composite minor; modal evidence reaches the user only as counted,
+un-rounded per-degree inflections, never as an inferred mode label; another mode only through the named increment,
+recognized by its theory-built pitch profile and chord-expectation table (L2-S6); no statement reads a final, a range or
+melodic units as modal evidence.
+
+*Provenance:* the surface and its check delivered in chat at about 22:23 and 22:24 on 2026-12-10, resting on
+`C:\s\ms-antigravity\reading_pass\extracts\cornelissen_2020_mode_classification_natural_units_plainchant.md` lines 5 and
+11, the paper's page text
+`C:\s\ms-antigravity\all_extracted\cornelissen_2020_mode_classification_natural_units_plainchant_extract.txt` (abstract,
+§3.2, §4.1 to §4.3, §5), L2-S6 with its entries (lines 332 to 375) of `cowork_derived_specification_l2_2026_10_10.md`,
+S-2 (lines 203 to 206) of `cowork_derived_specification_l0_l1_2026_09_03.md`, OQ-L2-23 (this log, 18:13), read at the
+files, and N-111's row (line 5165 of the sorting file).
+
+## 2026-12-10, 22:28: a return from the end to the opening, and closure at the end, declared rather than assumed (N-113, filed as an open question)
+
+The surface delivered in chat at about 22:26 by the Cowork sitting started 2026-12-10 22:14 on
+`records/cowork/progress.md` ("Who does what", item 1): N-113 of `reading_pass/research_sorting.md`, class New question
+[reading]. Mouton and Pachet 1995, read at its held page text (pages 6 and 7), hold that in jazz chord sequences the end
+implicitly turns back to the beginning and that this must be represented explicitly (an opening C read as I of C major
+only when the closing G7 is joined to it), against a classical assumption that endings resolve in the main tonality;
+neither is measured. L2-S46 closes a loop in the pair terms only at junctions L1 publishes from notated repeats and
+endings (L0/L1 S-27, S-42); L2-S18 decides the principal reading over the whole sequence by no ending rule. A, file it
+as OQ-L2-36 in the L2 specification's §4 beside L2-S46 and L2-S18; B, file it in the L0/L1 specification beside OQ-9's
+answer; C, nothing written. Cowork recommended A. In the next turn (about 22:27) the surface was checked against its
+sources and three points corrected: "a reading our method would plausibly get wrong" withdrawn as unexamined (how our
+candidate score reads the example is not traced); "lead sheets, which are a use case" narrowed to the record (jazz is a
+common use case, the user's principle beside L2-S6, line 385; the paper's system reads chord symbols, barred as evidence
+by L0/L1 S-2); "a position paper" replaced by what was read (pages 6 and 7 report the example only; the research's
+reading, line 5). None changed the alternatives; then the question was put.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the corrected wording, written in the L2 specification's §4 after OQ-L2-35:
+
+> - **OQ-L2-36 (L2-S46, L2-S18) — a return from the end to the opening, and closure at the end, declared rather than
+>   assumed.** A repeat junction that L1 publishes from notated repeats and endings closes a loop in the pair terms
+>   (L2-S46; L0/L1 S-27, S-42); a piece with no notated return has no adjacency from its last span to its first, and the
+>   principal reading is decided over the whole sequence by no ending rule (L2-S18). One published account of a system
+>   analysing jazz chord sequences, from chord symbols that L0/L1 S-2 bars as evidence here, holds that the end of a
+>   sequence implicitly turns back to its beginning and that this must be represented explicitly, its example being an
+>   opening C read as I of C major only when the closing G7 is joined to it; the same account sets beside it a classical
+>   assumption that endings resolve in the main tonality. Neither is measured there, and how our reading behaves on
+>   such a piece is not examined. Whether an unnotated return may be declared for a piece, by what and at which layer
+>   (L1's junction list or an input declaration), and whether an expected closure ever enters as evidence, is not
+>   stated (research row N-113; the carried clause on segno and coda signs beside L2-S46 is the notated case).
+
+Owed as sorting work, not ruled here: N-113's row (line 7130 of the sorting file) says "not traced: Mouton and Pachet
+1995 not read"; the held page text has now been read at pages 6 and 7, and the row's trace column and reason are
+corrected with former wordings kept.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided is the one §3 of
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` states, with chapters 1 to 3 of the measurement-design
+specification ratified: L2 works in notated order; only junctions L1 publishes from notated repeats and endings give a
+span more than one predecessor, closing a loop in the pair terms (L2-S46); without a notated return there is no
+adjacency from a piece's end to its start; the principal reading is decided by the candidate score over the whole
+sequence with no ending rule (L2-S18); no key for the whole piece is published (OQ-L2-33).
+
+*Provenance:* the surface and its check delivered in chat at about 22:26 and 22:27 on 2026-12-10, resting on
+`C:\s\ms-antigravity\reading_pass\extracts\mouton-pachet-1995.md` line 5, the paper's page text
+`C:\s\ms-antigravity\all_extracted\mouton-pachet-1995_extract.txt` (pages 6 and 7), L2-S18 (lines 768 to 809), L2-S46
+with its entries (lines 2050 to 2102), the note beside OQ-L2-8 (lines 2398 to 2402) and the principle beside L2-S6
+(line 385) of `cowork_derived_specification_l2_2026_10_10.md`, S-2 (lines 203 to 206), S-27 (lines 805 to 810), S-42
+(lines 1222 to 1235) and OQ-9 (lines 1731 to 1737) of `cowork_derived_specification_l0_l1_2026_09_03.md`, read at the
+files, and N-113's row (line 7130 of the sorting file).
+
+## 2026-12-10, 22:33: an elaboration whose expected resolution never sounds (N-227, filed as an open question)
+
+The surface delivered in chat at about 22:31 by the Cowork sitting started 2026-12-10 22:29 on
+`records/cowork/progress.md` ("Who does what", item 1): N-227 of `reading_pass/research_sorting.md`, class New question
+[reading]. Noden-Skinner 1984, read at its held page text (page 3 per `reading_pass/extracts/noden-skinner-1984-tonal-
+ambiguity-in-the-opening-measures-of-selected-works-by-chopin.md`), hears the F of the sounded F-major first-inversion
+chord (VI6) in the A-minor Mazurka, Op. 17 No. 4, as an appoggiatura to E whose resolution never sounds, the piece
+ending on it; footnote 4 names Thomson 1983 for a different reading of the same Mazurka; nothing is measured. L2-S8
+defines the appoggiatura as leapt to and left by step and the unclassified elaboration as a note foreign to the chord
+that fits no named relation. A, file it as OQ-L2-37 in the L2 specification's §4 beside L2-S8 and its premise, naming
+OQ-L2-13; B, nothing written. Cowork recommended A. In the next turn (about 22:32) the surface was checked against its
+sources and four points corrected: "I searched the L2 specification" was the row's search, now run by this sitting
+(no "implied", "unresolved", "never sound", "does not resolve"; "resolution" three times, none about a single note's
+resolution; "not sound" five times, none about a resolution); L2-S10 (lines 497 to 500), missed, admits a chord whose
+root or third does not sound, so the A-minor reading is admissible; "the F gets the unclassified elaboration" narrowed
+to what the definitions settle (not an appoggiatura; whether another named relation such as pedal point fits depends
+on voice leading in Examples 1 to 4, not viewed); the rivals citation widened from L2-S15 alone to L2-S15's carried
+charter wording and L2-S40. The row's two readings became three (the chord-tone reading of the sounded VI6 added).
+None changed the alternatives; then the question was put.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, with the corrected wording, written in the L2 specification's §4 after OQ-L2-36:
+
+> - **OQ-L2-37 (L2-S8, L2-S10; OQ-L2-13) — an elaboration whose expected resolution never sounds.** L2-S8 defines the
+>   appoggiatura as leapt to and left by step and the unclassified elaboration as a note the reading finds foreign to
+>   the chord that fits no named relation; L2-S10 admits a chord whose root or third does not sound, but no statement
+>   names a resolution that is implied and never sounded. One published and attributed reading (Noden-Skinner 1984, the
+>   A-minor Mazurka, Op. 17 No. 4, with a different reading of the same piece by Thomson 1983) hears the F of a sounded
+>   F-major first-inversion chord as an appoggiatura to E that never arrives, the piece ending on it. Three readings
+>   of such a note are open: an appoggiatura whose resolution is implied; a note foreign to the A-minor chord under
+>   another named relation or the unclassified one; a chord tone of the sounded chord. Which our reading takes, and
+>   whether an implied, unsounded resolution may ever count, is not stated; how our reading behaves on the passage is
+>   not examined, and how often the unclassified elaboration fires is unknown (OQ-L2-13).
+
+Owed as sorting work, not ruled here: N-227's row (line 7552 of the sorting file) names two readings and says "not
+traced: Noden-Skinner 1984 not read"; the paper was read whole at the object for our extract and its page text has
+now been read at page 3; the row's reason (three readings, L2-S10 named) and trace column are corrected with former
+wordings kept.
+
+**Algorithm:** none. This files documentation only: one open question. The method currently decided: a span's chord is
+chosen among rivals by the candidate score and published with the rivals' mass (L2-S15, L2-S40); a chord is admissible
+without a sounding root or third (L2-S10); an event is a chord tone only if its spelled pitch class is a chord member
+(L2-S10); a foreign note gets one of the eight relations of L2-S8, the appoggiatura only if leapt to and left by step,
+the unclassified elaboration if it fits none; elaborations are learned and graded only through the chord labels
+(OQ-L2-13's interim). Which rival our score prefers on this passage is not traced.
+
+*Provenance:* the surface and its check delivered in chat at about 22:31 and 22:32 on 2026-12-10, resting on
+`C:\s\ms-antigravity\reading_pass\extracts\noden-skinner-1984-tonal-ambiguity.md` lines 5 and 7, the paper's page text
+`C:\s\ms-antigravity\all_extracted\Tonal Ambiguity in the Opening Measures of Selected Works by Chopin - College Music
+Symposium_extract.txt` (lines 70 to 79 and 156), our extract named above, L2-S8 (lines 429 to 467), L2-S10 (lines 497
+to 512), L2-S15 (lines 664 to 668), L2-S40 (lines 1750 to 1754) and OQ-L2-13 (lines 2437 to 2450) of
+`cowork_derived_specification_l2_2026_10_10.md`, read at the file, and N-227's row (line 7552 of the sorting file).
+
+## 2026-12-10, 22:44: whether the charter's DP-A binds every method (P-GNN0 (b), the DP-A question)
+
+The surface delivered in chat at about 22:39 by the Cowork sitting started 2026-12-10 22:35 on
+`records/cowork/progress.md` ("Who does what", item 1): P-GNN0 (b) of `reading_pass/research_sorting.md`, the question
+whether the design point DP-A (`FRAMEWORK.md` §9, lines 1093 to 1105, *"Divide the deciding by published field … CHOSEN:
+no"*) is a product-wide rule binding every method or a design statement of our method, which `FRAMEWORK.md` §8.7
+(line 1003: each method is bound by the product-wide rules and the guiding principles, *"and not by another method's
+own design statements"*) leaves to be settled per design point; the ruling of 16:47 answered it for "Spelling is
+given, not inferred" and "Meter is given" only. The research's P-GNN0 predicts the label's parts as separate outputs
+and requires a passage decoder that makes them consistent (`C:\s\ms-antigravity\PHASE6_PROSPECTIVE_PATH_CARDS_2026_11_19.md`
+lines 89 to 100; deferred, `PHASE6_LEGAL_ASSEMBLY_GRAPH.md` line 108). A, a product-wide rule: P-GNN0 (b) and L2-05 (b)
+stay research lines beside DP-A, P-GNN0 (a), L2-17 and BS-5 (a) are withdrawn from §8.7, and the charter gets a
+sentence, its wording to be ruled. B, a design statement of our method: P-GNN0 (b) and L2-05 (b) are listed in §8.7 as
+candidate parallel methods, not admitted, DP-A unchanged. Cowork recommended B. In the next turn (about 22:41) the
+surface was checked against its sources and four points corrected: the evidence under A was misstated (DP-A's later
+systems did add reconciling machinery and gained from it, .462 to .491 and .762 to .859; P-GNN0's decoder is that kind of
+machinery, and nothing in our record measures such a system against deciding the reading whole [reading]), so B rests on
+§8.7 and the objective, not on evidence for P-GNN0; the publication contract of condition (i) is the charter's L2
+"Publishes" list (lines 549 to 553), not L2-S1 and L2-S27, and it fixes the published fields, not their agreement;
+BS-5 (a) (line 827 of the sorting file) was missed among the rows A would withdraw; the row's search re-run (the rulings
+log names DP-A nowhere). None changed the alternatives; then the question was put.
+
+**The user's words:** *"b"*
+
+**What is ruled:** B. DP-A is a design statement of our current method, not a product-wide rule. A parallel method that
+decides the published fields by separate deciders is a candidate under §8.7, bound by the L2 publication contract under
+condition (i). P-GNN0 (b) and L2-05 (b) are listed in §8.7's paragraph as candidate parallel methods, not admitted; DP-A's
+text is unchanged; the research line beside DP-A stands as the edit list writes it.
+
+Owed as sorting work, not ruled here: P-GNN0 (b)'s row (line 451 of the sorting file) still reads "unless DP-A binds it"
+and "this question stays open"; its hand decision (`reading_pass/research_edit_list_hand_decisions.tsv`, line 12) calls the
+question pending. Both are corrected, former wordings kept, and the edit list regenerated.
+
+**Algorithm:** none. This files and amends documentation only: the status of one charter design point and the list in
+which research rows stand. The method currently decided: L2 decides the partition into spans, each span's tonality, its
+chord and each note's role in one reading, the search's unit being the whole reading (L2-S1); the chord is decided whole,
+as degree, quality, figure and applied target read against the tonality, with no chord symbol published (L2-S27). It is
+the only method the specification states (§8.7).
+
+*Provenance:* the surface and its check delivered in chat at about 22:39 and 22:41 on 2026-12-10, resting on
+`FRAMEWORK.md` lines 549 to 553, 1003 and 1093 to 1105, read at the file; L2-S1 (lines 120 to 140) and L2-S27 (lines
+1179 to 1196) of `cowork_derived_specification_l2_2026_10_10.md`; the research files named above; the rows P-GNN0 (b),
+L2-05 (b), L2-17 and BS-5 (a) in the sorting file at SHA-256 `983b6a72d8cbba58…`; and the hand decisions at
+`cfa985040d93ece6…`.
+
+## 2026-12-10, 22:54: whether the charter's DP-E binds every method (N-83 (b), the DP-E question)
+
+The surface delivered in chat at about 22:50 by the Cowork sitting started 2026-12-10 22:47 on
+`records/cowork/progress.md` ("Who does what", item 1): N-83 (b) of `reading_pass/research_sorting.md` (line 4326), the
+question whether the design point DP-E (`FRAMEWORK.md` §9, lines 1177 and 1178, *"CHOSEN: with the chords; a tonality
+change is located at a harmonic boundary"*, its rival *"an independent tonality track changing anywhere"*) is a
+product-wide rule binding every method or a design statement of our method, which `FRAMEWORK.md` §8.7 (line 1003)
+leaves to be settled per design point. The research's N-83 (b) is Chew's geometric key-boundary search
+(`C:\s\ms-antigravity\AUDIT_REPORT_047_Chew_2002.md`, lines 9, 10, 12, 22 and 32). The surface read DP-E in two halves
+[reading]: where the tonality may change already binds every method through §8.7's condition (i) (lines 1023 to 1025)
+and the charter's L2 "Publishes" list (lines 549 to 553: a partition into spans whose boundaries are a subset of L1's
+change points, the tonality per span); what the question settles is whether "with the chords" binds every method. A,
+a product-wide rule: N-83 (b) stays a published alternative beside DP-E, not in §8.7, and the charter gets a sentence,
+its wording to be ruled. B, a design statement of our method: N-83 (b) is listed in §8.7 as a candidate parallel
+method, not admitted, DP-E unchanged. Cowork recommended B. In the next turn (about 22:52) the surface was checked
+against its sources and four points corrected: the earlier rulings are four design points in three rulings (16:47,
+17:39 and 22:44), not "three"; the 4.6 and 1.8 point figures are named with Rocher et al. 2010 under L2-S20 only, DP-B
+giving them rounded with no paper named; a change point is an onset or release of an *eligible* note (line 393), so
+that Chew's onset boundaries are our change points holds only as a reading, eligibility not checked; and what
+condition (ii) implies for the supplied number of key changes and the closure assumption is a reading. The search of
+the sorting file and the edit list for "DP-E binds" and "unless DP-E" re-run: only N-83 (b)'s row and its re-check note
+(line 14316). None changed the alternatives; then the question was put.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. DP-E is a design statement of our current method, not a product-wide rule. A parallel method
+that decides the tonality apart from the chords is a candidate under §8.7, bound by the L2 publication contract under
+condition (i), so that its tonality changes only at its own span boundaries, and by condition (ii). N-83 (b) is listed
+in §8.7's paragraph as a candidate parallel method, not admitted; DP-E's text is unchanged; the research line beside
+DP-E stands as the edit list writes it.
+
+Owed as sorting work, not ruled here: N-83 (b)'s row (line 4326 of the sorting file) still reads "unless DP-E binds it"
+and "this question stays open", and calls the search "DP-E's rejected rival", which holds only for its being decided
+without the chords [reading]; its hand decision (`reading_pass/research_edit_list_hand_decisions.tsv`, line 60) calls
+the question pending. Both are corrected, former wordings kept, and the edit list regenerated.
+
+**Algorithm:** none. This files and amends documentation only: the status of one charter design point and the list in
+which a research row stands. The method currently decided: L2 decides the partition into spans, each span's tonality,
+its chord and each note's role in one reading (L2-S1); boundaries are L1's change points, decided together with the
+tonality and the chord (L2-S11); each span has exactly one tonality, changing only at a span boundary (L2-S16); the
+tonality terms read the chords the reading proposes and a recency-weighted account of the spelled scale degrees, not a
+global pitch-class profile (L2-S20).
+
+*Provenance:* the surface and its check delivered in chat at about 22:50 and 22:52 on 2026-12-10, resting on
+`FRAMEWORK.md` lines 393, 549 to 553, 1003, 1023 to 1025, 1093 to 1112 and 1177 to 1178, read at the file; L2-S11,
+L2-S14, L2-S16 and L2-S20 of `cowork_derived_specification_l2_2026_10_10.md`; the audit named above; the rows N-83, N-55
+and L2-03 in the sorting file at SHA-256 `983b6a72d8cbba58…`; and the hand decisions at `cfa985040d93ece6…`.
+
+## 2026-12-10, 23:02: whether the charter's DP-B binds every method (N-60 (b), the DP2 question)
+
+The surface delivered in chat at about 22:56 by the Cowork sitting started 2026-12-10 22:55 on
+`records/cowork/progress.md` ("Who does what", item 1): N-60 (b) of `reading_pass/research_sorting.md` (line 2797),
+attached to "the question whether the charter's design point DP2 … binds a parallel method" (hand decisions, line 51).
+The surface found that DP2 (`FRAMEWORK.md` line 2334) and §S4 (b) (line 2088) stand in Appendix B, the first-stage
+draft, "NEVER EDITED AFTER STAGE TWO OPENED", and that the governing design point is the charter's DP-B (§9, lines 1107
+to 1110, *"Divide by time scale: tonality first, then chord? … CHOSEN: no"*, its ground the measured 5-point tonality
+and 2-point chord cost of separating them, and C36), so the question was put of DP-B. The research's N-60 (b) is Noland
+and Sandler's 2006 hidden Markov model of key over ordered pairs of chords taken from hand-annotated transcriptions,
+inversions collapsed to root position (`C:\s\ms-antigravity\AUDIT_REPORT_019_Noland_Sandler_KeyHMM_2006.md`, lines 38,
+47, 48 and 166). The surface noted, as readings, that §8.6 (line 996) bars the hand-annotated chords as input and that
+§8.7's condition (ii) bars a parallel method at L2 from reading our method's chords, so such a method would decide its
+own chords first and then the tonality. A, a product-wide rule: N-60 (b) stays a published alternative beside DP-B, not
+in §8.7, the charter gets a sentence, its wording to be ruled, and N-58 is looked at again. B, a design statement of our
+method: N-60 (b) is listed in §8.7 as a candidate parallel method, not admitted, DP-B unchanged. Cowork recommended B.
+In the next turn (about 22:59) the surface was checked against its sources and four points corrected: the earlier
+rulings are five design points in four rulings (16:47 spelling and meter, 17:39 C-2, 22:44 DP-A, 22:54 DP-E), not 17:39
+for meter; DP-B gives 5 and 2 rounded, the 4.6 and 1.8 points being L2-S20's, with Rocher et al. 2010, Table 5; DP2
+itself names no paper, §S4 (b) (line 2089) names Noland and Sandler; "tested by measurement" is the user's position of
+2026-10-07, not §8.7's text. DP15 (line 2398) was confirmed as DP-O's first-stage counterpart (line 1255); the searches
+for "DP2" and "DP-B" in the sorting file, the edit list, the hand decisions and this log were re-run. None changed the
+alternatives; then the question was put.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. DP-B is a design statement of our current method, not a product-wide rule. A parallel method
+that decides the tonality after its own chords, or the chords after the tonality, is a candidate under §8.7, bound by
+the product-wide rules (among them §8.6) and by §8.7's conditions. N-60 (b) is listed in §8.7's paragraph as a candidate
+parallel method, not admitted; DP-B's text is unchanged; the research line beside DP-B stands.
+
+Owed as sorting work, not ruled here: N-60 (b)'s row (line 2797 of the sorting file) still reads "unless DP2 binds it",
+names DP2 and §S4 (b) where DP-B governs, and carries the pointer "as I-01 and I-02 (b) are", stale since 16:47; its
+hand decision (line 51) calls the question pending. The edit list writes research lines into Appendix B, which is never
+edited: under §S4 (b) (line 2088; N-58 and N-60 (b), hand decisions lines 50 and 88) and under DP15 (line 2398), whose
+charter counterparts are DP-B and DP-O. All are corrected, former wordings kept, and the edit list regenerated.
+
+**Algorithm:** none. This files and amends documentation only: the status of one charter design point and the list in
+which a research row stands. The method currently decided: L2 decides the partition into spans, each span's tonality,
+its chord and each note's role in one reading, the search's unit being the whole reading (L2-S1); where the boundaries
+fall is decided together with the tonality, the chord and the assignments, never before the chord or after it (L2-S11);
+each span has exactly one tonality, changing only at a span boundary (L2-S16); the tonality terms read the chords the
+reading proposes and a recency-weighted account of the spelled scale degrees, not a global pitch-class profile (L2-S20).
+
+*Provenance:* the surface and its check delivered in chat at about 22:56 and 22:59 on 2026-12-10, resting on
+`FRAMEWORK.md` lines 996, 1003, 1023 to 1025, 1107 to 1110, 1255, 1853 to 1878, 2088 to 2097, 2334 to 2337 and 2398,
+read at the file; L2-S1, L2-S11, L2-S16 and L2-S20 of `cowork_derived_specification_l2_2026_10_10.md`, read at the file;
+the audit named above; the rows N-58 and N-60 in the sorting file at SHA-256 `983b6a72d8cbba58…`; the edit list's
+lines 168 to 176 and 1689 to 1693; and the hand decisions at `cfa985040d93ece6…`.
+
+## 2026-12-11, 09:05: the untracked files of the ms-antigravity repository committed and pushed
+
+The question, put alone in chat at 08:46 on 2026-12-11 (progress file, "Next" item 3, its last sentence): should the
+dispatch for Claude Code commit the three folders `academia_chat_2026_12_04`, `academia_chat_2026_12_09` and
+`academia_chat_2026_12_09_2` in `C:\s\ms-antigravity` and push them to its own GitHub repository? The question noted
+that 53 PDF files under `external_documents/` are untracked there too and were not part of it. Three questions of the
+user's on what "untracked" means, and on the repository being a git repository of its own, were answered before he
+ruled: untracked means git has never been told to record the file and keeps no copy or history of it; it says nothing
+about whether the research has been read or used; the commit is made in the ms-antigravity repository and pushed to
+`slimvince/ms-antigravity`, not to this repository.
+
+**The user's words:** *"yes including what you say is untracked"*
+
+**What is ruled:** the dispatch commits every untracked file of the ms-antigravity repository, the three folders
+(183 files) and the 53 PDF files under `external_documents/` (236 files in all, counted by `git ls-files --others
+--exclude-standard` in that repository on 2026-12-11), in one commit there, and pushes it to its remote's `main`.
+Nothing tracked there is changed.
+
+**Algorithm:** none. This files records of the external research in its own repository; no specification text and no
+method is touched.
+
+*Provenance:* the question and the user's answer in chat on 2026-12-11 between 08:46 and 09:05; the ms-antigravity
+repository's file list read on the user's computer by the Cowork session started 08:46 that day.

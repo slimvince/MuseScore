@@ -1,0 +1,76 @@
+# Hand decisions for the measurement list: which rows need chapter 5's facts (ruling of 2026-12-09, 22:21).
+# Columns: row label (as in the list), chapter 5 facts (semicolon-separated, from the chapter's list), reason. A row not listed does not wait for chapter 5.
+T6 (b)	harmonic rhythm	[reading] the longest span a boundary set may hold is read from annotated chord durations
+L2-05 (a)	quality; bass note	[reading] in part: a factorized vocabulary is graded per field, quality and bass among them
+L2-05 (b)	quality; bass note	[reading] in part: as part (a)
+L2-09 (b)	calibration	the row is cross-method calibration
+L2-09a	calibration	the row is condition-specific confidence calibration
+C5 (a)	calibration	a calibrated portfolio is compared
+L2-12a	bass note	[reading] in part: the shared fields include the bass
+L2-19	harmonic rhythm	[reading] a chord's own length is the harmonic rhythm
+S1	figured bass	in part: the stratum names BCFB, a figured-bass corpus
+NC-01	cadence	in part: the corpus carries cadence information (reason)
+NC-04 (a)	cadence; phrase ends; sections	in part: cadence, phrase and form annotations (reason)
+NC-06 (a)	phrase ends; cadence	in part: phrase spans and cadence types (reason)
+NC-08	sections	in part: form annotations (reason)
+NC-12	sections	Taking-Form: form annotations, with L3-S24
+Beethoven form annotation check	sections	a check of form annotations, with L3-S24
+N-155	phrase ends; bass note	in part: phrase and inversion annotations (reason)
+N-169	cadence; phrase ends	in part: harmony, cadence and phrase checks (name)
+N-181	cadence; sections	cadence and sonata-form annotations (name)
+N-248	cadence	cadence annotations (name)
+N-250	cadence	in part: keys and cadences annotated (reason)
+N-160	cadence	a corpus of cadences (name)
+Kosar #155	cadence	in part: competing local keys and cadences (reason)
+BS-4 (a)	cadence; bass note	a cadential seam token and a bass factorization (name)
+BS-4 (c)	cadence; bass note	as part (a)
+I-03 (b)	phrase ends; cadence	[reading] in part: cadence and phrase onset proposals passed to L2 (reason)
+N-7 (b)	sections	[reading] its boundary votes from restatement are published as boundary evidence and graded as boundaries
+N-19	phrase ends	evidence of a phrase end (name)
+N-128	sections	the second group's onset is a section boundary
+N-129 (a)	sections	a supplied form cue
+N-136	bass note	in part: the comparison reports bass or inversion (reason); its boundaries are graded under M-S13 (ruling 2026-12-10, 18:34) [reading]
+N-143	cadence	closure readings, the cadence case (reason)
+N-236	calibration	the mass of rival readings checked against disagreement and held-out annotations
+N-48	calibration	a held-out calibration set
+N-231	calibration	[reading] pooling forms for the fitted weighing of readings, graded as calibration
+N-12	phrase ends	[reading] in part: grouping in Temperley's sense is phrase grouping
+N-238	sections	its reason reads it beside L3-S22: sections nest, consecutive restatements joined into a higher group
+N-53	phrase ends	the phrase model's rule weights (name)
+N-276	phrase ends; sections	boundaries from repetition graded against listeners' boundaries
+N-274	phrase ends	GTTM grouping annotations as ground truth
+N-247	bass note	annotated inversion against the lowest sounding pitch
+N-249	cadence; phrase ends	a cadence detector as phrase-end evidence
+N-61	phrase ends; cadence	surprise after a cadential arrival as phrase-end evidence
+N-62	quality	[reading] containment between labels such as E and E7 is a relation of qualities
+N-110	cadence	in part: the soprano's degree at a cadence; class New question, put to the user first
+N-65	sections	a section detector
+N-263	sections; cadence	formal boundaries in grading, and cadences at section boundaries
+N-91 (b)	sections	section evidence from repetition
+N-92 (b)	phrase ends	phrase-final evidence
+N-201	phrase ends	[reading] a token method's boundaries; N-279 names a learned phrase segmenter
+N-279	phrase ends	a learned phrase segmenter
+N-203	quality; bass note	root, extension and bass errors counted apart
+N-220	phrase ends; sections	a phrase end that is also a section end
+N-282	sections	a formal-boundary model
+N-286	phrase ends; cadence	the phrase and cadence layers of one annotation
+N-207	bass note	[reading] in part: a translation keeps sounding bass and omitted member
+N-208	cadence	cadence types in Byrd and Morley
+N-212 (a)	cadence; bass note	the lowest sounding pitch at final cadences
+N-102 (a)	cadence	a cadence proposed across intervening events
+N-198	quality; bass note	the order of filling root, quality and bass
+N-271	quality; bass note	full-chord figures: root, quality and inversion
+N-151	quality	[reading] results for common and rare chord kinds
+L2-19a/b	harmonic rhythm	[reading] as L2-19: duration-bearing harmony, a chord's own length
+P-H0	harmonic rhythm	[reading] the explicit-duration method: a chord's own length
+N-130	harmonic rhythm	[reading] duration factors compared: a chord's own length
+N-132	harmonic rhythm; calibration	[reading] duration-specific failures; its reason also reports calibration
+C1	quality; bass note	[reading] in part: factored chord fields against whole labels, graded per field
+L2-05a/b	quality; bass note	[reading] in part: as L2-05 (a)
+P-AF	quality; bass note	[reading] in part: whole-chord labels against factored fields, as C1
+N-209	phrase ends	tested on known phrase annotations, with L3-S14
+N-94 (b)	quality; bass note	[reading] in part: substitution weights distinguish changes of root, bass, consonance and mode, with N-203
+L2-12	bass note	[reading] in part: the same shared-field mapping as L2-12a
+N-297	phrase ends	[reading] phrase-boundary proposals graded against more than one analyst's boundaries (re-check of Batch 26, 2026-12-10)
+N-303	sections	[reading] the fit of L3's section-evidence weights and of the mass of its form-function names (re-check of Batch 26, 2026-12-10)
+N-16 (b)	cadence	[reading] the order of cadence types checked against the fitted cadence-type weights; class New question, filed as OQ-L3-17 (the rulings log, 2026-12-10, 22:12) (name)

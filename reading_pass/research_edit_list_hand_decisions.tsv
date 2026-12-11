@@ -1,0 +1,110 @@
+# label	clause prefix (start of the destination clause, as the sorting file has it)	decision	reason
+# decision: none | write:PLACE|PLACE | cand:parallel | cand:block, joined by " + "
+T3 (a)	beside `FRAMEWORK.md` §8.7, as I-01 (a) is	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design points being statements of our method (the rulings log, 2026-12-10, 16:47)
+T16 (b)	candidate parallel method P-A0 (24 keys	cand:parallel	C-9 is named inside a [reading] that did not exclude the method, not as a place
+T18	candidate parallel method P-A0 (no key-signature	cand:parallel	C-2 and §3.1 are named inside a [reading], not as places
+T19	beside `FRAMEWORK.md` §3.3	write:FRAMEWORK §3.3	a section of FRAMEWORK.md, no identifier
+T27 (b)	beside `FRAMEWORK.md` §8.7, as seed row T3	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Voice membership is given" being a statement of our method, as the record settles it (D-389 types an inferred line as a judgment and does not forbid it; L2-S24's entry of 2026-12-07 names stream inference a candidate method), reported to the user in chat 2026-12-10 before 17:30 and applied on his "continue" of 17:30
+T27 (b)	and pairing chord members into lines	none	continues the reason of the previous clause; L2-S24 is quoted, and is a place in the row's first clause
+T29 (d)	with T2 (b): role readings	none	a "New question" row: not written until the user rules it
+T30 (b)	measurement list: whether	none	a measurement-list clause; L2-S43 is named inside a [reading]
+P-M0 (b)	beside `FRAMEWORK.md` §8.7: the question	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Meter is given" being a statement of our method (the rulings log, 2026-12-10, 16:47); missed by the regeneration after that ruling, corrected 2026-12-10 as an error in the record
+P-GNN0 (b)	candidate parallel method P-GNN0	cand:parallel	listed, not admitted; DP-A, named in the clause, is ruled a design statement of our method (the rulings log, 2026-12-10, 22:44); DP-A is a place in the row's first clause
+L2-09 (a)	beside `FRAMEWORK.md` §8.7 and L2-S40	write:FRAMEWORK §8.7|L2-S40	a Confirmation placed beside §8.7 and L2-S40
+L2-10	beside `FRAMEWORK.md` §3.3	write:FRAMEWORK §3.3	a section of FRAMEWORK.md
+L2-10	kept out as a candidate parallel method	none	the row keeps it out of the candidates
+L2-15	beside the L0 contract's "Meter is given"	write:FRAMEWORK §5 L0 block	the design point "Meter is given" stands in §5's L0 block
+L2-09b	beside `FRAMEWORK.md` §8.7	write:FRAMEWORK §8.7	a Confirmation placed beside §8.7
+L2-20a/b	beside `FRAMEWORK.md` §8.7	write:FRAMEWORK §8.7	a Confirmation placed beside §8.7
+S6 (b)	beside `FRAMEWORK.md` §8.7: the method needs meter	write:FRAMEWORK §8.7	as T3 (a); S-12 is named in the reason
+BS-2 (b)	beside `FRAMEWORK.md` §8.7: the question	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design points being statements of our method (the rulings log, 2026-12-10, 16:47)
+BS-3 (b)	beside `FRAMEWORK.md` §8.7: the question	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design points being statements of our method (the rulings log, 2026-12-10, 16:47)
+I-01 (a)	beside L2-S10, whose ruling	write:L2-S10	L2-S10 is the place; §8.7 is named in the reason
+I-01 (a)	beside `FRAMEWORK.md` §8.7: the method needs	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design points being statements of our method (the rulings log, 2026-12-10, 16:47)
+I-02 (b)	beside `FRAMEWORK.md` §8.7: the method needs	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design points being statements of our method (the rulings log, 2026-12-10, 16:47)
+I-03 (b)	beside `FRAMEWORK.md` §8.7: admissible only	write:FRAMEWORK §8.7	placed beside §8.7 with its conditions; the row does not list it as a candidate
+I-06 (b)	beside `FRAMEWORK.md` §8.7: the method needs	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design points being statements of our method (the rulings log, 2026-12-10, 16:47)
+I-07	beside `FRAMEWORK.md` §5's boundary contract	write:FRAMEWORK §5 contract row L0 → L3	the row of §5's contract table
+I-07	beside the contract row L0 → voice-leading axis	write:FRAMEWORK §5 contract row L0 → voice-leading axis	the row of §5's contract table
+I-07	beside `FRAMEWORK.md` §8.7: the voice-crossing	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Voice membership is given" being a statement of our method, as the record settles it (D-389 types an inferred line as a judgment and does not forbid it; L2-S24's entry of 2026-12-07 names stream inference a candidate method), reported to the user in chat 2026-12-10 before 17:30 and applied on his "continue" of 17:30
+I-08 (a)	beside `FRAMEWORK.md` §8.4	write:FRAMEWORK §8.4	a section of FRAMEWORK.md
+I-08 (b)	beside `FRAMEWORK.md` §8.7's paragraph	write:FRAMEWORK §8.7	a Confirmation placed beside §8.7
+OD-6 (c)	beside `FRAMEWORK.md` §3.3	write:FRAMEWORK §3.3	a section of FRAMEWORK.md
+OD-6 (b)	beside L2-S38 and `FRAMEWORK.md` §3.3	write:L2-S38|FRAMEWORK §3.3	both named as places
+N-6	beside `FRAMEWORK.md` §8.7: the method infers	write:FRAMEWORK §8.7	as T3 (a); S-14 is named in the reason
+N-3	beside `FRAMEWORK.md` §5's L0 block	write:FRAMEWORK §5 L0 block|S-14	both named as places
+N-8 (b)	beside L2-S17 and beside C-2	write:L2-S17|FRAMEWORK C-2	the clause says C-2 of `FRAMEWORK.md` §2
+N-8 (b)	`FRAMEWORK.md` §8.7, as a candidate	cand:parallel	listed, not admitted; C-2 is named in the condition and is a place in the previous clause; the condition is settled: C-2 is a design statement of our method (the rulings log, 2026-12-10, 17:39)
+N-9	`FRAMEWORK.md` §8.7, as a candidate	cand:parallel	L2-S38 is named in a quotation that gives the reason
+N-11	beside S-34 and S-38	write:S-34|S-38|FRAMEWORK §5 L0 block	§5's L0 block named as a place, with its design point
+N-11	candidate parallel method under	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Meter is given" being a statement of our method (the rulings log, 2026-12-10, 16:47); missed by the regeneration after that ruling, corrected 2026-12-10 as an error in the record
+N-12	candidate parallel method under	write:FRAMEWORK §8.7	as N-11 (corrected after the fresh reader's check, H39)
+N-14	beside S-14 of the L0/L1	write:S-14|FRAMEWORK §5 L0 block	§5's L0 block named as a place, with its design point
+N-14	beside `FRAMEWORK.md` §8.7: spelling	write:FRAMEWORK §8.7	as T3 (a)
+N-15	beside S-34 and S-38	write:S-34|S-38|FRAMEWORK §5 L0 block|L3-S39	§5's L0 block named as a place, with its design point
+N-19	no candidate parallel method	none	the row excludes the method; S-2 is named in the reason
+N-24 (a)	beside `FRAMEWORK.md` §8.7 and beside C-9	write:FRAMEWORK §8.7|FRAMEWORK C-9	C-9 of FRAMEWORK.md (the axis file's C-n are comparison items of another kind)
+N-35	beside the L3 block of `FRAMEWORK.md` §5	write:FRAMEWORK §5 L3 block	a block of FRAMEWORK.md §5
+N-36	`FRAMEWORK.md` §8.7 as a building block	cand:block + write:DP-O	"with DP-O" names a place, as the re-check reads "with"
+N-49 (a)	beside L2 §0's term *Reading*	write:L2 §0 term Reading|L2-S8	the term's row in L2's §0 table
+N-60 (b)	candidate parallel method (tonality	cand:parallel	listed, not admitted; DP-B, named in the clause, is ruled a design statement of our method (the rulings log, 2026-12-10, 23:02); DP-B is a place in the previous clause
+N-69	beside the axis file's shape statement 4	write:Shape statement 4	a statement of the voice-leading axis file, no identifier
+N-70 (a)	`FRAMEWORK.md` §8.7, as a building block	cand:block + write:L2-S20	named as a place
+N-73	beside the axis file's shape statement 3	write:Shape statement 3	L2-S24 is named as the subject of the Status, not as a place
+N-73	`FRAMEWORK.md` §8.7, under the bars	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Voice membership is given" being a statement of our method, as the record settles it (D-389 types an inferred line as a judgment and does not forbid it; L2-S24's entry of 2026-12-07 names stream inference a candidate method), reported to the user in chat 2026-12-10 before 17:30 and applied on his "continue" of 17:30
+N-75	beside the axis file's shape statement 3	write:Shape statement 3	as N-73
+N-75	`FRAMEWORK.md` §8.7, under the bars	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Voice membership is given" being a statement of our method, as the record settles it (D-389 types an inferred line as a judgment and does not forbid it; L2-S24's entry of 2026-12-07 names stream inference a candidate method), reported to the user in chat 2026-12-10 before 17:30 and applied on his "continue" of 17:30
+N-277	beside L2-S24, at its entry	write:L2-S24|Shape statement 3	both named as places
+N-277	`FRAMEWORK.md` §8.7, under the bars	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Voice membership is given" being a statement of our method, as the record settles it (D-389 types an inferred line as a judgment and does not forbid it; L2-S24's entry of 2026-12-07 names stream inference a candidate method), reported to the user in chat 2026-12-10 before 17:30 and applied on his "continue" of 17:30
+N-83 (b)	candidate parallel method (the geometric	cand:parallel	listed, not admitted; DP-E, named in the clause, is ruled a design statement of our method (the rulings log, 2026-12-10, 22:54); DP-E is a place in the previous clause
+N-86	the comparison with harmonic boundaries	none	says where the comparison is carried; names no place for this row
+N-87	beside Shape statement 8	write:Shape statement 8	Shape statement 4 is named only for a declaration "if used"
+N-87	with Shape statement 3	write:Shape statement 3	"with" names a place, as the re-check reads "with"
+N-88 (a)	beside Shape statement 4	write:Shape statement 4	a statement of the voice-leading axis file
+N-92 (a)	beside L3-S8, with shape statement 4	write:L3-S8|Shape statement 4	"with" names a place
+N-100	with L2-S49 and `FRAMEWORK.md` §3.3	write:L2-S49|FRAMEWORK §3.3	both named as places
+N-108	DP-O of `FRAMEWORK.md`'s charter	write:DP-O	the place; the rest of the clause relays T29 (c)
+N-109	beside `FRAMEWORK.md` §3.3, as a published	write:FRAMEWORK §3.3|L2-S28|L2-S15	all named as places
+N-109	kept out as a candidate parallel method	none	the row keeps it out of the candidates
+N-109	measurement list (whether	none	a measurement-list clause; L2-S15 is named in its explanation and is a place in the earlier clause
+N-152	beside `FRAMEWORK.md` §8.7 [reading]	write:FRAMEWORK §8.7	placed beside §8.7
+N-157	beside NC-03 (a)	none	NC-03 (a) is a research row, not a place in our specifications
+N-199	measurement-design inputs	write:VC-2|Shape statement 8	both named as places
+N-213	beside L2-08	none	L2-08 is a research ledger building block, not a place in our specifications
+N-220	beside L3-S23, as a published alternative	write:L3-S23|Shape statement 8	"with" names a place
+N-224	beside shape statement 3	write:Shape statement 3	a statement of the voice-leading axis file
+N-252	with N-150	none	a "New question" row: not written until the user rules it
+N-260	beside the L1 charter's list of slices	write:FRAMEWORK §5 L1 block	L1's Publishes and Why a layer stand in §5's L1 block
+N-268	OQ-L2-1 of the L2 specification	write:OQ-L2-1|L2-S4	both named as places
+N-269	beside the L3 specification's added text	write:L3 added text, Ruling 1 part B	the added section of the L3 file
+N-278	beside N-248	none	N-248 is a research row, not a place in our specifications
+N-281	beside shape statement 3	write:Shape statement 3|S-28	both named as places
+N-287	beside S-2 of the L0/L1	write:S-2|FRAMEWORK §3.1|FRAMEWORK §8.6	all named as places
+N-287	no candidate parallel method	none	the row excludes the method
+NC-10 (b)	`FRAMEWORK.md` §3.1 named in the reason	none	the row says §3.1 is named in its reason, not as a place
+P-M0 (a)	`FRAMEWORK.md` §8.7 only through the redesign	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Meter is given" being a statement of our method (the rulings log, 2026-12-10, 16:47); missed by the regeneration after that ruling, corrected 2026-12-10 as an error in the record
+N-76	`FRAMEWORK.md` §8.7 only through the redesign	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Meter is given" being a statement of our method (the rulings log, 2026-12-10, 16:47); missed by the regeneration after that ruling, corrected 2026-12-10 as an error in the record
+N-58	`FRAMEWORK.md` §8.7 and DP-B of its charter	cand:parallel + write:DP-B	a candidate, and the charter's DP-B named as a place (§S4 (b), formerly named, is Appendix B's, never edited; the rulings log, 2026-12-10, 23:02)
+N-197	DP-N of `FRAMEWORK.md`'s charter stays open	none	says DP-N stays open; places nothing [reading]
+N-77	where its levels are read as meter	cand:block	a candidate building block entering only through a redesign of the layers (condition (iii)), the design point "Meter is given" being a statement of our method (the rulings log, 2026-12-10, 16:47); missed by the regeneration after that ruling, corrected 2026-12-10 as an error in the record
+OD-6 (c)	the same point as L2-10 (Batch 3)	none	as L2-10, whose row keeps it out of the candidates
+N-84 (a)	candidate parallel method (the scalar	cand:parallel	a parallel method; "building block" names its part (b), listed as a building block
+BS-5 (a)	`FRAMEWORK.md` §8.7, as an input representation	cand:block	an input representation of methods, not a method
+N-20	`FRAMEWORK.md` §8.7, as part of the publication	cand:block	a part of methods' publication, not a method
+N-22	`FRAMEWORK.md` §8.7, as part of P-N0's adapter	cand:block	a part of P-N0's adapter, not a method
+N-27	`FRAMEWORK.md` §8.7, as the explanatory output	cand:block	an output of a method, not a method
+N-176	standing file §6, measurement-design inputs, with BS-5 (b)	write:OQ-L2-9	OQ-L2-9's declared loss is named with "with"; L2-S24 and MP-5 are named only to say where the repair routes stand
+N-193	the measurement list (standing file §4), with its item	none	L2-S24 is named only inside the name of a measurement-list item, not as a place
+N-194	the measurement list (standing file §4), with its item	none	as N-193
+N-73	the measurement list (standing file §4), where stream	none	as N-193
+N-75	the measurement list (standing file §4), where stream	none	as N-193
+N-277	the measurement list (standing file §4), where stream	none	as N-193; L2-S24 is a place in the row's first clause
+N-224	the measurement list (standing file §4), as reference	none	as N-193
+N-256	with the standing file's Owed list, item 4	none	DP-O is named only inside the description of an Owed-list item; DP-O is a place in the row's other clause
+N-265	the measurement list (standing file §4), with ledger entries T27	none	as N-193
+N-197	beside M-S14 and M-S26	write:M-S14|M-S26	"DP-N row" names a row of the research file, not FRAMEWORK.md's DP-N (fresh reader's check, X1)
+L2-15	§8.7	cand:parallel	a candidate parallel method entering only through a redesign of the layers (condition (iii)), the design point "Meter is given" being a statement of our method (the rulings log, 2026-12-10, 16:47); missed by the regeneration after that ruling, corrected 2026-12-10 as an error in the record
+N-149	beside L2-S31 and its note	write:L2-S31	DP-O is named only inside the parentheses describing L2-S31's note (fresh reader's check, X3)
+N-91 (b)	beside L3-S23, as a published alternative	write:L3-S23|L2-S49	L3-S35 is named only inside the parentheses describing the alternative (fresh reader's check, X4)
+N-52 (a)	OQ-L3-5's answer, the restatement relation	write:OQ-L3-5	S-50 is named only inside the parentheses describing item 5 (found by a scan after the fresh reader's X1 to X4); part (b) places S-50
+N-16 (b)	measurement list, beside OQ-L3-11	none	a measurement-list clause of a New question row, not a research line; the question is filed as OQ-L3-17 (the rulings log, 2026-12-10, 22:12)

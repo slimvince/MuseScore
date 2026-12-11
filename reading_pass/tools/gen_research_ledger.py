@@ -38,10 +38,14 @@ records/cowork/rulings/cowork_rulings_2026_12_05_file_batches_check_sitting.md):
 header row begins "| New item |", inside a "## Batch" section of reading_pass/research_sorting.md. Its first
 cell is the identifier N-<n> (N-1 to N-219 are the numbering of the merged list of new items Codex drafted; N-220
 was added by the user's ruling "A" of 2026-12-05, 21:22, for a point that list does not name, Ruling 1 of
-records/cowork/rulings/cowork_rulings_2026_12_05_file_26_point_sitting.md; any further number needs the
-user's ruling the same way), its third cell the research file and line in backticks.
+records/cowork/rulings/cowork_rulings_2026_12_05_file_26_point_sitting.md; numbers from N-221 on are
+given in order to new items found by the re-check of the research sorting, by the user's ruling "A" of
+2026-12-10, 08:18, in records/cowork/rulings/cowork_rulings_log.md), its third cell the research file and
+line in backticks.
 (Former wording of the sentence, kept: "Its first cell is the identifier N-<n> (the numbering of the merged list
-of new items Codex drafted), its third cell the research file and line in backticks.") It STOPS if an identifier is given twice, if the file is not tracked
+of new items Codex drafted), its third cell the research file and line in backticks.")
+(Former wording of the parenthesis's end, kept, 2026-12-10: "; any further number needs the user's ruling the
+same way)".) It STOPS if an identifier is given twice, if the file is not tracked
 by the research repository or not named on that section's "## Batch" heading, or if the line is past the
 end of the file (stage every such file).
 

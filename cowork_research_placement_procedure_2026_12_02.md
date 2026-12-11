@@ -75,6 +75,12 @@ workflow; both; measurement only; outside our layers.
 | Outside our layers | Not about what our layers do | Kept in the ledger, the reason written |
 | Not yet sorted | Not yet read | Counted; blocks the gate of step 5 |
 
+*Staleness fix, 2026-12-10 (the user's rule of 2026-09-22), the table above kept as it stood:* for the writing of the
+sorted rows into the specifications, the row "Alternative path or building block" is overtaken by the ruling of
+2026-12-09, 22:21, which adopted "alternatives as candidate parallel methods": such a row is listed in `FRAMEWORK.md`
+§8.7 as a candidate, not admitted, and admitting one is a separate ruling that changes the algorithm. The form of the
+written lines is the ruling of 2026-12-10, 15:55 (`records/cowork/rulings/cowork_rulings_log.md`).
+
 ## 4. Retirement (Ruling 3 of the parallel-paths record)
 
 A building block, or a whole path of them, is scrapped when it is shown never to do inference better than the

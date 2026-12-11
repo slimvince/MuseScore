@@ -55,8 +55,8 @@
 - paper example lead: 4
 - proposal named in the research inventory: 1
 - owner decision: 8
-- new item, from a file batch: 212
-- total entries: 375; not yet sorted: 375
+- new item, from a file batch: 296
+- total entries: 459; not yet sorted: 459
 
 ## Entries
 
@@ -225,8 +225,11 @@
 | OD-4 | owner decision | Role Inventory | `PX0_OWNER_DECISION_OD4_ROLE_INVENTORY_2026_11_21.md:1` | Not yet sorted | |
 | OD-5 | owner decision | Role-Free Baseline Identification and Re-use | `PX0_OWNER_DECISION_OD5_ROLE_FREE_BASELINE_2026_11_23.md:1` | Not yet sorted | |
 | OD-6 | owner decision | Prior Shares | `PX0_OWNER_DECISION_OD6_PRIOR_SHARES_2026_11_21.md:1` | Not yet sorted | |
+| N-232 | new item, from a file batch | A rule or pattern inventory kept from being a hard gate without validation | `PHASE6_ATOMIC_COMPONENT_REGISTRY.md:94` | Not yet sorted | |
 | N-216 | new item, from a file batch | A mode baseline with the tonic supplied | `AUDIT_REPORT_056_NavarroCaceres_2024.md:30` | Not yet sorted | |
 | N-104 | new item, from a file batch | Chord-aware modal features | `AUDIT_REPORT_056_NavarroCaceres_2024.md:30` | Not yet sorted | |
+| N-233 | new item, from a file batch | Weighting pitch classes by duration, reported not to improve mode classification (relayed) | `AUDIT_REPORT_056_NavarroCaceres_2024.md:16` | Not yet sorted | |
+| N-234 | new item, from a file batch | A corpus of 23,636 Irish folk tunes with labels in four modes (relayed) | `AUDIT_REPORT_056_NavarroCaceres_2024.md:16` | Not yet sorted | |
 | N-6 | new item, from a file batch | A spelling provider from pitch numbers, with a minimal-accidental fallback | `CATALOG_ENHANCEMENT_FRAMEWORK.md:142` | Not yet sorted | |
 | N-7 | new item, from a file batch | Start-weighted motif restatement and boundary votes | `CATALOG_ENHANCEMENT_FRAMEWORK.md:150` | Not yet sorted | |
 | N-8 | new item, from a file batch | A key-signature prior conditioned by historical period | `CATALOG_ENHANCEMENT_FRAMEWORK.md:163` | Not yet sorted | |
@@ -267,6 +270,7 @@
 | N-140 | new item, from a file batch | A root-and-span candidate supplier for the functional rule method, measured by its candid… | `PHASE6_PT0_PR0_TRANSPARENT_ROUTE_DISTINCTION_2026_11_19.md:36` | Not yet sorted | |
 | N-141 | new item, from a file batch | Six protected cases for the bounded search of note obligations | `PHASE6_PX0_CANDIDATE_SPECIFICATION_FROZEN_2026_11_23.md:283` | Not yet sorted | |
 | N-142 | new item, from a file batch | What a change of role prior shares preserves: harmonic mass, classes and witnesses tested… | `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_4_DRAFT_2026_11_21.md:295` | Not yet sorted | |
+| N-221 | new item, from a file batch | A fitting objective summed over every analysis consistent with the annotation, unobserved… | `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_2026_11_19.md:67` | Not yet sorted | |
 | N-24 | new item, from a file batch | Readings of different methods grouped by the musical claims they make, each kept whole an… | `PHASE6_SELECTION_EQUIVALENCE_AND_BOUNDARY_CASE_2026_11_19.md:38` | Not yet sorted | |
 | N-25 | new item, from a file batch | A ranking explained by putting the rival reading in its place while the observations stay… | `PHASE6_SHARED_EVIDENCE_IN_PASSAGE_RANKING.md:22` | Not yet sorted | |
 | N-26 | new item, from a file batch | Wider tonal vocabularies: named modes, learned mode classes, and an account that keeps a… | `PHASE6_TONAL_CONTEXT_AND_MODE_ALTERNATIVES_2026_11_27.md:34` | Not yet sorted | |
@@ -277,15 +281,19 @@
 | N-147 | new item, from a file batch | Centre and mode tested apart: one collection with two candidate centres, one centre with… | `PHASE6_TONAL_CONTEXT_AND_MODE_ALTERNATIVES_2026_11_27.md:19` | Not yet sorted | |
 | N-148 | new item, from a file batch | Rotated mode profiles against profiles fitted for each tonic, and the repertoire that sup… | `PHASE6_TONAL_CONTEXT_AND_MODE_ALTERNATIVES_2026_11_27.md:40` | Not yet sorted | |
 | N-149 | new item, from a file batch | A predictor's worth measured at real chord changes, apart from the instants where the lab… | `RESEARCH_PAPER_INTAKE_2026_11_27_AFTERNOON.md:65` | Not yet sorted | |
-| N-150 | new item, from a file batch | Key results reported apart for major and minor, and for a global key, a modulation and a… | `RESEARCH_PAPER_INTAKE_2026_11_27_AFTERNOON.md:67` | Not yet sorted | |
+| N-150 | new item, from a file batch | Key results reported apart for major and minor, and for a global key and a modulation | `RESEARCH_PAPER_INTAKE_2026_11_27_AFTERNOON.md:67` | Not yet sorted | |
 | N-151 | new item, from a file batch | Results for common and rare chord kinds reported apart, the training distribution kept ap… | `RESEARCH_PAPER_INTAKE_2026_11_27_AFTERNOON.md:101` | Not yet sorted | |
 | N-152 | new item, from a file batch | Whether methods make the same errors, checked before their readings are combined | `RESEARCH_PAPER_INTAKE_2026_11_27_AFTERNOON.md:82` | Not yet sorted | |
 | N-153 | new item, from a file batch | A gapped pattern match explained by its voices, its distance and what it skipped | `RESEARCH_PAPER_INTAKE_2026_11_27_AFTERNOON.md:105` | Not yet sorted | |
+| N-222 | new item, from a file batch | A causal sliding-window pitch-context fallback for streaming input, degrading gracefully | `ROADMAP_MASTER_SYNTHESIS_AND_DISQUALIFICATION.md:99` | Not yet sorted | |
+| N-304 | new item, from a file batch | A tree edit distance (APTED) as the grading measure for an L3 reduction tree against a re… | `ROADMAP_MASTER_SYNTHESIS_AND_DISQUALIFICATION.md:61` | Not yet sorted | |
 | N-28 | new item, from a file batch | The source of a mechanism kept apart from the score evidence for a reading | `USER_RULING_METHOD_AND_RESEARCH_PROVENANCE_2026_11_19.md:26` | Not yet sorted | |
 | N-154 | new item, from a file batch | Textbook excerpts annotated for both modulation and tonicization, as a test of applied ch… | `SOFTWARE_AND_BENCHMARK_REGISTRY.md:82` | Not yet sorted | |
 | N-155 | new item, from a file batch | Beethoven sonata functional-harmony annotations checked for which fields they carry befor… | `SOFTWARE_AND_BENCHMARK_REGISTRY.md:74` | Not yet sorted | |
 | N-156 | new item, from a file batch | A published local- and global-key implementation kept as a possible comparator | `SOFTWARE_AND_BENCHMARK_REGISTRY.md:164` | Not yet sorted | |
-| N-157 | new item, from a file batch | Note-role labels made by several students on three Bach chorales, in an interactive melod… | `ASTRA_INDEPENDENT_CORPUS_DISCOVERY_REVIEW_2026_11_19.md:79` | Not yet sorted | |
+| N-235 | new item, from a file batch | A published segmental semi-CRF implementation for chord segmentation and recognition, kep… | `SOFTWARE_AND_BENCHMARK_REGISTRY.md:46` | Not yet sorted | |
+| N-236 | new item, from a file batch | The mass of rival readings checked against where annotators disagree, as well as against… | `USER_RULING_ANALYSIS_SCOPE_AND_ALTERNATIVES_2026_11_18.md:56` | Not yet sorted | |
+| N-157 | new item, from a file batch | Note-role labels on Bach chorales in an interactive melodic-analysis study: nine tagged b… | `ASTRA_INDEPENDENT_CORPUS_DISCOVERY_REVIEW_2026_11_19.md:79` | Not yet sorted | |
 | N-158 | new item, from a file batch | Score files with an expected melodic analysis, in the test suite of a published melodic-a… | `ASTRA_INDEPENDENT_CORPUS_DISCOVERY_REVIEW_2026_11_19.md:87` | Not yet sorted | |
 | N-159 | new item, from a file batch | Two notated passages from a theory textbook, with answers that locate Roman numerals and… | `ASTRA_INDEPENDENT_CORPUS_DISCOVERY_REVIEW_2026_11_19.md:93` | Not yet sorted | |
 | N-160 | new item, from a file batch | A corpus of over a thousand hand-encoded cadences, eighteenth and nineteenth century, a l… | `ASTRA_INDEPENDENT_CORPUS_DISCOVERY_REVIEW_2026_11_19.md:97` | Not yet sorted | |
@@ -293,9 +301,13 @@
 | N-29 | new item, from a file batch | The largest reduction two passages share, as evidence that one restates the other | `AUDIT_REPORT_052_Tojo_Hirata_2013_2016_Tree_Distance.md:111` | Not yet sorted | |
 | N-30 | new item, from a file batch | Repetitions proposed by pattern matching, then kept only if their reductions agree | `AUDIT_REPORT_052_Tojo_Hirata_2013_2016_Tree_Distance.md:113` | Not yet sorted | |
 | N-31 | new item, from a file batch | Cambouropoulos's pattern-matching algorithm as the finder of parallel passages | `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md:107` | Not yet sorted | |
-| N-32 | new item, from a file batch | Boundary evidence from repetition counted at a pattern's start only, grounded in compress… | `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md:109` | Not yet sorted | |
+| N-32 | new item, from a file batch | Boundary evidence from repetition counted at a pattern's start only, grounded in Temperle… | `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md:109` | Not yet sorted | |
 | N-11 | new item, from a file batch | The metrical period inferred from the distance between repetitions | `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md:110` | Not yet sorted | |
 | N-12 | new item, from a file batch | Metrical phase and grouping decided together, with two priors from Temperley as transitio… | `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md:115` | Not yet sorted | |
+| N-240 | new item, from a file batch | Chord boundaries predicted in the same network and fed to the label layers, as support fo… | `AUDIT_REPORT_013_Chen_Su_HarmonyTransformer_2019_2021.md:112` | Not yet sorted | |
+| N-237 | new item, from a file batch | A restatement similarity measure compared with listeners' similarity ratings of a theme a… | `AUDIT_REPORT_052_Tojo_Hirata_2013_2016_Tree_Distance.md:64` | Not yet sorted | |
+| N-238 | new item, from a file batch | Consecutive restatements of a motive joined into one higher group (Temperley's Motivic Si… | `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md:19` | Not yet sorted | |
+| N-239 | new item, from a file batch | A passage whose heard downbeat moves away from the notated one through parallelism, as a… | `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md:94` | Not yet sorted | |
 | N-33 | new item, from a file batch | A dominant resolution admitted only from a metrically weaker to a stronger position | `AUDIT_REPORT_060_Choi_2011_Optimal_Tonality_Segmentation.md:120` | Not yet sorted | |
 | N-34 | new item, from a file batch | Transition and modulation costs fitted on annotated corpora instead of hand-set | `AUDIT_REPORT_060_Choi_2011_Optimal_Tonality_Segmentation.md:126` | Not yet sorted | |
 | N-35 | new item, from a file batch | A single contrapuntal reduction tree built at L3 on the settled harmonic reading | `AUDIT_REPORT_061_Marsden_2010_Schenkerian_Reduction_Parser.md:197` | Not yet sorted | |
@@ -307,10 +319,14 @@
 | N-40 | new item, from a file batch | One tonic span across a passing V4/3 and a voice exchange, kept as a rival reading | `AUDIT_REPORT_065_Garcia_2021_Harmonic_Analysis_in_Practice.md:119` | Not yet sorted | |
 | N-14 | new item, from a file batch | A diminished seventh respelled at L0 from its resolution | `AUDIT_REPORT_065_Garcia_2021_Harmonic_Analysis_in_Practice.md:131` | Not yet sorted | |
 | N-41 | new item, from a file batch | No functional label forced on a chord of a regular sequence | `AUDIT_REPORT_065_Garcia_2021_Harmonic_Analysis_in_Practice.md:162` | Not yet sorted | |
-| N-42 | new item, from a file batch | How an event sounding in two spans is counted in the content term: its attack once, its d… | `PHASE6_FOCUSED_DESIGN_REVIEW_PB0_PJ0_2026_12_02.md:21` | Not yet sorted | |
+| N-241 | new item, from a file batch | An exact branch-and-bound search of the trellis (CarpeDiem) | `AUDIT_REPORT_062_Radicioni_Esposito_2010_BREVE_BaCh_Benchmark.md:20` | Not yet sorted | |
+| N-242 | new item, from a file batch | Every feature weight fitted by an error-driven, discriminative perceptron update (HMPerce… | `AUDIT_REPORT_062_Radicioni_Esposito_2010_BREVE_BaCh_Benchmark.md:169` | Not yet sorted | |
+| N-243 | new item, from a file batch | An applied chord and a chromatic diminished seventh labeled from how they resolve | `AUDIT_REPORT_065_Garcia_2021_Harmonic_Analysis_in_Practice.md:127` | Not yet sorted | |
+| N-42 | new item, from a file batch | How an event sounding in two spans is counted in the candidate score's terms: its attack… | `PHASE6_FOCUSED_DESIGN_REVIEW_PB0_PJ0_2026_12_02.md:21` | Not yet sorted | |
 | N-43 | new item, from a file batch | A note carried across a harmonic boundary, its preparation and resolution judged by the h… | `PHASE6_FOCUSED_DESIGN_REVIEW_PB0_PJ0_2026_12_02.md:23` | Not yet sorted | |
 | N-44 | new item, from a file batch | A structural cue read once from the score, with its uncertainty, conditioning the harmoni… | `PHASE6_FOCUSED_DESIGN_REVIEW_PB0_PJ0_2026_12_02.md:36` | Not yet sorted | |
 | N-161 | new item, from a file batch | A parser that only distributes probability over trees given a harmonic reading leaves the… | `PHASE6_FOCUSED_DESIGN_REVIEW_PB0_PJ0_2026_12_02.md:39` | Not yet sorted | |
+| N-244 | new item, from a file batch | Whether the span content term is normalised for the number of sounding events, so that it… | `INDEPENDENT_REVIEW_PA0_C0_BASELINE_CONFIGURATION_2026_11_23.md:120` | Not yet sorted | |
 | N-45 | new item, from a file batch | A span model trained with a frame-level objective beside the segmental one, so that no un… | `PHASE6_NON_MUSIC_ALGORITHMIC_TRANSFER_SEARCH_2026_11_18.md:23` | Not yet sorted | |
 | N-46 | new item, from a file batch | One chain of harmony spans and one or more chains of note roles, each with durations, cou… | `PHASE6_NON_MUSIC_ALGORITHMIC_TRANSFER_SEARCH_2026_11_18.md:25` | Not yet sorted | |
 | N-47 | new item, from a file batch | The decoder made differentiable by smoothing its recurrence, so that compatibility factor… | `PHASE6_NON_MUSIC_ALGORITHMIC_TRANSFER_SEARCH_2026_11_18.md:46` | Not yet sorted | |
@@ -329,7 +345,7 @@
 | N-51 | new item, from a file batch | A term or state that distinguishes a longer progression, so that a pair's value can depen… | `PHASE6_PROGRESSION_KNOWLEDGE_IN_PASSAGE_INFERENCE.md:17` | Not yet sorted | |
 | N-115 | new item, from a file batch | A linear filter pass over spans and exact decoding of those kept prove neither a linear t… | `PHASE6_WIDER_DECISION_PRESERVATION_AUDIT_2026_11_26.md:22` | Not yet sorted | |
 | N-170 | new item, from a file batch | A repeated figure whose match runs across the disputed link, judged apart from interval s… | `PHASE6_WORKED_CHECK_BWV846_FIGURE_ACROSS_VOICE_LINK.md:28` | Not yet sorted | |
-| N-171 | new item, from a file batch | A recurring subject that lies wholly after the disputed link scores the same for either p… | `PHASE6_WORKED_CHECK_BWV846_SUBJECT_AND_VOICE.md:34` | Not yet sorted | |
+| N-171 | new item, from a file batch | A recurring subject that lies wholly after the disputed link scores the same for either p… | `PHASE6_WORKED_CHECK_BWV846_SUBJECT_AND_VOICE.md:36` | Not yet sorted | |
 | N-172 | new item, from a file batch | A written voice crossing that the pairing of least total motion would undo, kept as a cou… | `PHASE6_WORKED_CHECK_BWV853_CROSSING_AND_RECURRENCE.md:24` | Not yet sorted | |
 | N-173 | new item, from a file batch | A check that inspects a note's named role and its neighbours, since the chord and the tot… | `PHASE6_WORKED_CHECK_BWV853_NEIGHBOUR_OR_PASSING.md:24` | Not yet sorted | |
 | N-174 | new item, from a file batch | A note's role checked for each pairing of harmony and voice link, a chord member earning… | `PHASE6_WORKED_CHECK_BWV853_TWO_HARMONIES.md:18` | Not yet sorted | |
@@ -338,15 +354,19 @@
 | N-15 | new item, from a file batch | Repetitions detected at L3 fed back into L1 to settle the metrical phase and the downbeat | `SECOND_OPINION_001_Thematic_Parallelism_OQ_L3_5.md:65` | Not yet sorted | |
 | N-52 | new item, from a file batch | Restatements searched at two scales: within a short window, and between phrase heads acro… | `SECOND_OPINION_001_Thematic_Parallelism_OQ_L3_5.md:45` | Not yet sorted | |
 | N-53 | new item, from a file batch | The phrase model's rule weights conditioned on measured local texture: tempo variance, no… | `SECOND_OPINION_001_Thematic_Parallelism_OQ_L3_5.md:56` | Not yet sorted | |
-| N-54 | new item, from a file batch | A restatement alphabet of coupled interval and duration-ratio pairs, thirds belonging to… | `SECOND_OPINION_001_Thematic_Parallelism_OQ_L3_5.md:76` | Not yet sorted | |
+| N-54 | new item, from a file batch | A restatement alphabet of coupled interval and inter-onset-ratio pairs, thirds belonging… | `SECOND_OPINION_001_Thematic_Parallelism_OQ_L3_5.md:76` | Not yet sorted | |
 | N-177 | new item, from a file batch | Boundaries checked on unsegmented scores, not only labels checked on slices supplied | `SECOND_OPINION_002_Scoped_Constrained_Joint_Inference.md:115` | Not yet sorted | |
 | N-178 | new item, from a file batch | How many key changes the modular method's fifths cap excludes | `AUDIT_REPORT_001_McLeod_Rohrmeier_2021.md:588` | Not yet sorted | |
 | N-179 | new item, from a file batch | How far the modular method's key accuracy depends on one grid-searched scale factor | `AUDIT_REPORT_001_McLeod_Rohrmeier_2021.md:548` | Not yet sorted | |
-| N-55 | new item, from a file batch | Tonality and chord boundaries decoded by nested or coupled segmental decoders, so the two… | `AUDIT_REPORT_003_Yang_Cwitkowitz_Duan_2023.md:136` | Not yet sorted | |
+| N-55 | new item, from a file batch | Tonality regions decoded as nests of chord spans (nested segmental decoders), in place of… | `AUDIT_REPORT_003_Yang_Cwitkowitz_Duan_2023.md:136` | Not yet sorted | |
 | N-56 | new item, from a file batch | A fixed chord decorated afterwards with its alterations and suspensions, as a baseline | `AUDIT_REPORT_004_McLeod_Rohrmeier_2024.md:120` | Not yet sorted | |
 | N-180 | new item, from a file batch | Parse coverage and time reported beside accuracy, on clean chord labels and on note input… | `AUDIT_REPORT_007_GranrothWilding_2013_PhD.md:130` | Not yet sorted | |
 | N-181 | new item, from a file batch | Cadence and sonata-form annotations of Mozart's string quartets, as a reference for caden… | `AUDIT_REPORT_011_Karystinaios_AnalysisGNN_2025.md:106` | Not yet sorted | |
 | N-182 | new item, from a file batch | Whether fitting on several corpora pooled, against one, changes accuracy on a corpus not… | `AUDIT_REPORT_011_Karystinaios_AnalysisGNN_2025.md:125` | Not yet sorted | |
+| N-245 | new item, from a file batch | A joint evaluation of segmentation and parsing, as a protocol for grading chord spans and… | `AUDIT_REPORT_007_GranrothWilding_2013_PhD.md:113` | Not yet sorted | |
+| N-246 | new item, from a file batch | Synthetic training examples, transposed copies and textures generated from annotations, i… | `AUDIT_REPORT_008_NapolesLopez_AugmentedNet_2021.md:99` | Not yet sorted | |
+| N-247 | new item, from a file batch | A recorded case where the annotated inversion and the lowest sounding pitch disagree: Hay… | `AUDIT_REPORT_009_Karystinaios_ChordGNN_2023.md:83` | Not yet sorted | |
+| N-248 | new item, from a file batch | Cadence annotations of Bach's fugues (Well-Tempered Clavier, Book I) and of Haydn's quart… | `AUDIT_REPORT_011_Karystinaios_AnalysisGNN_2025.md:54` | Not yet sorted | |
 | N-57 | new item, from a file batch | A progression term over distinct chords, with duration carried apart | `AUDIT_REPORT_014_Korzeniowski_Widmer_DurationLM_2018.md:114` | Not yet sorted | |
 | N-183 | new item, from a file batch | The KSN functional-harmony annotation database, as a corpus lead | `AUDIT_REPORT_015_Chen_Su_BPSFH_MTL_2018.md:101` | Not yet sorted | |
 | N-5 | new item, from a file batch | Phrase context to tell a half cadence from a prolonged dominant | `AUDIT_REPORT_016_Bigo_CadenceDetection_2018.md:146` | Not yet sorted | |
@@ -354,6 +374,10 @@
 | N-58 | new item, from a file batch | A tonality-only decoder over beats, as a transparent reference | `AUDIT_REPORT_018_Feisthauer_KeysModulations_2020.md:206` | Not yet sorted | |
 | N-59 | new item, from a file batch | Emission terms fixed or fitted on labelled music, never re-estimated without labels | `AUDIT_REPORT_019_Noland_Sandler_KeyHMM_2006.md:161` | Not yet sorted | |
 | N-60 | new item, from a file batch | An ordered pair of chords as evidence for the tonality | `AUDIT_REPORT_019_Noland_Sandler_KeyHMM_2006.md:166` | Not yet sorted | |
+| N-249 | new item, from a file batch | A cadence detector reading local score features without any harmonic analysis, as evidenc… | `AUDIT_REPORT_016_Bigo_CadenceDetection_2018.md:144` | Not yet sorted | |
+| N-250 | new item, from a file batch | Key and modulation annotations of 38 Mozart string-quartet movements, with full pitch spe… | `AUDIT_REPORT_018_Feisthauer_KeysModulations_2020.md:96` | Not yet sorted | |
+| N-251 | new item, from a file batch | Krumhansl's probe-tone inter-key correlations as the space of a tonality-change cost | `AUDIT_REPORT_019_Noland_Sandler_KeyHMM_2006.md:59` | Not yet sorted | |
+| N-252 | new item, from a file batch | One overall key for a piece, taken from the tonality masses summed over its whole length | `AUDIT_REPORT_019_Noland_Sandler_KeyHMM_2006.md:85` | Not yet sorted | |
 | N-61 | new item, from a file batch | The rise in surprise after a cadential arrival, as phrase-end evidence | `AUDIT_REPORT_021_Sears_CadenceExpectations_2018.md:153` | Not yet sorted | |
 | N-16 | new item, from a file batch | The prospective-schemas order of cadential closure | `AUDIT_REPORT_021_Sears_CadenceExpectations_2018.md:154` | Not yet sorted | |
 | N-62 | new item, from a file batch | Containment between chord labels, carried into the vocabulary and the transitions | `AUDIT_REPORT_022_Humphrey_Bello_ACEInsights_2015.md:159` | Not yet sorted | |
@@ -362,20 +386,32 @@
 | N-186 | new item, from a file batch | Agreement among annotators compared on the same pieces before a model's score is read as… | `AUDIT_REPORT_024_Koops_AnnotatorSubjectivity_2017.md:98` | Not yet sorted | |
 | N-109 | new item, from a file batch | An analyst's switch for whether a moving bass starts a new harmony | `AUDIT_REPORT_024_Koops_AnnotatorSubjectivity_2017.md:113` | Not yet sorted | |
 | N-187 | new item, from a file batch | A check that fitted weights do not exploit weaknesses of the graded measure | `AUDIT_REPORT_025_Och_2003.md:108` | Not yet sorted | |
-| N-110 | new item, from a file batch | The soprano's scale degree at a cadence, re-read across a modulation, as evidence for whi… | `AUDIT_REPORT_034_deClercq_2015.md:81` | Not yet sorted | |
+| N-253 | new item, from a file batch | Sounding verticals encoded as chromatic scale degrees over the local tonic, the bass's de… | `AUDIT_REPORT_021_Sears_CadenceExpectations_2018.md:159` | Not yet sorted | |
+| N-254 | new item, from a file batch | Agreement among annotators measured per axis with a chance-corrected statistic and its re… | `AUDIT_REPORT_024_Koops_AnnotatorSubjectivity_2017.md:72` | Not yet sorted | |
+| N-110 | new item, from a file batch | The soprano's scale degree at a cadence (in our layers, the highest sounding pitch's), re… | `AUDIT_REPORT_034_deClercq_2015.md:81` | Not yet sorted | |
+| N-255 | new item, from a file batch | Machine-learned chord labelers fitted on the labels of a rule-based analyzer, then refine… | `AUDIT_REPORT_030_Condit_Schultz_Ju_Fujinaga_2018.md:84` | Not yet sorted | |
+| N-256 | new item, from a file batch | Chord categories learned from co-occurrence that match tonic, subdominant and dominant at… | `AUDIT_REPORT_032_Jacoby_Tishby_Tymoczko_2015.md:59` | Not yet sorted | |
+| N-257 | new item, from a file batch | Modulations located at cadences in the chorales, as support for a tonality change located… | `AUDIT_REPORT_034_deClercq_2015.md:72` | Not yet sorted | |
 | N-64 | new item, from a file batch | Non-chord tones tagged by rules before the harmony, the conflicting ones settled after th… | `AUDIT_REPORT_038_Illescas_Rizo_Inesta_2007.md:88` | Not yet sorted | |
 | N-188 | new item, from a file batch | Taube's Music Theory Workbench as a published comparator for chorale analysis | `AUDIT_REPORT_038_Illescas_Rizo_Inesta_2007.md:75` | Not yet sorted | |
 | N-65 | new item, from a file batch | A section detector reading chord sequences alone, as a rival to L3-S23's four families | `AUDIT_REPORT_039_Lazzari_2022.md:56` | Not yet sorted | |
+| N-258 | new item, from a file batch | Tonality, chord and function decided together by one dynamic-programming search over a la… | `AUDIT_REPORT_038_Illescas_Rizo_Inesta_2007.md:57` | Not yet sorted | |
+| N-259 | new item, from a file batch | Ten readings of one chord progression published as an unranked, unweighted set, as an ill… | `AUDIT_REPORT_039_Lazzari_2022.md:54` | Not yet sorted | |
+| N-260 | new item, from a file batch | Slices opened at every note onset, in a corpus study of the Bach chorales, as support for… | `AUDIT_REPORT_041_Rohrmeier_2006.md:55` | Not yet sorted | |
 | N-189 | new item, from a file batch | How much annotated music generative and constrained discriminative chord models each need… | `AUDIT_REPORT_043_Burgoyne_et_al_2007.md:121` | Not yet sorted | |
 | N-190 | new item, from a file batch | Early removal of notes as an arm beside post-decode explanation and roles inside the deco… | `AUDIT_REPORT_044_Hu_Arthur_2021.md:107` | Not yet sorted | |
 | N-66 | new item, from a file batch | A cheap first decoding that removes the chords it does not output from the full search | `AUDIT_REPORT_045_Ni_et_al_2012.md:82` | Not yet sorted | |
+| N-261 | new item, from a file batch | Evaluation held out by whole piece, never on the pieces a model was fitted on | `AUDIT_REPORT_043_Burgoyne_et_al_2007.md:90` | Not yet sorted | |
+| N-262 | new item, from a file batch | A term on the bass's own motion from one beat to the next, beside the term on the bass gi… | `AUDIT_REPORT_045_Ni_et_al_2012.md:29` | Not yet sorted | |
 | N-67 | new item, from a file batch | Separate forward and backward masked self-attention as the encoder of a learned chord sco… | `AUDIT_REPORT_066_Jonggwon_Park_2019_BiDirectional_Transformer_Chord_Recognition.md:161` | Not yet sorted | |
 | N-68 | new item, from a file batch | Chord boundaries left to emerge from attention, compared with spans enumerated and scored… | `AUDIT_REPORT_066_Jonggwon_Park_2019_BiDirectional_Transformer_Chord_Recognition.md:162` | Not yet sorted | |
 | N-191 | new item, from a file batch | Root coherence, the root a method predicts directly compared with the root derived from i… | `AUDIT_REPORT_067_Micchi_2021_Frog_NADE_Coherence_Chord_Recognition.md:206` | Not yet sorted | |
 | N-192 | new item, from a file batch | Chord changes and key changes graded as separate annotated boundaries with their timing,… | `PHASE6_HARMONIC_BOUNDARIES_HARANA_AND_MODULAR_SEARCH.md:25` | Not yet sorted | |
+| N-263 | new item, from a file batch | Fixed formal boundaries used in grading: as strata a result is reported by, and as a chec… | `PHASE6_PJ0_BEETHOVEN_FORM_ANNOTATION_CHECK_2026_12_02.md:22` | Not yet sorted | |
 | N-193 | new item, from a file batch | Withhold the written parts and test whether the written continuation of a re-entering voi… | `PHASE6_WORKED_CHECK_BWV846_VOICE_REENTRY.md:24` | Not yet sorted | |
 | N-69 | new item, from a file batch | Melodic phrase boundaries kept per voice, apart from the harmonic span that contains them | `PHASE6_WORKED_CHECK_MELODIC_PHRASE_AND_HARMONIC_SPANS_2026_12_02.md:20` | Not yet sorted | |
 | N-194 | new item, from a file batch | Test which repeated attack realizes a structural voice link, where one written part carri… | `PHASE6_WORKED_CHECK_PROTO_VOICE_BWV1007_2026_12_02.md:21` | Not yet sorted | |
+| N-264 | new item, from a file batch | Whether repeated attacks of one pitch in a voice are grouped as one note for a note-role… | `PHASE6_WORKED_CHECK_PROTO_VOICE_BWV1007_2026_12_02.md:21` | Not yet sorted | |
 | N-70 | new item, from a file batch | Tonal evidence from activation spread along tone, chord and key links, before the tonic c… | `reading_pass/cross_checks/bharucha-1987-musact.md:3` | Not yet sorted | |
 | N-71 | new item, from a file batch | A pruning bound that keeps the principal reading safe, held apart from the masses of the… | `reading_pass/cross_checks/bonafonte-research-145.md:3` | Not yet sorted | |
 | N-72 | new item, from a file batch | A reading that follows the sounded pitches where they depart from the scale a prior sugge… | `reading_pass/cross_checks/castellano-bharucha-krumhansl-1984.md:3` | Not yet sorted | |
@@ -383,60 +419,108 @@
 | N-74 | new item, from a file batch | A shared rhythmic and structural grammar letting grouping and duration choose between riv… | `reading_pass/cross_checks/harasim-odonnell-rohrmeier-2019-focused-source-recheck.md:19` | Not yet sorted | |
 | N-75 | new item, from a file batch | Several mutually compatible voice readings kept, bounded and with declared policies, befo… | `reading_pass/cross_checks/karystinaios-2023-voice-link-alternatives-source-recheck.md:17` | Not yet sorted | |
 | N-195 | new item, from a file batch | The cello's continuation across a rest in Haydn's Op. 17 No. 2, first movement, bars 25 t… | `reading_pass/cross_checks/karystinaios-2023-voice-link-alternatives-source-recheck.md:21` | Not yet sorted | |
+| N-265 | new item, from a file batch | MCMA (Aljanaki and others 2021), a symbolic multitrack archive of contrapuntal music with… | `reading_pass/cross_checks/karystinaios-2023-voice-link-alternatives-source-recheck.md:23` | Not yet sorted | |
 | N-76 | new item, from a file batch | Several scored pairs of meter and bar-grid rotation proposed from onsets alone, kept for… | `reading_pass/cross_checks/prima-and-jiang-2022-metrical-proposals-source-recheck.md:7` | Not yet sorted | |
 | N-77 | new item, from a file batch | Hypermetric groupings above the bar, proposed on a given downbeat grid | `reading_pass/cross_checks/prima-and-jiang-2022-metrical-proposals-source-recheck.md:22` | Not yet sorted | |
 | N-78 | new item, from a file batch | Three policies for a linked tone's weight in root scoring (removed, transferred to the to… | `reading_pass/cross_checks/sapp-2007-focused-source-recheck.md:19` | Not yet sorted | |
 | N-79 | new item, from a file batch | A key estimate kept unsmoothed as evidence beside the smoothed track, so a short tonal ch… | `reading_pass/cross_checks/shmulevich-yli-harja-2000.md:3` | Not yet sorted | |
 | N-80 | new item, from a file batch | The immediate predecessor and the earlier tonal context kept as distinct evidence, their… | `reading_pass/cross_checks/tillmann-1998-148.md:3` | Not yet sorted | |
+| N-266 | new item, from a file batch | Key context used to reconsider a missing or ambiguous chord root, as support for reading… | `reading_pass/cross_checks/sapp-2007-focused-source-recheck.md:9` | Not yet sorted | |
+| N-267 | new item, from a file batch | A cadence's local key kept apart from its role in the larger form, each claim stated with… | `reading_pass/cross_checks/tillmann-1998-147.md:3` | Not yet sorted | |
 | N-81 | new item, from a file batch | An unreduced chord sequence kept beside a reduced one wherever chords are reduced to judg… | `reading_pass/cross_checks/white-2015-corpus-sensitive-tonal-analysis.md:3` | Not yet sorted | |
 | N-108 | new item, from a file batch | One named tradition's preference for labelling VI after the dominant in a minor-key decep… | `reading_pass/extracts/igoa-functional-harmony-2017-2023.md:22` | Not yet sorted | |
+| N-268 | new item, from a file batch | One sonority, F–A–C–D over F, read as a subdominant with an added sixth or as a seventh c… | `reading_pass/extracts/igoa-functional-harmony-2017-2023.md:21` | Not yet sorted | |
 | N-196 | new item, from a file batch | A measure of disagreement between separately decided key and chord outputs | `AUDIT_REPORT_029_Wu_Nakamura_Yoshii_2020.md:70` | Not yet sorted | |
 | N-197 | new item, from a file batch | Graded distances between chord labels, beside key-aware grading | `AUDIT_REPORT_035_McLeod_et_al_2022.md:66` | Not yet sorted | |
 | N-82 | new item, from a file batch | Boundaries predicted by a separate classifier and fed to the chord encoder as conditioning | `AUDIT_REPORT_037_BACHI_2026.md:52` | Not yet sorted | |
 | N-198 | new item, from a file batch | Whether the order in which a factored decoder fills root, quality and bass depends on rep… | `AUDIT_REPORT_037_BACHI_2026.md:54` | Not yet sorted | |
+| N-270 | new item, from a file batch | Chord and key decoded jointly from one shared latent code, from audio, as support for dec… | `AUDIT_REPORT_029_Wu_Nakamura_Yoshii_2020.md:69` | Not yet sorted | |
+| N-271 | new item, from a file batch | Published full-chord figures of BACHI and four other systems on When in Rome and DCML pie… | `AUDIT_REPORT_037_BACHI_2026.md:61` | Not yet sorted | |
+| N-269 | new item, from a file batch | Riemann's functions assigned by an ontology over chord symbols and a tonality already giv… | `AUDIT_REPORT_040_Kantarelis_et_al_2021.md:53` | Not yet sorted | |
 | N-83 | new item, from a file batch | Chord context added to a geometric key-boundary search | `AUDIT_REPORT_047_Chew_2002.md:32` | Not yet sorted | |
 | N-84 | new item, from a file batch | A continuous major-minor scalar from pitch-class profiles, as optional evidence | `AUDIT_REPORT_048_Eerola_Schutz_2025.md:31` | Not yet sorted | |
+| N-272 | new item, from a file batch | Seventy-two classical preludes with five experts' graded mode ratings, and a continuous m… | `AUDIT_REPORT_048_Eerola_Schutz_2025.md:15` | Not yet sorted | |
 | N-85 | new item, from a file batch | A length factor in the restatement measure, so that short figures do not outweigh long re… | `AUDIT_REPORT_050_Hamanaka_Hirata_Tojo_2007.md:125` | Not yet sorted | |
+| N-274 | new item, from a file batch | Hamanaka, Hirata and Tojo's 100 eight-bar classical melodies with expert GTTM grouping an… | `AUDIT_REPORT_050_Hamanaka_Hirata_Tojo_2007.md:20` | Not yet sorted | |
+| N-273 | new item, from a file batch | The GTTM parallelism rule's similarity of two passages, rhythm matched by shared onsets a… | `AUDIT_REPORT_050_Hamanaka_Hirata_Tojo_2007.md:123` | Not yet sorted | |
+| N-276 | new item, from a file batch | Cambouropoulos's ten diagnostic excerpts for boundaries found from repetition, one of the… | `AUDIT_REPORT_051_Cambouropoulos_2006.md:69` | Not yet sorted | |
+| N-275 | new item, from a file batch | An approximate alignment stage, edit distance or dynamic-programming alignment, in the re… | `AUDIT_REPORT_051_Cambouropoulos_2006.md:82` | Not yet sorted | |
 | N-86 | new item, from a file batch | A melodic boundary's graded strength kept beside the decision to segment, when set agains… | `reading_pass/extracts/000294-dec01-assessment.md:5` | Not yet sorted | |
+| N-277 | new item, from a file batch | Published voice-separation methods that infer lines from a note list, Kirlin and Utgoff's… | `reading_pass/extracts/000097-dec01-assessment.md:5` | Not yet sorted | |
 | N-87 | new item, from a file batch | A per-note melody membership supplied as a feature of melodic prominence, without committ… | `reading_pass/extracts/1906.10547v1-dec01-assessment.md:5` | Not yet sorted | |
+| N-278 | new item, from a file batch | Giraud and others' 36 manually annotated fugues as a candidate reference for the restatem… | `reading_pass/extracts/2015-cmj-fugues-assessment.md:5` | Not yet sorted | |
 | N-199 | new item, from a file batch | A corpus of bar-level orchestral layer roles as evaluation material for texture descripti… | `reading_pass/extracts/2022-dlfm-corpus-orchestral-texture-dec01-assessment.md:5` | Not yet sorted | |
 | N-200 | new item, from a file batch | An overlap check between that corpus and the orchestration thesis's annotated movements b… | `reading_pass/extracts/2024ulilb047-dec01-assessment.md:5` | Not yet sorted | |
 | N-201 | new item, from a file batch | A token method's boundaries mapped back to note times before they are compared with ours | `reading_pass/extracts/analyzing_byte-pair_encoding_on_monophonic_and_polyphonic_2410.01448v1-dec01-assessment.md:5` | Not yet sorted | |
+| N-279 | new item, from a file batch | A byte-pair-merged token representation as the input of a learned phrase segmenter | `reading_pass/extracts/analyzing_byte-pair_encoding_on_monophonic_and_polyphonic_2410.01448v1-dec01-assessment.md:5` | Not yet sorted | |
 | N-202 | new item, from a file batch | A learned chord-embedding distance checked for stability across periods and label systems… | `reading_pass/extracts/anzuoni_2021_chord_embeddings_harmonic_progressions_reveal_historical_trends.md:11` | Not yet sorted | |
 | N-88 | new item, from a file batch | Melodic surprise as a boundary proposal that does not force a change of harmony | `reading_pass/extracts/bassan_2022_unsupervised_symbolic_music_segmentation_ensemble_temporal.md:11` | Not yet sorted | |
 | N-89 | new item, from a file batch | The proposed key, the inferred function and the position relative to a cadence kept apart | `reading_pass/extracts/bigand-pineau-1997-expectancy.md:7` | Not yet sorted | |
 | N-111 | new item, from a file batch | The melody's final and its grouping units as evidence for a mode | `reading_pass/extracts/cornelissen_2020_mode_classification_natural_units_plainchant.md:11` | Not yet sorted | |
+| N-280 | new item, from a file batch | Voicing stored apart from the chord's identity | `reading_pass/extracts/cmmr2023_4a-4-dec01-assessment.md:5` | Not yet sorted | |
+| N-281 | new item, from a file batch | A voice-leading claim made only on identifiable voices at stated positions | `reading_pass/extracts/conklin-2002-icmai-vertical-patterns-music.md:9` | Not yet sorted | |
 | N-90 | new item, from a file batch | A description of how retained readings relate, by their tonal distance over time | `reading_pass/extracts/de-haas-veltkamp-wiering-2008-tonal-pitch-step-distance.md:3` | Not yet sorted | |
 | N-91 | new item, from a file batch | Section evidence from repetition, proposed under each harmonic reading rather than one ch… | `reading_pass/extracts/dehaas_2013_structural_segmentation_music_based_repeated_harmonies.md:11` | Not yet sorted | |
-| N-203 | new item, from a file batch | Root, extension and bass errors counted apart, under one vocabulary | `reading_pass/extracts/deng-kwok-2016-ismir-hybrid-gaussian-hmm-deep-learning-chord-estimation-assessment.md:5` | Not yet sorted | |
+| N-203 | new item, from a file batch | Root, extension and bass errors counted apart | `reading_pass/extracts/deng-kwok-2016-ismir-hybrid-gaussian-hmm-deep-learning-chord-estimation-assessment.md:5` | Not yet sorted | |
 | N-92 | new item, from a file batch | Phrase-final evidence reused without equating a phrase end with a chord change | `reading_pass/extracts/entropy-27-00460-dec01-assessment.md:5` | Not yet sorted | |
-| N-93 | new item, from a file batch | A learned dependency-arc tree predicted under each rival harmonic reading, not over one s… | `reading_pass/extracts/foscarin_2023_predicting_music_hierarchies_graph_based_neural.md:11` | Not yet sorted | |
+| N-93 | new item, from a file batch | What of learned dependency-arc tree prediction transfers to joint inference when chord la… | `reading_pass/extracts/foscarin_2023_predicting_music_hierarchies_graph_based_neural.md:11` | Not yet sorted | |
 | N-204 | new item, from a file batch | A tension feature tested with and without the assumption of transpositional equivalence,… | `reading_pass/extracts/ebrahimzadeh_2025_emergent_tonal_structure_learned_chord_embeddings.md:11` | Not yet sorted | |
 | N-218 | new item, from a file batch | A view of the decided readings in Berklee-derived terms, kept apart from our own labels | `reading_pass/extracts/ganc-2026-functional-harmony-popular-music.md:36` | Not yet sorted | |
 | N-219 | new item, from a file batch | A tonal and reharmonisation map that reads the decided readings and feeds nothing back | `reading_pass/extracts/ganc-2026-functional-harmony-popular-music.md:38` | Not yet sorted | |
+| N-283 | new item, from a file batch | Passages that Berklee-derived terms name (ii–V, SubV, modal interchange, chord-scale), as… | `reading_pass/extracts/ganc-2026-functional-harmony-popular-music.md:39` | Not yet sorted | |
 | N-94 | new item, from a file batch | The musical reason for a partial match between two readings kept visible | `reading_pass/extracts/hanna-robine-rocher-2009.md:5` | Not yet sorted | |
 | N-205 | new item, from a file batch | Supplied chord and key boundaries moved early and late, to measure how far a reading depe… | `reading_pass/extracts/gotham-et-al-2021-when-and-what.md:5` | Not yet sorted | |
 | N-220 | new item, from a file batch | A textural break, and a change of texture after it, weighed as evidence that a phrase end… | `reading_pass/extracts/feisthauer-bigo-giraud-2019-ismir-sonata-structural-breaks-assessment.md:5` | Not yet sorted | |
+| N-282 | new item, from a file batch | A learned recurrent model reading rhythmic, harmonic and textural features around a candi… | `reading_pass/extracts/feisthauer-bigo-giraud-2019-ismir-sonata-structural-breaks-assessment.md:5` | Not yet sorted | |
+| N-284 | new item, from a file batch | Which readings are admitted kept separate from the preference among the admitted readings | `reading_pass/extracts/hoffman99-research-135.md:5` | Not yet sorted | |
 | N-95 | new item, from a file batch | In an enharmonic pivot, the sounding pitches, the notated spelling, the reading in each r… | `reading_pass/extracts/igoa-analisis-musical-i.md:31` | Not yet sorted | |
+| N-285 | new item, from a file batch | Chord members numbered against the harmonic root even when the root is absent, as support… | `reading_pass/extracts/igoa-analisis-musical-i.md:29` | Not yet sorted | |
+| N-286 | new item, from a file batch | Agreement between the harmony and the phrase or cadence layers of one annotation not coun… | `reading_pass/extracts/inventory-211-source-note.md:3` | Not yet sorted | |
 | N-112 | new item, from a file batch | What an explicit rāga analysis needs, and which of its features (melodic motion beside a… | `reading_pass/extracts/jairazbhoy_1971_rags_of_north_indian_music_faber_lokvirsa_reprint.md:11` | Not yet sorted | |
 | N-206 | new item, from a file batch | Track votes from related heuristic rules separately from human readings | `reading_pass/extracts/ju-2021-ambiguity-chord-labelling.md:26` | Not yet sorted | |
 | N-96 | new item, from a file batch | Carry a shared annotation convention across successive chord choices | `reading_pass/extracts/ju-2021-ambiguity-chord-labelling.md:7` | Not yet sorted | |
 | N-207 | new item, from a file batch | Two printed examples of the KS notation (an omitted third and a borrowed dominant ninth w… | `reading_pass/extracts/kaneko-kawakami-sagayama-2010-functional-harmony.md:13` | Not yet sorted | |
+| N-287 | new item, from a file batch | Roman-numeral analysis completed, corrected and refined from labels a user supplies, the… | `reading_pass/extracts/karystinaios_2026_prediction_collaboration_interactive_symbolic_roman_numeral.md:5` | Not yet sorted | |
 | N-208 | new item, from a file batch | Long's Byrd and Morley examples of terminal plagal, terminal fifth-degree and phrase-bise… | `reading_pass/extracts/long-2022-reassessing-plagal-cadence.md:7` | Not yet sorted | |
 | N-97 | new item, from a file batch | Ordered pairs of successive scale degrees within a voice as tonality evidence, where the… | `reading_pass/extracts/madsen-widmer-2007.md:9` | Not yet sorted | |
+| N-223 | new item, from a file batch | Chord and key relations taken from harmony theory against values taken from perceptual ex… | `reading_pass/extracts/mearns-benetos-dixon-2011-modulations.md:5` | Not yet sorted | |
 | N-113 | new item, from a file batch | Whether an ending may lead back into the opening, or is expected to close, declared rathe… | `reading_pass/extracts/mouton-pachet-1995.md:5` | Not yet sorted | |
 | N-209 | new item, from a file batch | Whether the pitch weight of the melodic boundary strength transfers across corpora, teste… | `reading_pass/extracts/mrodriguez-cmmr13-corrected-dec01-assessment.md:5` | Not yet sorted | |
+| N-224 | new item, from a file batch | Davis's analyses of implied voices in Bach's solo string music, as reference readings for… | `reading_pass/extracts/mto.11.17.1.davis-dec01-assessment.md:5` | Not yet sorted | |
 | N-98 | new item, from a file batch | An out-of-vocabulary reading kept as unresolved beside a reconstructed one, with the reco… | `reading_pass/extracts/napoles-lopez-2023-phd-harmonic-analysis.md:15` | Not yet sorted | |
 | N-210 | new item, from a file batch | Positions where neither analysis has a label kept out of the agreement count, and the pos… | `reading_pass/extracts/napoles-lopez-2017-msc-harmonic-analysis.md:15` | Not yet sorted | |
+| N-225 | new item, from a file batch | An exclusion of readings in music justified on its own grounds, not carried over from a m… | `reading_pass/extracts/muis_2016_weak_semi_markov_crfs_noun_phrase.md:5` | Not yet sorted | |
+| N-226 | new item, from a file batch | The manual functional analyses of Haydn's six Op. 20 quartets (24 movements), held with t… | `reading_pass/extracts/napoles-lopez-2017-msc-harmonic-analysis.md:7` | Not yet sorted | |
 | N-211 | new item, from a file batch | The opening of Chopin's Mazurka Op. 17 No. 4, with its two published and attributed readi… | `reading_pass/extracts/noden-skinner-1984-tonal-ambiguity.md:7` | Not yet sorted | |
 | N-99 | new item, from a file batch | A melodic alignment that may change parts between matched notes, keeping each matched not… | `reading_pass/extracts/pardo-sanghi-2005-polyphonic-alignment.md:5` | Not yet sorted | |
+| N-227 | new item, from a file batch | An appoggiatura whose expected resolution never sounds, in a published and attributed rea… | `reading_pass/extracts/noden-skinner-1984-tonal-ambiguity.md:5` | Not yet sorted | |
 | N-212 | new item, from a file batch | Falling-fifth motion of the lowest sounding pitch at final cadences counted apart from th… | `reading_pass/extracts/parncutt-2024-origin-of-the-dominant.md:25` | Not yet sorted | |
+| N-228 | new item, from a file batch | The shape of a chord's length term: a geometric distribution against one fitted from anno… | `reading_pass/extracts/pauwels-2016-prior-knowledge.md:7` | Not yet sorted | |
+| N-229 | new item, from a file batch | A comparison of key-change terms reported with the share of key changes in its corpus | `reading_pass/extracts/pauwels-2016-prior-knowledge.md:15` | Not yet sorted | |
+| N-230 | new item, from a file batch | Key changes as evidence for a structural boundary, read from a harmonic analysis made fir… | `reading_pass/extracts/pauwels_2013_combining_harmony_based_novelty_based_approaches_structural_segmentation.md:5` | Not yet sorted | |
+| N-231 | new item, from a file batch | Weighted arithmetic and weighted geometric pooling of distributions over the same outcome… | `reading_pass/extracts/pearce-conklin-wiggins-2005-cmmr-combining-statistical-models-music-assessment.md:5` | Not yet sorted | |
+| N-288 | new item, from a file batch | The forms compared for scoring a continuation the counts never reached, treatment of unse… | `reading_pass/extracts/pearce-wiggins-2004-jnmr-improved-statistical-modeling-monophonic-music-assessment.md:5` | Not yet sorted | |
+| N-289 | new item, from a file batch | A note alignment of a performance to its score, as a stated alignment rule for pairing an… | `reading_pass/extracts/peter_2024_online_symbolic_music_alignment_offline_reinforcement.md:5` | Not yet sorted | |
 | N-100 | new item, from a file batch | A progression term whose counts depend on where the pair of chords stands in the bar, phr… | `reading_pass/extracts/ponsford-wiggins-mellish-1999-harmonic-movement.md:7` | Not yet sorted | |
+| N-290 | new item, from a file batch | The inversion kept in the chord pair a progression term counts, since a form that suppres… | `reading_pass/extracts/ponsford-wiggins-mellish-1999-harmonic-movement.md:7` | Not yet sorted | |
+| N-291 | new item, from a file batch | Keys with more accidentals modulating to more distant keys, against a tonality-change cos… | `reading_pass/extracts/quinn-white-2017-key-profiles.md:5` | Not yet sorted | |
 | N-101 | new item, from a file batch | Pairs of successive sounding states, taken before any chord is named, as tonality evidence | `reading_pass/extracts/quinn2010-research-274.md:5` | Not yet sorted | |
 | N-213 | new item, from a file batch | The measure where each recomposed variant departs from the written passage, recorded with… | `reading_pass/extracts/rabinovitch-2023-faure.md:17` | Not yet sorted | |
+| N-292 | new item, from a file batch | Three clues to local key from the Rule of the Octave: the direction and extent of the sca… | `reading_pass/extracts/rabinovitch-2023-faure.md:15` | Not yet sorted | |
 | N-102 | new item, from a file batch | A cadence proposed across intervening events that the reading keeps as harmony, with the… | `reading_pass/extracts/sears-widmer-2021-jmm-voice-leading-skipgrams.md:9` | Not yet sorted | |
 | N-214 | new item, from a file batch | Each method's temporal dependence and treatment of key distance, recorded apart when acco… | `reading_pass/extracts/shmulevich-coyle-1997.md:11` | Not yet sorted | |
+| N-293 | new item, from a file batch | A recognised harmonic pattern that can lack a convincing close at that point in the phrase | `reading_pass/extracts/sears-2016-mcgill-phd-thesis-classical-cadence-closing-schema-assessment.md:5` | Not yet sorted | |
+| N-294 | new item, from a file batch | A disagreement between two annotators' chord labels explained by the relation that links… | `reading_pass/extracts/selway-article-research-132.md:5` | Not yet sorted | |
+| N-295 | new item, from a file batch | Local key used to weigh pitch differences in melodic pattern matching, a key-relative can… | `reading_pass/extracts/shmulevich-yli-harja-2000.md:5` | Not yet sorted | |
+| N-296 | new item, from a file batch | The notated metre kept as a score fact, with the perceived accent allowed to differ from… | `reading_pass/extracts/steedman-1977-perception-of-musical-rhythm-and-metre-assessment.md:5` | Not yet sorted | |
 | N-215 | new item, from a file batch | Whether an index of tonal organisation measures tonal clarity separately from the choice… | `reading_pass/extracts/takeuchi_1994_perception_psychophysics_mkc_tonal_structure.md:11` | Not yet sorted | |
+| N-297 | new item, from a file batch | Phrase-boundary proposals graded against more than one analyst's boundaries, with the cri… | `reading_pass/extracts/volltext-dec01-assessment.md:5` | Not yet sorted | |
+| N-298 | new item, from a file batch | The training repertoire named with each published reading, and the corpus-conditioned exp… | `reading_pass/extracts/white-2014-changing-styles.md:5` | Not yet sorted | |
+| N-299 | new item, from a file batch | An expert discrimination test of computed against human analyses of the same excerpts, wi… | `reading_pass/extracts/white-2018-feedback-feedforward.md:7` | Not yet sorted | |
+| N-300 | new item, from a file batch | Two non-tertian sets (sol–la–do, do–re–sol) kept in a chord vocabulary learned from a cor… | `reading_pass/extracts/white-2015-corpus-sensitive-tonal-analysis.md:13` | Not yet sorted | |
+| N-301 | new item, from a file batch | Caplin's local formal functions (tight-knit against loose-knit; presentational, continuin… | `reading_pass/extracts/wingfield-2008-beyond-norms-and-deformations.md:30` | Not yet sorted | |
+| N-302 | new item, from a file batch | Formal expectation weighed as calibrated evidence, never a hard filter or an uncalibrated… | `reading_pass/extracts/wingfield-2008-beyond-norms-and-deformations.md:22` | Not yet sorted | |
+| N-303 | new item, from a file batch | The fit of L3's section-evidence weights and of the mass of its form-function names drawn… | `reading_pass/extracts/wingfield-2008-beyond-norms-and-deformations.md:31` | Not yet sorted | |
 
 ## Identifiers of other families named in these indexes, defined elsewhere
 
@@ -468,577 +552,577 @@ the procedure's step 5.
 
 | Research file | Kind | Coverage | Batch heading at |
 |---|---|---|---|
-| `.agents/rules/01-research-constitution.md` | .md | sorted | `reading_pass/research_sorting.md:932` |
-| `.gitignore` | .gitignore | sorted | `reading_pass/research_sorting.md:932` |
-| `ADVERSARIAL_REVIEW_PX0_METHOD_FABLE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1572` |
-| `ADVERSARIAL_REVIEW_PX0_REVISION_1_FABLE_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1572` |
-| `ANTIGRAVITY_INFERENCE_MAP_VOCABULARY.md` | .md | sorted | `reading_pass/research_sorting.md:932` |
-| `ANTIGRAVITY_RESEARCH_CONSTITUTION.md` | .md | sorted | `reading_pass/research_sorting.md:932` |
-| `ASTRA_INDEPENDENT_ATOMIZATION_REVIEW_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1572` |
-| `ASTRA_INDEPENDENT_CORPUS_DISCOVERY_REVIEW_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1572` |
-| `ASTRA_INDEPENDENT_REVIEW_PA0_C0_BASELINE_DRAFT_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1572` |
-| `ASTRA_INDEPENDENT_REVIEW_PX0_REVISION_2_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1572` |
-| `ASTRA_INDEPENDENT_REVIEW_PX0_REVISION_3_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1572` |
-| `ASTRA_MAP_LANGUAGE_TERMINOLOGY_AUDIT_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1572` |
-| `ASTRA_PX0_REVISION_4_R2_FALLBACK_REPAIR_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1008` |
-| `AUDIT_REPORT_001_McLeod_Rohrmeier_2021.md` | .md | sorted | `reading_pass/research_sorting.md:2352` |
-| `AUDIT_REPORT_002_Masada_Bunescu_2019.md` | .md | sorted | `reading_pass/research_sorting.md:2352` |
-| `AUDIT_REPORT_003_Yang_Cwitkowitz_Duan_2023.md` | .md | sorted | `reading_pass/research_sorting.md:2352` |
-| `AUDIT_REPORT_004_McLeod_Rohrmeier_2024.md` | .md | sorted | `reading_pass/research_sorting.md:2352` |
-| `AUDIT_REPORT_005_deHaas_HarmTrace_2014.md` | .md | sorted | `reading_pass/research_sorting.md:2352` |
-| `AUDIT_REPORT_006_Rohrmeier_2011_JMM.md` | .md | sorted | `reading_pass/research_sorting.md:2352` |
-| `AUDIT_REPORT_007_GranrothWilding_2013_PhD.md` | .md | sorted | `reading_pass/research_sorting.md:2417` |
-| `AUDIT_REPORT_008_NapolesLopez_AugmentedNet_2021.md` | .md | sorted | `reading_pass/research_sorting.md:2417` |
-| `AUDIT_REPORT_009_Karystinaios_ChordGNN_2023.md` | .md | sorted | `reading_pass/research_sorting.md:2417` |
-| `AUDIT_REPORT_010_Sailor_RNBERT_2024.md` | .md | sorted | `reading_pass/research_sorting.md:2417` |
-| `AUDIT_REPORT_011_Karystinaios_AnalysisGNN_2025.md` | .md | sorted | `reading_pass/research_sorting.md:2417` |
-| `AUDIT_REPORT_012_Micchi_NotAllRoads_2020.md` | .md | sorted | `reading_pass/research_sorting.md:2417` |
-| `AUDIT_REPORT_013_Chen_Su_HarmonyTransformer_2019_2021.md` | .md | sorted | `reading_pass/research_sorting.md:1630` |
-| `AUDIT_REPORT_014_Korzeniowski_Widmer_DurationLM_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2484` |
-| `AUDIT_REPORT_015_Chen_Su_BPSFH_MTL_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2484` |
-| `AUDIT_REPORT_016_Bigo_CadenceDetection_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2484` |
-| `AUDIT_REPORT_017_Karystinaios_CadenceGNN_2022.md` | .md | sorted | `reading_pass/research_sorting.md:2484` |
-| `AUDIT_REPORT_018_Feisthauer_KeysModulations_2020.md` | .md | sorted | `reading_pass/research_sorting.md:2484` |
-| `AUDIT_REPORT_019_Noland_Sandler_KeyHMM_2006.md` | .md | sorted | `reading_pass/research_sorting.md:2484` |
-| `AUDIT_REPORT_020_Temperley_Sleator_MeterHarmony_1999.md` | .md | sorted | `reading_pass/research_sorting.md:2553` |
-| `AUDIT_REPORT_021_Sears_CadenceExpectations_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2553` |
-| `AUDIT_REPORT_022_Humphrey_Bello_ACEInsights_2015.md` | .md | sorted | `reading_pass/research_sorting.md:2553` |
-| `AUDIT_REPORT_023_Ju_NCT_DNN_2017.md` | .md | sorted | `reading_pass/research_sorting.md:2553` |
-| `AUDIT_REPORT_024_Koops_AnnotatorSubjectivity_2017.md` | .md | sorted | `reading_pass/research_sorting.md:2553` |
-| `AUDIT_REPORT_025_Och_2003.md` | .md | sorted | `reading_pass/research_sorting.md:2553` |
-| `AUDIT_REPORT_027_Raphael_Stoddard_2003.md` | .md | sorted | `reading_pass/research_sorting.md:2635` |
-| `AUDIT_REPORT_028_Catteau_Martens_Leman_2006.md` | .md | sorted | `reading_pass/research_sorting.md:2635` |
-| `AUDIT_REPORT_029_Wu_Nakamura_Yoshii_2020.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
-| `AUDIT_REPORT_030_Condit_Schultz_Ju_Fujinaga_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2635` |
-| `AUDIT_REPORT_031_Ju_et_al_2019.md` | .md | sorted | `reading_pass/research_sorting.md:2635` |
-| `AUDIT_REPORT_032_Jacoby_Tishby_Tymoczko_2015.md` | .md | sorted | `reading_pass/research_sorting.md:2635` |
-| `AUDIT_REPORT_033_Harasim_Rohrmeier_ODonnell_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2635` |
-| `AUDIT_REPORT_034_deClercq_2015.md` | .md | sorted | `reading_pass/research_sorting.md:2635` |
-| `AUDIT_REPORT_035_McLeod_et_al_2022.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
-| `AUDIT_REPORT_036_Granroth_Wilding_Steedman_2012.md` | .md | sorted | `reading_pass/research_sorting.md:2715` |
-| `AUDIT_REPORT_037_BACHI_2026.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
-| `AUDIT_REPORT_038_Illescas_Rizo_Inesta_2007.md` | .md | sorted | `reading_pass/research_sorting.md:2715` |
-| `AUDIT_REPORT_039_Lazzari_2022.md` | .md | sorted | `reading_pass/research_sorting.md:2715` |
-| `AUDIT_REPORT_040_Kantarelis_et_al_2021.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
-| `AUDIT_REPORT_041_Rohrmeier_2006.md` | .md | sorted | `reading_pass/research_sorting.md:2715` |
-| `AUDIT_REPORT_042_Tsushima_et_al_2017.md` | .md | sorted | `reading_pass/research_sorting.md:2715` |
-| `AUDIT_REPORT_043_Burgoyne_et_al_2007.md` | .md | sorted | `reading_pass/research_sorting.md:2795` |
-| `AUDIT_REPORT_044_Hu_Arthur_2021.md` | .md | sorted | `reading_pass/research_sorting.md:2795` |
-| `AUDIT_REPORT_045_Ni_et_al_2012.md` | .md | sorted | `reading_pass/research_sorting.md:2795` |
-| `AUDIT_REPORT_046_Mauch_Dixon_2010.md` | .md | sorted | `reading_pass/research_sorting.md:3676` |
-| `AUDIT_REPORT_047_Chew_2002.md` | .md | sorted | `reading_pass/research_sorting.md:3676` |
-| `AUDIT_REPORT_047_Rohrmeier_Cross_2008.md` | .md | sorted | `reading_pass/research_sorting.md:2795` |
-| `AUDIT_REPORT_048_Eerola_Schutz_2025.md` | .md | sorted | `reading_pass/research_sorting.md:3676` |
-| `AUDIT_REPORT_049_Bachi_2026.md` | .md | sorted | `reading_pass/research_sorting.md:3676` |
-| `AUDIT_REPORT_050_Hamanaka_Hirata_Tojo_2007.md` | .md | sorted | `reading_pass/research_sorting.md:3753` |
-| `AUDIT_REPORT_051_Cambouropoulos_2006.md` | .md | sorted | `reading_pass/research_sorting.md:3753` |
-| `AUDIT_REPORT_052_Tojo_Hirata_2013_2016_Tree_Distance.md` | .md | sorted | `reading_pass/research_sorting.md:1630` |
-| `AUDIT_REPORT_056_NavarroCaceres_2024.md` | .md | sorted | `reading_pass/research_sorting.md:932` |
-| `AUDIT_REPORT_057_Filtered_Semi_Markov_CRF_2023.md` | .md | sorted | `reading_pass/research_sorting.md:1630` |
-| `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md` | .md | sorted | `reading_pass/research_sorting.md:1630` |
-| `AUDIT_REPORT_059_Lieck_Rohrmeier_2020_Pitch_Scapes.md` | .md | sorted | `reading_pass/research_sorting.md:1630` |
-| `AUDIT_REPORT_060_Choi_2011_Optimal_Tonality_Segmentation.md` | .md | sorted | `reading_pass/research_sorting.md:1686` |
-| `AUDIT_REPORT_061_Marsden_2010_Schenkerian_Reduction_Parser.md` | .md | sorted | `reading_pass/research_sorting.md:1686` |
-| `AUDIT_REPORT_062_Radicioni_Esposito_2010_BREVE_BaCh_Benchmark.md` | .md | sorted | `reading_pass/research_sorting.md:1686` |
-| `AUDIT_REPORT_063_Jiang_2019_Chord_Structure_Decomposition.md` | .md | sorted | `reading_pass/research_sorting.md:1686` |
-| `AUDIT_REPORT_064_Barthelemy_Bonardi_2001_Figured_Bass_Tonality.md` | .md | sorted | `reading_pass/research_sorting.md:1686` |
-| `AUDIT_REPORT_065_Garcia_2021_Harmonic_Analysis_in_Practice.md` | .md | sorted | `reading_pass/research_sorting.md:1686` |
-| `AUDIT_REPORT_066_Jonggwon_Park_2019_BiDirectional_Transformer_Chord_Recognition.md` | .md | sorted | `reading_pass/research_sorting.md:2881` |
-| `AUDIT_REPORT_067_Micchi_2021_Frog_NADE_Coherence_Chord_Recognition.md` | .md | sorted | `reading_pass/research_sorting.md:2881` |
-| `AUDIT_RESEARCH_MAP_AGAINST_GUIDING_PRINCIPLES_2026_11_26.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `BLIND_SPOTS_AND_DERISKING_SPECIFICATION.md` | .md | indexed | `reading_pass/research_sorting.md:704` |
-| `CATALOG_ENHANCEMENT_FRAMEWORK.md` | .md | sorted | `reading_pass/research_sorting.md:1008` |
-| `CLAUDE_RESEARCH_EXTRACTION_WORKFLOW.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `FABLE_PX0_REVISION_2_CHANGELOG_AND_OWNER_DECISIONS_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `FABLE_PX0_REVISION_3_PREDECISION_REPAIR_CROSSWALK_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `GEMINI.md` | .md | sorted | `reading_pass/research_sorting.md:932` |
-| `GOVERNING_PRINCIPLES_INVENTORY.md` | .md | sorted | `reading_pass/research_sorting.md:1008` |
-| `HANDOVER_2026_11_07.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `HANDOVER_2026_11_13.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `HANDOVER_2026_11_14.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `INDEPENDENT_CONFIRMATION_PX0_REVISION_4_R2_FALLBACK_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `INDEPENDENT_FINAL_FREEZE_REVIEW_PX0_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `INDEPENDENT_FINAL_REVIEW_PA0_C0_BASELINE_CONFIGURATION_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `INDEPENDENT_FREEZE_ACCEPTANCE_PX0_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `INDEPENDENT_FREEZE_REVIEW_PX0_CANDIDATE_SPECIFICATION_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `INDEPENDENT_REREVIEW_PA0_C0_BASELINE_CONFIGURATION_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `INDEPENDENT_REVIEW_PA0_C0_BASELINE_CONFIGURATION_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `JU_2021_CITATION_AND_ACQUISITION_RECONCILIATION_2026_11_28.md` | .md | sorted | `reading_pass/research_sorting.md:1008` |
-| `PAUWELS_2016_BIBLIOGRAPHY_CONCORDANCE.md` | .md | sorted | `reading_pass/research_sorting.md:1008` |
-| `PHASE6_ATOMIC_COMPONENT_REGISTRY.md` | .md | indexed | `reading_pass/research_sorting.md:438` |
-| `PHASE6_ATOMIC_WEAKNESS_AND_STRENGTHENING_PLAN_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `PHASE6_ATOMIZATION_AUDIT_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `PHASE6_BOUNDED_CANDIDATE_QUALITY_CHECK_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `PHASE6_BUNDLE_AND_DEPENDENCY_MAP.md` | .md | indexed | `reading_pass/research_sorting.md:835` |
-| `PHASE6_C0_FILTER_SURVIVAL_CLARIFICATION_2026_11_26.md` | .md | sorted | `reading_pass/research_sorting.md:1008` |
-| `PHASE6_CITATION_NEIGHBOURHOOD_MINING_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `PHASE6_COMMON_HARMONY_FUNCTION_SEAM_ONTOLOGY_AND_MAPPING_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1075` |
-| `PHASE6_COMPONENT_ENCAPSULATION_AND_INDEPENDENT_TESTING_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1075` |
-| `PHASE6_COMPREHENSIVE_ARTIFACT_SWEEP_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `PHASE6_CONSTRUCTED_DIAGNOSTIC_SUITE_POLICY_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1075` |
-| `PHASE6_CORPUS_DISCOVERY_HANDOFF_TO_SOFTWARE_PROJECT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `PHASE6_CORPUS_DISCOVERY_RECONCILIATION_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:606` |
-| `PHASE6_DEFERRED_PATH_NORMALIZATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1075` |
-| `PHASE6_FALSIFICATION_AND_INTEGRATION_PROTOCOL.md` | .md | indexed | `reading_pass/research_sorting.md:537` |
-| `PHASE6_FOCUSED_DESIGN_REVIEW_PB0_PJ0_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:1762` |
-| `PHASE6_HARMONIC_BOUNDARIES_HARANA_AND_MODULAR_SEARCH.md` | .md | sorted | `reading_pass/research_sorting.md:2881` |
-| `PHASE6_HELD_CORPUS_MANIFEST_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1843` |
-| `PHASE6_INTERNAL_ATOM_INDEX_2026_11_20.md` | .md | indexed | `reading_pass/research_sorting.md:492` |
-| `PHASE6_L213_RAW_SCORE_SONORITY_KEY_PROPOSAL_ADAPTER_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1075` |
-| `PHASE6_L2_18_PHRASE_AND_FORM_CUE_REVIEW_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:1075` |
-| `PHASE6_L2_L3_DEFERENCE_CHALLENGE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1843` |
-| `PHASE6_LEGAL_ASSEMBLY_GRAPH.md` | .md | indexed | `reading_pass/research_sorting.md:388` |
-| `PHASE6_MAP_LANGUAGE_AND_CLAIM_AUDIT_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1843` |
-| `PHASE6_NEW_CORPUS_CANDIDATE_REGISTER_2026_11_19.md` | .md | indexed | `reading_pass/research_sorting.md:606` |
-| `PHASE6_NON_MUSIC_ALGORITHMIC_TRANSFER_SEARCH_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:1843` |
-| `PHASE6_PA0_C0_BASELINE_CONFIGURATION_DRAFT_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PA0_C0_BASELINE_CONFIGURATION_REVISION_1_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PA0_C0_BASELINE_CONFIGURATION_REVISION_2_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PA0_C0_BASELINE_CONFIGURATION_REVISION_3_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PA0_DETERMINISTIC_NOTE_ROLE_BASELINE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PATH_PORTFOLIO_MAP_2026_11_19.svg` | .svg | sorted | `reading_pass/research_sorting.md:932` |
-| `PHASE6_PB0_INVENTED_PASSAGE_COMPARISON_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:1843` |
-| `PHASE6_PB0_TARGETED_GAP_SEARCH_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:1843` |
-| `PHASE6_PG0_GRAMMAR_ROUTE_FEASIBILITY_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1912` |
-| `PHASE6_PH0_A1_PRIMARY_CONFIGURATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PH0_DURATION_AWARE_HARMONY_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PIVOT_CHORDS_AND_PASSAGE_READINGS.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PJ0_BEETHOVEN_FORM_ANNOTATION_CHECK_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:2881` |
-| `PHASE6_PJ0_SOURCE_AND_ANNOTATION_FEASIBILITY_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1912` |
-| `PHASE6_PM0_METER_HARMONY_FEASIBILITY_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1912` |
-| `PHASE6_PN0_A1_PRIMARY_CONFIGURATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1128` |
-| `PHASE6_PN0_NEURAL_SPAN_READING_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1191` |
-| `PHASE6_PN0_PH0_PROMOTION_GATE_REVIEWS_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1912` |
-| `PHASE6_PORTFOLIO_PRIORITY_AND_SPEC_QUEUE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1912` |
-| `PHASE6_PR0_BAROQUE_FUNCTIONAL_PROFILE_2026_11_19.md` | .md | indexed | `reading_pass/research_sorting.md:913` |
-| `PHASE6_PR0_BAROQUE_FUNCTIONAL_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1191` |
-| `PHASE6_PRIORITY_HELD_CORPUS_MANIFEST_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1912` |
-| `PHASE6_PROGRESSION_KNOWLEDGE_IN_PASSAGE_INFERENCE.md` | .md | sorted | `reading_pass/research_sorting.md:1985` |
-| `PHASE6_PROSPECTIVE_PATH_CARDS_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1191` |
-| `PHASE6_PT0_PR0_TRANSPARENT_ROUTE_DISTINCTION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1191` |
-| `PHASE6_PT0_TRANSPARENT_ROOT_SPAN_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1191` |
-| `PHASE6_PX0_A_PRIORITY_TRANSFER_READ_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:2021` |
-| `PHASE6_PX0_CANDIDATE_SPECIFICATION_FROZEN_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1191` |
-| `PHASE6_PX0_CONDITIONAL_HYPOTHESIS_RULING_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:1191` |
-| `PHASE6_PX0_FREEZE_REVIEW_BRIEF_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:2021` |
-| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1249` |
-| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_1_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1249` |
-| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_2_DRAFT_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1249` |
-| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_3_DRAFT_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1249` |
-| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_4_DRAFT_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1249` |
-| `PHASE6_RESEARCH_TO_PASSAGE_ACTION_PLAN.md` | .md | sorted | `reading_pass/research_sorting.md:2021` |
-| `PHASE6_ROUTE_ATOM_CONFORMANCE_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2021` |
-| `PHASE6_SECOND_ORDER_HUB_PASS_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2021` |
-| `PHASE6_SELECTION_EQUIVALENCE_AND_BOUNDARY_CASE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1304` |
-| `PHASE6_SHARED_EVIDENCE_IN_PASSAGE_RANKING.md` | .md | sorted | `reading_pass/research_sorting.md:1304` |
-| `PHASE6_SOFTWARE_PROJECT_HANDOFF_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:2021` |
-| `PHASE6_SOURCE_COVERAGE_LEDGER.md` | .md | sorted | `reading_pass/research_sorting.md:1304` |
-| `PHASE6_TARGETED_CORPUS_GAP_SEARCH_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2021` |
-| `PHASE6_TONAL_CONTEXT_AND_MODE_ALTERNATIVES_2026_11_27.md` | .md | sorted | `reading_pass/research_sorting.md:1304` |
-| `PHASE6_WIDER_DECISION_PRESERVATION_AUDIT_2026_11_26.md` | .md | sorted | `reading_pass/research_sorting.md:2021` |
-| `PHASE6_WORKED_CHECK_BWV846_FIGURE_ACROSS_VOICE_LINK.md` | .md | sorted | `reading_pass/research_sorting.md:2098` |
-| `PHASE6_WORKED_CHECK_BWV846_SUBJECT_AND_VOICE.md` | .md | sorted | `reading_pass/research_sorting.md:2098` |
-| `PHASE6_WORKED_CHECK_BWV846_VOICE_REENTRY.md` | .md | sorted | `reading_pass/research_sorting.md:2956` |
-| `PHASE6_WORKED_CHECK_BWV853_CROSSING_AND_RECURRENCE.md` | .md | sorted | `reading_pass/research_sorting.md:2098` |
-| `PHASE6_WORKED_CHECK_BWV853_NEIGHBOUR_OR_PASSING.md` | .md | sorted | `reading_pass/research_sorting.md:2098` |
-| `PHASE6_WORKED_CHECK_BWV853_TWO_HARMONIES.md` | .md | sorted | `reading_pass/research_sorting.md:2098` |
-| `PHASE6_WORKED_CHECK_EXCHANGED_UPPER_VOICES.md` | .md | sorted | `reading_pass/research_sorting.md:2098` |
-| `PHASE6_WORKED_CHECK_KOSAR_PHRASE_CLOSURE_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:2956` |
-| `PHASE6_WORKED_CHECK_MELODIC_PHRASE_AND_HARMONIC_SPANS_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:2956` |
-| `PHASE6_WORKED_CHECK_PROTO_VOICE_BWV1007_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:2956` |
-| `PHASE6_WORKED_CHECK_UNASSIGNED_UPPER_VOICES.md` | .md | sorted | `reading_pass/research_sorting.md:2098` |
-| `PHASE6_WORKED_COMPARISON_CADENTIAL_SIX_FOUR.md` | .md | sorted | `reading_pass/research_sorting.md:2098` |
-| `PX0_OD3_RENEWED_DECISION_SURFACE_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:2161` |
-| `PX0_OD5_AND_BASELINE_CHOICES_DECISION_SURFACE_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:2161` |
-| `PX0_OD5_C0_PA0_BASELINE_IDENTIFICATION_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:2161` |
-| `PX0_OWNER_DECISION_O1_PEDAL_LIFT_2026_11_23.md` | .md | indexed | `reading_pass/research_sorting.md:874` |
-| `PX0_OWNER_DECISION_OD1_DISPLAY_ORDER_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:874` |
-| `PX0_OWNER_DECISION_OD2_SEAM_MOTION_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:874` |
-| `PX0_OWNER_DECISION_OD3_CLOCK_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:874` |
-| `PX0_OWNER_DECISION_OD3_HORIZON_DISPOSITION_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:874` |
-| `PX0_OWNER_DECISION_OD4_ROLE_INVENTORY_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:874` |
-| `PX0_OWNER_DECISION_OD5_ROLE_FREE_BASELINE_2026_11_23.md` | .md | indexed | `reading_pass/research_sorting.md:874` |
-| `PX0_OWNER_DECISION_OD6_PRIOR_SHARES_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:874` |
-| `QA_REVIEW_AUDIT_REPORT_066_BTC.md` | .md | sorted | `reading_pass/research_sorting.md:2161` |
-| `RESEARCH_EXECUTION_PLAN.md` | .md | sorted | `reading_pass/research_sorting.md:2161` |
-| `RESEARCH_INTAKE_FOCUSED_REVIEW_QUEUE_2026_11_30.md` | .md | sorted | `reading_pass/research_sorting.md:2161` |
-| `RESEARCH_INTAKE_STAGE1_2026_11_30.md` | .md | sorted | `reading_pass/research_sorting.md:2161` |
-| `RESEARCH_PAPER_FOLDER_COVERAGE_2026_11_27.md` | .md | sorted | `reading_pass/research_sorting.md:1364` |
-| `RESEARCH_PAPER_INTAKE_2026_11_27_AFTERNOON.md` | .md | sorted | `reading_pass/research_sorting.md:1364` |
+| `.agents/rules/01-research-constitution.md` | .md | sorted | `reading_pass/research_sorting.md:1022` |
+| `.gitignore` | .gitignore | sorted | `reading_pass/research_sorting.md:1022` |
+| `ADVERSARIAL_REVIEW_PX0_METHOD_FABLE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1716` |
+| `ADVERSARIAL_REVIEW_PX0_REVISION_1_FABLE_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1716` |
+| `ANTIGRAVITY_INFERENCE_MAP_VOCABULARY.md` | .md | sorted | `reading_pass/research_sorting.md:1022` |
+| `ANTIGRAVITY_RESEARCH_CONSTITUTION.md` | .md | sorted | `reading_pass/research_sorting.md:1022` |
+| `ASTRA_INDEPENDENT_ATOMIZATION_REVIEW_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1716` |
+| `ASTRA_INDEPENDENT_CORPUS_DISCOVERY_REVIEW_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1716` |
+| `ASTRA_INDEPENDENT_REVIEW_PA0_C0_BASELINE_DRAFT_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1716` |
+| `ASTRA_INDEPENDENT_REVIEW_PX0_REVISION_2_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1716` |
+| `ASTRA_INDEPENDENT_REVIEW_PX0_REVISION_3_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1716` |
+| `ASTRA_MAP_LANGUAGE_TERMINOLOGY_AUDIT_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1716` |
+| `ASTRA_PX0_REVISION_4_R2_FALLBACK_REPAIR_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1105` |
+| `AUDIT_REPORT_001_McLeod_Rohrmeier_2021.md` | .md | sorted | `reading_pass/research_sorting.md:2560` |
+| `AUDIT_REPORT_002_Masada_Bunescu_2019.md` | .md | sorted | `reading_pass/research_sorting.md:2560` |
+| `AUDIT_REPORT_003_Yang_Cwitkowitz_Duan_2023.md` | .md | sorted | `reading_pass/research_sorting.md:2560` |
+| `AUDIT_REPORT_004_McLeod_Rohrmeier_2024.md` | .md | sorted | `reading_pass/research_sorting.md:2560` |
+| `AUDIT_REPORT_005_deHaas_HarmTrace_2014.md` | .md | sorted | `reading_pass/research_sorting.md:2560` |
+| `AUDIT_REPORT_006_Rohrmeier_2011_JMM.md` | .md | sorted | `reading_pass/research_sorting.md:2560` |
+| `AUDIT_REPORT_007_GranrothWilding_2013_PhD.md` | .md | sorted | `reading_pass/research_sorting.md:2633` |
+| `AUDIT_REPORT_008_NapolesLopez_AugmentedNet_2021.md` | .md | sorted | `reading_pass/research_sorting.md:2633` |
+| `AUDIT_REPORT_009_Karystinaios_ChordGNN_2023.md` | .md | sorted | `reading_pass/research_sorting.md:2633` |
+| `AUDIT_REPORT_010_Sailor_RNBERT_2024.md` | .md | sorted | `reading_pass/research_sorting.md:2633` |
+| `AUDIT_REPORT_011_Karystinaios_AnalysisGNN_2025.md` | .md | sorted | `reading_pass/research_sorting.md:2633` |
+| `AUDIT_REPORT_012_Micchi_NotAllRoads_2020.md` | .md | sorted | `reading_pass/research_sorting.md:2633` |
+| `AUDIT_REPORT_013_Chen_Su_HarmonyTransformer_2019_2021.md` | .md | sorted | `reading_pass/research_sorting.md:1790` |
+| `AUDIT_REPORT_014_Korzeniowski_Widmer_DurationLM_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2717` |
+| `AUDIT_REPORT_015_Chen_Su_BPSFH_MTL_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2717` |
+| `AUDIT_REPORT_016_Bigo_CadenceDetection_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2717` |
+| `AUDIT_REPORT_017_Karystinaios_CadenceGNN_2022.md` | .md | sorted | `reading_pass/research_sorting.md:2717` |
+| `AUDIT_REPORT_018_Feisthauer_KeysModulations_2020.md` | .md | sorted | `reading_pass/research_sorting.md:2717` |
+| `AUDIT_REPORT_019_Noland_Sandler_KeyHMM_2006.md` | .md | sorted | `reading_pass/research_sorting.md:2717` |
+| `AUDIT_REPORT_020_Temperley_Sleator_MeterHarmony_1999.md` | .md | sorted | `reading_pass/research_sorting.md:2805` |
+| `AUDIT_REPORT_021_Sears_CadenceExpectations_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2805` |
+| `AUDIT_REPORT_022_Humphrey_Bello_ACEInsights_2015.md` | .md | sorted | `reading_pass/research_sorting.md:2805` |
+| `AUDIT_REPORT_023_Ju_NCT_DNN_2017.md` | .md | sorted | `reading_pass/research_sorting.md:2805` |
+| `AUDIT_REPORT_024_Koops_AnnotatorSubjectivity_2017.md` | .md | sorted | `reading_pass/research_sorting.md:2805` |
+| `AUDIT_REPORT_025_Och_2003.md` | .md | sorted | `reading_pass/research_sorting.md:2805` |
+| `AUDIT_REPORT_027_Raphael_Stoddard_2003.md` | .md | sorted | `reading_pass/research_sorting.md:2893` |
+| `AUDIT_REPORT_028_Catteau_Martens_Leman_2006.md` | .md | sorted | `reading_pass/research_sorting.md:2893` |
+| `AUDIT_REPORT_029_Wu_Nakamura_Yoshii_2020.md` | .md | sorted | `reading_pass/research_sorting.md:4111` |
+| `AUDIT_REPORT_030_Condit_Schultz_Ju_Fujinaga_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2893` |
+| `AUDIT_REPORT_031_Ju_et_al_2019.md` | .md | sorted | `reading_pass/research_sorting.md:2893` |
+| `AUDIT_REPORT_032_Jacoby_Tishby_Tymoczko_2015.md` | .md | sorted | `reading_pass/research_sorting.md:2893` |
+| `AUDIT_REPORT_033_Harasim_Rohrmeier_ODonnell_2018.md` | .md | sorted | `reading_pass/research_sorting.md:2893` |
+| `AUDIT_REPORT_034_deClercq_2015.md` | .md | sorted | `reading_pass/research_sorting.md:2893` |
+| `AUDIT_REPORT_035_McLeod_et_al_2022.md` | .md | sorted | `reading_pass/research_sorting.md:4111` |
+| `AUDIT_REPORT_036_Granroth_Wilding_Steedman_2012.md` | .md | sorted | `reading_pass/research_sorting.md:2990` |
+| `AUDIT_REPORT_037_BACHI_2026.md` | .md | sorted | `reading_pass/research_sorting.md:4111` |
+| `AUDIT_REPORT_038_Illescas_Rizo_Inesta_2007.md` | .md | sorted | `reading_pass/research_sorting.md:2990` |
+| `AUDIT_REPORT_039_Lazzari_2022.md` | .md | sorted | `reading_pass/research_sorting.md:2990` |
+| `AUDIT_REPORT_040_Kantarelis_et_al_2021.md` | .md | sorted | `reading_pass/research_sorting.md:4111` |
+| `AUDIT_REPORT_041_Rohrmeier_2006.md` | .md | sorted | `reading_pass/research_sorting.md:2990` |
+| `AUDIT_REPORT_042_Tsushima_et_al_2017.md` | .md | sorted | `reading_pass/research_sorting.md:2990` |
+| `AUDIT_REPORT_043_Burgoyne_et_al_2007.md` | .md | sorted | `reading_pass/research_sorting.md:3094` |
+| `AUDIT_REPORT_044_Hu_Arthur_2021.md` | .md | sorted | `reading_pass/research_sorting.md:3094` |
+| `AUDIT_REPORT_045_Ni_et_al_2012.md` | .md | sorted | `reading_pass/research_sorting.md:3094` |
+| `AUDIT_REPORT_046_Mauch_Dixon_2010.md` | .md | sorted | `reading_pass/research_sorting.md:4228` |
+| `AUDIT_REPORT_047_Chew_2002.md` | .md | sorted | `reading_pass/research_sorting.md:4228` |
+| `AUDIT_REPORT_047_Rohrmeier_Cross_2008.md` | .md | sorted | `reading_pass/research_sorting.md:3094` |
+| `AUDIT_REPORT_048_Eerola_Schutz_2025.md` | .md | sorted | `reading_pass/research_sorting.md:4228` |
+| `AUDIT_REPORT_049_Bachi_2026.md` | .md | sorted | `reading_pass/research_sorting.md:4228` |
+| `AUDIT_REPORT_050_Hamanaka_Hirata_Tojo_2007.md` | .md | sorted | `reading_pass/research_sorting.md:4332` |
+| `AUDIT_REPORT_051_Cambouropoulos_2006.md` | .md | sorted | `reading_pass/research_sorting.md:4332` |
+| `AUDIT_REPORT_052_Tojo_Hirata_2013_2016_Tree_Distance.md` | .md | sorted | `reading_pass/research_sorting.md:1790` |
+| `AUDIT_REPORT_056_NavarroCaceres_2024.md` | .md | sorted | `reading_pass/research_sorting.md:1022` |
+| `AUDIT_REPORT_057_Filtered_Semi_Markov_CRF_2023.md` | .md | sorted | `reading_pass/research_sorting.md:1790` |
+| `AUDIT_REPORT_058_Temperley_2026_Parallelism_Meter_Grouping.md` | .md | sorted | `reading_pass/research_sorting.md:1790` |
+| `AUDIT_REPORT_059_Lieck_Rohrmeier_2020_Pitch_Scapes.md` | .md | sorted | `reading_pass/research_sorting.md:1790` |
+| `AUDIT_REPORT_060_Choi_2011_Optimal_Tonality_Segmentation.md` | .md | sorted | `reading_pass/research_sorting.md:1856` |
+| `AUDIT_REPORT_061_Marsden_2010_Schenkerian_Reduction_Parser.md` | .md | sorted | `reading_pass/research_sorting.md:1856` |
+| `AUDIT_REPORT_062_Radicioni_Esposito_2010_BREVE_BaCh_Benchmark.md` | .md | sorted | `reading_pass/research_sorting.md:1856` |
+| `AUDIT_REPORT_063_Jiang_2019_Chord_Structure_Decomposition.md` | .md | sorted | `reading_pass/research_sorting.md:1856` |
+| `AUDIT_REPORT_064_Barthelemy_Bonardi_2001_Figured_Bass_Tonality.md` | .md | sorted | `reading_pass/research_sorting.md:1856` |
+| `AUDIT_REPORT_065_Garcia_2021_Harmonic_Analysis_in_Practice.md` | .md | sorted | `reading_pass/research_sorting.md:1856` |
+| `AUDIT_REPORT_066_Jonggwon_Park_2019_BiDirectional_Transformer_Chord_Recognition.md` | .md | sorted | `reading_pass/research_sorting.md:3195` |
+| `AUDIT_REPORT_067_Micchi_2021_Frog_NADE_Coherence_Chord_Recognition.md` | .md | sorted | `reading_pass/research_sorting.md:3195` |
+| `AUDIT_RESEARCH_MAP_AGAINST_GUIDING_PRINCIPLES_2026_11_26.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `BLIND_SPOTS_AND_DERISKING_SPECIFICATION.md` | .md | indexed | `reading_pass/research_sorting.md:787` |
+| `CATALOG_ENHANCEMENT_FRAMEWORK.md` | .md | sorted | `reading_pass/research_sorting.md:1105` |
+| `CLAUDE_RESEARCH_EXTRACTION_WORKFLOW.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `FABLE_PX0_REVISION_2_CHANGELOG_AND_OWNER_DECISIONS_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `FABLE_PX0_REVISION_3_PREDECISION_REPAIR_CROSSWALK_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `GEMINI.md` | .md | sorted | `reading_pass/research_sorting.md:1022` |
+| `GOVERNING_PRINCIPLES_INVENTORY.md` | .md | sorted | `reading_pass/research_sorting.md:1105` |
+| `HANDOVER_2026_11_07.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `HANDOVER_2026_11_13.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `HANDOVER_2026_11_14.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `INDEPENDENT_CONFIRMATION_PX0_REVISION_4_R2_FALLBACK_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `INDEPENDENT_FINAL_FREEZE_REVIEW_PX0_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `INDEPENDENT_FINAL_REVIEW_PA0_C0_BASELINE_CONFIGURATION_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `INDEPENDENT_FREEZE_ACCEPTANCE_PX0_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `INDEPENDENT_FREEZE_REVIEW_PX0_CANDIDATE_SPECIFICATION_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `INDEPENDENT_REREVIEW_PA0_C0_BASELINE_CONFIGURATION_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `INDEPENDENT_REVIEW_PA0_C0_BASELINE_CONFIGURATION_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `JU_2021_CITATION_AND_ACQUISITION_RECONCILIATION_2026_11_28.md` | .md | sorted | `reading_pass/research_sorting.md:1105` |
+| `PAUWELS_2016_BIBLIOGRAPHY_CONCORDANCE.md` | .md | sorted | `reading_pass/research_sorting.md:1105` |
+| `PHASE6_ATOMIC_COMPONENT_REGISTRY.md` | .md | indexed | `reading_pass/research_sorting.md:458` |
+| `PHASE6_ATOMIC_WEAKNESS_AND_STRENGTHENING_PLAN_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `PHASE6_ATOMIZATION_AUDIT_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `PHASE6_BOUNDED_CANDIDATE_QUALITY_CHECK_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `PHASE6_BUNDLE_AND_DEPENDENCY_MAP.md` | .md | indexed | `reading_pass/research_sorting.md:920` |
+| `PHASE6_C0_FILTER_SURVIVAL_CLARIFICATION_2026_11_26.md` | .md | sorted | `reading_pass/research_sorting.md:1105` |
+| `PHASE6_CITATION_NEIGHBOURHOOD_MINING_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `PHASE6_COMMON_HARMONY_FUNCTION_SEAM_ONTOLOGY_AND_MAPPING_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1172` |
+| `PHASE6_COMPONENT_ENCAPSULATION_AND_INDEPENDENT_TESTING_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1172` |
+| `PHASE6_COMPREHENSIVE_ARTIFACT_SWEEP_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `PHASE6_CONSTRUCTED_DIAGNOSTIC_SUITE_POLICY_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1172` |
+| `PHASE6_CORPUS_DISCOVERY_HANDOFF_TO_SOFTWARE_PROJECT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `PHASE6_CORPUS_DISCOVERY_RECONCILIATION_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:688` |
+| `PHASE6_DEFERRED_PATH_NORMALIZATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1172` |
+| `PHASE6_FALSIFICATION_AND_INTEGRATION_PROTOCOL.md` | .md | indexed | `reading_pass/research_sorting.md:597` |
+| `PHASE6_FOCUSED_DESIGN_REVIEW_PB0_PJ0_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:1944` |
+| `PHASE6_HARMONIC_BOUNDARIES_HARANA_AND_MODULAR_SEARCH.md` | .md | sorted | `reading_pass/research_sorting.md:3195` |
+| `PHASE6_HELD_CORPUS_MANIFEST_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2036` |
+| `PHASE6_INTERNAL_ATOM_INDEX_2026_11_20.md` | .md | indexed | `reading_pass/research_sorting.md:540` |
+| `PHASE6_L213_RAW_SCORE_SONORITY_KEY_PROPOSAL_ADAPTER_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1172` |
+| `PHASE6_L2_18_PHRASE_AND_FORM_CUE_REVIEW_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:1172` |
+| `PHASE6_L2_L3_DEFERENCE_CHALLENGE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2036` |
+| `PHASE6_LEGAL_ASSEMBLY_GRAPH.md` | .md | indexed | `reading_pass/research_sorting.md:392` |
+| `PHASE6_MAP_LANGUAGE_AND_CLAIM_AUDIT_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:2036` |
+| `PHASE6_NEW_CORPUS_CANDIDATE_REGISTER_2026_11_19.md` | .md | indexed | `reading_pass/research_sorting.md:688` |
+| `PHASE6_NON_MUSIC_ALGORITHMIC_TRANSFER_SEARCH_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:2036` |
+| `PHASE6_PA0_C0_BASELINE_CONFIGURATION_DRAFT_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PA0_C0_BASELINE_CONFIGURATION_REVISION_1_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PA0_C0_BASELINE_CONFIGURATION_REVISION_2_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PA0_C0_BASELINE_CONFIGURATION_REVISION_3_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PA0_DETERMINISTIC_NOTE_ROLE_BASELINE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PATH_PORTFOLIO_MAP_2026_11_19.svg` | .svg | sorted | `reading_pass/research_sorting.md:1022` |
+| `PHASE6_PB0_INVENTED_PASSAGE_COMPARISON_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:2036` |
+| `PHASE6_PB0_TARGETED_GAP_SEARCH_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:2036` |
+| `PHASE6_PG0_GRAMMAR_ROUTE_FEASIBILITY_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2104` |
+| `PHASE6_PH0_A1_PRIMARY_CONFIGURATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PH0_DURATION_AWARE_HARMONY_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PIVOT_CHORDS_AND_PASSAGE_READINGS.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PJ0_BEETHOVEN_FORM_ANNOTATION_CHECK_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:3195` |
+| `PHASE6_PJ0_SOURCE_AND_ANNOTATION_FEASIBILITY_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2104` |
+| `PHASE6_PM0_METER_HARMONY_FEASIBILITY_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2104` |
+| `PHASE6_PN0_A1_PRIMARY_CONFIGURATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1225` |
+| `PHASE6_PN0_NEURAL_SPAN_READING_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1288` |
+| `PHASE6_PN0_PH0_PROMOTION_GATE_REVIEWS_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2104` |
+| `PHASE6_PORTFOLIO_PRIORITY_AND_SPEC_QUEUE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2104` |
+| `PHASE6_PR0_BAROQUE_FUNCTIONAL_PROFILE_2026_11_19.md` | .md | indexed | `reading_pass/research_sorting.md:1003` |
+| `PHASE6_PR0_BAROQUE_FUNCTIONAL_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1288` |
+| `PHASE6_PRIORITY_HELD_CORPUS_MANIFEST_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2104` |
+| `PHASE6_PROGRESSION_KNOWLEDGE_IN_PASSAGE_INFERENCE.md` | .md | sorted | `reading_pass/research_sorting.md:2175` |
+| `PHASE6_PROSPECTIVE_PATH_CARDS_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1288` |
+| `PHASE6_PT0_PR0_TRANSPARENT_ROUTE_DISTINCTION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1288` |
+| `PHASE6_PT0_TRANSPARENT_ROOT_SPAN_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1288` |
+| `PHASE6_PX0_A_PRIORITY_TRANSFER_READ_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:2210` |
+| `PHASE6_PX0_CANDIDATE_SPECIFICATION_FROZEN_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:1288` |
+| `PHASE6_PX0_CONDITIONAL_HYPOTHESIS_RULING_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:1288` |
+| `PHASE6_PX0_FREEZE_REVIEW_BRIEF_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:2210` |
+| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1349` |
+| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_1_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1349` |
+| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_2_DRAFT_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1349` |
+| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_3_DRAFT_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1349` |
+| `PHASE6_PX0_PROPOSED_METHOD_SPECIFICATION_REVISION_4_DRAFT_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:1349` |
+| `PHASE6_RESEARCH_TO_PASSAGE_ACTION_PLAN.md` | .md | sorted | `reading_pass/research_sorting.md:2210` |
+| `PHASE6_ROUTE_ATOM_CONFORMANCE_AUDIT_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2210` |
+| `PHASE6_SECOND_ORDER_HUB_PASS_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2210` |
+| `PHASE6_SELECTION_EQUIVALENCE_AND_BOUNDARY_CASE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1407` |
+| `PHASE6_SHARED_EVIDENCE_IN_PASSAGE_RANKING.md` | .md | sorted | `reading_pass/research_sorting.md:1407` |
+| `PHASE6_SOFTWARE_PROJECT_HANDOFF_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:2210` |
+| `PHASE6_SOURCE_COVERAGE_LEDGER.md` | .md | sorted | `reading_pass/research_sorting.md:1407` |
+| `PHASE6_TARGETED_CORPUS_GAP_SEARCH_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2210` |
+| `PHASE6_TONAL_CONTEXT_AND_MODE_ALTERNATIVES_2026_11_27.md` | .md | sorted | `reading_pass/research_sorting.md:1407` |
+| `PHASE6_WIDER_DECISION_PRESERVATION_AUDIT_2026_11_26.md` | .md | sorted | `reading_pass/research_sorting.md:2210` |
+| `PHASE6_WORKED_CHECK_BWV846_FIGURE_ACROSS_VOICE_LINK.md` | .md | sorted | `reading_pass/research_sorting.md:2296` |
+| `PHASE6_WORKED_CHECK_BWV846_SUBJECT_AND_VOICE.md` | .md | sorted | `reading_pass/research_sorting.md:2296` |
+| `PHASE6_WORKED_CHECK_BWV846_VOICE_REENTRY.md` | .md | sorted | `reading_pass/research_sorting.md:3287` |
+| `PHASE6_WORKED_CHECK_BWV853_CROSSING_AND_RECURRENCE.md` | .md | sorted | `reading_pass/research_sorting.md:2296` |
+| `PHASE6_WORKED_CHECK_BWV853_NEIGHBOUR_OR_PASSING.md` | .md | sorted | `reading_pass/research_sorting.md:2296` |
+| `PHASE6_WORKED_CHECK_BWV853_TWO_HARMONIES.md` | .md | sorted | `reading_pass/research_sorting.md:2296` |
+| `PHASE6_WORKED_CHECK_EXCHANGED_UPPER_VOICES.md` | .md | sorted | `reading_pass/research_sorting.md:2296` |
+| `PHASE6_WORKED_CHECK_KOSAR_PHRASE_CLOSURE_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:3287` |
+| `PHASE6_WORKED_CHECK_MELODIC_PHRASE_AND_HARMONIC_SPANS_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:3287` |
+| `PHASE6_WORKED_CHECK_PROTO_VOICE_BWV1007_2026_12_02.md` | .md | sorted | `reading_pass/research_sorting.md:3287` |
+| `PHASE6_WORKED_CHECK_UNASSIGNED_UPPER_VOICES.md` | .md | sorted | `reading_pass/research_sorting.md:2296` |
+| `PHASE6_WORKED_COMPARISON_CADENTIAL_SIX_FOUR.md` | .md | sorted | `reading_pass/research_sorting.md:2296` |
+| `PX0_OD3_RENEWED_DECISION_SURFACE_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:2365` |
+| `PX0_OD5_AND_BASELINE_CHOICES_DECISION_SURFACE_2026_11_23.md` | .md | sorted | `reading_pass/research_sorting.md:2365` |
+| `PX0_OD5_C0_PA0_BASELINE_IDENTIFICATION_2026_11_21.md` | .md | sorted | `reading_pass/research_sorting.md:2365` |
+| `PX0_OWNER_DECISION_O1_PEDAL_LIFT_2026_11_23.md` | .md | indexed | `reading_pass/research_sorting.md:961` |
+| `PX0_OWNER_DECISION_OD1_DISPLAY_ORDER_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:961` |
+| `PX0_OWNER_DECISION_OD2_SEAM_MOTION_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:961` |
+| `PX0_OWNER_DECISION_OD3_CLOCK_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:961` |
+| `PX0_OWNER_DECISION_OD3_HORIZON_DISPOSITION_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:961` |
+| `PX0_OWNER_DECISION_OD4_ROLE_INVENTORY_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:961` |
+| `PX0_OWNER_DECISION_OD5_ROLE_FREE_BASELINE_2026_11_23.md` | .md | indexed | `reading_pass/research_sorting.md:961` |
+| `PX0_OWNER_DECISION_OD6_PRIOR_SHARES_2026_11_21.md` | .md | indexed | `reading_pass/research_sorting.md:961` |
+| `QA_REVIEW_AUDIT_REPORT_066_BTC.md` | .md | sorted | `reading_pass/research_sorting.md:2365` |
+| `RESEARCH_EXECUTION_PLAN.md` | .md | sorted | `reading_pass/research_sorting.md:2365` |
+| `RESEARCH_INTAKE_FOCUSED_REVIEW_QUEUE_2026_11_30.md` | .md | sorted | `reading_pass/research_sorting.md:2365` |
+| `RESEARCH_INTAKE_STAGE1_2026_11_30.md` | .md | sorted | `reading_pass/research_sorting.md:2365` |
+| `RESEARCH_PAPER_FOLDER_COVERAGE_2026_11_27.md` | .md | sorted | `reading_pass/research_sorting.md:1467` |
+| `RESEARCH_PAPER_INTAKE_2026_11_27_AFTERNOON.md` | .md | sorted | `reading_pass/research_sorting.md:1467` |
 | `RESEARCH_TOPICALITY_INVENTORY.md` | .md | indexed |  |
-| `ROADMAP_MASTER_SYNTHESIS_AND_DISQUALIFICATION.md` | .md | sorted | `reading_pass/research_sorting.md:1364` |
-| `SECOND_OPINION_001_Thematic_Parallelism_OQ_L3_5.md` | .md | sorted | `reading_pass/research_sorting.md:2225` |
-| `SECOND_OPINION_002_Scoped_Constrained_Joint_Inference.md` | .md | sorted | `reading_pass/research_sorting.md:2225` |
-| `SECOND_OPINION_PX0_AND_PHASE6_ARCHITECTURE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2225` |
-| `SOFTWARE_AND_BENCHMARK_REGISTRY.md` | .md | sorted | `reading_pass/research_sorting.md:1430` |
-| `SPEC_PROPOSAL_L2_Joint_Engine.md` | .md | sorted | `reading_pass/research_sorting.md:913` |
-| `USER_RULING_ANALYSIS_SCOPE_AND_ALTERNATIVES_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:1430` |
-| `USER_RULING_METHOD_AND_RESEARCH_PROVENANCE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1430` |
-| `USER_RULING_PATH_PORTFOLIO_AND_RUNTIME_DEFERENCE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1430` |
-| `USER_RULING_PRESERVE_ALTERNATIVES_AND_DECISION_BASIS_2026_11_26.md` | .md | sorted | `reading_pass/research_sorting.md:1430` |
-| `USER_RULING_RESEARCH_MAP_AND_SOFTWARE_ARCHITECTURE_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1430` |
-| `extract_harmtrace.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `reading_pass/cross_checks/bharucha-1987-musact.md` | .md | sorted | `reading_pass/research_sorting.md:3024` |
-| `reading_pass/cross_checks/bharucha-stoeckig-1987-priming.md` | .md | sorted | `reading_pass/research_sorting.md:3024` |
-| `reading_pass/cross_checks/bigand-parncutt-1999-long-sequences.md` | .md | sorted | `reading_pass/research_sorting.md:3024` |
-| `reading_pass/cross_checks/bigand-pineau-1997-expectancy.md` | .md | sorted | `reading_pass/research_sorting.md:3024` |
-| `reading_pass/cross_checks/bigand-research-144.md` | .md | sorted | `reading_pass/research_sorting.md:3024` |
-| `reading_pass/cross_checks/bonafonte-research-145.md` | .md | sorted | `reading_pass/research_sorting.md:3024` |
-| `reading_pass/cross_checks/castellano-bharucha-krumhansl-1984.md` | .md | sorted | `reading_pass/research_sorting.md:3024` |
-| `reading_pass/cross_checks/finkensiep-2021-2023-proto-voice-and-l2-11.md` | .md | sorted | `reading_pass/research_sorting.md:3102` |
-| `reading_pass/cross_checks/harasim-odonnell-rohrmeier-2019-focused-source-recheck.md` | .md | sorted | `reading_pass/research_sorting.md:3102` |
-| `reading_pass/cross_checks/karystinaios-2023-voice-link-alternatives-source-recheck.md` | .md | sorted | `reading_pass/research_sorting.md:3102` |
-| `reading_pass/cross_checks/madsen-widmer-2007.md` | .md | sorted | `reading_pass/research_sorting.md:3102` |
-| `reading_pass/cross_checks/napoles-lopez-et-al-2020-local-keys.md` | .md | sorted | `reading_pass/research_sorting.md:3102` |
-| `reading_pass/cross_checks/pauwels-2016-prior-knowledge.md` | .md | sorted | `reading_pass/research_sorting.md:3102` |
-| `reading_pass/cross_checks/prima-and-jiang-2022-metrical-proposals-source-recheck.md` | .md | sorted | `reading_pass/research_sorting.md:3201` |
-| `reading_pass/cross_checks/rabinovitch-2023-faure.md` | .md | sorted | `reading_pass/research_sorting.md:3201` |
-| `reading_pass/cross_checks/sapp-2007-focused-source-recheck.md` | .md | sorted | `reading_pass/research_sorting.md:3201` |
-| `reading_pass/cross_checks/shmulevich-yli-harja-2000.md` | .md | sorted | `reading_pass/research_sorting.md:3201` |
-| `reading_pass/cross_checks/temperley-1997-algorithm-for-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3201` |
-| `reading_pass/cross_checks/tillmann-1998-147.md` | .md | sorted | `reading_pass/research_sorting.md:3201` |
-| `reading_pass/cross_checks/tillmann-1998-148.md` | .md | sorted | `reading_pass/research_sorting.md:3201` |
-| `reading_pass/cross_checks/uehara-2024-automatic-mode-recognition-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3315` |
-| `reading_pass/cross_checks/uehara-2024-neural-hsmm-chord-quality-templates.md` | .md | sorted | `reading_pass/research_sorting.md:3315` |
-| `reading_pass/cross_checks/uehara-tojo-2025-hierarchical-neural-hsmm.md` | .md | sorted | `reading_pass/research_sorting.md:3315` |
-| `reading_pass/cross_checks/uehara-tojo-2025-note-level-nct-gnn.md` | .md | sorted | `reading_pass/research_sorting.md:3315` |
-| `reading_pass/cross_checks/white-2015-corpus-sensitive-tonal-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3315` |
-| `reading_pass/cross_checks/willingham-2013.md` | .md | sorted | `reading_pass/research_sorting.md:3315` |
-| `reading_pass/extracts/000097-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3829` |
-| `reading_pass/extracts/000143-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3829` |
-| `reading_pass/extracts/000163-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3829` |
-| `reading_pass/extracts/000294-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3829` |
-| `reading_pass/extracts/104343-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3829` |
-| `reading_pass/extracts/10447-1742-8409-1-10-20200408-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3829` |
-| `reading_pass/extracts/1702.00178v2-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3914` |
-| `reading_pass/extracts/1906.10547v1-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3914` |
-| `reading_pass/extracts/2008_kitahara_icmpc2008-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3914` |
-| `reading_pass/extracts/2011.03028v1-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3914` |
-| `reading_pass/extracts/2012-015-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3914` |
-| `reading_pass/extracts/2015-cmj-fugues-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:3914` |
-| `reading_pass/extracts/2022-dlfm-corpus-orchestral-texture-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4004` |
-| `reading_pass/extracts/2024ulilb047-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4004` |
-| `reading_pass/extracts/albrecht-shanahan-2013.md` | .md | sorted | `reading_pass/research_sorting.md:4004` |
-| `reading_pass/extracts/analyzing_byte-pair_encoding_on_monophonic_and_polyphonic_2410.01448v1-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4083` |
-| `reading_pass/extracts/anzuoni_2021_chord_embeddings_harmonic_progressions_reveal_historical_trends.md` | .md | sorted | `reading_pass/research_sorting.md:4083` |
-| `reading_pass/extracts/bassan_2022_unsupervised_symbolic_music_segmentation_ensemble_temporal.md` | .md | sorted | `reading_pass/research_sorting.md:4083` |
-| `reading_pass/extracts/bello-pickens-2005-ismir-robust-mid-level-representation-harmonic-content-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/bharucha-1987-musact.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/bharucha-stoeckig-1987-priming.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/bigand-parncutt-1999-long-sequences.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/bigand-pineau-1997-expectancy.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/bigand-research-144.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/bjare_2024_controlling_surprisal_music_generation_via_information.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/blombach_1987_phrase_cadence_study_terminology_definition.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/bod_2002_unified_model_structural_organization_language_music.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/bonafonte-research-145.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/burgoyne-saul-2005-ismir-dirichlet-hmm-harmonic-relationships-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/cancinochacon_2022_partitura_python_package_symbolic_music_processing.md` | .md | sorted | `reading_pass/research_sorting.md:4169` |
-| `reading_pass/extracts/carsault-nika-esling-2018-ismir-chord-relationships-ace-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/castellano-bharucha-krumhansl-1984.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/chai-vercoe-2005-ismir-key-change-classical-piano-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/chawla_2002_smote_synthetic_minority_over_sampling_technique.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/chen-shen-srinivasamurthy-chordia-2012-ismir-duration-explicit-hmm-chord-recognition-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/chen_1999_empirical_study_smoothing_techniques_language_modeling.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/clampitt_2010_modes_height_width_duality_handschin_s.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/cmmr2023_4a-4-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/conklin-2002-icmai-vertical-patterns-music.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/cornelissen_2020_mode_classification_natural_units_plainchant.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/de-haas-robine-hanna-veltkamp-wiering-2011-cmmr-chord-sequence-similarity-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/de-haas-rohrmeier-veltkamp-wiering-2009-ismir-harmonic-similarity-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4298` |
-| `reading_pass/extracts/de-haas-veltkamp-wiering-2008-tonal-pitch-step-distance.md` | .md | sorted | `reading_pass/research_sorting.md:4430` |
-| `reading_pass/extracts/de-la-motte-third-relations-igoa.md` | .md | sorted | `reading_pass/research_sorting.md:3402` |
-| `reading_pass/extracts/de-lima-et-al-2006-brazilian-guitar.md` | .md | sorted | `reading_pass/research_sorting.md:4430` |
-| `reading_pass/extracts/de_valk_reinier-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4430` |
-| `reading_pass/extracts/dehaas_2013_geometrical_distance_measure_determining_similarity_musical_harmony.md` | .md | sorted | `reading_pass/research_sorting.md:4430` |
-| `reading_pass/extracts/dehaas_2013_structural_segmentation_music_based_repeated_harmonies.md` | .md | sorted | `reading_pass/research_sorting.md:4430` |
-| `reading_pass/extracts/dehaas_2016_meter_detection_symbolic_music_inner_metric_analysis.md` | .md | sorted | `reading_pass/research_sorting.md:4430` |
-| `reading_pass/extracts/deng-kwok-2016-ismir-hybrid-gaussian-hmm-deep-learning-chord-estimation-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4430` |
-| `reading_pass/extracts/deng-kwok-2017-ismir-large-vocabulary-even-chance-training-scheme-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4430` |
-| `reading_pass/extracts/dong_2020_muspy_toolkit_symbolic_music_generation.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/dwivedi_2020_benchmarking_graph_neural_networks.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/ebrahimzadeh_2025_emergent_tonal_structure_learned_chord_embeddings.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/entropy-27-00460-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/epfl_th9403-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/feisthauer-bigo-giraud-2019-ismir-sonata-structural-breaks-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/finkensiep_und_rohrmeier_-_2021_-_modeling_and_inferring_proto-voice_structure_in_fr-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/flexer-research-272.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/foscarin_2023_predicting_music_hierarchies_graph_based_neural.md` | .md | sorted | `reading_pass/research_sorting.md:4548` |
-| `reading_pass/extracts/ganc-2026-functional-harmony-popular-music.md` | .md | sorted | `reading_pass/research_sorting.md:4691` |
-| `reading_pass/extracts/gao-research-334.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/geng-2016-label-distribution-learning.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/ghamrawi-research-333.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/gomez-herrera-2004-ismir-tonality-polyphonic-audio-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/gomez_2006_tonal_description_music_audio_signals.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/gotham-et-al-2021-when-and-what.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/hamilton_2017_inductive_representation_learning_large_graphs.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/hanna-robine-rocher-2009.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/hansen-2016-predictive-coding-musical-expertise.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/harasim_2019_harmonic_syntax_time_rhythm_improves_grammatical_models_harmony.md` | .md | sorted | `reading_pass/research_sorting.md:4765` |
-| `reading_pass/extracts/harte-sandler-abdallah-gomez-2005-ismir-chord-symbol-syntax-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/hawthorne_2019_enabling_factorized_piano_music_modeling_generation.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/hernandezolivan_2023_symbolic_music_structure_analysis_graph_representations.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/hockenmaier_2003_data_models_statistical_parsing_combinatory_categorial.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/hoffman99-research-135.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/hsiao_2021_compound_word_transformer_learning_compose_full.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/huang_2015_bidirectional_lstm_crf_models_sequence_tagging.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/huang_2018_music_transformer_generating_music_long_term.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/huang_2020_pop_music_transformer_beat_based_modeling.md` | .md | sorted | `reading_pass/research_sorting.md:4945` |
-| `reading_pass/extracts/igoa-analisis-musical-i.md` | .md | sorted | `reading_pass/research_sorting.md:5056` |
-| `reading_pass/extracts/igoa-chromaticism-and-tonal-dispersion.md` | .md | sorted | `reading_pass/research_sorting.md:5152` |
-| `reading_pass/extracts/igoa-functional-harmony-2017-2023.md` | .md | sorted | `reading_pass/research_sorting.md:3402` |
-| `reading_pass/extracts/inventory-209-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:5152` |
-| `reading_pass/extracts/inventory-210-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:5152` |
-| `reading_pass/extracts/inventory-211-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:5152` |
-| `reading_pass/extracts/inventory-212-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:5152` |
-| `reading_pass/extracts/inventory-213-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:5152` |
-| `reading_pass/extracts/inventory-214-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:5152` |
-| `reading_pass/extracts/inventory-310-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:5152` |
-| `reading_pass/extracts/jairazbhoy_1971_rags_of_north_indian_music_faber_lokvirsa_reprint.md` | .md | sorted | `reading_pass/research_sorting.md:5268` |
-| `reading_pass/extracts/jaques_2017_sequence_tutor_conservative_fine_tuning_sequence.md` | .md | sorted | `reading_pass/research_sorting.md:5268` |
-| `reading_pass/extracts/javaloy_2022_rotograd_gradient_homogenization_multitask_learning.md` | .md | sorted | `reading_pass/research_sorting.md:5268` |
-| `reading_pass/extracts/jiang_2022_learning_hierarchical_metrical_structure_beyond_measures.md` | .md | sorted | `reading_pass/research_sorting.md:5268` |
-| `reading_pass/extracts/jiang_2025_versatile_symbolic_music_music_modeling_via.md` | .md | sorted | `reading_pass/research_sorting.md:5377` |
-| `reading_pass/extracts/ju-2021-ambiguity-chord-labelling.md` | .md | sorted | `reading_pass/research_sorting.md:5377` |
-| `reading_pass/extracts/ju-mec-research-273.md` | .md | sorted | `reading_pass/research_sorting.md:5377` |
-| `reading_pass/extracts/ju17-final-research-138.md` | .md | sorted | `reading_pass/research_sorting.md:5377` |
-| `reading_pass/extracts/ju20-final-research-139.md` | .md | sorted | `reading_pass/research_sorting.md:5377` |
-| `reading_pass/extracts/kaneko-kawakami-sagayama-2010-functional-harmony.md` | .md | sorted | `reading_pass/research_sorting.md:5497` |
-| `reading_pass/extracts/karystinaios_2023_musical_voice_separation_link_prediction.md` | .md | sorted | `reading_pass/research_sorting.md:5497` |
-| `reading_pass/extracts/karystinaios_2024_graphmuse_library_symbolic_music_graph_processing.md` | .md | sorted | `reading_pass/research_sorting.md:5497` |
-| `reading_pass/extracts/karystinaios_2026_prediction_collaboration_interactive_symbolic_roman_numeral.md` | .md | sorted | `reading_pass/research_sorting.md:5497` |
-| `reading_pass/extracts/khadkevich_2009_use_hidden_markov_models_factored_language_models_chord_recognition.md` | .md | sorted | `reading_pass/research_sorting.md:5497` |
-| `reading_pass/extracts/koops-de-haas-bountouridis-volk-2016-ismir-data-fusion-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5497` |
-| `reading_pass/extracts/koops-de-haas-bransen-volk-2017-dlm-chord-label-personalization-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5629` |
-| `reading_pass/extracts/koops-journal19-research-133.md` | .md | sorted | `reading_pass/research_sorting.md:5629` |
-| `reading_pass/extracts/koops-thesis-research-134.md` | .md | sorted | `reading_pass/research_sorting.md:5629` |
-| `reading_pass/extracts/koops2020-research-137.md` | .md | sorted | `reading_pass/research_sorting.md:5629` |
-| `reading_pass/extracts/korzeniowski-sears-widmer-2018-large-scale-chord-prediction-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5629` |
-| `reading_pass/extracts/kosar-2001.md` | .md | sorted | `reading_pass/research_sorting.md:5629` |
-| `reading_pass/extracts/lahnala_2021_chord_embeddings_analyzing_what_they_capture_next_chord_prediction.md` | .md | sorted | `reading_pass/research_sorting.md:5629` |
-| `reading_pass/extracts/lazzari_2023_pitchclass2vec_symbolic_music_structure_segmentation_chord.md` | .md | sorted | `reading_pass/research_sorting.md:5778` |
-| `reading_pass/extracts/liebel_2018_auxiliary_tasks_multi_task_learning.md` | .md | sorted | `reading_pass/research_sorting.md:5778` |
-| `reading_pass/extracts/local-boundary-detection-model-lbdm-and-its-application-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5778` |
-| `reading_pass/extracts/long-2022-reassessing-plagal-cadence.md` | .md | sorted | `reading_pass/research_sorting.md:5778` |
-| `reading_pass/extracts/madsen-widmer-2007.md` | .md | sorted | `reading_pass/research_sorting.md:5778` |
-| `reading_pass/extracts/matsunaga-abe-2005-key-perception.md` | .md | sorted | `reading_pass/research_sorting.md:5908` |
-| `reading_pass/extracts/mauch_2007_discovering_chord_idioms_beatles_real_book_songs.md` | .md | sorted | `reading_pass/research_sorting.md:5908` |
-| `reading_pass/extracts/mauch_2010_extract.txt` | .txt | sorted | `reading_pass/research_sorting.md:747` |
-| `reading_pass/extracts/mauch_2015_evolution_popular_music_usa_1960_2010.md` | .md | sorted | `reading_pass/research_sorting.md:5908` |
-| `reading_pass/extracts/mcfeeb17-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5908` |
-| `reading_pass/extracts/mearns-benetos-dixon-2011-modulations.md` | .md | sorted | `reading_pass/research_sorting.md:5908` |
-| `reading_pass/extracts/melkonian_2019_music_as_language_probabilistic_temporal_graph_grammars.md` | .md | sorted | `reading_pass/research_sorting.md:6006` |
-| `reading_pass/extracts/mouton-pachet-1995.md` | .md | sorted | `reading_pass/research_sorting.md:6006` |
-| `reading_pass/extracts/mrodriguez-cmmr13-corrected-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6006` |
-| `reading_pass/extracts/mto.11.17.1.davis-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6006` |
-| `reading_pass/extracts/mto.21.27.4.carterenyi-rabinovitch-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6006` |
-| `reading_pass/extracts/muis_2016_weak_semi_markov_crfs_noun_phrase.md` | .md | sorted | `reading_pass/research_sorting.md:6108` |
-| `reading_pass/extracts/murgul_2025_beat_downbeat_tracking_performance_midi_end.md` | .md | sorted | `reading_pass/research_sorting.md:6108` |
-| `reading_pass/extracts/musicbert-2106.05630v1-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6108` |
-| `reading_pass/extracts/napoles-lopez-2017-msc-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:6108` |
-| `reading_pass/extracts/napoles-lopez-2023-phd-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:6108` |
-| `reading_pass/extracts/napoles-lopez-arthur-fujinaga-2019.md` | .md | sorted | `reading_pass/research_sorting.md:6227` |
-| `reading_pass/extracts/napoles-lopez-et-al-2020-local-keys.md` | .md | sorted | `reading_pass/research_sorting.md:6227` |
-| `reading_pass/extracts/napoles-lopez-fujinaga-2020-harmalysis.md` | .md | sorted | `reading_pass/research_sorting.md:6227` |
-| `reading_pass/extracts/navon_2022_multi_task_learning_as_bargaining_game.md` | .md | sorted | `reading_pass/research_sorting.md:6227` |
-| `reading_pass/extracts/ni_2012_extract.txt` | .txt | sorted | `reading_pass/research_sorting.md:747` |
-| `reading_pass/extracts/nikrang-sears-widmer-2017-arxiv-harmonic-tension-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6227` |
-| `reading_pass/extracts/noden-skinner-1984-tonal-ambiguity.md` | .md | sorted | `reading_pass/research_sorting.md:6326` |
-| `reading_pass/extracts/paiement-eck-bengio-2005-ismir-probabilistic-chord-progressions-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6326` |
-| `reading_pass/extracts/palestrina_nsf8-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6326` |
-| `reading_pass/extracts/paper-82-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6326` |
-| `reading_pass/extracts/pardo-sanghi-2005-polyphonic-alignment.md` | .md | sorted | `reading_pass/research_sorting.md:6326` |
-| `reading_pass/extracts/parncutt-2024-origin-of-the-dominant.md` | .md | sorted | `reading_pass/research_sorting.md:6448` |
-| `reading_pass/extracts/pauwels-2016-prior-knowledge.md` | .md | sorted | `reading_pass/research_sorting.md:6448` |
-| `reading_pass/extracts/pauwels_2013_combining_harmony_based_novelty_based_approaches_structural_segmentation.md` | .md | sorted | `reading_pass/research_sorting.md:6448` |
-| `reading_pass/extracts/pauwels_2019_20_years_automatic_chord_recognition_audio.md` | .md | sorted | `reading_pass/research_sorting.md:6448` |
-| `reading_pass/extracts/pauwels_martens_2010_aes128_integrating_musicological_knowledge_chord_key.md` | .md | sorted | `reading_pass/research_sorting.md:6448` |
-| `reading_pass/extracts/pauwels_martens_leman_2011_icme_improving_key_extraction.md` | .md | sorted | `reading_pass/research_sorting.md:6554` |
-| `reading_pass/extracts/pauwels_martens_leman_2011_mlsp_trigrams_chord_local_key.md` | .md | sorted | `reading_pass/research_sorting.md:6554` |
-| `reading_pass/extracts/pauws-2004-ismir-musical-key-extraction-from-audio-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6554` |
-| `reading_pass/extracts/pearce-2005-phd-thesis-statistical-models-melodic-structure-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6554` |
-| `reading_pass/extracts/pearce-conklin-wiggins-2005-cmmr-combining-statistical-models-music-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6554` |
-| `reading_pass/extracts/pearce-mullensiefen-wiggins-2010-perception-auditory-boundary-model-comparison-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6672` |
-| `reading_pass/extracts/pearce-wiggins-2004-jnmr-improved-statistical-modeling-monophonic-music-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6672` |
-| `reading_pass/extracts/pearce-wiggins-2006-music-perception-melodic-expectation-context-learning-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6672` |
-| `reading_pass/extracts/pearcemw08-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6672` |
-| `reading_pass/extracts/peter_2024_online_symbolic_music_alignment_offline_reinforcement.md` | .md | sorted | `reading_pass/research_sorting.md:6672` |
-| `reading_pass/extracts/ponsford-wiggins-mellish-1999-harmonic-movement.md` | .md | sorted | `reading_pass/research_sorting.md:6775` |
-| `reading_pass/extracts/purwins-correct-research-271.md` | .md | sorted | `reading_pass/research_sorting.md:6775` |
-| `reading_pass/extracts/qu_2024_mupt_generative_symbolic_music_pretrained_transformer.md` | .md | sorted | `reading_pass/research_sorting.md:6775` |
-| `reading_pass/extracts/quinn-white-2013-smt-abstract.md` | .md | sorted | `reading_pass/research_sorting.md:6775` |
-| `reading_pass/extracts/quinn-white-2017-key-profiles.md` | .md | sorted | `reading_pass/research_sorting.md:6775` |
-| `reading_pass/extracts/quinn2010-research-274.md` | .md | sorted | `reading_pass/research_sorting.md:6892` |
-| `reading_pass/extracts/rabinovitch-2023-faure.md` | .md | sorted | `reading_pass/research_sorting.md:6892` |
-| `reading_pass/extracts/rohrmeier-2007-key-induction.md` | .md | sorted | `reading_pass/research_sorting.md:6892` |
-| `reading_pass/extracts/rohrmeier_cross_2008_extract.txt` | .txt | sorted | `reading_pass/research_sorting.md:747` |
-| `reading_pass/extracts/romantext-research-136.md` | .md | sorted | `reading_pass/research_sorting.md:6892` |
-| `reading_pass/extracts/rosner_narmour_1992_music_perception_harmonic_closure.md` | .md | sorted | `reading_pass/research_sorting.md:6892` |
-| `reading_pass/extracts/rowe-tzanetakis-2021-curriculum-learning-imbalanced-chord-recognition-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7032` |
-| `reading_pass/extracts/ruder_2017_overview_multi_task_learning_deep_neural.md` | .md | sorted | `reading_pass/research_sorting.md:7032` |
-| `reading_pass/extracts/sadek_2026_circle_of_fifths_latent_geometry_bach_well_tempered_clavier.md` | .md | sorted | `reading_pass/research_sorting.md:7032` |
-| `reading_pass/extracts/sapp_2007_cm15_computational_chord_root_identification.md` | .md | sorted | `reading_pass/research_sorting.md:7032` |
-| `reading_pass/extracts/scholz-ramalho-2008-cochonut.md` | .md | sorted | `reading_pass/research_sorting.md:7032` |
-| `reading_pass/extracts/sears-2016-mcgill-phd-thesis-classical-cadence-closing-schema-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7133` |
-| `reading_pass/extracts/sears-arzt-frostel-sonnleitner-widmer-2017-ismir-skipgrams.md` | .md | sorted | `reading_pass/research_sorting.md:7133` |
-| `reading_pass/extracts/sears-widmer-2021-jmm-voice-leading-skipgrams.md` | .md | sorted | `reading_pass/research_sorting.md:7133` |
-| `reading_pass/extracts/selway-article-research-132.md` | .md | sorted | `reading_pass/research_sorting.md:7133` |
-| `reading_pass/extracts/shmulevich-coyle-1997.md` | .md | sorted | `reading_pass/research_sorting.md:7133` |
-| `reading_pass/extracts/shmulevich-yli-harja-2000.md` | .md | sorted | `reading_pass/research_sorting.md:7280` |
-| `reading_pass/extracts/sigtia-boulanger-lewandowski-dixon-2015-ismir-hybrid-recurrent-neural-network-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7280` |
-| `reading_pass/extracts/smc09rcm-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7280` |
-| `reading_pass/extracts/smc2007-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7280` |
-| `reading_pass/extracts/smc_2018_005-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7280` |
-| `reading_pass/extracts/smith-2012-statistical-analysis-motive-use.md` | .md | sorted | `reading_pass/research_sorting.md:7415` |
-| `reading_pass/extracts/srinivas_1994_disambiguation_super_parts_speech_or_supertags.md` | .md | sorted | `reading_pass/research_sorting.md:7415` |
-| `reading_pass/extracts/steedman-1977-perception-of-musical-rhythm-and-metre-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7415` |
-| `reading_pass/extracts/steedman-1984-jazz-grammar.md` | .md | sorted | `reading_pass/research_sorting.md:7415` |
-| `reading_pass/extracts/steedman-1999-blues-abstract-truth.md` | .md | sorted | `reading_pass/research_sorting.md:7415` |
-| `reading_pass/extracts/takeuchi_1994_perception_psychophysics_mkc_tonal_structure.md` | .md | sorted | `reading_pass/research_sorting.md:7553` |
-| `reading_pass/extracts/temperley-1997-algorithm-for-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:7553` |
-| `reading_pass/extracts/tillmann-1998-147.md` | .md | sorted | `reading_pass/research_sorting.md:7553` |
-| `reading_pass/extracts/tillmann-1998-148.md` | .md | sorted | `reading_pass/research_sorting.md:7553` |
-| `reading_pass/extracts/tishby_1999_information_bottleneck_method.md` | .md | sorted | `reading_pass/research_sorting.md:7553` |
-| `reading_pass/extracts/tran-endo-oshima-2025-quantum-curriculum-learning.md` | .md | sorted | `reading_pass/research_sorting.md:7713` |
-| `reading_pass/extracts/tsochantaridis_2004_support_vector_machine_learning_interdependent_structured.md` | .md | sorted | `reading_pass/research_sorting.md:7713` |
-| `reading_pass/extracts/tsushima-nakamura-itoyama-yoshii-2017-ismir-function-rhythm-aware-harmonization-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7713` |
-| `reading_pass/extracts/uehara-2024-automatic-mode-recognition-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:7713` |
-| `reading_pass/extracts/uehara-2024-neural-hsmm-chord-quality-templates.md` | .md | sorted | `reading_pass/research_sorting.md:7713` |
-| `reading_pass/extracts/uehara-tojo-2025-hierarchical-neural-hsmm.md` | .md | sorted | `reading_pass/research_sorting.md:7861` |
-| `reading_pass/extracts/uehara-tojo-2025-note-level-nct-gnn.md` | .md | sorted | `reading_pass/research_sorting.md:7861` |
-| `reading_pass/extracts/voiceseparation-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7861` |
-| `reading_pass/extracts/volltext-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7861` |
-| `reading_pass/extracts/wang_2020_pop909_pop_song_dataset_music_arrangement.md` | .md | sorted | `reading_pass/research_sorting.md:7861` |
-| `reading_pass/extracts/white-2013-alphabet-reduction.md` | .md | sorted | `reading_pass/research_sorting.md:8025` |
-| `reading_pass/extracts/white-2014-changing-styles.md` | .md | sorted | `reading_pass/research_sorting.md:8025` |
-| `reading_pass/extracts/white-2015-corpus-sensitive-tonal-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:8025` |
-| `reading_pass/extracts/white-2018-feedback-feedforward.md` | .md | sorted | `reading_pass/research_sorting.md:8025` |
-| `reading_pass/extracts/white-quinn-journal-research-140.md` | .md | sorted | `reading_pass/research_sorting.md:8025` |
-| `reading_pass/extracts/willingham-2013.md` | .md | sorted | `reading_pass/research_sorting.md:8164` |
-| `reading_pass/extracts/wingfield-2008-beyond-norms-and-deformations.md` | .md | sorted | `reading_pass/research_sorting.md:8164` |
-| `reading_pass/extracts/yli-harja-shmulevich-lemstrom-1999.md` | .md | sorted | `reading_pass/research_sorting.md:8164` |
-| `reading_pass/extracts/yoshioka-et-al-2004-concurrent-chord-transcription.md` | .md | sorted | `reading_pass/research_sorting.md:8164` |
-| `reading_pass/extracts/zaratiana_2023_filtered_semi_markov_crf.md` | .md | sorted | `reading_pass/research_sorting.md:8164` |
-| `reading_pass/extracts/zhang_2023_symbolic_music_representations_classification_tasks_systematic.md` | .md | sorted | `reading_pass/research_sorting.md:8341` |
-| `reading_pass/extracts/zhao_2021_graphsmote_imbalanced_node_classification_graphs_graph.md` | .md | sorted | `reading_pass/research_sorting.md:8341` |
-| `reading_pass/extracts_second_pass/bharucha-1987-musact.md` | .md | sorted | `reading_pass/research_sorting.md:8341` |
-| `reading_pass/extracts_second_pass/bharucha-stoeckig-1987-priming.md` | .md | sorted | `reading_pass/research_sorting.md:8341` |
-| `reading_pass/extracts_second_pass/bigand-parncutt-1999-long-sequences.md` | .md | sorted | `reading_pass/research_sorting.md:8341` |
-| `reading_pass/extracts_second_pass/bigand-pineau-1997-expectancy.md` | .md | sorted | `reading_pass/research_sorting.md:8451` |
-| `reading_pass/extracts_second_pass/bigand-research-144.md` | .md | sorted | `reading_pass/research_sorting.md:8451` |
-| `reading_pass/extracts_second_pass/bonafonte-research-145.md` | .md | sorted | `reading_pass/research_sorting.md:8451` |
-| `reading_pass/extracts_second_pass/castellano-bharucha-krumhansl-1984.md` | .md | sorted | `reading_pass/research_sorting.md:8451` |
-| `reading_pass/extracts_second_pass/madsen-widmer-2007.md` | .md | sorted | `reading_pass/research_sorting.md:8451` |
-| `reading_pass/extracts_second_pass/mauch_2010_second_pass.txt` | .txt | sorted | `reading_pass/research_sorting.md:747` |
-| `reading_pass/extracts_second_pass/napoles-lopez-et-al-2020-local-keys.md` | .md | sorted | `reading_pass/research_sorting.md:8572` |
-| `reading_pass/extracts_second_pass/ni_2012_second_pass.txt` | .txt | sorted | `reading_pass/research_sorting.md:747` |
-| `reading_pass/extracts_second_pass/pauwels-2016-prior-knowledge.md` | .md | sorted | `reading_pass/research_sorting.md:8572` |
-| `reading_pass/extracts_second_pass/rabinovitch-2023-faure.md` | .md | sorted | `reading_pass/research_sorting.md:8572` |
-| `reading_pass/extracts_second_pass/shmulevich-yli-harja-2000.md` | .md | sorted | `reading_pass/research_sorting.md:8572` |
-| `reading_pass/extracts_second_pass/temperley-1997-algorithm-for-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3486` |
-| `reading_pass/extracts_second_pass/tillmann-1998-147.md` | .md | sorted | `reading_pass/research_sorting.md:8572` |
-| `reading_pass/extracts_second_pass/tillmann-1998-148.md` | .md | sorted | `reading_pass/research_sorting.md:8701` |
-| `reading_pass/extracts_second_pass/uehara-2024-automatic-mode-recognition-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3486` |
-| `reading_pass/extracts_second_pass/uehara-2024-neural-hsmm-chord-quality-templates.md` | .md | sorted | `reading_pass/research_sorting.md:3486` |
-| `reading_pass/extracts_second_pass/uehara-tojo-2025-hierarchical-neural-hsmm.md` | .md | sorted | `reading_pass/research_sorting.md:3486` |
-| `reading_pass/extracts_second_pass/uehara-tojo-2025-note-level-nct-gnn.md` | .md | sorted | `reading_pass/research_sorting.md:3554` |
-| `reading_pass/extracts_second_pass/white-2015-corpus-sensitive-tonal-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:8701` |
-| `reading_pass/extracts_second_pass/willingham-2013.md` | .md | sorted | `reading_pass/research_sorting.md:8701` |
-| `reading_pass/pb0_candidate_first_pass_findings_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:2225` |
-| `run_logs/run_20261022_2147.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261022_2159.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261022_2203.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261027_2300.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261027_2311.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261027_2320.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261027_2321.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261027_2324.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261027_2327.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261027_2331.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261027_2334.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261030_0951.md` | .md | sorted | `reading_pass/research_sorting.md:2295` |
-| `run_logs/run_20261114_1244.md` | .md | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/Cambouropoulos_2006_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/Hamanaka_2007_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/Hirata_2016_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/Tojo_2013_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/analysisgnn_2025_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/augmentednet_2021_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/augmentednet_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/bigo_2018_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/check_bib.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/check_refs_feisthauer.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/check_refs_noland.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/check_refs_sears.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/check_refs_temperley_sleator.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/chen_su_2018_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/chen_su_2018_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/chen_su_2019_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/chen_su_2021_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/chen_su_2021_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/chordgnn_2023_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/chordgnn_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/detailed_bib_check.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/extract_mauch.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/extract_mauch2.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/extract_och.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/extract_och2.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/extract_och3.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/extract_refs.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/feisthauer_2020_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/filter_new_refs.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/find_paper.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/granroth_wilding_2013_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/granroth_wilding_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/harmtrace_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/harmtrace_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/humphrey_bello_2015_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/inspect_recent_reports.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/ismir_harmony_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/ju_2017_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/karystinaios_widmer_2022_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/koops_2017_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/korzeniowski_2018_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/korzeniowski_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/masada_bunescu_2019_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/masada_references.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/mcleod_2024_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/micchi_2020_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/micchi_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/noland_sandler_2006_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/och_2003_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/och_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/och_text3.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/parse_refs.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/print_thematic.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/rnbert_2024_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/rnbert_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/rohrmeier_2011_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/rohrmeier_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
-| `scratch/search_inv.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `scratch/sears_2018_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/section_5_3_8.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/section_6_4_5.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/temperley_sleator_1999_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `scratch/yang_2023_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:780` |
-| `temp_pdfs/apply_verification.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/download_temperley_all.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/download_temperley_papers.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/dump_head.txt` | .txt | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/extract_all_refs.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/extract_golden_dozen.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/extract_pdf.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/extract_refs.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/head.txt` | .txt | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/pb0_first_pass_2026_11_18/Temperley_1997_An_Algorithm_for_Harmonic_Analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:820` |
-| `temp_pdfs/pb0_first_pass_2026_11_18/Uehara_2024_Automatic_Mode_Recognition_Harmonic_Analysis_IJMSTA.txt` | .txt | sorted | `reading_pass/research_sorting.md:820` |
-| `temp_pdfs/pb0_first_pass_2026_11_18/Uehara_2024_Neural_HSMM_Chord_Quality_Templates_arXiv_2403.04135.txt` | .txt | sorted | `reading_pass/research_sorting.md:820` |
-| `temp_pdfs/pb0_first_pass_2026_11_18/Uehara_Tojo_2025_Hierarchical_HSMM.txt` | .txt | sorted | `reading_pass/research_sorting.md:820` |
-| `temp_pdfs/pb0_first_pass_2026_11_18/Uehara_Tojo_2025_Note_level_NCT_GNN.txt` | .txt | sorted | `reading_pass/research_sorting.md:820` |
-| `temp_pdfs/process_all.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `temp_pdfs/px0_transfer_2026_11_18/Kong_Dyer_Smith_2016_Segmental_Recurrent_Neural_Networks.txt` | .txt | sorted | `reading_pass/research_sorting.md:820` |
-| `temp_pdfs/px0_transfer_2026_11_18/Lu_et_al_2017_Multitask_CTC_Segmental_CRF.txt` | .txt | sorted | `reading_pass/research_sorting.md:820` |
-| `temp_pdfs/px0_transfer_2026_11_18/Wakabayashi_Miura_2012_Hierarchical_HMM_Activation.txt` | .txt | sorted | `reading_pass/research_sorting.md:820` |
-| `temp_pdfs/replace_sweep_76_89.py` | .py | sorted | `reading_pass/research_sorting.md:932` |
-| `topics.txt` | .txt | sorted | `reading_pass/research_sorting.md:1511` |
+| `ROADMAP_MASTER_SYNTHESIS_AND_DISQUALIFICATION.md` | .md | sorted | `reading_pass/research_sorting.md:1467` |
+| `SECOND_OPINION_001_Thematic_Parallelism_OQ_L3_5.md` | .md | sorted | `reading_pass/research_sorting.md:2440` |
+| `SECOND_OPINION_002_Scoped_Constrained_Joint_Inference.md` | .md | sorted | `reading_pass/research_sorting.md:2440` |
+| `SECOND_OPINION_PX0_AND_PHASE6_ARCHITECTURE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:2440` |
+| `SOFTWARE_AND_BENCHMARK_REGISTRY.md` | .md | sorted | `reading_pass/research_sorting.md:1543` |
+| `SPEC_PROPOSAL_L2_Joint_Engine.md` | .md | sorted | `reading_pass/research_sorting.md:1003` |
+| `USER_RULING_ANALYSIS_SCOPE_AND_ALTERNATIVES_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:1543` |
+| `USER_RULING_METHOD_AND_RESEARCH_PROVENANCE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1543` |
+| `USER_RULING_PATH_PORTFOLIO_AND_RUNTIME_DEFERENCE_2026_11_19.md` | .md | sorted | `reading_pass/research_sorting.md:1543` |
+| `USER_RULING_PRESERVE_ALTERNATIVES_AND_DECISION_BASIS_2026_11_26.md` | .md | sorted | `reading_pass/research_sorting.md:1543` |
+| `USER_RULING_RESEARCH_MAP_AND_SOFTWARE_ARCHITECTURE_2026_11_20.md` | .md | sorted | `reading_pass/research_sorting.md:1543` |
+| `extract_harmtrace.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `reading_pass/cross_checks/bharucha-1987-musact.md` | .md | sorted | `reading_pass/research_sorting.md:3379` |
+| `reading_pass/cross_checks/bharucha-stoeckig-1987-priming.md` | .md | sorted | `reading_pass/research_sorting.md:3379` |
+| `reading_pass/cross_checks/bigand-parncutt-1999-long-sequences.md` | .md | sorted | `reading_pass/research_sorting.md:3379` |
+| `reading_pass/cross_checks/bigand-pineau-1997-expectancy.md` | .md | sorted | `reading_pass/research_sorting.md:3379` |
+| `reading_pass/cross_checks/bigand-research-144.md` | .md | sorted | `reading_pass/research_sorting.md:3379` |
+| `reading_pass/cross_checks/bonafonte-research-145.md` | .md | sorted | `reading_pass/research_sorting.md:3379` |
+| `reading_pass/cross_checks/castellano-bharucha-krumhansl-1984.md` | .md | sorted | `reading_pass/research_sorting.md:3379` |
+| `reading_pass/cross_checks/finkensiep-2021-2023-proto-voice-and-l2-11.md` | .md | sorted | `reading_pass/research_sorting.md:3466` |
+| `reading_pass/cross_checks/harasim-odonnell-rohrmeier-2019-focused-source-recheck.md` | .md | sorted | `reading_pass/research_sorting.md:3466` |
+| `reading_pass/cross_checks/karystinaios-2023-voice-link-alternatives-source-recheck.md` | .md | sorted | `reading_pass/research_sorting.md:3466` |
+| `reading_pass/cross_checks/madsen-widmer-2007.md` | .md | sorted | `reading_pass/research_sorting.md:3466` |
+| `reading_pass/cross_checks/napoles-lopez-et-al-2020-local-keys.md` | .md | sorted | `reading_pass/research_sorting.md:3466` |
+| `reading_pass/cross_checks/pauwels-2016-prior-knowledge.md` | .md | sorted | `reading_pass/research_sorting.md:3466` |
+| `reading_pass/cross_checks/prima-and-jiang-2022-metrical-proposals-source-recheck.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
+| `reading_pass/cross_checks/rabinovitch-2023-faure.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
+| `reading_pass/cross_checks/sapp-2007-focused-source-recheck.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
+| `reading_pass/cross_checks/shmulevich-yli-harja-2000.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
+| `reading_pass/cross_checks/temperley-1997-algorithm-for-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
+| `reading_pass/cross_checks/tillmann-1998-147.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
+| `reading_pass/cross_checks/tillmann-1998-148.md` | .md | sorted | `reading_pass/research_sorting.md:3588` |
+| `reading_pass/cross_checks/uehara-2024-automatic-mode-recognition-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3746` |
+| `reading_pass/cross_checks/uehara-2024-neural-hsmm-chord-quality-templates.md` | .md | sorted | `reading_pass/research_sorting.md:3746` |
+| `reading_pass/cross_checks/uehara-tojo-2025-hierarchical-neural-hsmm.md` | .md | sorted | `reading_pass/research_sorting.md:3746` |
+| `reading_pass/cross_checks/uehara-tojo-2025-note-level-nct-gnn.md` | .md | sorted | `reading_pass/research_sorting.md:3746` |
+| `reading_pass/cross_checks/white-2015-corpus-sensitive-tonal-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3746` |
+| `reading_pass/cross_checks/willingham-2013.md` | .md | sorted | `reading_pass/research_sorting.md:3746` |
+| `reading_pass/extracts/000097-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4426` |
+| `reading_pass/extracts/000143-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4426` |
+| `reading_pass/extracts/000163-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4426` |
+| `reading_pass/extracts/000294-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4426` |
+| `reading_pass/extracts/104343-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4426` |
+| `reading_pass/extracts/10447-1742-8409-1-10-20200408-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4426` |
+| `reading_pass/extracts/1702.00178v2-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4536` |
+| `reading_pass/extracts/1906.10547v1-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4536` |
+| `reading_pass/extracts/2008_kitahara_icmpc2008-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4536` |
+| `reading_pass/extracts/2011.03028v1-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4536` |
+| `reading_pass/extracts/2012-015-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4536` |
+| `reading_pass/extracts/2015-cmj-fugues-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4536` |
+| `reading_pass/extracts/2022-dlfm-corpus-orchestral-texture-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4649` |
+| `reading_pass/extracts/2024ulilb047-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4649` |
+| `reading_pass/extracts/albrecht-shanahan-2013.md` | .md | sorted | `reading_pass/research_sorting.md:4649` |
+| `reading_pass/extracts/analyzing_byte-pair_encoding_on_monophonic_and_polyphonic_2410.01448v1-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4760` |
+| `reading_pass/extracts/anzuoni_2021_chord_embeddings_harmonic_progressions_reveal_historical_trends.md` | .md | sorted | `reading_pass/research_sorting.md:4760` |
+| `reading_pass/extracts/bassan_2022_unsupervised_symbolic_music_segmentation_ensemble_temporal.md` | .md | sorted | `reading_pass/research_sorting.md:4760` |
+| `reading_pass/extracts/bello-pickens-2005-ismir-robust-mid-level-representation-harmonic-content-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/bharucha-1987-musact.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/bharucha-stoeckig-1987-priming.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/bigand-parncutt-1999-long-sequences.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/bigand-pineau-1997-expectancy.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/bigand-research-144.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/bjare_2024_controlling_surprisal_music_generation_via_information.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/blombach_1987_phrase_cadence_study_terminology_definition.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/bod_2002_unified_model_structural_organization_language_music.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/bonafonte-research-145.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/burgoyne-saul-2005-ismir-dirichlet-hmm-harmonic-relationships-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/cancinochacon_2022_partitura_python_package_symbolic_music_processing.md` | .md | sorted | `reading_pass/research_sorting.md:4861` |
+| `reading_pass/extracts/carsault-nika-esling-2018-ismir-chord-relationships-ace-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/castellano-bharucha-krumhansl-1984.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/chai-vercoe-2005-ismir-key-change-classical-piano-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/chawla_2002_smote_synthetic_minority_over_sampling_technique.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/chen-shen-srinivasamurthy-chordia-2012-ismir-duration-explicit-hmm-chord-recognition-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/chen_1999_empirical_study_smoothing_techniques_language_modeling.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/clampitt_2010_modes_height_width_duality_handschin_s.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/cmmr2023_4a-4-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/conklin-2002-icmai-vertical-patterns-music.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/cornelissen_2020_mode_classification_natural_units_plainchant.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/de-haas-robine-hanna-veltkamp-wiering-2011-cmmr-chord-sequence-similarity-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/de-haas-rohrmeier-veltkamp-wiering-2009-ismir-harmonic-similarity-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5005` |
+| `reading_pass/extracts/de-haas-veltkamp-wiering-2008-tonal-pitch-step-distance.md` | .md | sorted | `reading_pass/research_sorting.md:5171` |
+| `reading_pass/extracts/de-la-motte-third-relations-igoa.md` | .md | sorted | `reading_pass/research_sorting.md:3863` |
+| `reading_pass/extracts/de-lima-et-al-2006-brazilian-guitar.md` | .md | sorted | `reading_pass/research_sorting.md:5171` |
+| `reading_pass/extracts/de_valk_reinier-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5171` |
+| `reading_pass/extracts/dehaas_2013_geometrical_distance_measure_determining_similarity_musical_harmony.md` | .md | sorted | `reading_pass/research_sorting.md:5171` |
+| `reading_pass/extracts/dehaas_2013_structural_segmentation_music_based_repeated_harmonies.md` | .md | sorted | `reading_pass/research_sorting.md:5171` |
+| `reading_pass/extracts/dehaas_2016_meter_detection_symbolic_music_inner_metric_analysis.md` | .md | sorted | `reading_pass/research_sorting.md:5171` |
+| `reading_pass/extracts/deng-kwok-2016-ismir-hybrid-gaussian-hmm-deep-learning-chord-estimation-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5171` |
+| `reading_pass/extracts/deng-kwok-2017-ismir-large-vocabulary-even-chance-training-scheme-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5171` |
+| `reading_pass/extracts/dong_2020_muspy_toolkit_symbolic_music_generation.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/dwivedi_2020_benchmarking_graph_neural_networks.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/ebrahimzadeh_2025_emergent_tonal_structure_learned_chord_embeddings.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/entropy-27-00460-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/epfl_th9403-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/feisthauer-bigo-giraud-2019-ismir-sonata-structural-breaks-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/finkensiep_und_rohrmeier_-_2021_-_modeling_and_inferring_proto-voice_structure_in_fr-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/flexer-research-272.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/foscarin_2023_predicting_music_hierarchies_graph_based_neural.md` | .md | sorted | `reading_pass/research_sorting.md:5307` |
+| `reading_pass/extracts/ganc-2026-functional-harmony-popular-music.md` | .md | sorted | `reading_pass/research_sorting.md:5483` |
+| `reading_pass/extracts/gao-research-334.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/geng-2016-label-distribution-learning.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/ghamrawi-research-333.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/gomez-herrera-2004-ismir-tonality-polyphonic-audio-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/gomez_2006_tonal_description_music_audio_signals.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/gotham-et-al-2021-when-and-what.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/hamilton_2017_inductive_representation_learning_large_graphs.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/hanna-robine-rocher-2009.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/hansen-2016-predictive-coding-musical-expertise.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/harasim_2019_harmonic_syntax_time_rhythm_improves_grammatical_models_harmony.md` | .md | sorted | `reading_pass/research_sorting.md:5576` |
+| `reading_pass/extracts/harte-sandler-abdallah-gomez-2005-ismir-chord-symbol-syntax-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/hawthorne_2019_enabling_factorized_piano_music_modeling_generation.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/hernandezolivan_2023_symbolic_music_structure_analysis_graph_representations.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/hockenmaier_2003_data_models_statistical_parsing_combinatory_categorial.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/hoffman99-research-135.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/hsiao_2021_compound_word_transformer_learning_compose_full.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/huang_2015_bidirectional_lstm_crf_models_sequence_tagging.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/huang_2018_music_transformer_generating_music_long_term.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/huang_2020_pop_music_transformer_beat_based_modeling.md` | .md | sorted | `reading_pass/research_sorting.md:5802` |
+| `reading_pass/extracts/igoa-analisis-musical-i.md` | .md | sorted | `reading_pass/research_sorting.md:5934` |
+| `reading_pass/extracts/igoa-chromaticism-and-tonal-dispersion.md` | .md | sorted | `reading_pass/research_sorting.md:6060` |
+| `reading_pass/extracts/igoa-functional-harmony-2017-2023.md` | .md | sorted | `reading_pass/research_sorting.md:3863` |
+| `reading_pass/extracts/inventory-209-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:6060` |
+| `reading_pass/extracts/inventory-210-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:6060` |
+| `reading_pass/extracts/inventory-211-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:6060` |
+| `reading_pass/extracts/inventory-212-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:6060` |
+| `reading_pass/extracts/inventory-213-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:6060` |
+| `reading_pass/extracts/inventory-214-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:6060` |
+| `reading_pass/extracts/inventory-310-source-note.md` | .md | sorted | `reading_pass/research_sorting.md:6060` |
+| `reading_pass/extracts/jairazbhoy_1971_rags_of_north_indian_music_faber_lokvirsa_reprint.md` | .md | sorted | `reading_pass/research_sorting.md:6207` |
+| `reading_pass/extracts/jaques_2017_sequence_tutor_conservative_fine_tuning_sequence.md` | .md | sorted | `reading_pass/research_sorting.md:6207` |
+| `reading_pass/extracts/javaloy_2022_rotograd_gradient_homogenization_multitask_learning.md` | .md | sorted | `reading_pass/research_sorting.md:6207` |
+| `reading_pass/extracts/jiang_2022_learning_hierarchical_metrical_structure_beyond_measures.md` | .md | sorted | `reading_pass/research_sorting.md:6207` |
+| `reading_pass/extracts/jiang_2025_versatile_symbolic_music_music_modeling_via.md` | .md | sorted | `reading_pass/research_sorting.md:6321` |
+| `reading_pass/extracts/ju-2021-ambiguity-chord-labelling.md` | .md | sorted | `reading_pass/research_sorting.md:6321` |
+| `reading_pass/extracts/ju-mec-research-273.md` | .md | sorted | `reading_pass/research_sorting.md:6321` |
+| `reading_pass/extracts/ju17-final-research-138.md` | .md | sorted | `reading_pass/research_sorting.md:6321` |
+| `reading_pass/extracts/ju20-final-research-139.md` | .md | sorted | `reading_pass/research_sorting.md:6321` |
+| `reading_pass/extracts/kaneko-kawakami-sagayama-2010-functional-harmony.md` | .md | sorted | `reading_pass/research_sorting.md:6465` |
+| `reading_pass/extracts/karystinaios_2023_musical_voice_separation_link_prediction.md` | .md | sorted | `reading_pass/research_sorting.md:6465` |
+| `reading_pass/extracts/karystinaios_2024_graphmuse_library_symbolic_music_graph_processing.md` | .md | sorted | `reading_pass/research_sorting.md:6465` |
+| `reading_pass/extracts/karystinaios_2026_prediction_collaboration_interactive_symbolic_roman_numeral.md` | .md | sorted | `reading_pass/research_sorting.md:6465` |
+| `reading_pass/extracts/khadkevich_2009_use_hidden_markov_models_factored_language_models_chord_recognition.md` | .md | sorted | `reading_pass/research_sorting.md:6465` |
+| `reading_pass/extracts/koops-de-haas-bountouridis-volk-2016-ismir-data-fusion-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6465` |
+| `reading_pass/extracts/koops-de-haas-bransen-volk-2017-dlm-chord-label-personalization-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6630` |
+| `reading_pass/extracts/koops-journal19-research-133.md` | .md | sorted | `reading_pass/research_sorting.md:6630` |
+| `reading_pass/extracts/koops-thesis-research-134.md` | .md | sorted | `reading_pass/research_sorting.md:6630` |
+| `reading_pass/extracts/koops2020-research-137.md` | .md | sorted | `reading_pass/research_sorting.md:6630` |
+| `reading_pass/extracts/korzeniowski-sears-widmer-2018-large-scale-chord-prediction-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6630` |
+| `reading_pass/extracts/kosar-2001.md` | .md | sorted | `reading_pass/research_sorting.md:6630` |
+| `reading_pass/extracts/lahnala_2021_chord_embeddings_analyzing_what_they_capture_next_chord_prediction.md` | .md | sorted | `reading_pass/research_sorting.md:6630` |
+| `reading_pass/extracts/lazzari_2023_pitchclass2vec_symbolic_music_structure_segmentation_chord.md` | .md | sorted | `reading_pass/research_sorting.md:6779` |
+| `reading_pass/extracts/liebel_2018_auxiliary_tasks_multi_task_learning.md` | .md | sorted | `reading_pass/research_sorting.md:6779` |
+| `reading_pass/extracts/local-boundary-detection-model-lbdm-and-its-application-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6779` |
+| `reading_pass/extracts/long-2022-reassessing-plagal-cadence.md` | .md | sorted | `reading_pass/research_sorting.md:6779` |
+| `reading_pass/extracts/madsen-widmer-2007.md` | .md | sorted | `reading_pass/research_sorting.md:6779` |
+| `reading_pass/extracts/matsunaga-abe-2005-key-perception.md` | .md | sorted | `reading_pass/research_sorting.md:6896` |
+| `reading_pass/extracts/mauch_2007_discovering_chord_idioms_beatles_real_book_songs.md` | .md | sorted | `reading_pass/research_sorting.md:6896` |
+| `reading_pass/extracts/mauch_2010_extract.txt` | .txt | sorted | `reading_pass/research_sorting.md:832` |
+| `reading_pass/extracts/mauch_2015_evolution_popular_music_usa_1960_2010.md` | .md | sorted | `reading_pass/research_sorting.md:6896` |
+| `reading_pass/extracts/mcfeeb17-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:6896` |
+| `reading_pass/extracts/mearns-benetos-dixon-2011-modulations.md` | .md | sorted | `reading_pass/research_sorting.md:6896` |
+| `reading_pass/extracts/melkonian_2019_music_as_language_probabilistic_temporal_graph_grammars.md` | .md | sorted | `reading_pass/research_sorting.md:7020` |
+| `reading_pass/extracts/mouton-pachet-1995.md` | .md | sorted | `reading_pass/research_sorting.md:7020` |
+| `reading_pass/extracts/mrodriguez-cmmr13-corrected-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7020` |
+| `reading_pass/extracts/mto.11.17.1.davis-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7020` |
+| `reading_pass/extracts/mto.21.27.4.carterenyi-rabinovitch-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7020` |
+| `reading_pass/extracts/muis_2016_weak_semi_markov_crfs_noun_phrase.md` | .md | sorted | `reading_pass/research_sorting.md:7136` |
+| `reading_pass/extracts/murgul_2025_beat_downbeat_tracking_performance_midi_end.md` | .md | sorted | `reading_pass/research_sorting.md:7136` |
+| `reading_pass/extracts/musicbert-2106.05630v1-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7136` |
+| `reading_pass/extracts/napoles-lopez-2017-msc-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:7136` |
+| `reading_pass/extracts/napoles-lopez-2023-phd-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:7136` |
+| `reading_pass/extracts/napoles-lopez-arthur-fujinaga-2019.md` | .md | sorted | `reading_pass/research_sorting.md:7290` |
+| `reading_pass/extracts/napoles-lopez-et-al-2020-local-keys.md` | .md | sorted | `reading_pass/research_sorting.md:7290` |
+| `reading_pass/extracts/napoles-lopez-fujinaga-2020-harmalysis.md` | .md | sorted | `reading_pass/research_sorting.md:7290` |
+| `reading_pass/extracts/navon_2022_multi_task_learning_as_bargaining_game.md` | .md | sorted | `reading_pass/research_sorting.md:7290` |
+| `reading_pass/extracts/ni_2012_extract.txt` | .txt | sorted | `reading_pass/research_sorting.md:832` |
+| `reading_pass/extracts/nikrang-sears-widmer-2017-arxiv-harmonic-tension-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7290` |
+| `reading_pass/extracts/noden-skinner-1984-tonal-ambiguity.md` | .md | sorted | `reading_pass/research_sorting.md:7408` |
+| `reading_pass/extracts/paiement-eck-bengio-2005-ismir-probabilistic-chord-progressions-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7408` |
+| `reading_pass/extracts/palestrina_nsf8-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7408` |
+| `reading_pass/extracts/paper-82-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7408` |
+| `reading_pass/extracts/pardo-sanghi-2005-polyphonic-alignment.md` | .md | sorted | `reading_pass/research_sorting.md:7408` |
+| `reading_pass/extracts/parncutt-2024-origin-of-the-dominant.md` | .md | sorted | `reading_pass/research_sorting.md:7556` |
+| `reading_pass/extracts/pauwels-2016-prior-knowledge.md` | .md | sorted | `reading_pass/research_sorting.md:7556` |
+| `reading_pass/extracts/pauwels_2013_combining_harmony_based_novelty_based_approaches_structural_segmentation.md` | .md | sorted | `reading_pass/research_sorting.md:7556` |
+| `reading_pass/extracts/pauwels_2019_20_years_automatic_chord_recognition_audio.md` | .md | sorted | `reading_pass/research_sorting.md:7556` |
+| `reading_pass/extracts/pauwels_martens_2010_aes128_integrating_musicological_knowledge_chord_key.md` | .md | sorted | `reading_pass/research_sorting.md:7556` |
+| `reading_pass/extracts/pauwels_martens_leman_2011_icme_improving_key_extraction.md` | .md | sorted | `reading_pass/research_sorting.md:7700` |
+| `reading_pass/extracts/pauwels_martens_leman_2011_mlsp_trigrams_chord_local_key.md` | .md | sorted | `reading_pass/research_sorting.md:7700` |
+| `reading_pass/extracts/pauws-2004-ismir-musical-key-extraction-from-audio-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7700` |
+| `reading_pass/extracts/pearce-2005-phd-thesis-statistical-models-melodic-structure-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7700` |
+| `reading_pass/extracts/pearce-conklin-wiggins-2005-cmmr-combining-statistical-models-music-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7700` |
+| `reading_pass/extracts/pearce-mullensiefen-wiggins-2010-perception-auditory-boundary-model-comparison-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7840` |
+| `reading_pass/extracts/pearce-wiggins-2004-jnmr-improved-statistical-modeling-monophonic-music-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7840` |
+| `reading_pass/extracts/pearce-wiggins-2006-music-perception-melodic-expectation-context-learning-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7840` |
+| `reading_pass/extracts/pearcemw08-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:7840` |
+| `reading_pass/extracts/peter_2024_online_symbolic_music_alignment_offline_reinforcement.md` | .md | sorted | `reading_pass/research_sorting.md:7840` |
+| `reading_pass/extracts/ponsford-wiggins-mellish-1999-harmonic-movement.md` | .md | sorted | `reading_pass/research_sorting.md:7978` |
+| `reading_pass/extracts/purwins-correct-research-271.md` | .md | sorted | `reading_pass/research_sorting.md:7978` |
+| `reading_pass/extracts/qu_2024_mupt_generative_symbolic_music_pretrained_transformer.md` | .md | sorted | `reading_pass/research_sorting.md:7978` |
+| `reading_pass/extracts/quinn-white-2013-smt-abstract.md` | .md | sorted | `reading_pass/research_sorting.md:7978` |
+| `reading_pass/extracts/quinn-white-2017-key-profiles.md` | .md | sorted | `reading_pass/research_sorting.md:7978` |
+| `reading_pass/extracts/quinn2010-research-274.md` | .md | sorted | `reading_pass/research_sorting.md:8121` |
+| `reading_pass/extracts/rabinovitch-2023-faure.md` | .md | sorted | `reading_pass/research_sorting.md:8121` |
+| `reading_pass/extracts/rohrmeier-2007-key-induction.md` | .md | sorted | `reading_pass/research_sorting.md:8121` |
+| `reading_pass/extracts/rohrmeier_cross_2008_extract.txt` | .txt | sorted | `reading_pass/research_sorting.md:832` |
+| `reading_pass/extracts/romantext-research-136.md` | .md | sorted | `reading_pass/research_sorting.md:8121` |
+| `reading_pass/extracts/rosner_narmour_1992_music_perception_harmonic_closure.md` | .md | sorted | `reading_pass/research_sorting.md:8121` |
+| `reading_pass/extracts/rowe-tzanetakis-2021-curriculum-learning-imbalanced-chord-recognition-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:8299` |
+| `reading_pass/extracts/ruder_2017_overview_multi_task_learning_deep_neural.md` | .md | sorted | `reading_pass/research_sorting.md:8299` |
+| `reading_pass/extracts/sadek_2026_circle_of_fifths_latent_geometry_bach_well_tempered_clavier.md` | .md | sorted | `reading_pass/research_sorting.md:8299` |
+| `reading_pass/extracts/sapp_2007_cm15_computational_chord_root_identification.md` | .md | sorted | `reading_pass/research_sorting.md:8299` |
+| `reading_pass/extracts/scholz-ramalho-2008-cochonut.md` | .md | sorted | `reading_pass/research_sorting.md:8299` |
+| `reading_pass/extracts/sears-2016-mcgill-phd-thesis-classical-cadence-closing-schema-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:8417` |
+| `reading_pass/extracts/sears-arzt-frostel-sonnleitner-widmer-2017-ismir-skipgrams.md` | .md | sorted | `reading_pass/research_sorting.md:8417` |
+| `reading_pass/extracts/sears-widmer-2021-jmm-voice-leading-skipgrams.md` | .md | sorted | `reading_pass/research_sorting.md:8417` |
+| `reading_pass/extracts/selway-article-research-132.md` | .md | sorted | `reading_pass/research_sorting.md:8417` |
+| `reading_pass/extracts/shmulevich-coyle-1997.md` | .md | sorted | `reading_pass/research_sorting.md:8417` |
+| `reading_pass/extracts/shmulevich-yli-harja-2000.md` | .md | sorted | `reading_pass/research_sorting.md:8587` |
+| `reading_pass/extracts/sigtia-boulanger-lewandowski-dixon-2015-ismir-hybrid-recurrent-neural-network-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:8587` |
+| `reading_pass/extracts/smc09rcm-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:8587` |
+| `reading_pass/extracts/smc2007-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:8587` |
+| `reading_pass/extracts/smc_2018_005-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:8587` |
+| `reading_pass/extracts/smith-2012-statistical-analysis-motive-use.md` | .md | sorted | `reading_pass/research_sorting.md:8747` |
+| `reading_pass/extracts/srinivas_1994_disambiguation_super_parts_speech_or_supertags.md` | .md | sorted | `reading_pass/research_sorting.md:8747` |
+| `reading_pass/extracts/steedman-1977-perception-of-musical-rhythm-and-metre-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:8747` |
+| `reading_pass/extracts/steedman-1984-jazz-grammar.md` | .md | sorted | `reading_pass/research_sorting.md:8747` |
+| `reading_pass/extracts/steedman-1999-blues-abstract-truth.md` | .md | sorted | `reading_pass/research_sorting.md:8747` |
+| `reading_pass/extracts/takeuchi_1994_perception_psychophysics_mkc_tonal_structure.md` | .md | sorted | `reading_pass/research_sorting.md:8897` |
+| `reading_pass/extracts/temperley-1997-algorithm-for-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:8897` |
+| `reading_pass/extracts/tillmann-1998-147.md` | .md | sorted | `reading_pass/research_sorting.md:8897` |
+| `reading_pass/extracts/tillmann-1998-148.md` | .md | sorted | `reading_pass/research_sorting.md:8897` |
+| `reading_pass/extracts/tishby_1999_information_bottleneck_method.md` | .md | sorted | `reading_pass/research_sorting.md:8897` |
+| `reading_pass/extracts/tran-endo-oshima-2025-quantum-curriculum-learning.md` | .md | sorted | `reading_pass/research_sorting.md:9066` |
+| `reading_pass/extracts/tsochantaridis_2004_support_vector_machine_learning_interdependent_structured.md` | .md | sorted | `reading_pass/research_sorting.md:9066` |
+| `reading_pass/extracts/tsushima-nakamura-itoyama-yoshii-2017-ismir-function-rhythm-aware-harmonization-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:9066` |
+| `reading_pass/extracts/uehara-2024-automatic-mode-recognition-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:9066` |
+| `reading_pass/extracts/uehara-2024-neural-hsmm-chord-quality-templates.md` | .md | sorted | `reading_pass/research_sorting.md:9066` |
+| `reading_pass/extracts/uehara-tojo-2025-hierarchical-neural-hsmm.md` | .md | sorted | `reading_pass/research_sorting.md:9230` |
+| `reading_pass/extracts/uehara-tojo-2025-note-level-nct-gnn.md` | .md | sorted | `reading_pass/research_sorting.md:9230` |
+| `reading_pass/extracts/voiceseparation-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:9230` |
+| `reading_pass/extracts/volltext-dec01-assessment.md` | .md | sorted | `reading_pass/research_sorting.md:9230` |
+| `reading_pass/extracts/wang_2020_pop909_pop_song_dataset_music_arrangement.md` | .md | sorted | `reading_pass/research_sorting.md:9230` |
+| `reading_pass/extracts/white-2013-alphabet-reduction.md` | .md | sorted | `reading_pass/research_sorting.md:9417` |
+| `reading_pass/extracts/white-2014-changing-styles.md` | .md | sorted | `reading_pass/research_sorting.md:9417` |
+| `reading_pass/extracts/white-2015-corpus-sensitive-tonal-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:9417` |
+| `reading_pass/extracts/white-2018-feedback-feedforward.md` | .md | sorted | `reading_pass/research_sorting.md:9417` |
+| `reading_pass/extracts/white-quinn-journal-research-140.md` | .md | sorted | `reading_pass/research_sorting.md:9417` |
+| `reading_pass/extracts/willingham-2013.md` | .md | sorted | `reading_pass/research_sorting.md:9586` |
+| `reading_pass/extracts/wingfield-2008-beyond-norms-and-deformations.md` | .md | sorted | `reading_pass/research_sorting.md:9586` |
+| `reading_pass/extracts/yli-harja-shmulevich-lemstrom-1999.md` | .md | sorted | `reading_pass/research_sorting.md:9586` |
+| `reading_pass/extracts/yoshioka-et-al-2004-concurrent-chord-transcription.md` | .md | sorted | `reading_pass/research_sorting.md:9586` |
+| `reading_pass/extracts/zaratiana_2023_filtered_semi_markov_crf.md` | .md | sorted | `reading_pass/research_sorting.md:9586` |
+| `reading_pass/extracts/zhang_2023_symbolic_music_representations_classification_tasks_systematic.md` | .md | sorted | `reading_pass/research_sorting.md:9781` |
+| `reading_pass/extracts/zhao_2021_graphsmote_imbalanced_node_classification_graphs_graph.md` | .md | sorted | `reading_pass/research_sorting.md:9781` |
+| `reading_pass/extracts_second_pass/bharucha-1987-musact.md` | .md | sorted | `reading_pass/research_sorting.md:9781` |
+| `reading_pass/extracts_second_pass/bharucha-stoeckig-1987-priming.md` | .md | sorted | `reading_pass/research_sorting.md:9781` |
+| `reading_pass/extracts_second_pass/bigand-parncutt-1999-long-sequences.md` | .md | sorted | `reading_pass/research_sorting.md:9781` |
+| `reading_pass/extracts_second_pass/bigand-pineau-1997-expectancy.md` | .md | sorted | `reading_pass/research_sorting.md:9900` |
+| `reading_pass/extracts_second_pass/bigand-research-144.md` | .md | sorted | `reading_pass/research_sorting.md:9900` |
+| `reading_pass/extracts_second_pass/bonafonte-research-145.md` | .md | sorted | `reading_pass/research_sorting.md:9900` |
+| `reading_pass/extracts_second_pass/castellano-bharucha-krumhansl-1984.md` | .md | sorted | `reading_pass/research_sorting.md:9900` |
+| `reading_pass/extracts_second_pass/madsen-widmer-2007.md` | .md | sorted | `reading_pass/research_sorting.md:9900` |
+| `reading_pass/extracts_second_pass/mauch_2010_second_pass.txt` | .txt | sorted | `reading_pass/research_sorting.md:832` |
+| `reading_pass/extracts_second_pass/napoles-lopez-et-al-2020-local-keys.md` | .md | sorted | `reading_pass/research_sorting.md:10032` |
+| `reading_pass/extracts_second_pass/ni_2012_second_pass.txt` | .txt | sorted | `reading_pass/research_sorting.md:832` |
+| `reading_pass/extracts_second_pass/pauwels-2016-prior-knowledge.md` | .md | sorted | `reading_pass/research_sorting.md:10032` |
+| `reading_pass/extracts_second_pass/rabinovitch-2023-faure.md` | .md | sorted | `reading_pass/research_sorting.md:10032` |
+| `reading_pass/extracts_second_pass/shmulevich-yli-harja-2000.md` | .md | sorted | `reading_pass/research_sorting.md:10032` |
+| `reading_pass/extracts_second_pass/temperley-1997-algorithm-for-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3972` |
+| `reading_pass/extracts_second_pass/tillmann-1998-147.md` | .md | sorted | `reading_pass/research_sorting.md:10032` |
+| `reading_pass/extracts_second_pass/tillmann-1998-148.md` | .md | sorted | `reading_pass/research_sorting.md:10187` |
+| `reading_pass/extracts_second_pass/uehara-2024-automatic-mode-recognition-harmonic-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:3972` |
+| `reading_pass/extracts_second_pass/uehara-2024-neural-hsmm-chord-quality-templates.md` | .md | sorted | `reading_pass/research_sorting.md:3972` |
+| `reading_pass/extracts_second_pass/uehara-tojo-2025-hierarchical-neural-hsmm.md` | .md | sorted | `reading_pass/research_sorting.md:3972` |
+| `reading_pass/extracts_second_pass/uehara-tojo-2025-note-level-nct-gnn.md` | .md | sorted | `reading_pass/research_sorting.md:4060` |
+| `reading_pass/extracts_second_pass/white-2015-corpus-sensitive-tonal-analysis.md` | .md | sorted | `reading_pass/research_sorting.md:10187` |
+| `reading_pass/extracts_second_pass/willingham-2013.md` | .md | sorted | `reading_pass/research_sorting.md:10187` |
+| `reading_pass/pb0_candidate_first_pass_findings_2026_11_18.md` | .md | sorted | `reading_pass/research_sorting.md:2440` |
+| `run_logs/run_20261022_2147.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261022_2159.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261022_2203.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261027_2300.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261027_2311.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261027_2320.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261027_2321.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261027_2324.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261027_2327.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261027_2331.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261027_2334.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261030_0951.md` | .md | sorted | `reading_pass/research_sorting.md:2503` |
+| `run_logs/run_20261114_1244.md` | .md | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/Cambouropoulos_2006_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/Hamanaka_2007_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/Hirata_2016_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/Tojo_2013_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/analysisgnn_2025_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/augmentednet_2021_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/augmentednet_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/bigo_2018_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/check_bib.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/check_refs_feisthauer.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/check_refs_noland.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/check_refs_sears.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/check_refs_temperley_sleator.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/chen_su_2018_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/chen_su_2018_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/chen_su_2019_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/chen_su_2021_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/chen_su_2021_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/chordgnn_2023_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/chordgnn_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/detailed_bib_check.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/extract_mauch.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/extract_mauch2.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/extract_och.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/extract_och2.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/extract_och3.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/extract_refs.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/feisthauer_2020_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/filter_new_refs.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/find_paper.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/granroth_wilding_2013_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/granroth_wilding_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/harmtrace_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/harmtrace_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/humphrey_bello_2015_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/inspect_recent_reports.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/ismir_harmony_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/ju_2017_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/karystinaios_widmer_2022_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/koops_2017_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/korzeniowski_2018_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/korzeniowski_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/masada_bunescu_2019_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/masada_references.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/mcleod_2024_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/micchi_2020_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/micchi_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/noland_sandler_2006_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/och_2003_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/och_text.txt` | .txt | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/och_text3.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/parse_refs.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/print_thematic.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/rnbert_2024_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/rnbert_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/rohrmeier_2011_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/rohrmeier_refs_analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
+| `scratch/search_inv.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `scratch/sears_2018_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/section_5_3_8.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/section_6_4_5.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/temperley_sleator_1999_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `scratch/yang_2023_fulltext.txt` | .txt | sorted | `reading_pass/research_sorting.md:865` |
+| `temp_pdfs/apply_verification.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/download_temperley_all.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/download_temperley_papers.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/dump_head.txt` | .txt | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/extract_all_refs.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/extract_golden_dozen.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/extract_pdf.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/extract_refs.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/head.txt` | .txt | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/pb0_first_pass_2026_11_18/Temperley_1997_An_Algorithm_for_Harmonic_Analysis.txt` | .txt | sorted | `reading_pass/research_sorting.md:905` |
+| `temp_pdfs/pb0_first_pass_2026_11_18/Uehara_2024_Automatic_Mode_Recognition_Harmonic_Analysis_IJMSTA.txt` | .txt | sorted | `reading_pass/research_sorting.md:905` |
+| `temp_pdfs/pb0_first_pass_2026_11_18/Uehara_2024_Neural_HSMM_Chord_Quality_Templates_arXiv_2403.04135.txt` | .txt | sorted | `reading_pass/research_sorting.md:905` |
+| `temp_pdfs/pb0_first_pass_2026_11_18/Uehara_Tojo_2025_Hierarchical_HSMM.txt` | .txt | sorted | `reading_pass/research_sorting.md:905` |
+| `temp_pdfs/pb0_first_pass_2026_11_18/Uehara_Tojo_2025_Note_level_NCT_GNN.txt` | .txt | sorted | `reading_pass/research_sorting.md:905` |
+| `temp_pdfs/process_all.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `temp_pdfs/px0_transfer_2026_11_18/Kong_Dyer_Smith_2016_Segmental_Recurrent_Neural_Networks.txt` | .txt | sorted | `reading_pass/research_sorting.md:905` |
+| `temp_pdfs/px0_transfer_2026_11_18/Lu_et_al_2017_Multitask_CTC_Segmental_CRF.txt` | .txt | sorted | `reading_pass/research_sorting.md:905` |
+| `temp_pdfs/px0_transfer_2026_11_18/Wakabayashi_Miura_2012_Hierarchical_HMM_Activation.txt` | .txt | sorted | `reading_pass/research_sorting.md:905` |
+| `temp_pdfs/replace_sweep_76_89.py` | .py | sorted | `reading_pass/research_sorting.md:1022` |
+| `topics.txt` | .txt | sorted | `reading_pass/research_sorting.md:1639` |
 
