@@ -2418,3 +2418,33 @@ section 3 states (the five specification files at the blobs of commit `f1787735c
 
 *Provenance:* the chat of 2026-12-11 from 20:34; the surface named above, as checked by a fresh reader and corrected;
 chapter 5 of the specification file (neither yet in git).
+
+## 2026-12-12, 09:50: the census of the TAVERN pairs and the chorales placed; three descriptions corrected, no decision changed
+
+The session started 09:38 on 2026-12-12 (`claude-opus-5-5`) read the census the entry of 2026-12-11, 21:08 carried as
+owed before any figure rests on M-S47 to M-S51 (`records/cowork/measurement_design_ch5/census_tavern_pairs_chorales_2026_12_11.tsv`,
+landed at commit `4c36321ea7…`) and, before writing anything, set out in chat where its counts do not bear out
+descriptions in the ratified text written from K025 (§C5.13, M-S50 (f), M-S51 (d)): the two files of a pair carry the
+same `||` and `Form:` lines in 23 of the 27 pairs, not in all; 16 blocks per side begin without a `||`, against
+*"every block they open but a piece's last ends at a `||`"*; each side's 1,110 `Form:` lines exceed the paper's 1,060
+phrases by 50; and the folder holds four files that are not TAVERN conversions, whose `Form:` lines the TAVERN
+reading, pinned *"for the folder"*, does not class. It judged that none of these changes a decision of the portion,
+that the count bears out the first-line reading (301 first lines per side, equal to one theme plus the paper's Table
+1 variations in 26 of 27 pieces), and that no alternative remained, and said it would write the corrections as
+documentation on "continue".
+
+**The user's words:** *"continue"*
+
+**What follows:** the corrections and the counts enter by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_census_2026_12_12.md`, documentation only,
+with the listing `records/cowork/measurement_design_ch5/listing_tavern_pairs_2026_12_12.txt` and its script. M-S50
+(f)'s reading is pinned for the 27 pairs' files, which its heading (*The TAVERN conversions*) already limits it to; the
+four other files' `Form:` lines are read under M-S50 (a). The condition of 21:08 on M-S50 (f), no figure resting on it
+until all 27 pairs are counted, is met; M-S51 (d) still puts OQ-M7 before any TAVERN figure.
+
+**Algorithm:** no algorithm of the analysis and no rule of the measurement changes. The method currently decided is
+the one the standing file's section 3 states: the five specification files at the blobs of commit `f1787735cb…`, the
+L3 file since at its blob of commit `bc4610c2f1…` (the rulings of 2026-12-11, 19:32 and 21:01 entered), with the
+rulings named in the entry of 21:08.
+
+*Provenance:* the chat of 2026-12-12 from 09:38.

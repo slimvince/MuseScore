@@ -158,7 +158,7 @@ decision, and entered the five specification files by the two edit lists applied
 divisor; L2's rule combining pair terms at a repeat junction; L3's continuo-grain figure under a held bass note; L2's
 degree counts on the natural-minor collection in minor; and L3's three declared cadence vocabularies. The rulings are
 the group C item 10 records of 2026-12-07 under `records/cowork/rulings/`. **The five specification files at the second
-list's H4 blobs are the currently decided method**; the research lines written into them in commit `c3c0a8efbe`
+list's H4 blobs are the currently decided method, the L3 file since at its blob of commit `bc4610c2f1…` (below)**; the research lines written into them in commit `c3c0a8efbe`
 (the ruling of 2026-12-09, 22:21) are documentation only. Two measurement-design rulings bear on the method through
 M-S20 (a), which fits L2's combination weights to the acceptable share of the whole label, without changing any
 ratified wording of the analysis: M-S26 (the rulings log, 2026-12-09, 21:55) and M-S28 (f) as amended (2026-12-11,
@@ -167,8 +167,9 @@ lets chapter 5's agreement values stop the adoption of fitted weights; it adds n
 Three rulings taken with chapter 5's second portion change L3's algorithm as its specification defines it (the rulings
 log, 2026-12-11): 19:32, L3 publishes as a phrase end the start of the phrase's last slice, and at an elided boundary
 the elided position; 21:01, the wordings that write this into the L3 file, entered by
-`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_2026_12_11.md`, until whose application
-the L3 file at the blob above is read with these two rulings; 21:05, a fourth cadence vocabulary, DCML's, to be
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_2026_12_11.md` in commit `bc4610c2f1…`
+(verified at the objects, 2026-12-12), so that the L3 file's decided text is its blob `56c07cd70a…` at that commit;
+21:05, a fourth cadence vocabulary, DCML's, to be
 declared at L3 by an act of its own, not yet worded. None changes a unit, candidate set, rival or mass L3 decides.
 
 ## 4. The plan

@@ -1,0 +1,58 @@
+# when_in_rome HEAD	aa7539f1cf480997a68998405c0783ebf6339c16
+
+## 1. Blocks after a file's first that begin without a || closing the block before
+Beethoven,_Ludwig_van/_/WoO_65	analysis.txt	Form: Variation 24 d	at m482	preceding measure line: m479 I
+Beethoven,_Ludwig_van/_/WoO_65	analysis_B.txt	Form: Variation 24 d	at m482	preceding measure line: m479 I
+Beethoven,_Ludwig_van/_/WoO_66	analysis.txt	Form: Variation 4 d	at m171	preceding measure line: m169 V b2 V/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis.txt	Form: Variation 5 d	at m208	preceding measure line: m206 V65 b2 V6/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis.txt	Form: Variation 6 d	at m247	preceding measure line: m245 V7/v
+Beethoven,_Ludwig_van/_/WoO_66	analysis.txt	Form: Variation 7 d	at m284	preceding measure line: m282 V64 b2 V7/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis.txt	Form: Variation 8 d	at m321	preceding measure line: m319 V b2 V7/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis.txt	Form: Variation 9 d	at m358	preceding measure line: m356 V b2 V/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis.txt	Form: Variation 11 d	at m432	preceding measure line: m430 V b2 V/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis.txt	Form: Variation 13 d	at m523	preceding measure line: m521 V b2 V6 b3 V64 b4 V7/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 3 d	at m134	preceding measure line: m132 I/V b2 V7/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 4 d	at m171	preceding measure line: m169 I/V b2 V/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 5 d	at m208	preceding measure line: m206 I6/V b2 V/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 6 d	at m247	preceding measure line: m245 V7/v
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 7 d	at m284	preceding measure line: m282 Cad64/V b2 V7/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 8 d	at m321	preceding measure line: m319 I/V b2 V7/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 9 d	at m358	preceding measure line: m356 I/V b2 V/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 10 d	at m395	preceding measure line: m393 V6/V b2 V/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 11 d	at m432	preceding measure line: m430 Cad64/V b2 V/V
+Beethoven,_Ludwig_van/_/WoO_66	analysis_B.txt	Form: Variation 13 d	at m523	preceding measure line: m521 I/V b4 V7/V
+Beethoven,_Ludwig_van/_/WoO_72	analysis.txt	Form: Variation 5 d	at m184	preceding measure line: m182 V7
+Beethoven,_Ludwig_van/_/WoO_72	analysis_B.txt	Form: Variation 5 d	at m184	preceding measure line: m182 V7
+Beethoven,_Ludwig_van/_/WoO_76	analysis.txt	Form: Variation 2 a	at m49	preceding measure line: m48 I
+Mozart,_Wolfgang_Amadeus/_/K354	analysis.txt	Form: Variation 4 d	at m105	preceding measure line: m104 I b1.5 viio7/V b2 V7
+Mozart,_Wolfgang_Amadeus/_/K354	analysis.txt	Form: Variation 5 a	at m110	preceding measure line: m109 I b1.5 viio7/V b2 V7
+Mozart,_Wolfgang_Amadeus/_/K354	analysis_B.txt	Form: Variation 4 d	at m105	preceding measure line: m104 I b1.5 viio7/V b2 V7
+Mozart,_Wolfgang_Amadeus/_/K354	analysis_B.txt	Form: Variation 5 a	at m110	preceding measure line: m109 I b1.5 viio7/V b2 V7
+Mozart,_Wolfgang_Amadeus/_/K455	analysis.txt	Form: Variation 10 d	at m262	preceding measure line: m261 I64
+Mozart,_Wolfgang_Amadeus/_/K455	analysis_B.txt	Form: Variation 10 d	at m262	preceding measure line: m261 I64
+Mozart,_Wolfgang_Amadeus/_/K501	analysis.txt	Form: Variation 5 a3	at m132	preceding measure line: m130 -VI
+Mozart,_Wolfgang_Amadeus/_/K501	analysis_B.txt	Form: Variation 5 a3	at m132	preceding measure line: m130 -VI
+Mozart,_Wolfgang_Amadeus/_/K613	analysis.txt	Form: Variation 8 e	at m425	preceding measure line: m423 IV b1.5 viio43 b2.5 viio7/V
+(total analysis.txt)	16 blocks in 8 pairs
+(total analysis_B.txt)	16 blocks in 6 pairs
+
+## 2. || positions in one file of a pair and not the other
+Beethoven,_Ludwig_van/_/WoO_66	A only: m133 END, m394 END, m59 END, m96 END	B only: m58 END, m95 END
+Beethoven,_Ludwig_van/_/WoO_76	A only: 	B only: m47 END
+Mozart,_Wolfgang_Amadeus/_/K613	A only: 	B only: m424 END
+
+## 3. Form: lines (measure, text) in one file of a pair and not the other
+Beethoven,_Ludwig_van/_/WoO_72	A only: m321 Variation 8 e	B only: m320 Variation 8 e
+Beethoven,_Ludwig_van/_/WoO_76	A only: m49 Variation 2 a	B only: m48 Variation 2 a
+
+## 4. First lines naming the theme or a given variation whose text does not end in ' a'
+Mozart,_Wolfgang_Amadeus/_/K613	analysis.txt	Form: Variation 8 b	at m365
+Mozart,_Wolfgang_Amadeus/_/K613	analysis_B.txt	Form: Variation 8 b	at m365
+
+## 5. || in a pair file not ending its measure line
+
+## 6. analysis.txt files of the folder with no analysis_B.txt beside them
+Bach,_Johann_Sebastian/B_Minor_mass,_BWV232/Crucifixus	13 Form: lines	Composer: Bach | Title: Crucifixus (from the B Minor mass, BWV232) | Analyst: Mark Gotham, manually, through judicious automation, and in collaboration with colleagues and students.	first eight: ['Iteration 1', 'Iteration 2', 'Iteration 3', 'Iteration 4', 'Iteration 5', 'Iteration 6', 'Iteration 7', 'Iteration 8']
+Bach,_Johann_Sebastian/Partita_No2,_BWV1004/5_Chaconne	2 Form: lines	Composer: J.S. Bach | Title: Partita No.2 (BWV1004), No.5 Chaconne | Analyst:	first eight: ['Major', 'Minor']
+Purcell,_Henry/_/Chacony_Z730	19 Form: lines	Composer: Purcell | Title: Chacony (Chaconne) in G Minor Z730 | Analyst: Mark Gotham, manually, through judicious automation, and in collaboration with colleagues and students.	first eight: ['Ground', 'Ground', 'Ground', 'Ground', 'Ground', 'Ground in middle voice (viola)', 'Ground in vln II (transposed) and then overlapping with VC return (tonic)', 'Ground back in VC, overlapping (hence deviation from phrase length)']
+Purcell,_Henry/_/Sonata_Z807	44 Form: lines	Composer: Purcell | Title: Purcell Sonata in G Minor Z807 | Analyst: Mark Gotham, manually, through judicious automation, and in collaboration with colleagues and students at Cornell University	first eight: ['Iteration 1', 'Iteration 2', 'Iteration 3', 'Iteration 4', 'Iteration 5', 'Iteration 6', 'Iteration 7', 'Iteration 8']
