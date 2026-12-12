@@ -22,7 +22,7 @@
 
 ## Counts
 
-- Batches sorted: 32 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
+- Batches sorted: 34 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
   blocks; the internal atom index's 23 parts; the protocol's 8 strata and 8 comparisons; the corpus register's 29
   entries; the 5 blind spots; 48 papers' texts kept outside the paper folders, which carry no entry; the 8 interface
   contracts; the 8 P-X0 owner decisions; the Baroque profile and the historical L2 blueprint; group 5 of the
@@ -74,7 +74,7 @@
   fourth part, 5 readings of that draft batch with no new item; Batch 25's fifth part, 5 readings of that draft
   batch with 4 new items; Batch 25's sixth part, 5 readings of that draft batch with 1 new item; Batch 25's
   seventh part, 5 readings of that draft batch with 1 new item; Batch 25's eighth part, 5 readings of that draft
-  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with 1 new item; Batch 26's third part, 5 readings of that draft batch with 3 new items; Batch 26's fourth part, 5 readings of that draft batch with 3 new items; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry; Batch 32, Academia's answers to the five chapter 5 questions routed from their claim tables, one routing row each, no ledger entry).
+  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with 1 new item; Batch 26's third part, 5 readings of that draft batch with 3 new items; Batch 26's fourth part, 5 readings of that draft batch with 3 new items; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry; Batch 32, Academia's answers to the five chapter 5 questions routed from their claim tables, one routing row each, no ledger entry; Batch 33, four of the seven folders of Academia's unrequested research of 2026-12-11 routed from their reports, one routing row each, no ledger entry; Batch 34, the other three folders of that research routed from their reports, one routing row each, no ledger entry).
 - Entries sorted: 375 of 375 in the ledger; not yet sorted: 0. Corrections made after a batch was written are listed,
   with their former wordings, in the last section of this file.
 - **How a new item from a file batch enters the ledger** (Ruling 1 of
@@ -10924,6 +10924,211 @@ batch heading moves.*
 
 *Batch 32, written 2026-12-11 by the Cowork sitting started on `records/cowork/progress.md` item 2 of its "Next"
 section, model `claude-opus-5-5`.*
+
+## Batch 33 — Academia's unrequested research of 2026-12-11, first part: four of its seven folders, routed from their reports
+
+**What this batch is.** The routing of four of the seven folders of research Academia did on 2026-12-11 without being
+asked, placed by the user in `C:\s\ms-antigravity\academia_extra_research_2026-12-11\` and not judged by him: the four
+smaller folders, *Detectable score differences for benchmark size*, *label crosswalk for overlapping harmony scores*,
+*deceptive chord examples from multivoice scores* and *Modal scoring rules comparison*. The other three (*Discuss -
+Build a first jazz harmony benchmark from annotated voicings*, *musicXml stress cases for hamrony inference* and
+*Cross-format label differences across 84 scores*) are left to a second part. Like Batches 27 to 32 it is not a ledger
+batch: its heading names no research file and it has no new-item table, so the ledger script reads nothing from it.
+**Procedure only: nothing here changes a specification text or an algorithm.** **Nothing in Academia's files is fact
+here.** The rows below route; they do not admit.
+
+**How the procedure of Batches 29 to 32 was fitted** (the standing rule of 2026-12-02, that the procedure is fitted to
+the task; said to the user before routing, his to correct). Batches 29 to 32 routed Academia's answers to questions we
+put, each a claim table whose quotations a script checked against the sources Academia saved. None of these four
+folders holds a claim table or a folder of saved sources [checked: the four reports, read in full, and the device's
+listing of the folders], so that check has no object here. Kept: nothing is fact; one routing row per report; where
+it bears, and contradiction; what follows. In the check's place: (1) each folder against the deliverables its report
+lists; (2) what kind of content each report holds: a published source it cites, a figure Academia computed itself, an
+example it constructed, a judgment or proposal of its own; (3) whether the inputs Academia pinned are held by us, from
+listings and git object queries only. No script, spreadsheet or image of Academia's was opened or run: no placement
+below depends on one.
+
+**The folders against their reports [checked: the device's listing of each folder].** Each folder holds the files its
+report lists as its deliverables, and no other: benchmark size, `interpretation.md`, `simulation.py`,
+`uncertainty.xlsx`, `uncertainty-figures.png`; label crosswalk, `methods-and-examples.md`, `align_crosswalk.py`,
+`crosswalk.xlsx`; deceptive-chord passages, `deceptive_chord_report.md`, `find_passages.py`, `review_passages.py`,
+`passage_inventory.xlsx` and `P01_paired_excerpt.png` to `P06_paired_excerpt.png`; modal scoring, `modal-policy.md`,
+`compare_modal_rules.py`, `modal-examples.xlsx`. No folder has an index or a checksum manifest; the reports say the
+workbooks carry the SHA-256 of their inputs, which was not checked.
+
+**What the four reports hold, by kind [reading: sorted by eye in the full reading, not counted by a script].**
+- *Published sources cited.* Few, and no claim table: the DCML documentation and the DLC datapackage for what each
+  field means (deceptive-chord passages, §1); the Dilemmadata release's split script, README and conversion code, and
+  the AnalysisGNN paper's Table 1 (crosswalk, §1 and §4); Academia's own earlier claim files MD1-Q4, MD3-Q2 and MD3-Q4
+  (modal scoring, §2) and MD2-Q4 (benchmark size, §1), which Batches 29 to 31 routed and which these reports reuse
+  without checking them again, as they say.
+- *Figures Academia computed itself,* on corpora it downloaded: the crosswalk's alignment of six of Dilemmadata's 98
+  paired arrays (1,147 included episodes, 1,868 quarter notes) and its overlap counts (99 mapped, 98 paired, 15 test
+  exclusions of which 14 remain in the release, 84 not test); the benchmark-size report's per-piece rates and
+  enumerated bootstrap intervals on the same six pairs; the deceptive-chord search over the DLC v3.1 archive (1,283
+  pieces with expanded harmony, 3,491 candidate windows, 42,150 control windows). These are recorded figures under #19,
+  as Academia's own counts were in Batch 32: a statement may rest on one only after it is reproduced on copies we hold.
+- *Constructed or simulated material.* The modal report's four passages and ten scenarios, all constructed (its §1);
+  the benchmark-size report's planning curves, simulated from an invented spread of paired differences (its §4). They
+  are not measurements of music, and there is nothing in them to reproduce on a corpus.
+- *Judgments and proposals.* The six inspected passage pairs of the deceptive-chord report, judged by Academia from
+  page images, which it calls *"not independent human adjudication"*; the crosswalk's five source-level examples,
+  likewise Academia's inspection; every reporting or scoring policy the four reports recommend.
+
+**Whether the pinned inputs are held [checked: listings, and `git cat-file` for each pinned commit in each clone].**
+Dilemmadata is not held as data (M-S32 (d) 5 of the measurement-design file). The DLC v3.1 archive is not held as
+such; the sub-corpora Academia used are held as clones under `tools/dcml/`. Of the five sub-corpus commits Academia
+pinned (three in the crosswalk, two in the deceptive-chord report), one is in our clone: `schumann_kinderszenen`
+holds `99ef2e6157`; `mozart_piano_sonatas` does not hold `9c5550ee4e`, nor `ABC` `fd4f6ca0d5`,
+`beethoven_piano_sonatas` `18f86a0ec0` or `c_schumann_lieder` `c09b91b577`. So reproducing a figure of these reports
+on our copies means reproducing it at other commits, or fetching theirs. The modal report has no corpus input.
+
+**A former placement corrected.** `records/cowork/progress.md` placed the deceptive-chord folder at M-S49 (the
+cadence's type) and OQ-L3-14 (cadence cases the staged set lacks), from the folder's name only and marked as a reading.
+The report is not about deceptive cadences: its *deceptive chords* are fleeting complete triads or sevenths formed by
+passing and neighbour motion inside one annotated span [checked: the report, its opening and §2], so it is placed
+below at the elaborations and the segmentation figures instead. The other three folders of this part bear where their
+names placed them, the benchmark-size folder also at M-S12.
+
+**Where each report bears, and contradiction.** Contradiction was judged against the ruled grading conventions of
+`docs/rules/gate_and_preset_policy.md` lines 175 to 313 and against these statements of
+`cowork_derived_specification_measurement_design_2026_12_09.md`, read this sitting: M-S7, M-S8, M-S12, M-S13, M-S18,
+M-S26 from its heading to (d), M-S32 to M-S34, M-S44's heading and (a), M-S45's heading and (a), and M-S49; and of the
+L3 specification, OQ-L3-14. No other statement was read. The reports are Academia's, relayed.
+
+| Folder | What it did | What it rests on | Bears on | Contradiction |
+|---|---|---|---|---|
+| Benchmark size | Two things kept apart: (i) on the crosswalk's six aligned pairs, label matches of derived fields before and after normalizing spelling and an inversion artifact, by duration and by episode, as an equal-work mean and as a pooled ratio, with paired percentile intervals from enumerating every bootstrap resample of the six works (and a variant with five clusters, the two Clara Schumann songs of one opus together); (ii) a simulation, at 20, 50, 100 and 200 independent works and an invented spread of 5, 10 or 20 points in the paired per-work difference, of the mean change that a two-sided 95 % t interval detects with 80 % probability (6.62 points at 20 works and a spread of 10; 1.98 at 200) | the crosswalk's output; Academia's MD2-Q4 claims as motivation only, which it says must not be turned into a threshold | M-S18 (a) to (d) and its premise (the unit of resampling, the paired comparison, how large a difference can be seen on a corpus); M-S12 (the pooled share with the mean over pieces beside it); through M-S18, every figure of chapter 5's third portion | none: the report keeps every movement of a work together in a resample and compares two versions paired, as M-S18 (a) and (c) do, and says its curves are not a threshold, which is M-S18 (d)'s bar on borrowing one. **Two points** [reading]: (a) its pooled and equal-work figures on the same six pieces differ (84.74 % against 81.88 %), the case for which M-S12 publishes both forms; (b) it says five or six works chosen on purpose cannot establish an interval's coverage, which is M-S18's false-negative path (a corpus of few pieces), and its planning uses a t interval, not M-S18 (b)'s bootstrap, so its curves give M-S18 (d)'s value for no corpus |
+| Label crosswalk | Reconciled Dilemmadata v1.0's overlaps between its side derived from *When in Rome* (AN) and its DLC side (99 mapped, 98 physically paired, 15 test exclusions of which 14 DLC arrays remain distributed, 84 not test; the README's "2 pieces excluded" not matching the split script), and aligned six pairs (two ABC movements, two BPS first movements, two Clara Schumann songs) by exact quarter-note time behind a gate on note content, sorting the differences into representation, preprocessing artifact, analytical scope and candidates for musical review | the Dilemmadata release (split script, conversion code, README), fetched in part by byte-range requests and checked against the archive's CRC values; the upstream DCML score files; the AnalysisGNN paper's Table 1; Academia's inspection of five source-level examples | M-S32 (d) 4 and 5 and M-S34's alternative C (3) (the Beethoven pair class; Dilemmadata not held); M-S9 (c) and (e) and M-S3 (e) (pairing by content; grading originals, not conversions; the reading pinned); M-S26 (the cadential six-four); M-S29 and convention 10 (an applied chord against a change of key) | none: its counts agree with M-S32 (d) 5's relay of the Dilemmadata paper (70 ABC overlaps held twice, 29 from distinct sources, 84 kept after 15 removed), and add that the 15 are removed by mapping, not as files. **Four points** [reading]: (a) its rates are of Dilemmadata's released projections, which it shows are reduced (a numeral stripped of its figures) and carry a conversion artifact (a DLC root-position seventh's inversion derived as `7`), so they are not ceiling figures under M-S32 and M-S33 and cannot stand for M-S34 (3)'s Beethoven pairs, whose DCML side is graded from the originals held; (b) in its released projection `Cad` takes a dominant root, and in one example an original RomanText `I64` before `V7` is released as `Cad` with a dominant root: a third reading beside DCML's `V(64)` and music21's tonic `I64`, the kind of difference M-S26 (a) meets by pinning the reading under M-S3 (e) and M-S9 (e) by grading originals; (c) it counts 57 episodes where one side writes an applied chord and the other a change of key on the same target, and says the two are not to be merged for a key task, the case convention 10 and M-S29 govern; (d) its two ABC pairs are one analysis held twice, as M-S32 (d) 5 says, and in one of them (Op. 18 No. 1, ii) the two scores' note attacks agree at only 0.8045 over the piece, a difference in the music itself of the kind M-S9 (c)'s pairing by content is there to catch |
+| Deceptive-chord passages | Searched the DLC v3.1 archive for moments strictly inside one annotated span where at least three notes in at least two voices form a complete triad or seventh with at least two pitch classes outside the annotated chord (3,491 windows), and for controls at annotated changes (42,150); drew six candidate and control pairs from Schumann's *Kinderszenen* and Mozart's piano sonatas by a stated deterministic rule; judged five candidates passing or neighbour motion and one (P02) ambiguous, promoting none to a confirmed non-chord tone; proposed axes for sorting errors | the DLC v3.1 archive (its SHA-256 given) and its documentation; Academia's inspection of score page images | M-S13 (over-segmentation, graded apart from labels); M-S44 and M-S45 (what the held annotations record of the elaborations; the marked tones); L2-S8's passing and neighbour relations (Batch 32, MD5-Q1 point (a)) | none: its passages agree with what M-S44 states from the standard, that the DCML annotations do not mark passing and neighbour tones, and it calls them candidates, not ground truth. **Three points** [reading]: (a) the six pairs and the 3,491 windows are passages to look at, for a desk simulation of L2-S8's passing and neighbour relations and for reading M-S13's over-segmentation, not ground truth for any figure (M-S1, #9); (b) its proposal that a system working at a prolongational level not be counted wrong at an annotated surface change meets M-S13 and M-S2, under which such a difference stays in the figures and is read against the ceiling: a proposal, not taken up; (c) its 1,283 pieces with expanded harmony are the same number as the DLC v3.1 pieces with labels that Batch 29 recomputed (Q1-C8) |
+| Modal scoring | On constructed examples (four passages, five modal hypotheses, ten scenarios of a hypothesis against a reference), compared three proposed rules for grading a modal output against a major/minor reference: (A) the same-tonic family, with Phrygian dominant mapped to the same-tonic major as an experimental rule; (B) the parent scale, Phrygian dominant to its harmonic-minor parent, read as minor; (C) chord pitch content; A and B give opposite results in 8 of the 10 scenarios, by construction; it recommends reporting each rule separately, keeping the original output unchanged, and declaring a rule for Phrygian dominant in advance or abstaining | Academia's claim files MD1-Q4, MD3-Q2 and MD3-Q4, reused, not checked again; its own constructed examples | M-S7 (b) and (c) and convention 2; M-S8 and convention 8; OQ-M3 (the mapping of the other four exotic modes). Under the decided method the analysis emits major and composite minor only (M-S7 (a)), so this bears from the church-mode increment on | one proposal against convention 2, and no finding: rule A's experimental mapping of Phrygian dominant to the same-tonic major is the reverse of convention 2, under which an emitted C♯ Phrygian dominant grades as F♯ minor; the report calls it a heuristic with no verified convention behind it, and it is not taken up. Rule B for Phrygian dominant gives what convention 2 gives (E Phrygian dominant to A minor). For the church modes, M-S7 (b) is rule A, and M-S7 (d) keeps rule B off them; the report offers its B for Dorian, Mixolydian and Aeolian as a sensitivity figure, not a rule. **Two points** [reading]: (a) it gives no mapping for the other four exotic modes, so OQ-M3 stays open; (b) the agreement on tonic and named mode together, which it calls unavailable against a major/minor reference rather than zero, is a different quantity from M-S8's class of remaining disagreements, which are counted |
+
+**What follows from this part.** No statement is shown wrong, so nothing goes to the next gathered
+specification-edit list from it [reading]; the points above are for the sittings that next take up the statements
+named. Before a statement rests on one of Academia's computed figures here, the figure is reproduced on copies we
+hold (#19). No request to Academia arises. Codex: nothing. The second part routes the three remaining folders by the
+same fitting.
+
+*Former wording of the Counts section's first item, kept (2026-12-12, before Batch 33): its opening read "Batches
+sorted: 32 (" and its last clause ended "Batch 32, Academia's answers to the five chapter 5 questions routed from
+their claim tables, one routing row each, no ledger entry)." Kept here, not in the Counts section, so that no line
+above a batch heading moves.*
+
+*Batch 33, written 2026-12-12 by the Cowork sitting started on `records/cowork/progress.md` item 1 of its "Next"
+section, model `claude-opus-5-5`.*
+
+## Batch 34 — Academia's unrequested research of 2026-12-11, second part: the other three folders, routed from their reports
+
+**What this batch is.** The routing of the three folders Batch 33 left, under the names they have on disk: *Discuss -
+Build a first jazz harmony benchmark from annotated voicings*, *musicXml stress cases for hamrony inference* and
+*Cross-format label differences across 84 scores*. It follows Batch 33's fitting (its paragraph *How the procedure of
+Batches 29 to 32 was fitted*): nothing is fact; one routing row per folder; each folder against the deliverables its
+reports list; the reports' content sorted by kind; whether the inputs Academia pinned are held by us. Like Batches 27
+to 33 it is not a ledger batch: its heading names no research file and it has no new-item table. **Procedure only:
+nothing here changes a specification text or an algorithm.** **Nothing in Academia's files is fact here.** The rows
+below route; they do not admit. With this batch all seven folders of that research are routed.
+
+**What was read, and what was not.** The five Markdown reports were read in full as staged copies: the jazz folder's
+`annotated-score-resources-v3.md`, `pedagogical-score-resources-v2.md` and `annotated-score-resource-assessment.md`;
+the stress cases' `rationale.md`; the cross-format folder's `methods.md`. Not opened: the jazz folder's three
+workbooks and its thesis PDF; the stress cases' `index.json`, `validate_suite.py` and 13 scores; the cross-format
+folder's `analysis.py` and `results.xlsx`. Nothing of Academia's was run. No placement below depends on a file that
+was not opened.
+
+**The folders against their reports [checked: the device's listing of each folder].**
+- *Jazz.* The v3 report lists itself, `annotated-score-evidence-ledger-v3.xlsx` and
+  `reference-reading/Kahr-2009-Clare-Fischer-thesis.pdf`; the v2 report lists `pedagogical-example-ledger-v2.xlsx` and
+  names the first assessment and `resource-evidence-ledger.xlsx` as the earlier pass. The folder holds these seven
+  files and no other.
+- *Stress cases.* `rationale.md`, `index.json`, `validate_suite.py` and 13 files under `scores/` (`01_main` to
+  `11_main`, `12_weak`, `12_strong`); the folder holds these and no other. The eight earlier reviews the rationale
+  cites by relative path (`../annotator-agreement/question-1-evidence.md` and seven more) are not in this folder;
+  folders of those eight names stand under `C:\s\ms-antigravity\academia_chat_2026_12_04\co-scientist-outputs\`
+  [checked: a listing of that folder, which showed the evidence file in six of them and was cut before the other
+  two]. They are the reports Batch 27 routed [reading: by their names].
+- *Cross-format.* `methods.md`, `analysis.py` and `results.xlsx`; the folder holds these three and no other.
+- No folder has a checksum manifest of its own files. The reports say the workbooks and `index.json` carry SHA-256
+  values of the inputs; that was not checked.
+
+**How the three jazz reports stand to each other.** They are three passes of one search, each naming the one before,
+all dated 12 December 2026 in their headers: the first assessment (datasets and corpora; it *"supersedes the original
+proposal to build a voicing-only baseline"*); method v2 (teaching literature, its sources numbered S01 to S22);
+method v3 (a wider search in seven languages, its sources numbered V01 to V30, with v2's S01 to S22 carried over in
+its §9). The row below treats them as one piece of work.
+
+**What the reports hold, by kind [reading: sorted by eye in the full reading, not counted by a script].**
+- *Published sources cited.* The jazz reports are a search for sources, so they cite many: journal articles
+  (Terefenko 2010, Schachter, Aziz 2022, Hanenberg 2016, Blättler 2017, Salley 2015, Reutter 2008), one thesis
+  (Kahr 2009, saved in the folder), two textbooks with answer keys (Terefenko's workbook, Hutchinson), and the papers
+  of the datasets they weigh (Hentschel and others 2025 for the DLC; the BACHI paper for POP909-CL; Tsougras and
+  others 2016 for CHAMELEON; Masada and Bunescu 2019; Balke and others 2026 for RWC; Chen and others 2020 for Chord
+  Jazzification; Dai and others for MSU-Bench). They quote short passages with a locator each and hold no claim
+  table; no quotation was checked here against a saved source. The stress cases' rationale quotes 13 short passages
+  as motivation (its S1 to S13), three of them (S8, S9, S12) reused from the earlier reviews without being opened
+  again, as it says. The cross-format report cites the Dilemmadata release (its split script, its processing code,
+  its mapping table), the DLC measure and harmony tables and the original RomanText files; it makes no paper claim.
+- *Figures Academia computed itself.* In the jazz reports, inventory counts of repositories it inspected (906 MIDI
+  and 906 chord files in POP909-CL; 333 and 401 MusicXML files in CHAMELEON and COINVENT; 32 score files in five DCML
+  sub-corpora, 30 of them with harmony tables; 1,800 question rows on 150 score links in MSU-Bench, 450 of them on
+  harmony). In the cross-format report, every count: the 84 pairs by corpus, 31,313 included episodes over 47,174
+  quarter notes, the counts of its 13 predicates, the shares by corpus. These are recorded figures under #19, as in
+  Batches 32 and 33: a statement may rest on one only after it is reproduced on copies we hold.
+- *Constructed material.* All of the stress cases: 12 cases in 13 MusicXML files, which the rationale calls
+  *"original synthetic cases"*, with expected readings it calls *"constructed, theory-conditioned alternatives"*. The
+  jazz reports construct nothing; the textbook exercises they list were constructed by the textbooks' authors, and the
+  reports keep those apart from repertoire.
+- *Judgments and proposals.* In the jazz reports, every verdict on a source, the admission rules, and the steps they
+  propose. In the rationale, the expected readings, the protocol for using them and the lists of what not to
+  hard-code. In the cross-format report, its six targeted checks of outliers at the source files, which it calls
+  *"not a human musicologist's adjudication"*, and its §6 on choosing reference labels.
+
+**Whether the pinned inputs are held [checked: the device's listings, and `git cat-file` and `git rev-parse` in the
+clones under `tools/dcml/`].**
+- *Cross-format.* Dilemmadata v1.0 is not held as data (M-S32 (d) 5). Of the four DLC sub-corpus commits the report
+  pins, none is in our clone: `ABC` `fd4f6ca0d5`, `beethoven_piano_sonatas` `18f86a0ec0` and `c_schumann_lieder`
+  `c09b91b577` (the three Batch 33 found absent) and `monteverdi_madrigals` `04ef6b6bec`. Our clones of `ABC` and
+  `when_in_rome` are shallow [checked: `git rev-parse --is-shallow-repository`; the other clones were not asked], so
+  a commit that is not held may lie before our clone's tip or after it; which was not established. The same holds for
+  the commits Batch 33 names.
+- *Jazz.* The five DCML sub-corpora that the first assessment recommends as the nearest ready-notated route
+  (Schulhoff's *Suite dansante en jazz*, Bartók's Bagatelles, Poulenc's *Mouvements perpétuels*, Debussy's *Suite
+  bergamasque*, Ravel's piano pieces) are each held as a clone under `tools/dcml/`. The commits Academia pinned for
+  them are in its workbook, which was not opened, so they were not compared with ours. The RomanText analysis of the
+  Bonis song it inspected stands in our *When in Rome* clone at the path it gives, at the clone's commit `aa7539f1cf`;
+  its pinned revision `1c61fe41b8` is not in the clone. Whether any other corpus it names is held was not checked;
+  the ledger's corpus-register row *Jazz Harmony Treebank (JHT)* says that one is held [relayed].
+- *Stress cases.* No outside input: everything the suite uses is in its folder.
+
+**The placement from names, checked.** `records/cowork/progress.md` placed these folders from their names, marked as
+a reading. The jazz folder bears on chapter 1 of the measurement-design file with #9 and #21, as placed, M-S9 being
+the statement. The stress cases bear on the build phase's tests, as placed, and this file already has their home:
+rows N-123 and N-124. The cross-format folder bears on M-S32 to M-S34, as placed, and its *84 scores* are
+Dilemmadata's 84 pairs that are not test pieces [checked: `methods.md` §1], as that reading supposed.
+
+**Where each report bears, and contradiction.** Contradiction was judged against these statements of
+`cowork_derived_specification_measurement_design_2026_12_09.md`, read this sitting: M-S1, M-S2, M-S9, M-S10, M-S13,
+M-S15, M-S21, M-S22, M-S26, M-S29 and M-S32 to M-S34; and against rows N-123 and N-124 of this file. Of M-S3, M-S5,
+M-S25, M-S28, M-S36, M-S39 and M-S40 only the heading's opening was read. No other statement was read, and no L2 or L3
+statement: where a row names L2-S8, L2-S18 or L2-S29, it is through the measurement-design statement that cites it
+or through Batch 33's rows [relayed]. The reports are Academia's, relayed.
+
+| Folder | What it did | What it rests on | Bears on | Contradiction |
+|---|---|---|---|---|
+| Jazz benchmark | Searched, in three passes and seven languages, for written polyphonic music paired with a supplied harmonic analysis of those same notes, outside the common-practice corpora; built no benchmark, transcribed no score, adjudicated no label. The first pass ranks six dataset candidates: selected DCML sub-corpora (Schulhoff, Bartók, Poulenc, Debussy, Ravel); POP909-CL (906 pop piano arrangements whose chord labels musicians corrected); CHAMELEON and COINVENT (MusicXML files of many idioms with human reductions and tonality annotations, their chord labels computed); Masada and Bunescu's 59 rock arrangements (no public release found); RWC-P; Chord Jazzification; and it screens out about twenty further resources, most for having no written accompaniment. The second pass adds teaching literature: Terefenko's jazz workbook with its answer key, Hutchinson's jazz exercises with answer images, Hasegawa's analysis of Debussy's *Prélude à l'après-midi d'un faune* with modal readings, and MSU-Bench as a sparse symbolic neighbor. The third adds jazz piano transcriptions with analysis (Terefenko and Schachter on Keith Jarrett; Kahr on Bill Evans and Clare Fischer), pop and rock examples (Aziz on Billy Joel; Hanenberg), two cases of two analysts reading one passage differently (Hull and Blättler on Butterworth; Aziz and a reviewer), and two original symbolic files it retrieved (an Open Music Theory LilyPond cadence file; the Bonis song as an OpenScore MuseScore file with *When in Rome*'s analysis). Its own verdict on all of it: candidates, *"not a newly certified ground-truth corpus"* | the published sources named, inspected by Academia as page images or files at four levels it keeps apart (its own inspection of the notation; its audit of source text or file structure; a search agent's report; discovery only); its own inventory counts | M-S1 and M-S9 (a) to (e) (what may serve as ground truth), with #9, #21 and M-S10; M-S3 and M-S5 [headings]: the material is written in standards other than the two the file knows (jazz chord symbols, tonic, predominant and dominant functions, the GCT encoding, Blättler's anchor structures); M-S7, M-S8 and OQ-M3 for the modal readings of Hasegawa and Varela [through Batch 33's modal row; not read this sitting]; M-S15 for the two same-passage disagreements; this file's rows S5 and N-168 and the corpus-register rows *Jazz Harmony Treebank (JHT)* and *PRIMA and Jiang et al. candidate sources*. The jazz, pop and rock material is for later work (chapter 6), not for a measurement now defined [reading] | none found. **Six points** [reading]: (a) its admission rules agree with M-S9 and M-S1: a reduction is graded only as that reduction (M-S9 (c)); a computed label layer is not a human annotation (CHAMELEON's GCT labels, original POP909's labels), and POP909-CL's chord table is an export derived from the musicians' annotation track, the case of M-S9 (d) and (e); files of one lineage are one source, not agreeing analysts (M-S32 (c)); (b) it asks for more than M-S9 does: a second competent reader adjudicating each selected answer against the written notes before strict use, which it calls the user's *hard correctness gate*; M-S10 treats the ground truth's accuracy as a measured quantity carried as a declared bound, not as a test for admission. A proposal, not taken up; (c) M-S9 (c) to (e), as read, govern a converted annotation, while most sources of the second and third passes would need their score rebuilt from a PDF or an image, and POP909-CL from MIDI; the reports list what such a rebuild must be checked for (pitches and spelling, durations, ties, voices, bass, bar numbering, repeats, transposing parts). Whether another statement governs a rebuilt score was not checked; (d) the five DCML sub-corpora are held (above), which answers for them the comparison with our holdings that it names as its first step; whether their annotations are in today's measured set was not checked; (e) it found two things in files that would enter a score as notes without being music: annotation stored as sounding notes (POP909-CL's `CHORDS` track; CHAMELEON's `Tonality` and `Grouping` parts), and analytical staves or alternative realizations printed beside the music (the skeletal staff of Terefenko's exercise 6.5); the rule that the analysis reads no chord symbols does not remove either [relayed: that rule as the reports state it]; (f) Aziz says of his own transcriptions that chromatic spellings are *"often surmised by their chordal resolutions"*, so a spelled score can already carry its transcriber's harmonic reading, which bears on any comparison of spelled values (M-S25 [heading]) |
+| MusicXML stress cases | Constructed 12 small cases in 13 MusicXML 4.0 files, eleven in four voices and one a single line, with no chord symbols and no analysis inside the scores [relayed: the rationale]. Each case has expected readings at a named level (literal sonority, governing harmony, pivot function, prevailing key) as an open set of admissible alternatives; decision points by how much of the score has sounded; and things not to hard-code. By what they stress: 01, 02 and 12, neighbor tones in two voices that form a complete triad over a held bass, short, sustained, and at two bar phases; 03, a broken chord whose root arrives late and that never sounds as a complete triad; 04, a voice on the upper staff crossing below the voice on the bass staff; 05 and 06, one voicing (A, C, E, F♯) in two contexts, a half-diminished seventh against a minor triad with added sixth; 07 and 08, enharmonic pivots (a diminished seventh; a German sixth reread as a dominant seventh) with the written spelling kept; 09 and 10, one opening continued as a tonicization and as a change of key; 11, a German sixth through a cadential six-four. It names three changes of the input that should leave a reading unchanged (voice identifiers renamed, staves exchanged, the whole moved by octaves) and two that may change it (enharmonic respelling, bar phase). Its script validated the files as files (schema, durations, ties, hashes); *"No analyzer-output test or human analytical validation was performed."* | its own construction; the 13 quoted passages and Academia's eight earlier reviews, as motivation only | rows N-123 and N-124 of this file (constructed cases for design and regression only; the record each case carries), and through them the build phase's tests (the standing file's §4 item 4); M-S22 (checks on the analysis's own output that need no annotation); M-S13 and M-S2 with L2-S8 (cases 01, 02, 12); M-S26 with L2-S29 (case 11); M-S29 with L2-S18 (cases 09, 10); M-S28 (f) (cases 07, 08) and M-S40 (case 04) [headings] | none found. **Seven points** [reading]: (a) by its own words and by M-S1 its expected readings are not ground truth: they are Academia's constructions and no theorist adjudicated them. As N-123 says of such a suite, they can show a defined response to a designed situation and serve as regression pins; no agreement figure is formed from them; (b) each case's record (levels, spans, admissible readings, decision points, what not to hard-code, hashes) holds most of what N-123's case record asks (identity, score, purpose, context, permitted readings, the expected observation, the forbidden shortcut); whether its membership checker is the oracle that record asks for, and what its review state would be, was not judged (the policy file behind N-123 was not read this sitting); (c) its checker passes when the analysis returns any one listed reading, and it says this does not show that alternatives are kept. The decided method publishes rivals (M-S26 (b), M-S29 (d)), so a test for us would ask which listed readings appear as the principal reading and which as rivals, a check its script does not make; (d) its three invariances are checks of the kind M-S22 describes, on facts the analysis itself publishes, but they are not among B1 to B9 [reading: from M-S22 (a)'s list of their subjects; `FRAMEWORK.md` §10.2 was not read]: candidates for the build phase's tests, not new behavioral statements; (e) case 12 tests the response to a given bar phase, *"not successful inference of unknown meter"*, so it is near N-124 without being its case: N-124 asks for music in which two metrical accounts are plausible, and here each of the two files states its bar phase; (f) its prefix targets need the analysis run on a cropped score, and the suite holds no cropped files; (g) case 11 admits both readings of the cadential six-four, at two levels, and cases 09 and 10 hold that no count of bars decides between a tonicization and a change of key: both agree with M-S26 (b) and with M-S29, which keeps both ways of writing |
+| Cross-format differences | Extended Batch 33's six-pair crosswalk to all 84 pairs of Dilemmadata v1.0 that are not test pieces (60 from the ABC, 17 from the Beethoven piano sonatas, 4 Clara Schumann songs, 3 Monteverdi madrigals). It aligned the two sides of each pair by exact note attacks, choosing per pair, from a fixed menu of time scales, shifts and ending conventions, the one that best matches note content; kept the bars whose attacks agree at 0.8 or more and share at least two attacks, with both sides' labels flagged valid in the release; and counted 13 overlapping predicates over the 31,313 included episodes (47,174 quarter notes, 86.88 % of the assessed duration; nine pieces keep less than half of theirs). It checked six outliers and three controls at the source files. By its own statement it estimates no rate of agreement between annotators and no error rate | the Dilemmadata release and its processing code; the DLC measure and harmony tables; the original RomanText files; Academia's own inspection of source text | M-S32 (b), (c) and (d) 3 to 5, M-S33 and M-S34's alternative C (3); M-S9 (c) to (e); M-S26; M-S29 (c); M-S28, M-S36 and M-S39 [headings] | none found: 60 of its 84 pairs are from the ABC, which it calls a shared analytical ancestry, as M-S32 (d) 5 says of the 70 ABC overlaps. **Six points** [reading]: (a) as Batch 33's crosswalk row says, its rates are of Dilemmadata's released projections, now with the conversion artifact counted (a DLC seventh chord in root position released with inversion `7`, at 4,285 included episodes), so they are not ceiling figures: under M-S9 (e) and M-S32 (b) the originals are graded; (b) it says what the overlaps from distinct sources are, which M-S32 (d) 5 left unchecked: among the 84, Beethoven piano sonatas (17), Clara Schumann songs (4) and Monteverdi madrigals (3). The Beethoven class is M-S32 (d) 4's [reading: by its corpus; which *When in Rome* analysis the release took was not checked]. The other two are not among the four pair classes M-S32 (d) lists as held, and both sides of each are held: *When in Rome* at our clone's commit has an `analysis.txt` in 5 Clara Schumann folders and in 48 Monteverdi madrigal folders [checked: `git ls-tree` at `aa7539f1cf`], and DCML's `c_schumann_lieder` and `monteverdi_madrigals` are held as clones [checked: listing]. M-S32 (d)'s census was of *When in Rome* alone, where each of these folders has the one analysis [checked: the file names], so it could not show a pair that spans two collections. Whether they are a fifth and a sixth pair class is for the sitting that next takes up M-S32; it needs M-S9 (a) (the one Monteverdi file opened, `Madrigals_Book_3/01/analysis.txt`, names no analyst in its first seven lines [checked: `git show` at that commit]) and M-S36 [heading]; (c) a match of note content does not show that the labels sit on the same bars: in ABC Op. 131 vii the note attacks agree at 0.9988 while the two sides give the moment checked different measure numbers (54 on the side derived from *When in Rome*, 53 on the DLC side), and at another place the two sources name different keys (RomanText `D#:` where the DCML label reads D major). So for the alignment rule that M-S32 (d) 3 and 4 require, pairing by content (M-S9 (c)) is needed and is not enough; the differing key is also a candidate error in one of two files of one ancestry (which of them was not judged), the kind of case M-S9 (e) meets by grading the original; (d) it gives first computed sizes for the case of which M-S29's defense says that it has not been measured in scores (one annotator writing an applied chord where the other changes key): on the same chord and target, 7.93 % of included duration in the Beethoven sonata pairs, 8.82 % in the Clara Schumann pairs, 3.37 % in the Monteverdi pairs and 0.12 % in the ABC pairs of one ancestry; a different local key on 29.95 %, 19.12 %, 42.07 % and 5.84 %. They are taken on released projections, on pairs of unknown independence, and are not reproduced: recorded figures, not ceiling values, that say where M-S29 (c) 3's class and M-S39's quantities may be large; (e) on the cadential six-four it counts 613 episodes of `Cad` against `V(64)` and 107 of `Cad` against `I64` or `i64`, M-S26 (a)'s two writings; (f) it chose its alignment menu after a first run had shown problems, and calls it *"an exploratory alignment refinement, not an externally preregistered procedure"*: a draft to learn from, not the rule stated before any measurement that M-S32 (d) 3 requires |
+
+**What follows from this part.** No statement is shown wrong, so nothing goes to the next gathered
+specification-edit list from it [reading]. One candidate addition is handed on, not made: the Clara Schumann and
+Monteverdi pairs as further pair classes under M-S32 (d) (the cross-format row's point (b)), for the sitting that
+next takes up M-S32, since admitting them needs checks not made here. The other points are for the sittings that
+next take up the statements named. Before a statement rests on one of Academia's computed figures here, the figure
+is reproduced on copies we hold (#19). None of the jazz reports' sources is admitted as ground truth by this batch,
+and none is fetched. No request to Academia arises. Codex: nothing.
+
+*Batch 34, written 2026-12-12 by the Cowork sitting started on `records/cowork/progress.md` item 1 of its "Next"
+section, model `claude-fable-5-2` (the progress file named `claude-opus-5-5`; the user was told at the sitting's
+start).*
 
 ## Corrections of 2026-12-05, former wordings kept
 
