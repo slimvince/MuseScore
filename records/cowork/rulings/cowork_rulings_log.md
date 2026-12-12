@@ -2274,3 +2274,147 @@ commit `f1787735cb…`), with the rulings of 2026-12-09, 21:55, 2026-12-11, 12:3
 
 *Provenance:* the chat of 2026-12-11 from 17:31; the surface named above, as checked and corrected by the Cowork
 session started 17:31; chapter 5 of the specification file (neither yet in git).
+
+## 2026-12-11, 19:32: OQ-M13, which instant L3 publishes as a phrase end
+
+The question, put in plain text after a decision surface given in the chat (the Cowork session started 19:01): A, the
+onset of the phrase's last slice, with one added rule that at an elided boundary the closing phrase's end is the elided
+position, M-S47 standing as written; or B, the end edge of the phrase's unit, with L3-S10's arrival reworded, L3-S11 as
+the elision's own rule and L3-S10's defense sentence on exemplar 3 corrected, M-S47 (a), (b), (e) and (h) re-derived.
+Either an L3 act; neither changes the units L3 decides. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. L3 publishes as a phrase end the onset of the phrase's last slice (L3's terms table: a slice is
+the half-open stretch between consecutive change points); at an elided boundary (L3-S11) the closing phrase's end is the
+elided position, which is also the arrival of its cadence and the beginning of the next phrase. M-S47 of the
+measurement-design specification stands as written for the onset, and OQ-M13 is answered. The L3 act this calls for
+amends L3's terms table (the *Phrase end* entry), L3-S10 (its first two sentences) and L3-S11 (the added rule); its
+exact wordings are not adopted by this ruling and are to be put to the user with the ratification of chapter 5's second
+portion, then entered by edit list with that portion's (the standing file §2 items 1 and 5). Optional, documentation
+only, to be put with it: L3-S8's *"candidate phrase ends"* read as candidate unit boundaries.
+
+**Algorithm:** yes, as L3's specification defines it: the ruling fixes which instant L3 publishes as a phrase end, which
+L3's text left open, and fixes it at elided boundaries, where L3-S10 and L3-S11 as written disagreed. It changes no
+unit L3 decides, no candidate set, no rival or mass, and no arrival L3-S10's defense places. Until the edit list is
+applied, the currently decided L3 text is the one the standing file's section 3 names (the five specification files at
+the blobs of commit `f1787735cb…`), read with this ruling.
+
+*Provenance:* the chat of 2026-12-11 from 19:01; the decision surface given there, resting on M-S47's premise and
+OQ-M13 in §C5.14 and §C5.15 of `cowork_derived_specification_measurement_design_2026_12_09.md` (not yet in git) and
+on the L3 specification at commit `e1e3793935`.
+
+## 2026-12-11, 21:01: the wordings of OQ-M13's L3 act (question 1 of chapter 5's second-portion surface)
+
+The question, put in plain text as question 1 of
+`ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md` (§1): A, keep
+the words *"last moment"* in L3 and define them as the phrase end; or B, as A but also reword L3-S10's third sentence so
+that *"last moment"* leaves L3's text. Both write the instant ruled at 19:32, amend the terms table, L3-S10's first and
+second sentences and L3-S11, add a clause to L3-S11's falsifier (beyond the places the 19:32 ruling named, offered as
+separable), and reword L3-S8 and L3-S9 (documentation only). Put in the same message, against the one-decision-per-turn
+rule: whether the falsifier clause stays or is dropped. Cowork recommended B.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. The second part of the message was not answered separately; B as the surface words it includes
+the falsifier clause, and the surface says the clause stays unless the user drops it, so it is recorded as included;
+the user may drop it before the edit list is applied. The adopted wordings, for the edit list (each former wording kept
+in the L3 file's *(was: …)* form):
+- **Terms table, *Phrase end*:** *"The position in the record at which L3 publishes the end of a phrase as L3 decides
+  it: the start of the phrase's last slice (a change point, or the working span's start edge), except at an elided
+  phrase boundary, where it is the elided position (L3-S10, L3-S11)."*
+- **L3-S10, first sentence:** *"A phrase end and its cadential arrival are published as two positions, which may
+  coincide; at an elided boundary they are the one position of L3-S11."*
+- **L3-S10, second sentence:** *"The phrase end is the start of the last slice of the phrase as L3 decides it, except
+  at an elided boundary, where it is the elided position (L3-S11)."*
+- **L3-S10, third sentence:** *"The cadential arrival is the start of the L2 harmonic span that sounds at the phrase
+  end, when that span completes a cadential progression."*
+- **L3-S11, added after its last sentence:** *"That position, the boundary the phrase model decided, is also the closing
+  phrase's end (L3-S10), not the start of that phrase's last slice."*
+- **L3-S11's falsifier:** the observable becomes *"grouping units and published phrase ends at an elided cadence"*; the
+  decision rule gains, after *"or if the closing phrase loses its cadence"*, *", or if, in a reading that marks the
+  boundary elided, the closing phrase's end is published at any position other than the elided one"*.
+- **L3-S8:** *"Every change point and both span edges are candidate phrase ends."* becomes *"Every change point and both
+  span edges are candidate boundaries of the partition's units, and the end of each phrase is fixed by the boundary that
+  closes it, as L3-S10 states."*
+- **L3-S9, its opening:** *"The evidence bearing on a phrase end at a candidate position p falls into five families."*
+  becomes *"The evidence bearing on a candidate unit boundary at position p, and so on the end of the phrase that
+  boundary would close (L3-S10), falls into five families."*
+
+The word *"start"* stands for the 19:32 ruling's *"onset"*: the same instant, worded so as not to collide with L3's
+defined *onset* (an event's beginning). The quotation of the 2026-11-02 ruling below L3-S8 stays as it is.
+
+**Algorithm:** yes, as L3's specification defines it, and only as ruled at 19:32: these words put into L3's text the
+instant that ruling fixed; they change no unit, candidate set, rival or mass L3 decides. The L3-S8 and L3-S9 rewordings
+are documentation only. Not decided here: OQ-M18 (which unit a trailing rest belongs to) and OQ-M19 (where L3-S9's
+phrase-length term is measured from). Until the edit list is applied, the currently decided L3 text is the one the
+standing file's section 3 names (the five specification files at the blobs of commit `f1787735cb…`), read with the
+ruling of 19:32 and this one.
+
+*Provenance:* the chat of 2026-12-11 from 20:34; the surface named above, as checked by a fresh reader and corrected
+(not yet in git); the L3 specification at commit `e1e3793935`.
+
+## 2026-12-11, 21:05: which of the analysis's cadence types is compared with DCML's (M-S49 (e); question 2 of chapter 5's second-portion surface)
+
+The question, put in plain text as question 2 of
+`ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md` (§2): way 1,
+declare a DCML cadence vocabulary at L3 beside the three declared now and compare types by identity, way 3 holding
+until it is applied; way 2, map each declared vocabulary's types onto DCML's six by a fixed table in the
+measurement-design specification; way 3, grade the cadence's place only, the types published beside each matched pair
+as counts, with no type share. Cowork recommended way 1, with way 3 until it is applied.
+
+**The user's words:** *"1"*
+
+**What is ruled:** way 1. L3 is to declare a fourth cadence vocabulary, DCML's, its six types (PAC, IAC, HC, DC, EC,
+PC) written from the DCML reference as functions of L3-S16's features under rules R1 to R6, named with its vocabulary
+(R1); the type share of M-S49 compares the DCML type of a label with this vocabulary's type by identity. Until that L3
+act is applied, way 3 holds: the cadence's place is graded (M-S48) and the types are published beside each matched pair
+as counts, with no type share. The vocabulary's own table and wordings are not written by this ruling: they are a
+further L3 act, with its own surface, ruling and edit list. Applied to M-S49 (e) and its *Status*, and to §C5.13's
+paragraph on documentation and algorithm, in `cowork_derived_specification_measurement_design_2026_12_09.md`.
+
+**Algorithm:** yes, as L3's specification defines it: L3 will publish one more cadence-type view; no vocabulary becomes
+principal (L3-S17 unchanged on that point), and no existing type, rule or feature changes. The measurement side is
+documentation. Until the L3 act is applied, the currently decided L3 text is the one the standing file's section 3
+names (the five specification files at the blobs of commit `f1787735cb…`), read with the rulings of 19:32, 21:01 and
+this one.
+
+*Provenance:* the chat of 2026-12-11 from 20:34; the surface named above, as checked by a fresh reader and corrected
+(not yet in git); M-S49 (e) of the measurement-design specification (not yet in git); the L3 specification at commit
+`e1e3793935`.
+
+## 2026-12-11, 21:08: ratification of chapter 5's second portion (question 3 of its surface)
+
+The question, put in plain text as question 3 of
+`ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md` (§3): A, ratify
+§C5.13 to §C5.18 of `cowork_derived_specification_measurement_design_2026_12_09.md` as checked and corrected, with the
+rulings of 21:01 and 21:05 and the named points and readings; C, ratify all but M-S50 (f), holding the TAVERN `Form:`
+reading until all 27 pairs are counted; D, do not ratify. No option B, since the widening of M-S20 (b) ruled at 17:40
+already covers every agreement value of chapter 5. Cowork recommended A.
+
+**The user's words:** *"A"*
+
+**What is ratified:** A. Statements M-S47 to M-S51 as written, M-S49 (e) as ruled at 21:05; the new terms of §C5.13
+(*phrase-end position*, *phrase-beginning position*, *RomanText boundary recall*, *cadence place*, *type share*,
+*authentic-merged type share*, *right place, wrong type*, *section beginning*), to be moved to §0; the open questions
+OQ-M14 to OQ-M19; the comparison of §C5.16 and the audit question of §C5.17, for the audit phase; the census script
+`census_phrases_cadences.py` and its two outputs in `records/cowork/measurement_design_ch5/`; and the check records of
+§C5.18 and of the surface. With it, the readings the surface names: M-S47 (b) (the RomanText `||` matching rule and the
+TAVERN barline caution), M-S47 (c) (which annotation per value; positions graded strictly), M-S49 (d) (a decline counted
+as a disagreement in the headline type share, the share over typed pairs beside it), M-S50 (f) (TAVERN's first `Form:`
+line per theme or variation read as a section beginning, no figure resting on it until all 27 pairs are counted), and
+the further readings listed in the surface's §3. Stated, not ruled anew: the widening of M-S20 (b) of 17:40 reaches this
+portion's agreement values. Carried, not decided: OQ-M14 to OQ-M19, the audit question, the census owed before any
+figure rests on M-S47 to M-S51, and the DCML vocabulary for L3 owed by the ruling of 21:05. Applied to the status lines
+of chapter 5's banner, §C5.13, M-S47 to M-S51 and §C5.18; the move of the terms to §0 and the L3 act of 21:01 enter by
+an edit list applied by Claude Code (the standing file §2 item 1).
+
+**Algorithm:** no ratified statement of the analysis's algorithm changes under this ruling; the L3 changes are those
+of 19:32, 21:01 and 21:05. Through the widening of M-S20 (b), this portion's agreement values bear on which fitted
+weights are adopted; nothing is added to what L2's fit aims at (M-S20 (a)). No running measurement tool, gate,
+committed reference or ruled convention changes now. The method currently decided is the one the standing file's
+section 3 states (the five specification files at the blobs of commit `f1787735cb…`), with the rulings of 2026-12-09,
+21:55, 2026-12-11, 12:33, 17:40, 19:32, 21:01, 21:05 and this one.
+
+*Provenance:* the chat of 2026-12-11 from 20:34; the surface named above, as checked by a fresh reader and corrected;
+chapter 5 of the specification file (neither yet in git).

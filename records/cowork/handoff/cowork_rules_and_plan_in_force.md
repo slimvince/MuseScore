@@ -164,6 +164,12 @@ M-S20 (a), which fits L2's combination weights to the acceptable share of the wh
 ratified wording of the analysis: M-S26 (the rulings log, 2026-12-09, 21:55) and M-S28 (f) as amended (2026-12-11,
 12:33). Through M-S20 (b), the widening ratified with chapter 5's first portion and elaborations (2026-12-11, 17:40)
 lets chapter 5's agreement values stop the adoption of fitted weights; it adds nothing to what the fit aims at.
+Three rulings taken with chapter 5's second portion change L3's algorithm as its specification defines it (the rulings
+log, 2026-12-11): 19:32, L3 publishes as a phrase end the start of the phrase's last slice, and at an elided boundary
+the elided position; 21:01, the wordings that write this into the L3 file, entered by
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_2026_12_11.md`, until whose application
+the L3 file at the blob above is read with these two rulings; 21:05, a fourth cadence vocabulary, DCML's, to be
+declared at L3 by an act of its own, not yet worded. None changes a unit, candidate set, rival or mass L3 decides.
 
 ## 4. The plan
 
@@ -188,8 +194,9 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    one specification file in six chapters, written and ratified in the order 1 (the ground truth), 2 (the common rules
    of every measurement), 3 (chord root, Roman numeral, local key and its mode), 4 (the ceiling of OI-179: desk
    simulation, then design), 5 (the other published facts), 6 (the routed inputs below, each given its metric and
-   ground truth). **Next in the phase:** chapters 1 to 4 are ratified (the rulings log, 2026-12-09 and
-   2026-12-11); chapter 4's wordings enter chapters 1 and 3 by edit list, then chapter 5 (`records/cowork/progress.md`). The retrospective's §3 guides
+   ground truth). **Next in the phase:** chapters 1 to 4 and chapter 5's first two portions are ratified (the
+   rulings log, 2026-12-09 and 2026-12-11); next, the DCML cadence vocabulary for L3 and chapter 5's third portion, then
+   chapter 6 (`records/cowork/progress.md`). The retrospective's §3 guides
    what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,

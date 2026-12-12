@@ -13,7 +13,15 @@
 > (the bass note, the quality and the figured bass, §C5.1 to §C5.6) and its elaborations (§C5.7 to §C5.12) are
 > RATIFIED by the user, 2026-12-11, 17:40, with the rulings of 17:38 and 17:39 (the same log; surface
 > `ratification_surfaces/cowork_measurement_design_chapter5_portion1_ratification_surface_2026_12_11.md`);
-> its other portions and chapter 6 are not written.** *Former wording, kept:* "(…); chapters 5 and 6 are not written." *Earlier wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
+> its second portion (phrase ends, the cadence and its type, the grouping into sections; §C5.13 to §C5.18) is RATIFIED
+> by the user, 2026-12-11, 21:08, with the rulings of 19:32, 21:01 and 21:05 (the same log; surface
+> `ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md`); its
+> third portion and chapter 6 are not written.** *Former wording, kept:* "(…) is DERIVED, its fresh reader's findings
+> answered, the corrections checked by a second reader whose findings are not yet answered, and NOT RATIFIED; (…)".
+> *Earlier wording, kept:* "(…) its fresh reader's findings answered and
+> the corrections not yet checked by a second reader, (…)". *Earlier wording, kept:* "(…) is DERIVED, its fresh reader's
+> findings not yet answered, and NOT RATIFIED; (…)". *Earlier wording, kept:* "(…); its other portions and
+> chapter 6 are not written." *Earlier wording, kept:* "(…); chapters 5 and 6 are not written." *Earlier wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
 > chapters 4 to 6 are not written." *Earlier wording, kept:* "(…); chapters 3 to 6 are not written." *Earlier wording,
 > kept:* "Chapter 2 (the common rules of every measurement) is DERIVED and NOT RATIFIED; chapters 3 to 6 are
 > not written." *Earlier wording, kept:* "Chapter 1 (the ground truth) is
@@ -2211,8 +2219,12 @@ anything changed. The text above is the corrected text; the versions checked are
 > **STATUS OF THIS CHAPTER: its first portion (§C5.1 to §C5.6: the bass note, the quality and the figured bass) and
 > the elaborations (§C5.7 to §C5.12) are RATIFIED, ruled "A" by the user on 2026-12-11, 17:40 (the rulings log), with
 > M-S43 (b) ruled "A" (17:38) and M-S44 (f) ruled "B" (17:39). The second portion (phrase ends, the cadence and its
-> type, the grouping into sections) and the third (the harmonic rhythm and the calibration of the published
-> uncertainty) are not written.** *Former wording of the first two sentences, kept:* "its first portion (§C5.1 to §C5.6:
+> type, the grouping into sections; §C5.13 to §C5.18) is RATIFIED, ruled "A" by the user on 2026-12-11, 21:08 (the
+> rulings log), with OQ-M13 ruled "A" (19:32), its L3 act's wordings "B" (21:01) and M-S49 (e) way 1 (21:05). *Former
+> wording of this sentence, kept:* "The second portion (…) is DERIVED, its fresh reader's findings not yet answered
+> (§C5.18), and NOT RATIFIED." The third (the harmonic rhythm and
+> the calibration of the published uncertainty) is not written.** *Former wording of the third sentence, kept:* "The
+> second portion (…) and the third (…) are not written." *Former wording of the first two sentences, kept:* "its first portion (§C5.1 to §C5.6:
 > the bass note, the quality and the figured bass) is DERIVED and CHECKED by a fresh reader (§C5.6), every finding
 > answered; it is NOT RATIFIED. The elaborations (§C5.7 to §C5.12) are DERIVED and CHECKED by three fresh readers in
 > turn, every finding answered (§C5.12); NOT RATIFIED." Cowork, 2026-12-11 (Stockholm), model
@@ -3310,3 +3322,582 @@ finding 23, a count described as something it does not count). Numbers are the r
   moment weighing once per tone); N14 (the status lines); N16 (the reference's third route for a pedal in another
   voice); N21 (*remainder*); N23 (a `9` figure on a numeral other than `V`, 18 of 337 [checked: a count on the clone]).
   No further reader was run on these fixes.
+
+### C5.13 The second portion: what it settles, and what it leaves
+
+> **STATUS OF THE SECOND PORTION: DERIVED; CHECKED BY TWO FRESH READERS, WHOSE 15 AND 9 FINDINGS ARE ANSWERED AT THEIR
+> OBJECTS AND THE STATEMENTS CORRECTED (§C5.18); OQ-M13 (WHICH INSTANT L3 PUBLISHES AS A PHRASE END) RULED "A", THE
+> ONSET OF THE PHRASE'S LAST SLICE (THE RULINGS LOG, 2026-12-11, 19:32), THE WORDINGS OF ITS L3 ACT ADOPTED AS "B"
+> OF THE RATIFICATION SURFACE (THE RULINGS LOG, 2026-12-11, 21:01), TO BE ENTERED BY EDIT LIST; RATIFIED "A" (THE RULINGS LOG,
+> 2026-12-11, 21:08).** Derived by the Cowork sitting started 18:14 on 2026-12-11
+> (Stockholm), model `claude-opus-5-5`, on `records/cowork/progress.md` ("Next", item 2) at `refs/heads/master` =
+> `e1e3793935`; corrected by the sessions started 18:44 and 19:01 the same day, same model, on the same file ("Next",
+> item 1); its status lines brought up to date, the trailing rest recorded (M-S47's false-negative path, OQ-M18), and
+> M-S47 (a), M-S49 (e) and OQ-M19 corrected or added on the findings of the surface's fresh reader
+> (`records/cowork/measurement_design_ch5/portion2_surface_reader_findings_2026_12_11.md`), by the session started 20:34
+> the same day, same model, which wrote the ratification surface. The text has not been
+> in git; former wordings are not kept in it (the user's rule of 2026-11-27 that an
+> unlanded file is rewritten in place), and the findings records named in §C5.18 hold what was corrected.
+>
+> **How it was derived (the blind-derivation rule, as for the first portion).** Read before the statements were
+> written: the ten conventions (`docs/rules/gate_and_preset_policy.md` lines 175 to 313); of this file §0, M-S3,
+> M-S10, M-S11 to M-S20, M-S28, M-S32 to M-S34, the chapter's banner and §C5.1, and the first portion's ratification
+> surface; Academia's answers to questions 2 and 3 (`C:\s\ms-antigravity\academia_chat_2026-12-11\ch5-q2\md-ch5-question-2-claims.md`
+> and `ch5-q3\md-ch5-question-3-claims.md`), routed in Batch 32 of `reading_pass/research_sorting.md`, with their saved
+> sources where a statement says [checked]; L3-S8 to L3-S24 of the L3 specification with OQ-L3-2, OQ-L3-11 and
+> OQ-L3-12; the chapter 5 file of the measurement list (`reading_pass/research_measurement_list_chapter5.tsv`); and the
+> censuses in `records/cowork/measurement_design_ch5/`, the one this sitting added named below. **Declared:** none of
+> today's measurement design was opened before the statements were written; the comparison (§C5.16) was written after
+> them.
+>
+> **Labels** as in the file's banner. A claim of Academia's is cited by its identifier; Batch 32 established by script
+> that each quoted sentence stands in its saved source [relayed], so [checked] here marks a reading of the source
+> itself by this sitting.
+
+**What this portion settles.** Where phrases end and begin (M-S47), the cadence's place (M-S48) and its type (M-S49),
+and the grouping into sections with the sections' names (M-S50); M-S51 states where these values stand with respect to
+the fit, the ceiling and the stop on fitted weights. M-S47 (g) answers OQ-L3-12 of the L3 specification: an
+annotation's phrase marks are graded against L3's phrase reading as positions, not as units. The third portion (the
+harmonic rhythm and the calibration of the published uncertainty) is not written.
+
+**Documentation and algorithm, kept apart** (finding 13 of §C5.18). These statements specify the measurement and change
+no algorithm of the analysis, with four points named. (1) M-S49 (e), ruled way 1 (the rulings log, 2026-12-11, 21:05),
+adds a fourth declared cadence vocabulary at L3, DCML's: an L3 act, changing what L3 publishes, by its own surface,
+ruling and edit list, not yet written; until it is applied, way 3 holds. (2) M-S51 (b), through
+the widening of M-S20 (b) ratified with the first portion, lets this portion's agreement values stop the adoption of
+L2's fitted weights; it adds nothing to what the fit aims at. (3) M-S51 (a) applies M-S19's split by work to the fit of
+L3's own weights, which L3-S14 states as held out by piece; M-S19 (a) already covers every fitted value, and the point
+is declared here as M-S19 (d) declares it for L2 [reading]. (4) OQ-M13 asked which instant L3 publishes as a
+phrase end. L3's text did not fix it, and at an elision neither reading agreed with all of L3-S10 and L3-S11 as
+written (M-S47's premise). The user ruled "A" (the rulings log, 2026-12-11, 19:32): the onset of the phrase's last
+slice, the closing phrase's end at an elided boundary being the elided position. This is an L3 act: it fixes a value L3
+publishes and amends L3's terms table, L3-S10 and L3-S11, by edit list, with the wordings the user adopted on 2026-12-11,
+21:01 (the rulings log), which also reword L3-S8 and L3-S9 as documentation. It changes no unit L3 decides among its rivals. Apart from
+these four points, nothing here bears on L2 or L3.
+
+**What the decided method publishes, which these rules grade** [checked at the L3 specification]. L3 decides a phrase
+reading that tiles the working span with two kinds of unit, phrases and the stretches between phrases, each unit
+carrying its kind (L3-S8, L3-S12), published with its rivals and their mass (L3-S13). It publishes a phrase end and its
+cadential arrival as two positions: the phrase end is *"the last moment of the phrase as L3 decides it"*, ruled to
+be the onset of the phrase's last slice (OQ-M13); the arrival
+is *"the start of the L2 harmonic span that sounds at the phrase's last moment, when that span completes a cadential
+progression"*, at or before the phrase end (L3-S10). An elided boundary is one position, both the arrival of the
+closing phrase's cadence and the beginning of the next phrase, the closing phrase carrying an *elided* mark (L3-S11). A
+cadence is published only at a phrase end of some phrase reading, at most one per phrase end (L3-S15), as its defining
+features (L3-S16). Its type is a view of those features under three declared vocabularies, none principal: Caplin's
+typology as Sears states it; Aldwell, Schachter and Cadwallader (2011); and Illescas, Rizo and Iñesta (2007). Every type
+is named with its vocabulary (rule R1), and the perfect/imperfect split is published in two views, view (i) on the
+bass-derived inversion alone and view (ii) adding the scale degree of the highest sounding pitch at the arrival, view
+(ii) carrying *not yet validated* (L3-S17). A phrase end where no type of a vocabulary applies carries *no cadence*
+(*none of this vocabulary's types*, rule R2), distinct from *type not computable* (L3-S18). The principal cadence is
+read off L2's principal reading at L3's principal phrase end (L3-S19). Sections are a nested grouping over the units of
+the phrase reading, every section boundary a phrase boundary (L3-S22); each section carries a form-function name
+reading, its naming scheme not chosen and every name UNESTABLISHED until measured against a ground truth (L3-S24).
+
+**Which held corpora carry these facts** [checked: `census_phrases_cadences_dcml_2026_12_11.tsv` and
+`census_phrases_cadences_wir_2026_12_11.tsv`, from `census_phrases_cadences.py` beside them, added by this sitting;
+`census_chapter5_marks_2026_12_11.tsv`]:
+- *DCML.* Of the 40 held corpus folders with harmony tables (1,308 files), 28 write cadence labels: 9,662 labels in 921
+  files, 89 of them without a chord. Of the 9,662, 7,714 stand on a row whose phrase-end column holds `}` (alone or in
+  `}{`); for the other 1,948, the nearest such row in the same file is earlier for 1,465, later for 456, and not placed
+  for 27, whose time column is empty. Phrase marks: 11,613 rows hold `}`, 11,493 hold `{`, 2,895 of them `}{`, in 31
+  corpora, one of which (`jc_bach_sonatas`) also writes the older backslash mark three times; 9 other corpora write only
+  the backslash mark (4,429 rows, the ABC's 964 among them; that all 70 ABC movements write it is Academia's count,
+  MD5-Q3-C69 [relayed], since the census counts rows, not files). Half-cadence labels with a suffix (`HC.SIM`, `HC.CON`, `HC.PHR`, `HC.TEN`; 205 labels) occur only in Couperin's
+  *Concerts*. These figures reproduce, on our held copies, the counts Academia made itself (MD5-Q2-C23 and C65,
+  MD5-Q3-C69), as Batch 32 requires before a statement rests on them.
+- *No held annotation marks sections in the DCML standard.* The DCML reference defines phrase marks and cadence labels
+  and no section mark [checked: `q2-dcml-standards-7b85a06-reference.rst`, lines 675 to 753, and a search of the file
+  for *section*].
+- *When in Rome* (1,663 analysis files). `||` stands 4,758 times in measure lines of 559 files: 3,278 at the end of the
+  line, 1,383 before a beat token, 92 before a key token, 5 elsewhere (MD5-Q3-C74 reproduced). `Form:` lines: 3,252 in
+  338 files; Academia counted 3,262 in 339 (MD5-Q3-C32), and the difference is not traced. RomanText has no cadence
+  syntax; 73 files name a cadence in a `Note:` line, which the format paper says is *"for the analyst's reference only
+  and not processed as part of the harmonic analysis"* [checked: `q3-tymoczko-et-al-2019-romantext-format.pdf`, p. 5].
+  The 27 TAVERN pieces held with two annotators' files (`analysis.txt` and `analysis_B.txt`) all write `||` in both
+  files (the census); that both files write `Form:` lines follows from all 58 files of the folder holding them carrying
+  one, and was read in one pair. Whether BCMH's files write `||` is not established: the census has no split by source
+  (finding 12 of §C5.18). The census file carries no commit of the clone (#16); the clone stands at `aa7539f1cf`
+  [checked: its `HEAD`, 2026-12-11], the commit M-S32 records, while Academia counted at `1c61fe41…`. Academia's count
+  at that commit matches the census's `||` figures exactly (4,758 in 559 of 1,663 files, MD5-Q3-C74) [checked: the
+  claim's row], so the commit does not explain its other count, 557 files with `||` and 75 naming a cadence in 1,662
+  files (MD5-Q2-C74), which counted `||` with a space on each side [checked: the claim's row]: the counting method is
+  the candidate cause there. The commit stays a candidate cause of the `Form:` difference above only [reading]. The census's 1,663 files include the clone's two files under
+  `Tests`.
+- *What the TAVERN conversions' `||` and `Form:` lines are* [checked: both files of
+  `Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K025`, each read whole; the TAVERN paper, printed pp. 730 and 731;
+  the format paper, p. 5; the census]. In K025 the two encoders' files carry the same 24 `Form:` lines and the same `||`
+  at the same 23 measures, while their chords differ (m2, m4, m10 and others). Each `Form:` line (*Theme a*, *Theme b*,
+  *Theme a2*, *Variation 1 a*, …) opens a block of measures, and every block but the last (*Variation 7 a2*, m138 to
+  m144) ends in a measure line closing with `||`. Both headers read *"Automated conversion and checks by Mark Gotham"*.
+  The paper: *"Each file in the dataset represents one phrase"*, 1,060 phrases in all (p. 731); the annotators divided
+  each theme and variation into phrases *"on their own"*, a third reviewed their disagreements and sided with one
+  interpretation, and the adjudicated version was joined with the note data (p. 730). So in K025 the `Form:` lines and
+  `||` mark the dataset's phrase files, one division shared by both encoders' files: their agreement on these marks is
+  that division read twice, not agreement between annotators. The first `Form:` line naming the theme or a given
+  variation (*Theme a*, *Variation 1 a*) also opens that theme or variation, and the format paper lists *"numbered
+  variations in variations form ('Variation N')"* among section labels (p. 5); the other lines (*Theme b*, *Variation 1
+  a2*) name phrases. In the folder holding the pairs, 2,205 of 2,206 `||` end a measure line (the census), so these
+  `||` stand at barlines, where the phrase files were cut; in K025 the theme opens with a chord at m0 beat 2.5, and
+  several blocks end with a chord at beat 2.5 before their `||` (m5, m17), which may be the next phrase's upbeat
+  [reading]. The census's 2,298 `Form:` lines in that folder's 58 files are about twice the paper's 1,060 phrases
+  [reading: consistent with one line per phrase in each file of a pair; the four files outside the pairs not
+  separated]. Academia's *"two independent phrase segmentations"* (MD5-Q3-C45) is not borne out by the held conversion
+  of K025, which carries one shared division; whether the originals hold two divisions belongs to OQ-M7 [reading]. The
+  other 26 pairs are not read and are to be counted before a figure rests on any of this; the converter's code was not
+  read.
+- *What the `Form:` lines name* [checked: a listing of the lines per folder of the clone, by this sitting]: sonata and
+  rondo sections in the piano sonatas and quartets (*exposition*, *second theme*, *development*, *rondo A*, with case
+  and wording varying), verses, introductions and codas in the songs, *chorale* once at the start of a chorale, and in
+  the TAVERN variations each theme and variation and its parts (*Theme a*, *Variation 1 b*).
+
+**Terms this portion adds**, to be moved to §0 when the portion is applied: *phrase-end position*, *phrase-beginning
+position*, *RomanText boundary recall* (M-S47); *cadence place* (M-S48); *type share*, *authentic-merged type share*, *right place, wrong type*
+(M-S49); *section beginning* (M-S50).
+
+### C5.14 The statements of the second portion
+
+**M-S47. Where phrases end and begin is graded by positions in notated time: each position of the analysis and of the
+ground truth matched one to one within a tolerance by M-S28 (b)'s procedure, with precision and recall at M-S28 (d)'s
+three tolerances and signed offsets beside; the units of the analysis's phrase reading are not graded as units.**
+- (a) *The analysis's positions.* From L3's principal phrase reading (L3-S8, L3-S13): its phrase ends (L3-S10), an
+  elided position counting as one (L3-S11); and its phrase beginnings, the start of each unit that L3-S12 types as a
+  phrase, an elided position counting as one. A position at the piece's start instant or its end instant is counted on
+  neither side: the piece's own edges are given, not found (an Essen-based study leaves them out, MD5-Q3-C6; `mir_eval`
+  can trim them, MD5-Q3-C51). Under the onset ruled for OQ-M13, the analysis's last phrase end, the start of its last
+  phrase's last slice, lies before the piece's end instant and is counted, as the DCML `}` on the last chord is
+  [reading].
+- (b) *The ground truth's positions*, read under its standard (M-S3). DCML: `}`, the structural phrase ending, is a
+  phrase end at the position of the label that carries it; `{` is a phrase beginning at its position; `}{` is both, at one
+  position [checked: the DCML reference, lines 683 to 693]. The older backslash mark *"designated a phrase ending"*
+  [checked: line 697 to 699] and is read as a phrase end at its label's position, with no beginning; this reading is
+  pinned for each corpus that writes it (M-S3 (e)) [reading; the ABC paper places it at its chord, MD5-Q3-C65].
+  RomanText: a `||` that M-S3 (e) reads as a phrase boundary is one boundary, matched by an analysis phrase end at the
+  onset of the last chord before it or by an analysis phrase beginning at the onset of the first chord after it,
+  whichever is nearer within the tolerance, and matched once; at equal distances the phrase end is taken, and an elided
+  position of the analysis, being one position, is matched once [reading]. Where no chord stands on one side of the
+  `||` (the piece's end, a `NC`), only the other side's position can match it [reading]. The value this gives is
+  *RomanText boundary recall*, published apart from the recall of ends and of beginnings in (c), which RomanText does
+  not distinguish (finding 8 of §C5.18). Against the TAVERN conversions, whose `||` stand at barlines where the phrase
+  files were cut (§C5.13), the exact and one-beat values may measure where the conversion cut, not where the annotators
+  placed a boundary; they are published with that on their face and are not read as the annotators' placing until OQ-M7
+  compares the conversion with the originals [reading]. This is the published rule that counts a prediction on
+  either the last note of an annotated phrase or the first note of the next as a hit [checked:
+  `q3-rodriguez-lopez-2016-automatic-melody-segmentation-thesis.pdf`, printed p. 54], applied to chords [reading]; the
+  mark itself sits between two chords and has no time of its own (MD5-Q3-C71, C76).
+- (c) *Matching and values.* Ends are matched with ends and beginnings with beginnings, each position of either side
+  with at most one of the other, nearest first, within the tolerance (M-S28 (b)). Precision is the matched positions of
+  the analysis over all its positions; recall is the matched positions of the ground truth over all its positions. Both
+  per corpus with M-S18's intervals; ends and beginnings apart.
+  *Which files enter* (finding 7 of §C5.18) [reading]. Entry is decided file by file, and each value is pooled over a
+  corpus's entering files: a DCML file enters the values of ends only if it writes at least
+  one `}` or backslash, and the values of beginnings only if it writes at least one `{`; a file writing only the
+  backslash mark enters no value of beginnings; a RomanText file enters RomanText boundary recall, and the per-bar
+  companion of (f), only if it writes at least one `||` read as a phrase boundary. The files left out are counted and
+  published per corpus, as the coverage convention asks (convention 5). A phrase mark on a row with no time value cannot
+  be placed: it is left out and counted, as M-S16 (d) does for a label it cannot read.
+  *Which annotation, and what is credited* (finding 10 of §C5.18) [reading]. M-S10 asks that one annotation of a piece
+  be named in advance as the one a reported measurement grades against, and M-S15 (c) that each annotation also be
+  graded on its own. For the TAVERN pairs, which write the same kind of mark in both files, the file named here is
+  `analysis.txt`, as M-S33 (a) requires a side to be named per pair; `analysis_B.txt` is graded on its own beside it.
+  For the Mozart and Beethoven sonatas held in DCML and in RomanText, the two annotations write different kinds of mark
+  and enter different values: the DCML file enters the values of ends and beginnings, the RomanText file RomanText
+  boundary recall, each the one named for its value. Beethoven's BPS annotation is not read by this statement. Positions
+  are graded strictly against the named annotation: the DCML reference's phrase marks carry no alternative [checked:
+  lines 683 to 699], and RomanText's `||` is not read here as carrying one. M-S15's acceptable share, defined over
+  moments, is not extended here to positions; where two annotations of one piece place the same kind of mark apart,
+  the second is seen in its own figures, not credited to the analysis.
+  *Repeats.* Written repeats and RomanText's repeat shorthand (`m3-4 = m1-2`) are read as M-S9 (c) and M-S11's premise
+  read them for labels; whether copied measures carry the copied `||` and `Form:` lines is pinned per corpus with M-S3
+  (e)'s reading before any measurement (finding 11 of §C5.18) [reading].
+- (d) *Tolerances.* Exact coincidence, one beat and one bar, as M-S28 (d) fixes them, the beat by the rule pinned per
+  metre; fixed before any measurement; all three published.
+- (e) *Signed offsets.* For every hit, whether the analysis's position is earlier or later and by how much, per corpus
+  and per standard (as M-S28 (e)).
+- (f) *What each standard asserts.* Precision is computed against the DCML files that enter by (c), each read as marking every phrase end and beginning its annotator hears [reading: the standard leaves the criteria of a
+  phrase to the annotator (MD5-Q3-C47, C67) and says nothing of marking only some phrases]. Against RomanText only
+  recall is computed: the format paper says phrase boundaries *"can be identified"* with `||` [checked: p. 5], read as
+  permitted, not required, as M-S46 (c) reads the pedal line. Beside every recall-only value, the analysis's phrase ends
+  per bar of each piece are published, so that a recall raised by placing more phrase ends is seen [reading].
+- (g) *Answer to OQ-L3-12: the units are not graded as units.* L3 tiles the span with phrases and stretches between them
+  (L3-S12). The current DCML standard counts what lies between `}` and the next `{` as part of the ending phrase
+  (*"annexe, codetta, transition"*) [checked: lines 691 to 693]; the Annotated Mozart Sonatas paper called such a unit
+  part of neither phrase (MD5-Q3-C60). The standards therefore name no kind to grade a unit against; the positions both
+  write, `}` and `{`, are graded. A gap is graded through its two edges; an elision through (h); a cadence label placed
+  apart from `}` through M-S48, which grades the label against the arrival, not against the phrase end.
+- (h) *Elision.* Over the pairs matched as phrase ends at each tolerance, four counts are published: elided on both
+  sides (the analysis's mark of L3-S11, the ground truth's `}{`), on the analysis's only, on the ground truth's only, on
+  neither. Only over DCML files that write both `{` and `}`: the backslash mark cannot express an elision
+  (MD5-Q3-C68), and RomanText as music21 parses it has no working elision mark (MD5-Q3-C77) [relayed].
+- *Defense.* Published symbolic work grades boundaries rather than segments, by precision, recall and F1 (MD5-Q3-C1,
+  C10, C11), and the newer study of classical and polyphonic scores grades structure boundaries, not phrase boundaries,
+  within windows of one beat and one bar [checked:
+  `q3-hernandez-olivan-beltran-2026-symbolic-structure-graph-changepoint.pdf`, p. 6; that the boundaries are of
+  structure, relayed from finding 15 of §C5.18], and another grades the section boundaries of MIDI files, mostly
+  popular music, per measure (MD5-Q3-C22) [checked: the claim's row]. One beat and one bar are two of the three values
+  M-S28 (d) already fixed for key changes, so one matching procedure and one set of tolerances serve both (#6), and no
+  new value is chosen. Tolerances counted in notes (MD5-Q3-C7) are not used: a note count weighs a passage by its
+  texture, the objection M-S11's defense (2) makes to counting events [reading]. A duration share is not used: a boundary
+  is a point, and a duration share charges a misplaced boundary only the time between the two positions (the argument of
+  M-S28's defense). Precision and recall are published apart, as M-S28 (c) publishes them, rather than as one F1
+  [reading]. The analysis's principal reading is graded, as everywhere in this file: M-S15 credits the ground truth's
+  recorded readings, not the analysis's rivals. No published study grades elided or interlocking phrase ends as a case
+  of their own (MD5-Q3-C78, Academia's inference), so (h) is derived.
+- *Source class.* Derived from published boundary practice and from M-S28; the readings marked.
+- *Status.* Derived; checked by two fresh readers (§C5.18); ratified (the rulings log, 2026-12-11, 21:08).
+- *Premise.* L3's phrase end names the same instant as the DCML `}`, the onset of the structural ending, *"typically
+  the cadence's ultima"* [checked: the reference, line 688]. L3's text does not fix which instant it publishes
+  [checked: the L3 specification, lines 57, 70, 119 to 123, 378 to 382, 479 to 508 and 514 to 535]. Its terms table
+  gives the phrase end as *"the last moment of a phrase as L3 decides it, given as a position in the record (a change
+  point or span edge)"*, and a slice as the half-open stretch between consecutive change points. L3-S8 calls every
+  change point and both span edges candidate phrase ends of a partition whose boundaries are positions. L3-S10 places
+  the arrival at the start of the L2 span *"that sounds at the phrase's last moment"*, at or before the phrase end, and
+  its falsifier fires if the arrival is placed after the phrase end. L3-S11 makes an elided boundary one position, both
+  the arrival of the closing phrase's cadence and the beginning of the next phrase, the arrival span belonging to the
+  phrase it opens. Two readings of *"last moment"*, neither agreeing with all of this as written [reading]:
+  - *The onset reading:* the phrase end is the onset of the phrase's last slice. It gives what L3-S10's defense says of
+    exemplar 3, whose `V|HC}` (a half note under a fermata, then a rest, not elided) has arrival and phrase end
+    *"coincide"*. At an elision it fails: the closing phrase's unit ends at the elided position, so its last slice
+    begins before that position; the arrival, at the elided position, then lies after the phrase end, which L3-S10's
+    falsifier forbids, and the span sounding in that slice is the one before the arrival span. It needs L3's text to
+    state that at an elided boundary the closing phrase's end is the elided position.
+  - *The end reading:* the phrase end is the end edge of the phrase's unit, its boundary with the next unit or the
+    working span's end. At an elision it gives L3-S11's one position. It needs L3-S10's arrival to be read as the start
+    of the span sounding in the slice that ends at the phrase end, with L3-S11 as the elision's own rule (at an elision
+    that slice's span is the one before the arrival), and it makes L3-S10's defense sentence on exemplar 3 wrong, the
+    half note's onset and the end of its unit being different instants.
+  L3-S10's defense and L3's §1 item 2 (*"writes both on one chord"*) describe where the exemplars' signs stand, so they
+  lean towards the onset without fixing it; L3-S8's wording leans towards the end. The user ruled the onset (OQ-M13;
+  the rulings log, 2026-12-11, 19:32), with the closing phrase's end at an elided boundary being the elided position;
+  the L3 act that writes this into L3's text was worded and adopted on 2026-12-11, 21:01 (the rulings log), saying
+  *"start"* for *"onset"*, the same instant. The rules of this
+  statement are written for the onset.
+  **False-negative path.** The last slice may begin after the last harmony begins (a moving voice over a held chord),
+  where DCML's `}` stands on a label; the signed offsets of (e) show this, and the exact tolerance falls for it
+  [reading]. A build that published the end edge of the unit instead would show in the same offsets as phrase ends
+  regularly later than `}` by the length of the last harmony. **A trailing rest:** a silent slice is a slice like any
+  other (IC-L1 S-31) [checked: the L0/L1 specification at `HEAD`], and the release of the last chord and the next onset
+  are both candidate boundaries (L3-S8). Where L3's unit takes in a rest after the phrase's last chord, the phrase end is
+  the start of the rest, which is the last chord's release, later than `}` by the chord's length; and where L2's
+  principal reading publishes that rest as a span with the chord field *silent* (L2-S44) [checked: the L2
+  specification at `HEAD`], the L2 span at the phrase end completes no cadential progression, so no principal arrival
+  is published there, the principal cadence field carries *no cadence* with its reason (L3-S18), and a rival cadence
+  is read off L2's rival that carries the harmony through the rest (L3-S19) [reading]. Exemplar 3's `V|HC}`, a half note under a fermata followed by a rest, is such a case. The
+  end reading of OQ-M13 would have met the same rest; which unit a trailing rest belongs to is L3's question (OQ-M18).
+- *Falsifier.* A phrase value at one tolerance only, or at a tolerance not fixed in advance; precision computed against
+  RomanText; a unit of the phrase reading graded as a unit; a position at the piece's edges counted.
+
+**M-S48. The cadence's place: the analysis's cadential arrivals are matched to the DCML cadence labels by M-S47's
+procedure and tolerances, with precision and recall and signed offsets, against the DCML files that write cadence labels;
+no held RomanText annotation carries a cadence the measurement can read.**
+- (a) *The analysis's cadences.* The arrival positions (L3-S10) of the principal cadences, read off L2's principal
+  reading at L3's principal phrase ends (L3-S19). The place is graded whatever the type, so it is one value for every
+  declared vocabulary [reading: L3-S10 publishes an arrival only where the span completes a cadential progression, so
+  the arrivals are the analysis's cadences whatever any vocabulary calls them]. For this value the analysis's cadence is
+  defined as a published arrival. Two mismatches with the types are counted and published, not graded: an arrival that
+  every declared vocabulary types as *none of this vocabulary's types* (L3-S18), and a phrase end that some vocabulary
+  types while no arrival is published there, if L3's rules allow one (finding 6 of §C5.18) [reading: the statements
+  read do not define when a span *"completes a cadential progression"*].
+- (b) *The ground truth's cadences.* Every DCML cadence label, with or without a chord, at the position of its label;
+  a label on a row with no time value (27 in the held corpora) cannot be placed, and is left out and counted, as M-S16
+  (d) does for a label it cannot read (finding 11 of §C5.18).
+  The label marks the ultima; *"If the ultima is suspended, the cadence label marks the moment of its completion,
+  whereas the structural phrase ending `}` marks its structural position"* [checked: the reference, lines 710 to 743].
+- (c) *Values.* Precision and recall as M-S47 (c), at its three tolerances, per corpus with intervals; signed offsets.
+  Precision only against a DCML corpus whose files write cadence labels, read as marking every cadence its annotator
+  hears (the tutorial: *"Every time you spot a complete or attempted cadence, please mark its ultima"* [checked:
+  `q2-dcml-standards-7b85a06-first_phrase.rst`, line 60]).
+  A corpus whose files write no cadence label (twelve in the census, the ABC among them) is not read as asserting none;
+  it is outside these values, and its count is published. The same holds file by file, as M-S47 (c) sets: a file of a
+  corpus that writes cadence labels enters only if it writes at least one (in the census, 32 of `bach_solo`'s 68 files
+  do, and 50 of `chopin_mazurkas`'s 55), and the files left out are counted (finding 7 of §C5.18).
+- (d) *Two classes beside recall*, from the ground truth's own marks: cadence labels on a row carrying `}` (7,714 of
+  9,662 in the held corpora) and the others. DCML writes a cadence label at every repetition of a cadential schema,
+  *"even if from a formal perspective only one instance would be considered the 'real' cadence"* [checked: lines 745 to
+  752], while L3 publishes a cadence only at a phrase end and holds a cadence-like pattern elsewhere as evidence named
+  for the pattern (L3-S15). The second class is mixed and is published as mixed, with no reading of its misses as
+  pattern evidence: it holds labels at a suspended ultima, where the standard itself puts the label at the completion and
+  `}` at the structural position, earlier [checked: lines 739 to 741]; labels at the arrival of a prolonged final
+  harmony, with `}` later (exemplar 1 bars 11 and 12, L3-S10); and labels at repeated schemas. Beside it are published
+  the distances to the nearest `}` in the same file, earlier and later, counted at each of M-S47 (d)'s three tolerances
+  (in the census 1,465 earlier,
+  456 later, 27 not placed) (finding 5 of §C5.18). Precision is not split.
+- (e) *A suspended ultima.* The label stands at the completion; the analysis's arrival at the start of the span that
+  holds the suspension, since L2 assigns the suspension to the span it decorates (L3-S10's defense, L2-S14). The arrival
+  then precedes the label by the suspension's length. Nothing is shifted to remove that; the signed offsets show it, and
+  the beat tolerance takes in a suspension of up to one beat [reading].
+- (f) *RomanText.* It has no cadence syntax (MD5-Q2-C70, C75), and its `Note:` lines are not part of the analysis
+  [checked: the format paper, p. 5]; under M-S16 (d) they are not read. *When in Rome* gives no cadence value; its `||`
+  is graded under M-S47.
+- *Defense.* Published cadence evaluation classifies a fixed unit (a beat, an onset, a note) and reports F1 (MD5-Q2-C1,
+  C5, C6, C9 to C13); Academia found no study matching cadences as events within a tolerance (MD5-Q2-C14, its
+  inference), and the one-beat window one structure paper attributes to cadence work rests on a study that aggregated to
+  beats without a window (MD5-Q2-C15) [checked: the structure paper's sentence, p. 6]. Matching events, as M-S28 does,
+  needs no grid (M-S11 (4)), and its exact tolerance is the published unit at its finest [reading]. The place is graded
+  apart from the type, so that a wrong type is not also a missed place (the separation M-S28 (b) makes between a hit and
+  *right place, wrong key*).
+- *Source class.* Derived.
+- *Status.* Derived; checked by two fresh readers (§C5.18); ratified (the rulings log, 2026-12-11, 21:08).
+- *Premise.* The analysis's arrival and the DCML label name the same event. **False-negative path:** a cadential
+  six-four. Under L2's `V(64)` reading the dominant and its six-four are one span and the arrival is the six-four's
+  onset; under the `I6/4` reading the arrival is the dominant after it (L3-S20). A DCML label at the six-four is then met
+  at a distance by the second reading. Whether an acceptable share credits the arrival of L2-S29's other reading, as
+  M-S26 does for the chord, is open (OQ-M14).
+- *Falsifier.* A cadence's place graded on a beat or note grid; precision computed against a corpus that writes no
+  cadence label, or against RomanText; a free-text `Note:` read as a cadence.
+
+**M-S49. The cadence's type is graded over the pairs M-S48 matches, as exact agreement of the DCML type with the
+analysis's type, with PAC and IAC merged in a share beside it; which of the analysis's types is compared is a choice for
+the user at ratification.**
+- (a) *The values.* At each tolerance, over the pairs matched by place: the *type share*, the matched pairs whose types
+  agree over all matched pairs; and the count of pairs of the right place with the wrong type, published. A pair missed
+  by place is not counted again here [reading].
+- (b) *The DCML type* is the label as the reference defines it: PAC, *"Bass and upper voice closing on ^1"*; IAC,
+  *"Bass or upper voice not closing on ^1"*; HC, *"Closing on V"*; DC, *"Ultima not a tonic chord"*; EC, *"Cadential
+  goal is cut off from the previous progression and groups forward"*; PC, *"Cadential ending with ^4--^1 in the bass"*
+  [checked: the reference, lines 717 to 731]. A suffix after a dot (`HC.SIM` and the three others) is read as the type
+  before the dot, the standard defining no subtype (MD5-Q2-C62), and the suffixes are counted and published; pinned for
+  Couperin's *Concerts*, the one corpus that writes them (M-S3 (e)) [reading].
+- (c) *The authentic-merged type share.* The same comparison with PAC and IAC read as one authentic type. In Caplin's
+  vocabulary and in Aldwell, Schachter and Cadwallader's the perfect/imperfect split needs the degree of the highest
+  sounding pitch, which only view (ii) reads, and view (ii) is *not yet validated* (L3-S17); the merged share shows how
+  much of the type disagreement is that split. In those two vocabularies view (i) publishes no split (L3-S17, rule R4),
+  so it is graded on the merged share only. Illescas, Rizo and Iñesta's *Perfect authentic* and *Imperfect* differ by
+  the penultimate chord, not by the melody, and every type of theirs is computable in view (i) (L3-S17's third table).
+- (d) *Declining.* The analysis's *type not computable* at a matched pair is a disagreement on both shares, its count
+  published (M-S17). *None of this vocabulary's types* at a matched place is a type no DCML label has, and so a
+  disagreement. This is the root axis's form of convention 4, not the key axis's, which leaves a decline out of the
+  denominator, publishes its duration beside the share and flags any rise in it. Convention 4's ground, that an
+  agreement share can be raised by declining more often, is stated for both axes [checked: lines 208 to 218], and no
+  reason specific to the type separates the two forms: which form gives the headline share is a reading, listed for
+  ratification [reading]. Convention 6 asks in addition for accuracy over the cases answered [checked: lines 234 to
+  242]: beside each share is published the share over the matched pairs where a type was computed, which with the
+  count of declines is the key axis's form, so both forms' values are published whichever heads. The *type not
+  computable* pairs are counted by reason, apart where the vocabulary's own rules leave the type not computable
+  (L3-S17's rules R3 to R5 [checked: the L3 specification, lines 781 to 790]) and where the analysis declined.
+- (e) *Which of the analysis's types is compared.* **Ruled: way 1, with way 3 until it is applied (the rulings log,
+  2026-12-11, 21:05).** No
+  declared vocabulary is DCML's. Their definitions differ from DCML's on cases that occur: Caplin's authentic cadence
+  needs a root-position dominant and tonic, so a close on an inverted tonic is never one of his authentic types (after a
+  root-position dominant, L3's table types it deceptive in view (ii) when the top degree is ^1 or ^3, *none* with
+  another top degree, and *type not computable* in view (i), by rule R4 [checked: L3 specification, Caplin's table and
+  R4]), while DCML's IAC covers a bass not closing on ^1; Illescas's *Perfect authentic* needs neither root position nor ^1 (rule R1's note);
+  DCML's PC is defined by the bass, Aldwell, Schachter and Cadwallader's plagal by the chords (L3-S17's tables;
+  the reference, lines 717 to 731) [checked]. Three ways:
+  1. **A DCML vocabulary declared at L3** beside the three, its types written from the DCML reference under rules R1 to
+     R6, the type compared by identity. The DCML reference is now a source read, which meets the condition OQ-L3-2's
+     answer sets for declaring the two carried candidates, read here as a condition for any vocabulary [reading; the
+     condition is stated for de Clercq's vocabulary and the Kostka and Payne convention only, L3 specification lines
+     1653 to 1655, checked]. Under 1 the type still depends on view (ii): DCML's PAC and IAC are defined by the *"upper
+     voice"*, which L3 reads only as the highest sounding pitch at the arrival, view (ii), *not yet validated*; and EC,
+     *"groups forward"*, is no more computable from L3-S16's features than an evaded cadence is under rule R5 [reading;
+     finding 14 of §C5.18]. This changes what L3 publishes (one more view), an L3 act by its own ruling and edit list; until it is applied, way 3 holds.
+  2. **A mapping, fixed before any measurement, from each declared vocabulary's types onto DCML's six**, each vocabulary
+     graded apart and none named the headline. The mapping is a table of this file's; where a type straddles two DCML
+     types (Illescas's *Perfect authentic*), it is graded on the merged share only; where its place in DCML's six is
+     itself a reading, the reading is written in the table and published with the figures (Illescas's *Subdominant half
+     cadence*, a close on II, IV, iv, VI or vi [checked: L3 specification line 842]: DCML's HC is *"Closing on V"*, while
+     DCML's DC, *"Ultima not a tonic chord"*, covers it by its words [checked: lines 724 and 726] [reading]); where a theory's type falls on another DCML type
+     than the DCML definition gives (Caplin's *Deceptive* on V–I6 with ^1 or ^3 on top, in view (ii), which DCML's definition makes an IAC) [reading], the
+     disagreement is one of theory.
+  3. **The place only**, the types published beside each matched pair as counts, and no type share, until 1 or 2.
+
+  The measurement may not compute DCML's types from L3-S16's features itself: a derived fact is published once on the
+  layer that produces it and its consumers read it (`CLAUDE.md`, the corollaries), and no rule of the measurement
+  supplies a value the analysis did not publish (M-S17) [reading]. *Proposed: 1*, with 3 until it is applied, and so ruled (2026-12-11, 21:05): under 2 a
+  type disagreement mixes errors of the analysis with differences between theories, which no figure separates; under 1
+  the type share measures L3-S16's features and L3's rules against what the annotators wrote [reading]; under 1, as under
+  2, the split of PAC from IAC rests on view (ii), so the authentic-merged share of (c) stays the value that does not.
+- (f) *View (ii).* L3-S17 lets no consumer put view (ii) under load until a measurement establishes it. The type share
+  under view (ii), against the merged share, is that measurement's value; establishing the view is an act on the
+  measured values, not this statement's [reading].
+- *Defense.* Published evaluation grades the type as an exact class, per class or by macro F1, with no partial credit
+  between related types (MD5-Q2-C25 to C31; C33, Academia's inference); the one confusion table grades clustering of
+  already located cadences (MD5-Q2-C31). Published merges of types exist (PAC with rIAC, MD5-Q2-C30; DC, EC and PC
+  together for sparsity, MD5-Q2-C26 [relayed: finding 15 of §C5.18, that only C26 gives sparsity as the reason]); the
+  merge in (c) is made for a different reason, the melody-dependent split, and so is
+  published beside the exact share, never in its place, as M-S41 (b) does for the seventh [reading].
+- *Source class.* Derived; (e) a choice that bears on what L3 publishes.
+- *Status.* Derived; checked by two fresh readers (§C5.18); ratified (the rulings log, 2026-12-11, 21:08); (e) ruled way 1, with way 3 until it is applied (the rulings log, 2026-12-11, 21:05).
+- *Premise.* The DCML types are a fair reference for an analysis typed by other theories only once the comparison is
+  made in DCML's own terms. **False-negative path:** under 2, a high disagreement on closes on an inverted tonic reads
+  as an analysis error.
+- *Falsifier.* A type share computed over pairs not matched by place; a decline left out of a type share; a DCML type
+  computed by the measurement from the analysis's features.
+
+**M-S50. The grouping into sections is graded against the `Form:` lines of RomanText annotations, by recall of their
+section beginnings within the measure they name, one bar and three bars; the sections' names are not graded until
+L3-S24's naming scheme is chosen.**
+- (a) *The ground truth.* Each `Form:` line gives a section beginning inside the measure it stands before: such lines
+  *"should be positioned on a separate line before the measure in which the section begins"* [checked: the format
+  paper, p. 5]. A line before the measure that holds the piece's first moment (`m0` where the piece opens with an incomplete
+  measure) is not counted, its section beginning at the piece's edge (M-S47 (a)); a line before a later measure is
+  counted (finding 11 of §C5.18). Its text is kept as the section's name.
+  No held DCML annotation marks sections (§C5.13).
+- (b) *The analysis.* Every section boundary of L3's principal grouping, at every level (L3-S22), those at the piece's
+  edges not counted.
+- (c) *Recall.* A section beginning is matched when an analysis boundary lies inside the measure it names, the finest
+  place the line states, or within one bar or three bars of that measure: three tolerances fixed in advance; one to one,
+  nearest first (M-S28 (b)). Only recall: *"Formal sections can be identified using the prefix Form:"* [checked: p. 5],
+  read as permitted, as in M-S47 (f). Beside it, the analysis's section boundaries per bar at each level, and the level
+  of the nesting at which each match falls [reading: which level the annotators' sections meet is a finding to be
+  measured, not assumed].
+  *Defined* (finding 11 of §C5.18) [reading]. The distance of an analysis boundary from a line's measure is zero inside
+  the measure, and otherwise the count of barlines between the boundary and the nearer edge of that measure. A measure
+  is taken as half-open, as a slice is: it holds the instant of its opening barline and not that of its closing one, so
+  a boundary on a barline lies in the measure that begins there (finding 9 of the second reader, §C5.18); *within one
+  bar* therefore means inside the measure or the one adjacent to it, unlike M-S47's one-bar distance, which is measured
+  from a point. Nearest first is by that distance, the earlier boundary taken at equal distances. A boundary of an outer
+  section is a boundary at every inner level (L3-S22); the level published for a match is the outermost level at which
+  the matched boundary stands.
+- (d) *Names.* L3's form-function names have no chosen scheme and are UNESTABLISHED until measured (L3-S24). A name
+  value needs a mapping from the `Form:` texts, which are free text (*second theme*, *Second Theme*, *rondo A*, *Verse
+  1*, *Theme a*, *Variation 3 b*), onto the scheme's names, fixed before any measurement; it is written when the scheme
+  is chosen (OQ-M16). Until then the texts are kept beside the matched boundaries and no name value is computed.
+- (e) *Mixed grain.* The held `Form:` lines name sonata and rondo sections, verses, and the parts of a theme or a
+  variation (§C5.13); the last are close to the grain of phrases. Values are published per source and per folder of the
+  corpus, never pooled without that split (convention 5) [reading].
+- (f) *The TAVERN conversions* [checked at K025, read whole; reading for the other 26 pairs, to be counted; §C5.13].
+  Their `Form:` lines mark the dataset's phrase files, and every block they open but a piece's last ends at a `||`. The
+  first `Form:` line naming the theme or a given variation (*Theme a*, *Variation 1 a*) is read as a section
+  beginning, that of the theme or the variation, which the format paper names as a section label; the other lines
+  (*Theme b*, *Variation 1 a2*) name phrases and enter no section value, being graded, if at all, as RomanText phrase
+  boundaries under M-S47 through their `||` [reading, pinned for the folder with M-S3 (e); a reading that carries a
+  decision, listed for ratification]. The file graded is the one M-S47 (c) names. How many of the census's 2,298
+  `Form:` lines in that folder fall in each class is counted before any figure (§C5.18).
+- *Defense.* Section boundaries in sonata form have been graded within three measures, with an exact or one-measure band
+  reported apart (MD5-Q3-C23, C24) [relayed], and the top level of a structure annotation within one bar (MD5-Q3-C21)
+  [relayed]; the measure is the finest grain the line itself states. Hierarchies are scored per level or with the levels
+  pooled (MD5-Q3-C14, C21, C27), or by a tree edit distance (MD5-Q3-C30); a `Form:` line carries no level of its own, the
+  paper listing names of different levels as lines of one kind [checked: p. 5], so the annotation is read flat and the
+  analysis's levels are matched pooled, each match's level published [reading].
+- *Source class.* Derived.
+- *Status.* Derived; checked by two fresh readers (§C5.18); ratified (the rulings log, 2026-12-11, 21:08).
+- *Premise.* A `Form:` line marks where its annotator hears a section begin. **False-negative path:** a line written once
+  per piece as a label of genre (*chorale* at the first measure), which (a) leaves out by not counting the first measure.
+- *Falsifier.* A section value computed against a corpus with no section marks; a name value computed before the scheme
+  and the mapping are fixed; a value pooled across folders without the split.
+
+**M-S51. The values of this portion are graded on test pieces only, the fit of L3's own weights included; through the
+chapter's widening of M-S20 (b) they can stop the adoption of L2's fitted weights; their ceiling is measured where a held
+pair carries the marks on both sides and declared absent where none does.**
+- (a) *Test pieces.* Every value of M-S47 to M-S50 is graded only on pieces that helped fit nothing (M-S19). L3's phrase
+  weights are fitted on annotated phrase boundaries (L3-S14), and its section weights are open on their values
+  (OQ-L3-11); both are fitted values under M-S19 as L2's are [reading: M-S19 names every fitted value].
+- (b) *The stop on fitted weights.* Each value of M-S47 to M-S50 that carries an uncertainty range is among the values
+  whose fall beyond that range stops the adoption of L2's fitted weights (the chapter's banner) [reading: the widening
+  names every agreement value of the chapter, and it was ratified with the first portion in view, so ratifying this
+  portion confirms that it reaches these values]. Positions per bar, offsets, classes and counts are reported and stop
+  nothing.
+- (c) *What L3's weights are fitted to is not decided here.* The L3 ruling on L3-S14 carries the point as *"not
+  raised"*; it is an L3 question (OQ-M17).
+- (d) *The ceiling, by M-S34's roles* (findings 3 and 4 of §C5.18). **C (2), TAVERN:** in K025, read whole, the two
+  encoders' files carry the same `||` and `Form:` lines, the dataset's one division into phrase files, held only as
+  *When in Rome*'s automated conversion (M-S32 (b), whose comparison with the originals, OQ-M7, comes before any figure)
+  [checked at K025; reading for the other 26 pairs, to be counted]; agreement on those marks would be that division read
+  twice, so TAVERN gives no measured ceiling for these values. **C (1), the chorales:** the native analyses are RomanText
+  and BCMH is graded from its own spines (M-S32 (b)); whether either side writes a phrase or section mark the other side
+  also writes is not established (§C5.13), so no chorale ceiling is claimed, and a chorale value is never read against
+  TAVERN's (M-S34's falsifier). **C (3), the sonata pairs:** the DCML side writes phrase marks and cadence labels, the
+  other side RomanText or BPS; marks of different kinds on the two sides give no ceiling (this statement's falsifier),
+  and whether any two sides write the same kind of mark is not established [reading]. So every value of this portion
+  has no measured ceiling and carries M-S10's declared bound (OQ-M15).
+  The published figures (over 95 % identical encodings of cadence events on about a tenth of 371 chorales with the place
+  fixed by the fermata, MD5-Q2-C37; 60 % against the Annotated Mozart Sonatas on one movement, MD5-Q2-C40) are on music
+  not graded here or computed in a way not stated, and are not a ceiling under M-S32 [reading].
+- *Source class.* Derived from M-S19, M-S20 (b) as widened, M-S32 to M-S34.
+- *Status.* Derived; checked by two fresh readers (§C5.18); ratified (the rulings log, 2026-12-11, 21:08).
+- *Falsifier.* A value of this portion graded on a piece that helped fit L2's or L3's weights; a value of this portion
+  read against a ceiling measured on another kind of mark.
+
+### C5.15 Open questions the second portion hands on
+
+- **OQ-M13 (M-S47, premise; L3-S8, L3-S10, L3-S11). Answered.** Which instant L3 publishes as a phrase end. Ruled
+  "A" (the rulings log, 2026-12-11, 19:32): the onset of the phrase's last slice; at an elided boundary the closing
+  phrase's end is the elided position. The L3 act amends L3's terms table, L3-S10 and L3-S11; its wordings were
+  adopted on 2026-12-11, 21:01 (alternative B of the surface; the rulings log) and are entered by edit list. M-S47 stands as written.
+- **OQ-M14 (M-S48, premise; M-S26; L3-S20).** Whether an acceptable share of M-S48 credits the arrival of L2-S29's
+  other six-four reading, as M-S26 (d) does for the chord.
+- **OQ-M15 (M-S51 (d)).** A ceiling for every value of this portion: no held pair is established to carry phrase marks,
+  cadence labels or section marks of one kind on both sides, made apart. Two annotations of the same music under one standard, each
+  writing those marks independently, would be needed.
+- **OQ-M16 (M-S50 (d); L3-S24).** The mapping from `Form:` texts onto L3's form-function names, written when L3-S24's
+  naming scheme is chosen.
+- **OQ-M17 (M-S51 (c); L3-S14).** What L3's phrase and section weights are fitted to. Carried by the L3 ruling on
+  L3-S14 as not raised; an L3 question for the user.
+- **OQ-M18 (M-S47, false-negative path; L3-S8, L3-S10, L3-S12; L2-S44).** Which unit a rest after a phrase's last chord
+  belongs to: the closing phrase, the next unit, or a between-phrase stretch. L3's text leaves it to the phrase model's
+  weighed choice. Where the closing phrase takes it in and L2's principal reading reads it as *silent*, the principal
+  cadence at that phrase end is *no cadence* (L3-S18), the cadence surviving only as a rival (L3-S19). An L3 question
+  for the user; it does not reopen OQ-M13 [reading].
+- **OQ-M19 (L3-S9 (iii); OQ-M13).** L3's phrase-length term is *"the distance in bars from the preceding phrase end"*.
+  Under the instant ruled for OQ-M13 that distance runs from the start of the previous phrase's last slice, not from the
+  boundary that closed it, so it differs from a phrase's length by that slice's length. Whether the term should read
+  the preceding unit boundary instead is an L3 question for the user, which may change a term of the phrase model; not
+  decided here [reading].
+
+### C5.16 Comparison with today's measurement design (written after the statements)
+
+Read for this comparison, after §C5.14 was written: a search of the tracked tools, `docs/precision_metric_design.md`
+and `docs/rules/gate_and_preset_policy.md` for *cadence*, *phraseend* and *PhraseBoundary*; `tools/compare_l6_oracle.py`
+(its docstring and constants, lines 1 to 63, `match_points`, lines 88 to 116, and the phrase part of `score_l6`, lines
+304 to 308); the first lines of `tools/compare_progressions_oracle.py`, `tools/c1_reliability.py` and
+`tools/dcml_parser.py` where the search found the words. Nothing read here changed a statement above.
+
+1. **Phrase boundaries.** Today a descriptive measuring tool, *"a validation bed, not a gate"*, matches the boundary
+   positions of the earlier pipeline's phrase stage against the DCML `phraseend` markers, one to one, nearest first,
+   within one tolerance of a quarter note (480 ticks), *"a DECLARED constant, not tuned"*, a `}{` at one position
+   counting as one boundary [checked: lines 7 to 10, 21 to 27, 88 to 116 and 304 to 308]. The matching is M-S28 (b)'s.
+   Three differences from M-S47: one tolerance in quarter notes against three in the score's beats and bars; ends and
+   beginnings pooled against graded apart, with elision counted in M-S47 (h); and no RomanText `||`.
+2. **Cadences.** The same tool grades the place of the earlier pipeline's dormant cadence detector against the DCML
+   `cadence` rows by the same matcher and tolerance, and reports the type as a confusion table over PAC, IAC, HC (its
+   suffixes folded), DC, EC and PC, *"NOT a gate"*, through a fixed table from that detector's type names onto the DCML
+   families [checked: lines 11 to 14 and 46 to 63]. That table is a mapping of the kind M-S49 (e) 2 describes, for one
+   detector whose types were named after DCML's [reading] (finding 15 of §C5.18). `tools/compare_progressions_oracle.py` grades cadence schema spans
+   against the same rows within one quarter note [checked: its lines 16 to 18]. Neither reads RomanText or sections.
+3. **The conventions.** None of the ten states a rule on phrases, cadences or sections [checked: lines 175 to 313;
+   convention 10 names cadence-confirmed local keys as a reason, not as a rule on cadences].
+
+### C5.17 Audit questions set aside by the second portion
+
+One question for the audit, from §C5.16: whether `tools/compare_l6_oracle.py` and
+`tools/compare_progressions_oracle.py`, which grade the earlier pipeline's phrase and cadence stages at one tolerance
+of a quarter note, may stand beside M-S47 to M-S49 as diagnostics, or must be retired with that pipeline.
+
+### C5.18 The fresh-reader checks of the second portion, and where their findings stand
+
+**The first reader.** A fresh subagent was given only §C5.13 to §C5.17 with the two status sentences, the ratified
+statements they cite, L3-S8 to L3-S24 with OQ-L3-2, OQ-L3-11 and OQ-L3-12, Academia's answers 2 and 3 with their saved
+sources, the censuses and their script, the ten conventions and `tools/compare_l6_oracle.py`, and asked to check
+correctness at the sources, coherence, completeness, overstatement, wording and any change of algorithm. It returned 15
+findings, recorded word for word in `records/cowork/measurement_design_ch5/portion2_reader_findings_2026_12_11.md`;
+each was checked at its object by the sessions started 18:14 (finding 2) and 18:44 (the others), the answers in
+`records/cowork/measurement_design_ch5/portion2_reader_findings_answers_2026_12_11.md`. Finding 1 partly upheld
+(*"constant"* was wrong; that L3 already fixes the instant was not upheld); findings 2 to 14 upheld; finding 15 upheld
+but for its last point. The corrections stand at the statements.
+
+**The second reader.** A subagent given only §C5.13 to §C5.18 as corrected, both records of the first reader and the
+sources, reading by the Read tool only, returned 9 findings, recorded word for word in
+`records/cowork/measurement_design_ch5/portion2_second_reader_findings_2026_12_11.md` (its line numbers refer to the
+file at blob `f348a73243…`). Each was checked at its object by the session started 19:01 on 2026-12-11, the answers in
+`records/cowork/measurement_design_ch5/portion2_second_reader_findings_answers_2026_12_11.md`:
+- **Finding 1, upheld.** At an elision the onset reading puts the closing phrase's end before the arrival, which
+  L3-S10's falsifier forbids; the end reading in turn needs L3-S10's arrival read in the last slice and makes its
+  defense sentence on exemplar 3 wrong. So neither reading agrees with L3 as written, and either answer is an L3 act.
+  M-S47's premise, OQ-M13 and §C5.13's paragraph on documentation and algorithm are rewritten.
+- **Finding 2, upheld.** K025 read whole: the last block has no `||`; the two files' `Form:` lines and `||` agree at
+  every measure; the first `Form:` line of the theme and of each variation also opens it. §C5.13's TAVERN paragraph,
+  M-S47 (b) (the conversion's barline `||`) and M-S50 (f) (those lines read as section beginnings, a reading listed for
+  ratification) are corrected; Academia's MD5-Q3-C45 is recorded as not borne out by the held conversion.
+- **Finding 3, upheld:** M-S49 (d) states that the root axis's form is a reading, both forms' values published.
+- **Finding 4, upheld:** the status lines of M-S47 to M-S51.
+- **Finding 5, upheld:** M-S47 (c) names the annotation per value and grades the other on its own (M-S15 (c)).
+- **Finding 6, upheld:** §C5.13's candidate cause of the count differences, with the clone's commit read.
+- **Findings 7 to 9, upheld:** M-S47 (a), (c), (f) and (h); M-S47's defense; M-S49 (d) and (e) 2; M-S50 (c).
+
+**Ratified** "A" on 2026-12-11, 21:08 (the rulings log). **OQ-M13** was ruled "A" on 2026-12-11, 19:32, and applied to M-S47 and §C5.13 to §C5.15. The wordings of its L3 act
+were adopted on 2026-12-11, 21:01, as alternative B of the ratification surface
+(`ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md`; the rulings
+log), to be entered by edit list. **Not yet done:** the TAVERN reading counted on all 27 pairs, with the two classes of `Form:` line and BCMH's
+`||` per source.

@@ -1,0 +1,12 @@
+when_in_rome_folder	files	files_with_pipe	pipe_tokens	pipe_end_of_line	pipe_before_beat	pipe_before_key	pipe_other	files_with_form	form_lines	files_note_cadence
+Chamber_Other	197	6	7	7	0	0	0	0	0	1
+Early_Choral	560	411	2366	934	1377	51	4	71	71	59
+Keyboard_Other	262	1	1	1	0	0	0	3	3	3
+OpenScore-LiederCorpus	179	71	156	116	5	34	1	78	234	2
+Orchestral	2	0	0	0	0	0	0	1	30	0
+Piano_Sonatas	297	11	18	12	0	6	0	120	599	8
+Quartets	106	1	1	1	0	0	0	6	13	0
+Tests	2	1	3	2	0	1	0	1	4	0
+Variations_and_Grounds	58	57	2206	2205	1	0	0	58	2298	0
+(all)	1663	559	4758	3278	1383	92	5	338	3252	73
+variations_pairs_analysis_and_analysis_B	27	both_write_pipe	27
