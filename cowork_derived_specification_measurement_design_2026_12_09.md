@@ -16,7 +16,8 @@
 > its second portion (phrase ends, the cadence and its type, the grouping into sections; §C5.13 to §C5.18) is RATIFIED
 > by the user, 2026-12-11, 21:08, with the rulings of 19:32, 21:01 and 21:05 (the same log; surface
 > `ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md`); its
-> third portion and chapter 6 are not written.** *Former wording, kept:* "(…) is DERIVED, its fresh reader's findings
+> third portion (the harmonic rhythm and the calibration of the published uncertainty; §C5.19 to §C5.24) is DERIVED,
+> not yet checked by a fresh reader, and NOT RATIFIED; chapter 6 is not written.** *Former wording, kept:* "(…) is DERIVED, its fresh reader's findings
 > answered, the corrections checked by a second reader whose findings are not yet answered, and NOT RATIFIED; (…)".
 > *Earlier wording, kept:* "(…) its fresh reader's findings answered and
 > the corrections not yet checked by a second reader, (…)". *Earlier wording, kept:* "(…) is DERIVED, its fresh reader's
@@ -2233,7 +2234,8 @@ anything changed. The text above is the corrected text; the versions checked are
 > rulings log), with OQ-M13 ruled "A" (19:32), its L3 act's wordings "B" (21:01) and M-S49 (e) way 1 (21:05). *Former
 > wording of this sentence, kept:* "The second portion (…) is DERIVED, its fresh reader's findings not yet answered
 > (§C5.18), and NOT RATIFIED." The third (the harmonic rhythm and
-> the calibration of the published uncertainty) is not written.** *Former wording of the third sentence, kept:* "The
+> the calibration of the published uncertainty; §C5.19 to §C5.24) is DERIVED, not yet checked by a fresh reader, and
+> NOT RATIFIED.** *Former wording of the third sentence, kept:* "The
 > second portion (…) and the third (…) are not written." *Former wording of the first two sentences, kept:* "its first portion (§C5.1 to §C5.6:
 > the bass note, the quality and the figured bass) is DERIVED and CHECKED by a fresh reader (§C5.6), every finding
 > answered; it is NOT RATIFIED. The elaborations (§C5.7 to §C5.12) are DERIVED and CHECKED by three fresh readers in
@@ -3371,7 +3373,7 @@ finding 23, a count described as something it does not count). Numbers are the r
 and the grouping into sections with the sections' names (M-S50); M-S51 states where these values stand with respect to
 the fit, the ceiling and the stop on fitted weights. M-S47 (g) answers OQ-L3-12 of the L3 specification: an
 annotation's phrase marks are graded against L3's phrase reading as positions, not as units. The third portion (the
-harmonic rhythm and the calibration of the published uncertainty) is not written.
+harmonic rhythm and the calibration of the published uncertainty) is derived at §C5.19 to §C5.24 and not ratified.
 
 **Documentation and algorithm, kept apart** (finding 13 of §C5.18). These statements specify the measurement and change
 no algorithm of the analysis, with four points named. (1) M-S49 (e), ruled way 1 (the rulings log, 2026-12-11, 21:05),
@@ -3964,3 +3966,581 @@ K025: that the two files of a pair are the same, that every block but a piece's 
 rulings log, 2026-12-12, 09:50); the edit list
 `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_census_2026_12_12.md` corrects them in
 §C5.13, M-S50 (f) and M-S51 (d), enters the counts, and changes none of the portion's decisions [reading].
+
+### C5.19 The third portion: what it settles, and what it leaves
+
+> **STATUS OF THE THIRD PORTION: DERIVED; NOT YET CHECKED BY A FRESH READER (§C5.24); NOT RATIFIED.** Derived by the
+> Cowork sitting started 19:29 on 2026-12-12 (Stockholm), model `claude-fable-5-2`, on `records/cowork/progress.md`
+> ("Next", item 2) at `refs/heads/master` = `9102e7a163`. The standing file §1 item 23 names `claude-opus-5-5` for a
+> deriving sitting; the sitting said so before deriving, and the user answered "continue on Fable" (19:35). The text
+> is not in git until the next Claude Code run lands it.
+>
+> **How it was derived (the blind-derivation rule, as for the first and second portions).** Read before the statements
+> were written: the ten conventions (`docs/rules/gate_and_preset_policy.md` lines 175 to 313); of this file §0, M-S10
+> to M-S13, M-S15, M-S17 to M-S22, M-S51, the chapter's banner, §C5.1 and the opening of §C5.13, and the opening lines
+> of M-S24, M-S30 (a) and M-S34; Academia's answer to question 5
+> (`C:\s\ms-antigravity\academia_chat_2026-12-11\ch5-q5\md-ch5-question-5-claims.md`), routed in Batch 32 of
+> `reading_pass/research_sorting.md`, with its saved sources where a statement says [checked]; of the L3 specification
+> L3-S30 to L3-S33, L3-S34's statement, and the statements of L3-S35 and L3-S36 without their defenses; of the L2
+> specification L2-S40, the entry beside L2-S38 on the divisor, and the statements of L2-S41 to L2-S43 without their
+> defenses; the statement of S-35 in the L0/L1 specification; the first lines of B9 in `FRAMEWORK.md`; the chapter 5
+> file of the measurement list (`reading_pass/research_measurement_list_chapter5.tsv`); Batch 32's opening and its row
+> for question 5, and Batch 33's row for the benchmark-size folder; and the census this sitting added, named below.
+> **Declared:** none of today's measurement design was opened before the statements were written; the comparison
+> (§C5.22) was written after them. The conventions passage itself names tools and reports of today's design; those
+> names are set aside (§C5.23).
+>
+> **Labels** as in the file's banner. A claim of Academia's is cited by its identifier; Batch 32 established by script
+> that each quoted sentence stands in its saved source [relayed], so [checked] here marks a reading of the source
+> itself by this sitting, at the passage around the quoted sentence and not the whole paper.
+
+**What this portion settles.** How the harmonic rhythm is graded: what the ground truth's harmonic rhythm is (M-S52) and
+the four values that compare the analysis's with it (M-S53). How the published uncertainty is checked against the
+annotations: what is checked (M-S54), the reliability table over duration with its summary values (M-S55), what is done
+where the ground truth records more than one reading (M-S56), the mass graded as an ordering and the rivals graded for
+what they carry (M-S57), and the events that have a place (M-S58). M-S59 states where these values stand with respect to
+the fit, the stop on fitted weights and the ceiling. Chapter 6 is not written.
+
+**Documentation and algorithm, kept apart.** These statements specify the measurement. **They change no algorithm of the
+analysis and no ratified statement of it.** The decided method is the one the standing file §3 states; on the two facts
+of this portion it is: L3 publishes the harmonic rhythm as L3-S30 and L3-S31 state it, and every published fact carries
+a mass of the class L2-S40 and L3-S32 state, the model's own distribution, not calibrated. Three points are named. (1)
+M-S59 (b): of this portion's values, the bar-count share is an agreement value with an uncertainty range, so under the
+widening of M-S20 (b) ratified with the first portion a fall of it beyond that range stops the adoption of L2's fitted
+weights; it adds nothing to what the fit aims at [reading]. (2) M-S54 (e): measuring how far a mass agrees with a
+frequency does not change the mass's class; only a ruling on a fitted reliability map does (L2-S40; L3-S32, premise).
+(3) M-S59 (a): a reliability map, when one is fitted, is a fitted value under M-S19 (a); on which pieces it is fitted is
+not ruled and is an L2 question (OQ-M21). This portion changes no running measurement tool, gate or committed reference.
+
+**What the decided method publishes, which these rules grade** [checked at the L3 specification, lines 1297 to 1428, and
+the L2 specification, lines 1773 to 1778 and 1828 to 1870]. *The harmonic rhythm.* Per bar and per phrase unit, L3
+publishes the list of L2's harmonic boundaries inside it, each referenced by identity and carrying its metric strength
+class and period and *"the classes of what changed across it: root, quality, figure, applied target, tonality"*; the
+count of boundaries per class in each bar; and per phrase unit the series of the durations, in beats of the notated
+meter, of the stretches of L2's spans that lie inside it. It does not republish the segmentation (L3-S30). Its
+uncertainty is read off L2's boundary rivals: the expected count of boundaries in a bar is the sum, over the change
+points in it, of the mass of L2 readings that place a boundary there (L3-S31). *The uncertainty.* A span-rival's mass is
+*"the total mass of all whole readings that contain that span, with that start, that end and that reading of it"*; until
+a reliability map is fitted, *"mass is a model quantity and not a calibrated probability"*, and a consumer *"may compare
+masses within one working span's publication and may not read them as frequencies of being right"* (L2-S40). The divisor
+of L2's score-to-mass rule is one fitted positive number and *"does not make the masses calibrated"* (the entry beside
+L2-S38). Every L3 fact is published with its own mass, of the same class (L3-S32); a view read off one span has the
+total mass of the L2 readings that give it, and a view read at a position an L3 decision fixes is published with two
+masses under distinct names, its mass given L2's principal reading and its mass over L2's published readings (L3-S34).
+Until L3-S14's fit exists, every L3 decision is provisional (L3-S33). Below the top effort setting L2 may withhold
+span-rivals under a cut-off, and publishes the cut-off and the withheld total mass per span (L2-S42, read at its
+statement only).
+
+**Which held corpora carry these facts.**
+- *The harmonic rhythm.* No held annotation writes harmonic rhythm as a fact of its own; it is read off the labels
+  (M-S52), so an annotation that has labels carries it [reading: neither standard's label, as M-S3 and M-S23 read it,
+  has a field for harmonic rhythm; the held files were not searched for one]. The DCML standard's tutorial treats the
+  pace of the labels as the annotator's choice for each piece [checked:
+  `ch5-q5\sources\q5-dcml-standards-7b85a06-tutorial-detail.html`, *Level of detail*].
+- *More than one reading.* In the 40 held DCML corpus folders with harmony tables (1,308 files, 246,166 label rows),
+  4,353 label rows carry an alternative label, in 634 files of 39 corpora; Pergolesi's *Stabat mater* has none. Summed
+  by the tables' own duration column, the rows with an alternative hold 6,545.77 of 374,832.69 quarter notes, 1.75 %;
+  642 label rows have no readable duration and count as zero. Among the 39 the duration share runs from 0.02 %
+  (Couperin's *Concerts*) and 0.1 % (the ABC, Mahler's *Kindertotenlieder*) to 12.2 % (Grieg's *Lyric Pieces*), with the
+  Poulenc corpus at 11.0 %, Medtner's at 8.1 %, Tchaikovsky's at 6.0 % and the *Kleine geistliche Konzerte* corpus at
+  5.1 % [checked: `records/cowork/measurement_design_ch5/census_alternatives_2026_12_12.tsv`, from
+  `census_alternatives.py` beside it, both added by this sitting; the script's file and label-row counts equal those of
+  `census_chapter5_marks_2026_12_11.tsv` on the ten corpus lines of it that were read, and its 1,308 files in 40 folders
+  equal §C5.13's, and its counts for the ABC and Medtner were reproduced by a second reading of the files that does not
+  use the script]. The census counts label rows, not axes: an alternative may differ from the main label on some
+  components only, so on each axis it is an upper limit of the contested duration (M-S15 (a)) [reading]. The clones'
+  commits are not stamped in the census file (#16; owed before a value is formed from it). The two-annotator pieces are
+  M-S34's pairs; the 27 TAVERN pieces are held with two encoders' files, whose chords differ in K025, the one pair
+  §C5.13 reports as read [relayed].
+- *Masses.* No annotation standard read here lets an annotator write a probability, a share, or how sure they are of a
+  reading [reading: checked for the DCML standard at the sentence that follows; RomanText and the other held formats
+  were not searched for it]: a DCML label *"can include only one alternative (i.e., one dash), and the annotator puts
+  the solution they prefer in the front"* [checked: the same tutorial page, *Solution 1: Coarse-grained*].
+
+**Terms this portion adds** (to be moved to §0 by the edit list at ratification): *boundary of the ground truth*,
+*change class* (M-S52); *boundary ratio*, *bar-count share*, *duration overlap*, *metric-class overlap* (M-S53); *value
+mass*, *principal value mass* (M-S54); *mass bin*, *reliability table*, *calibration gap*, *log score* (M-S55); *mass on
+the recorded set* (M-S56); *agreement at coverage*, *rival recall* (M-S57); *matched-event reliability*, *expected-count
+ratio* (M-S58).
+
+### C5.20 The statements of the third portion
+
+**M-S52. The harmonic rhythm of the ground truth is read off its labels by the definitions L3-S30 gives for the
+analysis; no held annotation writes it as a fact of its own.**
+- (a) *A boundary of the ground truth* is a label start at which, after the labels are read into their values (M-S23),
+  at least one of five values differs from the label before it: the local key, the applied target, the root, the
+  quality, the inversion (M-S24 (a)). This is M-S30 (a)'s rule for the edges of one share, applied to the five values
+  together. The start of a piece's first label, and a label start that follows a stretch the annotation marks as having
+  no harmony (M-S16 (a)), are counted as boundaries on neither side: nothing changes across them.
+- (b) *Change classes.* A boundary carries each class whose value differs across it: *tonality* for the local key,
+  *applied target*, *root*, *quality*, and *figure* for the inversion. These are the five classes L3-S30 names
+  [checked]. L3-S30's *figure* is the figure of L2's chord, which names the chord member in the bass (L3-S4, as §C5.1
+  states it [relayed]), so it is compared with the inversion [reading]. One boundary may carry several classes. The
+  degree is no class of its own: it differs only where the root or the key the chord is read in differs.
+- (c) *Label starts that are not boundaries.* A label start at which none of the five values differs is not a boundary:
+  a label written again, or a label written anew where only its marked tones change (`V65(4) V65`, M-S30 (a)). Their
+  number is published per corpus as a count of how the annotation is written.
+- (d) *Where boundaries are counted.* On both sides, over the duration the annotation covers with labels (M-S11, M-S16),
+  and per bar only in bars that lie wholly inside it; the duration of the bars left out is published.
+- (e) *Metric position.* Each boundary of either side carries the metric strength class and period of its position under
+  S-35's rule: the highest level of the metric hierarchy in force at which the position is a beat, as an ordinal with
+  the level's period [checked: S-35's statement]. The class is computed for the positions of both sides by the
+  analysis's L1, from the notated time signature and bar lines. S-35 states the rule for change points; for a label
+  start that is no change point the same rule is applied to its position [reading].
+- (f) *The cadential six-four.* The two standards write it with different roots and the decided method holds two
+  readings of it (M-S26; L2-S29). Boundaries at the moments M-S26 (c) names are counted in the values of M-S53 as each
+  side's labels read, and their number is published beside those values on each side.
+- (g) *Per standard.* Every value of M-S53 is formed per corpus (M-S12, convention 5), and a value against annotations
+  of one standard is not set beside a value against another's as the same quantity.
+- *Defense.* Academia's search found no study on scores that grades an analysis program's harmonic rhythm against an
+  annotation as a quantity of its own (MD5-Q5-C1, its own bounded search); published studies describe it by example:
+  predictions *"tend to change more frequently than the human analyses, particularly in more complex passages"*
+  [checked: Micchi, Gotham and Giraud 2020, PDF p. 10], and single excerpts (MD5-Q5-C4, C5). The one graded output
+  found, AugmentedNet's harmonic-rhythm task, assigns one class as a chord onset and the others as *"time elapsed since
+  the last chord"* and is scored per position [checked: Nápoles López 2022, PDF p. 172], which grades where onsets stand
+  and so repeats what M-S13 grades (MD5-Q5-C9, Academia's inference). With no published definition to adopt, the ground
+  truth is read by the definitions the analysis's own fact has, so that one definition serves both sides (#6) and each
+  annotation is still read under its own standard first (M-S3, M-S23). The classes are kept apart because analysts
+  differ on what counts as a change: L3-S30's own ground [checked], and *"some annotators may prefer to define fewer
+  chord changes in order to emphasise longer-range structure of the piece"* [checked: Micchi, Gotham and Giraud 2020,
+  PDF p. 6]. (c) and (g): for one Beethoven passage the DCML analysis has *"a perceptibly higher granularity and,
+  thereby, a faster harmonic rhythm, attributable partly to the DCML standard's elaborate syntax for suspensions"* than
+  the RomanText analysis [checked: Hentschel and others 2026, PDF p. 4]. (c) removes the label starts that only rewrite
+  the marked tones; the standards' difference that is left is why (g) keeps their values apart. The DCML tutorial calls
+  how large a stretch of music one label covers *"the single most pertinent cause for inter-annotator disagreement"* and
+  asks an annotator *"to make one high-level decision for a given piece and stick to that consistently"* [checked: the
+  tutorial page, *Level of detail*], so a pace is a property of one annotator's reading of one piece (M-S2).
+- *Source class.* Derived from L3-S30, M-S23, M-S24 and M-S30 (a).
+- *Status.* Derived; not yet checked by a fresh reader; not ratified.
+- *Premise.* The five values of M-S24 express the five classes L3-S30 names. **False-negative path:** a change the
+  analysis classes as *figure* that no label of a standard can write, or the reverse; such a boundary is then classed
+  differently on the two sides for a reason of notation. The per-class values of M-S53 would show it as a difference
+  confined to one class, and M-S52 (f) names the one case known. *For (e):* an error in L1's reading of the meter enters
+  the classes of both sides alike, so M-S53 (d) does not show it; it is declared as a bound of that value.
+- *Falsifier.* A ground-truth boundary counted where none of the five values differs; a value of M-S53 formed over
+  annotations of two standards together; a boundary's metric class taken from anything but S-35's rule.
+
+- Research. Rows the measurement list marks for the harmonic rhythm
+  (`reading_pass/research_measurement_list_chapter5.tsv`): T6 (b), L2-19, L2-19a/b, P-H0, N-130 and N-132, read at their
+  entries in that file, and P-H0, L2-19, N-130 and N-132 also at the first lines of their rows in
+  `reading_pass/research_sorting.md`.
+
+**M-S53. The harmonic rhythm is graded by how many boundaries stand in each bar, how long the spans between them are,
+and where in the meter they stand: four values, published beside M-S13's and never in their place.**
+- (a) *The boundary ratio.* For all boundaries and for each change class: the number of the analysis's boundaries
+  divided by the number of the ground truth's, per piece; per corpus, the two numbers summed over the pieces and
+  divided, with the mean of the per-piece ratios beside it (M-S12). Both numbers, and each side's boundaries per bar,
+  are published with it. A ratio above one says the analysis changes harmony more often than the annotation. It is not
+  an agreement value: two sides can have equal numbers in different bars.
+- (b) *The bar-count share.* The notated duration of the bars in which the analysis's number of boundaries equals the
+  ground truth's, divided by the duration of the bars counted (M-S52 (d)); for all boundaries and for each change class.
+  Beside it, per corpus, the table of the difference per bar (the analysis's number less the ground truth's). This
+  grades the count per class in each bar that L3-S30 publishes, in M-S11's unit.
+- (c) *The duration overlap.* On each side the spans between consecutive boundaries are taken whole over the piece, each
+  with its length in beats of the notated meter in force at its start (L3-S30's unit) and, beside it, in quarter notes.
+  Each side gives a distribution over the exact lengths, every span counting once. The overlap is the sum, over the
+  lengths, of the smaller of the two sides' shares at that length: one where the two distributions are equal, zero where
+  they share no length. It is formed per corpus over all its spans, with the mean of the per-piece overlaps beside it,
+  for all boundaries and for the coarser view that keeps the boundaries carrying *root* or *quality* (the view L3-S30's
+  ruling leaves to a consumer). Each side's mean and median length are published with it. A span in which the meter
+  changes is counted apart.
+- (d) *The metric-class overlap.* Each side's boundaries give a distribution over the pairs of metric strength class and
+  period (M-S52 (e)); the overlap is formed as in (c), for all boundaries and for each change class, and the two
+  distributions are published as a table.
+- (e) *What these values do not grade.* None of them grades where in time a boundary stands; that is M-S13's over- and
+  under-segmentation, which stay the values that grade where harmonic boundaries are placed (#6). The series L3-S30
+  publishes per phrase unit, cut at the unit's edges, is not graded as such: the ground truth has no phrase units of
+  L3's making, and (c) grades the spans whole (OQ-M24).
+- (f) *Uncertainty.* Each value carries an uncertainty range from resampling works, and two versions of the analysis are
+  compared paired (M-S18).
+- *Defense.* (a), (b) Counts per bar and per class are what L3-S30 publishes [checked]. The comparison of rates has a
+  published counterpart only as description: the average harmonic rhythm of TAVERN's annotations is reported as 1.67
+  quarter notes [checked: Nápoles López 2022, PDF p. 140], and Academia proposes the ratio of chord changes per bar as
+  its own design (MD5-Q5-C21 (a), a proposal and not a finding, as Batch 32 records). The ratio is taken because it
+  answers the one thing the published descriptions say, that predictions change more often than annotations, as a number
+  per class; the bar-count share is added because a ratio cannot tell equal numbers in the same bars from equal numbers
+  in different bars. Bars are weighted by their notated duration so that the share is in M-S11's unit. (c) The nearest
+  published practice compares distributions of chord durations: in symbolic generation, by KL divergence or overlapping
+  area (MD5-Q5-C17) and by the entropy of the kinds of harmonic rhythm (MD5-Q5-C14 to C16); in audio, by comparing
+  average chord durations with the ground truth's (MD5-Q5-C18). The overlap is taken over the KL divergence because the
+  divergence has no finite value where one side has a length the other lacks, which exact notated lengths make common
+  [reading: elementary; no source checked for how common]. A log score of durations (MD5-Q5-C19, C21 (c)) would need a
+  probability for each span length, which the decided method does not publish. (d) L3-S30's defense gives the metric
+  position of each change as *"the content harmonic rhythm adds to the span list"*, on a measured tendency of harmonic
+  change to follow the metrical hierarchy [relayed: L3-S30's defense, carrying Temperley 2009; not checked at the source
+  by this sitting]; the nearest published practice compares the mean beat strength of chord onsets with the ground
+  truth's (MD5-Q5-C15).
+- *Source class.* Derived from L3-S30 and M-S11 to M-S13; the published practice it leans on is from generation and
+  audio, not from the grading of analyses.
+- *Status.* Derived; not yet checked by a fresh reader; not ratified.
+- *Premise.* The bars of the score are the same on both sides (the alignment of M-S9 (c)). **False-negative path:** an
+  anacrusis or another incomplete bar, and a bar lying partly outside the graded duration; (b) leaves such bars out and
+  publishes their duration (M-S52 (d)). *For (c):* two sides with equal distributions of lengths can still place every
+  boundary differently; that is M-S13's to show, which is why these values are never published without it.
+- *Falsifier.* A value of this statement published without M-S13's two values beside it; a boundary ratio or an overlap
+  called an agreement share; a bar-count share weighted other than by the bars' notated duration.
+
+- Research. As M-S52.
+
+**M-S54. What the calibration measurement grades: at each moment and on each axis, the mass the analysis gives to each
+value, formed from the published rivals as they are published; measuring it changes no mass's class.**
+- (a) *The value mass.* On one axis, at one moment, the mass of a value is the sum of the masses of the published
+  span-rivals (L2-S40) that cover the moment and whose reading has that value on that axis. Every whole reading has
+  exactly one span covering the moment, so this sum is the mass of the whole readings that give the value there, as far
+  as their span-rivals are published. The axes are M-S24's six components, the chord (root, quality and inversion
+  together) and the whole label; on the last two a value is the combination.
+- (b) *The principal value mass* is the value mass of the value the principal reading has at the moment.
+- (c) *Withheld rivals.* Below the top effort setting the value masses at a moment sum to less than one (L2-S42). They
+  are used as published and are not brought up to a sum of one; the withheld mass is published beside every value of
+  M-S55 to M-S57, and each value states the effort setting it was measured at.
+- (d) *The first portion's facts.* For the bass note and the quality graded as facts of their own (M-S40, M-S41), the
+  value mass is formed the same way from the masses of the L3 views (L3-S34: a view read off one span has the total mass
+  of the L2 readings that give it).
+- (e) *The class is not changed, and the pooling is declared.* L2-S40 lets a consumer compare masses *"within one
+  working span's publication"* and forbids reading them *"as frequencies of being right"*. The measurement sets masses
+  from many working spans and pieces against frequencies of agreement. It does so to establish whether, and after what
+  map, such a reading could be allowed (#19), not as a consumer. No value of this portion labels a mass calibrated. That
+  masses of different working spans can be pooled at all is itself untested, and the tables of M-S55 test it only in the
+  aggregate (OQ-M22).
+- (f) *What a reliable mass would be a frequency of.* Agreement with the annotation named in advance, read under its
+  standard (M-S1, M-S2, M-S10), on the repertoire of the pieces measured; nothing beyond that.
+- *Defense.* (a) The span-rival's mass is the marginal over whole readings (L2-S40) [checked], and the whole readings
+  that give a value at a moment are told apart by the one span each has there [THEORY: elementary probability; the same
+  argument L3-S31's defense makes for a boundary]. (c) Bringing the masses up to a sum of one would assign the withheld
+  mass in the proportions of the published one, a value the analysis did not publish (the same rule as M-S17's against
+  filling a gap) [reading]. (e) An instrument or recorded value is trusted only after it is positively established
+  (#19); L2-S40 itself provides that mass becomes a calibrated probability *"only through a fitted reliability map"*
+  [checked: the entry beside L2-S40], and a map cannot be fitted or graded without the comparison this portion defines.
+  (f) The only ground truth is the human annotation (convention 1; M-S1).
+- *Source class.* Derived from L2-S40, L2-S42 and L3-S34.
+- *Status.* Derived; not yet checked by a fresh reader; not ratified.
+- *Premise.* A published span-rival carries a value on every axis of M-S24, so that the sum of (a) can be formed on
+  each. **False-negative path:** a rival form that leaves a component out, or a rival object over several spans (L2-S41)
+  whose spans are not also published as span-rivals; the value masses would then miss mass that was published. Whether
+  L2's published forms always allow the sum was read at the statements of L2-S40 to L2-S42 only and is to be checked at
+  their full text before a value is formed [reading].
+- *Falsifier.* A value mass brought up to a sum of one or filled in; a value of M-S55 to M-S57 published without its
+  effort setting and withheld mass; a mass called calibrated on the strength of a value of this portion.
+
+- Research. Rows the measurement list marks for calibration: L2-09 (b), L2-09a, C5 (a), N-236, N-48, N-231 and N-132; of
+  these, N-236, N-48 and N-231 were read at the first lines of their rows in `reading_pass/research_sorting.md`, the
+  others at their entries in the list.
+
+**M-S55. Reliability is measured over duration: the moments are sorted by the principal value mass into mass bins
+declared in advance, and in each bin the mean mass is set against the agreement share; the table is published, with a
+calibration gap and a log score.**
+- (a) *Mass bins.* The range from zero to one is cut into a fixed number of bins of equal width, declared before the
+  measurement runs and pinned with it (#16).
+- (b) *The reliability table.* On one axis, per corpus, for each mass bin: the notated duration of the moments whose
+  principal value mass falls in it; the number of works those moments come from; their mean principal value mass,
+  weighted by duration; and their agreement share (M-S11), the outcome being M-S56's.
+- (c) *The calibration gap* is the sum, over the bins, of the bin's share of the graded duration times the absolute
+  difference between its agreement share and its mean mass.
+- (d) *The direction.* Beside it, the mean principal value mass over the whole graded duration less the agreement share
+  over it: above zero, the masses run higher than the agreement.
+- (e) *The log score* is the mean, weighted by duration, of the logarithm of the value mass given to the ground truth's
+  value (under the acceptable outcome, of the mass on the recorded set, M-S56 (c)). A moment where that mass is zero has
+  no logarithm: the duration of such moments is published as a share of its own, and the log score is formed over the
+  other moments and says so.
+- (f) *Per axis, per corpus, with its uncertainty.* Each value carries an uncertainty range from resampling works
+  (M-S18). A bin's duration and number of works are on the table's face; no least amount is borrowed from elsewhere
+  (M-S18 (d)).
+- *Defense.* (b), (c) The expected calibration error is *"most often used to measure (confidence) calibration in
+  practice"*: predictions are assigned to bins by their highest probability, and the error is the mean over bins,
+  weighted by the bins' shares of the predictions, of the absolute difference between accuracy and confidence [checked:
+  Baan and others 2022, PDF p. 2, with its equation 3]. The one music study found reports it for analyses of the chord
+  root relative to the key on the Rock Corpus, an audio study [checked: Xi and McFee 2021, PDF p. 2, the caption of
+  Table 1]; that it is computed against a single annotation is Academia's reading (MD5-Q5-C29, which it marks as
+  supported partly). Academia found none on scores (MD5-Q5-C28). The calibration gap is that error with a bin's share of
+  duration in place of its share of predictions. Academia found no calibration check weighted by duration (MD5-Q5-C40,
+  partly its inference), so the weighting is derived, not published: the agreement shares of chapters 2 and 3 and of
+  this chapter's first portion weight a moment by its notated duration (M-S11), and a table whose agreement column was
+  counted another way could not be set beside those values. (a) A different cut into bins gives a different gap
+  [reading: elementary], so the cut is pinned and the table itself is published, from which a reader can form another.
+  (e) L2's divisor is fitted *"to make the recorded readings as likely as possible, the masses of several recorded
+  acceptable readings counting together"* [checked: the entry beside L2-S38]; the log score on test pieces is that same
+  quantity on music that helped fit nothing, which #20 requires before a fitted-and-self-measured value counts. Scoring
+  a probability model by the average log-probability it gives the annotation is published practice in audio (*"we
+  consider the average log-probability it assigns to a chord duration"*) [checked: Korzeniowski and Widmer 2018, PDF p.
+  5]. (f) Batch 33's benchmark-size folder bears here through M-S18 and adds no threshold: it says its own curves are
+  not one [relayed: the batch's row].
+- *Source class.* Derived from M-S11 and M-S18 and the general practice of calibration measurement; the weighting by
+  duration is this file's.
+- *Status.* Derived; not yet checked by a fresh reader; not ratified.
+- *Premise.* Moments of equal principal value mass from different working spans and pieces may be set in one bin.
+  **False-negative path:** masses that mean different things in working spans of different length or with different
+  numbers of rivals; a table could then look reliable in the aggregate while no single kind of working span is (M-S54
+  (e), OQ-M22). A second path: moments inside one piece are dependent (M-S18 (a)), so a bin fed by few works has a wide
+  uncertainty range, which the table's count of works shows.
+- *Falsifier.* A calibration gap published without its table, its bins or its uncertainty range; a table whose agreement
+  column is not M-S11's share; a log score that leaves out zero-mass moments without publishing their duration.
+
+- Research. As M-S54.
+
+**M-S56. Where the ground truth records more than one reading, the reliability values are formed for both of M-S15's
+outcomes and on the uncontested and the contested moments apart; no shares are assigned to recorded readings.**
+- (a) *Two outcomes.* *Strict:* the principal value equals the main reading of the annotation named in advance.
+  *Acceptable:* it equals any recorded reading (M-S15 (b)). Every value of M-S55 and M-S57 is formed under each.
+- (b) *Three sets of moments.* Each table is formed over the whole graded duration, over the uncontested moments and
+  over the contested moments (M-S15 (a)). On the uncontested moments the two outcomes are the same.
+- (c) *The mass on the recorded set.* At a contested moment, the sum of the value masses of the recorded readings. Its
+  mean over the contested duration is published with the mean principal value mass there, and the log score under the
+  acceptable outcome is formed from it (M-S55 (e)).
+- (d) *No distribution is formed.* The held annotations give at most two readings of a moment and no share for either
+  (§C5.19). A value that compares the analysis's masses with a distribution of annotators' readings is therefore not
+  formed, and no split between a main and an alternative reading is assumed in order to form one.
+- (e) *How the contested tables are read.* Take an analysis whose masses at a contested moment are divided between the
+  two recorded readings. Its principal value mass is then well below one at moments where it is counted as agreeing: at
+  every such moment under the acceptable outcome, and under the strict outcome wherever its principal value is the main
+  reading. So its masses read as too low although they follow the record. Under the strict outcome it is in addition
+  counted as disagreeing wherever its principal value is the recorded alternative. Neither table on contested moments
+  therefore says alone whether the masses can be read as frequencies; that is read on the uncontested moments first,
+  with the contested tables and the mass on the recorded set beside it [reading: this sitting's derivation, the user's
+  to rule, OQ-M20].
+- (f) *Which outcome a reliability map would be fitted to.* The acceptable one, because the fit of the weights and of
+  the divisor credits every recorded reading (M-S20 (a); L2-S38) and a map fitted to another outcome would pull against
+  them; the strict tables are published beside it [reading: derived, the user's to rule, OQ-M20].
+- *Defense.* (a), (b) M-S15 [checked]. (d) Outside music three targets are in use where annotators disagree: the label
+  most annotators chose (*"Correctness is commonly estimated against the human majority class"* [checked: Baan and
+  others 2022, PDF p. 1]); labels drawn in proportion to the annotators' shares (the *true-label* error, averaged over
+  100 draws [checked: Tao and others 2026, PDF p. 3]); and a distance to the annotators' distribution, per instance
+  (total variation distance; *"ECE is an inappropriate metric due to its assumption of a single gold label"* [checked:
+  Wright and Augenstein 2025, PDF p. 17]; Baan and others' requirement that a model *"predict the uncertainty the human
+  population exhibits"* [checked: PDF p. 3]). The second and third need the annotators' shares, which no held annotation
+  gives (§C5.19); Academia's own design assumes a split between the preferred and the alternative reading (MD5-Q5-C41),
+  which would be a value no source establishes (#19). The first is the strict outcome. Crediting any recorded reading is
+  not among the published targets (MD5-Q5-C39, Academia's inference); it is M-S15's ruled crediting, and Academia's
+  caution that its curve rises with the number of alternatives recorded is why the strict tables and the contested share
+  stand beside it. (e) The published case is of the same kind: an oracle that predicts the human distribution exactly is
+  *"severely miscalibrated according to ECE"* against the label most annotators chose, *"even more so than RoBERTa (0.25
+  vs 0.14)"* [checked: Baan and others 2022, PDF p. 4]. That the same holds under the acceptable outcome follows by
+  arithmetic from (c) [reading]. (f) Two findings bear on a map fitted to one label per moment: such calibrators *"can
+  appear well-calibrated under conventional evaluation yet remain substantially miscalibrated against the underlying
+  annotator distribution"* [checked: Tao and others 2026, PDF p. 1], and temperature scaling, a map with one fitted
+  number, cut the error against the label most annotators chose from 0.14 to 0.03 while the mean distance to the human
+  distribution moved from 0.26 to 0.22 [checked: Baan and others 2022, PDF p. 4]. L2's divisor is likewise one fitted
+  positive number in the rule that turns candidate scores into masses [reading: the entry beside L2-S38 was read, L2-S35
+  itself was not]. So a small calibration gap after a fit says little about the contested moments unless they are
+  published apart, which (b) does.
+- *Source class.* Ruled (M-S15, D-352 through L2-S38) for the two outcomes; derived for the three sets, for forming no
+  distribution, and for (e) and (f).
+- *Status.* Derived; not yet checked by a fresh reader; not ratified. (e) and (f) are marked for the user (OQ-M20).
+- *Premise.* An uncontested moment is one where the record holds a single reading. **False-negative path:** it is not
+  thereby a moment with a single defensible reading. How often an alternative is written differs widely between corpora
+  (0.1 % of the labelled duration in the ABC, 12.2 % in Grieg's *Lyric Pieces*; §C5.19), which may be the music or the
+  annotators' practice; the uncontested tables of a corpus whose annotators seldom write alternatives hold moments
+  another annotator would have contested. The pairs of M-S34 show how often a second annotator differs there (M-S57
+  (c)).
+- *Falsifier.* A reliability value published under one outcome only, or without the contested share; a share assigned to
+  a recorded reading; a claim that masses can be read as frequencies that stands on a table over contested moments
+  alone.
+
+- Research. As M-S54; N-236 names this check (*"The mass of rival readings checked against where annotators disagree, as
+  well as against held-out annotations"*, the row's own summary).
+
+**M-S57. Beside reliability, the mass is graded as an ordering, by the agreement at stated coverages; and the rivals are
+graded for whether they carry the ground truth's reading where the principal reading does not.**
+- (a) *Agreement at coverage.* On one axis, per corpus, the moments are ordered by their principal value mass, highest
+  first. For each of a declared set of coverages (shares of the graded duration), the agreement share over that
+  most-confident share of the duration is published, as a curve. It uses the order of the masses and not their values.
+- (b) *It is not a rule for declining.* The decided method declines nothing over sounding music (M-S17). The curve shows
+  what agreement a rule that declined below some mass would keep at each coverage, which is the first of convention 6's
+  two quantities; it adopts no such rule.
+- (c) *Mass where annotators differ.* The mean principal value mass, weighted by duration, is published over the
+  contested and over the uncontested moments, with the difference and its uncertainty range, pieces paired (M-S18 (c)).
+  Where a pair of annotations is held (M-S34), the same is formed over the moments where the two annotations differ and
+  where they agree, on that pair's corpus.
+- (d) *Rival recall.* Over the duration where the principal value disagrees with the ground truth's main reading: the
+  share of that duration on which the main reading's value has a value mass above zero; the mean of that mass; and the
+  share on which it is the second highest value mass at the moment. The same over the duration where the principal value
+  agrees with no recorded reading. The withheld mass is published with it (M-S54 (c)).
+- (e) *Uncertainty.* Each value with its range from resampling works (M-S18).
+- *Defense.* (a) A mass that is not calibrated can still order moments well or badly, and that is a property of its own:
+  a table can be reliable in every bin while the masses tell right moments from wrong ones poorly, and the reverse
+  [THEORY: elementary]. Machine learning describes a classifier that may decline by its risk at a stated coverage
+  (MD2-Q3-C25, C26, as M-S17's defense cites them [relayed]). (b) M-S17 and convention 6 [checked]. (c) is the check the
+  research routes as N-236. A mass that does not fall where the record holds two readings, or where two annotators
+  differ, does not carry the uncertainty it is published as. (d) The charter publishes the rivals with their mass so
+  that a ruled-out reading is kept and not dropped (#12; L2-S40's defense), and #15 asks that the carry be verified as
+  well as the winner; rival recall shows whether the published rivals contain the reading the annotation holds. Academia
+  found that the alternatives recorded in the data are split off or carried along in the code it read but not used in
+  scoring (MD5-Q5-C23, C24), so no published practice exists to follow.
+- *Source class.* Derived from M-S17, #12 and #15; (a)'s form is the general practice M-S17 cites.
+- *Status.* Derived; not yet checked by a fresh reader; not ratified.
+- *Premise.* The order of masses across working spans means something (M-S54 (e)). **False-negative path:** as M-S55's
+  first path. *For (d):* at an effort setting below the top one, a ground-truth value with no published mass may have
+  been withheld and not ruled out; rival recall is therefore stated with the withheld mass, and compared between
+  versions only at one effort setting.
+- *Falsifier.* An agreement at coverage read as a declining rule of the decided method; a rival recall published without
+  the withheld mass and the effort setting; (c) formed unpaired.
+
+- Research. As M-S54.
+
+**M-S58. Events that have a place are checked by matched-event reliability, on the matching the second portion already
+defines; and the harmonic rhythm's expected counts are set against the ground truth's counts.**
+- (a) *Which events.* The phrase ends and phrase beginnings (M-S47) and the cadence places (M-S48) of L3's principal
+  readings, each with the mass L3 publishes for it (L3-S32, L3-S34). How the mass of one phrase end is formed from the
+  masses of the phrase readings was not read by this sitting, and is to be checked at L3-S35 before a table is formed
+  [reading].
+- (b) *The table.* The events are sorted into M-S55 (a)'s mass bins by their mass. At each tolerance of M-S47, per
+  corpus, for each bin: the number of events, their mean mass, and the share of them matched to a ground-truth event by
+  M-S47's procedure (M-S48's for cadences). The calibration gap is formed as in M-S55 (c), with a bin's share of the
+  events in place of its share of duration. Events are counted, not weighted by duration, as in the second portion.
+- (c) *Both masses.* L3 publishes such an event with two masses, its mass given L2's principal reading and its mass over
+  L2's published readings (L3-S34). A table is formed for each, named as L3 names them.
+- (d) *Only where precision is graded.* The table needs an unmatched event of the analysis to count against it, so it is
+  formed against DCML annotations only. Against RomanText's `||` and `Form:` lines the second portion grades recall
+  alone (M-S47 (f), M-S50), and no table is formed [reading: from §0's terms and the two statements' opening sentences,
+  not their full text].
+- (e) *The cadence's type.* Once a type share is computed (M-S49 (e)), the same table is formed over the pairs matched
+  by place, sorted by the mass of the analysis's type, the outcome being that the types agree.
+- (f) *Missed events.* For each ground-truth event that no event of the principal reading matches: whether an event of a
+  published rival reading lies within the tolerance, and the largest mass among such events. Published as counts per
+  corpus, with the unaccounted mass (L3-S34).
+- (g) *Status.* Until L3's model is fitted every L3 decision is provisional (L3-S33). A table formed before that is
+  published with that status and supports no claim about L3's masses.
+- (h) *The expected counts.* Beside M-S53 (a)'s boundary ratio, the *expected-count ratio*: the sum over the bars of the
+  expected count of boundaries (L3-S31) divided by the ground truth's number of boundaries, for all boundaries and per
+  change class, with the unaccounted mass L3-S31 publishes; and the mean over the bars of the expected count less the
+  ground truth's count.
+- *Defense.* Academia found no music study, on scores or on audio, that checks the calibration of event probabilities
+  when the place may be slightly off (MD5-Q5-C42, its own bounded search); cadence detection is graded by F1 on the
+  notes, onsets or beats of the arrival, with no calibration (MD5-Q5-C43, C44). The nearest practice is the calibration
+  of object detectors: a detection is a true positive when its class matches and its overlap with a reference passes a
+  predefined threshold [checked: Küppers and others 2020, PDF p. 3], and confidence is then calibrated against the
+  precision so defined (MD5-Q5-C49). A match within a tolerance is that overlap test in one dimension [reading], and
+  M-S47 already defines the match, so one procedure serves the agreement values and the reliability table (#6). (c) Both
+  masses are published facts, and #15 asks for the full output surface. (h) L3-S31 publishes the expected counts as the
+  harmonic rhythm's uncertainty [checked]; an expectation that runs above or below the ground truth's counts across a
+  corpus is the plainest sign that the boundary masses are too high or too low.
+- *The alternative not taken.* Meteorology builds reliability diagrams on a neighborhood in time, in which the outcome
+  is the observed fraction inside the window and not a yes or no at the exact point [checked: Duc, Saito and Seko 2013,
+  PDF p. 14]; Academia proposes it for cadences (MD5-Q5-C54 (b)). It needs, at each position, the mass that some event
+  lies within the window. Events at neighboring positions come from different readings and are not exclusive, so that
+  mass cannot be summed from the events' own masses; it needs the whole readings, and the mass beyond the ranked list
+  would be unaccounted [THEORY: elementary probability; the same limit L3-S31 states for a count's distribution]. It is
+  recorded as the better alternative if whole readings are used, not taken here (OQ-M25).
+- *Source class.* Derived from M-S47, M-S48 and L3-S31 to L3-S34; the form is transferred from the calibration of
+  detectors, outside music.
+- *Status.* Derived; not yet checked by a fresh reader; not ratified.
+- *Premise.* The principal reading's events have masses spread over the range. **False-negative path:** masses that all
+  lie near one, so that the lower bins are empty and the table says nothing about low masses; the table's counts show
+  it. *Insulation:* the table sees the analysis's events only, so an analysis that publishes few events, each rightly
+  placed, looks reliable while missing most of the ground truth's; M-S47's recall and (f) stand beside it for that
+  reason.
+- *Falsifier.* A table formed against an annotation for which only recall is graded; a table of one of the two masses
+  published as the other; a table formed before L3's fit and published without its status.
+
+- Research. As M-S54.
+
+**M-S59. Where the values of this portion stand: test pieces only; a reliability map is a fitted value; of these values
+the bar-count share alone can stop the adoption of fitted weights; the harmonic rhythm has a measurable ceiling and the
+calibration values have none.**
+- (a) *Test pieces, and the map.* Every value of M-S52 to M-S58 is graded on pieces that helped fit nothing (M-S19). The
+  masses depend on L2's tables, weights and divisor and on L3's weights, all fitted. A reliability map (L2-S40), when
+  one is fitted, is itself a fitted value (M-S19 (a) names it [checked]): it is fitted after the weights and the divisor
+  are frozen, on pieces declared before the fit, and the tables of M-S55 are published on the test pieces before and
+  after it. On which pieces it is fitted, and what form it has, are not ruled (OQ-M21).
+- (b) *The stop on fitted weights.* The bar-count share (M-S53 (b)) is an agreement value with an uncertainty range, so
+  it is among the values whose fall beyond that range stops the adoption of L2's fitted weights (the chapter's banner).
+  The boundary ratio, the two overlaps, the tables, the calibration gaps, the log scores, the curves and the counts are
+  reported beside it and stop nothing [reading: the widening names agreement values; whether a calibration value should
+  stop a fit is OQ-M23]. A fit after which a calibration gap rises beyond its uncertainty range is reported as a finding
+  (#15).
+- (c) *The ceiling of the harmonic rhythm.* The values of M-S53 are functions of the labels, so for each pair of M-S34
+  they are formed with the compared side in the analysis's place, by chapter 4's rules, and the analysis's values are
+  read against them as M-S38 sets. For TAVERN this stands under OQ-M7, as every value from that pair does. For the
+  sonata pairs the two sides are written under different standards, whose paces differ (M-S52 (g)), so that pair's
+  values show the standards' difference and are declared so (M-S34, role (3)). Until they are measured, the values carry
+  M-S10's declared bound.
+- (d) *No ceiling for the calibration values.* No annotation carries a mass, so two annotations cannot be compared on
+  one. Each reliability value stands on an agreement outcome, which carries M-S10's bound; what the pairs give is M-S57
+  (c).
+- (e) *Per corpus.* Every value is published per corpus (convention 5). A reliability claim holds for the repertoire of
+  the test pieces it was measured on (M-S19 (d)); `FRAMEWORK.md` §8.3 places style in calibration [checked at its
+  heading, line 976, only], so reliability is expected to differ between repertoires [reading].
+- (f) *The conventions.* None of the ten states a rule on the harmonic rhythm or on the calibration of a mass [checked:
+  lines 175 to 313, read whole by this sitting; the word *calibration* stands there in the name of a report, line 201].
+- *Source class.* Derived from M-S10, M-S19, M-S20 (b) as widened, and M-S31 to M-S38.
+- *Status.* Derived; not yet checked by a fresh reader; not ratified.
+- *Premise.* M-S38 and the statements of chapter 4 it stands with apply to the values of M-S53 without change.
+  **False-negative path:** a chapter 4 rule written for shares of duration that does not carry over to a ratio or an
+  overlap. Chapter 4 was read by this sitting at M-S34's opening and through M-S51 (d) only, so (c) is to be checked
+  against M-S31 to M-S38 by the fresh reader [reading].
+- *Falsifier.* A value of this portion graded on a piece that helped fit L2's or L3's values or a reliability map; a
+  calibration value read against a ceiling; a value of M-S53 read against a ceiling measured under another standard as
+  if it were its own.
+
+### C5.21 Open questions the third portion hands on
+
+- **OQ-M20 (M-S56 (e), (f); M-S15; L2-S38).** Which outcome and which moments carry the claim that masses can be read as
+  frequencies, and which outcome a reliability map is fitted to. Derived here: the acceptable outcome for the map, and
+  the claim read on the uncontested moments first. A choice for the user; it changes no algorithm of the analysis until
+  a map is fitted.
+- **OQ-M21 (M-S59 (a); L2-S40; the entry beside L2-S38).** On which pieces a reliability map is fitted, in what order
+  after the divisor, and what form it has. The ruling on the divisor names music *"not used in fitting the weights or in
+  evaluation"*; nothing read here says the same for the map. An L2 question for the user.
+- **OQ-M22 (M-S54 (e); M-S55, premise; L2-S40).** Whether masses from different working spans can be pooled. L2-S40
+  allows comparison within one working span's publication only. The tables of M-S55 test the pooling in the aggregate;
+  whether they are also to be formed by kind of working span (its length, its number of rivals) is not decided here.
+- **OQ-M23 (M-S59 (b); M-S20 (b) as widened).** Whether a calibration value, or an overlap of M-S53, should be able to
+  stop the adoption of fitted weights. The widening as ratified names agreement values; this portion follows it.
+- **OQ-M24 (M-S53 (e); L3-S30).** Whether the durations L3 publishes per phrase unit are graded per phrase unit where
+  the ground truth writes phrase marks (DCML), using the units M-S47 matches. Not taken here.
+- **OQ-M25 (M-S58, the alternative not taken; L3-S31, L3-S34).** The window form of event reliability, which needs whole
+  readings.
+
+### C5.22 Comparison with today's measurement design (written after the statements)
+
+Read for this comparison, after §C5.20 was written: a search of the tracked tools (`tools/*.py`, `tools/audit/*.py`),
+`docs/precision_metric_design.md`, `docs/rules/gate_and_preset_policy.md` and `src/composing/` for *harmonic rhythm*,
+and of `tools/*.py` and the two documents for *ECE*, *reliability* and *calibrat*; the docstrings of
+`tools/c1_reliability.py`, `tools/calibration_fit.py` and `tools/conformal_check.py` (lines 1 to 42 of each), with the
+lines of the first two that a search for their bins, their ECE, duration and split printed; and the six lines of the
+gate policy the search printed. Nothing read here changed a statement above.
+
+1. **The harmonic rhythm.** The search found no tool that grades harmonic rhythm against an annotation. The words stand
+   in three generators under `tools/audit/` (not read), in the gate policy as the name of a legacy code path (line 89),
+   and in source and test files of `src/composing/` (seen at the listing only; `analysis/region/harmonicrhythm.h` among
+   them). `docs/precision_metric_design.md` does not hold them. So M-S52 and M-S53 have no counterpart in today's
+   measurement design, as far as a search for those words reaches [checked: the search].
+2. **Reliability.** Today a read-only measuring tool measures *"empirical correctness as a function of PUBLISHED
+   confidence"* per layer, decision and preset against the human ground truth, weighted by duration on today's unit for
+   the key and chord rows, in *"10 equal-width bins on [0,1]"*, and forms an ECE over the non-empty bins weighted by the
+   bins' weight [checked: `tools/c1_reliability.py`, lines 2 to 7, 73 and 116 to 118]. That is the form of M-S55 (b) and
+   (c), arrived at here without sight of it. Four differences: it grades the earlier pipeline's confidences (margins
+   brought into the unit range, and composites), not the masses of readings; it has one outcome per row and no pair of
+   outcomes or contested set (M-S56); no uncertainty range was seen at the lines read; and its phrase and cadence rows
+   are matched at one tolerance of a quarter note (*"±480"*) on what it calls *"16 dev beds"*, where M-S58 uses M-S47's
+   tolerances.
+3. **Maps.** A second tool fits monotone maps from a published confidence to empirical correctness, *"isotonic
+   regression is the default"* and a sigmoid only under a stated condition, *"FITTED on the fitting split (registry),
+   VALIDATED on the held-out split. The held-out post-map ECE is the honesty number"*; one style setting is given no map
+   because none of its music was in the fit [checked: `tools/calibration_fit.py`, lines 2 to 21]. This bears on OQ-M21:
+   today's design has a form and a split for such maps, for the earlier pipeline's confidences. Whether its split
+   registry is made by work (M-S19 (c)) was not read.
+4. **Declining.** A third tool compares two ways of choosing a threshold for declining at declared target levels,
+   *"MEASUREMENT / VERDICT MATERIAL ONLY. Nothing adopted"* [checked: `tools/conformal_check.py`, lines 2 to 16]. M-S57
+   (a) and (b) publish the curve such a choice would be read from and likewise adopt no rule.
+5. **The conventions.** None of the ten states a rule on the harmonic rhythm or on the calibration of a mass (M-S59
+   (f)). Outside the conventions passage the gate policy names a reliability report (line 351) and a calibration
+   rebaseline report (lines 135 and 327); neither was read.
+
+### C5.23 Audit questions set aside by the third portion
+
+Three questions for the audit. (1) From §C5.22: whether `tools/c1_reliability.py`, `tools/calibration_fit.py` and
+`tools/conformal_check.py`, with the fitted maps and the split registry they name, which measure and map the earlier
+pipeline's confidences, may stand beside M-S54 to M-S58 as diagnostics, are rebuilt on the masses, or are retired with
+that pipeline. (2) From the conventions passage, set aside as the blind-derivation rule says: the tool, function and
+report names inside it (`compare_rn._our_key_tonic`, `compare_rn._our_key_ident`, `robust_stop_diff.py`, and the reports
+named at its lines 198 and 201). (3) From §C5.22 item 1: whether the legacy code path the gate policy names at line 89
+and `src/composing/analysis/region/harmonicrhythm.h` produce anything L3-S30 does not define, for the comparison of the
+code with L3-S30.
+
+### C5.24 The fresh-reader check of the third portion
+
+Not yet made. The portion goes to a fresh reader, given only §C5.19 to §C5.23, the statements they cite, Academia's
+answer to question 5 with its saved sources, the census of alternatives with its script and the ten conventions, before
+any ratification question is put (the standing file §1 item 24). Three places are marked in the text for that reader:
+M-S54's premise (L2's rival forms, read at the statements only), M-S59's premise (chapter 4, read at M-S34's opening
+only), and the readings of L3-S4 and of the Temperley percentages, both relayed.
