@@ -190,7 +190,7 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **type share** | At each tolerance, over the pairs matched by place (M-S48): the matched pairs whose types agree, divided by all matched pairs, the DCML type against the analysis's type, a matched pair with no type from the analysis counted as a disagreement. Which of the analysis's types is compared is M-S49 (e)'s: a DCML vocabulary declared at L3, compared by identity; until that L3 act is applied, the types are published beside each matched pair as counts and no type share is computed (statement M-S49 (a), (d), (e)). |
 | **authentic-merged type share** | The type share's comparison made with PAC and IAC read as one authentic type; published beside the type share, never in its place, and computed only when the type share is (statement M-S49 (c), (e) and its defense). |
 | **right place, wrong type** | A pair matched by place (M-S48) whose types do not agree; the count of such pairs is published at each tolerance (statement M-S49 (a)). |
-| **section beginning** | What a RomanText `Form:` line gives: a section beginning inside the measure it stands before, the line's text kept as the section's name; a line before the measure that holds the piece's first moment is not counted. In the TAVERN conversions, only the first `Form:` line naming the theme or a given variation is read as one: a reading, read at one pair, on which no figure rests until all 27 pairs are counted (statement M-S50 (a), (f)). |
+| **section beginning** | What a RomanText `Form:` line gives: a section beginning inside the measure it stands before, the line's text kept as the section's name; a line before the measure that holds the piece's first moment is not counted. In the TAVERN conversions, only the first `Form:` line naming the theme or a given variation is read as one: a reading, read at one pair and counted on all 27 (statement M-S50 (a), (f)). |
 
 ---
 
@@ -3430,16 +3430,22 @@ reading, its naming scheme not chosen and every name UNESTABLISHED until measure
   338 files; Academia counted 3,262 in 339 (MD5-Q3-C32), and the difference is not traced. RomanText has no cadence
   syntax; 73 files name a cadence in a `Note:` line, which the format paper says is *"for the analyst's reference only
   and not processed as part of the harmonic analysis"* [checked: `q3-tymoczko-et-al-2019-romantext-format.pdf`, p. 5].
-  The 27 TAVERN pieces held with two annotators' files (`analysis.txt` and `analysis_B.txt`) all write `||` in both
-  files (the census); that both files write `Form:` lines follows from all 58 files of the folder holding them carrying
-  one, and was read in one pair. Whether BCMH's files write `||` is not established: the census has no split by source
-  (finding 12 of §C5.18). The census file carries no commit of the clone (#16); the clone stands at `aa7539f1cf`
-  [checked: its `HEAD`, 2026-12-11], the commit M-S32 records, while Academia counted at `1c61fe41…`. Academia's count
+  The 27 TAVERN pieces held with two annotators' files (`analysis.txt` and `analysis_B.txt`) all write `||` and
+  `Form:` lines in both files [checked: `census_tavern_pairs_chorales_2026_12_11.tsv`, from
+  `census_tavern_pairs_chorales.py` beside it, part 1]. Of the Bach chorales, the native `analysis.txt` files write `||`
+  in all 371 (2,028 times), and the 100 files translated from BCMH (`analysis_BCMH.txt`) write neither `||` nor `Form:`
+  [checked: the same file, part 3]; BCMH's own `**harm` spines, from which it is graded (M-S32 (b)), are not read by
+  that census (M-S51 (d)). The first census file carries no commit of the clone (#16); the clone stands at `aa7539f1cf`
+  [checked: its `HEAD`, 2026-12-11, and the first line of the census of the pairs and chorales], the commit M-S32
+  records, while Academia counted at `1c61fe41…`. Academia's count
   at that commit matches the census's `||` figures exactly (4,758 in 559 of 1,663 files, MD5-Q3-C74) [checked: the
   claim's row], so the commit does not explain its other count, 557 files with `||` and 75 naming a cadence in 1,662
   files (MD5-Q2-C74), which counted `||` with a space on each side [checked: the claim's row]: the counting method is
   the candidate cause there. The commit stays a candidate cause of the `Form:` difference above only [reading]. The census's 1,663 files include the clone's two files under
-  `Tests`.
+  `Tests`. With the commit stamped and `Tests` left out, the census of the pairs and chorales counts 1,661 analysis
+  files, `||` 4,755 times in 558 of them, and `Form:` lines 3,248 times in 337 [checked: its part 4]; the difference
+  from the figures above is the two files under `Tests` [relayed: checked by the session that wrote the script,
+  `records/cowork/progress.md` of 2026-12-11].
 - *What the TAVERN conversions' `||` and `Form:` lines are* [checked: both files of
   `Variations_and_Grounds/Mozart,_Wolfgang_Amadeus/_/K025`, each read whole; the TAVERN paper, printed pp. 730 and 731;
   the format paper, p. 5; the census]. In K025 the two encoders' files carry the same 24 `Form:` lines and the same `||`
@@ -3456,12 +3462,28 @@ reading, its naming scheme not chosen and every name UNESTABLISHED until measure
   a2*) name phrases. In the folder holding the pairs, 2,205 of 2,206 `||` end a measure line (the census), so these
   `||` stand at barlines, where the phrase files were cut; in K025 the theme opens with a chord at m0 beat 2.5, and
   several blocks end with a chord at beat 2.5 before their `||` (m5, m17), which may be the next phrase's upbeat
-  [reading]. The census's 2,298 `Form:` lines in that folder's 58 files are about twice the paper's 1,060 phrases
-  [reading: consistent with one line per phrase in each file of a pair; the four files outside the pairs not
-  separated]. Academia's *"two independent phrase segmentations"* (MD5-Q3-C45) is not borne out by the held conversion
-  of K025, which carries one shared division; whether the originals hold two divisions belongs to OQ-M7 [reading]. The
-  other 26 pairs are not read and are to be counted before a figure rests on any of this; the converter's code was not
-  read.
+  [reading]. Academia's *"two independent phrase segmentations"* (MD5-Q3-C45) is not borne out by the held conversion
+  of K025, which carries one shared division; whether the originals hold two divisions belongs to OQ-M7 [reading].
+  *Counted on all 27 pairs* [checked: `census_tavern_pairs_chorales_2026_12_11.tsv`, parts 1 and 2, and
+  `listing_tavern_pairs_2026_12_12.txt`, from `listing_tavern_pairs.py`, both beside the first census; the TAVERN paper,
+  Table 1, printed p. 729]. Each side writes 1,067 `||` and 1,110 `Form:` lines. In 23 pairs the two files carry the
+  same `||` and the same `Form:` lines at the same measures. In four (WoO 66, WoO 72, WoO 76 and K613) they differ: each
+  side has 4 `||` the other lacks, each one measure from a `||` of the other side or with none there, and 2 `Form:`
+  lines one measure from the other side's (*Variation 8 e* in WoO 72, *Variation 2 a* in WoO 76). Where both files place
+  a `Form:` line at one measure, its text is the same. So 1,063 of each side's 1,067 `||` and 1,108 of its 1,110 `Form:`
+  lines coincide: one division but at these places, whose origin, the annotators or the conversion, belongs to OQ-M7
+  [reading]. On each side, 16 blocks after a file's first begin without a `||` closing the block before (in 8 pairs on
+  side A and 6 on side B; 8 and 10 of them in WoO 66, before its *Variation N d* lines), so K025's pattern, every block
+  but a piece's last ending at a `||`, holds in 19 pairs on side A and 21 on side B. Of each side's 1,110 `Form:` lines,
+  301 are the first to name the theme or a given variation and 809 name one named before; none names neither. The 301
+  equal one theme plus Table 1's count of variations in 26 of the 27 pieces; in K501 the held files name the theme and
+  variations 1 to 5, where Table 1 lists 12 variations [checked at the file's object], not traced (OQ-M7). One first
+  line does not end in *a*: *Variation 8 b* in K613, which stands directly after variation 7's closing `||`. The 1,110
+  lines per side exceed the paper's 1,060 phrases by 50, so the lines do not stand one to one with the dataset's phrase
+  files (K501 names *Variation 5 e* twice [checked at the file's object]); the cause is not traced (OQ-M7). The folder's
+  four other files, Bach's *Crucifixus* and the chaconne of the partita BWV 1004 and Purcell's Z730 and Z807, are not
+  TAVERN conversions: their 78 `Form:` lines (*Iteration 3*, *Ground*, *Major*) name no theme or variation. The
+  converter's code was not read.
 - *What the `Form:` lines name* [checked: a listing of the lines per folder of the clone, by this sitting]: sonata and
   rondo sections in the piano sonatas and quartets (*exposition*, *second theme*, *development*, *rondo A*, with case
   and wording varying), verses, introductions and codas in the songs, *chorale* once at the start of a chorale, and in
@@ -3776,14 +3798,16 @@ L3-S24's naming scheme is chosen.**
 - (e) *Mixed grain.* The held `Form:` lines name sonata and rondo sections, verses, and the parts of a theme or a
   variation (§C5.13); the last are close to the grain of phrases. Values are published per source and per folder of the
   corpus, never pooled without that split (convention 5) [reading].
-- (f) *The TAVERN conversions* [checked at K025, read whole; reading for the other 26 pairs, to be counted; §C5.13].
-  Their `Form:` lines mark the dataset's phrase files, and every block they open but a piece's last ends at a `||`. The
+- (f) *The TAVERN conversions* [checked at K025, read whole, and counted on all 27 pairs; §C5.13]. Their `Form:`
+  lines mark the dataset's phrase files, though not one to one, and every block they open but a piece's last ends at
+  a `||` in 19 pairs on side A and 21 on side B, 16 blocks per side not (§C5.13). The
   first `Form:` line naming the theme or a given variation (*Theme a*, *Variation 1 a*) is read as a section
   beginning, that of the theme or the variation, which the format paper names as a section label; the other lines
   (*Theme b*, *Variation 1 a2*) name phrases and enter no section value, being graded, if at all, as RomanText phrase
-  boundaries under M-S47 through their `||` [reading, pinned for the folder with M-S3 (e); a reading that carries a
-  decision, listed for ratification]. The file graded is the one M-S47 (c) names. How many of the census's 2,298
-  `Form:` lines in that folder fall in each class is counted before any figure (§C5.18).
+  boundaries under M-S47 through their `||` [reading, pinned for the 27 pairs' files with M-S3 (e); a reading that
+  carries a decision, ratified with the portion (the rulings log, 2026-12-11, 21:08)]. The file graded is the one
+  M-S47 (c) names. Of each side's 1,110 `Form:` lines, 301 are first lines and 809 other lines; none is of neither
+  class (§C5.13). The folder's four other files are not TAVERN conversions; their `Form:` lines are read under (a).
 - *Defense.* Section boundaries in sonata form have been graded within three measures, with an exact or one-measure band
   reported apart (MD5-Q3-C23, C24) [relayed], and the top level of a structure annotation within one bar (MD5-Q3-C21)
   [relayed]; the measure is the finest grain the line itself states. Hierarchies are scored per level or with the levels
@@ -3810,14 +3834,19 @@ pair carries the marks on both sides and declared absent where none does.**
   nothing.
 - (c) *What L3's weights are fitted to is not decided here.* The L3 ruling on L3-S14 carries the point as *"not
   raised"*; it is an L3 question (OQ-M17).
-- (d) *The ceiling, by M-S34's roles* (findings 3 and 4 of §C5.18). **C (2), TAVERN:** in K025, read whole, the two
-  encoders' files carry the same `||` and `Form:` lines, the dataset's one division into phrase files, held only as
+- (d) *The ceiling, by M-S34's roles* (findings 3 and 4 of §C5.18). **C (2), TAVERN:** the two encoders' files carry
+  the same `||` and `Form:` lines in K025, read whole, and in 22 of the other 26 pairs, and in the remaining four all
+  but 4 `||` and 2 `Form:` lines per side (§C5.13): the dataset's one division into phrase files, held only as
   *When in Rome*'s automated conversion (M-S32 (b), whose comparison with the originals, OQ-M7, comes before any figure)
-  [checked at K025; reading for the other 26 pairs, to be counted]; agreement on those marks would be that division read
+  [checked: K025 and the count on all 27 pairs]; agreement on those marks would be that division read
   twice, so TAVERN gives no measured ceiling for these values. **C (1), the chorales:** the native analyses are RomanText
-  and BCMH is graded from its own spines (M-S32 (b)); whether either side writes a phrase or section mark the other side
-  also writes is not established (§C5.13), so no chorale ceiling is claimed, and a chorale value is never read against
-  TAVERN's (M-S34's falsifier). **C (3), the sonata pairs:** the DCML side writes phrase marks and cadence labels, the
+  and BCMH is graded from its own spines (M-S32 (b)). The native files write `||` in all 371 chorales and BCMH's
+  translated files none (§C5.13). In the one spine file read, chorale 001, no mark of RomanText's or DCML's kind stands,
+  and 3 of the 6 harmony labels on chords whose four voices carry a fermata carry the fermata sign `;` [checked:
+  `tools/BCMH_dataset/annotated/chor001_rev.krn`, read whole]: a pause sign, a mark of another kind than `||`, which
+  gives no ceiling (this statement's falsifier) [reading]; the other 99 spine files are not read, and what `;` on a
+  harmony label means belongs to M-S35 (d)'s pinned reading. So no chorale ceiling is claimed, and a chorale value is
+  never read against TAVERN's (M-S34's falsifier). **C (3), the sonata pairs:** the DCML side writes phrase marks and cadence labels, the
   other side RomanText or BPS; marks of different kinds on the two sides give no ceiling (this statement's falsifier),
   and whether any two sides write the same kind of mark is not established [reading]. So every value of this portion
   has no measured ceiling and carries M-S10's declared bound (OQ-M15).
@@ -3920,5 +3949,11 @@ file at blob `f348a73243…`). Each was checked at its object by the session sta
 were adopted on 2026-12-11, 21:01, as alternative B of the ratification surface
 (`ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md`; the rulings
 log), and entered by the edit list `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_2026_12_11.md`,
-which also moved this portion's terms to §0. **Not yet done:** the TAVERN reading counted on all 27 pairs, with the two classes of `Form:` line and BCMH's
-`||` per source.
+which also moved this portion's terms to §0. **Counted since:** the TAVERN reading on all 27 pairs, with the two classes of `Form:` line, and BCMH's
+`||` per source, by `records/cowork/measurement_design_ch5/census_tavern_pairs_chorales_2026_12_11.tsv`, with the
+listing `listing_tavern_pairs_2026_12_12.txt` beside it. The counts did not bear out three descriptions written from
+K025: that the two files of a pair are the same, that every block but a piece's last ends at a `||`, and that the
+`Form:` lines stand one to one with the phrase files. The user saw them on 2026-12-12 and said to continue (the
+rulings log, 2026-12-12, 09:50); the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_census_2026_12_12.md` corrects them in
+§C5.13, M-S50 (f) and M-S51 (d), enters the counts, and changes none of the portion's decisions [reading].
