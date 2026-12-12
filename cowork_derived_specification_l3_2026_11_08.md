@@ -67,7 +67,7 @@ tonality; *bar* is the metric unit; bare *score* is a musical score, and the num
 | **Establishment status** | The status every published item carries: *notated*, *computed*, *provisional* at L1 (IC-L1 S-52), and on L2's items (L2-S45). This file adds the L3 values at L3-S33. |
 | **Read-off fact (a view)** | An L3 fact computed from facts L2 has already decided. Nothing new is decided in computing it. The charter's example is the chord symbol. |
 | **L3 decision** | An L3 fact that is not fixed by L2's facts and that L3 settles among rivals. The charter's case is the phrase reading: where phrases end, at a notated cue or not, and how phrases group into sections. (was: "which notated phrase evidence marks a phrase end, and how phrases group into sections."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) |
-| **Phrase end** | The last moment of a phrase as L3 decides it, given as a position in the record (a change point or span edge). |
+| **Phrase end** | The position in the record at which L3 publishes the end of a phrase as L3 decides it: the start of the phrase's last slice (a change point, or the working span's start edge), except at an elided phrase boundary, where it is the elided position (L3-S10, L3-S11). (was: "The last moment of a phrase as L3 decides it, given as a position in the record (a change point or span edge)."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-11, 19:32 (the instant) and 21:01 ("B", the wording); wording ratified there, 21:01) |
 | **Cadential arrival** | The position at which the final harmony of a cadential progression begins. It lies at or before the phrase end it closes, and need not coincide with it (L3-S10). |
 | **Elided phrase boundary** | A position that is both the cadential arrival closing one phrase and the beginning of the next phrase. |
 | **Section** | A run of consecutive units of the phrase reading (phrases, and the stretches between them, L3-S12) that L3 publishes as a unit of the grouping. Sections nest as L3-S22 states. (was: "A group of consecutive phrases that L3 publishes as a unit of the grouping. Sections may nest."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_d_sitting.md, Ruling 3; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.1, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 1) |
@@ -116,7 +116,7 @@ recorded here; the derivation's §7 repeats them, with three more (§5 below). (
    (L3-S34); a view read at a position an L3 decision fixes also carries that decision's uncertainty,
    its mass composed with L3's phrase readings (L3-S34, as face (g) Ruling 1 of the L3 ratification act
    amended it); and a decision adds uncertainty of its own (L3-S35). (was: "Face (g) therefore splits in two: a view inherits all its uncertainty from L2 (L3-S34), and a decision adds uncertainty of its own (L3-S35)."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1; staleness fix shown, ratification_surfaces/cowork_l3_ratification_surface_11_closing_part_1_2026_11_29.md §3.4, recorded at records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_surface_11_part_1_sitting.md, Ruling 1 item 4)
-2. **A phrase end and a cadential arrival are two positions, not one.** Face (b) asks where a phrase
+2. **A phrase end and a cadential arrival are published as two positions, which may coincide (L3-S10, L3-S11).** (was: "two positions, not one."; staleness fix, not shown, under the user's rule of 2026-09-22; records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_2026_12_11.md, Edit 22) Face (b) asks where a phrase
    ends and face (c) asks for the cadence. The charter's alignment rule couples the two. Exemplar 1
    places a cadence label at one chord and the phrase-end sign at a later one (bars 11 and 12, and
    again at bars 56 and 57), while exemplar 3 writes both on one chord. This is written
@@ -377,9 +377,10 @@ chords and decides no tonality.** (was: "L3 does not publish a pivot label (*thi
 
 **L3-S8. The phrase reading is an L3 decision. For the working span, L3 decides a partition into
 grouping units (L3-S12) whose boundaries are positions in the record, and publishes the principal
-partition with its rivals and their mass. Every change point and both span edges are candidate phrase
-ends. No item of evidence forces or forbids a phrase end, and an absent flag is never read as an
-absent phrase end.**
+partition with its rivals and their mass. Every change point and both span edges are candidate
+boundaries of the partition's units, and the end of each phrase is fixed by the boundary that closes
+it, as L3-S10 states. No item of evidence forces or forbids a phrase end, and an absent flag is never
+read as an absent phrase end.** (was: "Every change point and both span edges are candidate phrase ends."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-11, 21:01 ("B"), documentation only; wording ratified there)
 - *Defense.* The charter: *"Where phrases end, at a notated cue or not, and how they group into
   sections, is decided here, because the decisive further evidence is cadential"* [RULED — charter, L3]. (was: "*"Which of those are phrase ends, and how they group into sections, is decided here, because the decisive further evidence is cadential"*"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) Every
   published fact carries its own mass, and there is no separate uncertainty layer [RULED — charter,
@@ -416,7 +417,7 @@ absent phrase end.**
 
 - Research. Confirmation: N-92 (a). Alternative path or building block: N-77, N-279.
 
-**L3-S9. The evidence bearing on a phrase end at a candidate position p falls into five families.** (was: "four families"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2)
+**L3-S9. The evidence bearing on a candidate unit boundary at position p, and so on the end of the phrase that boundary would close (L3-S10), falls into five families.** (was: "The evidence bearing on a phrase end at a candidate position p falls into five families."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-11, 21:01 ("B"), documentation only; wording ratified there) (was: "four families"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 2)
 (i) **L1's notated evidence at and near p:** the boundary flags with their scope (FERMATA,
 REST-BEGINS by voice, ALL-SILENT, REPEAT, BAR-LINE with its type, TIME-SIGNATURE-CHANGE,
 KEY-SIGNATURE-CHANGE, BREATH-MARK, CAESURA, TEMPO-CHANGE); the positioned marks list, including section
@@ -476,11 +477,13 @@ measurement repays them. (v) **Two further terms read off published facts:** the
 
 - Research. Confirmation: N-102 (b), N-293. Our current method rules otherwise, unmeasured: N-19. Alternative path or building block: N-249, N-61, N-102 (a). Candidate answer: N-85.
 
-**L3-S10. A phrase end and its cadential arrival are published as two positions. The phrase end is the
-last moment of the phrase as L3 decides it. The cadential arrival is the start of the L2 harmonic span
-that sounds at the phrase's last moment, when that span completes a cadential progression. The cadence
-is aligned to the phrase, never the phrase to the cadence. The arrival lies at or before the phrase end,
-and the two may be bars apart when the final harmony is prolonged.**
+**L3-S10. A phrase end and its cadential arrival are published as two positions, which may
+coincide; at an elided boundary they are the one position of L3-S11. The phrase end is the start of
+the last slice of the phrase as L3 decides it, except at an elided boundary, where it is the elided
+position (L3-S11). The cadential arrival is the start of the L2 harmonic span that sounds at the
+phrase end, when that span completes a cadential progression. The cadence is aligned to the phrase,
+never the phrase to the cadence. The arrival lies at or before the phrase end, and the two may be bars
+apart when the final harmony is prolonged.** (was: "A phrase end and its cadential arrival are published as two positions. The phrase end is the last moment of the phrase as L3 decides it. The cadential arrival is the start of the L2 harmonic span that sounds at the phrase's last moment, when that span completes a cadential progression."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-11, 19:32 (the instant) and 21:01 ("B", the wording); wording ratified there, 21:01)
 - *Defense.* The charter: *"the cadence is aligned to the boundaries so decided"* [RULED — charter,
   L3]. (was: "*"the span's boundaries come from the notated cues, and the cadence is aligned to them"*"; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_closing_sitting.md, Ruling 1, the closing surface's §4 item 3; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_second_edit_list_wordings_sitting.md, Ruling 5) A published chorale study took *"the cadential arrival (if
   any) as the last change of harmony at or before the fermata"*, with the arrival shifting to the strong
@@ -514,7 +517,8 @@ and the two may be bars apart when the final harmony is prolonged.**
 **L3-S11. An elided phrase boundary is published as one position that is both the arrival of the
 closing phrase's cadence and the beginning of the next phrase. In the partition, the arrival span
 belongs to the phrase it opens, and the closing phrase carries its cadence with an *elided* mark at
-that position.**
+that position. That position, the boundary the phrase model decided, is also the closing phrase's end
+(L3-S10), not the start of that phrase's last slice.** (added; records/cowork/rulings/cowork_rulings_log.md, 2026-12-11, 19:32 (the rule) and 21:01 ("B", the wording); wording ratified there, 21:01)
 - *Defense.* Exemplar 1 bar 42 carries `I|PAC}{`, the cadence of the development closing on the first
   chord of the recapitulation in F [FACT at the file]. The right hand runs in sixteenths through bar 41
   into the half-note F that opens bar 42, with no rest (lines 4040 to 4092 of the file) [FACT at the
@@ -530,8 +534,10 @@ that position.**
   where the closing phrase's cadential motion and the opening phrase's first gesture overlap over more
   than one slice. The single-position form records only the arrival. No staged case shows a longer
   overlap (OQ-L3-13).
-- *Falsifier.* CODE. **Observable:** grouping units at an elided cadence. **Decision rule:** falsified
-  if the arrival span is owned by both units or by neither, or if the closing phrase loses its cadence.
+- *Falsifier.* CODE. **Observable:** grouping units and published phrase ends at an elided cadence.
+  **Decision rule:** falsified if the arrival span is owned by both units or by neither, or if the
+  closing phrase loses its cadence, or if, in a reading that marks the boundary elided, the closing
+  phrase's end is published at any position other than the elided one. (was: "**Observable:** grouping units at an elided cadence. **Decision rule:** falsified if the arrival span is owned by both units or by neither, or if the closing phrase loses its cadence."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-11, 21:01 ("B"); wording ratified there)
   **Not falsified by:** a rival reading the position as an ordinary phrase end with no elision.
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_02_l3_phrase_units_sitting.md, Ruling 2).* Stands as derived.
   > L3-S11 and L3-S13 have no DIFFERS rows and stand as derived until ratified with their statements. *Discharged by records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_b_sitting.md, Ruling 1.*
