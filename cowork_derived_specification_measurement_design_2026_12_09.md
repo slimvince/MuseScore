@@ -3375,8 +3375,8 @@ harmonic rhythm and the calibration of the published uncertainty) is not written
 
 **Documentation and algorithm, kept apart** (finding 13 of §C5.18). These statements specify the measurement and change
 no algorithm of the analysis, with four points named. (1) M-S49 (e), ruled way 1 (the rulings log, 2026-12-11, 21:05),
-adds a fourth declared cadence vocabulary at L3, DCML's: an L3 act, changing what L3 publishes, by its own surface,
-ruling and edit list, not yet written; until it is applied, way 3 holds. (2) M-S51 (b), through
+adds a fourth declared cadence vocabulary at L3, DCML's: an L3 act, changing what L3 publishes, ruled 2026-12-12,
+17:45 on its own surface and entered by its own edit list. (2) M-S51 (b), through
 the widening of M-S20 (b) ratified with the first portion, lets this portion's agreement values stop the adoption of
 L2's fitted weights; it adds nothing to what the fit aims at. (3) M-S51 (a) applies M-S19's split by work to the fit of
 L3's own weights, which L3-S14 states as held out by piece; M-S19 (a) already covers every fitted value, and the point
@@ -3400,8 +3400,9 @@ progression"*, at or before the phrase end (L3-S10). An elided boundary is one p
 closing phrase's cadence and the beginning of the next phrase, the closing phrase carrying an *elided* mark, and that
 position is also the closing phrase's end (L3-S11). A
 cadence is published only at a phrase end of some phrase reading, at most one per phrase end (L3-S15), as its defining
-features (L3-S16). Its type is a view of those features under three declared vocabularies, none principal: Caplin's
-typology as Sears states it; Aldwell, Schachter and Cadwallader (2011); and Illescas, Rizo and Iñesta (2007). Every type
+features (L3-S16). Its type is a view of those features under four declared vocabularies, none principal: Caplin's
+typology as Sears states it; Aldwell, Schachter and Cadwallader (2011); Illescas, Rizo and Iñesta (2007); and the
+DCML annotation standard. Every type
 is named with its vocabulary (rule R1), and the perfect/imperfect split is published in two views, view (i) on the
 bass-derived inversion alone and view (ii) adding the scale degree of the highest sounding pitch at the arrival, view
 (ii) carrying *not yet validated* (L3-S17). A phrase end where no type of a vocabulary applies carries *no cadence*
@@ -3636,7 +3637,9 @@ no held RomanText annotation carries a cadence the measurement can read.**
   declared vocabulary [reading: L3-S10 publishes an arrival only where the span completes a cadential progression, so
   the arrivals are the analysis's cadences whatever any vocabulary calls them]. For this value the analysis's cadence is
   defined as a published arrival. Two mismatches with the types are counted and published, not graded: an arrival that
-  every declared vocabulary types as *none of this vocabulary's types* (L3-S18), and a phrase end that some vocabulary
+  Caplin's, Aldwell, Schachter and Cadwallader's and Illescas, Rizo and Iñesta's vocabularies all type as *none of
+  this vocabulary's types* (L3-S18); the DCML vocabulary never gives that answer at an arrival and is left out of
+  this count, and a phrase end that some vocabulary
   types while no arrival is published there, if L3's rules allow one (finding 6 of §C5.18) [reading: the statements
   read do not define when a span *"completes a cadential progression"*].
 - (b) *The ground truth's cadences.* Every DCML cadence label, with or without a chord, at the position of its label;
@@ -3703,7 +3706,10 @@ analysis's type, with PAC and IAC merged in a share beside it; which of the anal
   vocabulary and in Aldwell, Schachter and Cadwallader's the perfect/imperfect split needs the degree of the highest
   sounding pitch, which only view (ii) reads, and view (ii) is *not yet validated* (L3-S17); the merged share shows how
   much of the type disagreement is that split. In those two vocabularies view (i) publishes no split (L3-S17, rule R4),
-  so it is graded on the merged share only. Illescas, Rizo and Iñesta's *Perfect authentic* and *Imperfect* differ by
+  so it is graded on the merged share only. Under the DCML vocabulary view (i) publishes a tonic chord at the
+  arrival as *DCML: authentic, bass on ^1* or *DCML: authentic, bass not on ^1*, which the merged share reads as
+  the authentic type; DCML's view (i) is graded on the merged share only. Illescas, Rizo and Iñesta's *Perfect
+  authentic* and *Imperfect* differ by
   the penultimate chord, not by the melody, and every type of theirs is computable in view (i) (L3-S17's third table).
 - (d) *Declining.* The analysis's *type not computable* at a matched pair is a disagreement on both shares, its count
   published (M-S17). *None of this vocabulary's types* at a matched place is a type no DCML label has, and so a
@@ -3717,8 +3723,9 @@ analysis's type, with PAC and IAC merged in a share beside it; which of the anal
   computable* pairs are counted by reason, apart where the vocabulary's own rules leave the type not computable
   (L3-S17's rules R3 to R5 [checked: the L3 specification, lines 787 to 796]) and where the analysis declined.
 - (e) *Which of the analysis's types is compared.* **Ruled: way 1, with way 3 until it is applied (the rulings log,
-  2026-12-11, 21:05).** No
-  declared vocabulary is DCML's. Their definitions differ from DCML's on cases that occur: Caplin's authentic cadence
+  2026-12-11, 21:05); applied by the L3 act ruled 2026-12-12, 17:45, which declares the DCML vocabulary beside
+  L3-S17.** Before that act no declared vocabulary was DCML's. Their definitions differ from DCML's on cases that
+  occur: Caplin's authentic cadence
   needs a root-position dominant and tonic, so a close on an inverted tonic is never one of his authentic types (after a
   root-position dominant, L3's table types it deceptive in view (ii) when the top degree is ^1 or ^3, *none* with
   another top degree, and *type not computable* in view (i), by rule R4 [checked: L3 specification, Caplin's table and
@@ -3759,7 +3766,7 @@ analysis's type, with PAC and IAC merged in a share beside it; which of the anal
   merge in (c) is made for a different reason, the melody-dependent split, and so is
   published beside the exact share, never in its place, as M-S41 (b) does for the seventh [reading].
 - *Source class.* Derived; (e) a choice that bears on what L3 publishes.
-- *Status.* Derived; checked by two fresh readers (§C5.18); ratified (the rulings log, 2026-12-11, 21:08); (e) ruled way 1, with way 3 until it is applied (the rulings log, 2026-12-11, 21:05).
+- *Status.* Derived; checked by two fresh readers (§C5.18); ratified (the rulings log, 2026-12-11, 21:08); (e) ruled way 1, with way 3 until it is applied (the rulings log, 2026-12-11, 21:05); applied (2026-12-12, 17:45).
 - *Premise.* The DCML types are a fair reference for an analysis typed by other theories only once the comparison is
   made in DCML's own terms. **False-negative path:** under 2, a high disagreement on closes on an inverted tonic reads
   as an analysis error.

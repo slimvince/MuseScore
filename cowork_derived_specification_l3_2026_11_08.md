@@ -715,10 +715,11 @@ record, Ruling 2).** (was: "which carries a named reason ("not computable: no la
 **L3-S17. The cadence type is a view of the defining features under a declared vocabulary. No cadence vocabulary is principal at L3 (OQ-L3-2 ANSWERED — cadence-type record,
 Ruling 2).** (was: "Which vocabulary is principal is not decided here (OQ-L3-2 ★)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_cadence_type_sitting.md, Ruling 2; staleness fix shown, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_third_sitting.md) **View (i) is named for its criterion, the bass-derived inversion. Where a vocabulary's own definition of perfect and imperfect needs the melody, view (i) publishes what the bass-derived inversion establishes (for example, a root-position authentic progression) and gives that vocabulary's perfect/imperfect subtype as *type not computable*, with the reason that view (i) does not read the highest sounding pitch. It never publishes it as that vocabulary's perfect or imperfect type.** (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_c_sitting.md, Ruling 4) **Every type of the declared vocabularies is a
 deterministic function of L3-S16's features, and a type that cannot be computed carries a named reason.
-The cases where the traditions disagree are named, not settled.** **Three cadence vocabularies are declared: Caplin's typology, as Sears
-states it; that of Aldwell, Schachter and Cadwallader, *Harmony and Voice Leading* (2011); and that of Illescas,
-Rizo and Iñesta (2007, Table 4). Every type of each is computed from L3-S16's features under rules R1 to R6. The
-rules and each vocabulary's definitions stand beside this statement.** (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Rulings 1 and 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5)
+The cases where the traditions disagree are named, not settled.** **Four cadence vocabularies are declared: Caplin's typology, as Sears
+states it; that of Aldwell, Schachter and Cadwallader, *Harmony and Voice Leading* (2011); that of Illescas,
+Rizo and Iñesta (2007, Table 4); and that of the DCML annotation standard, as its reference states it. Every
+type of each is computed from L3-S16's features under rules R1 to R6. The
+rules and each vocabulary's definitions stand beside this statement.** (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Rulings 1 and 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5) (was: "Three cadence vocabularies are declared: Caplin's typology, as Sears states it; that of Aldwell, Schachter and Cadwallader, *Harmony and Voice Leading* (2011); and that of Illescas, Rizo and Iñesta (2007, Table 4)."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-12, 17:45 (question 5); wording ratified there)
 - *Defense.* The traditions differ on what is a cadence at all. A published chorale study uses perfect
   authentic, imperfect authentic, half, Phrygian, plagal, deceptive, a reinstated *subdominant stop*,
   and *no cadence*. It states that readers with Schenkerian leanings may deny that the subdominant
@@ -774,6 +775,14 @@ rules and each vocabulary's definitions stand beside this statement.** (was: not
   > deceptive, is a type in all three (Illescas calls it *Interrupted*). Row 7.114 (i), the plagal, is a
   > type in Aldwell–Schachter–Cadwallader and Illescas, and Caplin has none.
   > Row 7.97 (i), no seventh required, holds in all three. (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5)
+  >
+  > *Placed for the DCML vocabulary (the rulings log, 2026-12-12, 17:45):* Row 7.109, the half cadence, is a type
+  > (*DCML: HC*). Row 7.110 (i), an inverted or seventh dominant as a half cadence, holds: *V* takes in every bass and
+  > the seventh. Row 7.111, the Phrygian, is no type of its own; the case is published as *DCML: HC*. Row 7.113, the
+  > deceptive, describes a dominant that arrives on the submediant; that case is *DCML: DC*, and *DCML: DC* is wider,
+  > being defined by the arrival's chord alone. Row 7.114 (i), the plagal, describes a subdominant-family chord moving
+  > to the tonic; it is *DCML: PC* only where the bass moves from 4̂ to 1̂, PC being defined by the bass. Row 7.97 (i),
+  > no seventh required for an authentic cadence, holds: nothing is required of the chord before the arrival.
 - *Beside L3-S17 (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 1; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 5).*
   > **Six rules govern how every declared vocabulary's types are computed from L3-S16's features**, ratified as a
   > derivation from what was already ruled:
@@ -802,6 +811,8 @@ rules and each vocabulary's definitions stand beside this statement.** (was: not
   > tables below give them.** "V" means dominant harmony, as a triad or a seventh chord, unless the source says
   > otherwise [reading: Sears 2016, p. 57, speaks of the dominant harmony; Aldwell–Schachter–Cadwallader, p. 122,
   > puts V7 in authentic cadences]. Two further candidates are carried, not declared (OQ-L3-2).
+  > (Added, the rulings log, 2026-12-12, 17:45: a fourth vocabulary, DCML's, is declared since; its entry stands after
+  > the three tables.)
   >
   > **1. Caplin's typology, as Sears states it** (Sears 2016, Table 2.1 and pp. 54 to 57; Sears and others 2018, §2
   > and Table 1).
@@ -850,6 +861,54 @@ rules and each vocabulary's definitions stand beside this statement.** (was: not
   > Lower case marks a minor chord and ° a diminished one, and a chord's degree is its root's degree (Definition
   > 2.16). Table 4 writes *vii→I* without the diminished mark its *vii°→i* carries; the leading-tone triad is read as
   > meant in both modes [reading, a slip in the table].
+- *Beside L3-S17 (the rulings log, 2026-12-12, 17:45).*
+  > **4. The DCML annotation standard, as its reference states it** (documentation commit `7b85a06`: the reference's
+  > *Cadence labels*, lines 707 to 752; its chord syntax, lines 366 to 368 and 391 to 456; its slash notation, lines 226
+  > to 257 and 323 to 327; the tutorial *The first phrase*, lines 60 to 81 and 96).
+  >
+  > The reference gives each label one line of *Usage*, and does not define *tonic chord*, *upper voice* or the type
+  > names beside the lines: PAC, *"Bass and upper voice
+  > closing on ^1"*; IAC, *"Bass or upper voice not closing on ^1"*; HC, *"Closing on V"*; DC, *"Ultima not a tonic
+  > chord"*; EC, *"Cadential goal is cut off from the previous progression and groups forward"*; PC, *"Cadential ending
+  > with ^4--^1 in the bass"*. The types below are those six lines as read by the ruling named above. Each of the
+  > following is a reading ratified there, not a statement of the reference:
+  > - The *ultima* is L3-S10's cadential arrival. The names in the reference's *Cadence type* column (*authentic*,
+  >   *deceptive*, *plagal*), which the reference does not define, add no condition: nothing is required of the chords
+  >   before the arrival, except by PC's line.
+  > - A *tonic chord* is a chord whose degree is I, unaltered, of any quality, on any bass. *V* is a chord whose degree
+  >   is V, unaltered, whose quality has a major third, with or without a seventh, on any bass.
+  > - A chord with an applied target is read in the temporary key of its target, in which L2 counts its degree: `I/V`
+  >   is a tonic chord and `V/vi` is V, as the reference reads its own slash notation (its lines 229 to 232 and 255 to
+  >   257). This is how rule R6 applies in this vocabulary to a chord with an applied target. Where the target is neither
+  >   a major nor a minor chord, so that its temporary key is not settled (OQ-L3-1's answer, item 3), the type is *type
+  >   not computable*.
+  > - The *bass* is the structural bass of L2's chord. The *upper voice* is the highest sounding pitch at the arrival
+  >   (L3-S16, feature (6)), L3 reading no other. Their scale degrees, and that of the penultimate chord's bass, are
+  >   counted in the key in which the arrival chord's degree is counted.
+  > - Where two lines fit one arrival, PAC and IAC are given only on a tonic chord, HC takes the close on V from DC,
+  >   and PC takes every close its line fits.
+  >
+  > | Type | The arrival's chord | The bass | Top degree (view (ii)) |
+  > |---|---|---|---|
+  > | DCML: PC | any | 4̂ under the penultimate chord, then 1̂ at the arrival | — |
+  > | DCML: PAC | a tonic chord, where PC does not apply | 1̂ | 1̂ |
+  > | DCML: IAC | a tonic chord, where PC does not apply | 1̂ | other than 1̂ |
+  > | DCML: IAC | a tonic chord | other than 1̂ | — |
+  > | DCML: HC | V | — | — |
+  > | DCML: DC | neither a tonic chord nor V, where PC does not apply | — | — |
+  > | DCML: EC | not computable (R5) | — | — |
+  >
+  > Under view (i) no type is published as PAC or IAC (L3-S17's sentence on view (i); R4): a tonic chord at the arrival,
+  > where PC does not apply, is published as *DCML: authentic, bass on 1̂* or as *DCML: authentic, bass not on 1̂*,
+  > names coined for this vocabulary after Caplin's *authentic, root position*. PC, HC and DC are published alike in
+  > both views.
+  >
+  > *Type not computable*, with its reason, is the answer in these cases (L3-S17's Status): the arrival's chord field
+  > carries a named reason instead of a chord; the arrival's bass is on 1̂ and feature (2) holds no penultimate chord,
+  > or the penultimate chord field carries a named reason, so that PC can be neither given nor excluded; in view (ii),
+  > feature (6) carries a named reason at a tonic chord whose bass is on 1̂ and PC does not apply. *None of this
+  > vocabulary's types* (R2) is never the answer at an arrival: every chord L2 publishes falls under one of the rows PC
+  > to DC. EC is never published. At a phrase end with no arrival the field reads *no cadence* (L3-S18).
 
 - Research. Confirmation: N-16 (a). Measurement input: N-160, N-248, N-208.
 
@@ -1656,6 +1715,8 @@ ruling, and each carries the question it would ask.
   > *Answered (records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2):* L3 declares three cadence vocabularies, each type a function of L3-S16's
   > features under rules R1 to R6: Caplin's typology, as Sears states it; Aldwell, Schachter and Cadwallader, *Harmony
   > and Voice Leading*, 2011; and Illescas, Rizo and Iñesta 2007, Table 4. Each one's definitions stand beside L3-S17.
+  > (Added, the rulings log, 2026-12-12, 17:45: a fourth is declared, that of the DCML annotation standard, as its
+  > reference states it; its definitions stand beside L3-S17.)
   > **Carried, not declared:** de Clercq's chorale vocabulary (its six core types are defined by reference to textbooks
   > he does not name), and the inverted-dominant convention attributed to Kostka and Payne (not held); each is declared
   > only when its source is read. (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_part_ii_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6)
@@ -1765,9 +1826,9 @@ ruling, and each carries the question it would ask.
   closure (an authentic cadence in the dominant) and its role in the form (a departure from the home key still to be
   answered) are stated as two claims, each with the span and key it concerns, is not stated (research row N-267 (b),
   with N-252).
-- **OQ-L3-17 (L3-S17, L3-S19, L3-S23) — an order of closure strength among cadence types.** L3-S17 declares three
+- **OQ-L3-17 (L3-S17, L3-S19, L3-S23) — an order of closure strength among cadence types.** L3-S17 declares four
   cadence vocabularies and makes none principal; no statement orders one vocabulary's types by how strongly they
-  close. One study, as the research reports it, compares two orders of Caplin's five types and supports perfect
+  close. (was: "L3-S17 declares three cadence vocabularies and makes none principal; no statement orders one vocabulary's types by how strongly they close."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-12, 17:45 (question 5); wording ratified there) One study, as the research reports it, compares two orders of Caplin's five types and supports perfect
   authentic, imperfect authentic, half, deceptive, evaded over an order that places the half cadence last. Whether L3
   publishes such an order as a fact about a cadence, and under which vocabulary, is not stated. The order does not
   enter the method otherwise: a cadence's type is evidence for a section boundary through fitted terms whose weights
