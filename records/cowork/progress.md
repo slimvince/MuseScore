@@ -8,51 +8,48 @@ is `records/cowork/progress_full_before_consolidation_2026_12_11.md`.
 **Working-tree files are read as staged copies through the Read tool, never with `cat`, `sed`, `grep` or `wc` in either
 shell** (`docs/rules/conventions.md` lines 371 to 412). The device shell is for git object queries (`git hash-object`,
 `git rev-parse`, `git cat-file`, `git ls-tree`, `git show <hash>:<path>`, `git grep` on `HEAD`) and for running
-scripts. **No `git status` and no `git diff` of the whole tree there:** one left `.git/index.lock` behind this sitting
-(*Errors*); a `git diff` limited to one path left none. *When in Rome* is a nested clone under
-`tools/dcml/when_in_rome` (its `HEAD` `aa7539f1cf`): list it with `device_list_dir`.
+scripts. **No `git status` and no `git diff` of the whole tree there** (one left `.git/index.lock` behind); a
+`git diff` limited to one path leaves none. *When in Rome* is a nested clone under `tools/dcml/when_in_rome` (its
+`HEAD` `aa7539f1cf`): list it with `device_list_dir`.
 
-## State (written by the session started 18:46 on 2026-12-12, `claude-fable-5-2`, at its handover)
+## State (written by the session started 19:07 on 2026-12-12, `claude-fable-5-2`, at its handover)
 
-- **Batch 34 is written and on disk, not committed**: `reading_pass/research_sorting.md`, blob `b32b3175da…` [checked:
-  `git hash-object` on the device after the write, equal to the container copy's]. Against the current commit
-  `190fd4570c` it has 2 changed lines (25 and 77) and 205 added ones at line 10928, which are Batches 33 and 34
-  [checked: `git diff --numstat` on that path and its hunk headers]. Batch 33 was written by the session started about 18:29.
-- **What Batch 34 is:** the other three folders of Academia's unrequested research of 2026-12-11 (jazz benchmark,
-  MusicXML stress cases, cross-format differences), one routing row each, no ledger entry, by Batch 33's fitting. The
-  five Markdown reports were read in full; no workbook, script, score or PDF was opened. All seven folders are now
-  routed. No contradiction with a statement read; nothing to the next gathered edit list [reading]. Handed on:
-  (1) **candidate pair classes for M-S32 (d)**: Clara Schumann songs and Monteverdi madrigals, *When in Rome* against
-  DCML, both sides held (5 and 48 `analysis.txt` files at `aa7539f1cf`; the clones `c_schumann_lieder` and
-  `monteverdi_madrigals`), not among M-S32 (d)'s four classes; M-S9 (a) and M-S36 are not yet checked for them;
-  (2) a match of note content does not show that labels sit on the same bars (ABC Op. 131 vii), for the alignment
-  rule M-S32 (d) 3 and 4 require; (3) Academia's computed sizes for an applied chord written against a change of key
-  (M-S29 (c) 3, M-S39): recorded figures only (#19); (4) the stress suite's home is rows N-123 and N-124 and the build
-  phase's tests, and its expected readings are not ground truth; (5) the five DCML sub-corpora the jazz reports
-  recommend are held as clones; no source is admitted or fetched; (6) our `ABC` and `when_in_rome` clones are
-  shallow, so a commit that is not held may lie on either side of our tip.
-- **Also on disk, not committed:** the standing file, blob `f619548d88…` [checked this session: `git hash-object`],
-  carrying the DCML-vocabulary edit list's §3 (the surface's edit (13), staleness fixes (a) to (d), the application
-  commit `38b4829e8b…`); and this file.
-- **Kept from the session started about 18:25, whose version of this file was never committed:** the application run
-  of the DCML cadence vocabulary is verified at the git objects (route C). Three commits in a straight line on
-  `4ee2f51e8a`: `48949408fd` (the Cowork side's 13 files), `38b4829e8b` (the two specification files),
-  `190fd4570c` (the report). Both specification files stand at the list's H4 after-blobs: the L3 file
-  `6b1d31e333…` (286,465 bytes), the measurement-design file `e8e344089e…` (402,585 bytes). The report (blob
-  `ef691c78d4…`) was read whole: no stop; the guard's end run equal to its start run (76 runs, 62 passing, 14
-  failing, 27 historical records). [This session: `HEAD` and `origin/master` are both `190fd4570c`, `git rev-parse`.]
-- **Landing preflight** [checked on the device this session]: the tracked files that differ from `HEAD` are exactly
-  the three above; the standing landing run's file equals its blob at `HEAD`, and its banner records a check after
-  its latest correction; the one untracked file under `records/cc/instructions/` is the `-1.md` file that run
-  excepts. That run's check 2a was not run here.
-- **Errors of this session, classed.** (1) Against the device-shell bound: one `git diff --name-only HEAD` over the
-  whole tree; it left an empty `.git/index.lock`, moved to `.git/stale-index-lock-cowork-2026-12-12`; no `.git/index.lock` remains [checked: listing]. The user may delete
-  the stale file. (2) Wordings caught by the self-check of Batch 34 and fixed before the write: an unjudged
-  claim that the suite lacks an oracle; case 12 called N-124's control; *movements* for pairs; an incomplete inclusion
-  rule; *almost every source*; a paraphrase of the measure numbers; a clause contradicting its own point (d);
-  *the heading* for a heading's opening words.
-  (3) The session ran on `claude-fable-5-2`, not the `claude-opus-5-5` this file named; the user was told at its
-  start. None is one of the seven tells. No tell counted.
+- **The landing run is verified at the git objects; it stopped at its act 2.** Landing commit `1d95f0dc8b` on
+  `190fd4570c`: exactly three paths, each modified: `reading_pass/research_sorting.md` (blob `b32b3175da…`), the
+  standing file (`f619548d88…`), this file's former version (`df258882ee…`). Report commit `f3bdf33814`: the report
+  alone (blob `121ed8c8df…`, read whole). `HEAD` and `origin/master` are `f3bdf33814` [checked: `git diff-tree`,
+  `git rev-parse`]. Not done by it: its act 2 commit of the artifact, and its act 4, the end-state guard run.
+- **Why it stopped** [checked]. `gen_evidence_pin_membership.py --check` exited 1; the run wrote
+  `tools/audit/evidence_pin_membership.json` anew and left it uncommitted: on disk blob `caff599294…`, committed
+  `fb02ea5d56…`. The difference is one added key, three lines: in the table `named_in_a_ruling_record_but_not_generated`
+  → `documents`, the surface `cowork_measurement_design_granularity_surface_2026_12_09.md` with the one record
+  `records/cowork/rulings/cowork_rulings_log.md` (`git diff HEAD` on that path; the key's place read in the file).
+  **Cause:** the log's entry of 2026-12-09, 22:21 names that surface in its *Provenance* paragraph (the log's lines
+  465 to 468), one of the two places the tool reads; no tool writes that surface, so it goes to that table. The entry
+  entered git in `15b720374d` (2026-12-11, 09:29, the research-lines run's first commit); the artifact was last
+  written in `76f3a67d0d` (2026-12-09) (the tool's own block reader, run over each committed version of the log). No
+  member, pin or count moves: 8 members, 6 pinned. `--check` on the rewritten file exits 0 (run on the device).
+  **The movement is correct. The stop was correct too:** act 2 admits a movement only where the landing commit caused
+  it, and it caused none of this.
+- **How it fits the earlier guard result** [checked: `guard_state.json` at each commit]. The 14 failing runs of the
+  committed guard state (blob `1a675cb9cd…`, committed in `0a369f7239`, 2026-12-11) include this check, with *"STALE
+  vs the derivation"*; at `6ca1896e17` (2026-12-09) it passed (76 runs, 63 passing, 13 failing). The DCML run compared
+  its end run with its start run and with that committed state, so the red stood in all three and nothing stopped. The
+  reports of the research-lines, chapter 4 and chapter 5 first-portion runs name this difference from the committed
+  state; none of those runs wrote the artifact anew.
+- **Two wordings of the landing run's report are wrong; its conclusion holds** [checked]: it puts the added key
+  *"under route A's table"* (it is in the table of documents no tool writes, outside the pin's class), and it dates
+  the staleness by the log's last change, `48949408fd`.
+- **Written and checked, not run:** `records/cc/instructions/cc_instruction_landing_run_finish_1d95f0dc8b_2026_12_12.md`
+  (*Who does what*). Its expected end-state result was simulated from the two committed guard states with the
+  dispatches' `cmp_guard.py` (blob `ee0d0089…`): two differences, the evidence-pin run and `summary`; 76, 63, 13, 27.
+- **Owed, found here:** a run whose first commit lands the rulings log does not check the evidence pin, against the
+  standing file's §2 item 4 [reading]. The next dispatch that lands the log runs, after that commit,
+  `gen_evidence_pin_membership.py --check` and, on exit 1, the writing form, a second `--check` and a commit of the
+  artifact, as the landing run's act 2 does. It goes with the standing file's Owed item 6.
+- **Errors of this session, classed.** (1) Waste, no rule broken: one script printed all 80 of the log's blocks, and
+  the standing file was read whole where §2 was needed. (2) The session ran on `claude-fable-5-2`; the former file
+  named `claude-opus-5-5` for a session that derives specification statements, and this one derived none. No tell counted.
 - **Carried, unchanged:** the surface's §8 open points for the user; the edit list's §1 item 6 (a) and (b) (M-S48
   (a)'s ambiguous clause; *1̂* against *^1*, which is also F2); F1 (the measurement-design file's M-S52 (d) and M-S49
   (d), its line 3724, cite *"the L3 specification, lines 787 to 796"* for rules R3 to R5, which stand at lines 795 to
@@ -60,25 +57,28 @@ scripts. **No `git status` and no `git diff` of the whole tree there:** one left
   there do; whether the surface's weighing of alternatives supplies one is not judged); the report's two findings of
   2026-12-12 (*side A*/*side B* undefined in the measurement-design file, first use line 3476; *block* for lines
   between two `||`) and the L2 terms table's wording of an applied chord's degree, all to the next gathered list;
-  *figure* for a reported value: OI-229. The sorting work (wave 11, next item N-305); found-not-settled items (a),
-  (c) to (f), (h); offered, not put: an Academia question on test annotations seen by a language model, OQ-L2-20; the
-  *right place, wrong type* breakdown; never landed: `scratch_artifacts/`, the untracked `-1.md` instruction,
-  `bwv1049_03_presto.mscx`; `tools/audit/claude_md_finer_archive.json` modified, never staged. 400 untracked paths
-  remained at the last landing report [relayed].
+  *figure* for a reported value: OI-229. The sorting work (wave 11, next item N-305; all seven folders of Academia's
+  research of 2026-12-11 routed, Batches 33 and 34 [relayed]); Batch 34's six handed-on points: this file at commit
+  `1d95f0dc8b`, *State*, second bullet. Found-not-settled items (a), (c) to (f), (h); offered, not put: an Academia
+  question on test annotations seen by a language model, OQ-L2-20; the *right place, wrong type* breakdown; never
+  landed: `scratch_artifacts/`, the untracked `-1.md` instruction, `bwv1049_03_presto.mscx`;
+  `tools/audit/claude_md_finer_archive.json` listed as modified, equal to its blob. The user may delete
+  `.git/stale-index-lock-cowork-2026-12-12`.
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409.
-- This session: the three files equal their blobs at `HEAD`, the commit the values were recorded at [checked:
-  `git hash-object` against `git rev-parse`]; modification times not read.
+- This session: the three files equal their blobs at `f3bdf33814` and have those sizes [checked: `git hash-object`,
+  `git rev-parse`, `stat`]; none read.
 
 ## The step in hand
 
-None. Item 1 of the former "Next" (Batch 34) is done and on disk. What waits is the landing run (*Who does what*).
+None. What waits is the finishing run (*Who does what*).
 
 ## Next
 
-1. **Verify the landing run at the git objects** (first act): the landing commit shows exactly
-   `reading_pass/research_sorting.md` (blob `b32b3175da…`), the standing file (blob `f619548d88…`) and this file, each
-   as modified, and any untracked writing-side file the run found; `origin/master` at the run's last commit; the
-   report read whole; the end-state guard result. If no landing run was made, or it stopped, say so and stop there.
+1. **Verify the finishing run at the git objects** (first act). On `f3bdf33814`, in a straight line: a commit of this
+   file (modified) and the instruction (added); a commit of `tools/audit/evidence_pin_membership.json` alone, blob
+   `caff599294…`; if the guard run gave the expected result, a commit of `tools/audit/guard_state.json` alone, its
+   summary 76, 63, 13, 27 and the evidence-pin run passing; the report, read whole; `origin/master` at the last. If
+   no run was made, or it stopped, say so and stop there.
 2. **Then:** chapter 5's third portion (harmonic rhythm, calibration; Academia's question 5), under the
    measurement-design standing reads (the standing file's §4 item 3). Batch 33's benchmark-size row bears on it
    through M-S18. Judge the sitting's capacity out loud before deriving.
@@ -92,15 +92,15 @@ None. Item 1 of the former "Next" (Batch 34) is done and on disk. What waits is 
 
 ## Who does what
 
-1. **Now: the user** gives Claude Code the standing landing run. Model `claude-sonnet-5-5`, effort medium (a
-   mechanical batch with stop conditions and a self-check). Paste: "Read and execute
-   `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Your first tool call must be one read of that
-   file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it
-   gives." Wait for its closing message. Start no Cowork session while it runs.
+1. **Now: the user** gives Claude Code the finishing instruction, and not the standing landing run again. Model
+   `claude-sonnet-5-5`, effort medium (a mechanical run with stop conditions). Paste: "Read and execute
+   `records/cc/instructions/cc_instruction_landing_run_finish_1d95f0dc8b_2026_12_12.md`. Your first tool call must be
+   one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then
+   follow the order it gives." Wait for its closing message. Start no Cowork session while it runs.
 2. **After Claude Code's closing message: the user** starts a new Cowork session (`claude-opus-5-5`, effort high:
    it derives specification statements), `C:\s\MS` writable and `C:\s\ms-antigravity` connected, and pastes:
    "C:\s\MS\records\cowork\progress.md: do item 1 of its "Next" section, and continue as it says. Your first act is to
    stage that file with device_stage_files and read the staged copy with the Read tool; use no device shell before you
    have read it."
-3. The session started 18:46 on 2026-12-12 writes nothing further once this file is on disk; it answers questions
-   from what it has read.
+3. The session started 19:07 on 2026-12-12 writes nothing further once this file and the instruction are on disk; it
+   answers questions from what it has read.
