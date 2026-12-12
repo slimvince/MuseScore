@@ -2448,3 +2448,72 @@ L3 file since at its blob of commit `bc4610c2f1…` (the rulings of 2026-12-11, 
 rulings named in the entry of 21:08.
 
 *Provenance:* the chat of 2026-12-12 from 09:38.
+
+## 2026-12-12, 17:45: the DCML cadence vocabulary for L3 (the L3 act owed by the ruling of 2026-12-11, 21:05): its readings, its table and its wordings
+
+The questions, put in plain text on `ratification_surfaces/cowork_l3_dcml_cadence_vocabulary_surface_2026_12_12.md`
+(fifth draft, SHA-256 prefix `5922aeb021c228c1`), which was delivered whole in the chat before any question. Five
+questions, each with its alternatives weighed and a recommendation. Question 1 (its §3): whether the names in the
+DCML reference's *Cadence type* column put a condition on the chords before the arrival: A, nothing is required of
+them; B, a dominant is required for PAC, IAC and DC; C, the definitions are taken from the Mozart paper's typology.
+Cowork recommended A. Question 2 (§4): how an arrival on a chord with an applied target is typed: A, the chord is read
+in the temporary key of its target, so that `I/V` is a tonic chord and `V/vi` is V; B, it is read by its place in the
+span's key; C, every such chord is neither a tonic chord nor V; D, the chord before is read. Cowork recommended A.
+Question 3 (§5): a close with the fourth then the first scale degree in the bass: A, PC wherever its line fits,
+before PAC, IAC and DC; B, PC never published; C, A narrowed by a further condition (four forms); D, *type not
+computable* where two lines fit; E, both types published; F, a held-out count first. Cowork recommended A. Question 4
+(§6): whether DCML's view (i) types become evidence for section boundaries under L3-S23 (ii): X, as that statement
+is written; Y, not at all; Z, as candidate terms admitted only on a held-out gain. Cowork recommended X. Question 5
+(§7): the wordings of the L3 act, written for A, A, A and X, and with them, by name, readings 1 to 6 of the surface's
+§2.2 and the reading of *"^4--^1 in the bass"* in its §2.1 (i). Question 1 was put alone at 17:44; the user answered
+all the questions in one message.
+
+**The user's words:** *"IF you are only repeating the surfaces again with no quality check of each surface - then I
+can say that I agree with all of your recommendations"*
+
+**What is ruled:** the condition holds: the question messages still to come would have restated the surface's §4 to
+§7, with no further check between them. So: question 1, A; question 2, A; question 3, A; question 4, X. Question 5
+carried no line headed *Recommendation*; the surface proposed its wordings and readings, and this session reads the
+user's words as ratifying them as written [reading; told to the user in the same sitting, his to correct by a later
+entry before the edit list is applied]. The questions were answered in one message by the user's own choice. Ruled
+with these answers:
+- The six types are the six lines of the reference's *Usage* column, read as the surface's §2.2 names: one type per
+  arrival, PAC and IAC only on a tonic chord, HC on V, DC on any other chord; a *tonic chord* is a chord of degree I,
+  unaltered, of any quality, on any bass; *V* is a chord of degree V, unaltered, with a major third, with or without a
+  seventh, on any bass; the bass is L3's *structural bass* and the upper voice is the highest sounding pitch at the
+  arrival (L3-S16, feature (6)).
+- Nothing is required of the chords before the arrival, except by PC's line (question 1).
+- A chord with an applied target is read in the temporary key of its target, in which L2 counts its degree, and the
+  scale degrees of the bass, of the highest pitch and of the penultimate chord's bass are counted in that key; this is
+  how rule R6 applies in this vocabulary to such a chord (question 2).
+- PC takes every close its line fits, before PAC, IAC and DC (question 3).
+- In view (i) no type is published as PAC or IAC: a tonic chord at the arrival is published as *DCML: authentic, bass
+  on ^1* or *DCML: authentic, bass not on ^1*, names coined in this act (L3-S17's sentence on view (i) followed as it
+  stands). EC is never published. *None of this vocabulary's types* is never the answer at an arrival; *type not
+  computable* is the answer in the cases the block of the surface's §7.1 (2) lists.
+- L3-S23 (ii) applies as written: DCML's view (i) types enter the evidence for section boundaries as fitted terms
+  (question 4).
+- The wordings are those of the surface's §7, edits (1) to (13), the date written there as a placeholder being
+  2026-12-12, 17:45. They enter the files by an edit list written from that section and applied by Claude Code.
+
+**Algorithm:** yes, as L3's specification defines it. L3 declares a fourth cadence vocabulary and publishes one more
+cadence-type view, defined as above (the surface's §7.1, edits (1) and (2)); with it, and with no change of text,
+L3-S23 (ii) takes in DCML's view (i) types as fitted terms (edit (3)). The sentence on how R6 applies to a chord with
+an applied target holds for this vocabulary only; R6's own text does not change. No type, rule or feature of the three
+vocabularies declared before changes, and no vocabulary becomes principal. Two rules of the measurement change (the
+surface's §7.2): M-S49 (c) gains the sentence on how DCML's view (i) is graded, and M-S48 (a)'s count of arrivals
+typed *none* is taken over the three other vocabularies. The surface's §7.3, edits (6) to (13), is documentation
+only. Until the edit list is applied, the currently decided method is the one the standing file's section 3 names,
+read with the rulings of 2026-12-11 and this one, and the cadence's type is not graded (way 3 of the ruling of
+2026-12-11, 21:05).
+
+Carried, not decided (the surface's §8): when a span *"completes a cadential progression"* (L3-S10); R5's waiting
+condition, overtaken in the L3 file; whether L2 may publish a chord of degree I with an applied target, which the
+places read in the L2 file do not say; the L2 terms table's wording of the degree of an applied chord, documentation
+only; the files' use of *none of this vocabulary's types* beside *no cadence*; and the offered breakdown of the
+*right place, wrong type* pairs.
+
+*Provenance:* the chat of 2026-12-12 from 17:16; the surface named above (not yet in git), written by the session
+started 17:16 on 2026-12-12 (`claude-fable-5-2`) from the fourth draft and the fourth fresh reader's findings
+(`records/cowork/l3_dcml_vocabulary/`, not yet in git), with no fifth reader; the L3 specification at commit
+`4ee2f51e8a`.
