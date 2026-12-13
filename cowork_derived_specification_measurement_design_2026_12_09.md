@@ -22,12 +22,14 @@
 > chapter 6's first portion (five of the routed inputs; §C6.1 to §C6.5) is RATIFIED by the user, 2026-12-13, 19:08,
 > with the ruling of 19:07 on its surface's question 1 (the same log; surface
 > `ratification_surfaces/cowork_measurement_design_chapter6_portion1_ratification_surface_2026_12_13.md`); its
+> comparisons portion (§C6.7 to §C6.11) is RATIFIED by the user, 2026-12-13, 21:40 (the same log; surface
+> `ratification_surfaces/cowork_measurement_design_chapter6_portion2_ratification_surface_2026_12_13.md`); its
+> voice-leading portion is not written.** *Former wording of the clause on the comparisons portion, kept:* "(…)
 > comparisons portion (§C6.7 to §C6.12) is DERIVED, compared with today's measurement design (§C6.10), CHECKED by four
 > fresh readers in turn, every finding of each answered and corrected where upheld (§C6.12), the stop condition read as
-> met (the rulings log, 2026-12-13, 21:20; met also under the condition of 21:23 that replaced it), and
-> NOT RATIFIED; its voice-leading portion is not written.** *Former wording of the clause on the comparisons portion,
-> kept:* "(…) is DERIVED and compared with today's measurement design (§C6.10), not yet checked by a fresh reader, and
-> NOT RATIFIED; (…)". *Former wording of the clause on
+> met (the rulings log, 2026-12-13, 21:20; met also under the condition of 21:23 that replaced it), and NOT RATIFIED;
+> (…)". *Earlier wording of that clause, kept:* "(…) is DERIVED and compared with today's measurement design (§C6.10),
+> not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording of the clause on
 > chapter 6's other portions, kept:* "(…); its other portions are not written." *Former wording of the clause on
 > chapter 6's first portion, kept:* "(…) is DERIVED,
 > compared with today's measurement design (§C6.4), CHECKED by seven fresh readers in turn, every finding of each
@@ -6463,7 +6465,8 @@ thresholds, margins and pass rules are not adopted.**
 - *Source class.* Derived from M-S9, M-S11, M-S12, M-S15 to M-S21, M-S38 and M-S62, conventions 5 and 7, `FRAMEWORK.md`
   §8.7 and Ruling 3 of the parallel-paths record; the protocol read for what it asks; for (b), the sorting rows and
   the frozen P-X0 specification read for what the arms are.
-- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); ratified (the rulings log,
+  2026-12-13, 21:40).
 - *Premise.* The decided method is none of the arms. **False-negative path:** an arm that is in substance the decided
   method under another name, so that its comparison could be run now. The comparison file finds P-A0 and P-X0
   differing from our L2 at eight points where our current method rules otherwise (its §9), and P-X0 the same as ours
@@ -6511,7 +6514,8 @@ conditional on an L2 reading, no silent re-ranking), have a counterpart only whe
   values need passages, which chapters 2 to 6 do not draw (OQ-M28). The cost values are outside what this file
   grades.
 - *Source class.* Derived from the cited statements; the protocol's §5 read for what it asks.
-- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); ratified (the rulings log,
+  2026-12-13, 21:40).
 - *Falsifier.* A protocol metric reported as a value of this file where this statement gives it no counterpart; a
   segment-label F1 or a tolerance-matched count of harmonic boundaries published as the grade of the analysis's
   boundaries in place of M-S13's values.
@@ -6588,7 +6592,8 @@ are M-S28's, C6 is no measurement, and C7 has no endpoints yet.**
   defends. (h) M-S44 as ratified.
 - *Source class.* Derived from M-S65, M-S66 and the cited statements; convention 9 for (c); conventions 4 and 6 for
   (a).
-- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); ratified (the rulings log,
+  2026-12-13, 21:40).
 - *Premise.* For (c): a building block that changes the key reading changes where the analysis changes key.
   **False-negative path:** a building block that changes only the tonicized key inside one local key, leaving every key
   change in place; M-S28 then sees nothing, and the applied-target component and the tonicized-key share carry the
@@ -6647,7 +6652,8 @@ check of a measurement tool, and no rate is taken from them.**
 - *Defense.* M-S63 (d) and M-S64 (e) as ratified: a set chosen by a narrow rule says nothing about how often its
   cases occur. Cases with known readings are what a desk simulation and a tool check need (#17 (c), #19).
 - *Source class.* Derived from M-S1, M-S22, M-S26, M-S40, M-S53, M-S57, M-S63 and M-S64.
-- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); ratified (the rulings log,
+  2026-12-13, 21:40).
 - *Falsifier.* A share or count of the cases reported as a property of a corpus; a case graded by an agreement value
   on a fit or development piece; the 15-of-15 rule used as a pass rule.
 
@@ -6685,7 +6691,8 @@ graded, and no projection is supplied by the measurement.**
   for the other values (b) names. M-S68 for the cases; M-S65 (g) for the protected kinds of passage.
 - *Source class.* Derived from the row and from M-S13, M-S17, M-S18, M-S25, M-S45, M-S53, M-S54 (c), M-S62, M-S65 (b)
   and (g), M-S66 and M-S68, with OQ-M28 and OQ-M29.
-- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); ratified (the rulings log,
+  2026-12-13, 21:40).
 - *Falsifier.* P-T0 graded on an axis it does not publish; a projection supplied by the measurement; its values on the
   cases of M-S68 published as rates.
 
@@ -6844,3 +6851,6 @@ and recorded without another reader; each finding's kind is stated in its answer
 landed, the writer checks the passages of the portion and of §0 that cite or restate what they changed. Applied after
 the fourth reader: J1 to J4 are all of the second kind, and the passages restating what J1 to J3 changed still agree
 (the fourth answers file, *Under the ruling of 21:23*). The portion goes to its ratification surface, as above.
+*The surface was ruled 2026-12-13, 21:40 (`records/cowork/rulings/cowork_rulings_log.md`): the portion ratified, this
+section and the readers' records standing as the record of the checking, not ruled on; the ruling entered by the edit
+list `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion2_2026_12_13.md`.*
