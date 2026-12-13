@@ -209,7 +209,14 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    ground truth). **Next in the phase:** chapters 1 to 5 are ratified (the rulings log, 2026-12-09, 2026-12-11 and,
    for chapter 5's third portion, 2026-12-13, 13:15) and written into the measurement-design file, the third portion
    by commit `8dff750700…` (verified at the objects, 2026-12-13), and the DCML cadence vocabulary is declared at L3
-   (2026-12-12, 17:45); next, chapter 6 (`records/cowork/progress.md`). The retrospective's §3 guides
+   (2026-12-12, 17:45). Chapter 6's first portion is ratified (the rulings log, 2026-12-13, 19:08, with M-S64's
+   ornament subset ruled at 19:07) and written into the measurement-design file by commit `473f35e67b…` (verified at
+   the objects, 2026-12-13). Chapter 6's comparisons portion (§C6.7 to §C6.11, with §C6.12 the record of its checking)
+   is ratified (the rulings log, 2026-12-13, 21:40), on disk at blob `cccad32365…`, not yet in git; its edit list
+   (`records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion2_2026_12_13.md`, the status lines and the
+   banner's clause made *ratified*) is written and checked, to be applied by Claude Code under
+   `records/cc/instructions/cc_instruction_chapter6_portion2_application_2026_12_13.md`; then the voice-leading portion
+   (`records/cowork/progress.md`). The retrospective's §3 guides
    what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,

@@ -2714,3 +2714,139 @@ specification files at the blobs of commit `f1787735cb…`, the L3 file since at
 *Provenance:* the chat of 2026-12-13 from 19:01; the surface named above; its reader's findings file
 `records/cowork/measurement_design_ch6/ch6_portion1_surface_reader_findings_2026_12_13.md` at blob `2f92b23169…`; the
 measurement-design specification at blob `c48d126e98…` on disk, not yet in git.
+
+## 2026-12-13, 20:23: chapter 6's comparisons portion: the stop condition of 18:34 applies from its first reader
+
+The surface, put in plain text in the chat by the session started 20:20 on 2026-12-13 (`claude-opus-5-5`), as item 1
+of `records/cowork/progress.md`'s *Next* asks, before any reader of the portion. The ruling of 18:34 was ruled for
+chapter 6's first portion only, so the record did not answer the question for the comparisons portion (§C6.7 to
+§C6.11 of the measurement-design specification). A, the 18:34 stop condition applies to the comparisons portion from
+its first reader; B, the stricter condition this file wrote for the first portion before 18:34 (a reader's findings at
+wording only and at no derived rule), which the first portion's loop showed cannot be met. Each was given with one line
+towards the objective, towards the principles and on cost, A also on its meta level. Cowork recommended A, with fairly
+high confidence. The surface said the question would follow in a later turn; the user answered before it was put.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. Chapter 6's comparisons portion goes to its ratification surface once no upheld finding of a
+reader changes what a measurement statement says (a statement's heading, lettered clauses or table, defense, premise,
+false-negative path or falsifier, a §0 row, or §C6.7 and §C6.9 to §C6.11, which stand to this portion as §C6.1 to
+§C6.5 stood to the first [reading: of the recording sitting]). An upheld finding that changes only wording, or only the
+record of the checking (§C6.12, the banner's clause on the portion, the readers' records), is corrected by the
+answering sitting without another reader.
+
+**Algorithm:** none. This rules on the checking process only; it files no specification text beyond the sentence in
+§C6.12 that records it, and changes no algorithm. The method currently decided is the one the standing file's section
+3 states.
+
+*Provenance:* the chat of 2026-12-13 from 20:20; the ruling of 18:34 above; the measurement-design specification at
+blob `a09c587c53…` on disk, not yet in git.
+
+## 2026-12-13, 21:20: chapter 6's comparisons portion: the stop condition of 20:23 read as met after the fourth reader
+
+The surface, put in plain text in the chat by the session started 21:02 on 2026-12-13 (`claude-opus-5-5`) after it had
+answered and corrected the fourth fresh reader's findings (§C6.12 of the measurement-design specification;
+`records/cowork/measurement_design_ch6/ch6_portion2_fourth_reader_findings_answers_2026_12_13.md`, *The stop
+condition*). The readers' findings ran 25, 21, 14 and 4. Of the fourth reader's four, J1 and J2 change an evidence
+label inside a lettered clause of M-S65, not what the clause says; J3 changes the last sentence of the §0 row *arm of a
+research comparison*, what the word means unchanged; J4 is record. The 20:23 ruling does not say whether a label is part
+of what a statement says, and lists §0 rows by name. A, the stop condition read as met: the portion goes to its
+ratification surface, the corrections of J1 to J3 named on it for the user's reading; B, a fifth reader given only those
+corrections, then the surface once no upheld finding changes a statement. Each was given with one line towards the
+objective, towards the principles and on cost, with the precedent of the ruling of 19:08. Cowork recommended A, fairly
+high confidence. The surface said the question would follow in a later turn; the user answered before it was put.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. For chapter 6's comparisons portion, the stop condition of 20:23 is read as met after the fourth
+reader. The corrections of J1 to J3 stand as the answering sitting checked them, without a fifth reader, and are named
+on the portion's ratification surface for the user's reading. The portion (§C6.7 to §C6.11 of the measurement-design
+specification, at its blob `eaa5096784…` on disk with the sentences recording this ruling added) goes to that surface.
+
+**Algorithm:** none. This rules on the checking process only; it files no specification text beyond the sentences in
+§C6.12 and the banner that record it, and changes no algorithm. The method currently decided is the one the standing
+file's section 3 states.
+
+*Provenance:* the chat of 2026-12-13 from 21:02; the ruling of 20:23 above; the measurement-design specification at
+blob `eaa5096784…` on disk, not yet in git; the four readers' records in `records/cowork/measurement_design_ch6/`.
+
+## 2026-12-13, 21:23: when the checking of a measurement-design portion stops (replaces the stop condition of 20:23)
+
+Given by the user unprompted, in the opening message of the Cowork session started 21:23 on 2026-12-13
+(`claude-opus-5-5`), with the instruction to record it in this log, dated 2026-12-13, and apply it. No surface was put.
+
+**The user's words:** *"Before the third reader runs, record this ruling of mine in the rulings log, dated 2026-12-13,
+and apply it. It replaces the stop condition of 2026-12-13, 20:23, and applies from now on to the comparisons portion
+and to every later portion of the measurement design. (1) A portion goes to its ratification surface once no upheld
+finding of a reader changes what is graded, by which value, on which pieces, or what is adopted or not adopted. Every
+other upheld finding is still corrected and recorded, at the objects, without another reader. Examples of the other
+kind: wording, a citation or a line number, a label, a source class, a heading that matches its clauses, or the record
+of the checking. Whether a finding is of the first kind is stated for each finding in the answers file, with its
+reason. (2) Before corrections are landed, the writer checks every passage of the portion, and of §0, that cites or
+restates a statement or open question it has just changed, and corrects any that no longer agree. This is part of the
+self-check and needs no reader. This ruling changes no algorithm of the analysis and no measurement statement; it
+changes only when the checking stops."*
+
+**What is ruled:** as the user's words state it, for chapter 6's comparisons portion and every later portion of the
+measurement-design specification (chapter 6's voice-leading portion among them). Item (1) replaces the stop condition
+of 20:23 above; item (2) is added to the writer's self-check. The ruling of 21:20 above read the condition this one
+replaces; under this one, the comparisons portion's outcome is the same, as follows.
+
+**When it was recorded, against the record.** The words *"Before the third reader runs"* did not match the state
+found: the third and fourth readers of the comparisons portion had already run in the session started 21:02, and the
+ruling of 21:20 had read the 20:23 condition as met after the fourth [checked: `records/cowork/progress.md`; this log's
+entry of 21:20; the specification on disk at blob `a51e698d47…` by `git hash-object`]. This was told to the user in the
+chat at about 21:25, before anything was landed. The ruling is applied to the state found:
+- (1) The fourth reader's findings, J1 to J4, are classed one by one in its answers file
+  (`records/cowork/measurement_design_ch6/ch6_portion2_fourth_reader_findings_answers_2026_12_13.md`, *Under the
+  ruling of 21:23*): none is of the first kind. So the portion goes to its ratification surface without a fifth
+  reader, as at 21:20. The first to third readers' answers files, written before this ruling, are not reclassed; a
+  fourth reader ran after each of them in any case.
+- (2) The passages of the portion and of §0 that cite or restate what the corrections of J1 to J3 changed were checked
+  after the fact (those corrections were landed at 21:20): all still agree, and none is corrected. The passages are
+  named in the same answers file.
+
+**Algorithm:** none, in the user's words: this changes no algorithm of the analysis and no measurement statement; it
+changes only when the checking stops. It files no specification text beyond the sentences in §C6.12 and the banner
+that record it. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-13 from 21:23; the rulings of 20:23 and 21:20 above; the measurement-design
+specification at blob `a51e698d47…` on disk, not yet in git; the fourth reader's records in
+`records/cowork/measurement_design_ch6/`.
+
+## 2026-12-13, 21:40: chapter 6's comparisons portion: ratified
+
+The surface `ratification_surfaces/cowork_measurement_design_chapter6_portion2_ratification_surface_2026_12_13.md`, at
+blob `a5edadf02d…` on disk, not yet in git, delivered whole in the chat by the session started 21:23 on 2026-12-13
+(`claude-opus-5-5`) after one fresh reader had checked it (K1 to K20, all upheld and corrected; its findings file
+`records/cowork/measurement_design_ch6/ch6_portion2_surface_reader_findings_2026_12_13.md`, blob `8380a32b34…`). One
+question: A, ratify the §0 rows *arm of a research comparison* and *paired comparison* (as extended) and §C6.7 to
+§C6.11 as checked and corrected; B, do not ratify. Each given with one line towards the objective, towards the
+principles, on its meta level and on cost. Cowork recommended A, fairly high confidence. The surface said the question
+would follow in a later turn; the user answered before it was put.
+
+**The user's words:** *"Unless you firast need to quality check the decision surface, I agree with A"*
+
+**What is ruled:** the condition was answered first, in the same sitting: no further check is needed. The surface was
+checked by a fresh reader and every finding corrected; no correction changed the question, its alternatives or the
+recommendation; the writer checked the passages restating the corrections (the banner, A, the recommendation and §2).
+So: A. Chapter 6's comparisons portion of the measurement-design specification is ratified, at its blob `cccad32365…` on
+disk: statements M-S65 to M-S69; the §0 row *arm of a research comparison* and the extension of the §0 row *paired
+comparison* to two such arms; the requirement that every declared subset's rule (strata, protected kinds of passage) be
+declared and pinned before its measurement runs; the departure from item 3 of the granularity surface of 2026-12-09
+(one term defined; three values formed: C3's two endpoints and C4's legal-factor rate); OQ-M28 and OQ-M29 handed on,
+open, the next number OQ-M30; §C6.10's comparison as findings, changing nothing running; §C6.11 (no audit question);
+the corrections of J1 to J3 as the answering sitting checked them; and the rules marked [reading] in §C6.7 to §C6.11, as
+written. §C6.12 and the readers' records in `records/cowork/measurement_design_ch6/` stand as the record of the checking
+and are not ruled on. The edit list that follows makes the status lines of M-S65 to M-S69 read *ratified*, and the
+banner's clause on this portion read *ratified* with its range narrowed from §C6.7 to §C6.12 to §C6.7 to §C6.11.
+
+**Algorithm:** none. This ratifies rules of the measurement and documentation; it changes no algorithm of the analysis
+as the specifications define it, adds no value of the decided method, adds nothing to the values that stop the
+adoption of L2's fitted weights or to what L2's fit aims at, and changes no running measurement tool, gate, committed
+reference or ruled convention. The method currently decided is the one the standing file's section 3 states: the five
+specification files at the blobs of commit `f1787735cb…`, the L3 file since at blob `6b1d31e333…` of commit
+`38b4829e8b…`, read with the rulings named there.
+
+*Provenance:* the chat of 2026-12-13 from 21:23; the surface and its reader's findings file named above; the
+measurement-design specification at blob `cccad32365…` on disk, not yet in git.

@@ -1,0 +1,270 @@
+diff --git a/fb07a6b3bd953f46558fcf1588a5bccc4e0303fa b/2c7efd6a46a900a8ea17b390514e236b04a7b3e1
+index fb07a6b3bd..2c7efd6a46 100644
+--- a/fb07a6b3bd953f46558fcf1588a5bccc4e0303fa
++++ b/2c7efd6a46a900a8ea17b390514e236b04a7b3e1
+@@ -172 +172 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
+-| **paired comparison** | A comparison of two versions of the analysis graded on the same pieces, with the difference resampled as a difference (statement M-S18). |
++| **paired comparison** | A comparison of two versions of the analysis graded on the same pieces, with the difference resampled as a difference (statement M-S18); and in the same form, of two arms of a research comparison (statement M-S65 (c)). |
+@@ -233,0 +234 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
++| **arm of a research comparison** | One side of one of the research's comparisons C0 to C7: a method, a method with or without a building block, or a control the comparison names; distinct from *arm* above, which is a way of setting the combination weights (statement M-S65 (b)). |
+@@ -6313,2 +6314,4 @@ against this file's values, one by one (M-S66); the eight comparisons in turn (M
+-(§C6.1: *"Nothing here adopts an input"*). It defines no new term. Every value it names is one that chapters 2 to 5
+-define, save C3's two endpoints, which it forms from M-S28's counts (M-S67 (d)); where none fits it says so. It writes no premise ledger, for the reason §C6.1 gives.
++(§C6.1: *"Nothing here adopts an input"*). It defines one term, *arm of a research comparison* (§0), and extends §0's
++*paired comparison* to two such arms. Every value it names is one that chapters 2 to 6 define (M-S62 and M-S64 of
++chapter 6's first portion among them), save C3's two endpoints, which it forms from M-S28's counts (M-S67 (d)), and C4's
++legal-factor rate, which it counts on the arm's own output in M-S22's form (M-S67 (e)); where none fits it says so. It writes no premise ledger, for the reason §C6.1 gives.
+@@ -6317,2 +6320,2 @@ define, save C3's two endpoints, which it forms from M-S28's counts (M-S67 (d));
+-chapters 1 to 5*. Every arm of every comparison is a research method or building block that this project has not
+-admitted (M-S65 (b)), so no comparison can be run now. What the portion can do is say, for the day an arm is admitted,
++chapters 1 to 5*. Every comparison has at least one arm that is a research method or building block this project has
++not admitted, and no arm is shown to be the decided method (M-S65 (b)), so no comparison can be run now. What the portion can do is say, for the day an arm is admitted,
+@@ -6344 +6350 @@ design is written after the statements (§C6.10).
+-**M-S65. The research's comparisons C0 to C7 compare methods and building blocks of which none is admitted; each is
++**M-S65. Each of the research's comparisons C0 to C7 has an arm that is a method or building block not admitted; each is
+@@ -6352,6 +6358,11 @@ thresholds, margins and pass rules are not adopted.**
+-- (b) *The arms are not admitted.* Each arm of C0 to C7 is a research method or building block that `FRAMEWORK.md` §8.7
+-  lists as a candidate: P-A0 (a), P-AF, P-B0, P-X0 and P-T0 among the candidate parallel methods, P-AK (a), P-AP and
+-  P-AN among the candidate building blocks [checked: `FRAMEWORK.md` line 1062]. A candidate is not admitted, and
+-  admitting one is a separate ruling that changes the algorithm (the paragraph before §0). The decided method is none
+-  of the arms: the comparison file of 2026-12-02 sorts eight points at which the research's two methods, P-A0 and P-X0,
+-  differ from our L2 and our current method rules otherwise (its §9) [checked]. So each comparison has nothing to run on until its arms are admitted, as
++- (b) *The arms are not admitted.* Each of C0 to C7 has an arm that is a research method or building block that
++  `FRAMEWORK.md` §8.7 lists as a candidate: P-A0 (a), P-AF, P-B0, P-X0 and P-T0 among the candidate parallel methods,
++  P-AK (a), P-AP and P-AN among the candidate building blocks [checked: `FRAMEWORK.md` line 1062]. A candidate is not
++  admitted, and admitting one is a separate ruling that changes the algorithm (the paragraph before §0). The other arms
++  are on no list: C0's bounded unfiltered segmental reference and strong non-segmental reference, and C7's controls
++  (the protocol's lines 56 and 63; the handover's line 34) [checked]; each is a configuration the research defines
++  beside its own methods and none is admitted [reading]. The decided method is none of the arms: the comparison file of 2026-12-02 sorts eight points at which the research's two methods, P-A0 and P-X0,
++  differ from our L2 and our current method rules otherwise (its §9) [checked]. Two arms come nearest: C0's unfiltered
++  reference, whose search the comparison file reads as the one that matches our rule (its T7) [checked], and C7's single
++  best role assignment (M-S67 (h)); each is still built on the research's method, which differs from ours at the points
++  §9 sorts [reading]. So each comparison has nothing to run on until its arms are admitted, as
+@@ -6366,3 +6377,7 @@ thresholds, margins and pass rules are not adopted.**
+-  (*"shown never to do inference better than the alternatives"*) is shown so by these values, per corpus and per
+-  axis, read against their uncertainty (M-S18), by the test §4 of the placement procedure writes for that ruling
+-  [relayed: §4 marks its test as written *"for the user to correct"*].
++  (*"shown never to do inference better than the alternatives"*) is shown so by the test §4 of the placement procedure
++  writes for that ruling [checked: §4, lines 86 to 94, which marks its test as written *"for the user to correct"*]:
++  better on no part of the measurement corpus (*"no repertoire, style or kind of passage"*), every difference read
++  against its uncertainty (M-S18), and judged by whether removing it leaves the pooled result no worse anywhere. Here
++  the parts of the corpus are its corpora and the subsets declared under (g), and the pooled result is the result of
++  the route M-S62 grades with and without the item; as a choice, retirement is made on development-piece values
++  (M-S19 (b)) [reading].
+@@ -6377 +6392,5 @@ thresholds, margins and pass rules are not adopted.**
+-  of 15 cases (its lines 94 to 96, 104, 115, 123 to 127 and 145) [checked]. During the rebuild no fixed bar is set
++  of 15 cases (its lines 94 to 96, 104, 115, 123 to 127 and 145) [checked]; and with them the other pass rules of its
++  §6 and §7, among them the lower bound above zero required of each co-primary endpoint and the requirement that every required
++  endpoint pass within a stratum (line 104), C0's bound on the filtering benefit (line 97), C5's positive lower bound on
++  the coverage gain (line 127), the rejection of the filter when either survival floor is missed (line 100), and the
++  critical failures (line 155) [checked]. During the rebuild no fixed bar is set
+@@ -6379,3 +6398,4 @@ thresholds, margins and pass rules are not adopted.**
+-  borrowed from elsewhere is an unestablished recorded value (#19). What stands of the protocol's decision rule is the
+-  part this file already has: a difference whose uncertainty range includes zero is not a finding (M-S18 (c)), as the
+-  protocol reads a range that straddles its boundary as inconclusive (line 100) [checked].
++  borrowed from elsewhere is an unestablished recorded value (#19). What stands of the protocol's decision rule is what
++  this file already has: a difference whose uncertainty range includes zero is not a finding (M-S18 (c)), as the
++  protocol reads a range that straddles its boundary as inconclusive (line 100) and asks a lower bound above zero (line
++  104) [checked]; used as pass rules, those two are not adopted either.
+@@ -6390,4 +6410,7 @@ thresholds, margins and pass rules are not adopted.**
+-  that an aggregate may not hide a regression in a protected stratum (line 22) is met by M-S12, which publishes a value
+-  over several corpora only beside its per-corpus values [reading]. Its rule that a result in another stratum never
+-  widens a claim (§6.5, lines 139 to 141) is M-S19 (d)'s. Expressive performance MIDI (S6; test 3.3 of its §7) is
+-  not a notated score, and no value of this file grades them [relayed: the rows S6 (c) and BS-3 (c), which read
++  that an aggregate may not hide a regression in a protected stratum (line 22) is met across corpora by M-S12, which
++  publishes a value over several corpora only beside its per-corpus values. The protected strata S6 to S8 cut within
++  corpora (lines 46 to 50) [checked], so within a corpus the rule is met only by a subset: a protected stratum on which
++  the arms of a comparison are graded is published as such a subset of each corpus that holds it [reading]. Its rule that a result in another stratum never
++  widens a claim (§6.5, lines 139 to 141) is M-S19 (d)'s. Expressive performance MIDI (S6's ACoRD
++  and SMD assets, and test 3.3 of its §7; S6's other diagnostics are notated scores) is not a notated score, and no
++  value of this file grades it [relayed: the rows S6 (c) and BS-3 (c), which read
+@@ -6420,2 +6443,3 @@ thresholds, margins and pass rules are not adopted.**
+-  *"in principle"* in deciding note roles inside the score while differing in what is ranked (its T1 and T2)
+-  [checked]; no arm is shown equal to the decided method.
++  *"in principle"* in deciding note roles inside the candidate score while differing in what is ranked (its T1 and
++  T2) [checked], and P-A0's unfiltered reference arm as the one whose search matches our rule (its T7) while P-A0
++  differs at the other points of §9 [checked]; no arm is shown equal to the decided method.
+@@ -6427,2 +6451,3 @@ thresholds, margins and pass rules are not adopted.**
+-5, some defined differently; the passage values, permissible-segment survival, n-best diversity and the cost values
+-have none.**
++5, some defined differently; the passage values, permissible-segment survival, n-best diversity, the precision of
++merging equivalent readings and the cost values have none; a function beyond the numeral has no ground truth; and the
++illegal-factor and consistency values have one only where a B-statement states it.**
+@@ -6432,2 +6457,2 @@ have none.**
+-| Boundary precision, recall and F1, a boundary matched within a tolerance (line 73) | Harmonic boundaries: over- and under-segmentation (M-S13), the boundary ratio and the bar-count share (M-S53). Key changes: precision and recall at three tolerances (M-S28). Phrase ends, phrase beginnings and cadences: M-S47 and M-S48 | Harmonic boundaries: counterpart defined differently; M-S13 grades them in duration, with no tolerance and no count of matched boundaries (its defense). Key changes, phrase ends and cadences: counterpart |
+-| Segment-label F1 (line 74) | The shares of M-S11, per component and for the whole label (M-S14, M-S24), each with M-S13's two values beside it | Counterpart defined differently: M-S13 bars an exact-match count of segments |
++| Boundary precision, recall and F1, a boundary matched within a tolerance (line 73) | Harmonic boundaries: over- and under-segmentation (M-S13), the boundary ratio and the bar-count share (M-S53). Key changes: precision and recall at three tolerances (M-S28). Phrase ends, phrase beginnings and cadences: M-S47 and M-S48 | Harmonic boundaries: counterpart defined differently; M-S13 grades them in duration, which needs no tolerance window (its defense), and this file publishes no count of matched harmonic boundaries; M-S13's defense gives no reason against such a count alone [reading]. Key changes, phrase ends and cadences: counterpart |
++| Segment-label F1 (line 74) | The shares of M-S11, per component and for the whole label (M-S14, M-S24), each with M-S13's two values beside it | Counterpart defined differently: M-S13 bars an exact-match count of segments; the protocol's segment-label F1 matches boundaries within a tolerance, but credits a segment only where its overlap, boundary tolerance and label all meet the rule (its line 74), so it mixes boundary and label errors in one number, M-S13's reason against exact-match scoring |
+@@ -6439 +6464 @@ have none.**
+-| Permissible-segment survival (line 78) | None. For the decided method, whose search keeps every reading up to a bound that cannot discard one that could exceed a kept reading (L2-S36), it comes down to whether the ground truth's label is one the analysis's vocabulary can write [reading]; no value of chapters 2 to 5 states that apart | No counterpart (OQ-M29). For an arm that filters, it needs the arm's searched candidates published, and is defined with that arm |
++| Permissible-segment survival (line 78) | None. For the decided method, whose search keeps every reading up to a bound that cannot discard one that could exceed a kept reading (L2-S36), it comes down to whether a ground-truth span could be a span of a reading: its edges among L1's change points (M-S30 (b); M-S64 (a)) and its label one the analysis's vocabulary can write; and, below the top effort setting, whether that span-rival is published or withheld as recomputable (L2-S42), the measurement seeing only published rivals (M-S54 (a)) [reading]; no value of chapters 2 to 5 states that apart | No counterpart (OQ-M29). For an arm that filters, it needs the arm's searched candidates published, and is defined with that arm |
+@@ -6445 +6470 @@ have none.**
+-| Portfolio values (line 82) | M-S62 | Counterpart, dormant (M-S62 (e)) |
++| Portfolio values: cross-method top-*k* coverage, Brier score and calibration error, selective-risk curve (line 82) | M-S62: the routes' principal readings by the shares, their masses by M-S54 to M-S57 | Counterpart defined differently, dormant (M-S62 (e)): calibration as the calibration row has it, with no Brier score; top-*k* coverage has none (OQ-M28); the selective-risk curve, agreement at coverage (M-S57 (a)), per moment and not per passage [reading] |
+@@ -6452,2 +6477,3 @@ have none.**
+-- *Defense.* Each row's counterpart is the cited statement as ratified. M-S13's defense gives the reason for grading
+-  harmonic boundaries in duration and not by matched counts, and the same reason bars segment-label F1 [checked]. A
++- *Defense.* Each row's counterpart is the cited statement as ratified. M-S13's defense gives the reason against
++  exact-match segment scoring: it *"would mix boundary and label errors in one number"* [checked: M-S13's defense];
++  segment-label F1 mixes them in the same way, its tolerance notwithstanding [reading]. A
+@@ -6473,2 +6499,2 @@ are M-S28's, C6 is no measurement, and C7 has no endpoints yet.**
+-  filter is a building block of P-A0 (a), a candidate. *Endpoints:* survival of permissible spans and of whole
+-  permissible readings, no counterpart (M-S66; OQ-M29 for the decided method's vocabulary); segment-label F1 and top-1
++  filter is a building block of P-A0 (a), a candidate. *Endpoints:* survival of permissible spans, no counterpart
++  (M-S66; OQ-M29 for the decided method); survival of whole permissible readings, no counterpart (M-S66; OQ-M28); segment-label F1 and top-1
+@@ -6490 +6516 @@ are M-S28's, C6 is no measurement, and C7 has no endpoints yet.**
+-  not one of this file's values, the whole label already requiring both with the rest of the label [reading]. Top-3
++  not one of this file's values, the whole label already requiring both with the remainder of the label [reading]. Top-3
+@@ -6507,2 +6533,4 @@ are M-S28's, C6 is no measurement, and C7 has no endpoints yet.**
+-  [checked]. This is M-S62, dormant until a second method is admitted (M-S62 (e)). The protocol's portfolio thresholds
+-  are not adopted (M-S65 (e)). Which method's reading the product puts first while no weighing has been measured is
++  [checked]. This is M-S62, dormant until a second method is admitted (M-S62 (e)). *Endpoints:* its one primary
++  coverage endpoint, top-3 by default (line 127) [checked], is a passage value, OQ-M28, with rival recall per moment
++  beside it (M-S57 (d)); its calibration, as M-S66's calibration and portfolio rows have it. The protocol's portfolio
++  thresholds are not adopted (M-S65 (e)). Which method's reading the product puts first while no weighing has been measured is
+@@ -6515 +6543,2 @@ are M-S28's, C6 is no measurement, and C7 has no endpoints yet.**
+-  assignment; and P-X0's latent roles, with optional graph evidence tested apart. None is admitted. The decided method
++  assignment; and P-X0's latent roles, with optional graph evidence tested apart; the handover adds a control with
++  *"prior shares with the role contribution switched off"* (its line 34) [checked]. None is admitted. The decided method
+@@ -6530,2 +6559,3 @@ are M-S28's, C6 is no measurement, and C7 has no endpoints yet.**
+-- *Source class.* Derived from M-S65, M-S66 and the cited statements; convention 9 for (c).
+-- *Status.* Derived; not yet checked by a fresh reader; not ratified.
++- *Source class.* Derived from M-S65, M-S66 and the cited statements; convention 9 for (c); conventions 4 and 6 for
++  (a).
++- *Status.* Derived; checked by one fresh reader and corrected (§C6.12); not ratified.
+@@ -6544,3 +6574,4 @@ are M-S28's, C6 is no measurement, and C7 has no endpoints yet.**
+-**M-S68. The protocol's diagnostic cases are cases, not a sample: graded by chapters 2 to 5 only where a held
+-annotation meets M-S9 and the piece is a test piece, and counted only within their corpus's values; otherwise they
+-serve a desk simulation and the check of a measurement tool, and no rate is taken from them.**
++**M-S68. The protocol's diagnostic cases are cases, not a sample: graded by the agreement values of chapters 2 to 6
++only where a held annotation meets M-S9 and the piece is a test piece, and counted only within their corpus's values;
++checked by M-S22's counts of violations on any piece, as every piece is; otherwise they serve a desk simulation and the
++check of a measurement tool, and no rate is taken from them.**
+@@ -6551,6 +6582,9 @@ serve a desk simulation and the check of a measurement tool, and no rate is take
+-  specification asks its search to log (N-141) [relayed: the row].
+-- (b) *How they are graded.* As M-S64 (e) grades BS-4 (a)'s three: by the values of chapters 2 to 5 where a held
+-  annotation of the piece meets M-S9 and the piece is a test piece, its moments counted only within its corpus's
+-  values, and no value published for the cases alone. On a fit or development piece, or where no held annotation
+-  serves, a case is graded by no value: it serves a desk simulation (#17 (c)) and the check of a measurement tool
+-  against results worked by hand (#19). No rate is taken from them (M-S63 (d)).
++  specification asks its search to log (N-141) [relayed: the row]. Test 3.3's expressive performance MIDI is not a
++  notated score (M-S65 (g)), and nothing in this statement reaches it.
++- (b) *How they are graded.* As M-S64 (e) grades BS-4 (a)'s three: by the agreement values of chapters 2 to 6 (for
++  BS-4's three, M-S64 (c) and (d)) where a held annotation of the piece meets M-S9 and the piece is a test piece, its
++  moments counted only within its corpus's values, and no value published for the cases alone. On a fit or development
++  piece, or where no held annotation serves, a case is graded by no agreement value: it serves a desk simulation (#17
++  (c)) and the check of a measurement tool against results worked by hand (#19). M-S22's checks, which need no
++  annotation, run on every piece the analysis is run on (M-S22 (a)) [checked], cases included; their result is a count
++  of violations with the pieces named, not a rate of the cases. No rate is taken from the cases (M-S63 (d)).
+@@ -6560,4 +6594,16 @@ serve a desk simulation and the check of a measurement tool, and no rate is take
+-  own output that a B-statement states, M-S22 checks it, as for L3's silent re-ranking (M-S66). An assertion about a
+-  mechanism the decided method does not have is graded for the arm that has it, once admitted: BS-2's both spellings
+-  kept reachable (the decided method takes spelling as given, row BS-2 (b)) [relayed], and BS-3's fallback for a
+-  score with no meter (the decided method marks such a score unmetered, row BS-3 (b)) [relayed].
++  own output that a B-statement states, M-S22 checks it; the protocol's rule against a silent re-ranking by L3 (its
++  metric table, line 84, and its critical failures, line 155) [checked] is of that kind (M-S66). *BS-2*, both
++  spellings kept reachable (line 150) [checked]: the decided method takes spelling at L0 as given (row BS-2 (b))
++  [relayed]; whether L2 admits an enharmonic allowance for chord-tone membership is open, a share of OQ-L2-1 (row BS-2
++  (c)) [relayed], so whether the assertion bears on the decided method waits on OQ-L2-1; for an arm that has the
++  mechanism it is graded once that arm is admitted. *BS-3*, the fallback for a score with no meter: a mechanism the
++  decided method does not have (it marks such a score unmetered, row BS-3 (b)) [relayed], graded for the arm that has
++  it, once admitted. *BS-4*, the dual account retained (line 152) [checked]: the decided method carries both readings
++  of the cadential six-four as rivals (L2-S29; row BS-4 (c)) [relayed]; where a held annotation serves, M-S26 grades
++  it, either reading credited in the acceptable share, and rival recall (M-S57 (d)) shows whether the reading not made
++  principal keeps its mass [reading]. *BS-5*, notes and voices traceable, with no padding to a fixed number of voices
++  (line 153) [checked]: a property of the output, graded against no ground truth (M-S1) save where a B-statement
++  states it; its decisive bass relation is graded by the bass note (M-S40) where a held annotation serves [reading].
++  *N-141's six cases* are assertions about a search's logging (the row, citing the P-X0 specification's lines 283 to
++  289) [relayed]: no value of this file grades them; they are checks of that arm's own build once it is admitted
++  [reading].
+@@ -6568,4 +6614,4 @@ serve a desk simulation and the check of a measurement tool, and no rate is take
+-- *Source class.* Derived from M-S22, M-S53, M-S63 and M-S64.
+-- *Status.* Derived; not yet checked by a fresh reader; not ratified.
+-- *Falsifier.* A share or count of the cases reported as a property of a corpus; a case graded on a fit or development
+-  piece; the 15-of-15 rule used as a pass rule.
++- *Source class.* Derived from M-S1, M-S22, M-S26, M-S40, M-S53, M-S57, M-S63 and M-S64.
++- *Status.* Derived; checked by one fresh reader and corrected (§C6.12); not ratified.
++- *Falsifier.* A share or count of the cases reported as a property of a corpus; a case graded by an agreement value
++  on a fit or development piece; the 15-of-15 rule used as a pass rule.
+@@ -6576 +6622,2 @@ serve a desk simulation and the check of a measurement tool, and no rate is take
+-method on those axes alone, paired, and on the protected failure cases by M-S68; an axis it does not publish is not
++method on those axes alone, paired, on the excerpts of M-S68 as M-S68 grades them, and on its protected kinds of
++passage as declared subsets; an axis it does not publish is not
+@@ -6584,0 +6632,3 @@ graded, and no projection is supplied by the measurement.**
++  The other values the P-T0 specification asks reported (its line 114) [checked]: boundary and segment survival, no
++  counterpart (M-S66; OQ-M29 for the decided method); top-*k* passage coverage, OQ-M28; its disclosure of retained
++  search, the withheld mass (M-S54 (c)), where P-T0 publishes masses [reading].
+@@ -6590 +6640 @@ graded, and no projection is supplied by the measurement.**
+-  projection is part of the arm's own publication, declared with it; the measurement supplies no value an arm did not
++  projection belongs to the arm's own publication, declared with it; the measurement supplies no value an arm did not
+@@ -6593 +6643,4 @@ graded, and no projection is supplied by the measurement.**
+-  pedal points, cadential six-fours, disagreement between root and function) [relayed: the row] are graded by M-S68.
++  pedal points, cadential six-fours, disagreement between root and function) [checked: the P-T0 specification, line
++  114] are kinds of passage, not named excerpts. Where a comparison claims one, it is published as a declared subset of
++  each corpus, its rule pinned before the measurement runs (M-S65 (g)); the excerpts of M-S68 that show such a passage
++  (BS-1's arpeggiation, BS-4's suspensions and cadential six-four) are graded as M-S68 grades them [reading].
+@@ -6600 +6653 @@ graded, and no projection is supplied by the measurement.**
+-  protected cases published as rates.
++  excerpts of M-S68 published as rates.
+@@ -6606 +6659 @@ graded, and no projection is supplied by the measurement.**
+-- **OQ-M28 (M-S66; M-S67 (a), (c), (e)).** Whether the analysis is also graded on passages selected from a piece, as a
++- **OQ-M28 (M-S66; M-S67 (a), (c), (e), (f); M-S69 (b)).** Whether the analysis is also graded on passages selected from a piece, as a
+@@ -6610,6 +6663,10 @@ graded, and no projection is supplied by the measurement.**
+-  selection rule declared before the measurement runs, and a ground truth for a whole reading of a passage, which the
+-  handover says no reviewed resource yet supplies for rankings of competing readings (its line 85) [checked]. Needed
+-  before C0, C2, C4 or C5 can be graded on the protocol's passage endpoints.
+-- **OQ-M29 (M-S66; M-S67 (a)).** Whether a value is published stating how much of the ground truth's labels, over the
+-  graded duration, the analysis's vocabulary can write, per component and for the whole label. It is the counterpart of
+-  C0's survival for the decided method, and it would show how much of each share's disagreement the vocabulary forces.
++  selection rule declared before the measurement runs. The ground truth's reading of a passage is the annotation's
++  labels over it, and several readings where several are recorded (M-S15); none of the three values needs analysts'
++  rankings of competing readings, which the handover names as a gap (its line 85) [checked; the reading that the three
++  values need no ranking is this file's]. Needed before C0, C2, C4 or C5 can be graded on the protocol's passage
++  endpoints.
++- **OQ-M29 (M-S66; M-S67 (a); M-S69 (b)).** Whether a value is published stating how much of the ground truth's spans,
++  over the graded duration, could be a span of the analysis's reading: its edges among L1's change points (M-S30 (b))
++  and its label one the analysis's vocabulary can write, per component and for the whole label; below the top effort
++  setting, with the span-rivals published (L2-S42; M-S54 (a)). It is the counterpart of C0's span survival for the
++  decided method, and it would show how much of each share's disagreement the segmentation and the vocabulary force.
+@@ -6636,4 +6693,7 @@ reference.*
+-   0.35"*, line 8) are thresholds of the analysis's own scoring, *"calibrated against the Baroque corpus"* (lines 8 to
+-   11) [checked], not pass rules of a measurement; the class-(a) advisory threshold of 9,600 ticks (line 157) is an
+-   alarm of the regression tool, *"never an automatic stop"* (line 158) [checked]. Neither is a threshold of the
+-   protocol's kind, so M-S65 (e) has nothing today to differ from [reading].
++   0.35"*, line 8) are *"calibrated against the Baroque corpus"* and not to be adjusted for other styles (lines 8 to
++   11) [checked]; that they act within the analysis, not as pass rules of a measurement, is read from that instruction
++   [reading]. The class-(a) advisory threshold of 9,600 ticks (line 157) is an alarm of the regression tool, *"never an
++   automatic stop"* (line 158) [checked]. Today's design does have a pass rule of a measurement: the class-(b) hard stop, *"a
++   duration non-increase"* over the fixed corpus (lines 154 and 158) [checked]: it has no margin and no uncertainty
++   range, and M-S65 (e) differs from it as M-S18 (c) and M-S21 do, which §C2.4 item 3 records; it is not a margin on a
++   difference between methods, the protocol's kind [reading].
+@@ -6643,3 +6703,4 @@ reference.*
+-   never one number that hides which corpus moved (its lines 303 to 305), and its open question OQ-C1 (lines 369 to 372)
+-   asks which corpora are held out; both agree with M-S65 (f) and (g); M-S19 sets the split by work and says what a
+-   split by corpus is needed for (its (c) and (d)) [reading].
++   never one number that hides which corpus moved (its lines 303 to 305), which agrees with M-S65 (g)'s values per
++   corpus. Its open question OQ-C1 (lines 369 to 372) asks *"which corpora are train vs held-out"* [checked], a split by
++   corpus; M-S19 splits by work and says what a split by corpus is needed for (its (c) and (d)), so OQ-C1's form differs
++   from M-S19's [reading].
+@@ -6654,4 +6715,6 @@ reference.*
+-   (its §3.1 table, lines 240 to 248); it gives cadential function no value (*"Cadential function (PAC/HC) … are not
+-   separable in the current buckets"*, lines 140 to 142) [checked]. It plans no function label beyond the numeral
+-   [checked: the document as read], in agreement with M-S66, which grades the numeral and finds no ground truth for a
+-   function beyond it. Cadences are graded by M-S48 and M-S49, which the draft does not plan.
++   (its §3.1 table, lines 240 to 248). It finds cadential function (PAC/HC) *"not separable"* in the current buckets
++   and says of it and two other details that they are *"Stage-6 outputs with no metric slot yet; the contract (§3.1)
++   must reserve one"* (lines 139 to 143) [checked]: it plans a slot for cadential function and does not define it.
++   Beyond the numeral and that slot it plans no function label [checked: the document as read], in agreement with
++   M-S66, which grades the numeral and finds no ground truth for a function beyond it. Cadences are graded by M-S48 and
++   M-S49, where the draft reserves a slot without a definition.
+@@ -6659 +6722 @@ reference.*
+-   can read the annotation's label and whether the analysis can write it (its key finding: *"the comparator can score
++   can read the annotation's label and whether the analysis can write it (its central finding: *"the comparator can score
+@@ -6676,3 +6739,4 @@ reference.*
+-None from the conventions passage: this portion takes from it only conventions 5, 7 and 9, and no tool or function name
+-or measured value inside them is used. §C6.10 sets none aside either: the tool constant it names (item 2) is compared,
+-not used as a reason.
++None from the conventions passage: this portion takes from it conventions 4, 5, 6, 7 and 9, and no tool or function name
++or measured value inside them is used (convention 4's function name, gate policy line 216, among them) [checked]. §C6.10
++sets none aside either: the three values it names in item 2 (the two gate thresholds and the 9,600-tick advisory
++threshold) are compared, not used as a reason.

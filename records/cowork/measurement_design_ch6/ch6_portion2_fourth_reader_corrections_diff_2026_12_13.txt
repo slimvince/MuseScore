@@ -1,0 +1,105 @@
+diff --git a/6817956638 b/eaa5096784a986ff1841f116808c10ec111e678d
+index 6817956638..eaa5096784 100644
+--- a/6817956638
++++ b/eaa5096784a986ff1841f116808c10ec111e678d
+@@ -22,8 +22,9 @@
+ > chapter 6's first portion (five of the routed inputs; §C6.1 to §C6.5) is RATIFIED by the user, 2026-12-13, 19:08,
+ > with the ruling of 19:07 on its surface's question 1 (the same log; surface
+ > `ratification_surfaces/cowork_measurement_design_chapter6_portion1_ratification_surface_2026_12_13.md`); its
+-> comparisons portion (§C6.7 to §C6.12) is DERIVED, compared with today's measurement design (§C6.10), CHECKED by three
+-> fresh readers in turn, every finding of each answered and corrected where upheld (§C6.12), a fourth reader owed, and
++> comparisons portion (§C6.7 to §C6.12) is DERIVED, compared with today's measurement design (§C6.10), CHECKED by four
++> fresh readers in turn, every finding of each answered and corrected where upheld (§C6.12), whether a fifth is owed put
++> to the user, and
+ > NOT RATIFIED; its voice-leading portion is not written.** *Former wording of the clause on the comparisons portion,
+ > kept:* "(…) is DERIVED and compared with today's measurement design (§C6.10), not yet checked by a fresh reader, and
+ > NOT RATIFIED; (…)". *Former wording of the clause on
+@@ -234,7 +235,7 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
+ | **ornament subset** | Over an annotation: the moments at which two or more distinct tones that the ground truth reads as standing beyond the label's chord, counted by spelled pitch, sound together and the sounding pitches at that moment, read as one sonority, spell a chord of the analysis's vocabulary other than the label's chord, *chord* here meaning a root and a quality without the inversion, and *spell* meaning that the sonority's spelled pitch classes are exactly that chord's members; those tones are every sounding spelled pitch that is not a member of the label's chord as M-S23 reads it, marked or not, over any annotation that meets M-S9, a pedal point the annotation marks being excepted where M-S46 grades it (statement M-S64 (b); way (C), the rulings log, 2026-12-13, 19:07). The moments of a ground-truth cadential six-four (statement M-S26 (c)) are left out. *Former wording, kept:* "which tones, and over which annotations, is given three ways (statement M-S64 (b))". |
+ | **false-change share** | The duration of the ornament subset on which the analysis's chord (root and quality) is a chord the sonority spells, divided by the duration of the ornament subset (statement M-S64 (c)). |
+ | **matched change set, missed-change share** | The ground truth's boundaries (M-S52 (a)) of the same surface shape as the ornament subset but annotated as a new chord, selected by a rule declared and pinned before the measurement runs; and the duration of their new labels' spans on which the analysis keeps the previous label's chord (root and quality), divided by the duration of those spans (statement M-S64 (d)). |
+-| **arm of a research comparison** | One side of one of the research's comparisons C0 to C5 and C7 (C6 has none): a method, a method with or without a building block, a combination of methods (C5's portfolio), or a control the comparison names; distinct from *arm* above, which is a way of setting the combination weights. In §C6.7 to §C6.11, *arm* alone always means an arm of a research comparison; where those sections cite M-S20 (c), they name its arms in words, as its ways of setting the combination weights (statement M-S65 (b) and (c)). |
++| **arm of a research comparison** | One side of one of the research's comparisons C0 to C5 and C7 (C6 has none): a method, a method with or without a building block, a combination of methods (C5's portfolio), or a control the comparison names; distinct from *arm* above, which is a way of setting the combination weights. In §C6.7 to §C6.11, *arm* alone always means an arm of a research comparison; where those sections speak of M-S20 (c)'s arms, they name them in words, as its ways of setting the combination weights (statement M-S65 (b) and (c)). |
+ 
+ ---
+ 
+@@ -6372,7 +6373,8 @@ thresholds, margins and pass rules are not adopted.**
+   §8.7's lists [checked: `research_sorting.md` line 431; `FRAMEWORK.md` line 1062; that the row means the unfiltered
+   reference and not the strong non-segmental one, C0 having both (the protocol's lines 56 and 100), is a reading]; C0's strong non-segmental reference is named by the
+   protocol (its line 56) and by none of the rows the row C0 lists with it (P-A0 (b), T7 (c), L2-04a/b:
+-  `research_sorting.md` lines 676, 431, 342 and 572) [checked]; C7's arms, its controls among them, correspond to the six arms R0 to R4 that the
++  `research_sorting.md` lines 676, 431, 342 and 572) [checked for T7 (c) and L2-04a/b; for P-A0 (b), a reading, the
++  one above]; C7's arms, its controls among them, correspond to the six arms R0 to R4 that the
+   frozen P-X0 specification itself defines (its lines 217 to 224; the protocol's line 63; the handover's line 34)
+   [checked; the correspondence by name is a reading], so they are arms of P-X0, a candidate, and the after-ranking arm
+   is also the candidate L2-11a [checked: `research_sorting.md` line 578; `FRAMEWORK.md` line 1062]; C5's arms are a
+@@ -6399,7 +6401,7 @@ thresholds, margins and pass rules are not adopted.**
+   retirement is made on development-piece values (M-S19 (b)) [reading]. Under route (3) there is no combined reading
+   (M-S62's defense), but each method's readings are still shown side by side (M-S62 (a)), so a method can still supply
+   a reading the others miss, which is the ground of §4's third item [checked: M-S62 (a) and its defense; §4, lines 92
+-  to 94]. M-S62 (d) publishes each method's agreement share over the duration where the methods' principal values
++  to 94, which state that ground for readings that are pooled; that readings shown side by side keep it is a reading]. M-S62 (d) publishes each method's agreement share over the duration where the methods' principal values
+   disagree, which bears on that ground, but no value of chapters 2 to 6 is defined as the test of §4's third item under
+   route (3), so how that item is judged there is not settled here; it is for the ruling that would retire the item
+   [reading].
+@@ -6461,7 +6463,7 @@ thresholds, margins and pass rules are not adopted.**
+ - *Source class.* Derived from M-S9, M-S11, M-S12, M-S15 to M-S21, M-S38 and M-S62, conventions 5 and 7, `FRAMEWORK.md`
+   §8.7 and Ruling 3 of the parallel-paths record; the protocol read for what it asks; for (b), the sorting rows and
+   the frozen P-X0 specification read for what the arms are.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.12); not ratified.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+ - *Premise.* The decided method is none of the arms. **False-negative path:** an arm that is in substance the decided
+   method under another name, so that its comparison could be run now. The comparison file finds P-A0 and P-X0
+   differing from our L2 at eight points where our current method rules otherwise (its §9), and P-X0 the same as ours
+@@ -6509,7 +6511,7 @@ conditional on an L2 reading, no silent re-ranking), have a counterpart only whe
+   values need passages, which chapters 2 to 6 do not draw (OQ-M28). The cost values are outside what this file
+   grades.
+ - *Source class.* Derived from the cited statements; the protocol's §5 read for what it asks.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.12); not ratified.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+ - *Falsifier.* A protocol metric reported as a value of this file where this statement gives it no counterpart; a
+   segment-label F1 or a tolerance-matched count of harmonic boundaries published as the grade of the analysis's
+   boundaries in place of M-S13's values.
+@@ -6586,7 +6588,7 @@ are M-S28's, C6 is no measurement, and C7 has no endpoints yet.**
+   defends. (h) M-S44 as ratified.
+ - *Source class.* Derived from M-S65, M-S66 and the cited statements; convention 9 for (c); conventions 4 and 6 for
+   (a).
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.12); not ratified.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+ - *Premise.* For (c): a building block that changes the key reading changes where the analysis changes key.
+   **False-negative path:** a building block that changes only the tonicized key inside one local key, leaving every key
+   change in place; M-S28 then sees nothing, and the applied-target component and the tonicized-key share carry the
+@@ -6645,7 +6647,7 @@ check of a measurement tool, and no rate is taken from them.**
+ - *Defense.* M-S63 (d) and M-S64 (e) as ratified: a set chosen by a narrow rule says nothing about how often its
+   cases occur. Cases with known readings are what a desk simulation and a tool check need (#17 (c), #19).
+ - *Source class.* Derived from M-S1, M-S22, M-S26, M-S40, M-S53, M-S57, M-S63 and M-S64.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.12); not ratified.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+ - *Falsifier.* A share or count of the cases reported as a property of a corpus; a case graded by an agreement value
+   on a fit or development piece; the 15-of-15 rule used as a pass rule.
+ 
+@@ -6683,7 +6685,7 @@ graded, and no projection is supplied by the measurement.**
+   for the other values (b) names. M-S68 for the cases; M-S65 (g) for the protected kinds of passage.
+ - *Source class.* Derived from the row and from M-S13, M-S17, M-S18, M-S25, M-S45, M-S53, M-S54 (c), M-S62, M-S65 (b)
+   and (g), M-S66 and M-S68, with OQ-M28 and OQ-M29.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.12); not ratified.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.12); not ratified.
+ - *Falsifier.* P-T0 graded on an axis it does not publish; a projection supplied by the measurement; its values on the
+   cases of M-S68 published as rates.
+ 
+@@ -6821,3 +6823,15 @@ changes it was given: `ch6_portion2_third_reader_changes_diff_2026_12_13.txt` be
+ `ch6_portion2_third_reader_findings_answers_2026_12_13.md` beside it. The text the reader checked is blob
+ `55965b6aa2…`, in the repository's object store [checked: `git cat-file -t`]. Fourteen findings upheld; twelve of the
+ corrections change what a statement says, so a fourth reader is owed under the stop condition.
++
++**The fourth reader** (a subagent, 2026-12-13, requested on the model `opus`, its exact model identifier not recorded
++[declared]; given the third reader's corrections to the statements only, as `git diff 55965b6aa2… 6817956638…` less
++the hunks of this section, the banner and the two hunks holding only a status line, with the third reader's findings
++and answers and the same text and files as the third reader). Its findings:
++`records/cowork/measurement_design_ch6/ch6_portion2_fourth_reader_findings_2026_12_13.md`, J1 to J4; the changes it
++was given: `ch6_portion2_fourth_reader_changes_diff_2026_12_13.txt` beside it. The answers:
++`ch6_portion2_fourth_reader_findings_answers_2026_12_13.md` beside it. The text the reader checked is blob
++`6817956638…`, in the repository's object store [checked: `git cat-file -t`]. Four findings upheld: two change an
++evidence label inside a lettered clause (J1, J2), one changes the last sentence of the §0 row *arm of a research
++comparison* (J3), and one is record (J4). Whether the stop condition is met turns on how J1 to J3 are read; that is
++put to the user (the answers file, *The stop condition*).

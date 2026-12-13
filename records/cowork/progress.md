@@ -17,58 +17,64 @@ subagent is staged first and given by its staged path. Edit on a container copy 
 list the repository's root folder (a very long listing); read a modification time with a one-line Python `os.stat` in
 the device shell.
 
-## State (the session started 19:14 on 2026-12-13, `claude-opus-5-5`)
+## State (the session started 21:42 on 2026-12-13, `claude-opus-5-5`)
 
-- **This session** [checked: `git hash-object` on the device after each landing]: wrote, checked and landed the edit
-  list `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion1_2026_12_13.md` (blob `d9c57d9de9…`;
-  12 edits, one file; checked by tool and by a fresh reader, its §1 item 7) and the Claude Code dispatch
-  `records/cc/instructions/cc_instruction_chapter6_portion1_application_2026_12_13.md`. Applied by the applier on a
-  copy, the list takes the measurement-design file from blob `c48d126e98…` to **`133f00f9fd…`** (648,441 bytes, 6,297
-  line feeds). The list's §1 item 3 flags the words this side wrote where the ruling gave none (M-S64's heading, (b)'s
-  lead-in, the premise, the §0 row, §C6.3, §C6.6). **Claude Code has not run the dispatch yet.**
-- **Git** [checked]: `master` and `origin/master` both at `7d21ccb16f…`, unchanged by this session.
-- **Not yet in git** (landed by the dispatch's act 1): this file, the standing file, the rulings log, the
-  measurement-design file at `c48d126e98…`, the 24 files of `records/cowork/measurement_design_ch6/`, the surface, the
-  edit list and the dispatch.
-- **Unchanged from earlier entries:** the earlier report's findings (1) *log score* lacking its introduction, (2)
-  *figure* in the numerical sense in M-S59 (c) and M-S33 (c), and F1 of the chapter-5 run wait for the next gathered
-  specification-edit run.
-- **Observed, not touched:** `git ls-files -m` lists `tools/audit/claude_md_finer_archive.json`, but `git hash-object`
-  on it prints its blob at `HEAD`, `1df4f20771…` [checked]: its content is unchanged.
-- **Errors of this session, recorded and classed:** (1) M-S64's new heading said *every sounding spelled pitch*
-  without the pedal-point exception (b) states, an absolute wider than its rule; (2) the list's §1 claimed Edit 7
-  points to the former-wording note, which it does not; both found by the fresh reader and corrected before landing.
-  (3) Shell-rule slips, no file's content affected: a Python line count, `sed` and `diff` on container copies, the last
-  two to make the reader's files. None is one of the seven degradation tells.
+- **Done this session:** the edit list for chapter 6's comparisons portion (the rulings log, 2026-12-13, 21:40),
+  `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion2_2026_12_13.md`, blob `2ec37f3e08…`: 7 edits
+  to the measurement-design specification (the banner's clause *RATIFIED*, range §C6.7 to §C6.11, former wording kept;
+  the status lines of M-S65 to M-S69; a sentence at §C6.12's close). Start blob `cccad32365…` [checked on the device];
+  expected blob after `c9fc3b3518…` [checked: the applier on a copy, every check true]. Not given to a fresh reader;
+  why, and the words this side wrote, are in the list's banner and §1 item 2. And its dispatch,
+  `records/cc/instructions/cc_instruction_chapter6_portion2_application_2026_12_13.md`, modeled act for act on the first
+  portion's checked dispatch. The standing file §4 item 3 brought up to date (a staleness fix). The evidence-pin check
+  exits 0 with the rulings log as on disk [checked on the device].
+- **Git** [checked at this session's start]: `master` and `origin/master` both at `87bb8eef2e…`; unchanged.
+- **Not yet in git** (all landed by the dispatch's act 1): this file, the standing file, the measurement-design file,
+  the rulings log, the comparisons portion's surface and its 16 readers' records in
+  `records/cowork/measurement_design_ch6/`, the edit list, the dispatch.
+- **To the next gathered specification-edit run** (unchanged): M-S62 (e) cites *"line 121"* for the paragraph before §0
+  on candidate parallel methods, which is line 133 at blob `cccad32365…` [relayed]; the earlier report's findings (1)
+  *log score* lacking its introduction, (2) *figure* in the numerical sense in M-S59 (c) and M-S33 (c); F1 of the
+  chapter-5 run; and the chapter-6 report's §9 finding (two passages that still speak of M-S64 (b)'s choice as open,
+  at blob `cccad32365…` lines 5597 to 5598 and 6073 to 6074 [checked]; after the edit list they move down by 2).
+- **Observed, not touched:** `git ls-files -m` lists `tools/audit/claude_md_finer_archive.json`, whose
+  `git hash-object` equals its blob at `HEAD` (`1df4f20771…`).
+- **Errors of this session, classed:** two. (1) Caught before landing: the edit list's §1 item 4 first stated a search
+  result narrower than the search showed (it left out the status lines and two other uses of *surface*); corrected.
+  (2) A breach of the read rule above: the applier's result on a container copy was compared with the staged copy of
+  the specification by the shell's `diff`, not by a script, and later this file's size was read with `wc` on its
+  container copy; neither result is affected (the dispatch was compared with its model by a Python script). Neither
+  error is one of the seven degradation tells; none counted.
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409.
-- The session started 19:14: the three files equal those sizes [checked: `os.stat` on the device, first act after this file]; none read.
+- The session started 21:42: the three files equal those sizes and the modification times of the first portion's
+  list's H3 [checked: `os.stat` on the device, about 21:45]; none read.
 
 ## Next
 
-1. **Verify the dispatch's run at the objects** (route C: the next writing sitting's first act). Read the report
-   `records/cc/reports/cc_report_chapter6_portion1_application_2026_12_13.md` in full, as unverified. Then check at the
-   git objects: Z1 holds the 31 paths of the dispatch's §2 check 6 at the blobs it lists; Z2 changes only the
-   measurement-design file, to blob `133f00f9fd…`; `master` equals `origin/master`; and whether `guard_state.json` and
-   `evidence_pin_membership.json` were committed, as the report says. Then fix in the standing file's §4 plan item 3 the
-   line on chapter 6 (its first portion ratified 2026-12-13, 19:08, entered by commit Z2), a staleness fix.
-2. **Chapter 6, the comparisons portion** (§C6.1 of the measurement-design file names it: the research compilation's
-   empirical comparisons C0 to C7 and the sorting row N-139), then **the voice-leading portion** (its literature question
-   goes to Academia at its start [reading: that one is needed]). The L3 gaps of OQ-M26 (1), (2) and OQ-M27 are owed as
-   an L3 act with its own surface (Owed item 16); the user places when.
-3. **The next gathered specification-edit run** takes the earlier report's findings (1) and (2) and F1, with the
-   standing file's Owed items 4 and 11.
+1. **Claude Code runs the dispatch** (see *Who does what*). Its run lands the files above, applies the 7 edits, runs the
+   guard at start and end, and writes its report
+   `records/cc/reports/cc_report_chapter6_portion2_application_2026_12_13.md`.
+2. **The next Cowork session verifies that run at the git objects** (route C, the standing file §2 item 3): the
+   specification at blob `c9fc3b3518…` in the application commit's tree, the landed files at the blobs of the
+   dispatch's §2 check 6, the report read in full and every finding in it judged. Then **the voice-leading portion**
+   (§C6.1's third bullet; its literature question goes to Academia at its start). The L3 gaps of OQ-M26 (1), (2) and
+   OQ-M27 are owed as an L3 act with its own surface (Owed item 16); the user places when.
+3. **The next gathered specification-edit run** takes the findings listed under *State*, with the standing file's
+   Owed items 4 and 11.
 
 ## Who does what
 
-1. **Now: the user** hands the dispatch to Claude Code: a new Claude Code session, model `claude-sonnet-5-5`, effort
-   medium (a mechanical run with every result predicted). Paste:
-   "Read and execute `records/cc/instructions/cc_instruction_chapter6_portion1_application_2026_12_13.md`. Your first
+1. **Now: the user hands the dispatch to Claude Code.** Start a new Claude Code session in `C:\s\MS`, model
+   `claude-sonnet-5-5`, effort medium (a mechanical run whose results are predicted in the dispatch). Paste exactly:
+   "Read and execute `records/cc/instructions/cc_instruction_chapter6_portion2_application_2026_12_13.md`. Your first
    tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel
    with it. Then follow the order it gives."
-   Wait for its closing message. Nothing is written under `records/cowork/` while it runs.
-2. **After it: the user** starts a new Cowork session, model `claude-opus-5-5`, effort medium (verification at the
-   objects and one staleness fix; no specification text is written). Connect `C:\s\MS` writable. Paste:
-   "C:\s\MS\records\cowork\progress.md: do item 1 of its "Next" section, and continue as it says. Your first act is to
+2. **Wait** for Claude Code's closing message. While it runs, start no Cowork session on this repository and touch no
+   file it names. If it stops, start a new Cowork session as in step 3 and paste its stop message after the line.
+3. **Then: the user** starts a new Cowork session, model `claude-opus-5-5`, effort high [judgment, not measured: after
+   the verification the sitting begins a derivation, the voice-leading portion]. Connect `C:\s\MS` writable. Paste:
+   "C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section, and continue as it says. Your first act is to
    stage that file with device_stage_files and read the staged copy with the Read tool; use no device shell before you
    have read it."
-3. This session writes nothing further once the dispatch is on disk; it answers questions from what it has read.
+4. The session started 21:42 writes nothing further once the dispatch is landed on the device; it answers questions
+   from what it has read.
