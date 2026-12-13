@@ -1,0 +1,452 @@
+diff --git a/a/cowork_derived_specification_measurement_design_2026_12_09.md b/b/cowork_derived_specification_measurement_design_2026_12_09.md
+index 61dde55..12ca5bf 100644
+--- a/a/cowork_derived_specification_measurement_design_2026_12_09.md
++++ b/b/cowork_derived_specification_measurement_design_2026_12_09.md
+@@ -17,9 +17,9 @@
+ > by the user, 2026-12-11, 21:08, with the rulings of 19:32, 21:01 and 21:05 (the same log; surface
+ > `ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md`); its
+ > third portion (the harmonic rhythm and the calibration of the published uncertainty; §C5.19 to §C5.24) is DERIVED
+-> and CHECKED by five fresh readers in turn, every finding of each answered, and corrected where upheld (§C5.24); NOT
++> and CHECKED by six fresh readers in turn, every finding of each answered, and corrected where upheld (§C5.24); NOT
+ > RATIFIED; chapter 6 is not written.** *Former wording of the clause on the third portion, kept:* "(…) is DERIVED,
+-> not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording, kept:* "(…) is DERIVED, its fresh reader's findings
++> not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording of the clause on the second portion, kept:* "(…) is DERIVED, its fresh reader's findings
+ > answered, the corrections checked by a second reader whose findings are not yet answered, and NOT RATIFIED; (…)".
+ > *Earlier wording, kept:* "(…) its fresh reader's findings answered and
+ > the corrections not yet checked by a second reader, (…)". *Earlier wording, kept:* "(…) is DERIVED, its fresh reader's
+@@ -2236,7 +2236,7 @@ anything changed. The text above is the corrected text; the versions checked are
+ > rulings log), with OQ-M13 ruled "A" (19:32), its L3 act's wordings "B" (21:01) and M-S49 (e) way 1 (21:05). *Former
+ > wording of this sentence, kept:* "The second portion (…) is DERIVED, its fresh reader's findings not yet answered
+ > (§C5.18), and NOT RATIFIED." The third (the harmonic rhythm and
+-> the calibration of the published uncertainty; §C5.19 to §C5.24) is DERIVED and CHECKED by five fresh readers in
++> the calibration of the published uncertainty; §C5.19 to §C5.24) is DERIVED and CHECKED by six fresh readers in
+ > turn, every finding of each answered, and corrected where upheld (§C5.24); NOT RATIFIED.** *Former wording of the sentence on the third
+ > portion, kept:* "The third (…) is DERIVED, not yet checked by a fresh reader, and NOT RATIFIED." *Former wording of
+ > the third sentence, kept:* "The
+@@ -3973,13 +3973,13 @@ rulings log, 2026-12-12, 09:50); the edit list
+ 
+ ### C5.19 The third portion: what it settles, and what it leaves
+ 
+-> **STATUS OF THE THIRD PORTION: DERIVED; CHECKED BY FIVE FRESH READERS IN TURN, EVERY FINDING (THE FIRST'S 27, THE
+-> SECOND'S 19, THE THIRD'S 17, THE FOURTH'S 15, THE FIFTH'S 10) ANSWERED, AND CORRECTED WHERE UPHELD (§C5.24); NOT RATIFIED.** Derived by the
++> **STATUS OF THE THIRD PORTION: DERIVED; CHECKED BY SIX FRESH READERS IN TURN, EVERY FINDING (THE FIRST'S 27, THE
++> SECOND'S 19, THE THIRD'S 17, THE FOURTH'S 15, THE FIFTH'S 10, THE SIXTH'S 12) ANSWERED, AND CORRECTED WHERE UPHELD (§C5.24); NOT RATIFIED.** Derived by the
+ > Cowork sitting started 19:29 on 2026-12-12 (Stockholm), model `claude-fable-5-2`, on `records/cowork/progress.md`
+ > ("Next", item 2) at `refs/heads/master` = `9102e7a163`. The standing file §1 item 23 names `claude-opus-5-5` for a
+ > deriving sitting; the sitting said so before deriving, and the user answered "continue on Fable" (19:35). The text
+ > as derived and corrected for the first reader is in git (blob `cdb5c65579…` at commit `248f90256b`); the corrections
+-> for the second, third, fourth and fifth readers are not, until the next Claude Code run lands them.
++> for the second, third, fourth, fifth and sixth readers are not, until the next Claude Code run lands them.
+ >
+ > **How it was derived (the blind-derivation rule, as for the first and second portions).** Read before the statements
+ > were written: the ten conventions (`docs/rules/gate_and_preset_policy.md` lines 175 to 313); of this file §0, M-S10
+@@ -4082,6 +4082,23 @@ status lines of M-S52 to M-S59, the chapter's banner, the file's banner and §C5
+ (4)'s cost, finding 2 gives choice (5) a cost and finding 3 names in it the bar-count share's form of disagreement; no
+ correction decides any choice.
+ 
++**What the sixth reader's corrections changed** (§C5.24). They too change what these statements decide about the
++measurement, and no algorithm of the analysis: M-S52 (a), (b) and (d) (A) (for a ground-truth label readable on some
++of its values only, its unreadable classes withheld on the analysis's side in the bars that hold its edges, at M-S53
++(e)'s grain, with what that costs, the rule written for a label start at either of its edges, and the numbers
++published; at the analysis's boundaries at a silent span's edges, no class read under either way until OQ-M27 is
++answered, on the analysis's side only; under way (A), the five classes withheld at a no-harmony stretch's edges on the
++ground truth's side only, the analysis's classes there kept; a chord the analysis carries through a sounding
++no-harmony stretch counted, where it has no boundary at an edge, in the values for all boundaries as a boundary it
++lacks; what is published over the stretch per class), M-S58 (h) (the things present on the analysis's side only named
++without a number, the silent-span edges restated for both ways, the partly readable label added; the ground truth's
++count without exclusions naming M-S52 (a), (b), (c) and (d) (A)), M-S59 (c) (the cost and the remedy for a
++compared-side label readable on some values only), OQ-M27, the line citations into this file in §C5.19 to §C5.24,
++this section's status lines, its line on what is in git and this paragraph, the status lines of M-S52 to M-S59, the
++chapter's banner, the file's banner and §C5.24. Finding 2's correction removes a rule under which the analysis's
++silent spans withheld the ground truth's classes, against ratified M-S16 (d)'s asymmetry. Findings 1 to 3 restate
++choice (4)'s cost and finding 5 choice (5)'s cost and remedy; no correction decides any choice.
++
+ **What the decided method publishes, which these rules grade** [checked at the L3 specification, lines 1297 to 1486, and
+ the L2 specification, lines 1773 to 1778 and 1828 to 1870]. *The harmonic rhythm.* Per bar and per phrase unit, L3
+ publishes the list of L2's harmonic boundaries inside it, each referenced by identity and carrying its metric strength
+@@ -4152,7 +4169,7 @@ full by the answers to the fresh reader's findings, with L2-S40 and L2-S41).
+ coverage*, *rival recall* (M-S57); *matched-event reliability*, *expected-count ratio* (M-S58). *Span* in
+ *span-rival* and *L2's spans* is L2's term (L2-S40), not §0's. *Mass*, *span-rival*, *principal reading*, *effort
+ setting* and L2-S42's *withheld total mass per span* are terms of the L2 and L3 specifications, used in their sense
+-there; the same edit list enters them in a new §0 row for terms of the L2 and L3 specifications. §0's row at line 169
++there; the same edit list enters them in a new §0 row for terms of the L2 and L3 specifications. §0's row at line 171
+ is for terms of `FRAMEWORK.md` and the L0/L1 specification and does not cover them.
+ 
+ ### C5.20 The statements of the third portion
+@@ -4168,12 +4185,16 @@ analysis; neither standard's label writes it as a fact of its own.**
+   nothing changes across it; each edge of a stretch left out under (d); and each edge of a passage the annotation leaves
+   out (M-S16 (c)). The first label after a left-out stretch or passage is compared with no label before it [reading].
+   A ground-truth label the measurement cannot read on one or more of the five values (M-S16 (d)) is treated as
+-  follows. Where some of its values can be read, the classes of the values that cannot are not read at its two edges, on
+-  either side; on the analysis's side, at its boundaries that stand at the same positions as the label's edges, since
+-  the per-bar values read boundaries at their positions. The boundaries there are counted by their other classes, as (b)
+-  treats augmented sixths. Such a label start is a boundary in the values for all boundaries only where a readable value
+-  differs, and an analysis boundary at that position is counted there with its readable classes only, so in the values
+-  for all boundaries only where it carries one of them; the number of both is published. The label's duration is
++  follows. Where some of its values can be read, the classes of the values that cannot are not read at its two edges on
++  the ground truth's side; on the analysis's side, they are not read at its boundaries in the bars that hold the label's
++  edges, since the values of M-S53 count boundaries per piece and per bar and grade no position finer than the bar
++  (M-S53 (e)). The boundaries there are counted by their other classes, as (b) treats augmented sixths. A label start at
++  either of the label's edges is a boundary in the values for all boundaries only where a readable value differs, and
++  an analysis boundary in a bar that holds such an edge is read with the label's readable classes only, so it is
++  counted in the values for all boundaries only where it carries one of them. What this costs: an analysis boundary in
++  such a bar that does not stand at the label's edge loses those classes too. The number of such label starts left out
++  of the values for all boundaries, and of the analysis's boundaries counted there with the readable classes only, is
++  published, and so is the number of bars that hold such an edge [reading]. The label's duration is
+   published with its cause, and the label is kept in the counted duration: this is this file's reading of M-S16 (d),
+   which leaves such a label out of an axis's graded duration, for counts of boundaries, since its readable values still
+   carry boundaries [reading]. Where none can be read, the label is treated as a passage the annotation leaves out: its edges are
+@@ -4203,9 +4224,13 @@ analysis; neither standard's label writes it as a fact of its own.**
+   ruled"*) [checked: L2 file lines 2074 to 2076]) (OQ-M27). Such a boundary, where the span on its other side is not
+   silent, is counted in the values for all boundaries whatever classes L3-S30 publishes with it, and is not one of
+   (c)'s, since a silent span is a value of the analysis (M-S16 (b)) and counts as no chord against a no-harmony label
+-  (M-S16 (a)). Under (d)'s way (A) no change class is read at such a boundary, on either side, until OQ-M27 is answered
+-  ((d) (A)); under way (B) it enters each per-class value by the classes L3-S30 publishes with it, and the number of
+-  such boundaries is published per class beside each per-class value [reading].
++  (M-S16 (a)). Under either of (d)'s ways, such a boundary carries no class read on the analysis's side until OQ-M27 is
++  answered, and its number is published. This withholding is the analysis's side's only: it does not remove the
++  classes of a ground-truth boundary in the same bar. So where the annotation carries a chord across the analysis's
++  silent span, the ground truth's classes at its boundaries are read, and the analysis's boundaries at the silent span's
++  edges, carrying no class read, count against them as a disagreement, as M-S16 (b) and (d) count the analysis's
++  silence and its unreadable output. This is the rule for an analysis boundary at a silent span's edge wherever this
++  file names one; (d) (A) and M-S58 (h) point to it [reading].
+ - (c) *Label starts that are not boundaries.* A label start at which none of the five values differs is not a boundary:
+   a label written again, or a label written anew where only its marked tones change (`V65(4) V65`, M-S30 (a)). Their
+   number is published per corpus as a count of how the annotation is written. On the analysis's side alike (M-S30
+@@ -4218,22 +4243,32 @@ analysis; neither standard's label writes it as a fact of its own.**
+   treated in one of two ways; the choice goes on the ratification surface (§C5.24):
+   - (A) *M-S16 (a)'s treatment kept.* The stretch stays in the counted duration. Under this way the ground truth has a
+     sixth class, *no harmony*. A label start where a no-harmony label begins after a chord label, or where one ends and
+-    a chord label begins, is a boundary of the ground truth, and carries *no harmony* only. A label start between two
+-    no-harmony labels is not a boundary, as a label written again is not one ((c)). At such a boundary, and at a
+-    boundary of the analysis at a silent span's edge ((b)), the five classes are not read, on either side, as (b) does
+-    at augmented sixths: such boundaries are counted in the values for all boundaries, and their number is published
+-    per side [reading]. What this gives up: a change of key or of chord across a no-harmony stretch, or across a silent
+-    span, is counted per class on neither side. This holds until OQ-M27 is answered, whose answer decides whether the
+-    five classes can then be read at these boundaries on both sides by one definition. No value of M-S53, and none of
++    a chord label begins, is a boundary of the ground truth, and carries *no harmony* only: on the ground truth's side
++    the five classes are not read there, as (b) does at augmented sixths. A label start between two no-harmony labels is
++    not a boundary, as a label written again is not one ((c)). Such boundaries are counted in the values for all
++    boundaries, and their number is published [reading]. This withholding is the ground truth's side's only: the
++    analysis's boundaries at the stretch's edges keep their classes, except at a silent span's edge where the span on
++    the other side is not silent, which carries no class read on the analysis's side ((b)). Neither side's withholding
++    removes the other side's classes [reading]. So a silent span the analysis publishes over a no-harmony stretch, with
++    its edges in the bars that hold the stretch's edges, agrees in the values for all boundaries and per class (no class
++    read on either side of the comparison, two boundaries against two), as the fifth reader's finding 1 required
++    (§C5.24); a silent span the analysis publishes where the annotation carries a chord shows at its edges as
++    boundaries carrying no class against the ground truth's classes ((b)); and a chord change the analysis publishes at
++    a no-harmony stretch's edge keeps its classes, part of the difference over sounding no-harmony music that M-S16 (a)
++    reports [reading]. What this gives up: a change of key or of chord across a no-harmony stretch is counted per class
++    on the analysis's side only, and a change across a silent span on the ground truth's side only. OQ-M27's answer
++    decides whether the analysis's classes can then be read at its silent-span edges. No value of M-S53, and none of
+     M-S58 (h), is formed for the class *no harmony*: the analysis publishes no such class ((b)); the measurement could
+     set the analysis's silent-span edges against the ground truth's no-harmony edges, and does not, because a silent
+     span and a no-harmony label are graded as values on the chord axes by M-S16 (a) already [reading]. The ground truth
+     has no boundary inside the stretch; on the analysis's side, its boundaries inside the stretch are counted by their
+     own classes, as everywhere, and those at the stretch's edges as above, so a change of harmony the analysis
+-    publishes inside sounding no-harmony music is a difference, reported and not removed (M-S16 (a)); at the stretch's
+-    edges, where no class is read on either side, a chord the analysis publishes there instead of a silent span shows
+-    on the chord axes only, by M-S16 (a) [reading]. Over the stretch are published its duration and
+-    the analysis's boundaries at its edges and inside it, per bar and in all, per class; this is this file's reading of
++    publishes inside sounding no-harmony music is a difference, reported and not removed (M-S16 (a)). A chord the
++    analysis publishes over the stretch instead of a silent span shows on the chord axes (M-S16 (a)), and, where the
++    analysis has no boundary at an edge of the stretch, in the values for all boundaries as a boundary the analysis
++    lacks; this is part of the difference over sounding no-harmony music, reported and not removed [reading]. Over the
++    stretch are published its duration and the analysis's boundaries at its edges and inside it, per bar and in all,
++    and per class as each is read; this is this file's reading of
+     M-S16 (a)'s *agreement over them* for counts of boundaries [reading].
+   - (B) *Left out, as derived.* The stretch is left out of every value of M-S53, on both sides: the label starts at its
+     edges are not boundaries, the analysis's boundaries inside it and at its edges are not counted ((a)), a bar holding
+@@ -4301,7 +4336,7 @@ analysis; neither standard's label writes it as a fact of its own.**
+   asks an annotator *"to make one high-level decision for a given piece and stick to that consistently"* [checked: the
+   tutorial page, *Level of detail*], so a pace is a property of one annotator's reading of one piece (M-S2).
+ - *Source class.* Derived from L3-S30, M-S23, M-S24 and M-S30 (a).
+-- *Status.* Derived; checked by five fresh readers in turn, their findings answered and corrected where upheld
++- *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
+   (§C5.24); not ratified.
+ - *Premise.* The five of M-S24's components that (a) names express the five classes L3-S30 names. **False-negative
+   path:** a change the analysis classes as *figure* that no label of a standard can write, or the reverse; such a
+@@ -4378,7 +4413,7 @@ are, and where in the meter they stand: four values, published beside M-S13's an
+   truth's (MD5-Q5-C15).
+ - *Source class.* Derived from L3-S30 and M-S11 to M-S13; the published practice it leans on is from generation and
+   audio, not from the grading of analyses.
+-- *Status.* Derived; checked by five fresh readers in turn, their findings answered and corrected where upheld
++- *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
+   (§C5.24); not ratified.
+ - *Premise.* The bars of the score are the same on both sides (the alignment of M-S9 (c)). **False-negative path:** an
+   anacrusis or another incomplete bar, and a bar lying partly outside the graded duration; (b) leaves such bars out and
+@@ -4463,7 +4498,7 @@ value, formed from the published rivals as they are published; measuring it chan
+   comparison this portion defines.
+   (f) The only ground truth is the human annotation (convention 1; M-S1).
+ - *Source class.* Derived from L2-S40, L2-S42, L3-S32 and L3-S34.
+-- *Status.* Derived; checked by five fresh readers in turn, their findings answered and corrected where upheld
++- *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
+   (§C5.24); not ratified.
+ - *Premise.* A whole reading's spans cover the music it is scored over once, so that one span of it covers each moment
+   ((a)). Every published span-rival's mass enters the sum of (a) on every axis. A rival object over several spans
+@@ -4531,7 +4566,7 @@ calibration gap and a log score.**
+   threshold: it says its own curves are not one [relayed: the batch's row].
+ - *Source class.* Derived from M-S11 and M-S18 and the general practice of calibration measurement; the weighting by
+   duration is this file's.
+-- *Status.* Derived; checked by five fresh readers in turn, their findings answered and corrected where upheld
++- *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
+   (§C5.24); not ratified.
+ - *Premise.* Moments of equal principal value mass from different working spans and pieces may be set in one bin.
+   **False-negative path:** masses that mean different things in working spans of different length or with different
+@@ -4603,7 +4638,7 @@ outcomes and on the uncontested and the contested moments apart; no shares are a
+   the same kind.
+ - *Source class.* Ruled (M-S15, D-352 through L2-S38) for the two outcomes; derived for the three sets, for forming no
+   distribution, and for (e) and (f).
+-- *Status.* Derived; checked by five fresh readers in turn, their findings answered and corrected where upheld
++- *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
+   (§C5.24); not ratified. (e) and (f) are marked
+   for the user (OQ-M20).
+ - *Premise.* An uncontested moment on an axis is one where the readings the annotation records give one value on that
+@@ -4653,7 +4688,7 @@ graded for whether they carry the ground truth's reading where the principal rea
+   found that the alternatives recorded in the data are split off or carried along in the code it read but not used in
+   scoring (MD5-Q5-C23, C24), so Academia found no published practice to follow (its bounded search).
+ - *Source class.* Derived from M-S17, #12 and #15; (a)'s form is the general practice M-S17 cites.
+-- *Status.* Derived; checked by five fresh readers in turn, their findings answered and corrected where upheld
++- *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
+   (§C5.24); not ratified.
+ - *Premise.* The order of masses across working spans means something (M-S54 (e)). **False-negative path:** as M-S55's
+   first path. *For (d):* at an effort setting below the top one, a ground-truth value with no published mass may have
+@@ -4700,18 +4735,20 @@ defines; and the harmonic rhythm's expected counts are set against the ground tr
+   counted bars [reading]: the sum over those bars of the expected count of boundaries (L3-S31) divided by the ground
+   truth's number of boundaries in them, for all boundaries and per change class, with the unaccounted mass L3-S31
+   publishes; and the mean over the bars of the expected count less the ground truth's count. Both are formed with the
+-  ground truth's count as M-S52 counts it, and the ground truth's count without M-S52 (b)'s and (c)'s exclusions is
+-  published beside them [reading]. M-S53 (a)'s boundary ratio is published again over the same counted bars beside the
++  ground truth's count as M-S52 counts it, and the ground truth's count without M-S52 (a)'s, (b)'s, (c)'s and (d) (A)'s
++  exclusions is published beside them [reading]. M-S53 (a)'s boundary ratio is published again over the same counted bars beside the
+   expected-count ratio, so that the two stand on one duration [reading]. L3-S31 publishes the expected count per bar and
+-  per class, so four things present on the analysis's side only are included in it and cannot be taken out: the
++  per class, so these things, present on the analysis's side only, are included in it and cannot be taken out: the
+   analysis's boundaries at augmented sixths that M-S52 (b) sets apart; its boundaries with no class (M-S52 (c)), which
+   are included in the count of all boundaries only, since they enter no per-class count; and its boundary mass at an
+   edge of the counted duration that begins a counted bar (M-S52 (a): after a passage left out, under way (B) after a
+   no-harmony stretch that ends at a bar line, and at a piece's start), where M-S52 counts no ground-truth boundary,
+-  the number of such edges being published; and, under M-S52 (d)'s way (A), its per-class boundary mass at the
+-  boundaries where M-S52 reads no change class on either side (a no-harmony stretch's edges, a silent span's edges),
+-  which enters the per-class counts only, since those boundaries enter the count of all boundaries on both sides
+-  [reading].
++  the number of such edges being published; under either of M-S52 (d)'s ways, its per-class boundary mass at its
++  boundaries at a silent span's edge where the span on the other side is not silent, where M-S52 (b) reads no change
++  class on its side, which enters the per-class counts only, since those boundaries enter the count of all boundaries
++  (M-S52 (b)); and, in the bars where M-S52 (a) reads a partly readable label's classes only, its per-class mass for
++  the classes not read there, and in the count of all boundaries the mass of its boundaries there that carry only
++  those classes [reading].
+ - (i) *Uncertainty.* Each value of (b), (c), (e) and (h) carries an uncertainty range from resampling as M-S18 (a) sets the
+   unit, as M-S55 (f) gives it [reading].
+ - *Defense.* Academia found no music study, on scores or on audio, that checks the calibration of event probabilities
+@@ -4746,7 +4783,7 @@ defines; and the harmonic rhythm's expected counts are set against the ground tr
+   matched is M-S47's rule.
+ - *Source class.* Derived from M-S47, M-S48 and L3-S31 to L3-S35; the form is transferred from the calibration of
+   detectors, outside music.
+-- *Status.* Derived; checked by five fresh readers in turn, their findings answered and corrected where upheld
++- *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
+   (§C5.24); not ratified.
+ - *Premise.* The principal reading's events have masses spread over the range. **False-negative path:** masses that all
+   lie near one, so that the lower bins are empty and the table says nothing about low masses; the table's counts show
+@@ -4775,8 +4812,8 @@ values is formed from the annotations searched so far.**
+   quantity it is fitted to (span-rival mass or value mass) are not ruled (OQ-M21).
+ - (b) *The stop on fitted weights.* The banner's test is *agreement value*. This portion reads the banner's test in a
+   way consistent with M-S51 (b)'s application of it: M-S51 (b) applies the widening to each value of M-S47 to M-S50 with
+-  an uncertainty range [checked: M-S51 (b), lines 3841 to 3845], precision and recall of positions among them, since
+-  M-S47 (c) gives both a range [relayed: M-S47 (c), line 3535]. So an agreement value is a value that grades whether the analysis's published value agrees with the
++  an uncertainty range [checked: M-S51 (b), lines 3843 to 3847], precision and recall of positions among them, since
++  M-S47 (c) gives both a range [relayed: M-S47 (c), line 3537]. So an agreement value is a value that grades whether the analysis's published value agrees with the
+   annotation's, at a place or over a duration [reading]. The bar-count share (M-S53 (b)) and the agreement at each declared coverage (M-S57 (a), (e)) meet that
+   test, and each carries an uncertainty range; each is also, as a description, an agreement share in M-S11's unit, the
+   second over part of the graded duration. So both are among the values whose fall beyond that range stops the
+@@ -4808,17 +4845,22 @@ values is formed from the annotations searched so far.**
+   not, since the counted bars and the left-out stretches are read off the reference side. On the pairs, a label of
+   either side that the measurement cannot read is treated by M-S52 (a)'s rule, in either orientation. This departs from
+   ratified M-S33 (c), which leaves such a label out on the reference side and counts it as disagreement on the compared
+-  side [checked: lines 1802 to 1806]. The reasons: the boundary ratio and the two overlaps have no stated form of
++  side [checked: lines 1804 to 1807]. The reasons: the boundary ratio and the two overlaps have no stated form of
+   disagreement (for the bar-count share one exists, a bar holding such a label counted as a bar where the two numbers
+   of boundaries are not equal); and M-S16 (d)'s reason for the asymmetry, that an analysis could raise its figure by
+   emitting labels the comparison cannot read, does not reach a human annotation standing in a ceiling pair [reading].
+   So an unreadable label does not make the two orientations differ. The rule has a cost under ratified M-S38 (a),
+   which takes the analysis's figure and the ceiling's on the same pieces, with the same reference side and the same
+-  crediting [checked: lines 1920 to 1922]: under M-S33 (c)'s asymmetry the reference side alone fixes what is counted,
++  crediting [checked: lines 1922 to 1924]: under M-S33 (c)'s asymmetry the reference side alone fixes what is counted,
+   so the two figures stand on one duration; under the symmetric rule, a compared-side label the measurement can read on
+   no value takes its duration out of the ceiling's counted duration, while the analysis's figure on the same piece,
+-  formed against the reference side, keeps it, so the two stand on different counted durations [reading]. This cost
+-  goes to choice (5), with the remedy that would remove it, which is not adopted here (§C5.24). Both orientations are published, as M-S33 (c) requires. M-S33 (b)'s strict and acceptable crediting does not apply to
++  formed against the reference side, keeps it, so the two stand on different counted durations; and a compared-side
++  label readable on some values only takes its unreadable classes out of the ceiling's per-class values, and a label
++  start at either of its edges out of the values for all boundaries where no readable value differs (M-S52 (a)), while
++  the analysis's figure keeps both, so the two figures then differ in which boundaries and classes are counted, not
++  only in counted duration [reading]. This cost goes to choice (5), with the remedy that would remove it (on a paired
++  piece, the compared side's unreadable stretches left out of the analysis's value too, and the same classes, in the
++  same bars, not read in it), which is not adopted here (§C5.24). Both orientations are published, as M-S33 (c) requires. M-S33 (b)'s strict and acceptable crediting does not apply to
+   these values: their boundaries are read off the main reading (M-S52 (a)). For TAVERN this stands under OQ-M7, as every
+   value from that pair does. For the chorale pairs (M-S34, role (1)) the values are formed with BCMH in the analysis's
+   place against the native file (M-S33 (a)), and are declared as between two standards and on a reduction (M-S35 (c),
+@@ -4842,7 +4884,7 @@ values is formed from the annotations searched so far.**
+   accuracy and correct abstention, is the source of M-S57 (b)'s two quantities [checked: lines 185 to 192, 203 to 207,
+   225 to 242, read by the session started 06:53 on 2026-12-13].
+ - *Source class.* Derived from M-S10, M-S19, M-S20 (b) as widened, and M-S31 to M-S38.
+-- *Status.* Derived; checked by five fresh readers in turn, their findings answered and corrected where upheld
++- *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
+   (§C5.24); not ratified.
+ - *Premise.* Chapter 4's rules apply to the values of M-S53 as (c) carries them over, value by value. **False-negative
+   path:** a further rule of chapter 4, written for shares of duration, that does not carry over to a ratio or an
+@@ -4904,11 +4946,11 @@ values is formed from the annotations searched so far.**
+   (L3-S5 (iii)); no quality or inversion (M-S54 (a), this file's reading [checked: M-S54 (a), by the session started
+   08:49 on 2026-12-13]); and which tonality it carries is left to the application (the note carried beside L2-S44's
+   Ruling 2, marked unsettled (*"Left for the application, not ruled"*)). M-S52 (b) counts such a boundary in the values
+-  for all boundaries. Under M-S52 (d)'s way (A) no change class is read there, nor at a no-harmony stretch's edges, on
+-  either side, until this question is answered; the answer decides whether the five classes can then be read at these
+-  boundaries on both sides by one definition. Under way (B) the number of such boundaries is published per class beside
+-  each per-class value. An answer completes an L3 statement, for the user. Added by the fourth correction; its
+-  citations and its point on way (A) by the fifth [reading].
++  for all boundaries. Under either of M-S52 (d)'s ways, no change class is read there on the analysis's side until this
++  question is answered, and the classes of a ground-truth boundary in the same bar are still read (M-S52 (b)); the
++  answer decides whether the analysis's classes can then be read at these boundaries. An answer completes an L3
++  statement, for the user. Added by the fourth correction; its citations and its point on way (A) by the fifth, that
++  point restated for both ways and the analysis's side only by the sixth [reading].
+ 
+ ### C5.22 Comparison with today's measurement design (written after the statements)
+ 
+@@ -5033,8 +5075,8 @@ tool only, returned 17 findings, recorded word for word in
+ `records/cowork/measurement_design_ch5/portion3_third_reader_findings_answers_2026_12_13.md`; all 17 upheld. The
+ corrections were written by the session started 07:50 on 2026-12-13 (`claude-opus-5-5`), each as its answer gives it,
+ after the reads the answers owed: `FRAMEWORK.md` §8.7 (lines 1021 to 1062), M-S38 (a), M-S56 whole, and the first
+-answers file at findings 6, 8, 9 and 10; it also read M-S20's defense (lines 962 to 968) and M-S51 (b) (lines 3841 to
+-3845). *Former wording of the list, kept:* "`FRAMEWORK.md` §8.7 (lines 1021 to 1062), M-S38 (a), M-S56 whole, and the
++answers file at findings 6, 8, 9 and 10; it also read M-S20's defense (lines 964 to 970) and M-S51 (b) (lines 3843 to
++3847). *Former wording of the list, kept:* "`FRAMEWORK.md` §8.7 (lines 1021 to 1062), M-S38 (a), M-S56 whole, and the
+ first answers file at findings 6, 8 and 9."
+ - **Finding 1:** M-S52 (e) and its premise: the direct check compares the two implementations; a disagreement is read
+   at the score's notated time signature and bar lines; the tool is established without L1's output [reading].
+@@ -5114,20 +5156,24 @@ edges then being ground-truth boundaries of the class *no harmony* (way (A) with
+ named departure (way (B)) (M-S52 (d)), with its cost: under (A), the analysis's changes of harmony over sounding
+ no-harmony music count against the boundary ratio, the bar-count share and both overlaps, for all boundaries and per
+ class, and the bar-count share is a value that can stop a fit (M-S59 (b)); this follows M-S16 (a)'s *"disagrees by
+-construction"*; at a no-harmony stretch's edges and at a silent span's edges no change class is read on either side,
+-so where the analysis publishes a silent span over a no-harmony stretch and agrees (M-S16 (a)), those boundaries are
+-set apart and counted in the values for all boundaries only, and a change of key or of chord across either kind of
+-stretch is counted per class on neither side; under (B) they count in no value of M-S53 or of M-S58 (h); (5) whether
++construction"*; the analysis carrying one chord through a sounding no-harmony stretch lacks the ground truth's
++boundaries at its edges, in the values for all boundaries; at a no-harmony stretch's edges no change class is read on
++the ground truth's side, and at the analysis's silent-span edges none on the analysis's side (M-S52 (b), under either
++way), so where the analysis publishes a silent span over a no-harmony stretch and agrees (M-S16 (a)), those boundaries
++agree in the values for all boundaries and per class, and a change of key or of chord across a no-harmony stretch is
++counted per class on the analysis's side only, and across a silent span on the ground truth's side only; under (B)
++the analysis's changes of harmony over the stretch count in no value of M-S53 or of M-S58 (h); (5) whether
+ the values of M-S53 formed on M-S34's pairs keep ratified M-S33 (c)'s asymmetry for a label the measurement cannot
+ read (and then a count-form of *"counted as disagreement"* is stated: for the bar-count share one exists, a bar
+ holding such a label counted as a bar where the two numbers of boundaries are not equal; for the boundary ratio and
+ the two overlaps none is stated), or adopt the symmetric rule of M-S52 (a), as M-S59 (c) now derives it, a named
+ departure from M-S33 (c), with its cost: on a paired piece the analysis's figure and the ceiling's then stand on
+-different counted durations, where under ratified M-S38 (a)'s pairing with M-S33 (c)'s asymmetry they stand on one
++different counted durations, where under ratified M-S38 (a)'s pairing with M-S33 (c)'s asymmetry they stand on one,
++and, for a compared-side label readable on some values only, differ in which boundaries and classes are counted
+ (M-S59 (c)); the remedy that would
+ remove the cost, the analysis's value on a paired piece formed over the ceiling's counted duration, the compared
+-side's unreadable stretches left out there too and their duration published, is not adopted, since it decides part
+-of this choice. OQ-M20, OQ-M21, OQ-M26 and OQ-M27 go to the same surface as questions for the user, with (iii) below.
++side's unreadable stretches left out there too and their duration published, and the same classes, in the same bars,
++not read in the analysis's value, is not adopted, since it decides part of this choice. OQ-M20, OQ-M21, OQ-M26 and OQ-M27 go to the same surface as questions for the user, with (iii) below.
+ 
+ **Weighed with the corrections** [reading]; added by the session started 20:56 on 2026-12-12, beyond the answers to the
+ first reader. (i) L2-S40's defense says that a marginal over labels at a moment would
+@@ -5258,7 +5304,7 @@ file at blob `aaa1ea26d0…`). Each was checked at its object by the session sta
+   on the chord axes only (M-S16 (a)) [reading].
+ - **Finding 2:** M-S59 (c) states that under the symmetric rule the analysis's figure and the ceiling's stand on
+   different counted durations, where under ratified M-S38 (a)'s pairing with M-S33 (c)'s asymmetry they stand on one
+-  [checked: M-S38 (a), lines 1920 to 1922]; choice
++  [checked: M-S38 (a), lines 1922 to 1924]; choice
+   (5) gains it as a cost, with the remedy, not adopted.
+ - **Finding 3:** M-S59 (c)'s reason narrowed (the boundary ratio and the two overlaps have no stated form of
+   disagreement; the bar-count share has one), its second reason kept; choice (5)'s first way names the bar-count
+@@ -5308,3 +5354,85 @@ on an edge of the counted duration at a no-harmony stretch's edge, (b)'s silent
+ and asked the five checks. The corrections at wording only (findings 8 and 10) were checked by the correcting sitting
+ against the answers file, not by the sixth reader. If the sixth reader's findings stand at wording only, the portion
+ goes to the surface; a finding at a derived rule is weighed then.
++
++**The sixth reader.** A subagent on `claude-opus-5-5`, reading by the Read tool only and asked the five checks in the
++words of the headings of the fourth reader's report, returned 12 findings, recorded word for word in
++`records/cowork/measurement_design_ch5/portion3_sixth_reader_findings_2026_12_13.md` (its line numbers refer to this
++file at blob `61dde553cf…`). Two line ranges in its brief were wrong, one estimated and not read, one miscounted; both
++are recorded in that file's header. Each finding was checked at its object by the session started 08:58 on
++2026-12-13, the answers in `records/cowork/measurement_design_ch5/portion3_sixth_reader_findings_answers_2026_12_13.md`;
++all 12 upheld, finding 11's third point in part (the banner's chain did not run backwards: its second former wording
++is the second portion's clause, which stood there at commit `7a50bc0c57`, before the third portion was written). The
++corrections were written by the session started 09:13 on 2026-12-13 (`claude-opus-5-5`), each as its answer gives it,
++after reading the objects its edits rest on: §0's row for terms of `FRAMEWORK.md` and the L0/L1 specification, M-S16,
++M-S20's defense, M-S33 (c), M-S38 (a), M-S47 (c), M-S51 (b), and the passages of the third portion it changes. M-S25
++(c), which answer 2 cites, was not read, and no edit rests on it; M-S13 and M-S54 (a) were not read either. Their diff
++against blob `61dde553cf…` is `records/cowork/measurement_design_ch5/portion3_sixth_correction_diff_2026_12_13.diff`.
++- **Finding 1:** M-S52 (d) (A): a chord the analysis publishes over the stretch instead of a silent span shows on the
++  chord axes and, where the analysis has no boundary at an edge of the stretch, in the values for all boundaries as a
++  boundary it lacks [reading]; choice (4)'s cost gains that case.
++- **Finding 2:** M-S52 (b) and (d) (A): each side's withholding confined to its own side. At a no-harmony stretch's
++  edges the five classes are not read on the ground truth's side and the analysis's are kept; at the analysis's
++  boundaries at a silent span's edges no class is read on the analysis's side, and a ground-truth boundary in the same
++  bar keeps its classes; the three cases (a silent span over the stretch, a silent span where the annotation carries a
++  chord, a chord change at the stretch's edge) and what (A) gives up are restated [reading]; choice (4)'s cost restated.
++  The rule this removes ran against ratified M-S16 (d)'s asymmetry; the correction removes it, and does not keep it as
++  a named departure.
++- **Finding 3:** M-S52 (b): the analysis-side rule holds under both ways and replaces way (B)'s clause (classes by those
++  L3-S30 publishes, their number published per class) [reading]; OQ-M27 restated; choice (4) gives (B) no cost for it.
++- **Finding 4:** M-S52 (a): the fifth reader's wider form taken, the analysis's boundaries in the bars that hold a
++  partly readable label's edges read with the label's readable classes only, the reason given as M-S53 (e)'s grain;
++  the cost named and the number of such bars published [reading].
++- **Finding 5:** M-S59 (c) and choice (5): the partly readable case added to the cost and to the remedy; the remedy
++  stays not adopted.
++- **Finding 6:** M-S58 (h): "these things" without a number; the partly readable label added; the silent-span edges
++  restated for both ways; the ground truth's count without exclusions names M-S52 (a)'s, (b)'s, (c)'s and (d) (A)'s.
++- **Finding 7:** the condition *where the span on the other side is not silent* stated in M-S52 (b), which (d) (A) and
++  M-S58 (h) point to and repeat.
++- **Finding 8:** M-S52 (a): *a label start at either of the label's edges*; what is published named (the label starts
++  left out of the values for all boundaries, and the analysis's boundaries counted there with the readable classes
++  only).
++- **Finding 9:** the line citations into this file in §C5.19 to §C5.24 that a search of that range for *line* or
++  *lines* followed by a number found, each checked at its object and fixed: §0's row (now
++  171), M-S51 (b) (now 3843 to 3847, in two places), M-S47 (c)'s range (now 3537), M-S33 (c) (now 1804 to 1807), M-S38
++  (a) (now 1922 to 1924, in two places) and M-S20's defense (now 964 to 970). Line citations in the ratified chapters
++  are not touched; whether they are stale is not established here.
++- **Finding 10:** M-S52 (d) (A): the analysis's boundaries over the stretch published *per class as each is read*.
++- **Finding 11:** choice (4)'s *they* replaced by *the analysis's changes of harmony over the stretch*; *on either side
++  of the comparison* written where the two sides of the comparison are meant, in the passages this correction rewrote;
++  the banner's second label reads *Former wording of the clause on the second portion, kept*.
++- **Finding 12:** two departures of the fifth correction from its answers' words, named here. At the fifth reader's
++  finding 6, M-S52 (a) and the list above say *a boundary on neither side* where answer 6 said *an edge on neither
++  side*; the text's form is kept. At its finding 4, the answer's clause was replaced by the answer's reason for not
++  taking the wider form; that reason falls away with finding 4's correction above.
++
++Beyond the answers, the session started 09:13 added: in M-S52 (d) (A), *in the bars that hold the stretch's edges*
++where answer 2 wrote *in the stretch's bars*, which could be read as any bar of the stretch; in M-S52 (b), that the
++withholding does not reach a ground-truth boundary *in the same bar*, the bar being M-S53's grain, and that (b)'s rule
++is the one for an analysis boundary at a silent span's edge wherever this file names one; in M-S58 (h), the second part
++of the partly readable thing, the mass of the analysis's boundaries in such a bar that carry only the classes not read
++there, in the count of all boundaries (the sixth reader's finding 6 names it; answer 6 did not carry it) [reading];
++OQ-M27's line on which correction restated its point; §C5.19's paragraph *What the sixth reader's corrections
++changed*; and, as staleness fixes, the status lines of M-S52 to M-S59, §C5.19's status and its line on what is in git,
++the chapter's banner and the file's banner. The two banners were edited without changing their number of lines, so
++that the line citations fixed under finding 9 stay true.
++
++**Whether a seventh reader is needed** [reading]. Of the sixth reader's 12 findings, seven stand at derived rules
++(findings 1 to 7), most of them at rules the fifth correction itself wrote (1, 2, 4, 5, 6 and 7). The findings at
++derived rules were 9, 5, 6 and 7 over the last four rounds: they are not falling, and each correction has made new edge
++cases about as fast as it closed old ones. Two of this round's carried real weight: finding 1 (a value that can stop a
++fit, the bar-count share, would have differed by construction while the text called the analysis's figure unaffected)
++and finding 2 (a rule under which the analysis's output could thin the per-class values it is graded on, against
++ratified M-S16 (d)'s asymmetry). So this round's checking was worth its cost (#10 (a)). The sixth correction is chosen
++to narrow rules rather than add them: finding 2's makes each side's withholding its own side's only, which drops the
++matching by position at no-harmony and silent edges (findings 2, 3 and 12), and finding 4's replaces matching by
++position with the bar M-S53 already grades at; it still changes rules at findings 1 to 6. The corrections at wording
++only (findings 8 to 12) were checked by the correcting sitting against the answers file. By the rule of the paragraph
++above on the sixth reader, a finding at a derived rule is weighed, so the portion does not go straight to the surface.
++Two ways remain: (1) a seventh fresh reader given only the passages the sixth correction changes at a rule (M-S52
++(a)'s rule for a partly readable label, (b)'s silent spans, (d) (A); M-S58 (h); M-S59 (c) with choice (5); choice (4);
++OQ-M27), with what they cite, and asked the five checks; or (2) the portion to the ratification surface with the sixth
++correction checked by the correcting sitting only. Whether a seventh round is worth its cost when the counts are not
++falling is a question about the checking process itself; it is left to the user and not decided here. *The user
++ruled (2), 2026-12-13, 09:21 (`records/cowork/rulings/cowork_rulings_log.md`): no seventh reader; the portion goes to
++the ratification surface.*

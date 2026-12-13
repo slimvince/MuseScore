@@ -2517,3 +2517,102 @@ only; the files' use of *none of this vocabulary's types* beside *no cadence*; a
 started 17:16 on 2026-12-12 (`claude-fable-5-2`) from the fourth draft and the fourth fresh reader's findings
 (`records/cowork/l3_dcml_vocabulary/`, not yet in git), with no fifth reader; the L3 specification at commit
 `4ee2f51e8a`.
+
+## 2026-12-13, 09:21: no seventh fresh reader of chapter 5's third portion; the portion goes to the ratification surface
+
+The surface, put in plain text in the chat by the session started 09:13 on 2026-12-13 (`claude-opus-5-5`) after it had
+written the sixth correction, as recorded in the measurement-design specification's §C5.24, *Whether a seventh reader
+is needed*: findings at derived rules ran 9, 5, 6 and 7 over the last four rounds, not falling, while this round's
+findings 1 and 2 carried real weight. Option 1, a seventh fresh reader on the passages the sixth correction changes at
+a rule (about two sessions); option 2, the portion to the ratification surface with the sixth correction checked by
+the correcting sitting only. Each was given with one line on the objective, the principles and the cost. Cowork
+recommended option 2, with less confidence than usual, and said under the user's instruction of 2026-09-26 that it
+judged the checking to have become over-ambitious for this portion; it named option 1's case. The surface said the
+question would follow in a later turn; the user answered before it was put.
+
+**The user's words:** *"2"*
+
+**What is ruled:** option 2. No seventh reader. The third portion of chapter 5 goes to its ratification surface with
+the sixth correction checked by the correcting sitting only, against the sixth reader's answers file. The routing of
+Academia's delivery of 2026-12-13 comes before that surface (`records/cowork/progress.md`, *Next*).
+
+**Algorithm:** none. This rules on the checking process only; it files no specification text beyond the sentence in
+§C5.24 that records it, and changes no algorithm. The method currently decided is the one the standing file's section
+3 states.
+
+*Provenance:* the chat of 2026-12-13 from 09:13; the measurement-design specification's §C5.24 at its blob
+`6bf3a6add8…` on disk, not yet in git (the sixth correction, its diff
+`records/cowork/measurement_design_ch5/portion3_sixth_correction_diff_2026_12_13.diff`). With the sentence recording
+this ruling added, the specification is blob `12ca5bf4bb…` and that diff is regenerated to include it.
+
+## 2026-12-13, 13:15: the six questions of chapter 5's third-portion surface, and the portion ratified
+
+The questions, put in plain text on
+`ratification_surfaces/cowork_measurement_design_chapter5_portion3_ratification_surface_2026_12_13.md` (blob
+`ba401f6422…`, checked by one fresh reader, its 35 findings in
+`records/cowork/measurement_design_ch5/portion3_surface_reader_findings_2026_12_13.md`), which was delivered whole in
+the chat before any question. Question 1 (its §1): how positions are matched within a tolerance, M-S28 (b): A, most
+pairs, then smallest summed distance, then a pinned order; A2, as A, with, for M-S28's key changes, most hits before the
+smallest distance; B, nearest-first stated exactly; C, count first; D, both matchings. Cowork recommended A2. Question 2
+(§2): no-harmony stretches in the harmonic rhythm, M-S52 (d): A, way (A), M-S16 (a)'s treatment kept; B, way (B), left
+out, a named departure from M-S16 (a). Cowork recommended B. Question 3 (§3): unreadable labels on the ceiling pairs,
+M-S59 (c): A, M-S33 (c)'s asymmetry kept; B, the symmetric rule as derived; C, B with the analysis's figure on a paired
+piece formed on the ceiling's basis. Cowork recommended B. Question 4 (§4): which values stop the adoption of fitted
+values, with OQ-M23: A, the bar-count share and every point of the coverage curve; A2, A and the divisor; B, the
+bar-count share only, the curve and every calibration value reported; C, the bar-count share and one declared point;
+D, A and some calibration values. Cowork recommended B. Question 5 (§5): M-S47 (c)'s clause that DCML phrase marks
+*"carry no alternative"*: A, reword only; B, reword and publish the count per corpus; C, extend acceptable crediting to
+these positions. Cowork recommended B. Question 6 (§6): ratify §C5.19 to §C5.24: A, as checked and corrected, with the
+rulings on questions 1 to 5 and the points of the surface's part 0; C, all but the rules the sixth correction wrote;
+D, not. Cowork recommended A. No question had yet been put; the user answered all six in one message by his own choice.
+
+**The user's words:** *"Do you need to first check you decisions surfaces? If not, I agree with your recommendations."*
+
+**What is ruled:** the condition was answered first, in the same sitting: no further check is needed. The surface's
+first draft was checked by a fresh reader and corrected; the parts written after that check (question 1's A2,
+question 5 as a question, question 6's C) were checked by the writing session at the specification's statements they
+cite, and A2's adopted words were read against M-S47 (c), M-S48 and M-S50 (c), which take M-S28 (b)'s matching: there
+every matched pair is a hit, so A2's added step changes nothing outside M-S28 [reading]. So: question 1, A2; question
+2, B; question 3, B; question 4, B; question 5, B; question 6, A. Ruled with these answers:
+- **M-S28 (b)'s first sentence** becomes: *"Each change of either side is matched to at most one change of the other,
+  within the tolerance. Of all the matchings that meet this, the one taken has the largest number of matched pairs;
+  among those, the largest number of hits; among those, the smallest sum of the distances between the two changes of
+  each pair, each distance as the statement that uses this matching defines it; and a tie that remains is broken by an
+  order fixed in advance and pinned with the measurement tool (#16)."* Its former wording is kept. The follow-on
+  rewordings are as the surface's §1, A, states them (M-S47 (b) and (c), M-S50 (c), and every other place that calls
+  this matching *"nearest first"*), documentation only.
+- **M-S52 (d):** way (B) is the rule, a named departure from ratified M-S16 (a) for the values of M-S53 and M-S58 (h)
+  only. Way (A)'s text and the clauses that apply only under it are removed, former wordings kept; M-S52 (b)'s rule for
+  the analysis's silent-span edges stands.
+- **M-S59 (c):** the symmetric rule as derived, a named departure from ratified M-S33 (c) for the harmonic-rhythm values
+  on the pairs; the remedy (the surface's C) is not adopted.
+- **M-S59 (b):** only the bar-count share stops the adoption of L2's fitted weights. The coverage curve's points and
+  every calibration value are reported and stop nothing; M-S59 (b)'s sentence that a rising calibration gap is reported
+  as a finding (#15) is widened to every calibration value and to the curve. OQ-M23 is answered "not now". The curve
+  may be made a stop value later, by a ruling, once comparing masses across working spans is established (OQ-M22). The
+  ratified widening of M-S20 (b) is narrowed for these values, by name.
+- **M-S47 (c):** the clause is reworded to what the DCML reference and the held tables show (299 alternatives writing a
+  phrase mark, 278 matching the main reading, 21 only in the alternative; 2 alternatives leaving out a mark the main
+  reading writes), the strict grading unchanged, and the number of such cases published per corpus beside the phrase
+  values. Its sense is adopted here, its exact words not; the edit list's writer flags them (the standing file §2
+  item 5).
+- **The portion:** §C5.19 to §C5.24 ratified as checked and corrected, with these rulings and the surface's part 0:
+  choice (2) as derived, with its named departure from #6 (S-35's rule implemented in L1 and in the measurement tool,
+  with M-S52 (e)'s direct check); OQ-M20 answered as derived (the acceptable crediting for a reliability map; the claim
+  read on uncontested music first); OQ-M25 kept open; OQ-M21 carried as an L2 question; OQ-M22 and OQ-M24 open;
+  OQ-M26 (1), OQ-M26 (2) and OQ-M27 carried as an owed L3 act with its own surface; the new terms of §C5.19 to §0, and
+  a new §0 row for the L2 and L3 terms used (*mass*, *span-rival*, *principal reading*, *effort setting*, *withheld
+  total mass per span*); the comparison of §C5.22 and the audit questions of §C5.23, for the audit phase; the census
+  scripts and outputs and the readers' records; the rules marked [reading] in the portion, as written. Applied to the
+  specification file by an edit list applied by Claude Code (the standing file §2 item 1).
+
+**Algorithm:** no ratified statement of the analysis's algorithm changes, and nothing is added to what L2's fit aims
+at. Through the widening of M-S20 (b) as narrowed here, the bar-count share joins the values whose fall beyond their
+uncertainty stops the adoption of L2's fitted weights, and the matching ruled under question 1 decides the matched
+values that can stop it (M-S20 (b), M-S51 (b)). No running measurement tool, gate, committed reference or ruled
+convention changes now. The method currently decided is the one the standing file's section 3 states: the five
+specification files at the blobs of commit `f1787735cb…`, the L3 file at its blob `6b1d31e333…` of commit
+`38b4829e8b…`, read with the rulings named there and this one.
+
+*Provenance:* the chat of 2026-12-13 from 12:49; the surface and its reader's record named above (not yet in git); the
+measurement-design specification at blob `12ca5bf4bb…` on disk (not yet in git).

@@ -1,0 +1,14 @@
+# census_alternatives_checks.py; corpora: all folders under tools/dcml
+corpus folders with a harmonies folder	40
+harmonies files	1308
+A. files with a column whose name contains 'alt' other than alt_label	0
+A. such column names	-
+B. files without an alt_label column	674
+B. label rows in them with a dash outside parentheses	0
+B. files holding such a row	0
+C. label rows with a value in alt_label	4353
+C. of these, alternative writes a phrase mark	299
+C. of those, main label writes the same marks	278
+C. of those, main label writes no mark	21
+C. of those, main label writes different marks	0
+C. opposite: main label writes a mark, alternative writes none	2

@@ -1,0 +1,45 @@
+# census_alternatives.py; corpora: all folders under tools/dcml
+corpus	files	label_rows	rows_with_alt_label	files_with_alt_label	files_missing_alt_label	rows_no_duration	duration_qb_all	duration_qb_alt	alt_duration_share_percent
+ABC	70	28089	32	16	54	135	48437.38	56.62	0.117
+bach_chorales	no harmonies folder
+bach_en_fr_suites	89	11312	143	57	32	49	12517.50	125.25	1.001
+bach_solo	68	7181	52	25	43	23	12423.50	46.50	0.374
+bartok_bagatelles	14	1191	15	4	10	0	2292.44	21.00	0.916
+beethoven_piano_sonatas	64	21963	291	29	35	171	35663.12	430.75	1.208
+c_schumann_lieder	12	1326	6	3	9	6	1458.50	6.00	0.411
+chopin_mazurkas	55	9125	25	7	48	38	14604.25	36.50	0.250
+corelli	149	14314	117	45	104	0	18117.00	146.00	0.806
+couperin_clavecin	9	717	12	6	3	0	777.50	13.50	1.736
+couperin_concerts	84	8755	2	2	82	51	9693.00	2.00	0.021
+cpe_bach_keyboard	66	11191	205	49	17	39	14330.50	239.62	1.672
+debussy_suite_bergamasque	4	1013	17	2	2	0	1616.00	25.00	1.547
+dvorak_silhouettes	12	1539	14	4	8	0	1852.50	19.50	1.053
+frescobaldi_fiori_musicali	48	5318	41	22	26	0	10446.00	92.50	0.886
+grieg_lyric_pieces	66	8236	1015	65	1	10	16480.50	2014.48	12.223
+handel_keyboard	6	350	4	2	4	4	218.00	2.00	0.917
+jc_bach_sonatas	29	5063	75	16	13	0	8305.50	89.00	1.072
+kleine_geistliche_konzerte	55	11709	564	54	1	0	24694.00	1254.00	5.078
+kozeluh_sonatas	49	16598	402	40	9	0	20391.88	326.00	1.599
+liszt_pelerinage	19	5070	28	12	7	0	9701.88	153.00	1.577
+mahler_kindertotenlieder	5	595	1	1	4	0	1830.00	2.00	0.109
+medtner_tales	19	6508	543	19	0	6	6598.00	531.58	8.057
+mendelssohn_quartets	24	14758	36	14	10	4	22081.00	75.50	0.342
+monteverdi_madrigals	19	3289	58	17	2	0	8531.00	127.50	1.495
+mozart_piano_sonatas	54	15272	50	12	42	35	22408.25	59.00	0.263
+pergolesi_stabat_mater	7	1189	0	0	7	0	1139.00	0.00	0.000
+peri_euridice	6	2884	16	5	1	0	8987.00	43.00	0.478
+pleyel_quartets	6	1567	5	2	4	2	3033.50	6.50	0.214
+poulenc_mouvements_perpetuels	3	278	30	3	0	1	313.88	34.38	10.952
+rachmaninoff_piano	22	1141	18	7	15	0	1541.00	27.58	1.790
+ravel_piano	3	861	7	2	1	0	1452.00	9.00	0.620
+scarlatti_sonatas	69	12490	269	55	14	41	13633.00	236.00	1.731
+schubert_winterreise	48	6200	22	12	36	0	8104.00	21.50	0.265
+schulhoff_suite_dansante_en_jazz	6	488	1	1	5	10	992.00	5.00	0.504
+schumann_kinderszenen	13	948	19	6	7	8	934.00	14.50	1.552
+schumann_liederkreis	12	892	2	1	11	0	1415.50	4.00	0.283
+sweelinck_keyboard	1	501	1	1	0	0	784.00	3.00	0.383
+tchaikovsky_seasons	12	3059	202	10	2	0	3919.00	235.50	6.009
+wagner_overtures	2	1433	6	2	0	0	1221.50	5.00	0.409
+wf_bach_sonatas	9	1753	7	4	5	9	1894.12	6.00	0.317
+when_in_rome	no harmonies folder
+TOTAL	1308	246166	4353	634	674	642	374832.69	6545.77	1.746

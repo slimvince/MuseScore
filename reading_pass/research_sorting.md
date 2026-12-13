@@ -22,7 +22,7 @@
 
 ## Counts
 
-- Batches sorted: 34 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
+- Batches sorted: 36 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
   blocks; the internal atom index's 23 parts; the protocol's 8 strata and 8 comparisons; the corpus register's 29
   entries; the 5 blind spots; 48 papers' texts kept outside the paper folders, which carry no entry; the 8 interface
   contracts; the 8 P-X0 owner decisions; the Baroque profile and the historical L2 blueprint; group 5 of the
@@ -74,7 +74,7 @@
   fourth part, 5 readings of that draft batch with no new item; Batch 25's fifth part, 5 readings of that draft
   batch with 4 new items; Batch 25's sixth part, 5 readings of that draft batch with 1 new item; Batch 25's
   seventh part, 5 readings of that draft batch with 1 new item; Batch 25's eighth part, 5 readings of that draft
-  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with 1 new item; Batch 26's third part, 5 readings of that draft batch with 3 new items; Batch 26's fourth part, 5 readings of that draft batch with 3 new items; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry; Batch 32, Academia's answers to the five chapter 5 questions routed from their claim tables, one routing row each, no ledger entry; Batch 33, four of the seven folders of Academia's unrequested research of 2026-12-11 routed from their reports, one routing row each, no ledger entry; Batch 34, the other three folders of that research routed from their reports, one routing row each, no ledger entry).
+  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with 1 new item; Batch 26's third part, 5 readings of that draft batch with 3 new items; Batch 26's fourth part, 5 readings of that draft batch with 3 new items; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry; Batch 32, Academia's answers to the five chapter 5 questions routed from their claim tables, one routing row each, no ledger entry; Batch 33, four of the seven folders of Academia's unrequested research of 2026-12-11 routed from their reports, one routing row each, no ledger entry; Batch 34, the other three folders of that research routed from their reports, one routing row each, no ledger entry; Batch 35, three of the five folders of Academia's delivery of 2026-12-13 and the file beside them routed from their reports, one routing row each, no ledger entry; Batch 36, the other two folders of that delivery routed from their reports, one routing row each, no ledger entry).
 - Entries sorted: 375 of 375 in the ledger; not yet sorted: 0. Corrections made after a batch was written are listed,
   with their former wordings, in the last section of this file.
 - **How a new item from a file batch enters the ledger** (Ruling 1 of
@@ -11129,6 +11129,207 @@ and none is fetched. No request to Academia arises. Codex: nothing.
 *Batch 34, written 2026-12-12 by the Cowork sitting started on `records/cowork/progress.md` item 1 of its "Next"
 section, model `claude-fable-5-2` (the progress file named `claude-opus-5-5`; the user was told at the sitting's
 start).*
+
+## Batch 35 — Academia's delivery of 2026-12-13, first part: three of its five folders and the file beside them, routed from their reports
+
+**What this batch is.** The routing of part of what Academia delivered on 2026-12-13 into
+`C:\s\ms-antigravity\academia_chat_2026_12_13\`: three of its five folders, *Cadence phrase grading fixtures*,
+*Functional progressions in 84 scores* and *Jazz harmony benchmark from annotated voicings*, and the one file that
+stands beside the folders, `Harmony_and_Voice_Leading.pdf`. The other two folders, *Key-scope decision examples from
+aligned scores* and *simultaneous-non-chord-tones*, whose reports are the two largest (65 KB and 55 KB [checked: the
+device's listing]), are left to a second part, as the sitting said out loud before reading. It follows Batch 33's
+fitting (its paragraph *How the procedure of Batches 29 to 32 was fitted*), as Batch 34 did. Like Batches 27 to 34 it
+is not a ledger batch: its heading names no research file and it has no new-item table. **Procedure only: nothing here
+changes a specification text or an algorithm.** **Nothing in Academia's files is fact here.** The rows below route;
+they do not admit.
+
+**What was read, and what was not.** Read in full as staged copies: the three reports, `scoring_cases.md`,
+`interpretation.md` and `methods.md`. Read in part: lines 166 to 255 of `q3-mir_eval-8622613-segment.py`, one of the
+sources of Academia's chapter 5 answers (for the cadence row's point (a)). Not opened: the cadence folder's
+`fixtures.json`, `expected_outputs.json`, `score_events.py` and `test_scoring.py`; the progressions folder's
+`progression_inventory.xlsx` and `extraction.py`; the jazz folder's two workbooks and `benchmark.py`; the loose PDF
+beyond the text of its first six pages. Nothing of Academia's was run. No placement below depends on a file that was
+not opened.
+
+**The folders against their reports [checked: the device's listing of each folder].** Each of the three folders is a
+git repository with one commit, made on 2026-12-13 (`fad1a37`, `2292d3a`, `93ac87d`) [checked: `git log` in each].
+- *Cadence.* The report lists `fixtures.json`, `score_events.py`, `expected_outputs.json` and `test_scoring.py`; the
+  folder holds these, the report and `.git`, and no other file.
+- *Progressions.* The report lists `progression_inventory.xlsx`, `extraction.py` and itself; the folder holds these and
+  `.git`, and no other file.
+- *Jazz.* The report lists `piece-splits.xlsx`, `baseline-and-coverage.xlsx`, itself and `benchmark.py`; the folder
+  holds these and `.git`, and no other file. The paper it quotes is not saved in it.
+- No folder has a checksum manifest of its own files.
+
+**What these reports take from earlier deliveries [checked].**
+- The progressions report's inputs are `results.xlsx` and `methods.md` of the cross-format folder Batch 34 routed; their
+  SHA-256 values on disk are the two fingerprints the report gives [checked: `sha256sum` on the device, in
+  `academia_extra_research_2026-12-11\Cross-format label differences across 84 scores\`].
+- The cadence report's links to its sources point to `../Cadence Grading Standards in Symbolic Scores/ch5-q2/` and
+  `../Phrase ends and sections - evaluation of symbolic segmentation/ch5-q3/`, which do not resolve from this
+  delivery's folder. The eleven source files and two claim files it names stand under `academia_chat_2026-12-11\ch5-q2\`
+  and `\ch5-q3\` [checked: each file's presence on the device]: the saved sources of Academia's chapter 5 answers that
+  Batch 32 routed, its MD5-Q2 and MD5-Q3 [reading: by the folder names and Batch 32's row identifiers]. Its claim
+  references (*Q2 C52*, *Q3 C62*) are read as MD5-Q2-C52 and MD5-Q3-C62 [reading].
+
+**What the reports hold, by kind [reading: sorted by eye in the full reading, not counted by a script].**
+- *Published sources cited.* The cadence report quotes nine (its S1 to S9), all among Batch 32's saved sources: the DCML
+  reference and tutorial at `7b85a06`, the Mozart sonatas' cadence README, Karystinaios and Widmer 2022, the AnalysisGNN
+  code at `fd95446`, Tymoczko and others 2019 (the RomanText paper), the *When in Rome* syntax guide at `1c61fe4`,
+  `mir_eval`'s `segment.py`, the music21 translator and `ms3`. It says it verified its quotations against those files;
+  of them only the `mir_eval` passage was read here (the cadence row, point (a)). The jazz report quotes Chen, Fukayama,
+  Goto and Su 2020 (*Chord Jazzification*, ISMIR, printed pp. 361 and 362), not saved. The progressions report cites
+  the Dilemmadata release (commit `d60ee75b4a`) through Batch 34's workbook and makes no paper claim.
+- *Figures Academia computed itself.* The progressions inventory: 22,588 events, 63,683 windows and 18,924 patterns over
+  84 scores in 40 parent works, and its sensitivity counts. The jazz benchmark: its baseline's held-out figures (63.52 %
+  canonical chord symbol and 85.84 % root pitch class, on 1,250 rows of 10 pieces), its coverage and ambiguity counts.
+  These are recorded figures under #19, as in Batches 32 to 34: a statement may rest on one only after it is reproduced
+  on copies we hold. The cadence package's 108 configurations and its tests check its own code, not music.
+- *Constructed material.* All of the cadence package: *"Every musical sketch, reference event and predicted event is
+  invented"*, its references being the stipulated targets of a software test, by its own words.
+- *Judgments and proposals.* The cadence package's three windows, its matching objective and tie-break, its three type
+  resolutions and its splitting of `}{` into roles, each called proposed by the report; the progressions report's
+  reading of which patterns are recognition targets, and its selected examples; the jazz report's split, its model and
+  its reading of the repository's rights.
+
+**Whether the pinned inputs are held [checked: listings, and `git ls-files` on `HEAD`].** Dilemmadata v1.0 is not held
+as data (M-S32 (d) 5) [relayed: Batches 33 and 34]; the progressions inventory's direct input is Academia's workbook,
+held as above. The Chord Jazzification repository (revision `b89e15990b`) is not held in the repository: no tracked
+path names it and no folder under `tools/` bears its name. The cadence package has no corpus input.
+
+**The file beside the folders [checked: the text of its first six pages, `pdfinfo`, and `sha256sum` of both
+copies].** `Harmony_and_Voice_Leading.pdf` is Aldwell, Schachter and Cadwallader, *Harmony & Voice Leading*, fourth
+edition (Cengage, 2011), a scan of 727 pages. It is the same file, byte for byte, as
+`C:\s\ms-antigravity\external_documents\Harmony_and_Voice_Leading.pdf`, dated 2026-11-14, beside which
+`all_extracted\` holds a text extract of the book. None of the three reports read names it [reading]; whether the two
+reports of the second part do is for that part.
+
+**Where each report bears, and contradiction.** Contradiction was judged against these statements of
+`cowork_derived_specification_measurement_design_2026_12_09.md` (as it stands on disk, blob `12ca5bf4bb…`), read this
+sitting: M-S28; M-S47 to M-S51; M-S19's heading and (a) to (c); M-S58's heading and (a). And of
+`cowork_derived_specification_l2_2026_10_10.md` (blob `508b4e0d5d…`, as at `HEAD`): L2-S34 whole; L2-S4 from its
+heading to the opening of its premise; L2-S38's heading and the first part of its defense. Statements named below that
+are not in this list were found with `reading_pass/tools/gen_spec_index.py` (`search`) and are marked [index], or are
+named through Batches 33 and 34 and marked [relayed]. No other statement was read. The reports are Academia's,
+relayed.
+
+| Folder | What it did | What it rests on | Bears on | Contradiction |
+|---|---|---|---|---|
+| Cadence fixtures | Constructed 12 sparse event sketches in 4/4, each with stipulated reference events and deliberately faulty predicted events at rational quarter-note onsets, on three channels (cadence, phrase end, phrase beginning), and a scorer that matches predictions to references one to one per channel within a window (exact; half a quarter note; one quarter note), first making the number of pairs as large as it can be, then the summed distance as small as it can be, then breaking ties by a fixed order; the type is graded on those place pairs under three resolutions (the full label with any HC suffix; the type before the suffix; AnalysisGNN's four classes, DC, EC and PC merged). 108 expected configurations; ten tests, among them 400 random small matching problems checked against an exhaustive search. *"No analyzer was run, no human annotation agreement was measured, and no inference accuracy is claimed."* | its own construction; nine published sources quoted, the saved sources of Batch 32's MD5-Q2 and MD5-Q3 (above), as motivation for its conventions | M-S47 (a) to (h); M-S48 (b), (c), (e) and (f); M-S49 (a) to (c); M-S28 (b) and (d), whose matching and tolerances M-S47 (c) and (d) take; M-S50 (c) and M-S58 (a), which use the same matching; rows N-123 and N-124 of this file [relayed: Batch 34's stress-cases row]; L3-S10 and L3-S17 through M-S48 and M-S49 [relayed] | **One flag**: a ratified wording that leaves open a choice which one of the package's cases shows to change a value; no statement is shown wrong. **One proposal** against M-S47 (f), not taken up. **Six points** [reading]: (a) **flagged.** M-S28 (b) matches *"nearest first in notated time, within the tolerance"*, each change to at most one of the other [checked: line 1402]; M-S47 (c) and M-S50 (c) take that procedure [checked], M-S48 (c) takes M-S47's, and M-S58 checks reliability *"on the matching the second portion already defines"* [checked: line 4702]. The wording does not say whether the number of pairs is made as large as it can be. Case 07 is built on that difference: references at quarter notes 8 and 9, predictions at 7.5 and 8.25. At a window of one quarter note, which in its 4/4 sketches is M-S28 (d)'s one beat, taking the nearest pair first pairs 8 with 8.25 and leaves 9 with no prediction in reach (7.5 is 1.5 away): one hit. The package's matching pairs 8 with 7.5 and 9 with 8.25: two hits [reading: worked by hand from the report's §3 table]. So two matchers that both meet M-S28 (b)'s words give different precision and recall on such a configuration, and on it the code could not be compared against the wording (#10 (b)). The package cites `mir_eval` for its rule: the saved file's docstring says each boundary is matched at most once *"by computing the size of a maximal matching"* [checked: `q3-mir_eval-8622613-segment.py` lines 168 to 171]; the routine that does it, `util.match_events` [checked: line 237], is not in the saved file, so what `mir_eval` computes is not established here. How often such configurations occur in the held corpora was not looked at; they need two marks of one kind closer than twice the tolerance, so they are likelier at one bar than at one beat; (b) cases 02 and 03 stipulate as errors the two offsets the decided method expects at a suspended ultima: case 02's cadence one beat before the DCML label is where M-S48 (e) puts the analysis's arrival (the start of the span that holds the suspension), and case 03's phrase end one beat after `}` is the late last slice of M-S47's false-negative path (a moving voice over a held chord). The values agree (a miss at the exact tolerance, a hit at one beat); for us they are offsets that M-S47 (e) and M-S48 (e) publish, not mistakes to fix, so a test of ours built on these two cases would keep their counts and not their labels; (c) **a proposal against M-S47 (f), not taken up**: case 10 counts a phrase end predicted at a RomanText `||` that is read as a pivot only as a false positive, which is a precision value against RomanText, a value M-S47 (f) does not compute and its falsifier names. Its premise, that a `||` can mark a pivot and not a phrase break, is M-S47 (b)'s and M-S28 (f)'s (a `||` is read as a phrase boundary only under M-S3 (e)'s pinned reading). Case 11 grades one declared anchor, a phrase end at the chord before the `||`; M-S47 (b) would also credit a phrase beginning at the chord after it, a prediction the package has no case for; (d) its `full` resolution keeps HC suffixes as types of their own; M-S49 (b) reads a suffix as the type before the dot and counts the suffixes, which is the package's `base` resolution. Its `analysisgnn4` resolution merges DC, EC and PC, the published merge M-S49's defense records and does not take; it has no resolution merging PAC with IAC, M-S49 (c)'s share, under which case 12's PAC graded as IAC, a disagreement in all three of its resolutions, is an agreement; (e) half a quarter note is not a tolerance of ours; one quarter note is M-S47 (d)'s one beat only in its 4/4 sketches; no case is graded at one bar; it measures in quarter notes and infers no beat [relayed], where M-S28 (d) pins the beat per metre; (f) where it agrees: ends matched with ends and beginnings with beginnings, one to one (M-S47 (c)); the cadence's place graded apart from the phrase end (M-S48); `}{` an end and a beginning at one position (M-S47 (b)); the label at the completion of a suspended ultima (M-S48 (b)); a source with no cadence labels not read as asserting none (M-S48 (c) and (f)); events matched, with no grid (M-S48's defense). As constructed cases with stipulated references they are not ground truth (M-S1); once (a) is settled they could serve as regression pins for the measuring tool's matcher, as N-123 describes constructed cases for the analysis |
+| Functional progressions | From Batch 34's cross-format workbook (Dilemmadata v1.0's 84 pairs that are not test pieces), took the side derived from *When in Rome* only (its reduced numeral and local key), left inversion out of a chord's identity, merged consecutive states of the same numeral and key, kept the released `Cad` category apart, and cut passages at every excluded or unparsed interval and at breaks in the bar numbering (743 passages; 22,588 events from 31,278 intervals; 35 intervals its parser rejected). Counted every overlapping window of two to four events: 63,683 windows (58,565 in one key, 5,118 across a change of the annotated key), 18,924 patterns, by corpus, length, key class and starting mode, with prevalence over 40 parent works (16 quartets, 17 sonatas, 4 songs, 3 madrigals), and two stricter populations (71 and 70 scores). It calls the result *"a repertoire-specific inventory of released annotation projections"*, not a census of score chords nor a gold-standard analysis | Batch 34's `results.xlsx` and `methods.md` (fingerprints matched, above); the Dilemmadata release through them | L2-S34 (iii), the progression term on adjacent chords read as degrees in their tonalities, and the costs its rulings carried; L2-S38, the counted tables and the music they may be counted from; OQ-L2-24, the figure in the progression term [index]; M-S19 (c), the split by work; M-S18's unit of resampling [relayed: Batch 33's benchmark-size row]; M-S26 with L2-S29 for `Cad`, and M-S29 with L2-S18 for an applied chord against a change of key [relayed: Batch 34's cross-format row] | none found. **Five points** [reading]: (a) its windows are degree sequences in the annotated local key, the input L2-S34 (iii) names; only its two-event windows are L2-S34 (iii)'s pair, and its three- and four-event windows inform no term of the statements read; (b) L2-S38's defense: a value that ships is fitted only on public-domain, CC0 and CC-BY music (D-292) [checked: L2 file lines 1724 and 1725]. The report gives Dilemmadata's licence as CC BY-NC-SA 4.0 [relayed], so the released projections, and this inventory drawn from them, cannot be the source of a counted table that ships; the *When in Rome* analyses and DCML scores behind them carry their own terms [relayed], not checked here; (c) its counts are of released projections, reduced (inversion left out, the cadential six-four released as `Cad`), so, as Batch 34's cross-format row said of its rates, they are not counts of the original annotations; L2-S34 (iii) reads degrees with the question of the figure open (OQ-L2-24 [index]); (d) its 40 parent works are the unit M-S19 (c) splits by; it says movements of one work fall on both sides of Dilemmadata's inherited split into training and validation [relayed], so that split is not M-S19 (c)'s, and a split by work would be made anew; (e) two of its counts bear on costs L2-S34's rulings accepted: pairs across a change of the annotated key are 921 of 21,845 two-event windows (Ruling 4: such pairs are rarer and their counts thin), and 15,077 of its 18,924 patterns occur in one work only (Ruling 1: a motion the training music rarely uses gets a small counted value). Both are recorded figures on released projections, not measured on copies we hold |
+| Jazz voicing benchmark | Downloaded the 50 numbered workbooks of the Chord Jazzification dataset (Chen, Fukayama, Goto and Su 2020: 50 published Japanese pop-jazz piano solos, each chord symbol paired with a voicing its authors reduced by hand over that symbol's region) at a pinned revision; split the pieces 30, 10 and 10 by a seeded shuffle of their numbers; built a nearest-template baseline that reads only a row's pitch-class set and the pitch class of its lowest note, with one weight chosen on the development pieces; reported on the 10 test pieces (1,250 rows) 63.52 % on the canonical chord symbol and 85.84 % on the root's pitch class, with intervals from resampling pieces. Kept only aggregate tables, no note data, because the repository carries no licence. *"This tests recognition of published chord symbols from manually reduced voicings, not harmonic inference from complete multivoice scores."* | the dataset at revision `b89e15990b` and its paper, quoted, not saved; its own computation | Batch 34's jazz row, in whose first pass Chord Jazzification is one of the candidates weighed, and through it chapter 6; M-S1 and M-S9 (c), a reduction graded only as that reduction [relayed: Batch 34's jazz row]; M-S25, the root compared spelled with its pitch class beside [index]; L2-S4 and OQ-L2-1, whether the chord vocabulary is complete; L2-S38 and M-S19, fitting and splitting | none found. **Five points** [reading]: (a) it is not a measurement of harmonic analysis in our sense: its input is a voicing reduced by the dataset's authors within each chord symbol's region, so under M-S9 (c) it could be graded only as that reduction, and it tests no segmentation, non-chord tone, voice, key or cadence, as its own list says. Batch 34 recorded that the first jazz pass *"supersedes the original proposal to build a voicing-only baseline"*; this folder builds one. The figures are of Academia's template baseline, not of our analysis, and no figure of ours can be formed from these tables, which hold no score [relayed: its §1]; (b) the repository's licence is null [relayed], so under L2-S38's D-292 the data can fit no value that ships, and the report itself asks for a rights check before any note-level use; (c) its targets collapse spelling (root and bass by pitch class), so of M-S25's two values only the pitch-class one has a counterpart here; (d) L2-S4's premise holds that chords outside its classes are rare enough for the closure measurement, and its false-negative path names ninth, added-sixth and eleventh sonorities, which the annotation tradition writes as elaborations reaching L2 as elaboration assignments (L2-S8) [checked: L2 file lines 260 to 264]; the dataset's chord-symbol qualities (42 suffixes, among them `7(9,-13)`, `M6`, `madd2` and `7sus4`) count such tones as members of the chord, the case OQ-L2-1 leaves open, for jazz; (e) its split is by piece number, with tune and arrangement identities not established [relayed], where M-S19 (c) asks for the same music to be identified first; and 10 test pieces are the few-pieces case Batch 33's benchmark-size row names under M-S18 |
+| The file beside the folders | No piece of research: a scan of a published textbook (above), the same file as one already held | — | where the held copy already bears: L3-S17's declared cadence vocabularies, of which Aldwell, Schachter and Cadwallader's is one [index; checked: M-S48 (a) and M-S49 (c) name it] | none: a duplicate of a held file, nothing to route |
+
+**What follows from this part.** No statement is shown wrong, so nothing goes to the next gathered
+specification-edit list as a correction [reading]. One flag is handed on, not decided: the cadence row's point (a), on
+M-S28 (b)'s matching. M-S58, a statement of the third portion, rests on that matching, so the session that writes the
+third portion's ratification surface (`records/cowork/progress.md`, *Next*, item 3) weighs it first; whether it is
+closed by an amended wording of M-S28 (b), and which matching that wording would name, is not decided here. The other
+points are for the sittings that next take up the statements named. Before a statement rests on one of Academia's
+computed figures here, the figure is reproduced on copies we hold (#19). No request to Academia arises. Codex:
+nothing. The second part routes the two remaining folders by the same fitting.
+
+*Former wording of the Counts section's first item, kept (2026-12-13, before Batch 35): its opening read "Batches
+sorted: 34 (" and its last clause ended "Batch 34, the other three folders of that research routed from their reports,
+one routing row each, no ledger entry)." Kept here, not in the Counts section, so that no line above a batch heading
+moves.*
+
+*Batch 35, written 2026-12-13 by the Cowork sitting started on `records/cowork/progress.md` item 1 of its "Next"
+section, model `claude-opus-5-5`.*
+
+## Batch 36 — Academia's delivery of 2026-12-13, second part: its two remaining folders, routed from their reports
+
+**What this batch is.** The routing of the two folders of `C:\s\ms-antigravity\academia_chat_2026_12_13\` that Batch 35
+left: *Key-scope decision examples from aligned scores* and *simultaneous-non-chord-tones*. Both were routed in one
+sitting, as the sitting judged out loud before reading that both fit. It follows Batch 33's fitting, as Batches 34 and 35
+did. Like Batches 27 to 35 it is not a ledger batch: its heading names no research file and it has no new-item table.
+**Procedure only: nothing here changes a specification text or an algorithm.** **Nothing in Academia's files is fact
+here.** The rows below route; they do not admit.
+
+**What was read, and what was not.** Read in full as staged copies: the two reports, `annotated_examples.md` and
+`question-4-evidence.md`. Not opened: the key-scope folder's `decision_examples.xlsx`; the twelve PDFs under the
+non-chord-tone folder's `sources\`, beyond their SHA-256 values. Nothing of Academia's was run. No placement below
+depends on a file that was not opened.
+
+**The folders against their reports [checked: the device's listing of each folder].** Neither folder is a git
+repository, unlike Batch 35's three, and neither has a checksum manifest of its own files.
+- *Key scope.* The report names its workbook and the workbook's sheets; the folder holds the report and
+  `decision_examples.xlsx` (428,316 bytes), and no other file.
+- *Non-chord tones.* The report links twelve saved reading copies under `sources/`; the folder holds the report and
+  those twelve PDFs, and no other file.
+
+**What these reports take from earlier deliveries [checked].**
+- *Key scope.* It starts from `results.xlsx`, `methods.md` and `analysis.py` of the cross-format folder Batch 34 routed
+  (its §*Selection, sources and limits*). It gives no fingerprint of those inputs in the report; it says the hashes of
+  the files it fetched are in the workbook's `Pinned_sources` sheet [relayed].
+- *Non-chord tones.* `question-4-evidence.md` is the same file, byte for byte, as
+  `academia_chat_2026_12_04\co-scientist-outputs\simultaneous-non-chord-tones\question-4-evidence.md` (SHA-256
+  `b96b3253…` for both [checked: `sha256sum` and `cmp` on the device]). That report's claim table,
+  `question-4-claims.md`, was routed by Batch 27 (its row Q4) [checked: that row]. Each of the twelve PDFs equals, byte
+  for byte, a file already held in `C:\s\ms-antigravity\external_documents\` [checked: SHA-256 of every PDF of more than
+  100 KB under `C:\s\ms-antigravity`, outside this delivery]; nine of them also stand among the saved sources of
+  `academia_chat_2026-12-11\ch5-q1\` and `\ch5-q4\`, and two among those of `academia_chat_2026_12_09_2\sources\`
+  [checked: the same comparison]. So the folder adds no report and no paper that was not held. Three sources the report
+  reads are not saved in it: the DCML tutorial's *Level of detail* page, McLeod and others 2022, and Yao and others'
+  BACHI preprint [reading]. Batch 27 recorded the export's count as "15 papers, 13 in the export; 2 not saved"
+  [relayed: its row Q4]; that count is not reconciled with this folder's twelve here, nothing resting on it.
+
+**What the reports hold, by kind [reading: sorted by eye in the full reading, not counted by a script].**
+- *Key scope.* *Source-traced pairs of human annotations.* Twelve passages, each a pair of readings of one chord by two
+  published annotations of the same score (a *When in Rome* RomanText analysis and a DCML annotation) that agree on the
+  released chord identity (spelled root, quality, inversion) and disagree on local key; each with a same-piece control
+  where both keep one local key (four of the same absolute identity, eight matched by transposition). Six Beethoven
+  movements, four Clara Schumann songs, two Monteverdi madrigals. Every focal record pinned to a source line, a DCML row
+  and the scores at named revisions. *Figures Academia computed itself:* its alignment screens (attack Jaccard,
+  included-duration coverage, shared attacks) and its count of retrievals (84, from 75 pinned addresses). *Judgments:*
+  its selection rules, its time conversions (Monteverdi 3.11's DCML quarter beats halved; RomanText's decimal beats in
+  6/8 mapped to thirds), and its four exclusions. It adjudicates nothing: *"No unique correct reading is adjudicated"*;
+  each record is marked *"human review pending"*.
+- *Non-chord tones.* As routed by Batch 27: a review of published work on simultaneous non-chord tones that together
+  spell another chord; published figures, relayed and, for some, checked by Academia at page images; two constructed
+  examples; Academia's own audits of released code and data (the semi-CRF repository, the flexible chorale annotations,
+  the Classical NCT Dataset's archive); and a proposed evaluation (its §11).
+
+**Whether the pinned inputs are held [checked: `git cat-file` in each clone named].** The key-scope report pins DCML's
+`beethoven_piano_sonatas` at `18f86a0ec0`, `c_schumann_lieder` at `c09b91b577` and `monteverdi_madrigals` at
+`04ef6b6bec`; our clones of those three under `tools/dcml/` stand at other commits (`ea7181bff8`, `9ed9255559`,
+`6e1adc73a8`) and hold none of the three pinned commits. It pins *When in Rome* at `bb365cd9`, `5e26ea5b`, `968435c0`,
+`2b7a3cac` and `5c1c129e`; our clone, `tools/dcml/when_in_rome`, is shallow at `aa7539f1cf` (2025-05-15) and holds none
+of them. The AugmentedNet corrections it pins for the Beethoven analyses were not looked for. So no record of the set
+has been read at a copy we hold, and the source lines it cites may stand elsewhere at our revisions.
+
+**Whether either report names the textbook beside the folders.** Neither names Aldwell, Schachter and Cadwallader's
+*Harmony & Voice Leading* [reading: both read whole]. The non-chord-tone report names a different textbook, Kostka and
+Payne, only as the source of Pardo and Birmingham's 45 test excerpts.
+
+**Where each report bears, and contradiction.** Contradiction was judged against these statements of
+`cowork_derived_specification_measurement_design_2026_12_09.md` (as it stands on disk, blob `12ca5bf4bb…`, unchanged
+since Batch 35), read this sitting: M-S6; M-S15; M-S27 to M-S29; M-S44 to M-S46; M-S53; M-S56. Statements named below
+that are not in this list are marked [heading] where only their heading line was read (from the file's list of
+headings), [index] where found with `reading_pass/tools/gen_spec_index.py` (`search`), or [relayed] where named through
+an earlier batch. No other statement was read. The reports are Academia's, relayed.
+
+| Folder | What it did | What it rests on | Bears on | Contradiction |
+|---|---|---|---|---|
+| Key-scope decision examples | From Batch 34's cross-format workbook, selected twelve passages of Dilemmadata's pairs where the RomanText and DCML annotations of one score give the same released chord identity and different local keys, under alignment screens; paired each with a same-piece control in one key; fetched the original RomanText, DCML tables, MusicXML and MuseScore files at pinned revisions and checked that each focal label starts at the focal time on both sides; recorded each passage's surrounding labels on both sides, the notes sounding at the focal onset, and its attribution. Ten contrasts meet its narrow predicate (an applied chord on one side against a key change on the other); E03 and E12 differ in local key with no applied chord written. *"The review status is documentary"*; it does not imply *"a gold standard, a pair of blinded annotators, an error rate, or a unique correct reading"*. | Batch 34's `results.xlsx`, `methods.md` and `analysis.py` (no fingerprints given); the original annotations and scores at pinned revisions, none held (above) | M-S6, annotator latitude between modulation and tonicization; M-S15 (a) and (c), a moment contested by another human annotation of the piece; M-S27 (a) and (e); M-S28 (a) and (f), the pivot; M-S29 (a) to (c); M-S56 (b) to (d); M-S9 and M-S23 (c), through M-S15 and M-S28 (f) [relayed]; chapter 4's M-S32 and M-S39 [heading]; L2-S18, the other way of writing carried as a rival [index; relayed through M-S29 (d)]; L2-S38's D-292 for the licence [relayed: Batch 35] | none found. **Seven points** [reading]: (a) ten of its twelve contrasts are instances of M-S29 (c) 3's class, one side writing an applied chord where the other changes key, the innermost applied target of one side equal to the other side's local key: E01, E02, E04, E05, E07 to E11 with the DCML side applied, and E06 the reverse, the RomanText side applied [reading: worked from each example's two labels]; E03 and E12 are local-key disagreements of M-S27 (a) outside that class. M-S29 (a) grades both directions alike and (c) 3 publishes each direction's duration [checked]; the set holds both directions; (b) a moment of the set is contested under M-S15 (a) only where the second annotation meets M-S9; whether these RomanText and DCML annotations do, and whether they are independent enough to form a ceiling pair (chapter 4, M-S32 [heading]), is not established here. The report itself says distinct credited projects *"do **not** establish blind independence"*, and the Beethoven RomanText analyses are credited to Chen and Su's BPS dataset, converted and proof-read by Gotham, or to Gotham and Nápoles López after Chen and Su [relayed: its attribution lines]. So it is not offered as ceiling material, and M-S6's latitude is a quantity of chapter 4 that this set does not measure; (c) E11's RomanText `vi7 C: ii7` at bar 54, beat 3, is a pivot in M-S28 (f)'s form [checked at M-S28 (f)], so under (f) the RomanText key C holds from that span and the focal `viio6` on beat 4 is read in C, as the report reads it. Its next line, `m55 I II b3 F: IV`, holds two numerals at one position with no key token before the second, which is not a form M-S28 (f) defines; the report keeps it as *"source syntax needing contextual review"*. How a reader takes it is for the reader's pinning (M-S3 (e) and M-S23 (c), as M-S28 (f) names them [relayed]); (d) its excluded E10 candidate starts one chord at quarter note 41/2 in the RomanText and 62/3 in the DCML table, a sixth of a quarter note apart [relayed]; at M-S28 (d)'s exact tolerance two such changes would not match. Whether the gap is the annotations' or the alignment's is not established; it bears on M-S28's premise that the edges are exact on both sides. Monteverdi 3.11's DCML quarter beats, halved by the report, are a unit difference the reader must meet under M-S23 (c) [reading]; (e) in E01's and E03's DCML windows a pedal point opens (`V[V(64)/V` one label before E01's focal chord, `V[V` at E03's), which M-S46 grades; at E01 the released identity, B seventh in root position, stands over a sounding E2, so the released identity is not the sounding bass, as the report itself says [relayed]; (f) under M-S56 (b) to (d), where both annotations of such a piece are held and meet M-S9, these are contested moments on the key axis and the mass on the recorded set is formed over them; its controls are moments where both sides keep one local key, on a chord of the same quality and inversion (four of the same absolute identity) [reading]; (g) the licence it gives for Dilemmadata (CC BY-NC-SA 4.0) bears on selection only; grading reads the original annotations, which carry their own terms [relayed], and no fit rests on this set, so L2-S38's D-292 is not engaged. Once each record is reproduced at copies we hold, the set could serve as cases for the reader (M-S23 (c)) and for M-S29 (c)'s diagnostic values; it is not ground truth beyond what its two annotations are (M-S1) |
+| Simultaneous non-chord tones | Re-delivered, unchanged, the evidence report on simultaneous non-chord tones that together spell another chord, which Batch 27 routed through its claim table, with reading copies of twelve of its sources, all already held (above) | the report of 2026-12-04; its sources, held | Batch 27's row Q4 stands: L2-S8, L2-S10, L2-S23, L2-S24, L2-S32, L3-S25, L3-S28 [relayed: Batch 27]. Since then: M-S44 (a) and (d); M-S45 (b), (c) and its defense; M-S46, not engaged; M-S53 (a), and M-S13 through M-S53 (e); OQ-M12, whether to hold the Classical NCT Dataset [relayed: M-S44 (d)]; the rows BS-4 (a) and N-139 of this file, measurement inputs that carry simultaneous-elaboration excerpts [checked: BS-4 (a)'s row; relayed: N-139's, through it] | none found against the statements read (Batch 27 found none against its own). **Five points** [reading]: (a) what M-S44 (d) and M-S45's defense take from three of its papers agrees with the report: the Classical NCT Dataset's 57 pieces, seven types and alternatives kept beside a primary label chosen by consensus (M-S44 (d), checked there at the paper); Ju and others' rare non-chord-tone class and *"raw accuracy"* (M-S45's defense, checked there at p. 3; the report gives about 92 % accuracy for an all-chord-tone classifier); McLeod and Rohrmeier's exact pitch-class match per window (M-S45's defense, checked there at p. 6); and both quote the DCML tutorial's Solution 3; (b) for OQ-M12 the report adds an access finding: the archive address printed in the paper returned 404, a hyphenated one was retrieved (57 JSON files), the full archive carries no README or licence, and a separate sample carries a permission notice with attribution requirements [relayed: its §13.2]. M-S44 (d)'s *"published for download"* stands [checked there at the paper]; the terms of reuse would precede holding it. Its benchmark's split is by eight-bar units, not by piece [relayed]; (c) Condit-Schultz and others give one chord-tone status to every instance of a pitch class within a segment, which the report says can collapse voice-specific roles [relayed]; M-S45 (b) likewise counts several sounding events of one spelled pitch as one elaborated tone, a grading unit matched to labels that mark pitches, not voices, and its (e) tables count every relation the events hold [checked at M-S45 (b) and (e)]; (d) its central point, that simultaneous elaborations which spell a chord are taken as chord changes by template scoring (Pardo and Birmingham 2002, p. 45 [relayed]), bears on M-S53 (a): such false changes raise the boundary ratio, and where they stand is M-S13's, which M-S53 (e) keeps [checked at M-S53 (e)]. No statement read grades the subset its §11 proposes (two or more simultaneous elaborations forming a chord of the vocabulary, against matched genuine changes, with a false-change and a missed-change rate); that is a proposal, not taken up, of the kind BS-4 (a) already routes to measurement design, for chapter 6; (e) its audit of Masada and Bunescu's code (no voice identity kept; no search for a resolution in the suspension test) is about a published method and bears on no statement read |
+
+**What follows from this part.** No statement is shown wrong, so nothing goes to the next gathered
+specification-edit list as a correction [reading]. No flag is added for the third portion's ratification surface: no
+answer here contradicts a statement of the third portion read (M-S53, M-S56) or of a ratified chapter read, and Batch
+35's flag on M-S28 (b)'s matching stands alone. The key-scope set is for chapter 6 and for the sittings that next take up
+M-S29 (c), M-S56 and the reader; before any statement rests on one of its records, the record is reproduced at copies
+we hold, which hold none of its pinned revisions now (#19). The access finding on the Classical NCT Dataset is for
+OQ-M12. No request to Academia arises. Codex: nothing. With this batch the five folders of Academia's delivery of 2026-12-13,
+and the file beside them, all have a routing row (Batches 35 and 36).
+
+*Former wording of the Counts section's first item, kept (2026-12-13, before Batch 36): its opening read "Batches
+sorted: 35 (" and its last clause ended "Batch 35, three of the five folders of Academia's delivery of 2026-12-13 and
+the file beside them routed from their reports, one routing row each, no ledger entry)." Kept here, not in the Counts
+section, so that no line above a batch heading moves.*
+
+*Batch 36, written 2026-12-13 by the Cowork sitting started on `records/cowork/progress.md` item 1 of its "Next"
+section, model `claude-opus-5-5`.*
 
 ## Corrections of 2026-12-05, former wordings kept
 

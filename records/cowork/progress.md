@@ -6,75 +6,68 @@ is `records/cowork/progress_full_before_consolidation_2026_12_11.md`.
 
 **A new session's first act is `device_stage_files` on this file, then the Read tool; no device shell before it.**
 **Working-tree files are read as staged copies through the Read tool, never with `cat`, `sed`, `grep` or `wc` in either
-shell** (`docs/rules/conventions.md` lines 371 to 412). The device shell is for git object queries (`git hash-object`,
-`git rev-parse`, `git cat-file`, `git ls-tree`, `git show <hash>:<path>`, `git grep` on `HEAD`) and for running
-scripts. **No `git status` and no `git diff` of the whole tree there** (one left `.git/index.lock` behind); a
-`git diff` limited to one path leaves none. *When in Rome* is a nested clone under `tools/dcml/when_in_rome` (its
-`HEAD` `aa7539f1cf`): list it with `device_list_dir`. The measurement-design file sits at the repository's root.
+shell, container copies included** (`docs/rules/conventions.md` lines 371 to 412). The device shell is for git object
+queries (`git hash-object`, `git rev-parse`, `git cat-file`, `git ls-tree`, `git show <hash>:<path>`, `git grep` on
+`HEAD`), `git ls-files -m` and `git ls-files -o` (neither leaves a lock), and running scripts. **No `git status` in any
+form and no `git diff` of the whole tree there** (one left `.git/index.lock` behind). The measurement-design file's
+statement headings: `git hash-object -w` on it, then `git show <blob> | grep -n '^\*\*M-S'`, then the Read tool with an
+offset. **A line range put into a reader's brief is read at its object first, never estimated.**
 
-## State (written by the session started 20:56 on 2026-12-12, `claude-opus-5-5`, at its handover)
+## State (written by the session started 13:16 on 2026-12-13, `claude-opus-5-5`)
 
-- **All 27 findings are corrected in the text.** The measurement-design file on disk hashes to `cdb5c65579…` (480,569
-  bytes) [checked: `git hash-object` on the device equals the container copy it was written from]; it was `fb0e784a48…`
-  before the first edit [checked]. `git diff` limited to that path shows the first changed passage at line 3972, inside
-  the portion (§C5.19 to §C5.24) [checked]. Each answer of
-  `records/cowork/measurement_design_ch5/portion3_reader_findings_answers_2026_12_12.md` was applied as written, its
-  [reading] marks kept; status lines of M-S52 to M-S59 and the banner now say "checked by a fresh reader, its findings
-  corrected (§C5.24); not ratified". §C5.19 gained a paragraph naming what the corrections change in the measurement
-  (none changes an algorithm of the analysis or a ratified statement). §C5.24 is rewritten as §C5.18 is: the reader,
-  the verdicts, the three choices for the ratification surface (agreement at coverage and the stop; who computes the
-  ground truth's metric class, one alternative being an L1 change; Duc's fraction form, OQ-M25).
-- **Weighed and written** (§C5.24, M-S54): (i) and (ii) on L2-S40's defense and falsifier and L2-S42's withheld mass
-  *"per span"* [checked: the L2 file, lines 1826 to 1975, read by this sitting]; (iii) the DCML tutorial's *Solution 2*.
-  For (iii) a read-only script over every held `harmonies/*.tsv` with `alt_label` found: of 4,353 alternatives, 299
-  write a phrase mark, 278 the same as the main reading, 21 only in the alternative [checked]. So ratified M-S47 (c)'s
-  clause *"carry no alternative"* is wider than the held tables; M-S47 was not edited; it goes on the surface.
-- **A second fresh reader is needed** (§C5.24): about 50 edits, several of them rules the answers derived.
-- **Carried:** the reader's findings file (blob `aa6e4dd8a8…`) and its answers file (blob `995ff92bf2…`) under
-  `records/cowork/measurement_design_ch5/`, and the census files `census_alternatives.py` (blob `440da4a71c…`) and
-  `census_alternatives_2026_12_12.tsv` (blob `727c59260a…`), all untracked. The landing run does not take that folder
-  (its §1 check 4: listed, not landed, not a STOP); they wait for the dispatch of *Next*, item 4. The clones' commits
-  are not stamped (#16, owed). `HEAD` = `origin/master` = `bcc49bc85c` [checked at this sitting's start].
-- **Errors of this session, classed.** One of the seven tells, corrected at once: a Tao and others quotation taken
-  from the answers file was first labelled [checked], then relabelled [relayed]. Seams where new text joined old lines
-  over 120 characters were found by a length check and rewrapped.
-- **Owed, carried:** a run whose first commit lands the rulings log runs, after that commit,
-  `gen_evidence_pin_membership.py --check` and, on exit 1, the writing form, a second `--check` and a commit of the
-  artifact (this file at commit `474b2bc358`, *State*, the bullet *Owed, found here*). The rulings log is unchanged.
-- **Carried, unchanged:** this file at commit `474b2bc358`, *State*, the bullet *Carried, unchanged* (with the F1
-  correction recorded in this file's blob `9ac3362f5f…`: the cited line is 3724, in M-S49 (d)).
+- **The third portion's edit list and its dispatch are written and checked, not run:**
+  `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md` (48 edits, one file,
+  blob `3d7181c7bd…`) and `records/cc/instructions/cc_instruction_chapter5_portion3_application_2026_12_13.md`.
+  The applier, run here on a copy, applied all 48 (checks C1 to C4 true), the target going from blob `12ca5bf4bb…` to
+  `07be24306d…` [checked]. A fresh reader checked the list: adopted words exact, way (A) fully removed, no algorithm change; its other
+  findings were upheld at the file and applied before the blobs were taken (the list's §1 item 9).
+- **Flagged for the user, words this side wrote where the ruling adopted a sense** (the edit list's §1 item 3): M-S47
+  (c)'s clause (Edit 11), named by the ruling; M-S59 (b) and its heading (Edits 36, 37); the narrowing sentences in the
+  two banners (Edits 2, 8); §C5.19's point (1) (Edit 15). A correction before the run changes the expected blob, and
+  the dispatch is then re-checked by the writing side before it is handed over.
+- **Checked here:** the standing landing run does take `reading_pass/` (its instruction's §0, line 13, and the landing
+  set at lines 118 and 180, read at the git object); this dispatch lands Batches 35 and 36 itself.
+  `gen_evidence_pin_membership.py --check` exits 0 with the rulings log as it stands on disk, so the dispatch expects 0
+  and carries the owed exit-1 branch.
+- **Errors of this session, classed:** (1) two counts in the first draft never derived (22 terms where §C5.19 names
+  20; *five* clauses where six were kept), caught by the reader and corrected: one degradation tell, made twice, so this
+  session hands over here. (2) Two slips against this file's shell rule, neither leaving a lock or changing a file: a
+  `git status --porcelain` limited to paths, and a `cat` of a working-tree file with its output discarded.
+- **Found, carried to the next gathered list with F1:** M-S49 (e) 2 cites the L3 specification's line 848 for the
+  *Subdominant half cadence* row, which stands at line 859 of the L3 file at blob `6b1d31e333…` [checked]; whether
+  M-S49 (e) 1's lines 1659 to 1661 moved was not checked.
+- **Carried, unchanged:** this file at commit `474b2bc358`, *State*, the bullet *Carried, unchanged* (F1 corrected:
+  the cited line is 3724, in M-S49 (d)). The clones' commits are not stamped (#16, owed).
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409.
-- This session: the three files equal those sizes [checked: `stat` on the device]; none read.
+- This session: the three files equal those sizes [checked: the device's listing]; none read.
 
 ## The step in hand
 
-The standing landing run, by Claude Code (*Who does what*). It lands the measurement-design file and this file.
+Chapter 5's third portion, applied by Claude Code under the dispatch, then verified at the git objects.
 
 ## Next
 
-1. **The standing landing run** (`records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`), now.
-2. **Then a new Cowork session: the second fresh reader of the third portion.** First, verify the landing at the git
-   objects (the landing commit holds the blob `cdb5c65579…` and this file). Then a fresh subagent is given only §C5.19
-   to §C5.24 as corrected, both records of the first reader, the census of alternatives with its script, the sources
-   the statements cite, and the ten conventions, reading by the Read tool only; its findings are recorded word for
-   word in `records/cowork/measurement_design_ch5/portion3_second_reader_findings_<date>.md`, each checked at its object
-   and answered in a file beside it, then corrected in the text, as for the second portion (§C5.18). Judge capacity
-   out loud before it.
-3. **Then, a sitting of its own:** the ratification surface for the third portion. OQ-M20 and OQ-M21 (an L2 question)
-   for the user, with the three choices §C5.24 names; and M-S47 (c)'s clause with the count of 21 (§C5.24 (iii)).
-4. **After ratification:** the edit list (terms to §0, status lines) and its dispatch, which also lands the census
-   files and the findings and answers files; then chapter 6.
+1. **Claude Code runs the dispatch** (*Who does what*, item 1).
+2. **A new Cowork session verifies the run at the git objects** (the report, the commits, the target file's blob
+   against the edit list's H4), and, if it holds, records chapter 5 as ratified and applied in the standing file's §3
+   and §4 (documentation only).
+3. **Then chapter 6**, which takes up Batch 36's key-scope set and the proposal routed beside BS-4 (a). The L3 gaps of
+   OQ-M26 (1), (2) and OQ-M27 are owed as an L3 act with its own surface; the user places when.
 
 ## Who does what
 
-1. **Now: the user** hands the standing landing run to Claude Code. Model: Claude Code with Sonnet, effort low (a
-   standing, checked instruction of mechanical acts). Paste: "Read and execute
-   `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Your first tool call must be one read of that
-   file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order it
-   gives." Wait for its closing message; do not start a Cowork session before it ends.
-2. **Then: the user** starts a new Cowork session. Model `claude-opus-5-5`, effort high (it judges a reader's findings
-   against ratified rules and writes corrections). `C:\s\MS` writable. Paste: "C:\s\MS\records\cowork\progress.md: do
-   item 2 of its "Next" section, and continue as it says. Your first act is to stage that file with device_stage_files
-   and read the staged copy with the Read tool; use no device shell before you have read it."
-3. The session started 20:56 on 2026-12-12 writes nothing further once this file is on disk; it answers questions
-   from what it has read.
+1. **Now: the user** reads the flagged words if he wishes (the edit list's §1 item 3). If he changes none, he starts
+   Claude Code on Sonnet (`claude-sonnet-5-5`), effort medium (a mechanical run with every result predicted), in
+   `C:\s\MS`, and pastes:
+   "Read and execute `records/cc/instructions/cc_instruction_chapter5_portion3_application_2026_12_13.md`. Your first
+   tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel
+   with it. Then follow the order it gives."
+   He waits for its closing message. If he changes any flagged words, he gives them to this session instead, and runs
+   nothing until it has re-checked the list and the dispatch.
+2. **After the run: the user** starts a new Cowork session. Model `claude-opus-5-5`, effort low (a verification at the
+   objects against predicted values). `C:\s\MS` writable; `C:\s\ms-antigravity` not needed. Paste:
+   "C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section, and continue as it says. Your first act is to
+   stage that file with device_stage_files and read the staged copy with the Read tool; use no device shell before you
+   have read it."
+3. This session writes nothing further once this file is on disk, except a correction of flagged words the user gives
+   it before the run; it answers questions from what it has read.
