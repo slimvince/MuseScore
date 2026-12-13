@@ -1,0 +1,277 @@
+diff --git a/9f64a1b3fd b/d690667c69
+index 9f64a1b3fd..d690667c69 100644
+--- a/9f64a1b3fd
++++ b/d690667c69
+@@ -20,8 +20,8 @@
+ > by the user, 2026-12-13, 13:15, with that entry's rulings on its surface's questions 1 to 5 (the same log;
+ > surface `ratification_surfaces/cowork_measurement_design_chapter5_portion3_ratification_surface_2026_12_13.md`);
+ > chapter 6's first portion (five of the routed inputs; §C6.1 to §C6.5) is DERIVED, compared with today's measurement
+-> design (§C6.4), CHECKED by four fresh readers in turn, every finding of each answered, and corrected where upheld
+-> (§C6.6), the fourth correction not yet checked by a fresh reader, and NOT RATIFIED; its other portions are not written.** *Former wording of the clause on chapter 6, kept:* "(…); chapter 6 is not written." *Former wording of the clause on the third portion, kept:* "(…) is DERIVED and CHECKED
++> design (§C6.4), CHECKED by five fresh readers in turn, every finding of each answered, and corrected where upheld
++> (§C6.6), the fifth correction not yet checked by a fresh reader, and NOT RATIFIED; its other portions are not written.** *Former wording of the clause on chapter 6, kept:* "(…); chapter 6 is not written." *Former wording of the clause on the third portion, kept:* "(…) is DERIVED and CHECKED
+ > by six fresh readers in turn, every finding of each answered, and corrected where upheld (§C5.24); NOT RATIFIED;
+ > (…)". *Earlier wording of that clause, kept:* "(…) is DERIVED,
+ > not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording of the clause on the second portion, kept:* "(…) is DERIVED, its fresh reader's findings
+@@ -220,7 +220,7 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
+ | **matched-event reliability** | For the phrase ends, phrase beginnings and cadence places of L3's principal readings, each with a mass of the class L3 publishes: the events sorted into M-S55 (a)'s mass bins by their mass, and, at each tolerance of M-S47, per corpus, for each bin, the number of events, their mean mass, and the share of them matched to a ground-truth event by M-S47's procedure (M-S48's for cadences) (statement M-S58, its heading and (a), (b)). |
+ | **expected-count ratio** | Formed over M-S52 (d)'s counted bars: the sum over those bars of the expected count of boundaries (L3-S31) divided by the ground truth's number of boundaries in them, for all boundaries and per change class (statement M-S58 (h)). |
+ | **decided principal symbol, greatest-mass symbol** | At each moment: the chord symbol read off L2's principal reading (L3-S6, its last sentence); and the candidate rule recorded by Ruling 3 of the L3 ratification act's face (a), stated as two rules: (1) the chord symbol of the merged chord-symbol rival (L3-S6) that covers the moment and carries the greatest mass, as the ruling words it; (2) the chord symbol with the greatest mass summed over every chord-symbol rival that covers the moment and gives it, as the ruling's ground reaches it (statement M-S60 (a)). |
+-| **differing duration** | For each of the greatest-mass symbol's two rules: the duration over which it and the decided principal symbol differ; a value of the analysis's own output, not an agreement value (statement M-S60 (d)). |
++| **differing duration** | For each pair of versions M-S60 (c) compares: for each of the greatest-mass symbol's two rules, the duration over which its symbol and the decided principal symbol differ; for the two rules against each other, the duration over which their symbols differ; a value of the analysis's own output, not an agreement value (statement M-S60 (d)). |
+ | **ornament subset** | Over an annotation: the moments at which two or more distinct tones that the ground truth reads as standing beyond the label's chord, counted by spelled pitch, sound together and the sounding pitches at that moment, read as one sonority, spell a chord of the analysis's vocabulary other than the label's chord, *chord* here meaning a root and a quality without the inversion, and *spell* meaning that the sonority's spelled pitch classes are exactly that chord's members; which tones, and over which annotations, is given three ways (statement M-S64 (b)). The moments of a ground-truth cadential six-four (statement M-S26 (c)) are left out. |
+ | **false-change share** | The duration of the ornament subset on which the analysis's chord (root and quality) is a chord the sonority spells, divided by the duration of the ornament subset (statement M-S64 (c)). |
+ | **matched change set, missed-change share** | The ground truth's boundaries (M-S52 (a)) of the same surface shape as the ornament subset but annotated as a new chord, selected by a rule declared and pinned before the measurement runs; and the duration of their new labels' spans on which the analysis keeps the previous label's chord (root and quality), divided by the duration of those spans (statement M-S64 (d)). |
+@@ -5625,11 +5625,11 @@ The comparison with today's measurement design was written after the statements
+ 
+ ### C6.2 The statements of the first portion
+ 
+-**M-S60. The greatest-mass chord symbol, recorded as a candidate principal rule, is graded, as each of two rules reads it, against
++**M-S60. The greatest-mass chord symbol, recorded as a candidate principal rule, is graded, as each of two rules chooses it, against
+ the decided principal symbol by a paired comparison on the chord's components: the choice made on development pieces, the
+-published difference graded once on test pieces.**
++published differences graded once on test pieces.**
+ - (a) *What is compared.* At each moment, the decided principal symbol, read off L2's principal reading (L3-S6, its
+-  last sentence), against the greatest-mass symbol as each of two rules reads it, each graded. (1) *As the ruling words it:* the symbol of
++  last sentence), against the greatest-mass symbol as each of two rules chooses it, each graded. (1) *As the ruling words it:* the symbol of
+   the merged chord-symbol rival (L3-S6) that covers the moment and carries the greatest mass (*"the merged symbol with
+   the greatest total mass (the largest marginal)"*, Ruling 3). (2) *As the ruling's ground reaches it:* the symbol with
+   the greatest mass summed over every chord-symbol rival that covers the moment and gives it. L3-S6 merges rivals only
+@@ -5655,9 +5655,12 @@ published difference graded once on test pieces.**
+   choice between its arms there; on the test pieces each version is graded once and the paired differences are
+   published with their ranges, and that comparison decides nothing. An adoption is a ruling of its own (§C6.1); the
+   development-piece values are what it is put on.
+-- (d) *Published beside.* The differing duration of each rule, per corpus, with the chord share of each version over
+-  it; and the effort setting, with M-S54 (c)'s two withheld masses. The shares counted moment by moment can differ only
+-  on the differing duration, so the values over it show where a difference in them comes from. The segmentation values
++- (d) *Published beside.* For each of (c)'s three pairs, its differing duration, per corpus, with the chord share of
++  each of its two versions over it: for a candidate rule against the decided symbol, the duration on which that rule's
++  symbol differs from the decided one; for rule (1) against rule (2), the duration on which their symbols differ from
++  each other [reading: the third pair's counterpart, which neither of the other two durations holds]; and the effort
++  setting, with M-S54 (c)'s two withheld masses. Two versions' shares counted moment by moment can differ only on their
++  pair's differing duration, so the values over it show where a difference in them comes from. The segmentation values
+   (M-S13) can differ beyond it: each matches every span of one side with the span of the other that overlaps it most
+   (the over-segmentation each annotation span, the under-segmentation each analysis span), so a symbol changed inside
+   the differing duration can change which span is matched to a span reaching beyond it, and the uncovered duration then
+@@ -5674,13 +5677,14 @@ published difference graded once on test pieces.**
+   setting is stated with every value.
+ - *Source class.* Derived from the ruling and from M-S11, M-S13, M-S15, M-S18, M-S19, M-S24, M-S25, M-S40, M-S41,
+   M-S54 and M-S55; M-S20 (c) for where the choice is made.
+-- *Status.* Derived; checked by four fresh readers and corrected (§C6.6); not ratified.
+-- *Premise.* The chord-share difference over the differing duration shows which rule better agrees with the annotators.
++- *Status.* Derived; checked by five fresh readers and corrected (§C6.6); not ratified.
++- *Premise.* The chord-share difference over a pair's differing duration shows which of its two rules better agrees
++  with the annotators.
+   **False-negative path:** a differing duration so short that no difference can be seen on the corpus. M-S18 (d)
+   computes, on the corpus used, how large a difference can be seen; a comparison below it says so with its values, and
+   no decision is taken on it.
+ - *Falsifier.* A version graded on fit pieces; the adoption decided on test-piece values; any two of the three
+-  versions compared unpaired; one of (a)'s two rules left ungraded; a value published without the differing duration, the effort setting
++  versions compared unpaired; one of (a)'s two rules left ungraded; a value published without its pair's differing duration, the effort setting
+   and the withheld masses.
+ 
+ **M-S61. Whether the coarser view of key areas is useful is measured on the decided key areas by chapters 3 and 5's
+@@ -5718,7 +5722,7 @@ write, and a level no annotation writes is not graded.**
+   annotated level it would stand for; (d) follows from M-S1: no ground truth, no grade.
+ - *Source class.* Derived from the ruling and from M-S1, M-S4, M-S5, M-S6, M-S19, M-S27, M-S28, M-S29, M-S39, M-S47,
+   M-S53, M-S58 and M-S59.
+-- *Status.* Derived; checked by four fresh readers and corrected (§C6.6); not ratified.
++- *Status.* Derived; checked by five fresh readers and corrected (§C6.6); not ratified.
+ - *Premise.* An excess of key changes over the annotators' is the analysis's, not the annotators' own latitude.
+   **False-negative path:** where annotators themselves differ on modulation against tonicization (M-S6), the excess may
+   lie inside their disagreement. Where a pair is held, each value of (b) is read against its own ceiling: M-S28's
+@@ -5757,7 +5761,7 @@ calibration measurement; the measurement is dormant until a second method is adm
+   combined reading; comparing it by its best single method keeps all three routes on one footing [reading].
+ - *Source class.* Derived from the ruling and from M-S18, M-S19, M-S54 to M-S57 and M-S59; M-S20 (c) for where the
+   choice is made.
+-- *Status.* Derived; checked by four fresh readers and corrected (§C6.6); not ratified.
++- *Status.* Derived; checked by five fresh readers and corrected (§C6.6); not ratified.
+ - *Falsifier.* A route graded on pieces any fit used; the choice among routes made on test-piece values; masses of two
+   methods compared outside a route under test; an axis graded for a method that does not publish it.
+ 
+@@ -5792,7 +5796,7 @@ rate is taken from it.**
+   adjudicates nothing and marks every record *"human review pending"* [relayed]. Cases with known two-sided readings are
+   what an oracle check of a measurement tool needs (#19).
+ - *Source class.* Derived from Batch 36's routing and from M-S1, M-S9, M-S15, M-S23, M-S28, M-S29, M-S32 and M-S56.
+-- *Status.* Derived; checked by four fresh readers and corrected (§C6.6); not ratified.
++- *Status.* Derived; checked by five fresh readers and corrected (§C6.6); not ratified.
+ - *Falsifier.* A share or count of the set reported as a property of a corpus; a record used before it is reproduced at
+   a held copy; the set used as a ceiling pair.
+ 
+@@ -5831,8 +5835,8 @@ places itself are already graded by M-S13.**
+   that §11 of Academia's report names in its items 1 and 3, at the cost of depending on the harmonic pace the annotator
+   chose (M-S44 (a), *the pace*), and of counting as outside the chord a member the label leaves unwritten [reading].
+   The moments of a ground-truth cadential six-four (M-S26 (c)) are left out of the subset under each way: a DCML `V(64)`
+-  marks the sixth and the fourth as replacing members from above (M-S45 (a)), and the sonority they make with the bass
+-  spells the tonic chord, sounding in second inversion, which M-S26 (d) credits as one of L2-S29's two readings; counted here, that credited reading would
++  marks the sixth and the fourth as replacing members from above (M-S45 (a)), and where the sounding pitches are the
++  bass, the sixth and the fourth, the sonority spells the tonic chord, sounding in second inversion, which M-S26 (d) credits as one of L2-S29's two readings; counted here, that credited reading would
+   be called a false change. Their duration is M-S26's class.
+ - (c) *False-change share.* The duration of the subset on which the analysis's chord (root and quality, as (b) uses the
+   word) is a chord the sonority spells, divided by the subset's duration. Beside it: the chord share (M-S24 (c), which
+@@ -5860,15 +5864,17 @@ places itself are already graded by M-S13.**
+   M-S11's unit. Of its other items, these are met where this file already rules: item 6's held-out split, by work with
+   transpositions and other annotations of the same music kept together (M-S19 (c)); item 5, several annotations with
+   disagreement kept (M-S15, chapter 4) and no roles derived from chord labels graded as ground truth (M-S44); item 7's
+-  tone precision and recall, by pitch (M-S45 (c)); and item 4 in part, the surface enrichment a label writes apart from
+-  its numeral (the DCML changes in parentheses, RomanText's marks; M-S44 (a), (b)), whose marked tones M-S45 grades
+-  apart from the chord [reading: *surface enrichment* in the sense of the report's §2, its line 28]. Item 7's exact labeled-span and boundary values are answered by
++  tone precision and recall, by pitch (M-S45 (c)); and item 4 partly: of the surface enrichment a label writes apart
++  from its numeral (M-S44 (a), (b)), the suspensions and added notes, whose marked tones M-S45 grades apart from the
++  chord [reading: *surface enrichment* in the sense of the report's §2, its line 28, *"a suspension, added-note, or
++  alteration label"*]. Item 7's exact labeled-span and boundary values are answered by
+   different measurements, not met: labels are graded over duration (M-S11, chapters 2 and 3) and boundaries by over- and
+   under-segmentation (M-S13), neither by an exact-match count of segments, for the reason M-S13's defense gives. These
+-  are not met [checked: §11, items 3, 4, 6 and 7]: the rest of item 4, the separate annotation of note function over
+-  time, since no held annotation marks each note's role (M-S44 (c), (d); OQ-M12), and of a chosen level of underlying
+-  segmentation apart from the label's, which this statement does not grade, the annotator's level being read as
+-  M-S44 (a)'s pace;
++  are not met [checked: §11, items 3, 4, 6 and 7]: the remainder of item 4, the separate annotation of note function
++  over time, since no held annotation marks each note's role (M-S44 (c), (d); OQ-M12), of the enrichment's alterations
++  and of the members a label marks as missing, neither of which M-S45 grades apart from the chord (its (a) and (h)), and of
++  a chosen level of underlying segmentation apart from the label's, which this statement does not grade, the
++  annotator's level being read as M-S44 (a)'s pace;
+   item 7's correctness of the whole set of simultaneous notes, since M-S45 matches by pitch whatever relation the
+   analysis gives;
+   item 6's style transfer reported separately, which no statement here publishes, a split by work supporting no claim
+@@ -5882,11 +5888,11 @@ places itself are already graded by M-S13.**
+   read under M-S3.
+ - *Source class.* Derived from §11's proposal (Academia's, a proposal and not a result) and from M-S3, M-S9, M-S11,
+   M-S13, M-S15, M-S18, M-S19, M-S23, M-S24, M-S26, M-S44 to M-S46 and M-S52.
+-- *Status.* Derived; corrected after the comparison (§C6.4 item 6); checked by four fresh readers and corrected (§C6.6);
++- *Status.* Derived; corrected after the comparison (§C6.4 item 6); checked by five fresh readers and corrected (§C6.6);
+   not ratified.
+ - *Premise.* Tones counted by spelled pitch find the ornament subset that voices would find. **False-negative paths:**
+-  two tones of one spelled pitch in different voices count once, so a sonority they make with a third voice, and the
+-  chord it spells, may be missed; under (A) and (B), in a DCML label, a simultaneous passing or neighbor tone the
++  two tones of one spelled pitch in different voices count once, so a moment whose sonority spells another chord may be
++  missed; under (A) and (B), in a DCML label, a simultaneous passing or neighbor tone the
+   annotator left as an ornament is outside the subset, by the DCML standard's rule (M-S44 (a)); under (B), in a
+   RomanText label, such a tone is in the subset only where the label marks it, as M-S45 (a) reads RomanText's marks (an
+   `[add…]`, the fourth of `V54`, the ninth of a `9` figure), the guide naming no notation for passing or neighbor tones
+@@ -5921,7 +5927,7 @@ reference.*
+    symbol has no counterpart today. How two versions are compared today (the hard stop on the whole fixed corpus, with
+    no uncertainty range) is §C2.4 item 3, and that the published values may be graded on the chorales the tables were
+    counted from is §C2.4 item 5; M-S60 (c) differs from both: paired, with its range, the choice made on development
+-   pieces and the published difference on test pieces. In agreement as to the root and the bass: grading the chord
++   pieces and the published differences on test pieces. In agreement as to the root and the bass: grading the chord
+    symbol on the components it states, not on the key, depends on the property of the root and bass that the root
+    column's caveat names (lines 68 to 82; §C3.4 item 2). The same caveat says the quality and some inversions are
+    corrupted by a misread key (lines 71 to 72), so M-S60 (b)'s quality and chord shares can move with the key, though
+@@ -5964,7 +5970,7 @@ reference.*
+    today (§C2.4 item 2), so N-177's ask has no counterpart today and M-S64 (a) depends on M-S13 alone. The draft's open
+    question OQ-L1 on the cadential six-four (its lines 257 to 263; §C3.4 item 5) led to a check of M-S64 against M-S26:
+    a DCML `V(64)` marks the sixth and the fourth as replacing members from above (M-S45 (a)), the two sound together, and
+-   the sonority they make with the bass spells the tonic chord, sounding in second inversion, a chord of the vocabulary other than the label's. As first written,
++   where the sounding pitches are the bass, the sixth and the fourth, the sonority spells the tonic chord, sounding in second inversion, a chord of the vocabulary other than the label's. As first written,
+    (b) put every DCML cadential six-four in the ornament subset, and (c) would then call the analysis's tonic six-four
+    there a false change, while M-S26 (d), ruled "A", credits that reading as one of L2-S29's two. (b) and the §0 row
+    *ornament subset* now leave M-S26 (c)'s moments out; the source class, status and falsifier name it. The ground of
+@@ -5989,7 +5995,10 @@ key: M-S61 (c) grades the innermost level's key changes by M-S28, which is conve
+ outermost level is graded by its agreement with the global key, which the DCML standard writes once for the whole piece
+ and never changes (M-S5; the §0 row *global key*), and a level between is not graded ((d)); neither has ground-truth key
+ changes, so their key changes are not graded (M-S1), and convention 9's measurement has nothing to run on there
+-[reading]. Convention 10's bar on amending
++[reading]. Convention 9's other half still binds them: where a built outermost level places key changes of its own, its
++agreement with the global key is published as a key share and never judges a change that decides where that level
++changes key, as M-S28 (h) keeps the local-key share from judging one (convention 9:
++*"never on the overall agreement percentage"*) [reading]. Convention 10's bar on amending
+ the crediting rule is kept, since M-S61 grades with chapter 3's shares unchanged [reading]. Conventions 2, 4 and 8 say
+ how any key reading is graded or how a remaining disagreement is read (an exotic mode graded against its parent
+ collection's minor key; abstentions on the key axis left out of the denominator, their duration published; a modal
+@@ -6087,11 +6096,11 @@ same session wrote the corrections, each as its answer gives it. The text the th
+ - **H1:** §C6.1, the protocol's §4 table names strata for C0 to C5.
+ - **H2 and H3:** §C6.1: the three values of earlier chapters computed over stretches this portion defines; within the
+   portion, what the five depend on and what its ratification decides [reading].
+-- **H4:** §C6.1, VL-C named as the outgoing voice-leading design's texture classifier, with the ruling's
+-  condition [reading: which file the outgoing design is].
+-- **H5 and H6:** §C6.5, convention 9 applied to the innermost level only, the outermost level's grading against changes
+-  of the global key settled at the grouping's build [reading] (withdrawn since J1); conventions 2, 4 and 8 named; §C6.3
+-  follows.
++- **H4:** §C6.1, VL-C named as the outgoing voice-leading design's texture classifier (the word *classifier* since J7),
++  with the ruling's condition [reading: which file the outgoing design is].
++- **H5 and H6:** §C6.5, convention 9 applied to the innermost level only; the outermost level's grading against changes
++  of the global key settled at the grouping's build [reading], with §C6.3 following (both withdrawn since J1);
++  conventions 2, 4 and 8 named.
+ - **H7:** §C6.6, what the record holds of the sources staged for the first reader.
+ - **H8:** §C6.6, the G13, G14 and G16 entry.
+ - **H9:** M-S64's premise, the RomanText case under (B) at M-S44 (b).
+@@ -6106,9 +6115,10 @@ same session wrote the corrections, each as its answer gives it. The text the th
+ 
+ **Whether a fourth reader is needed** [reading]. Of the third reader's 14 findings, five stand at rules the second
+ correction derived: H2 and H3 at G3's rule that the departure from §1 item 3 leaves its rule standing, H5 and H6 at
+-G18's reading of the conventions, and H10 at G10's definition. This correction derives five rules of the same kind (H2's
++G18's reading of the conventions, and H10 at G10's definition. This correction derives six rules of the same kind (H2's
+ dependence within the portion, H3's three restricted values ratified with it, H5's rule for the outermost level, H6's
+-conventions 2, 4 and 8, and H13's selection among three rules) and renames a defined word. By the reasoning of §C5.24, the rules a correction derives are
++conventions 2, 4 and 8, H12's claim of what §11's item 4 leaves unmet, and H13's selection among three rules; five as
++first written, H12 counted since K7) and renames a defined word. By the reasoning of §C5.24, the rules a correction derives are
+ where the next reader's findings stand, so a fourth fresh reader is given only the diff of this correction, with what
+ it cites, before the ratification surface. If its findings stand at wording only and at no derived rule, the portion
+ goes to the surface without a fifth reader.
+@@ -6127,9 +6137,11 @@ same session wrote the corrections, each as its answer gives it.
+   there [reading]; H5's point withdrawn from §C6.3 and §C6.5.
+ - **J2:** §C6.1, the stretch of the third restricted value.
+ - **J3:** M-S64's premise, RomanText's marks under (B) as M-S45 (a) reads them.
+-- **J4:** M-S64's defense, item 4 of §11 met in part by M-S45 [reading].
+-- **J5 and J11:** M-S60's heading, (a), (c) and falsifier: the three versions compared pairwise [reading]; this
+-  section's count of the third correction's rules.
++- **J4:** M-S64's defense, item 4 of §11 met partly by M-S45 [reading] (worded *partly* and *remainder* since K4,
++  bounded since K3).
++- **J5 and J11:** M-S60 (c) and falsifier: the three versions compared pairwise [reading]; M-S60's heading and (a): the
++  greatest-mass symbol as each of two rules reads it (*chooses* since K8); this section's count of the third
++  correction's rules.
+ - **J6:** §C6.5's label, convention 10.
+ - **J7:** §C6.1 and the H4 entry, *texture classifier*.
+ - **J8:** M-S64 (b) and premise, §C6.4 item 6, *spell* with the sonority as its subject.
+@@ -6137,12 +6149,46 @@ same session wrote the corrections, each as its answer gives it.
+ - **J10 and J12:** the finding 1, G6 and H1 entries.
+ - The banner's clause on this portion and the status lines of M-S60 to M-S64 say *four*.
+ 
+-**Whether a fifth reader is needed** [reading]. Of the fourth reader's 12 findings, three stand at rules the third
+-correction derived: J1 at H5's rule, J2 at H3's and J5 at H13's selection; the findings at derived rules were five for
+-the third reader and three for the fourth. This correction derives three rules (J1's ungraded outer levels, J4's item 4
+-met in part, J5's pairwise comparison). By the reasoning of §C5.24, a fifth fresh reader is given only the diff of this
++**Whether a fifth reader is needed** [reading]. A derived rule is counted here as a rule or claim a correction wrote as
++its own inference, whether or not it carried the [reading] label (the measure since K7). Of the fourth reader's 12
++findings, four stand at rules the third correction derived (three as first written, since K7): J1 at H5's rule, J2 at
++H3's, J4 at H12's claim of what §11's item 4 leaves unmet, written without the label, and J5 at H13's selection; the
++findings at derived rules were five for the third reader and four for the fourth. This correction derives three rules
++(J1's ungraded outer levels, J4's item 4 met partly, J5's pairwise comparison). By the reasoning of §C5.24, a fifth fresh reader is given only the diff of this
+ correction against blob `faa6ce886a…`, with what it cites, before the ratification surface. If its findings stand at
+ wording only and at no derived rule, the portion goes to the surface without a sixth reader.
+ 
++**The fifth reader.** A subagent on `claude-opus-5-5`, given the diff of the fourth correction
++(`records/cowork/measurement_design_ch6/ch6_portion1_fifth_reader_diff_2026_12_13.txt`, `git diff faa6ce886a
++9f64a1b3fd`), this file at blob `9f64a1b3fd…` at named ranges, the fourth reader's report and its answers file, and the
++sources the changed lines cite, reading by the Read tool only, returned 10 findings, K1 to K10, recorded word for word in
++`records/cowork/measurement_design_ch6/ch6_portion1_fifth_reader_findings_2026_12_13.md` (its line numbers refer to
++this file at blob `9f64a1b3fd…`, which is kept in the object store). It found no change that alters the algorithm or
++adopts an input. Each finding was checked at its object by the Cowork session started 17:54 on 2026-12-13
++(`claude-opus-5-5`), the answers in
++`records/cowork/measurement_design_ch6/ch6_portion1_fifth_reader_findings_answers_2026_12_13.md`: all 10 upheld. The
++same session wrote the corrections, each as its answer gives it.
++- **K1:** §C6.5, convention 9's other half at a built outermost level: its agreement with the global key never judges
++  where it places key changes [reading].
++- **K2:** M-S60's heading, (d), premise and falsifier, the §0 row *differing duration* and §C6.4 item 1: a differing
++  duration for each of (c)'s three pairs, the third being where rules (1) and (2) differ [reading].
++- **K3 and K4:** M-S64's defense: item 4 met partly, the suspensions and added notes; its alterations and missing
++  members listed as not met (M-S45 (a), (h)) [reading]; *partly* and *remainder* for the reserved *part* and *rest*.
++- **K5, K6 and K9:** the H4, H5 and H6, and J5 and J11 entries.
++- **K7:** the measure of a derived rule, stated; the third correction's rules six, the fourth reader's findings at them
++  four [reading]; the earlier counts in this section not re-counted under it.
++- **K8:** M-S60's heading and (a), *chooses*.
++- **K10:** M-S64 (b), its premise and §C6.4 item 6: the sonority as all the sounding pitches.
++- The banner's clause on this portion and the status lines of M-S60 to M-S64 say *five*.
++
++**Whether a sixth reader is needed** [reading]. Of the fifth reader's 10 findings, three stand at rules the fourth
++correction derived: K1 at J1's rule, K2 at J5's and K3 at J4's claim; the findings at derived rules were five for the
++third reader (counted before K7's measure was stated, and not re-counted under it), four for the fourth and three for
++the fifth. This correction derives four rules (K1's sentence on
++convention 9, K2's third differing duration, K3's bound on item 4, K7's measure). By the reasoning of §C5.24, a sixth
++fresh reader is given only the diff of this correction against blob `9f64a1b3fd…`, with what it cites, before the
++ratification surface. If its findings stand at wording only and at no derived rule, the portion goes to the surface
++without a seventh reader.
++
+ **Whether a correction changes the algorithm as the specification defines it.** None does: each changes a measurement
+ statement, a comparison with today's design or a wording.

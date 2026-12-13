@@ -19,7 +19,9 @@
 > third portion (the harmonic rhythm and the calibration of the published uncertainty; §C5.19 to §C5.24) is RATIFIED
 > by the user, 2026-12-13, 13:15, with that entry's rulings on its surface's questions 1 to 5 (the same log;
 > surface `ratification_surfaces/cowork_measurement_design_chapter5_portion3_ratification_surface_2026_12_13.md`);
-> chapter 6 is not written.** *Former wording of the clause on the third portion, kept:* "(…) is DERIVED and CHECKED
+> chapter 6's first portion (five of the routed inputs; §C6.1 to §C6.5) is DERIVED, compared with today's measurement
+> design (§C6.4), CHECKED by seven fresh readers in turn, every finding of each answered, and corrected where upheld
+> (§C6.6), the seventh reader's findings changing no measurement statement (the user's ruling of 2026-12-13, 18:34), and NOT RATIFIED; its other portions are not written.** *Former wording of the clause on chapter 6, kept:* "(…); chapter 6 is not written." *Former wording of the clause on the third portion, kept:* "(…) is DERIVED and CHECKED
 > by six fresh readers in turn, every finding of each answered, and corrected where upheld (§C5.24); NOT RATIFIED;
 > (…)". *Earlier wording of that clause, kept:* "(…) is DERIVED,
 > not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording of the clause on the second portion, kept:* "(…) is DERIVED, its fresh reader's findings
@@ -217,6 +219,11 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **rival recall** | Over the duration where the principal value disagrees with the ground truth's main reading: the share of that duration on which the main reading's value has a value mass above zero, the mean of that mass, and the share on which it is the highest value mass other than the principal value's; the same over the duration where the principal value agrees with no recorded reading (statement M-S57 (d)). |
 | **matched-event reliability** | For the phrase ends, phrase beginnings and cadence places of L3's principal readings, each with a mass of the class L3 publishes: the events sorted into M-S55 (a)'s mass bins by their mass, and, at each tolerance of M-S47, per corpus, for each bin, the number of events, their mean mass, and the share of them matched to a ground-truth event by M-S47's procedure (M-S48's for cadences) (statement M-S58, its heading and (a), (b)). |
 | **expected-count ratio** | Formed over M-S52 (d)'s counted bars: the sum over those bars of the expected count of boundaries (L3-S31) divided by the ground truth's number of boundaries in them, for all boundaries and per change class (statement M-S58 (h)). |
+| **decided principal symbol, greatest-mass symbol** | At each moment: the chord symbol read off L2's principal reading (L3-S6, its last sentence); and the candidate rule recorded by Ruling 3 of the L3 ratification act's face (a), stated as two rules: (1) the chord symbol of the merged chord-symbol rival (L3-S6) that covers the moment and carries the greatest mass, as the ruling words it; (2) the chord symbol with the greatest mass summed over every chord-symbol rival that covers the moment and gives it, as the ruling's ground reaches it (statement M-S60 (a)). |
+| **differing duration** | For each pair of versions M-S60 (c) compares: for each of the greatest-mass symbol's two rules, the duration over which its symbol and the decided principal symbol differ; for the two rules against each other, the duration over which their symbols differ; a value of the analysis's own output, not an agreement value (statement M-S60 (d)). |
+| **ornament subset** | Over an annotation: the moments at which two or more distinct tones that the ground truth reads as standing beyond the label's chord, counted by spelled pitch, sound together and the sounding pitches at that moment, read as one sonority, spell a chord of the analysis's vocabulary other than the label's chord, *chord* here meaning a root and a quality without the inversion, and *spell* meaning that the sonority's spelled pitch classes are exactly that chord's members; which tones, and over which annotations, is given three ways (statement M-S64 (b)). The moments of a ground-truth cadential six-four (statement M-S26 (c)) are left out. |
+| **false-change share** | The duration of the ornament subset on which the analysis's chord (root and quality) is a chord the sonority spells, divided by the duration of the ornament subset (statement M-S64 (c)). |
+| **matched change set, missed-change share** | The ground truth's boundaries (M-S52 (a)) of the same surface shape as the ornament subset but annotated as a new chord, selected by a rule declared and pinned before the measurement runs; and the duration of their new labels' spans on which the analysis keeps the previous label's chord (root and quality), divided by the duration of those spans (statement M-S64 (d)). |
 
 ---
 
@@ -5539,3 +5546,733 @@ ruled (2), 2026-12-13, 09:21 (`records/cowork/rulings/cowork_rulings_log.md`): n
 the ratification surface.* *The surface was ruled 2026-12-13, 13:15 (the same log): question 1 "A2", questions 2
 to 5 "B", question 6 "A", the portion ratified; the rulings entered by the edit list
 `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md`.*
+
+---
+
+## Chapter 6. The inputs routed to this phase
+
+### C6.1 What this chapter settles, and what it leaves
+
+**What the chapter does.** The record routes a number of inputs to the measurement-design phase: candidate rules and
+groupings recorded for measurement, routes for weighing readings, research comparisons, sets of cases and proposals for
+evaluation. For each, this chapter names the measurement and the ground truth it is to be graded on, drawn from chapters
+1 to 5, or says why none exists (§1 items 2 and 4 of
+`ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md`). It writes no premise ledger for
+any input: none of them is built or probed in this phase, so each one's predictions and desk simulation (#17) are
+written when its build is in front of it. **Nothing here adopts an input.** Each is measured before anything is adopted
+(#18 to #20; the user's rule of 2026-10-07), and an adoption that changes the analysis is a ruling of its own.
+
+**The portions.** The chapter is cut into portions, which §1 item 1 of the granularity surface allows without a ruling.
+- *The first portion (this one):* five inputs, graded by measurements chapters 1 to 5 define, with five terms defined
+  here for them: two sets (the ornament subset and the matched change set) and three values (the differing duration,
+  the false-change share and the missed-change share). Beside them, three values of earlier chapters are computed over
+  stretches this portion defines, each the earlier statement's value with its graded duration restricted to the
+  stretch, the first given for each of M-S60 (c)'s three pairs: the chord share of each of a pair's two versions over
+  that pair's differing duration (M-S60 (d); M-S24 (c)), the chord share over the ornament
+  subset, and the over-segmentation over the ground-truth spans that hold any moment of it (M-S64 (c); M-S24 (c) and
+  M-S13). The inputs are: the greatest-mass chord symbol (M-S60); the
+  nested, weighed key-area grouping (M-S61); the three routes for weighing readings of different methods (M-S62); the
+  key-scope set of Batch 36 of `reading_pass/research_sorting.md` (M-S63); and the evaluation of simultaneous
+  elaborations proposed in §11 of Academia's non-chord-tone report, routed beside the sorting rows BS-4 (a) and N-177
+  (M-S64).
+- *Where this portion departs from the granularity surface's description of the chapter.* §1 item 3 of that surface
+  says, in giving its ground for ratifying chapters in order, that *"chapter 6 only assigns metrics the earlier chapters
+  define"*. This portion defines the five terms above and computes the three restricted values beside them, so it does more
+  than assign. Item 3's rule, that each chapter is ratified before the next is derived so that no load is put on an
+  unratified premise, still holds: each of the five, and each restricted value, is defined from the analysis's output or
+  chapter 1's ground truth and published under chapter 2's rules (M-S11's duration, M-S18's uncertainty ranges, M-S19's
+  pieces), and none depends on an unratified statement of an earlier chapter [reading]. Within this portion they depend
+  on its own statements M-S60 and M-S64 and on the choice among M-S64 (b)'s three ways, all of which this portion's
+  ratification decides; the rule that selects the matched change set is not ratified with them but declared and pinned
+  at the build before the measurement runs (M-S64 (d)), and the ratification ratifies that requirement [reading]. The
+  ratification of this portion ratifies the five and the three restricted values with it.
+- *The comparisons portion:* the research compilation's empirical comparisons, C7 among them. Its protocol,
+  `C:\s\ms-antigravity\PHASE6_FALSIFICATION_AND_INTEGRATION_PROTOCOL.md`, lists eight comparisons, C0 to C7; the table
+  names strata for C0 to C5. Endpoints are defined for C0 (its §6.1), C1 to C4 (§6.2) and C5 (§6.3); C6 is a design review to be held
+  before any experiment, and C7 is blocked pending a fresh review, with conditions in §6.4 and no endpoints [checked: the
+  protocol's §4 table and §6, its lines 54 to 63 and 86 to 135, at the research repository's commit `ebc0cf452d…`].
+  Mapping them onto chapters 1 to 5 is a portion's work of its own. The sorting row N-139 (the transparent root method
+  against the research's reference method) goes with it.
+- *The voice-leading portion:* Aldwell, Schachter and Cadwallader's four-part rules and voicing types; the per-moment
+  coupling, that is, whether a fact of the voice-leading axis that a spine layer could read without a cycle (§2.2 of
+  `ratification_surfaces/cowork_coherence_review_group_a_surface_2026_12_07.md` sets out which facts those are) improves that layer's
+  reading on held-out data (Ruling 2 of
+  `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md`); stream inference, which would
+  infer a line inside a notated voice and type it as a stream, never as a notated voice, aimed at the loss L2-S24
+  declares: no elaboration evidence inside a notated voice that sounds several pitches at once (Rulings 2 and 3 of the
+  same record); VL-C (the texture classifier of the outgoing voice-leading design,
+  `cowork_voiceleading_axis_design.md`, its §5.3, *"VL-C — texture classification"*; Ruling 1 of
+  `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md` calls it *"VL-C's texture
+  classifier (outgoing design §5.3)"* [reading: the outgoing design is that file, its §5.3 being VL-C], and accepts that,
+  until texture is an object, the dormant VL-C code is owned by no object of the derived architecture) and the layer
+  taxonomy that the axis's voicing
+  surface of 2026-12-06 calls *row 13's* (its line 208), both candidate methods for a possible texture object (the same
+  ruling); and the axis's six facts no layer reads (the standing file's Owed item 2).
+
+**How this portion was derived (the blind-derivation rule, as the rulings log's entry of 2026-12-09, 09:33 applies
+it).** Cowork, 2026-12-13, model `claude-opus-5-5`, the deriving sitting started on `records/cowork/progress.md` ("Next",
+item 1) at `refs/heads/master` = `7d21ccb16f…`, the file at blob `07be24306d…`. Read before the statements were written:
+the ten conventions (`docs/rules/gate_and_preset_policy.md` lines 175 to 313); the reserved-word rules of
+`docs/rules/conventions.md` (lines 40 to 95); this file's banner, §0 and the statements cited below at their own lines;
+each input's ruling at its home: Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_a_sitting.md`,
+Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_key_areas_sitting.md`, Ruling 3 of
+`records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md`; L3-S6 and the key-area rulings as the
+L3 specification carries them (its blob `6b1d31e333…`); the research's handover
+`C:\s\ms-antigravity\PHASE6_SOFTWARE_PROJECT_HANDOFF_2026_12_02.md`; the sorting rows BS-4 (a) to (d), N-139, N-177 and
+Batch 36's two routing rows; and §2 and §11 of `question-4-evidence.md` in
+`C:\s\ms-antigravity\academia_chat_2026_12_13\simultaneous-non-chord-tones\`. **Not opened before the statements:** the
+remainder of `docs/rules/gate_and_preset_policy.md`, `docs/precision_metric_design.md`, and every measuring tool and report.
+The comparison with today's measurement design was written after the statements (§C6.4).
+
+### C6.2 The statements of the first portion
+
+**M-S60. The greatest-mass chord symbol, recorded as a candidate principal rule, is graded, as each of two rules chooses it, against
+the decided principal symbol by a paired comparison on the chord's components: the choice made on development pieces, the
+published differences graded once on test pieces.**
+- (a) *What is compared.* At each moment, the decided principal symbol, read off L2's principal reading (L3-S6, its
+  last sentence), against the greatest-mass symbol as each of two rules chooses it, each graded. (1) *As the ruling words it:* the symbol of
+  the merged chord-symbol rival (L3-S6) that covers the moment and carries the greatest mass (*"the merged symbol with
+  the greatest total mass (the largest marginal)"*, Ruling 3). (2) *As the ruling's ground reaches it:* the symbol with
+  the greatest mass summed over every chord-symbol rival that covers the moment and gives it. L3-S6 merges rivals only
+  where the symbol and the stretch are both the same, so two rivals giving one symbol over different stretches can both
+  cover a moment; (1) then takes the larger of them alone, and (2) adds them. Read over duration, as M-S11 grades,
+  minimum-risk decoding maximizes the expected duration with the symbol right, which is (2)'s quantity [reading]. Where
+  M-S54's chord axis and the symbol state the same components, (2)'s summed mass is the chord axis's value mass (M-S54
+  (a)), and the duration on which (2) differs from the decided symbol is M-S55 (d)'s duration on that axis, moments of
+  equal masses aside [reading]. Grading moment by moment over duration (M-S11) makes the measurement hold however
+  the candidate's build later draws the stretches; how the candidate draws its stretches, and which symbol it keeps
+  where two rivals or two summed masses are equal, is the candidate's build, not this file's [reading].
+- (b) *What it is graded on.* The chord symbol forgets the tonality and the applied target (L3-S5 (iv)), so each symbol
+  is graded on the components it states: the chord share (M-S24 (c)), the root (M-S25), the quality with its
+  triad-reduced share beside it (M-S41), and the bass-note share (M-S40), each strict and acceptable (M-S15), with the
+  over- and under-segmentation of each sequence (M-S13). The ground truth is chapter 1's.
+- (c) *How the rules are compared.* The three versions pairwise on the same pieces (M-S18 (c)): the symbol of rule (1)
+  and that of rule (2) each against the decided symbol, and rule (1)'s against rule (2)'s [reading: the third pair lets
+  the selection below be made where both candidate rules differ from the decided rule]; each difference resampled as a difference, with its uncertainty range. A difference whose range includes zero is not a
+  finding. The masses depend on fitted values (L2's combination weights and the divisor of its rule turning candidate
+  scores into masses, M-S19 (a)), so no version is graded on fit pieces. Adopting the candidate is a selection among
+  three rules for choosing the principal symbol, the decided rule and the candidate's rules (1) and (2), which M-S19 (b)
+  places on development pieces, as M-S20 (c) makes the
+  choice between its arms there; on the test pieces each version is graded once and the paired differences are
+  published with their ranges, and that comparison decides nothing. An adoption is a ruling of its own (§C6.1); the
+  development-piece values are what it is put on.
+- (d) *Published beside.* For each of (c)'s three pairs, its differing duration, per corpus, with the chord share of
+  each of its two versions over it: for a candidate rule against the decided symbol, the duration on which that rule's
+  symbol differs from the decided one; for rule (1) against rule (2), the duration on which their symbols differ from
+  each other [reading: the third pair's counterpart, which lies within the other two durations taken together, though not
+  necessarily within either one alone]; and the effort
+  setting, with M-S54 (c)'s two withheld masses. Two versions' shares counted moment by moment can differ only on their
+  pair's differing duration, so the values over it show where a difference in them comes from. The segmentation values
+  (M-S13) can differ beyond it: each matches every span of one side with the span of the other that overlaps it most
+  (the over-segmentation each annotation span, the under-segmentation each analysis span), so a symbol changed inside
+  the differing duration can change which span is matched to a span reaching beyond it, and the uncovered duration then
+  counted may lie outside the differing duration [reading].
+- (e) *What is not graded.* That the greatest-mass symbol, where it differs, is not the chord L2 committed is a property
+  of the output, the cost Ruling 3 names (*"the principal would lose its coherence with L2's chord"*); the differing
+  duration of each candidate rule against the decided symbol shows its extent, and no ground truth grades it.
+- *Defense.* Ruling 3 records the candidate for this phase and bars adopting it before it is measured; its ground is
+  that, in expectation under the model's own distribution, the rule maximizes the number of symbols right one at a time
+  (THEORY, no source fetched, as the ruling states; read over duration, that is (a)'s rule (2) [reading]), and against
+  it that L2's masses are not calibrated [checked: the record, its §1c]. That ground holds only as far as the masses are
+  calibrated; M-S55's reliability table on the chord share shows how far they are, and is read beside this comparison
+  [reading]. Below the top effort setting the summed masses are lower bounds (L3-S6's premise [checked]), so the effort
+  setting is stated with every value.
+- *Source class.* Derived from the ruling and from M-S11, M-S13, M-S15, M-S18, M-S19, M-S24, M-S25, M-S40, M-S41,
+  M-S54 and M-S55; M-S20 (c) for where the choice is made.
+- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); not ratified.
+- *Premise.* The chord-share difference over a pair's differing duration shows which of its two rules better agrees
+  with the annotators.
+  **False-negative path:** a differing duration so short that no difference can be seen on the corpus. M-S18 (d)
+  computes, on the corpus used, how large a difference can be seen; a comparison below it says so with its values, and
+  no decision is taken on it.
+- *Falsifier.* A version graded on fit pieces; the adoption decided on test-piece values; any two of the three
+  versions compared unpaired; one of (a)'s two rules left ungraded; a value published without its pair's differing duration, the effort setting
+  and the withheld masses.
+
+**M-S61. Whether the coarser view of key areas is useful is measured on the decided key areas by chapters 3 and 5's
+key-change values; a nested grouping, if built, is graded level by level against the key levels the annotations
+write, and a level no annotation writes is not graded.**
+- (a) *The decided key areas need no new measurement.* A key area is a maximal run of spans sharing one tonality in L2's
+  principal reading (Ruling 2 of the key-areas record), so its local key and its changes are L2's, graded by M-S27 and
+  M-S28.
+- (b) *Whether a coarser view would help.* The ruling names the nested, weighed grouping *"as the later route if the
+  coarser view proves useful"* [checked: the record, §2b]. The question this measurement answers is whether the decided
+  key areas change key more often than the annotators do. It is read off values chapters 3 and 5 already publish: the
+  boundary ratio of the tonality class (M-S53 (a)), the number of the analysis's key changes over the ground truth's;
+  M-S28's precision of the analysis's key changes, beside their recall, at each tolerance; and M-S29 (c) 3's duration in
+  the direction where the analysis changes key and the ground truth writes an applied chord. A ratio above one, low
+  precision with high recall, or a long duration in that direction is evidence that a coarser view would agree better;
+  none alone decides a build.
+- (c) *If a nested grouping is built,* its levels are graded against the two key levels the held annotations write: the
+  innermost level as a local-key reading of its own, by M-S27 and M-S28 against the ground truth's local key, and by the
+  tonicized-key share (M-S29 (c) 2); the outermost, where the annotation writes a global key (the DCML standard only,
+  M-S5), against it. A level between the innermost and the outermost is graded against neither key level ((d)). Where a
+  built outermost level places key changes of its own, those changes are not graded, the global key having none (M-S5;
+  M-S1), and its agreement with the global key is published as a key share and never judges a change of the analysis
+  that decides where that level changes key, as M-S28 (h) keeps the local-key share from judging one (convention 9:
+  *"never on the overall agreement percentage"*) [reading]. Where the innermost level's areas carry masses,
+  its key changes are checked as M-S58 checks events that have a place, with M-S28's matching in place of M-S47's
+  [reading].
+  Weights fitted for the grouping are fitted values (M-S19), graded on test pieces.
+- (d) *Why a level between the local key and the global key gets no grade.* The held standards write a global key (the
+  DCML standard only; RomanText writes none, M-S5), a local key, and applied targets, and no level between [reading:
+  from M-S4, M-S5 and the terms table's *local key* and *applied target*]. A level between has no ground truth in the
+  held annotations; its areas are published as output only (their number and duration) and not graded, until a held
+  annotation writes such a level.
+- *Defense.* The ruling leaves the nested grouping *"a question opened by measurement, not decided"*, and the case it
+  gives against the decided rule is that *"a weak change of tonality L2 chose still starts a new key area"* [checked:
+  the record, §2b]. An excess of the analysis's key changes over the annotators' is what the tonality-class boundary
+  ratio counts; precision of key changes also falls with a change to the wrong key at the right place and with a change
+  outside the tolerance, neither an excess (M-S28 (b)), so it is read beside the ratio, with M-S29 (c) 3's one
+  direction, and (b) needs no metric of its own. (c) grades the innermost and the outermost level each against the one
+  annotated level it would stand for; (d) follows from M-S1: no ground truth, no grade. (c)'s bar on the outermost
+  level's share is convention 9, as M-S28 (h) applies it to the local-key share.
+- *Source class.* Derived from the ruling and from M-S1, M-S4, M-S5, M-S6, M-S19, M-S27, M-S28, M-S29, M-S39, M-S47,
+  M-S53, M-S58 and M-S59, and from convention 9 (`docs/rules/gate_and_preset_policy.md` lines 272 to 285).
+- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); not ratified.
+- *Premise.* An excess of key changes over the annotators' is the analysis's, not the annotators' own latitude.
+  **False-negative path:** where annotators themselves differ on modulation against tonicization (M-S6), the excess may
+  lie inside their disagreement. Where a pair is held, each value of (b) is read against its own ceiling: M-S28's
+  precision and recall and M-S29 (c) 3's duration against M-S39's key-change values, and the tonality-class boundary
+  ratio against the ceiling of the harmonic rhythm (M-S59 (c)); a value is not called the analysis's excess where it
+  falls inside its ceiling.
+- *Falsifier.* A nested level graded against a key level no held annotation writes; (b) read as deciding a build
+  without each value's ceiling where a pair is held; a change of the analysis that decides where an outermost level
+  changes key judged on that level's agreement with the global key.
+
+**M-S62. The three routes for weighing readings of different methods are chosen among on development pieces and graded
+once on the same test pieces, each route's principal readings by chapters 3 and 5 and its masses by chapter 5's
+calibration measurement; the measurement is dormant until a second method is admitted.**
+- (a) *The routes,* as Ruling 3 of the research-protection record names them: (1) fit a combination of the methods; (2)
+  calibrate each method first, then combine; (3) never combine, each method's readings shown side by side [checked: the
+  record, §3].
+- (b) *What is graded.* For (1) and (2): the combined principal reading on every axis of chapters 3 and 5 that every
+  method combined publishes, by those chapters' shares, and the combined masses by M-S54 to M-S57. For (3): each
+  method's own values of the same kinds, side by side; set against (1) and (2), the single method chosen on development
+  pieces (M-S19 (b)) stands for it. An axis a method does not publish is not graded for that method.
+- (c) *Pieces.* The combination's map in (1) and each method's calibration map in (2) are fitted values (Ruling 3's
+  *"fitted, declared map"*; a reliability map is a fitted value, M-S59): the split by work and the three kinds of piece
+  are declared before any fit (M-S19; #20). The choice among the three routes is made on development pieces (M-S19
+  (b)), as M-S20 (c) makes the choice between its arms; on the same test pieces all three are graded once and compared
+  paired (M-S18 (c)), and that comparison decides nothing.
+- (d) *Shared evidence.* Per axis, the duration on which the methods' principal values agree is published, with each
+  method's agreement share over it and over the remaining duration. This shows how far the methods' agreement with each
+  other goes with agreement with the ground truth [reading]. It does not check that a combination accounts for the
+  evidence the methods share, Ruling 3's second rule; that is the combination's own design premise, checked at its
+  build (#17).
+- (e) *Dormant, and its trigger.* No second method is admitted: `FRAMEWORK.md` §8.7 lists candidate parallel methods,
+  and admitting one is a separate ruling (this file's paragraph before §0 on candidate parallel methods, line 121
+  [checked]). Until one is admitted, this measurement has nothing to run on. Meanwhile Ruling 2's third guard stands:
+  masses are compared only between readings of one method.
+- *Defense.* Ruling 3 sends the three routes *"to be compared on held-out annotated music"* [checked]; chapters 3 and 5
+  grade principal readings and masses, and M-S19 is the held-out rule, so no new measurement is needed. (3) has no
+  combined reading; comparing it by its best single method keeps all three routes on one footing [reading].
+- *Source class.* Derived from the ruling and from M-S18, M-S19, M-S54 to M-S57 and M-S59; M-S20 (c) for where the
+  choice is made.
+- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); not ratified.
+- *Falsifier.* A route graded on pieces any fit used; the choice among routes made on test-piece values; masses of two
+  methods compared outside a route under test; an axis graded for a method that does not publish it.
+
+**M-S63. The key-scope set of Batch 36 is a set of cases, not a ground truth and not ceiling material: once each record
+is reproduced at copies we hold, it serves as cases for the label reader and for M-S29 (c)'s diagnostic values, and no
+rate is taken from it.**
+- (a) *What it is.* Academia's twelve passages, each one chord read by a *When in Rome* RomanText analysis and a DCML
+  annotation of one score that agree on its spelled root, quality and inversion and differ on its local key, each with a
+  same-piece control in one key; ten of them in M-S29 (c) 3's class (one side writes an applied chord where the other
+  changes key), two outside it [relayed: Batch 36's row, its point (a), worked by that sitting from each example's two
+  labels].
+- (b) *Not a ground truth beyond its two annotations.* Each annotation is ground truth only as far as it meets M-S9
+  (M-S1). The set is not a ceiling pair: the report itself says that distinct credited projects *"do **not** establish
+  blind independence"* [relayed: Batch 36], and M-S32 is not shown met.
+- (c) *What it serves.* (1) Cases for the measurement tool that reads labels (M-S23): it must read on both sides the
+  local key, the applied target and the pivot (M-S28 (f)) as those statements define them. (2) Hand-worked cases for
+  M-S29 (c): on each of the ten, the chord share agrees, the tonicized-key share agrees, and the moment falls in (c) 3's
+  class in the direction the record gives; the measurement tool's values on them are checked against these hand results
+  before its values carry load (#19). (3) Where both annotations of a piece are held and meet M-S9, contested moments
+  under M-S15 (a) and M-S56 (b) to (d).
+- (d) *No rate.* Twelve passages selected by a narrow rule say nothing about how often such disagreements occur. Nothing
+  is counted from the set as a share of any corpus [reading: as the granularity surface reads `FRAMEWORK.md` §10.4 for
+  three to five pieces].
+- (e) *First, reproduction.* None of the eight DCML and *When in Rome* revisions the set pins is held in our clones
+  [relayed: Batch 36, checked there with `git cat-file`]; whether the AugmentedNet corrections it pins for the Beethoven
+  analyses are held was not looked for [relayed: the same paragraph]. Each record is reproduced at copies we hold, the
+  commits of those copies stamped (#16), before any statement or check depends on it.
+- *Defense.* Batch 36 says the set *"could serve as cases for the reader (M-S23 (c)) and for M-S29 (c)'s diagnostic
+  values; it is not ground truth beyond what its two annotations are"* (its key-scope row, last sentence), and routes it
+  *"for chapter 6 and for the sittings that next take up M-S29 (c), M-S56 and the reader"* (its *What follows*
+  paragraph) [checked: `reading_pass/research_sorting.md` at `HEAD`, lines 11314 and 11320 to 11321]; the report
+  adjudicates nothing and marks every record *"human review pending"* [relayed]. Cases with known two-sided readings are
+  what an oracle check of a measurement tool needs (#19).
+- *Source class.* Derived from Batch 36's routing and from M-S1, M-S9, M-S15, M-S23, M-S28, M-S29, M-S32 and M-S56.
+- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); not ratified.
+- *Falsifier.* A share or count of the set reported as a property of a corpus; a record used before it is reproduced at
+  a held copy; the set used as a ceiling pair.
+
+**M-S64. Where two or more simultaneous tones that the ground truth reads as standing beyond its chord sound in a
+sonority that spells another chord of the vocabulary, the analysis is graded by a false-change share over that ornament subset and a missed-change
+share over a matched change set; which tones, and over which annotations, is given three ways; boundaries the analysis
+places itself are already graded by M-S13.**
+- (a) *N-177 is met by M-S13.* The sorting row asks that boundaries be checked on unsegmented scores, not only labels on
+  supplied slices [checked: the row]. The analysis places its own boundaries among L1's change points (L2-S7, L2-S11, as
+  the row cites them), and M-S13 grades those boundaries on every piece; no new measurement is needed [reading].
+- (b) *The ornament subset.* Over an annotation: the moments at which two or more distinct tones that the ground truth
+  reads as standing beyond the label's chord sound together and the sounding pitches, read as one sonority, spell a chord
+  of the analysis's vocabulary other than the label's chord. In this statement a *chord* is a root and a quality, the
+  inversion left out, unlike M-S24's chord [reading: a sonority that differs from the label's chord in its bass alone is
+  not another chord]. The sonority *spells* a chord where the set of its spelled pitch classes is the set of that chord's
+  members, no member missing and no other pitch class present; where it spells more than one chord of the vocabulary,
+  the moment is in the subset once and every chord it spells is kept with it [reading: equality, not containment, so that
+  no rule is needed for which sounding tones are left over]. The tones are counted by spelled pitch, as M-S45 (a)
+  counts marked tones, since the labels mark pitches and not voices. Which tones stand beyond the label's chord, and
+  over which annotations, is given three ways; the choice is put at this portion's ratification:
+  (A) *DCML marked tones only.* The marked tones of a DCML label (M-S45 (a)); a RomanText annotation gives no subset.
+  The DCML standard marks a tone that replaces a chord member or is added to the chord, and leaves ornaments (neighbor
+  notes, passing notes, embellishments) unmarked by rule, save the neighboring motion over one bass note it writes as a
+  change (M-S44 (a)). Its marks name a position, not a relation, so a tone it marks can be one L2 assigns as a neighbor
+  (M-S44 (a), (c)); what stays outside the subset is each simultaneous passing or neighbor tone that the annotator left
+  as an ornament at the pace chosen for the piece.
+  (B) *Marked tones of either standard.* The marked tones M-S45 (a) reads in a DCML or a RomanText label. RomanText's
+  marks are permitted, not required, and the held clone uses them unevenly (M-S44 (b)), so a RomanText annotation adds
+  to the subset only the tones it chooses to mark; values per corpus, as (f) gives them. The ornaments (A) leaves out
+  stay out.
+  (C) *Every sounding tone outside the label's chord.* At each moment, the spelled pitches sounding that are not members
+  of the label's chord as M-S23 reads it, marked or not, over any annotation that meets M-S9; a pedal point the
+  annotation marks is excepted where M-S46 grades it: a DCML pedal in the bass (`[` to `]`), and the pitch a RomanText
+  `Pedal:` line names over its stretch, in whichever voice it sounds (M-S46 (a)). A DCML pedal in another voice written
+  with `+` is a marked tone and is not excepted (M-S46 (a)). This reaches the simultaneous passing and neighbor tones
+  that §11 of Academia's report names in its items 1 and 3, at the cost of depending on the harmonic pace the annotator
+  chose (M-S44 (a), *the pace*), and of counting as outside the chord a member the label leaves unwritten [reading].
+  The moments of a ground-truth cadential six-four (M-S26 (c)) are left out of the subset under each way: a DCML `V(64)`
+  marks the sixth and the fourth as replacing members from above (M-S45 (a)), and where the sounding pitches are the
+  bass, the sixth and the fourth, the sonority spells the tonic chord, sounding in second inversion, which M-S26 (d) credits as one of L2-S29's two readings; counted here, that credited reading would
+  be called a false change. Their duration is M-S26's class.
+- (c) *False-change share.* The duration of the subset on which the analysis's chord (root and quality, as (b) uses the
+  word) is a chord the sonority spells, divided by the subset's duration. Beside it: the chord share (M-S24 (c), which
+  counts the inversion too) over the subset's duration; and the over-segmentation (M-S13) over the ground-truth spans
+  that hold any moment of the subset, the uncovered duration summed over those spans and divided by their duration.
+- (d) *Missed-change share.* Over the matched change set, the ground truth's boundaries (M-S52 (a)) of the same surface
+  shape as the subset but annotated as a new chord: the duration of their new labels' spans on which the analysis keeps
+  the previous label's chord (root and quality, as in (b)), divided by those spans' duration. The rule that selects the
+  matched set is declared and pinned before the measurement runs; it names the surface shape it matches (for example,
+  the bass held across the boundary and two or more other tones moving by step into the new chord) [reading: the example
+  is this sitting's; the report asks only for matched passages where a similar sonority does make a new harmony].
+- (e) *The three excerpts of BS-4 (a)* (BWV 40.8, a Corelli suspension chain, the opening of K. 545) are graded by (c)
+  and (d) where a held annotation of the piece meets M-S9, the way ruled under (b) reads it, and the piece is a test
+  piece; their moments then count only within their corpus's values under (f), and no share of the three excerpts is
+  published on its own. On a fit or development piece (M-S19), or where no held annotation serves, they are not graded:
+  they are cases for a desk simulation, and no rate is taken from them. Which of the three is held is not established
+  here.
+- (f) *How the values stand.* Diagnostic values, published beside chapters 2 and 3's shares and never in their place,
+  each with the subset's and the set's duration and number of works, with their uncertainty ranges (M-S18), on test
+  pieces (M-S19), per corpus.
+- *Defense.* §11 of Academia's report proposes a test subset of *"two or more overlapping NCTs in different voices"*
+  whose sonority *"fits another chord in the output vocabulary"*, matched passages where such a sonority *"does"*
+  constitute a new harmony, *"otherwise always retaining the old chord could appear successful"*, and both a *"false
+  chord-change rate"* and a *"missed-change rate"* [checked: its items 1, 2 and 7]. A share over duration keeps them in
+  M-S11's unit. Of its other items, these are met where this file already rules: item 6's held-out split, by work with
+  transpositions and other annotations of the same music kept together (M-S19 (c)); item 5, several annotations with
+  disagreement kept (M-S15, chapter 4) and no roles derived from chord labels graded as ground truth (M-S44); item 7's
+  tone precision and recall, by pitch (M-S45 (c)); and item 4 partly: of the surface enrichment a label writes apart
+  from its numeral (M-S44 (a), (b)), the suspensions and added notes, whose marked tones M-S45 grades apart from the
+  chord [reading: *surface enrichment* in the sense of the report's §2, its line 28, *"a suspension, added-note, or
+  alteration label"*]. Item 7's exact labeled-span and boundary values are answered by
+  different measurements, not met: labels are graded over duration (M-S11, chapters 2 and 3) and boundaries by over- and
+  under-segmentation (M-S13), neither by an exact-match count of segments, for the reason M-S13's defense gives. These
+  are not met [checked: §11, items 3, 4, 6 and 7]: the remainder of item 4, the separate annotation of note function
+  over time, since no held annotation marks each note's role (M-S44 (c), (d); OQ-M12), of the enrichment's alterations,
+  which M-S45 does not grade apart from the chord (its (a)), and of a chosen level of underlying segmentation apart from
+  the label's, which this statement does not grade, the annotator's level being read as M-S44 (a)'s pace;
+  item 7's correctness of the whole set of simultaneous notes, since M-S45 matches by pitch whatever relation the
+  analysis gives;
+  item 6's style transfer reported separately, which no statement here publishes, a split by work supporting no claim
+  about a new repertoire (M-S19 (d)); and item 3's coverage of kinds of ornament, by which the subset's values are not
+  broken down. The members a label marks as missing, which are none of §2's three kinds of surface enrichment, are
+  likewise not graded apart from the chord (M-S45 (h)). §11's item 8, ablations of the analysis's own mechanisms, is a
+  matter for the build, not the measurement.
+  §2 of the same report warns that *"a genuine chord change"* needs a stated annotation policy, and names three that are
+  not interchangeable: a change of sounding pitch collection, of chord root and quality at a specified analytical level,
+  or of harmonic function [checked: its line 32]. This statement takes the second, at the level of the label, on both
+  sides: a change is a change of root and quality, the inversion left out ((b) to (d)). Which moments the ground truth
+  annotates as such a change, and at what pace, is the annotators' whose labels the way ruled under (b) reads, each
+  read under M-S3.
+- *Source class.* Derived from §11's proposal (Academia's, a proposal and not a result) and from M-S3, M-S9, M-S11,
+  M-S13, M-S15, M-S18, M-S19, M-S23, M-S24, M-S26, M-S44 to M-S46 and M-S52.
+- *Status.* Derived; corrected after the comparison (§C6.4 item 6); checked by seven fresh readers and corrected (§C6.6);
+  not ratified.
+- *Premise.* Tones counted by spelled pitch find the ornament subset that voices would find. **False-negative paths:**
+  two tones of one spelled pitch in different voices count once, so a moment whose sonority spells another chord may be
+  missed; under (A) and (B), in a DCML label, a simultaneous passing or neighbor tone the
+  annotator left as an ornament is outside the subset, by the DCML standard's rule (M-S44 (a)); under (B), in a
+  RomanText label, such a tone is in the subset only where the label marks it, as M-S45 (a) reads RomanText's marks (an
+  `[add…]`, the fourth of `V54`, the ninth of a `9` figure), the guide naming no notation for passing or neighbor tones
+  and its brackets being optional (M-S44 (b)), so a RomanText label that leaves a mark out leaves the tone out. Each makes the subset smaller, never larger; the subset's duration is published so that its size is seen. **A
+  path that widens it, under (C):** a member of the chord that sounds and that the label leaves unwritten counts as
+  outside the chord, so a moment can enter the subset that the annotator heard as the label's chord [reading].
+- *Falsifier.* A subset taken from an annotation, or from tones, that the way ruled under (b) does not read; a
+  ground-truth cadential six-four counted in the subset; the matched set's rule written after its values are seen;
+  either share published in place of a chapter 2 or 3 share.
+
+### C6.3 Open questions the first portion hands on
+
+None. What M-S64 (d) and (e) leave open, the matched set's rule and which of BS-4 (a)'s three excerpts is held, is
+settled at that measurement's build, before it runs, as those clauses say. Which tones make M-S64's ornament subset,
+its (b)'s three ways, is put at this portion's ratification, not handed on. No other question arose that waits on a
+later ruling. The next number stays OQ-M28.
+
+### C6.4 Comparison with today's measurement design (written after the statements)
+
+*Read for it, after §C6.2 was written: `docs/rules/gate_and_preset_policy.md` outside the conventions passage (its
+lines 1 to 174 and 314 to 529), and `docs/precision_metric_design.md` whole, both equal to their blobs at commit
+`7d21ccb16f…` [checked: `git hash-object` beside `git rev-parse HEAD:<path>`]; and §C2.4, §C3.4, M-S26 and M-S45 (a) of
+this file, the first two so as not to repeat their items. No measuring tool's code was read. Item 6 corrected M-S64;
+nothing else read here changed a statement.*
+*Each item is a finding for the user, not a change: nothing here changes a running measurement tool, gate or committed
+reference.*
+
+1. **M-S60: no candidate principal rule today, and nothing to read one from.** Neither document names rival readings,
+   masses per moment, or a second rule for choosing the principal [checked: both documents as read]. Of the joint
+   estimator the governing block says *"A commits its MAP path"* (gate policy line 62, said where it reports that the
+   key never abstains); the published values are taken from that one committed path [reading]. So the greatest-mass
+   symbol has no counterpart today. How two versions are compared today (the hard stop on the whole fixed corpus, with
+   no uncertainty range) is §C2.4 item 3, and that the published values may be graded on the chorales the tables were
+   counted from is §C2.4 item 5; M-S60 (c) differs from both: paired, each difference with its range, the choice made on development
+   pieces and the published differences on test pieces. In agreement as to the root and the bass: grading the chord
+   symbol on the components it states, not on the key, depends on the property of the root and bass that the root
+   column's caveat names (lines 68 to 82; §C3.4 item 2). The same caveat says the quality and some inversions are
+   corrupted by a misread key (lines 71 to 72), so M-S60 (b)'s quality and chord shares can move with the key, though
+   the symbol states none [reading].
+2. **M-S61: the two annotated key levels are graded today; key changes are not.** Today publishes a key share against
+   the home or global key beside one against the local key (lines 60 to 61 and 320). These are the two levels M-S61
+   (c) and (d) grade a nested grouping's outer and inner levels against; in agreement. Of the values M-S61 (b) reads the
+   coarser-view question from, the precision and recall of key changes are not in today's design (§C3.4 item 8); the
+   tonality-class boundary ratio, which §C6.6 added to M-S61 (b), and M-S29 (c) 3's duration in one direction were not
+   compared here. The draft's measurability ladder plans, at its rung named *L1* (a rung of that ladder, not the layer L1), KeyArea spans matched against the DCML regions
+   where the local key differs from the global key (its line 279): an agreement of where the key areas lie with one
+   annotated key level, not a count of key changes [reading]. Whether today's values, as built or as planned, answer
+   M-S61 (b)'s question is therefore not established here. The draft also plans a *"KeyArea span boundary"* to decide
+   whether a passage is an applied chord or a local key's own chord (its line 248); under the decided method a key area
+   follows from L2's tonalities (Ruling 2 of the key-areas record) and decides no label, and the coarser view is the
+   question M-S61 measures [reading].
+3. **M-S61's premise and today's caveat (D).** The caveat books *"the **note-identical** key-disagreement class
+   (relative major/minor, tonicization-vs-modulation)"* in the small *"function-only"* remainder that reaches Layer 5
+   (gate policy lines 478 to 481), that is, as work left to the analysis. M-S61's premise is that a portion of an excess
+   of key changes may lie inside the annotators' own latitude (M-S6), and reads each value against its own ceiling
+   where a pair is held (M-S39's key-change values; M-S59 (c) for the boundary ratio). The caveat makes no such
+   allowance [checked: lines 470 to 494]. Whether it stands once M-S39's values are measured is for the audit (§C6.5).
+4. **M-S62: no weighing of methods today.** Today's design has one inference method. music21 appears in it in other
+   roles: as a comparison that may be reported but is never optimized against (draft lines 299 to 302); as a filter on
+   cases in two other scripts (draft lines 50 to 53); as an algorithmic second opinion used to filter noise (gate
+   policy line 183); as a reading aid where cases are verified at the score (lines 373 and 385); and as the oracle the
+   ground-truth parser's roots were checked against (line 422). None of these weighs readings of two inference methods
+   [checked: both documents as read, and these lines]. M-S62 is dormant, and there is nothing today that it replaces.
+5. **M-S63: case sets today.** Today's class policy depends on four founding cases verified at the score (lines 385 to
+   388), and the superseded batch stop took a set of case identities as the gate itself: *"The **case-identity set, not
+   the integer, is the gate**"* (line 442). That stop is historical (block (C)), so no rule of today's governing stop
+   depends on a case set [reading]; M-S63 (d) takes no rate from one. Today's recorded check of the label reader is of
+   roots, against music21, on the gate cases (§C3.4 item 4); no set of hand-worked cases with both sides' local key,
+   applied target and pivot is named. M-S63 (c) (1) supplies such cases; how today's tool reads a pivot is audit
+   question A11.
+6. **M-S64: no measurement of chords formed by elaborations today; and a correction to M-S64 (b).** Neither document
+   grades a chord formed by simultaneous elaborations [checked: both documents as read]. Nearest: caveat (D) books a
+   portion of today's root failures as segmentation that over-grabs a passage across two ground-truth chords, its named
+   case `bwv10.7@36000` (lines 476 to 477), which is what M-S13's under-segmentation grades; segmentation is not graded
+   today (§C2.4 item 2), so N-177's ask has no counterpart today and M-S64 (a) depends on M-S13 alone. The draft's open
+   question OQ-L1 on the cadential six-four (its lines 257 to 263; §C3.4 item 5) led to a check of M-S64 against M-S26:
+   a DCML `V(64)` marks the sixth and the fourth as replacing members from above (M-S45 (a)), the two sound together, and
+   where the sounding pitches are the bass, the sixth and the fourth, the sonority spells the tonic chord, sounding in second inversion, a chord of the vocabulary other than the label's. As first written,
+   (b) did not leave DCML cadential six-fours out of the ornament subset (its word for the chord the tones make was then
+   *form*, undefined), and (c) would then call the analysis's tonic six-four
+   there a false change, while M-S26 (d), ruled "A", credits that reading as one of L2-S29's two. (b) and the §0 row
+   *ornament subset* now leave M-S26 (c)'s moments out; the source class, status and falsifier name it. The ground of
+   the correction is M-S26 and M-S45 in this file, not today's design; no choice remained, since keeping the moments in
+   would contradict a ratified statement. *Former wording, kept:* as first written, (b) lacked its last two sentences,
+   from *"The moments of a ground-truth cadential six-four"* to *"Their duration is M-S26's class."*, and the §0 row
+   lacked its last sentence; the source class did not name M-S26; the status read *"Derived; not yet checked by a fresh
+   reader; not ratified."*; the falsifier lacked *"a ground-truth cadential six-four counted in the subset"*. This
+   describes the text before the corrections of §C6.6, which
+   `records/cowork/measurement_design_ch6/ch6_portion1_as_checked_by_the_reader_2026_12_13.md` keeps whole.
+
+**Whether any of M-S60 to M-S64 changes the algorithm as the specification defines it.** None does. Each grades or
+withholds an input; none adopts one, and an adoption that changes the analysis is a ruling of its own (§C6.1). The
+corrections of item 6 and of §C6.6 change measurements and wordings only.
+
+### C6.5 Audit questions set aside by the first portion
+
+No audit question from the conventions passage. Of the ten conventions, these bear on key areas. Convention 3, key
+agreement reported against both the global and the local key, is what M-S61 (c) grades a nested grouping's outermost
+and innermost levels against. Convention 9 binds a built grouping wherever its levels decide where the music changes
+key: M-S61 (c) grades the innermost level's key changes by M-S28, which is convention 9's measurement (chapter 3). The
+outermost level is graded by its agreement with the global key, which the DCML standard writes once for the whole piece
+and never changes (M-S5; the §0 row *global key*), and a level between is not graded ((d)); neither has ground-truth key
+changes, so their key changes are not graded (M-S1), and convention 9's measurement has nothing to run on there
+[reading]. Convention 9's other half still binds the outermost level: where a built outermost level places key changes
+of its own, its agreement with the global key never judges a change of the analysis that decides where that level
+changes key, as M-S61 (c) and its falsifier state. Convention 10's bar on amending
+the crediting rule is kept, since M-S61 grades with chapter 3's shares unchanged [reading]. Conventions 2, 4 and 8 say
+how any key reading is graded or how a remaining disagreement is read (an exotic mode graded against its parent
+collection's minor key; abstentions on the key axis left out of the denominator, their duration published; a modal
+reading the major and minor ground truth cannot write read as a limit of the ground truth); they bind a nested level
+graded as a key reading as they bind every key value, and M-S61 adds no rule to them [reading]. On a candidate principal
+rule, the weighing of methods, case sets and chords formed by elaborations, the ten conventions state no rule of their
+own beyond those that bind every measurement [checked: lines 175 to 313, read before the statements by the deriving
+sitting, again by the sitting that answered the second reader, conventions 2, 3, 4, 8 and 9 again by the sitting that
+answered the third, and convention 10 (lines 287 to 313) again by the sitting that answered the fourth]. One question for the audit, from §C6.4 item 3: whether caveat (D) of
+`docs/rules/gate_and_preset_policy.md`, which books the note-identical key disagreement (relative major and minor, tonicization against modulation) as function-only work
+reaching Layer 5, stands once the ceiling's key-change values (M-S39) are measured, or must allow that a portion of it
+is the annotators' own latitude (M-S6).
+
+### C6.6 The fresh-reader checks of the first portion, and where their findings stand
+
+**The first reader.** A fresh reader was given this portion (§C6.1 to §C6.5 and the §0 rows 221 to 225), the
+statements it cites and the ten conventions [relayed: the deriving sitting's account of the brief], as the fresh-reader
+check of the standing file §1 item 24; whether any source those statements cite was staged for it is not recorded, and
+its report does not say what it could open. It returned 19 findings,
+recorded word for word in `records/cowork/measurement_design_ch6/ch6_portion1_reader_findings_2026_12_13.md`, on this file at blob
+`bb706b7cb7…`. Each was checked at its object by the Cowork session started 14:39 on 2026-12-13 (`claude-opus-5-5`),
+the answers in `records/cowork/measurement_design_ch6/ch6_portion1_reader_findings_answers_2026_12_13.md`: all
+nineteen upheld, finding 15 with its conclusion standing. The same session wrote the corrections, each as its answer
+gives it. The text the reader checked, with every wording these corrections replaced, is kept whole in
+`records/cowork/measurement_design_ch6/ch6_portion1_as_checked_by_the_reader_2026_12_13.md`; the statements carry no
+former wording of their own for it, since that text was neither ratified nor landed.
+- **Finding 1:** M-S60 (a) grades the greatest-mass symbol in two forms (two rules since H13), as Ruling 3 words it and as its ground reaches
+  it, related to M-S54 (a) and M-S55 (d) [reading]; (d), the defense, the source class, the falsifier and the §0 rows
+  *decided principal symbol, greatest-mass symbol* and *differing duration* follow.
+- **Finding 2:** M-S60's heading, (c) and falsifier, and M-S62's heading, (c) and falsifier: the choice made on
+  development pieces, the test-piece comparison deciding nothing (M-S19 (b), as M-S20 (c)); §C6.4 item 1 follows.
+- **Finding 3:** M-S60 (d), where the segmentation values can differ [reading].
+- **Findings 4 and 5:** M-S61 (c), (d) and its defense.
+- **Finding 6:** M-S61's heading and (b), the tonality-class boundary ratio read beside precision and recall; its
+  defense and source class [reading]; §C6.4 item 2 notes that the ratio was not compared there.
+- **Findings 7 and 8:** M-S63 (e) and its defense.
+- **Finding 9:** M-S64 (b) names M-S45 (a).
+- **Findings 10 and 11:** M-S64's heading, (b), (e), premise, falsifier and source class, and the §0 row *ornament
+  subset*: the subset given three ways, (A) DCML marked tones only, (B) marked tones of either standard, (C) every
+  sounding tone outside the label's chord; §C6.3. The choice is put at this portion's ratification.
+- **Finding 12:** M-S64's defense, which of §11's items are met and which are not.
+- **Finding 13:** §C6.4 item 6's former-wording sentence.
+- **Finding 14:** §C6.1, the first portion's bullet.
+- **Findings 15 to 17:** §C6.4's opening and items 4 and 1.
+- **Finding 18:** §C6.1's voice-leading bullet; M-S62 (e); *part* in the non-musical sense at §C6.4 items 3 and 6 and
+  §C6.5.
+- **Finding 19:** M-S64 (b), *chord* as a root and a quality [reading]; (c), (d) and the §0 rows *ornament subset* and
+  *matched change set, missed-change share*.
+
+**The second reader.** A subagent on `claude-opus-5-5`, given only the §0 rows 221 to 225 and §C6.1 to §C6.6 as
+corrected, both records of the first reader, the text the first reader checked, the statements cited and the sources
+cited, reading by the Read tool only, returned 21 findings, G1 to G21, recorded word for word in
+`records/cowork/measurement_design_ch6/ch6_portion1_second_reader_findings_2026_12_13.md` (its line numbers refer to
+this file at blob `296911113b…`). It found no statement that changes the algorithm or adopts an input. Each finding was
+checked at its object by the Cowork session started 15:02 on 2026-12-13 (`claude-opus-5-5`), the answers in
+`records/cowork/measurement_design_ch6/ch6_portion1_second_reader_findings_answers_2026_12_13.md`: all 21 upheld. The
+same session wrote the corrections, each as its answer gives it. The text the second reader checked, with every wording
+these corrections replaced, is kept whole in
+`records/cowork/measurement_design_ch6/ch6_portion1_as_checked_by_the_second_reader_2026_12_13.md`.
+- **G1:** this section's first paragraph drops a statement that had no recorded source.
+- **G2, G3, G19 and G17's second point:** §C6.1: the protocol's endpoints by comparison; the five terms as two sets and
+  three values, and where the portion departs from §1 item 3 of the granularity surface [reading]; *without a cycle*;
+  VL-C's texture classifier.
+- **G4 and G5:** M-S61 (c), the innermost level's key changes; M-S61's premise and falsifier, each value of (b) against
+  its own ceiling, the boundary ratio's being M-S59 (c).
+- **G6:** §C6.4 item 2, narrowed to what was compared, with the draft's rung L1 (named *L1*, not the layer, since H11).
+- **G7, G9, G10 and G12:** M-S64 (b): the ornaments the DCML standard leaves unmarked, as against the positions it
+  marks; what a RomanText annotation adds under (B); what it is for a sonority to form a chord, the word *spell* since H10 [reading]; the pedal
+  points excepted under (C). M-S64 (c) and its premise, and the §0 rows *ornament subset* and *false-change share*,
+  follow.
+- **G8 and G21:** M-S64's defense: which of §11's items are met, answered by a different measurement, or not met; the
+  policy of §2 the statement adopts.
+- **G3's third point and G11:** M-S64 (c), over what the values beside the false-change share are formed; M-S64 (e), how
+  the three excerpts' moments count.
+- **G13, G14 and G16:** reserved and defined words at M-S60 (a), (c), defense and premise, §C6.1, M-S63 (e), M-S64 (b) and §C6.4 items 1,
+  5 and 6.
+- **G15:** the source classes of M-S61, M-S62 and M-S64.
+- **G18:** §C6.5, the three conventions that bear on key areas.
+- **G20:** M-S60 (d), both segmentation values.
+- **G17's first point:** the line number was corrected in the first reader's answers file, which also drops *ties* (G13)
+  from its finding 1.
+
+**The third reader.** A subagent on `claude-opus-5-5`, given the diff of the second correction
+(`records/cowork/measurement_design_ch6/ch6_portion1_third_reader_diff_2026_12_13.txt`, `git diff 296911113b
+1566704fe4`), this file at blob `1566704fe4…`, the second reader's report and its answers file, the text the second
+reader checked, the first reader's answers file, `docs/rules/conventions.md`, and the sources the changed lines cite,
+reading by the Read tool only, returned 14 findings, H1 to H14, recorded word for word in
+`records/cowork/measurement_design_ch6/ch6_portion1_third_reader_findings_2026_12_13.md` (its line numbers refer to
+this file at blob `1566704fe4…`). It found no change that alters the algorithm or adopts an input; it could not check
+the first reader's findings file or the standing file, neither having been given to it. Each finding was checked at its
+object by the Cowork session started 17:04 on 2026-12-13 (`claude-opus-5-5`), the answers in
+`records/cowork/measurement_design_ch6/ch6_portion1_third_reader_findings_answers_2026_12_13.md`: all 14 upheld. The
+same session wrote the corrections, each as its answer gives it. The text the third reader checked is kept whole in
+`records/cowork/measurement_design_ch6/ch6_portion1_as_checked_by_the_third_reader_2026_12_13.md`.
+- **H1:** §C6.1, the protocol's §4 table names strata for C0 to C5.
+- **H2 and H3:** §C6.1: the three values of earlier chapters computed over stretches this portion defines; within the
+  portion, what the five depend on and what its ratification decides [reading].
+- **H4:** §C6.1, VL-C named as the outgoing voice-leading design's texture classifier (the word *classifier* since J7),
+  with the ruling's condition [reading: which file the outgoing design is].
+- **H5 and H6:** §C6.5, convention 9's measurement applied to the innermost level only; the outermost level's grading
+  against changes of the global key settled at the grouping's build [reading], with §C6.3 following (both withdrawn
+  since J1; convention 9's other half at the outermost level restored since K1); conventions 2, 4 and 8 named.
+- **H7:** §C6.6, what the record holds of the sources staged for the first reader.
+- **H8:** §C6.6, the G13, G14 and G16 entry.
+- **H9:** M-S64's premise, the RomanText case under (B) at M-S44 (b).
+- **H10 and H13:** the defined word *form* becomes *spell* (M-S64's heading, (b), (c) and premise, the §0 rows
+  *ornament subset* and *false-change share*, §C6.4 item 6); M-S60's two *forms* become two rules, (1) and (2), and the
+  stretches the candidate *draws* (M-S60's heading, (a), (c), (d), defense and falsifier, the §0 rows *decided principal
+  symbol, greatest-mass symbol* and *differing duration*, §C6.6's finding 1 entry); M-S60 (c), a selection among three
+  rules.
+- **H11:** §C6.4 item 2 and §C6.6's G6 entry, the draft's rung named *L1*.
+- **H12:** M-S64's defense, item 4 of §11 bounded to what was checked.
+- **H14:** the banner's clause on this portion, and the status lines of M-S60 to M-S64.
+
+**Whether a fourth reader is needed** [reading]. Of the third reader's 14 findings, five stand at rules the second
+correction derived: H2 and H3 at G3's rule that the departure from §1 item 3 leaves its rule standing, H5 and H6 at
+G18's reading of the conventions, and H10 at G10's definition. This correction derives seven rules of the same kind (H2's
+dependence within the portion, H3's three restricted values ratified with it, H4's claim of which file the outgoing
+design is, H5's rule for the outermost level, H6's conventions 2, 4 and 8, H12's claim of what §11's item 4 leaves
+unmet, and H13's selection among three rules; five as first written, H12 counted since K7, H4 since L2) and renames a
+defined word. By the reasoning of §C5.24, the rules a correction derives are
+where the next reader's findings stand, so a fourth fresh reader is given only the diff of this correction, with what
+it cites, before the ratification surface. If its findings stand at wording only and at no derived rule, the portion
+goes to the surface without a fifth reader.
+
+**The fourth reader.** A subagent on `claude-opus-5-5`, given the diff of the third correction
+(`records/cowork/measurement_design_ch6/ch6_portion1_fourth_reader_diff_2026_12_13.txt`, `git diff 1566704fe4
+faa6ce886a`), this file at blob `faa6ce886a…` at named ranges, the third reader's report and its answers file, and the
+sources the changed lines cite, reading by the Read tool only, returned 12 findings, J1 to J12, recorded word for word in
+`records/cowork/measurement_design_ch6/ch6_portion1_fourth_reader_findings_2026_12_13.md` (its line numbers refer to
+this file at blob `faa6ce886a…`, which is kept in the object store). It found no change that alters the algorithm or
+adopts an input. Each finding was checked at its object by the Cowork session started 17:37 on 2026-12-13
+(`claude-opus-5-5`), the answers in
+`records/cowork/measurement_design_ch6/ch6_portion1_fourth_reader_findings_answers_2026_12_13.md`: all 12 upheld. The
+same session wrote the corrections, each as its answer gives it.
+- **J1:** §C6.5, the outer levels have no ground-truth key changes, so convention 9's measurement has nothing to run on
+  there [reading]; H5's point withdrawn from §C6.3 and §C6.5 (its other half at the outermost level restored since K1,
+  in M-S61 (c) since L3).
+- **J2:** §C6.1, the stretch of the third restricted value.
+- **J3:** M-S64's premise, RomanText's marks under (B) as M-S45 (a) reads them.
+- **J4:** M-S64's defense, item 4 of §11 met partly by M-S45 [reading] (worded *partly* and *remainder* since K4,
+  bounded since K3).
+- **J5 and J11:** M-S60 (c) and falsifier: the three versions compared pairwise [reading]; M-S60's heading and (a): the
+  greatest-mass symbol as each of two rules reads it (*chooses* since K8); this section's count of the third
+  correction's rules.
+- **J6:** §C6.5's label, convention 10.
+- **J7:** §C6.1 and the H4 entry, *texture classifier*.
+- **J8:** M-S64 (b) and premise, §C6.4 item 6, *spell* with the sonority as its subject.
+- **J9:** the first reader's entry.
+- **J10 and J12:** the finding 1, G6 and H1 entries.
+- The banner's clause on this portion and the status lines of M-S60 to M-S64 say *four*.
+
+**Whether a fifth reader is needed** [reading]. A derived rule is counted here as a rule or claim a correction wrote as
+its own inference, whether or not it carried the [reading] label (the measure since K7). The paragraphs headed *Whether
+a … reader is needed*, with their counts, are left out of it (since L1): they record the checking of the portion and
+are no part of the measurement its ratification decides, so a finding at them changes no measurement [reading]. Of the fourth reader's 12
+findings, four stand at rules the third correction derived (three as first written, since K7): J1 at H5's rule, J2 at
+H3's, J4 at H12's claim of what §11's item 4 leaves unmet, written without the label, and J5 at H13's selection; the
+findings at derived rules were five for the third reader (not re-counted under the measure, since L1) and four for the
+fourth. This correction derives three rules
+(J1's ungraded outer levels, J4's item 4 met partly, J5's pairwise comparison). By the reasoning of §C5.24, a fifth fresh reader is given only the diff of this
+correction against blob `faa6ce886a…`, with what it cites, before the ratification surface. If its findings stand at
+wording only and at no derived rule, the portion goes to the surface without a sixth reader.
+
+**The fifth reader.** A subagent on `claude-opus-5-5`, given the diff of the fourth correction
+(`records/cowork/measurement_design_ch6/ch6_portion1_fifth_reader_diff_2026_12_13.txt`, `git diff faa6ce886a
+9f64a1b3fd`), this file at blob `9f64a1b3fd…` at named ranges, the fourth reader's report and its answers file, and the
+sources the changed lines cite, reading by the Read tool only, returned 10 findings, K1 to K10, recorded word for word in
+`records/cowork/measurement_design_ch6/ch6_portion1_fifth_reader_findings_2026_12_13.md` (its line numbers refer to
+this file at blob `9f64a1b3fd…`, which is kept in the object store). It found no change that alters the algorithm or
+adopts an input. Each finding was answered by the Cowork session started 17:54 on 2026-12-13 (`claude-opus-5-5`), eight
+of the answers naming the object checked and those to K5 and K8 naming none (since L10), the answers in
+`records/cowork/measurement_design_ch6/ch6_portion1_fifth_reader_findings_answers_2026_12_13.md`: all 10 upheld. The
+same session wrote the corrections, each as its answer gives it.
+- **K1:** §C6.5, convention 9's other half at a built outermost level: its agreement with the global key never judges
+  where it places key changes [reading].
+- **K2:** M-S60's heading, (d), premise and falsifier, the §0 row *differing duration* and §C6.4 item 1: a differing
+  duration for each of (c)'s three pairs, the third being where rules (1) and (2) differ [reading].
+- **K3 and K4:** M-S64's defense: item 4 met partly, the suspensions and added notes; its alterations and missing
+  members listed as not met (M-S45 (a), (h)) [reading]; *partly* and *remainder* for the reserved *part* and *rest*.
+- **K5, K6 and K9:** the H4, H5 and H6, and J5 and J11 entries.
+- **K7:** the measure of a derived rule, stated; the third correction's rules six (seven since L2), the fourth reader's
+  findings at them four [reading]; the earlier counts in this section not re-counted under it.
+- **K8:** M-S60's heading and (a), *chooses*.
+- **K10:** M-S64 (b), its premise and §C6.4 item 6: the sonority as all the sounding pitches.
+- The banner's clause on this portion and the status lines of M-S60 to M-S64 say *five*.
+
+**Whether a sixth reader is needed** [reading]. Of the fifth reader's 10 findings, three stand at rules the fourth
+correction derived: K1 at J1's rule, K2 at J5's and K3 at J4's claim; the findings at derived rules were five for the
+third reader (counted before K7's measure was stated, and not re-counted under it), four for the fourth and three for
+the fifth. This correction derives four rules (K1's sentence on
+convention 9, K2's third differing duration, K3's bound on item 4, K7's measure). By the reasoning of §C5.24, a sixth
+fresh reader is given only the diff of this correction against blob `9f64a1b3fd…`, with what it cites, before the
+ratification surface. If its findings stand at wording only and at no derived rule, the portion goes to the surface
+without a seventh reader. *(K7 stands at this section's count of the third correction's rules, a counting paragraph
+left out of the measure since L1, so the fifth reader's findings at derived rules stay three.)*
+
+**The sixth reader.** A subagent on `claude-opus-5-5`, given the diff of the fifth correction
+(`records/cowork/measurement_design_ch6/ch6_portion1_sixth_reader_diff_2026_12_13.txt`, `git diff 9f64a1b3fd
+d690667c69`), this file at blob `d690667c69…` at named ranges, the fifth reader's report and its answers file, the third
+and fourth readers' answers files, and the sources the changed lines cite, reading by the Read tool only, returned 10
+findings, L1 to L10, recorded word for word in
+`records/cowork/measurement_design_ch6/ch6_portion1_sixth_reader_findings_2026_12_13.md` (its line numbers refer to
+this file at blob `d690667c69…`, which is kept in the object store). It found no change that alters the algorithm or
+adopts an input. Each finding was checked at the objects its answer names by the Cowork session started 18:22 on
+2026-12-13 (`claude-opus-5-5`), the answers in
+`records/cowork/measurement_design_ch6/ch6_portion1_sixth_reader_findings_answers_2026_12_13.md`: all 10 upheld. The
+same session wrote the corrections, each as its answer gives it.
+- **L1:** this section's measure of a derived rule leaves out the *Whether a … reader is needed* paragraphs [reading];
+  the fifth-reader paragraph marks *five for the third reader* as not re-counted; the note under the sixth-reader
+  paragraph.
+- **L2:** the third correction's rules seven, H4's claim counted.
+- **L3 and L4:** M-S61 (c) and its falsifier carry K1's rule for a built outermost level [reading], *a change of the
+  analysis*; §C6.5 points to them and says *binds the outermost level*.
+- **L5:** the H5 and H6 entry and the J1 entry, marked for K1.
+- **L6:** M-S60 (d), the third pair's duration lies within the other two taken together but wholly within neither
+  [reading].
+- **L7:** M-S60 (e), §C6.1 and §C6.4 item 1, the differing durations per pair.
+- **L8:** M-S64's defense, the members a label marks as missing taken out of item 4's remainder and stated apart, not
+  graded apart from the chord (M-S45 (h)) [reading].
+- **L9:** §C6.4 item 6, the first-written (b) and the cadential six-fours whose sounding pitches spell the tonic chord.
+- **L10:** the fifth-reader paragraph, eight answers naming their object.
+- The banner's clause on this portion and the status lines of M-S60 to M-S64 say *six*.
+
+**Whether a seventh reader is needed** [reading]. Of the sixth reader's 10 findings, three stand at rules the fifth
+correction derived: L3 at K1's rule, L6 at K2's and L8 at K3's claim; L1 and L2 stand at counting paragraphs, which the
+measure leaves out since L1. The findings at derived rules were five for the third reader (not re-counted), four for the
+fourth, three for the fifth and three for the sixth. This correction derives three rules (L3's placing of K1's rule in
+M-S61, L6's ground for the third duration, L8's clause on missing members); L1's measure stands in a counting paragraph
+and is outside the measure by its own terms. By the reasoning of §C5.24, a seventh fresh reader is given only the diff
+of this correction against blob `d690667c69…`, with what it cites, before the ratification surface. If its findings
+stand at wording only and at no derived rule, the portion goes to the surface without an eighth reader. *(Replaced by
+the user's ruling of 2026-12-13, 18:34, the rulings log: the seventh reader is given this correction's changes to §0
+and §C6.1 to §C6.5 only, not those to the banner or this section, and the portion goes to the surface once no upheld
+finding changes what a measurement statement says; a finding that changes only wording, or only the record of the
+checking, is corrected without another reader. The readers loop had stopped converging: the condition above cannot be
+met while each correction of a finding at a derived rule derives a rule.)*
+
+**The seventh reader.** A subagent on `claude-opus-5-5`, given under that ruling only the sixth correction's changes to
+§0 and §C6.1 to §C6.5 (`records/cowork/measurement_design_ch6/ch6_portion1_seventh_reader_measurement_diff_2026_12_13.txt`,
+the hunks of `git diff d690667c69 272881a2c3` at new-file lines 100 to 6019), the sixth reader's report and its answers
+file, this file at blob `272881a2c3…` at named ranges, and the sources the changed lines cite, reading by the Read tool
+only, returned 5 findings, M1 to M5, recorded word for word in
+`records/cowork/measurement_design_ch6/ch6_portion1_seventh_reader_findings_2026_12_13.md` (its line numbers refer to
+this file at blob `272881a2c3…`, kept in the object store). It found no change that alters the algorithm or adopts an
+input. Each finding was checked at the objects its answer names by the Cowork session started 18:22 on 2026-12-13
+(`claude-opus-5-5`), the answers in
+`records/cowork/measurement_design_ch6/ch6_portion1_seventh_reader_findings_answers_2026_12_13.md`: all 5 upheld. The
+same session wrote the corrections, each as its answer gives it.
+- **M1:** M-S60 (d), the third pair's duration within the other two taken together, *though not necessarily within either
+  one alone* [reading] (L6's *wholly within neither* withdrawn).
+- **M2:** §C6.1, the first restricted value given for each of M-S60 (c)'s three pairs, over that pair's duration.
+- **M3 and M4:** M-S61 (c): *a level between the innermost and the outermost*, placed before the outermost level's rule;
+  an outermost level's own key changes not graded, the global key having none (M-S5; M-S1), as §C6.5 already states
+  [reading].
+- **M5:** M-S61's defense and source class name convention 9.
+- The reader's first unchecked point: §C6.4 item 6's sentence on the first-written (b), whose word was then *form*,
+  undefined; it now says that (b) did not leave DCML cadential six-fours out, which holds whatever *form* meant.
+- The banner's clause on this portion and the status lines of M-S60 to M-S64 say *seven*.
+
+**Whether the portion goes to the surface** [reading]. The reader classed M1, M2, M3 and M5 as wording only, and M4 as
+changing a measurement statement, adding that no rule in the file as a whole changes. Under the ruling of 2026-12-13,
+18:34, §C6.1 to §C6.5 are counted among the measurement statements, and §C6.5 already stated M4's rule; M4's correction
+repeats it in M-S61 (c), so what the measurement statements say together does not change. No upheld finding changes
+what they say, so the portion goes to its ratification surface without an eighth reader.
+
+**Whether a correction changes the algorithm as the specification defines it.** None does: each changes a measurement
+statement, a comparison with today's design or a wording.

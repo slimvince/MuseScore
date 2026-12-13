@@ -2616,3 +2616,101 @@ specification files at the blobs of commit `f1787735cb…`, the L3 file at its b
 
 *Provenance:* the chat of 2026-12-13 from 12:49; the surface and its reader's record named above (not yet in git); the
 measurement-design specification at blob `12ca5bf4bb…` on disk (not yet in git).
+
+## 2026-12-13, 18:34: chapter 6's first portion: a seventh fresh reader limited to the measurement, with a stop condition that can be met
+
+The surface, put in plain text in the chat by the session started 18:22 on 2026-12-13 (`claude-opus-5-5`) after it had
+written the sixth correction, as recorded in the measurement-design specification's §C6.6, *Whether a seventh reader
+is needed*. Under the user's instruction of 2026-09-26, Cowork said the readers loop had stopped converging: findings at
+derived rules ran five, four, three and three; each correction of such a finding derives a rule, so the stop condition
+(no finding at any derived rule) cannot be met; and four of the sixth reader's ten findings were at the record of the
+checking, not the measurement. A, a seventh reader under the rule as written; B, a seventh reader given only the
+changes to the measurement statements and the sections around them, not §C6.6's record of the checking, the portion
+going to the surface once no upheld finding changes what a measurement statement says, findings at wording or at the
+record fixed without another reader; C, the portion to the surface now, the sixth correction's three rules put on it
+for the user's reading. Each was given with one line towards the objective, towards the principles and on cost. Cowork
+recommended B. The surface said the question would follow in a later turn; the user answered before it was put.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B. A seventh fresh reader is given the sixth correction's changes to §0 and §C6.1 to §C6.5 of the
+measurement-design specification, with what they cite, and not its changes to the banner or to §C6.6. The portion goes
+to its ratification surface once no upheld finding of a reader changes what a measurement statement says (a statement's
+heading, lettered clauses, defense, premise, false-negative path or falsifier, a §0 row, or §C6.1 to §C6.5). An upheld
+finding that changes only wording, or only the record of the checking, is corrected by the answering sitting without
+another reader. This replaces, for chapter 6's first portion, the stop condition §C6.6 wrote (*"If its findings stand
+at wording only and at no derived rule"*).
+
+**Algorithm:** none. This rules on the checking process only; it files no specification text beyond the sentence in
+§C6.6 that records it, and changes no algorithm. The method currently decided is the one the standing file's section
+3 states.
+
+*Provenance:* the chat of 2026-12-13 from 18:22; the measurement-design specification's §C6.6 at its blob
+`0d02aeda80…` on disk, not yet in git (the sixth correction; the sixth reader's records in
+`records/cowork/measurement_design_ch6/`).
+
+## 2026-12-13, 19:07: chapter 6's first portion, question 1: which tones make M-S64's ornament subset
+
+The surface `ratification_surfaces/cowork_measurement_design_chapter6_portion1_ratification_surface_2026_12_13.md`, at
+blob `0805ad5243…` on disk, not yet in git, delivered whole in the chat by the session started 19:01 on 2026-12-13
+(`claude-opus-5-5`); the question put alone in a later turn. M-S64 (b) of the measurement-design specification gave
+three ways for which tones count as standing beyond the label's chord: A, the tones a DCML label marks, a RomanText
+annotation giving no subset; B, the marked tones of either standard, values per corpus; C, every sounding spelled pitch
+that is not a member of the label's chord as M-S23 reads it, marked or not, over any annotation that meets M-S9, the
+pedal points M-S46 grades excepted. Each was given in the short form (towards the objective, towards the principles,
+meta level, cost). Cowork recommended C, moderate confidence.
+
+**The user's words:** *"C"*
+
+**What is ruled:** C. M-S64's ornament subset is taken over every sounding spelled pitch that is not a member of the
+label's chord as M-S23 reads it, marked or not, over any annotation that meets M-S9, a pedal point the annotation marks
+being excepted where M-S46 grades it, as M-S64 (b) (C) words it. The moments of a ground-truth cadential six-four stay
+out (M-S26 (c)). The edit list that follows the portion's ratification writes the way ruled into M-S64's heading, (b),
+its premise, the §0 row *ornament subset* and §C6.3, and removes ways A and B and the clauses that apply only under
+them, former wordings kept. This is a rule of the measurement; it takes effect in the file with the portion's
+ratification (question 2, not yet put).
+
+**Algorithm:** none. This rules a rule of the measurement only; it files no specification text now and changes no
+algorithm of the analysis. M-S64's values are diagnostic and stop no fit. The method currently decided is the one the
+standing file's section 3 states: the five specification files at the blobs of commit `f1787735cb…`, the L3 file since
+at blob `6b1d31e333…` of commit `38b4829e8b…`, read with the rulings named there.
+
+*Provenance:* the chat of 2026-12-13 from 19:01; the surface named above; the measurement-design specification at blob
+`c48d126e98…` on disk, not yet in git, M-S64 (b).
+
+## 2026-12-13, 19:08: chapter 6's first portion, question 2: ratified
+
+The same surface, at blob `0805ad5243…`, its question 2, put alone after the ruling of 19:07: A, ratify the §0 rows 222
+to 226 and §C6.1 to §C6.5 as checked and corrected, with the ruling on question 1, the ruling of 18:34 read for this
+portion as met; B, an eighth fresh reader first, given only the seventh reader's corrections M1 (M-S60 (d)'s bracket,
+*"not necessarily within either one alone"*) and M4 (M-S61 (c): a built outermost level's own key changes not graded,
+the global key having none), both of which changed a lettered clause, then the question again; C, do not ratify. Each
+given with one line towards the objective, towards the principles, on its meta level and on cost. Cowork recommended A,
+moderate confidence, B's case named: the 18:34 ruling, read item by item, is not met for M1 and M4.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. Chapter 6's first portion of the measurement-design specification is ratified, at its blob
+`c48d126e98…` on disk, with M-S64 (b) as ruled at 19:07 (way C): statements M-S60 to M-S64; the §0 rows 222 to 226 (the
+decided principal symbol and the greatest-mass symbol, the differing duration, the ornament subset, the false-change
+share, the matched change set and the missed-change share); the five terms and three restricted values of §C6.1, with
+the requirement that the rule selecting the matched change set be declared and pinned at the measurement's build before
+it runs; the departure from item 3 of the granularity surface of 2026-12-09 that §C6.1 names; §C6.3 (no open question
+handed on; the next number stays OQ-M28); §C6.4's comparison as findings, changing nothing running; §C6.5's question for
+the audit phase on caveat (D) of `docs/rules/gate_and_preset_policy.md`; and the rules marked [reading] in §C6.1 to
+§C6.5, as written. The corrections M1 and M4 are ratified as the answering sitting checked them, without an eighth
+reader: for this portion the ruling of 18:34 is read as met. §C6.6 and the readers' records in
+`records/cowork/measurement_design_ch6/` stand as the record of the checking and are not ruled on. The edit list that
+follows makes the status lines of M-S60 to M-S64 and the banner's clause on this portion read *ratified*, and writes
+the 19:07 ruling into M-S64.
+
+**Algorithm:** none. This ratifies rules of the measurement and documentation; it changes no algorithm of the analysis
+as the specifications define it (§C6.4, the paragraph after item 6), adds nothing to the values that stop the adoption
+of L2's fitted weights or to what L2's fit aims at, and changes no running measurement tool, gate, committed reference
+or ruled convention. The method currently decided is the one the standing file's section 3 states: the five
+specification files at the blobs of commit `f1787735cb…`, the L3 file since at blob `6b1d31e333…` of commit
+`38b4829e8b…`, read with the rulings named there.
+
+*Provenance:* the chat of 2026-12-13 from 19:01; the surface named above; its reader's findings file
+`records/cowork/measurement_design_ch6/ch6_portion1_surface_reader_findings_2026_12_13.md` at blob `2f92b23169…`; the
+measurement-design specification at blob `c48d126e98…` on disk, not yet in git.

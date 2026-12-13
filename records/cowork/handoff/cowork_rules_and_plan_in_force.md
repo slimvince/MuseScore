@@ -174,6 +174,14 @@ list in commit `38b4829e8b…`. None of these three changes a unit, candidate se
 L3-S23 (ii), whose text is unchanged, the act of 2026-12-12, 17:45 brings DCML's view (i) types into the evidence for
 section boundaries as fitted terms (the rulings log, that entry); since that act the L3 file's decided text is its
 blob `6b1d31e333…` at commit `38b4829e8b…`.
+Chapter 5's third portion, ratified 2026-12-13, 13:15 (the rulings log), changes no ratified statement of the
+analysis's algorithm and adds nothing to what L2's fit aims at. Through the widening of M-S20 (b), narrowed by that
+ruling for the third portion's values by name, the bar-count share joins the values whose fall beyond their
+uncertainty stops the adoption of L2's fitted weights; the coverage curve and every calibration value are reported and
+stop nothing (M-S59 (b)); and the matching ruled for M-S28 (b) decides the matched values that can stop it (M-S20 (b),
+M-S51 (b)). These are rules of the measurement, written into the measurement-design file by
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md` in commit `8dff750700…`
+(verified at the objects, 2026-12-13: the file's blob there is `07be24306d…`, the list's expected blob).
 
 ## 4. The plan
 
@@ -198,9 +206,10 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    one specification file in six chapters, written and ratified in the order 1 (the ground truth), 2 (the common rules
    of every measurement), 3 (chord root, Roman numeral, local key and its mode), 4 (the ceiling of OI-179: desk
    simulation, then design), 5 (the other published facts), 6 (the routed inputs below, each given its metric and
-   ground truth). **Next in the phase:** chapters 1 to 4 and chapter 5's first two portions are ratified (the
-   rulings log, 2026-12-09 and 2026-12-11), and the DCML cadence vocabulary is declared at L3 (2026-12-12, 17:45); next,
-   chapter 5's third portion, then chapter 6 (`records/cowork/progress.md`). The retrospective's §3 guides
+   ground truth). **Next in the phase:** chapters 1 to 5 are ratified (the rulings log, 2026-12-09, 2026-12-11 and,
+   for chapter 5's third portion, 2026-12-13, 13:15) and written into the measurement-design file, the third portion
+   by commit `8dff750700…` (verified at the objects, 2026-12-13), and the DCML cadence vocabulary is declared at L3
+   (2026-12-12, 17:45); next, chapter 6 (`records/cowork/progress.md`). The retrospective's §3 guides
    what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
@@ -285,6 +294,9 @@ is the standing route of item 5 above.
    the git objects). The fix is one clause in act 4 and a second form of
     the closing sentence, at the next correction of that file, which then needs its check by another sitting (its §1
     check 0). Documentation only.
+16. **Carried by chapter 5's third-portion ruling** (the rulings log, 2026-12-13, 13:15, *The portion*): OQ-M26 (1),
+    OQ-M26 (2) and OQ-M27 as an owed L3 act with its own surface, the user placing when; OQ-M21 as an L2 question;
+    OQ-M22, OQ-M24 and OQ-M25 open; the comparison of §C5.22 and the audit questions of §C5.23 for the audit phase.
 
 ### For the measurement-design phase
 
