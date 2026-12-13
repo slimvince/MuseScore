@@ -19,9 +19,13 @@
 > third portion (the harmonic rhythm and the calibration of the published uncertainty; §C5.19 to §C5.24) is RATIFIED
 > by the user, 2026-12-13, 13:15, with that entry's rulings on its surface's questions 1 to 5 (the same log;
 > surface `ratification_surfaces/cowork_measurement_design_chapter5_portion3_ratification_surface_2026_12_13.md`);
-> chapter 6's first portion (five of the routed inputs; §C6.1 to §C6.5) is DERIVED, compared with today's measurement
-> design (§C6.4), CHECKED by seven fresh readers in turn, every finding of each answered, and corrected where upheld
-> (§C6.6), the seventh reader's findings changing no measurement statement (the user's ruling of 2026-12-13, 18:34), and NOT RATIFIED; its other portions are not written.** *Former wording of the clause on chapter 6, kept:* "(…); chapter 6 is not written." *Former wording of the clause on the third portion, kept:* "(…) is DERIVED and CHECKED
+> chapter 6's first portion (five of the routed inputs; §C6.1 to §C6.5) is RATIFIED by the user, 2026-12-13, 19:08,
+> with the ruling of 19:07 on its surface's question 1 (the same log; surface
+> `ratification_surfaces/cowork_measurement_design_chapter6_portion1_ratification_surface_2026_12_13.md`); its other
+> portions are not written.** *Former wording of the clause on chapter 6's first portion, kept:* "(…) is DERIVED,
+> compared with today's measurement design (§C6.4), CHECKED by seven fresh readers in turn, every finding of each
+> answered, and corrected where upheld (§C6.6), the seventh reader's findings changing no measurement statement (the
+> user's ruling of 2026-12-13, 18:34), and NOT RATIFIED; (…)". *Former wording of the clause on chapter 6, kept:* "(…); chapter 6 is not written." *Former wording of the clause on the third portion, kept:* "(…) is DERIVED and CHECKED
 > by six fresh readers in turn, every finding of each answered, and corrected where upheld (§C5.24); NOT RATIFIED;
 > (…)". *Earlier wording of that clause, kept:* "(…) is DERIVED,
 > not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording of the clause on the second portion, kept:* "(…) is DERIVED, its fresh reader's findings
@@ -221,7 +225,7 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **expected-count ratio** | Formed over M-S52 (d)'s counted bars: the sum over those bars of the expected count of boundaries (L3-S31) divided by the ground truth's number of boundaries in them, for all boundaries and per change class (statement M-S58 (h)). |
 | **decided principal symbol, greatest-mass symbol** | At each moment: the chord symbol read off L2's principal reading (L3-S6, its last sentence); and the candidate rule recorded by Ruling 3 of the L3 ratification act's face (a), stated as two rules: (1) the chord symbol of the merged chord-symbol rival (L3-S6) that covers the moment and carries the greatest mass, as the ruling words it; (2) the chord symbol with the greatest mass summed over every chord-symbol rival that covers the moment and gives it, as the ruling's ground reaches it (statement M-S60 (a)). |
 | **differing duration** | For each pair of versions M-S60 (c) compares: for each of the greatest-mass symbol's two rules, the duration over which its symbol and the decided principal symbol differ; for the two rules against each other, the duration over which their symbols differ; a value of the analysis's own output, not an agreement value (statement M-S60 (d)). |
-| **ornament subset** | Over an annotation: the moments at which two or more distinct tones that the ground truth reads as standing beyond the label's chord, counted by spelled pitch, sound together and the sounding pitches at that moment, read as one sonority, spell a chord of the analysis's vocabulary other than the label's chord, *chord* here meaning a root and a quality without the inversion, and *spell* meaning that the sonority's spelled pitch classes are exactly that chord's members; which tones, and over which annotations, is given three ways (statement M-S64 (b)). The moments of a ground-truth cadential six-four (statement M-S26 (c)) are left out. |
+| **ornament subset** | Over an annotation: the moments at which two or more distinct tones that the ground truth reads as standing beyond the label's chord, counted by spelled pitch, sound together and the sounding pitches at that moment, read as one sonority, spell a chord of the analysis's vocabulary other than the label's chord, *chord* here meaning a root and a quality without the inversion, and *spell* meaning that the sonority's spelled pitch classes are exactly that chord's members; those tones are every sounding spelled pitch that is not a member of the label's chord as M-S23 reads it, marked or not, over any annotation that meets M-S9, a pedal point the annotation marks being excepted where M-S46 grades it (statement M-S64 (b); way (C), the rulings log, 2026-12-13, 19:07). The moments of a ground-truth cadential six-four (statement M-S26 (c)) are left out. *Former wording, kept:* "which tones, and over which annotations, is given three ways (statement M-S64 (b))". |
 | **false-change share** | The duration of the ornament subset on which the analysis's chord (root and quality) is a chord the sonority spells, divided by the duration of the ornament subset (statement M-S64 (c)). |
 | **matched change set, missed-change share** | The ground truth's boundaries (M-S52 (a)) of the same surface shape as the ornament subset but annotated as a new chord, selected by a rule declared and pinned before the measurement runs; and the duration of their new labels' spans on which the analysis keeps the previous label's chord (root and quality), divided by the duration of those spans (statement M-S64 (d)). |
 
@@ -5679,7 +5683,7 @@ published differences graded once on test pieces.**
   setting is stated with every value.
 - *Source class.* Derived from the ruling and from M-S11, M-S13, M-S15, M-S18, M-S19, M-S24, M-S25, M-S40, M-S41,
   M-S54 and M-S55; M-S20 (c) for where the choice is made.
-- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); not ratified.
+- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); ratified (the rulings log, 2026-12-13, 19:08).
 - *Premise.* The chord-share difference over a pair's differing duration shows which of its two rules better agrees
   with the annotators.
   **False-negative path:** a differing duration so short that no difference can be seen on the corpus. M-S18 (d)
@@ -5729,7 +5733,7 @@ write, and a level no annotation writes is not graded.**
   level's share is convention 9, as M-S28 (h) applies it to the local-key share.
 - *Source class.* Derived from the ruling and from M-S1, M-S4, M-S5, M-S6, M-S19, M-S27, M-S28, M-S29, M-S39, M-S47,
   M-S53, M-S58 and M-S59, and from convention 9 (`docs/rules/gate_and_preset_policy.md` lines 272 to 285).
-- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); not ratified.
+- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); ratified (the rulings log, 2026-12-13, 19:08).
 - *Premise.* An excess of key changes over the annotators' is the analysis's, not the annotators' own latitude.
   **False-negative path:** where annotators themselves differ on modulation against tonicization (M-S6), the excess may
   lie inside their disagreement. Where a pair is held, each value of (b) is read against its own ceiling: M-S28's
@@ -5769,7 +5773,7 @@ calibration measurement; the measurement is dormant until a second method is adm
   combined reading; comparing it by its best single method keeps all three routes on one footing [reading].
 - *Source class.* Derived from the ruling and from M-S18, M-S19, M-S54 to M-S57 and M-S59; M-S20 (c) for where the
   choice is made.
-- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); not ratified.
+- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); ratified (the rulings log, 2026-12-13, 19:08).
 - *Falsifier.* A route graded on pieces any fit used; the choice among routes made on test-piece values; masses of two
   methods compared outside a route under test; an axis graded for a method that does not publish it.
 
@@ -5804,14 +5808,15 @@ rate is taken from it.**
   adjudicates nothing and marks every record *"human review pending"* [relayed]. Cases with known two-sided readings are
   what an oracle check of a measurement tool needs (#19).
 - *Source class.* Derived from Batch 36's routing and from M-S1, M-S9, M-S15, M-S23, M-S28, M-S29, M-S32 and M-S56.
-- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); not ratified.
+- *Status.* Derived; checked by seven fresh readers and corrected (§C6.6); ratified (the rulings log, 2026-12-13, 19:08).
 - *Falsifier.* A share or count of the set reported as a property of a corpus; a record used before it is reproduced at
   a held copy; the set used as a ceiling pair.
 
 **M-S64. Where two or more simultaneous tones that the ground truth reads as standing beyond its chord sound in a
 sonority that spells another chord of the vocabulary, the analysis is graded by a false-change share over that ornament subset and a missed-change
-share over a matched change set; which tones, and over which annotations, is given three ways; boundaries the analysis
-places itself are already graded by M-S13.**
+share over a matched change set; those tones are every sounding spelled pitch that is not a member of the label's chord,
+save a pedal point M-S46 grades, over any annotation that meets M-S9; boundaries the analysis places itself are already
+graded by M-S13.**
 - (a) *N-177 is met by M-S13.* The sorting row asks that boundaries be checked on unsegmented scores, not only labels on
   supplied slices [checked: the row]. The analysis places its own boundaries among L1's change points (L2-S7, L2-S11, as
   the row cites them), and M-S13 grades those boundaries on every piece; no new measurement is needed [reading].
@@ -5823,29 +5828,41 @@ places itself are already graded by M-S13.**
   members, no member missing and no other pitch class present; where it spells more than one chord of the vocabulary,
   the moment is in the subset once and every chord it spells is kept with it [reading: equality, not containment, so that
   no rule is needed for which sounding tones are left over]. The tones are counted by spelled pitch, as M-S45 (a)
-  counts marked tones, since the labels mark pitches and not voices. Which tones stand beyond the label's chord, and
-  over which annotations, is given three ways; the choice is put at this portion's ratification:
-  (A) *DCML marked tones only.* The marked tones of a DCML label (M-S45 (a)); a RomanText annotation gives no subset.
-  The DCML standard marks a tone that replaces a chord member or is added to the chord, and leaves ornaments (neighbor
-  notes, passing notes, embellishments) unmarked by rule, save the neighboring motion over one bass note it writes as a
-  change (M-S44 (a)). Its marks name a position, not a relation, so a tone it marks can be one L2 assigns as a neighbor
-  (M-S44 (a), (c)); what stays outside the subset is each simultaneous passing or neighbor tone that the annotator left
-  as an ornament at the pace chosen for the piece.
-  (B) *Marked tones of either standard.* The marked tones M-S45 (a) reads in a DCML or a RomanText label. RomanText's
-  marks are permitted, not required, and the held clone uses them unevenly (M-S44 (b)), so a RomanText annotation adds
-  to the subset only the tones it chooses to mark; values per corpus, as (f) gives them. The ornaments (A) leaves out
-  stay out.
-  (C) *Every sounding tone outside the label's chord.* At each moment, the spelled pitches sounding that are not members
-  of the label's chord as M-S23 reads it, marked or not, over any annotation that meets M-S9; a pedal point the
+  counts marked tones, since the labels mark pitches and not voices. The tones that stand beyond the label's chord are,
+  at each moment, the spelled pitches sounding that are not members of the label's chord as M-S23 reads it, marked or
+  not, over any annotation that meets M-S9; a pedal point the
   annotation marks is excepted where M-S46 grades it: a DCML pedal in the bass (`[` to `]`), and the pitch a RomanText
   `Pedal:` line names over its stretch, in whichever voice it sounds (M-S46 (a)). A DCML pedal in another voice written
   with `+` is a marked tone and is not excepted (M-S46 (a)). This reaches the simultaneous passing and neighbor tones
   that §11 of Academia's report names in its items 1 and 3, at the cost of depending on the harmonic pace the annotator
   chose (M-S44 (a), *the pace*), and of counting as outside the chord a member the label leaves unwritten [reading].
-  The moments of a ground-truth cadential six-four (M-S26 (c)) are left out of the subset under each way: a DCML `V(64)`
+  (Ruled 2026-12-13, 19:07, the rulings log, question 1 of the ratification surface of chapter 6's first portion, "C":
+  way (C), *every sounding tone outside the label's chord*, is the rule; ways (A), *DCML marked tones only*, and (B),
+  *marked tones of either standard*, and the clauses of this statement that applied only under them are removed.)
+  The moments of a ground-truth cadential six-four (M-S26 (c)) are left out of the subset: a DCML `V(64)`
   marks the sixth and the fourth as replacing members from above (M-S45 (a)), and where the sounding pitches are the
   bass, the sixth and the fourth, the sonority spells the tonic chord, sounding in second inversion, which M-S26 (d) credits as one of L2-S29's two readings; counted here, that credited reading would
   be called a false change. Their duration is M-S26's class.
+  *Former wordings, kept* (the rulings log, 2026-12-13, 19:07, question 1, "C"): in the heading, "which tones, and
+  over which annotations, is given three ways"; the sentence that opened the choice, "Which tones stand beyond the
+  label's chord, and over which annotations, is given three ways; the choice is put at this portion's ratification:";
+  way (A), "(A) *DCML marked tones only.* The marked tones of a DCML label (M-S45 (a)); a RomanText annotation gives
+  no subset. The DCML standard marks a tone that replaces a chord member or is added to the chord, and leaves
+  ornaments (neighbor notes, passing notes, embellishments) unmarked by rule, save the neighboring motion over one
+  bass note it writes as a change (M-S44 (a)). Its marks name a position, not a relation, so a tone it marks can be
+  one L2 assigns as a neighbor (M-S44 (a), (c)); what stays outside the subset is each simultaneous passing or
+  neighbor tone that the annotator left as an ornament at the pace chosen for the piece."; way (B), "(B) *Marked tones
+  of either standard.* The marked tones M-S45 (a) reads in a DCML or a RomanText label. RomanText's marks are
+  permitted, not required, and the held clone uses them unevenly (M-S44 (b)), so a RomanText annotation adds to the
+  subset only the tones it chooses to mark; values per corpus, as (f) gives them. The ornaments (A) leaves out stay
+  out."; way (C)'s heading and first words, "(C) *Every sounding tone outside the label's chord.* At each moment, the
+  spelled pitches sounding"; in the sentence on cadential six-fours, "left out of the subset under each way:"; in the
+  premise, "**False-negative paths:**", "; under (A) and (B), in a DCML label, a simultaneous passing or neighbor tone
+  the annotator left as an ornament is outside the subset, by the DCML standard's rule (M-S44 (a)); under (B), in a
+  RomanText label, such a tone is in the subset only where the label marks it, as M-S45 (a) reads RomanText's marks
+  (an `[add…]`, the fourth of `V54`, the ninth of a `9` figure), the guide naming no notation for passing or neighbor
+  tones and its brackets being optional (M-S44 (b)), so a RomanText label that leaves a mark out leaves the tone out.
+  Each makes" and "**A path that widens it, under (C):**".
 - (c) *False-change share.* The duration of the subset on which the analysis's chord (root and quality, as (b) uses the
   word) is a chord the sonority spells, divided by the subset's duration. Beside it: the chord share (M-S24 (c), which
   counts the inversion too) over the subset's duration; and the over-segmentation (M-S13) over the ground-truth spans
@@ -5898,16 +5915,14 @@ places itself are already graded by M-S13.**
 - *Source class.* Derived from §11's proposal (Academia's, a proposal and not a result) and from M-S3, M-S9, M-S11,
   M-S13, M-S15, M-S18, M-S19, M-S23, M-S24, M-S26, M-S44 to M-S46 and M-S52.
 - *Status.* Derived; corrected after the comparison (§C6.4 item 6); checked by seven fresh readers and corrected (§C6.6);
-  not ratified.
-- *Premise.* Tones counted by spelled pitch find the ornament subset that voices would find. **False-negative paths:**
+  ratified (the rulings log, 2026-12-13, 19:08), with (b) as ruled at 19:07, way (C).
+- *Premise.* Tones counted by spelled pitch find the ornament subset that voices would find. **False-negative path:**
   two tones of one spelled pitch in different voices count once, so a moment whose sonority spells another chord may be
-  missed; under (A) and (B), in a DCML label, a simultaneous passing or neighbor tone the
-  annotator left as an ornament is outside the subset, by the DCML standard's rule (M-S44 (a)); under (B), in a
-  RomanText label, such a tone is in the subset only where the label marks it, as M-S45 (a) reads RomanText's marks (an
-  `[add…]`, the fourth of `V54`, the ninth of a `9` figure), the guide naming no notation for passing or neighbor tones
-  and its brackets being optional (M-S44 (b)), so a RomanText label that leaves a mark out leaves the tone out. Each makes the subset smaller, never larger; the subset's duration is published so that its size is seen. **A
-  path that widens it, under (C):** a member of the chord that sounds and that the label leaves unwritten counts as
-  outside the chord, so a moment can enter the subset that the annotator heard as the label's chord [reading].
+  missed. It makes the subset smaller, never larger; the subset's duration is published so that its size is seen. **A
+  path that widens it:** a member of the chord that sounds and that the label leaves unwritten counts as outside the
+  chord, so a moment can enter the subset that the annotator heard as the label's chord [reading]. (The paths that
+  applied only under ways (A) and (B) are removed with those ways, the rulings log, 2026-12-13, 19:07; former wordings
+  kept at (b).)
 - *Falsifier.* A subset taken from an annotation, or from tones, that the way ruled under (b) does not read; a
   ground-truth cadential six-four counted in the subset; the matched set's rule written after its values are seen;
   either share published in place of a chapter 2 or 3 share.
@@ -5916,8 +5931,9 @@ places itself are already graded by M-S13.**
 
 None. What M-S64 (d) and (e) leave open, the matched set's rule and which of BS-4 (a)'s three excerpts is held, is
 settled at that measurement's build, before it runs, as those clauses say. Which tones make M-S64's ornament subset,
-its (b)'s three ways, is put at this portion's ratification, not handed on. No other question arose that waits on a
-later ruling. The next number stays OQ-M28.
+its (b)'s three ways, was put at this portion's ratification and ruled there as way (C) (the rulings log,
+2026-12-13, 19:07); it was not handed on. No other question arose that waits on a later ruling. The next number stays OQ-M28.
+*Former wording, kept:* "(…) is put at this portion's ratification, not handed on."
 
 ### C6.4 Comparison with today's measurement design (written after the statements)
 
@@ -6272,7 +6288,10 @@ same session wrote the corrections, each as its answer gives it.
 changing a measurement statement, adding that no rule in the file as a whole changes. Under the ruling of 2026-12-13,
 18:34, §C6.1 to §C6.5 are counted among the measurement statements, and §C6.5 already stated M4's rule; M4's correction
 repeats it in M-S61 (c), so what the measurement statements say together does not change. No upheld finding changes
-what they say, so the portion goes to its ratification surface without an eighth reader.
+what they say, so the portion goes to its ratification surface without an eighth reader. *The surface was
+ruled 2026-12-13 (`records/cowork/rulings/cowork_rulings_log.md`): question 1 "C" (19:07), question 2 "A" (19:08), the
+portion ratified, the ruling of 18:34 read for it as met; the rulings entered by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion1_2026_12_13.md`.*
 
 **Whether a correction changes the algorithm as the specification defines it.** None does: each changes a measurement
 statement, a comparison with today's design or a wording.
