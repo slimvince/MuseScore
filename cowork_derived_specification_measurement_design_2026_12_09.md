@@ -16,9 +16,12 @@
 > its second portion (phrase ends, the cadence and its type, the grouping into sections; §C5.13 to §C5.18) is RATIFIED
 > by the user, 2026-12-11, 21:08, with the rulings of 19:32, 21:01 and 21:05 (the same log; surface
 > `ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md`); its
-> third portion (the harmonic rhythm and the calibration of the published uncertainty; §C5.19 to §C5.24) is DERIVED
-> and CHECKED by six fresh readers in turn, every finding of each answered, and corrected where upheld (§C5.24); NOT
-> RATIFIED; chapter 6 is not written.** *Former wording of the clause on the third portion, kept:* "(…) is DERIVED,
+> third portion (the harmonic rhythm and the calibration of the published uncertainty; §C5.19 to §C5.24) is RATIFIED
+> by the user, 2026-12-13, 13:15, with that entry's rulings on its surface's questions 1 to 5 (the same log;
+> surface `ratification_surfaces/cowork_measurement_design_chapter5_portion3_ratification_surface_2026_12_13.md`);
+> chapter 6 is not written.** *Former wording of the clause on the third portion, kept:* "(…) is DERIVED and CHECKED
+> by six fresh readers in turn, every finding of each answered, and corrected where upheld (§C5.24); NOT RATIFIED;
+> (…)". *Earlier wording of that clause, kept:* "(…) is DERIVED,
 > not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording of the clause on the second portion, kept:* "(…) is DERIVED, its fresh reader's findings
 > answered, the corrections checked by a second reader whose findings are not yet answered, and NOT RATIFIED; (…)".
 > *Earlier wording, kept:* "(…) its fresh reader's findings answered and
@@ -41,11 +44,13 @@
 > at cadential six-fours (the rulings log, 2026-12-09, 21:55), and M-S28 (f) as amended, at a human pivot chord
 > (2026-12-11, 12:33); neither changes a ratified wording of the analysis. Through M-S20 (b), the widening ratified with
 > chapter 5's first portion and elaborations (2026-12-11, 17:40) lets chapter 5's agreement values stop the adoption of
-> fitted weights; it adds nothing to what the fit aims at. Chapter 5's second portion carried three rulings that bear
+> fitted weights, narrowed with the third portion so that of the third portion's values only the bar-count share does (M-S59 (b);
+> 2026-12-13, 13:15); it adds nothing to what the fit aims at. Chapter 5's second portion carried three rulings that bear
 > on L3's algorithm as its specification defines it (§C5.13, points (1) and (4)): which instant L3 publishes as a
 > phrase end (2026-12-11, 19:32) and its wordings (21:01), entered in the L3 specification by the edit list
 > `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion2_2026_12_11.md`, and a DCML cadence
-> vocabulary to be declared at L3 by an act of its own (21:05). The analysis method as currently decided is the one the
+> vocabulary declared at L3 by an act of its own (21:05), worded on 2026-12-12, 17:45 and entered in commit
+> `38b4829e8b`. The analysis method as currently decided is the one the
 > standing file `records/cowork/handoff/cowork_rules_and_plan_in_force.md` §3 states. **It changes no running measurement tool,
 > gate or committed reference** (the phase definition's constraint, §3.5 of
 > `ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md`). How the analysis is graded today stays in
@@ -169,6 +174,7 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **cadential six-four** | In this file, the moments statement M-S26 (c) names. |
 | **pivot** | A chord the annotation writes in two keys at once: in RomanText two numerals with no beat token between them (statement M-S28 (f)). |
 | **change point, slice, working span** | Terms of `FRAMEWORK.md` and the L0/L1 specification, used in their sense there; statement M-S22 uses them only as the observables of B1 and B8 name them. |
+| **mass, span-rival, principal reading, effort setting, withheld total mass per span** | Terms of the L2 and L3 specifications, used in their sense there and not defined anew here: *mass*, its meaning fixed in the L2 specification's terms table and at L2-S40, and of the same class for every L3 fact (L3-S32); a *span-rival*, one reading of one span, whose mass is the total mass of the whole readings that contain it (L2-S40); the *principal reading*, the reading published as the chosen one, beside which the rivals are published (the L2 specification's terms table, *Rival*); the *effort setting* and the *withheld total mass per span* (L2-S42). Used by chapter 5's third portion (§C5.19). |
 | **pair** | Two human annotations of the same piece, each meeting M-S9, graded against each other (M-S32). |
 | **reference side, compared side** | In a pair, the annotation in the place of the ground truth, and the annotation in the place of the analysis (M-S33). |
 | **true annotator agreement** | Agreement between two annotators who worked independently under one standard (M-S32 (c)). |
@@ -188,12 +194,29 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **pedal stretch** | Of the analysis: a stretch of time over which, at every moment, a sounding event of one spelled pitch is assigned as a pedal point in M-S46 (b)'s sense (statement M-S46 (c)). |
 | **relation durations** | For each of the eight relations, the duration over which the analysis assigns it to a sounding event, published per corpus; values of the analysis's own output, never agreement values (statement M-S44 (e)). |
 | **phrase-end position, phrase-beginning position** | A position in notated time, graded as a point, never as a unit. Of the analysis, from L3's principal phrase reading: its phrase ends (L3-S10), and its phrase beginnings, the start of each unit that L3-S12 types as a phrase, an elided position counting as one of each (L3-S11). Of the ground truth, read under its standard (M-S3): in DCML, `}` is a phrase end at the position of the label that carries it, `{` a phrase beginning at its position, `}{` both at one position, and the older backslash mark a phrase end with no beginning. A position at the piece's start instant or its end instant is counted on neither side (statement M-S47 (a), (b)). |
-| **RomanText boundary recall** | The recall of RomanText's `\|\|` read as phrase boundaries (M-S3 (e)): each `\|\|` is one boundary, matched by an analysis phrase end at the onset of the last chord before it or by an analysis phrase beginning at the onset of the first chord after it, whichever is nearer within the tolerance, and matched once; published apart from the recall of ends and of beginnings, which RomanText does not distinguish; recall only (statement M-S47 (b), (f)). |
+| **RomanText boundary recall** | The recall of RomanText's `\|\|` read as phrase boundaries (M-S3 (e)): each `\|\|` is one boundary, matched by an analysis phrase end at the onset of the last chord before it or by an analysis phrase beginning at the onset of the first chord after it, one annotated position in M-S28 (b)'s matching, its distance measured to that phrase end or that phrase beginning, and matched once; published apart from the recall of ends and of beginnings, which RomanText does not distinguish; recall only (statement M-S47 (b), (f)). |
 | **cadence place** | Where a cadence stands, graded whatever its type: of the analysis, the arrival position (L3-S10) of a principal cadence (L3-S19); of the ground truth, the position of a DCML cadence label; the two matched by M-S47's procedure and tolerances, with precision and recall and signed offsets (statement M-S48, its heading and (a), (b)). |
 | **type share** | At each tolerance, over the pairs matched by place (M-S48): the matched pairs whose types agree, divided by all matched pairs, the DCML type against the analysis's type, a matched pair with no type from the analysis counted as a disagreement. Which of the analysis's types is compared is M-S49 (e)'s: a DCML vocabulary declared at L3, compared by identity; until that L3 act is applied, the types are published beside each matched pair as counts and no type share is computed (statement M-S49 (a), (d), (e)). |
 | **authentic-merged type share** | The type share's comparison made with PAC and IAC read as one authentic type; published beside the type share, never in its place, and computed only when the type share is (statement M-S49 (c), (e) and its defense). |
 | **right place, wrong type** | A pair matched by place (M-S48) whose types do not agree; the count of such pairs is published at each tolerance (statement M-S49 (a)). |
 | **section beginning** | What a RomanText `Form:` line gives: a section beginning inside the measure it stands before, the line's text kept as the section's name; a line before the measure that holds the piece's first moment is not counted. In the TAVERN conversions, only the first `Form:` line naming the theme or a given variation is read as one: a reading, read at one pair and counted on all 27 (statement M-S50 (a), (f)). |
+| **boundary of the ground truth** | A label start at which, after the labels of the main reading are read into their values (M-S23), at least one of five values differs from the label before it: the local key, the applied target, the root, the quality, the inversion (M-S24 (a)). Boundaries are read off the main reading; every edge of the counted duration is counted as a boundary on neither side (statement M-S52 (a)). |
+| **change class** | One of the five classes L3-S30 names, carried by a boundary where its value differs across it: *tonality* for the local key, *applied target*, *root*, *quality*, and *figure* for the inversion; one boundary may carry several (statement M-S52 (b)). |
+| **boundary ratio** | For all boundaries and for each change class: the number of the analysis's boundaries divided by the number of the ground truth's, per piece; per corpus, the two numbers summed over the pieces and divided, with the mean of the per-piece ratios beside it. It is not an agreement value (statement M-S53 (a)). |
+| **bar-count share** | The notated duration of the bars in which the analysis's number of boundaries equals the ground truth's, divided by the duration of the bars counted (M-S52 (d)); for all boundaries and for each change class (statement M-S53 (b)). |
+| **stretch between boundaries, duration overlap** | On each side, the stretches between boundaries, taken whole over the piece, each with its length in beats of the notated meter in force at its start and, beside it, in quarter notes; within each stretch of counted duration, the stretch from its start to the first boundary and from the last boundary to its end count as such stretches; each side gives a distribution over the exact lengths, every stretch counting once. The duration overlap is the sum, over the lengths, of the smaller of the two sides' shares at that length: one where the two distributions are equal, zero where they share no length (statement M-S53 (c)). |
+| **metric-class overlap** | The overlap formed as the duration overlap is, over each side's distribution of its boundaries over the pairs of metric strength class and period (M-S52 (e)), for all boundaries and for each change class (statement M-S53 (d)). |
+| **value mass, principal value mass** | On one axis, at one moment: the sum of the masses of the published span-rivals (L2-S40) that cover the moment and whose reading has that value on that axis, within one working span's publication; the principal value mass is the value mass of the value the principal reading has at the moment (statement M-S54 (a), (b)). |
+| **no value on this axis** | The value of its own to which a rival with no value on an axis gives its mass on that axis, published as such; it agrees with no ground-truth value, except that over a no-harmony label a silent rival agrees on the chord axes as M-S16 (a) counts it (statement M-S54 (a)). |
+| **withheld mass at a moment** | One less the sum of the published value masses on any one axis at a moment, where below the top effort setting they may sum to less than one; published beside L2-S42's withheld total mass per span (statement M-S54 (c)). |
+| **mass bin, reliability table** | The bins of equal width into which the range from zero to one is cut, their number declared before the measurement runs and pinned with it; and, on one axis, per corpus, for each mass bin, the notated duration of the moments whose principal value mass falls in it, the number of works those moments come from, their mean principal value mass, weighted by duration, and their agreement share (M-S11), the outcome being M-S56's (statement M-S55 (a), (b)). |
+| **calibration gap** | The sum, over the bins, of the bin's share of the graded duration times the absolute difference between its agreement share and its mean mass (statement M-S55 (c)); in the matched-event table, with a bin's share of the events in place of its share of duration (statement M-S58 (b)). |
+| **log score** | The mean, weighted by duration, of the logarithm of the value mass given to the ground truth's value (under the acceptable outcome, of the mass on the recorded set), formed over the moments where that mass is not zero, the duration of the others being published as a share of its own (statement M-S55 (e)). |
+| **mass on the recorded set** | At a contested moment, on one axis, the sum of the value masses of the distinct values the recorded readings give on that axis (statement M-S56 (c)). |
+| **agreement at coverage** | On one axis, per corpus, the moments ordered by their principal value mass, highest first: for each of a declared set of coverages, the agreement share over that most-confident share of the duration, published as a curve. A coverage here is a share of the graded duration, distinct from convention 5's coverage, a count of pieces (statement M-S57 (a)). |
+| **rival recall** | Over the duration where the principal value disagrees with the ground truth's main reading: the share of that duration on which the main reading's value has a value mass above zero, the mean of that mass, and the share on which it is the highest value mass other than the principal value's; the same over the duration where the principal value agrees with no recorded reading (statement M-S57 (d)). |
+| **matched-event reliability** | For the phrase ends, phrase beginnings and cadence places of L3's principal readings, each with a mass of the class L3 publishes: the events sorted into M-S55 (a)'s mass bins by their mass, and, at each tolerance of M-S47, per corpus, for each bin, the number of events, their mean mass, and the share of them matched to a ground-truth event by M-S47's procedure (M-S48's for cadences) (statement M-S58, its heading and (a), (b)). |
+| **expected-count ratio** | Formed over M-S52 (d)'s counted bars: the sum over those bars of the expected count of boundaries (L3-S31) divided by the ground truth's number of boundaries in them, for all boundaries and per change class (statement M-S58 (h)). |
 
 ---
 
@@ -1399,8 +1422,14 @@ advance; a change to the wrong key at the right place counted apart; signed offs
 published beside.**
 - (a) *Changes.* A ground-truth key change is an edge where its local key changes after reading; an applied chord is
   not one (M-S24). An analysis key change is a span edge where its tonality changes (L2-S16).
-- (b) *Matching.* Each change of either side is matched to at most one change of the other, nearest first in notated
-  time, within the tolerance. A matched pair whose two changes arrive at the same key (tonic and mode) is a hit. A
+- (b) *Matching.* Each change of either side is matched to at most one change of the other, within the tolerance. Of
+  all the matchings that meet this, the one taken has the largest number of matched pairs; among those, the largest
+  number of hits; among those, the smallest sum of the distances between the two changes of each pair, each distance as
+  the statement that uses this matching defines it; and a tie that remains is broken by an order fixed in advance and
+  pinned with the measurement tool (#16). (Amended 2026-12-13, 13:15, the rulings log, question 1 of chapter 5's
+  third-portion surface, "A2"; its derivation is that surface's §1. *Former wording of this sentence, kept:* "Each
+  change of either side is matched to at most one change of the other, nearest first in notated time, within the
+  tolerance.") A matched pair whose two changes arrive at the same key (tonic and mode) is a hit. A
   matched pair that arrives at different keys is counted as *right place, wrong key*: it is not a hit, and its count is
   published. Unmatched changes of the analysis are false; unmatched changes of the ground truth are missed.
 - (c) *Precision* is hits over the analysis's changes; *recall* is hits over the ground truth's changes; both per
@@ -2236,9 +2265,12 @@ anything changed. The text above is the corrected text; the versions checked are
 > rulings log), with OQ-M13 ruled "A" (19:32), its L3 act's wordings "B" (21:01) and M-S49 (e) way 1 (21:05). *Former
 > wording of this sentence, kept:* "The second portion (…) is DERIVED, its fresh reader's findings not yet answered
 > (§C5.18), and NOT RATIFIED." The third (the harmonic rhythm and
-> the calibration of the published uncertainty; §C5.19 to §C5.24) is DERIVED and CHECKED by six fresh readers in
-> turn, every finding of each answered, and corrected where upheld (§C5.24); NOT RATIFIED.** *Former wording of the sentence on the third
-> portion, kept:* "The third (…) is DERIVED, not yet checked by a fresh reader, and NOT RATIFIED." *Former wording of
+> the calibration of the published uncertainty; §C5.19 to §C5.24) is RATIFIED, ruled "A" by the user on 2026-12-13,
+> 13:15 (the rulings log), with M-S28 (b)'s matching ruled "A2", M-S52 (d) way (B), M-S59 (c)'s symmetric rule, M-S59
+> (b) with OQ-M23 answered "not now", and M-S47 (c)'s clause reworded with its count published.** *Former wording of
+> the sentence on the third portion, kept:* "The third (…) is DERIVED and CHECKED by six fresh readers in turn, every
+> finding of each answered, and corrected where upheld (§C5.24); NOT RATIFIED." *Earlier wording, kept:* "The third
+> (…) is DERIVED, not yet checked by a fresh reader, and NOT RATIFIED." *Former wording of
 > the third sentence, kept:* "The
 > second portion (…) and the third (…) are not written." *Former wording of the first two sentences, kept:* "its first portion (§C5.1 to §C5.6:
 > the bass note, the quality and the figured bass) is DERIVED and CHECKED by a fresh reader (§C5.6), every finding
@@ -2265,7 +2297,10 @@ anything changed. The text above is the corrected text; the versions checked are
 > tool, gate or committed reference. **A named widening of M-S20 (b), ratified with the chapter:** every agreement value
 > the chapter defines, each of which carries an uncertainty range, is added to the values reported for a fitted model,
 > so that a fall beyond its uncertainty range stops the adoption of fitted values as a fall of chapter 2's values does;
-> the durations, classes and tables the chapter publishes are reported beside them and stop nothing. M-S20 (b) lists
+> the durations, classes and tables the chapter publishes are reported beside them and stop nothing. *Narrowed with
+> the third portion* (2026-12-13, 13:15, question 4, "B"), by name: of that portion's values only the bar-count share
+> (M-S53 (b)) stops the adoption of L2's fitted weights; the agreement at each declared coverage (M-S57 (a)) and every
+> calibration value are reported and stop nothing (M-S59 (b)). M-S20 (b) lists
 > what chapter 2 could name, and #15 asks for the full output surface (finding 18 of §C5.12). The widening adds no term
 > to M-S20 (a)'s objective and changes no value the fit produces; **it can stop the adoption of a set of fitted weights,
 > so through M-S20 it bears on which weights the decided method adopts** [reading]. M-S45 and M-S46 stand under
@@ -3518,10 +3553,14 @@ three tolerances and signed offsets beside; the units of the analysis's phrase r
   position [checked: the DCML reference, lines 683 to 693]. The older backslash mark *"designated a phrase ending"*
   [checked: line 697 to 699] and is read as a phrase end at its label's position, with no beginning; this reading is
   pinned for each corpus that writes it (M-S3 (e)) [reading; the ABC paper places it at its chord, MD5-Q3-C65].
-  RomanText: a `||` that M-S3 (e) reads as a phrase boundary is one boundary, matched by an analysis phrase end at the
-  onset of the last chord before it or by an analysis phrase beginning at the onset of the first chord after it,
-  whichever is nearer within the tolerance, and matched once; at equal distances the phrase end is taken, and an elided
-  position of the analysis, being one position, is matched once [reading]. Where no chord stands on one side of the
+  RomanText: a `||` that M-S3 (e) reads as a phrase boundary is one boundary, one annotated position in M-S28 (b)'s
+  matching. Its distance is measured to the analysis's phrase end at the onset of the last chord before it or to the
+  phrase beginning at the onset of the first chord after it, and it is matched once; where the matching leaves a tie
+  between the two, the phrase end is taken, and an elided position of the analysis, being one position, is matched
+  once [reading]. (Reworded 2026-12-13, 13:15, the rulings log, question 1, a follow-on of M-S28 (b)'s amendment;
+  documentation only. *Former wording, kept:* "matched by an analysis phrase end at the onset of the last chord before
+  it or by an analysis phrase beginning at the onset of the first chord after it, whichever is nearer within the
+  tolerance, and matched once; at equal distances the phrase end is taken".) Where no chord stands on one side of the
   `||` (the piece's end, a `NC`), only the other side's position can match it [reading]. The value this gives is
   *RomanText boundary recall*, published apart from the recall of ends and of beginnings in (c), which RomanText does
   not distinguish (finding 8 of §C5.18). Against the TAVERN conversions, whose `||` stand at barlines where the phrase
@@ -3532,7 +3571,8 @@ three tolerances and signed offsets beside; the units of the analysis's phrase r
   `q3-rodriguez-lopez-2016-automatic-melody-segmentation-thesis.pdf`, printed p. 54], applied to chords [reading]; the
   mark itself sits between two chords and has no time of its own (MD5-Q3-C71, C76).
 - (c) *Matching and values.* Ends are matched with ends and beginnings with beginnings, each position of either side
-  with at most one of the other, nearest first, within the tolerance (M-S28 (b)). Precision is the matched positions of
+  with at most one of the other, within the tolerance, by M-S28 (b)'s matching (reworded 2026-12-13, 13:15, a
+  follow-on of its amendment; *former wording, kept:* "nearest first, within the tolerance (M-S28 (b))"). Precision is the matched positions of
   the analysis over all its positions; recall is the matched positions of the ground truth over all its positions. Both
   per corpus with M-S18's intervals; ends and beginnings apart.
   *Which files enter* (finding 7 of §C5.18) [reading]. Entry is decided file by file, and each value is pooled over a
@@ -3549,8 +3589,19 @@ three tolerances and signed offsets beside; the units of the analysis's phrase r
   For the Mozart and Beethoven sonatas held in DCML and in RomanText, the two annotations write different kinds of mark
   and enter different values: the DCML file enters the values of ends and beginnings, the RomanText file RomanText
   boundary recall, each the one named for its value. Beethoven's BPS annotation is not read by this statement. Positions
-  are graded strictly against the named annotation: the DCML reference's phrase marks carry no alternative [checked:
-  lines 683 to 699], and RomanText's `||` is not read here as carrying one. M-S15's acceptable share, defined over
+  are graded strictly against the named annotation's main reading.
+  A DCML alternative label may write phrase marks of its own ((b)'s marks): of the 4,353 label rows of the held DCML
+  tables that carry an alternative, 299 write a phrase mark in the alternative, in 278 of which the main reading writes
+  the same marks and in 21 only the alternative writes one; separately, of the alternatives that write no phrase mark, 2
+  leave out a mark the main reading writes [checked:
+  `records/cowork/measurement_design_ch5/census_alternatives_checks_2026_12_13.txt`, item C; relayed: the DCML tutorial
+  asks that the marks be repeated, §C5.24, (iii)]. Only the main reading's marks are graded: a phrase mark written only
+  in an alternative is not credited, and one an alternative leaves out is graded as the main reading writes it. The
+  number of alternatives that write or leave out a phrase mark the main reading does not is published per corpus beside
+  the phrase values. RomanText's `||` is not read here as carrying an alternative. (Reworded 2026-12-13, 13:15, the
+  rulings log, question 5, "B": the sense ruled there, these words the edit list's, flagged to the user before it was
+  applied. *Former wording, kept:* "the DCML reference's phrase marks carry no alternative [checked: lines 683 to 699],
+  and RomanText's `||` is not read here as carrying one".) M-S15's acceptable share, defined over
   moments, is not extended here to positions; where two annotations of one piece place the same kind of mark apart,
   the second is seen in its own figures, not credited to the analysis.
   *Repeats.* Written repeats and RomanText's repeat shorthand (`m3-4 = m1-2`) are read as M-S9 (c) and M-S11's premise
@@ -3792,7 +3843,8 @@ L3-S24's naming scheme is chosen.**
   edges not counted.
 - (c) *Recall.* A section beginning is matched when an analysis boundary lies inside the measure it names, the finest
   place the line states, or within one bar or three bars of that measure: three tolerances fixed in advance; one to one,
-  nearest first (M-S28 (b)). Only recall: *"Formal sections can be identified using the prefix Form:"* [checked: p. 5],
+  by M-S28 (b)'s matching (reworded 2026-12-13, 13:15, a follow-on of its amendment; *former wording, kept:* "nearest
+  first (M-S28 (b))"). Only recall: *"Formal sections can be identified using the prefix Form:"* [checked: p. 5],
   read as permitted, as in M-S47 (f). Beside it, the analysis's section boundaries per bar at each level, and the level
   of the nesting at which each match falls [reading: which level the annotators' sections meet is a finding to be
   measured, not assumed].
@@ -3801,7 +3853,9 @@ L3-S24's naming scheme is chosen.**
   is taken as half-open, as a slice is: it holds the instant of its opening barline and not that of its closing one, so
   a boundary on a barline lies in the measure that begins there (finding 9 of the second reader, §C5.18); *within one
   bar* therefore means inside the measure or the one adjacent to it, unlike M-S47's one-bar distance, which is measured
-  from a point. Nearest first is by that distance, the earlier boundary taken at equal distances. A boundary of an outer
+  from a point. M-S28 (b)'s matching uses that distance here, and a tie that remains is broken by the order M-S28 (b) pins,
+  which here takes the earlier boundary (reworded 2026-12-13, 13:15; *former wording, kept:* "Nearest first is by
+  that distance, the earlier boundary taken at equal distances."). A boundary of an outer
   section is a boundary at every inner level (L3-S22); the level published for a match is the outermost level at which
   the matched boundary stands.
 - (d) *Names.* L3's form-function names have no chosen scheme and are UNESTABLISHED until measured (L3-S24). A name
@@ -3974,12 +4028,16 @@ rulings log, 2026-12-12, 09:50); the edit list
 ### C5.19 The third portion: what it settles, and what it leaves
 
 > **STATUS OF THE THIRD PORTION: DERIVED; CHECKED BY SIX FRESH READERS IN TURN, EVERY FINDING (THE FIRST'S 27, THE
-> SECOND'S 19, THE THIRD'S 17, THE FOURTH'S 15, THE FIFTH'S 10, THE SIXTH'S 12) ANSWERED, AND CORRECTED WHERE UPHELD (§C5.24); NOT RATIFIED.** Derived by the
+> SECOND'S 19, THE THIRD'S 17, THE FOURTH'S 15, THE FIFTH'S 10, THE SIXTH'S 12) ANSWERED, AND CORRECTED WHERE UPHELD (§C5.24); RATIFIED "A" BY THE USER, 2026-12-13, 13:15 (THE
+> RULINGS LOG), WITH THE RULINGS ON THE SURFACE'S QUESTIONS 1 TO 5 IN THE SAME ENTRY, ENTERED BY THE EDIT LIST
+> `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md`.** *Former wording, kept:* "(…); NOT RATIFIED." Derived by the
 > Cowork sitting started 19:29 on 2026-12-12 (Stockholm), model `claude-fable-5-2`, on `records/cowork/progress.md`
 > ("Next", item 2) at `refs/heads/master` = `9102e7a163`. The standing file §1 item 23 names `claude-opus-5-5` for a
 > deriving sitting; the sitting said so before deriving, and the user answered "continue on Fable" (19:35). The text
 > as derived and corrected for the first reader is in git (blob `cdb5c65579…` at commit `248f90256b`); the corrections
-> for the second, third, fourth, fifth and sixth readers are not, until the next Claude Code run lands them.
+> for the second, third, fourth, fifth and sixth readers entered git with the run of
+> `records/cc/instructions/cc_instruction_chapter5_portion3_application_2026_12_13.md`, which landed the
+> text at blob `12ca5bf4bb…` before applying the edit list; its history since is in git.
 >
 > **How it was derived (the blind-derivation rule, as for the first and second portions).** Read before the statements
 > were written: the ten conventions (`docs/rules/gate_and_preset_policy.md` lines 175 to 313); of this file §0, M-S10
@@ -4011,17 +4069,23 @@ the fit, the stop on fitted weights and the ceiling. Chapter 6 is not written.
 analysis and no ratified statement of it.** The decided method is the one the standing file §3 states; on the two facts
 of this portion it is: L3 publishes the harmonic rhythm as L3-S30 and L3-S31 state it, and every published fact carries
 a mass of the class L2-S40 and L3-S32 state, the model's own distribution, not calibrated. Three points are named. (1)
-M-S59 (b): of this portion's values, the bar-count share and the agreement at each declared coverage (M-S57 (a)) are
-agreement values with an uncertainty range, so under the widening of M-S20 (b) ratified with the first portion a fall
-of either beyond its range stops the adoption of L2's fitted weights; it adds nothing to what the fit aims at
-[reading: whether the user wants a curve's points to stop a fit, and whether a fall also stops the adoption of a
-fitted divisor, are put on the ratification surface]. Rival recall is
-not an agreement value, and M-S58's matched shares are cells of a table; neither stops a fit (OQ-M23). (2) M-S54 (e):
+M-S59 (b): of this portion's values only the bar-count share stops the adoption of L2's fitted weights, under the
+widening of M-S20 (b) ratified with the first portion as narrowed by the ruling of 2026-12-13, 13:15 (question 4,
+"B"); the agreement at each declared coverage (M-S57 (a)) and every calibration value are reported and stop nothing,
+so a fitted divisor's adoption is not stopped by them; it adds nothing to what the fit aims at. Rival recall is not an
+agreement value, and M-S58's matched shares are cells of a table; neither stops a fit (OQ-M23, answered "not now").
+*Former wording of point (1), kept:* "M-S59 (b): of this portion's values, the bar-count share and the agreement at each
+declared coverage (M-S57 (a)) are agreement values with an uncertainty range, so under the widening of M-S20 (b)
+ratified with the first portion a fall of either beyond its range stops the adoption of L2's fitted weights; it adds
+nothing to what the fit aims at [reading: whether the user wants a curve's points to stop a fit, and whether a fall also
+stops the adoption of a fitted divisor, are put on the ratification surface]. Rival recall is not an agreement value,
+and M-S58's matched shares are cells of a table; neither stops a fit (OQ-M23)." (2) M-S54 (e):
 measuring how far a mass agrees with a frequency does not change the mass's class; only a ruling on a fitted
 reliability map does (L2-S40; L3-S32, premise). (3) M-S59 (a) and M-S56 (f) bear on L2's fit of a reliability map once
 one is fitted, through L2-S40: the map is a fitted value under M-S19 (a), fitted after the weights and the divisor,
 and (f) derives the outcome it would be fitted to. No L2 text is changed; on which pieces and in what form it is
-fitted is an L2 question, and both points reach the user as OQ-M20 and OQ-M21. This portion changes no running
+fitted is an L2 question. OQ-M20 was answered as derived, and OQ-M21 is carried open as an L2 question (the rulings
+log, 2026-12-13, 13:15). This portion changes no running
 measurement tool, gate or committed reference.
 
 **What the first reader's corrections changed** (§C5.24). They change what these statements decide about the
@@ -4162,15 +4226,16 @@ full by the answers to the fresh reader's findings, with L2-S40 and L2-S41).
   the other held formats were not searched for it]: a DCML label *"can include only one alternative (i.e., one dash), and the annotator puts
   the solution they prefer in the front"* [checked: the same tutorial page, *Solution 1: Coarse-grained*].
 
-**Terms this portion adds** (to be moved to §0 by the edit list at ratification): *boundary of the ground truth*,
+**Terms this portion adds** stand in §0, moved there by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md`: *boundary of the ground truth*,
 *change class* (M-S52); *boundary ratio*, *bar-count share*, *stretch between boundaries*, *duration overlap*,
 *metric-class overlap* (M-S53); *value mass*, *principal value mass*, *no value on this axis*, *withheld mass at a moment* (M-S54); *mass bin*,
 *reliability table*, *calibration gap*, *log score* (M-S55); *mass on the recorded set* (M-S56); *agreement at
 coverage*, *rival recall* (M-S57); *matched-event reliability*, *expected-count ratio* (M-S58). *Span* in
 *span-rival* and *L2's spans* is L2's term (L2-S40), not §0's. *Mass*, *span-rival*, *principal reading*, *effort
 setting* and L2-S42's *withheld total mass per span* are terms of the L2 and L3 specifications, used in their sense
-there; the same edit list enters them in a new §0 row for terms of the L2 and L3 specifications. §0's row at line 171
-is for terms of `FRAMEWORK.md` and the L0/L1 specification and does not cover them.
+there; the same edit list entered them in a new §0 row for terms of the L2 and L3 specifications, beside the row for
+terms of `FRAMEWORK.md` and the L0/L1 specification, which does not cover them.
 
 ### C5.20 The statements of the third portion
 
@@ -4178,8 +4243,7 @@ is for terms of `FRAMEWORK.md` and the L0/L1 specification and does not cover th
 analysis; neither standard's label writes it as a fact of its own.**
 - (a) *A boundary of the ground truth* is a label start at which, after the labels of the main reading are read into
   their values (M-S23), at least one of five values differs from the label before it: the local key, the applied
-  target, the root, the quality, the inversion (M-S24 (a)), or, under (d)'s way (A), where a no-harmony label begins
-  after a chord label, or ends before one. Boundaries are read off the main reading; a recorded
+  target, the root, the quality, the inversion (M-S24 (a)). Boundaries are read off the main reading; a recorded
   alternative does not enter them [reading]. This is M-S30 (a)'s rule for the edges of one share, applied to the five
   values together. Every edge of the counted duration is counted as a boundary on neither side: a piece's start, since
   nothing changes across it; each edge of a stretch left out under (d); and each edge of a passage the annotation leaves
@@ -4201,12 +4265,10 @@ analysis; neither standard's label writes it as a fact of its own.**
   counted as a boundary on neither side, neither side's boundaries inside it are counted, and its duration is published
   with its cause. The analysis's side has no unreadable label in this measurement, since its boundaries and classes are
   read off L3-S30's publication ((b), (c), (e)) [reading].
-  Stretches the annotation marks as having no harmony are treated by (d); under its way (A) their edges are boundaries
-  as (A) says, not edges of the counted duration. An edge of the counted duration that coincides with a no-harmony
-  stretch's edge is counted as this paragraph says, a boundary on neither side [reading].
+  Stretches the annotation marks as having no harmony are treated by (d).
 - (b) *Change classes.* A boundary carries each class whose value differs across it: *tonality* for the local key,
   *applied target*, *root*, *quality*, and *figure* for the inversion. These are the five classes L3-S30 names
-  [checked]. Under (d)'s way (A) the ground truth has a sixth class, *no harmony* ((d)). L3-S30's *figure* is the figure of L2's chord, which names the chord member in the bass (L3-S4
+  [checked]. L3-S30's *figure* is the figure of L2's chord, which names the chord member in the bass (L3-S4
   [checked: its defense, *"which chord member is in the bass"*]), so it is compared with the inversion [reading]. One boundary may carry several classes. The
   degree is no class of its own: it differs only where the root or the key the chord is read in differs. *Augmented
   sixths.* The decided method publishes no root for an augmented sixth, DCML gives it one by convention and RomanText
@@ -4224,13 +4286,13 @@ analysis; neither standard's label writes it as a fact of its own.**
   ruled"*) [checked: L2 file lines 2074 to 2076]) (OQ-M27). Such a boundary, where the span on its other side is not
   silent, is counted in the values for all boundaries whatever classes L3-S30 publishes with it, and is not one of
   (c)'s, since a silent span is a value of the analysis (M-S16 (b)) and counts as no chord against a no-harmony label
-  (M-S16 (a)). Under either of (d)'s ways, such a boundary carries no class read on the analysis's side until OQ-M27 is
+  (M-S16 (a)). Such a boundary carries no class read on the analysis's side until OQ-M27 is
   answered, and its number is published. This withholding is the analysis's side's only: it does not remove the
   classes of a ground-truth boundary in the same bar. So where the annotation carries a chord across the analysis's
   silent span, the ground truth's classes at its boundaries are read, and the analysis's boundaries at the silent span's
   edges, carrying no class read, count against them as a disagreement, as M-S16 (b) and (d) count the analysis's
   silence and its unreadable output. This is the rule for an analysis boundary at a silent span's edge wherever this
-  file names one; (d) (A) and M-S58 (h) point to it [reading].
+  file names one; M-S58 (h) points to it [reading].
 - (c) *Label starts that are not boundaries.* A label start at which none of the five values differs is not a boundary:
   a label written again, or a label written anew where only its marked tones change (`V65(4) V65`, M-S30 (a)). Their
   number is published per corpus as a count of how the annotation is written. On the analysis's side alike (M-S30
@@ -4240,41 +4302,51 @@ analysis; neither standard's label writes it as a fact of its own.**
 - (d) *Where boundaries are counted.* On both sides, over the duration the annotation covers with labels (M-S11, M-S16),
   and per bar only in bars that lie wholly inside it; the duration of the bars left out is published. A passage the
   annotation leaves out (M-S16 (c)) is outside it. A stretch the annotation marks as having no harmony (M-S16 (a)) is
-  treated in one of two ways; the choice goes on the ratification surface (§C5.24):
-  - (A) *M-S16 (a)'s treatment kept.* The stretch stays in the counted duration. Under this way the ground truth has a
-    sixth class, *no harmony*. A label start where a no-harmony label begins after a chord label, or where one ends and
-    a chord label begins, is a boundary of the ground truth, and carries *no harmony* only: on the ground truth's side
-    the five classes are not read there, as (b) does at augmented sixths. A label start between two no-harmony labels is
-    not a boundary, as a label written again is not one ((c)). Such boundaries are counted in the values for all
-    boundaries, and their number is published [reading]. This withholding is the ground truth's side's only: the
-    analysis's boundaries at the stretch's edges keep their classes, except at a silent span's edge where the span on
-    the other side is not silent, which carries no class read on the analysis's side ((b)). Neither side's withholding
-    removes the other side's classes [reading]. So a silent span the analysis publishes over a no-harmony stretch, with
-    its edges in the bars that hold the stretch's edges, agrees in the values for all boundaries and per class (no class
-    read on either side of the comparison, two boundaries against two), as the fifth reader's finding 1 required
-    (§C5.24); a silent span the analysis publishes where the annotation carries a chord shows at its edges as
-    boundaries carrying no class against the ground truth's classes ((b)); and a chord change the analysis publishes at
-    a no-harmony stretch's edge keeps its classes, part of the difference over sounding no-harmony music that M-S16 (a)
-    reports [reading]. What this gives up: a change of key or of chord across a no-harmony stretch is counted per class
-    on the analysis's side only, and a change across a silent span on the ground truth's side only. OQ-M27's answer
-    decides whether the analysis's classes can then be read at its silent-span edges. No value of M-S53, and none of
-    M-S58 (h), is formed for the class *no harmony*: the analysis publishes no such class ((b)); the measurement could
-    set the analysis's silent-span edges against the ground truth's no-harmony edges, and does not, because a silent
-    span and a no-harmony label are graded as values on the chord axes by M-S16 (a) already [reading]. The ground truth
-    has no boundary inside the stretch; on the analysis's side, its boundaries inside the stretch are counted by their
-    own classes, as everywhere, and those at the stretch's edges as above, so a change of harmony the analysis
-    publishes inside sounding no-harmony music is a difference, reported and not removed (M-S16 (a)). A chord the
-    analysis publishes over the stretch instead of a silent span shows on the chord axes (M-S16 (a)), and, where the
-    analysis has no boundary at an edge of the stretch, in the values for all boundaries as a boundary the analysis
-    lacks; this is part of the difference over sounding no-harmony music, reported and not removed [reading]. Over the
-    stretch are published its duration and the analysis's boundaries at its edges and inside it, per bar and in all,
-    and per class as each is read; this is this file's reading of
-    M-S16 (a)'s *agreement over them* for counts of boundaries [reading].
-  - (B) *Left out, as derived.* The stretch is left out of every value of M-S53, on both sides: the label starts at its
-    edges are not boundaries, the analysis's boundaries inside it and at its edges are not counted ((a)), a bar holding
-    any part of it is not a counted bar, and its duration is published beside the values. This departs from ratified
-    M-S16 (a), whose falsifier is *"A no-harmony span left out of the graded duration"*; the reason: the harmonic
-    rhythm is a rate of change between harmonies, and the annotation writes none there [reading].
+  left out of every value of M-S53, on both sides: the label starts at its edges are not boundaries, the analysis's
+  boundaries inside it and at its edges are not counted ((a)), a bar holding any part of it is not a counted bar, and
+  its duration is published beside the values. This departs, for the values of M-S53 and M-S58 (h) only and as a
+  named departure, from ratified M-S16 (a), whose falsifier is *"A no-harmony span left out of the graded duration"*;
+  the reason: the harmonic rhythm is a rate of change between harmonies, and the annotation writes none there
+  [reading]. (Ruled 2026-12-13, 13:15, the rulings log, question 2 of chapter 5's third-portion surface, "B": way (B)
+  is the rule; way (A), *M-S16 (a)'s treatment kept*, and the clauses of this statement that applied only under it are
+  removed.)
+  *Former wordings, kept* (the rulings log, 2026-12-13, 13:15, question 2, "B"): the sentence that opened the choice, "A
+  stretch the annotation marks as having no harmony (M-S16 (a)) is treated in one of two ways; the choice goes on the
+  ratification surface (§C5.24):"; way (A), "(A) *M-S16 (a)'s treatment kept.* The stretch stays in the counted
+  duration. Under this way the ground truth has a sixth class, *no harmony*. A label start where a no-harmony label
+  begins after a chord label, or where one ends and a chord label begins, is a boundary of the ground truth, and carries
+  *no harmony* only: on the ground truth's side the five classes are not read there, as (b) does at augmented sixths. A
+  label start between two no-harmony labels is not a boundary, as a label written again is not one ((c)). Such
+  boundaries are counted in the values for all boundaries, and their number is published [reading]. This withholding is
+  the ground truth's side's only: the analysis's boundaries at the stretch's edges keep their classes, except at a
+  silent span's edge where the span on the other side is not silent, which carries no class read on the analysis's side
+  ((b)). Neither side's withholding removes the other side's classes [reading]. So a silent span the analysis publishes
+  over a no-harmony stretch, with its edges in the bars that hold the stretch's edges, agrees in the values for all
+  boundaries and per class (no class read on either side of the comparison, two boundaries against two), as the fifth
+  reader's finding 1 required (§C5.24); a silent span the analysis publishes where the annotation carries a chord shows
+  at its edges as boundaries carrying no class against the ground truth's classes ((b)); and a chord change the analysis
+  publishes at a no-harmony stretch's edge keeps its classes, part of the difference over sounding no-harmony music that
+  M-S16 (a) reports [reading]. What this gives up: a change of key or of chord across a no-harmony stretch is counted
+  per class on the analysis's side only, and a change across a silent span on the ground truth's side only. OQ-M27's
+  answer decides whether the analysis's classes can then be read at its silent-span edges. No value of M-S53, and none
+  of M-S58 (h), is formed for the class *no harmony*: the analysis publishes no such class ((b)); the measurement could
+  set the analysis's silent-span edges against the ground truth's no-harmony edges, and does not, because a silent span
+  and a no-harmony label are graded as values on the chord axes by M-S16 (a) already [reading]. The ground truth has no
+  boundary inside the stretch; on the analysis's side, its boundaries inside the stretch are counted by their own
+  classes, as everywhere, and those at the stretch's edges as above, so a change of harmony the analysis publishes
+  inside sounding no-harmony music is a difference, reported and not removed (M-S16 (a)). A chord the analysis publishes
+  over the stretch instead of a silent span shows on the chord axes (M-S16 (a)), and, where the analysis has no boundary
+  at an edge of the stretch, in the values for all boundaries as a boundary the analysis lacks; this is part of the
+  difference over sounding no-harmony music, reported and not removed [reading]. Over the stretch are published its
+  duration and the analysis's boundaries at its edges and inside it, per bar and in all, and per class as each is read;
+  this is this file's reading of M-S16 (a)'s *agreement over them* for counts of boundaries [reading]."; way (B)'s
+  heading, "(B) *Left out, as derived.*"; in (a), ", or, under (d)'s way (A), where a no-harmony label begins after a
+  chord label, or ends before one"; in (a), "Stretches the annotation marks as having no harmony are treated by (d);
+  under its way (A) their edges are boundaries as (A) says, not edges of the counted duration. An edge of the counted
+  duration that coincides with a no-harmony stretch's edge is counted as this paragraph says, a boundary on neither side
+  [reading]."; in (b), "Under (d)'s way (A) the ground truth has a sixth class, *no harmony* ((d))."; in (b), "Under
+  either of (d)'s ways, such a boundary"; in (b), "(d) (A) and M-S58 (h) point to it"; in the falsifier, ", other than
+  at the edges of a no-harmony stretch under (d)'s way (A)".
 - (e) *Metric position.* Each boundary of either side carries the metric strength class and period of its position under
   S-35's rule: the highest level of the metric hierarchy in force at which the position is a beat, as an ordinal with
   the level's period [checked: S-35's statement]. The analysis's class is the one L1 publishes with each change point,
@@ -4304,8 +4376,9 @@ analysis; neither standard's label writes it as a fact of its own.**
   with differences of placement. Two other ways
   exist: L1 publishes the class at any position the measurement asks for, which is an L1 change the measurement cannot
   decide; or the measurement recomputes both sides, which grades its own reading instead of what L3-S30 publishes
-  (#15). The way written here is derived as best [reading]; since one of the others would change L1, the choice goes on
-  the ratification surface (§C5.24).
+  (#15). The way written here is derived as best [reading]; since one of the others would change L1, the choice went to
+  the ratification surface, and the way written here was ratified as derived, with its named departure from #6 (the
+  rulings log, 2026-12-13, 13:15).
 - (f) *The cadential six-four.* The two standards write it with different roots and the decided method holds two
   readings of it (M-S26; L2-S29). Boundaries at the moments M-S26 (c) names are counted in the values of M-S53 as each
   side's labels read, and their number is published beside those values on each side.
@@ -4337,7 +4410,7 @@ analysis; neither standard's label writes it as a fact of its own.**
   tutorial page, *Level of detail*], so a pace is a property of one annotator's reading of one piece (M-S2).
 - *Source class.* Derived from L3-S30, M-S23, M-S24 and M-S30 (a).
 - *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
-  (§C5.24); not ratified.
+  (§C5.24); ratified (the rulings log, 2026-12-13, 13:15), (d) with way (B) and (e) as derived.
 - *Premise.* The five of M-S24's components that (a) names express the five classes L3-S30 names. **False-negative
   path:** a change the analysis classes as *figure* that no label of a standard can write, or the reverse; such a
   boundary is then classed differently on the two sides for a reason of notation. The per-class values of M-S53 would
@@ -4348,8 +4421,7 @@ analysis; neither standard's label writes it as a fact of its own.**
   boundary of the analysis, the tool's reading is shown only by its establishment; in M-S53 (d) it shows only mixed
   with placement [reading]. An error both share
   shows in neither, which is why the tool is established before it carries load (#19) without L1's output.
-- *Falsifier.* A ground-truth boundary counted where none of the five values differs, other than at the edges of a
-  no-harmony stretch under (d)'s way (A); a value of M-S53 formed over
+- *Falsifier.* A ground-truth boundary counted where none of the five values differs; a value of M-S53 formed over
   annotations of two standards together; a boundary's metric class taken from anything but S-35's rule; the ground
   truth's metric class taken from the analysis's L1.
 
@@ -4379,8 +4451,9 @@ are, and where in the meter they stand: four values, published beside M-S13's an
   corpus over all its stretches, with the mean of the per-piece overlaps beside it, for all boundaries and for the
   coarser view that keeps the boundaries carrying *root* or *quality* (the view L3-S30's ruling leaves to a consumer).
   Each side's mean and median length are published with it. A stretch in which the meter changes is counted apart, and
-  so is one cut by an edge of the counted duration (M-S52 (a)) other than a piece's start or end. Under way (A) of
-  M-S52 (d), a no-harmony stretch is not such an edge.
+  so is one cut by an edge of the counted duration (M-S52 (a)) other than a piece's start or end. (Removed with way
+  (A) of M-S52 (d), the rulings log, 2026-12-13, 13:15; *former wording, kept:* "Under way (A) of M-S52 (d), a
+  no-harmony stretch is not such an edge.")
 - (d) *The metric-class overlap.* Each side's boundaries give a distribution over the pairs of metric strength class and
   period (M-S52 (e)), with *off-grid* and *unmetered* each one value with no period (S-35); the overlap is formed as in
   (c), for all boundaries and for each change class, and the two distributions are published as a table.
@@ -4414,7 +4487,7 @@ are, and where in the meter they stand: four values, published beside M-S13's an
 - *Source class.* Derived from L3-S30 and M-S11 to M-S13; the published practice it leans on is from generation and
   audio, not from the grading of analyses.
 - *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
-  (§C5.24); not ratified.
+  (§C5.24); ratified (the rulings log, 2026-12-13, 13:15).
 - *Premise.* The bars of the score are the same on both sides (the alignment of M-S9 (c)). **False-negative path:** an
   anacrusis or another incomplete bar, and a bar lying partly outside the graded duration; (b) leaves such bars out and
   publishes their duration (M-S52 (d)). *For (c):* two sides with equal distributions of lengths can still place every
@@ -4499,7 +4572,7 @@ value, formed from the published rivals as they are published; measuring it chan
   (f) The only ground truth is the human annotation (convention 1; M-S1).
 - *Source class.* Derived from L2-S40, L2-S42, L3-S32 and L3-S34.
 - *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
-  (§C5.24); not ratified.
+  (§C5.24); ratified (the rulings log, 2026-12-13, 13:15).
 - *Premise.* A whole reading's spans cover the music it is scored over once, so that one span of it covers each moment
   ((a)). Every published span-rival's mass enters the sum of (a) on every axis. A rival object over several spans
   (L2-S41) cannot miss it: its spans are published as span-rivals beside it (L2-S41's *"Not falsified by: the per-span
@@ -4567,7 +4640,7 @@ calibration gap and a log score.**
 - *Source class.* Derived from M-S11 and M-S18 and the general practice of calibration measurement; the weighting by
   duration is this file's.
 - *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
-  (§C5.24); not ratified.
+  (§C5.24); ratified (the rulings log, 2026-12-13, 13:15).
 - *Premise.* Moments of equal principal value mass from different working spans and pieces may be set in one bin.
   **False-negative path:** masses that mean different things in working spans of different length or with different
   numbers of rivals; a table could then look reliable in the aggregate while no single kind of working span is (M-S54
@@ -4603,11 +4676,11 @@ outcomes and on the uncontested and the contested moments apart; no shares are a
   reading. So its masses read as too low although they follow the record. Under the strict outcome it is in addition
   counted as disagreeing wherever its principal value is the recorded alternative. Neither table on contested moments
   therefore says alone whether the masses can be read as frequencies; that is read on the uncontested moments first,
-  with the contested tables and the mass on the recorded set beside it [reading: this sitting's derivation, the user's
-  to rule, OQ-M20].
+  with the contested tables and the mass on the recorded set beside it [reading: this sitting's derivation,
+  ratified as derived with OQ-M20, the rulings log, 2026-12-13, 13:15].
 - (f) *Which outcome a reliability map would be fitted to.* The acceptable one, because the fit of the weights and of
   the divisor credits every recorded reading (M-S20 (a); L2-S38) and a map fitted to another outcome would pull against
-  them; the strict tables are published beside it [reading: derived, the user's to rule, OQ-M20].
+  them; the strict tables are published beside it [reading: derived; ratified as derived with OQ-M20, the rulings log, 2026-12-13, 13:15].
 - *Defense.* (a), (b) M-S15 [checked]. (d) Outside music three targets are in use where annotators disagree: the label
   most annotators chose (*"Correctness is commonly estimated against the human majority class"* [checked: Baan and
   others 2022, PDF p. 1]); labels drawn in proportion to the annotators' shares (the *true-label* error, averaged over
@@ -4639,8 +4712,8 @@ outcomes and on the uncontested and the contested moments apart; no shares are a
 - *Source class.* Ruled (M-S15, D-352 through L2-S38) for the two outcomes; derived for the three sets, for forming no
   distribution, and for (e) and (f).
 - *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
-  (§C5.24); not ratified. (e) and (f) are marked
-  for the user (OQ-M20).
+  (§C5.24); ratified (the rulings log, 2026-12-13, 13:15), (e) and (f) as derived
+  (OQ-M20).
 - *Premise.* An uncontested moment on an axis is one where the readings the annotation records give one value on that
   axis and every other held annotation of the piece that meets M-S9 gives that value (M-S15 (a), read per axis as in
   (c)). **False-negative path**, for corpora with one annotation: it is not thereby a moment with a single defensible
@@ -4689,7 +4762,7 @@ graded for whether they carry the ground truth's reading where the principal rea
   scoring (MD5-Q5-C23, C24), so Academia found no published practice to follow (its bounded search).
 - *Source class.* Derived from M-S17, #12 and #15; (a)'s form is the general practice M-S17 cites.
 - *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
-  (§C5.24); not ratified.
+  (§C5.24); ratified (the rulings log, 2026-12-13, 13:15).
 - *Premise.* The order of masses across working spans means something (M-S54 (e)). **False-negative path:** as M-S55's
   first path. *For (d):* at an effort setting below the top one, a ground-truth value with no published mass may have
   been withheld and not ruled out; rival recall is therefore stated with both withheld figures of M-S54 (c), and
@@ -4735,20 +4808,22 @@ defines; and the harmonic rhythm's expected counts are set against the ground tr
   counted bars [reading]: the sum over those bars of the expected count of boundaries (L3-S31) divided by the ground
   truth's number of boundaries in them, for all boundaries and per change class, with the unaccounted mass L3-S31
   publishes; and the mean over the bars of the expected count less the ground truth's count. Both are formed with the
-  ground truth's count as M-S52 counts it, and the ground truth's count without M-S52 (a)'s, (b)'s, (c)'s and (d) (A)'s
+  ground truth's count as M-S52 counts it, and the ground truth's count without M-S52 (a)'s, (b)'s and (c)'s
   exclusions is published beside them [reading]. M-S53 (a)'s boundary ratio is published again over the same counted bars beside the
   expected-count ratio, so that the two stand on one duration [reading]. L3-S31 publishes the expected count per bar and
   per class, so these things, present on the analysis's side only, are included in it and cannot be taken out: the
   analysis's boundaries at augmented sixths that M-S52 (b) sets apart; its boundaries with no class (M-S52 (c)), which
   are included in the count of all boundaries only, since they enter no per-class count; and its boundary mass at an
-  edge of the counted duration that begins a counted bar (M-S52 (a): after a passage left out, under way (B) after a
+  edge of the counted duration that begins a counted bar (M-S52 (a): after a passage left out, after a
   no-harmony stretch that ends at a bar line, and at a piece's start), where M-S52 counts no ground-truth boundary,
-  the number of such edges being published; under either of M-S52 (d)'s ways, its per-class boundary mass at its
+  the number of such edges being published; its per-class boundary mass at its
   boundaries at a silent span's edge where the span on the other side is not silent, where M-S52 (b) reads no change
   class on its side, which enters the per-class counts only, since those boundaries enter the count of all boundaries
   (M-S52 (b)); and, in the bars where M-S52 (a) reads a partly readable label's classes only, its per-class mass for
   the classes not read there, and in the count of all boundaries the mass of its boundaries there that carry only
-  those classes [reading].
+  those classes [reading]. (Reworded with way (A) of M-S52 (d) removed, the rulings log, 2026-12-13, 13:15; *former
+  wordings, kept:* "M-S52 (a)'s, (b)'s, (c)'s and (d) (A)'s exclusions"; "under way (B) after a no-harmony stretch";
+  "under either of M-S52 (d)'s ways, its per-class boundary mass".)
 - (i) *Uncertainty.* Each value of (b), (c), (e) and (h) carries an uncertainty range from resampling as M-S18 (a) sets the
   unit, as M-S55 (f) gives it [reading].
 - *Defense.* Academia found no music study, on scores or on audio, that checks the calibration of event probabilities
@@ -4784,7 +4859,7 @@ defines; and the harmonic rhythm's expected counts are set against the ground tr
 - *Source class.* Derived from M-S47, M-S48 and L3-S31 to L3-S35; the form is transferred from the calibration of
   detectors, outside music.
 - *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
-  (§C5.24); not ratified.
+  (§C5.24); ratified (the rulings log, 2026-12-13, 13:15).
 - *Premise.* The principal reading's events have masses spread over the range. **False-negative path:** masses that all
   lie near one, so that the lower bins are empty and the table says nothing about low masses; the table's counts show
   it. *Insulation:* the table sees the analysis's events only, so an analysis that publishes few events, each rightly
@@ -4796,9 +4871,11 @@ defines; and the harmonic rhythm's expected counts are set against the ground tr
 - Research. As M-S54.
 
 **M-S59. Where the values of this portion stand: test pieces only; a reliability map is a fitted value; of these values
-the agreement values with an uncertainty range, the bar-count share and the agreement at each declared coverage, can
-stop the adoption of fitted weights; the harmonic rhythm has a measurable ceiling, and no ceiling for the calibration
-values is formed from the annotations searched so far.**
+only the bar-count share can stop the adoption of L2's fitted weights; the harmonic rhythm has a measurable ceiling,
+and no ceiling for the calibration values is formed from the annotations searched so far.** (Amended 2026-12-13,
+13:15, the rulings log, question 4, "B". *Former wording, kept:* "of these values the agreement values with an
+uncertainty range, the bar-count share and the agreement at each declared coverage, can stop the adoption of fitted
+weights".)
 - (a) *Test pieces, and the map.* Every value of M-S52 to M-S58 is graded on pieces that helped fit nothing (M-S19). The
   masses depend on L2's tables, weights and divisor and on L3's weights, all fitted. A reliability map (L2-S40), when
   one is fitted, is itself a fitted value (M-S19 (a) names it [checked]). It is fitted after the weights and the
@@ -4810,24 +4887,37 @@ values is formed from the annotations searched so far.**
   summing span-rival masses (M-S54 (a)); a map fitted on those tables maps value masses, which L2 does not publish, and
   could not be applied to a span-rival's mass as it stands. On which pieces it is fitted, what form it has, and which
   quantity it is fitted to (span-rival mass or value mass) are not ruled (OQ-M21).
-- (b) *The stop on fitted weights.* The banner's test is *agreement value*. This portion reads the banner's test in a
-  way consistent with M-S51 (b)'s application of it: M-S51 (b) applies the widening to each value of M-S47 to M-S50 with
-  an uncertainty range [checked: M-S51 (b), lines 3843 to 3847], precision and recall of positions among them, since
-  M-S47 (c) gives both a range [relayed: M-S47 (c), line 3537]. So an agreement value is a value that grades whether the analysis's published value agrees with the
-  annotation's, at a place or over a duration [reading]. The bar-count share (M-S53 (b)) and the agreement at each declared coverage (M-S57 (a), (e)) meet that
-  test, and each carries an uncertainty range; each is also, as a description, an agreement share in M-S11's unit, the
-  second over part of the graded duration. So both are among the values whose fall beyond that range stops the
-  adoption of L2's fitted weights (the chapter's banner) [reading: the ratified words reach them; whether the user wants
-  a curve's points to stop a fit is put on the ratification surface, with OQ-M23]. M-S51 (b) words the same widening by
-  *uncertainty range*, and in the second portion the two picked the same values under that reading, because M-S51 (b)
-  excludes that portion's other values by name; in this portion they do not, and this portion follows the banner.
-  Rival recall (M-S57 (d)) does not meet the test: it measures whether some published rival gives the annotation's
-  value a mass above zero, not whether the analysis's published value agrees with the annotation [reading]. The
-  matched shares of M-S58's table are cells of a table, one per mass bin, and the banner says tables stop nothing. The
-  boundary ratio, the two overlaps, the tables, the calibration gaps, the log scores, rival recall and the counts are
-  reported beside them and stop nothing [reading: the widening names agreement values; whether a value of this portion
-  that is not an agreement value should stop a fit is OQ-M23]. A fit after which a calibration gap rises beyond its
-  uncertainty range is reported as a finding (#15).
+- (b) *The stop on fitted weights.* The banner's test, *agreement value*, is read as a value that grades whether the
+  analysis's published value agrees with the annotation's, at a place or over a duration [reading]; by it the bar-count
+  share (M-S53 (b)) and the agreement at each declared coverage (M-S57 (a)) are agreement values, and rival recall
+  (M-S57 (d)) is not. Only the bar-count share stops the adoption of L2's fitted weights: a fall beyond its uncertainty
+  range stops it, as a fall of chapter 2's values does (the chapter's banner). The agreement at each declared coverage
+  (M-S57 (a), (e)) and every calibration value are reported and stop nothing; so are the boundary ratio, the two
+  overlaps, the tables and the counts. A fit after which a calibration gap rises beyond its uncertainty range is
+  reported as a finding (#15), and so is a fit after which any other calibration value, or the agreement at a declared
+  coverage, moves beyond its uncertainty range in the direction that grades worse. The curve of M-S57 (a) may be made a
+  stop value later, by a ruling, once comparing masses across working spans is established (OQ-M22). This narrows, by
+  name, the widening of M-S20 (b) ratified with the chapter's first portion, under whose test, *agreement value*, the
+  agreement at each declared coverage would also have stopped a fit [reading]; OQ-M23 is answered "not now".
+  (Ruled 2026-12-13, 13:15, the rulings log, question 4 of chapter 5's third-portion surface, "B". *Former wording,
+  kept:* "The banner's test is *agreement value*. This portion reads the banner's test in a way consistent with M-S51
+  (b)'s application of it: M-S51 (b) applies the widening to each value of M-S47 to M-S50 with an uncertainty range
+  [checked: M-S51 (b), lines 3843 to 3847], precision and recall of positions among them, since M-S47 (c) gives both a
+  range [relayed: M-S47 (c), line 3537]. So an agreement value is a value that grades whether the analysis's published
+  value agrees with the annotation's, at a place or over a duration [reading]. The bar-count share (M-S53 (b)) and the
+  agreement at each declared coverage (M-S57 (a), (e)) meet that test, and each carries an uncertainty range; each is
+  also, as a description, an agreement share in M-S11's unit, the second over part of the graded duration. So both are
+  among the values whose fall beyond that range stops the adoption of L2's fitted weights (the chapter's banner)
+  [reading: the ratified words reach them; whether the user wants a curve's points to stop a fit is put on the
+  ratification surface, with OQ-M23]. M-S51 (b) words the same widening by *uncertainty range*, and in the second
+  portion the two picked the same values under that reading, because M-S51 (b) excludes that portion's other values by
+  name; in this portion they do not, and this portion follows the banner. Rival recall (M-S57 (d)) does not meet the
+  test: it measures whether some published rival gives the annotation's value a mass above zero, not whether the
+  analysis's published value agrees with the annotation [reading]. The matched shares of M-S58's table are cells of a
+  table, one per mass bin, and the banner says tables stop nothing. The boundary ratio, the two overlaps, the tables,
+  the calibration gaps, the log scores, rival recall and the counts are reported beside them and stop nothing [reading:
+  the widening names agreement values; whether a value of this portion that is not an agreement value should stop a fit
+  is OQ-M23]. A fit after which a calibration gap rises beyond its uncertainty range is reported as a finding (#15).")
 - (c) *The ceiling of the harmonic rhythm.* The values of M-S53 are functions of the labels, so for each pair of M-S34
   they are formed with the compared side in the analysis's place (M-S33 (a)), and the analysis's values are read against
   them. Chapter 4's rules carry over value by value [reading: from the definitions in M-S53 (a) to (d)]. M-S38 (a)'s
@@ -4845,22 +4935,24 @@ values is formed from the annotations searched so far.**
   not, since the counted bars and the left-out stretches are read off the reference side. On the pairs, a label of
   either side that the measurement cannot read is treated by M-S52 (a)'s rule, in either orientation. This departs from
   ratified M-S33 (c), which leaves such a label out on the reference side and counts it as disagreement on the compared
-  side [checked: lines 1804 to 1807]. The reasons: the boundary ratio and the two overlaps have no stated form of
+  side [checked: lines 1833 to 1836]; it is a named departure for these values
+  on the pairs (the rulings log, 2026-12-13, 13:15, question 3, "B"). The reasons: the boundary ratio and the two overlaps have no stated form of
   disagreement (for the bar-count share one exists, a bar holding such a label counted as a bar where the two numbers
   of boundaries are not equal); and M-S16 (d)'s reason for the asymmetry, that an analysis could raise its figure by
   emitting labels the comparison cannot read, does not reach a human annotation standing in a ceiling pair [reading].
   So an unreadable label does not make the two orientations differ. The rule has a cost under ratified M-S38 (a),
   which takes the analysis's figure and the ceiling's on the same pieces, with the same reference side and the same
-  crediting [checked: lines 1922 to 1924]: under M-S33 (c)'s asymmetry the reference side alone fixes what is counted,
+  crediting [checked: lines 1951 to 1953]: under M-S33 (c)'s asymmetry the reference side alone fixes what is counted,
   so the two figures stand on one duration; under the symmetric rule, a compared-side label the measurement can read on
   no value takes its duration out of the ceiling's counted duration, while the analysis's figure on the same piece,
   formed against the reference side, keeps it, so the two stand on different counted durations; and a compared-side
   label readable on some values only takes its unreadable classes out of the ceiling's per-class values, and a label
   start at either of its edges out of the values for all boundaries where no readable value differs (M-S52 (a)), while
   the analysis's figure keeps both, so the two figures then differ in which boundaries and classes are counted, not
-  only in counted duration [reading]. This cost goes to choice (5), with the remedy that would remove it (on a paired
+  only in counted duration [reading]. This cost was weighed in choice (5), the surface's question 3, on which the user ruled the symmetric rule as
+  derived (the rulings log, 2026-12-13, 13:15, "B"); the remedy that would remove it (on a paired
   piece, the compared side's unreadable stretches left out of the analysis's value too, and the same classes, in the
-  same bars, not read in it), which is not adopted here (§C5.24). Both orientations are published, as M-S33 (c) requires. M-S33 (b)'s strict and acceptable crediting does not apply to
+  same bars, not read in it) is not adopted (§C5.24). Both orientations are published, as M-S33 (c) requires. M-S33 (b)'s strict and acceptable crediting does not apply to
   these values: their boundaries are read off the main reading (M-S52 (a)). For TAVERN this stands under OQ-M7, as every
   value from that pair does. For the chorale pairs (M-S34, role (1)) the values are formed with BCMH in the analysis's
   place against the native file (M-S33 (a)), and are declared as between two standards and on a reduction (M-S35 (c),
@@ -4883,9 +4975,9 @@ values is formed from the annotations searched so far.**
   denominator and the per-corpus breakdown, is applied at M-S52 (g) and at (e) above; convention 6, coverage-matched
   accuracy and correct abstention, is the source of M-S57 (b)'s two quantities [checked: lines 185 to 192, 203 to 207,
   225 to 242, read by the session started 06:53 on 2026-12-13].
-- *Source class.* Derived from M-S10, M-S19, M-S20 (b) as widened, and M-S31 to M-S38.
+- *Source class.* Derived from M-S10, M-S19, M-S20 (b) as widened and as narrowed by (b), and M-S31 to M-S38.
 - *Status.* Derived; checked by six fresh readers in turn, their findings answered and corrected where upheld
-  (§C5.24); not ratified.
+  (§C5.24); ratified (the rulings log, 2026-12-13, 13:15), (b) and (c) as ruled.
 - *Premise.* Chapter 4's rules apply to the values of M-S53 as (c) carries them over, value by value. **False-negative
   path:** a further rule of chapter 4, written for shares of duration, that does not carry over to a ratio or an
   overlap. (c) was checked against M-S33 (b) and (c) and M-S38 (a) to (c) by the fresh reader and the answers to its
@@ -4902,7 +4994,7 @@ values is formed from the annotations searched so far.**
 
 - **OQ-M20 (M-S56 (e), (f); M-S15; L2-S38).** Which outcome and which moments carry the claim that masses can be read as
   frequencies, and which outcome a reliability map is fitted to. Derived here: the acceptable outcome for the map, and
-  the claim read on the uncontested moments first. A choice for the user; it changes no algorithm of the analysis until
+  the claim read on the uncontested moments first. Answered as derived (the rulings log, 2026-12-13, 13:15); it changes no algorithm of the analysis until
   a map is fitted.
 - **OQ-M21 (M-S59 (a); L2-S40; the entry beside L2-S38).** On which pieces a reliability map is fitted, in particular
   whether its pieces are kept apart from the divisor's as the divisor's are kept apart from the weights', what form it
@@ -4912,7 +5004,7 @@ values is formed from the annotations searched so far.**
   same for the map. Forms a map could take with the held annotations are published: calibrators fitted with *"a single
   annotation per example (MCTS S=1)"* or with *"voted labels alone"* (LS-TS) [relayed: Tao and others 2026, PDF p. 1,
   checked at the paper by the session started 20:48 on 2026-12-12].
-  An L2 question for the user.
+  An L2 question for the user, carried open (the rulings log, 2026-12-13, 13:15).
 - **OQ-M22 (M-S54 (e); M-S55, premise; L2-S40).** Whether masses from different working spans can be pooled. L2-S40
   allows comparison within one working span's publication only. The tables of M-S55 test the pooling in the aggregate;
   whether they are also to be formed by kind of working span (its length, its number of rivals) is not decided here.
@@ -4922,16 +5014,20 @@ values is formed from the annotations searched so far.**
   direction, the log score and the two shares of duration it publishes beside them; of M-S56, the two means of (c); of
   M-S57, the mean masses of (c) and their difference, and the values of rival recall (d); of M-S58 (i), the calibration
   gap, the calibration gap of (e)'s table, the expected-count ratio, the mean difference of (h) and the boundary ratio published again over the counted
-  bars. The widening as ratified names agreement values; this
-  portion follows it, and so places the agreement at each declared coverage among the values that stop a fit; whether
-  the user wants a curve's points to stop a fit is put on the ratification surface [reading].
+  bars. Answered "not now" (the rulings log, 2026-12-13, 13:15, question 4, "B"): none
+  of these stops a fit, and the agreement at each declared coverage, though an agreement value by the widening's test
+  [reading], does not stop one either (M-S59 (b)); the curve may be made a stop value later, by a ruling, once comparing masses across
+  working spans is established (OQ-M22).
+  *Former wording of this sentence, kept:* "The widening as ratified names agreement values; this portion follows it,
+  and so places the agreement at each declared coverage among the values that stop a fit; whether the user wants a
+  curve's points to stop a fit is put on the ratification surface [reading]."
 - **OQ-M24 (M-S53 (e); L3-S30).** Whether the durations L3 publishes per phrase unit are graded per phrase unit where
   the ground truth writes phrase marks (DCML), using the units M-S47 matches. Not taken here.
 - **OQ-M25 (M-S58, the alternative not taken; L3-S31, L3-S34, L3-S35).** Whether Duc's fraction form of event
   reliability, which can be formed from the published masses once a per-position event mass is formed, is published
   beside M-S58's matched-event table. The at-least-one form (MD5-Q5-C54 (b)) needs whole readings and is not taken.
   Calibrating against several annotators' agreement (MD5-Q5-C51) needs more than one annotation of a piece, held only
-  for M-S34's pairs; it is recorded here and not taken. A choice that changes no algorithm.
+  for M-S34's pairs; it is recorded here and not taken. A choice that changes no algorithm; kept open (the rulings log, 2026-12-13, 13:15).
 - **OQ-M26 (M-S58 (a); M-S54 (d); L3-S28, L3-S32, L3-S34, L3-S35).** Two L3 questions. (1) Which reading of L3 holds
   for an L3 rival's mass given L2's principal reading: L3-S35's statement attaches the unaccounted remainder to the
   marginal mass, while the record beside it and L3-S34 can be read as covering both masses; and, if the remainder is
@@ -4940,17 +5036,20 @@ values is formed from the annotations searched so far.**
   under. (2) Which mass the
   continuo-grain figure carries and how it is formed: L3-S32 requires one, and L3-S28 reads the figure off L1's
   publication at every slice and not off an L2 span, so L3-S34 does not give it one; M-S54 (d) forms no table for it
-  until then. Either answer that adds to what L3 publishes is an L3 publication change, for the user.
-- **OQ-M27 (M-S52 (b), (d) (A); L3-S30, L3-S5 (iii); L2-S44).** Which of its five change classes L3-S30 publishes with
+  until then. Either answer that adds to what L3 publishes is an L3 publication change, for the user. (1) and (2) are carried, with
+  OQ-M27, as an owed L3 act with its own surface (the rulings log, 2026-12-13, 13:15).
+- **OQ-M27 (M-S52 (b); M-S58 (h); L3-S30, L3-S5 (iii); L2-S44).** Which of its five change classes L3-S30 publishes with
   a boundary where a span L2 publishes as *silent* begins or ends. L3-S30 does not state it: a silent span has no root
   (L3-S5 (iii)); no quality or inversion (M-S54 (a), this file's reading [checked: M-S54 (a), by the session started
   08:49 on 2026-12-13]); and which tonality it carries is left to the application (the note carried beside L2-S44's
   Ruling 2, marked unsettled (*"Left for the application, not ruled"*)). M-S52 (b) counts such a boundary in the values
-  for all boundaries. Under either of M-S52 (d)'s ways, no change class is read there on the analysis's side until this
+  for all boundaries. No change class is read there on the analysis's side until this
   question is answered, and the classes of a ground-truth boundary in the same bar are still read (M-S52 (b)); the
   answer decides whether the analysis's classes can then be read at these boundaries. An answer completes an L3
   statement, for the user. Added by the fourth correction; its citations and its point on way (A) by the fifth, that
-  point restated for both ways and the analysis's side only by the sixth [reading].
+  point restated for both ways and the analysis's side only by the sixth [reading]; way (A) removed with the ruling of 2026-12-13, 13:15 (*former wording, kept:* "Under
+  either of M-S52 (d)'s ways, no change class is read there").
+  Carried with OQ-M26 (1) and (2) as an owed L3 act with its own surface (the rulings log, 2026-12-13, 13:15).
 
 ### C5.22 Comparison with today's measurement design (written after the statements)
 
@@ -5191,7 +5290,9 @@ only the alternative writes one; in 2 the main reading writes a mark the alterna
 `census_alternatives_checks.py`, its output `census_alternatives_checks_2026_12_13.txt`, item C]. So ratified M-S47 (c)'s clause that the
 DCML reference's phrase marks *"carry no alternative"* is wider than the held tables. Its decision, positions graded
 strictly against the named annotation's main reading, is not changed by it, and M-S58 grades on it (§C5.19). The count
-and the clause go on the ratification surface; M-S47 is not edited here.
+and the clause go on the ratification surface; M-S47 is not edited here. *Ruled 2026-12-13, 13:15 (question 5, "B"):
+the clause reworded and the count published, entered in M-S47 (c) by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md`.*
 
 **Whether a third reader is needed.** The first correction (about 50 edits, 15 derived rules) drew 19 findings from
 the second reader, seven of them at rules the first answers had derived: findings 1, 2, 5, 8 and 12; finding 11 at
@@ -5435,4 +5536,6 @@ OQ-M27), with what they cite, and asked the five checks; or (2) the portion to t
 correction checked by the correcting sitting only. Whether a seventh round is worth its cost when the counts are not
 falling is a question about the checking process itself; it is left to the user and not decided here. *The user
 ruled (2), 2026-12-13, 09:21 (`records/cowork/rulings/cowork_rulings_log.md`): no seventh reader; the portion goes to
-the ratification surface.*
+the ratification surface.* *The surface was ruled 2026-12-13, 13:15 (the same log): question 1 "A2", questions 2
+to 5 "B", question 6 "A", the portion ratified; the rulings entered by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md`.*
