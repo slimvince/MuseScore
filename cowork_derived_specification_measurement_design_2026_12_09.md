@@ -204,7 +204,7 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **withheld mass at a moment** | One less the sum of the published value masses on any one axis at a moment, where below the top effort setting they may sum to less than one; published beside L2-S42's withheld total mass per span (statement M-S54 (c)). |
 | **mass bin, reliability table** | The bins of equal width into which the range from zero to one is cut, their number declared before the measurement runs and pinned with it; and, on one axis, per corpus, for each mass bin, the notated duration of the moments whose principal value mass falls in it, the number of works those moments come from, their mean principal value mass, weighted by duration, and their agreement share (M-S11), the outcome being M-S56's (statement M-S55 (a), (b)). |
 | **calibration gap** | The sum, over the bins, of the bin's share of the graded duration times the absolute difference between its agreement share and its mean mass (statement M-S55 (c)); in the matched-event table, with a bin's share of the events in place of its share of duration (statement M-S58 (b)). |
-| **log score** | The mean, weighted by duration, of the logarithm of the value mass given to the ground truth's value (under the acceptable outcome, of the mass on the recorded set), formed over the moments where that mass is not zero, the duration of the others being published as a share of its own (statement M-S55 (e)). |
+| **mean log mass** | The mean, weighted by duration, of the logarithm of the value mass given to the ground truth's value (under the acceptable outcome, of the mass on the recorded set), formed over the moments where that mass is not zero, the duration of the others being published as a share of its own (statement M-S55 (e)). |
 | **mass on the recorded set** | At a contested moment, on one axis, the sum of the value masses of the distinct values the recorded readings give on that axis (statement M-S56 (c)). |
 | **agreement at coverage** | On one axis, per corpus, the moments ordered by their principal value mass, highest first: for each of a declared set of coverages, the agreement share over that most-confident share of the duration, published as a curve. A coverage here is a share of the graded duration, distinct from convention 5's coverage, a count of pieces (statement M-S57 (a)). |
 | **rival recall** | Over the duration where the principal value disagrees with the ground truth's main reading: the share of that duration on which the main reading's value has a value mass above zero, the mean of that mass, and the share on which it is the highest value mass other than the principal value's; the same over the duration where the principal value agrees with no recorded reading (statement M-S57 (d)). |
@@ -982,13 +982,14 @@ phase (*"what exactly the graded measure is"*), as far as chapter 2 can.
   one) remains a mandatory comparison arm"*); this statement keeps it, because without it the comparison cannot show
   that the fitted weights add anything over the counted tables [reading: a derivation answering an L2 point left open;
   the user's to rule]. (d) Conventions 4, 9 and 10 [checked: lines 208 to 218, 272 to 313].
-- *What DP-P's figure is, checked at the paper.* `FRAMEWORK.md` DP-P cites a fit by likelihood *"measured at 12.2
-  against 19.6 on the metric actually wanted"* [checked: lines 1267 to 1271]. Those two values are BLEU on Och's
+- *What DP-P's figure is, checked at the paper.* `FRAMEWORK.md` DP-P cited, before the second gathered list of
+  2026-12-14, a fit by likelihood *"measured at 12.2 against 19.6 on the metric actually wanted"* [checked: lines
+  1267 to 1271 then; DP-P now stands at lines 1320 to 1324]. Those two values are BLEU on Och's
   development corpus, the corpus the weights were fitted on (Table 2, the rows MMI and BLEU); on the test corpus the
   same two criteria give 11.3 and 17.2 (Table 3) [checked: `och-2003-mert.pdf` pp. 6 and 7]. So DP-P's figures are
   fitted-and-self-measured, which #20 does not admit as a headline; the held-out pair supports the same direction. This
-  is the standing file's Owed item 4 (Och's development-corpus figure at DP-P, DP16 and L2-S38), now checked at the
-  paper; the wording fix belongs to that item, not to this file.
+  was the standing file's Owed item 4 (Och's development-corpus figure at DP-P, DP16 and L2-S38); the second gathered
+  list wrote the held-out pair into DP-P and L2-S38.
 - *Source class.* Ruled (L2-S38, D-352) for fitting to acceptable agreement; derived for the whole label, the arms and
   the watch on every axis.
 - *Status.* (a) Settled: ruled "A" by the user, 2026-12-09, 17:24 (the rulings log), the whole label's acceptable
@@ -3220,7 +3221,8 @@ reading, its naming scheme not chosen and every name UNESTABLISHED until measure
   of K025, which carries one shared division; whether the originals hold two divisions belongs to OQ-M7 [reading].
   *Counted on all 27 pairs* [checked: `census_tavern_pairs_chorales_2026_12_11.tsv`, parts 1 and 2, and
   `listing_tavern_pairs_2026_12_12.txt`, from `listing_tavern_pairs.py`, both beside the first census; the TAVERN paper,
-  Table 1, printed p. 729]. Each side writes 1,067 `||` and 1,110 `Form:` lines. In 23 pairs the two files carry the
+  Table 1, printed p. 729]. Each side, side A the `analysis.txt` files and side B the `analysis_B.txt` files, writes
+  1,067 `||` and 1,110 `Form:` lines. In 23 pairs the two files carry the
   same `||` and the same `Form:` lines at the same measures. In four (WoO 66, WoO 72, WoO 76 and K613) they differ: each
   side has 4 `||` the other lacks, each one measure from a `||` of the other side or with none there, and 2 `Form:`
   lines one measure from the other side's (*Variation 8 e* in WoO 72, *Variation 2 a* in WoO 76). Where both files place
@@ -3405,11 +3407,11 @@ no held RomanText annotation carries a cadence the measurement can read.**
   reading at L3's principal phrase ends (L3-S19). The place is graded whatever the type, so it is one value for every
   declared vocabulary [reading: L3-S10 publishes an arrival only where the span completes a cadential progression, so
   the arrivals are the analysis's cadences whatever any vocabulary calls them]. For this value the analysis's cadence is
-  defined as a published arrival. Two mismatches with the types are counted and published, not graded: an arrival that
-  Caplin's, Aldwell, Schachter and Cadwallader's and Illescas, Rizo and Iñesta's vocabularies all type as *none of
-  this vocabulary's types* (L3-S18); the DCML vocabulary never gives that answer at an arrival and is left out of
-  this count, and a phrase end that some vocabulary
-  types while no arrival is published there, if L3's rules allow one (finding 6 of §C5.18) [reading: the statements
+  defined as a published arrival. Two mismatches with the types are counted and published, not graded: (1) an arrival
+  that Caplin's, Aldwell, Schachter and Cadwallader's and Illescas, Rizo and Iñesta's vocabularies all type as *none of
+  this vocabulary's types* (L3-S18), the DCML vocabulary being left out of this count because it never gives that answer
+  at an arrival; and (2) a phrase end that some vocabulary types while no arrival is published there, if L3's rules
+  allow one (finding 6 of §C5.18) [reading: the statements
   read do not define when a span *"completes a cadential progression"*].
 - (b) *The ground truth's cadences.* Every DCML cadence label, with or without a chord, at the position of its label;
   a label on a row with no time value (27 in the held corpora) cannot be placed, and is left out and counted, as M-S16
@@ -3476,7 +3478,7 @@ analysis's type, with PAC and IAC merged in a share beside it; which of the anal
   sounding pitch, which only view (ii) reads, and view (ii) is *not yet validated* (L3-S17); the merged share shows how
   much of the type disagreement is that split. In those two vocabularies view (i) publishes no split (L3-S17, rule R4),
   so it is graded on the merged share only. Under the DCML vocabulary view (i) publishes a tonic chord at the
-  arrival as *DCML: authentic, bass on ^1* or *DCML: authentic, bass not on ^1*, which the merged share reads as
+  arrival as *DCML: authentic, bass on 1̂* or *DCML: authentic, bass not on 1̂*, which the merged share reads as
   the authentic type; DCML's view (i) is graded on the merged share only. Illescas, Rizo and Iñesta's *Perfect
   authentic* and *Imperfect* differ by
   the penultimate chord, not by the melody, and every type of theirs is computable in view (i) (L3-S17's third table).
@@ -3490,22 +3492,22 @@ analysis's type, with PAC and IAC merged in a share beside it; which of the anal
   242]: beside each share is published the share over the matched pairs where a type was computed, which with the
   count of declines is the key axis's form, so both forms' values are published whichever heads. The *type not
   computable* pairs are counted by reason, apart where the vocabulary's own rules leave the type not computable
-  (L3-S17's rules R3 to R5 [checked: the L3 specification, lines 787 to 796]) and where the analysis declined.
+  (L3-S17's rules R3 to R5 [checked: the L3 specification, lines 796 to 805]) and where the analysis declined.
 - (e) *Which of the analysis's types is compared.* **Ruled: way 1, with way 3 until it is applied (the rulings log,
   2026-12-11, 21:05); applied by the L3 act ruled 2026-12-12, 17:45, which declares the DCML vocabulary beside
   L3-S17.** Before that act no declared vocabulary was DCML's. Their definitions differ from DCML's on cases that
   occur: Caplin's authentic cadence
   needs a root-position dominant and tonic, so a close on an inverted tonic is never one of his authentic types (after a
-  root-position dominant, L3's table types it deceptive in view (ii) when the top degree is ^1 or ^3, *none* with
+  root-position dominant, L3's table types it deceptive in view (ii) when the top degree is 1̂ or 3̂, *none* with
   another top degree, and *type not computable* in view (i), by rule R4 [checked: L3 specification, Caplin's table and
-  R4]), while DCML's IAC covers a bass not closing on ^1; Illescas's *Perfect authentic* needs neither root position nor ^1 (rule R1's note);
+  R4]), while DCML's IAC covers a bass not closing on 1̂; Illescas's *Perfect authentic* needs neither root position nor 1̂ (rule R1's note);
   DCML's PC is defined by the bass, Aldwell, Schachter and Cadwallader's plagal by the chords (L3-S17's tables;
   the reference, lines 717 to 731) [checked]. Three ways:
   1. **A DCML vocabulary declared at L3** beside the three, its types written from the DCML reference under rules R1 to
      R6, the type compared by identity. The DCML reference is now a source read, which meets the condition OQ-L3-2's
      answer sets for declaring the two carried candidates, read here as a condition for any vocabulary [reading; the
      condition is stated for de Clercq's vocabulary and the Kostka and Payne convention only, L3 specification lines
-     1659 to 1661, checked]. Under 1 the type still depends on view (ii): DCML's PAC and IAC are defined by the *"upper
+     1720 to 1722, checked]. Under 1 the type still depends on view (ii): DCML's PAC and IAC are defined by the *"upper
      voice"*, which L3 reads only as the highest sounding pitch at the arrival, view (ii), *not yet validated*; and EC,
      *"groups forward"*, is no more computable from L3-S16's features than an evaded cadence is under rule R5 [reading;
      finding 14 of §C5.18]. This changes what L3 publishes (one more view), an L3 act by its own ruling and edit list; until it is applied, way 3 holds.
@@ -3513,9 +3515,9 @@ analysis's type, with PAC and IAC merged in a share beside it; which of the anal
      graded apart and none named the headline. The mapping is a table of this file's; where a type straddles two DCML
      types (Illescas's *Perfect authentic*), it is graded on the merged share only; where its place in DCML's six is
      itself a reading, the reading is written in the table and published with the figures (Illescas's *Subdominant half
-     cadence*, a close on II, IV, iv, VI or vi [checked: L3 specification line 848]: DCML's HC is *"Closing on V"*, while
+     cadence*, a close on II, IV, iv, VI or vi [checked: L3 specification line 859]: DCML's HC is *"Closing on V"*, while
      DCML's DC, *"Ultima not a tonic chord"*, covers it by its words [checked: lines 724 and 726] [reading]); where a theory's type falls on another DCML type
-     than the DCML definition gives (Caplin's *Deceptive* on V–I6 with ^1 or ^3 on top, in view (ii), which DCML's definition makes an IAC) [reading], the
+     than the DCML definition gives (Caplin's *Deceptive* on V–I6 with 1̂ or 3̂ on top, in view (ii), which DCML's definition makes an IAC) [reading], the
      disagreement is one of theory.
   3. **The place only**, the types published beside each matched pair as counts, and no type share, until 1 or 2.
 
@@ -3902,7 +3904,7 @@ full by the answers to the fresh reader's findings, with L2-S40 and L2-S41).
 `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md`: *boundary of the ground truth*,
 *change class* (M-S52); *boundary ratio*, *bar-count share*, *stretch between boundaries*, *duration overlap*,
 *metric-class overlap* (M-S53); *value mass*, *principal value mass*, *no value on this axis*, *withheld mass at a moment* (M-S54); *mass bin*,
-*reliability table*, *calibration gap*, *log score* (M-S55); *mass on the recorded set* (M-S56); *agreement at
+*reliability table*, *calibration gap*, *mean log mass* (M-S55); *mass on the recorded set* (M-S56); *agreement at
 coverage*, *rival recall* (M-S57); *matched-event reliability*, *expected-count ratio* (M-S58). *Span* in
 *span-rival* and *L2's spans* is L2's term (L2-S40), not §0's. *Mass*, *span-rival*, *principal reading*, *effort
 setting* and L2-S42's *withheld total mass per span* are terms of the L2 and L3 specifications, used in their sense
@@ -4149,7 +4151,7 @@ are, and where in the meter they stand: four values, published beside M-S13's an
   area (MD5-Q5-C17) and by the entropy of the kinds of harmonic rhythm (MD5-Q5-C14 to C16); in audio, by comparing
   average chord durations with the ground truth's (MD5-Q5-C18). The overlap is taken over the KL divergence because the
   divergence has no finite value where one side has a length the other lacks, which exact notated lengths make common
-  [reading: elementary; no source checked for how common]. A log score of durations (MD5-Q5-C19, C21 (c)) would need a
+  [reading: elementary; no source checked for how common]. An average log-probability of durations (MD5-Q5-C19, C21 (c)) would need a
   probability for each length of a stretch between boundaries, which the decided method does not publish. (d) L3-S30's
   defense gives the metric position of each change as *"the content harmonic rhythm adds to the span list"*, on a
   measured tendency of harmonic change to follow the metrical hierarchy [relayed: L3-S30's defense, carrying Temperley
@@ -4266,7 +4268,7 @@ value, formed from the published rivals as they are published; measuring it chan
 
 **M-S55. Reliability is measured over duration: the moments are sorted by the principal value mass into mass bins
 declared in advance, and in each bin the mean mass is set against the agreement share; the table is published, with a
-calibration gap and a log score.**
+calibration gap and a mean log mass.**
 - (a) *Mass bins.* The range from zero to one is cut into a fixed number of bins of equal width, declared before the
   measurement runs and pinned with it (#16).
 - (b) *The reliability table.* On one axis, per corpus, for each mass bin: the notated duration of the moments whose
@@ -4277,10 +4279,10 @@ calibration gap and a log score.**
 - (d) *The direction.* Beside it, the mean principal value mass over the whole graded duration less the agreement share
   over it: above zero, the masses run higher than the agreement. Beside it, the share of the graded duration on which
   the highest value mass exceeds the principal value mass [reading].
-- (e) *The log score* is the mean, weighted by duration, of the logarithm of the value mass given to the ground truth's
+- (e) *The mean log mass* is the mean, weighted by duration, of the logarithm of the value mass given to the ground truth's
   value (under the acceptable outcome, of the mass on the recorded set, M-S56 (c)). A moment where that mass is zero has
-  no logarithm: the duration of such moments is published as a share of its own, and the log score is formed over the
-  other moments and says so.
+  no logarithm: the duration of such moments is published as a share of its own, and the mean log mass is formed over the
+  other moments and says so. Published practice calls the same form the average log-probability (the defense below).
 - (f) *Per axis, per corpus, with its uncertainty.* Each value carries an uncertainty range from resampling as M-S18 (a)
   sets the unit. A bin's duration and number of works are on the table's face; no least amount is borrowed from
   elsewhere (M-S18 (d)).
@@ -4302,11 +4304,11 @@ calibration gap and a log score.**
   counted another way could not be set beside those values. (a) A different cut into bins gives a different gap
   [reading: elementary], so the cut is pinned and the table itself is published, from which a reader can form another.
   (e) L2's divisor is fitted *"to make the recorded readings as likely as possible, the masses of several recorded
-  acceptable readings counting together"* [checked: the entry beside L2-S38]; the log score on test pieces is a related
+  acceptable readings counting together"* [checked: the entry beside L2-S38]; the mean log mass on test pieces is a related
   quantity, per axis and per moment and not per whole reading, on music that helped fit nothing, which #20 requires
   before a fitted-and-self-measured value counts. Scoring a duration model by the average log-probability it gives the
   annotated chord durations is published practice in audio (*"we consider the average log-probability it assigns to a
-  chord duration"*) [checked: Korzeniowski and Widmer 2018, PDF p. 5, §4.3 *Duration Models*]; the log score carries
+  chord duration"*) [checked: Korzeniowski and Widmer 2018, PDF p. 5, §4.3 *Duration Models*]; the mean log mass carries
   that form over to the label's values. (f) Batch 33's benchmark-size folder bears here through M-S18 and adds no
   threshold: it says its own curves are not one [relayed: the batch's row].
 - *Source class.* Derived from M-S11 and M-S18 and the general practice of calibration measurement; the weighting by
@@ -4319,7 +4321,7 @@ calibration gap and a log score.**
   (e), OQ-M22). A second path: moments inside one piece are dependent (M-S18 (a)), so a bin fed by few works has a wide
   uncertainty range, which the table's count of works shows.
 - *Falsifier.* A calibration gap published without its table, its bins or its uncertainty range; a table whose agreement
-  column is not M-S11's share; a log score that leaves out zero-mass moments without publishing their duration; a table
+  column is not M-S11's share; a mean log mass that leaves out zero-mass moments without publishing their duration; a table
   published without the share of the graded duration on which the highest value mass exceeds the principal value mass.
 
 - Research. As M-S54.
@@ -4333,7 +4335,7 @@ outcomes and on the uncontested and the contested moments apart; no shares are a
 - (c) *The mass on the recorded set.* At a contested moment, on one axis, the sum of the value masses of the distinct
   values the recorded readings give on that axis. A moment is contested on an axis only where the recorded readings
   give more than one value on that axis [reading: M-S15 (a) read per axis, as §0's *contested moment* is]. Its mean over
-  the contested duration is published with the mean principal value mass there, and the log score under the acceptable
+  the contested duration is published with the mean principal value mass there, and the mean log mass under the acceptable
   outcome is formed from it (M-S55 (e)). Each of the two means carries an uncertainty range from resampling as M-S18 (a)
   sets the unit, as M-S55 (f) gives it [reading: #24; M-S56 has no other item on uncertainty].
 - (d) *No distribution is formed.* A value that compares the analysis's masses with a distribution of annotators'
@@ -4587,7 +4589,7 @@ weights".)
   test: it measures whether some published rival gives the annotation's value a mass above zero, not whether the
   analysis's published value agrees with the annotation [reading]. The matched shares of M-S58's table are cells of a
   table, one per mass bin, and the banner says tables stop nothing. The boundary ratio, the two overlaps, the tables,
-  the calibration gaps, the log scores, rival recall and the counts are reported beside them and stop nothing [reading:
+  the calibration gaps, the mean log masses, rival recall and the counts are reported beside them and stop nothing [reading:
   the widening names agreement values; whether a value of this portion that is not an agreement value should stop a fit
   is OQ-M23]. A fit after which a calibration gap rises beyond its uncertainty range is reported as a finding (#15).")
 - (c) *The ceiling of the harmonic rhythm.* The values of M-S53 are functions of the labels, so for each pair of M-S34
@@ -4683,7 +4685,7 @@ weights".)
 - **OQ-M23 (M-S59 (b); M-S20 (b) as widened).** Whether a value of this portion that is not an agreement value, and so
   stops nothing, should be able to stop the adoption of fitted weights. Those that carry an uncertainty range: of
   M-S53, the boundary ratio, the duration overlap and the metric-class overlap; of M-S55, the calibration gap, the
-  direction, the log score and the two shares of duration it publishes beside them; of M-S56, the two means of (c); of
+  direction, the mean log mass and the two shares of duration it publishes beside them; of M-S56, the two means of (c); of
   M-S57, the mean masses of (c) and their difference, and the values of rival recall (d); of M-S58 (i), the calibration
   gap, the calibration gap of (e)'s table, the expected-count ratio, the mean difference of (h) and the boundary ratio published again over the counted
   bars. Answered "not now" (the rulings log, 2026-12-13, 13:15, question 4, "B"): none
@@ -5454,7 +5456,7 @@ conditional on an L2 reading, no silent re-ranking), have a counterpart only whe
 | Permissible-segment survival (line 78) | None. For the decided method, whose search keeps every reading up to a bound that cannot discard one that could exceed a kept reading (L2-S36), it comes down to whether a ground-truth span could be a span of a reading: its edges among L1's change points (M-S30 (b); M-S64 (a)) and its label one the analysis's vocabulary can write; and, below the top effort setting, whether that span-rival is published or withheld as recomputable (L2-S42), the measurement seeing only published rivals (M-S54 (a)) [reading]; no value of chapters 2 to 6 states that apart [reading] | No counterpart (OQ-M29). For an arm that filters, it needs the arm's searched candidates published, and is defined with that arm |
 | Illegal-factor rate; consistency of root, key and degree (line 79) | Properties of the analysis's own output, not graded against the ground truth (M-S1); where a B-statement states one (the symbol against its tonality and degree), M-S22 checks it | Counterpart where a B-statement states it [reading]; otherwise defined with the arm that could publish an inconsistent combination |
 | Seam-account accuracy (line 79) | The cadential six-four (M-S26): strict as written, acceptable under either of L2-S29's two readings | Counterpart defined differently: the research's *seam* (the comparison file, T24: one reading carrying both the surface chord and its function) is, in our L2, two rival readings [relayed: T24] |
-| Calibration: negative log-likelihood, Brier score, adaptive-bin calibration error, reliability plot, on passage readings (line 80) | M-S54 to M-S57: per axis and per moment, over duration; the log score, the calibration gap over bins of equal width, the reliability table | Counterpart defined differently: per moment, not per passage; bins of equal width; no Brier score. The protocol's thresholds are not adopted (M-S65 (e)), and calibration values stop nothing (M-S59 (b)) |
+| Calibration: negative log-likelihood, Brier score, adaptive-bin calibration error, reliability plot, on passage readings (line 80) | M-S54 to M-S57: per axis and per moment, over duration; the mean log mass, the calibration gap over bins of equal width, the reliability table | Counterpart defined differently: per moment, not per passage; bins of equal width; no Brier score. The protocol's thresholds are not adopted (M-S65 (e)), and calibration values stop nothing (M-S59 (b)) |
 | Retained tail mass (line 81) | The withheld mass at a moment and L2-S42's withheld total mass per span (M-S54 (c)) | Counterpart |
 | n-best diversity; precision of merging equivalent readings (line 81) | None | Not graded against the ground truth: properties of the output |
 | Portfolio values: cross-method top-*k* coverage, Brier score and calibration error, selective-risk curve (line 82) | M-S62: the routes' principal readings by the shares, their masses by M-S54 to M-S57 | Counterpart defined differently, dormant (M-S62 (e)): calibration as the calibration row has it, with no Brier score; top-*k* coverage has none (OQ-M28); the selective-risk curve, agreement at coverage (M-S57 (a)), per moment and not per passage [reading] |

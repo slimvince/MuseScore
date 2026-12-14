@@ -390,9 +390,10 @@ only for input this analysis does not take:**
   system reports an unsolved circularity between meter and harmony as a result. [FACT.] Here the time
   signature, the bar lines and the beat positions are read. Metrical **strength** remains a derived
   covariate.
-- **Voice membership is given.** One reference system proposed a per-voice dependency and could not
-  add it, because it would have required voice separation first. [FACT.] Here the voices are in the
-  file, so voice-leading evidence is available without a voice-separation stage.
+- **Voice membership is given.** One reference system began without voices, because MIDI input is often
+  unvoiced, and proposed a per-voice model that assumes voiced data, from the source or from an automatic
+  voice separation. [FACT.] Here the voices are in the file, so voice-leading evidence is available
+  without a voice-separation stage.
 
 - Research. Confirmation: N-3, N-296. Our current method rules otherwise, unmeasured: P-M0 (a), L2-15, S6 (b), N-11, N-14, N-15, N-76.
 
@@ -611,12 +612,13 @@ specification**, derived inside this charter.
 mechanisms:**
 
 - **The coupling between tonality and chord is a cost, never a veto.** This is the one place the
-  literature reports both signs. One study measured joint estimation beating separate estimation;
-  another reports the opposite for its own system — *"an incorrect chord selected may discard the
-  correct key (and vice versa) … adding a compatibility between chords and keys has led to a decrease
-  of accuracy."* [FACT — both.] The systems differ in how the coupling is expressed: a soft distance
-  inside a scored path, against a hard compatibility constraint. **A hard constraint lets one wrong
-  answer delete the other question's right one.** Stated generally: a reading-shaped evidence producer
+  literature reports both signs, and one study reports both for its own system: estimating chord and key
+  jointly beat estimating either alone, and adding a hard compatibility between them lowered the accuracy
+  — *"an incorrect chord selected may discard the correct key (and vice versa) … adding a compatibility
+  between chords and keys has led to a decrease of accuracy."* [FACT — both.] The two results differ in
+  how the coupling is expressed: a soft distance inside a scored path, against a hard compatibility
+  constraint. **A hard constraint lets one wrong answer delete the other question's right one.** Stated
+  generally: a reading-shaped evidence producer
   is a score and never a constraint.
 - **The rule that admits a candidate to the search is part of this layer's specification and carries
   its own defense.** A rule that decides which readings a span may even consider bounds every claim
@@ -1304,10 +1306,11 @@ states which label is emitted. Appendix A item 4.)*
 **NONE CHOSEN — underived: open, and deliberately not foreclosed.** For it: a recursive grammar
 represents something a flat sequence cannot — the same surface chords functioning simultaneously as a
 tonic phrase in one tonality and a dominant phrase in another — with tree accuracy 45.95% against
-39.43% for a non-transposition-tied grammar and under 10% for a right-branching baseline. Against it:
-tree models are harder to optimise and *often perform no better* than latent-category sequence models of
-matched size, and induced categories correspond to textbook harmonic functions only while the models
-are small. [FACT — both.] **The decomposition neither adopts a hierarchy nor forecloses one**: what
+39.43% for a non-transposition-tied grammar and under 10% for a right-branching baseline (Harasim and
+colleagues). Against it: tree models are harder to optimize and performed at most as well as, and often
+worse than, latent-category sequence models of matched size, and the induced categories often correspond
+to textbook harmonic functions when the models are small (Tsushima and colleagues). [FACT — both.] **The
+decomposition neither adopts a hierarchy nor forecloses one**: what
 chord follows what is inside L2's charter, and a grammar is one way to answer it. *The falsifier:* a
 tree model beating a matched-capacity sequence model on this repertoire's ground truth, measured on the
 same corpus and the same axis.
@@ -1317,8 +1320,8 @@ same corpus and the same axis.
 **DP-P — How are the terms of L2's score combined and fitted?**
 **NOT DECIDED HERE — detail specification and measurement design.** Named because it is a real design
 point rather than an implementation detail: fitting combination weights by likelihood was measured at
-12.2 against 19.6 on the metric actually wanted, when the weights were instead fitted to that metric.
-[FACT.]
+11.3 against 17.2 on the metric actually wanted, on test data that helped fit nothing, when the weights
+were instead fitted to that metric (12.2 against 19.6 on the data the weights were fitted on). [FACT.]
 
 **DP-Q — May the analysis decline to read a span at all?**
 **NONE CHOSEN — underived: open.** Some published schemas carry a no-chord label and a no-cadence
@@ -1570,8 +1573,9 @@ could not be read where it was cited.
   the half cadence that is why only the cues sit upstream.
 - **The multi-task lineage**, for what an analysis must publish — and, in its own measured pathologies,
   for why the deciding must not be divided the same way.
-- **The annotation-agreement literature**, for the per-axis ordering of what is decidable; and for the
-  finding that automatic systems now score above human-human agreement.
+- **The annotation-agreement literature**, for the per-axis ordering of what is decidable; and for one
+  study of popular-music audio in which the automatic systems it evaluated scored above the
+  annotator-pairwise agreement that study measured (DP-K).
 - **The ground truth read at the object** — three chorales, five analyses, one score — for what a
   harmonic analysis actually is: the sparse onset-anchored stream, the inline tonality, the phrase
   boundary distinct from the harmonic one, the published alternative that differs in its number of
