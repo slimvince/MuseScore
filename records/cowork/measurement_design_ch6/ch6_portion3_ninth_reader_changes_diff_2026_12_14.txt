@@ -1,0 +1,245 @@
+diff --git a/bc08338ecb b/ddc9a1af3b
+index bc08338ecb..ddc9a1af3b 100644
+--- a/bc08338ecb
++++ b/ddc9a1af3b
+@@ -6906,8 +6906,12 @@ pin holds as many entries as Table 1 counts, in the other nine it holds more, 29
+ folders Table 1 does not list hold no entry [checked: a script over the clone's objects at the pin that reads every
+ annotation file with `git show`, its counts per folder equal to those of Academia's census output; the paper, PDF p. 2,
+ Table 1, a count printed in parentheses read as the `.min` subtype's, the twenty counts so read summing to 244]. Each of
+-the 865 files holds the fields `instances`, `piece` and `schema` and no other, so none names an annotator or a date
+-[checked: the same script]. The clone holds that one commit only, a merge made under the name of the paper's first
++the 865 files holds the fields `instances`, `piece` and `schema` and no other [checked: the same script]. Every `piece`
++value is the letter K and two numbers joined by a hyphen; every `schema` value is a variant's name, words and a number
++joined by points; and every value inside the instance lists, nested as a list of stages each holding a list, is the
++word *note* followed by a number, five stages holding none; so no file names an annotator or a date [checked: a script
++over the same objects that read every value in the 865 files and gave its form, in the sitting answering the eighth
++reader]. The clone holds that one commit only, a merge made under the name of the paper's first
+ author [checked: `git rev-list --count` and `git log` in the clone; `.git/shallow` is present]. So which entries of the
+ pin the paper counts, and who made those it does not count, is not recorded in what is held;
+ §C6.17's question (4) asks whether the outgoing design's counts of the schema instances, at the pin and at the paper's
+@@ -6916,16 +6920,32 @@ the authors' account, so that record is admitted under M-S1. For the schema anno
+ names the analysts of the entries it counts, so those entries are a published human annotation that meets M-S9 (a)
+ through its corpus's publication; the publication does not reach an entry the pin holds beyond them, and the
+ annotation files name no analyst. M-S9 (a) is therefore read for this record entry by entry [reading; the user's to
+-correct]: an entry enters a value of M-S74 (c) only if the build shows that the publication counts it, or finds its
+-analyst named in the repository's own record. How the build shows it, and the object it reads, are declared and pinned
+-before the measurement runs (#16); the repository's history is not held, the clone being shallow, and is fetched whole
+-and pinned if the build reads it. A commit's author alone is not read as naming an entry's analyst in M-S9 (a)'s
++correct]: an entry enters a value of M-S74 (c) only if it is shown to be one the publication counts, or its analyst is
++named in the annotation's own record, the object M-S9 (a) names. The publication lists no entry: it gives a count for
++each subtype and says that the complete dataset is on GitHub [checked: the paper, PDF pp. 2 and 3, Table 1 and §3.2].
++So a count at the pin equal to Table 1's does not show that the pin's entries in that subtype are the ones the paper
++counts, equal counts not showing the same entries [reading]. An entry is shown to be one the publication counts only
++where the build finds, in the repository's history, a state made no later than the publication's date whose counts
++equal Table 1's in each of the twenty subtypes, with no entry outside them, and finds the same entry in that state, the
++same notes selected for the same variant in the same piece's file; that state is then read as the dataset the paper
++counts, which the paper does not itself say [reading; the user's to correct]. Where no such state is found, no entry is
++shown to be counted. The method and the objects the build reads are declared and pinned before the measurement runs
++(#16); the repository's history is not held, the clone being shallow, and is fetched whole and pinned if the build
++reads it. A commit's author alone is not read as naming an entry's analyst in M-S9 (a)'s
+ sense: a commit records who committed, and the clone's instructions, which tell each annotator to commit and push the
+ files the app gives them under an account of their own, are instructions and not a record that each entry was
+ committed by the person who made it [reading; the user's to correct] [checked: the clone's `doc/Annotation.md`, lines
+-8 to 9 and 26 to 36 of the copy written out beside the findings]. The entries not admitted
+-are left out of every value of M-S74 (c), counted and published (convention 5); if no entry is admitted, no value is
+-formed against the record. The held clone's own documentation is instructions to annotators, not a
++8 to 9 and 26 to 36 of the copy written out beside the findings]. The annotation's own record is read here as the
++entry's file and what is recorded with that file, not a name found elsewhere in the repository, such as a list of
++contributors or its documentation [reading; the user's to correct]. At the pin the files name no analyst and a commit
++is not read as naming one, so no entry is admitted by its analyst unless the build finds one named in such a record,
++declared and pinned as above. The entries not admitted are graded in no value of M-S74
++(c), counted and published (convention 5); if no entry is admitted, no value is formed against the record. An entry
++not admitted is still a place where the annotation may mark an instance, and, like a movement without a file, it is no
++evidence that the analysis's instance there is false: so an instance of the analysis that the matching pairs with such
++an entry counts in precision neither as matched nor as unmatched, the matching for precision being run over the
++admitted and the not-admitted entries together, and those instances are counted and published (M-S74 (c)) [reading;
++the user's to correct]. The held clone's own documentation is instructions to annotators, not a
+ record of how each entry was made: it tells them to annotate in the schema annotation app following the annotation
+ manual, lists precomputed suggestions among their input files, and has them commit the files the app gives them
+ [checked: the clone's `doc/Annotation.md` and `doc/Internal.md`, read at commit `76f810a1a5…` with `git show`]. The two
+@@ -7040,7 +7060,9 @@ pin, clause (i) beside S-53 of the L0/L1 specification and, in MuseScore's code,
+ (§C6.18); and the sitting answering the seventh read row 2's p. 92 (`docs/research_papers/PearceMW08.pdf`) for Simple
+ Picker's printed threshold, the axis specification's definition of Simple Picker, clauses (ii) to (vi) beside S-53,
+ Table 1 of the Finkensiep paper, every annotation file of the held schema clone at its pin by script, Academia's census
+-output whole, and `note.h` and `note.cpp` in MuseScore's code (§C6.18). The comparison with today's measurement design is written after the statements (§C6.16).
++output whole, and `note.h` and `note.cpp` in MuseScore's code (§C6.18); and the sitting answering the eighth read row
++2's p. 92 at the page image, MP-3 (c), `FRAMEWORK.md` C-8 and the six clauses beside S-53, and every value in the held
++schema clone's annotation files at its pin by script (§C6.18). The comparison with today's measurement design is written after the statements (§C6.16).
+ 
+ ### C6.14 The statements of the voice-leading portion
+ 
+@@ -7145,7 +7167,7 @@ slices and have no held ground truth.**
+   is followed beyond the ruling's two routes.
+ - *Source class.* Derived from Ruling 1 of the group D record, the ruling of 2026-07-04 as relayed, PW-1 to PW-4, VC-1,
+   VC-2, shape statements 6 and 7, and M-S1, M-S10, M-S18, M-S19, M-S44 (f); the sources marked.
+-- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
++- *Status.* Derived; checked by eight fresh readers in turn and corrected (§C6.18), a ninth reader owed; not ratified.
+ - *Premise.* A listed departure is an instance of the rule the rule set states for consecutive fifths and octaves.
+   **False-negative path:** a list's definition differs from the rule's (contrary motion counted; a consecutive across a
+   phrase's end that the textbook may let pass). A listed departure the rule does not name is then a difference of
+@@ -7223,7 +7245,7 @@ chosen on development pieces and stopped or not on test pieces, with no prior ef
+   to one fact, as the ruling's *"any axis fact"* asks for each.
+ - *Source class.* Derived from Rulings 1 and 2 of the group A record, MP-6, PW-1, PW-2, VC-1, shape statement 6 and
+   L2-S24, and from M-S13, M-S18 to M-S21, M-S28, M-S44, M-S43, M-S45, M-S47 to M-S60, and chapter 5's banner.
+-- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
++- *Status.* Derived; checked by eight fresh readers in turn and corrected (§C6.18), a ninth reader owed; not ratified.
+ - *Premise.* A gain from a fact on test pieces of the held corpora is a gain of reading the fact, not of the extra
+   capacity the term adds. **False-negative path:** a term that fits noise on the fit pieces and wins on the development
+   pieces by chance. The test pieces, graded once, catch a gain that does not carry over (#20), and the capacity budget
+@@ -7307,7 +7329,7 @@ measured for them; MP-5's highest-note rival is compared the same way once its i
+   brief [relayed]), so the comparison is this file's.
+ - *Source class.* Derived from Rulings 1 to 3 of the group A record, L2-S24 with the entries beside it, MP-5, D-389 as
+   ruled there, M-S71, `FRAMEWORK.md` §8.7, and M-S9, M-S10, M-S18, M-S24, M-S45; the sources marked.
+-- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
++- *Status.* Derived; checked by eight fresh readers in turn and corrected (§C6.18), a ninth reader owed; not ratified.
+ - *Premise.* The links to the preceding and the next note of a note's stream that a stream method supplies are the
+   links the elaboration term needs. **False-negative path:** streams whose lines differ from the lines an annotator
+   heard while their links still mark elaborations correctly, or the reverse; the stream diagnostic of (d), where held, shows the first apart from the
+@@ -7364,7 +7386,7 @@ baseline, and with no ceiling.**
+   texture beyond raw percentages on two orchestral pieces with the authors as annotators (MD6-Q4-C32 to C38 [relayed]).
+ - *Source class.* Derived from Ruling 1 of the group B record, Ruling 1 of the group A record, VC-2, M-S71, M-S72, and
+   M-S10, M-S18, M-S19, M-S32; the sources marked.
+-- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
++- *Status.* Derived; checked by eight fresh readers in turn and corrected (§C6.18), a ninth reader owed; not ratified.
+ - *Premise.* A texture judgment that helps a reading helps it on the corpora graded. **False-negative path:** a judgment
+   that helps only in a texture the held corpora hold little of; M-S71's values per corpus show where a gain lies, and a
+   corpus with too few works to show a difference says so (M-S18 (d)).
+@@ -7431,7 +7453,13 @@ their computation, and the stand-in by its coverage.**
+   stated with its reasons and pinned before the measurement runs, as (c)'s schema map is, and it fixes both: where each
+   working span starts and ends, and, for a position that lies in more than one publication, the one publication that
+   grades it. This statement prefers no placement and no publication, no ground for a preference being recorded; it
+-  fixes what the rule may read [reading]. The rule reads no label of the ground truth. Of what the analysis holds or
++  fixes what the rule may read [reading]. In a graded run the working spans are the ones the rule places and no
++  other: in use a layer needing more music requests an extension of the loaded music (`FRAMEWORK.md` C-8), and the
++  decision to enlarge, the increment and the stop test belong to the requester, not to L0 or L1 (clause (v) beside
++  S-53), so an extended span's end would be set by what that layer computes, which the rule may not read (below). So in
++  a graded run no request to extend a working span is served, and the requests made are counted and published for each
++  span; clause (v) divides the decision between the requester and L0 and L1, and whether a graded run serves a request
++  is the measurement's [reading; the user's to correct]. The rule reads no label of the ground truth. Of what the analysis holds or
+   publishes, at any layer from L0's record up, it reads two positions only, where the record starts and where it ends
+   (the record's own start and end, which clause (vi) beside S-53 of the L0/L1 specification names); it reads no note,
+   rest, bar line or other event or mark of the record, and nothing a layer computes from them. So an edge of a working
+@@ -7465,19 +7493,31 @@ their computation, and the stand-in by its coverage.**
+   `docs/research_papers/PearceMW08.pdf`, p. 92, at the text layer and the page image; in the paper's text layer the
+   symbol *w_i* occurs in that formula only, and *weight* after it once, on another matter; MP-3 (c); the axis
+   specification's table of terms, *Simple Picker*] [reading: *S̄_w* is the weighted mean that the threshold's last term
+-  prints; the paper does not say so in words]. So the form of the spread is fixed, by row 2's print, and the weights
+-  are fixed by nothing read here; with them unfixed the threshold has no fixed value at any strength. Two things more
+-  are unfixed: the test at the voice's first strength in a working span, which has no earlier strength, and whether
++  prints; the paper does not say so in words]. The printed spread is not the weighted standard deviation the words
++  name, *√(Σ w_i (S_i − S̄_w)² / Σ w_i)*, unless every weight is the same: it subtracts the weighted mean from the
++  weighted strength *w_i S_i*, so its value changes when every weight is multiplied by one number, and the weighted
++  standard deviation's value does not [checked: the formula as printed, at the page image]. Row 2's words and MP-3 (c)'s
++  (*"k weighted standard deviations above the weighted mean"*) name the second; row 2's print is the first; nothing
++  read here says which governs. So the form of the spread is not fixed [reading]. Nor are the weights: the page does
++  not define *"linearly weighted"*. Its common reading, as in a linearly weighted mean, is weights that change linearly
++  with a note's position; that limits their form, a slope of zero, every weight the same, being such a form, but fixes
++  neither the slope, nor its sign, nor, for the printed spread, the weights' scale; whether the authors' phrase admits a
++  slope of zero is not settled by the page [reading; the user's to correct]. With the form and the weights unfixed, the
++  threshold has no fixed value at any strength. Two things more are unfixed: the test at the voice's first strength in a working span, which has no earlier strength, and whether
+   *the voice's earlier strengths* reach back before a working span other than a piece's first, strengths being
+   normalized over the working span (MP-2) [checked: MP-2, *Statement*; MP-3 (c)]. What an implementation does where
+-  MP-3 fixes no answer (the outcome of the local-peak test at those two onsets, the picker's weights, its outcome at a
+-  voice's first strength, and how far back the earlier strengths reach) is the implementation's rule until MP-3 decides
+-  it, and its outcomes enter the values. So for a graded run that rule is declared and pinned before the measurement
+-  runs, as the working spans are, published with the values and not changed after they are seen [reading]. In the check
++  MP-3 fixes no answer (the outcome of the local-peak test at those two onsets, the form of the picker's spread, its
++  weights, its outcome at a voice's first strength, and how far back the earlier strengths reach) is the
++  implementation's rule until MP-3 decides it, and its outcomes enter the values. So for a graded run that rule is
++  declared and pinned before the measurement runs, as the working spans are, published with the values and not changed
++  after they are seen [reading]. Within it, the spread is one of the two forms above, the rule saying which, and the
++  weights are a linear function of a note's position among the notes before *n*, the rule stating the function's
++  constant term and slope and saying whether the slope is zero, so that what it publishes stays within what row 2's
++  page prints or names for Simple Picker [reading; the user's to correct]. In the check
+   on hand-worked cases the expected answer is MP-3's where MP-3 fixes one, and the pinned rule's where it fixes none;
+   there the check shows that the implementation computes its declared rule, not that the rule is MP-3's [reading]. The
+   analysis's candidates at the two onsets where the local-peak test has no answer are counted and published; every
+-  principal boundary and every rival rests on the pinned rule through the picker's weights, and each value of (b) is
++  principal boundary and every rival rests on the pinned rule through the picker's spread and weights, and each value of (b) is
+   published as resting on it [reading]. MP-3's own falsifier tests one
+   direction of each, a published candidate that is not a local peak and a principal boundary that fails the test, and
+   would pass a computation that drops boundaries [checked: MP-2, *Statement*; MP-3 (b) to (d) and *Falsifier*; MP-5]
+@@ -7490,8 +7530,8 @@ their computation, and the stand-in by its coverage.**
+   boundaries [reading].
+ - (c) *Stock-pattern instances.* Graded against the DCML schema annotations of the Mozart sonatas, held at
+   `corpora/annot/schema_annotation_data` at commit `76f810a1a5…` [relayed: Batch 37, checked there]. The entries that
+-  enter are those §C6.13 admits under M-S9 (a), read entry by entry; the others are left out of every value here,
+-  counted and published. An annotated
++  enter are those §C6.13 admits under M-S9 (a), read entry by entry; the others are graded in no value here, counted
++  and published, and an instance of the analysis paired with one of them counts in precision neither way (below). An annotated
+   instance is a run of stages, each holding one note per voice of a two-voice prototype; an instance may hold over or
+   miss a repeated note, or merge two voices into one note [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`,
+   p. 2]; and the annotators select the notes of the prototype's stages, preferring notes connected in one register
+@@ -7516,7 +7556,12 @@ their computation, and the stand-in by its coverage.**
+   annotated instances whose stages are on the outer lines and for those with a deviation, so that the misses SP-4's
+   tolerant-matching gap declares are seen apart (Batch 37, row MD6-Q5, points (a) and (b)). Precision for a schema is
+   formed only over movements for which its annotation holds a file, a missing file not being evidence that a movement
+-  holds no instance (MD6-Q5-C66, Academia's census [relayed]; reproduced on our clone before it carries load, #19). No
++  holds no instance (MD6-Q5-C66, Academia's census [relayed]; reproduced on our clone before it carries load, #19).
++  For the same reason, an entry §C6.13 does not admit being no evidence about the instance at its place, precision's
++  matching is run over the admitted and the not-admitted entries together: an instance of the analysis paired with an
++  admitted entry is matched, one paired with an entry not admitted counts neither as matched nor as unmatched, and
++  those instances are counted and published; recall and recall over stages are formed over the admitted entries alone
++  [reading; the user's to correct]. No
+   agreement between annotators on these instances is published (MD6-Q5's answer in brief [relayed]), so every value
+   carries M-S10's bound and SP-6's condition that the annotation's agreement be measured is not met; and every value,
+   precision and recall alike, carries §C6.13's bound on the schema annotations, that they are not shown to be
+@@ -7548,7 +7593,7 @@ their computation, and the stand-in by its coverage.**
+   specification's S-53 with the clauses beside it, row 2's p. 92 for Simple Picker's threshold, MuseScore's code for
+   how a chord carries its duration, and M-S1, M-S9, M-S10, M-S19, M-S28, M-S47, M-S54, M-S70, M-S71, M-S72; the sources
+   marked.
+-- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
++- *Status.* Derived; checked by eight fresh readers in turn and corrected (§C6.18), a ninth reader owed; not ratified.
+ - *Premise.* (b) The position of a phrase beginning in the ground truth is the onset of that phrase's first note in the
+   voice. **False-negative path:** a DCML `{` stands at the position of the label that carries it, and a label stands
+   at the moment its chord starts (M-S47 (b); §0, *annotation*), so a phrase that opens with an upbeat under the previous label's
+@@ -7567,11 +7612,13 @@ their computation, and the stand-in by its coverage.**
+   boundaries graded are those the graded runs' working spans give. **False-negative path:** in use the analysis runs on
+   the user's selection, extended at a layer's request (`FRAMEWORK.md` C-8), and a caller may pass a span that an
+   earlier L2 run computed (the L0/L1 specification, S-53, *Not falsified by*), so a working span in use need not be any
+-  graded run's. The strengths, candidates and principal boundaries can then differ from those graded anywhere in the
+-  span, not only near its start: each quantity's strengths are normalized over the working span (MP-2), and the picker
+-  reads the voice's earlier strengths (MP-3 (c)). The published count of beginnings the working-span rule leaves out
+-  shows how many ground-truth beginnings fall at span starts in the graded runs; it does not show this difference,
+-  which is not measured. (c) An annotated
++  graded run's, and a graded run serves no request to extend (above). The strengths, candidates and principal
++  boundaries can then differ from those graded anywhere in the span, not only near its start: each quantity's
++  strengths are normalized over the working span (MP-2), and the picker reads the voice's earlier strengths (MP-3 (c)).
++  The published count of beginnings the working-span rule leaves out shows how many ground-truth beginnings fall at or
++  before a voice's first onset in a working span of the graded runs, and the published count of requests to extend
++  shows how often a graded run's layer asked for more music than it was given; neither shows this difference, which is
++  not measured. (c) An annotated
+   instance's stage positions locate the stages SP-4 would match. **False-negative path:** a stage
+   whose annotated notes begin before the window SP-4 places it in (an anticipation in one voice), or a stage spread over
+   two of L2's spans (SP-4's premise); the signed offsets at each stage, published per tolerance, show it.
+@@ -7584,12 +7631,15 @@ their computation, and the stand-in by its coverage.**
+   beginning counted at or before the voice's first onset in the working span whose publication grades it; working spans
+   placed, or a position lying in more than one publication given to one, by a rule that reads a label of the ground
+   truth, or anything of the record beyond where it starts and ends, or anything a layer computes, or that names a file,
+-  or that is fixed after values are seen; the phrase beginnings left out by (b)'s
++  or that is fixed after values are seen; a request to extend a working span served in a graded run, or the requests
++  not counted and published; the phrase beginnings left out by (b)'s
+   first-beginning and working-span rules not counted and published; the implementation's rule where MP-3 fixes no
+-  answer, the picker's weights among it, not declared and pinned before the measurement runs, or changed after values
+-  are seen, or a value of (b) published without it; the candidates at the two onsets where the local-peak test has no
+-  answer not counted and published; an entry of the schema record graded that §C6.13 does not admit under M-S9 (a), or
+-  the entries left out not counted and published; a movement written in several notated voices graded, or the
++  answer, the picker's spread and weights among it, not declared and pinned before the measurement runs, or changed
++  after values are seen, or a value of (b) published without it; a spread pinned in neither of the two forms (b) names,
++  or weights pinned that are not a linear function of a note's position; the candidates at the two onsets where the
++  local-peak test has no answer not counted and published; an entry of the schema record graded that §C6.13 does not
++  admit under M-S9 (a), or the entries left out not counted and published; an instance of the analysis paired with an
++  entry not admitted counted as unmatched in precision, or those instances not counted and published; a movement written in several notated voices graded, or the
+   values over the movements in which the voice sounds one note at every onset published in place of those over all
+   entering movements; the entry rule for the Bach solo movements changed after their files are read; a boundary value
+   used before the strengths and the selection are checked on hand-worked cases; the rivals of SP-4 pooled with the
+@@ -7724,7 +7774,8 @@ Neuwirth, Finkensiep and Rohrmeier chapter's account, and so not shown to be ind
+ recall against the list as a recall over the query's reach, and every value against the schema annotations with the
+ bound that they are not shown to be independent of an algorithm [reading]. Convention 5's coverage denominator and per-corpus breakdown are applied at M-S70 (b) (a listed
+ departure the held score lacks is counted and published), M-S72 (b), and M-S74 (c) (precision only over the movements
+-whose annotation holds a file). Convention 6, coverage-matched accuracy and correct abstention, has nothing to grade in
++whose annotation holds a file; the schema entries not admitted, and the instances of the analysis paired with them,
++counted and published). Convention 6, coverage-matched accuracy and correct abstention, has nothing to grade in
+ the stand-in of M-S74 (e): the stand-in marks where no method has been decided, not a case the analysis declined
+ [reading]. Convention 7 reaches M-S71 through M-S21, which reading 2 of §C6.13 applies. Convention 9 binds a fact read
+ by L2 that moves where L2 changes key: M-S28 (h) judges such a change on M-S28 (b) to (g) and never on the local-key

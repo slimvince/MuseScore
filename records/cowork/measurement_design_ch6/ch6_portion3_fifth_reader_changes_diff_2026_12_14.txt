@@ -1,0 +1,198 @@
+diff --git a/3b0912c1fc b/50dc34d850
+index 3b0912c1fc..50dc34d850 100644
+--- a/3b0912c1fc
++++ b/50dc34d850
+@@ -6887,17 +6887,21 @@ truth* also cover a published human record of a fact that is not a Roman numeral
+ a schema instance, a texture or voice label), M-S1 and M-S9 applied to it as to an annotation [reading: as chapter 5
+ does for a corpus marking each note's role, M-S44 (d)]. Two of these records were made with a program's help.
+ Fitsioris and Conklin's list is the authors' judgment over the cases a query of theirs found in MIDI files, *"the
+-filtered results"* [checked: `q1-fitsioris-conklin-parallel-fifths.pdf`, pp. 2 and 3]; the DCML schema annotations
+-were made in an app for annotating schemata that let the annotators take a schema matcher's computed instances into
+-account or modify them, the matcher also proposing instances the annotators had missed (MD6-Q5-C32) [checked:
+-`q5-neuwirth-2023-musical-schemata.pdf`, PDF p. 12, printed 158]. Each entry is a person's judgment, so each record is
+-admitted under M-S1. The two are bounded differently. Fitsioris and Conklin's list holds only what their query found,
++filtered results"* [checked: `q1-fitsioris-conklin-parallel-fifths.pdf`, pp. 2 and 3]; the DCML schema annotations of
++the dataset Neuwirth, Finkensiep and Rohrmeier describe, the 54 movements of Mozart's piano sonatas with 244 annotated
++instances, were made in an app for annotating schemata that let the annotators take a schema matcher's computed
++instances into account or modify them, the matcher also proposing instances the annotators had missed (MD6-Q5-C32)
++[checked: `q5-neuwirth-2023-musical-schemata.pdf`, PDF pp. 11 and 12, printed 157 and 158]. That the held clone at
++commit `76f810a1a5…` is that dataset, so that each of its instances was made in that way, is not established; §C6.17's
++question (4) asks whether the counts at the pin and at the paper's snapshot agree [reading]. Each entry is a person's
++judgment, so each record is admitted under M-S1. The two are bounded differently. Fitsioris and Conklin's list holds only what their query found,
+ so a recall against it is a recall over the query's reach, published as such with that bound beside M-S10's, never as a
+ recall over every instance in the music [reading: M-S1's last sentence, on a count bounded by an algorithm, read for a
+ list a program bounded; the user's to correct]. The schema annotations are not shown to be bounded by the matcher's
+ reach: the source describes an annotation app the matcher's instances fed, not annotation limited to them; what is
+-established is that the matcher shaped them, so every value against them, precision and recall alike, is
+-published with that bound beside M-S10's: the record is not independent of an algorithm, and how far the matcher's
++established is that the matcher shaped the paper's dataset, and the held record is not shown to be independent of it,
++so every value against them, precision and recall alike, is
++published with that bound beside M-S10's: the record is not shown to be independent of an algorithm, and how far the matcher's
+ proposals steered which instances were annotated is not measured [reading: convention 1's first clause, read for a
+ record an algorithm shaped; the user's to correct]. It forms values that chapters 1 to 5 do not define: M-S70 (c)'s
+ recall of listed departures and class agreement, M-S71 (e)'s values over the duration where the two versions'
+@@ -6980,7 +6984,8 @@ counts of the held annotations; nothing from them is used as a reason. **Relied
+ statements:** MP-3, MP-6 and SP-1 of the axis specification, through the group A surface's §2.2 and Batch 37; the
+ answering sitting of the first reader's findings read MP-3 to MP-5 and SP-4 to SP-6 (§C6.18), and MP-6 and SP-1 were
+ not read; the sitting answering the second reader read `FRAMEWORK.md` §8.7 for M-S72 (a), and the sitting answering
+-the third read MP-2 for M-S74 (b) (§C6.18). The comparison with today's measurement design is written after the statements (§C6.16).
++the third read MP-2 for M-S74 (b), and the sitting answering the fourth read MP-1, `FRAMEWORK.md` C-8 and the L0/L1
++specification's S-53 and OQ-1 for the working span (§C6.18). The comparison with today's measurement design is written after the statements (§C6.16).
+ 
+ ### C6.14 The statements of the voice-leading portion
+ 
+@@ -7084,8 +7089,8 @@ slices and have no held ground truth.**
+   graded against marked errors or a large injected set (MD6-Q1's answer in brief [relayed]), so no published practice
+   is followed beyond the ruling's two routes.
+ - *Source class.* Derived from Ruling 1 of the group D record, the ruling of 2026-07-04 as relayed, PW-1 to PW-4, VC-1,
+-  VC-2 and M-S1, M-S10, M-S18, M-S19, M-S44 (f); the sources marked.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.18), a fourth reader owed; not ratified.
++  VC-2, shape statements 6 and 7, and M-S1, M-S10, M-S18, M-S19, M-S44 (f); the sources marked.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.18), a fifth reader owed; not ratified.
+ - *Premise.* A listed departure is an instance of the rule the rule set states for consecutive fifths and octaves.
+   **False-negative path:** a list's definition differs from the rule's (contrary motion counted; a consecutive across a
+   phrase's end that the textbook may let pass). A listed departure the rule does not name is then a difference of
+@@ -7161,9 +7166,9 @@ chosen on development pieces and stopped or not on test pieces, with no prior ef
+   practice without retraining (MD6-Q2-C23 [relayed]), measures how much a fitted version leans on a fact, not whether
+   reading it improves the reading, and is not used [reading]. Comparing one fact at a time keeps each result attached
+   to one fact, as the ruling's *"any axis fact"* asks for each.
+-- *Source class.* Derived from Rulings 1 and 2 of the group A record and from M-S13, M-S18 to M-S21, M-S28, M-S44,
+-  M-S43, M-S45, M-S47 to M-S60, and chapter 5's banner.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.18), a fourth reader owed; not ratified.
++- *Source class.* Derived from Rulings 1 and 2 of the group A record, MP-6, PW-1, PW-2, VC-1, shape statement 6 and
++  L2-S24, and from M-S13, M-S18 to M-S21, M-S28, M-S44, M-S43, M-S45, M-S47 to M-S60, and chapter 5's banner.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.18), a fifth reader owed; not ratified.
+ - *Premise.* A gain from a fact on test pieces of the held corpora is a gain of reading the fact, not of the extra
+   capacity the term adds. **False-negative path:** a term that fits noise on the fit pieces and wins on the development
+   pieces by chance. The test pieces, graded once, catch a gain that does not carry over (#20), and the capacity budget
+@@ -7247,7 +7252,7 @@ measured for them; MP-5's highest-note rival is compared the same way once its i
+   brief [relayed]), so the comparison is this file's.
+ - *Source class.* Derived from Rulings 1 to 3 of the group A record, L2-S24 with the entries beside it, MP-5, D-389 as
+   ruled there, M-S71, `FRAMEWORK.md` §8.7, and M-S9, M-S10, M-S18, M-S24, M-S45; the sources marked.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.18), a fourth reader owed; not ratified.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.18), a fifth reader owed; not ratified.
+ - *Premise.* The links to the preceding and the next note of a note's stream that a stream method supplies are the
+   links the elaboration term needs. **False-negative path:** streams whose lines differ from the lines an annotator
+   heard while their links still mark elaborations correctly, or the reverse; the stream diagnostic of (d), where held, shows the first apart from the
+@@ -7304,7 +7309,7 @@ baseline, and with no ceiling.**
+   texture beyond raw percentages on two orchestral pieces with the authors as annotators (MD6-Q4-C32 to C38 [relayed]).
+ - *Source class.* Derived from Ruling 1 of the group B record, Ruling 1 of the group A record, VC-2, M-S71, M-S72, and
+   M-S10, M-S18, M-S19, M-S32; the sources marked.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.18), a fourth reader owed; not ratified.
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.18), a fifth reader owed; not ratified.
+ - *Premise.* A texture judgment that helps a reading helps it on the corpora graded. **False-negative path:** a judgment
+   that helps only in a texture the held corpora hold little of; M-S71's values per corpus show where a gain lies, and a
+   corpus with too few works to show a difference says so (M-S18 (d)).
+@@ -7337,9 +7342,15 @@ their computation, and the stand-in by its coverage.**
+ - (b) *Melodic-phrase boundaries.* Graded where the ground truth's phrase marks are a single notated voice's phrases:
+   in single-line music. Against the Essen collection's phrase marks, held at `corpora/annot/essen-folksong-collection`
+   [relayed: the queue's list], and against the DCML phrase marks of the Bach solo pieces (M-S72 (c); their labels include phrases, MD6-Q3-C40
+-  [relayed]) where the voice sounds one note at a time, each
++  [relayed]), a movement there entering only if it is written in one notated voice, each
+   read under M-S9 at the build: MP-3's principal boundaries of the one notated voice matched to the marks by M-S47's
+-  procedure, its three tolerances, precision and recall, and signed offsets (M-S47 (c) to (e)). A principal boundary is
++  procedure, its three tolerances, precision and recall, and signed offsets (M-S47 (c) to (e)). In such a movement the
++  onsets at which the voice sounds several notes at once are graded with the rest, their strengths by MP-5's rule for a
++  chordal voice; the values are published over all entering movements and, beside them and never in their place, over
++  the movements in which the voice sounds one note at every onset, so that what the chordal onsets do to the values is
++  seen; a movement written in several notated voices is left out, counted and published, its phrase marks being the
++  texture's [reading: M-S72 (c) reads these pieces as notated voices that sound several notes at once in places, and
++  MP-5 publishes a strength at such onsets]. A principal boundary is
+   one position, lying before its onset (MP-3). On the ground truth's side, the boundaries are the positions of its
+   phrase beginnings, DCML's `}{` being one. A phrase end gives no boundary of its own: DCML's `}` stands at the onset of
+   the structural ending, *"typically the cadence's ultima"*, and what lies between it and the next `{` belongs to the
+@@ -7347,20 +7358,29 @@ their computation, and the stand-in by its coverage.**
+   the phrase's last note can lie several notes after the `}`, and the boundary between the two phrases is where the
+   next phrase begins; where a standard's phrase end does mark the phrase's last note and the next phrase begins at the
+   voice's next note, the beginning gives the same boundary [reading]. How a corpus's marks give its phrase beginnings is
+-  read under M-S9 at the build, as for each corpus above. As M-S47 (a) counts a position at the piece's start or end
+-  instant on neither side, a phrase beginning at or before the voice's first onset is not counted, MP-3 publishing no
+-  strength there (MP-3 (a)), and the last phrase, which runs to the piece's end, gives no boundary at its end [reading]. A file enters
+-  only if it writes at least one phrase beginning after the voice's first onset, as M-S47 (c) enters a file in the
+-  values of beginnings; the files left out are counted and published (convention 5), and so are the phrase ends,
++  read under M-S9 at the build, as for each corpus above. The piece's first phrase beginning is not counted, wherever
++  it stands: no phrase comes before it, so it is no boundary between two phrases, and the voice's notes before it, an
++  opening upbeat among them, belong to the piece's first phrase [reading]; where it stands at the piece's start instant
++  this is M-S47 (a)'s rule, which counts a position at the piece's start or end instant on neither side. The last
++  phrase, which runs to the piece's end, gives no boundary at its end [reading]. Nor is a phrase beginning counted at or before the voice's first onset in the working span whose
++  publication grades that position: MP-3 publishes no strength there, and every strength is formed and normalized
++  within one working span [checked: MP-1; MP-2, *Statement*; MP-3 (a)]. No statement of this file makes a graded piece
++  one working span, and M-S54 (e) and its *Premise* already grade pieces run as several; so which working spans a
++  graded run supplies, and which publication grades a position, are declared with the measurement, as M-S54's
++  *Premise* declares it for a moment [reading]. A file enters only if it writes at least one phrase beginning counted
++  under these rules, as M-S47 (c) enters a file in the values of beginnings; the files left out are counted and published (convention 5), and so are the phrase ends,
+   other than the last, after which no phrase beginning comes before the next phrase end [reading]. Each boundary of the
+   analysis is matched to at most one boundary of the ground truth by M-S47's procedure, its distance measured from the
+   boundary's onset to the ground-truth boundary's position; the values are a boundary precision and recall [reading].
+   Before any value of them carries load, the boundaries' computation is checked as reading 1 of §C6.13 checks a
+   definition, on hand-worked cases whose answer the definitions fix: the strength at each onset, computed by hand from
+   L1's published quantities by MP-2's formula with its declared values and edge rule and by MP-5's rule for a chordal
+-  voice, against the published strength; and the selection by MP-3's falsifier (a published candidate is a local peak;
+-  a principal boundary passes the picker's test at the declared *k*) [checked: MP-2, *Statement*; MP-3, *Falsifier*;
+-  MP-5] (#19). MP-2's own falsifier, RESIDUAL, asks what the strength separates, not whether it is computed as defined
++  voice, against the published strength; and the selection against the whole sets MP-3 (b) to (d) fix: every local
++  peak, and nothing else, published as a candidate, and every candidate that passes the picker's test at the declared
++  *k*, and no other, published as a principal boundary, the other candidates as rivals. MP-3's own falsifier tests one
++  direction of each, a published candidate that is not a local peak and a principal boundary that fails the test, and
++  would pass a computation that drops boundaries [checked: MP-2, *Statement*; MP-3 (b) to (d) and *Falsifier*; MP-5]
++  (#19). MP-2's own falsifier, RESIDUAL, asks what the strength separates, not whether it is computed as defined
+   [checked: MP-2, *Falsifier*]. The Essen collection is off this project's repertoire, so a value on it establishes nothing about
+   the repertoire (MP-4; #9) [checked: MP-4, *Defense*]; it is published beside and decides nothing, and it is no check
+   of the computation, since a disagreement with a human phrase mark cannot be told apart from a property of the method.
+@@ -7396,7 +7416,8 @@ their computation, and the stand-in by its coverage.**
+   holds no instance (MD6-Q5-C66, Academia's census [relayed]; reproduced on our clone before it carries load, #19). No
+   agreement between annotators on these instances is published (MD6-Q5's answer in brief [relayed]), so every value
+   carries M-S10's bound and SP-6's condition that the annotation's agreement be measured is not met; and every value,
+-  precision and recall alike, carries the bound of §C6.13 on an annotation a schema matcher shaped (MD6-Q5-C32). Split by work
++  precision and recall alike, carries §C6.13's bound on the schema annotations, that they are not shown to be
++  independent of a schema matcher (MD6-Q5-C32). Split by work
+   (M-S19 (c)); a classifier's folds that do not keep a work together are not the measurement's (MD6-Q5-C9 [relayed]).
+ - (d) *Relative motion, vertical intervals, voicing.* Definitions over published facts (reading 1 of §C6.13): each is
+   checked against hand-worked cases before a reader rests on it (#19), the decision rules of PW-2's and VC-1's falsifiers
+@@ -7420,19 +7441,27 @@ their computation, and the stand-in by its coverage.**
+   positions; matching every stage position within M-S47's tolerances extends it from an occurrence's two ends to each
+   of its stages. So stage positions are matched [reading].
+ - *Source class.* Derived from Ruling 1 of the joint ratification record, `FRAMEWORK.md` §8.1, MP-2 to MP-6, SP-1 to
+-  SP-6, PW-2, VC-1, shape statements 6 and 7, Rulings 1 and 2 of the group A and group B records, and M-S9, M-S10,
++  SP-6, PW-2, VC-1, shape statements 4 to 7, Rulings 1 and 2 of the group A and group B records, and M-S9, M-S10,
+   M-S19, M-S28, M-S47, M-S70, M-S71, M-S72; the sources marked.
+-- *Status.* Derived; checked by three fresh readers in turn and corrected (§C6.18), a fourth reader owed; not ratified.
+-- *Premise.* An annotated instance's stage positions locate the stages SP-4 would match. **False-negative path:** a stage
++- *Status.* Derived; checked by four fresh readers in turn and corrected (§C6.18), a fifth reader owed; not ratified.
++- *Premise.* (b) The position of a phrase beginning in the ground truth is the onset of that phrase's first note in the
++  voice. **False-negative path:** a DCML `{` stands at the position of the label that carries it, and a label stands
++  at the moment its chord starts (M-S47 (b); §0, *annotation*), so a phrase that opens with an upbeat under the previous label's
++  harmony has its `{` later than its first note; MP-3's boundary then lies before the upbeat and is matched only at a
++  wider tolerance, or not at all; the signed offsets of M-S47 (e), published per tolerance, show it. (c) An annotated
++  instance's stage positions locate the stages SP-4 would match. **False-negative path:** a stage
+   whose annotated notes begin before the window SP-4 places it in (an anticipation in one voice), or a stage spread over
+   two of L2's spans (SP-4's premise); the signed offsets at each stage, published per tolerance, show it.
+ - *Falsifier.* A spine reader of the table admitted without M-S71's comparison; a fact removed by this statement; a
+   melodic-phrase boundary graded against the phrase marks of a texture of several voices; the schema map written after
+   the values are seen; a precision formed over movements without a file; a value of (d)'s facts published as agreement;
+   a value on the Essen collection read as establishing the boundaries for this project's repertoire, or as a check of
+-  their computation; a ground-truth phrase end read as a boundary position; a phrase beginning at or before the voice's
+-  first onset counted; a boundary value used before the strengths and the selection are checked on hand-worked cases;
+-  the rivals of SP-4 pooled with the instances under L2's principal reading.
++  their computation; a ground-truth phrase end read as a boundary position; the piece's first phrase beginning counted,
++  or a phrase beginning at or before the voice's first onset in the working span whose publication grades it; a
++  movement written in several notated voices graded, or the values over the movements in which the voice sounds one
++  note at every onset published in place of those over all entering movements; a boundary value used before the
++  strengths and the selection are checked on hand-worked cases; the rivals of SP-4 pooled with the instances under L2's
++  principal reading; a value of (c) published without §C6.13's bound on the schema annotations.
+ 
+ ### C6.15 Open questions the voice-leading portion hands on
+ 
+@@ -7557,9 +7586,9 @@ check the computation and enter no value of the analysis; Dahn's and Fitsioris a
+ hand, are converted annotations under M-S9, not self-annotations [reading]. It bears also on M-S70 (f) and OQ-M30,
+ corrected below. Convention 1's first clause, that a measurement filtered through an algorithmic analysis is not
+ ground-truth agreement (M-S1's *Defense*), reaches Fitsioris and Conklin's list, whose reach a query bounded, and the
+-DCML schema annotations, which a schema matcher shaped: §C6.13 publishes a recall against the list as a recall over
+-the query's reach, and every value against the schema annotations with the bound that an algorithm shaped them
+-[reading]. Convention 5's coverage denominator and per-corpus breakdown are applied at M-S70 (b) (a listed
++DCML schema annotations, which a schema matcher shaped where the paper describes them (§C6.13): §C6.13 publishes a
++recall against the list as a recall over the query's reach, and every value against the schema annotations with the
++bound that they are not shown to be independent of an algorithm [reading]. Convention 5's coverage denominator and per-corpus breakdown are applied at M-S70 (b) (a listed
+ departure the held score lacks is counted and published), M-S72 (b), and M-S74 (c) (precision only over the movements
+ whose annotation holds a file). Convention 6, coverage-matched accuracy and correct abstention, has nothing to grade in
+ the stand-in of M-S74 (e): the stand-in marks where no method has been decided, not a case the analysis declined

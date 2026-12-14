@@ -1,0 +1,282 @@
+diff --git a/4ffa39d375 b/bc08338ecb
+index 4ffa39d375..bc08338ecb 100644
+--- a/4ffa39d375
++++ b/bc08338ecb
+@@ -6899,27 +6899,52 @@ and names its two annotators, the paper's third author, Markus Neuwirth, and Adr
+ selecting its notes in the score in a web app made for the annotation [checked:
+ `q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF pp. 1 to 3: the author line, §3, §3.2.1 and note 2]. That
+ address is the held clone's origin [checked: `git remote -v` in the clone]. So the held clone is the dataset's
+-repository, at commit `76f810a1a5…` of 2022-07-19, later than the paper of 2020 [checked: `git log` in the clone]. That
+-its entries at the pin are those the papers count is not established: the clone holds that one commit only, and its
+-annotation files name no annotator [checked: the clone's history and an annotation file's fields, read with `git`];
++repository, at commit `76f810a1a5…` of 2022-07-19, later than the paper of 2020 [checked: `git log` in the clone]. Its
++entries at the pin are more than the paper counts. The pin's 865 annotation files hold 273 instance entries, each in
++the folder of a two-voice variant, where the paper's Table 1 counts 244 in 20 subtypes: in eleven of those subtypes the
++pin holds as many entries as Table 1 counts, in the other nine it holds more, 29 more in all, and the five variant
++folders Table 1 does not list hold no entry [checked: a script over the clone's objects at the pin that reads every
++annotation file with `git show`, its counts per folder equal to those of Academia's census output; the paper, PDF p. 2,
++Table 1, a count printed in parentheses read as the `.min` subtype's, the twenty counts so read summing to 244]. Each of
++the 865 files holds the fields `instances`, `piece` and `schema` and no other, so none names an annotator or a date
++[checked: the same script]. The clone holds that one commit only, a merge made under the name of the paper's first
++author [checked: `git rev-list --count` and `git log` in the clone; `.git/shallow` is present]. So which entries of the
++pin the paper counts, and who made those it does not count, is not recorded in what is held;
+ §C6.17's question (4) asks whether the outgoing design's counts of the schema instances, at the pin and at the paper's
+-snapshot, reproduce on the held clone [reading]. Each entry is a person's judgment, by the authors' account for the list
+-and by the dataset's publication for the schema annotations, so each record is admitted under M-S1, and the schema
+-annotations meet M-S9 (a) through their corpus's publication, which names their analysts; whether the pin holds entries
+-added after that publication by analysts it does not name is read at the build from the repository's history, under
+-M-S9 (a) as for every annotation [reading]. The held clone's own documentation is instructions to annotators, not a
++snapshot, reproduce on the held clone [reading]. Each entry of Fitsioris and Conklin's list is a person's judgment by
++the authors' account, so that record is admitted under M-S1. For the schema annotations, the dataset's publication
++names the analysts of the entries it counts, so those entries are a published human annotation that meets M-S9 (a)
++through its corpus's publication; the publication does not reach an entry the pin holds beyond them, and the
++annotation files name no analyst. M-S9 (a) is therefore read for this record entry by entry [reading; the user's to
++correct]: an entry enters a value of M-S74 (c) only if the build shows that the publication counts it, or finds its
++analyst named in the repository's own record. How the build shows it, and the object it reads, are declared and pinned
++before the measurement runs (#16); the repository's history is not held, the clone being shallow, and is fetched whole
++and pinned if the build reads it. A commit's author alone is not read as naming an entry's analyst in M-S9 (a)'s
++sense: a commit records who committed, and the clone's instructions, which tell each annotator to commit and push the
++files the app gives them under an account of their own, are instructions and not a record that each entry was
++committed by the person who made it [reading; the user's to correct] [checked: the clone's `doc/Annotation.md`, lines
++8 to 9 and 26 to 36 of the copy written out beside the findings]. The entries not admitted
++are left out of every value of M-S74 (c), counted and published (convention 5); if no entry is admitted, no value is
++formed against the record. The held clone's own documentation is instructions to annotators, not a
+ record of how each entry was made: it tells them to annotate in the schema annotation app following the annotation
+ manual, lists precomputed suggestions among their input files, and has them commit the files the app gives them
+ [checked: the clone's `doc/Annotation.md` and `doc/Internal.md`, read at commit `76f810a1a5…` with `git show`]. The two
+ are bounded differently. Fitsioris and Conklin's list holds only what their query found,
+ so a recall against it is a recall over the query's reach, published as such with that bound beside M-S10's, never as a
+ recall over every instance in the music [reading: M-S1's last sentence, on a count bounded by an algorithm, read for a
+-list a program bounded; the user's to correct]. The schema annotations are not bounded by the matcher's reach, by
+-their publication's account: the annotators marked an instance by selecting its notes in the score, the matcher's candidates were computed apart for a
+-classifier, and the dataset's false instances are the candidates that do not appear in the annotations [checked:
+-`q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF p. 3, §3.2 to §3.2.2]; the annotation manual has the annotator
+-analyze a piece on the printed score first and then select the notes [checked: the clone's `manual/manual.tex` at its
+-pin, *How to annotate*, read with `git show`]. What is established is that the matcher shaped the dataset, its app
++list a program bounded; the user's to correct]. The schema annotations are not limited to a matcher's candidates, by
++the 2020 paper's account of how an instance was marked: the app let the annotators select individual notes from the
++score to mark an instance, and the dataset's false instances are the computed candidates that do not appear in the
++annotations [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF p. 3, §3.2 and §3.2.1]. That paper says
++the candidates were computed *"for the classifier"*, and its §3.2 to §3.2.2 do not say whether the annotators saw them
++[checked: the same, §3.2.2]; the chapter says the app interacts with the matcher so that computed instances can be
++taken into account or modified in the annotation (above). The two accounts are not reconciled here, and neither, on
++the pages read, says that annotation was limited to the candidates [reading]. The manual in the clone at its pin advises the annotator to
++analyze a piece on the printed score first, and tells them to select the notes of a schema's prototype or of one of
++its variants [checked: the clone's `manual/manual.tex` at its pin, lines 107 to 111 of the copy written out beside the
++findings]; like the clone's documentation it is instructions to annotators and is cited as that, not as a record of
++how the entries were made, and it is not shown to be the same text as the manual of 2019 that M-S74 (c) cites. What is
++established is that the matcher shaped the dataset, its app
+ letting computed instances be taken into account or modified (the chapter above), and that the held record's
+ instructions list precomputed suggestions among the annotators' input files; so the held record is not shown to be
+ independent of a schema matcher, and every value against the schema annotations, precision and recall alike, is
+@@ -7009,9 +7034,13 @@ not read; the sitting answering the second reader read `FRAMEWORK.md` §8.7 for
+ the third read MP-2 for M-S74 (b), and the sitting answering the fourth read MP-1, `FRAMEWORK.md` C-8 and the L0/L1
+ specification's S-53 and OQ-1 for the working span (§C6.18), and the sitting answering the fifth read M-S1, M-S54 (e) and its
+ *Premise*, and the held schema clone's `doc/Annotation.md` and `doc/Internal.md` at its pin, for the schema record's
+-admission and the working span, and the sitting answering the sixth read §3 of Finkensiep and others (2020), the held
+-schema clone's manual, history and one annotation file at its pin, M-S19, S-53 of the L0/L1 specification and, in
+-MuseScore's code, how a chord carries its duration (§C6.18). The comparison with today's measurement design is written after the statements (§C6.16).
++admission and the working span, and the sitting answering the sixth read the author line, §3 to §3.2.2 and note 2 of
++Finkensiep and others (2020) (PDF pp. 1 to 3), the held schema clone's manual, history and one annotation file at its
++pin, clause (i) beside S-53 of the L0/L1 specification and, in MuseScore's code, how a chord carries its duration
++(§C6.18); and the sitting answering the seventh read row 2's p. 92 (`docs/research_papers/PearceMW08.pdf`) for Simple
++Picker's printed threshold, the axis specification's definition of Simple Picker, clauses (ii) to (vi) beside S-53,
++Table 1 of the Finkensiep paper, every annotation file of the held schema clone at its pin by script, Academia's census
++output whole, and `note.h` and `note.cpp` in MuseScore's code (§C6.18). The comparison with today's measurement design is written after the statements (§C6.16).
+ 
+ ### C6.14 The statements of the voice-leading portion
+ 
+@@ -7116,7 +7145,7 @@ slices and have no held ground truth.**
+   is followed beyond the ruling's two routes.
+ - *Source class.* Derived from Ruling 1 of the group D record, the ruling of 2026-07-04 as relayed, PW-1 to PW-4, VC-1,
+   VC-2, shape statements 6 and 7, and M-S1, M-S10, M-S18, M-S19, M-S44 (f); the sources marked.
+-- *Status.* Derived; checked by six fresh readers in turn and corrected (§C6.18), a seventh reader owed; not ratified.
++- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
+ - *Premise.* A listed departure is an instance of the rule the rule set states for consecutive fifths and octaves.
+   **False-negative path:** a list's definition differs from the rule's (contrary motion counted; a consecutive across a
+   phrase's end that the textbook may let pass). A listed departure the rule does not name is then a difference of
+@@ -7194,7 +7223,7 @@ chosen on development pieces and stopped or not on test pieces, with no prior ef
+   to one fact, as the ruling's *"any axis fact"* asks for each.
+ - *Source class.* Derived from Rulings 1 and 2 of the group A record, MP-6, PW-1, PW-2, VC-1, shape statement 6 and
+   L2-S24, and from M-S13, M-S18 to M-S21, M-S28, M-S44, M-S43, M-S45, M-S47 to M-S60, and chapter 5's banner.
+-- *Status.* Derived; checked by six fresh readers in turn and corrected (§C6.18), a seventh reader owed; not ratified.
++- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
+ - *Premise.* A gain from a fact on test pieces of the held corpora is a gain of reading the fact, not of the extra
+   capacity the term adds. **False-negative path:** a term that fits noise on the fit pieces and wins on the development
+   pieces by chance. The test pieces, graded once, catch a gain that does not carry over (#20), and the capacity budget
+@@ -7278,7 +7307,7 @@ measured for them; MP-5's highest-note rival is compared the same way once its i
+   brief [relayed]), so the comparison is this file's.
+ - *Source class.* Derived from Rulings 1 to 3 of the group A record, L2-S24 with the entries beside it, MP-5, D-389 as
+   ruled there, M-S71, `FRAMEWORK.md` §8.7, and M-S9, M-S10, M-S18, M-S24, M-S45; the sources marked.
+-- *Status.* Derived; checked by six fresh readers in turn and corrected (§C6.18), a seventh reader owed; not ratified.
++- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
+ - *Premise.* The links to the preceding and the next note of a note's stream that a stream method supplies are the
+   links the elaboration term needs. **False-negative path:** streams whose lines differ from the lines an annotator
+   heard while their links still mark elaborations correctly, or the reverse; the stream diagnostic of (d), where held, shows the first apart from the
+@@ -7335,7 +7364,7 @@ baseline, and with no ceiling.**
+   texture beyond raw percentages on two orchestral pieces with the authors as annotators (MD6-Q4-C32 to C38 [relayed]).
+ - *Source class.* Derived from Ruling 1 of the group B record, Ruling 1 of the group A record, VC-2, M-S71, M-S72, and
+   M-S10, M-S18, M-S19, M-S32; the sources marked.
+-- *Status.* Derived; checked by six fresh readers in turn and corrected (§C6.18), a seventh reader owed; not ratified.
++- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
+ - *Premise.* A texture judgment that helps a reading helps it on the corpora graded. **False-negative path:** a judgment
+   that helps only in a texture the held corpora hold little of; M-S71's values per corpus show where a gain lies, and a
+   corpus with too few works to show a difference says so (M-S18 (d)).
+@@ -7398,15 +7427,22 @@ their computation, and the stand-in by its coverage.**
+   one working span, and M-S54 (e) and its *Premise* allow for pieces run as several; so which working spans a graded
+   run supplies, and which publication grades a position, are declared with the measurement, as M-S54's *Premise*
+   declares it for a moment [reading]. Where a working span starts, and which publication grades a position that lies
+-  in two, decide which ground-truth phrase beginnings this rule leaves out, so both are fixed by a rule declared and
+-  pinned before the measurement runs, as (c)'s schema map is. That rule reads no label of the ground truth and nothing
+-  the analysis publishes, at any layer from L0's record up: it places the working spans by the record's own positions
+-  alone (the L0/L1 specification, S-53, clause (i) beside it), a whole file being one such placement, and a position
+-  that lies in two publications is graded by the earlier working span's [reading]. A rule that read the analysis's
+-  output would make the set of ground-truth beginnings graded depend on that output, a measurement filtered through an
+-  algorithmic analysis, which convention 1's first clause does not admit as ground-truth agreement (M-S1, *Defense*); a
+-  rule that read L0's or L1's facts would leave out the beginnings that lie where those facts fall, and the silence
+-  before an onset, one of them, is one of the three quantities MP-1 reads [reading]. A file enters only if it writes at least one phrase beginning counted under these rules, as M-S47 (c)
++  in more than one, decide which ground-truth phrase beginnings this rule leaves out; so the declaration is one rule,
++  stated with its reasons and pinned before the measurement runs, as (c)'s schema map is, and it fixes both: where each
++  working span starts and ends, and, for a position that lies in more than one publication, the one publication that
++  grades it. This statement prefers no placement and no publication, no ground for a preference being recorded; it
++  fixes what the rule may read [reading]. The rule reads no label of the ground truth. Of what the analysis holds or
++  publishes, at any layer from L0's record up, it reads two positions only, where the record starts and where it ends
++  (the record's own start and end, which clause (vi) beside S-53 of the L0/L1 specification names); it reads no note,
++  rest, bar line or other event or mark of the record, and nothing a layer computes from them. So an edge of a working
++  span is the record's start, its end, or a position the rule computes from those two and from constants it states,
++  given in the record's own positions (clause (i) beside S-53, which says in what a span is given and draws no further
++  line); a whole file is one such placement. The rule is stated for every graded file alike and names no file: a list
++  of spans made file by file is made by someone who has read the file's notes [reading]. A rule that read what the
++  analysis computes would make the set of ground-truth beginnings graded depend on that output, a measurement filtered
++  through an algorithmic analysis, which convention 1's first clause does not admit as ground-truth agreement (M-S1,
++  *Defense*); a rule that read an event or mark of the record would leave out the beginnings that lie where such events
++  fall, and the silence before an onset, a fact of that kind, is one of the three quantities MP-1 reads [reading]. A file enters only if it writes at least one phrase beginning counted under these rules, as M-S47 (c)
+   enters a file in the values of beginnings; the files left out are counted and published (convention 5), and so are
+   the phrase beginnings left out by the first-beginning rule and by the working-span rule above, each rule's apart, a
+   beginning that both leave out counted under the first-beginning rule only, and the phrase ends, other than the
+@@ -7416,21 +7452,33 @@ their computation, and the stand-in by its coverage.**
+   Before any value of them carries load, the boundaries' computation is checked as reading 1 of §C6.13 checks a
+   definition, on hand-worked cases whose answer the definitions fix: the strength at each onset, computed by hand from
+   L1's published quantities by MP-2's formula with its declared values and edge rule and by MP-5's rule for a chordal
+-  voice, against the published strength; and the selection against the whole sets MP-3 (b) to (d) fix: every local
++  voice, against the published strength; and the selection against the whole sets MP-3 (b) to (d) define: every local
+   peak, and nothing else, published as a candidate, and every candidate that passes the picker's test at the declared
+   *k*, and no other, published as a principal boundary, the other candidates as rivals. Where a test lacks a term, or
+-  MP-3 does not fix one, MP-3 fixes no answer: the local-peak test at the voice's first onset with a strength in the
+-  working span, which has no strength before it, and at its last onset there, which has none after it; the picker's
+-  test at the voice's first strength in the working span, which has no earlier strengths, and at its second, whose one
+-  earlier strength has a spread MP-3 does not fix, since it names neither the standard deviation taken over the count
+-  nor that taken over one less than the count (row 2's printed formula not read here); and, in a working span other
+-  than a piece's first, the picker's test at every strength, since MP-3 (c) does not say whether *the voice's earlier
+-  strengths* reach back before the working span, over which strengths are normalized (MP-2). MP-2's edge rule fixes the
+-  strength at those onsets, not these tests [checked: MP-1; MP-2, *Statement*; MP-3 (b) and (c)]. At those onsets the
+-  check records what is published and takes no expected answer [reading]. What the analysis publishes there is the
+-  implementation's until MP-3 decides it, and it enters the values: so for a graded run it is declared and pinned before
+-  the measurement runs, as the working spans are, published with the values and not changed after they are seen, and
+-  the analysis's candidates and principal boundaries at those onsets are counted and published [reading]. MP-3's own falsifier tests one
++  MP-3 does not fix one, MP-3 fixes no answer. For the local-peak test that is the voice's first onset with a strength
++  in the working span, which has no strength before it, and its last onset there, which has none after it; MP-2's edge
++  rule fixes the strength at those onsets, not this test [checked: MP-1; MP-2, *Statement*; MP-3 (b)]. For the picker's
++  test it is every strength. MP-3 (c) names Simple Picker's threshold, and the axis specification defines Simple Picker
++  as row 2's rule, its p. 92. Row 2 prints the threshold as *S_n > k · √(Σ (w_i S_i − S̄_w)² / Σ w_i) + Σ w_i S_i / Σ
++  w_i*, the sums running over the notes before *n*, and calls the mean and the standard deviation *"linearly
++  weighted"*; it prints no formula and no values for the weights *w_i* [checked:
++  `docs/research_papers/PearceMW08.pdf`, p. 92, at the text layer and the page image; in the paper's text layer the
++  symbol *w_i* occurs in that formula only, and *weight* after it once, on another matter; MP-3 (c); the axis
++  specification's table of terms, *Simple Picker*] [reading: *S̄_w* is the weighted mean that the threshold's last term
++  prints; the paper does not say so in words]. So the form of the spread is fixed, by row 2's print, and the weights
++  are fixed by nothing read here; with them unfixed the threshold has no fixed value at any strength. Two things more
++  are unfixed: the test at the voice's first strength in a working span, which has no earlier strength, and whether
++  *the voice's earlier strengths* reach back before a working span other than a piece's first, strengths being
++  normalized over the working span (MP-2) [checked: MP-2, *Statement*; MP-3 (c)]. What an implementation does where
++  MP-3 fixes no answer (the outcome of the local-peak test at those two onsets, the picker's weights, its outcome at a
++  voice's first strength, and how far back the earlier strengths reach) is the implementation's rule until MP-3 decides
++  it, and its outcomes enter the values. So for a graded run that rule is declared and pinned before the measurement
++  runs, as the working spans are, published with the values and not changed after they are seen [reading]. In the check
++  on hand-worked cases the expected answer is MP-3's where MP-3 fixes one, and the pinned rule's where it fixes none;
++  there the check shows that the implementation computes its declared rule, not that the rule is MP-3's [reading]. The
++  analysis's candidates at the two onsets where the local-peak test has no answer are counted and published; every
++  principal boundary and every rival rests on the pinned rule through the picker's weights, and each value of (b) is
++  published as resting on it [reading]. MP-3's own falsifier tests one
+   direction of each, a published candidate that is not a local peak and a principal boundary that fails the test, and
+   would pass a computation that drops boundaries [checked: MP-2, *Statement*; MP-3 (b) to (d) and *Falsifier*; MP-5]
+   (#19). MP-2's own falsifier, RESIDUAL, asks what the strength separates, not whether it is computed as defined
+@@ -7441,7 +7489,9 @@ their computation, and the stand-in by its coverage.**
+   notated voices, DCML's and RomanText's marks are the phrases of the texture, not of a voice, and do not grade a voice's
+   boundaries [reading].
+ - (c) *Stock-pattern instances.* Graded against the DCML schema annotations of the Mozart sonatas, held at
+-  `corpora/annot/schema_annotation_data` at commit `76f810a1a5…` [relayed: Batch 37, checked there]. An annotated
++  `corpora/annot/schema_annotation_data` at commit `76f810a1a5…` [relayed: Batch 37, checked there]. The entries that
++  enter are those §C6.13 admits under M-S9 (a), read entry by entry; the others are left out of every value here,
++  counted and published. An annotated
+   instance is a run of stages, each holding one note per voice of a two-voice prototype; an instance may hold over or
+   miss a repeated note, or merge two voices into one note [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`,
+   p. 2]; and the annotators select the notes of the prototype's stages, preferring notes connected in one register
+@@ -7493,10 +7543,12 @@ their computation, and the stand-in by its coverage.**
+   differences is within a threshold (MD6-Q5-C38 [relayed], a measure of annotator agreement on patterns), matches
+   positions; matching every stage position within M-S47's tolerances extends it from an occurrence's two ends to each
+   of its stages. So stage positions are matched [reading].
+-- *Source class.* Derived from Ruling 1 of the joint ratification record, `FRAMEWORK.md` §8.1, MP-1 to MP-6, SP-1 to
+-  SP-6, PW-2, VC-1, shape statements 4 to 7, Rulings 1 and 2 of the group A and group B records, and M-S9, M-S10,
+-  M-S19, M-S28, M-S47, M-S54, M-S70, M-S71, M-S72; the sources marked.
+-- *Status.* Derived; checked by six fresh readers in turn and corrected (§C6.18), a seventh reader owed; not ratified.
++- *Source class.* Derived from Ruling 1 of the joint ratification record, `FRAMEWORK.md` §8.1 and C-8, MP-1 to MP-6,
++  SP-1 to SP-6, PW-2, VC-1, shape statements 4 to 7, Rulings 1 and 2 of the group A and group B records, the L0/L1
++  specification's S-53 with the clauses beside it, row 2's p. 92 for Simple Picker's threshold, MuseScore's code for
++  how a chord carries its duration, and M-S1, M-S9, M-S10, M-S19, M-S28, M-S47, M-S54, M-S70, M-S71, M-S72; the sources
++  marked.
++- *Status.* Derived; checked by seven fresh readers in turn and corrected (§C6.18), an eighth reader owed; not ratified.
+ - *Premise.* (b) The position of a phrase beginning in the ground truth is the onset of that phrase's first note in the
+   voice. **False-negative path:** a DCML `{` stands at the position of the label that carries it, and a label stands
+   at the moment its chord starts (M-S47 (b); §0, *annotation*), so a phrase that opens with an upbeat under the previous label's
+@@ -7504,17 +7556,22 @@ their computation, and the stand-in by its coverage.**
+   wider tolerance, or not at all; the signed offsets of M-S47 (e), published per tolerance, show it. Also for (b): the
+   held Bach solo files write a movement's simultaneous notes within one notated voice, a double stop as one chord and a
+   held note under a moving line as notes tied across the line's onsets, the notes of one chord sharing the chord's one
+-  duration in MuseScore's model [checked: `src/engraving/dom/chordrest.h` lines 57, 99 and 230, `chord.h` line 136,
+-  `note.h` line 131, at commit `19188cb578…` with `git grep`]; so the entry rule leaves out only movements written in
+-  several notated voices. **False-negative path:** a file that writes such notes as a second notated voice, the other
++  duration in MuseScore's model: a `Chord` is a `ChordRest`, which holds the one duration, and `note.h` declares no
++  duration for a `Note`, whose sounding length is computed from its chord's ticks and its ties [checked:
++  `src/engraving/dom/chordrest.h` lines 57, 99 and 230, `chord.h` line 136, `note.h` line 131 and no occurrence of
++  *duration* in that file, `note.cpp` lines 1193 to 1199, at commit `19188cb578…` with `git grep`]; so a movement is
++  not left out by the entry rule because of its double stops or held notes. **False-negative path:** a file that writes such notes as a second notated voice, the other
+   way a held note under a moving line can be written, leaves its movement out for that passage alone, and the movements over which the
+   values are formed shrink towards those in which the voice sounds one note at every onset; the movements left out are
+   counted and published, which shows it, and the entry rule is not changed after the files are read. Also for (b): the
+-  boundaries graded are those the graded runs' working spans give. **False-negative path:** in use a caller supplies
+-  its own working spans, which may be computed by an earlier L2 run (the L0/L1 specification, S-53, *Not falsified
+-  by*), so a span starts where no graded run's does and the boundaries near it differ from those graded; the
+-  beginnings the working-span rule leaves out, counted and published, show how many positions span starts reach in the
+-  graded runs, and the difference in use is not measured. (c) An annotated
++  boundaries graded are those the graded runs' working spans give. **False-negative path:** in use the analysis runs on
++  the user's selection, extended at a layer's request (`FRAMEWORK.md` C-8), and a caller may pass a span that an
++  earlier L2 run computed (the L0/L1 specification, S-53, *Not falsified by*), so a working span in use need not be any
++  graded run's. The strengths, candidates and principal boundaries can then differ from those graded anywhere in the
++  span, not only near its start: each quantity's strengths are normalized over the working span (MP-2), and the picker
++  reads the voice's earlier strengths (MP-3 (c)). The published count of beginnings the working-span rule leaves out
++  shows how many ground-truth beginnings fall at span starts in the graded runs; it does not show this difference,
++  which is not measured. (c) An annotated
+   instance's stage positions locate the stages SP-4 would match. **False-negative path:** a stage
+   whose annotated notes begin before the window SP-4 places it in (an anticipation in one voice), or a stage spread over
+   two of L2's spans (SP-4's premise); the signed offsets at each stage, published per tolerance, show it.
+@@ -7525,11 +7582,14 @@ their computation, and the stand-in by its coverage.**
+   their computation; a ground-truth phrase end read as a boundary position; the piece's first phrase beginning counted
+   where no phrase end is marked before it, or left out where one is other than by the working-span rule; a phrase
+   beginning counted at or before the voice's first onset in the working span whose publication grades it; working spans
+-  placed, or a position lying in two publications given to one, by a rule that reads a label of the ground truth or
+-  anything the analysis publishes, or fixed after values are seen; the phrase beginnings left out by (b)'s
+-  first-beginning and working-span rules not counted and published; what the analysis publishes where MP-3 fixes no
+-  answer not pinned before the measurement runs, or changed after values are seen, or the boundaries there not counted
+-  and published; a movement written in several notated voices graded, or the
++  placed, or a position lying in more than one publication given to one, by a rule that reads a label of the ground
++  truth, or anything of the record beyond where it starts and ends, or anything a layer computes, or that names a file,
++  or that is fixed after values are seen; the phrase beginnings left out by (b)'s
++  first-beginning and working-span rules not counted and published; the implementation's rule where MP-3 fixes no
++  answer, the picker's weights among it, not declared and pinned before the measurement runs, or changed after values
++  are seen, or a value of (b) published without it; the candidates at the two onsets where the local-peak test has no
++  answer not counted and published; an entry of the schema record graded that §C6.13 does not admit under M-S9 (a), or
++  the entries left out not counted and published; a movement written in several notated voices graded, or the
+   values over the movements in which the voice sounds one note at every onset published in place of those over all
+   entering movements; the entry rule for the Bach solo movements changed after their files are read; a boundary value
+   used before the strengths and the selection are checked on hand-worked cases; the rivals of SP-4 pooled with the

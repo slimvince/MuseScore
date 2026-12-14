@@ -2850,3 +2850,110 @@ specification files at the blobs of commit `f1787735cb…`, the L3 file since at
 
 *Provenance:* the chat of 2026-12-13 from 21:23; the surface and its reader's findings file named above; the
 measurement-design specification at blob `cccad32365…` on disk, not yet in git.
+
+## 2026-12-14, 13:22: the reader loop on chapter 6's voice-leading portion: settle its two open subjects first
+
+The question, put alone after a surface given in the chat at 13:19 by the session started 12:56 on 2026-12-14
+(`claude-opus-5-5`), once nine fresh readers had checked the portion under the ruling of 2026-12-13, 21:23 (upheld
+findings of the first kind per reader 18, 11, 2, 3, 2, 3, 4, 6, 4): A, keep the loop as ruled, a fresh reader after
+every round until no upheld finding is of the first kind; B, stop now and go to the ratification surface, every rule
+marked *the user's to correct* put there; C, first settle Simple Picker's weights and spread form (a question on MP-3
+of the axis specification, preceded by a look for where the authors fix them) and which entries of the DCML schema
+annotations are graded (preceded by Claude Code fetching that repository's history), then one last reader on those
+settlements only, then the ratification surface. Each given with one line towards the objective, towards the
+principles and on cost. Cowork recommended C.
+
+**The user's words:** *"C"*
+
+**What is ruled:** C. The two subjects are settled first, each after its look-up, each put to the user as its own
+question where a real choice remains: the picker's weights and spread form (an amendment of MP-3, so an algorithm
+change, ratified as such) and which schema entries are graded (measurement design). Then one fresh reader checks the
+corrections those settlements make, and only those; then the portion goes to its ratification surface, whatever that
+reader finds, its upheld findings answered and corrected as before and put on the surface. For this portion this
+replaces the stop condition of the ruling of 2026-12-13, 21:23 after that one reader; the rest of that ruling (each
+finding's kind stated, the self-check of the passages restating a correction) stands.
+
+**Algorithm:** none by this ruling. It amends working-method documentation only. The settlement of the picker's weights
+it orders will change the algorithm as the axis specification defines it, and is ratified as such when put.
+
+*Provenance:* the chat of 2026-12-14 from 12:56; the ninth reader's findings and answers in
+`records/cowork/measurement_design_ch6/`; the measurement-design specification at blob `6ae53c8cca…` on disk, not yet
+in git.
+
+## 2026-12-14, 13:29: the picker's threshold amended to the authors' code; the schema entries the authors' own check keeps
+
+The two decisions the ruling of 13:22 ordered, put on one surface in the chat by the session started 12:56 on
+2026-12-14 (`claude-opus-5-5`) after its two look-ups
+(`records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md`, sections 1 and
+2). **Decision 2**, Simple Picker's threshold in MP-3 (c) of the voice-leading axis specification: A, amend MP-3 to the
+authors' own code (Pearce's IDyOM, `apps/segmentation.lisp`): the mean of the earlier strengths weighted 1 to *m*, the
+earliest 1 and the latest *m*, and the spread the unweighted sample standard deviation of the same strengths; B, row 2's
+printed formula with those weights; C, the weighted standard deviation with those weights; D, left to the
+implementation. **Decision 3**, which entries of the DCML schema annotations M-S74 (c) grades: A, none; B, all 273 at the
+pin with a bound; C, those that pass the authors' own check against the schema's prototype, found by running the
+authors' code on the pin, falling back to B if it cannot be run; D, only the eleven subtypes whose counts equal Table 1's.
+Each given with one line towards the objective, towards the principles and on cost. Cowork recommended A for Decision 2
+and C, falling back to B, for Decision 3.
+
+**The user's words:** *"if you are not going to quality check the decision surfaces I agree with your
+recommendations."*
+
+**What is ruled:** the condition was answered first, in the same sitting: the surfaces were checked at their sources
+before this entry was written (the look-up record, section 3). The check found one wrong statement and one omission in
+Decision 2 (IDyOM's history begins in 2007, not 2016; the code's spread differs from row 2's words as well as its print)
+and one fact Decision 3 lacked (the authors' saved run names, by note ID, the thirty annotations its check excluded,
+agreeing per variant with the pin's excess over Table 1 in eight of nine variants), which makes C cheaper; none changed
+an alternative or a recommendation, and all were reported to the user with this entry. So: **Decision 2, A** and
+**Decision 3, C, falling back to B.** For Decision 2, MP-3 (c) is to read: Simple Picker's threshold is the linearly
+weighted mean of the voice's earlier strengths, weights 1 to *m* from the earliest to the latest, plus *k* unweighted
+sample standard deviations of the same strengths, as the first author's own code computes it; the difference from row
+2's print and words is recorded at MP-3. Its exact wording is written and put to the user before its edit list (§2 item
+5 of the standing file). For Decision 3, M-S74 (c) grades the entries at the pin that pass the authors' own check
+against the schema's prototype, identified first from the saved run's warnings and, if that fails, by running the
+authors' code; if neither can be done, all 273 entries at the pin with the bound that up to 29 lie beyond the paper's
+count. Then one last reader on these corrections only, then the ratification surface (the ruling of 13:22).
+
+**Algorithm:** Decision 2 **changes the algorithm** as the voice-leading axis specification defines it, once MP-3's
+amended wording is ratified and entered: the picker's weights and spread become defined (its other unfixed points,
+such as its outcome at a voice's first strength, are not decided by this ruling). Decision 3 changes the
+measurement design only. The method currently decided is the one the standing file's section 3 states, MP-3 at its
+ratified wording, until the amendment is entered.
+
+*Provenance:* the chat of 2026-12-14 from 12:56; the look-up record named above, at blob `784eb4bad4…` on disk, not yet
+in git; the measurement-design specification at blob `6ae53c8cca…` on disk, not yet in git.
+
+## 2026-12-14, 13:46: MP-3 (c)'s amended wording adopted as given
+
+The wording the ruling of 13:29 ordered, put to the user in the chat by the session started 13:37 on 2026-12-14
+(`claude-opus-5-5`), alone, after the surface (the session's first reply, before 13:44) and a check of it at its sources
+in a turn of its own: four texts for the voice-leading axis specification
+(`cowork_derived_specification_voice_leading_axis_2026_12_02.md`, blob `81b9b90e6c…`, equal to the current commit's):
+MP-3 (c) anew, an addition to MP-3's *Defense*, an addition to its *Status*, and the *Simple Picker* row of §5's table
+of terms. The check corrected two defects before the question: the *Defense*'s *"row 2 cites no software"* was too wide
+(row 2 names Grouper's implementation, p. 92; it names none of Simple Picker), now *"row 2 names no implementation of
+Simple Picker"*; and *"computes it"* in the table row, now *"computes them"*. The question offered adoption as given, or
+without (c)'s closing sentence on the gap.
+
+**The user's words:** *"adopt as given"*
+
+**What is ruled:** the four texts, (c)'s closing sentence included, word for word as written in the edit list
+`records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md` (its *Status* placeholder filled with
+this ruling's time). MP-3 (c) reads: *"**(c)** a principal set of boundaries, the candidates that also pass Simple
+Picker's threshold as the first author's own code computes it: *s_n > k · σ + μ_w*, where, the voice's earlier
+strengths being *s′_1, …, s′_m* from the earliest to the latest, *μ_w = Σ_{j=1..m} j · s′_j / Σ_{j=1..m} j* is their
+linearly weighted mean, the earliest weighted 1 and the latest *m*, and *σ = √(Σ_{j=1..m} (s′_j − s̄)² / (m − 1))*,
+with *s̄* their unweighted mean, is their unweighted sample standard deviation; *k* = 0.5 as a provisional value. The
+threshold has no value where the voice has fewer than two earlier strengths; this statement fixes no outcome there,
+nor how far back the earlier strengths reach;"*
+
+**Algorithm:** **changes the algorithm** as the voice-leading axis specification defines it, once the edit list is
+applied: Simple Picker's weights and spread become defined as above, *k* unchanged. The outcome where a voice has fewer
+than two earlier strengths (under the old wording, one) and how far back the earlier strengths reach stay unfixed,
+and the statement says so. The *Defense*, *Status* and table-row texts are documentation only. Until the list is
+applied, the method currently decided is MP-3 at its wording ratified 2026-12-06, as the standing file's section 3
+states.
+
+*Provenance:* the chat of 2026-12-14 from 13:37; IDyOM at `3da4b9998f…` (`apps/segmentation.lisp`, `utils/utils.lisp`),
+read in the session's cloud workspace; row 2 at `docs/research_papers/PearceMW08.pdf`, p. 92, at the page image and
+text layer; the look-up record
+`records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md`.

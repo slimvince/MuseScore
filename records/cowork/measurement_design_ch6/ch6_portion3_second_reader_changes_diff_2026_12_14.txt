@@ -1,0 +1,611 @@
+diff --git a/8e12edd354bc3bcf4d6fc9942f1b481d43614009 b/7290e6632890ecb79fdb55ed1d21ef3611ed9f58
+index 8e12edd354..7290e66328 100644
+--- a/8e12edd354bc3bcf4d6fc9942f1b481d43614009
++++ b/7290e6632890ecb79fdb55ed1d21ef3611ed9f58
+@@ -242,9 +244,9 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
+ | **false-change share** | The duration of the ornament subset on which the analysis's chord (root and quality) is a chord the sonority spells, divided by the duration of the ornament subset (statement M-S64 (c)). |
+ | **matched change set, missed-change share** | The ground truth's boundaries (M-S52 (a)) of the same surface shape as the ornament subset but annotated as a new chord, selected by a rule declared and pinned before the measurement runs; and the duration of their new labels' spans on which the analysis keeps the previous label's chord (root and quality), divided by the duration of those spans (statement M-S64 (d)). |
+ | **arm of a research comparison** | One side of one of the research's comparisons C0 to C5 and C7 (C6 has none): a method, a method with or without a building block, a combination of methods (C5's portfolio), or a control the comparison names; distinct from *arm* above, which is a way of setting the combination weights. In §C6.7 to §C6.11, *arm* alone always means an arm of a research comparison; where those sections speak of M-S20 (c)'s arms, they name them in words, as its ways of setting the combination weights (statement M-S65 (b) and (c)). |
+-| **with-and-without comparison** | Two versions of the analysis that differ in one input alone, read by a layer as a fitted term in one version and not in the other; both fitted on the same fit pieces, the choice between them made on development pieces, both graded once on the same test pieces as a paired comparison, on every value the reading layer is graded by (statement M-S71 (b), (c)). |
+-| **chordal-voice duration** | The duration over which a sounding note's notated voice was chordal at that note's onset, as L1's chordal count publishes it (statement M-S72 (b)). |
+-| **listed departure** | One instance of consecutive perfect fifths or octaves in a Bach chorale as Dahn's list or Fitsioris and Conklin's gives it, transcribed with its list, its place, its class and its edition, and graded only where the score file graded holds it (statement M-S70 (b)). |
++| **with-and-without comparison** | Two versions of the analysis that differ in one input alone, read by a layer as a fitted term in one version and not in the other; both fitted on the same fit pieces, the choice between them made on development pieces, both graded once on the same test pieces as a paired comparison, on the values of the reading layer that statement M-S71 (c) names (statement M-S71 (b), (c)). |
++| **chordal-voice duration** | The duration of the sounding notes for which L2 has no published successor because the note's notated voice is chordal at the note's onset or at the next onset in that voice, as L1's chordal count publishes it (statement M-S72 (b); L2-S24). |
++| **listed departure** | One instance of consecutive perfect fifths or octaves in a Bach chorale as Dahn's list or Fitsioris and Conklin's gives it, in the version statement M-S70 (b) names, transcribed with its list, its place, its class and its edition, and graded only where the score file graded holds it; a list entry naming more than one voice pair or rule gives one listed departure for each (statement M-S70 (b)). |
+ | **stage position** | Of a DCML schema instance, the earliest onset of the notes one of its stages selects; of an instance of the analysis (SP-4 of the voice-leading axis specification), the start of the window that stage occupies (statement M-S74 (c)). |
+ 
+ ---
+@@ -6868,54 +6870,70 @@ list `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion2_2
+ **What the portion does.** It takes the five inputs that §C6.1's third bullet routes and, for each, names the
+ measurement and the ground truth it would be graded on, or says why none is held: Aldwell, Schachter and Cadwallader's
+ four-part rules and voicing positions (M-S70); the per-moment coupling of the voice-leading axis's facts to the spine
+-(M-S71); stream inference, aimed at the loss L2-S24 declares (M-S72); VL-C's texture classifier and row 13's layer
+-taxonomy, candidate methods for a possible texture object (M-S73); and the axis's six facts that no layer reads (M-S74).
+-Its independent sources are Academia's five answers to the questions written for it, in
+-`C:\s\ms-antigravity\academia chats 2026 12 13\`, routed in Batch 37 of `reading_pass/research_sorting.md`. A claim of
+-Academia's is cited by its identifier (MD6-Q1-C1 and so on) and was checked at its saved source where a statement first
+-rests on it, as marked; Batch 37 checked that the quoted sentences stand in the saved sources [relayed: Batch 37], so
+-[checked] here marks a check that went further. Two questions are handed on (§C6.15).
++(M-S71); stream inference, aimed at the loss L2-S24 declares, with MP-5's highest-note rival, the other route named
++beside L2-S24 (M-S72); VL-C's texture classifier and row 13's layer taxonomy, candidate methods for a possible texture
++object (M-S73); and the axis's six facts that no layer reads (M-S74). Its independent sources are the papers and files
++that Academia's five answers to the questions written for it cite, as saved in
++`C:\s\ms-antigravity\academia chats 2026 12 13\`; the answers are routed in Batch 37 of
++`reading_pass/research_sorting.md`. A claim of Academia's is cited by its identifier (MD6-Q1-C1 and so on) and was
++checked at its saved source where a statement first rests on it, as marked; Batch 37 checked that the quoted sentences
++stand in the saved sources [relayed: Batch 37], so [checked] here marks a check that went further. Four questions are
++handed on (§C6.15).
+ 
+ **What the portion does not do.** It adopts nothing (§C6.1: *"Nothing here adopts an input"*), changes no *Consumes*
+ line, and writes no premise ledger, for the reason §C6.1 gives. It defines four terms (§0: *with-and-without
+-comparison*, *chordal-voice duration*, *listed departure*, *stage position*). It forms values that chapters 1 to 5 do not
+-define: M-S70 (c)'s recall of listed departures and class agreement, M-S72 (c)'s values over the chordal-voice duration,
+-and M-S74 (c)'s instance and stage values, the last formed with M-S47's matching procedure and tolerances; so, like the
++comparison*, *chordal-voice duration*, *listed departure*, *stage position*). In it, *annotation*, *label* and *ground
++truth* also cover a published human record of a fact that is not a Roman numeral (a list of departures, a phrase mark,
++a schema instance, a texture or voice label), M-S1 and M-S9 applied to it as to an annotation [reading: as chapter 5
++does for a corpus marking each note's role, M-S44 (d)]. It forms values that chapters 1 to 5 do not define: M-S70 (c)'s
++recall of listed departures and class agreement, M-S72 (b)'s values over the chordal-voice duration, M-S72 (d)'s link
++precision and recall and note-assignment values, M-S73 (d)'s value per textural element with its two trivial
++baselines, and M-S74 (b)'s boundary values and (c)'s instance and stage values, the last two formed with M-S47's
++matching procedure and tolerances; so, like the
+ two earlier portions, it does more than assign (the departure §C6.1 names, item 3 of the granularity surface), and its
+ ratification would ratify these terms and values with it. No value depends on an unratified statement of an earlier
+ chapter [reading].
+ 
+ **Two readings the whole portion rests on** [reading].
+ 1. *Facts that follow from a definition.* Several of the axis's facts follow from published facts by a definition, with
+-   no decision (PW-2, VC-1; the axis file's §0, *Method*), and two of the candidates would add more of the kind (the
+-   textbook's rules over PW-2's facts, its positions over VC-1's). Grading such a fact against a human annotation would
++   no decision (PW-2, VC-1; the axis file's §0, *Method*), and one candidate would add more of the kind (the textbook's
++   positions over VC-1's facts, M-S70 (f)). The textbook's rules are not of this kind as a whole: PW-3 leaves four
++   things to decide, the domain, the rule set, what a departure is, and whether the facts are rules at all [checked:
++   PW-3]; once those are fixed, the rules' computation follows by definition and is checked (M-S70 (e)), while what the
++   decisions do is graded (M-S70 (c), (g)). Grading such a fact against a human annotation would
+    grade how the annotator applied the definition, not how the analysis reads the music. Such a fact is checked instead:
+    its computation is compared, before any value of it carries load, with hand-worked cases whose answer the definition
+    fixes (#19's oracle check). A fact that needs a decision (a boundary with mass, an instance with mass, a class) is
+    graded against an annotation, where one is held (M-S1).
+ 2. *What "improves the reading" means.* Three rulings admit their candidate only on a held-out measurement: *"only if a
+-   held-out measurement shows that it improves the reading"* (shape statement 3's *Status*; the third entry beside
++   held-out measurement shows that it improves the reading"* (shape statement 3's *Status*; the fourth entry beside
+    L2-S24); *"a held-out measurement shows that a texture judgment improves a reading"* (shape statement 8's *Status*);
+    and a fact made available *"carries weight only once a held-out measurement shows that it improves the reading"*
+-   (the second entry beside L2-S24). This portion reads each as:
+-   on the test pieces, the with-and-without comparison (M-S71 (b)) shows a difference beyond its uncertainty range, in
+-   the direction named before the measurement ran, on the values named then, and no other value of the reading layer
+-   falls beyond its range (M-S20 (b), M-S21; #15). A candidate meeting this is put to the user for adoption, which is a
+-   ruling of its own (§C6.1).
++   (the second entry beside L2-S24). This portion reads each as two steps. The choice between the version with the
++   candidate and the version without it is made on development pieces (M-S19 (b)): the candidate is chosen only if the
++   with-and-without comparison (M-S71 (b)) shows there a difference beyond its uncertainty range, in the direction named
++   before the measurement ran, on the values named then. The test pieces, graded once, make no choice between the
++   versions; as in M-S20 (b), they can only stop. The chosen candidate is put to the user only if, on the test pieces,
++   its difference on the named values lies beyond its range in the named direction (the held-out figure is the
++   headline, #20), and no value of the reading layer that M-S71 (c) lets stop an adoption falls beyond its range there
++   (M-S20 (b), M-S21; #15) [reading: a test figure that can only stop is read as no choice made on the test pieces, as
++   M-S20 (b) reads it]. Adoption is then a ruling of its own (§C6.1).
+ 
+ **Found while deriving, judged at the papers as Batch 37 asked** (its row MD6-Q1, point (d)). Shape statement 6's
+-*Defense* and PW-3's *Defense* say, from row 14's extract, that row 14 is a rule checker *"with no algorithm beyond its
+-rules and no measurement"*. Row 14 is the IMSC project report `docs/research_papers/palestrina_nsf8.pdf`, the same file
+-byte for byte as Academia's `q1-palestrina-pal-nsf.pdf` [checked: SHA-256]. It shows two examples, measure 47 of *Sicut
+-Cervus*, where *"the evaluation results concur with the manual analysis, and no errors are found"*, and a modified
+-version shown beside its manual analysis, and gives no count over a set [checked: the report, printed pp. 343 and
+-345, and its text whole].
++*Defense* and PW-3's *Defense* say, from row 14's extract, that row 14 is a rule checker with *"no measurement"* (PW-3:
++*"with no algorithm beyond the rule statements and no measurement"* [checked: PW-3, *Defense*]). Row 14 is the IMSC
++project report `docs/research_papers/palestrina_nsf8.pdf`, the same file byte for byte as Academia's
++`q1-palestrina-pal-nsf.pdf` [checked: SHA-256]. It shows two examples: measure 47 of *Sicut Cervus*, where *"the
++evaluation results concur with the manual analysis, and no errors are found"*; and a modified version, shown in the
++program's display with its highlights (Figure 3) and beside its manual analysis (Figure 4), whose marked departures
++include parallel fifths, a dotted quarter note and a note out of range. It gives no count over a set [checked: the
++report, printed pp. 343 to 345, and its text whole].
+ Huang and Chew (2005), which MD6-Q1-C1 to C3 cite, is a later paper on the same program, not row 14: it injects three
+ errors into one measure, all detected, runs the program over the 58 measures of the motet, and reports the violations
+ found without a reference to grade them against [checked: `q1-huang-chew-palestrina-pal.pdf`, §4.1 and §4.2]. So the
+-words are not wider than row 14, which reports no count of detections against a reference; the later paper's test is
+-such a count, three of three injected errors in one bar, and is not row 14's [reading]. No correction is owed; the
+-wording stays.
++words are not wider than row 14: row 14 shows the same modified example beside its manual analysis but states no count
++of detections; the count, three of three injected errors in one bar, is the later paper's [reading]. No correction is
++owed; the wording stays.
+ 
+ **How this portion was derived (the blind-derivation rule, as the rulings log's entry of 2026-12-09, 09:33 applies
+ it).** Cowork, 2026-12-14, model `claude-opus-5-5`, the deriving sitting started 08:40 on `records/cowork/progress.md`
+@@ -6938,13 +6956,16 @@ to 215; `FRAMEWORK.md` §8.1 (lines 966 to 970); L2-S24 with the entries beside
+ saved sources marked [checked]. **Not opened before the statements:** the remainder of
+ `docs/rules/gate_and_preset_policy.md`, `docs/precision_metric_design.md`, and every measuring tool and report.
+ **Declared:** the outgoing design's §5.3 names a measuring tool and gives values it measured, and its §15 item 4 gives
+-counts of the held annotations; nothing from them is used as a reason. The comparison with today's measurement design is
+-written after the statements (§C6.16).
++counts of the held annotations; nothing from them is used as a reason. **Relied on without being read before the
++statements:** MP-3, MP-6 and SP-1 of the axis specification, through the group A surface's §2.2 and Batch 37; the
++answering sitting of the first reader's findings read MP-3 to MP-5 and SP-4 to SP-6 (§C6.18), and MP-6 and SP-1 were
++not read. The comparison with today's measurement design is written after the statements (§C6.16).
+ 
+ ### C6.14 The statements of the voice-leading portion
+ 
+ **M-S70. Aldwell, Schachter and Cadwallader's four-part rules, a candidate rule set for PW-3 (b), are graded by recall of
+-the listed departures in Bach's chorales, list by list and class by class, with no precision; injected violations check
++the listed departures in Bach's chorales, list by list and class by class, with no precision, and by class agreement once
++OQ-M32 allows it; injected violations check
+ the rules' computation and grade nothing; their voicing positions, a candidate for VC-2 (b), are checked on hand-worked
+ slices and have no held ground truth.**
+ - (a) *What the candidate would publish.* The textbook's rules for four-voice chorale writing (pp. 93 to 110) and its
+@@ -6963,28 +6984,45 @@ slices and have no held ground truth.**
+   exposed, anticipation, passing tone, neighbor tone, arpeggiation, fermata [checked:
+   `q1-fitsioris-conklin-parallel-fifths.pdf`, p. 3]. Neither list is released in a form a program reads (MD6-Q1-C47,
+   a search; [relayed]), so each is transcribed, each instance with its list, its place as the list gives it (chorale,
+-  bar, voices), its class as the list gives it, and the edition. The edition matters: Dahn's page reports that the
++  bar, voices), its class as the list gives it, and the edition. The versions transcribed are named, since they differ:
++  Dahn's list as the saved page gives it, 54 instances in its three classes, with the six instances the page adds from
++  the Dietel manuscript transcribed apart [checked: pp. 1 to 3]; and Fitsioris and Conklin's Table 2, 18 passages, the
++  three the authors question (BWV 194, 248.23 and 355) published apart beside the values [checked: p. 3, *"should, in
++  fact, be further reduced to 15"*]. The earlier counts the ruling's record names (Dahn's 46 of 2016, MD6-Q1-C38
++  [relayed]) are not transcribed. A list entry naming more than one voice pair or rule (for example Dahn's *"consecutive
++  P5s (T/B) & P8s (A/B)"* at BWV 244.44 [checked: p. 1]) gives one listed departure for each voice pair and rule; the
++  entries are counted and published beside. The edition matters: Dahn's page reports that the
+   Breitkopf edition corrected consecutives that the earlier Dietel manuscript holds [checked: p. 3]. A listed departure
+   is graded only where the score file graded holds it, checked by hand at transcription; one the held score lacks is
+   counted and published, and not graded. The two lists are graded apart and never pooled: Dahn counts consecutives in
+   contrary motion as well, Fitsioris and Conklin parallel motion only (MD6-Q1-C28, C32 [relayed]).
+ - (c) *Values.* **Recall of listed departures:** the listed departures at which the rule facts publish a departure of
+   the same rule (consecutive fifths, or consecutive octaves) between the same two notated voices across the same two
+-  onsets, divided by the listed departures graded; per list and per class, with M-S18's ranges, the chorale the unit
+-  resampled. **Class agreement,** beside it: over the listed departures found, the share whose class by the analysis's
++  onsets, divided by the listed departures graded; per list and per class, with M-S18's ranges, the unit resampled
++  being the chorale, or the work where several chorales are movements of one work (M-S18 (a); BWV 244's four chorales
++  in Dahn's list [checked: pp. 1 to 2], BWV 248's two in Fitsioris and Conklin's [checked: p. 3]). The recall per class
++  uses a list's class only to divide the listed departures. **Class agreement,** beside it: over the listed departures found, the share whose class by the analysis's
+   facts is the list's class, read by a map declared and pinned before the measurement runs, for example a departure
+   where L2 assigns one of its four notes as an elaboration (PW-4) against the non-chord-tone class, one across L3's
+   phrase end to the next phrase beginning against the fermata class, and one between notes L2 assigns as chord tones
+   elsewhere against the structural class [reading: the example map is this statement's]. Class agreement grades L2's
+   assignment and L3's phrase ends at those moments, which is what makes it a value of the analysis and not of the
+-  rules. **No precision is computed:** Dahn counts *"no fewer than 54"* instances [checked: p. 1], and the number of
+-  chorales Fitsioris and Conklin searched is not given (MD6-Q1-C28 [relayed]), so neither list is read as complete. The
++  rules. **While the interim ruling on OQ-L2-13 stands, class agreement is not formed** [reading]: it grades L2's
++  assignment of chord tones and elaborations against a list's class, a judgment written outside any chord label, and
++  the interim has those assignments graded only through the chord labels, its grading half widened only to RomanText's
++  `Pedal:` lines (M-S44 (f)). Whether it is widened to the lists' classes is OQ-M32. **No precision is computed:** Dahn
++  counts *"no fewer than 54"* instances [checked: p. 1]; Fitsioris and Conklin aim to account for all the cases in the
++  chorales they took from one web site, whose number they do not give (MD6-Q1-C28 [relayed]), after setting aside by
++  judgment cases between repeated sections and cases they traced to errors of encoding or edition [checked: pp. 1 and
++  3]; so neither list is read as complete for the score files graded. The
+   departures the rule facts publish that no list holds are counted per chorale and published beside the recall, and are
+   not read as false. The ruling's *"remaining chorales as near-negatives"* [relayed: the same item] are read here as
+   that count, not as a denominator [reading].
+ - (d) *Rules the lists do not reach.* Voice crossing and overlap, spacing between the upper voices, doubling, and the
+   resolution of the leading tone and the chordal seventh: no human-classified list of their instances in composed
+-  music is found (MD6-Q1's answer in brief, C47 [relayed]); the counts a program makes of them (Humdrum's `chorck`,
++  music is held, and Academia reports for the two resolutions only listed rules, no published accuracy (MD6-Q1-C17
++  [relayed]); its search for classified lists reached the consecutives only (C47 [relayed]), so for the other rules
++  the absence is not established by a search [reading]. The counts a program makes of them (Humdrum's `chorck`,
+   MD6-Q1-C24 [relayed]) are a program's output, not a ground truth (M-S1). So these rules are graded by no value of (c).
+   Their computation is checked by (e).
+ - (e) *The injected violations check the computation; they grade nothing.* A correct four-voice setting changed at a
+@@ -7003,22 +7041,23 @@ slices and have no held ground truth.**
+   commissioned and published, so that it meets M-S1, with its agreement measured (M-S10; #21): OQ-M30.
+ - (g) *Pieces.* The rules and positions are definitions and are not fitted. Where the gap's domain (PW-3 (a)) is chosen
+   by grading between candidate domains (every chord change of L2's principal reading, PW-1; every onset of either voice,
+-  PW-2), the choice is made on development pieces and the test pieces are graded once (M-S19 (b)); each listed
+-  departure counts in the values of the kind of piece its chorale falls in. With some tens of listed departures, a
++  PW-2), the choice is made on development pieces and the test pieces are graded once (M-S19 (b)), the split made by
++  work (M-S19 (c)); each listed departure counts in the values of the kind of piece its chorale falls in. With some tens of listed departures, a
+   difference between domains may be too small to be seen on them (M-S18 (d)); a choice below it says so with its values.
+ - *Defense.* Ruling 1 of the group D record places *"whether to adopt the textbook's rule set and voicing types, measured
+   on the part-writing validation data of the user's ruling of 2026-07-04"* with this phase [checked: the record, §1 item
+   6]. The data that ruling names are of two kinds, and they answer two questions: whether the rule facts are computed as
+   the rules say (the injected violations, #19), and whether the analysis's facts at real departures agree with what
+-  analysts found (the lists). Recall only, because a list that does not claim to be complete cannot charge the analysis
+-  with a departure it does not hold. Class agreement, because a list's class rests on what the analysis decides (an
+-  elaboration or a chord tone; a phrase end), while the departure itself follows from PW-2's facts by the rule. The
++  analysts found (the lists). Recall only, because a list that is not complete for the score files graded cannot charge
++  the analysis with a departure it does not hold. Class agreement, once OQ-M32 allows it, because a list's class rests
++  on what the analysis decides (an elaboration or a chord tone; a phrase end), while the departure itself follows from
++  PW-2's facts by the rule. The
+   positions are definitions over VC-1's facts, for which reading 1 of §C6.13 applies. Academia found no rule checker
+   graded against marked errors or a large injected set (MD6-Q1's answer in brief [relayed]), so no published practice
+   is followed beyond the ruling's two routes.
+ - *Source class.* Derived from Ruling 1 of the group D record, the ruling of 2026-07-04 as relayed, PW-1 to PW-4, VC-1,
+-  VC-2 and M-S10, M-S18, M-S19; the sources marked.
+-- *Status.* Derived; not yet checked by a fresh reader; not ratified.
++  VC-2 and M-S10, M-S18, M-S19, M-S44 (f); the sources marked.
++- *Status.* Derived; checked by a first fresh reader and corrected (§C6.18); not ratified.
+ - *Premise.* A listed departure is an instance of the rule the rule set states for consecutive fifths and octaves.
+   **False-negative path:** a list's definition differs from the rule's (contrary motion counted; a consecutive across a
+   phrase's end that the textbook may let pass). A listed departure the rule does not name is then a difference of
+@@ -7026,11 +7065,13 @@ slices and have no held ground truth.**
+   rule's reading of each class is pinned before the measurement runs.
+ - *Falsifier.* A precision computed against either list; the two lists pooled; a listed departure graded on a score
+   file whose edition lacks it; a value on injected violations published as a value of the analysis; a position's value
+-  published as agreement with an annotation; the class map written after the values are seen.
++  published as agreement with an annotation; the class map written after the values are seen; class agreement formed
++  while the interim ruling on OQ-L2-13 is not widened to the lists' classes; a list transcribed in a version other than
++  the one (b) names.
+ 
+ **M-S71. Whether a fact of the voice-leading axis that a spine layer could read without a cycle improves that layer's
+ reading is measured by a with-and-without comparison for each such fact and layer, on the values that grade the layer,
+-on test pieces, with no prior effect size taken from the literature.**
++chosen on development pieces and stopped or not on test pieces, with no prior effect size taken from the literature.**
+ - (a) *Which facts, for which layer.* The record lists them: §2.2 of the group A surface sets out, for each axis fact,
+   what it is computed from and which spine layer could read it without a cycle, by Ruling 62's rule; the melodic-phrase
+   strength, candidates, principal boundaries and rivals (L2 and L3, while no L3 term has entered the strength, MP-6), the
+@@ -7045,18 +7086,25 @@ on test pieces, with no prior effect size taken from the literature.**
+ - (b) *The with-and-without comparison* (§0). Two versions of the analysis that differ in one input alone: the layer
+   reads the fact as a fitted term in one and not in the other. Both are fitted on the same fit pieces (the version
+   without it is the decided method, refitted there), the choice between them is made on development pieces, and both
+-  are graded once on the same test pieces, as a paired comparison (M-S18 (c); M-S19). It is M-S20 (c)'s form with two
+-  arms. A fact is compared alone; facts are combined only after each has been compared alone, and a combination is a
++  are graded once on the same test pieces, as a paired comparison (M-S18 (c); M-S19). It is M-S20 (c)'s form, with two
++  versions of the analysis in place of its three ways of setting the combination weights; what each kind of piece
++  decides is reading 2 of §C6.13. A fact is compared alone; facts are combined only after each has been compared alone, and a combination is a
+   comparison of its own.
+-- (c) *Values.* Every value the reading layer is graded by: for L2, chapters 2 and 3's shares, M-S13's segmentation and
+-  M-S28's key changes, and chapter 5's values of the elaborations, M-S45's marked-tone values and M-S44 (e)'s relation
+-  durations, the last published as the analysis's output and not as agreement; for L3, chapter 5's values (M-S47 to
+-  M-S53) and the calibration values of its events (M-S58). Before the measurement runs, the values the fact is expected
++- (c) *Values.* Every value of chapters 2 to 5 that grades an output of the reading layer, each named by statement in
++  the measurement's declaration before it runs: for L2, among them chapters 2 and 3's shares, M-S13's segmentation,
++  M-S28's key changes, chapter 5's values of the elaborations (M-S45's marked-tone values) and the calibration values
++  over L2's span-rivals (M-S54 to M-S57); for L3, among them M-S43's figure shares, which grade L3's figures (M-S43
++  (d)), chapter 5's values M-S47 to M-S53, and the calibration values of its events (M-S58). Two kinds are published and
++  stop nothing: M-S44 (e)'s relation durations, values of the analysis's own output and never agreement values, with no
++  better direction; and, for a fact named for L2's key changes, the local-key agreement share, since such a change is
++  judged on M-S28 (b) to (g) and never on that share (M-S28 (h); convention 9). Before the measurement runs, the values the fact is expected
+   to move and the direction are written down (M-S21 (a); #17 (b)). The verdict is reading 2 of §C6.13; a value of the
+   other layers that falls beyond its range is reported as a finding (#15).
+-- (d) *No prior.* Academia found no published study that adds or removes relative motion, intervals between voices or
+-  notated voice membership and measures root, numeral, local key or non-chord tones on held-out data (MD6-Q2-C18 to C20,
+-  searches [relayed]), and the three nearest comparisons do not isolate voice (MD6-Q2-C1, C3 to C5 [relayed]). The
++- (d) *No prior.* Academia found no published study that adds or removes relative motion or intervals between voices
++  and measures root, numeral, local key or non-chord tones on held-out data, and none that removes notated voice
++  membership and measures root, numeral or local key (MD6-Q2-C18 to C20, searches [relayed]); for non-chord tones the
++  nearest removes voice-typed edge attributes while keeping the edges (C3, C4 [relayed]), and the three nearest
++  comparisons do not isolate voice (MD6-Q2-C1, C3 to C5 [relayed]). The
+   prediction owed by #17 (b) is therefore an ASSUMPTION of the build's own, stated as such; nothing in the literature
+   read gives its size.
+ - (e) *Where the gain could lie.* L2 already reads L1's per-voice relations for its elaboration evidence (L2-S24), so
+@@ -7073,8 +7121,8 @@ on test pieces, with no prior effect size taken from the literature.**
+   reading it improves the reading, and is not used [reading]. Comparing one fact at a time keeps each result attached
+   to one fact, as the ruling's *"any axis fact"* asks for each.
+ - *Source class.* Derived from Rulings 1 and 2 of the group A record and from M-S13, M-S18 to M-S21, M-S28, M-S44,
+-  M-S45, M-S47 to M-S53 and M-S58.
+-- *Status.* Derived; not yet checked by a fresh reader; not ratified.
++  M-S43, M-S45, M-S47 to M-S58.
++- *Status.* Derived; checked by a first fresh reader and corrected (§C6.18); not ratified.
+ - *Premise.* A gain from a fact on test pieces of the held corpora is a gain of reading the fact, not of the extra
+   capacity the term adds. **False-negative path:** a term that fits noise on the fit pieces and wins on the development
+   pieces by chance. The test pieces, graded once, catch a gain that does not carry over (#20), and the capacity budget
+@@ -7086,49 +7134,73 @@ on test pieces, with no prior effect size taken from the literature.**
+ **M-S72. Stream inference is graded by what it does to the reading: a with-and-without comparison with the inferred
+ streams as input to L2's elaboration evidence, its values formed over the chordal-voice duration and per corpus; the
+ streams themselves are graded against a note-level annotation of heard lines only as a diagnostic, no ceiling being
+-measured for them.**
+-- (a) *What is compared.* The decided analysis, where L2's elaboration term is inactive for a note whose voice is
+-  chordal (L2-S24), against a version in which a stream method supplies, typed as streams and never as notated voices
+-  (D-389), the successor links the elaboration term reads there; the version with streams reads them as a fitted term.
+-  The form is M-S71 (b)'s with-and-without comparison.
++measured for them; MP-5's highest-note rival is compared the same way once its input is established.**
++- (a) *What is compared.* The decided analysis against a version in which a stream method supplies, typed as streams
++  and never as notated voices (D-389), successor links that the elaboration term reads as a fitted term: for a note
++  with no published successor because its notated voice is chordal (L2-S24, the loss's first form); and, for a note of
++  a single-note voice that the method splits into more than one stream, the link to the next note of the note's
++  stream, in place of the voice's next note (the loss's second form) [reading: in the second form the decided analysis
++  has a successor, the voice's next note, which may belong to another line]. The form is M-S71 (b)'s with-and-without
++  comparison. The stream method is read by L2 only where it reads nothing of L2's own output: a method that infers
++  streams together with the harmony (Temperley 2009, Batch 37, row MD6-Q3 [relayed]) is weighed inside L2's one
++  decision or not compared (Ruling 1 of the group A record, its first qualification), and the path by which a method
++  could depend on L2 is named and checked at its build (M-S71 (a); #17 (e)).
+ - (b) *Where its effect is read.* The loss L2-S24 declares has two forms (Ruling 3 of the group A record): a notated
+   voice that sounds chords, and one notated line carrying two lines, as in solo string writing. The first is found from
+-  L1's chordal count; the *chordal-voice duration* (§0) is the duration over which a sounding note's notated voice was
+-  chordal at that note's onset. The second is not found from any published fact [reading: a single-note voice has a
+-  published predecessor at each onset, L2-S24]; it is read by corpus, in a corpus of single-line writing. Values are
+-  published over the chordal-voice duration and outside it, per corpus.
++  L1's chordal count; the *chordal-voice duration* (§0) is the duration of the sounding notes for which L2 has no
++  published successor because the note's notated voice is chordal at the note's onset or at the next onset in that
++  voice (L2-S24, *"at either end"*). The second is not found from any published fact [reading: a single-note voice has
++  a published successor at each onset, L2-S24]; it is read by corpus, in a corpus of solo writing, and within it over
++  the duration of the notes whose stream successor differs from the voice's next note. Values are published over the
++  chordal-voice duration, over that duration of differing successors, and outside both, per corpus.
+ - (c) *Values.* M-S71 (c)'s values for L2, with M-S45's marked-tone recall and precision and the chord share (M-S24
+-  (c)) read first [reading: the elaboration evidence bears first on which tones are elaborations, and through them on
+-  the chord]. The corpus for the second form is the DCML Bach solo corpus, held at `tools/dcml/bach_solo`, single-line
+-  pieces for violin, cello and flute with harmony labels (MD6-Q3-C40 [relayed]; its `harmonies/` folder holds the
+-  movements' harmony files [checked: listing]); it meets M-S9 or not as M-S9 is read for any DCML corpus at the build.
++  (c)) named first among the values the comparison is expected to move (M-S71 (c); reading 2 of §C6.13) [reading: the
++  elaboration evidence bears first on which tones are elaborations, and through them on the chord]. The corpus for the
++  second form is the DCML Bach solo corpus, held at `tools/dcml/bach_solo`, pieces for one solo instrument, violin,
++  cello or flute, with harmony labels, which MD6-Q3-C40 calls single-line, its support marked *partly* [relayed]; its
++  `harmonies/` folder holds the movements' harmony files [checked: listing]. Where a notated voice there sounds several
++  notes at once, the chordal-voice duration of (b) separates it. It meets M-S9 or not as M-S9 is read for any DCML
++  corpus at the build.
+ - (d) *The streams themselves, a diagnostic.* Where a note-level annotation of heard lines is held, the streams are
+   graded against it by the units the published studies use: links between consecutive notes of a line (precision and
+   recall of links) and the assignment of each note to a line (MD6-Q3-C8, C13 [relayed]); per piece, with M-S18's
+   ranges. These values decide nothing. The reference for heard lines is not unique: Cambouropoulos reads one notated line
+-  of the *Chaconne* as one, two or three voices (MD6-Q3-C6 [relayed]); the released Telemann fantasias merge eleven
+-  sources, *"largely consistent"*, by consensus or majority, with no agreement value [checked:
+-  `q3-thibaud-giraud-teytaut-2025-when-voices-interleave-ismir.pdf`, p. 2]. With no ceiling measured (#21; M-S10), a
++  of the *Chaconne* as one, two or three voices (MD6-Q3-C6 [relayed]); the released Telemann fantasias take their
++  voice annotations from six of the eleven musicological sources the authors collected, which were *"largely
++  consistent"*, with no agreement value, and annotate 2,324 notes, 28.2 % of the corpus's notes [checked:
++  `q3-thibaud-giraud-teytaut-2025-when-voices-interleave-ismir.pdf`, p. 2 (printed 364), Table 1, its text and footnote
++  3]. With no ceiling measured (#21; M-S10), a
+   stream value is published with that bound on its face. No such annotation is held (OQ-M31).
+ - (e) *What the comparison cannot see.* Where the version with streams changes no principal reading, the comparison
+   shows nothing, whatever the streams' own values; the duration over which the two versions' principal readings differ
+   is published (M-S71 (e)).
++- (f) *The other route: MP-5's highest-note rival.* The rival recorded at MP-5, the pitch interval of the chordal
++  voice's highest note, is the other route named beside L2-S24, admitted only by measurement [checked: MP-5; the third
++  entry beside L2-S24]. Its measurement is the same with-and-without comparison over the chordal-voice duration, the
++  highest note's successor link entering the elaboration term as a fitted term. It cannot run until the per-voice
++  highest-note interval it needs is established among L1's published facts, which MP-5 records it is not; until then it
++  has no value.
+ - *Defense.* Ruling 3 of the group A record records stream inference as a candidate method for this phase, aimed at
+-  L2-S24's loss, its output typed as a stream under D-389, entering *"only if a held-out measurement shows that it
+-  improves the reading"* [checked: the record, §1b]. So the reading is graded, not the streams; the streams' own values
+-  show where a method errs but do not decide its admission. Reading the effect over the chordal-voice duration keeps a
++  L2-S24's loss, its output typed as a stream under D-389, entering *"only if a held-out measurement shows it improves
++  the reading"* [checked: the record, §1b]. So the reading is graded, not the streams; the streams' own values show
++  where a method errs but do not decide its admission. The ruling carried two items with the candidate [checked: the
++  same]: a cost to #7, the charter placing voice separation at L0, deferred and not removed, which stays carried; and a
++  measurement *"with the heard lines annotated"* in keyboard and solo-string music. This statement grades the reading
++  against harmony annotations, which the held corpora have, and keeps annotations of heard lines for the diagnostic of
++  (d) [reading: a narrowing of the carried item, the user's to correct]. Reading the effect over the chordal-voice duration keeps a
+   gain where the loss lies from being diluted in a whole-piece share. Academia found no study that used inferred lines
+   as input to a harmonic analysis or to non-chord tones with a change measured on held-out data (MD6-Q3's answer in
+   brief [relayed]), so the comparison is this file's.
+-- *Source class.* Derived from Ruling 3 of the group A record, L2-S24, D-389 as ruled there, M-S71, and M-S10, M-S18,
+-  M-S24, M-S45; the sources marked.
+-- *Status.* Derived; not yet checked by a fresh reader; not ratified.
++- *Source class.* Derived from Rulings 1 to 3 of the group A record, L2-S24 with the entries beside it, MP-5, D-389 as
++  ruled there, M-S71, and M-S10, M-S18, M-S24, M-S45; the sources marked.
++- *Status.* Derived; checked by a first fresh reader and corrected (§C6.18); not ratified.
+ - *Premise.* The successor links a stream method supplies are the links the elaboration term needs. **False-negative
+   path:** streams whose lines differ from the lines an annotator heard while their successor links still mark
+   elaborations correctly, or the reverse; the stream diagnostic of (d), where held, shows the first apart from the
+   second.
+ - *Falsifier.* A stream method admitted on its stream values; streams typed as notated voices; the effect read only over
+-  whole pieces; a stream value published without its bound.
++  whole pieces; a stream value published without its bound; a stream method compared for L2 while it reads L2's own
++  output; MP-5's rival compared before its input is established among L1's facts.
+ 
+ **M-S73. A texture judgment is admitted only by M-S71's with-and-without comparison, the judgment as a fitted term of
+ the reading layer; VL-C's classes are named by no human annotation and are not graded against one; row 13's taxonomy
+@@ -7137,22 +7209,32 @@ baseline, and with no ceiling.**
+ - (a) *The test that decides.* Texture becomes an object when an object declares that it needs a texture fact, or when a
+   held-out measurement shows that a texture judgment improves a reading (Ruling 1 of the group B record). The second is
+   M-S71's comparison, the judgment of VL-C or of a classifier of row 13's taxonomy entering the reading layer as a
+-  fitted term, on the corpora chapters 1 to 5 grade. It needs no texture annotation; it needs the harmony's.
++  fitted term, on the corpora chapters 1 to 5 grade. It needs no texture annotation; it needs the harmony's. The
++  reading layer, L2 or L3, is named in the measurement's declaration, and the judgment is compared for that layer only
++  where it can be read without a cycle, the path back to that layer named and checked at its build (M-S71 (a); #17
++  (e)); row 13's taxonomy has a harmony role (VC-2), so a classifier of it that reads the layer's own output is weighed
++  inside that layer's decision or not compared (Ruling 1 of the group A record, its first qualification).
+ - (b) *VL-C.* Its classes are fitted references, a four-class taxonomy assigned by nearest centroid, one class for the
+   whole selection in its first version [checked: the outgoing design §5.3]. No annotation names these classes
+   [reading], so the classifier is not graded against one; its agreement with the partition it was fitted to is a value
+   fitted and measured on the same data, which #20 does not admit as a result.
+ - (c) *Row 13's taxonomy.* Disjoint groups of parts per bar, with roles of melody, rhythm and harmony (VC-2's *Defense*).
+   The held per-bar annotation of the Mozart sonatas follows another syntax, Couturier, Bigo and Levé's (SMC 2022)
+-  [checked: `q4-couturier2022-ismir-texture-dataset.pdf`, p. 3, *"We follow the syntax proposed in [7]"* and its
+-  reference 7], so it does not annotate row 13's taxonomy; no annotation in that taxonomy is held [relayed: the queue's
+-  list of held datasets]. A classifier of row 13's taxonomy is therefore graded by (a) only.
++  [checked: `q4-couturier2022-ismir-texture-dataset.pdf`, p. 2 (printed 510), §2.1, *"We follow the syntax proposed in
++  [7]"*; p. 3, Table 1, *"concepts and syntax for texture annotations from [7]"*; and its reference 7], so it does not
++  annotate row 13's taxonomy. No annotation in that taxonomy is held [relayed: the queue's list of held datasets]; one
++  is published, Le and others' 24 annotated symphony movements (VC-2, its candidates for (c) [checked]; MD6-Q4-C19
++  [relayed]), its agreement measured raw on two pieces with the authors as annotators (MD6-Q4-C32 to C38 [relayed]).
++  Whether it is acquired, so that a classifier of row 13's taxonomy could be graded against it as a diagnostic, beside
++  a trivial baseline and with M-S10's bound, is OQ-M33. Until then such a classifier is graded by (a) only; its
++  admission is (a)'s in any case.
+ - (d) *The held per-bar annotation.* One annotator and two reviewers who raised doubts that the annotator resolved
+   with them by consensus [checked: the same paper, p. 3]: not two independent annotations, so no ceiling is measured
+   on it (M-S32; #21), and any agreement value against it carries M-S10's bound. Nine movements of three sonatas, K. 279,
+   280 and 283, three movements each (MD6-Q4-C1 [relayed]), whose DCML harmony files we hold [relayed: Batch 37, checked
+   there]. Split by work (M-S19 (c)), they make three works, one for each kind of piece, which leaves M-S18's resampling
+-  one test work and so no uncertainty range; the annotation can carry no decision of (a) on its own (#24) [reading]. A
++  one test work and so no uncertainty range; as a corpus for (a)'s comparison, the nine movements can carry no decision
++  of it on their own (#24) [reading]. A
+   classifier of its syntax, if one is proposed, is graded against it per textural element, with a trivial baseline
+   beside (the most frequent label, and the label always present), since a frequent element's F1 says little without it
+   (MD6-Q4-C5, C9 [relayed]).
+@@ -7162,14 +7244,16 @@ baseline, and with no ceiling.**
+   by its effect, which M-S71 defines. Academia found nothing that conditions a chord, numeral, key or non-chord-tone
+   analysis on texture with its effect isolated (MD6-Q4's answer in brief [relayed]), and no annotator agreement on
+   texture beyond raw percentages on two orchestral pieces with the authors as annotators (MD6-Q4-C32 to C38 [relayed]).
+-- *Source class.* Derived from Ruling 1 of the group B record, M-S71, and M-S10, M-S18, M-S19, M-S32; the sources marked.
+-- *Status.* Derived; not yet checked by a fresh reader; not ratified.
++- *Source class.* Derived from Ruling 1 of the group B record, Ruling 1 of the group A record, VC-2, M-S71, and M-S10,
++  M-S18, M-S19, M-S32; the sources marked.
++- *Status.* Derived; checked by a first fresh reader and corrected (§C6.18); not ratified.
+ - *Premise.* A texture judgment that helps a reading helps it on the corpora graded. **False-negative path:** a judgment
+   that helps only in a texture the held corpora hold little of; M-S71's values per corpus show where a gain lies, and a
+   corpus with too few works to show a difference says so (M-S18 (d)).
+ - *Falsifier.* VL-C graded against an annotation of another taxonomy, or by agreement with the partition it was fitted
+   to; a texture judgment admitted on a classifier's agreement values; a value against the held per-bar annotation
+-  published without the trivial baseline or without its bound.
++  published without the trivial baseline or without its bound; a texture judgment compared for a layer whose output it
++  reads.
+ 
+ **M-S74. The axis's six facts that no layer reads are declared dormant, each with its future reader named, and each is
+ checked or graded before a reader rests on it: the melodic-phrase boundaries and the stock-pattern instances against
+@@ -7182,8 +7266,8 @@ their computation, and the stand-in by its coverage.**
+ 
+   | Fact (statement) | Future reader in the spine, by M-S71 (a) | Future reader outside the spine | Checked or graded by |
+   |---|---|---|---|
+-  | Melodic-phrase boundaries (MP-3 (a) to (d)) | L2 or L3, while no L3 term has entered the strength (MP-6) | none named | (b) |
+-  | Stock-pattern instances (SP-4, SP-5) | L3 only, the outer lines' scale degrees reading L2's tonality (SP-3) [reading] | the catalog of named progressions, if L3 comes to read the instances to retire the chords-only mark (SP-6, C-13) | (c) |
++  | Melodic-phrase boundaries (MP-3 (a) to (d)) | L2 or L3, while no L3 term has entered the strength (MP-6) | the stock-pattern object, whose candidate terms include the melodic-phrase object's facts, admitted by measurement (SP-6) | (b) |
++  | Stock-pattern instances (SP-4, SP-5) | none on M-S71 (a)'s list, which the group A surface's §2.2 sets and which does not hold the instances; L3 would be their reader [reading], to retire the chords-only mark of the catalog of named progressions, which L3 reads (SP-6, C-13), and only once the instances are added to that list, a ruling of its own, and compared | none named | (c) |
+   | Relative motion (PW-2) | L2 or L3 (M-S71 (a)) | the rule facts of M-S70, if adopted; an advisory part-writing checker, outside the analysis (Ruling 2 of the group B record) | (d) |
+   | Vertical intervals (PW-2) | L2 or L3 (M-S71 (a)) | the same | (d) |
+   | Voicing (VC-1) | none: it reads L2's assignment and L3's bass member | the positions of M-S70 (f), if adopted | (d) |
+@@ -7197,20 +7281,35 @@ their computation, and the stand-in by its coverage.**
+   [relayed: the queue's list], and against the DCML phrase marks of the Bach solo pieces (M-S72 (c); their labels include phrases, MD6-Q3-C40
+   [relayed]) where the voice sounds one note at a time, each
+   read under M-S9 at the build: MP-3's principal boundaries of the one notated voice matched to the marks by M-S47's
+-  procedure, its three tolerances, precision and recall, and signed offsets (M-S47 (c) to (e)). In music of several
++  procedure, its three tolerances, precision and recall, and signed offsets (M-S47 (c) to (e)). A principal boundary is
++  one position, lying before its onset (MP-3), and is matched once, as M-S47 (b) matches RomanText's `||`: its
++  distance is measured to a ground-truth phrase beginning from the boundary's onset, and to a ground-truth phrase end
++  from the onset of the voice's last note before the boundary, the phrase end taken at a tie; the values are a boundary
++  precision and recall, not split into ends and beginnings [reading]. The Essen collection is off this project's
++  repertoire, so a value on it establishes nothing about the repertoire (MP-4; #9) [checked: MP-4, *Defense*]: it is
++  published as a check that the boundaries are computed and matched as stated, and the grading a reader may rest on is
++  the one against the Bach solo pieces [reading]. In music of several
+   notated voices, DCML's and RomanText's marks are the phrases of the texture, not of a voice, and do not grade a voice's
+   boundaries [reading].
+ - (c) *Stock-pattern instances.* Graded against the DCML schema annotations of the Mozart sonatas, held at
+   `corpora/annot/schema_annotation_data` at commit `76f810a1a5…` [relayed: Batch 37, checked there]. An annotated
+   instance is a run of stages, each holding one note per voice of a two-voice prototype; an instance may hold over or
+   miss a repeated note, or merge two voices into one note [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`,
+-  p. 2]; and the annotators select notes from any voices, preferring notes connected in one register [checked:
+-  `q5-schema-annotation-manual-2019.pdf`, p. 3], so an annotated instance's two voices need not be the outer lines SP-4
+-  reads [reading]. Matching: a *stage position* (§0) is, for an annotated instance, the earliest onset of the notes its
++  p. 2]; and the annotators select the notes of the prototype's stages, preferring notes connected in one register
++  [checked: `q5-schema-annotation-manual-2019.pdf`, p. 3], which need not lie in the outer lines SP-4 reads (Batch 37,
++  row MD6-Q5, point (a): MD6-Q5-C50, C65 [relayed]) [reading]. Matching: a *stage position* (§0) is, for an annotated instance, the earliest onset of the notes its
+   stage selects, and for an instance of the analysis, the start of the window that stage occupies (SP-4); an instance
+   of the analysis matches an annotated instance when their schemata are the same by a map between SP-4's catalogue
+   entries and the annotation's schema names, declared and pinned before the measurement runs, and every stage position
+-  of the one matches the same stage's position of the other by M-S47's procedure at that tolerance. Values: precision and
++  of the one matches the same stage's position of the other by M-S47's procedure at that tolerance. A stage that
++  selects no note has no stage position (the held annotations hold five such stage entries, MD6-Q5-C64 [relayed];
++  Academia's census output, line 28 [checked]); such an instance is matched over its other stages, and the instances
++  holding one are counted and published. The instances of the analysis that enter are those SP-4 publishes under L2's
++  principal reading; its one-line and every-second-window rivals, and its instances under L2's other readings, are
++  graded apart and published beside, never pooled with them [reading]. Matching is one to one over instances: the pairs
++  the rule above admits are matched by M-S28 (b)'s matching, a pair's distance taken as the largest of its stage
++  distances [reading]. Recall over stages is the annotated stages matched by the same stage of the instance paired with
++  theirs, over all annotated stages that have a position [reading]. Values: precision and
+   recall over instances at M-S47's three tolerances, recall over stages beside them, and the recall published apart for
+   annotated instances whose stages are on the outer lines and for those with a deviation, so that the misses SP-4's
+   tolerant-matching gap declares are seen apart (Batch 37, row MD6-Q5, points (a) and (b)). Precision for a schema is
+@@ -7226,23 +7325,27 @@ their computation, and the stand-in by its coverage.**
+   published for each working span, as shape statements 6 and 7 state it and their falsifiers read it.
+ - *Defense.* The fact-publication rule of `FRAMEWORK.md` §8.1 and Ruling 1 of the joint ratification record ask that
+   each unread fact get a reader or be declared dormant with its future reader named [checked at both]. The future
+-  readers in the table are those the record already names or that M-S71 (a)'s list allows; none is new architecture
+-  [reading]. The facts that need a decision are graded against annotations where held, and those that do not are checked
++  readers in the table are those the record already names (SP-6 among them) or that M-S71 (a)'s list allows; none is
++  new architecture [reading]. The facts that need a decision are graded against annotations where held, and those that do not are checked
+   by reading 1 of §C6.13. M-S47's matching procedure and tolerances serve the stage positions as they serve phrase ends,
+-  key changes and cadences, so no new procedure or tolerance is chosen (#6). Published practice gives only note-set
+-  identity between a found and an annotated instance, and one grouping by overlap in time (MD6-Q5-C12, C13 [relayed]);
+-  note-set identity cannot hold where SP-4 reads structural tones of the outer lines and the annotators select notes in
+-  any two voices, so stage positions are matched [reading].
++  key changes and cadences, so no new procedure or tolerance is chosen (#6). For schemata, the published practice
++  Academia reports is note-set identity between a found and an annotated instance, one grouping by overlap in time
++  (MD6-Q5-C12, C13 [relayed]) and an exact match of measure range and label (C14 [relayed]); for pattern discovery, a
++  similarity threshold (C27 [relayed]). Note-set identity cannot hold where SP-4 reads structural tones of the outer
++  lines and the annotated notes need not lie in them, and a match of measure ranges does not locate the stages, so
++  stage positions are matched [reading].
+ - *Source class.* Derived from Ruling 1 of the joint ratification record, `FRAMEWORK.md` §8.1, MP-3, MP-6, SP-1 to SP-6,
+   PW-2, VC-1, shape statements 6 and 7, Rulings 1 and 2 of the group A and group B records, and M-S9, M-S10, M-S19,
+-  M-S47, M-S71; the sources marked.
+-- *Status.* Derived; not yet checked by a fresh reader; not ratified.
++  M-S47, M-S71, MP-4; the sources marked.
++- *Status.* Derived; checked by a first fresh reader and corrected (§C6.18); not ratified.
+ - *Premise.* An annotated instance's stage positions locate the stages SP-4 would match. **False-negative path:** a stage
+   whose annotated notes begin before the window SP-4 places it in (an anticipation in one voice), or a stage spread over
+   two of L2's spans (SP-4's premise); the signed offsets at each stage, published per tolerance, show it.
+ - *Falsifier.* A spine reader of the table admitted without M-S71's comparison; a fact removed by this statement; a
+   melodic-phrase boundary graded against the phrase marks of a texture of several voices; the schema map written after
+-  the values are seen; a precision formed over movements without a file; a value of (d)'s facts published as agreement.
++  the values are seen; a precision formed over movements without a file; a value of (d)'s facts published as agreement;
++  a value on the Essen collection read as establishing the boundaries for this project's repertoire; the rivals of SP-4
++  pooled with the instances under L2's principal reading.
+ 
+ ### C6.15 Open questions the voice-leading portion hands on
+ 
+@@ -7252,12 +7355,22 @@ their computation, and the stand-in by its coverage.**
+   project's own people would be a self-annotation, which M-S1 and convention 1 (iii) keep out of every measurement
+   [reading]. No corpus is found that annotates them (MD6-Q1-C58 to C60 [relayed]). Needed before a position published outside
+   four-voice writing can be graded; until then such a position is not graded.
+-- **OQ-M31 (M-S72 (d)).** Whether the released Telemann fantasias (twelve solo-flute works, heard lines annotated note
+-  by note, DOI 10.57745/MSLVWS [checked: the paper, pp. 2 and 6]) are acquired as the reference for M-S72 (d)'s stream
+-  values, under #9 and M-S9. Not held [relayed: Batch 37, checked there by listing]. Needed before any stream value is
+-  published; M-S72's comparison of the reading does not need it.
+-
+-The next number is OQ-M32.
++- **OQ-M31 (M-S72 (d)).** Whether the released Telemann fantasias (twelve solo-flute works, in which the interleaved
++  voices that six musicological sources mark are annotated note by note, on 2,324 notes, 28.2 % of the notes, DOI
++  10.57745/MSLVWS [checked: the paper, pp. 2 and 6]) are acquired as the reference for M-S72 (d)'s stream values, under
++  #9 and M-S9. Not held [relayed: Batch 37, checked there by listing]. Needed before any stream value is published;
++  M-S72's comparison of the reading does not need it.
++- **OQ-M32 (M-S70 (c)).** Whether the grading half of the interim ruling on OQ-L2-13 is widened to the classes of the
++  two lists of listed departures, as it was widened to RomanText's `Pedal:` lines (M-S44 (f)), so that class agreement
++  can be formed; it grades L2's assignment of chord tones and elaborations against a class written outside any chord
++  label. The user's to rule. Needed before class agreement is formed; the recall per class does not need it.
++- **OQ-M33 (M-S73 (c)).** Whether Le and others' published annotation of row 13's taxonomy, 24 symphony movements, is
++  acquired under #9 and M-S9, so that a classifier of that taxonomy could be graded against it as a diagnostic, beside
++  a trivial baseline and with M-S10's bound, its annotators' agreement being raw, on two pieces, with the authors as
++  annotators (MD6-Q4-C19, C32 to C38 [relayed]). Not held [relayed: the queue's list of held datasets]. Needed before
++  such a classifier's agreement is published; M-S73 (a)'s comparison does not need it.
++
++The next number is OQ-M34.
+ 
+ ### C6.16 Comparison with today's measurement design (written after the statements)
+ 
+@@ -7291,12 +7404,15 @@ reference.*
+    layer of the architecture it was written under; which layer of the decided method could read a voice fact is M-S71
+    (a)'s list [reading]. Where such a fix would show, M-S71 (e) publishes each value over the duration where the two
+    versions' principal readings differ.
+-3. **Caveat (D) books some root failures to voice leading, with no figure for it.** Measured during the O1
++3. **The cross-layer-budget caveat of block (D) books some root failures to voice leading, with no figure for it.**
++   Measured during the O1
+    investigation on the BIR=false set (lines 470 to 473), the caveat finds a share of the failures *"spelling-resolvable"*
+    and says *"most of the rest is **bass/inversion**, **local voice-leading**, or plain **segmentation over-grab**"*
+    (lines 474 to 476) [checked]. That sorts errors by cause. It measures no gain from reading a voice fact and gives no
+    figure for voice leading alone [checked: lines 470 to 481]; the BIR=false set belongs to the batch stop, now
+-   historical (block (C)), and the draft calls its count *"music21-filtered"* (its lines 52 to 53) [checked]. It is the
++   historical (block (C)), and the draft calls its count *"music21-filtered"* (its lines 52 to 53) [checked]. Its
++   correction of record (lines 483 to 494) finds the caveat's function-only share overstated, over-grabbed segmentation
++   corrupting the bass, and names no figure for voice leading either [checked]. It is the
+    nearest thing in today's design to a size for M-S71's gain; whether it may inform M-S71's prediction is set aside
+    (§C6.17 (1)), and it is not used.
+ 4. **M-S72 (b), M-S73 and the gate corpus's texture.** The draft calls the 326 chorales the gate grades *"the
+@@ -7304,13 +7420,13 @@ reference.*
+    voice seldom sounds a chord and seldom carries two lines [reading], so the loss L2-S24 declares has little duration
+    there and a texture judgment has little to separate; a gain from stream inference or from texture would hardly show
+    on the chorales alone [reading]. M-S72 (b) reads the effect over the chordal-voice duration and in a corpus of
+-   single-line writing, and M-S71 (c), with M-S73's false-negative path, reads values per corpus; the draft's rule
++   solo writing, and M-S71 (c), with M-S73's false-negative path, reads values per corpus; the draft's rule
+    against one number that hides which corpus moved (its lines 303 to 305) agrees, as §C6.10 item 3 found for M-S65
+    (g).
+ 5. **M-S72 (c), M-S73 (d), M-S74 (b), (c) and today's corpora.** The draft's cross-corpus grading iterates *"the 10
+    non-Bach corpora in `CROSS_CORPORA` (dvorak…bach_suites)"* (its lines 73 to 74) [checked]; *non-Bach* there reads as
+    not the chorales [reading]. Whether `bach_suites` is the corpus at `tools/dcml/bach_solo` that M-S72 (c) names is not
+-   established here (§C6.17 (2)); if it is, today grades single-line Bach by its region buckets, with nothing read about
++   established here (§C6.17 (2)); if it is, today grades Bach's solo pieces by its region buckets, with nothing read about
+    lines within a voice [reading]. Today's rule that a newly acquired corpus enters as research material and does not
+    join the pass/fail check by arriving (gate policy lines 166 to 173) [checked] does not meet these statements:
+    their values grade candidates and facts under this file's rules and are no pass/fail check of today's gate, which this
+@@ -7351,7 +7467,7 @@ the stand-in of M-S74 (e): the stand-in marks where no method has been decided,
+ [reading]. Convention 7 reaches M-S71 through M-S21, which reading 2 of §C6.13 applies. Convention 9 binds a fact read
+ by L2 that moves where L2 changes key: M-S28 (h) judges such a change on M-S28 (b) to (g) and never on the local-key
+ share, so under M-S71 (c) such a fact is named for those values; M-S71 (c) lists M-S28's key changes among L2's values
+-and is bound by M-S28 (h) as it stands [reading]. Conventions 2, 3, 4, 8 and 10 bind M-S71's root and key values as
++and states that, for such a fact, the local-key share stops nothing (M-S28 (h)). Conventions 2, 3, 4, 8 and 10 bind M-S71's root and key values as
+ they bind every figure (M-S20 (d)); the portion adds no rule to them.
+ 
+ **A correction, from M-S1 and convention 1 (iii).** M-S70 (f) and OQ-M30 asked for an annotation of the positions
+@@ -7365,11 +7481,12 @@ self-annotation is this section's, the user's to correct]. *Former wording, kept
+ would need an annotation made by this project, with its agreement measured (M-S10; #21): OQ-M30."*; OQ-M30's first
+ sentence read *"Whether this project makes an annotation of the textbook's voicing positions outside four-voice writing,
+ with its agreement measured between two annotators (#21), so that the positions there could be graded."*, and its
+-second sentence was not there. The passages that cite OQ-M30 still agree (§C6.13's *"Two questions are handed on"*;
++second sentence was not there. The passages that cite OQ-M30 still agree (§C6.13's sentence on the questions handed on;
+ M-S70 (f)).
+ 
+ **Questions for the audit.** Four. (1) From §C6.16 item 3: whether the O1 measurement's sorting of root failures by
+-cause (caveat (D) of `docs/rules/gate_and_preset_policy.md`, with the two records it names,
++cause (the cross-layer-budget caveat of block (D) of `docs/rules/gate_and_preset_policy.md`, with its correction of
++record at lines 483 to 494 and the two records the caveat names,
+ `cowork_uncertain_resolver_investigation.md` and `records/cc/reports/cc_uncertain_resolver_measurement_report.md`) can
+ inform the prediction M-S71 (c) and (d) owe for a voice fact read by L2, or says nothing of a gain, having been taken on
+ another pipeline's errors. (2) From §C6.16 item 5: whether `bach_suites` in the draft's `CROSS_CORPORA` is the DCML Bach

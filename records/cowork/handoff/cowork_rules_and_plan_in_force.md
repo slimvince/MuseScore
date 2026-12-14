@@ -182,6 +182,10 @@ stop nothing (M-S59 (b)); and the matching ruled for M-S28 (b) decides the match
 M-S51 (b)). These are rules of the measurement, written into the measurement-design file by
 `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md` in commit `8dff750700…`
 (verified at the objects, 2026-12-13: the file's blob there is `07be24306d…`, the list's expected blob).
+One ruled change of the voice-leading axis specification is not yet entered: MP-3 (c), Simple Picker's threshold made
+the first author's code's (the rulings log, 2026-12-14, 13:29 and 13:46), which changes the algorithm as that
+specification defines it once `records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md` is
+applied; until then MP-3 stands at its wording ratified 2026-12-06.
 
 ## 4. The plan
 
@@ -212,11 +216,17 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    (2026-12-12, 17:45). Chapter 6's first portion is ratified (the rulings log, 2026-12-13, 19:08, with M-S64's
    ornament subset ruled at 19:07) and written into the measurement-design file by commit `473f35e67b…` (verified at
    the objects, 2026-12-13). Chapter 6's comparisons portion (§C6.7 to §C6.11, with §C6.12 the record of its checking)
-   is ratified (the rulings log, 2026-12-13, 21:40), on disk at blob `cccad32365…`, not yet in git; its edit list
+   is ratified (the rulings log, 2026-12-13, 21:40) and written into the measurement-design file by its edit list
    (`records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion2_2026_12_13.md`, the status lines and the
-   banner's clause made *ratified*) is written and checked, to be applied by Claude Code under
-   `records/cc/instructions/cc_instruction_chapter6_portion2_application_2026_12_13.md`; then the voice-leading portion
-   (`records/cowork/progress.md`). The retrospective's §3 guides
+   banner's clause made *ratified*) in commit `c89e22d009…` (verified at the objects, 2026-12-13: the file's blob there
+   is `c9fc3b3518…`, the list's expected blob). Next, the voice-leading portion: its five literature questions were
+   answered by Academia and routed in Batch 37 of `reading_pass/research_sorting.md` (2026-12-14); its statements
+   M-S70 to M-S74 are derived and written into the measurement-design file (§C6.13 to §C6.15, 2026-12-14); its
+   comparison with today's measurement design is written (§C6.16); it was checked by nine fresh readers in turn under
+   the ruling of 2026-12-13, 21:23, and by the ruling of 2026-12-14, 13:22 its two open subjects were then settled (the
+   rulings of 13:29 and 13:46: Simple Picker's threshold in MP-3 (c), and the schema entries M-S74 (c) grades) and
+   written into §C6.13 and M-S74 (b) and (c); one last reader checks those corrections only, and the ratification
+   surface follows whatever it finds (§C6.18; `records/cowork/progress.md`). The retrospective's §3 guides
    what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,

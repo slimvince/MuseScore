@@ -1,7 +1,7 @@
 # The question queue for Academia
 
 > **What this file is.** The queue of Ruling 1 item 4 of
-> `records/cowork/rulings/cowork_rulings_2026_12_06_academia_procedure_sitting.md` (the standing file §2 item 30),
+> `records/cowork/rulings/cowork_rulings_2026_12_06_academia_procedure_sitting.md` (the standing file §1 item 18),
 > created by Batch 27 of `reading_pass/research_sorting.md` on 2026-12-06. **Procedure only: nothing here changes a
 > specification text or an algorithm.**
 >
@@ -18,14 +18,135 @@
   chord voicing, and the search half of the protovoice method. Not written yet. The sitting that reaches the axis
   ratification act's surface on part-writing (the axis file §9) or chord voicing (§10) writes the question for that
   gap here, naming the statement it serves, once that surface has confirmed what the gap is [reading: a question
-  written before its surface is ratified could ask about a gap the ratification changes].
+  written before its surface is ratified could ask about a gap the ratification changes]. Question 1 of the chapter 6
+  voice-leading entry below (2026-12-13) asks how part-writing checks and voicing positions are measured and what
+  Benjamin, Quick and Hudak, and Harrison and Pearce measured; a task-3 question is not to repeat it.
 
 ## Waiting to be sent
 
-None at present.
-
-
 ## Sent
+
+### The measurement-design phase, chapter 6's voice-leading portion, five questions, written 2026-12-13
+
+**Sent 2026-12-13 [reading: the user recorded no date; Academia's reports say their sources were read on 2026-12-13, two of them also on 2026-12-14]; answered by 2026-12-14; routed in Batch 37 of `reading_pass/research_sorting.md`.** *(Moved here 2026-12-14 by the Cowork sitting that routed the answers, as a staleness fix under the user's rule of 2026-09-22. Former wording of this line: "Written 2026-12-13 by the Cowork session started 22:13 (`claude-opus-5-5`), not yet sent.")*
+
+**How it was sent [reading, his to correct].** No account was recorded. The answers stand in `C:\s\ms-antigravity\academia chats 2026 12 13\`, five folders named by the Academia chats' titles, each holding `ch6-qN` with `md-ch6-question-N-claims.md` and `sources/`, each answer ending `COMPLETE` or `INCOMPLETE:`: the shape of chapter 5's sending as the user recorded it below, so the same changes to the text are taken to have been made. Questions 2 and 3 end `COMPLETE`, questions 1, 4 and 5 `INCOMPLETE:` with sources not reached [checked at the files; Batch 37 lists them].
+
+**What they serve.** The voice-leading portion of chapter 6 of
+`cowork_derived_specification_measurement_design_2026_12_09.md` (its §C6.1, third bullet), whose literature questions go
+to Academia first (the rulings log, 2026-12-09, 09:53, the ruling "B" on the phase's cut, with §1 of
+`ratification_surfaces/cowork_measurement_design_granularity_surface_2026_12_09.md`). Question 1 serves the adoption of
+Aldwell, Schachter and Cadwallader's four-part rules and voicing types, to be measured on the part-writing validation
+data of the user's ruling of 2026-07-04 (Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_d_item_11_sitting.md`; PW-3 (b) and VC-2 (b)
+of the axis file), and the voicing among the axis's six unread facts. Question 2 serves the per-moment coupling (Ruling 2
+of `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md`), and through it the relative
+motion and vertical intervals among the six facts. Question 3 serves stream inference, aimed at L2-S24's declared loss
+(Ruling 3 of the same record, where the user named this as an area for Academia). Question 4 serves VL-C's texture
+classifier and row 13's layer taxonomy (Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_b_sitting.md`). Question 5 serves the
+stock-pattern instances among the six facts (Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_joint_ratification_sitting.md`). **Not asked:** the
+melodic-phrase boundaries (chapter 5's question 3 asked how phrase boundaries are graded, folk-song phrase marks
+included; routed in Batch 32); the stand-in (a status, *not analysed*, with nothing to grade); harmonic analysis of
+keyboard music and dense textures (question 5 of 2026-12-04, routed in Batch 27). **What the project holds, named in the
+text so that it is not searched again** [checked: listing of `corpora\annot\` and `corpora\gt\` on the user's computer,
+2026-12-13]: `symbolic-texture-dataset`, `schema_annotation_data`, `essen-folksong-collection`, `piano_svsep`, `mcma`,
+`vocsep_ijcai2023`, `protovoice-annotations`; that the first is a per-bar texture annotation of the Mozart piano
+sonatas published at ISMIR 2022, and that the implied-polyphony data of VoiSe (Gray and Bunescu) was never released,
+are [relayed: `cowork_voiceleading_axis_design.md` lines 671 to 681, the union search of 2026-07-04]. Each answer is
+checked at its source when a statement of the portion first rests on it. **Procedure only: nothing here changes a
+specification text or an algorithm.**
+
+**The text to send, below the line, unchanged.**
+
+---
+
+Five questions for the design of how we measure the accuracy of a program. The program analyses symbolic scores
+(MusicXML) and is graded against published human annotations, chiefly the DCML corpora (the Annotated Beethoven
+Corpus, the Annotated Mozart Sonatas, the Distant Listening Corpus) and the *When in Rome* corpus in RomanText. Besides
+the harmony, it is specified to publish facts about the voices as they are notated: the relative motion and the
+intervals between each pair of notated voices, the distribution, doubling, omission and spacing of each chord's tones
+among the voices, and stock patterns found in the voices. As specified, it does not infer lines that the notation does
+not write as voices, and it does not classify texture. We must now decide how the candidate methods named in the
+questions below would be measured, on what ground truth, and whether facts about the voices help the harmony. Please answer each question in its own Markdown file,
+`md-ch6-question-1-claims.md` to `md-ch6-question-5-claims.md`, in this fixed format: **the answer in brief**, then
+**one table row per claim**, with the columns id (`MD6-Q1-C1`, `MD6-Q1-C2`, … for question 1, `MD6-Q2-C1`, … for
+question 2, and so on), report section, claim (one sentence, in your words), paper or document (authors, year, title;
+for a web page or repository document, its title, its URL and the date you read it), file (the file name of your saved
+copy, or `not saved`), page (PDF page counting the first page of the file as 1, and the printed page if it differs; for
+a web page, the section heading), quoted sentence (copied exactly, at most 40 words; if no sentence of at most 40 words
+supports the claim, the shortest exact passage that does, with its word count; or a table or figure number), and
+support (`stated`, `partly` or `inferred`; for `inferred`, write `none` as the quoted sentence). List claims that rest
+on no source as rows with `none` as the source and `none` in the file, page and quoted-sentence columns. **Please save a
+copy of each source you cite that you can reach, web pages, repository documents and evaluation code included** (a PDF
+of the page is enough), so that we can check each quotation; mark the others `not saved`. Where a documentation page,
+repository file or evaluation script has changed over time, give the date, release or commit of the version you read.
+Where a study gives a number, give it with what it was computed over (which corpus, how many pieces, which split). We
+already have answers on: the unit of agreement and how chord boundaries are graded; splitting a label into components;
+calibrating probabilities; uncertainty intervals and paired comparisons; the chord root and the cadential six-four;
+non-chord tones, simultaneous non-chord tones that spell another chord included; cadences; phrase ends and sections,
+folk-song phrase marks included; the bass note, the quality and the figured bass; the harmonic rhythm; and harmonic
+analysis of keyboard music and dense textures. These are not to be repeated. We already hold these datasets and need
+no description of them beyond what a question asks: a per-bar texture annotation of the Mozart piano sonatas published
+at ISMIR 2022; the DCML schema annotations of the Mozart piano sonatas; the Essen folksong collection; piano_svsep;
+MCMA; vocsep_ijcai2023; and the protovoice annotations. We have read Aldwell, Schachter and Cadwallader, *Harmony and
+Voice Leading* (2011), pp. 93 to 110, Sears and Widmer (2021) on voice-leading patterns found with skip-grams, and
+Kim and Park (2023). For
+each question, where you find no study on symbolic scores, please say so and give the nearest practice, and say where
+it comes from.
+
+**Question 1 — four-part writing rules and voicing positions.** (1) Where a program checks four-part writing against
+textbook rules (parallel fifths and octaves, voice crossing and overlap, spacing between upper voices, doubling, the
+resolution of leading tone and chordal seventh), how has it been evaluated: against what ground truth (errors marked by
+teachers in student exercises, errors injected into correct writing, or instances in composed music such as Bach's
+chorales), counted in what unit, and with what reported figures? (2) What counts of departures from such rules in Bach's
+four-part chorales have been published (for example consecutive fifths and octaves), how was each instance classified
+(at a fermata, caused by a non-chord tone, between chord tones), and has any such list been released in a form a program
+can read? (3) Has the frequency of the textbook voicing positions (close, open and keyboard position, as Aldwell,
+Schachter and Cadwallader define them) been measured on composed four-part music, has a program that labels them been
+graded, and does any corpus annotate them? (4) For Benjamin, *The Craft of Modal Counterpoint* (1979), Quick and Hudak
+(2012), and Harrison and Pearce (2020): what each one's rules or model are, what each measured, on what data, and with
+what result.
+
+**Question 2 — whether facts about the voices help a harmonic analysis.** (1) Which published studies of harmonic
+analysis of symbolic scores measured, on data held out from fitting, the change in accuracy of the chord root, the Roman
+numeral, the local key or the identification of non-chord tones when facts about the voices were added to, or removed
+from, a model that otherwise reads the same notes: for example which notated voice each note is in, each voice's
+melodic interval to its next note, the relative motion of each pair of voices (parallel, similar, contrary, oblique),
+or the intervals between voices? Give each change with its size, the corpus, the number of pieces and the split.
+(2) Report comparisons that found no gain or a loss in the same way. (3) Where the voices were inferred by a program
+rather than read from the notation, was the change measured separately for notated and for inferred voices, and what
+was found?
+
+**Question 3 — several heard lines inside one notated voice.** (1) Which published methods infer, within one notated
+voice or one staff, several lines that a listener hears (implied polyphony or compound melody, as in solo string or
+keyboard writing by Bach; arpeggiated and broken-chord accompaniment), and how were they evaluated: what ground truth,
+what unit (each note assigned to a line, or each link from a note to the next note of its line), what measures, and
+what figures? Methods that only separate voices the notation already writes are wanted only where they also split a
+notated voice. (2) Does any corpus annotate such lines note by note, whether released or only described in a paper,
+and what agreement between annotators on such lines has been measured, on which repertoire? We found in July 2026 that
+the data of VoiSe (Gray and Bunescu) was never released; please say whether that has changed and name any other.
+(3) Has any study used lines inferred in this way as input to a harmonic analysis or to the identification of
+non-chord tones, and measured the change on held-out data?
+
+**Question 4 — texture.** (1) How have programs that classify the texture of symbolic scores (for example melody with
+accompaniment, homorhythm, polyphony, or the role of each voice or staff) been evaluated against annotations: in what
+unit (bar, beat, voice or staff), with what set of labels, what measures, and what figures? (2) What agreement between
+annotators on texture labels has been measured, on which repertoire, and how was it computed? (3) Has any study used
+texture labels or texture classes to condition or improve a harmonic analysis (chord root, Roman numeral, key or
+non-chord tones), and what change was measured on held-out data?
+
+**Question 5 — stock patterns in the voices.** (1) How have programs that find voice-leading schemata or other stock
+patterns in symbolic scores (the galant schemata after Gjerdingen, cadential formulae, sequences) been evaluated against
+annotated instances: what counts as a found instance matching an annotated one (the same span, an overlapping span, the
+same stages in the same voices), with what tolerance in time, what measures, and what figures? (2) What agreement
+between annotators on schema instances has been measured, and how? (3) For the DCML schema annotations of the Mozart
+piano sonatas: what does their documentation or paper say an annotated instance marks (which notes, which voices, which
+stages, and how incomplete or varied instances are written), and has any study used them as the ground truth for a
+program, and how?
+
+---
 
 ### The measurement-design phase, chapter 5 (the elaborations and the other published facts), five questions, written 2026-12-11
 

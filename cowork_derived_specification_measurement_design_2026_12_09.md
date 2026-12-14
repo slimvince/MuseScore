@@ -24,7 +24,15 @@
 > `ratification_surfaces/cowork_measurement_design_chapter6_portion1_ratification_surface_2026_12_13.md`); its
 > comparisons portion (§C6.7 to §C6.11) is RATIFIED by the user, 2026-12-13, 21:40 (the same log; surface
 > `ratification_surfaces/cowork_measurement_design_chapter6_portion2_ratification_surface_2026_12_13.md`); its
-> voice-leading portion is not written.** *Former wording of the clause on the comparisons portion, kept:* "(…)
+> voice-leading portion (§C6.13 to §C6.17) is DERIVED, compared with today's measurement design (§C6.16), checked by
+> nine fresh readers in turn and corrected (§C6.18), its two open subjects settled by the rulings of 2026-12-14, 13:29
+> and 13:46 under the ruling of 13:22 and written into §C6.13 and M-S74 (b) and (c), those corrections checked by one
+> last reader and corrected (§C6.18), and NOT RATIFIED.** *Former wording of the clause
+> on the voice-leading portion, kept:* "(…) voice-leading portion (§C6.13 to §C6.17) is DERIVED, compared with today's
+> measurement design (§C6.16), not yet checked by a fresh reader, and NOT RATIFIED." *Earlier wording, kept:* "(…)
+> voice-leading portion (§C6.13 to §C6.15) is DERIVED, not yet compared with today's measurement design, not yet
+> checked by a fresh reader, and NOT RATIFIED." *Earlier wording of that clause, kept:* "(…); its voice-leading portion
+> is not written." *Former wording of the clause on the comparisons portion, kept:* "(…)
 > comparisons portion (§C6.7 to §C6.12) is DERIVED, compared with today's measurement design (§C6.10), CHECKED by four
 > fresh readers in turn, every finding of each answered and corrected where upheld (§C6.12), the stop condition read as
 > met (the rulings log, 2026-12-13, 21:20; met also under the condition of 21:23 that replaced it), and NOT RATIFIED;
@@ -238,6 +246,10 @@ it. Music-theory words carry only their musical meaning (`docs/rules/conventions
 | **false-change share** | The duration of the ornament subset on which the analysis's chord (root and quality) is a chord the sonority spells, divided by the duration of the ornament subset (statement M-S64 (c)). |
 | **matched change set, missed-change share** | The ground truth's boundaries (M-S52 (a)) of the same surface shape as the ornament subset but annotated as a new chord, selected by a rule declared and pinned before the measurement runs; and the duration of their new labels' spans on which the analysis keeps the previous label's chord (root and quality), divided by the duration of those spans (statement M-S64 (d)). |
 | **arm of a research comparison** | One side of one of the research's comparisons C0 to C5 and C7 (C6 has none): a method, a method with or without a building block, a combination of methods (C5's portfolio), or a control the comparison names; distinct from *arm* above, which is a way of setting the combination weights. In §C6.7 to §C6.11, *arm* alone always means an arm of a research comparison; where those sections speak of M-S20 (c)'s arms, they name them in words, as its ways of setting the combination weights (statement M-S65 (b) and (c)). |
+| **with-and-without comparison** | Two versions of the analysis that differ in one input alone, read by a layer as a fitted term in one version and not in the other; both fitted on the same fit pieces, the choice between them made on development pieces, both graded once on the same test pieces as a paired comparison, on the values of the reading layer that statement M-S71 (c) names (statement M-S71 (b), (c)). |
+| **chordal-voice duration** | The duration of the sounding notes for which L2 has no published predecessor or no published successor because the note's notated voice is chordal at the preceding onset in that voice, at the note's onset or at the next onset in that voice, as L1's chordal count publishes it (statement M-S72 (b); L2-S24; MP-5). |
+| **listed departure** | One instance of consecutive perfect fifths or octaves in a Bach chorale as Dahn's list or Fitsioris and Conklin's gives it, in the version statement M-S70 (b) names, transcribed with its list, its place, its class and its edition, and graded only where the score file graded holds it; a list entry naming more than one voice pair or rule gives one listed departure for each (statement M-S70 (b)). |
+| **stage position** | Of a DCML schema instance, the earliest onset of the notes one of its stages selects; of an instance of the analysis (SP-4 of the voice-leading axis specification), the start of the window that stage occupies (statement M-S74 (c)). |
 
 ---
 
@@ -6854,3 +6866,1302 @@ the fourth reader: J1 to J4 are all of the second kind, and the passages restati
 *The surface was ruled 2026-12-13, 21:40 (`records/cowork/rulings/cowork_rulings_log.md`): the portion ratified, this
 section and the readers' records standing as the record of the checking, not ruled on; the ruling entered by the edit
 list `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion2_2026_12_13.md`.*
+
+### C6.13 The voice-leading portion: what it settles, and what it leaves
+
+**What the portion does.** It takes the five inputs that §C6.1's third bullet routes and, for each, names the
+measurement and the ground truth it would be graded on, or says why none is held: Aldwell, Schachter and Cadwallader's
+four-part rules and voicing positions (M-S70); the per-moment coupling of the voice-leading axis's facts to the spine
+(M-S71); stream inference, aimed at the loss L2-S24 declares, with MP-5's highest-note rival, the other route named
+beside L2-S24 (M-S72); VL-C's texture classifier and row 13's layer taxonomy, candidate methods for a possible texture
+object (M-S73); and the axis's six facts that no layer reads (M-S74). Its independent sources are the papers and files
+that Academia's five answers to the questions written for it cite, as saved in
+`C:\s\ms-antigravity\academia chats 2026 12 13\`; the answers are routed in Batch 37 of
+`reading_pass/research_sorting.md`. A claim of Academia's is cited by its identifier (MD6-Q1-C1 and so on) and was
+checked at its saved source where a statement first rests on it, as marked; Batch 37 checked that the quoted sentences
+stand in the saved sources [relayed: Batch 37], so [checked] here marks a check that went further. Five questions are
+handed on (§C6.15).
+
+**What the portion does not do.** It adopts nothing (§C6.1: *"Nothing here adopts an input"*), changes no *Consumes*
+line, and writes no premise ledger, for the reason §C6.1 gives. It defines four terms (§0: *with-and-without
+comparison*, *chordal-voice duration*, *listed departure*, *stage position*). In it, *annotation*, *label* and *ground
+truth* also cover a published human record of a fact that is not a Roman numeral (a list of departures, a phrase mark,
+a schema instance, a texture or voice label), M-S1 and M-S9 applied to it as to an annotation [reading: as chapter 5
+does for a corpus marking each note's role, M-S44 (d)]. Two of these records were made with a program's help.
+Fitsioris and Conklin's list is the authors' judgment over the cases a query of theirs found in MIDI files, *"the
+filtered results"* [checked: `q1-fitsioris-conklin-parallel-fifths.pdf`, pp. 2 and 3]; the DCML schema annotations of
+the dataset Neuwirth, Finkensiep and Rohrmeier describe, the 54 movements of Mozart's piano sonatas with 244 annotated
+instances, were made in an app for annotating schemata that let the annotators take a schema matcher's computed
+instances into account or modify them, the matcher also proposing instances the annotators had missed (MD6-Q5-C32)
+[checked: `q5-neuwirth-2023-musical-schemata.pdf`, PDF pp. 11 and 12, printed 157 and 158]. The chapter's note 24 says that the
+dataset is kept in a GitHub repository and refers the reader to Finkensiep and others, *"Voice-Leading Schema
+Recognition"* [checked: PDF p. 11, printed p. 157, note 24]. That paper describes the same dataset (the 54 movements,
+244 annotated instances), says that the complete dataset is on GitHub at `https://github.com/DCMLab/schema_annotation_data`,
+and names its two annotators, the paper's third author, Markus Neuwirth, and Adrian Nagel, who marked each instance by
+selecting its notes in the score in a web app made for the annotation [checked:
+`q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF pp. 1 to 3: the author line, §3, §3.2.1 and note 2]. That
+address is the held clone's origin [checked: `git remote -v` in the clone]. So the held clone is the dataset's
+repository, at commit `76f810a1a5…` of 2022-07-19, later than the paper of 2020 [checked: `git log` in the clone]. Its
+entries at the pin are more than the paper counts. The pin's 865 annotation files hold 273 instance entries, each in
+the folder of a two-voice variant, where the paper's Table 1 counts 244 in 20 subtypes: in eleven of those subtypes the
+pin holds as many entries as Table 1 counts, in the other nine it holds more, 29 more in all, and the five variant
+folders Table 1 does not list hold no entry [checked: a script over the clone's objects at the pin that reads every
+annotation file with `git show`, its counts per folder equal to those of Academia's census output; the paper, PDF p. 2,
+Table 1, a count printed in parentheses read as the `.min` subtype's, the twenty counts so read summing to 244]. Each of
+the 865 files holds the fields `instances`, `piece` and `schema` and no other [checked: the same script]. Every `piece`
+value is the letter K and two numbers joined by a hyphen; every `schema` value is a variant's name, words and a number
+joined by points; and every value inside the instance lists, nested as a list of stages each holding a list, is the
+word *note* followed by a number, five stages holding none; so no file names an annotator or a date [checked: a script
+over the same objects that tested every value in the 865 files against those patterns, each `schema` value equal to
+the name of the folder that holds its file, in the sitting answering the ninth reader; the form of every value was read
+by the sitting answering the eighth]. The clone holds that one commit only, a merge made under the name of the paper's first
+author [checked: `git rev-list --count` and `git log` in the clone; `.git/shallow` is present]. The repository's
+history as cloned on 2026-12-14, the 296 commits reachable from its refs, fetched in a Cowork session's cloud workspace
+and not held by the project, has no commit whose counts equal Table 1's in all twenty subtypes and none holding 244
+entries [relayed: `records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md`
+(blob `fb185605dc…`) §2, checked there at the census output it names]; §C6.17's question (4) asks whether the outgoing
+design's count of the schema instances at the pin reproduces on the held clone, and what its count *"at the paper
+snapshot"* refers to, given that census [reading]. Each entry of Fitsioris and Conklin's list is a
+person's judgment by the authors' account, so that record is admitted under M-S1. For the schema annotations, the
+dataset's publication names the analysts of the entries it counts, so those entries are a published human annotation
+that meets M-S9 (a) through its corpus's publication; the publication does not reach an entry the pin holds beyond
+them, and the annotation files name no analyst. The publication lists no entry: it gives a count for each subtype and
+says that the complete dataset is on GitHub [checked: the paper, PDF pp. 2 and 3, Table 1 and §3.2]. So a count at the
+pin equal to Table 1's does not by itself show that the pin's entries in that subtype are the ones the paper counts,
+equal counts not showing the same entries [reading]. Which entries the paper counts is read from the authors' own code
+and the warnings of its saved run, under the ruling of 2026-12-14, 13:29 (the rulings log, Decision 3, C). By that
+code the run's 244 positives are the annotated entries that pass the authors' check against each schema's prototype in
+their lexicon, an entry whose notes cannot be resolved against the prototype being removed [relayed: the look-up record
+above, §2, checked there at the authors' `classify.jl` and their notebook, both among Academia's sources for its fifth
+question]; that the paper's 244 are the same entries is read, not shown (below). The notebook's saved
+run prints thirty warnings of that check, each naming a variant, a piece, the stage that failed and that stage's notes
+by note ID [relayed: the look-up record, §3, checked there at the notebook's saved outputs]. The script
+`records/cowork/measurement_design_ch6/schema_pin_check_rejections.py` (blob `23d7be1271…`) takes, for each warning,
+the pin's entries of that variant in that piece whose notes at that stage are those note IDs, as a set; its output
+beside it, `schema_pin_check_rejections_output_2026_12_14.txt` (blob `ee78ff6994…`), identifies 29 entries, one for
+each of 29 warnings (`indugio.2`'s five by their empty fourth stage, as many entries as warnings in each of its two
+pieces), and finds no entry at the pin for the thirtieth (`fonte.2` in K309-3, its third stage naming `note3227`, a
+note the pin's note list of K309-3 holds but no stage of the pin's `fonte.2` entries there selects). So the run's state
+of the annotations held a `fonte.2` entry in K309-3 that the pin does not hold, and that state was not the pin's
+[checked: the output, its line 35]. The pin less the 29 identified entries holds 244 entries, as many as Table 1
+counts in each of the twenty subtypes [checked: that output; Table 1 read at the paper, PDF p. 2, equal subtype by
+subtype to the counts the notebook's schema list carries as comments, which the script reads, a count printed in
+parentheses read as the `.min` subtype's]. The identification is read as not having failed in the sense of the ruling
+of 13:29: 29 of the thirty warnings name one pin entry each, the thirtieth names an entry the pin does not hold, and
+the kept counts equal Table 1's in all twenty subtypes; so the authors' code is not run on the pin, and the fallback to
+all 273 entries is not used [reading; the user's to correct]. Those 244 entries are read as the entries the
+publication counts [reading; the user's to correct], and so are admitted under M-S9 (a) through the publication; they
+are the ones M-S74 (c) grades (the ruling of 13:29). The 29 are the entries *not admitted*. That reading has bounds,
+published beside every value of M-S74 (c) with M-S10's: the authors' check was not run at the pin, the entries being
+identified from the warnings of a saved run whose state of the annotations is not recorded beyond what the thirtieth
+warning shows, and which is not shown to be the paper's own run (it prints 191,002 negatives where the paper prints
+190,994) [relayed: the look-up record, §3]; the note IDs are read as naming the same notes at the run's state and at
+the pin: of the 29 notes the thirty warnings print (the five warnings of `indugio.2` printing none, the unidentified
+warning's `note3227` among them), 17 are equal to the pin's note lists in ID, pitch, onset and offset and 12 in ID,
+pitch and duration with the onset shifted [checked: the script's output] [reading: a repeat unfolded differently could
+shift the onsets; not established]; one warning names no entry at the pin; and the equal counts do not show that the
+244 are the paper's entries, equal counts not showing the same entries [reading]. The annotation and note-list files
+the script read are those of Academia's archive
+`q5-schema_annotation_data-76f810a-annotations-notelists-lexicon.tar.gz` (blob `9b9d9372f7…`) in `C:\s\ms-antigravity\academia chats 2026 12 13\Stock-pattern evaluation - voice-leading schemata and sequences in scores\ch6-q5\sources\`,
+whose 865 annotation files and 54 note-list files equal the held
+clone's at the pin, file by file in their parsed content [checked: a script on the device over the archive and the
+clone's objects at the pin read with `git show`, 2026-12-14, the session started 13:55]. The identification, with the
+script and the objects it reads, is declared and pinned before the measurement runs (#16). An entry not admitted is
+still a place where the annotation marks an instance, one identified with an entry whose notes failed the authors'
+check in their saved run, and, like a movement without a file, it is no evidence that the analysis's instance there is false: so M-S74 (c)'s
+matchings are run over the admitted and the not-admitted entries together and its values count the admitted entries
+alone; an instance of the analysis that the matching pairs with an entry not admitted counts in precision neither as
+matched nor as unmatched, and those instances and the entries not admitted are counted and published (M-S74 (c);
+convention 5) [reading; the user's to correct]. The held clone's own documentation is instructions to annotators, not a
+record of how each entry was made: it tells them to annotate in the schema annotation app following the annotation
+manual, lists precomputed suggestions among their input files, and has them commit the files the app gives them
+[checked: the clone's `doc/Annotation.md` and `doc/Internal.md`, read at commit `76f810a1a5…` with `git show`]. The two
+are bounded differently. Fitsioris and Conklin's list holds only what their query found,
+so a recall against it is a recall over the query's reach, published as such with that bound beside M-S10's, never as a
+recall over every instance in the music [reading: M-S1's last sentence, on a count bounded by an algorithm, read for a
+list a program bounded; the user's to correct]. The schema annotations are not limited to a matcher's candidates, by
+the 2020 paper's account of how an instance was marked: the app let the annotators select individual notes from the
+score to mark an instance, and the dataset's false instances are the computed candidates that do not appear in the
+annotations [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF p. 3, §3.2 and §3.2.1]. That paper says
+the candidates were computed *"for the classifier"*, and its §3.2 to §3.2.2 do not say whether the annotators saw them
+[checked: the same, §3.2.2]; the chapter says the app interacts with the matcher so that computed instances can be
+taken into account or modified in the annotation (above). The two accounts are not reconciled here, and neither, on
+the pages read, says that annotation was limited to the candidates [reading]. The manual in the clone at its pin advises the annotator to
+analyze a piece on the printed score first, and tells them to select the notes of a schema's prototype or of one of
+its variants [checked: the clone's `manual/manual.tex` at its pin, lines 107 to 111 of the copy written out beside the
+findings]; like the clone's documentation it is instructions to annotators and is cited as that, not as a record of
+how the entries were made, and it is not shown to be the same text as the manual of 2019 that M-S74 (c) cites. What is
+established is that the matcher shaped the dataset, its app
+letting computed instances be taken into account or modified (the chapter above), and that the held record's
+instructions list precomputed suggestions among the annotators' input files; so the held record is not shown to be
+independent of a schema matcher, and every value against the schema annotations, precision and recall alike, is
+published with that bound beside M-S10's: the record is not shown to be independent of an algorithm, and how far the matcher's
+proposals steered which instances were annotated is not measured [reading: convention 1's first clause, read for a
+record an algorithm shaped; the user's to correct]. It forms values that chapters 1 to 5 do not define: M-S70 (c)'s
+recall of listed departures and class agreement, M-S71 (e)'s values over the duration where the two versions'
+principal readings differ, M-S72 (b)'s values over the chordal-voice duration and over the duration of differing
+stream links, M-S72 (d)'s link precision and recall and note-assignment values, M-S73 (d)'s value per textural element
+with its two trivial baselines, and M-S74 (b)'s boundary values and (c)'s instance and stage values, the last two
+formed with M-S47's matching procedure and tolerances; so, like the
+two earlier portions, it does more than assign (the departure §C6.1 names, item 3 of the granularity surface), and its
+ratification would ratify these terms and values with it. No value depends on an unratified statement of an earlier
+chapter [reading].
+
+**Two readings the whole portion rests on** [reading].
+1. *Facts that follow from a definition.* Several of the axis's facts follow from published facts by a definition, with
+   no decision (PW-2, VC-1; the axis file's §0, *Method*), and one candidate would add more of the kind (the textbook's
+   positions over VC-1's facts, M-S70 (f)). The textbook's rules are not of this kind as a whole: PW-3 leaves four
+   things to decide, the domain, the rule set, what a departure is, and whether the facts are rules at all [checked:
+   PW-3]; once those are fixed, the rules' computation follows by definition and is checked (M-S70 (e)), while what the
+   decisions do is graded (M-S70 (c), (g)). Grading a fact that follows by definition against a human annotation would
+   grade how the annotator applied the definition, not how the analysis reads the music. Such a fact is checked instead:
+   its computation is compared, before any value of it carries load, with hand-worked cases whose answer the definition
+   fixes (#19's oracle check). A fact that needs a decision (a boundary with mass, an instance with mass, a class) is
+   graded against an annotation, where one is held (M-S1).
+2. *What "improves the reading" means.* Three rulings admit their candidate only on a held-out measurement: *"only if a
+   held-out measurement shows that it improves the reading"* (shape statement 3's *Status*; the fourth entry beside
+   L2-S24); *"a held-out measurement shows that a texture judgment improves a reading"* (shape statement 8's *Status*);
+   and a fact made available *"carries weight only once a held-out measurement shows that it improves the reading"*
+   (the second entry beside L2-S24). This portion reads each as two steps. The choice between the version with the
+   candidate and the version without it is made on development pieces (M-S19 (b)): the candidate is chosen only if the
+   with-and-without comparison (M-S71 (b)) shows there a difference beyond its uncertainty range, in the direction named
+   before the measurement ran, on the values named then. The test pieces, graded once, make no choice between the
+   versions; they show whether the chosen candidate's gain holds where nothing was chosen. If, on the test pieces, its
+   difference on the named values lies beyond its range in the named direction (the held-out value is the headline,
+   #20), and no value of the reading layer that M-S71 (c) lets stop an adoption falls beyond its range there (M-S20
+   (b), M-S21; #15), the candidate is put to the user for adoption. Otherwise the result is a finding and a STOP before
+   adoption (#13), put to the user with its values as M-S20 (b) puts a fall: a gain chosen on development pieces that
+   does not hold on the test pieces is a surprise to be surfaced, not dropped (#3) [reading: requiring the named gain
+   on the test pieces goes beyond M-S20 (b), which stops on a fall of other values only, and beyond M-S20 (c), whose
+   comparison on the test pieces decides nothing; the three rulings admit a candidate only on a held-out measurement,
+   and the test value is the held-out value #20 makes the headline]. Adoption is a ruling of its own in either case
+   (§C6.1).
+
+**Found while deriving, judged at the papers as Batch 37 asked** (its row MD6-Q1, point (d)). Shape statement 6's
+*Defense* and PW-3's *Defense* say, from row 14's extract, that row 14 is a rule checker with *"no measurement"* (PW-3:
+*"with no algorithm beyond the rule statements and no measurement"* [checked: PW-3, *Defense*]). Row 14 is the IMSC
+project report `docs/research_papers/palestrina_nsf8.pdf`, the same file byte for byte as Academia's
+`q1-palestrina-pal-nsf.pdf` [checked: SHA-256]. It shows two examples: measure 47 of *Sicut Cervus*, where *"the
+evaluation results concur with the manual analysis, and no errors are found"*; and a modified version, shown in the
+program's display with its highlights (Figure 3) and beside its manual analysis (Figure 4), whose marked departures
+include parallel fifths, a dotted quarter note and a note out of range. It gives no count over a set [checked: the
+report, printed pp. 343 to 345, and its text whole].
+Huang and Chew (2005), which MD6-Q1-C1 to C3 cite, is a later paper on the same program, not row 14: it injects three
+errors into one measure, all detected, runs the program over the 58 measures of the motet, and reports the violations
+found without a reference to grade them against [checked: `q1-huang-chew-palestrina-pal.pdf`, §4.1 and §4.2]. So the
+words are not wider than row 14: row 14 shows the same modified example beside its manual analysis but states no count
+of detections; the count, three of three injected errors in one bar, is the later paper's [reading]. No correction is
+owed; the wording stays.
+
+**How this portion was derived (the blind-derivation rule, as the rulings log's entry of 2026-12-09, 09:33 applies
+it).** Cowork, 2026-12-14, model `claude-opus-5-5`, the deriving sitting started 08:40 on `records/cowork/progress.md`
+("Next", item 1) at `refs/heads/master` = `19188cb578…`, this file at blob `c9fc3b3518…`. Read before the statements were
+written: the ten conventions (`docs/rules/gate_and_preset_policy.md` lines 175 to 313); the reserved-word rules of
+`docs/rules/conventions.md` (lines 40 to 95); at blob `c9fc3b3518…`, this file's banner and §0 (lines 1 to 241), M-S9
+(lines 478 to 515), M-S18 to M-S21 (lines 904 to 1067), M-S47 (lines 3562 to 3709), §C6.1 to §C6.3 (lines 5566 to
+5947), §C6.7 (lines 6309 to 6355), §C6.9 (lines 6701 to 6724) and §C6.11 to §C6.12 (lines 6789 to 6856); the rulings
+log's entries of 2026-12-09, 09:33 and 09:53, and of 2026-12-13, 18:34 to 21:40; each input's ruling at its home, the
+records `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_a_sitting.md`,
+`…_group_b_sitting.md`, `…_group_d_item_11_sitting.md` and `…_joint_ratification_sitting.md` whole, with the surfaces
+`ratification_surfaces/cowork_coherence_review_group_a_surface_2026_12_07.md` and
+`ratification_surfaces/cowork_coherence_review_joint_ratification_surface_2026_12_07.md` whole; of
+`cowork_derived_specification_voice_leading_axis_2026_12_02.md`, its §0 to §3 (lines 82 to 434), SP-2 to SP-6 (lines
+837 to 1000) and §9 to §10 (lines 1108 to 1413); of the outgoing design `cowork_voiceleading_axis_design.md`, its §5.3
+(lines 364 to 411) and §15 items 4 and 10 (lines 668 to 676 and 700 to 708); the voicing surface of 2026-12-06, lines 200
+to 215; `FRAMEWORK.md` §8.1 (lines 966 to 970); L2-S24 with the entries beside it (the L2 specification, lines 1089 to
+1151); the queue entry of the five questions (`reading_pass/academia_question_queue.md` lines 29 to 150); Batch 37
+(`reading_pass/research_sorting.md` lines 11334 to 11460); and Academia's claim rows named in the statements, with the
+saved sources marked [checked]. **Not opened before the statements:** the remainder of
+`docs/rules/gate_and_preset_policy.md`, `docs/precision_metric_design.md`, and every measuring tool and report.
+**Declared:** the outgoing design's §5.3 names a measuring tool and gives values it measured, and its §15 item 4 gives
+counts of the held annotations; nothing from them is used as a reason. **Relied on without being read before the
+statements:** MP-3, MP-6 and SP-1 of the axis specification, through the group A surface's §2.2 and Batch 37; the
+answering sitting of the first reader's findings read MP-3 to MP-5 and SP-4 to SP-6 (§C6.18), and MP-6 and SP-1 were
+not read; the sitting answering the second reader read `FRAMEWORK.md` §8.7 for M-S72 (a), and the sitting answering
+the third read MP-2 for M-S74 (b), and the sitting answering the fourth read MP-1, `FRAMEWORK.md` C-8 and the L0/L1
+specification's S-53 and OQ-1 for the working span (§C6.18), and the sitting answering the fifth read M-S1, M-S54 (e) and its
+*Premise*, and the held schema clone's `doc/Annotation.md` and `doc/Internal.md` at its pin, for the schema record's
+admission and the working span, and the sitting answering the sixth read the author line, §3 to §3.2.2 and note 2 of
+Finkensiep and others (2020) (PDF pp. 1 to 3), the held schema clone's manual, history and one annotation file at its
+pin, clause (i) beside S-53 of the L0/L1 specification and, in MuseScore's code, how a chord carries its duration
+(§C6.18); and the sitting answering the seventh read row 2's p. 92 (`docs/research_papers/PearceMW08.pdf`) for Simple
+Picker's printed threshold, the axis specification's definition of Simple Picker, clauses (ii) to (vi) beside S-53,
+Table 1 of the Finkensiep paper, every annotation file of the held schema clone at its pin by script, Academia's census
+output whole, and `note.h` and `note.cpp` in MuseScore's code (§C6.18); and the sitting answering the eighth read row
+2's p. 92 at the page image, MP-3 (c), `FRAMEWORK.md` C-8 and the six clauses beside S-53, and every value in the held
+schema clone's annotation files at its pin by script (§C6.18); and the sitting answering the ninth read the Finkensiep
+paper's p. 1 for its date, the held clone's `doc/Internal.md` and `doc/Annotation.md`, and tested every value in the
+clone's annotation files at its pin by script (§C6.18); and the sitting writing the settlements of 2026-12-14, 13:29
+and 13:46 into this file read the rulings log's entries of 13:22 to 13:46, the look-up record, the MP-3 edit list, the
+identification script and its output, Table 1
+at the Finkensiep paper's p. 2 against the notebook's schema list, MP-2 and MP-3 of the axis specification, and, in
+answering the last reader, the outgoing design's §15 item 4 (`cowork_voiceleading_axis_design.md` lines 668 to 676), and
+compared Academia's schema archive with the held clone at its pin by script (§C6.18). The comparison with today's
+measurement design is written after the statements (§C6.16).
+
+### C6.14 The statements of the voice-leading portion
+
+**M-S70. Aldwell, Schachter and Cadwallader's four-part rules, a candidate rule set for PW-3 (b), are graded by recall of
+the listed departures in Bach's chorales, list by list and class by class, with no precision, and by class agreement once
+OQ-M32 allows it; injected violations check
+the rules' computation and grade nothing; their voicing positions, a candidate for VC-2 (b), are checked on hand-worked
+slices and have no held ground truth.**
+- (a) *What the candidate would publish.* The textbook's rules for four-voice chorale writing (pp. 93 to 110) and its
+  close, open and keyboard positions (p. 97) [relayed: shape statements 6 and 7, *Premise*; PW-3 and VC-2, their
+  additions of 2026-12-07]. Adopted for PW-3 (b), the rule set would give, for each item of the domain PW-3 (a) decides,
+  which rules the item meets and departs from (PW-2's third deliverable), read over PW-2's relative motion and vertical
+  intervals, L2's chord-tone assignment and elaboration relation (PW-4), and L2's scale degrees and chord members (PW-3,
+  the addition of C-24). Adopted for VC-2 (b), the positions would give a position per slice, read over VC-1's
+  distribution and spacing.
+- (b) *The ground truth for departures.* The user's ruling of 2026-07-04 builds the part-writing validation data by two
+  routes: the real-music instances of Dahn's list and of Fitsioris and Conklin's, transcribed, and a corpus of injected
+  violations [relayed: the outgoing design §15 item 10]. Dahn's page sorts its instances into three classes: between
+  the last chord of one phrase and the first of the next (*fermata* consecutives); involving non-chord tones, which
+  vanish when those tones are removed (*non-structural*); and between chord tones (*structural*) [checked:
+  `q1-bach-chorales-com-consecutives.pdf`, pp. 1 to 2]. Fitsioris and Conklin give each of theirs one of six types:
+  exposed, anticipation, passing tone, neighbor tone, arpeggiation, fermata [checked:
+  `q1-fitsioris-conklin-parallel-fifths.pdf`, p. 3]. Neither list is released in a form a program reads (MD6-Q1-C47,
+  a search; [relayed]), so each is transcribed, each instance with its list, its place as the list gives it (chorale,
+  bar, voices), its class as the list gives it, and the edition. The versions transcribed are named, since they differ:
+  Dahn's list as the saved page gives it, 54 instances in its three classes, which it counts as 29, 14 and 11 [checked:
+  pp. 1 to 3], with the six instances the page adds from the Dietel manuscript, tabled on its p. 4, transcribed apart
+  [checked: pp. 3 and 4]; the page's own total with those six, *"from 50 to 56"* (p. 3), does not agree with its 54,
+  and the disagreement is published with the transcription, not resolved [checked: pp. 1 and 3]. And Fitsioris and
+  Conklin's Table 2, 18 passages: the values are formed over the 15 the authors keep; the three they question (BWV 194,
+  248.23 and 355), whose fifths they read as not Bach's (an error of the editions at 194 and at 355, a reduction
+  that leaves out an intervening ritornello at 248.23), are graded apart by the same rule, where the score file
+  graded holds them, and published beside, never counted in the 15's values [checked: pp. 3 and 4, *"should, in fact,
+  be further reduced to 15"*] [reading]. The earlier counts the ruling's record names (Dahn's 46 of 2016, MD6-Q1-C38
+  [relayed]) are not transcribed. A list entry naming more than one voice pair or rule (for example Dahn's *"consecutive
+  P5s (T/B) & P8s (A/B)"* at BWV 244.44 [checked: p. 1]) gives one listed departure for each voice pair and rule; the
+  entries are counted and published beside. The edition matters: Dahn's page reports that the
+  Breitkopf edition corrected consecutives that the earlier Dietel manuscript holds [checked: p. 3]. A listed departure
+  is graded only where the score file graded holds it, checked by hand at transcription; one the held score lacks is
+  counted and published, and not graded. The two lists are graded apart and never pooled: Dahn counts consecutives in
+  contrary motion as well, Fitsioris and Conklin parallel motion only (MD6-Q1-C28, C32 [relayed]).
+- (c) *Values.* **Recall of listed departures:** the listed departures at which the rule facts publish a departure of
+  the same rule (consecutive fifths, or consecutive octaves) between the same two notated voices across the same two
+  onsets, divided by the listed departures graded; per list and per class, with M-S18's ranges, the unit resampled
+  being the chorale, or the work where several chorales are movements of one work (M-S18 (a); BWV 244's four chorales
+  in Dahn's list [checked: pp. 1 to 2]). The recall per class
+  uses a list's class only to divide the listed departures. **Class agreement,** beside it: over the listed departures found, the share whose class by the analysis's
+  facts is the list's class, read by a map declared and pinned before the measurement runs, for example a departure
+  where L2 assigns one of its four notes as an elaboration (PW-4) against the non-chord-tone class, one across L3's
+  phrase end to the next phrase beginning against the fermata class, and one between notes L2 assigns as chord tones
+  elsewhere against the structural class [reading: the example map is this statement's]. Class agreement grades L2's
+  assignment and L3's phrase ends at those moments, which is what makes it a value of the analysis and not of the
+  rules. **While the interim ruling on OQ-L2-13 stands, class agreement is not formed** [reading]: it grades L2's
+  assignment of chord tones and elaborations against a list's class, a judgment written outside any chord label, and
+  the interim has those assignments graded only through the chord labels, its grading half widened only to RomanText's
+  `Pedal:` lines (M-S44 (f)). Whether it is widened to the lists' classes is OQ-M32. **No precision is computed:** Dahn
+  counts *"no fewer than 54"* instances [checked: p. 1]; Fitsioris and Conklin aim to account for all the cases in the
+  chorales they took from one web site, whose number they do not give (MD6-Q1-C28 [relayed]), after setting aside by
+  judgment cases between repeated sections and cases they traced to errors of encoding or edition [checked: pp. 1 and
+  3]; so neither list is read as complete for the score files graded. The recall against Fitsioris and Conklin's list
+  is a recall over the cases their query could find, published with that bound (§C6.13). The
+  departures the rule facts publish that no list holds are counted per chorale and published beside the recall, and are
+  not read as false. The ruling's *"remaining chorales as near-negatives"* [relayed: the same item] are read here as
+  that count, not as a denominator [reading].
+- (d) *Rules the lists do not reach.* Voice crossing and overlap, spacing between the upper voices, doubling, and the
+  resolution of the leading tone and the chordal seventh: no human-classified list of their instances in composed
+  music is held [relayed: the queue's list of held datasets], and Academia reports for the two resolutions only listed
+  rules, no published accuracy (MD6-Q1-C17 [relayed]); its search for classified lists reached the consecutives only
+  (C47 [relayed]), so for the other rules the absence is not established by a search [reading]. The counts a program
+  makes of them (Humdrum's `chorck`, MD6-Q1-C24 [relayed]) are a program's output, not a ground truth (M-S1). So these
+  rules are graded by no value of (c) until a record is found; whether one exists is OQ-M34 (#5). Their computation is
+  checked by (e).
+- (e) *The injected violations check the computation; they grade nothing.* A correct four-voice setting changed at a
+  known place gives a known departure; a rule fact that misses it, or that is published where nothing was injected, is
+  an error of the computation, found before any value of (c) is used (#19). A recall on injected violations is not a
+  value of the analysis: finding a violation injected into a finished setting is a checker's task, which the analysis
+  is not (PW-3 (c); PW-3 (d), the addition of C-25 [relayed through the outgoing design]).
+- (f) *The voicing positions.* Where four notated voices each sound one note, a position follows from VC-1's
+  distribution and spacing by the textbook's definition, with no decision [reading: as VC-1's per-slice facts do]. Its
+  computation is checked on hand-worked slices of the chorales, the definition read at its page and pinned at the
+  build (#19); no agreement value is formed, since no corpus is found that annotates these positions (MD6-Q1-C58 to
+  C60, searches; [relayed]), and Sivakumar and Tymoczko's five configurations are their own, with no keyboard position
+  (MD6-Q1-C50, C51 [relayed]), so their counts are not a ground truth for the textbook's positions. Outside such a
+  texture, a position needs the reduction of doublings and chord fillers the textbook names (pp. 99 to 101 [relayed:
+  shape statement 6, *Premise*]), which is VC-2's gap; grading it then would need an annotation found or
+  commissioned and published, so that it meets M-S1, with its agreement measured (M-S10; #21): OQ-M30.
+- (g) *Pieces.* The rules and positions are definitions and are not fitted. Where the gap's domain (PW-3 (a)) is chosen
+  by grading between candidate domains (every chord change of L2's principal reading, PW-1; every onset of either voice,
+  PW-2), the choice is made on development pieces and the test pieces are graded once (M-S19 (b)), the split made by
+  work (M-S19 (c)); each listed departure counts in the values of the kind of piece its chorale falls in. With some tens of listed departures, a
+  difference between domains may be too small to be seen on them (M-S18 (d)); a choice below it says so with its values.
+- *Defense.* Ruling 1 of the group D record places *"whether to adopt the textbook's rule set and voicing types, measured
+  on the part-writing validation data of the user's ruling of 2026-07-04"* with this phase [checked: the record, §1 item
+  6]. The data that ruling names are of two kinds, and they answer two questions: whether the rule facts are computed as
+  the rules say (the injected violations, #19), and whether the analysis's facts at real departures agree with what
+  analysts found (the lists). Recall only, because a list that is not complete for the score files graded cannot charge
+  the analysis with a departure it does not hold. Class agreement, once OQ-M32 allows it, because a list's class rests
+  on what the analysis decides (an elaboration or a chord tone; a phrase end), while the departure itself follows from
+  PW-2's facts by the rule. The
+  positions are definitions over VC-1's facts, for which reading 1 of §C6.13 applies. Academia found no rule checker
+  graded against marked errors or a large injected set (MD6-Q1's answer in brief [relayed]), so no published practice
+  is followed beyond the ruling's two routes.
+- *Source class.* Derived from Ruling 1 of the group D record, the ruling of 2026-07-04 as relayed, PW-1 to PW-4, VC-1,
+  VC-2, shape statements 6 and 7, and M-S1, M-S10, M-S18, M-S19, M-S44 (f); the sources marked.
+- *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18), the readers' loop closed by the
+  ruling of 2026-12-14, 13:22; not ratified.
+- *Premise.* A listed departure is an instance of the rule the rule set states for consecutive fifths and octaves.
+  **False-negative path:** a list's definition differs from the rule's (contrary motion counted; a consecutive across a
+  phrase's end that the textbook may let pass). A listed departure the rule does not name is then a difference of
+  definitions, not a miss of the analysis; the recall published per list and per class shows it in one place, and the
+  rule's reading of each class is pinned before the measurement runs.
+- *Falsifier.* A precision computed against either list; the two lists pooled; a listed departure graded on a score
+  file whose edition lacks it; a value on injected violations published as a value of the analysis; a position's value
+  published as agreement with an annotation; the class map written after the values are seen; class agreement formed
+  while the interim ruling on OQ-L2-13 is not widened to the lists' classes; a list transcribed in a version other than
+  the one (b) names; the three passages Fitsioris and Conklin question counted in the 15's values; a recall against
+  their list published without the bound of its query's reach.
+
+**M-S71. Whether a fact of the voice-leading axis that a spine layer could read without a cycle improves that layer's
+reading is measured by a with-and-without comparison for each such fact and layer, on the values that grade the layer,
+chosen on development pieces and stopped or not on test pieces, with no prior effect size taken from the literature.**
+- (a) *Which facts, for which layer.* The record lists them: §2.2 of the group A surface sets out, for each axis fact,
+  what it is computed from and which spine layer could read it without a cycle, by Ruling 62's rule; the melodic-phrase
+  strength, candidates, principal boundaries and rivals (L2 and L3, while no L3 term has entered the strength, MP-6), the
+  three per-voice profiles (L2; L3 already reads them), the two outer lines (L2 and L3), PW-2's relative motion and
+  vertical intervals (L3), the outer lines' scale degrees (L3), and VC-1's voicing (neither) [checked: the surface,
+  §2.2]. One entry is read here as reaching further: that table puts PW-2's facts at L3 alone, from PW-1's domain over
+  L2's chord changes, and records that *"PW-2's added domain sentence was not read"*; at the baseline those facts are
+  published at every onset of either voice and read from L1 *"with no reading of L2"* [checked: shape statement 6, its
+  method portion; PW-2, the addition of 2026-12-02], so L2 too could read them without a cycle [reading]. Whichever list
+  stands, the acyclicity of each fact is checked again at its build, the path by which it could depend on the reading
+  layer named (#17 (e)), since a fact's inputs may change after this file (MP-6's term, for example).
+- (b) *The with-and-without comparison* (§0). Two versions of the analysis that differ in one input alone: the layer
+  reads the fact as a fitted term in one and not in the other. Both are fitted on the same fit pieces (the version
+  without it is the decided method, refitted there), the choice between them is made on development pieces, and both
+  are graded once on the same test pieces, as a paired comparison (M-S18 (c); M-S19). Its pieces and its pairing are
+  M-S20 (c)'s, with two versions of the analysis in place of its three ways of setting the combination weights; unlike
+  M-S20 (c), whose comparison on the test pieces decides nothing, here the test values decide whether the candidate
+  goes to the user for adoption or as a STOP (reading 2 of §C6.13). A fact is compared alone; facts are combined only after each has been compared alone, and a combination is a
+  comparison of its own.
+- (c) *Values.* Every value of chapters 2 to 5 that grades an output of the reading layer, each named by statement in
+  the measurement's declaration before it runs: for L2, among them chapters 2 and 3's shares, M-S13's segmentation,
+  M-S28's key changes, chapter 5's values of the elaborations (M-S45's marked-tone values) and the calibration values
+  over L2's span-rivals (M-S54 to M-S57); for L3, among them M-S43's figure shares, which grade L3's figures (M-S43
+  (d)), chapter 5's values M-S47 to M-S53, and the calibration values of its events (M-S58). Of these, a value can stop
+  an adoption only where it would stop the adoption of L2's fitted weights: the values M-S20 (b) reports, and the
+  agreement values with an uncertainty range that chapter 5's banner adds, as M-S51 (b) and M-S59 (b) narrow them (of
+  M-S52 to M-S58, the bar-count share alone) [reading: one set of stop values for a fact and for a fit]. The others are
+  published and stop nothing: values of the analysis's own output, with no better direction (M-S44 (e)'s relation
+  durations; M-S47 (f)'s phrase ends per bar); values that are not agreement values (M-S53's boundary ratio and
+  overlaps); the durations, counts, classes and tables chapter 5 publishes (its banner); and those M-S59 (b) names as
+  stopping nothing. For a fact named for L2's
+  key changes, the local-key agreement share stops nothing either, since such a change is judged on M-S28 (b) to (g)
+  and never on that share (M-S28 (h); convention 9); the whole label and the degree, which grade the chord as well,
+  still can stop, as M-S20 (a) and (b) report them beside modulation correctness [reading: M-S28 (h), ratified, reads
+  convention 9's *"overall agreement percentage"* as the local-key share; the user's to correct]. Before the
+  measurement runs, the values the fact is expected to move and the direction are written down (M-S21 (a); #17 (b)).
+  The verdict is reading 2 of §C6.13; a value of the other layers that falls beyond its range, and a value of the
+  reading layer that stops nothing and moves beyond its range in a direction that grades worse, are reported as
+  findings (#15).
+- (d) *No prior.* Academia found no published study that adds or removes relative motion or intervals between voices
+  and measures root, numeral, local key or non-chord tones on held-out data, and none that removes notated voice
+  membership and measures root, numeral or local key (MD6-Q2-C18 to C20, searches [relayed]); for non-chord tones the
+  nearest removes voice-typed edge attributes while keeping the edges (C3, C4 [relayed]), and the three nearest
+  comparisons do not isolate voice (MD6-Q2-C1, C3 to C5 [relayed]). The
+  prediction owed by #17 (b) is therefore an ASSUMPTION of the build's own, stated as such; nothing in the literature
+  read gives its size.
+- (e) *Where the gain could lie.* L2 already reads L1's per-voice relations for its elaboration evidence (L2-S24), so
+  for L2 the comparison measures what the axis fact adds beyond those relations, not what voice facts add beyond
+  nothing [reading]. The values over the duration where the two versions' principal readings differ are published
+  beside each value, so that the source of a difference is seen (as M-S60 (d) does for its pairs).
+- *Defense.* Ruling 2 of the group A record places with this phase *"whether any axis fact that a spine layer could read
+  without a cycle (the surface's §2.2) improves that layer's reading on held-out data"* [checked: the record, §1a], and
+  Ruling 1's second qualification gives a fact weight *"only once a held-out measurement shows it improves the
+  reading"* [checked: the record, §1]. A fitted term is fitted on fit pieces and chosen on development pieces, so its
+  comparison takes M-S19's form and M-S20 (c)'s pieces and pairing (#20), its test values deciding as (b) states; the
+  version without the fact is refitted on the same pieces so that
+  the two differ in the fact alone. Permuting the fact in a version already fitted, which Academia names as the nearest
+  practice without retraining (MD6-Q2-C23 [relayed]), measures how much a fitted version leans on a fact, not whether
+  reading it improves the reading, and is not used [reading]. Comparing one fact at a time keeps each result attached
+  to one fact, as the ruling's *"any axis fact"* asks for each.
+- *Source class.* Derived from Rulings 1 and 2 of the group A record, MP-6, PW-1, PW-2, VC-1, shape statement 6 and
+  L2-S24, and from M-S13, M-S18 to M-S21, M-S28, M-S44, M-S43, M-S45, M-S47 to M-S60, and chapter 5's banner.
+- *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18), the readers' loop closed by the
+  ruling of 2026-12-14, 13:22; not ratified.
+- *Premise.* A gain from a fact on test pieces of the held corpora is a gain of reading the fact, not of the extra
+  capacity the term adds. **False-negative path:** a term that fits noise on the fit pieces and wins on the development
+  pieces by chance. The test pieces, graded once, catch a gain that does not carry over (#20), and the capacity budget
+  is declared before the fit (M-S19 (e)).
+- *Falsifier.* A fact admitted on a value it was not named for before the measurement; two facts first compared
+  together; a comparison whose two versions differ in more than the fact; a fact graded for a layer that could not read
+  it without a cycle; a prior effect size cited from the literature; a chosen candidate whose test values fail dropped
+  without being put to the user; an adoption stopped by a value that stops nothing under (c).
+
+**M-S72. Stream inference is graded by what it does to the reading: a with-and-without comparison with the inferred
+streams as input to L2's elaboration evidence, its values formed over the chordal-voice duration and per corpus; the
+streams themselves are graded against a note-level annotation of heard lines only as a diagnostic, no ceiling being
+measured for them; MP-5's highest-note rival is compared the same way once its input is established.**
+- (a) *What is compared.* The decided analysis against a version in which a stream method supplies, typed as streams
+  and never as notated voices (D-389), links to the preceding and the next note of a note's stream, which the
+  elaboration term reads as a fitted term of its own: for a note with no published predecessor or no published
+  successor because its notated voice is chordal (L2-S24, the loss's first form); and, for a note of a single-note
+  voice that the method splits into more than one stream, where the stream's preceding or next note differs from the
+  voice's (the loss's second form). The voice's own relations stay read as in the decided analysis, so the two versions
+  differ in the stream links alone (§0, *with-and-without comparison*) [reading: in the second form the decided analysis
+  reads the voice's neighboring notes, which may belong to another line; replacing them would change two inputs]. The
+  form is M-S71 (b)'s with-and-without comparison. It is run only for a stream method that reads nothing of L2's
+  output, since the combined dependency graph must stay acyclic (Ruling 62 of the L0/L1 file, quoted for Ruling 1's
+  first qualification [checked: the group A record, §1]); the path by which a method could depend on L2 is named and
+  checked at its build (M-S71 (a); #17 (e)). A method that infers streams together with a harmony of its own (Temperley
+  2009, MD6-Q3-C20 and Batch 37, row MD6-Q3 [relayed]) reads nothing of L2, so no cycle bars it; but its streams rest
+  on its own harmony inference, and reading them in L2 would put a second harmony inference ahead of L2's one decision
+  (#6). Such a method stands, if at all, as a parallel method behind the one entry to inference (`FRAMEWORK.md` §8.7
+  [checked: at commit `19188cb578…`]), whose admission is a ruling of its own that changes the algorithm; it is not compared
+  under this statement [reading].
+- (b) *Where its effect is read.* The loss L2-S24 declares has two forms (Ruling 3 of the group A record): a notated
+  voice that sounds chords, and one notated line carrying two lines, as in solo string writing. The first is found from
+  L1's chordal count; the *chordal-voice duration* (§0) is the duration of the sounding notes for which L2 has no
+  published predecessor or no published successor because the note's notated voice is chordal at the preceding onset
+  in that voice, at the note's onset, or at the next onset in that voice: for the successor, L2-S24's *"at either
+  end"*; for the predecessor, L1's interval from the preceding note has no single value after a chordal onset, as MP-5
+  records [checked: L2-S24 and its *Premise*; MP-5] [reading: the elaboration term reads approach and departure, L2-S24's
+  *Defense*]. The second is not found from any published fact [reading: a single-note voice has published neighboring
+  notes at each onset, L2-S24]; it is read by corpus, in a corpus of solo writing, and within it over the duration of
+  the notes whose stream predecessor or successor differs from the voice's. Values are published over the
+  chordal-voice duration, over that duration of differing stream links, and outside both, per corpus.
+- (c) *Values.* M-S71 (c)'s values for L2, with M-S45's marked-tone recall and precision and the chord share (M-S24
+  (c)) named first among the values the comparison is expected to move (M-S71 (c); reading 2 of §C6.13) [reading: the
+  elaboration evidence bears first on which tones are elaborations, and through them on the chord]. The corpus for the
+  second form is the DCML Bach solo corpus, held at `tools/dcml/bach_solo`, pieces for one solo instrument, violin,
+  cello or flute, with harmony labels, which MD6-Q3-C40 calls single-line, its support marked *partly* [relayed]; its
+  `harmonies/` folder holds the movements' harmony files [checked: listing]. Where a notated voice there sounds several
+  notes at once, the chordal-voice duration of (b) separates it. It meets M-S9 or not as M-S9 is read for any DCML
+  corpus at the build.
+- (d) *The streams themselves, a diagnostic.* Where a note-level annotation of heard lines is held, the streams are
+  graded against it by the units the published studies use: links between consecutive notes of a line (precision and
+  recall of links) and the assignment of each note to a line (MD6-Q3-C8, C13 [relayed]); per piece, with M-S18's
+  ranges. These values decide nothing. The reference for heard lines is not unique: Cambouropoulos reads one notated line
+  of the *Chaconne* as one, two or three voices (MD6-Q3-C6 [relayed]); the released Telemann fantasias take their
+  voice annotations from seven of the eleven sources the authors collected, Telemann's autograph among them by the
+  stem directions it writes (the label *B*, 25.9 % of the annotations, and the disputed notes kept as bass *"as in the
+  autograph"*), the sources being *"largely consistent"*, with no agreement value, and annotate 2,324 notes, 28.2 % of the corpus's notes [checked:
+  `q3-thibaud-giraud-teytaut-2025-when-voices-interleave-ismir.pdf`, p. 2 (printed 364), Table 1, its text and footnote
+  3]. With no ceiling measured (#21; M-S10), a
+  stream value is published with that bound on its face. No such annotation is held (OQ-M31).
+- (e) *What the comparison cannot see.* Where the version with streams changes no principal reading, the comparison
+  shows nothing, whatever the streams' own values; the duration over which the two versions' principal readings differ
+  is published (M-S71 (e)).
+- (f) *The other route: MP-5's highest-note rival.* The rival recorded at MP-5, the pitch interval of the chordal
+  voice's highest note, is the other route named beside L2-S24, admitted only by measurement [checked: MP-5; the third
+  entry beside L2-S24]. Its measurement is the same with-and-without comparison over the chordal-voice duration, the
+  links from the chordal voice's highest note at an onset to its highest note at the voice's preceding onset and at
+  its next onset entering the elaboration term as a fitted term. It cannot run until the per-voice
+  highest-note interval it needs is established among L1's published facts, which MP-5 records it is not; until then it
+  has no value.
+- *Defense.* Ruling 3 of the group A record records stream inference as a candidate method for this phase, aimed at
+  L2-S24's loss, its output typed as a stream under D-389, entering *"only if a held-out measurement shows it improves
+  the reading"* [checked: the record, §1b]. So the reading is graded, not the streams; the streams' own values show
+  where a method errs but do not decide its admission. The ruling carried two items with the candidate [checked: the
+  same]: a cost to #7, the charter placing voice separation at L0, deferred and not removed, which stays carried; and a
+  measurement *"with the heard lines annotated"* in keyboard and solo-string music. This statement grades the reading
+  against harmony annotations, which the held corpora have, and keeps annotations of heard lines for the diagnostic of
+  (d) [reading: a narrowing of the carried item, the user's to correct]. Reading the effect over the chordal-voice duration keeps a
+  gain where the loss lies from being diluted in a whole-piece share. Academia found no study that used inferred lines
+  as input to a harmonic analysis or to non-chord tones with a change measured on held-out data (MD6-Q3's answer in
+  brief [relayed]), so the comparison is this file's.
+- *Source class.* Derived from Rulings 1 to 3 of the group A record, L2-S24 with the entries beside it, MP-5, D-389 as
+  ruled there, M-S71, `FRAMEWORK.md` §8.7, and M-S9, M-S10, M-S18, M-S24, M-S45; the sources marked.
+- *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18), the readers' loop closed by the
+  ruling of 2026-12-14, 13:22; not ratified.
+- *Premise.* The links to the preceding and the next note of a note's stream that a stream method supplies are the
+  links the elaboration term needs. **False-negative path:** streams whose lines differ from the lines an annotator
+  heard while their links still mark elaborations correctly, or the reverse; the stream diagnostic of (d), where held, shows the first apart from the
+  second.
+- *Falsifier.* A stream method admitted on its stream values; streams typed as notated voices; the effect read only over
+  whole pieces; a stream value published without its bound; a stream method compared for L2 while it reads L2's own
+  output; a method that infers a harmony of its own compared as a stream supplier; a version with streams that also
+  stops reading the voice's own relations; MP-5's rival compared before its input is established among L1's facts.
+
+**M-S73. A texture judgment is admitted only by M-S71's with-and-without comparison, the judgment as a fitted term of
+the reading layer; VL-C's classes are named by no human annotation and are not graded against one; row 13's taxonomy
+has no held annotation; the held per-bar texture annotation grades a classifier of its own syntax only, beside a trivial
+baseline, and with no ceiling.**
+- (a) *The test that decides.* Texture becomes an object when an object declares that it needs a texture fact, or when a
+  held-out measurement shows that a texture judgment improves a reading (Ruling 1 of the group B record). The second is
+  M-S71's comparison, the judgment of VL-C or of a classifier of row 13's taxonomy entering the reading layer as a
+  fitted term, on the corpora chapters 1 to 5 grade. It needs no texture annotation; it needs the harmony's. The
+  reading layer, L2 or L3, is named in the measurement's declaration, and the judgment is compared for that layer only
+  where it can be read without a cycle, the path back to that layer named and checked at its build (M-S71 (a); #17
+  (e)); row 13's taxonomy has a harmony role (VC-2), so a classifier of it that reads the layer's own output is not
+  compared for that layer, the combined dependency graph having to stay acyclic (Ruling 62 of the L0/L1 file), and
+  where it would help it is weighed inside that layer's decision [reading: Ruling 1 of the group A record, its first
+  qualification, says this of L2's decision; for L3 it is this statement's reading of Ruling 62]; one that infers a
+  harmony of its own is M-S72 (a)'s case.
+- (b) *VL-C.* Its classes are fitted references, a four-class taxonomy assigned by nearest centroid, one class for the
+  whole selection in its first version [checked: the outgoing design §5.3]. No annotation names these classes
+  [reading], so the classifier is not graded against one; its agreement with the partition it was fitted to is a value
+  fitted and measured on the same data, which #20 does not admit as a result.
+- (c) *Row 13's taxonomy.* Disjoint groups of parts per bar, with roles of melody, rhythm and harmony (VC-2's *Defense*).
+  The held per-bar annotation of the Mozart sonatas follows another syntax, Couturier, Bigo and Levé's (SMC 2022)
+  [checked: `q4-couturier2022-ismir-texture-dataset.pdf`, p. 2 (printed 510), §2.1, *"We follow the syntax proposed in
+  [7]"*; p. 3, Table 1, *"concepts and syntax for texture annotations from [7]"*; and its reference 7], so it does not
+  annotate row 13's taxonomy. No annotation in that taxonomy is held [relayed: the queue's list of held datasets]; one
+  is published, Le and others' 24 annotated symphony movements (VC-2, its candidates for (c) [checked]; MD6-Q4-C19
+  [relayed]), its agreement measured raw on two pieces with the authors as annotators (MD6-Q4-C32 to C38 [relayed]).
+  Whether it is acquired, so that a classifier of row 13's taxonomy could be graded against it as a diagnostic, beside
+  a trivial baseline and with M-S10's bound, is OQ-M33. Until then such a classifier is graded by (a) only; its
+  admission is (a)'s in any case.
+- (d) *The held per-bar annotation.* One annotator and two reviewers who raised doubts that the annotator resolved
+  with them by consensus [checked: the same paper, p. 3]: not two independent annotations, so no ceiling is measured
+  on it (M-S32; #21), and any agreement value against it carries M-S10's bound. Nine movements of three sonatas, K. 279,
+  280 and 283, three movements each (MD6-Q4-C1 [relayed]), whose DCML harmony files we hold [relayed: Batch 37, checked
+  there]. Split by work (M-S19 (c)), they make three works, one for each kind of piece, which leaves M-S18's resampling
+  one test work and so no uncertainty range; as a corpus for (a)'s comparison, the nine movements can carry no decision
+  of it on their own (#24) [reading]. A
+  classifier of its syntax, if one is proposed, is graded against it per textural element, with a trivial baseline
+  beside (the most frequent label, and the label always present), since a frequent element's F1 says little without it
+  (MD6-Q4-C5, C9 [relayed]).
+- *Defense.* Ruling 1 of the group B record enters VL-C's classifier and row 13's taxonomy as candidate methods for a
+  possible texture object, which becomes an object only when an object declares the need or a held-out measurement
+  shows a texture judgment improves a reading [checked: the record, §1]. A judgment admitted for its effect is measured
+  by its effect, which M-S71 defines. Academia found nothing that conditions a chord, numeral, key or non-chord-tone
+  analysis on texture with its effect isolated (MD6-Q4's answer in brief [relayed]), and no annotator agreement on
+  texture beyond raw percentages on two orchestral pieces with the authors as annotators (MD6-Q4-C32 to C38 [relayed]).
+- *Source class.* Derived from Ruling 1 of the group B record, Ruling 1 of the group A record, VC-2, M-S71, M-S72, and
+  M-S10, M-S18, M-S19, M-S32; the sources marked.
+- *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18), the readers' loop closed by the
+  ruling of 2026-12-14, 13:22; not ratified.
+- *Premise.* A texture judgment that helps a reading helps it on the corpora graded. **False-negative path:** a judgment
+  that helps only in a texture the held corpora hold little of; M-S71's values per corpus show where a gain lies, and a
+  corpus with too few works to show a difference says so (M-S18 (d)).
+- *Falsifier.* VL-C graded against an annotation of another taxonomy, or by agreement with the partition it was fitted
+  to; a texture judgment admitted on a classifier's agreement values; a value against the held per-bar annotation
+  published without the trivial baseline or without its bound; a texture judgment compared for a layer whose output it
+  reads.
+
+**M-S74. The axis's six facts that no layer reads are declared dormant, each with its future reader named, and each is
+checked or graded before a reader rests on it: the melodic-phrase boundaries (their computation checked first) and the
+stock-pattern instances against held annotations by M-S47's matching, the relative motion, the vertical intervals and the voicing by oracle checks of
+their computation, and the stand-in by its coverage.**
+- (a) *The six, and their readers.* `FRAMEWORK.md` §8.1: *"a published fact that nobody reads is either declared
+  dormant with its future consumer named, or removed"* [checked]; Ruling 1 of the joint ratification record sends the
+  six to this phase for that [checked]. None is removed: each is published on the axis's own ground (shape statements 4
+  to 7), and removing it is not this file's [reading]. Each is declared dormant now. Its future readers, named:
+
+  | Fact (statement) | Future reader in the spine, by M-S71 (a) | Future reader outside the spine | Checked or graded by |
+  |---|---|---|---|
+  | Melodic-phrase boundaries (MP-3 (a) to (d)) | L2 or L3, while no L3 term has entered the strength (MP-6) | the stock-pattern object, whose candidate terms include the melodic-phrase object's facts, admitted by measurement (SP-6) | (b) |
+  | Stock-pattern instances (SP-4, SP-5) | none on M-S71 (a)'s list, which the group A surface's §2.2 sets and which does not hold the instances; L3 would be their reader [reading], to retire the chords-only mark of the catalog of named progressions, which L3 reads (SP-6, C-13), and only once the instances are added to that list, a ruling of its own, and compared | none named | (c) |
+  | Relative motion (PW-2) | L2 or L3 (M-S71 (a)) | the rule facts of M-S70, if adopted; an advisory part-writing checker, outside the analysis (Ruling 2 of the group B record) | (d) |
+  | Vertical intervals (PW-2) | L2 or L3 (M-S71 (a)) | the same | (d) |
+  | Voicing (VC-1) | none: it reads L2's assignment and L3's bass member | the positions of M-S70 (f), if adopted | (d) |
+  | Stand-in, *not analysed* (shape statements 6 and 7) | none | a consumer of the part-writing and voicing gaps, which needs to know where they are not analysed [reading] | (e) |
+
+  A spine reader in the table is named on condition: it reads the fact only by an amended *Consumes* line after M-S71's
+  comparison shows the gain (Ruling 1 of the group A record), which is a ruling of its own. Naming it changes no
+  *Consumes* line.
+- (b) *Melodic-phrase boundaries.* Graded where the ground truth's phrase marks are a single notated voice's phrases:
+  in single-line music. Against the Essen collection's phrase marks, held at `corpora/annot/essen-folksong-collection`
+  [relayed: the queue's list], and against the DCML phrase marks of the Bach solo pieces (M-S72 (c); their labels include phrases, MD6-Q3-C40
+  [relayed]), a movement there entering only if it is written in one notated voice, each
+  read under M-S9 at the build: MP-3's principal boundaries of the one notated voice matched to the marks by M-S47's
+  procedure, its three tolerances, precision and recall, and signed offsets (M-S47 (c) to (e)). In such a movement the
+  onsets at which the voice sounds several notes at once are graded with the rest, their strengths by MP-5's rule for a
+  chordal voice; the values are published over all entering movements and, beside them and never in their place, over
+  the movements in which the voice sounds one note at every onset, so that what the chordal onsets do to the values is
+  seen; a movement written in several notated voices is left out, counted and published, its phrase marks being the
+  texture's [reading: M-S72 (c) provides for a notated voice there that sounds several notes at once, and MP-5
+  publishes a strength at such onsets; how the held files write simultaneous notes is this statement's *Premise*]. A
+  principal boundary is
+  one position, lying before its onset (MP-3). On the ground truth's side, the boundaries are the positions of its
+  phrase beginnings, DCML's `}{` being one. A phrase end gives no boundary of its own: DCML's `}` stands at the onset of
+  the structural ending, *"typically the cadence's ultima"*, and what lies between it and the next `{` belongs to the
+  ending phrase [relayed: M-S47 (b), (g) and its *Premise*, checked there at the DCML reference], so in single-line music
+  the phrase's last note can lie several notes after the `}`, and the boundary between the two phrases is where the
+  next phrase begins; where a standard's phrase end does mark the phrase's last note and the next phrase begins at the
+  voice's next note, the beginning gives the same boundary [reading]. How a corpus's marks give its phrase beginnings is
+  read under M-S9 at the build, as for each corpus above. The piece's first phrase beginning is not counted where the
+  ground truth marks no phrase end before it, wherever it stands: no phrase comes before it, so it is no boundary
+  between two phrases, and the voice's notes before it, an opening upbeat among them, belong to the piece's first
+  phrase [reading]; where it stands at the piece's start instant this is M-S47 (a)'s rule, which counts a position at
+  the piece's start or end instant on neither side. Where a phrase end is marked before it, a `}` written earlier or
+  the beginning itself written `}{`, a phrase comes before it, and it is counted as any later phrase beginning is
+  [reading: M-S47 (b), `}` a phrase end and `}{` both]. The last
+  phrase, which runs to the piece's end, gives no boundary at its end [reading]. Nor is a phrase beginning counted at or before the voice's first onset in the working span whose
+  publication grades that position: MP-3 publishes no strength there, and every strength is formed and normalized
+  within one working span [checked: MP-1; MP-2, *Statement*; MP-3 (a)]. No statement of this file makes a graded piece
+  one working span, and M-S54 (e) and its *Premise* allow for pieces run as several; so which working spans a graded
+  run supplies, and which publication grades a position, are declared with the measurement, as M-S54's *Premise*
+  declares it for a moment [reading]. Where a working span starts, and which publication grades a position that lies
+  in more than one, decide which ground-truth phrase beginnings this rule leaves out; so the declaration is one rule,
+  stated with its reasons and pinned before the measurement runs, as (c)'s schema map is, and it fixes both: where each
+  working span starts and ends, and, for a position that lies in more than one publication, the one publication that
+  grades it. This statement prefers no placement and no publication, no ground for a preference being recorded; it
+  fixes what the rule may read [reading]. In a graded run the working spans are the ones the rule places and no
+  other: in use a layer needing more music requests an extension of the loaded music (`FRAMEWORK.md` C-8), and the
+  decision to enlarge, the increment and the stop test belong to the requester, not to L0 or L1 (clause (v) beside
+  S-53), so an extended span's end would be set by what that layer computes, which the rule may not read (below). So in
+  a graded run no request to extend a working span is served, and the requests made are counted and published for each
+  span; clause (v) gives the decision to the requester as against L0 and L1 and does not say whether a graded run
+  serves a request, which is the measurement's to say [reading; the user's to correct]. The rule reads no label of the ground truth. Of what the analysis holds or
+  publishes, at any layer from L0's record up, it reads two positions only, where the record starts and where it ends
+  (the record's own start and end, which clause (vi) beside S-53 of the L0/L1 specification names); it reads no note,
+  rest, bar line or other event or mark of the record, and nothing a layer computes from them. So an edge of a working
+  span is the record's start, its end, or a position the rule computes from those two and from constants it states,
+  given in the record's own positions (clause (i) beside S-53, which says in what a span is given and draws no further
+  line); a whole file is one such placement. The rule is stated for every graded file alike and names no file: a list
+  of spans made file by file is made by someone who has read the file's notes [reading]. A rule that read what the
+  analysis computes would make the set of ground-truth beginnings graded depend on that output, a measurement filtered
+  through an algorithmic analysis, which convention 1's first clause does not admit as ground-truth agreement (M-S1,
+  *Defense*); a rule that read an event or mark of the record would leave out the beginnings that lie where such events
+  fall, and the silence before an onset, a fact of that kind, is one of the three quantities MP-1 reads [reading]. A file enters only if it writes at least one phrase beginning counted under these rules, as M-S47 (c)
+  enters a file in the values of beginnings; the files left out are counted and published (convention 5), and so are
+  the phrase beginnings left out by the first-beginning rule and by the working-span rule above, each rule's apart, a
+  beginning that both leave out counted under the first-beginning rule only, and the phrase ends, other than the
+  last, after which no phrase beginning comes before the next phrase end [reading]. Each boundary of the
+  analysis is matched to at most one boundary of the ground truth by M-S47's procedure, its distance measured from the
+  boundary's onset to the ground-truth boundary's position; the values are a boundary precision and recall [reading].
+  Before any value of them carries load, the boundaries' computation is checked as reading 1 of §C6.13 checks a
+  definition, on hand-worked cases whose answer the definitions fix: the strength at each onset, computed by hand from
+  L1's published quantities by MP-2's formula with its declared values and edge rule and by MP-5's rule for a chordal
+  voice, against the published strength; and the selection against the whole sets MP-3 (b) to (d) define: every local
+  peak, and nothing else, published as a candidate, and every candidate that passes the picker's test at the declared
+  *k*, and no other, published as a principal boundary, the other candidates as rivals. Where a test lacks a term, or
+  MP-3 does not fix one, MP-3 fixes no answer. For the local-peak test that is the voice's first onset with a strength
+  in the working span, which has no strength before it, and its last onset there, which has none after it; MP-2's edge
+  rule fixes the strength at those onsets, not this test [checked: MP-1; MP-2, *Statement*; MP-3 (b)]. For the picker's
+  test it is every strength at which the voice has fewer than two earlier strengths; at every other strength MP-3 (c)
+  fixes the threshold's form but not which earlier strengths it reads (below). MP-3 (c), as amended by the ruling
+  of 2026-12-14, 13:29 in the wording adopted at 13:46, fixes Simple Picker's threshold as the first author's own code
+  computes it: *s_n > k · σ + μ_w*, *μ_w* the mean of the voice's earlier strengths weighted 1 to *m* from the earliest
+  to the latest, *σ* their unweighted sample standard deviation, *k* = 0.5 as a provisional value; the threshold has no
+  value where the voice has fewer than two earlier strengths, and MP-3 (c) says that it fixes no outcome there, nor how
+  far back the earlier strengths reach [checked: the edit list
+  `records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md` (blob `0465f1af89…`), Edit 2, and the
+  rulings log's entries of 13:29 and 13:46]. The amendment is ruled and not yet entered in the axis specification, whose
+  MP-3 (c) at blob `81b9b90e6c…` still names *"k weighted standard deviations above the weighted mean"* [checked: the
+  axis specification at that blob, MP-3 (c), its lines 565 to 567]; this statement reads MP-3 (c) as amended [reading]. Which strengths
+  have fewer than two earlier strengths depends on how far back the earlier strengths reach, which MP-3 does not fix,
+  strengths being normalized over the working span (MP-2) [checked: MP-2, *Statement*; Edit 2's new text]. What an implementation does where MP-3 fixes no answer (the outcome of the
+  local-peak test at those two onsets, the picker's outcome where the voice has fewer than two earlier strengths, and
+  how far back the earlier strengths reach) is the implementation's rule until MP-3 decides it, and its outcomes enter
+  the values. So for a graded run that rule is declared and pinned before the measurement runs, as the working spans
+  are, published with the values and not changed after they are seen [reading]. In the check on hand-worked cases the
+  expected answer is MP-3's where MP-3 fixes one, and the pinned rule's where it fixes none, the picker's expected
+  answer at a strength with two or more earlier strengths being MP-3 (c)'s form over the earlier strengths that the
+  pinned rule reaches; where the pinned rule supplies the answer, the check shows that
+  the implementation computes its declared rule, not that the rule is MP-3's [reading]. The analysis's candidates at the
+  two onsets where the local-peak test has no answer, and at the strengths where the picker's threshold has no value,
+  are counted and published; every principal boundary and every rival rests on the pinned rule through how far back the
+  earlier strengths reach, and each value of (b) is published as resting on it [reading]. MP-3's own falsifier tests one
+  direction of each, a published candidate that is not a local peak and a principal boundary that fails the test, and
+  would pass a computation that drops boundaries [checked: MP-2, *Statement*; MP-3 (b) to (d) and *Falsifier*; MP-5]
+  (#19). MP-2's own falsifier, RESIDUAL, asks what the strength separates, not whether it is computed as defined
+  [checked: MP-2, *Falsifier*]. The Essen collection is off this project's repertoire, so a value on it establishes nothing about
+  the repertoire (MP-4; #9) [checked: MP-4, *Defense*]; it is published beside and decides nothing, and it is no check
+  of the computation, since a disagreement with a human phrase mark cannot be told apart from a property of the method.
+  The grading a reader may rest on is the one against the Bach solo pieces [reading]. In music of several
+  notated voices, DCML's and RomanText's marks are the phrases of the texture, not of a voice, and do not grade a voice's
+  boundaries [reading].
+- (c) *Stock-pattern instances.* Graded against the DCML schema annotations of the Mozart sonatas, held at
+  `corpora/annot/schema_annotation_data` at commit `76f810a1a5…` [relayed: Batch 37, checked there]. The entries that
+  enter are the 244 that §C6.13 admits, the pin's 273 less the 29 identified, by the script §C6.13 names, with 29 of
+  the thirty entries the authors' check excluded in their saved run (the ruling of 2026-12-14, 13:29, Decision 3, C);
+  the 29 are graded in no value
+  here, counted and published, and an instance of the analysis paired with one of them counts in precision neither way
+  (below). An annotated
+  instance is a run of stages, each holding one note per voice of a two-voice prototype; an instance may hold over or
+  miss a repeated note, or merge two voices into one note [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`,
+  p. 2]; and the annotators select the notes of the prototype's stages, preferring notes connected in one register
+  [checked: `q5-schema-annotation-manual-2019.pdf`, p. 3], which need not lie in the outer lines SP-4 reads (Batch 37,
+  row MD6-Q5, point (a): MD6-Q5-C50, C65 [relayed]) [reading]. Matching: a *stage position* (§0) is, for an annotated instance, the earliest onset of the notes its
+  stage selects, and for an instance of the analysis, the start of the window that stage occupies (SP-4); an instance
+  of the analysis matches an annotated instance when their schemata are the same by a map between SP-4's catalogue
+  entries and the annotation's schema names, declared and pinned before the measurement runs, and every stage position
+  of the one matches the same stage's position of the other by M-S47's procedure at that tolerance. A stage that
+  selects no note has no stage position (the held annotations hold five such stage entries, MD6-Q5-C64 [relayed];
+  Academia's census output, line 28 [checked]); such an instance is matched over its other stages, and the instances
+  holding one are counted and published. The five such entries are the five `indugio.2` entries whose fourth stage is
+  empty, all among the 29 not admitted [checked: the identification's output, its lines 39 and 40, beside the census
+  count]; so at the pin this rule bears only on entries that take part in the matchings and in no value. The instances of the analysis that enter are those SP-4 publishes under L2's
+  principal reading; its one-line and every-second-window rivals, and its instances under L2's other readings, are
+  graded apart and published beside, never pooled with them [reading]. Matching is one to one over instances: the pairs
+  the rule above admits are matched by M-S28 (b)'s matching, a pair's distance taken as the largest of its stage
+  distances [reading]. Recall over stages is formed by a matching of its own, stage by stage, so that an instance found
+  in part is seen: for each schema (by the map) and each of its stages, the annotated stages that have a position are
+  matched one to one to the same stage of the analysis's instances of that schema by M-S28 (b)'s matching at that
+  tolerance; the value is the annotated stages so matched over all annotated stages that have a position [reading].
+  Values: precision and
+  recall over instances at M-S47's three tolerances, recall over stages beside them, and the recall published apart for
+  annotated instances whose stages are on the outer lines and for those with a deviation, so that the misses SP-4's
+  tolerant-matching gap declares are seen apart (Batch 37, row MD6-Q5, points (a) and (b)). Precision for a schema is
+  formed only over movements for which its annotation holds a file, a missing file not being evidence that a movement
+  holds no instance (MD6-Q5-C66, Academia's census [relayed]; reproduced on our clone before it carries load, #19).
+  A file whose entries are all not admitted is still a file the annotation holds, so its movement enters precision for
+  that schema; fifteen files at the pin are such [checked: the identification's output, every entry of each of those
+  files identified] [reading; the user's to correct]. For the same reason, an entry §C6.13 does not admit being no evidence about the instance at its place, both
+  matchings above, over instances and over stages, are run over the admitted and the not-admitted entries together, and
+  precision and recall over instances are taken from the one matching over instances: an instance of the analysis
+  paired with an admitted entry is matched, one paired with an entry not admitted counts neither as matched nor as
+  unmatched, and those instances are counted and published; recall over instances and recall over stages count the
+  admitted entries and their stages alone, an admitted entry or stage being found only where its matching pairs it
+  [reading; the user's to correct]. No
+  agreement between annotators on these instances is published (MD6-Q5's answer in brief [relayed]), so every value
+  carries M-S10's bound and SP-6's condition that the annotation's agreement be measured is not met; and every value,
+  precision and recall alike, carries §C6.13's bound on the schema annotations, that they are not shown to be
+  independent of a schema matcher (MD6-Q5-C32), and §C6.13's bounds on the identification of the entries admitted.
+  Split by work
+  (M-S19 (c)); a classifier's folds that do not keep a work together are not the measurement's (MD6-Q5-C9 [relayed]).
+- (d) *Relative motion, vertical intervals, voicing.* Definitions over published facts (reading 1 of §C6.13): each is
+  checked against hand-worked cases before a reader rests on it (#19), the decision rules of PW-2's and VC-1's falsifiers
+  read as the cases' expected answers; no agreement value is formed.
+- (e) *The stand-in.* A status with nothing to grade (the queue entry, *Not asked*); checked by its coverage: it is
+  published for each working span, as shape statements 6 and 7 state it and their falsifiers read it.
+- *Defense.* The fact-publication rule of `FRAMEWORK.md` §8.1 and Ruling 1 of the joint ratification record ask that
+  each unread fact get a reader or be declared dormant with its future reader named [checked at both]. The future
+  readers in the table are those the record already names (SP-6 among them) or that M-S71 (a)'s list allows; none is
+  new architecture [reading]. The facts that need a decision are graded against annotations where held, and those that do not are checked
+  by reading 1 of §C6.13. M-S47's matching procedure and tolerances serve the stage positions as they serve phrase ends,
+  key changes and cadences, so no new procedure or tolerance is chosen (#6). For schemata, the published practice
+  Academia reports is note-set identity between a found and an annotated instance, one grouping by overlap in time
+  (MD6-Q5-C12, C13 [relayed]) and an exact match of measure range and label (C14 [relayed]); for pattern discovery, a
+  similarity threshold (C27 [relayed]). Note-set identity cannot hold where SP-4 reads structural tones of the outer
+  lines and the annotated notes need not lie in them. Grouping by overlap in time counts a group of candidates as true
+  when it holds an annotated instance (C13), which says neither which candidate is the instance nor where its stages
+  lie. A match of measure ranges does not locate the stages. A similarity threshold over the notes of a pattern (C27)
+  meets the note-set problem above. The nearest practice, two occurrences matched when the sum of their start and end
+  differences is within a threshold (MD6-Q5-C38 [relayed], a measure of annotator agreement on patterns), matches
+  positions; matching every stage position within M-S47's tolerances extends it from an occurrence's two ends to each
+  of its stages. So stage positions are matched [reading].
+- *Source class.* Derived from Ruling 1 of the joint ratification record, `FRAMEWORK.md` §8.1 and C-8, MP-1 to MP-6,
+  SP-1 to SP-6, PW-2, VC-1, shape statements 4 to 7, Rulings 1 and 2 of the group A and group B records, the L0/L1
+  specification's S-53 with the clauses beside it, MP-3 (c) as amended by the rulings of 2026-12-14, 13:29 and 13:46
+  (the edit list's Edit 2) for Simple Picker's threshold, the authors' code and saved run with the identification script's
+  output for the schema entries admitted (§C6.13), MuseScore's code for how a chord carries its duration, and M-S1,
+  M-S9, M-S10, M-S19, M-S28, M-S47, M-S54, M-S70, M-S71, M-S72; the sources marked.
+- *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18); (b), (c), the *Source class* and
+  the *Falsifier* rewritten to the rulings of 2026-12-14, 13:29 and 13:46, checked by the one last reader the ruling of
+  13:22 orders and corrected (§C6.18); not ratified.
+- *Premise.* (b) The position of a phrase beginning in the ground truth is the onset of that phrase's first note in the
+  voice. **False-negative path:** a DCML `{` stands at the position of the label that carries it, and a label stands
+  at the moment its chord starts (M-S47 (b); §0, *annotation*), so a phrase that opens with an upbeat under the previous label's
+  harmony has its `{` later than its first note; MP-3's boundary then lies before the upbeat and is matched only at a
+  wider tolerance, or not at all; the signed offsets of M-S47 (e), published per tolerance, show it. Also for (b): the
+  held Bach solo files write a movement's simultaneous notes within one notated voice, a double stop as one chord and a
+  held note under a moving line as notes tied across the line's onsets, the notes of one chord sharing the chord's one
+  duration in MuseScore's model: a `Chord` is a `ChordRest`, which holds the one duration, and `note.h` declares no
+  duration for a `Note`, whose sounding length is computed from its chord's ticks and its ties [checked:
+  `src/engraving/dom/chordrest.h` lines 57, 99 and 230, `chord.h` line 136, `note.h` line 131 and no occurrence of
+  *duration* in that file, `note.cpp` lines 1193 to 1199, at commit `19188cb578…` with `git grep`]; so a movement is
+  not left out by the entry rule because of its double stops or held notes. **False-negative path:** a file that writes such notes as a second notated voice, the other
+  way a held note under a moving line can be written, leaves its movement out for that passage alone, and the movements over which the
+  values are formed shrink towards those in which the voice sounds one note at every onset; the movements left out are
+  counted and published, which shows it, and the entry rule is not changed after the files are read. Also for (b): the
+  boundaries graded are those the graded runs' working spans give. **False-negative path:** in use the analysis runs on
+  the user's selection, extended at a layer's request (`FRAMEWORK.md` C-8), and a caller may pass a span that an
+  earlier L2 run computed (the L0/L1 specification, S-53, *Not falsified by*), so a working span in use need not be any
+  graded run's, and a graded run serves no request to extend (above). The strengths, candidates and principal
+  boundaries can then differ from those graded anywhere in the span, not only near its start: each quantity's
+  strengths are normalized over the working span (MP-2), and the picker reads the voice's earlier strengths (MP-3 (c)).
+  The published count of beginnings the working-span rule leaves out shows how many ground-truth beginnings fall at or
+  before a voice's first onset in the working span whose publication grades them in the graded runs, and the published count of requests to extend
+  shows how often a graded run's layer asked for more music than it was given; neither shows this difference, which is
+  not measured. (c) An annotated
+  instance's stage positions locate the stages SP-4 would match. **False-negative path:** a stage
+  whose annotated notes begin before the window SP-4 places it in (an anticipation in one voice), or a stage spread over
+  two of L2's spans (SP-4's premise); the signed offsets at each stage, published per tolerance, show it.
+- *Falsifier.* A spine reader of the table admitted without M-S71's comparison; a fact removed by this statement; a
+  melodic-phrase boundary graded against the phrase marks of a texture of several voices; the schema map written after
+  the values are seen; a precision formed over movements without a file; a value of (d)'s facts published as agreement;
+  a value on the Essen collection read as establishing the boundaries for this project's repertoire, or as a check of
+  their computation; a ground-truth phrase end read as a boundary position; the piece's first phrase beginning counted
+  where no phrase end is marked before it, or left out where one is other than by the working-span rule; a phrase
+  beginning counted at or before the voice's first onset in the working span whose publication grades it; working spans
+  placed, or a position lying in more than one publication given to one, by a rule that reads a label of the ground
+  truth, or anything of the record beyond where it starts and ends, or anything a layer computes, or that names a file,
+  or that is fixed after values are seen; a request to extend a working span served in a graded run, or the requests
+  not counted and published; the phrase beginnings left out by (b)'s
+  first-beginning and working-span rules not counted and published; the implementation's rule where MP-3 fixes no
+  answer, how far back the earlier strengths reach among it, not declared and pinned before the measurement runs, or
+  changed after values are seen, or a value of (b) published without it; the candidates at the two onsets where the
+  local-peak test has no answer, or at the strengths where the picker's threshold has no value, not counted and
+  published; one of the 29 entries of the schema record that §C6.13 does not admit graded, or one of the 244 it admits
+  left out of the values, or the entries not admitted not counted and published; an instance of the analysis paired with an
+  entry not admitted counted as unmatched in precision, or those instances not counted and published; a matching of
+  (c) run over the admitted entries alone, or precision and recall over instances taken from different matchings; a movement written in several notated voices graded, or the
+  values over the movements in which the voice sounds one note at every onset published in place of those over all
+  entering movements; the entry rule for the Bach solo movements changed after their files are read; a boundary value
+  used before the strengths and the selection are checked on hand-worked cases; the rivals of SP-4 pooled with the
+  instances under L2's principal reading; a value of (c) published without M-S10's bound, or without §C6.13's bound on
+  the schema annotations' independence of a schema matcher, or without its bounds on the identification of the entries
+  admitted.
+
+### C6.15 Open questions the voice-leading portion hands on
+
+- **OQ-M30 (M-S70 (f)).** Whether an annotation of the textbook's voicing positions outside four-voice writing is found
+  or commissioned, published with its source so that it is a ground truth under M-S1 and meets M-S9, with its agreement
+  measured between two annotators (#21), so that the positions there could be graded. An annotation made by this
+  project's own people would be a self-annotation, which M-S1 and convention 1 (iii) keep out of every measurement
+  [reading]. No corpus is found that annotates them (MD6-Q1-C58 to C60 [relayed]). Needed before a position published outside
+  four-voice writing can be graded; until then such a position is not graded.
+- **OQ-M31 (M-S72 (d)).** Whether the released Telemann fantasias (twelve solo-flute works, in which the interleaved
+  voices that seven of the sources the authors collected mark, Telemann's autograph by its stems, are annotated note by
+  note, on 2,324 notes, 28.2 % of the notes, DOI
+  10.57745/MSLVWS [checked: the paper, pp. 2 and 6]) are acquired as the reference for M-S72 (d)'s stream values, under
+  #9 and M-S9. Not held [relayed: Batch 37, checked there by listing]. Needed before any stream value is published;
+  M-S72's comparison of the reading does not need it.
+- **OQ-M32 (M-S70 (c)).** Whether the grading half of the interim ruling on OQ-L2-13 is widened to the classes of the
+  two lists of listed departures, as it was widened to RomanText's `Pedal:` lines (M-S44 (f)), so that class agreement
+  can be formed; it grades L2's assignment of chord tones and elaborations against a class written outside any chord
+  label. The user's to rule. Needed before class agreement is formed; the recall per class does not need it.
+- **OQ-M33 (M-S73 (c)).** Whether Le and others' published annotation of row 13's taxonomy, 24 symphony movements, is
+  acquired under #9 and M-S9, so that a classifier of that taxonomy could be graded against it as a diagnostic, beside
+  a trivial baseline and with M-S10's bound, its annotators' agreement being raw, on two pieces, with the authors as
+  annotators (MD6-Q4-C19, C32 to C38 [relayed]). Not held [relayed: the queue's list of held datasets]. Needed before
+  such a classifier's agreement is published; M-S73 (a)'s comparison does not need it.
+- **OQ-M34 (M-S70 (d)).** Whether a published human record of instances of voice crossing and overlap, of spacing
+  between the upper voices, of doubling, or of the resolution of the leading tone and the chordal seventh in composed
+  music exists, classified so that it could serve as a ground truth under M-S1 and M-S9, as the two lists of listed
+  departures serve for the consecutives. Academia's search for classified lists reached the consecutives only
+  (MD6-Q1-C47), and for the two resolutions it found listed rules alone (C17) [relayed], so the absence for these
+  rules is not established (#5); a question for Academia by the queue's route. Needed before any of these rules is
+  graded by a value; their computation is checked by M-S70 (e) meanwhile.
+
+The next number is OQ-M35.
+
+### C6.16 Comparison with today's measurement design (written after the statements)
+
+*Read for it, after §C6.13 to §C6.15 were written and landed on the device (this file at blob `24c06ea119…`):
+`docs/rules/gate_and_preset_policy.md` outside the conventions passage (its lines 1 to 174 and 314 to 529), and the
+draft `docs/precision_metric_design.md` whole, both equal to their blobs at commit `19188cb578…` [checked: `git
+hash-object` beside `git rev-parse HEAD:<path>`], with a `git grep` at that commit over both for the portion's subjects
+(*voice*, *texture*, *stream*, *schema*, *consecutive*, *fifths*, *octaves*, *doubling*, *spacing*, *melodic*,
+*phrase*, *homophonic*, *polyphonic*, *solo*, *suite*, *Essen*, *Mozart*, *part-writing*, *counterpoint*, *line*); and
+§C2.4, §C6.4 and §C6.10 of this file, so as not to repeat their items. No measuring tool's code and no report was read.
+Nothing read here changed a statement; §C6.17 records one correction whose ground is this file and the conventions
+passage.*
+*Each item is a finding for the user, not a change: nothing here changes a running measurement tool, gate or committed
+reference.*
+
+1. **Most of the portion has no counterpart today.** Neither document grades departures from part-writing rules,
+   voicing positions, inferred streams, texture, the phrase boundaries of a single voice or instances of a schema, and
+   neither compares a version of the analysis with and without one input [checked: both documents as read, and the
+   search above, whose hits on the portion's subjects are the lines items 2 to 5 cite; its other hits use the words in
+   other senses (a mode of a tool *"parallel to"* another, the key signature's *fifths*, *baseline* and *pipeline*) or
+   name a corpus in passing (the draft's OQ-C1, its line 371)]. How two versions
+   are compared today (the hard stop on the whole fixed corpus, with no uncertainty range) is §C2.4 item 3, not
+   repeated; M-S71 (b) differs from it as M-S18 (c) and M-S21 do.
+2. **M-S71 and the class policy's named fix.** The two-tier class policy puts the rotation churn among symmetric
+   sonorities down to a root ambiguity of the chord layer, *"surfaced, not caused,"* by a key change, and names
+   *"spelling/voice-leading-aware chord-root selection"* as the proper fix (gate policy lines 383 to 385); its first
+   accepted interim case retires *"when Layer 4 (function/cadence) pins the rotation/center"* (lines 389 to 393)
+   [checked]. No measurement of what reading voice leading would gain there is named [checked: lines 353 to 394]. Under M-S71 that is a candidate gain,
+   admitted only by its with-and-without comparison, and M-S71 (d)'s prediction stays an assumption of the build: the
+   policy's words name a remedy, not a size [reading]. The *Layer 4* of those lines is the policy's numbering, the chord
+   layer of the architecture it was written under; which layer of the decided method could read a voice fact is M-S71
+   (a)'s list [reading]. Where such a fix would show, M-S71 (e) publishes each value over the duration where the two
+   versions' principal readings differ.
+3. **The cross-layer-budget caveat of block (D) books some root failures to voice leading, with no figure for it.**
+   Measured during the O1
+   investigation on the BIR=false set (lines 470 to 473), the caveat finds a share of the failures *"spelling-resolvable"*
+   and says *"most of the rest is **bass/inversion**, **local voice-leading**, or plain **segmentation over-grab**"*
+   (lines 474 to 476) [checked]. That sorts errors by cause. It measures no gain from reading a voice fact and gives no
+   figure for voice leading alone [checked: lines 470 to 481]; the BIR=false set belongs to the batch stop, now
+   historical (block (C)), and the draft calls its count *"music21-filtered"* (its lines 52 to 53) [checked]. Its
+   correction of record (lines 483 to 494) finds the caveat's function-only share overstated, over-grabbed segmentation
+   corrupting the bass, and names no figure for voice leading either [checked]. It is the
+   nearest thing in today's design to a size for M-S71's gain; whether it may inform M-S71's prediction is set aside
+   (§C6.17 (1)), and it is not used.
+4. **M-S72 (b), M-S73 and the gate corpus's texture.** The draft calls the 326 chorales the gate grades *"the
+   most-annotated, most-homophonic, most-trusted slice"* (its line 92) [checked]. In four-part chorale writing a notated
+   voice seldom sounds a chord and seldom carries two lines [reading], so the loss L2-S24 declares has little duration
+   there and a texture judgment has little to separate; a gain from stream inference or from texture would hardly show
+   on the chorales alone [reading]. M-S72 (b) reads the effect over the chordal-voice duration and in a corpus of
+   solo writing, and M-S71 (c), with M-S73's false-negative path, reads values per corpus; the draft's rule
+   against one number that hides which corpus moved (its lines 303 to 305) agrees, as §C6.10 item 3 found for M-S65
+   (g).
+5. **M-S72 (c), M-S73 (d), M-S74 (b), (c) and today's corpora.** The draft's cross-corpus grading iterates *"the 10
+   non-Bach corpora in `CROSS_CORPORA` (dvorak…bach_suites)"* (its lines 73 to 74) [checked]; *non-Bach* there reads as
+   not the chorales [reading]. Whether `bach_suites` is the corpus at `tools/dcml/bach_solo` that M-S72 (c) names is not
+   established here (§C6.17 (2)); if it is, today grades Bach's solo pieces by its region buckets, with nothing read about
+   lines within a voice [reading]. Today's rule that a newly acquired corpus enters as research material and does not
+   join the pass/fail check by arriving (gate policy lines 166 to 173) [checked] does not meet these statements:
+   their values grade candidates and facts under this file's rules and are no pass/fail check of today's gate, which this
+   file does not change (its banner) [reading]. The outgoing voice-leading design records the Essen collection, the
+   per-bar texture annotation and the schema annotations as onboarded *"research-tier, hash-pin-only, held-out"*, the
+   schema annotations at pin `76f810a1`, the first eight characters of the commit M-S74 (c) names [checked: `cowork_voiceleading_axis_design.md`
+   lines 668 to 673, at its blob at `19188cb578…`, read for §C6.17].
+6. **M-S70 (b)'s editions and the chorales' transposed editions.** Today's chorale ground truth needed *"the 12
+   transposed editions' constant offsets"* applied before it could be graded (gate policy lines 137 to 141) [checked]:
+   for twelve chorales the score file and the annotation stand in editions a transposition apart [reading]. Transposing both
+   voices of a pair keeps every interval between them [reading], so an edition that differs only by transposition hides
+   no listed departure; one that differs in its notes can, as Dahn reports of the Breitkopf edition and the Dietel
+   manuscript, which is why M-S70 (b) checks each listed departure by hand against the score file graded. Which score
+   files M-S70 grades on is the build's, under M-S9 [reading].
+7. **M-S73 and the style presets.** Neither document conditions the reading on a texture [checked: both documents as
+   read, and the search above]. What the gate policy binds to a style is the gate thresholds calibrated on the Baroque
+   corpus (lines 8 to 11), the preset-specific override allowed as a fix for a non-Baroque regression (lines 515 to 521)
+   and the Jazz preset's reduced inversion bonuses (lines 523 to 529) [checked]; a preset is a style the user chooses,
+   not a judgment made from the music, and inference is preset-independent (lines 58 to 60) [checked]. So M-S73 has no
+   counterpart [reading].
+
+**Whether any of M-S70 to M-S74 changes the algorithm as the specification defines it.** None does. Each says how a
+candidate input or an unread fact would be graded or checked; none adopts an input, changes a *Consumes* line or removes
+a fact, and an adoption is a ruling of its own (§C6.1; §C6.13). The correction §C6.17 records changes the wording of
+M-S70 (f) and OQ-M30 only.
+
+### C6.17 Audit questions set aside by the voice-leading portion
+
+**The conventions passage.** No tool or function name or measured value inside it is used by the portion [checked: lines
+175 to 313, read before the statements by the deriving sitting and again for this section]. Of the ten, these bear on
+it. Convention 1 (iii), that no self-annotation enters a measurement, is kept by M-S70 (e), whose injected violations
+check the computation and enter no value of the analysis; Dahn's and Fitsioris and Conklin's lists, transcribed by
+hand, are converted annotations under M-S9, not self-annotations [reading]. It bears also on M-S70 (f) and OQ-M30,
+corrected below. Convention 1's first clause, that a measurement filtered through an algorithmic analysis is not
+ground-truth agreement (M-S1's *Defense*), reaches Fitsioris and Conklin's list, whose reach a query bounded, and the
+DCML schema annotations, held in the repository of a dataset whose annotation a schema matcher shaped, by the
+Neuwirth, Finkensiep and Rohrmeier chapter's account, and so not shown to be independent of a schema matcher (§C6.13): §C6.13 publishes a
+recall against the list as a recall over the query's reach, and every value against the schema annotations with the
+bound that they are not shown to be independent of an algorithm [reading]. Convention 5's coverage denominator and per-corpus breakdown are applied at M-S70 (b) (a listed
+departure the held score lacks is counted and published), M-S72 (b), and M-S74 (c) (precision only over the movements
+whose annotation holds a file; the schema entries not admitted, and the instances of the analysis paired with them,
+counted and published). Convention 6, coverage-matched accuracy and correct abstention, has nothing to grade in
+the stand-in of M-S74 (e): the stand-in marks where no method has been decided, not a case the analysis declined
+[reading]. Convention 7 reaches M-S71 through M-S21, which reading 2 of §C6.13 applies. Convention 9 binds a fact read
+by L2 that moves where L2 changes key: M-S28 (h) judges such a change on M-S28 (b) to (g) and never on the local-key
+share, so under M-S71 (c) such a fact is named for those values; M-S71 (c) lists M-S28's key changes among L2's values
+and states that, for such a fact, the local-key share stops nothing (M-S28 (h)), while the whole label and the degree
+still can [reading]. Conventions 2, 3, 4, 8 and 10 bind M-S71's root and key values as
+they bind every figure (M-S20 (d)); the portion adds no rule to them.
+
+**A correction, from M-S1 and convention 1 (iii).** M-S70 (f) and OQ-M30 asked for an annotation of the positions
+outside four-voice writing *"made by this project"*. M-S1, ratified, takes as ground truth *"the published human
+annotation, and nothing else"*, and convention 1 (iii) keeps every self-annotation out of a measurement [checked: M-S1;
+gate policy lines 187 to 189]; an annotation made by this project's own people would be one [reading: the clause names
+the project's own outputs, the catalog and the goldens]. The wording is narrowed to what M-S1 admits: an annotation
+found or commissioned, published with its source, as the interim ruling on OQ-L2-13 speaks of a collection *"found or
+commissioned"* (M-S44 (f)) [reading: that a commissioned annotation, published with its source, is not a
+self-annotation is this section's, the user's to correct]. *Former wording, kept:* M-S70 (f) read *"grading it then
+would need an annotation made by this project, with its agreement measured (M-S10; #21): OQ-M30."*; OQ-M30's first
+sentence read *"Whether this project makes an annotation of the textbook's voicing positions outside four-voice writing,
+with its agreement measured between two annotators (#21), so that the positions there could be graded."*, and its
+second sentence was not there. The passages that cite OQ-M30 still agree (§C6.13's sentence on the questions handed on;
+M-S70 (f)).
+
+**Questions for the audit.** Four. (1) From §C6.16 item 3: whether the O1 measurement's sorting of root failures by
+cause (the cross-layer-budget caveat of block (D) of `docs/rules/gate_and_preset_policy.md`, with its correction of
+record at lines 483 to 494 and the two records the caveat names,
+`cowork_uncertain_resolver_investigation.md` and `records/cc/reports/cc_uncertain_resolver_measurement_report.md`) can
+inform the prediction M-S71 (c) and (d) owe for a voice fact read by L2, or says nothing of a gain, having been taken on
+another pipeline's errors. (2) From §C6.16 item 5: whether `bach_suites` in the draft's `CROSS_CORPORA` is the DCML Bach
+solo corpus M-S72 (c) names, and what today's cross-corpus grading reports on it. (3) From the outgoing design's §5.3,
+read before the statements and declared (§C6.13), and read again for this section (`cowork_voiceleading_axis_design.md`
+lines 364 to 411, at its blob at `19188cb578…`): the measuring tool `run_vl_feature_space.py`, its values for
+reproducing the ratified four-class partition, and the generated reference `textureclassifierreference.h`; whether that
+reproduction stands as a check that the shipped classifier computes the ratified taxonomy (reading 1 of §C6.13), which
+M-S73 (b) does not forbid, or would be read as a result, which M-S73 (b) does not admit (#20). (4) From the same
+design's §15 item 4 (lines 668 to 676): its counts of the held annotations (the Essen tunes, the per-bar texture labels,
+the schema instances at the pin and *"244 at the paper snapshot"*); whether those at the pins reproduce on the held
+clones before a value of M-S73 (d) or M-S74 (b), (c) rests on them (#19), beside M-S74 (c)'s reproduction of Academia's
+census; and what state its *"paper snapshot"* names, since the schema repository's history as cloned on 2026-12-14
+holds no commit with 244 entries (§C6.13) [reading].
+
+### C6.18 The fresh-reader checks of the voice-leading portion
+
+The stop condition is the rulings log's entry of 2026-12-13, 21:23: the portion goes to its ratification surface once
+no upheld finding of a reader changes what is graded, by which value, on which pieces, or what is adopted or not
+adopted (the first kind); every other upheld finding (the second kind) is corrected and recorded without another
+reader; each finding's kind is stated in its answers file; and before corrections are landed, the writer checks the
+passages of the portion and of §0 that cite or restate what they changed.
+
+**The first reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given §C6.13 to §C6.17 and the §0 rows *with-and-without comparison*, *chordal-voice duration*, *listed
+departure* and *stage position* at blob `8e12edd354…`, with §0 whole, the statements and sections they cite by line,
+and the files they cite, Academia's five claim files and the saved sources marked [checked], by staged path; not the
+banner or §C6.12). Its findings:
+`records/cowork/measurement_design_ch6/ch6_portion3_reader_findings_2026_12_14.md`, V1 to V38. The answers, with the
+object each was checked at, the verdict, the correction and the finding's kind:
+`ch6_portion3_reader_findings_answers_2026_12_14.md` beside it. The text the reader checked is blob `8e12edd354…`,
+written to the repository's object store [checked: `git cat-file -t`]; its wordings are kept there and are not
+repeated in this file. Thirty-eight findings upheld, some in part; eighteen are of the first kind (V1 to V7, V9 to V12,
+V14 to V18, V20, V21), so a second reader is owed under the stop condition. The corrections add two open questions,
+OQ-M32 (class agreement and the interim ruling on OQ-L2-13) and OQ-M33 (Le and others' annotation of row 13's
+taxonomy). None changes an algorithm of the analysis as the specifications define it: each says how a candidate or an
+unread fact is graded or checked, and OQ-M32 asks the user about the grading half of an interim ruling. The passages
+that cite or restate what was changed were checked before landing and corrected where they no longer agreed (§C6.16
+items 4 and 5, §C6.17's paragraph on the conventions and its correction paragraph; the answers file, *The self-check
+of the ruling of 21:23*).
+
+**The second reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given the first reader's corrections as `git diff 8e12edd354… 7290e66328…` less the changed passages of the
+banner and of this section, with the first reader's findings and answers, the corrected text's §0, §C6.13 to §C6.17
+and the statements they cite by line, and the files the corrections cite, by staged path; not the banner, §C6.12 or
+this section). Its findings: `records/cowork/measurement_design_ch6/ch6_portion3_second_reader_findings_2026_12_14.md`,
+W1 to W18; the changes it was given: `ch6_portion3_second_reader_changes_diff_2026_12_14.txt` beside it. The text the
+reader checked is blob `7290e66328…`, in the repository's object store [checked: `git cat-file -t`]. The answers, with
+the object each was checked at, the verdict, the correction and the finding's kind:
+`ch6_portion3_second_reader_findings_answers_2026_12_14.md` beside it; written by the sitting started 09:58 on
+2026-12-14 (`claude-opus-5-5`), which also read `FRAMEWORK.md` §8.7 at the commit for M-S72 (a). Eighteen findings
+upheld, some in part; eleven are of the first kind (W1, W2, W4 to W7, W9 to W11, W13, W14), so a third reader is owed,
+given these corrections only, as §C6.12 did. The corrections add one open question, OQ-M34 (a human record of the
+other rules' departures, for Academia); the next number is OQ-M35. None changes an algorithm of the analysis as the
+specifications define it: each says how a candidate or an unread fact is graded, checked, or put to the user, and
+which values can stop an adoption. The passages that cite or restate what was changed were checked before landing and
+corrected where they no longer agreed (the banner's clause on this portion, the five *Status* lines, §C6.13's count of
+questions and its derivation paragraph, §C6.17's conventions paragraph; the answers file, *The self-check of the
+ruling of 21:23*).
+
+**The third reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given the second reader's corrections as the diff
+`records/cowork/measurement_design_ch6/ch6_portion3_third_reader_changes_diff_2026_12_14.txt`, from blob `cd20f60f5c…`
+to blob `6fabf5bd30…` less the banner and this section, with the second reader's findings and answers, the corrected
+text's §0, §C6.13 to §C6.17 and the statements they cite by line, and the files the corrections cite, by staged path;
+not the banner or this section). Its findings:
+`records/cowork/measurement_design_ch6/ch6_portion3_third_reader_findings_2026_12_14.md`, X1 to X10, the reader
+proposing two as first kind (X1, X2, both on the ground-truth boundary rule of M-S74 (b)). The text the reader checked
+is blob `6fabf5bd30…`, in the repository's object store [checked: `git hash-object -w`]. The answers, with the object
+each was checked at, the verdict, the correction and the finding's kind:
+`ch6_portion3_third_reader_findings_answers_2026_12_14.md` beside it, written by the sitting started 10:17 on
+2026-12-14 (`claude-opus-5-5`), which also read MP-2 of the axis specification for M-S74 (b). Ten findings upheld; two are of the first kind (X1, X2: M-S74 (b)'s ground-truth boundaries are now the phrase beginnings, a phrase
+end giving no position, and the piece's edges are counted on neither side), so a fourth reader is owed, given these
+corrections only. None changes an algorithm of the analysis as the specifications define it: each says how a candidate
+or an unread fact is graded or checked, or with which bound a value is published. The passages that cite or restate
+what was changed were checked before landing and corrected where they no longer agreed (the banner's clause, the five
+*Status* lines, §C6.13's derivation paragraph, §C6.17's conventions paragraph, and the *Source class* lines of M-S70,
+M-S72 and M-S74 beside the two X10 named; the answers file, *The self-check of the ruling of 21:23*).
+
+**The fourth reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given the third reader's corrections as the diff
+`records/cowork/measurement_design_ch6/ch6_portion3_fourth_reader_changes_diff_2026_12_14.txt`, from blob `1d5e0c9a46…`
+to blob `3b0912c1fc…` less the banner and this section, with the third reader's findings and answers, the corrected
+text's §0, §C6.13 to §C6.17 and the statements they cite by line, MP-1 to MP-6 of the axis specification, and the files
+the corrections cite, by staged path; not the banner or this section). Its findings:
+`records/cowork/measurement_design_ch6/ch6_portion3_fourth_reader_findings_2026_12_14.md`, Y1 to Y8, the reader
+proposing three as first kind (Y1, Y2, Y4, all on M-S74 (b)'s ground-truth boundaries: the first onset of each working
+span, a first phrase beginning after an opening upbeat, and the reach of *"where the voice sounds one note at a
+time"*). The text the reader checked is blob `3b0912c1fc…`, in the repository's object store [checked: `git
+hash-object -w`]. The answers, with the object each was checked at, the verdict, the correction and the finding's kind:
+`ch6_portion3_fourth_reader_findings_answers_2026_12_14.md` beside it, written by the sitting started 10:32 on
+2026-12-14 (`claude-opus-5-5`), which also read MP-1, `FRAMEWORK.md` C-8, the L0/L1 specification's S-53 and OQ-1,
+and pages 11 and 12 of the Neuwirth, Finkensiep and Rohrmeier chapter. Eight findings upheld; three are of the first
+kind (Y1, Y2, Y4: in M-S74 (b) the piece's first phrase beginning is not counted wherever it stands, a phrase beginning
+at or before the voice's first onset in the working span that grades it is not counted, the working spans of a graded
+run being declared with the measurement, and a Bach solo movement enters if written in one notated voice, its chordal
+onsets graded with the rest and the values over the movements that sound one note at every onset published beside),
+so a fifth reader is owed, given these corrections only. None changes an algorithm of the analysis as the
+specifications define it: each says how an unread fact is graded or checked, or with which bound a value is
+published. The passages that cite or restate what was changed were checked before landing and corrected where they no
+longer agreed (the banner's clause, the five *Status* lines, §C6.13's derivation paragraph, §C6.17's conventions
+paragraph, and the wording of M-S74 (c)'s bound and its *Falsifier*; the answers file, *The self-check of the ruling of
+21:23*).
+
+**The fifth reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given the fourth reader's corrections as the diff
+`records/cowork/measurement_design_ch6/ch6_portion3_fifth_reader_changes_diff_2026_12_14.txt`, from blob `3b0912c1fc…`
+to blob `50dc34d850…` less the banner and this section, with the fourth reader's findings and answers, the corrected
+text's §0, §C6.13 to §C6.17, M-S47 and M-S54, MP-1 to MP-6 of the axis specification, `FRAMEWORK.md` C-8, the L0/L1
+specification's S-53 and OQ-1, and pp. 11 and 12 of the Neuwirth, Finkensiep and Rohrmeier chapter, by staged path;
+not the banner or this section). Its findings:
+`records/cowork/measurement_design_ch6/ch6_portion3_fifth_reader_findings_2026_12_14.md`, Z1 to Z11, the reader
+proposing three as first kind (Z1: the piece's first phrase beginning left out even where a phrase end comes before
+it; Z2: nothing bars choosing the working spans from the ground truth's marks or after the values are seen; Z4: the
+schema record's admission under M-S1 rests on the paper's dataset, which the held clone is not shown to be). The text
+the reader checked is blob `50dc34d850…`, in the repository's object store [checked: `git hash-object -w`]. The
+answers, with the object each was checked at, the verdict, the correction and the finding's kind:
+`ch6_portion3_fifth_reader_findings_answers_2026_12_14.md` beside it, written by the sitting started 11:13 on
+2026-12-14 (`claude-opus-5-5`), which also read M-S1, M-S9, and the held schema clone's `doc/Annotation.md` and
+`doc/Internal.md` at its pin. Eleven findings upheld, Z4 in part; two are of the first kind (Z1, Z2: in M-S74 (b) the
+piece's first phrase beginning is left out only where the ground truth marks no phrase end before it, and the working
+spans of a graded run are placed by a rule pinned before the measurement runs that reads no label of the ground truth
+and no output of the analysis), so a sixth reader is owed, given these corrections only. Z4 is of the second kind: the
+schema record's admission under M-S1 now rests on the held clone's own record, not on the paper's dataset, and stands.
+None changes an algorithm of the analysis as the specifications define it: each says how an unread fact is graded or
+checked, or with which bound a value is published. The passages that cite or restate what was changed were checked
+before landing and corrected where they no longer agreed (the banner's clause, the five *Status* lines, §C6.13's
+derivation paragraph and its paragraph on the two program-made records, §C6.17's conventions paragraph; the answers
+file, *The self-check of the ruling of 21:23*).
+
+**The sixth reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given the fifth reader's corrections as the diff
+`records/cowork/measurement_design_ch6/ch6_portion3_sixth_reader_changes_diff_2026_12_14.txt`, from blob `50dc34d850…`
+to blob `772cd75e62…` less the banner and this section, with the fifth reader's findings and answers, the corrected
+text's §0, §C6.13 to §C6.17 and the statements they cite by heading line, MP-1 to MP-6 of the axis specification,
+`FRAMEWORK.md` C-8, the L0/L1 specification's S-53 and OQ-1, pp. 11 and 12 of the Neuwirth, Finkensiep and Rohrmeier
+chapter, and the held schema clone's `doc/Annotation.md` and `doc/Internal.md` written out at its pin as
+`schema_annotation_data_76f810a1a5_doc_Annotation.md` and `…_doc_Internal.md` beside the findings, by staged path; not
+the banner or this section). Its findings:
+`records/cowork/measurement_design_ch6/ch6_portion3_sixth_reader_findings_2026_12_14.md`, U1 to U12, the reader
+proposing five as first kind (U1: the clone's documentation is instructions to annotators, names no analyst, and does
+not show how each held entry was made; U2: that the schema annotations are not bounded by the suggestions' reach still
+rests on the paper alone; U3: which publication grades a position is not pinned as the working spans now are; U4: the
+reach of *no output of the analysis* and its reason are not stated; U5: what MP-3 publishes at the onsets it leaves
+undecided is graded but not pinned). The text the reader checked is blob `772cd75e62…`, in the repository's object
+store [checked: `git hash-object -w`]. The answers, with the object each was checked at, the verdict, the correction and
+the finding's kind: `ch6_portion3_sixth_reader_findings_answers_2026_12_14.md` beside it, written by the sitting started
+11:35 on 2026-12-14 (`claude-opus-5-5`), which also read §3 of Finkensiep, Déguernel, Neuwirth and Rohrmeier (2020), the
+paper the chapter's note 24 points to, the held schema clone's manual, history and one annotation file at its pin, M-S19,
+the L0/L1 specification's S-53 and, in MuseScore's code, how a chord carries its duration. Twelve findings upheld, U2 in
+part; three are of the first kind (U3, U4, U5: in M-S74 (b) the rule pinned before the run also fixes which publication
+grades a position lying in two, the earlier working span's; that rule reads nothing the analysis publishes, from L0's
+record up, the reason being convention 1's first clause; and what the analysis publishes where MP-3 fixes no answer is
+pinned before the run and the boundaries there counted and published), so a seventh reader is owed, given these
+corrections only. U1 and U2 are of the second kind: the paper names the repository the held clone came from and the
+dataset's two annotators, who marked instances by selecting notes in the score, so the schema record meets M-S9 (a)
+through its corpus's publication and is not bounded by the matcher's reach by that account; the held clone is the
+dataset's repository at a later commit, its entries at the pin not shown to be those the papers count. None changes an
+algorithm of the analysis as the specifications define it: each says how an unread fact is graded or checked, or with
+which bound a value is published. The passages that cite or restate what was changed were checked before landing and
+corrected where they no longer agreed (the banner's clause, the five *Status* lines, §C6.13's derivation paragraph,
+§C6.17's conventions paragraph; the answers file, *The self-check of the ruling of 21:23*).
+
+**The seventh reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given the sixth reader's corrections as the diff
+`records/cowork/measurement_design_ch6/ch6_portion3_seventh_reader_changes_diff_2026_12_14.txt`, from blob `772cd75e62…`
+to blob `4ffa39d375…` less the banner and this section, with the sixth reader's findings and answers, the corrected
+text's §0, §C6.13 to §C6.17 and the statements they cite by heading line, MP-1 to MP-6 of the axis specification, the
+L0/L1 specification's S-53 with the clauses beside it, `FRAMEWORK.md` C-8, pp. 11 and 12 of the Neuwirth, Finkensiep
+and Rohrmeier chapter, pp. 1 to 3 of the Finkensiep paper, the held schema clone's `doc/Annotation.md`,
+`doc/Internal.md` and `manual/manual.tex` written out at its pin beside the findings, and the writer's relayed command
+output on the clone and on MuseScore's code, by staged path; not the banner or this section). Its findings:
+`records/cowork/measurement_design_ch6/ch6_portion3_seventh_reader_findings_2026_12_14.md`, T1 to T11, the reader
+proposing four as first kind (T1: the schema record's admission reaches only the entries the paper counts, and the
+build's reading of the history is not pinned and says nothing of what follows; T2: the cited clause beside S-53 does
+not draw the line the placement rule needs; T3: the earlier working span's publication carries no defense, *earlier*
+is undefined for two spans that start together, and an older sentence still says the choice is declared with the
+measurement; T4: the picker's spread is unfixed at every strength, not only the second). The text the reader checked
+is blob `4ffa39d375…`, in the repository's object store [checked: `git hash-object -w`]. The answers, with the object
+each was checked at, the verdict, the correction and the finding's kind:
+`ch6_portion3_seventh_reader_findings_answers_2026_12_14.md` beside it, written by the sitting started 11:54 on
+2026-12-14 (`claude-fable-5-2`), which also read row 2's p. 92 (`docs/research_papers/PearceMW08.pdf`), the axis
+specification's definition of Simple Picker, the six clauses beside S-53 of the L0/L1 specification, Table 1 of the
+Finkensiep paper, every annotation file of the held schema clone at its pin by script, Academia's census output, and
+`note.h` and `note.cpp` in MuseScore's code. Eleven findings upheld, T4 in part; four are of the first kind (T1 to T4).
+T1: the pin holds 273 instance entries where the paper counts 244, so M-S9 (a) is read for the schema record entry by
+entry, an entry entering only if the build shows that the publication counts it or finds its analyst named in the
+repository's own record, a commit's author not being read as the analyst, and the entries left out counted and
+published. T2: in M-S74 (b) the pinned rule reads, of everything the analysis holds or publishes, only where the
+record starts and ends, and names no file. T3: the statement no longer gives a shared position to the earlier working
+span's publication; the pinned rule gives it to one publication, the statement preferring none. T4: row 2 prints the
+form of the picker's spread, so that is fixed, but no weights, so the picker's test has no fixed answer at any
+strength; the implementation's rule there, the weights among it, is declared and pinned before the run, and the check
+on hand-worked cases takes the pinned rule's answer where MP-3 fixes none (T5). So an eighth reader is owed, given
+these corrections only. None changes an algorithm of the analysis as the specifications define it: each says how an
+unread fact is graded or checked, which entries of a record are graded, or with which bound a value is published; MP-3
+is not changed, and that it names no weights for the picker is a question for the user. The passages that cite or
+restate what was changed were checked before landing and corrected where they no longer agreed (the banner's clause,
+the five *Status* lines, §C6.13's derivation paragraph, M-S74 (c)'s first sentences, M-S74's *Source class* and
+*Falsifier*; the answers file, *The self-check of the ruling of 21:23*).
+
+**The eighth reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given the seventh reader's corrections as the diff
+`records/cowork/measurement_design_ch6/ch6_portion3_eighth_reader_changes_diff_2026_12_14.txt`, from blob `4ffa39d375…`
+to blob `bc08338ecb…` less the banner and this section, with the seventh reader's findings and answers, the corrected
+text's §0, §C6.13 to §C6.17 and the statements they cite by heading line, the axis specification's table of terms and
+MP-1 to MP-6, the L0/L1 specification's S-53 with the clauses beside it, `FRAMEWORK.md` C-8, row 2
+(`docs/research_papers/PearceMW08.pdf`, its p. 92), pp. 1 to 3 of the Finkensiep paper, pp. 11 and 12 of the Neuwirth,
+Finkensiep and Rohrmeier chapter, Academia's census output, the held schema clone's `doc/Annotation.md`,
+`doc/Internal.md` and `manual/manual.tex` written out at its pin, `docs/rules/conventions.md` lines 105 to 115, and the
+writer's relayed command output on the clone, on MuseScore's code and on row 2's text layer, by staged path; not the
+banner or this section). The reader declared that it extracted the text of all of row 2's pages, beyond the page it
+was given. Its findings:
+`records/cowork/measurement_design_ch6/ch6_portion3_eighth_reader_findings_2026_12_14.md`, S1 to S8, the reader
+proposing six as first kind (S1: an instance of the analysis at an entry that is not admitted would count against
+precision, and no rule is given for it; S2: the paper gives counts per subtype and lists no entry, so what *shows* that
+the publication counts an entry is not stated; S3: *the repository's own record* is wider than M-S9 (a)'s *the
+annotation's own record*; S4: whether a layer may extend a working span in a graded run is not said; S5: that row 2's
+print fixes the form of the spread is a reading, the print not being the weighted standard deviation its words name;
+S6: *linearly weighted* is not read as limiting the weights). The text the reader checked is blob `bc08338ecb…`, in
+the repository's object store [checked: `git hash-object -w`]. The answers, with the object each was checked at, the
+verdict, the correction and the finding's kind: `ch6_portion3_eighth_reader_findings_answers_2026_12_14.md` beside it,
+written by the sitting started 12:35 on 2026-12-14 (`claude-opus-5-5`), which also read row 2's p. 92 at the page
+image, MP-3 (c), `FRAMEWORK.md` C-8, the six clauses beside S-53, and every value in the held schema clone's annotation
+files at its pin by script. Eight findings upheld, S6 in part; six are of the first kind (S1 to S6). S1: an instance of
+the analysis paired with an entry not admitted counts in precision neither as matched nor as unmatched, precision's
+matching being run over the admitted and the not-admitted entries together, and those instances are counted and
+published. S2: the paper lists no entry, so a count equal to Table 1's does not show that it counts an entry; an entry
+is shown counted only where the build finds in the repository's history a state made no later than the publication,
+with Table 1's counts in all twenty subtypes, that holds the same entry. S3: M-S9 (a)'s object, *the annotation's own
+record*, is restored, read as the entry's file and what is recorded with it. S4: a graded run serves no request to
+extend a working span, and the requests are counted and published. S5: row 2's printed spread is not the weighted
+standard deviation its words name unless every weight is the same, so the form is not fixed; the pinned rule takes one
+of the two forms and says which. S6: *linearly weighted* is read as weights that change linearly with a note's
+position, and the pinned rule's weights are limited to such a function; the reader's example of equal weights is such
+a function, with a slope of zero, and the rule says whether its slope is zero. S7: that no annotation file names an
+annotator or a date now rests on a check of every value in the files. S8: the count of beginnings the working-span
+rule leaves out is described as beginnings at or before a voice's first onset in a working span, not at span starts.
+So a ninth reader is owed, given these corrections only. None changes an algorithm of the analysis as the
+specifications define it: each says which entries of a record are graded and how an instance at an entry left out
+counts, which spans a graded run uses, or what the implementation's pinned rule may be where MP-3 fixes no answer;
+MP-3 is not changed, and that it fixes neither the form of the picker's spread nor its weights is a question for the
+user. The passages that cite or restate what was changed were checked before landing and corrected where they no
+longer agreed (the banner's clause, the five *Status* lines, §C6.13's derivation paragraph, M-S74 (b)'s sentence on
+what every boundary rests on, M-S74 (c)'s first sentences, M-S74's *Premise* and *Falsifier*, §C6.17's conventions
+paragraph; the answers file, *The self-check of the ruling of 21:23*).
+
+**The ninth reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given the eighth reader's corrections as the diff
+`records/cowork/measurement_design_ch6/ch6_portion3_ninth_reader_changes_diff_2026_12_14.txt`, from blob `bc08338ecb…`
+to blob `ddc9a1af3b…` less the banner and this section, with the eighth reader's findings and answers, the corrected
+text's §0, §C6.13 to §C6.17 and the statements they cite by heading line, the axis specification's table of terms and
+MP-1 to MP-6, the L0/L1 specification's S-53 with the clauses beside it, `FRAMEWORK.md` C-8, row 2's p. 92, pp. 1 to 3
+of the Finkensiep paper, pp. 11 and 12 of the Neuwirth, Finkensiep and Rohrmeier chapter, Academia's census output, the
+held schema clone's `doc/Annotation.md`, `doc/Internal.md` and `manual/manual.tex` written out at its pin,
+`docs/rules/conventions.md` lines 105 to 115, and the writer's relayed command output on the clone (every value in its
+annotation files among it), on MuseScore's code and on row 2's text layer,
+`ch6_portion3_ninth_reader_relayed_command_output_2026_12_14.txt` beside the findings, by staged path; not the banner
+or this section). Its findings: `records/cowork/measurement_design_ch6/ch6_portion3_ninth_reader_findings_2026_12_14.md`,
+R1 to R11, the reader proposing four as first kind (R1: whether recall over instances takes precision's matching is
+not said; R2: the publication's date, which of several qualifying states is read, and what *the same notes* means are
+not fixed; R3: *what is recorded with that file* is undefined, a commit's message among it; R9: nothing keeps the
+picker's weights above zero). The text the reader checked is blob `ddc9a1af3b…`, in the repository's object store
+[checked: `git hash-object -w`]. The answers, with the object each was checked at, the verdict, the correction and the
+finding's kind: `ch6_portion3_ninth_reader_findings_answers_2026_12_14.md` beside it, written by the sitting started
+12:56 on 2026-12-14 (`claude-opus-5-5`), which also read the Finkensiep paper's p. 1 for its date, the held clone's
+`doc/Internal.md` and `doc/Annotation.md`, and tested every value in the clone's annotation files at its pin by script
+(part D of the relayed output). Eleven findings upheld; four are of the first kind (R1, R2, R3, R9). R1: precision and
+recall over instances come from one matching, and both matchings of M-S74 (c) run over the admitted and the
+not-admitted entries together, the values counting the admitted alone. R2: a qualifying state is made no later than the
+end of 2020, the paper printing its year only; where several qualify, an entry is shown only if found in every one; the
+same notes are the score's notes each note ID names in its own state's MusicXML. R3: the annotation's own record is the
+entry's file and any file of the dataset naming who made that entry or file, never the history, a commit's author or
+message. R9: the pinned weights are above zero at every onset the sums reach in the graded runs, and the rule states
+where position is counted from and in what unit (R10), the sums running over the earlier onsets that carry a strength.
+So a tenth reader is owed, given these corrections only. None changes an algorithm of the analysis as the
+specifications define it: each says which entries of a record are graded and how they are matched, or what the
+implementation's pinned rule may be where MP-3 fixes no answer, or with which bound a value is published; MP-3 is not
+changed. The passages that cite or restate what was changed were checked before landing and corrected where they no
+longer agreed (the banner's clause, the five *Status* lines, §C6.13's derivation paragraph, M-S74's *Falsifier*; the
+answers file, *The self-check of the ruling of 21:23*).
+
+**The loop closed, and the two settlements** (the rulings log, 2026-12-14, 13:22, 13:29 and 13:46). The tenth reader
+owed above did not run. By the ruling of 13:22 the loop of readers was replaced, for this portion: Simple Picker's
+weights and spread form, and which entries of the DCML schema annotations M-S74 (c) grades, were settled first, each
+after a look-up (`records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md`);
+then one last fresh reader checks the corrections those settlements make, and only those; then the portion goes to its
+ratification surface whatever that reader finds, its upheld findings answered and corrected as before and put on the
+surface. The rest of the ruling of 2026-12-13, 21:23 stands (each finding's kind stated; the writer's self-check of the
+passages restating a correction). The settlements: MP-3 (c) of the axis specification amended to the first author's
+code's weights and spread (13:29, Decision 2, A; its wording adopted at 13:46 and written in
+`records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md`, not yet applied), which **changes the
+algorithm** as that specification defines it once the list is applied; and the entries graded, those that pass the
+authors' own check (13:29, Decision 3, C), identified from the saved run's warnings
+(`records/cowork/measurement_design_ch6/schema_pin_check_rejections_output_2026_12_14.txt`), a measurement-design
+change only. Written into this file by the sitting started 13:55 on 2026-12-14 (`claude-opus-5-5`), from blob
+`6ae53c8cca…`: §C6.13's paragraph on the records admitted (the identification of the 244 entries and its bounds, in
+place of the test of the repository's history and the reading of an entry's analyst in the annotation's own record);
+M-S74 (b) (MP-3 (c) read as amended, in place of the two forms of the spread and the rules on the weights' slope, sign
+and position); M-S74 (c)'s sentence on the entries that enter and its sentence on the bounds; M-S74's *Source class*,
+*Status* and *Falsifier*; this paragraph; the banner's clause and the five *Status* lines.
+
+**The last reader** (a subagent, 2026-12-14, requested on the model `opus`, its exact model identifier not recorded
+[declared]; given those corrections as the diff
+`records/cowork/measurement_design_ch6/ch6_portion3_last_reader_changes_diff_2026_12_14.txt`, from blob `6ae53c8cca…`
+to blob `d569287457…` less the banner and this section, with the rulings log's entries of 13:22 to 13:46, the
+corrected file, the MP-3 edit list, the axis specification at blob `81b9b90e6c…`, the look-up record, the
+identification script and its output, the authors' notebook, the Finkensiep paper, and the ninth reader's findings and
+answers, by staged path). Its findings: `records/cowork/measurement_design_ch6/ch6_portion3_last_reader_findings_2026_12_14.md`,
+T1 to T12, none proposed as first kind, two (T6, T9) noted as of the first kind if the user reads them the other way.
+The text the reader checked is blob `d569287457…`, in the repository's object store [checked: `git hash-object -w`].
+The answers, with the object each was checked at, the verdict, the correction and the finding's kind:
+`ch6_portion3_last_reader_findings_answers_2026_12_14.md` beside it, written by the session started 13:55. All twelve
+findings upheld; none is of the first kind as corrected. T6 (the identification read as not having failed,
+so the authors' code is not run) and T9 (a movement whose file holds only entries not admitted enters precision) are
+written as readings the user's to correct and named on the ratification surface. Under the ruling of 13:22 the portion
+now goes to its ratification surface. None of the corrections changes an algorithm of the analysis as the
+specifications define it; MP-3's amendment is the rulings', entered by its edit list. The passages that cite or
+restate what was changed were checked before landing (the answers file, *The self-check of the ruling of 21:23*).

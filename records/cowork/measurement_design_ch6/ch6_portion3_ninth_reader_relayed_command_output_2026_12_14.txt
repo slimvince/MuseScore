@@ -1,0 +1,72 @@
+Relayed command output for the ninth fresh reader, Chapter 6 voice-leading portion. Written 2026-12-14 by a script of the Cowork sitting started 12:56 (claude-opus-5-5), run in C:\s\MS. Each command is printed before its output.
+
+=== Part A: the held schema clone at its pin ===
+$ git remote -v   (in corpora/annot/schema_annotation_data)
+origin	https://github.com/DCMLab/schema_annotation_data (fetch)
+origin	https://github.com/DCMLab/schema_annotation_data (push)
+$ git log --format=%H %ad | author: %an | parents: %P --date=iso   (in corpora/annot/schema_annotation_data)
+76f810a1a5522fc599f389ffae0c6a0c5cf94b5c 2022-07-19 11:21:06 +0200 | author: Christoph Finkensiep | parents:
+$ git rev-list --count HEAD   (in corpora/annot/schema_annotation_data)
+1
+.git/shallow present: True
+$ git ls-tree -r --name-only HEAD   (in corpora/annot/schema_annotation_data)
+(file list printed below as counts only)
+JSON files under data/ at HEAD: 4538
+$ git cat-file --batch  (every JSON file under data/ at HEAD, read in one call)
+files holding the field "instances": 865
+key sets: Counter({('instances', 'piece', 'schema'): 865})
+piece value forms (letters -> a, digits -> 9): Counter({'a9-9': 865})
+schema value forms: Counter({'a.9.a': 383, 'a.9': 266, 'a.9.a.a': 216})
+types inside instances: Counter({'value:str': 2135, 'stage:list': 1088, 'instances:list': 865, 'instance:list': 273})
+string forms inside instance lists: Counter({'a9': 2135})
+empty stages: 5; files with no instance: 747; instance entries: 273
+instance entries per folder holding such files (folder: files, entries): data/mozart_sonatas/annotations/doremi.2: 3, 5; data/mozart_sonatas/annotations/fenaroli.2: 54, 16; data/mozart_sonatas/annotations/fenaroli.2.basscanon: 54, 0; data/mozart_sonatas/annotations/fenaroli.2.basscanon.min: 54, 1; data/mozart_sonatas/annotations/fenaroli.2.durante: 54, 0; data/mozart_sonatas/annotations/fenaroli.2.durante.min: 54, 0; data/mozart_sonatas/annotations/fenaroli.2.flipped: 54, 49; data/mozart_sonatas/annotations/fenaroli.2.flipped.min: 54, 10; data/mozart_sonatas/annotations/fenaroli.2.melcanon: 54, 6; data/mozart_sonatas/annotations/fenaroli.2.melcanon.min: 54, 3; data/mozart_sonatas/annotations/fenaroli.2.min: 54, 8; data/mozart_sonatas/annotations/folia.2: 6, 0; data/mozart_sonatas/annotations/fonte.2: 51, 51; data/mozart_sonatas/annotations/fonte.2.flipped: 4, 2; data/mozart_sonatas/annotations/fonte.2.majmaj: 1, 8; data/mozart_sonatas/annotations/grandcad.2: 2, 0; data/mozart_sonatas/annotations/indugio.2: 54, 14; data/mozart_sonatas/annotations/indugio.2.voiceex: 54, 5; data/mozart_sonatas/annotations/lamento.2: 8, 2; data/mozart_sonatas/annotations/lully.2: 5, 2; data/mozart_sonatas/annotations/morte.2: 1, 1; data/mozart_sonatas/annotations/prinner.2: 25, 33; data/mozart_sonatas/annotations/quiescenza.2: 54, 47; data/mozart_sonatas/annotations/quiescenza.2.diatonic: 54, 6; data/mozart_sonatas/annotations/solfami.2: 3, 4
+
+=== Part B: MuseScore code at the current commit ===
+$ git rev-parse HEAD
+19188cb578e728170ba0539a6889aa0c4c3c6573
+$ git show HEAD:src/engraving/dom/chordrest.h  (lines 57 to 230 as cited)
+57: class ChordRest : public DurationElement
+99:     const TDuration durationType() const
+230:     TDuration m_durationType;
+$ git show HEAD:src/engraving/dom/chord.h  (lines 136 to 136 as cited)
+136: class Chord final : public ChordRest
+$ git show HEAD:src/engraving/dom/note.h  (lines 131 to 131 as cited)
+131: class Note final : public EngravingItem
+$ git show HEAD:src/engraving/dom/note.cpp  (lines 1193 to 1199 as cited)
+1193: Fraction Note::playTicksFraction() const
+1194: {
+1195:     if (!m_tieBack && !m_tieFor && chord()) {
+1196:         return chord()->actualTicks();
+1197:     }
+1198:     return lastTiedNote()->chord()->endTick() - firstTiedNote()->chord()->tick();
+1199: }
+$ git grep -c -i duration HEAD -- src/engraving/dom/note.h
+(no output: no line of note.h at HEAD contains "duration", any case)
+
+
+=== Part C: row 2 (docs/research_papers/PearceMW08.pdf), text layer ===
+$ git hash-object docs/research_papers/PearceMW08.pdf
+8e1195aef34c6e9ef499da17ffb471d2799107c8
+$ pdftotext -layout docs/research_papers/PearceMW08.pdf -   (pages: 6)
+PDF p. 2, text line 13: [0, 1]. A weighted sum of the boundary strength proﬁles                  where the ongoing cognitive process of expectation is dis-
+PDF p. 2, text line 14: is computed using weights derived by trial and error (0.25               rupted either because the context fails to stimulate strong
+PDF p. 2, text line 46: ated according to a weighted combination of the three rules.             plicitly learnt statistical properties of pitch [32], pitch inter-
+PDF p. 2, text line 47: The weights were determined through trial and error. By                  val [30] and scale degree [29] sequences to identify segment
+PDF p. 3, text line 15: with a frequency count. During the training of the statis-            are combined using the same entropy-weighted scheme.
+PDF p. 3, text line 17: of some corpus of sequences (the training set) in the target          models of derived features, the entropy-based weighting
+PDF p. 3, text line 39: ing a weighted sum of all models below a variable order               of events (information content, h) using this as a bound-
+PDF p. 3, text line 44: greater weighting than lower-order predictions (which are             statistical learning rather than symbolic rules and it differs
+PDF p. 3, text line 54: bined using an entropy weighted multiplicative combination            titatively to other models. In addition, however, there exist
+PDF p. 3, text line 55: scheme [26] in which greater weights are assigned to mod-             a small number of studies that empirically compare the per-
+PDF p. 4, text line 20: the ground truth. Bruderer reports that the LBDM achieved             greater than a threshold based on the linearly weighted mean
+PDF p. 4, text line 24: i=1 (wi Si − S w,1...n−1 )
+PDF p. 4, text line 25: 2               wi Si
+PDF p. 4, text line 30: 1   wi                        1   wi
+PDF p. 5, text line 8: GPR2a       0.99         0.45     0.58                     research, for assigning different weights to P and N in-
+
+=== Part D: added after the ninth reader's findings (its R4), by the same sitting: the values themselves, not their form ===
+$ git cat-file --batch  (every JSON file under data/ at HEAD; the 865 with "instances" tested by regular expression)
+files tested: 865; piece values not matching ^K[0-9]+-[0-9]+$: 0; instance-list values tested: 2135, not matching ^note[0-9]+$: 0
+files whose schema value differs from the name of the folder holding the file: 0
+distinct schema values (value: files): doremi.2: 3; fenaroli.2: 54; fenaroli.2.basscanon: 54; fenaroli.2.basscanon.min: 54; fenaroli.2.durante: 54; fenaroli.2.durante.min: 54; fenaroli.2.flipped: 54; fenaroli.2.flipped.min: 54; fenaroli.2.melcanon: 54; fenaroli.2.melcanon.min: 54; fenaroli.2.min: 54; folia.2: 6; fonte.2: 51; fonte.2.flipped: 4; fonte.2.majmaj: 1; grandcad.2: 2; indugio.2: 54; indugio.2.voiceex: 54; lamento.2: 8; lully.2: 5; morte.2: 1; prinner.2: 25; quiescenza.2: 54; quiescenza.2.diatonic: 54; solfami.2: 3
