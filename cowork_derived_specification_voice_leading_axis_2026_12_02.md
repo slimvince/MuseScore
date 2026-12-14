@@ -490,7 +490,7 @@ made.")*
 | **Boundary strength** | Per notated voice and per onset of that voice after the first, a number in [0, 1] saying how strongly the change into that onset marks a melodic-phrase boundary in that voice, before the onset. It is evidence, not a decision. |
 | **Candidate boundary** | An onset of a voice whose boundary strength is a local peak (statement MP-3). |
 | **LBDM** | The Local Boundary Detection Model of row 1, as its p. 2 prints it. |
-| **Simple Picker** | Row 2's peak-picking rule (p. 92), with its one parameter *k*. |
+| **Simple Picker** | Row 2's peak-picking rule (p. 92), with its one parameter *k*; its threshold's mean and spread are as the first author's own code computes them (MP-3 (c)). |
 | **Provisional value** | As `CLAUDE.md` #17 uses it: a declared stand-in, labelled with its provenance, that survives into no fit. |
 
 ### Melodic-phrase statement MP-1 — the line and its three quantities are L1's, read and not recomputed
@@ -563,8 +563,12 @@ added value are fitted only under the fit gates (#20), on this project's materia
 **Statement.** Per notated voice the object publishes: **(a)** the boundary strength at every onset of the voice after its first, with
 which of the three quantities entered it (MP-5); **(b)** the candidate boundaries, the onsets whose strength is a local
 peak, *s_n > s_{n−1}* and *s_n ≥ s_{n+1}*; **(c)** a principal set of boundaries, the candidates that also pass Simple
-Picker's threshold, *s_n* greater than *k* weighted standard deviations above the weighted mean of the voice's earlier
-strengths, with *k* = 0.5 as a provisional value; **(d)** every other candidate as a rival boundary; and **(e)** the
+Picker's threshold as the first author's own code computes it: *s_n > k · σ + μ_w*, where, the voice's earlier strengths
+being *s′_1, …, s′_m* from the earliest to the latest, *μ_w = Σ_{j=1..m} j · s′_j / Σ_{j=1..m} j* is their linearly
+weighted mean, the earliest weighted 1 and the latest *m*, and *σ = √(Σ_{j=1..m} (s′_j − s̄)² / (m − 1))*, with *s̄*
+their unweighted mean, is their unweighted sample standard deviation; *k* = 0.5 as a provisional value. The threshold
+has no value where the voice has fewer than two earlier strengths; this statement fixes no outcome there, nor how far
+back the earlier strengths reach; **(d)** every other candidate as a rival boundary; and **(e)** the
 three weight-free local-change profiles of MP-2 (the per-quantity strengths, each normalised over the working span,
 before weighting), for every notated voice, as facts for any consumer; L3 reads them as fitted terms (Ruling 1 of
 `records/cowork/rulings/cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md`, "D"). (e) is the home of
@@ -582,14 +586,26 @@ elided and how the shared note is published (the spine's form is one position th
 its stand-in is that every boundary is before its onset and none is marked elided.
 - *Defense.* LBDM: *"Local peaks in this overall strength sequence indicate local boundaries"* [FACT (page) — row 1,
   p. 2], with no peak rule or threshold printed beyond that [FACT (extract) — row 1, §2.1]. Simple Picker's three
-  principles, its *k*, and LBDM's run at *k* = 0.5 [FACT (page) — row 2, p. 92, §3.2–3.3]; *k* was chosen from a fixed set
-  to maximise F1 on the reported corpus [FACT (page) — the same], so here it is provisional and fitted later (#20). A rival
-  is published in the same stream as the principal reading [RULED — the charter, *NOT A LAYER*]. No extract of the
+  principles, its *k*, and LBDM's run at *k* = 0.5 [FACT (page) — row 2, p. 92, §3.2–3.3]; *k* was chosen from a fixed
+  set to maximise F1 on the reported corpus [FACT (page) — the same], so here it is provisional and fitted later (#20).
+  The threshold's weights and spread are the first author's own code, not row 2's page: IDyOM's `peak-picker` takes by
+  default the mean of the earlier strengths weighted 1 to *m*, the latest heaviest, and `utils:sd`, their unweighted
+  sample standard deviation [FACT (code) — IDyOM, `https://github.com/mtpearce/idyom` at `3da4b9998f…`,
+  `apps/segmentation.lisp` lines 64 to 109, `utils/utils.lisp` lines 151 to 157]. Row 2 prints the spread as
+  *√(Σ (w_i S_i − S̄_w)² / Σ w_i)* and calls the mean and the standard deviation *"linearly weighted"*, printing no
+  values for the weights [FACT (page) — row 2, p. 92]; the code's spread is neither that print nor the weighted standard
+  deviation the words name. Only the mean and the spread are taken from the code; *k* keeps row 2's value for LBDM,
+  where the code's default is 1.28. That this code produced row 2's results is not established: the file is headed
+  2008-03-13, entered the repository on 2016-04-21, and row 2 names no implementation of Simple Picker [FACT —
+  `records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md` §1 and §3; row
+  2's text layer, searched for *software*, *implement* and *code*]. The form is ruled, not derived (the rulings log,
+  2026-12-14, 13:29). A rival is published in the same stream as the principal reading [RULED — the charter, *NOT A
+  LAYER*]. No extract of the
   seven records a method that publishes calibrated masses over rival segmentations [FACT (extract) — the DP-K items of
   rows 3, 7, 8, 62 and 67, and the hand-off sections of rows 1 and 2];
   so the mass offered is the strength, and its status says what it is not (#19).
 - *Source class.* Derived.
-- *Status.* Proposed. **Ratified 2026-12-06**: (a) to (d) and the two bounded gaps as written (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`); (e) confirmed against Ruling 1 ("D") of the melodic-phrase record (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). (was: "Proposed; not ruled. (e) **confirmed 2026-12-06** … ; (a) to (d) not yet ruled.")
+- *Status.* Proposed. **Ratified 2026-12-06**: (a) to (d) and the two bounded gaps as written (Ruling 3 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`); (e) confirmed against Ruling 1 ("D") of the melodic-phrase record (Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). (was: "Proposed; not ruled. (e) **confirmed 2026-12-06** … ; (a) to (d) not yet ruled.") **(c) amended 2026-12-14** to the first author's code's weights and spread (the rulings log, 2026-12-14, 13:29; wording adopted 2026-12-14, 13:46).
 - *Premise.* A local peak in the strength is the right place for a candidate. **False-negative path:** two boundaries
   one onset apart, of which the peak rule keeps one; row 3 keeps both when cues disagree by one note [FACT (extract) —
   row 3, §3.2].
