@@ -287,7 +287,10 @@
   option means, the risks both ways, and the recommendation with its reason — is delivered as
   user-visible text FIRST, via the verbatim message channel or as the turn's final response. For a
   **consequential** decision (a ratification, an adoption, a retirement, a checkpoint ruling) the
-  choice question goes in a SEPARATE, LATER turn: the user reads first, then is asked. **A decision
+  choice question goes in a SEPARATE, LATER turn when the surface still needs a check after it is
+  presented, and the surface says so at its top; a surface that needs no such check ends with its
+  question, and the user answers it directly (the user's rulings of 2026-12-14, 16:52 and 16:53,
+  `records/cowork/rulings/cowork_rulings_log.md`). **A decision
   answered blind is voidable** — re-present the surface and re-confirm. *Why:* the mechanism is
   stated with the rule — prose written between tool calls is summarized rather than shown verbatim,
   so an explanation placed "just before" a question widget may never reach the user and the question
@@ -341,8 +344,9 @@
      ruling on a verdict rather than on a reasoning he can check at its grounds.
   6. **THE WHOLE SURFACE IS DELIVERED AS TEXT THE USER HAS ACTUALLY SEEN, BEFORE ANY CHOICE
      QUESTION (D-249)**, self-contained, **every identifier re-explained from scratch** (2026-08-15).
-     For a consequential decision the choice question goes in a **SEPARATE, LATER turn**, and **ONE
-     DECISION PER TURN** (2026-08-21). **No multiple-choice widget** (2026-09-04). **A decision
+     A surface that still needs a check after it is presented says so at its top, and its choice
+     question goes in a **SEPARATE, LATER turn**, after that check; a surface that needs no such check
+     ends with its question (2026-12-14, 16:52 and 16:53). **ONE DECISION PER TURN** (2026-08-21). **No multiple-choice widget** (2026-09-04). **A decision
      answered blind is voidable** (D-249).
   7. **IT IS WRITTEN IN PLAIN, UNCOMPRESSED ORDINARY ENGLISH**, reasoning on the page rather than
      summarising a reasoning that happened elsewhere, with no vocabulary invented for the occasion,

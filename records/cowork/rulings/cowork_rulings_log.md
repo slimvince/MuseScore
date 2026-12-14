@@ -3122,3 +3122,108 @@ standing file's section 3 states.
 
 *Provenance:* the chat of 2026-12-14 from 15:40; the check file named above; the measurement-design specification at
 blob `fca4139a3d…`, at commit `167d436227`.
+
+## 2026-12-14, 16:46: proposal (1), when a series of fresh readers stops: a standing rule
+
+The surface, in the short form for a real choice that changes no algorithm, given at about 16:45 in the chat by the
+session started 16:38 on 2026-12-14 (`claude-opus-5-5`) from §1 of
+`ratification_surfaces/cowork_five_working_method_proposals_check_2026_12_14.md`: the ruling of 2026-12-13, 21:23
+covers only measurement-design portions, all of which are now ratified, so no stop rule covers the fresh readers of the
+work still ahead (the audit, the owed L3 act). A, no standing rule, each stalled loop put to the user as at 13:22; B, a
+standing rule making the pattern of the ruling of 13:22 automatic after a third reader that still has an upheld
+finding of the first kind, with *first kind* defined for work other than a measurement-design portion; C, a hard cap of
+three readers, then the surface with the remaining findings marked the user's to correct. Each given with one line
+towards the objective, towards the principles and on the meta level and cost. The earlier draft's form, a line added
+to the ruling of 21:23, was named and not offered: it would govern nothing further. Cowork recommended B, with the
+wording given below. The user answered from the surface, before the question was put alone.
+
+**The user's words:** *"B"*
+
+**What is ruled:** B, with the wording as given, entered as item 27 of the standing file's §1:
+
+> 27. **When a series of fresh readers stops** (generalizes the user's ruling of 2026-12-14, 13:22; replaces no rule).
+> Where work is checked by fresh readers in turn until no upheld finding is of the first kind, and the third reader
+> still has such a finding, no fourth reader runs. The writer names the open subjects those findings fall in and
+> settles each one first, by a look-up at its source, putting it to the user as its own question where a real choice
+> remains. Then one fresh reader checks the corrections those settlements make, and only those. Then the work goes to
+> its surface whatever that reader finds; its upheld findings are answered and corrected as before. A finding is of
+> the first kind when it changes what the work decides. For a measurement-design portion, that means what is graded,
+> by which value, on which pieces, or what is adopted or not adopted (the ruling of 2026-12-13, 21:23). For other
+> work, it means a statement that a decision, a measurement or the code rests on. Every other upheld finding is
+> corrected and recorded at the objects without another reader, and each finding's kind is stated, with its reason,
+> in its answers file.
+
+**Algorithm:** none. Working-method documentation only: one item added to the standing file's §1. The method
+currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 16:38; the check file named above (in git since commit `25ae32fc8a…`); this
+log's entries of 2026-12-13, 21:23 and 2026-12-14, 13:22.
+
+## 2026-12-14, 16:52: a short-form surface ends with its question unless it still needs a check
+
+Given by the user in the chat of the session started 16:38 on 2026-12-14 (`claude-opus-5-5`), in answer to Cowork's
+note that both short-form surfaces of the afternoon (15:57 and 16:46) were answered from the surface before the question
+was put alone, and that the separate turn had then only added a round trip; no surface was put.
+
+**The user's words:** *"ok. Yes, if you do not need to quality check your decision surface after presenting a first
+version of it, then I should answer it directly. If you need to check it after you have presented it, then my answer
+comes after your QA."*
+
+**What is ruled:** for the short form (the standing file's §1 item 22, from the ruling of 2026-12-09, 08:10): a surface
+that needs no check after it is presented ends with its question and is answered directly; a surface that still needs
+its check after it is presented says so at its top, and its question comes alone in a later turn, after that check. One
+decision per turn stands. Entered in item 22, replacing its clause *"the question alone in a later turn"* for the short
+form. Whether the same holds for full-form surfaces (algorithm decisions, and those the user has named) was asked in
+the same chat and is not ruled by this entry.
+
+**Algorithm:** none. Working-method documentation only. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 16:38; this log's entries of 2026-12-14, 15:57 and 16:46.
+
+## 2026-12-14, 16:53: the same for full-form surfaces
+
+Given by the user in the same chat, in answer to Cowork's question whether the ruling of 16:52 above, given on the
+short form, also holds for full-form surfaces (algorithm decisions, and those the user has named for the full form),
+which until then had the choice question in a separate, later turn under the rule of 2026-08-17 and 2026-08-21.
+
+**The user's words:** *"yes"*
+
+**What is ruled:** the ruling of 16:52 holds for both forms. A decision surface that needs no check after it is
+presented ends with its question and is answered directly; one that still needs its check after it is presented says
+so at its top, and its question comes alone in a later turn, after that check. The surface is still delivered as text
+the user has seen, self-contained, with no multiple-choice widget; one decision per turn stands. Entered in the
+standing file's §1 item 22, in `docs/rules/conventions.md` (the paragraph on consequential decisions and step 6 of the
+decision-surface order) and in `CLAUDE.md`'s line on decision surfaces, the same day.
+
+**Algorithm:** none. Working-method documentation only. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 16:38; the entry of 16:52 above.
+
+## 2026-12-14, 16:56: proposal (3), the records of the checking moved out of the measurement-design specification
+
+The surface, in the short form, checked before it was presented and ending with its question (the rulings of 16:52 and
+16:53 above), given at about 16:55 in the chat of the session started 16:38 on 2026-12-14 (`claude-opus-5-5`), from §3
+of `ratification_surfaces/cowork_five_working_method_proposals_check_2026_12_14.md` re-measured at the specification's
+blob `66abc12865…`: the eleven sections recording the fresh-reader checking (§C1.6, §C2.6, §C3.6, §C4.6, §C5.6, §C5.12,
+§C5.18, §C5.24, §C6.6, §C6.12, §C6.18) hold 1,439 of the file's 8,182 lines and 144 KB of its 851 KB; those of chapters
+1 to 5 were ratified with their chapters, those of chapter 6 were not ruled on; 109 lines elsewhere in the file cite them
+by section name; no script under `tools/` names the file or these sections (`git grep` at commit `cc777dede6`). A, move
+all eleven in the next gathered specification-edit run; B, the same move as its own Claude Code run now; C, leave them.
+Each given with one line towards the objective, towards the principles and on the meta level and cost. Cowork
+recommended A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. In the next gathered specification-edit run, a script moves each of the eleven sections' text,
+words and bytes unchanged, into one record file per chapter under `records/cowork/measurement_design_ch1/` to `ch6/`
+(the folders for chapters 1 to 3 created); each section keeps its heading and one pointer line naming where its text now
+stands; the script proves the moved text identical to what was removed; a Cowork session verifies the run at the git
+objects. Citations of the sections by name stay as they are.
+
+**Algorithm:** none. Documentation only: where the records of the checking are kept; no word of them and no
+specification statement changes. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 16:38; the check file named above (in git since commit `25ae32fc8a…`); the
+measurement-design specification at blob `66abc12865…`, at commit `cc777dede6`.

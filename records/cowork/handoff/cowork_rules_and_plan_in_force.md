@@ -84,12 +84,16 @@
     `ratification_surfaces/cowork_working_method_redesign_surface_2026_12_08.md`, adopted with Ruling 1 "B" of
     `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`). A working-method or
     documentation change in which no real choice remains is made and reported, not put to the user as a surface; this is
-    step 2 of the decision-surface order in `docs/rules/conventions.md` (its lines 311 to 316) applied, so that file is
-    not changed. The full form of that order's steps 3 to 6 (all alternatives, the three grounds, a recommendation, the
-    question alone in a later turn, one decision per turn) stays for algorithm decisions and for anything the user names;
-    item 9's standing reads are one he named (ruling 5 of 2026-11-27). For a real choice that changes no algorithm and
-    that he has not named, the short form: every alternative with one line on each of the three grounds, and a
-    recommendation; the question alone in a later turn, one decision per turn (the rulings log, 2026-12-09, 08:10).
+    step 2 of the decision-surface order in `docs/rules/conventions.md` (its lines 314 to 319) applied, so that file is
+    not changed. The full form of that order's steps 3 to 6 (all alternatives, the three grounds, a recommendation, one
+    decision per turn) stays for algorithm decisions and for anything the user names; item 9's standing reads are one he
+    named (ruling 5 of 2026-11-27). For a real choice that changes no algorithm and that he has not named, the short
+    form: every alternative with one line on each of the three grounds, and a recommendation; one decision per turn
+    (the rulings log, 2026-12-09, 08:10). **For both forms**, a surface that needs no check after it is presented ends
+    with its question, and the user answers it directly; one that still needs a check after it is presented says so at
+    its top, and its question comes alone in a later turn, after that check (the rulings log, 2026-12-14, 16:52 for
+    the short form and 16:53 for the full form; this replaces *"the question alone in a later turn"* in both forms,
+    and `docs/rules/conventions.md` and `CLAUDE.md` were brought into line the same day).
 23. **Model routing** (R8 of the same surface, adopted with the same ruling). Opus (`claude-opus-5-5`) for design,
     derivation and decisions; Claude Code with Sonnet, or Codex with Sol 6.2 (the user's words of 2026-12-03: *"For
     mechanical work Sol 6.2 is sufficient"*), for mechanical batches; paper reading by a subagent that returns a short
@@ -112,6 +116,17 @@
 26. **Size caps, checked by tool** (R10; the rulings log, 2026-12-09, 08:09). `CLAUDE.md` at most 200 lines;
     `records/cowork/progress.md` at most 10,000 bytes; checked by `tools/audit/size_cap_check.py` (commit
     `e8b432f003`), run as check 2a of the standing landing run. A new standing rule names the rule it replaces.
+27. **When a series of fresh readers stops** (generalizes the user's ruling of 2026-12-14, 13:22; replaces no rule;
+    adopted by the user 2026-12-14, 16:46, the rulings log). Where work is checked by fresh readers in turn until no
+    upheld finding is of the first kind, and the third reader still has such a finding, no fourth reader runs. The
+    writer names the open subjects those findings fall in and settles each one first, by a look-up at its source,
+    putting it to the user as its own question where a real choice remains. Then one fresh reader checks the
+    corrections those settlements make, and only those. Then the work goes to its surface whatever that reader finds;
+    its upheld findings are answered and corrected as before. A finding is of the first kind when it changes what the
+    work decides. For a measurement-design portion, that means what is graded, by which value, on which pieces, or
+    what is adopted or not adopted (the ruling of 2026-12-13, 21:23). For other work, it means a statement that a
+    decision, a measurement or the code rests on. Every other upheld finding is corrected and recorded at the objects
+    without another reader, and each finding's kind is stated, with its reason, in its answers file.
 
 Rules of the user's that stand in his saved preferences, in `CLAUDE.md` (with `docs/rules/`, once R1 lands) and in
 `cowork_audit_protocol.md` stand at those homes and are not listed here.
@@ -224,8 +239,8 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    (§C6.18), is ratified (the rulings log, 2026-12-14, 15:35, with the rulings of 15:26, 15:28 and 15:33 and their
    wordings adopted at 15:51), so all six chapters are ratified. Its edit list,
    `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion3_2026_12_14.md`, which also carries the
-   split of two passages ruled at 15:57, is written and checked and goes to Claude Code with its dispatch
-   (`records/cowork/progress.md`). The retrospective's §3 guides what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
+   split of two passages ruled at 15:57, is applied in commit `f7483ee3ca…` (verified at the objects, 2026-12-14: the
+   two specifications' blobs there are `66abc12865…` and `c80bbd25c4…`, the list's expected blobs). The retrospective's §3 guides what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
@@ -283,7 +298,10 @@ is the standing route of item 5 above.
     wording was ours. The same bare *part* in the block below it (line 20) is older. (B) British spellings
     (*normalised*, *normalisation*, *normaliser*, *normalisers*) at ten lines of the L2 file: 1499, 1500, 1501, 1506,
     1517, 1713, 1750, 1759, 1776 and 2452, against the American English of `docs/rules/conventions.md` line 8; older
-    text. Whether OI-229 (the reserved-word cleanup) covers spelling is not checked.
+    text. Whether OI-229 (the reserved-word cleanup) covers spelling is not checked. (A) is entered by the first
+    gathered list (`records/cowork/edit_lists/edit_list_gathered_specification_fixes_first_2026_12_14.md`, Edit 3).
+    (B) is wider than found: a pattern search finds British spellings on at least 51 lines of the L2 file (2026-12-14,
+    at blob `c80bbd25c4…`); it goes to the second gathered list, its scope to be settled there.
 12. *(Done: the standing landing run brought up to date under R3, R9 and R10, and checked against its banner,
     2026-12-09.)*
 13. *(Done: the redesign's mechanical close, commits `ffb495d744` to `6ca1896e17`, verified at the git objects
@@ -312,6 +330,13 @@ is the standing route of item 5 above.
 16. **Carried by chapter 5's third-portion ruling** (the rulings log, 2026-12-13, 13:15, *The portion*): OQ-M26 (1),
     OQ-M26 (2) and OQ-M27 as an owed L3 act with its own surface, the user placing when; OQ-M21 as an L2 question;
     OQ-M22, OQ-M24 and OQ-M25 open; the comparison of §C5.22 and the audit questions of §C5.23 for the audit phase.
+17. **Two findings on `tools/audit/gen_retirement_caller_check.py --check`**
+    (`records/cc/reports/cc_report_landing_chapter6_portion3_records_2026_12_14.md` §6), for the next Claude Code run
+    that edits a tool, with item 14: (A) it fails in the guard runner, run after run, with a `KeyError` on
+    `cc_report_amendment_landing.md`, a base name absent from its count table (its line 1187 in `build`, relayed); (B)
+    its stderr is not byte-stable across guard runs (the drive letter's case in its traceback's paths), so a guard
+    comparison can fail on case alone. Moved here from the specification-edit run's list on 2026-12-14: they are tool
+    fixes, not specification edits.
 
 ### For the measurement-design phase
 

@@ -161,8 +161,9 @@ is verified correct. Bash: append `; echo "exit:$?"` to any command that may fai
   always qualified (*candidate score*, *map key*, *measurement tool*).
 - Every design decision carries its defense at its home; where none is recorded, say "derivation not recorded".
 - Investigate by default; do not ask whether to investigate.
-- Decision surfaces: apply the principles first; where a real choice remains, the whole surface as text first, the
-  question in a later turn, one decision per turn. Full rule: `docs/rules/conventions.md`.
+- Decision surfaces: apply the principles first; where a real choice remains, the whole surface as text first, ending
+  with its question unless it still needs a check after it is presented (then the question in a later turn, after
+  the check); one decision per turn. Full rule: `docs/rules/conventions.md`.
 - The Cowork side reads working-tree files with the file tools, not shell text utilities.
 - Full conventions, with every ruling: `docs/rules/conventions.md`.
 
