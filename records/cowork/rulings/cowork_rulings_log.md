@@ -2957,3 +2957,168 @@ states.
 read in the session's cloud workspace; row 2 at `docs/research_papers/PearceMW08.pdf`, p. 92, at the page image and
 text layer; the look-up record
 `records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md`.
+
+## 2026-12-14, 15:26: chapter 6's voice-leading portion, question 1: OQ-M32 settled, the two lists' classes may grade L2's assignments
+
+The question, put alone at about 15:25 by the session started 14:38 on 2026-12-14 (`claude-opus-5-5`), from §1 of the
+surface `ratification_surfaces/cowork_measurement_design_chapter6_portion3_ratification_surface_2026_12_14.md` (blob
+`3e1e933540…`, in git since commit `25ae32fc8a…`): whether the grading half of the interim ruling on OQ-L2-13 is widened
+to the classes of the two lists of listed departures (Dahn's web page; Fitsioris and Conklin's Table 2), so that M-S70
+(c)'s class agreement is formed. A, widen; B, hand OQ-M32 on open; C, do not widen and remove class agreement; D, form
+class agreement for the fermata class alone now, the other classes waiting on OQ-M32. Each given with one line towards
+the objective, towards the principles and on cost. Cowork recommended A, with moderate confidence over B.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. The grading half of the interim ruling on OQ-L2-13 (2026-10-05; widened to RomanText's `Pedal:`
+lines 2026-12-11, 17:39) is widened to the classes of the two lists, so that class agreement is formed as M-S70 (c)
+defines it, by a map from the analysis's facts to each list's classes declared and pinned before the measurement runs.
+OQ-M32 is settled. Owed by the edit list of the portion's ratification, its exact wordings put to the user first (the
+standing file §2 item 5): M-S70's heading, (c), *Defense* and *Falsifier* reworded so that class agreement is formed
+without waiting on OQ-M32; OQ-M32 marked settled; and one sentence beneath OQ-L2-13 in the L2 specification recording
+the widening, its rule for the fit unchanged, as for the `Pedal:` widening.
+
+**Algorithm:** none. A rule of the measurement and documentation. The interim's rule for the fit (*"any counted table
+touching chord tones and elaborations is counted from roles derived from the chord labels"*) is unchanged, and
+OQ-L2-13 stays open. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 14:38; the surface named above.
+
+## 2026-12-14, 15:28: chapter 6's voice-leading portion, question 2: the identification of the schema entries stands, checked by the authors' code at the build
+
+The question, put alone at about 15:27 by the same session, from §1 of the same surface: whether the identification
+of the 244 admitted DCML schema entries (§C6.13: 29 of the authors' thirty saved-run warnings matched to one entry each
+at the pin `76f810a1a5…`, the kept counts equal to the paper's Table 1 in all twenty subtypes) has failed in the sense
+of the ruling of 13:29 (the last reader's T6). A, not failed, kept as written; B, failed, the authors' code run on the
+clone now; C, not failed now, and the authors' code run on the clone at the build, before any value of M-S74 (c)
+carries load. Each given with one line towards the objective, towards the principles and on cost. Cowork recommended C,
+with moderate confidence over A.
+
+**The user's words:** *"C"*
+
+**What is ruled:** C. The identification is read as not having failed; the 244 are graded and the 29 not admitted, with
+the identification's bounds published beside every value, as §C6.13 and M-S74 (c) state. Added: at the build, before
+M-S74 (c) is first measured, the authors' check (their notebook and `classify.jl`) is run on the clone at the pin as a
+check of the identification (#19); if its kept set differs from the 244, the difference is a STOP put to the user before
+any value is used (#13); if it cannot be run, the identification stands with its bounds. The *[reading; the user's to
+correct]* on §C6.13's sentence (lines 6949 to 6952 at blob `fca4139a3d…`) is settled by this ruling. Owed by the edit
+list, its exact wordings put to the user first: one sentence in M-S74 (c) and one in its *Falsifier*.
+
+**Algorithm:** none. A rule of the measurement. The method currently decided is the one the standing file's section 3
+states.
+
+*Provenance:* the chat of 2026-12-14 from 14:38; the surface named above; the ruling of 13:29 above.
+
+## 2026-12-14, 15:33: chapter 6's voice-leading portion, question 3: the fifteen annotation files enter precision, and precision without them is published beside
+
+The question, put alone at about 15:29 by the same session, from §1 of the same surface: whether the fifteen DCML
+annotation files at the pin (twelve movements) that hold only entries not admitted enter M-S74 (c)'s schema precision
+(the last reader's T9). A, they enter, as written; B, they are left out, counted and published; C, they enter, and
+precision without them is published beside, never in place. Each given with one line towards the objective, towards
+the principles and on cost. Cowork recommended C, with moderate confidence.
+
+**The user's words:** *"C"*
+
+**What is ruled:** C. A file whose entries are all not admitted is a file the annotation holds, so its movement enters
+precision for that schema, as M-S74 (c) states (its *[reading; the user's to correct]* settled by this ruling); and
+precision formed without those fifteen files is published beside the precision with them, never in its place, as M-S74
+(b) publishes its single-note values beside its full values. Owed by the edit list, its exact wordings put to the user
+first: one sentence in M-S74 (c) and one in its *Falsifier*.
+
+**Algorithm:** none. A rule of the measurement. The method currently decided is the one the standing file's section 3
+states.
+
+*Provenance:* the chat of 2026-12-14 from 14:38; the surface named above.
+
+## 2026-12-14, 15:35: chapter 6's voice-leading portion, question 4: ratified
+
+The question, put alone at about 15:34 by the session started 14:38 on 2026-12-14 (`claude-opus-5-5`), from §1 of the
+surface `ratification_surfaces/cowork_measurement_design_chapter6_portion3_ratification_surface_2026_12_14.md` (blob
+`3e1e933540…`): A, ratify the four §0 rows and §C6.13 to §C6.17 as checked, corrected and settled by questions 1 to 3;
+B, do not ratify. Each given with one line towards the objective, towards the principles and on cost, and the readings
+still marked *yours to correct* named one by one. Cowork recommended A, with fairly high confidence.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A. Chapter 6's voice-leading portion of the measurement-design specification is ratified, at its
+blob `fca4139a3d…` (in git since commit `25ae32fc8a…`), as settled by the rulings of 15:26, 15:28 and 15:33 above:
+statements M-S70 to M-S74; the four §0 rows *with-and-without comparison*, *chordal-voice duration*, *listed
+departure* and *stage position*; the values formed beyond item 3 of the granularity surface of 2026-12-09, as named in
+§C6.13; OQ-M30, OQ-M31, OQ-M33 and OQ-M34 handed on, open, the next number OQ-M35 (OQ-M32 settled at 15:26); §C6.16's
+comparison as findings, changing nothing running; §C6.17's correction and its four audit questions; the corrections
+of the last reader's T1 to T12 as answered; and the rules marked [reading] in §C6.13 to §C6.17 as written, those
+marked *the user's to correct* included, except as the rulings of 15:28 and 15:33 settle them. §C6.18 and the readers'
+records in `records/cowork/measurement_design_ch6/` stand as the record of the checking and are not ruled on. With
+this, all three portions of chapter 6, and so all six chapters, are ratified. Next: the exact wordings the rulings of
+15:26, 15:28 and 15:33 call for, put to the user; then one edit list making the status lines of M-S70 to M-S74 read
+*ratified*, the banner's clause on this portion read *ratified* with its range §C6.13 to §C6.17, entering those
+wordings, and removing the former wordings kept in the banner's status paragraph (documentation only, under §1 item
+19 of the standing file, no question needed).
+
+**Algorithm:** none. This ratifies rules of the measurement and documentation; it changes no algorithm of the analysis
+as the specifications define it, adds no value of the decided method, adds nothing to the values that stop the
+adoption of L2's fitted weights or to what L2's fit aims at, and changes no running measurement tool, gate, committed
+reference or ruled convention. The method currently decided is the one the standing file's section 3 states: the five
+specification files at the blobs of commit `f1787735cb…`, the L3 file since at blob `6b1d31e333…` of commit
+`38b4829e8b…`, read with the rulings named there; MP-3 at its wording of 2026-12-06 until its edit list is applied.
+
+*Provenance:* the chat of 2026-12-14 from 14:38; the surface named above; the measurement-design specification at
+blob `fca4139a3d…`.
+
+## 2026-12-14, 15:51: chapter 6's voice-leading portion, the wordings its rulings of 15:26, 15:28 and 15:33 call for, adopted as given
+
+The wordings the rulings of 15:26, 15:28 and 15:33 above order, put to the user in the chat at about 15:51 by the
+session started 15:40 on 2026-12-14 (`claude-opus-5-5`), alone, after they were written (the session's first reply)
+and checked at their sources in a turn of their own: W1 to W10 of
+`records/cowork/measurement_design_ch6/ch6_portion3_ratification_wordings_2026_12_14.md` (blob `54f9955564…`, not yet
+in git), each quoted or described in the question, with the staleness fixes S1 and S2 and the two settled markers
+named as made without a question. The check corrected three defects before the question: W2 said both that the interim
+has the assignments graded *"only through the chord labels"* and that its grading half is widened, now *"only through
+the chord labels except where its grading half is widened"*; W6 used *listed departures*, a term the L2 specification
+does not define, now *"the classes in which Dahn's list and Fitsioris and Conklin's list place their instances of
+consecutives in Bach's chorales"*; W7's *"before any value of (c) is first measured"* is now *"before (c) is first
+measured"*, the ruling's words. The question offered adoption as given, or naming a wording to change.
+
+**The user's words:** *"adopt as given"*
+
+**What is ruled:** W1 to W10, word for word as written in that file: for 15:26, M-S70's heading, (c), *Defense* and
+*Falsifier* (W1 to W4), OQ-M32 marked settled (W5), and one sentence beneath OQ-L2-13 in the L2 specification (W6);
+for 15:28, one sentence in M-S74 (c) and one clause in its *Falsifier* (W7, W8); for 15:33, one sentence in M-S74 (c)
+and one clause in its *Falsifier* (W9, W10). They enter by the portion's ratification edit list, with S1 and S2 and the
+two markers as staleness fixes. The bound in §C6.13 that the authors' check *"was not run at the pin"* is not
+reworded: the rulings do not say what becomes of it once the check has run, and it is read again then.
+
+**Algorithm:** none. Documentation and rules of the measurement. The method currently decided is the one the standing
+file's section 3 states: the five specification files at the blobs of commit `f1787735cb…`, the L3 file since at blob
+`6b1d31e333…` of commit `38b4829e8b…`, read with the rulings named there; MP-3 at its wording of 2026-12-06 until its
+edit list is applied.
+
+*Provenance:* the chat of 2026-12-14 from 15:40; the wordings file named above; the measurement-design specification
+at blob `fca4139a3d…` and the L2 specification at blob `508b4e0d5d…`, both at commit `167d436227`; the surface
+`ratification_surfaces/cowork_measurement_design_chapter6_portion3_ratification_surface_2026_12_14.md` (blob
+`3e1e933540…`).
+
+## 2026-12-14, 15:57: proposal (4), the two long passages split into parts, words unchanged
+
+The surface, in the short form for a real choice that changes no algorithm, given at about 15:55 by the session
+started 15:40 on 2026-12-14 (`claude-opus-5-5`) from §4 of
+`ratification_surfaces/cowork_five_working_method_proposals_check_2026_12_14.md` (in git since commit `25ae32fc8a…`):
+whether M-S74 (b) (one list item, lines 7458 to 7560) and §C6.13's paragraph *"What the portion does not do"* (lines
+6885 to 7008), both at blob `fca4139a3d…`, are split into parts with every word kept. A, split both in the voice-leading
+portion's ratification edit list: M-S74 (b) into numbered sub-items under (b), in the form M-S32 (d) uses, the numbers
+the only new characters; the §C6.13 paragraph into plain paragraphs, no labels; split points at sentence ends where the
+subject changes, chosen by Cowork and named in the edit list; a one-off script in the Claude Code run proving the text
+equal once the numbers and line breaks are removed. B, leave both as they are. Each given with one line towards the
+objective, towards the principles and on cost. Cowork recommended A, with fairly high confidence. The user answered
+from the surface, before the question was put alone.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, as described above. The split is its own edit in the ratification edit list of chapter 6's
+voice-leading portion; no word of either passage changes; existing citations of M-S74 (b) stay valid.
+
+**Algorithm:** none. Documentation only: the layout of two passages. The method currently decided is the one the
+standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 15:40; the check file named above; the measurement-design specification at
+blob `fca4139a3d…`, at commit `167d436227`.

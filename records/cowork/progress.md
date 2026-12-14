@@ -16,62 +16,68 @@ a subagent is staged first and given by its staged path. Edit on a container cop
 `device_commit_files` guarded by the device file's modification time, prove by `git hash-object` on both sides. Do not
 list the repository's root folder or `records/cowork/handoff/`. For a file not in git, a heading list is printed by a
 short Python script over the staged copy; to find passages, a Python script may print line numbers only, never content.
+`git ls-files -o` on a whole folder lists ignored files too and is slow on the device: name the folders.
 
-## State (the session started 14:38 on 2026-12-14, `claude-opus-5-5`)
+## State (session of 2026-12-14 from 15:59, `claude-opus-5-5`)
 
-- **The ratification surface of chapter 6's voice-leading portion** is read whole by this session:
-  `ratification_surfaces/cowork_measurement_design_chapter6_portion3_ratification_surface_2026_12_14.md` (blob
-  `3e1e933540…`), checked by one fresh reader (its findings file
-  `records/cowork/measurement_design_ch6/ch6_portion3_surface_reader_findings_2026_12_14.md`, blob `34d24eca27…`).
-  **Its four questions are not put yet**: (1) OQ-M32, widen the interim's grading half to the two lists' classes;
-  (2) the last reader's T6, whether the identification has failed; (3) T9, whether fifteen annotation files enter
-  precision; (4) ratify the portion. None changes an algorithm of the analysis. The measurement-design file is unchanged
-  at blob `fca4139a3d…`.
-- **A landing run is handed to the user** (his word of 14:38: *"time to let cc commit and push"*):
-  `records/cc/instructions/cc_instruction_landing_chapter6_portion3_records_2026_12_14.md`, for Claude Code on Sonnet.
-  It lands this step's Cowork-side files and edits nothing. **While it runs, Cowork writes no file it names.** Its
-  result is verified at the git objects before any ruling is recorded in the log.
-- **Five working-method and documentation proposals** of an earlier session, checked against the record (the user's
-  request of 14:38): `ratification_surfaces/cowork_five_working_method_proposals_check_2026_12_14.md`, also given in the
-  chat. (2) the banner's former wordings removed, a rule already in force (§1 item 19 of the
-  standing file; `CLAUDE.md` line 6), made without a question in the ratification edit list; (5) a sweep of the labels
-  not proposed; (1) a stop rule for a reader loop, (3) the records of the checking moved out of the specification, and
-  (4) the long passages of M-S74 (b) and §C6.13 split into lettered parts, each a real choice that changes no
-  algorithm: their questions in the short form, one per turn, after question 4.
-- **Errors of this session, classed:** two shell uses on working-tree files against the read rule above (`wc -c` on
-  three instruction files, `cat … | wc -c` on the portion's records, `wc -c` on two container copies of its own, all
-  for byte counts only); not among the seven
-  tells.
+- **All six chapters of the measurement-design specification are ratified**, chapter 6's voice-leading portion on
+  2026-12-14 (the rulings log, 15:26, 15:28, 15:33, 15:35, its wordings adopted 15:51, proposal (4)'s split 15:57). None
+  of these changes an algorithm.
+- **Its edit list is written and checked:**
+  `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion3_2026_12_14.md`, 29 edits on two files:
+  the banner's clause *ratified* and the status paragraph's former wordings removed (proposal (2)); W1 to W10, S1 and
+  S2 as adopted; the status lines of M-S70 to M-S74; §C6.18's close; the two passages split (§1 item 5 names the split
+  points). Expected blobs after the edits: the measurement-design file `66abc12865…`, the L2 file `c80bbd25c4…`; the
+  applier run on copies outside the repository gave both, combined change `[[3, 8]]` [checked by tool]. The words this
+  side wrote are flagged in its §1 item 3; the user may correct them before the run.
+- **Its dispatch is written and checked:**
+  `records/cc/instructions/cc_instruction_chapter6_portion3_application_2026_12_14.md`. It lands six paths (the rulings
+  log, this file, the standing file, the wordings file, the edit list and itself), then applies the list, proves the
+  split by its comparison script, and runs the guard at start and end. Not yet run.
+- **Standing file:** §4 item 3 brought up to date (a staleness fix: the portion ratified, its edit list written).
+- **Errors of this session, classed:** Python scripts printed content of staged copies of the measurement-design file
+  and the rulings log (line texts, for checking passages), and `grep -c` ran on this session's own edit list in the
+  container, against the read rule above; not among the seven tells. Two claims were written into the edit list's
+  draft header before the check they described had run (*"the 29 changes"* in a line diff, which showed 28 passages;
+  and *"each of the six entries says"* a clause that only the 15:35 entry says, two of the six not yet read); both were
+  corrected by the check before landing. Read strictly, these are two of the seven tells (a count asserted before it
+  was derived; an assertion about things not yet examined), so this session hands over after the dispatch, which is
+  the plan in any case.
 - **No algorithm changed in the specifications yet**: MP-3's amendment is ruled and written in its edit list
-  (`records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md`, blob `0465f1af89…`), not applied.
-  The method currently decided is the standing file's section 3, MP-3 at its wording of 2026-12-06.
-- **Git:** `master` and `origin/master` at `19188cb578…` [checked: `git rev-parse`, 14:40], before the landing run.
+  (`records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md`), not applied. The method currently
+  decided is the standing file's section 3, MP-3 at its wording of 2026-12-06.
 - **To the next gathered specification-edit run** (unchanged): the MP-3 edit list; M-S62 (e) cites *"line 121"* for the
   paragraph before §0 on candidate parallel methods, which is line 133 at blob `cccad32365…` [relayed]; the earlier
   report's findings (1) *log score* lacking its introduction, (2) *figure* in the numerical sense in M-S59 (c) and M-S33
-  (c); F1 of the chapter-5 run; and the chapter-6 report's §9 finding (blob `c9fc3b3518…` lines 5599 to 5600 and 6075
-  to 6076).
-- **Observed, not touched:** `tools/audit/claude_md_finer_archive.json` listed as modified (its content equals HEAD's
-  blob), and the untracked paths outside the record folders.
+  (c); F1 of the chapter-5 run; the chapter-6 report's §9 finding (blob `c9fc3b3518…` lines 5599 to 5600 and 6075 to
+  6076); and the landing report's two findings on `tools/audit/gen_retirement_caller_check.py --check` (a standing
+  `KeyError`, and the drive letter's case varying in its error text).
+- **Observed, not touched:** `tools/audit/claude_md_finer_archive.json` listed as modified (its content equals the
+  committed blob), and about 400 untracked paths outside the record folders.
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409.
 - At this session's start the three files equaled those sizes and the modification times 1795856653, 1796750283,
   1796597307 [checked: `os.stat` on the device]; none read.
 
 ## Next
 
-1. **When the landing run has ended:** verify it at the git objects (the commits, `origin/master`, the landed blobs).
-2. **Put the surface's four questions**, one per turn, each alone, in its order (§1 of the surface); record each answer
-   in the rulings log as it comes. Where an answer calls for new wordings (Q1 A or D, Q2 C, Q3 B or C), write them and
-   put them to the user before the edit list (the standing file §2 item 5). Then the edit list of the ratification
-   (status lines of M-S70 to M-S74, the banner's clause, those wordings, and proposal (2)'s removal of the banner's
-   former wordings).
-3. **Then the three proposal questions** (1), (3), (4), one per turn, in the short form, from the check file above.
-4. The L3 gaps of OQ-M26 (1), (2) and OQ-M27 are owed as an L3 act with its own surface (Owed item 16); the user places
+1. **Claude Code runs the dispatch** named under *State*. Then a new Cowork session **verifies the run at the git
+   objects** (route C): the commits, the two files at the edit list's H4 expected blobs, the report read in full.
+2. **Then proposals (1) and (3)**, one question per turn, in the short form (§1 and §3 of
+   `ratification_surfaces/cowork_five_working_method_proposals_check_2026_12_14.md`); (3) only once the edit list has
+   landed.
+3. The L3 gaps of OQ-M26 (1), (2) and OQ-M27 are owed as an L3 act with its own surface (Owed item 16); the user places
    when.
-5. **The next gathered specification-edit run** takes the edit list and findings listed under *State*, with the
+4. **The next gathered specification-edit run** takes the edit list and findings listed under *State*, with the
    standing file's Owed items 4 and 11.
 
 ## Who does what
 
-1. **Now: the user** hands the landing run to Claude Code, as this session's chat says.
-2. This session continues with *Next* items 1 to 3.
+1. **Now: the user** gives the dispatch to Claude Code, model Sonnet (`claude-sonnet-5-5`), effort medium [judgment,
+   not measured: a mechanical run whose results are predicted]. Paste: "Read and execute
+   `records/cc/instructions/cc_instruction_chapter6_portion3_application_2026_12_14.md`. Your first tool call must be
+   one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then
+   follow the order it gives." Nothing else goes to Claude Code or to a Cowork session until it has reported.
+2. **After it has reported:** the session that wrote the dispatch gives the user the opening text for the next Cowork
+   session, which does item 1's verification.
+3. A session that hands over writes nothing further once this file is landed; it answers questions from what it
+   has read.

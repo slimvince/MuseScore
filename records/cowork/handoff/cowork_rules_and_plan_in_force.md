@@ -219,15 +219,13 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    is ratified (the rulings log, 2026-12-13, 21:40) and written into the measurement-design file by its edit list
    (`records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion2_2026_12_13.md`, the status lines and the
    banner's clause made *ratified*) in commit `c89e22d009…` (verified at the objects, 2026-12-13: the file's blob there
-   is `c9fc3b3518…`, the list's expected blob). Next, the voice-leading portion: its five literature questions were
-   answered by Academia and routed in Batch 37 of `reading_pass/research_sorting.md` (2026-12-14); its statements
-   M-S70 to M-S74 are derived and written into the measurement-design file (§C6.13 to §C6.15, 2026-12-14); its
-   comparison with today's measurement design is written (§C6.16); it was checked by nine fresh readers in turn under
-   the ruling of 2026-12-13, 21:23, and by the ruling of 2026-12-14, 13:22 its two open subjects were then settled (the
-   rulings of 13:29 and 13:46: Simple Picker's threshold in MP-3 (c), and the schema entries M-S74 (c) grades) and
-   written into §C6.13 and M-S74 (b) and (c); one last reader checks those corrections only, and the ratification
-   surface follows whatever it finds (§C6.18; `records/cowork/progress.md`). The retrospective's §3 guides
-   what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
+   is `c9fc3b3518…`, the list's expected blob). The voice-leading portion (§C6.13 to §C6.17: M-S70 to M-S74, the
+   comparison of §C6.16 and the audit questions of §C6.17), checked by nine fresh readers in turn and one last reader
+   (§C6.18), is ratified (the rulings log, 2026-12-14, 15:35, with the rulings of 15:26, 15:28 and 15:33 and their
+   wordings adopted at 15:51), so all six chapters are ratified. Its edit list,
+   `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion3_2026_12_14.md`, which also carries the
+   split of two passages ruled at 15:57, is written and checked and goes to Claude Code with its dispatch
+   (`records/cowork/progress.md`). The retrospective's §3 guides what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
