@@ -3227,3 +3227,160 @@ specification statement changes. The method currently decided is the one the sta
 
 *Provenance:* the chat of 2026-12-14 from 16:38; the check file named above (in git since commit `25ae32fc8a…`); the
 measurement-design specification at blob `66abc12865…`, at commit `cc777dede6`.
+
+## 2026-12-14, 21:24: the corrected wordings of six claims of ours that go further than the papers they cite
+
+The question, put in plain text at about 21:20 in the chat of the session started 21:04 on 2026-12-14
+(`claude-opus-5-5`), after each claim was read at its paper: the standing file's Owed item 4. Most places it names are
+in `FRAMEWORK.md` Appendix B, which its banner says is never edited, so the corrections were put for the main text: (1)
+§14.1, Koops and others' finding as one study's, after DP-K's wording of 2026-08-31; (2) DP-P and L2-S38's Defense,
+Och's held-out pair 11.3 against 17.2 with the development pair 12.2 against 19.6 named as such, and the
+measurement-design file's lines 985 to 991 made past with DP-P's present lines; (3) L2's charter, the result quoted as
+Catteau and others' given to the one study, Rocher and others, that reports both signs; (4) L0, Raphael and Stoddard
+began without voices and proposed a voiced model, rather than *"could not"* add one; (5) and (6) DP-O, its sources
+named and Tsushima and others' findings as the paper states them (*"often"*, *"when the model size is small"*). Each
+was quoted beside the text it replaces, and the question asked whether the six were adopted as written.
+
+**The user's words:** *"adopted as written"*
+
+**What is ruled:** the six wordings, as written into Edits 4 to 11 of
+`records/cowork/edit_lists/edit_list_gathered_specification_fixes_second_2026_12_14.md`. Appendix B of `FRAMEWORK.md`
+is not edited.
+
+**Algorithm:** none. Documentation only: what the framework and two specifications say the cited papers found; no
+specification statement's rule changes. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 21:04; the papers held in `docs/research_papers/` (not in git); `FRAMEWORK.md`
+at blob `7f10864529…`, the L2 specification at blob `dc40e5cf7e…` and the measurement-design specification at blob
+`51abfc3fc9…`, at commit `2a059a730b`.
+
+## 2026-12-14, 21:27: British spellings in the specifications, discarded under principle #10
+
+The surface, in the short form, ending with its question, given at about 21:26 in the chat of the session started 21:04
+on 2026-12-14 (`claude-opus-5-5`): the standing file's Owed item 11 (B). A pattern search outside quotations finds
+British spellings on about 55 lines of the L2 file, 30 of the L3 file, 20 of the measurement-design file and 35 of
+`FRAMEWORK.md` (some in Appendix B), against the American English of `docs/rules/conventions.md` line 8. A, the L2
+file only; B, the own text of every specification file and `FRAMEWORK.md`'s main text; C, no edit, the finding
+recorded as discarded under #10, the convention still binding all new text. Each given with one line towards the
+objective, towards the principles and on the meta level and cost. Cowork recommended C.
+
+**The user's words:** *"C"*
+
+**What is ruled:** C. The British spellings already in the specifications and in `FRAMEWORK.md` are not edited. The
+finding is DISCARDED under #10, dated 2026-12-14: a spelling can neither lead to something being built that does not
+serve maximum-precision inference nor stop the code being compared with its specification. It is not an open
+obligation. The American English of `docs/rules/conventions.md` binds all text written from now on.
+
+**Algorithm:** none. Documentation only, and no word changes. The method currently decided is the one the standing
+file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 21:04; the counts by a pattern script over the L2, L3 and measurement-design
+specifications and `FRAMEWORK.md` at blobs `dc40e5cf7e…`, `6b1d31e333…`, `51abfc3fc9…` and `7f10864529…`, at commit
+`2a059a730b`.
+
+## 2026-12-14, 21:30: *log score* renamed *mean log mass* in the measurement-design specification
+
+The surface, in the short form, ending with its question, given at about 21:29 in the chat of the session started 21:04
+on 2026-12-14 (`claude-opus-5-5`): the value M-S55 (e) defines, named *log score* on 13 lines of the measurement-design
+file, is a numerical *score*, a new collision `docs/rules/conventions.md` forbids (lines 49 and 60 to 63); the research
+M-S55 cites for its form, Korzeniowski and Widmer, calls it the *average log-probability*. A, rename it *mean log mass*
+on all 13 lines and add at M-S55 (e) *"Published practice calls the same form the average log-probability (the defense
+below)."*; B, keep it as a research name, explained once and annotated at every other use; C, discard under #10. Each
+given with one line towards the objective, towards the principles and on the meta level and cost. Cowork recommended
+A.
+
+**The user's words:** *"A"*
+
+**What is ruled:** A, written as Edits 15 to 26 of
+`records/cowork/edit_lists/edit_list_gathered_specification_fixes_second_2026_12_14.md`. Twelve of the 13 lines name
+M-S55's value and take *mean log mass*. On the thirteenth, line 4152, *log score* names the research's value for a model
+of durations, not M-S55's, so it takes the research's own words, *an average log-probability of durations*; this was
+found when the edits were written, after the ruling, and is put to the user's correction.
+
+**Algorithm:** none. Documentation only: the name of a reported value and one sentence on its published name; what is
+measured, on which pieces, and what it stops do not change. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 21:04; the measurement-design specification at blob `51abfc3fc9…`, at commit
+`2a059a730b`.
+
+## 2026-12-14, 21:32: *figure* for a number, the next word of the OI-229 cleanup as its own step
+
+The surface, in the short form, ending with its question, given at about 21:31 in the chat of the session started 21:04
+on 2026-12-14 (`claude-opus-5-5`): a Claude Code report (`records/cc/reports/cc_report_chapter5_portion3_application_2026_12_13.md`
+§8 item 2) found *figure* for a number in M-S59 (c) and M-S33 (c); 265 lines of the measurement-design file hold
+*figure* or *figures* in both senses, unsorted, in the file that grades the figured-bass figure; principles #17 (f),
+#19 and #24 of `CLAUDE.md` use the word for a value; Ruling 30 of
+`records/cowork/rulings/cowork_rulings_2026_08_09_fifth_stop.md` fixes the cleanup's order (`docs/rules/conventions.md`
+lines 80 to 101). A, the two statements only, in the second gathered list; B, every numerical *figure* in the file, in
+that list; C, *figure* as the next word of the OI-229 cleanup, its own step after that list: an inventory derived by
+script across `CLAUDE.md`, `ARCHITECTURE.md` and the specifications, sorted by sense and checked by a fresh reader,
+then its own surface with the replacement words; D, discard under #10. Each given with one line towards the objective,
+towards the principles and on the meta level and cost. Cowork recommended C.
+
+**The user's words:** *"C"*
+
+**What is ruled:** C. Nothing about *figure* goes into the second gathered list. After that list, *figure* is the next
+word of the OI-229 cleanup, taken in Ruling 30's order as its own step: the inventory first, by script, sorted by sense
+and checked by a fresh reader, then a surface to the user with the replacement words. The step is entered as an owed
+item in the standing file.
+
+**Algorithm:** none. Documentation only: which word names a number; no word changes now. The method currently decided
+is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 21:04; the measurement-design specification at blob `51abfc3fc9…`, at commit
+`2a059a730b`.
+
+## 2026-12-14, 21:40: an applied chord's degree, counted in the temporary key of its target, written into L2's terms table
+
+The question, put in plain text at about 21:39 in the chat of the session started 21:37 on 2026-12-14
+(`claude-opus-5-5`), after both passages were read again at their files: the L2 file's terms table (line 56) defines
+the degree as *"the scale step of the chord's root relative to the span's tonality"* for every chord, which read
+literally makes `V/V` in C major degree II; the L3 file's DCML entry (line 880), ratified 2026-12-12, 17:45, says a
+chord with an applied target *"is read in the temporary key of its target, in which L2 counts its degree"*, and L2-S18
+(*"V/V in C against V in G"*) and OQ-L3-1's answer, item 3 (`#viio6/iv` is E in C minor; L3 lines 1699 to 1700) count
+it the same way. The wording put: the definition's first sentence to read *"**Degree**: the scale step of the chord's
+root relative to the span's tonality, or, for a chord with an applied target, relative to the temporary key of its
+target (so `V/V` has degree V and applied target V), with any alteration, such as ♭II or ♯IV."*, the rest of the cell
+unchanged. The question asked whether it was adopted as written.
+
+**The user's words:** *"adopt as written"*
+
+**What is ruled:** the wording, as written into Edit 27 of
+`records/cowork/edit_lists/edit_list_gathered_specification_fixes_second_2026_12_14.md`. The terms table's next
+sentence (*"In a minor tonality the steps are counted on the natural-minor collection"*) is not changed: under the
+file's reserved-word rule bare *key* means tonality, so a minor temporary key is a minor tonality [reading].
+
+**Algorithm:** none. Documentation only: the terms table brought into line with what the L3 file's ratified DCML entry,
+L2-S18 and OQ-L3-1's answer already state. The method currently decided is the one the standing file's section 3
+states; on this point, a chord's degree is counted from the span's tonality, and for a chord with an applied target
+from the temporary key of that target, the target read as a temporary tonic in the mode of its own quality.
+
+*Provenance:* the chat of 2026-12-14 from 21:37; the L2 specification at blob `dc40e5cf7e…` and the L3 specification
+at blob `6b1d31e333…`, at commit `2a059a730b`.
+
+## 2026-12-14, 21:42: two wordings in the measurement-design specification, M-S48 (a)'s two mismatches and *side A*, *side B*
+
+The question, put in plain text at about 21:41 in the chat of the session started 21:37 on 2026-12-14
+(`claude-opus-5-5`), after both passages were read at the file and the listing `listing_tavern_pairs_2026_12_12.txt`
+was read: (1) in M-S48 (a) (lines 3408 to 3412) the sentence on the DCML vocabulary stands between the two counted
+mismatches, so *"and a phrase end ..."* can be read as left out of the count; the wording put numbers the two
+mismatches and places the DCML clause inside the first: *"(1) an arrival that ... (L3-S18), the DCML vocabulary being
+left out of this count because it never gives that answer at an arrival; and (2) a phrase end that ..."*. (2) §C5.13
+names *side A* and *side B* (lines 3230 and 3231, and line 3582, which refers to §C5.13) without saying which file is
+which; the listing gives side A as `analysis.txt` and side B as `analysis_B.txt` (8 and 10 WoO 66 rows); the wording
+put defines them at the first use of *side* in that sense, line 3223: *"Each side, side A the `analysis.txt` files and
+side B the `analysis_B.txt` files, writes 1,067 `||` and 1,110 `Form:` lines."* The question asked whether both were
+adopted as written.
+
+**The user's words:** *"adopted as written"*
+
+**What is ruled:** both wordings, as written into Edits 28 and 29 of
+`records/cowork/edit_lists/edit_list_gathered_specification_fixes_second_2026_12_14.md`.
+
+**Algorithm:** none, and no rule of the measurement changes. Documentation only: (1) removes a misreading, what is
+counted staying the two mismatches the sentence names; (2) names the files the counts were already taken on. The
+method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 21:37; the measurement-design specification at blob `51abfc3fc9…`, at commit
+`2a059a730b`; `records/cowork/measurement_design_ch5/listing_tavern_pairs_2026_12_12.txt`.

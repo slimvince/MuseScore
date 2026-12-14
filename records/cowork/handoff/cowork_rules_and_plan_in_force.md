@@ -197,10 +197,12 @@ stop nothing (M-S59 (b)); and the matching ruled for M-S28 (b) decides the match
 M-S51 (b)). These are rules of the measurement, written into the measurement-design file by
 `records/cowork/edit_lists/edit_list_measurement_design_chapter5_portion3_2026_12_13.md` in commit `8dff750700…`
 (verified at the objects, 2026-12-13: the file's blob there is `07be24306d…`, the list's expected blob).
-One ruled change of the voice-leading axis specification is not yet entered: MP-3 (c), Simple Picker's threshold made
-the first author's code's (the rulings log, 2026-12-14, 13:29 and 13:46), which changes the algorithm as that
-specification defines it once `records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md` is
-applied; until then MP-3 stands at its wording ratified 2026-12-06.
+MP-3 (c), Simple Picker's threshold made the first author's code's (the rulings log, 2026-12-14, 13:29 and 13:46),
+changes the algorithm as the voice-leading axis specification defines it. It was entered by
+`records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md` in commit `7099028529…` (verified at the
+objects, 2026-12-14: the axis file's blob there is `1c84767508…`, the list's expected blob), so since that commit the
+axis file's decided text is that blob. The first gathered list and the move of the checking records, applied in the
+same run (§4 item 3), change no algorithm.
 
 ## 4. The plan
 
@@ -240,7 +242,17 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    wordings adopted at 15:51), so all six chapters are ratified. Its edit list,
    `records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion3_2026_12_14.md`, which also carries the
    split of two passages ruled at 15:57, is applied in commit `f7483ee3ca…` (verified at the objects, 2026-12-14: the
-   two specifications' blobs there are `66abc12865…` and `c80bbd25c4…`, the list's expected blobs). The retrospective's §3 guides what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
+   two specifications' blobs there are `66abc12865…` and `c80bbd25c4…`, the list's expected blobs). The first gathered
+list of documentation fixes (`records/cowork/edit_lists/edit_list_gathered_specification_fixes_first_2026_12_14.md`) is
+applied in commit `2bd31c7290…`, and the eleven sections recording the fresh-reader checks are moved out of the
+measurement-design file into one record file per chapter under `records/cowork/measurement_design_ch1/` to `ch6/`
+(the rulings log, 2026-12-14, 16:56) in commit `8f3ffc578a…`, in the same run as MP-3 (§3) (verified at the objects,
+2026-12-14: the measurement-design file's blob is now `51abfc3fc9…` and the L2 file's `dc40e5cf7e…`, the expected
+blobs). The second gathered list
+(`records/cowork/edit_lists/edit_list_gathered_specification_fixes_second_2026_12_14.md`, 29 documentation edits to
+`FRAMEWORK.md` and the L2 and measurement-design files; the rulings log, 2026-12-14, 21:24 to 21:42) is written and
+checked and runs under `records/cc/instructions/cc_instruction_gathered_specification_fixes_second_run_2026_12_14.md`
+(`records/cowork/progress.md`). The retrospective's §3 guides what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
@@ -268,7 +280,10 @@ is the standing route of item 5 above.
    specification-edit run: Koops and others (`FRAMEWORK.md` §S2, DP11, §S7); Och's development-corpus figure
    (`FRAMEWORK.md` DP-P, DP16, L2-S38); the Rocher and others sentence given to Catteau; Raphael and Stoddard's voices;
    DP-O's unnamed sources; Tsushima and others' *"only while the models are small"* (entries 1471 to 1473 §2, which hold
-   the pages). Whether the coherence review's edit lists took any of them was not re-checked.
+   the pages). Whether the coherence review's edit lists took any of them was not re-checked. **Carried by the second
+   gathered list**, Edits 4 to 11, in `FRAMEWORK.md`'s main text, L2-S38's Defense and the measurement-design file
+   (the rulings log, 2026-12-14, 21:24); Appendix B of `FRAMEWORK.md` is never edited. Done once that list's run is
+   verified at the objects.
 5. **Three staleness fixes from the external audit** (finding 10's S-41 row, finding 11 and the L2 half of 16;
    `ratification_surfaces/cowork_next_work_after_l3_cycle_surface_rewrite_2026_11_30.md` §4 item 3): done, commit
    `010ad22011`, verified at the git objects 2026-12-08. Finding 10's other two
@@ -298,10 +313,10 @@ is the standing route of item 5 above.
     wording was ours. The same bare *part* in the block below it (line 20) is older. (B) British spellings
     (*normalised*, *normalisation*, *normaliser*, *normalisers*) at ten lines of the L2 file: 1499, 1500, 1501, 1506,
     1517, 1713, 1750, 1759, 1776 and 2452, against the American English of `docs/rules/conventions.md` line 8; older
-    text. Whether OI-229 (the reserved-word cleanup) covers spelling is not checked. (A) is entered by the first
-    gathered list (`records/cowork/edit_lists/edit_list_gathered_specification_fixes_first_2026_12_14.md`, Edit 3).
-    (B) is wider than found: a pattern search finds British spellings on at least 51 lines of the L2 file (2026-12-14,
-    at blob `c80bbd25c4…`); it goes to the second gathered list, its scope to be settled there.
+    text. Whether OI-229 (the reserved-word cleanup) covers spelling is not checked. (A) is done: the first gathered
+    list's Edit 3, applied in commit `2bd31c7290…` (verified at the objects, 2026-12-14).
+    (B) is discarded under #10 (the rulings log, 2026-12-14, 21:27): no British spelling already in the specifications
+    is edited, and the convention binds all new text.
 12. *(Done: the standing landing run brought up to date under R3, R9 and R10, and checked against its banner,
     2026-12-09.)*
 13. *(Done: the redesign's mechanical close, commits `ffb495d744` to `6ca1896e17`, verified at the git objects
@@ -337,6 +352,19 @@ is the standing route of item 5 above.
     its stderr is not byte-stable across guard runs (the drive letter's case in its traceback's paths), so a guard
     comparison can fail on case alone. Moved here from the specification-edit run's list on 2026-12-14: they are tool
     fixes, not specification edits.
+18. **Two decisions-register anchors made stale by the edit of `docs/rules/conventions.md` landed in commit
+    `257e3212d8…`** (3 lines added at its line 290, 1 at its line 347): D-253, cited at that file's lines 371 to 389,
+    now starts at line 375, and D-254, cited at 414 to 421, now starts at 418 (the guard state committed in
+    `5853143317…`, read at the git objects 2026-12-14: `tools/audit/decisions/reaim_home_anchors.py --check`, passing,
+    reports both; `tools/audit/decisions/gen_cluster_dispositions.py --verify` counts 462 of 467 cited line numbers
+    correct, 464 before; that check fails in both guard states, its verdict unchanged). A mechanical re-aim in `DECISIONS.md` for a later Claude Code run;
+    `reaim_home_anchors.py` has one option, `--check` (*"report, write nothing"*, its line 94 at the git object), so
+    run without it the tool writes; what it would write was not predicted, so it is not in the second gathered list's
+    run (2026-12-14). Documentation only.
+19. ***figure* for a number: the next word of the OI-229 cleanup, its own step after the second gathered list** (the
+    rulings log, 2026-12-14, 21:32): an inventory derived by script across `CLAUDE.md`, `ARCHITECTURE.md` and the
+    specifications (265 lines of the measurement-design file alone hold the word, in both senses), sorted by sense and
+    checked by a fresh reader, then a surface to the user with the replacement words. Documentation only.
 
 ### For the measurement-design phase
 
