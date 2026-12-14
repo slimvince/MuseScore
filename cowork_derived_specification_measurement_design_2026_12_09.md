@@ -24,39 +24,9 @@
 > `ratification_surfaces/cowork_measurement_design_chapter6_portion1_ratification_surface_2026_12_13.md`); its
 > comparisons portion (§C6.7 to §C6.11) is RATIFIED by the user, 2026-12-13, 21:40 (the same log; surface
 > `ratification_surfaces/cowork_measurement_design_chapter6_portion2_ratification_surface_2026_12_13.md`); its
-> voice-leading portion (§C6.13 to §C6.17) is DERIVED, compared with today's measurement design (§C6.16), checked by
-> nine fresh readers in turn and corrected (§C6.18), its two open subjects settled by the rulings of 2026-12-14, 13:29
-> and 13:46 under the ruling of 13:22 and written into §C6.13 and M-S74 (b) and (c), those corrections checked by one
-> last reader and corrected (§C6.18), and NOT RATIFIED.** *Former wording of the clause
-> on the voice-leading portion, kept:* "(…) voice-leading portion (§C6.13 to §C6.17) is DERIVED, compared with today's
-> measurement design (§C6.16), not yet checked by a fresh reader, and NOT RATIFIED." *Earlier wording, kept:* "(…)
-> voice-leading portion (§C6.13 to §C6.15) is DERIVED, not yet compared with today's measurement design, not yet
-> checked by a fresh reader, and NOT RATIFIED." *Earlier wording of that clause, kept:* "(…); its voice-leading portion
-> is not written." *Former wording of the clause on the comparisons portion, kept:* "(…)
-> comparisons portion (§C6.7 to §C6.12) is DERIVED, compared with today's measurement design (§C6.10), CHECKED by four
-> fresh readers in turn, every finding of each answered and corrected where upheld (§C6.12), the stop condition read as
-> met (the rulings log, 2026-12-13, 21:20; met also under the condition of 21:23 that replaced it), and NOT RATIFIED;
-> (…)". *Earlier wording of that clause, kept:* "(…) is DERIVED and compared with today's measurement design (§C6.10),
-> not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording of the clause on
-> chapter 6's other portions, kept:* "(…); its other portions are not written." *Former wording of the clause on
-> chapter 6's first portion, kept:* "(…) is DERIVED,
-> compared with today's measurement design (§C6.4), CHECKED by seven fresh readers in turn, every finding of each
-> answered, and corrected where upheld (§C6.6), the seventh reader's findings changing no measurement statement (the
-> user's ruling of 2026-12-13, 18:34), and NOT RATIFIED; (…)". *Former wording of the clause on chapter 6, kept:* "(…); chapter 6 is not written." *Former wording of the clause on the third portion, kept:* "(…) is DERIVED and CHECKED
-> by six fresh readers in turn, every finding of each answered, and corrected where upheld (§C5.24); NOT RATIFIED;
-> (…)". *Earlier wording of that clause, kept:* "(…) is DERIVED,
-> not yet checked by a fresh reader, and NOT RATIFIED; (…)". *Former wording of the clause on the second portion, kept:* "(…) is DERIVED, its fresh reader's findings
-> answered, the corrections checked by a second reader whose findings are not yet answered, and NOT RATIFIED; (…)".
-> *Earlier wording, kept:* "(…) its fresh reader's findings answered and
-> the corrections not yet checked by a second reader, (…)". *Earlier wording, kept:* "(…) is DERIVED, its fresh reader's
-> findings not yet answered, and NOT RATIFIED; (…)". *Earlier wording, kept:* "(…); its other portions and
-> chapter 6 are not written." *Earlier wording, kept:* "(…); chapters 5 and 6 are not written." *Earlier wording, kept:* "Chapter 3 (…) is DERIVED, CHECKED by a fresh reader (§C3.6) and NOT RATIFIED;
-> chapters 4 to 6 are not written." *Earlier wording, kept:* "(…); chapters 3 to 6 are not written." *Earlier wording,
-> kept:* "Chapter 2 (the common rules of every measurement) is DERIVED and NOT RATIFIED; chapters 3 to 6 are
-> not written." *Earlier wording, kept:* "Chapter 1 (the ground truth) is
-> RATIFIED by the user, 2026-12-09, 15:37, with the rulings of 15:31, 15:33 and 15:36 (…); chapters 2 to 6 are not
-> written." *Earliest wording, kept:* "DRAFT for sign-off. Chapter 1 (the ground truth) is DERIVED, CHECKED by a
-> fresh reader (§C1.6) and NOT RATIFIED; chapters 2 to 6 are not written."
+> voice-leading portion (§C6.13 to §C6.17) is RATIFIED by the user, 2026-12-14, 15:35, with the rulings of 15:26, 15:28
+> and 15:33 on its surface's questions 1 to 3 and their wordings adopted at 15:51 (the same log; surface
+> `ratification_surfaces/cowork_measurement_design_chapter6_portion3_ratification_surface_2026_12_14.md`).**
 > Cowork, 2026-12-09 (Stockholm), model `claude-opus-5-5`, the deriving sitting started on
 > `records/cowork/progress.md` ("Next", item 1) at `refs/heads/master` = `604c172476…`.
 >
@@ -6879,15 +6849,17 @@ that Academia's five answers to the questions written for it cite, as saved in
 `C:\s\ms-antigravity\academia chats 2026 12 13\`; the answers are routed in Batch 37 of
 `reading_pass/research_sorting.md`. A claim of Academia's is cited by its identifier (MD6-Q1-C1 and so on) and was
 checked at its saved source where a statement first rests on it, as marked; Batch 37 checked that the quoted sentences
-stand in the saved sources [relayed: Batch 37], so [checked] here marks a check that went further. Five questions are
-handed on (§C6.15).
+stand in the saved sources [relayed: Batch 37], so [checked] here marks a check that went further. Of the five
+questions written in §C6.15, four are handed on and OQ-M32 is settled.
 
 **What the portion does not do.** It adopts nothing (§C6.1: *"Nothing here adopts an input"*), changes no *Consumes*
 line, and writes no premise ledger, for the reason §C6.1 gives. It defines four terms (§0: *with-and-without
 comparison*, *chordal-voice duration*, *listed departure*, *stage position*). In it, *annotation*, *label* and *ground
 truth* also cover a published human record of a fact that is not a Roman numeral (a list of departures, a phrase mark,
 a schema instance, a texture or voice label), M-S1 and M-S9 applied to it as to an annotation [reading: as chapter 5
-does for a corpus marking each note's role, M-S44 (d)]. Two of these records were made with a program's help.
+does for a corpus marking each note's role, M-S44 (d)].
+
+Two of these records were made with a program's help.
 Fitsioris and Conklin's list is the authors' judgment over the cases a query of theirs found in MIDI files, *"the
 filtered results"* [checked: `q1-fitsioris-conklin-parallel-fifths.pdf`, pp. 2 and 3]; the DCML schema annotations of
 the dataset Neuwirth, Finkensiep and Rohrmeier describe, the 54 movements of Mozart's piano sonatas with 244 annotated
@@ -6901,8 +6873,9 @@ and names its two annotators, the paper's third author, Markus Neuwirth, and Adr
 selecting its notes in the score in a web app made for the annotation [checked:
 `q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF pp. 1 to 3: the author line, §3, §3.2.1 and note 2]. That
 address is the held clone's origin [checked: `git remote -v` in the clone]. So the held clone is the dataset's
-repository, at commit `76f810a1a5…` of 2022-07-19, later than the paper of 2020 [checked: `git log` in the clone]. Its
-entries at the pin are more than the paper counts. The pin's 865 annotation files hold 273 instance entries, each in
+repository, at commit `76f810a1a5…` of 2022-07-19, later than the paper of 2020 [checked: `git log` in the clone].
+
+Its entries at the pin are more than the paper counts. The pin's 865 annotation files hold 273 instance entries, each in
 the folder of a two-voice variant, where the paper's Table 1 counts 244 in 20 subtypes: in eleven of those subtypes the
 pin holds as many entries as Table 1 counts, in the other nine it holds more, 29 more in all, and the five variant
 folders Table 1 does not list hold no entry [checked: a script over the clone's objects at the pin that reads every
@@ -6921,14 +6894,18 @@ and not held by the project, has no commit whose counts equal Table 1's in all t
 entries [relayed: `records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md`
 (blob `fb185605dc…`) §2, checked there at the census output it names]; §C6.17's question (4) asks whether the outgoing
 design's count of the schema instances at the pin reproduces on the held clone, and what its count *"at the paper
-snapshot"* refers to, given that census [reading]. Each entry of Fitsioris and Conklin's list is a
+snapshot"* refers to, given that census [reading].
+
+Each entry of Fitsioris and Conklin's list is a
 person's judgment by the authors' account, so that record is admitted under M-S1. For the schema annotations, the
 dataset's publication names the analysts of the entries it counts, so those entries are a published human annotation
 that meets M-S9 (a) through its corpus's publication; the publication does not reach an entry the pin holds beyond
 them, and the annotation files name no analyst. The publication lists no entry: it gives a count for each subtype and
 says that the complete dataset is on GitHub [checked: the paper, PDF pp. 2 and 3, Table 1 and §3.2]. So a count at the
 pin equal to Table 1's does not by itself show that the pin's entries in that subtype are the ones the paper counts,
-equal counts not showing the same entries [reading]. Which entries the paper counts is read from the authors' own code
+equal counts not showing the same entries [reading].
+
+Which entries the paper counts is read from the authors' own code
 and the warnings of its saved run, under the ruling of 2026-12-14, 13:29 (the rulings log, Decision 3, C). By that
 code the run's 244 positives are the annotated entries that pass the authors' check against each schema's prototype in
 their lexicon, an entry whose notes cannot be resolved against the prototype being removed [relayed: the look-up record
@@ -6946,10 +6923,13 @@ of the annotations held a `fonte.2` entry in K309-3 that the pin does not hold, 
 [checked: the output, its line 35]. The pin less the 29 identified entries holds 244 entries, as many as Table 1
 counts in each of the twenty subtypes [checked: that output; Table 1 read at the paper, PDF p. 2, equal subtype by
 subtype to the counts the notebook's schema list carries as comments, which the script reads, a count printed in
-parentheses read as the `.min` subtype's]. The identification is read as not having failed in the sense of the ruling
+parentheses read as the `.min` subtype's].
+
+The identification is read as not having failed in the sense of the ruling
 of 13:29: 29 of the thirty warnings name one pin entry each, the thirtieth names an entry the pin does not hold, and
-the kept counts equal Table 1's in all twenty subtypes; so the authors' code is not run on the pin, and the fallback to
-all 273 entries is not used [reading; the user's to correct]. Those 244 entries are read as the entries the
+the kept counts equal Table 1's in all twenty subtypes; so the fallback to all 273 entries is not used, and the
+authors' code is run on the clone at the pin at the build as a check of the identification, as M-S74 (c) states
+[settled by the user, the rulings log, 2026-12-14, 15:28]. Those 244 entries are read as the entries the
 publication counts [reading; the user's to correct], and so are admitted under M-S9 (a) through the publication; they
 are the ones M-S74 (c) grades (the ruling of 13:29). The 29 are the entries *not admitted*. That reading has bounds,
 published beside every value of M-S74 (c) with M-S10's: the authors' check was not run at the pin, the entries being
@@ -6966,17 +6946,22 @@ the script read are those of Academia's archive
 whose 865 annotation files and 54 note-list files equal the held
 clone's at the pin, file by file in their parsed content [checked: a script on the device over the archive and the
 clone's objects at the pin read with `git show`, 2026-12-14, the session started 13:55]. The identification, with the
-script and the objects it reads, is declared and pinned before the measurement runs (#16). An entry not admitted is
-still a place where the annotation marks an instance, one identified with an entry whose notes failed the authors'
+script and the objects it reads, is declared and pinned before the measurement runs (#16).
+
+An entry not admitted is still a place where the annotation marks an instance, one identified with an entry whose notes
+failed the authors'
 check in their saved run, and, like a movement without a file, it is no evidence that the analysis's instance there is false: so M-S74 (c)'s
 matchings are run over the admitted and the not-admitted entries together and its values count the admitted entries
 alone; an instance of the analysis that the matching pairs with an entry not admitted counts in precision neither as
 matched nor as unmatched, and those instances and the entries not admitted are counted and published (M-S74 (c);
-convention 5) [reading; the user's to correct]. The held clone's own documentation is instructions to annotators, not a
+convention 5) [reading; the user's to correct].
+
+The held clone's own documentation is instructions to annotators, not a
 record of how each entry was made: it tells them to annotate in the schema annotation app following the annotation
 manual, lists precomputed suggestions among their input files, and has them commit the files the app gives them
-[checked: the clone's `doc/Annotation.md` and `doc/Internal.md`, read at commit `76f810a1a5…` with `git show`]. The two
-are bounded differently. Fitsioris and Conklin's list holds only what their query found,
+[checked: the clone's `doc/Annotation.md` and `doc/Internal.md`, read at commit `76f810a1a5…` with `git show`].
+
+The two are bounded differently. Fitsioris and Conklin's list holds only what their query found,
 so a recall against it is a recall over the query's reach, published as such with that bound beside M-S10's, never as a
 recall over every instance in the music [reading: M-S1's last sentence, on a count bounded by an algorithm, read for a
 list a program bounded; the user's to correct]. The schema annotations are not limited to a matcher's candidates, by
@@ -6997,7 +6982,9 @@ instructions list precomputed suggestions among the annotators' input files; so 
 independent of a schema matcher, and every value against the schema annotations, precision and recall alike, is
 published with that bound beside M-S10's: the record is not shown to be independent of an algorithm, and how far the matcher's
 proposals steered which instances were annotated is not measured [reading: convention 1's first clause, read for a
-record an algorithm shaped; the user's to correct]. It forms values that chapters 1 to 5 do not define: M-S70 (c)'s
+record an algorithm shaped; the user's to correct].
+
+It forms values that chapters 1 to 5 do not define: M-S70 (c)'s
 recall of listed departures and class agreement, M-S71 (e)'s values over the duration where the two versions'
 principal readings differ, M-S72 (b)'s values over the chordal-voice duration and over the duration of differing
 stream links, M-S72 (d)'s link precision and recall and note-assignment values, M-S73 (d)'s value per textural element
@@ -7102,10 +7089,9 @@ measurement design is written after the statements (§C6.16).
 ### C6.14 The statements of the voice-leading portion
 
 **M-S70. Aldwell, Schachter and Cadwallader's four-part rules, a candidate rule set for PW-3 (b), are graded by recall of
-the listed departures in Bach's chorales, list by list and class by class, with no precision, and by class agreement once
-OQ-M32 allows it; injected violations check
-the rules' computation and grade nothing; their voicing positions, a candidate for VC-2 (b), are checked on hand-worked
-slices and have no held ground truth.**
+the listed departures in Bach's chorales, list by list and class by class, with no precision, and by class agreement;
+injected violations check the rules' computation and grade nothing; their voicing positions, a candidate for VC-2 (b),
+are checked on hand-worked slices and have no held ground truth.**
 - (a) *What the candidate would publish.* The textbook's rules for four-voice chorale writing (pp. 93 to 110) and its
   close, open and keyboard positions (p. 97) [relayed: shape statements 6 and 7, *Premise*; PW-3 and VC-2, their
   additions of 2026-12-07]. Adopted for PW-3 (b), the rule set would give, for each item of the domain PW-3 (a) decides,
@@ -7150,10 +7136,12 @@ slices and have no held ground truth.**
   phrase end to the next phrase beginning against the fermata class, and one between notes L2 assigns as chord tones
   elsewhere against the structural class [reading: the example map is this statement's]. Class agreement grades L2's
   assignment and L3's phrase ends at those moments, which is what makes it a value of the analysis and not of the
-  rules. **While the interim ruling on OQ-L2-13 stands, class agreement is not formed** [reading]: it grades L2's
-  assignment of chord tones and elaborations against a list's class, a judgment written outside any chord label, and
-  the interim has those assignments graded only through the chord labels, its grading half widened only to RomanText's
-  `Pedal:` lines (M-S44 (f)). Whether it is widened to the lists' classes is OQ-M32. **No precision is computed:** Dahn
+  rules. **Class agreement is formed under the interim ruling on OQ-L2-13 as the user widened it on 2026-12-14, 15:26**
+  (the rulings log): it grades L2's assignment of chord tones and elaborations against a list's class, a judgment
+  written outside any chord label, and the interim has those assignments graded only through the chord labels except
+  where its grading half is widened, to RomanText's `Pedal:` lines (M-S44 (f)) and, by that ruling, to the classes of
+  the two lists, its rule for the fit unchanged and OQ-L2-13 open. OQ-M32, which asked whether it is so widened, is
+  settled (§C6.15). **No precision is computed:** Dahn
   counts *"no fewer than 54"* instances [checked: p. 1]; Fitsioris and Conklin aim to account for all the cases in the
   chorales they took from one web site, whose number they do not give (MD6-Q1-C28 [relayed]), after setting aside by
   judgment cases between repeated sections and cases they traced to errors of encoding or edition [checked: pp. 1 and
@@ -7194,7 +7182,7 @@ slices and have no held ground truth.**
   6]. The data that ruling names are of two kinds, and they answer two questions: whether the rule facts are computed as
   the rules say (the injected violations, #19), and whether the analysis's facts at real departures agree with what
   analysts found (the lists). Recall only, because a list that is not complete for the score files graded cannot charge
-  the analysis with a departure it does not hold. Class agreement, once OQ-M32 allows it, because a list's class rests
+  the analysis with a departure it does not hold. Class agreement, because a list's class rests
   on what the analysis decides (an elaboration or a chord tone; a phrase end), while the departure itself follows from
   PW-2's facts by the rule. The
   positions are definitions over VC-1's facts, for which reading 1 of §C6.13 applies. Academia found no rule checker
@@ -7203,7 +7191,8 @@ slices and have no held ground truth.**
 - *Source class.* Derived from Ruling 1 of the group D record, the ruling of 2026-07-04 as relayed, PW-1 to PW-4, VC-1,
   VC-2, shape statements 6 and 7, and M-S1, M-S10, M-S18, M-S19, M-S44 (f); the sources marked.
 - *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18), the readers' loop closed by the
-  ruling of 2026-12-14, 13:22; not ratified.
+  ruling of 2026-12-14, 13:22; ratified (the rulings log, 2026-12-14, 15:35), with OQ-M32 as settled by the ruling of
+  15:26 in the wordings adopted at 15:51.
 - *Premise.* A listed departure is an instance of the rule the rule set states for consecutive fifths and octaves.
   **False-negative path:** a list's definition differs from the rule's (contrary motion counted; a consecutive across a
   phrase's end that the textbook may let pass). A listed departure the rule does not name is then a difference of
@@ -7211,8 +7200,8 @@ slices and have no held ground truth.**
   rule's reading of each class is pinned before the measurement runs.
 - *Falsifier.* A precision computed against either list; the two lists pooled; a listed departure graded on a score
   file whose edition lacks it; a value on injected violations published as a value of the analysis; a position's value
-  published as agreement with an annotation; the class map written after the values are seen; class agreement formed
-  while the interim ruling on OQ-L2-13 is not widened to the lists' classes; a list transcribed in a version other than
+  published as agreement with an annotation; the class map written after the values are seen; a list transcribed in
+  a version other than
   the one (b) names; the three passages Fitsioris and Conklin question counted in the 15's values; a recall against
   their list published without the bound of its query's reach.
 
@@ -7282,7 +7271,7 @@ chosen on development pieces and stopped or not on test pieces, with no prior ef
 - *Source class.* Derived from Rulings 1 and 2 of the group A record, MP-6, PW-1, PW-2, VC-1, shape statement 6 and
   L2-S24, and from M-S13, M-S18 to M-S21, M-S28, M-S44, M-S43, M-S45, M-S47 to M-S60, and chapter 5's banner.
 - *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18), the readers' loop closed by the
-  ruling of 2026-12-14, 13:22; not ratified.
+  ruling of 2026-12-14, 13:22; ratified (the rulings log, 2026-12-14, 15:35).
 - *Premise.* A gain from a fact on test pieces of the held corpora is a gain of reading the fact, not of the extra
   capacity the term adds. **False-negative path:** a term that fits noise on the fit pieces and wins on the development
   pieces by chance. The test pieces, graded once, catch a gain that does not carry over (#20), and the capacity budget
@@ -7367,7 +7356,7 @@ measured for them; MP-5's highest-note rival is compared the same way once its i
 - *Source class.* Derived from Rulings 1 to 3 of the group A record, L2-S24 with the entries beside it, MP-5, D-389 as
   ruled there, M-S71, `FRAMEWORK.md` §8.7, and M-S9, M-S10, M-S18, M-S24, M-S45; the sources marked.
 - *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18), the readers' loop closed by the
-  ruling of 2026-12-14, 13:22; not ratified.
+  ruling of 2026-12-14, 13:22; ratified (the rulings log, 2026-12-14, 15:35).
 - *Premise.* The links to the preceding and the next note of a note's stream that a stream method supplies are the
   links the elaboration term needs. **False-negative path:** streams whose lines differ from the lines an annotator
   heard while their links still mark elaborations correctly, or the reverse; the stream diagnostic of (d), where held, shows the first apart from the
@@ -7425,7 +7414,7 @@ baseline, and with no ceiling.**
 - *Source class.* Derived from Ruling 1 of the group B record, Ruling 1 of the group A record, VC-2, M-S71, M-S72, and
   M-S10, M-S18, M-S19, M-S32; the sources marked.
 - *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18), the readers' loop closed by the
-  ruling of 2026-12-14, 13:22; not ratified.
+  ruling of 2026-12-14, 13:22; ratified (the rulings log, 2026-12-14, 15:35).
 - *Premise.* A texture judgment that helps a reading helps it on the corpora graded. **False-negative path:** a judgment
   that helps only in a texture the held corpora hold little of; M-S71's values per corpus show where a gain lies, and a
   corpus with too few works to show a difference says so (M-S18 (d)).
@@ -7455,116 +7444,127 @@ their computation, and the stand-in by its coverage.**
   A spine reader in the table is named on condition: it reads the fact only by an amended *Consumes* line after M-S71's
   comparison shows the gain (Ruling 1 of the group A record), which is a ruling of its own. Naming it changes no
   *Consumes* line.
-- (b) *Melodic-phrase boundaries.* Graded where the ground truth's phrase marks are a single notated voice's phrases:
-  in single-line music. Against the Essen collection's phrase marks, held at `corpora/annot/essen-folksong-collection`
-  [relayed: the queue's list], and against the DCML phrase marks of the Bach solo pieces (M-S72 (c); their labels include phrases, MD6-Q3-C40
-  [relayed]), a movement there entering only if it is written in one notated voice, each
-  read under M-S9 at the build: MP-3's principal boundaries of the one notated voice matched to the marks by M-S47's
-  procedure, its three tolerances, precision and recall, and signed offsets (M-S47 (c) to (e)). In such a movement the
-  onsets at which the voice sounds several notes at once are graded with the rest, their strengths by MP-5's rule for a
-  chordal voice; the values are published over all entering movements and, beside them and never in their place, over
-  the movements in which the voice sounds one note at every onset, so that what the chordal onsets do to the values is
-  seen; a movement written in several notated voices is left out, counted and published, its phrase marks being the
-  texture's [reading: M-S72 (c) provides for a notated voice there that sounds several notes at once, and MP-5
-  publishes a strength at such onsets; how the held files write simultaneous notes is this statement's *Premise*]. A
-  principal boundary is
-  one position, lying before its onset (MP-3). On the ground truth's side, the boundaries are the positions of its
-  phrase beginnings, DCML's `}{` being one. A phrase end gives no boundary of its own: DCML's `}` stands at the onset of
-  the structural ending, *"typically the cadence's ultima"*, and what lies between it and the next `{` belongs to the
-  ending phrase [relayed: M-S47 (b), (g) and its *Premise*, checked there at the DCML reference], so in single-line music
-  the phrase's last note can lie several notes after the `}`, and the boundary between the two phrases is where the
-  next phrase begins; where a standard's phrase end does mark the phrase's last note and the next phrase begins at the
-  voice's next note, the beginning gives the same boundary [reading]. How a corpus's marks give its phrase beginnings is
-  read under M-S9 at the build, as for each corpus above. The piece's first phrase beginning is not counted where the
-  ground truth marks no phrase end before it, wherever it stands: no phrase comes before it, so it is no boundary
-  between two phrases, and the voice's notes before it, an opening upbeat among them, belong to the piece's first
-  phrase [reading]; where it stands at the piece's start instant this is M-S47 (a)'s rule, which counts a position at
-  the piece's start or end instant on neither side. Where a phrase end is marked before it, a `}` written earlier or
-  the beginning itself written `}{`, a phrase comes before it, and it is counted as any later phrase beginning is
-  [reading: M-S47 (b), `}` a phrase end and `}{` both]. The last
-  phrase, which runs to the piece's end, gives no boundary at its end [reading]. Nor is a phrase beginning counted at or before the voice's first onset in the working span whose
-  publication grades that position: MP-3 publishes no strength there, and every strength is formed and normalized
-  within one working span [checked: MP-1; MP-2, *Statement*; MP-3 (a)]. No statement of this file makes a graded piece
-  one working span, and M-S54 (e) and its *Premise* allow for pieces run as several; so which working spans a graded
-  run supplies, and which publication grades a position, are declared with the measurement, as M-S54's *Premise*
-  declares it for a moment [reading]. Where a working span starts, and which publication grades a position that lies
-  in more than one, decide which ground-truth phrase beginnings this rule leaves out; so the declaration is one rule,
-  stated with its reasons and pinned before the measurement runs, as (c)'s schema map is, and it fixes both: where each
-  working span starts and ends, and, for a position that lies in more than one publication, the one publication that
-  grades it. This statement prefers no placement and no publication, no ground for a preference being recorded; it
-  fixes what the rule may read [reading]. In a graded run the working spans are the ones the rule places and no
-  other: in use a layer needing more music requests an extension of the loaded music (`FRAMEWORK.md` C-8), and the
-  decision to enlarge, the increment and the stop test belong to the requester, not to L0 or L1 (clause (v) beside
-  S-53), so an extended span's end would be set by what that layer computes, which the rule may not read (below). So in
-  a graded run no request to extend a working span is served, and the requests made are counted and published for each
-  span; clause (v) gives the decision to the requester as against L0 and L1 and does not say whether a graded run
-  serves a request, which is the measurement's to say [reading; the user's to correct]. The rule reads no label of the ground truth. Of what the analysis holds or
-  publishes, at any layer from L0's record up, it reads two positions only, where the record starts and where it ends
-  (the record's own start and end, which clause (vi) beside S-53 of the L0/L1 specification names); it reads no note,
-  rest, bar line or other event or mark of the record, and nothing a layer computes from them. So an edge of a working
-  span is the record's start, its end, or a position the rule computes from those two and from constants it states,
-  given in the record's own positions (clause (i) beside S-53, which says in what a span is given and draws no further
-  line); a whole file is one such placement. The rule is stated for every graded file alike and names no file: a list
-  of spans made file by file is made by someone who has read the file's notes [reading]. A rule that read what the
-  analysis computes would make the set of ground-truth beginnings graded depend on that output, a measurement filtered
-  through an algorithmic analysis, which convention 1's first clause does not admit as ground-truth agreement (M-S1,
-  *Defense*); a rule that read an event or mark of the record would leave out the beginnings that lie where such events
-  fall, and the silence before an onset, a fact of that kind, is one of the three quantities MP-1 reads [reading]. A file enters only if it writes at least one phrase beginning counted under these rules, as M-S47 (c)
-  enters a file in the values of beginnings; the files left out are counted and published (convention 5), and so are
-  the phrase beginnings left out by the first-beginning rule and by the working-span rule above, each rule's apart, a
-  beginning that both leave out counted under the first-beginning rule only, and the phrase ends, other than the
-  last, after which no phrase beginning comes before the next phrase end [reading]. Each boundary of the
-  analysis is matched to at most one boundary of the ground truth by M-S47's procedure, its distance measured from the
-  boundary's onset to the ground-truth boundary's position; the values are a boundary precision and recall [reading].
-  Before any value of them carries load, the boundaries' computation is checked as reading 1 of §C6.13 checks a
-  definition, on hand-worked cases whose answer the definitions fix: the strength at each onset, computed by hand from
-  L1's published quantities by MP-2's formula with its declared values and edge rule and by MP-5's rule for a chordal
-  voice, against the published strength; and the selection against the whole sets MP-3 (b) to (d) define: every local
-  peak, and nothing else, published as a candidate, and every candidate that passes the picker's test at the declared
-  *k*, and no other, published as a principal boundary, the other candidates as rivals. Where a test lacks a term, or
-  MP-3 does not fix one, MP-3 fixes no answer. For the local-peak test that is the voice's first onset with a strength
-  in the working span, which has no strength before it, and its last onset there, which has none after it; MP-2's edge
-  rule fixes the strength at those onsets, not this test [checked: MP-1; MP-2, *Statement*; MP-3 (b)]. For the picker's
-  test it is every strength at which the voice has fewer than two earlier strengths; at every other strength MP-3 (c)
-  fixes the threshold's form but not which earlier strengths it reads (below). MP-3 (c), as amended by the ruling
-  of 2026-12-14, 13:29 in the wording adopted at 13:46, fixes Simple Picker's threshold as the first author's own code
-  computes it: *s_n > k · σ + μ_w*, *μ_w* the mean of the voice's earlier strengths weighted 1 to *m* from the earliest
-  to the latest, *σ* their unweighted sample standard deviation, *k* = 0.5 as a provisional value; the threshold has no
-  value where the voice has fewer than two earlier strengths, and MP-3 (c) says that it fixes no outcome there, nor how
-  far back the earlier strengths reach [checked: the edit list
-  `records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md` (blob `0465f1af89…`), Edit 2, and the
-  rulings log's entries of 13:29 and 13:46]. The amendment is ruled and not yet entered in the axis specification, whose
-  MP-3 (c) at blob `81b9b90e6c…` still names *"k weighted standard deviations above the weighted mean"* [checked: the
-  axis specification at that blob, MP-3 (c), its lines 565 to 567]; this statement reads MP-3 (c) as amended [reading]. Which strengths
-  have fewer than two earlier strengths depends on how far back the earlier strengths reach, which MP-3 does not fix,
-  strengths being normalized over the working span (MP-2) [checked: MP-2, *Statement*; Edit 2's new text]. What an implementation does where MP-3 fixes no answer (the outcome of the
-  local-peak test at those two onsets, the picker's outcome where the voice has fewer than two earlier strengths, and
-  how far back the earlier strengths reach) is the implementation's rule until MP-3 decides it, and its outcomes enter
-  the values. So for a graded run that rule is declared and pinned before the measurement runs, as the working spans
-  are, published with the values and not changed after they are seen [reading]. In the check on hand-worked cases the
-  expected answer is MP-3's where MP-3 fixes one, and the pinned rule's where it fixes none, the picker's expected
-  answer at a strength with two or more earlier strengths being MP-3 (c)'s form over the earlier strengths that the
-  pinned rule reaches; where the pinned rule supplies the answer, the check shows that
-  the implementation computes its declared rule, not that the rule is MP-3's [reading]. The analysis's candidates at the
-  two onsets where the local-peak test has no answer, and at the strengths where the picker's threshold has no value,
-  are counted and published; every principal boundary and every rival rests on the pinned rule through how far back the
-  earlier strengths reach, and each value of (b) is published as resting on it [reading]. MP-3's own falsifier tests one
-  direction of each, a published candidate that is not a local peak and a principal boundary that fails the test, and
-  would pass a computation that drops boundaries [checked: MP-2, *Statement*; MP-3 (b) to (d) and *Falsifier*; MP-5]
-  (#19). MP-2's own falsifier, RESIDUAL, asks what the strength separates, not whether it is computed as defined
-  [checked: MP-2, *Falsifier*]. The Essen collection is off this project's repertoire, so a value on it establishes nothing about
-  the repertoire (MP-4; #9) [checked: MP-4, *Defense*]; it is published beside and decides nothing, and it is no check
-  of the computation, since a disagreement with a human phrase mark cannot be told apart from a property of the method.
-  The grading a reader may rest on is the one against the Bach solo pieces [reading]. In music of several
-  notated voices, DCML's and RomanText's marks are the phrases of the texture, not of a voice, and do not grade a voice's
-  boundaries [reading].
+- (b) *Melodic-phrase boundaries.* Graded where the ground truth's phrase marks are a single notated voice's phrases: in
+  single-line music.
+  1. Against the Essen collection's phrase marks, held at `corpora/annot/essen-folksong-collection` [relayed: the
+     queue's list], and against the DCML phrase marks of the Bach solo pieces (M-S72 (c); their labels include phrases,
+     MD6-Q3-C40 [relayed]), a movement there entering only if it is written in one notated voice, each read under M-S9
+     at the build: MP-3's principal boundaries of the one notated voice matched to the marks by M-S47's procedure, its
+     three tolerances, precision and recall, and signed offsets (M-S47 (c) to (e)). In such a movement the onsets at
+     which the voice sounds several notes at once are graded with the rest, their strengths by MP-5's rule for a chordal
+     voice; the values are published over all entering movements and, beside them and never in their place, over the
+     movements in which the voice sounds one note at every onset, so that what the chordal onsets do to the values is
+     seen; a movement written in several notated voices is left out, counted and published, its phrase marks being the
+     texture's [reading: M-S72 (c) provides for a notated voice there that sounds several notes at once, and MP-5
+     publishes a strength at such onsets; how the held files write simultaneous notes is this statement's *Premise*].
+  2. A principal boundary is one position, lying before its onset (MP-3). On the ground truth's side, the boundaries are
+     the positions of its phrase beginnings, DCML's `}{` being one. A phrase end gives no boundary of its own: DCML's
+     `}` stands at the onset of the structural ending, *"typically the cadence's ultima"*, and what lies between it and
+     the next `{` belongs to the ending phrase [relayed: M-S47 (b), (g) and its *Premise*, checked there at the DCML
+     reference], so in single-line music the phrase's last note can lie several notes after the `}`, and the boundary
+     between the two phrases is where the next phrase begins; where a standard's phrase end does mark the phrase's last
+     note and the next phrase begins at the voice's next note, the beginning gives the same boundary [reading]. How a
+     corpus's marks give its phrase beginnings is read under M-S9 at the build, as for each corpus above.
+  3. The piece's first phrase beginning is not counted where the ground truth marks no phrase end before it, wherever it
+     stands: no phrase comes before it, so it is no boundary between two phrases, and the voice's notes before it, an
+     opening upbeat among them, belong to the piece's first phrase [reading]; where it stands at the piece's start
+     instant this is M-S47 (a)'s rule, which counts a position at the piece's start or end instant on neither side.
+     Where a phrase end is marked before it, a `}` written earlier or the beginning itself written `}{`, a phrase comes
+     before it, and it is counted as any later phrase beginning is [reading: M-S47 (b), `}` a phrase end and `}{` both].
+     The last phrase, which runs to the piece's end, gives no boundary at its end [reading].
+  4. Nor is a phrase beginning counted at or before the voice's first onset in the working span whose publication grades
+     that position: MP-3 publishes no strength there, and every strength is formed and normalized within one working
+     span [checked: MP-1; MP-2, *Statement*; MP-3 (a)]. No statement of this file makes a graded piece one working span,
+     and M-S54 (e) and its *Premise* allow for pieces run as several; so which working spans a graded run supplies, and
+     which publication grades a position, are declared with the measurement, as M-S54's *Premise* declares it for a
+     moment [reading]. Where a working span starts, and which publication grades a position that lies in more than one,
+     decide which ground-truth phrase beginnings this rule leaves out; so the declaration is one rule, stated with its
+     reasons and pinned before the measurement runs, as (c)'s schema map is, and it fixes both: where each working span
+     starts and ends, and, for a position that lies in more than one publication, the one publication that grades it.
+     This statement prefers no placement and no publication, no ground for a preference being recorded; it fixes what
+     the rule may read [reading]. In a graded run the working spans are the ones the rule places and no other: in use a
+     layer needing more music requests an extension of the loaded music (`FRAMEWORK.md` C-8), and the decision to
+     enlarge, the increment and the stop test belong to the requester, not to L0 or L1 (clause (v) beside S-53), so an
+     extended span's end would be set by what that layer computes, which the rule may not read (below). So in a graded
+     run no request to extend a working span is served, and the requests made are counted and published for each span;
+     clause (v) gives the decision to the requester as against L0 and L1 and does not say whether a graded run serves a
+     request, which is the measurement's to say [reading; the user's to correct].
+  5. The rule reads no label of the ground truth. Of what the analysis holds or publishes, at any layer from L0's record
+     up, it reads two positions only, where the record starts and where it ends (the record's own start and end, which
+     clause (vi) beside S-53 of the L0/L1 specification names); it reads no note, rest, bar line or other event or mark
+     of the record, and nothing a layer computes from them. So an edge of a working span is the record's start, its end,
+     or a position the rule computes from those two and from constants it states, given in the record's own positions
+     (clause (i) beside S-53, which says in what a span is given and draws no further line); a whole file is one such
+     placement. The rule is stated for every graded file alike and names no file: a list of spans made file by file is
+     made by someone who has read the file's notes [reading]. A rule that read what the analysis computes would make the
+     set of ground-truth beginnings graded depend on that output, a measurement filtered through an algorithmic
+     analysis, which convention 1's first clause does not admit as ground-truth agreement (M-S1, *Defense*); a rule that
+     read an event or mark of the record would leave out the beginnings that lie where such events fall, and the silence
+     before an onset, a fact of that kind, is one of the three quantities MP-1 reads [reading].
+  6. A file enters only if it writes at least one phrase beginning counted under these rules, as M-S47 (c) enters a file
+     in the values of beginnings; the files left out are counted and published (convention 5), and so are the phrase
+     beginnings left out by the first-beginning rule and by the working-span rule above, each rule's apart, a beginning
+     that both leave out counted under the first-beginning rule only, and the phrase ends, other than the last, after
+     which no phrase beginning comes before the next phrase end [reading].
+  7. Each boundary of the analysis is matched to at most one boundary of the ground truth by M-S47's procedure, its
+     distance measured from the boundary's onset to the ground-truth boundary's position; the values are a boundary
+     precision and recall [reading].
+  8. Before any value of them carries load, the boundaries' computation is checked as reading 1 of §C6.13 checks a
+     definition, on hand-worked cases whose answer the definitions fix: the strength at each onset, computed by hand
+     from L1's published quantities by MP-2's formula with its declared values and edge rule and by MP-5's rule for a
+     chordal voice, against the published strength; and the selection against the whole sets MP-3 (b) to (d) define:
+     every local peak, and nothing else, published as a candidate, and every candidate that passes the picker's test at
+     the declared *k*, and no other, published as a principal boundary, the other candidates as rivals. Where a test
+     lacks a term, or MP-3 does not fix one, MP-3 fixes no answer. For the local-peak test that is the voice's first
+     onset with a strength in the working span, which has no strength before it, and its last onset there, which has
+     none after it; MP-2's edge rule fixes the strength at those onsets, not this test [checked: MP-1; MP-2,
+     *Statement*; MP-3 (b)]. For the picker's test it is every strength at which the voice has fewer than two earlier
+     strengths; at every other strength MP-3 (c) fixes the threshold's form but not which earlier strengths it reads
+     (below).
+  9. MP-3 (c), as amended by the ruling of 2026-12-14, 13:29 in the wording adopted at 13:46, fixes Simple Picker's
+     threshold as the first author's own code computes it: *s_n > k · σ + μ_w*, *μ_w* the mean of the voice's earlier
+     strengths weighted 1 to *m* from the earliest to the latest, *σ* their unweighted sample standard deviation, *k* =
+     0.5 as a provisional value; the threshold has no value where the voice has fewer than two earlier strengths, and
+     MP-3 (c) says that it fixes no outcome there, nor how far back the earlier strengths reach [checked: the edit list
+     `records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md` (blob `0465f1af89…`), Edit 2, and the
+     rulings log's entries of 13:29 and 13:46]. The amendment is ruled and not yet entered in the axis specification,
+     whose MP-3 (c) at blob `81b9b90e6c…` still names *"k weighted standard deviations above the weighted mean"*
+     [checked: the axis specification at that blob, MP-3 (c), its lines 565 to 567]; this statement reads MP-3 (c) as
+     amended [reading]. Which strengths have fewer than two earlier strengths depends on how far back the earlier
+     strengths reach, which MP-3 does not fix, strengths being normalized over the working span (MP-2) [checked: MP-2,
+     *Statement*; Edit 2's new text].
+  10. What an implementation does where MP-3 fixes no answer (the outcome of the local-peak test at those two onsets,
+      the picker's outcome where the voice has fewer than two earlier strengths, and how far back the earlier strengths
+      reach) is the implementation's rule until MP-3 decides it, and its outcomes enter the values. So for a graded run
+      that rule is declared and pinned before the measurement runs, as the working spans are, published with the values
+      and not changed after they are seen [reading]. In the check on hand-worked cases the expected answer is MP-3's
+      where MP-3 fixes one, and the pinned rule's where it fixes none, the picker's expected answer at a strength with
+      two or more earlier strengths being MP-3 (c)'s form over the earlier strengths that the pinned rule reaches; where
+      the pinned rule supplies the answer, the check shows that the implementation computes its declared rule, not that
+      the rule is MP-3's [reading]. The analysis's candidates at the two onsets where the local-peak test has no answer,
+      and at the strengths where the picker's threshold has no value, are counted and published; every principal
+      boundary and every rival rests on the pinned rule through how far back the earlier strengths reach, and each value
+      of (b) is published as resting on it [reading].
+  11. MP-3's own falsifier tests one direction of each, a published candidate that is not a local peak and a principal
+      boundary that fails the test, and would pass a computation that drops boundaries [checked: MP-2, *Statement*; MP-3
+      (b) to (d) and *Falsifier*; MP-5] (#19). MP-2's own falsifier, RESIDUAL, asks what the strength separates, not
+      whether it is computed as defined [checked: MP-2, *Falsifier*].
+  12. The Essen collection is off this project's repertoire, so a value on it establishes nothing about the repertoire
+      (MP-4; #9) [checked: MP-4, *Defense*]; it is published beside and decides nothing, and it is no check of the
+      computation, since a disagreement with a human phrase mark cannot be told apart from a property of the method. The
+      grading a reader may rest on is the one against the Bach solo pieces [reading]. In music of several notated
+      voices, DCML's and RomanText's marks are the phrases of the texture, not of a voice, and do not grade a voice's
+      boundaries [reading].
 - (c) *Stock-pattern instances.* Graded against the DCML schema annotations of the Mozart sonatas, held at
   `corpora/annot/schema_annotation_data` at commit `76f810a1a5…` [relayed: Batch 37, checked there]. The entries that
   enter are the 244 that §C6.13 admits, the pin's 273 less the 29 identified, by the script §C6.13 names, with 29 of
   the thirty entries the authors' check excluded in their saved run (the ruling of 2026-12-14, 13:29, Decision 3, C);
   the 29 are graded in no value
   here, counted and published, and an instance of the analysis paired with one of them counts in precision neither way
-  (below). An annotated
+  (below). At the build, before (c) is first measured, the authors' check (their notebook and
+  `classify.jl`) is run on the held clone at the pin as a check of the identification (#19): if the entries it keeps
+  differ from the 244, the difference is a STOP put to the user before any value is used (#13), and if it cannot be
+  run, the identification stands with its bounds (the ruling of 2026-12-14, 15:28). An annotated
   instance is a run of stages, each holding one note per voice of a two-voice prototype; an instance may hold over or
   miss a repeated note, or merge two voices into one note [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`,
   p. 2]; and the annotators select the notes of the prototype's stages, preferring notes connected in one register
@@ -7594,7 +7594,10 @@ their computation, and the stand-in by its coverage.**
   holds no instance (MD6-Q5-C66, Academia's census [relayed]; reproduced on our clone before it carries load, #19).
   A file whose entries are all not admitted is still a file the annotation holds, so its movement enters precision for
   that schema; fifteen files at the pin are such [checked: the identification's output, every entry of each of those
-  files identified] [reading; the user's to correct]. For the same reason, an entry §C6.13 does not admit being no evidence about the instance at its place, both
+  files identified] [settled by the user, the rulings log, 2026-12-14, 15:33]. Precision formed without those fifteen
+  files is published beside the precision formed with them, never in its place, as (b) publishes its values over the
+  movements in which the voice sounds one note at every onset beside those over all entering movements (the same
+  ruling). For the same reason, an entry §C6.13 does not admit being no evidence about the instance at its place, both
   matchings above, over instances and over stages, are run over the admitted and the not-admitted entries together, and
   precision and recall over instances are taken from the one matching over instances: an instance of the analysis
   paired with an admitted entry is matched, one paired with an entry not admitted counts neither as matched nor as
@@ -7634,9 +7637,10 @@ their computation, and the stand-in by its coverage.**
   (the edit list's Edit 2) for Simple Picker's threshold, the authors' code and saved run with the identification script's
   output for the schema entries admitted (§C6.13), MuseScore's code for how a chord carries its duration, and M-S1,
   M-S9, M-S10, M-S19, M-S28, M-S47, M-S54, M-S70, M-S71, M-S72; the sources marked.
-- *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18); (b), (c), the *Source class* and
-  the *Falsifier* rewritten to the rulings of 2026-12-14, 13:29 and 13:46, checked by the one last reader the ruling of
-  13:22 orders and corrected (§C6.18); not ratified.
+- *Status.* Derived; checked by nine fresh readers in turn and corrected (§C6.18); (b), (c), the *Source class* and the
+  *Falsifier* rewritten to the rulings of 2026-12-14, 13:29 and 13:46, checked by the one last reader the ruling of
+  13:22 orders and corrected (§C6.18); ratified (the rulings log, 2026-12-14, 15:35), with (c) as settled by the rulings
+  of 15:28 and 15:33 in the wordings adopted at 15:51; (b) split into numbered items, words unchanged (15:57).
 - *Premise.* (b) The position of a phrase beginning in the ground truth is the onset of that phrase's first note in the
   voice. **False-negative path:** a DCML `{` stands at the position of the label that carries it, and a label stands
   at the moment its chord starts (M-S47 (b); §0, *annotation*), so a phrase that opens with an upbeat under the previous label's
@@ -7667,7 +7671,9 @@ their computation, and the stand-in by its coverage.**
   two of L2's spans (SP-4's premise); the signed offsets at each stage, published per tolerance, show it.
 - *Falsifier.* A spine reader of the table admitted without M-S71's comparison; a fact removed by this statement; a
   melodic-phrase boundary graded against the phrase marks of a texture of several voices; the schema map written after
-  the values are seen; a precision formed over movements without a file; a value of (d)'s facts published as agreement;
+  the values are seen; a precision formed over movements without a file; a precision formed without the fifteen files
+  whose entries are all not admitted published in place of the precision formed with them, or not published beside it;
+  a value of (d)'s facts published as agreement;
   a value on the Essen collection read as establishing the boundaries for this project's repertoire, or as a check of
   their computation; a ground-truth phrase end read as a boundary position; the piece's first phrase beginning counted
   where no phrase end is marked before it, or left out where one is other than by the working-span rule; a phrase
@@ -7687,7 +7693,9 @@ their computation, and the stand-in by its coverage.**
   values over the movements in which the voice sounds one note at every onset published in place of those over all
   entering movements; the entry rule for the Bach solo movements changed after their files are read; a boundary value
   used before the strengths and the selection are checked on hand-worked cases; the rivals of SP-4 pooled with the
-  instances under L2's principal reading; a value of (c) published without M-S10's bound, or without §C6.13's bound on
+  instances under L2's principal reading; a value of (c) used before the authors' check has been run on the clone at
+  the pin, where it can be run, or after the entries it keeps are found to differ from the 244 and before the user has
+  ruled on the difference; a value of (c) published without M-S10's bound, or without §C6.13's bound on
   the schema annotations' independence of a schema matcher, or without its bounds on the identification of the entries
   admitted.
 
@@ -7705,10 +7713,12 @@ their computation, and the stand-in by its coverage.**
   10.57745/MSLVWS [checked: the paper, pp. 2 and 6]) are acquired as the reference for M-S72 (d)'s stream values, under
   #9 and M-S9. Not held [relayed: Batch 37, checked there by listing]. Needed before any stream value is published;
   M-S72's comparison of the reading does not need it.
-- **OQ-M32 (M-S70 (c)).** Whether the grading half of the interim ruling on OQ-L2-13 is widened to the classes of the
-  two lists of listed departures, as it was widened to RomanText's `Pedal:` lines (M-S44 (f)), so that class agreement
-  can be formed; it grades L2's assignment of chord tones and elaborations against a class written outside any chord
-  label. The user's to rule. Needed before class agreement is formed; the recall per class does not need it.
+- **OQ-M32 (M-S70 (c)). Settled.** Whether the grading half of the interim ruling on OQ-L2-13 is widened to the
+  classes of the two lists of listed departures, as it was widened to RomanText's `Pedal:` lines (M-S44 (f)), so that
+  class agreement can be formed; it grades L2's assignment of chord tones and elaborations against a class written
+  outside any chord label. Ruled "A" (the rulings log, 2026-12-14, 15:26): the grading half is widened to those
+  classes, its rule for the fit unchanged and OQ-L2-13 open; class agreement is formed as M-S70 (c) states, and a
+  sentence recording the widening stands beneath OQ-L2-13 in the L2 specification.
 - **OQ-M33 (M-S73 (c)).** Whether Le and others' published annotation of row 13's taxonomy, 24 symphony movements, is
   acquired under #9 and M-S9, so that a classifier of that taxonomy could be graded against it as a diagnostic, beside
   a trivial baseline and with M-S10's bound, its annotators' agreement being raw, on two pieces, with the authors as
@@ -8165,3 +8175,7 @@ written as readings the user's to correct and named on the ratification surface.
 now goes to its ratification surface. None of the corrections changes an algorithm of the analysis as the
 specifications define it; MP-3's amendment is the rulings', entered by its edit list. The passages that cite or
 restate what was changed were checked before landing (the answers file, *The self-check of the ruling of 21:23*).
+*The surface was ruled 2026-12-14, 15:35 (`records/cowork/rulings/cowork_rulings_log.md`): the portion ratified, as
+settled by the rulings of 15:26, 15:28 and 15:33, this section and the readers' records standing as the record of the
+checking, not ruled on; the ruling entered, with the wordings adopted at 15:51, by the edit list
+`records/cowork/edit_lists/edit_list_measurement_design_chapter6_portion3_2026_12_14.md`.*

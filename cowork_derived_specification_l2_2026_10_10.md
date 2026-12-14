@@ -2549,6 +2549,11 @@ cowork_rulings_2026_10_14_l2_ninth_surface_ratification_sitting.md, item 2.)*
   *Widened (the rulings log, `records/cowork/rulings/cowork_rulings_log.md`, 2026-12-11, 17:39):* on 2026-12-11,
   17:39 the user widened the interim's grading half to RomanText `Pedal:` lines (M-S44 (f) of the measurement-design
   specification, `cowork_derived_specification_measurement_design_2026_12_09.md`), its rule for the fit unchanged.
+  *Widened (the rulings log, `records/cowork/rulings/cowork_rulings_log.md`, 2026-12-14, 15:26):* on 2026-12-14,
+  15:26 the user widened the interim's grading half to the classes in which Dahn's list and Fitsioris and Conklin's
+  list place their instances of consecutives in Bach's chorales (M-S70 (b) and (c) and OQ-M32 of the
+  measurement-design specification, `cowork_derived_specification_measurement_design_2026_12_09.md`), its rule for the
+  fit unchanged.
   - Research. Confirmation: NC-11 (b). Our current method rules otherwise, unmeasured: OD-6 (a). Candidate answer: NC-03 (b), N-221 (b). Measurement input: NC-03 (a), Auto_NCT / TAVERN-based work, #154 Willingham, N-157, N-158, N-159.
 - **OQ-L2-14 (face (g); L2-S40) — naming mass against D-267.** Is the un-calibrated whole-reading
   distribution declared as Class M (with its squash to 0..1 being the normalisation itself), or does
