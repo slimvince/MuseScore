@@ -5757,7 +5757,7 @@ calibration measurement; the measurement is dormant until a second method is adm
   evidence the methods share, Ruling 3's second rule; that is the combination's own design premise, checked at its
   build (#17).
 - (e) *Dormant, and its trigger.* No second method is admitted: `FRAMEWORK.md` §8.7 lists candidate parallel methods,
-  and admitting one is a separate ruling (this file's paragraph before §0 on candidate parallel methods, line 121
+  and admitting one is a separate ruling (this file's paragraph before §0 on candidate parallel methods, line 113
   [checked]). Until one is admitted, this measurement has nothing to run on. Meanwhile Ruling 2's third guard stands:
   masses are compared only between readings of one method.
 - *Defense.* Ruling 3 sends the three routes *"to be compared on held-out annotated music"* [checked]; chapters 3 and 5
@@ -6859,21 +6859,22 @@ truth* also cover a published human record of a fact that is not a Roman numeral
 a schema instance, a texture or voice label), M-S1 and M-S9 applied to it as to an annotation [reading: as chapter 5
 does for a corpus marking each note's role, M-S44 (d)].
 
-Two of these records were made with a program's help.
-Fitsioris and Conklin's list is the authors' judgment over the cases a query of theirs found in MIDI files, *"the
-filtered results"* [checked: `q1-fitsioris-conklin-parallel-fifths.pdf`, pp. 2 and 3]; the DCML schema annotations of
-the dataset Neuwirth, Finkensiep and Rohrmeier describe, the 54 movements of Mozart's piano sonatas with 244 annotated
-instances, were made in an app for annotating schemata that let the annotators take a schema matcher's computed
-instances into account or modify them, the matcher also proposing instances the annotators had missed (MD6-Q5-C32)
-[checked: `q5-neuwirth-2023-musical-schemata.pdf`, PDF pp. 11 and 12, printed 157 and 158]. The chapter's note 24 says that the
+Two of these records were made with a program's help. Fitsioris and Conklin's list is the authors' judgment over the
+cases a query of theirs found in MIDI files, *"the filtered results"* [checked:
+`q1-fitsioris-conklin-parallel-fifths.pdf`, pp. 2 and 3]; the DCML schema annotations of the dataset Neuwirth,
+Finkensiep and Rohrmeier describe, the 54 movements of Mozart's piano sonatas with 244 annotated instances, were made in
+an app for annotating schemata that let the annotators take a schema matcher's computed instances into account or modify
+them, the matcher also proposing instances the annotators had missed (MD6-Q5-C32) [checked:
+`q5-neuwirth-2023-musical-schemata.pdf`, PDF pp. 11 and 12, printed 157 and 158]. The chapter's note 24 says that the
 dataset is kept in a GitHub repository and refers the reader to Finkensiep and others, *"Voice-Leading Schema
 Recognition"* [checked: PDF p. 11, printed p. 157, note 24]. That paper describes the same dataset (the 54 movements,
-244 annotated instances), says that the complete dataset is on GitHub at `https://github.com/DCMLab/schema_annotation_data`,
-and names its two annotators, the paper's third author, Markus Neuwirth, and Adrian Nagel, who marked each instance by
-selecting its notes in the score in a web app made for the annotation [checked:
-`q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF pp. 1 to 3: the author line, §3, §3.2.1 and note 2]. That
-address is the held clone's origin [checked: `git remote -v` in the clone]. So the held clone is the dataset's
-repository, at commit `76f810a1a5…` of 2022-07-19, later than the paper of 2020 [checked: `git log` in the clone].
+244 annotated instances), says that the complete dataset is on GitHub at
+`https://github.com/DCMLab/schema_annotation_data`, and names its two annotators, the paper's third author, Markus
+Neuwirth, and Adrian Nagel, who marked each instance by selecting its notes in the score in a web app made for the
+annotation [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF pp. 1 to 3: the author line, §3, §3.2.1 and
+note 2]. That address is the held clone's origin [checked: `git remote -v` in the clone]. So the held clone is the
+dataset's repository, at commit `76f810a1a5…` of 2022-07-19, later than the paper of 2020 [checked: `git log` in the
+clone].
 
 Its entries at the pin are more than the paper counts. The pin's 865 annotation files hold 273 instance entries, each in
 the folder of a two-voice variant, where the paper's Table 1 counts 244 in 20 subtypes: in eleven of those subtypes the
@@ -6883,115 +6884,110 @@ annotation file with `git show`, its counts per folder equal to those of Academi
 Table 1, a count printed in parentheses read as the `.min` subtype's, the twenty counts so read summing to 244]. Each of
 the 865 files holds the fields `instances`, `piece` and `schema` and no other [checked: the same script]. Every `piece`
 value is the letter K and two numbers joined by a hyphen; every `schema` value is a variant's name, words and a number
-joined by points; and every value inside the instance lists, nested as a list of stages each holding a list, is the
-word *note* followed by a number, five stages holding none; so no file names an annotator or a date [checked: a script
-over the same objects that tested every value in the 865 files against those patterns, each `schema` value equal to
-the name of the folder that holds its file, in the sitting answering the ninth reader; the form of every value was read
-by the sitting answering the eighth]. The clone holds that one commit only, a merge made under the name of the paper's first
-author [checked: `git rev-list --count` and `git log` in the clone; `.git/shallow` is present]. The repository's
-history as cloned on 2026-12-14, the 296 commits reachable from its refs, fetched in a Cowork session's cloud workspace
-and not held by the project, has no commit whose counts equal Table 1's in all twenty subtypes and none holding 244
-entries [relayed: `records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md`
-(blob `fb185605dc…`) §2, checked there at the census output it names]; §C6.17's question (4) asks whether the outgoing
+joined by points; and every value inside the instance lists, nested as a list of stages each holding a list, is the word
+*note* followed by a number, five stages holding none; so no file names an annotator or a date [checked: a script over
+the same objects that tested every value in the 865 files against those patterns, each `schema` value equal to the name
+of the folder that holds its file, in the sitting answering the ninth reader; the form of every value was read by the
+sitting answering the eighth]. The clone holds that one commit only, a merge made under the name of the paper's first
+author [checked: `git rev-list --count` and `git log` in the clone; `.git/shallow` is present]. The repository's history
+as cloned on 2026-12-14, the 296 commits reachable from its refs, fetched in a Cowork session's cloud workspace and not
+held by the project, has no commit whose counts equal Table 1's in all twenty subtypes and none holding 244 entries
+[relayed: `records/cowork/measurement_design_ch6/ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md` (blob
+`fb185605dc…`) §2, checked there at the census output it names]; §C6.17's question (4) asks whether the outgoing
 design's count of the schema instances at the pin reproduces on the held clone, and what its count *"at the paper
 snapshot"* refers to, given that census [reading].
 
-Each entry of Fitsioris and Conklin's list is a
-person's judgment by the authors' account, so that record is admitted under M-S1. For the schema annotations, the
-dataset's publication names the analysts of the entries it counts, so those entries are a published human annotation
-that meets M-S9 (a) through its corpus's publication; the publication does not reach an entry the pin holds beyond
-them, and the annotation files name no analyst. The publication lists no entry: it gives a count for each subtype and
-says that the complete dataset is on GitHub [checked: the paper, PDF pp. 2 and 3, Table 1 and §3.2]. So a count at the
-pin equal to Table 1's does not by itself show that the pin's entries in that subtype are the ones the paper counts,
-equal counts not showing the same entries [reading].
+Each entry of Fitsioris and Conklin's list is a person's judgment by the authors' account, so that record is admitted
+under M-S1. For the schema annotations, the dataset's publication names the analysts of the entries it counts, so those
+entries are a published human annotation that meets M-S9 (a) through its corpus's publication; the publication does not
+reach an entry the pin holds beyond them, and the annotation files name no analyst. The publication lists no entry: it
+gives a count for each subtype and says that the complete dataset is on GitHub [checked: the paper, PDF pp. 2 and 3,
+Table 1 and §3.2]. So a count at the pin equal to Table 1's does not by itself show that the pin's entries in that
+subtype are the ones the paper counts, equal counts not showing the same entries [reading].
 
-Which entries the paper counts is read from the authors' own code
-and the warnings of its saved run, under the ruling of 2026-12-14, 13:29 (the rulings log, Decision 3, C). By that
-code the run's 244 positives are the annotated entries that pass the authors' check against each schema's prototype in
-their lexicon, an entry whose notes cannot be resolved against the prototype being removed [relayed: the look-up record
-above, §2, checked there at the authors' `classify.jl` and their notebook, both among Academia's sources for its fifth
-question]; that the paper's 244 are the same entries is read, not shown (below). The notebook's saved
-run prints thirty warnings of that check, each naming a variant, a piece, the stage that failed and that stage's notes
-by note ID [relayed: the look-up record, §3, checked there at the notebook's saved outputs]. The script
-`records/cowork/measurement_design_ch6/schema_pin_check_rejections.py` (blob `23d7be1271…`) takes, for each warning,
-the pin's entries of that variant in that piece whose notes at that stage are those note IDs, as a set; its output
-beside it, `schema_pin_check_rejections_output_2026_12_14.txt` (blob `ee78ff6994…`), identifies 29 entries, one for
-each of 29 warnings (`indugio.2`'s five by their empty fourth stage, as many entries as warnings in each of its two
-pieces), and finds no entry at the pin for the thirtieth (`fonte.2` in K309-3, its third stage naming `note3227`, a
-note the pin's note list of K309-3 holds but no stage of the pin's `fonte.2` entries there selects). So the run's state
-of the annotations held a `fonte.2` entry in K309-3 that the pin does not hold, and that state was not the pin's
-[checked: the output, its line 35]. The pin less the 29 identified entries holds 244 entries, as many as Table 1
-counts in each of the twenty subtypes [checked: that output; Table 1 read at the paper, PDF p. 2, equal subtype by
-subtype to the counts the notebook's schema list carries as comments, which the script reads, a count printed in
-parentheses read as the `.min` subtype's].
+Which entries the paper counts is read from the authors' own code and the warnings of its saved run, under the ruling of
+2026-12-14, 13:29 (the rulings log, Decision 3, C). By that code the run's 244 positives are the annotated entries that
+pass the authors' check against each schema's prototype in their lexicon, an entry whose notes cannot be resolved
+against the prototype being removed [relayed: the look-up record above, §2, checked there at the authors' `classify.jl`
+and their notebook, both among Academia's sources for its fifth question]; that the paper's 244 are the same entries is
+read, not shown (below). The notebook's saved run prints thirty warnings of that check, each naming a variant, a piece,
+the stage that failed and that stage's notes by note ID [relayed: the look-up record, §3, checked there at the
+notebook's saved outputs]. The script `records/cowork/measurement_design_ch6/schema_pin_check_rejections.py` (blob
+`23d7be1271…`) takes, for each warning, the pin's entries of that variant in that piece whose notes at that stage are
+those note IDs, as a set; its output beside it, `schema_pin_check_rejections_output_2026_12_14.txt` (blob
+`ee78ff6994…`), identifies 29 entries, one for each of 29 warnings (`indugio.2`'s five by their empty fourth stage, as
+many entries as warnings in each of its two pieces), and finds no entry at the pin for the thirtieth (`fonte.2` in
+K309-3, its third stage naming `note3227`, a note the pin's note list of K309-3 holds but no stage of the pin's
+`fonte.2` entries there selects). So the run's state of the annotations held a `fonte.2` entry in K309-3 that the pin
+does not hold, and that state was not the pin's [checked: the output, its line 35]. The pin less the 29 identified
+entries holds 244 entries, as many as Table 1 counts in each of the twenty subtypes [checked: that output; Table 1 read
+at the paper, PDF p. 2, equal subtype by subtype to the counts the notebook's schema list carries as comments, which the
+script reads, a count printed in parentheses read as the `.min` subtype's].
 
-The identification is read as not having failed in the sense of the ruling
-of 13:29: 29 of the thirty warnings name one pin entry each, the thirtieth names an entry the pin does not hold, and
-the kept counts equal Table 1's in all twenty subtypes; so the fallback to all 273 entries is not used, and the
-authors' code is run on the clone at the pin at the build as a check of the identification, as M-S74 (c) states
-[settled by the user, the rulings log, 2026-12-14, 15:28]. Those 244 entries are read as the entries the
-publication counts [reading; the user's to correct], and so are admitted under M-S9 (a) through the publication; they
-are the ones M-S74 (c) grades (the ruling of 13:29). The 29 are the entries *not admitted*. That reading has bounds,
-published beside every value of M-S74 (c) with M-S10's: the authors' check was not run at the pin, the entries being
-identified from the warnings of a saved run whose state of the annotations is not recorded beyond what the thirtieth
-warning shows, and which is not shown to be the paper's own run (it prints 191,002 negatives where the paper prints
-190,994) [relayed: the look-up record, §3]; the note IDs are read as naming the same notes at the run's state and at
-the pin: of the 29 notes the thirty warnings print (the five warnings of `indugio.2` printing none, the unidentified
-warning's `note3227` among them), 17 are equal to the pin's note lists in ID, pitch, onset and offset and 12 in ID,
-pitch and duration with the onset shifted [checked: the script's output] [reading: a repeat unfolded differently could
-shift the onsets; not established]; one warning names no entry at the pin; and the equal counts do not show that the
-244 are the paper's entries, equal counts not showing the same entries [reading]. The annotation and note-list files
-the script read are those of Academia's archive
-`q5-schema_annotation_data-76f810a-annotations-notelists-lexicon.tar.gz` (blob `9b9d9372f7…`) in `C:\s\ms-antigravity\academia chats 2026 12 13\Stock-pattern evaluation - voice-leading schemata and sequences in scores\ch6-q5\sources\`,
-whose 865 annotation files and 54 note-list files equal the held
-clone's at the pin, file by file in their parsed content [checked: a script on the device over the archive and the
-clone's objects at the pin read with `git show`, 2026-12-14, the session started 13:55]. The identification, with the
-script and the objects it reads, is declared and pinned before the measurement runs (#16).
+The identification is read as not having failed in the sense of the ruling of 13:29: 29 of the thirty warnings name one
+pin entry each, the thirtieth names an entry the pin does not hold, and the kept counts equal Table 1's in all twenty
+subtypes; so the fallback to all 273 entries is not used, and the authors' code is run on the clone at the pin at the
+build as a check of the identification, as M-S74 (c) states [settled by the user, the rulings log, 2026-12-14, 15:28].
+Those 244 entries are read as the entries the publication counts [reading; the user's to correct], and so are admitted
+under M-S9 (a) through the publication; they are the ones M-S74 (c) grades (the ruling of 13:29). The 29 are the entries
+*not admitted*. That reading has bounds, published beside every value of M-S74 (c) with M-S10's: the authors' check was
+not run at the pin, the entries being identified from the warnings of a saved run whose state of the annotations is not
+recorded beyond what the thirtieth warning shows, and which is not shown to be the paper's own run (it prints 191,002
+negatives where the paper prints 190,994) [relayed: the look-up record, §3]; the note IDs are read as naming the same
+notes at the run's state and at the pin: of the 29 notes the thirty warnings print (the five warnings of `indugio.2`
+printing none, the unidentified warning's `note3227` among them), 17 are equal to the pin's note lists in ID, pitch,
+onset and offset and 12 in ID, pitch and duration with the onset shifted [checked: the script's output] [reading: a
+repeat unfolded differently could shift the onsets; not established]; one warning names no entry at the pin; and the
+equal counts do not show that the 244 are the paper's entries, equal counts not showing the same entries [reading]. The
+annotation and note-list files the script read are those of Academia's archive
+`q5-schema_annotation_data-76f810a-annotations-notelists-lexicon.tar.gz` (blob `9b9d9372f7…`) in
+`C:\s\ms-antigravity\academia chats 2026 12 13\Stock-pattern evaluation - voice-leading schemata and sequences in scores\ch6-q5\sources\`,
+whose 865 annotation files and 54 note-list files equal the held clone's at the pin, file by file in their parsed
+content [checked: a script on the device over the archive and the clone's objects at the pin read with `git show`,
+2026-12-14, the session started 13:55]. The identification, with the script and the objects it reads, is declared and
+pinned before the measurement runs (#16).
 
 An entry not admitted is still a place where the annotation marks an instance, one identified with an entry whose notes
-failed the authors'
-check in their saved run, and, like a movement without a file, it is no evidence that the analysis's instance there is false: so M-S74 (c)'s
-matchings are run over the admitted and the not-admitted entries together and its values count the admitted entries
-alone; an instance of the analysis that the matching pairs with an entry not admitted counts in precision neither as
-matched nor as unmatched, and those instances and the entries not admitted are counted and published (M-S74 (c);
-convention 5) [reading; the user's to correct].
+failed the authors' check in their saved run, and, like a movement without a file, it is no evidence that the analysis's
+instance there is false: so M-S74 (c)'s matchings are run over the admitted and the not-admitted entries together and
+its values count the admitted entries alone; an instance of the analysis that the matching pairs with an entry not
+admitted counts in precision neither as matched nor as unmatched, and those instances and the entries not admitted are
+counted and published (M-S74 (c); convention 5) [reading; the user's to correct].
 
-The held clone's own documentation is instructions to annotators, not a
-record of how each entry was made: it tells them to annotate in the schema annotation app following the annotation
-manual, lists precomputed suggestions among their input files, and has them commit the files the app gives them
-[checked: the clone's `doc/Annotation.md` and `doc/Internal.md`, read at commit `76f810a1a5…` with `git show`].
+The held clone's own documentation is instructions to annotators, not a record of how each entry was made: it tells them
+to annotate in the schema annotation app following the annotation manual, lists precomputed suggestions among their
+input files, and has them commit the files the app gives them [checked: the clone's `doc/Annotation.md` and
+`doc/Internal.md`, read at commit `76f810a1a5…` with `git show`].
 
-The two are bounded differently. Fitsioris and Conklin's list holds only what their query found,
-so a recall against it is a recall over the query's reach, published as such with that bound beside M-S10's, never as a
-recall over every instance in the music [reading: M-S1's last sentence, on a count bounded by an algorithm, read for a
-list a program bounded; the user's to correct]. The schema annotations are not limited to a matcher's candidates, by
-the 2020 paper's account of how an instance was marked: the app let the annotators select individual notes from the
-score to mark an instance, and the dataset's false instances are the computed candidates that do not appear in the
-annotations [checked: `q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF p. 3, §3.2 and §3.2.1]. That paper says
-the candidates were computed *"for the classifier"*, and its §3.2 to §3.2.2 do not say whether the annotators saw them
-[checked: the same, §3.2.2]; the chapter says the app interacts with the matcher so that computed instances can be
-taken into account or modified in the annotation (above). The two accounts are not reconciled here, and neither, on
-the pages read, says that annotation was limited to the candidates [reading]. The manual in the clone at its pin advises the annotator to
-analyze a piece on the printed score first, and tells them to select the notes of a schema's prototype or of one of
-its variants [checked: the clone's `manual/manual.tex` at its pin, lines 107 to 111 of the copy written out beside the
-findings]; like the clone's documentation it is instructions to annotators and is cited as that, not as a record of
-how the entries were made, and it is not shown to be the same text as the manual of 2019 that M-S74 (c) cites. What is
-established is that the matcher shaped the dataset, its app
-letting computed instances be taken into account or modified (the chapter above), and that the held record's
-instructions list precomputed suggestions among the annotators' input files; so the held record is not shown to be
-independent of a schema matcher, and every value against the schema annotations, precision and recall alike, is
-published with that bound beside M-S10's: the record is not shown to be independent of an algorithm, and how far the matcher's
-proposals steered which instances were annotated is not measured [reading: convention 1's first clause, read for a
-record an algorithm shaped; the user's to correct].
+The two are bounded differently. Fitsioris and Conklin's list holds only what their query found, so a recall against it
+is a recall over the query's reach, published as such with that bound beside M-S10's, never as a recall over every
+instance in the music [reading: M-S1's last sentence, on a count bounded by an algorithm, read for a list a program
+bounded; the user's to correct]. The schema annotations are not limited to a matcher's candidates, by the 2020 paper's
+account of how an instance was marked: the app let the annotators select individual notes from the score to mark an
+instance, and the dataset's false instances are the computed candidates that do not appear in the annotations [checked:
+`q5-finkensiep-2020-ismir-schema-recognition.pdf`, PDF p. 3, §3.2 and §3.2.1]. That paper says the candidates were
+computed *"for the classifier"*, and its §3.2 to §3.2.2 do not say whether the annotators saw them [checked: the same,
+§3.2.2]; the chapter says the app interacts with the matcher so that computed instances can be taken into account or
+modified in the annotation (above). The two accounts are not reconciled here, and neither, on the pages read, says that
+annotation was limited to the candidates [reading]. The manual in the clone at its pin advises the annotator to analyze
+a piece on the printed score first, and tells them to select the notes of a schema's prototype or of one of its variants
+[checked: the clone's `manual/manual.tex` at its pin, lines 107 to 111 of the copy written out beside the findings];
+like the clone's documentation it is instructions to annotators and is cited as that, not as a record of how the entries
+were made, and it is not shown to be the same text as the manual of 2019 that M-S74 (c) cites. What is established is
+that the matcher shaped the dataset, its app letting computed instances be taken into account or modified (the chapter
+above), and that the held record's instructions list precomputed suggestions among the annotators' input files; so the
+held record is not shown to be independent of a schema matcher, and every value against the schema annotations,
+precision and recall alike, is published with that bound beside M-S10's: the record is not shown to be independent of an
+algorithm, and how far the matcher's proposals steered which instances were annotated is not measured [reading:
+convention 1's first clause, read for a record an algorithm shaped; the user's to correct].
 
-It forms values that chapters 1 to 5 do not define: M-S70 (c)'s
-recall of listed departures and class agreement, M-S71 (e)'s values over the duration where the two versions'
-principal readings differ, M-S72 (b)'s values over the chordal-voice duration and over the duration of differing
-stream links, M-S72 (d)'s link precision and recall and note-assignment values, M-S73 (d)'s value per textural element
-with its two trivial baselines, and M-S74 (b)'s boundary values and (c)'s instance and stage values, the last two
-formed with M-S47's matching procedure and tolerances; so, like the
-two earlier portions, it does more than assign (the departure §C6.1 names, item 3 of the granularity surface), and its
-ratification would ratify these terms and values with it. No value depends on an unratified statement of an earlier
+It forms values that chapters 1 to 5 do not define: M-S70 (c)'s recall of listed departures and class agreement, M-S71
+(e)'s values over the duration where the two versions' principal readings differ, M-S72 (b)'s values over the
+chordal-voice duration and over the duration of differing stream links, M-S72 (d)'s link precision and recall and
+note-assignment values, M-S73 (d)'s value per textural element with its two trivial baselines, and M-S74 (b)'s boundary
+values and (c)'s instance and stage values, the last two formed with M-S47's matching procedure and tolerances; so, like
+the two earlier portions, it does more than assign (the departure §C6.1 names, item 3 of the granularity surface), and
+its ratification would ratify these terms and values with it. No value depends on an unratified statement of an earlier
 chapter [reading].
 
 **Two readings the whole portion rests on** [reading].

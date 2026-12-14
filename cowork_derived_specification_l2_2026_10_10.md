@@ -13,7 +13,7 @@
 > challengeable, as the forms section of the dispatch fixes; a sub-item opening *Ruled* or *Beside* carries
 > the user's word at the record named.** The open questions of §4
 > stand with their ANSWERED marks where a ruling answered them (OQ-L2-2, OQ-L2-4, OQ-L2-5, OQ-L2-6, OQ-L2-9,
-> OQ-L2-10, OQ-L2-11, OQ-L2-14, OQ-L2-16) and open otherwise. Every part of the file has since been
+> OQ-L2-10, OQ-L2-11, OQ-L2-14, OQ-L2-16) and open otherwise. Every portion of the file has since been
 > through a ratification act on the user's word, as the block below records.
 >
 > **★ RATIFIED 2026-10-13 AND 2026-10-14, FACE BY FACE — added by
