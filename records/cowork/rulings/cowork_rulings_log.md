@@ -3457,3 +3457,78 @@ what any value stops do not change. The method currently decided is the one the 
 
 *Provenance:* the chat of 2026-12-15 from 08:28; the ten files at the H4 start blobs of the edit list (commit
 `70537e5271…`), read at the file; the edit list's §3 at blob `5b55119662…`.
+
+## 2026-12-15, 17:06: OQ-M26 (1), an unaccounted remainder beside each of an L3 rival's two masses (question 1 of the owed L3 act's surface)
+
+The surface `ratification_surfaces/cowork_l3_oq_m26_m27_surface_2026_12_15.md` (landed, blob `2aff804a7c…`), the L3 act
+owed by the ruling of 2026-12-13, 13:15 (the standing file §4, Owed item 16), delivered whole in the chat of the session
+started 16:38 on 2026-12-15 (`claude-opus-5-5`), with question 1 alone after it. Question 1 (its §2): A, each of the
+two masses of an L3 rival (its mass given L2's principal reading and its marginal mass) is published with its own
+unaccounted remainder, and a view read at a position an L3 decision fixes carries L3-S35's remainder of each form in
+place of L2's withheld mass and the mass beyond the ranked list, L3-S34's sum-to-one falsifier applying in each form;
+B, the remainder beside the marginal mass only, as L3-S35's statement reads. Put as the ratification of a derivation
+(L3-S13's withheld rivals take mass from both forms; IC-L1 Ruling 62 item 7; the ground of mass-and-status Ruling 1,
+D-295). Cowork recommended A.
+
+**The user's words:** *"yes"*
+
+**What is ruled:** A, with the surface's §5.1 items 1 to 4 as its wordings and §5.2 item 12 (M-S58 (a)) as the rule of
+the measurement that follows; the date in those items is this entry's.
+
+**Algorithm:** yes, as L3's specification defines it: L3 publishes a remainder beside its masses given L2's principal
+reading (the mass they do not cover), and the views read at a position an L3 decision fixes list L3-S35's remainder of
+each form in place of L2's items. No reading L3 decides and no mass already stated changes. One rule of the
+measurement changes (M-S58 (a): that remainder published beside the table formed from those masses). Until the edit
+list is applied, the currently decided method is the one the standing file's section 3 states, read with this ruling.
+
+*Provenance:* the chat of 2026-12-15 from 16:38; the surface at blob `2aff804a7c…`, read at the git objects of
+`e72d1a1b12`.
+
+## 2026-12-15, 17:08: OQ-M26 (2), the continuo-grain figure carries mass one (question 2 of the owed L3 act's surface)
+
+The same surface (blob `2aff804a7c…`), its §3, put alone in its own turn after the ruling of 17:06. A, the
+continuo-grain figure (L3-S28), wherever it is published, carries mass one and no unaccounted mass, since nothing it
+reads has a rival (L1's spelled intervals above the lowest sounding pitch, S-50; L0's spelling and key signature), and
+the status L3-S33 gives a view; B, L3-S34's rule as worded, the mass of L2's published readings with L2's withheld mass
+unaccounted; C, facts with no rival exempted from carrying a mass, against L3-S32 and the charter. Put as the
+ratification of a derivation. Cowork recommended A.
+
+**The user's words:** *"yes"*
+
+**What is ruled:** A, with the surface's §5.1 items 5 to 7 as its wordings and §5.2 item 14 (M-S54 (d)) as the
+measurement's consequence; the date in those items is this entry's.
+
+**Algorithm:** yes, as L3's specification defines it: a mass, one, is stated for the continuo-grain figure where none
+was stated; nothing L3 decides changes. In the measurement, M-S54 (d)'s hold on this figure's table lifts and its
+existing rules form it, with a single mass bin; no new rule of the measurement. Until the edit list is applied, the
+currently decided method is the one the standing file's section 3 states, read with this ruling and that of 17:06.
+
+*Provenance:* the chat of 2026-12-15 from 16:38; the surface at blob `2aff804a7c…`.
+
+## 2026-12-15, 17:09: OQ-M27, the change classes at a silent span's edge (question 3 of the owed L3 act's surface)
+
+The same surface (blob `2aff804a7c…`), its §4, put alone in its own turn after the ruling of 17:08. B, at a boundary
+where either span is one L2 publishes as *silent* (L2-S44), L3-S30 publishes the root, quality, figure and
+applied-target classes with the named reason *a silent span at this boundary*, counts none of them as a boundary of
+its class, and publishes the tonality class from the tonalities L2 publishes for the two spans; A, the four chord
+classes published as changed; C, all five with the named reason until L2 settles which tonality a silent span
+carries. Put as the ratification of a derivation. Cowork recommended B.
+
+**The user's words:** *"yes"*
+
+**What is ruled:** B, with the surface's §5.1 items 8 and 9 as its wordings, §5.2 items 10, 11 and 13 (M-S52 (b),
+M-S58 (h)) as the rules of the measurement that follow, and §5.3 items 15 to 17; the date in those items is this
+entry's. With the rulings of 17:06 and 17:08, every question of the surface is answered, and OQ-M26 (1), OQ-M26 (2)
+and OQ-M27 are answered as the surface's §5 words them.
+
+**Algorithm:** yes, as L3's specification defines it: L3-S30 is completed for boundaries at a silent span's edge, and
+the per-class counts and L3-S31's sums per class take no chord-class boundary there from readings in which the span is
+silent. No unit, candidate set, rival or stated mass of L3 changes, and nothing reaches L2. In the measurement, the
+analysis's side reads the tonality class at such boundaries, the other four count as a disagreement in the
+root, quality, figure and applied-target classes against the ground truth's classes there, and M-S58 (h)'s clause on
+those boundaries is removed. Until the edit list is applied, the currently decided method is the one the standing
+file's section 3 states, read with this ruling and those of 17:06 and 17:08.
+
+Carried, not decided: which classes L3-S30 publishes at a boundary beside an augmented sixth (the surface §4).
+
+*Provenance:* the chat of 2026-12-15 from 16:38; the surface at blob `2aff804a7c…`.

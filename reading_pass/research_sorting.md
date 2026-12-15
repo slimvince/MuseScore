@@ -22,7 +22,7 @@
 
 ## Counts
 
-- Batches sorted: 37 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
+- Batches sorted: 38 (the seed rows T1 to T34; the method map's 17 methods; the component registry's 21 building
   blocks; the internal atom index's 23 parts; the protocol's 8 strata and 8 comparisons; the corpus register's 29
   entries; the 5 blind spots; 48 papers' texts kept outside the paper folders, which carry no entry; the 8 interface
   contracts; the 8 P-X0 owner decisions; the Baroque profile and the historical L2 blueprint; group 5 of the
@@ -74,7 +74,7 @@
   fourth part, 5 readings of that draft batch with no new item; Batch 25's fifth part, 5 readings of that draft
   batch with 4 new items; Batch 25's sixth part, 5 readings of that draft batch with 1 new item; Batch 25's
   seventh part, 5 readings of that draft batch with 1 new item; Batch 25's eighth part, 5 readings of that draft
-  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with 1 new item; Batch 26's third part, 5 readings of that draft batch with 3 new items; Batch 26's fourth part, 5 readings of that draft batch with 3 new items; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry; Batch 32, Academia's answers to the five chapter 5 questions routed from their claim tables, one routing row each, no ledger entry; Batch 33, four of the seven folders of Academia's unrequested research of 2026-12-11 routed from their reports, one routing row each, no ledger entry; Batch 34, the other three folders of that research routed from their reports, one routing row each, no ledger entry; Batch 35, three of the five folders of Academia's delivery of 2026-12-13 and the file beside them routed from their reports, one routing row each, no ledger entry; Batch 36, the other two folders of that delivery routed from their reports, one routing row each, no ledger entry; Batch 37, Academia's answers to the five chapter 6 voice-leading questions routed from their claim tables, one routing row each, no ledger entry).
+  batch with 1 new item; Batch 26's first part, 5 readings of Codex's "group 4, part 6" with no new item; Batch 26's second part, 5 readings of that draft batch with 1 new item; Batch 26's third part, 5 readings of that draft batch with 3 new items; Batch 26's fourth part, 5 readings of that draft batch with 3 new items; Batch 26's fifth part, 5 readings of that draft batch with no new item; Batch 26's sixth part, 5 readings of that draft batch with no new item; Batch 26's seventh part, 5 readings of that draft batch with no new item; Batch 26's eighth part, 3 readings of that draft batch with no new item; Batch 27, Academia's eight evidence reports routed from their claim tables, one routing row each, no ledger entry; Batch 28, Academia's task 2 routed, the papers its reports named but had not saved, no ledger entry; Batch 29, Academia's answers to the four chapter 1 questions routed from their claim tables, one routing row each, no ledger entry; Batch 30, Academia's answers to the five chapter 2 questions routed from their claim tables, one routing row each, no ledger entry; Batch 31, Academia's answers to the four chapter 3 questions routed from their claim tables, one routing row each, no ledger entry; Batch 32, Academia's answers to the five chapter 5 questions routed from their claim tables, one routing row each, no ledger entry; Batch 33, four of the seven folders of Academia's unrequested research of 2026-12-11 routed from their reports, one routing row each, no ledger entry; Batch 34, the other three folders of that research routed from their reports, one routing row each, no ledger entry; Batch 35, three of the five folders of Academia's delivery of 2026-12-13 and the file beside them routed from their reports, one routing row each, no ledger entry; Batch 36, the other two folders of that delivery routed from their reports, one routing row each, no ledger entry; Batch 37, Academia's answers to the five chapter 6 voice-leading questions routed from their claim tables, one routing row each, no ledger entry; Batch 38, the three folders of Academia's delivery of 2026-12-15 routed from their reports, one routing row each, no ledger entry).
 - Entries sorted: 375 of 375 in the ledger; not yet sorted: 0. Corrections made after a batch was written are listed,
   with their former wordings, in the last section of this file.
 - **How a new item from a file batch enters the ledger** (Ruling 1 of
@@ -11457,6 +11457,108 @@ routing row each, no ledger entry)." Kept here, not in the Counts section, so th
 moves.*
 
 *Batch 37, written 2026-12-14 by the Cowork sitting started on `records/cowork/progress.md` item 1 of its "Next"
+section, model `claude-opus-5-5`.*
+
+## Batch 38 — Academia's delivery of 2026-12-15: its three folders, routed from their reports
+
+**What this batch is.** The routing of the three folders of `C:\s\ms-antigravity\academia chats 2026 12 15\`:
+*Multi-task harmony models comparison*, *Reference target coverage* and *Evans Danny Boy source alignment*. None came
+from a question of `reading_pass/academia_question_queue.md` and none is in the fixed claim format, so each is routed
+from its report's brief section and headings, one row per report, and no re-delivery is asked: the decision of the
+Cowork session of 2026-12-15 from 16:21, under Ruling 1 of
+`records/cowork/rulings/cowork_rulings_2026_12_06_academia_procedure_sitting.md` (`records/cowork/progress.md`, its
+State). Like Batches 27 to 37 it is not a ledger batch: its heading names no research file and it has no new-item
+table. **Procedure only: nothing here changes a specification text or an algorithm.** **Nothing in Academia's files is
+fact here.** The rows below route; they do not admit.
+
+**What was read, and what was not.** Read as staged copies: the coverage report
+(`prioritized-source-selection-gaps.md`) and the Evans report (`evans-danny-boy-comparison.md`) in full; of the
+multi-task report (`multi-task-harmony-comparison.md`), its purpose, its *Decision in brief*, its §1, its §3.2 table
+(for point (c) of its row), its §7 to §9 and its list of headings; and line 78 of `annotated-score-resources-v3.md`, the
+heading of that report's source V03, in the jazz folder Batch 34 routed. Not opened: the three workbooks
+(`method-decision-table.xlsx`, `reference-target-coverage.xlsx`, `evans-danny-boy-source-locators.xlsx`) and the
+Evans folder's two images. Nothing of Academia's was run. No placement below depends on a file that was not opened.
+
+**The folders against their reports [checked: the device's listing of each folder].** None is a git repository, and
+none has a checksum manifest of its own files.
+- *Multi-task.* The report and the workbook it names; no other file.
+- *Coverage.* The report and the workbook it names; no other file.
+- *Evans.* The report, the workbook it names and the two images it embeds; no other file.
+
+**What these reports take from elsewhere [checked unless marked].** All three refer by relative paths of Academia's own
+folder tree (`co-scientist-outputs/…`, `../Discuss - …`), which do not resolve from this delivery's folder. Located by a
+search of file and folder names under `C:\s\ms-antigravity\`:
+- *Multi-task*, its saved evidence S1 to S5: S1 is `academia chats 2026 12 13\Voice facts and harmonic analysis
+  accuracy\ch6-q2\md-ch6-question-2-claims.md`, Batch 37's MD6-Q2 [reading: by the file name]; S2 is
+  `academia_chat_2026-12-11\ch5-q1\md-ch5-question-1-claims.md`, routed by Batch 32 [reading: by the folder name]; S3
+  is `academia_extra_research_2026-12-11\label crosswalk for overlapping harmony scores\methods-and-examples.md`, the
+  crosswalk Batch 33 routed [reading: Batch 34 names it so]; S4 and S5 are
+  `academia_chat_2026_12_04\co-scientist-outputs\calibrated-harmonic-alternatives\question-7-evidence.md` and
+  `…\keyboard-dense-textures\question-5-evidence.md`, among the reports Batch 27 routed [reading: by their names]. The
+  folder S5 also names, *Measurement design for Roman-numeral agreement*, was not found under that name.
+- *Coverage.* Its whole input, `co-scientist-outputs/MusicXML and MuseScore file support/` with
+  `catalog/data/catalog.json`, `catalog/docs/catalog-guide.md` and the 19 MuseScore masters with their source images and
+  preparation records, is not held: no file or folder named `catalog.json`, `catalog-guide…` or *MusicXML and MuseScore
+  file support* stands under `C:\s\ms-antigravity\`, and no tracked file of the MS repository is named `catalog.json` or `catalog-guide…` [checked: `git ls-files`]. So no record
+  of its inventory can be read at a copy we hold.
+- *Evans.* Its one source, Kahr 2009, is held at `academia_extra_research_2026-12-11\Discuss - Build a first jazz
+  harmony benchmark from annotated voicings\reference-reading\Kahr-2009-Clare-Fischer-thesis.pdf`, the copy Batch 34
+  recorded; its SHA-256 is the report's `dc661793…` [checked: `sha256sum` on the device]. The report's *"v3 report §3,
+  V03"* is that folder's `annotated-score-resources-v3.md`, whose V03 is Kahr 2009 [checked: its line 78].
+
+**Whether the multi-task report's primary sources are held [checked: the name search; SHA-256 where stated].** [A]
+AnalysisGNN: `external_documents\analysisgnn_2025_arxiv.pdf`, byte for byte the same as Academia's earlier
+`academia_chat_2026-12-11\ch5-q2\sources\q2-karystinaios-et-al-2025-analysisgnn-arxiv-v1.pdf` [SHA-256]. [B] RNHybrid:
+`external_documents\karystinaios_2026_prediction_collaboration_interactive_symbolic_roman_numeral.pdf`, byte for byte
+the same as `academia_chat_2026_12_09_2\sources\karystinaios-et-al-2026-interactive-analysis-arxiv-v1.pdf` [SHA-256].
+That these are the arXiv v1 files the report pins is read from Academia's own file names. [D] Dilemmadata, [G]
+ChordGNN, [R] RNBert and [U] Uehara and Tojo 2025: each held under `external_documents\` [by name; not hashed]. Not
+held: the code and weights [C], [H], [F] and [M] and the Dilemmadata release tree, except three files of [C] at
+`fd95446` saved under `academia_chat_2026-12-11\ch5-q2\sources\`; no clone of either repository stands under
+`C:\s\MS\tools\dcml\` [checked: listing].
+
+**What the reports hold, by kind [reading].**
+- *Multi-task.* A static audit of two published models and their releases: author-reported figures relayed with page
+  and table, each claim labelled paper, code, saved review or interpretation; Academia's own static checks of the
+  released code (metric definitions, split overlaps, release gates); a conditional recommendation. No model was run;
+  no figure is reproduced.
+- *Coverage.* An inventory of Academia's own catalog and prepared scores against the decisions they could validate:
+  counts of its own (25 scopes; 104 absolute-harmony, 88 Roman-numeral and 14 figured-bass objects), a ranked list of
+  material gaps, six exceptions to contain. No analysis, no adjudication; no master admitted.
+- *Evans.* A source alignment inside one thesis: table rows linked to appendix transcriptions, one printed difference
+  kept, four first-beat note samples. Not an annotation pair, not adjudicated, no licence for redistribution.
+
+**Where each report bears, and contradiction.** Contradiction was judged against these statements, read this sitting:
+of `cowork_derived_specification_measurement_design_2026_12_09.md` (blob `d47c4f2c92…`, the one at `HEAD`
+`e72d1a1b12`), M-S1, M-S9, M-S10, M-S19, M-S24 to its (a) 4, M-S62, M-S63, M-S65 to the first sentences of its (c), and
+M-S71 to its (b); of `FRAMEWORK.md` (blob `f5d7f5bbd6…`), §8.7 and S4's sentence on the multi-task systems (lines 2133
+to 2144); of the L2 specification, the entries beside L2-S4 on the jazz increment (lines 288 to 312); of this file, the
+rows P-GNN0 (a) and (b), S5 (a) and (b), Batch 34's jazz row, Batch 36 and Batch 37's rows. Statements named below that are not
+in this list are marked [heading] where only their first line was read (from a list of the measurement-design file's
+statements), [index] where found with `reading_pass/tools/gen_spec_index.py` (`search` for AnalysisGNN, RNBert,
+ChordGNN, multi-task, jazz, catalog, chord symbol, cadence, mode and admission) and not read, or [relayed] where named
+through an earlier batch. That tool does not index the measurement-design file [checked: `search id:M-S29` matches no
+record]. The reports are Academia's, relayed.
+
+| Report | The question | The answer in one sentence | Sources it rests on, and held | Bears on | Read at | Contradiction |
+|---|---|---|---|---|---|---|
+| Multi-task harmony models | Whether AnalysisGNN and RNHybrid, two multi-task graph models of Roman-numeral analysis by Karystinaios, Hentschel, Neuwirth and Widmer, should change the methods chosen for the analysis, and how much weight their reported results can carry | Keep RNHybrid only as a candidate to test and AnalysisGNN as a design and ablation reference: their reported gains are for whole systems (AnalysisGNN's auxiliary-task bundle +1.0 points DLC Roman numeral and +1.9 AugmentedNet; RNHybrid .576 and .578 blind, against AnalysisGNN's .530 and .516), neither isolates a benefit of voice information or of non-chord-tone prediction, RNHybrid's .831 and .801 are completion with 95 % of the labels supplied, not blind recognition, and the papers' tables cannot be rebuilt from the releases (released Roman-numeral metrics differ from the papers' stated definition, five DLC test pieces stand in the AugmentedNet non-test pool, validation is not grouped by piece after augmentation) | [A] and [B], held; [D], [G], [R] and [U], held; the code and weights, not held but for three files (above); S1 to S5, held (above) | P-GNN0 (a) and (b), the score-graph multitask predictor, a candidate parallel method under `FRAMEWORK.md` §8.7, listed, not admitted; §8.7 with M-S62 (e), admitting a method being a separate ruling that changes the algorithm, and the three routes dormant until a second method is admitted; M-S65 (b), the comparisons' arms, among which neither model is named [reading: from (b)'s list]; `FRAMEWORK.md` S4, multi-task heads excluded as a layer decomposition; M-S19 (c), the split by work after the same music is found across corpora, a derived copy going with its original; M-S24, the six components and the whole label; M-S71, one voice fact compared at a time; M-S44 and M-S45 [heading] for its binary non-chord-tone head; Batch 37's MD6-Q2 row, which S1 is | the ruling that would admit P-GNN0 or another parallel method, not placed in the standing file's plan (its §4); before that, the sitting that next takes up M-S19 (c)'s identification of the same music | none. **Four points** [reading]: (a) its finding that neither paper isolates a voice or non-chord-tone effect agrees with Batch 37's MD6-Q2 row and with M-S71, which takes no prior effect size from the literature; its advice to intervene on each voice fact separately is M-S71 (b)'s *"A fact is compared alone"*; (b) its split findings are instances of what M-S19 (c) guards against, the same music on both sides and augmented copies parted from their originals; M-S19's defense already cites 99 pieces common to the AugmentedNet data and the DLC (MD2-Q5-C18); the five are a figure on another release, not reconciled here; (c) S4's AnalysisGNN figure, *".503 rising to .516"* for attention across every head's logits, matches the report's §3.2 rows *Without logit fusion* .503 and *Full* .516 on DLC Roman numeral [checked: the report's table; the paper not opened]; (d) its recommendation, a conditional test of RNHybrid's blind recipe, is a proposal to admit a candidate parallel method, which §8.7 makes a separate ruling; the gates it names (dependencies, checkpoint, split, metric) are of the kind #19 asks before a tool carries load. Its completion result is a task none of our measurements grades |
+| Reference target coverage | Which decisions of score-based harmonic inference Academia's own reference collection (its catalog of 240 identities and 19 prepared MuseScore masters) can validate, and which material is still needed | Its 19 masters resolve to 25 source scopes (24 distinct) of which none is admitted as analytically valid, and for modes, cadences, non-chord tones, progressions, jazz and pop surfaces and alternative readings it finds the material thin or missing, so it ranks the material needed: an independent analytical review of a small anchor set first, then externally labelled modes and modulations, cadence classes with exact boundaries and non-cadential controls, note-level non-chord-tone and voice roles (the Classical NCT Dataset first, then the Alicante set), named progressions with segment rules, texture-complete jazz and pop labels with a timing rule, and admissible sets of alternative readings | Academia's catalog and masters, not held (above); the published sources behind them, among them Open Music Theory and Jarrett [relayed], and exercises 6.3 and 6.5, which Batch 34's jazz row places in Terefenko's workbook [reading] | M-S1 and M-S9, what may be ground truth (its constructed expectations, `CADENCE-*` and `MODE-*`, are not); M-S10, an annotation's existence not its accuracy; M-S4, M-S7, M-S8, OQ-M2 and OQ-M3 [heading] for modes; M-S27 and M-S28 [heading] for modulation; M-S47 to M-S49 [heading] for cadence and phrase end; OQ-M12 [heading] and M-S44 (d) [relayed: Batch 36] for the two non-chord-tone sets; M-S15 and M-S32 [heading] for alternative readings; rows N-123 and N-124, constructed cases [relayed: Batch 34]; the entries beside L2-S4 on held-out jazz ground truth, for its priority 5; Batch 34's jazz row; S5 (a) | chapter 6's later work on ground-truth material and the act that takes up L2-S4's jazz increment; OQ-M12's sitting for its priority 3 | none. **Four points** [reading]: (a) it keeps an annotation's existence apart from its correctness and admission, as M-S1, M-S9 and M-S10 do, and admits none; (b) its priority 3 names the two sets OQ-M12 weighs and adds no access finding beyond Batch 36's; (c) its cadence gap is in its own collection: our cadence grading (M-S48 and M-S49 [heading]) is against DCML cadence labels on held corpora; (d) none of its inventory can be checked, its inputs not being held; before any statement rests on one of its records or counts, the folder is asked for through the question queue |
+| Evans Danny Boy source alignment | Whether Kahr's published harmonic labels for two Bill Evans performances of *Danny Boy* (bars 12 and 13) can be linked to the written transcriptions they describe closely enough to be checked further as reference targets | Yes, as a bounded source alignment: each performance's table row links to its own appendix transcription (Version 1, 4 April 1962, transcribed by Kahr; Version 2, 14 August 1962, by Neuwirth), one printed difference is kept (Version 1, bar 12: the table's `F7add13` against the appendix's `F9add13`), four first-beat samples are collated, and nothing is admitted, adjudicated or licensed for redistribution | Kahr 2009, held (above); the v3 jazz report's V03 | the entries beside L2-S4: the jazz named increment, its held-out jazz ground truth (D-500) and OI-7's jazz-ground-truth gate [relayed: those entries]; M-S1 and M-S9 (a) and (c), its tune and *Basic Strategy* rows being labels of other texts than the transcriptions; M-S3 [heading], jazz symbols being in neither of the two standards the file knows; M-S32 [heading]; L3-S1 and L3-S5 [index], the chord-symbol vocabulary; OQ-L2-32 [index], the licences the fit pool admits; Batch 34's jazz row (Kahr as V03); S5 (a) | the act that takes up L2-S4's jazz increment; chapter 6's later work on jazz material | none. **Four points** [reading]: (a) its four strata (tune, each performance, *Basic Strategy*) are M-S9 (c)'s case: a label made on a different text grades only that text, and the report keeps them apart; (b) the two versions are different notes, transcribed by different people inside one thesis, so they are not two annotations of one music and form no pair under M-S32; (c) its labels are jazz chord symbols with added and suspended tones, which the first L2 vocabulary carries as chord plus elaborations until the increment lands (the entry beside L2-S4: *"a jazz `Cmaj9` reads as `Cmaj7` with the ninth as an elaboration"*); grading such labels needs the increment's grading convention; (d) no licence is established, so no fit may rest on it (OQ-L2-32 [index]); the labels could enter only as ground truth, since the analysis reads no chord symbols [relayed: the row S5 (b)] |
+
+**What follows from this batch.** No statement is shown wrong, so nothing goes to the next gathered
+specification-edit list as a correction [reading]. No one-sentence answer contradicts a ratified statement among those read, so
+nothing is flagged. The multi-task report is for the ruling that would admit a parallel method, not placed; its split findings
+are for the sitting that next takes up M-S19 (c). The coverage report's inputs are not held; if a sitting comes to rest
+on them, it writes the request into the question queue. The Evans alignment is for the jazz increment. No request to
+Academia arises now. Codex: nothing.
+
+*Former wording of the Counts section's first item, kept (2026-12-15, before Batch 38): its opening read "Batches
+sorted: 37 (" and its last clause ended "Batch 37, Academia's answers to the five chapter 6 voice-leading questions
+routed from their claim tables, one routing row each, no ledger entry)." Kept here, not in the Counts section, so that
+no line above a batch heading moves.*
+
+*Batch 38, written 2026-12-15 by the Cowork sitting started on `records/cowork/progress.md` item 1 of its "Next"
 section, model `claude-opus-5-5`.*
 
 ## Corrections of 2026-12-05, former wordings kept
