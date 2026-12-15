@@ -464,7 +464,7 @@ settled there; see the *Status* below. (was: nothing here; staleness fix shown, 
   related Fonte example of Figure 3.3). The extract does not carry the prototype form of p. 68 nor the finding of
   pp. 78–79 that duration and metric weight play little role; both are used in §7 from the page. Row 17, pp. 180,
   184–185, 223, and row 16, p. 194: agree. The first extracts are not edited here.
-- **Register entry D-479 has no statement at its relocated home.** D-479, LIVE, publishes the phrase-boundary primitive's
+- **Decisions-register entry D-479 has no statement at its relocated home.** D-479, LIVE, publishes the phrase-boundary primitive's
   per-voice and texture boundaries; IC beside S-39 (Ruling 48) relocated D-476 to D-485 to L3; the L3 file names D-478 and
   D-481 and not D-479 [checked by search of the L3 file], while L3-S42 gives the per-voice phrase to the axis. Carried with
   open question 2; not applied. Since settled: by Ruling 1 ("D") of
@@ -572,7 +572,7 @@ back the earlier strengths reach; **(d)** every other candidate as a rival bound
 three weight-free local-change profiles of MP-2 (the per-quantity strengths, each normalised over the working span,
 before weighting), for every notated voice, as facts for any consumer; L3 reads them as fitted terms (Ruling 1 of
 `records/cowork/rulings/cowork_rulings_2026_12_02_melodic_phrase_surface_sitting.md`, "D"). (e) is the home of
-register entry D-479's per-voice half; its texture half, the sum over voices, is L3's. (added 2026-12-02, that ruling) Each boundary,
+decisions-register entry D-479's per-voice half; its texture half, the sum over voices, is L3's. (added 2026-12-02, that ruling) Each boundary,
 principal or rival, carries its strength as its mass, with the establishment status *unvalidated: a strength, not a
 calibrated probability*. The spans of the voice are the stretches between consecutive principal boundaries; they tile
 the voice. **Whole segmentations as rivals, each with one mass, are not published at the baseline** — a bounded gap: it
@@ -669,10 +669,10 @@ interval, which this file has not established among L1's published facts, and th
 - *Source class.* Derived.
 - *Status.* Proposed. **Ratified 2026-12-06**, with the count corrected and the pitch-profile sentence added (Ruling 4 of `records/cowork/rulings/cowork_rulings_2026_12_06_axis_ratification_surface_2_sitting.md`). (was: "Proposed; not ruled.")
 - *Premise.* Time and silence alone still carry boundary evidence in a chordal voice. **False-negative path:** keyboard
-  writing in which the notated voice holds an accompaniment pattern whose rhythm is even; the strengths there are flat and
+  writing in which the notated voice holds an accompaniment pattern whose rhythm is even; the strengths there are featureless and
   no candidate appears, which is the declared loss, not an error.
 - *Falsifier.* CODE. **Observable:** the marks. **Decision rule:** falsified if a strength at a chordal onset uses a
-  pitch interval, or lacks the mark. **Not falsified by:** a flat profile.
+  pitch interval, or lacks the mark. **Not falsified by:** a featureless profile.
 
 ### Melodic-phrase statement MP-6 — the notated flags and the metric class are candidate terms, admitted by measurement
 
@@ -709,7 +709,7 @@ The facts found, each read at its object:
   profile and the notated markers stay, as evidence entering as fitted terms (L3-S9 (i)), not as rules"* [RULED — L3-S8,
   Ruling 1 of the 2026-11-02 phrase-ends record; L3-S9 (i)].
 - That primitive's strength profile is a local-change profile computed **per eligible voice** and summed per onset into
-  a texture strength, and it **exposes both** [FACT — `cowork_phrase_boundary_design.md` §4.3]. Register entry D-479,
+  a texture strength, and it **exposes both** [FACT — `cowork_phrase_boundary_design.md` §4.3]. Decisions-register entry D-479,
   LIVE: *"The boundary cues run per eligible voice and aggregate to the texture, and BOTH the per-voice and the texture
   boundaries are published"* [checked at `DECISIONS.md`]. It was relocated with D-476 to D-485 to the consumer deciding the
   phrase, L3 [RULED — IC beside S-39, Ruling 48]. The L3 file names D-478 and D-481 and not D-479 [checked by search].
@@ -763,7 +763,7 @@ was contested by the sections read, so no extract or paper was re-read.*
   files are dated 2026-09-03 and 2026-11-08, the outgoing design 2026-07-03). No change.
 - **C-5. Where the per-voice strength comes from — the outgoing design's answer to open question 2.** *"VL-E consumes the
   existing primitive rather than re-detecting the cues"* (§3), *"reused, not re-detected"* (§5.4) [checked]. The primitive
-  was then at the former Layer 1.5; its register entries are now L3's (IC beside S-39, Ruling 48). Carried to the
+  was then at the former Layer 1.5; its decisions-register entries are now L3's (IC beside S-39, Ruling 48). Carried to the
   decision surface as the source of one alternative.
 - **C-6. Rivals — agree at the boundary, short at the segmentation.** The outgoing banner requires *"the full ranked
   alternative list with weights"* for every inference output [checked]. MP-3 publishes rival boundaries with mass and
@@ -1058,7 +1058,7 @@ contested by the sections read, so no extract or paper was re-read.*
   sounding pitch over the notated voice, which is later than the outgoing design (2026-07-03). **Found while comparing:**
   shape statement 3 of this file says *"The axis takes the notated voice as its line"*, and its falsifier is met *"if any
   axis fact rests on a line that is not a notated voice"* [checked]; SP-1's lines are, in its own words, *"Neither is a
-  notated voice"* [checked]. So SP-1 as written falsifies shape statement 3. Register entry D-389, LIVE, keeps *"A notated
+  notated voice"* [checked]. So SP-1 as written falsifies shape statement 3. Decisions-register entry D-389, LIVE, keeps *"A notated
   voice is a FACT and an inferred perceptual line is a JUDGMENT"* apart [checked at its row]; SP-1's line is built from
   L1's published facts with nothing inferred [reading], so it is neither of D-389's two types, and D-389 does not forbid
   it; shape statement 3, as worded, does. Neither statement is edited here: which of them gives way is the decision, put
@@ -1089,7 +1089,7 @@ contested by the sections read, so no extract or paper was re-read.*
   list with weights"* [checked]. SP-4 publishes every overlapping match and every one-line and every-second-window rival;
   SP-5 gives each a declared stand-in mass and states that the stand-in does not rank. The shortfall is declared. No
   change.
-- **C-17. The catalogue (open question 5) — answered by the record.** (a) Register entry **D-408**, LIVE, ratified by the
+- **C-17. The catalogue (open question 5) — answered by the record.** (a) Decisions-register entry **D-408**, LIVE, ratified by the
   user 2026-08-03, home `cowork_progression_schema_dictionary.md` §2: *"Voice-leading is a DIFFERENT DIMENSION and is not
   held in the harmonic vocabulary — a schema defined by its voice-leading is present only by its harmonic pattern"*
   [checked at its row]; at its home, the voice-leading is *"held elsewhere (a future voice-leading layer, or a separate

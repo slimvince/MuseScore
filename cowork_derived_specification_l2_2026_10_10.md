@@ -189,7 +189,7 @@ it imposes.**
 - *Premise.* The grading repertoire's published analyses are the population the ceiling is defined
   over. **False-negative path:** a reading no published analysis writes, which a competent analyst
   would. The closure test cannot see it. It is recorded as the test's blind side, and principle #21's
-  point that ground truth is itself an instrument applies.
+  point that ground truth is itself a measurement tool applies.
 - *Falsifier.* CODE. **Observable:** for each annotated span in the grading corpora, whether the
   annotated reading, converted to L2's four fields, is a member of the admitted set. **Decision
   rule:** falsified if any annotated reading is not admissible and is not on a ruled exclusion list
@@ -609,7 +609,7 @@ as L1 publishes them. Its weights are fitted per class, and none is set here.**
 - *Premise.* The three-level gradient holds on this repertoire (tested under OQ-L2-3, as the metric-strength
   record carries it). That is the input contract's own unestablished premise, which it hands to "L2's
   calibration" [RULED — IC beside S-35, Ruling 47]. **False-negative path:** a repertoire whose gradient is
-  flat (continuous Baroque textures). The fitted weights would then be near equal, which the fit shows rather
+  absent (continuous Baroque textures). The fitted weights would then be near equal, which the fit shows rather
   than hides. (was: "The three-level gradient holds on this repertoire."; written at the ratification of face
   (b), cowork_rulings_2026_10_13_l2_face_b_ratification_sitting.md, correction 2)
 - *Falsifier.* CODE. **Observable:** the admitted boundary sets and the boundary term. **Decision
@@ -1977,20 +1977,20 @@ grouping by root being internal to L2 and nothing extra published.**
 **L2-S43. No reading is discarded before the whole working span, context included, has been scored.
 Where two readings have equal candidate scores to the precision computed, both are published with
 equal mass. The principal is chosen between them by a declared, deterministic rule that the
-publication names, and the tie is flagged.**
-- *Defense.* The no-discarding clause is the charter's [RULED — charter, L2 "May not"]. On ties: a tie
+publication names, and the tie-break is flagged.**
+- *Defense.* The no-discarding clause is the charter's [RULED — charter, L2 "May not"]. On tie-breaks: a tie-break
   decided silently by whichever reading the arithmetic happens to reach first would make the published
   principal depend on evaluation order rather than on the music, and would not be reproducible [RULED —
   principle #16, reproducibility]. A
-  flagged tie with a named rule is reproducible and honest. A near-tie within a stated tolerance is
+  flagged tie-break with a named rule is reproducible and honest. A near-tie within a stated tolerance is
   reported as such, not as a win [RULED — principle #17's near-tie rule, applied by analogy to
   published decisions].
-- *Source class.* Given — charter, for no-discarding. Derived, for ties.
+- *Source class.* Given — charter, for no-discarding. Derived, for tie-breaks.
 - *Status.* Settled.
-- *Premise.* Exact ties are rare. **False-negative path:** symmetric passages, such as a bare fifth
-  read as major or minor. Ties are then common, and the tie flag carries the information.
-- *Falsifier.* CODE. **Observable:** the publication at an exact tie. **Decision rule:** falsified if
-  one of two tied readings is absent, or if the tie is not flagged. **Not falsified by:** the principal
+- *Premise.* Exact equalities are rare. **False-negative path:** symmetric passages, such as a bare fifth
+  read as major or minor. Equalities are then common, and the tie-break flag carries the information.
+- *Falsifier.* CODE. **Observable:** the publication at an exact equality. **Decision rule:** falsified if
+  one of two tied readings is absent, or if the tie-break is not flagged. **Not falsified by:** the principal
   being the one the declared rule picks.
 - *Recorded (cowork_rulings_2026_10_05_l2_no_early_discarding_sitting.md, §1b).* Stands as derived —
   recorded by the record as this side's derivation, not ruled; challengeable. "**L2-S43 stands as derived.**
@@ -1998,7 +1998,7 @@ publication names, and the tie is flagged.**
   tractability record. Its tie rule follows from D-565 (LIVE), consistent with D-114 and the silence
   family's Ruling 1." Where "the end" is fixed, see the sub-item beside L2-S36
   (cowork_rulings_2026_10_05_l2_tractability_sitting.md, Ruling 1).
-- *Beside L2-S43 (cowork_rulings_2026_10_05_l2_no_early_discarding_sitting.md, §1b) — the tie order,
+- *Beside L2-S43 (cowork_rulings_2026_10_05_l2_no_early_discarding_sitting.md, §1b) — the tie-break order,
   recorded by the record as this side's derivation and not a ruling; it follows from D-565; written beside
   the statement and not into its bold text.* "L2's declared tie order is D-565's — fewer spans first, then
   the earlier boundary sequence, then a fixed order of the readings' contents."
@@ -2081,7 +2081,7 @@ not decided here.**
 **L2-S45. L2 publishes to L3 the charter's list — the segmentation, the tonality per span, the chord per
 span, the assignments per event, and the rivals with their mass (the per-span rivals of L2-S40 and the
 rival objects and ranked whole readings of L2-S41, each with its mass; the cut-off the effort setting
-sets and the withheld mass per span, L2-S42; the tie flag and the named tie rule of L2-S43; and the
+sets and the withheld mass per span, L2-S42; the tie-break flag and the named tie-break rule of L2-S43; and the
 provenance of D-275) — and, where it computes one, an evidence-class fact about the music, with its
 establishment status, even where no consumer is named. No term value, term weight, partial candidate
 score or other intermediate quantity of L2's own scoring crosses. Every published item carries its
@@ -2235,7 +2235,7 @@ enlargements equals a single fresh run over the final loaded span.**
   input contract gives L1's half of the same invariant [RULED — IC beside S-53, Ruling 46 (ii)].
 - *Source class.* Given — design intent.
 - *Status.* Settled.
-- *Premise.* L2's search is deterministic. L2-S43's tie rule makes it so.
+- *Premise.* L2's search is deterministic. L2-S43's tie-break rule makes it so.
 - *Falsifier.* CODE. **Observable:** the publication after enlargements against a fresh run. **Decision
   rule:** falsified if they differ in any published field; falsified if two runs over the same selection
   with different enlargement steps publish differently, neither stopped by the safety cap; falsified if the

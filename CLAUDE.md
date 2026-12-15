@@ -111,7 +111,9 @@ Corollaries (full text in `docs/rules/guiding_principles.md`): a constrained opt
 alternative; surprises are allowed in explorational runs only (desk-simulate, then read-only probe, then build); a
 derived fact is published once on its producing layer's output, consumers read it; designs are chosen for the best
 inference first, reuse only breaks ties; research claims are labeled FACT / THEORY / CONJECTURE, and an unfetched
-source carries no equation. The order of work is `cowork_engage_arc_plan.md`.
+source carries no equation. The order of work is `ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md`
+§3 (the phases, their order and each phase's closing act); where the work stands is
+`records/cowork/handoff/cowork_rules_and_plan_in_force.md` §4.
 
 ## Read when the task touches it
 
@@ -162,8 +164,8 @@ is verified correct. Bash: append `; echo "exit:$?"` to any command that may fai
 - Every design decision carries its defense at its home; where none is recorded, say "derivation not recorded".
 - Investigate by default; do not ask whether to investigate.
 - Decision surfaces: apply the principles first; where a real choice remains, the whole surface as text first, ending
-  with its question unless it still needs a check after it is presented (then the question in a later turn, after
-  the check); one decision per turn. Full rule: `docs/rules/conventions.md`.
+  with all its questions, which may be answered together, unless it still needs a check after it is presented (then
+  the questions in a later turn, after the check, one decision per turn). Full rule: `docs/rules/conventions.md`.
 - The Cowork side reads working-tree files with the file tools, not shell text utilities.
 - Full conventions, with every ruling: `docs/rules/conventions.md`.
 

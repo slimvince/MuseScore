@@ -4,6 +4,11 @@
 > precision phase. It does not re-derive the fix details — those live in `cowork_structural_integrity_audit.md`
 > (§3 fix-queue, §4 sequencing) and the roadmap (E4/R9, the §6-block dissolution). This document fixes the
 > **order and the principle behind each step**, so the plan is checkable against the principles, not memory.
+>
+> **Superseded for the order of work, 2026-12-15** (R-7 of the measurement-design phase's retrospective; the rulings
+> log, 2026-12-15, 18:52): the order of work is `ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md`
+> §3, and where the work stands is the standing file §4. The governing rule and the two placement rules below are
+> not superseded by this line.
 
 ## The governing rule and the two placement rules
 

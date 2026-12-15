@@ -425,7 +425,7 @@ even though they are on the page.**
   Every L1 computation in §3 is defined without a tonality; the key signature could enter only as a
   tonality proxy, and the clearest way to keep it out is not to read it. The third cadence cue (S-41)
   anchors its candidate tonality on a note, not on the signature, for this reason.
-- *Source class.* Given (charter), sharpened.
+- *Source class.* Given (charter), refined.
 - *Status.* Settled.
 - *Premise.* Premise: no L1 output needs the signature. False-negative path: spelling. Spelled pitch is
   given per note, so L1 never needs the signature to spell a note; if a record file gave only
@@ -506,7 +506,7 @@ mark is derived, not given, and no L1 computation may need it.**
   is not. The Brandenburg file has nine parts each on its own staff; the keyboard files have two
   notational voices per staff [FACT — §6]. §3.6's leading-tone cue is defined over notated voices and
   falls back to "any note" where the voice is not marked (S-46).
-- *Source class.* Given (charter), sharpened.
+- *Source class.* Given (charter), refined.
 - *Status.* Settled.
 - *Premise.* Premise: notated voice is a usable proxy for a line. False-negative path: keyboard
   notation in which one notated voice carries a chord (the chorale file writes soprano and alto as
@@ -862,7 +862,7 @@ points, and the slice between them is a slice.**
   exact change points L1 publishes, its window its own constant, declared provisional until fitted;
   and … a consumer may group near-coincident onsets for its own weighing, but whatever it publishes
   names the grouped onsets by identity and the window it used, and never a merged position as a
-  fact."* *(The same ruling carries the user's general ruling on facts to the register's route; that
+  fact."* *(The same ruling carries the user's general ruling on facts to the decisions register's route; that
   route is not written by this act.)*
 - *Beside S-28 and S-51 (Ruling 55, §3bj) — a boundary depending on a chord, in two layers.* *"At L1
   no boundary depends on a chord, S-28, S-30 and S-51 standing and no chord able to move a change
@@ -968,7 +968,7 @@ a silent slice or a slice whose sounding set consists of events that began befor
   and marked."* *(The same ruling makes a general ruling on principle #12 — that amending a published
   fact so it could be misunderstood is itself a loss of information — and its own words carry that
   "to the register's route as a principle-level ruling"; it is therefore not written here as a clause
-  of this specification. This act writes nothing into any register.)*
+  of this specification. This act writes nothing into the decisions register or the open-items register.)*
 
 **S-33. Slice identity is the set of events (by note identity), not the set of pitch classes and not
 the set of pitches: a unison or octave doubling beginning or ending is a change point, and two slices
@@ -1695,7 +1695,7 @@ and this derivation does not fill it.**
   settled"* (was: *Open (OQ-3)*; Ruling 59, §3bn).
 - *Premise.* Premise: the notated release is the safer default. False-negative path: a pedalled
   arpeggio whose bass leaves the sounding set at its notated release, so that the bass of later slices
-  in the bar is an inner note — S-44's proxy hazard, sharpened. PEDAL-HELD on those change points lets
+  in the bar is an inner note — S-44's proxy hazard, refined. PEDAL-HELD on those change points lets
   L2 see it.
 - *Falsifier.* CODE. Observable: the releases of events inside a pedal span. Decision rule: falsified
   if any differs from the notated release (Ruling 59). *(Formerly "RESIDUAL until ruled; thereafter

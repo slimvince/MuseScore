@@ -251,6 +251,13 @@
   `ratification_surfaces/cowork_perspective_inventory_ratification.md`; the gap it closed was
   tracked at `OPEN_ITEMS.md` OI-298.
   *(★ ARCHIVED 2026-11-29 → `CLAUDE_ARCHIVE.md`, M5-6 — history: the former text of this note, recorded 2026-08-03 at phase 1u, one wave before the D-439 ratification.)*
+  **★ A SPECIFICATION CITES ANOTHER PASSAGE BY ITS IDENTIFIER, NOT BY LINE NUMBERS (R-5 of the measurement-design
+  phase's retrospective; the rulings log, 2026-12-15, 18:52).** In specification text, a reference to another passage
+  names its statement or question identifier (L3-S17, M-S52 (d), DP-P, OQ-M21). Line numbers stand only inside a
+  *[checked: …]* label, as the record of where a passage was read at a named blob, and are not re-aimed when the file
+  changes; a gathered list carries no re-aim of such a label. *Why:* each edit above a cited line made such a
+  citation wrong until it was re-aimed, and four runs of that phase reported such drift. D-639 already puts a stale
+  anchor outside the documentation-sync half, and D-307 already forbids citing code by line number.
 
 - **MAKE IT WORK FIRST; COMPROMISE ON PERFORMANCE ONLY IF PERFORMANCE PROVES TO BE A PROBLEM
   (user-directed, 2026-07-28, at the analysis-cost session).** Getting the inference right comes
@@ -346,7 +353,10 @@
      QUESTION (D-249)**, self-contained, **every identifier re-explained from scratch** (2026-08-15).
      A surface that still needs a check after it is presented says so at its top, and its choice
      question goes in a **SEPARATE, LATER turn**, after that check; a surface that needs no such check
-     ends with its question (2026-12-14, 16:52 and 16:53). **ONE DECISION PER TURN** (2026-08-21). **No multiple-choice widget** (2026-09-04). **A decision
+     ends with ALL its questions, each with its recommendation, and the user may answer them together
+     (2026-12-14, 16:52 and 16:53; R-3, 2026-12-15, 18:52). **ONE DECISION PER TURN** (2026-08-21) holds for
+     questions put after a check, and for any question the user asks to take alone. **No multiple-choice widget**
+     (2026-09-04). **A decision
      answered blind is voidable** (D-249).
   7. **IT IS WRITTEN IN PLAIN, UNCOMPRESSED ORDINARY ENGLISH**, reasoning on the page rather than
      summarising a reasoning that happened elsewhere, with no vocabulary invented for the occasion,
@@ -414,6 +424,14 @@
   file tools on 2026-08-08 and all reproduced — recorded so the outcome is not mistaken for
   the defense; "it happened to be right" is the argument the never-work-from-memory rule
   already rejects.
+  **★ THE COWORK SIDE'S CONTAINER COPIES ARE OUTSIDE THE RULE (R-6 of the measurement-design phase's retrospective;
+  the rulings log, 2026-12-15, 18:52; a narrowing of the sandbox clause above, ruled 2026-08-09).** The mount this
+  rule guards against is, in today's setup, the device shell's view of the working tree. A file the Cowork side has
+  staged into its container is a copy taken at one moment, which the Read tool and a shell utility read from the same
+  container file. So shell text utilities may read container files (staged copies and the session's own scratch
+  files) and git object output. Working-tree files on the computer are still read only as staged copies, never with a
+  shell text utility in the device shell, and a slip of that is still recorded and classed. A staged copy is staged
+  again before anything is derived from it if the file on the computer may have changed.
 
 - **INVESTIGATE BY DEFAULT; NEVER ASK THE USER WHETHER TO INVESTIGATE OR PROCEED (user mandate
   2026-06-14; homed here 2026-08-02 from `records/cowork/handoff/cowork_handoff.md`, `OPEN_ITEMS.md` OI-266).** Wherever a

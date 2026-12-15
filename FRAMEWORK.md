@@ -79,8 +79,7 @@ Five words carry more than one plausible reading and are therefore used in exact
 throughout: ***tonality*** is used for what is commonly called *the key*, and the bare word *key* is
 not used at all; ***bar*** is the metric unit and *measure* is never used for it; ***score*** means a
 musical score and never a number; ***note*** means a pitch event and never a remark; ***instrument***
-means a violin and never a measurement tool, except in §10 where the measurement sense is written out
-in full as *measurement instrument*.
+means a violin and never a measurement tool.
 
 | Term | Definition |
 |---|---|
@@ -194,7 +193,7 @@ dropped, unless the exclusion is recomputable from what is kept.
 
 **C-6 — No design may carry load on a checkable but unchecked causal claim about our own system.**
 
-**C-7 — An instrument is trusted only after being positively established, never because it is merely
+**C-7 — A measurement tool is trusted only after being positively established, never because it is merely
 unfalsified.** This binds the ground truth itself: the accuracy of ground truth is a measured
 quantity, and **for this repertoire it has not been measured and nothing published states it.**
 
@@ -314,7 +313,7 @@ Four questions are entangled, and the entanglement is established rather than as
   as a regular neighbor."* [FACT — read at the object in a chorale analysis file.] Published work
   measures the coupling in both directions: adding a chord-tone head to a multi-task analyser raises
   the Roman numeral from .506 to .516 and cadence from .532 to .558, and its authors state that
-  knowing which notes are structurally relevant sharpens the harmonic analysis while harmonic context
+  knowing which notes are structurally relevant makes the harmonic analysis more precise while harmonic context
   in turn helps distinguish chord tones from embellishments. [FACT.]
 - **Chord ↔ tonality.** Estimating chord and tonality separately rather than jointly was measured to
   cost about 2 points of chord accuracy and about 5 points of tonality accuracy over 174 pieces.
@@ -535,7 +534,7 @@ read Temperley 2009 at the object and returned a DIVERGES verdict on this value,
 but its Table 1 attaches 71.5% to the level ABOVE the tactus, the tactus row itself reads 22.3%, and
 level 1 is not the lowest level that model carries. The clause as written was therefore false at the
 paper it cites and its `[FACT]` label unearned, which is what #1 and the theory-grounding corollary
-reach. **The design point is untouched and its ground is sharpened:** a monotone gradient across
+reach. **The design point is untouched and its ground is strengthened:** a monotone gradient across
 three metrical levels is stronger evidence that metric strength constrains where harmonies change
 than a single contrast between two. **The second half of the sentence — the six-point ablation —
 verified exactly at its own primary and is unchanged.** *Option B of that surface was DECLINED: a
@@ -573,7 +572,7 @@ circular.
     fall and not only in the label**;
   - and with the rivals, the further items L2-S45 of the L2 specification lists: the **rival objects** that cover
     several consecutive spans and the ranked **whole readings**, each with its mass (L2-S41); the cut-off and the
-    **withheld mass** per span (L2-S42); the **tie flag** with its named rule (L2-S43); and the provenance of
+    **withheld mass** per span (L2-S42); the **tie-break flag** with its named rule (L2-S43); and the provenance of
     D-275.
 - **May not:** answer a question outside that sentence; consume a fact no layer has published; or
   discard a rival before the whole sequence of spans has been scored. The last is C45's first reading
@@ -1013,7 +1012,7 @@ argued rather than asserted:
 
 **8.5 Determinism.** Two readings that score exactly equally are resolved by a declared total order, so
 that the committed output does not depend on the floating-point library of the machine that ran it.
-Exact score ties between candidate readings are real, not a theoretical concern.
+Exactly equal candidate scores between candidate readings are real, not a theoretical concern.
 
 **8.6 What is not evidence.** No user-written analytical content — chord symbols, Roman numerals,
 function, cadence or tonality annotations — enters the analysis in any storage form (§3.1).
@@ -1163,7 +1162,7 @@ made under carry with it. In one published segment-then-label system, whose chor
 harmonic context only through a single tie-breaking rule for the resolution of diminished seventh
 chords, the segmentation for the labeling experiment was taken from the positions of the chord
 labels in the answer key, and every labeling error on every excerpt of the corpus was then examined
-and classified, to understand what error remains when full tie breaking is enabled. The authors
+and classified, to understand what error remains when full tie-breaking is enabled. The authors
 report that perfect tie-breaking between equally-scoring labels would eliminate three of those error
 classes — 26% of the errors — and they call that the maximum improvement improved tie-breaking can
 give. For the rest they name a different cause or a different remedy class by class: an incomplete
@@ -1296,7 +1295,7 @@ annotation standards, resolving it only by replacing every instance with a neutr
 three readings are different theoretical claims about the same notes, not three spellings of one claim.
 **A framework that picked one silently would be deciding a question of theory on no evidence.** *(Stage
 two established that this project's own layer specifications do not state the answer either: they state
-that the sonority is functionally folded into the dominant's approach and never registers as a tonic
+that the sonority is functionally folded into the dominant's approach and never counts as a tonic
 arrival, and that a published convention is followed for such variants generally — but no document
 states which label is emitted. Appendix A item 4.)*
 
@@ -1304,7 +1303,7 @@ states which label is emitted. Appendix A item 4.)*
 
 **DP-O — Does the framework commit to a hierarchical reading of harmony?**
 **NONE CHOSEN — underived: open, and deliberately not foreclosed.** For it: a recursive grammar
-represents something a flat sequence cannot — the same surface chords functioning simultaneously as a
+represents something an unnested sequence cannot — the same surface chords functioning simultaneously as a
 tonic phrase in one tonality and a dominant phrase in another — with tree accuracy 45.95% against
 39.43% for a non-transposition-tied grammar and under 10% for a right-branching baseline (Harasim and
 colleagues). Against it: tree models are harder to optimize and performed at most as well as, and often
@@ -1426,7 +1425,7 @@ coverage — whether the framework has a home for each statement.
 
 No measurement is designed, scoped or run here. In particular the three ground-truth exemplars are
 **exemplars and never a corpus**: no rate, no count and no proportion is taken from three pieces, and a
-statement resting on one would be exactly the unestablished instrument C-7 forbids.
+statement resting on one would be exactly the unestablished measurement tool C-7 forbids.
 
 ---
 
@@ -1508,13 +1507,13 @@ that reason.
 Nothing in this document rests on a profile form; a detail specification of L2 that comes to rest on one
 will be defending a factor form from secondary descriptions, and must say so.
 
-**R-9 — A named source in the register is not the paper in the folder.** The file whose name records the
-one paper in the register whose subject is the ceiling that annotation disagreement imposes on chord
+**R-9 — A named source in the citation register is not the paper in the folder.** The file whose name records the
+one paper in the citation register whose subject is the ceiling that annotation disagreement imposes on chord
 estimation **contains a different paper entirely** — an ISMIR paper on electric-guitar playing-technique
-detection. [FACT — established by opening it.] The register marks that row as holding a local copy, and
-the reachability verdict was taken against the register's rows rather than against the files.
+detection. [FACT — established by opening it.] The citation register marks that row as holding a local copy, and
+the reachability verdict was taken against the citation register's rows rather than against the files.
 **Consequence, stated narrowly:** that paper was not read, and every statement here about the annotation
-ceiling rests instead on three other sources. **Consequence for the register:** at least one *Local ✓*
+ceiling rests instead on three other sources. **Consequence for the citation register:** at least one *Local ✓*
 row is false at the object, and no sweep has established how many others are.
 
 **R-10 — The #18 exposure carried by this arrangement is not discharged.** A framework document authored
@@ -1541,12 +1540,12 @@ designed for an implementation-blind session, and a brief for that arrangement w
 On 2026-08-28 the user ruled that arrangement away: the deriving session may read this project's own
 material. What replaced blindness as the guard is the two-stage order — derive from outside and write it
 down, *then* read ours and revise on the record — together with the incumbency rule. **The order is the
-instrument, and the record of what it produced is Appendix A.**
+check, and the record of what it produced is Appendix A.**
 
 **A correction of record made in passing, and bounded.** The empirical findings ledger and the session
 brief both cite a lettered clause (a) of the decision-neutrality corollary as stating that reuse counts
 only as carried-forward establishment and never as sunk cost. **That lettered clause is not present at
-the home the citations name**; that home carries a one-line register entry and a provenance sentence,
+the home the citations name**; that home carries a one-line decisions-register entry and a provenance sentence,
 and the fuller statement is delegated to a further document, **which this session did not open**.
 Recorded as an unverified citation, not as a false one: what is established here is only that the clause
 could not be read where it was cited.
@@ -1627,7 +1626,7 @@ state its decomposition, and recent work not yet indexed under these terms.
 ## A.1 — The first-stage draft
 
 **Appendix B, whole and unedited.** It was written complete before `ARCHITECTURE.md`, any per-layer
-design document, `docs/scoring_model.md`, either register, `CLAUDE.md`, `cowork_target_architecture.md`
+design document, `docs/scoring_model.md`, the decisions register, the open-items register, `CLAUDE.md`, `cowork_target_architecture.md`
 or any source file was opened. **It has not been edited since stage two opened and will not be.**
 
 **★ Its placement is the one item the rulings of 2026-08-28 leave open** — a section of this document,
@@ -1708,7 +1707,7 @@ where carried forward, what evidence would be needed to reach it independently.
 | 11 | A rule that admits candidates to the search bounds every ceiling claim | **Reached at stage one on the evidence** (ledger C45's first reading, made operational in L2's charter), and found to be a live open row here. |
 | 12 | The fact layers are style-agnostic; style lives only in calibration, never in structure | **CARRIED FORWARD at stage two.** *To reach it independently:* evidence that one structure serves two idioms with only its calibration differing — a measurement over two idioms with a shared structure. Not in the sources stage one was entitled to. |
 | 13 | Cost scales with the working span; re-analysis is incremental; the working span is extensible | **CARRIED FORWARD at stage two.** *To reach it independently:* it is a product requirement about very large scores and about editing, and **no published research source states it.** This is the clearest case in the record of something a derivation from the literature and the ground truth cannot reach. |
-| 14 | Exact score ties are real and are resolved by a declared total order, so output does not depend on the machine's floating-point library | **CARRIED FORWARD at stage two — and it was available at stage one and missed.** The ratified factorization, a stage-one source, states it. Recorded as a miss rather than as a gap in the sources. |
+| 14 | Exactly equal candidate scores are real and are resolved by a declared total order, so output does not depend on the machine's floating-point library | **CARRIED FORWARD at stage two — and it was available at stage one and missed.** The ratified factorization, a stage-one source, states it. Recorded as a miss rather than as a gap in the sources. |
 | 15 | Every confidence crossing a layer boundary is bounded, class-declared and named to its decision | **CARRIED FORWARD at stage two.** *To reach it independently:* the argument is available from first principles — an unbounded score and a ranking margin are not comparable quantities — and stage one had the materials for it and did not make it. |
 
 ## A.4 — Where the derived answer DIFFERS from what this project already has
@@ -1720,7 +1719,7 @@ prose.**
 The derived framework takes tonality, harmonic boundary, chord-tone assignment and chord identity as
 **one decision**. The canonical architecture document's own text describes three decision layers in
 sequence — tonality, then chord, then function — with a forward-only contract and two scoped escapes.
-**But the register records the forward-only entry as SUPERSEDED by the entry that tonality, mode and
+**But the decisions register records the forward-only entry as SUPERSEDED by the entry that tonality, mode and
 chord are inferred by one joint decode**, that decode is the production inference on both surfaces, and
 the conflict between the two positions was put to the user and ruled: the finding that a global
 cross-layer search is inert stands for what it tested — cycling and re-ranking over per-layer candidate
@@ -1837,7 +1836,7 @@ noted at change 3.**
 9. **§10.3 was added** — what the placement test now measures, and that with an informed author it can
    speak to coverage and no longer to independence.
 10. **R-9 was promoted** from a note about the sources into a risk, with its consequence for the
-    citation register stated. *Reason:* the register consequence — that at least one *local copy held*
+    citation register stated. *Reason:* the citation-register consequence — that at least one *local copy held*
     row is false at the object, and no sweep has established how many others are — is not visible while
     the finding is read only as a note about one paper.
 11. **The correction of record at §13 was added.** *Reason:* found in stage two, and bounded — what is
@@ -1892,12 +1891,12 @@ rests on it.
 
 - **One session, 2026-08-28**, the date **established at the user's machine** and not asserted from
   this session's environment.
-- **Stage one read:** fifty-eight research PDFs (each at least to abstract and method), two register
+- **Stage one read:** fifty-eight research PDFs (each at least to abstract and method), two citation-register
   files in the research folder, the reachability report, the empirical findings ledger, the ratified
   factorization, the phase-constraints document, the phase-definition surface, the writing-standards
   document, the target-document-structure note, six ground-truth exemplar files, one score file.
 - **Stage two read:** the named parts of `ARCHITECTURE.md`, eleven per-layer and cross-layer design
-  documents, two registers by targeted read, the target-architecture document's two contract
+  documents, the decisions register and the open-items register by targeted read, the target-architecture document's two contract
   statements, one section of the scoring model, and the cited guiding principles.
 - **Produced:** this document — one decomposition; an input contract, two working layers and a read-off
   layer, plus a second axis; three named non-layers; six boundary contracts; seventeen design points of

@@ -87,17 +87,15 @@
     documentation change in which no real choice remains is made and reported, not put to the user as a surface; this is
     step 2 of the decision-surface order in `docs/rules/conventions.md` (its lines 314 to 319) applied, so that file is
     not changed. The full form of that order's steps 3 to 6 (all alternatives, the three grounds, a recommendation, one
-    decision per turn) stays for algorithm decisions and for anything the user names; item 9's standing reads are one he
-    named (ruling 5 of 2026-11-27). For a real choice that changes no algorithm and that he has not named, the short
-    form: every alternative with one line on each of the three grounds, and a recommendation; one decision per turn
-    (the rulings log, 2026-12-09, 08:10). **For both forms**, a surface that needs no check after it is presented ends
-    with its question, and the user answers it directly; one that still needs a check after it is presented says so at
-    its top, and its question comes alone in a later turn, after that check (the rulings log, 2026-12-14, 16:52 for
-    the short form and 16:53 for the full form; this replaces *"the question alone in a later turn"* in both forms,
-    and `docs/rules/conventions.md` and `CLAUDE.md` were brought into line the same day). **Amended by R-3** of the
-    measurement-design phase's retrospective (the rulings log, 2026-12-15, 18:52): a surface with several questions that
-    needs no check after it is presented ends with all of them, and they may be answered together; its wording here and
-    at the other two homes comes with the next gathered list.
+    decision per turn where the questions come after a check) stays for algorithm decisions and for anything the user
+    names; item 9's standing reads are one he named (ruling 5 of 2026-11-27). For a real choice that changes no
+    algorithm and that he has not named, the short form: every alternative with one line on each of the three grounds,
+    and a recommendation; one decision per turn where the questions come after a check (the rulings log, 2026-12-09,
+    08:10). **For both forms**, a surface that needs no check after it is presented ends with all its questions, each
+    with its recommendation; the user may answer any or all of them together, or say *as recommended*, and a question
+    he wants to take alone is then put alone. A surface that still needs a check after it is presented says so at its
+    top, and its questions come in a later turn, after that check, one decision per turn (the rulings log, 2026-12-14,
+    16:52 and 16:53; R-3 of the measurement-design phase's retrospective, 2026-12-15, 18:52).
 23. **Model routing** (R8 of the same surface, adopted with the same ruling). Opus (`claude-opus-5-5`) for design,
     derivation and decisions; Claude Code with Sonnet, or Codex with Sol 6.2 (the user's words of 2026-12-03: *"For
     mechanical work Sol 6.2 is sufficient"*), for mechanical batches; paper reading by a subagent that returns a short
@@ -110,8 +108,8 @@
     scripts run by the writer; a check that needs judgment goes to a fresh subagent or new session given only the
     artifact and the question; the labels [checked], [relayed] and [reading] are kept only on claims that carry a
     decision. The whole-file convention checker (the retrospective's P-4) stays held; a check of an edit list's added
-    text is adopted as R-1 of the measurement-design phase's retrospective (the rulings log, 2026-12-15, 18:52), its
-    script and wording to come with the next gathered list.
+    text is adopted as R-1 of the measurement-design phase's retrospective (the rulings log, 2026-12-15, 18:52),
+    written as §2 item 9.
 25. **Rules enforced by hook or guard** (R9; the rulings log, 2026-12-09, 08:05). The working-tree read rule is the
     armed hook `tools/audit/shell_read_guard.py`, checked by `tools/audit/guard_armed_check.py`. The push ban toward
     `musescore/MuseScore` (`docs/rules/local_patches.md`) is enforced by `pushurl = disabled` for the `upstream` remote
@@ -167,6 +165,13 @@ Rules of the user's that stand in his saved preferences, in `CLAUDE.md` (with `d
 8. **A dispatch's checks are the guard's live checks only:** a tool listed under `historical_records` in
    `tools/audit/guard_state.json` is never run as a live check, and its artifact is frozen (entry 1589 §2; the
    retrospective's P-1). *P-2's mechanism is held under item 20 of §1.*
+9. **Added text is checked by a script before the user sees it** (R-1 of the measurement-design phase's
+   retrospective; the rulings log, 2026-12-15, 18:52). The sitting that writes a wordings surface or an edit list runs
+   `records/cowork/edit_lists/added_text_check.py` over the text the surface or list adds. The script prints each
+   British spelling and each bare use of a word of the known-collisions list (`docs/rules/conventions.md` lines 50 to
+   59), and the writer either qualifies each hit or records it as musical. The script uses the form rules of
+   `records/cowork/reserved_words/remaining_words_count.py` (one path, #6) and is checked once against a hand search
+   before it is used (#19). Existing text is not checked; the whole-file checker stays held (§1 item 24).
 
 ## 3. The algorithm, as currently decided
 

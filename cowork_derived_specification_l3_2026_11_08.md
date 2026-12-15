@@ -597,7 +597,7 @@ piece, with its capacity declared before the fit, on licence-clear music only. N
   optimiser recovers almost none of the gain (0.48) [FACT (relayed, 08) — Hamanaka et al. 2013, Table
   8.4, p. 230]. Hand tuning on graded music is the antipattern principle #20 forbids. One published
   cadence detector warns that its own earlier hand-coded rules *"may have resulted in overfitting"*
-  [FACT (relayed, 08) — Bigo et al. 2018, §4.4]. Ground truth is itself an instrument [RULED — pack
+  [FACT (relayed, 08) — Bigo et al. 2018, §4.4]. Ground truth is itself a measurement tool [RULED — pack
   principle #21]. The only published two-annotator agreement relayed here covers fermata events in the
   Bach chorales on a composite token, with the author as one of the two annotators [FACT (relayed, 08)
   — de Clercq, pp. 195–196]. It is no ceiling for phrase ends in this repertoire.
@@ -1411,7 +1411,7 @@ is fitted and established on held-out music. *Provisional* is carried by anythin
 weight, a stand-in value or a provisional input. Until L3-S14's fit exists, every L3 decision, and every
 fact read at a position an L3 decision fixes, is provisional.**
 - *Defense.* IC-L1's scheme distinguishes notated, computed and provisional, and forbids a consumer
-  from putting a provisional item under load [RULED — IC-L1 S-52]. An instrument or recorded value is
+  from putting a provisional item under load [RULED — IC-L1 S-52]. A measurement tool or recorded value is
   trusted only after it is positively established [RULED — pack principle #19]. A view cannot be
   better established than what it reads [CONJECTURE — elementary: a function of an unestablished input
   is unestablished]. The cadence is read at a phrase end that L3 decides (L3-S15), so its status
@@ -1510,19 +1510,19 @@ unpublished readings and the L3 readings withheld given L2's published ones.** (
 
 - Research. Confirmation: I-05, N-91 (a). Measurement input: S7.
 
-**L3-S36. Where two L3 readings tie to the precision computed, both are published with equal mass. The
+**L3-S36. Where two L3 readings are equal to the precision computed, both are published with equal mass. The
 principal is chosen between them by a declared, deterministic order that the publication names, and the
-tie is flagged.**
-- *Defense.* A tie broken by evaluation order makes the result depend on the arithmetic rather than
+tie-break is flagged.**
+- *Defense.* A tie-break by evaluation order makes the result depend on the arithmetic rather than
   the music, and is not reproducible [RULED — pack principle #16]. IC-L2 fixes the same rule for L2
-  [RULED — L2-S43], and L3's views inherit L2's tie flag where they are read off a tied reading.
+  [RULED — L2-S43], and L3's views inherit L2's tie-break flag where they are read off a tied reading.
 - *Source class.* Derived (inside principle #16 and L2-S43's form, which are given).
 - *Status.* Settled. The order itself (for example, fewer phrase units first, then the earlier
   boundary sequence) is a declaration for the build, not decided here.
-- *Premise.* Exact ties are rare. **False-negative path:** symmetric passages. The flag then carries
+- *Premise.* Exact equalities are rare. **False-negative path:** symmetric passages. The flag then carries
   the information.
-- *Falsifier.* CODE. **Observable:** the publication at an exact tie. **Decision rule:** falsified if a
-  tied reading is absent or the tie is not flagged. **Not falsified by:** the principal being the one
+- *Falsifier.* CODE. **Observable:** the publication at an exact equality. **Decision rule:** falsified if a
+  tied reading is absent or the tie-break is not flagged. **Not falsified by:** the principal being the one
   the declared order picks.
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_mass_and_status_sitting.md, Ruling 2).* Stands as derived.
   > L3-S32, L3-S33, L3-S34 and L3-S36 as derived
@@ -1651,7 +1651,7 @@ equals a single fresh run over the final span and the edited record.**
 - *Defense.* *"The result after any sequence of extensions must equal a single fresh run over the final
   loaded span"* [RULED — D-264 as relayed in L2-S48]. L2 meets it (L2-S48) and L3's inputs are L2's
   publication plus L0 and L1, which meet it too [RULED — IC-L1 beside S-53, Ruling 46 (ii)]. L3-S36's
-  tie order removes the one remaining source of nondeterminism.
+  tie-break order removes the one remaining source of nondeterminism.
 - *Source class.* Given — design intent as relayed by IC-L2. Derived (its application to L3).
 - *Status.* Settled.
 - *Premise.* L3's model is a function of its inputs. **False-negative path:** none known.
@@ -1879,7 +1879,7 @@ which L3-S6, L3-S18 and L3-S20 touch, are the charter's own open questions and a
 > a key area is a maximal run of consecutive spans of L2's segmentation sharing one tonality in L2's principal reading, closed and a new one opened at every change of tonality; it decides nothing beyond L2's reading. Each rival whole reading L2 publishes gives its own sequence of key areas, carrying whatever L2 publishes for that reading (this side's proposal, put with A and ruled with it).
 
 - *Beside K2 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_key_areas_sitting.md, Ruling 2).*
-  > **What this supersedes, stated exactly:** **D-472** — key areas are not formed by its smoothing pass; a key area closes at every change of tonality in L2's principal reading. As that record states, D-472 is not edited at its home (`ARCHITECTURE.md`); its register status, decided against by Ruling 2, is for the register's own route.
+  > **What this supersedes, stated exactly:** **D-472** — key areas are not formed by its smoothing pass; a key area closes at every change of tonality in L2's principal reading. As that record states, D-472 is not edited at its home (`ARCHITECTURE.md`); its decisions-register status, decided against by Ruling 2, is for the decisions register's own route.
 
 ### Added — records/cowork/rulings/cowork_rulings_2026_11_04_l3_display_sitting.md, Ruling 1, part A
 

@@ -72,7 +72,7 @@
 > N-197, N-210 among them); `FRAMEWORK.md` §10 and DP-P (lines 1267 to 1374); principles #20, #21 and #24 in
 > `docs/rules/guiding_principles.md`; L2-S38, L2-S40 and L2-S44 of the L2 specification; and
 > `EMPIRICAL_FINDINGS_LEDGER.md` at the entries cited. **Declared:** to read decisions-register entries D-352 and
-> D-271, which L2-S38 cites, their register rows in `DECISIONS.md` and their homes were opened: §10 of
+> D-271, which L2-S38 cites, their decisions-register rows in `DECISIONS.md` and their homes were opened: §10 of
 > `cowork_layer3_keymode_design.md` (lines 333 to 343, D-352's words) and the capacity-budget section of
 > `cowork_prefit_gates.md` (lines 62 to 100), which is part of today's fit design. D-352's words are used as L2-S38
 > uses them; nothing from the pre-fit gates is used as a reason, and §C2.4 item 5 compares it.
@@ -769,7 +769,7 @@ credited, and agreement with the annotation's main reading is published beside i
   one in advance and states the rule (M-S3 (e)).
 - *Defense.* (b) That any recorded reading is an acceptable answer is ruled: L2-S38 *"treats every recorded analyst
   variant as an acceptable answer"*, with the defense that *"the grading bar counts any recorded reading as defensible
-  [RULED — D-352]"* [checked at L2-S38; relayed: D-352's register row and its home were read for its words, which are a
+  [RULED — D-352]"* [checked at L2-S38; relayed: D-352's decisions-register row and its home were read for its words, which are a
   bar for the key and mode, here applied to every axis as L2-S38 applies it]. A fit that rewards a reading the grading
   would call wrong pushes the weights away from a reading the grading accepts (L2-S38's defense), so the grading and the
   fit must credit the same set (M-S20). Micchi, Gotham and Giraud say several readings are often equally viable and
@@ -1375,7 +1375,7 @@ published beside.**
 - (b) *Matching.* Each change of either side is matched to at most one change of the other, within the tolerance. Of
   all the matchings that meet this, the one taken has the largest number of matched pairs; among those, the largest
   number of hits; among those, the smallest sum of the distances between the two changes of each pair, each distance as
-  the statement that uses this matching defines it; and a tie that remains is broken by an order fixed in advance and
+  the statement that uses this matching defines it; and an equality that remains is resolved by an order fixed in advance and
   pinned with the measurement tool (#16). (Amended 2026-12-13, 13:15, the rulings log, question 1 of chapter 5's
   third-portion surface, "A2"; its derivation is that surface's §1. *Former wording of this sentence, kept:* "Each
   change of either side is matched to at most one change of the other, nearest first in notated time, within the
@@ -2915,7 +2915,7 @@ over duration, by recall and precision; precision only against a standard read a
   [reading]. These moments are M-S26's class, and the values are published over it, strict and acceptable. *Which
   reading the acceptable values take*, at a contested moment and at a cadential six-four, for each value apart: the main
   reading if that value fully meets it there; else, of the other credited readings the value fully meets, the one with
-  the greatest marked-tone duration there, ties going to the annotation's order and the added reading of L2-S29 last;
+  the greatest marked-tone duration there, tie-breaks going to the annotation's order and the added reading of L2-S29 last;
   else the main reading. Recall fully meets a reading every marked tone of which is matched by an elaborated tone;
   precision, a reading that marks every marked tone of the analysis, so that for precision every fully met reading gives
   the same value [reading: the order is fixed here, before any value is computed (#20)]. A reading met only in some of
@@ -3269,7 +3269,7 @@ three tolerances and signed offsets beside; the units of the analysis's phrase r
   pinned for each corpus that writes it (M-S3 (e)) [reading; the ABC paper places it at its chord, MD5-Q3-C65].
   RomanText: a `||` that M-S3 (e) reads as a phrase boundary is one boundary, one annotated position in M-S28 (b)'s
   matching. Its distance is measured to the analysis's phrase end at the onset of the last chord before it or to the
-  phrase beginning at the onset of the first chord after it, and it is matched once; where the matching leaves a tie
+  phrase beginning at the onset of the first chord after it, and it is matched once; where the matching leaves an equality
   between the two, the phrase end is taken, and an elided position of the analysis, being one position, is matched
   once [reading]. (Reworded 2026-12-13, 13:15, the rulings log, question 1, a follow-on of M-S28 (b)'s amendment;
   documentation only. *Former wording, kept:* "matched by an analysis phrase end at the onset of the last chord before
@@ -3567,7 +3567,7 @@ L3-S24's naming scheme is chosen.**
   is taken as half-open, as a slice is: it holds the instant of its opening barline and not that of its closing one, so
   a boundary on a barline lies in the measure that begins there (finding 9 of the second reader, §C5.18); *within one
   bar* therefore means inside the measure or the one adjacent to it, unlike M-S47's one-bar distance, which is measured
-  from a point. M-S28 (b)'s matching uses that distance here, and a tie that remains is broken by the order M-S28 (b) pins,
+  from a point. M-S28 (b)'s matching uses that distance here, and an equality that remains is resolved by the order M-S28 (b) pins,
   which here takes the earlier boundary (reworded 2026-12-13, 13:15; *former wording, kept:* "Nearest first is by
   that distance, the earlier boundary taken at equal distances."). A boundary of an outer
   section is a boundary at every inner level (L3-S22); the level published for a match is the outermost level at which
@@ -3593,7 +3593,7 @@ L3-S24's naming scheme is chosen.**
   reported apart (MD5-Q3-C23, C24) [relayed], and the top level of a structure annotation within one bar (MD5-Q3-C21)
   [relayed]; the measure is the finest grain the line itself states. Hierarchies are scored per level or with the levels
   pooled (MD5-Q3-C14, C21, C27), or by a tree edit distance (MD5-Q3-C30); a `Form:` line carries no level of its own, the
-  paper listing names of different levels as lines of one kind [checked: p. 5], so the annotation is read flat and the
+  paper listing names of different levels as lines of one kind [checked: p. 5], so the annotation is read as one level and the
   analysis's levels are matched pooled, each match's level published [reading].
 - *Source class.* Derived.
 - *Status.* Derived; checked by two fresh readers (§C5.18); ratified (the rulings log, 2026-12-11, 21:08).
@@ -3957,7 +3957,7 @@ analysis; neither standard's label writes it as a fact of its own.**
   2027; L2's §0, *Boundary*, line 54]. L3-S30 publishes with such a boundary the tonality class as at any other, and the other four with a named reason
   (OQ-M27, answered on 2026-12-15, 17:09): a silent span has no chord (L2-S44; L3-S5 (iii) [checked: L3 file lines
   277 to 278]; M-S54 (a)), and its tonality is the one L2 publishes for it; which tonality that is, is left to the
-  application (the note carried beside L2-S44's Ruling 2, marked unsettled (*"Left for the application, not
+  application (the entry carried beside L2-S44's Ruling 2, marked unsettled (*"Left for the application, not
   ruled"*) [checked: L2 file lines 2075 to 2077]). Such a boundary, where the span on its other side is not
   silent, is counted in the values for all boundaries whatever classes L3-S30 publishes with it, and is not one of
   (c)'s, since a silent span is a value of the analysis (M-S16 (b)) and counts as no chord against a no-harmony label
@@ -4178,7 +4178,7 @@ value, formed from the published rivals as they are published; measuring it chan
 - (a) *The value mass.* On one axis, at one moment, the mass of a value is the sum of the masses of the published
   span-rivals (L2-S40) that cover the moment and whose reading has that value on that axis, within one working span's
   publication. Every whole reading has exactly one span covering the moment [reading: L2-S36's defense speaks of *"the
-  whole sequence of spans"* being scored before a rival is discarded; the tie order beside L2-S43 counts a reading's
+  whole sequence of spans"* being scored before a rival is discarded; the tie-break order beside L2-S43 counts a reading's
   spans (*"fewer spans first"*); the entry beside L2-S35 normalises over every whole reading of the working span; that a
   whole reading's spans cover the music once is not stated in those words, and is the statement's premise (quotations
   relayed: L2 file lines 1613, 2003 and 1599 to 1601, checked by the session started 07:05 on 2026-12-13)], so this sum
@@ -4238,7 +4238,7 @@ value, formed from the published rivals as they are published; measuring it chan
   not published by L2, so L2-S40's falsifier is not reached; it grades the value at a moment and not where boundaries
   stand, which M-S58 (h) grades through L3-S31's expected counts [reading]. (c) Bringing the masses up to a sum of one
   would assign the withheld mass in the proportions of the published one, a value the analysis did not publish (the
-  same rule as M-S17's against filling a gap) [reading]. (e) An instrument or recorded value is trusted only after it
+  same rule as M-S17's against filling a gap) [reading]. (e) A measurement tool or recorded value is trusted only after it
   is positively established (#19); L2-S40 itself provides that mass becomes a calibrated probability *"only through a
   fitted reliability map"* [checked: the entry beside L2-S40], and a map cannot be fitted or graded without the
   comparison this portion defines.
@@ -4796,8 +4796,9 @@ written when its build is in front of it. **Nothing here adopts an input.** Each
   unratified premise, still holds: each of the five, and each restricted value, is defined from the analysis's output or
   chapter 1's ground truth and published under chapter 2's rules (M-S11's duration, M-S18's uncertainty ranges, M-S19's
   pieces), and none depends on an unratified statement of an earlier chapter [reading]. Within this portion they depend
-  on its own statements M-S60 and M-S64 and on the choice among M-S64 (b)'s three ways, all of which this portion's
-  ratification decides; the rule that selects the matched change set is not ratified with them but declared and pinned
+  on its own statements M-S60 and M-S64 and on the choice among M-S64 (b)'s three ways (ruled as way (C), the rulings
+  log, 2026-12-13, 19:07), all of which this portion's ratification decided; the rule that selects the matched change
+  set is not ratified with them but declared and pinned
   at the build before the measurement runs (M-S64 (d)), and the ratification ratifies that requirement [reading]. The
   ratification of this portion ratifies the five and the three restricted values with it.
 - *The comparisons portion:* the research compilation's empirical comparisons, C7 among them. Its protocol,

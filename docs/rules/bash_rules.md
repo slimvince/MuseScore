@@ -46,3 +46,9 @@ detector. Redirect to a file and read separately.
          then `head -50 /tmp/out.json`
 
 Build commands via `Start-Process` are isolated from these rules (exit code not exposed).
+
+**One rule for `git log` (R-10 of the measurement-design phase's retrospective; the rulings log, 2026-12-15,
+18:52).** A `--since` or `--until` names a time as well as a date. Without a time, git reads the date at the
+current time of day and leaves out the hours before it.
+- BAD:  `git log --since=2026-12-09`
+- GOOD: `git log --since='2026-12-09 00:00'`
