@@ -1,0 +1,277 @@
+music21 9.9.1
+RomanNumeral's defaults: sixthMinor and seventhMinor = QUALITY
+RomanText reader's default: CAUTIONARY
+PART A  figure in A minor | semitones above the tonic: _compute_root_pc | music21 QUALITY CAUTIONARY SHARP FLAT
+  vi    |  9 |  9  9  9  8
+  #vi   | 10 | 10  9 10  9
+  bvi   |  8 |  8  8  8  7
+  VI    |  8 |  8  8  9  8
+  bVI   |  7 |  7  8  8  7
+  #VI   |  9 |  9  9 10  9
+  vii   | 11 | 11 11 11 10
+  #vii  |  0 |  0 11  0 11
+  bvii  | 10 | 10 10 10  9
+  VII   | 10 | 10 10 11 10
+  bVII  |  9 |  9 10 10  9
+  #VII  | 11 | 11 11  0 11
+PART B  stems 352, with a When in Rome file 326, without 26
+  setting tags (Sixth Minor: / Seventh Minor:) found: 0
+  lower- and upper-case 6th and 7th degrees rooted in a minor key, by degree and sign:
+    VI    250
+    VII   33
+    vi    43
+    vii   499
+  tonicization targets on a 6th or 7th degree, in a minor key, by degree and sign:
+    VI    1
+    VII   33
+  targets whose tonic differs from music21's root of the target degree: 0
+  compared with music21 under each file's setting: 825; the two roots differ on 0; not rooted by one route: 0
+PART C  DCML tables: 6th- and 7th-degree numerals rooted in a minor key, by corpus
+  corpus | written: count | agreeing with _compute_root_pc, under music21 QUALITY CAUTIONARY SHARP FLAT
+  ABC | #VII: 1 | 1 1 0 1
+  ABC | #vi: 17 | 17 0 17 0
+  ABC | #vii: 847 | 847 0 847 0
+  ABC | VI: 374 | 374 374 0 374
+  ABC | VII: 41 | 41 41 0 41
+  ABC | bVI: 6 | 6 0 0 6
+  ABC | bVII: 4 | 4 0 0 4
+  ABC | bvii: 1 | 1 1 1 0
+  ABC | vi: 30 | 30 30 30 0
+  ABC | vii: 129 | 129 129 129 0
+  bach_en_fr_suites | #vi: 46 | 46 0 46 0
+  bach_en_fr_suites | #vii: 798 | 798 0 798 0
+  bach_en_fr_suites | VI: 298 | 298 298 0 298
+  bach_en_fr_suites | VII: 119 | 119 119 0 119
+  bach_en_fr_suites | vi: 1 | 1 1 1 0
+  bach_en_fr_suites | vii: 2 | 2 2 2 0
+  bach_solo | #VI: 1 | 1 1 0 1
+  bach_solo | #vi: 20 | 20 0 20 0
+  bach_solo | #vii: 484 | 484 0 484 0
+  bach_solo | VI: 170 | 170 170 0 170
+  bach_solo | VII: 78 | 78 78 0 78
+  bach_solo | vii: 15 | 15 15 15 0
+  bartok_bagatelles | #vi: 1 | 1 0 1 0
+  bartok_bagatelles | #vii: 22 | 22 0 22 0
+  bartok_bagatelles | VI: 24 | 24 24 0 24
+  bartok_bagatelles | VII: 7 | 7 7 0 7
+  bartok_bagatelles | bvii: 2 | 2 2 2 0
+  beethoven_piano_sonatas | #vi: 21 | 21 0 21 0
+  beethoven_piano_sonatas | #vii: 928 | 928 0 928 0
+  beethoven_piano_sonatas | VI: 158 | 158 158 0 158
+  beethoven_piano_sonatas | VII: 11 | 11 11 0 11
+  beethoven_piano_sonatas | bVI: 4 | 4 0 0 4
+  beethoven_piano_sonatas | bVII: 1 | 1 0 0 1
+  beethoven_piano_sonatas | vi: 42 | 42 42 42 0
+  beethoven_piano_sonatas | vii: 48 | 48 48 48 0
+  c_schumann_lieder | #vii: 81 | 81 0 81 0
+  c_schumann_lieder | VI: 11 | 11 11 0 11
+  chopin_mazurkas | #VI: 1 | 1 1 0 1
+  chopin_mazurkas | #VII: 1 | 1 1 0 1
+  chopin_mazurkas | #vi: 6 | 6 0 6 0
+  chopin_mazurkas | #vii: 176 | 176 0 176 0
+  chopin_mazurkas | VI: 70 | 70 70 0 70
+  chopin_mazurkas | VII: 8 | 8 8 0 8
+  chopin_mazurkas | vi: 3 | 3 3 3 0
+  chopin_mazurkas | vii: 8 | 8 8 8 0
+  corelli | #vi: 6 | 6 0 6 0
+  corelli | #vii: 219 | 219 0 219 0
+  corelli | VI: 274 | 274 274 0 274
+  corelli | VII: 36 | 36 36 0 36
+  corelli | vi: 22 | 22 22 22 0
+  corelli | vii: 12 | 12 12 12 0
+  couperin_clavecin | #vi: 1 | 1 0 1 0
+  couperin_clavecin | #vii: 21 | 21 0 21 0
+  couperin_clavecin | VI: 12 | 12 12 0 12
+  couperin_clavecin | VII: 5 | 5 5 0 5
+  couperin_clavecin | vii: 1 | 1 1 1 0
+  couperin_concerts | #vi: 29 | 29 0 29 0
+  couperin_concerts | #vii: 45 | 45 0 45 0
+  couperin_concerts | VI: 126 | 126 126 0 126
+  couperin_concerts | VII: 35 | 35 35 0 35
+  couperin_concerts | vi: 1 | 1 1 1 0
+  cpe_bach_keyboard | #vi: 5 | 5 0 5 0
+  cpe_bach_keyboard | #vii: 490 | 490 0 490 0
+  cpe_bach_keyboard | VI: 220 | 220 220 0 220
+  cpe_bach_keyboard | VII: 47 | 47 47 0 47
+  cpe_bach_keyboard | vi: 3 | 3 3 3 0
+  cpe_bach_keyboard | vii: 20 | 20 20 20 0
+  debussy_suite_bergamasque | #VI: 1 | 1 1 0 1
+  debussy_suite_bergamasque | #vi: 5 | 5 0 5 0
+  debussy_suite_bergamasque | #vii: 27 | 27 0 27 0
+  debussy_suite_bergamasque | VI: 34 | 34 34 0 34
+  debussy_suite_bergamasque | VII: 16 | 16 16 0 16
+  debussy_suite_bergamasque | vi: 5 | 5 5 5 0
+  debussy_suite_bergamasque | vii: 16 | 16 16 16 0
+  dvorak_silhouettes | #vii: 21 | 21 0 21 0
+  dvorak_silhouettes | VI: 22 | 22 22 0 22
+  dvorak_silhouettes | VII: 1 | 1 1 0 1
+  dvorak_silhouettes | vii: 5 | 5 5 5 0
+  frescobaldi_fiori_musicali | #vi: 19 | 19 0 19 0
+  frescobaldi_fiori_musicali | #vii: 175 | 175 0 175 0
+  frescobaldi_fiori_musicali | VI: 167 | 167 167 0 167
+  frescobaldi_fiori_musicali | VII: 206 | 206 206 0 206
+  frescobaldi_fiori_musicali | vi: 3 | 3 3 3 0
+  frescobaldi_fiori_musicali | vii: 71 | 71 71 71 0
+  grieg_lyric_pieces | #VI: 2 | 2 2 0 2
+  grieg_lyric_pieces | #VII: 4 | 4 4 0 4
+  grieg_lyric_pieces | #vi: 27 | 27 0 27 0
+  grieg_lyric_pieces | #vii: 246 | 246 0 246 0
+  grieg_lyric_pieces | VI: 139 | 139 139 0 139
+  grieg_lyric_pieces | VII: 33 | 33 33 0 33
+  grieg_lyric_pieces | vi: 13 | 13 13 13 0
+  grieg_lyric_pieces | vii: 2 | 2 2 2 0
+  jc_bach_sonatas | #vi: 2 | 2 0 2 0
+  jc_bach_sonatas | #vii: 90 | 90 0 90 0
+  jc_bach_sonatas | VI: 34 | 34 34 0 34
+  jc_bach_sonatas | vi: 1 | 1 1 1 0
+  jc_bach_sonatas | vii: 8 | 8 8 8 0
+  kleine_geistliche_konzerte | #vi: 35 | 35 0 35 0
+  kleine_geistliche_konzerte | #vii: 161 | 161 0 161 0
+  kleine_geistliche_konzerte | VI: 349 | 349 349 0 349
+  kleine_geistliche_konzerte | VII: 550 | 550 550 0 550
+  kleine_geistliche_konzerte | vii: 6 | 6 6 6 0
+  kozeluh_sonatas | #VII: 1 | 1 1 0 1
+  kozeluh_sonatas | #vi: 22 | 22 0 22 0
+  kozeluh_sonatas | #vii: 752 | 752 0 752 0
+  kozeluh_sonatas | VI: 184 | 184 184 0 184
+  kozeluh_sonatas | VII: 22 | 22 22 0 22
+  kozeluh_sonatas | vi: 1 | 1 1 1 0
+  kozeluh_sonatas | vii: 2 | 2 2 2 0
+  liszt_pelerinage | #VI: 2 | 2 2 0 2
+  liszt_pelerinage | #VII: 1 | 1 1 0 1
+  liszt_pelerinage | #vi: 2 | 2 0 2 0
+  liszt_pelerinage | #vii: 259 | 259 0 259 0
+  liszt_pelerinage | VI: 46 | 46 46 0 46
+  liszt_pelerinage | VII: 6 | 6 6 0 6
+  liszt_pelerinage | bVII: 3 | 3 0 0 3
+  liszt_pelerinage | vi: 11 | 11 11 11 0
+  liszt_pelerinage | vii: 9 | 9 9 9 0
+  mahler_kindertotenlieder | #vi: 4 | 4 0 4 0
+  mahler_kindertotenlieder | #vii: 13 | 13 0 13 0
+  mahler_kindertotenlieder | VI: 29 | 29 29 0 29
+  mahler_kindertotenlieder | VII: 3 | 3 3 0 3
+  mahler_kindertotenlieder | vi: 1 | 1 1 1 0
+  mahler_kindertotenlieder | vii: 3 | 3 3 3 0
+  medtner_tales | #vi: 18 | 18 0 18 0
+  medtner_tales | #vii: 148 | 148 0 148 0
+  medtner_tales | VI: 148 | 148 148 0 148
+  medtner_tales | VII: 36 | 36 36 0 36
+  medtner_tales | bVI: 1 | 1 0 0 1
+  medtner_tales | vi: 3 | 3 3 3 0
+  medtner_tales | vii: 36 | 36 36 36 0
+  mendelssohn_quartets | #VI: 3 | 3 3 0 3
+  mendelssohn_quartets | #vi: 17 | 17 0 17 0
+  mendelssohn_quartets | #vii: 1033 | 1033 0 1033 0
+  mendelssohn_quartets | VI: 329 | 329 329 0 329
+  mendelssohn_quartets | VII: 73 | 73 73 0 73
+  mendelssohn_quartets | vi: 3 | 3 3 3 0
+  mendelssohn_quartets | vii: 60 | 60 60 60 0
+  monteverdi_madrigals | #vi: 10 | 10 0 10 0
+  monteverdi_madrigals | #vii: 52 | 52 0 52 0
+  monteverdi_madrigals | VI: 82 | 82 82 0 82
+  monteverdi_madrigals | VII: 100 | 100 100 0 100
+  monteverdi_madrigals | vi: 4 | 4 4 4 0
+  monteverdi_madrigals | vii: 2 | 2 2 2 0
+  mozart_piano_sonatas | #vi: 8 | 8 0 8 0
+  mozart_piano_sonatas | #vii: 414 | 414 0 414 0
+  mozart_piano_sonatas | VI: 92 | 92 92 0 92
+  mozart_piano_sonatas | VII: 8 | 8 8 0 8
+  mozart_piano_sonatas | vii: 3 | 3 3 3 0
+  pergolesi_stabat_mater | #vii: 54 | 54 0 54 0
+  pergolesi_stabat_mater | VI: 45 | 45 45 0 45
+  pergolesi_stabat_mater | VII: 3 | 3 3 0 3
+  pergolesi_stabat_mater | vii: 1 | 1 1 1 0
+  peri_euridice | #vii: 11 | 11 0 11 0
+  peri_euridice | VI: 24 | 24 24 0 24
+  peri_euridice | VII: 33 | 33 33 0 33
+  pleyel_quartets | #vii: 64 | 64 0 64 0
+  pleyel_quartets | VI: 29 | 29 29 0 29
+  pleyel_quartets | VII: 3 | 3 3 0 3
+  rachmaninoff_piano | #VI: 2 | 2 2 0 2
+  rachmaninoff_piano | #VII: 2 | 2 2 0 2
+  rachmaninoff_piano | #vi: 17 | 17 0 17 0
+  rachmaninoff_piano | #vii: 40 | 40 0 40 0
+  rachmaninoff_piano | VI: 35 | 35 35 0 35
+  rachmaninoff_piano | VII: 4 | 4 4 0 4
+  rachmaninoff_piano | vi: 10 | 10 10 10 0
+  rachmaninoff_piano | vii: 8 | 8 8 8 0
+  ravel_piano | #vii: 29 | 29 0 29 0
+  ravel_piano | VI: 6 | 6 6 0 6
+  ravel_piano | vii: 13 | 13 13 13 0
+  scarlatti_sonatas | #vi: 8 | 8 0 8 0
+  scarlatti_sonatas | #vii: 585 | 585 0 585 0
+  scarlatti_sonatas | VI: 236 | 236 236 0 236
+  scarlatti_sonatas | VII: 64 | 64 64 0 64
+  scarlatti_sonatas | vi: 1 | 1 1 1 0
+  scarlatti_sonatas | vii: 4 | 4 4 4 0
+  schubert_winterreise | #vii: 131 | 131 0 131 0
+  schubert_winterreise | VI: 38 | 38 38 0 38
+  schubert_winterreise | VII: 9 | 9 9 0 9
+  schubert_winterreise | vii: 16 | 16 16 16 0
+  schulhoff_suite_dansante_en_jazz | #VI: 1 | 1 1 0 1
+  schulhoff_suite_dansante_en_jazz | VI: 1 | 1 1 0 1
+  schulhoff_suite_dansante_en_jazz | vi: 5 | 5 5 5 0
+  schumann_kinderszenen | #vii: 20 | 20 0 20 0
+  schumann_kinderszenen | VI: 5 | 5 5 0 5
+  schumann_kinderszenen | VII: 1 | 1 1 0 1
+  schumann_liederkreis | #vii: 30 | 30 0 30 0
+  schumann_liederkreis | VI: 10 | 10 10 0 10
+  schumann_liederkreis | VII: 5 | 5 5 0 5
+  sweelinck_keyboard | #vi: 4 | 4 0 4 0
+  sweelinck_keyboard | #vii: 16 | 16 0 16 0
+  sweelinck_keyboard | VI: 16 | 16 16 0 16
+  sweelinck_keyboard | VII: 38 | 38 38 0 38
+  tchaikovsky_seasons | #vi: 8 | 8 0 8 0
+  tchaikovsky_seasons | #vii: 96 | 96 0 96 0
+  tchaikovsky_seasons | VI: 57 | 57 57 0 57
+  tchaikovsky_seasons | vii: 2 | 2 2 2 0
+  wagner_overtures | #vi: 2 | 2 0 2 0
+  wagner_overtures | #vii: 90 | 90 0 90 0
+  wagner_overtures | VI: 8 | 8 8 0 8
+  wagner_overtures | VII: 5 | 5 5 0 5
+  wagner_overtures | vii: 3 | 3 3 3 0
+  wf_bach_sonatas | #vi: 3 | 3 0 3 0
+  wf_bach_sonatas | #vii: 58 | 58 0 58 0
+  wf_bach_sonatas | VI: 16 | 16 16 0 16
+  wf_bach_sonatas | VII: 7 | 7 7 0 7
+  all corpora:
+    #VI: 13 | 13 13 0 13
+    #VII: 10 | 10 10 0 10
+    #vi: 363 | 363 0 363 0
+    #vii: 8726 | 8726 0 8726 0
+    VI: 3918 | 3918 3918 0 3918
+    VII: 1613 | 1613 1613 0 1613
+    bVI: 11 | 11 0 0 11
+    bVII: 8 | 8 0 0 8
+    bvii: 3 | 3 3 3 0
+    vi: 163 | 163 163 163 0
+    vii: 505 | 505 505 505 0
+  signed lower-case 6th or 7th degree written as a local key in a minor global key, or as a tonicization target in a minor local key: 242
+    ABC local key #vi: 28
+    ABC local key bvii: 4
+    ABC target #vi: 5
+    beethoven_piano_sonatas target #vi: 1
+    beethoven_piano_sonatas target #vii: 1
+    chopin_mazurkas local key #vii: 23
+    chopin_mazurkas target #vi: 7
+    cpe_bach_keyboard local key #vii: 13
+    cpe_bach_keyboard target #vi: 8
+    cpe_bach_keyboard target #vii: 1
+    debussy_suite_bergamasque target #vi: 2
+    grieg_lyric_pieces target #vi: 15
+    grieg_lyric_pieces target #vii: 4
+    kleine_geistliche_konzerte target #vi: 2
+    kozeluh_sonatas target #vi: 1
+    liszt_pelerinage local key #vi: 37
+    liszt_pelerinage target #vi: 1
+    liszt_pelerinage target #vii: 2
+    medtner_tales target #vi: 1
+    medtner_tales target #vii: 2
+    mendelssohn_quartets target #vi: 7
+    monteverdi_madrigals local key #vi: 5
+    mozart_piano_sonatas local key #vi: 18
+    rachmaninoff_piano target #vi: 8
+    scarlatti_sonatas target #vi: 9
+    schubert_winterreise target #vii: 13
+    schulhoff_suite_dansante_en_jazz target #vi: 1
+    schumann_liederkreis local key #vi: 23
