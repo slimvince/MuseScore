@@ -1,0 +1,127 @@
+== 5851343623 2026-12-15T17:33:23+01:00 hits=1
+51: - **Errors of this session, classed:** (1) a line number in the build script was one short (4489 for 4490); its
+52:   assertion stopped the script, nothing was written. (2) Two declarations in the list's §1 item 4 named one edit too
+53:   many and one kind of parenthesis too few; found on re-reading before landing and corrected. Degradation tells: none
+54:   of the seven.
+== b8d63f78ac 2026-12-15T16:06:43+01:00 hits=1
+59: - **Errors of this session, classed:** no degradation tell found. Slips against the shell rule: `grep` on container
+60:   copies twice (the line-ending list, the dispatch draft); a whole-tree `git ls-files --eol` on the device timed out
+61:   (the rule says to name folders); one file written into `records/cowork/reserved_words/` on the device, then moved
+62:   to `scratch_artifacts/`. Caught before landing: the five register quotes first filed under Owed item 18, which is
+63:   about anchors; corrected at the standing file. A second rebuild found that Z2b as first written (the document set
+64:   alone) left the period split stale, a check passing at the start and failing at the end; Z2b now carries both.
+== f978eba6f8 2026-12-14T22:06:46+01:00 hits=1
+39: - **Errors of the session from 21:37, classed:** **two tells counted, wording ahead of the object**, both in the
+40:   dispatch's *What the run can make stale* and both corrected at the objects before handover: (1) the boot pack's
+41:   subjects *"recorded as spent"*, where only the L2 subject's entry was read; (2) four guard runs that *"read"*
+42:   `FRAMEWORK.md`, where a name search was the only check. Found by the sweep for wide claims, as was a third, corrected
+43:   in the list's banner (Edits 15 to 26 *"put to him in full"*). So the session hands over at this verified stop. Slips against this file's shell rule, none reading a
+44:   working-tree file and nothing resting on them: `cut` on `git grep` output, `grep` on a `git ls-files` listing, `head` on the evidence-pin check's output, and `sed` printing the container copy of the list's banner. A
+45:   print of `guard_state.json` from its git object printed far more than needed (cost only).
+== 257e3212d8 2026-12-14T17:30:33+01:00 hits=1
+62: - **Errors of this session, classed:** no tell counted. Slips against this file's shell rule, none reading a
+63:   working-tree file: `sed`, `head` and `tail` used on `git show` and `git log` output; one `git log --find-object`
+64:   timed out. Two tools run with a `--check` they do not take (usage errors, nothing changed).
+== 8838d640f0 2026-12-14T16:26:33+01:00 hits=1
+38: - **Errors of this session, classed:** Python scripts printed content of staged copies of the measurement-design file
+39:   and the rulings log (line texts, for checking passages), and `grep -c` ran on this session's own edit list in the
+40:   container, against the read rule above; not among the seven tells. Two claims were written into the edit list's
+41:   draft header before the check they described had run (*"the 29 changes"* in a line diff, which showed 28 passages;
+42:   and *"each of the six entries says"* a clause that only the 15:35 entry says, two of the six not yet read); both were
+43:   corrected by the check before landing. Read strictly, these are two of the seven tells (a count asserted before it
+44:   was derived; an assertion about things not yet examined), so this session hands over after the dispatch, which is
+45:   the plan in any case.
+== 25ae32fc8a 2026-12-14T15:21:18+01:00 hits=1
+41: - **Errors of this session, classed:** two shell uses on working-tree files against the read rule above (`wc -c` on
+42:   three instruction files, `cat … | wc -c` on the portion's records, `wc -c` on two container copies of its own, all
+43:   for byte counts only); not among the seven
+44:   tells.
+== 8052ee558f 2026-12-13T22:02:05+01:00 hits=1
+42: - **Errors of this session, classed:** two. (1) Caught before landing: the edit list's §1 item 4 first stated a search
+43:   result narrower than the search showed (it left out the status lines and two other uses of *surface*); corrected.
+44:   (2) A breach of the read rule above: the applier's result on a container copy was compared with the staged copy of
+45:   the specification by the shell's `diff`, not by a script, and later this file's size was read with `wc` on its
+46:   container copy; neither result is affected (the dispatch was compared with its model by a Python script). Neither
+47:   error is one of the seven degradation tells; none counted.
+== 814ec4c41b 2026-12-13T19:46:23+01:00 hits=1
+38: - **Errors of this session, recorded and classed:** (1) M-S64's new heading said *every sounding spelled pitch*
+39:   without the pedal-point exception (b) states, an absolute wider than its rule; (2) the list's §1 claimed Edit 7
+40:   points to the former-wording note, which it does not; both found by the fresh reader and corrected before landing.
+41:   (3) Shell-rule slips, no file's content affected: a Python line count, `sed` and `diff` on container copies, the last
+42:   two to make the reader's files. None is one of the seven degradation tells.
+== 2985e2ca4c 2026-12-13T13:51:31+01:00 hits=1
+32: - **Errors of this session, classed:** (1) two counts in the first draft never derived (22 terms where §C5.19 names
+33:   20; *five* clauses where six were kept), caught by the reader and corrected: one degradation tell, made twice, so this
+34:   session hands over here. (2) Two slips against this file's shell rule, neither leaving a lock or changing a file: a
+35:   `git status --porcelain` limited to paths, and a `cat` of a working-tree file with its output discarded.
+== 248f90256b 2026-12-12T21:10:46+01:00 hits=1
+38: - **Errors of this session, classed.** One of the seven tells, corrected at once: a Tao and others quotation taken
+39:   from the answers file was first labelled [checked], then relabelled [relayed]. Seams where new text joined old lines
+40:   over 120 characters were found by a length check and rewrapped.
+== 080e212571 2026-12-12T20:11:44+01:00 hits=1
+46: - **Errors of this session, classed.** Waste, no rule broken: the standing file read whole where §1 and §4 were
+47:   needed; the Academia folder listed whole where the question 5 folder was needed; Batch 32's opening read whole where
+48:   its question 5 row was needed. One reversal: the first message said the session was continuing, and it then stopped
+49:   on reading the standing file's model rule. No tell counted; the declared readings above are the nearest thing to
+50:   one. The session is long; it hands over here.
+== 474b2bc358 2026-12-12T19:18:59+01:00 hits=1
+50: - **Errors of this session, classed.** (1) Waste, no rule broken: one script printed all 80 of the log's blocks, and
+51:   the standing file was read whole where §2 was needed. (2) The session ran on `claude-fable-5-2`; the former file
+52:   named `claude-opus-5-5` for a session that derives specification statements, and this one derived none. No tell counted.
+== 1d95f0dc8b 2026-12-12T19:03:25+01:00 hits=1
+48: - **Errors of this session, classed.** (1) Against the device-shell bound: one `git diff --name-only HEAD` over the
+49:   whole tree; it left an empty `.git/index.lock`, moved to `.git/stale-index-lock-cowork-2026-12-12`; no `.git/index.lock` remains [checked: listing]. The user may delete
+50:   the stale file. (2) Wordings caught by the self-check of Batch 34 and fixed before the write: an unjudged
+51:   claim that the suite lacks an oracle; case 12 called N-124's control; *movements* for pairs; an incomplete inclusion
+52:   rule; *almost every source*; a paraphrase of the measure numbers; a clause contradicting its own point (d);
+53:   *the heading* for a heading's opening words.
+54:   (3) The session ran on `claude-fable-5-2`, not the `claude-opus-5-5` this file named; the user was told at its
+55:   start. None is one of the seven tells. No tell counted.
+== 48949408fd 2026-12-12T18:13:53+01:00 hits=1
+28: - **Errors of this session, classed.** (1) Against the read rule: `diff` and `sed -n` run once in the container on
+29:   the applier's output copy of the L3 file, to view the changed passages; only that view rests on them, the applier's
+30:   checks do not. (2) A build-script assertion named the surface's line 649 as 650; it failed before anything was
+31:   written and was corrected. Neither is among the seven tells. No tell counted.
+== 6e42d65df3 2026-12-12T15:17:21+01:00 hits=1
+35: - **Errors of this session, classed:** none found at landing [reading].
+== 7a50bc0c57 2026-12-12T02:09:25+01:00 hits=1
+30: - **Errors of this session, classed:** one of completeness, caught by the fresh reader before landing: a first draft of
+31:   the edit list left the file's banner, chapter 5's banner, M-S49's heading, three L3 line citations that the L3 edits
+32:   shift, and L3's §1 item 2 stale, and three §0 rows short of their statements' conditions. One of the reader's own
+33:   (a line shift counted as five, read at the file as six) was caught at the file. The census script's first form called
+34:   git once per file and timed out on the computer; rewritten to one batch read before any output was used.
+== 9fcebe1730 2026-12-11T18:03:56+01:00 hits=1
+37: - **Errors of this session:** (1) the fresh reader was given the edit list before its expected blobs were filled in (it
+38:   flagged it; answered); (2) a count of sites said to cover six files when the search covered five, and a claim on
+39:   where those sites stand that was never counted (both corrected before landing); (3) the reason first written for
+40:   Edits 6 to 8 (that *Settled as derived* means ratified) was not checked at the file, and was wrong (the reader found
+41:   it; corrected). Two tells of the degradation rule (a count not derived; an assertion about an unexamined thing):
+42:   handover at this verified stop.
+== c5a7b12c25 2026-12-11T13:25:57+01:00 hits=1
+26: - **Errors of this session** (the user's addendum of 2026-12-05, part B): none of the seven degradation tells counted [reading]. A slip against this file's rule: a `grep -r` from the
+27:   repository root in the device shell (it timed out; nothing was written); and a scratch
+28:   listing written at the repository root by a redirect, moved to `scratch_artifacts/cowork_land_table_2026_12_11.txt`
+29:   (deleting is not allowed in the device shell). Caught by the fresh reader and corrected
+30:   before landing: the specification banner's algorithm sentence first worded as an exception to *"changes no
+31:   algorithm"* rather than in the log's *"bears on"*; wrong act numbers in the edit list's §1; *"two different
+32:   readings"* where chapter 4 has concurrent analyses; chapter 4's *Status* lines and two sentences of §C4.3's note
+33:   missed as stale; two dispatch wordings (the stop rule without its exceptions, act 3's copy).
+== 15b720374d 2026-12-11T09:29:32+01:00 hits=1
+17:   Errors of this session, none a tell: the session-start comparison (below) was made late, after the dispatch work had
+18:   begun; values unchanged.
+== dbe32c3ab6 2026-12-09T22:02:11+01:00 hits=1
+32: - **Errors made and classed this sitting** (only the seven tells of 2026-08-15 count): (1) two line numbers of the
+33:   *When in Rome* guide cited from memory of a nearby read (102 to 103 for 104 to 105) and four line numbers of
+34:   today's design off by one or two, all corrected by a script check before the fresh reader saw the file. A pointer
+35:   checked and fixed at the object; not a tell. (2) Gotham and others p. 6 first read with the sign of the start error
+36:   reversed; settled by reading the paragraph whole before anything was written. Not a tell. No tell.
+== 8af54b9b50 2026-12-09T17:28:18+01:00 hits=1
+17: - **Errors made and classed this sitting** (only the seven tells of 2026-08-15 count): the fresh reader found two
+18:   statements in contradiction (arms chosen on test pieces), a wrong citation (MD2-Q1-C22 in M-S12, close to "asserting
+19:   what was never derived", **counted as one tell**), a wrong [reading] on convention 6, and over-wide wordings; all
+20:   corrected before the surface (§C2.6). No second tell. Handed over at the end of the step.
+== c69b240a40 2026-12-09T15:41:06+01:00 hits=1
+16: - **Errors made and classed this sitting:** two, both found by its own checks before landing, neither a degradation
+17:   tell: a re-wrapping pass that touched unchanged lines (redone on changed paragraphs only, word stream compared
+18:   equal); an insertion in M-S3 (e) that made "its" refer to the wrong corpus (reordered).
+== 7130137d5b 2026-12-09T11:02:08+01:00 hits=0

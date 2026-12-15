@@ -3532,3 +3532,293 @@ file's section 3 states, read with this ruling and those of 17:06 and 17:08.
 Carried, not decided: which classes L3-S30 publishes at a boundary beside an augmented sixth (the surface §4).
 
 *Provenance:* the chat of 2026-12-15 from 16:38; the surface at blob `2aff804a7c…`.
+
+## 2026-12-15, 18:19: the measurement-design phase's retrospective draws on the full sweep, by the retrospective sitting's own scripts (C)
+
+The surface `ratification_surfaces/cowork_measurement_design_close_surface_2026_12_15.md`, in the full form, delivered
+in the chat of the session started 18:05 on 2026-12-15 (`claude-opus-5-5`) and corrected at 18:15 on the user's words
+*"I think you mistakenly believe reaching ultimate / prime objective FAST is good. Progress is important but not if it
+compromises prime/ultimate objective."*: the first version rated speed towards the ultimate objective and recommended
+B; the corrected one rates a route towards the objective by how few of the phase's lessons it can miss, counts speed
+as a cost on the meta level, and recommends C. It states as settled by the record: the phase's postcondition met
+(`ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md` §3.5); the phase closing with a retrospective
+(§3.9 there); the audit next (§3.6), its standing reads put first; and the placements of its §1 item 6. Put: A, the
+2026-12-08 precedent's route; B, A plus extracts of the user's words from this log and of the classed errors of the
+committed progress versions; C, B plus extracts of the stops, their causes and the findings of the phase's Claude
+Code reports and of the lines the reports and surfaces set aside for a later act, all by scripts the retrospective
+sitting runs itself on the git objects, each checked by a hand count, each lesson resting on its source line read at
+its file. Cowork recommended C.
+
+**The user's words:** *"C"*
+
+**What is ruled:** C, with the surface's §4 (reads, model `claude-opus-5-5` at effort high, ambition: one retrospective
+file of numbered proposals, the sitting judging out loud after the extracts whether the reading fits one sitting) and
+its §3 as the retrospective's carried agenda. The placements of the surface's §1 item 6 stand with it: P-2 to P-6 of
+2026-12-08 and the continuation of the OI-229 cleanup go to this retrospective; the next gathered list of
+documentation fixes is written after the retrospective is ratified and applied before the audit opens.
+
+**Algorithm:** none. Order of work and procedure only. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 18:05; the surface at blob `34df9271eb…` (landed, not yet in git), read
+against the git objects at commit `8f4c24d687`.
+
+## 2026-12-15, 18:52: the measurement-design phase's retrospective ratified as written
+
+The retrospective `cowork_measurement_design_phase_retrospective_2026_12_15.md` (repository root; landed, not yet in
+git, blob `f232c9dfcc…`), written by route C (the entry of 18:19 above) and delivered whole in the chat of the session
+started 18:36 on 2026-12-15 (`claude-opus-5-5`), with the question whether it is ratified as written, its
+recommendation adopted wherever it offers alternatives, or ruled differently on any item.
+
+**The user's words:** *"ratified"*
+
+**What is ruled:** the retrospective as written. P-2 (b) of 2026-12-08 is discarded under #10; P-2 (a), P-3 (for
+application runs) and P-5 are recorded as absorbed; P-6 is taken in R-2's form. R-1 to R-11 are adopted with their
+recommendations: R-8, alternative B (each remaining reserved word counted in the six specification files before any
+further word is chosen); R-11, destination (a) for OQ-M17, OQ-M18, OQ-M19, OQ-M21 and the classes at a boundary beside
+an augmented sixth. R-3 changes the rule of 2026-08-21 (one decision per turn) for a surface that needs no check after
+it is presented: it ends with all its questions, which may be answered together. R-6 narrows the Cowork read rule to
+the device's working tree. R-7's supersession of `cowork_engage_arc_plan.md` for the order of work is ruled. The
+routings of the retrospective's §5 stand. Its §7 places each item: R-1, R-3, R-5, R-6, R-7 and R-10 as edits in the
+next gathered list of documentation fixes, whose wordings go to the user where none is adopted (the standing file §2
+item 5); R-2 from the next progress file on; R-4 and R-8's count by the writer of that list, before it is written; R-9
+with Owed item 15; R-11 and §5 items 1 and 6 by the audit's opening surface. With this, the measurement-design phase
+is closed (`ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md` §3.9).
+
+**Algorithm:** none. Documentation, records, tooling and order of work only. The method currently decided is the one
+the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 18:36; the retrospective at blob `f232c9dfcc…`, read against the git objects
+at commit `8f4c24d687`.
+
+## 2026-12-15, 19:15: the reserved-word cleanup reads a sample first (question 1 of the pre-audit cleanup surface, A)
+
+The short-form surface `ratification_surfaces/cowork_pre_audit_cleanup_surface_2026_12_15.md` (landed, not yet in git,
+blob `75ffb0c7aa…`), written under R-8 and R-4 of the measurement-design phase's retrospective (the entry of 18:52
+above) and delivered whole in the chat of the session started 19:01 on 2026-12-15 (`claude-opus-5-5`). It needed no
+check after it was presented, so it ended with all three of its questions (R-3). Question 1: which of the 19 remaining
+reserved words the cleanup of OI-229 takes next, given the counts of
+`records/cowork/reserved_words/remaining_words_count_2026_12_15.md` (3,382 bare uses in the six specification files,
+not sorted into musical and non-musical uses). A, a script draws 10 bare uses of each word (190 in all, a fixed seed),
+one sitting reads and sorts each as musical or not, and the user chooses words with each word's estimated non-musical
+share and its uncertainty range in hand; B, the six least-used words (*instrument*, *stem*, *dynamic*, *flat*,
+*sharpen*, *resolution*; 103 bare uses) sorted whole and their non-musical uses qualified in the next gathered list; C,
+no word before the audit. Cowork recommended A.
+
+**The user's words:** *"as recommended"* (in the opening message of the session started 19:15 on 2026-12-15,
+`claude-opus-5-5`, answering all three questions together).
+
+**What is ruled:** A. The sample is drawn by the counting script `records/cowork/reserved_words/remaining_words_count.py`
+(its form rules, one path), read and sorted in one sitting, and its result goes to the user, who then chooses the words
+for the next gathered list. That list is not written before he has chosen.
+
+**Algorithm:** none. Which documentation is edited, and in what order. The method currently decided is the one the
+standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 19:15; the surface at blob `75ffb0c7aa…`, read against the git objects at
+commit `8f4c24d687`.
+
+## 2026-12-15, 19:15: principle #17 (f) does not reach a published study's value (question 2 of the pre-audit cleanup surface, A)
+
+The same surface (blob `75ffb0c7aa…`), its question 2, answered in the same message. The finding: two open questions
+of the L2 specification, OQ-L2-34 and OQ-L2-35, quote a published study's numbers by hand, each worded as the study's
+own value, and no specification statement rests on either number yet. A, #17 (f) (*"no hand-transcribed measurement
+numbers"*) is about this project's own measured values; a published value is cited to its paper and checked at the
+paper when a specification statement first rests on it (the standing file §1 item 15); nothing to edit. B, it reaches
+them, and each published value enters a specification only through a generated extract of its paper. Cowork
+recommended A.
+
+**The user's words:** *"as recommended"*
+
+**What is ruled:** A. Principle #17 (f) reaches this project's own measured values and not a published study's value
+cited to its paper. OQ-L2-34 and OQ-L2-35 stand as written. The finding (research lines, finding 4; the placement list
+of 2026-12-15, §2) is settled by this ruling.
+
+**Algorithm:** none. A reading of a principle on how numbers enter documents. The method currently decided is the one
+the standing file's section 3 states.
+
+*Provenance:* as the entry above.
+
+## 2026-12-15, 19:15: the wordings of R-1, R-3, R-5, R-6, R-7 and R-10 adopted as written (question 3 of the pre-audit cleanup surface)
+
+The same surface (blob `75ffb0c7aa…`), its question 3, answered in the same message: the exact words, at their homes,
+of the six rules of the retrospective ruled at 18:52 above whose wording was not adopted with that ruling (the
+standing file §2 item 5). Cowork recommended them as written.
+
+**The user's words:** *"as recommended"*
+
+**What is ruled:** the six wordings as the surface's question 3 writes them, at the homes it names: R-1 (the standing
+file §2, new item 9, with §1 item 24's clause amended); R-3 (the standing file §1 item 22, `docs/rules/conventions.md`
+at its line 349 at the surface's blob, and `CLAUDE.md`'s line on decision surfaces); R-5 (`docs/rules/conventions.md`,
+a new paragraph after its line 174); R-6 (`docs/rules/conventions.md`, a new paragraph after its line 416); R-7
+(`CLAUDE.md`'s corollaries paragraph, and a new last paragraph of `cowork_engage_arc_plan.md`'s banner); R-10
+(`docs/rules/bash_rules.md`, a new paragraph after its last line). Each goes into the next gathered list of
+documentation fixes as written. Until that list is applied, each rule stands at the rulings of 18:52 and in these
+words, and its homes read as before.
+
+**Algorithm:** none. Rules of the working method only. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* as the entry above.
+
+## 2026-12-15, 19:26: the next gathered list takes *sharpen*, *register*, *tie*, *flat* and *instrument* (the sample's choice, A)
+
+The sample file `records/cowork/reserved_words/remaining_words_sample_2026_12_15.md` (landed, not yet in git, blob
+`906beb2d90…`), written under the ruling of 19:15 above (question 1 of the pre-audit cleanup surface, A) and delivered
+whole in the chat of the session started 19:15 on 2026-12-15 (`claude-opus-5-5`). It drew 10 bare uses of each of the
+19 remaining reserved words (all 5 of *sharpen*; 185 in all), sorted each one as musical, as the verb *to measure*, or
+as a non-musical sense the convention says must be qualified, and estimated each word's non-musical share with its 95%
+range. Its question: which words go into the next gathered list. A, the five words whose uses are most often
+non-musical and that are few (*sharpen*, *register*, *tie*, *flat*, *instrument*; 186 bare uses to sort, about 119
+non-musical by the estimate); B, A with *part* and *rest* (632 bare uses to sort); C, A with *part* (454 bare uses to
+sort); or other words the user names. Cowork recommended A.
+
+**The user's words:** *"My answer to the sample's choice: A."* (in the opening message of the session started 19:26 on
+2026-12-15, `claude-opus-5-5`).
+
+**What is ruled:** A. The next gathered list takes *sharpen*, *register*, *tie*, *flat* and *instrument*. Each word's
+bare uses in the six specification files (Appendix B of `FRAMEWORK.md` left out) are sorted whole when its edit list is
+written; its non-musical uses are qualified as `docs/rules/conventions.md` lines 60 to 79 say, or, for a verb use the
+convention gives no qualified form for, reworded with the wording put to the user; uses inside kept former wordings or
+inside quotation marks stand as they are. The other fourteen words are not in that list.
+
+**Algorithm:** none. Which documentation is edited. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 19:26; the sample file at blob `906beb2d90…`, its staged copy hashed equal to
+that blob in this sitting.
+
+## 2026-12-15, 19:54: the non-musical uses of *register* are written *the decisions register* and *the citation register* (question 1 of the five words' wording questions)
+
+The record `records/cowork/reserved_words/five_words_sort_2026_12_15.md` (landed, not yet in git, blob `97b09e4169…`),
+written under the ruling of 19:26 above, sorted the 53 bare uses of *register* in the six specification files
+(Appendix B of `FRAMEWORK.md` left out): 7 musical, 20 inside quotations, 1 inside a kept former wording, 25 to edit.
+The convention names only *the open-items register*, so their wording was put to the user, in the chat of the session
+started 19:40 (`claude-opus-5-5`), with all 25 uses quoted: *the decisions register* (before a noun,
+*decisions-register*) for the 16 uses meaning the decisions register, five of them by Cowork's reading; *the
+citation register* (`FRAMEWORK.md`'s own name, line 1840) for the 8 uses meaning the research folder's list of
+sources, one of them (line 1895) by reading and one (line 1840) already qualified; *counts as* for the verb at
+`FRAMEWORK.md` line 1299. Naming the file (*`DECISIONS.md` entry*) was set aside, because `DECISIONS.md` is the index
+and entries also live in the `decisions/` group files.
+
+**The user's words:** *"yes"* (2026-12-15, 19:54, in answer to *"Do you approve this wording for the 25 uses,
+including the five that rest on my reading?"*).
+
+**What is ruled:** the 25 uses take the wordings in the record's table *"register, the wording put to the user"*, the
+five read uses included. Consequence carried to the dispatch: `QUALIFIERS` in `remaining_words_count.py` gains
+*decisions* and *citation* for *register* (the record's finding 2).
+
+**Algorithm:** none. Which documentation is edited. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 19:40; the record at blob `97b09e4169…`.
+
+## 2026-12-15, 19:56: *tie* in the sense of an equality is written *equality* and *are equal* (question 2 of the five words' wording questions)
+
+The record `records/cowork/reserved_words/five_words_sort_2026_12_15.md` (blob `97b09e4169…`) sorted the 99 bare uses
+of *tie*: 59 musical, 5 inside quotations, 4 inside kept former wordings, 31 to edit. Of the 31, 20 name the act of
+choosing between equal readings (its flag, rule or order) and take the convention's *tie-break*; 11 name the equality
+itself, for which the convention gives no form. Their wording was put to the user in the chat of the session started
+19:40 (`claude-opus-5-5`), each of the 11 sentences shown as it would read: *equality* for the noun, *are equal* for
+the verb, *is resolved* for *is broken* where an equality is the subject, and *exactly equal candidate scores* for
+`FRAMEWORK.md`'s *exact score ties* (lines 1016 and 1711). The ruled precedent (Ruling 1 of the axis ratification
+surface 3: *"two notes would reach the same points"*) was shown, with why it fits none of the noun uses.
+
+**The user's words:** *"yes"* (2026-12-15, 19:56, in answer to *"Do you approve equality and are equal for these 11
+uses, and exactly equal candidate scores for the two FRAMEWORK.md lines?"*).
+
+**What is ruled:** the 11 uses take the wordings in the record's table *"tie, the wording put to the user"*.
+
+**Algorithm:** none. Which documentation is edited. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 19:40; the record at blob `97b09e4169…`.
+
+## 2026-12-15, 19:56: *sharpen* is written *makes … more precise*, *strengthened* and *refined* (question 3 of the five words' wording questions)
+
+The record `records/cowork/reserved_words/five_words_sort_2026_12_15.md` sorted the 5 bare uses of *sharpen*: all
+non-musical, none inside a quotation or a kept former wording, all 5 to edit; the convention gives no qualified form.
+Their wording was put to the user in the chat of the session started 19:40 (`claude-opus-5-5`), each sentence shown
+as it would read: `FRAMEWORK.md` line 317, *makes the harmonic analysis more precise*; line 538, *its ground is
+strengthened*; L0/L1 lines 428 and 509, *Given (charter), refined.*; L0/L1 line 1698, *S-44's proxy hazard,
+refined.* The three uses of *refined* changed the record's first proposal (*made more precise*, *stated more
+precisely*), because the L0/L1 file's source-class labels are single past-tense words (*derived*, *extended*).
+
+**The user's words:** *"yes"* (2026-12-15, 19:56, in answer to *"Do you approve these five wordings, with refined at
+L0/L1 lines 428, 509 and 1698?"*).
+
+**What is ruled:** the 5 uses take those wordings; the record's rows 2625 to 2627 are updated to *refined* in this
+sitting.
+
+**Algorithm:** none. Which documentation is edited. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 19:40; the record as amended in this sitting.
+
+## 2026-12-15, 19:57: *flat* in three senses the convention's *featureless* does not fit is written *unnested*, *absent* and *as one level* (question 4 of the five words' wording questions)
+
+The record `records/cowork/reserved_words/five_words_sort_2026_12_15.md` sorted the 12 bare uses of *flat*: 5
+musical, 2 inside quotations, 5 to edit. Two (the voice-leading axis file's lines 672 and 675, a profile with no
+peaks) take the convention's *featureless*. Three have senses *featureless* would change, and their wording was put
+to the user in the chat of the session started 19:40 (`claude-opus-5-5`), each sentence shown as it would read:
+`FRAMEWORK.md` line 1307, *an unnested sequence* (against a recursive grammar); L2 lines 611 to 612, *a repertoire
+whose gradient is absent*; the measurement-design file's line 3596, *the annotation is read as one level*. The two
+uses taking *featureless* were shown beside them.
+
+**The user's words:** *"yes"* (2026-12-15, 19:57, in answer to *"Do you approve unnested, absent and as one level for
+the three uses above?"*). An earlier *"yes"* of 19:57, sent before this question was shown, was not taken as an answer.
+
+**What is ruled:** the 3 uses take those wordings. With the rulings of 19:54 and 19:56 above, every wording the
+record put to the user is answered; the record's 73 edits stand as its tables give them.
+
+**Algorithm:** none. Which documentation is edited. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 19:40; the record at blob `566747136b…`.
+
+## 2026-12-15, 20:09: *the entry carried beside L2-S44's Ruling 2* in M-S52 (b) (Owed item 21; Edit 6 of the third gathered list)
+
+The gathered list `records/cowork/edit_lists/edit_list_gathered_specification_fixes_third_2026_12_15.md` (landed, not
+yet in git, blob `d5cc24d53b…`), written by the session started 19:58 on 2026-12-15 (`claude-opus-5-5`), carries Owed
+item 21 as its Edit 6. M-S52 (b) of the measurement-design file (line 3960 at blob `9a42c2a6d0…`) reads *"the note
+carried beside L2-S44's Ruling 2"*, a bare *note* in the sense *remark*, which `docs/rules/conventions.md` (lines 65 to
+66) forbids. The convention gives *remark*, *annotation* or *entry*; M-S52 (b) was worded by the ruling of 17:09
+above, so the word was put to the user (the standing file §2 item 5), in that session's chat, with the passage
+quoted. Cowork recommended *entry*, the name the record gives the passages placed beside a statement; *annotation*
+would collide with the ground truth's labels in that file, and *remark* would be a second name for the same thing.
+
+**The user's words:** *"yes"* (2026-12-15, 20:09, in answer to *"Do you approve "the entry carried beside L2-S44's
+Ruling 2" for M-S52 (b)?"*).
+
+**What is ruled:** M-S52 (b) reads *"the entry carried beside L2-S44's Ruling 2"*, as Edit 6 of the list writes it.
+The same phrase in OQ-M27's kept former wording stays as history.
+
+**Algorithm:** none. Which documentation is edited. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 19:58; the list at blob `d5cc24d53b…`.
+
+## 2026-12-15, 21:36: R-5's paragraph placed after line 253 of `docs/rules/conventions.md`, not line 174 (Edit 10 of the third gathered list)
+
+The pre-audit cleanup surface (`ratification_surfaces/cowork_pre_audit_cleanup_surface_2026_12_15.md`, answered *as
+recommended* at 19:15 above) placed R-5's paragraph *"after line 174, the paragraph on how far documentation sync
+reaches"*, and the third gathered list's Edit 10 did so. The session started 21:11 on the progress file ("Next",
+item 1), writing the pre-audit dispatch (`claude-opus-5-5`), found by running the run's decisions-register acts on a
+clone of the central repository at `8f4c24d687…`: the paragraph after line 174 begins *"**★ AND IT BEARS ON A GATE
+VERDICT** … THIS rule decides what PHASE 1 OWES"*, whose *"IT"* and *"THIS rule"* mean the rule of line 158; with R-5
+between them a reader takes them as R-5. And `tools/audit/decisions/gen_true_half_reach.py --check` and
+`gen_true_half_reach_rows.py --check`, both passing, quote that rule from its opening words to *"**★ AND IT BEARS ON A
+GATE VERDICT"*, so they fail, and regenerating their files would record R-5 as part of that rule's text. Put to the
+user in that chat as a surface with three ways: (A) after line 174, as adopted; (B) after line 253, the last line of
+the same list item, where no later paragraph of the item points back; (C) a list item of its own. Recommended: B,
+measured on the clone: both checks stay as at the start.
+
+**The user's words:** *"B"* (2026-12-15, 21:36).
+
+**What is ruled:** R-5's paragraph, worded as the surface writes it, follows line 253 of `docs/rules/conventions.md`
+(at blob `c08bfbc5e8…`), inside the same list item; Edit 10 is rewritten so.
+
+**Algorithm:** none. Where a rule of the working method is written. The method currently decided is the one the
+standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 21:11.

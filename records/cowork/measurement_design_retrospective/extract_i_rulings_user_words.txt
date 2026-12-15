@@ -1,0 +1,245 @@
+== 136: ## 2026-12-09, 09:33: the measurement-design phase's standing reads, and what a sitting that writes specification statements may read first
+147: **The user's words:** *"A"*
+== 163: ## 2026-12-09, 09:53: how the measurement-design phase is cut into chapters, and where the ceiling's desk simulation sits
+172: **The user's words:** *"B"*
+== 188: ## 2026-12-09, 15:31: whether a RomanText analysis can be graded on the key of the whole piece (M-S5)
+198: **The user's words:** *"A"*
+== 213: ## 2026-12-09, 15:33: convention 2's rule or its explanation, for three of the five dominant-family exotic modes (OQ-M3)
+224: **The user's words:** *"A"*
+== 236: ## 2026-12-09, 15:36: the form of the measurement-design specification file, against the template's fourteen sections
+246: **The user's words:** *"A"*
+== 260: ## 2026-12-09, 15:37: ratification of chapter 1 of the measurement-design specification (the ground truth)
+268: **The user's words:** *"A"*
+== 284: ## 2026-12-09, 17:20: which corpus figure leads, the pooled share or the mean over pieces (M-S12)
+292: **The user's words:** *"A"*
+== 305: ## 2026-12-09, 17:24: what L2's combination weights are fitted to (M-S20 (a))
+313: **The user's words:** *"A"*
+== 329: ## 2026-12-09, 17:25: ratification of chapter 2 of the measurement-design specification (the common rules of every measurement)
+337: **The user's words:** *"A"*
+== 356: ## 2026-12-09, 21:55: the cadential six-four in grading (M-S26)
+365: **The user's words:** *"A"*
+== 383: ## 2026-12-09, 21:58: augmented sixths in the root share (M-S25 (c))
+391: **The user's words:** *"A"*
+== 406: ## 2026-12-09, 21:59: ratification of chapter 3 of the measurement-design specification (chord root, Roman numeral, local key and its mode)
+414: **The user's words:** *"A"*
+== 437: ## 2026-12-09, 22:21: when the comparison with the external research resumes
+452: **The user's words:** *"A"*
+== 470: ## 2026-12-09, 22:42: every handover names the effort level as well as the model
+474: **The user's words:** *"rewrite handoff so we also everytime specify LLM effort"*
+== 489: ## 2026-12-09, 22:47: how much of the research sorting is re-checked
+503: **The user's words:** *"B"*
+== 520: ## 2026-12-10, 08:18: numbers past N-220 in the research ledger
+532: **The user's words:** *"A"*
+== 551: ## 2026-12-10, 15:55: the form in which the research sorting's rows are written beside our statements
+563: **The user's words:** *"A"*
+== 593: ## 2026-12-10, 16:47: whether the charter's "Spelling is given" and "Meter is given" bind every method (new question 1)
+605: **The user's words:** *"B is probably better when also considering that is is not uncommon for composers (especially when
+606: using any notation software that of course does not know harmony -that is what we are trying to solve(!)) to misspell
+607: notes (sharps? flats?). It might be less common that time signatures are erroneous in a score, but I can imagine cases
+608: where the choice of time signature sometimes is a matter of "taste" or even something a medieval piece of music is forced
+609: into."*
+== 629: ## 2026-12-10, 17:16: what condition (ii) of `FRAMEWORK.md` §8.7 lets a parallel method at L3 read (new question 2)
+641: **The user's words:** *"C"*
+== 655: ## 2026-12-10, 17:39: whether `FRAMEWORK.md` §2's C-2 binds every method (new question 3)
+667: **The user's words:** *"B"*
+== 686: ## 2026-12-10, 17:50: how readings of several methods are grouped for the user (new question 4)
+697: **The user's words:** *"B'"* (the apostrophe as typed).
+== 711: ## 2026-12-10, 17:58: how an event sounding in two spans is counted (N-42, filed as an open question)
+721: **The user's words:** *"A. and when we get to "solve" this we should remember that a note struck has different sustain
+722: depending on instrument. Tempo must also be considered to estimate where in a score a piano note in comparison to other
+723: sounding notes probably is actually not head anymore. An organ or violin sounds indefinetely."*
+== 749: ## 2026-12-10, 17:59: a sentence on instrument sustain added to OQ-L2-19
+755: **The user's words:** *"yes."*
+== 769: ## 2026-12-10, 18:01: whether the content term grows with the number of notes (N-244, filed as an open question)
+778: **The user's words:** *"A  Might be a good candidate to give to Academia to try and answer"*
+== 802: ## 2026-12-10, 18:03: repeated attacks of one pitch (N-264, filed as an open question)
+812: **The user's words:** *"A"*
+== 833: ## 2026-12-10, 18:05: a cadence's place in the larger form (N-267 (b), filed as an open question)
+843: **The user's words:** *"A"*
+== 865: ## 2026-12-10, 18:08: how retained readings relate to each other (N-90, nothing written)
+875: **The user's words:** *"B Are you saying this belongs to the presentation layer, or is there still an interpretation to
+876: do first?"* (the question answered in chat, not ruled).
+== 889: ## 2026-12-10, 18:11: one analytical convention through a whole reading (N-96 (b), filed as an open question)
+898: **The user's words:** *"A"*
+== 920: ## 2026-12-10, 18:13: melodic motion as evidence for a mode (N-112, its second part filed as an open question)
+929: **The user's words:** *"A"*
+== 951: ## 2026-12-10, 18:20: whether the figure enters the progression term (N-290, filed as an open question)
+961: **The user's words:** *"A"*
+== 983: ## 2026-12-10, 18:27: which of Batches 8, 17, 20 and 26 are re-checked (finding (g) of `records/cowork/progress.md`)
+998: **The user's words:** *"How much work is B over A?"*, then *"A"*
+== 1013: ## 2026-12-10, 18:31: how the §8.7 paragraph of candidates opens (the edit list's point 1)
+1021: **The user's words:** *"A"*
+== 1036: ## 2026-12-10, 18:32: research lines whose place is a table row (the edit list's point 2)
+1045: **The user's words:** *"B"*
+== 1061: ## 2026-12-10, 18:34: what "the harmonic rhythm" marks in the measurement list (its first general reading)
+1073: **The user's words:** *"B"*
+== 1093: ## 2026-12-10, 18:36: which of Batches 27 to 31 (Academia's routing) are checked
+1104: **The user's words:** *"A"*
+== 1119: ## 2026-12-10, 18:46: whether a paper's own text offers (finding (b))
+1130: **The user's words:** *"A"*
+== 1143: ## 2026-12-10, 20:29: the training repertoire named with a published reading (N-298 (a), filed as an open question)
+1157: **The user's words:** *"A"*
+== 1182: ## 2026-12-10, 21:16: a harmony-only mass and role readings inside one harmony (T2 (b) with T29 (d), filed as an open question)
+1194: **The user's words:** *"A"*
+== 1221: ## 2026-12-10, 21:18: one piece of evidence in several terms (T5 (a) with OD-2, filed as an open question)
+1232: **The user's words:** *"A"*
+== 1260: ## 2026-12-10, 21:20: a limit on open partner searches (T9 (b), re-sorted as a candidate answer to OQ-L2-8)
+1271: **The user's words:** *"B"*
+== 1288: ## 2026-12-10, 21:21: the status of an elaboration's relation (T10 (b) with OD-3b, filed as an open question)
+1299: **The user's words:** *"A"*
+== 1324: ## 2026-12-10, 21:33: the evidence outside the selection, shown with the reading (T11 (b), filed as an open question)
+1338: **The user's words:** *"As long as it is presented as "evidence outside selection" and "inference inside selection" the
+1339: user will understand how to interpret/use it. Yes, A."*
+== 1374: ## 2026-12-10, 21:36: a sign constraint on a fitted weight (T21 (a), re-sorted as a measurement input)
+1385: **The user's words:** *"Since you do not do anything (check the decision surface again before presenting the actual
+1386: question, you get my answer now: B"*
+== 1404: ## 2026-12-10, 21:45: a relation repeated in doubled voices (T23, filed as an open question)
+1415: **The user's words:** *"A"*
+== 1442: ## 2026-12-10, 21:49: what counts as a step on the spelled interval (T26 (b), filed as an open question)
+1454: **The user's words:** *"A"*
+== 1482: ## 2026-12-10, 21:52: which method's reading is put first (C5 (b), filed as an open question beside `FRAMEWORK.md` §8.7)
+1493: **The user's words:** *"A"*
+== 1518: ## 2026-12-10, 21:57: which licences the fit pool admits (NC-04 (b), filed as an open question)
+1531: **The user's words:** *"A"*
+== 1558: ## 2026-12-10, 22:08: a key for the whole piece (N-252, filed as an open question)
+1572: **The user's words:** *"A"*
+== 1597: ## 2026-12-10, 22:12: an order of closure strength among cadence types (N-16 (b), filed as an open question)
+1609: **The user's words:** *"A"*
+== 1639: ## 2026-12-10, 22:21: the highest sounding pitch at a cadential arrival as evidence for the tonality (N-110, filed as an open question)
+1655: **The user's words:** *"A"*
+== 1690: ## 2026-12-10, 22:25: the final, the range and the initial as evidence for a mode (N-111, filed as an open question)
+1705: **The user's words:** *"A"*
+== 1737: ## 2026-12-10, 22:28: a return from the end to the opening, and closure at the end, declared rather than assumed (N-113, filed as an open question)
+1754: **The user's words:** *"A"*
+== 1789: ## 2026-12-10, 22:33: an elaboration whose expected resolution never sounds (N-227, filed as an open question)
+1809: **The user's words:** *"A"*
+== 1843: ## 2026-12-10, 22:44: whether the charter's DP-A binds every method (P-GNN0 (b), the DP-A question)
+1865: **The user's words:** *"b"*
+== 1888: ## 2026-12-10, 22:54: whether the charter's DP-E binds every method (N-83 (b), the DP-E question)
+1911: **The user's words:** *"B"*
+== 1936: ## 2026-12-10, 23:02: whether the charter's DP-B binds every method (N-60 (b), the DP2 question)
+1960: **The user's words:** *"B"*
+== 1986: ## 2026-12-11, 09:05: the untracked files of the ms-antigravity repository committed and pushed
+1997: **The user's words:** *"yes including what you say is untracked"*
+== 2010: ## 2026-12-11, 10:40: an error known for certain in the ground truth is corrected in our copy of the corpus files only
+2019: **The user's words:** *"Of course we cannot find errors in ground truth."* (10:35); *"IFF we KNOW for certain there is
+2020: an error in the ground truth we use for testing and tuning - then we could correct our copy of ground truth."* (10:38);
+2021: *"I an NOT saying we fix errors somewhere in our method/code/spec/implementation. Ideally - like if the annotators
+2022: published a correction we would simply swap "files". IFF we know for sure that there is a correction to be made we
+2023: would apply it in our copy of ground truth - and our implementation would not know (could not tell that we have
+2024: corrected it)."* (10:40)
+== 2038: ## 2026-12-11, 10:41: how an error is known for certain is settled case by case
+2043: **The user's words:** *"The question remains - how can we know the "correct" answer if we happen to find something
+2044: "fishy"? Let us leave that to the actual cases when/if the appear."*
+== 2053: ## 2026-12-11, 11:30: the ceiling's basis is a stated combination, each pair in a fixed role (M-S34, alternative C)
+2062: **The user's words:** *"C"*
+== 2078: ## 2026-12-11, 12:31: RomanText's `||` is read per source, by its place in the line (amended M-S3 (e), alternative A)
+2088: **The user's words:** *"A"*
+== 2100: ## 2026-12-11, 12:33: a human pivot chord is credited with either of its two written readings on the whole label (amended M-S28 (f), alternative B)
+2110: **The user's words:** *"B"*
+== 2126: ## 2026-12-11, 12:38: no residual is called irreducible on the strength of agreement with one annotator (M-S38 (c), alternative A)
+2135: **The user's words:** *"A"*
+== 2147: ## 2026-12-11, 12:39: ratification of chapter 4 of the measurement-design specification (the ceiling)
+2155: **The user's words:** *"A"*
+== 2176: ## 2026-12-11, 12:45: correction to the entry of 12:39 (the number of chapter 4's new terms)
+   (no "The user's words" paragraph)
+== 2189: ## 2026-12-11, 17:38: question 1 of the chapter 5 ratification surface (bass notes with no written figure, M-S43 (b))
+2197: **The user's words:** *"A"*
+== 2212: ## 2026-12-11, 17:39: question 2 of the chapter 5 ratification surface (grading against the labels' marks under OQ-L2-13's interim, M-S44 (f))
+2223: **The user's words:** *"B"*
+== 2245: ## 2026-12-11, 17:40: ratification of chapter 5's first portion and the elaborations (question 3 of the surface)
+2253: **The user's words:** *"A"*
+== 2278: ## 2026-12-11, 19:32: OQ-M13, which instant L3 publishes as a phrase end
+2286: **The user's words:** *"A"*
+== 2307: ## 2026-12-11, 21:01: the wordings of OQ-M13's L3 act (question 1 of chapter 5's second-portion surface)
+2317: **The user's words:** *"B"*
+== 2357: ## 2026-12-11, 21:05: which of the analysis's cadence types is compared with DCML's (M-S49 (e); question 2 of chapter 5's second-portion surface)
+2366: **The user's words:** *"1"*
+== 2386: ## 2026-12-11, 21:08: ratification of chapter 5's second portion (question 3 of its surface)
+2395: **The user's words:** *"A"*
+== 2422: ## 2026-12-12, 09:50: the census of the TAVERN pairs and the chorales placed; three descriptions corrected, no decision changed
+2436: **The user's words:** *"continue"*
+== 2452: ## 2026-12-12, 17:45: the DCML cadence vocabulary for L3 (the L3 act owed by the ruling of 2026-12-11, 21:05): its readings, its table and its wordings
+2471: **The user's words:** *"IF you are only repeating the surfaces again with no quality check of each surface - then I
+2472: can say that I agree with all of your recommendations"*
+== 2521: ## 2026-12-13, 09:21: no seventh fresh reader of chapter 5's third portion; the portion goes to the ratification surface
+2533: **The user's words:** *"2"*
+== 2548: ## 2026-12-13, 13:15: the six questions of chapter 5's third-portion surface, and the portion ratified
+2569: **The user's words:** *"Do you need to first check you decisions surfaces? If not, I agree with your recommendations."*
+== 2620: ## 2026-12-13, 18:34: chapter 6's first portion: a seventh fresh reader limited to the measurement, with a stop condition that can be met
+2634: **The user's words:** *"B"*
+== 2652: ## 2026-12-13, 19:07: chapter 6's first portion, question 1: which tones make M-S64's ornament subset
+2663: **The user's words:** *"C"*
+== 2681: ## 2026-12-13, 19:08: chapter 6's first portion, question 2: ratified
+2691: **The user's words:** *"A"*
+== 2718: ## 2026-12-13, 20:23: chapter 6's comparisons portion: the stop condition of 18:34 applies from its first reader
+2729: **The user's words:** *"A"*
+== 2745: ## 2026-12-13, 21:20: chapter 6's comparisons portion: the stop condition of 20:23 read as met after the fourth reader
+2759: **The user's words:** *"A"*
+== 2773: ## 2026-12-13, 21:23: when the checking of a measurement-design portion stops (replaces the stop condition of 20:23)
+2778: **The user's words:** *"Before the third reader runs, record this ruling of mine in the rulings log, dated 2026-12-13,
+2779: and apply it. It replaces the stop condition of 2026-12-13, 20:23, and applies from now on to the comparisons portion
+2780: and to every later portion of the measurement design. (1) A portion goes to its ratification surface once no upheld
+2781: finding of a reader changes what is graded, by which value, on which pieces, or what is adopted or not adopted. Every
+2782: other upheld finding is still corrected and recorded, at the objects, without another reader. Examples of the other
+2783: kind: wording, a citation or a line number, a label, a source class, a heading that matches its clauses, or the record
+2784: of the checking. Whether a finding is of the first kind is stated for each finding in the answers file, with its
+2785: reason. (2) Before corrections are landed, the writer checks every passage of the portion, and of §0, that cites or
+2786: restates a statement or open question it has just changed, and corrects any that no longer agree. This is part of the
+2787: self-check and needs no reader. This ruling changes no algorithm of the analysis and no measurement statement; it
+2788: changes only when the checking stops."*
+== 2817: ## 2026-12-13, 21:40: chapter 6's comparisons portion: ratified
+2828: **The user's words:** *"Unless you firast need to quality check the decision surface, I agree with A"*
+== 2854: ## 2026-12-14, 13:22: the reader loop on chapter 6's voice-leading portion: settle its two open subjects first
+2866: **The user's words:** *"C"*
+== 2883: ## 2026-12-14, 13:29: the picker's threshold amended to the authors' code; the schema entries the authors' own check keeps
+2898: **The user's words:** *"if you are not going to quality check the decision surfaces I agree with your
+2899: recommendations."*
+== 2925: ## 2026-12-14, 13:46: MP-3 (c)'s amended wording adopted as given
+2937: **The user's words:** *"adopt as given"*
+== 2961: ## 2026-12-14, 15:26: chapter 6's voice-leading portion, question 1: OQ-M32 settled, the two lists' classes may grade L2's assignments
+2971: **The user's words:** *"A"*
+== 2987: ## 2026-12-14, 15:28: chapter 6's voice-leading portion, question 2: the identification of the schema entries stands, checked by the authors' code at the build
+2997: **The user's words:** *"C"*
+== 3012: ## 2026-12-14, 15:33: chapter 6's voice-leading portion, question 3: the fifteen annotation files enter precision, and precision without them is published beside
+3020: **The user's words:** *"C"*
+== 3033: ## 2026-12-14, 15:35: chapter 6's voice-leading portion, question 4: ratified
+3041: **The user's words:** *"A"*
+== 3068: ## 2026-12-14, 15:51: chapter 6's voice-leading portion, the wordings its rulings of 15:26, 15:28 and 15:33 call for, adopted as given
+3082: **The user's words:** *"adopt as given"*
+== 3101: ## 2026-12-14, 15:57: proposal (4), the two long passages split into parts, words unchanged
+3115: **The user's words:** *"A"*
+== 3126: ## 2026-12-14, 16:46: proposal (1), when a series of fresh readers stops: a standing rule
+3140: **The user's words:** *"B"*
+== 3162: ## 2026-12-14, 16:52: a short-form surface ends with its question unless it still needs a check
+3168: **The user's words:** *"ok. Yes, if you do not need to quality check your decision surface after presenting a first
+3169: version of it, then I should answer it directly. If you need to check it after you have presented it, then my answer
+3170: comes after your QA."*
+== 3184: ## 2026-12-14, 16:53: the same for full-form surfaces
+3190: **The user's words:** *"yes"*
+== 3204: ## 2026-12-14, 16:56: proposal (3), the records of the checking moved out of the measurement-design specification
+3217: **The user's words:** *"A"*
+== 3231: ## 2026-12-14, 21:24: the corrected wordings of six claims of ours that go further than the papers they cite
+3244: **The user's words:** *"adopted as written"*
+== 3257: ## 2026-12-14, 21:27: British spellings in the specifications, discarded under principle #10
+3267: **The user's words:** *"C"*
+== 3281: ## 2026-12-14, 21:30: *log score* renamed *mean log mass* in the measurement-design specification
+3292: **The user's words:** *"A"*
+== 3307: ## 2026-12-14, 21:32: *figure* for a number, the next word of the OI-229 cleanup as its own step
+3321: **The user's words:** *"C"*
+== 3334: ## 2026-12-14, 21:40: an applied chord's degree, counted in the temporary key of its target, written into L2's terms table
+3347: **The user's words:** *"adopt as written"*
+== 3362: ## 2026-12-14, 21:42: two wordings in the measurement-design specification, M-S48 (a)'s two mismatches and *side A*, *side B*
+3376: **The user's words:** *"adopted as written"*
+== 3388: ## 2026-12-14, 22:39: *value* for *figure* where it names a number, and *works out* for the one verb
+3404: **The user's words:** *"yes"*
+== 3417: ## 2026-12-15, 08:58: *measured value(s)* on the 27 colliding rows of the *figure* edit list (B)
+3431: **The user's words:** *"Adopt B as written"*
+== 3461: ## 2026-12-15, 17:06: OQ-M26 (1), an unaccounted remainder beside each of an L3 rival's two masses (question 1 of the owed L3 act's surface)
+3473: **The user's words:** *"yes"*
+== 3487: ## 2026-12-15, 17:08: OQ-M26 (2), the continuo-grain figure carries mass one (question 2 of the owed L3 act's surface)
+3496: **The user's words:** *"yes"*
+== 3508: ## 2026-12-15, 17:09: OQ-M27, the change classes at a silent span's edge (question 3 of the owed L3 act's surface)
+3517: **The user's words:** *"yes"*
+== 3536: ## 2026-12-15, 18:19: the measurement-design phase's retrospective draws on the full sweep, by the retrospective sitting's own scripts (C)
+3552: **The user's words:** *"C"*

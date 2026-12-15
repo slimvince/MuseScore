@@ -1,0 +1,187 @@
+id	word	file	line	form	sense	kept	wording	old	new	remark
+1	instrument	FRAMEWORK	81	instrument	M					
+2	instrument	FRAMEWORK	83	instrument	M					
+3	instrument	FRAMEWORK	197	instrument	N		C	**C-7 — An instrument is trusted	**C-7 — A measurement tool is trusted	
+4	instrument	FRAMEWORK	1429	instrument	N		C	the unestablished instrument C-7 forbids	the unestablished measurement tool C-7 forbids	
+5	instrument	FRAMEWORK	1544	instrument	N		C	instrument, and the record	check, and the record	the line before ends *The order is the*
+6	instrument	L0/L1	246	instrument	M					
+7	instrument	L2	192	instrument	N		C	is itself an instrument applies	is itself a measurement tool applies	
+8	instrument	L2	314	instrument	M					
+9	instrument	L2	317	instrument	M					
+10	instrument	L2	321	instrument	M					
+11	instrument	L2	556	instrument	M					
+12	instrument	L2	2608	instrument	M					
+13	instrument	L3	600	instrument	N		C	Ground truth is itself an instrument [RULED	Ground truth is itself a measurement tool [RULED	
+14	instrument	L3	1414	instrument	N		C	An instrument or recorded value is	A measurement tool or recorded value is	
+15	instrument	voice-leading axis	1378	instrument	M					
+16	instrument	measurement design	4241	instrument	N		C	(e) An instrument or recorded value	(e) A measurement tool or recorded value	
+17	instrument	measurement design	6220	instrument	M					
+1979	tie	FRAMEWORK	220	ties	M					
+1980	tie	FRAMEWORK	225	ties	M					
+1981	tie	FRAMEWORK	362	ties	M					
+1982	tie	FRAMEWORK	502	tie	M					
+1983	tie	FRAMEWORK	576	tie	N		C	the **tie flag**	the **tie-break flag**	
+1984	tie	FRAMEWORK	1016	ties	N		U	Exact score ties between candidate readings are real	Exactly equal candidate scores between candidate readings are real	
+1985	tie	FRAMEWORK	1166	tie	N		C	full tie breaking is enabled	full tie-breaking is enabled	
+1986	tie	FRAMEWORK	1711	ties	N		U	Exact score ties are real	Exactly equal candidate scores are real	
+1987	tie	L0/L1	29	tie	M					
+1988	tie	L0/L1	29	tie	M					
+1989	tie	L0/L1	150	ties	M					
+1990	tie	L0/L1	177	ties	M					
+1991	tie	L0/L1	185	tie	M					
+1992	tie	L0/L1	247	tie	M					
+1993	tie	L0/L1	253	tie	M					
+1994	tie	L0/L1	253	tie	M					
+1995	tie	L0/L1	258	tie	M					
+1996	tie	L0/L1	258	ties	M					
+1997	tie	L0/L1	259	tie	M					
+1998	tie	L0/L1	260	tie	M					
+1999	tie	L0/L1	262	tie	M					
+2000	tie	L0/L1	273	ties	M					
+2001	tie	L0/L1	275	ties	M					
+2002	tie	L0/L1	292	tie	M					
+2003	tie	L0/L1	389	tie	M					
+2004	tie	L0/L1	389	tie	M					
+2005	tie	L0/L1	740	tie	M					
+2006	tie	L0/L1	742	ties	M					
+2007	tie	L0/L1	746	tie	M					
+2008	tie	L0/L1	747	tie	M					
+2009	tie	L0/L1	752	tie	M					
+2010	tie	L0/L1	753	ties	M					
+2011	tie	L0/L1	754	ties	M					
+2012	tie	L0/L1	755	tie	M					
+2013	tie	L0/L1	760	tie	M					
+2014	tie	L0/L1	760	tie	M					
+2015	tie	L0/L1	762	tie	M					
+2016	tie	L0/L1	764	tie	M					
+2017	tie	L0/L1	769	tie	M					
+2018	tie	L0/L1	772	tie	M					
+2019	tie	L0/L1	778	tie	M					
+2020	tie	L0/L1	778	tie	M					
+2021	tie	L0/L1	778	tie	M					
+2022	tie	L0/L1	782	tie	M					
+2023	tie	L0/L1	789	tie	M					
+2024	tie	L0/L1	790	ties	M					
+2025	tie	L0/L1	791	tie	M					
+2026	tie	L0/L1	794	tie	M					
+2027	tie	L0/L1	798	ties	M					
+2028	tie	L0/L1	810	tie	M					
+2029	tie	L0/L1	813	tie	M					
+2030	tie	L0/L1	819	ties	M					
+2031	tie	L0/L1	830	tie	M					
+2032	tie	L0/L1	831	tie	M					
+2033	tie	L0/L1	894	tie	M					
+2034	tie	L0/L1	1494	tie	M					
+2035	tie	L0/L1	1509	tie	M					
+2036	tie	L0/L1	1528	tie	M					
+2037	tie	L0/L1	1745	tie	M					
+2038	tie	L0/L1	1747	ties	M					
+2039	tie	L2	577	tie	M					
+2040	tie	L2	1762	ties	N	Q				
+2041	tie	L2	1980	tie	N		C	and the tie is flagged	and the tie-break is flagged	
+2042	tie	L2	1981	ties	N		C	On ties: a tie	On tie-breaks: a tie	with 2043, *On tie-breaks: a tie-break*
+2043	tie	L2	1981	tie	N		C	ties: a tie	ties: a tie-break	with 2042
+2044	tie	L2	1985	tie	N		C	flagged tie with a named rule	flagged tie-break with a named rule	
+2045	tie	L2	1988	ties	N		C	Derived, for ties.	Derived, for tie-breaks.	
+2046	tie	L2	1990	ties	N		U	Exact ties are rare.	Exact equalities are rare.	
+2047	tie	L2	1991	Ties	N		U	Ties are then common	Equalities are then common	the same sentence takes 2048's *tie-break flag*
+2048	tie	L2	1991	tie	N		C	and the tie flag carries	and the tie-break flag carries	
+2049	tie	L2	1992	tie	N		U	at an exact tie.	at an exact equality.	
+2050	tie	L2	1993	tie	N		C	or if the tie is not flagged	or if the tie-break is not flagged	
+2051	tie	L2	1998	tie	N	Q				
+2052	tie	L2	2001	tie	N		C	— the tie order,	— the tie-break order,	
+2053	tie	L2	2003	tie	N	Q				
+2054	tie	L2	2084	tie	N		C	L2-S42; the tie flag	L2-S42; the tie-break flag	
+2055	tie	L2	2084	tie	N		C	the named tie rule	the named tie-break rule	
+2056	tie	L2	2117	tie	N	Q				
+2057	tie	L2	2117	tie	N	Q				
+2058	tie	L2	2238	tie	N		C	L2-S43's tie rule	L2-S43's tie-break rule	
+2059	tie	L3	1513	tie	N		U	two L3 readings tie to the precision	two L3 readings are equal to the precision	
+2060	tie	L3	1515	tie	N		C	tie is flagged.**	tie-break is flagged.**	the line before ends *and the*
+2061	tie	L3	1516	tie	N		C	A tie broken by evaluation order	A tie-break by evaluation order	
+2062	tie	L3	1518	tie	N		C	inherit L2's tie flag	inherit L2's tie-break flag	
+2063	tie	L3	1522	ties	N		U	Exact ties are rare.	Exact equalities are rare.	
+2064	tie	L3	1524	tie	N		U	at an exact tie.	at an exact equality.	
+2065	tie	L3	1525	tie	N		C	or the tie is not flagged	or the tie-break is not flagged	
+2066	tie	L3	1654	tie	N		C	tie order removes	tie-break order removes	the line before ends *L3-S36's*
+2067	tie	voice-leading axis	147	ties	M					
+2068	tie	voice-leading axis	862	tie	N	F				
+2069	tie	voice-leading axis	878	tie	N	F				
+2070	tie	voice-leading axis	878	tie	N	F				
+2071	tie	voice-leading axis	1228	ties	N	F				
+2072	tie	measurement design	1378	tie	N		U	a tie that remains is broken by an order	an equality that remains is resolved by an order	
+2073	tie	measurement design	2918	ties	N		C	ties going to the annotation's order	tie-breaks going to the annotation's order	
+2074	tie	measurement design	3272	tie	N		U	the matching leaves a tie	the matching leaves an equality	the line after begins *between the two*
+2075	tie	measurement design	3570	tie	N		U	a tie that remains is broken by the order	an equality that remains is resolved by the order	
+2076	tie	measurement design	4181	tie	N		C	the tie order beside L2-S43	the tie-break order beside L2-S43	
+2077	tie	measurement design	6553	ties	M					
+2095	register	FRAMEWORK	1299	registers	N		U	never registers as a tonic	never counts as a tonic	a verb; the convention names no qualified form
+2096	register	FRAMEWORK	1511	register	N		U	source in the register is not	source in the citation register is not	
+2097	register	FRAMEWORK	1512	register	N		U	paper in the register whose	paper in the citation register whose	
+2098	register	FRAMEWORK	1514	register	N		U	The register marks that row	The citation register marks that row	
+2099	register	FRAMEWORK	1515	register	N		U	against the register's rows	against the citation register's rows	
+2100	register	FRAMEWORK	1517	register	N		U	Consequence for the register:	Consequence for the citation register:	
+2101	register	FRAMEWORK	1549	register	N		U	a one-line register entry	a one-line decisions-register entry	[reading]: the text does not name the file
+2102	register	FRAMEWORK	1630	register	N		U	either register,	the decisions register, the open-items register,	[reading]: the text does not name the two
+2103	register	FRAMEWORK	1723	register	N		U	But the register records	But the decisions register records	
+2104	register	FRAMEWORK	1840	register	N		U	citation register stated	citation register stated	already qualified: stands as written if *citation register* is approved
+2105	register	FRAMEWORK	1840	register	N		U	the register consequence	the citation-register consequence	
+2106	register	FRAMEWORK	1895	register	N		U	two register	two citation-register	[reading], not established: the research folder's files are not in git; the line after begins *files in the research folder*
+2107	register	FRAMEWORK	1900	registers	N		U	two registers by targeted read	the decisions register and the open-items register by targeted read	[reading]: the text does not name the two
+2108	register	L0/L1	865	register	N		U	to the register's route	to the decisions register's route	[reading]: the text does not name the file
+2109	register	L0/L1	970	register	N	Q				
+2110	register	L0/L1	971	register	N		U	into any register.	into the decisions register or the open-items register.	[reading]: the text does not name them
+2111	register	L0/L1	1323	register	M					
+2112	register	L0/L1	1326	register	M					
+2113	register	L0/L1	1330	Register	M					
+2114	register	L2	276	register	N	Q				
+2115	register	L2	777	register	N	Q				
+2116	register	L2	780	register	N	Q				
+2117	register	L2	781	register	N	Q				
+2118	register	L2	838	register	N	Q				
+2119	register	L2	1076	register	N	Q				
+2120	register	L2	1180	register	N	Q				
+2121	register	L2	1766	register	N	Q				
+2122	register	L2	1870	register	N	Q				
+2123	register	L3	438	register	M					
+2124	register	L3	566	register	N	Q				
+2125	register	L3	655	register	N	Q				
+2126	register	L3	1223	register	M					
+2127	register	L3	1690	Register	N	Q				
+2128	register	L3	1882	register	N		U	its register status	its decisions-register status	
+2129	register	L3	1882	register	N		U	for the register's own route	for the decisions register's own route	
+2130	register	L3	2026	register	N	Q				
+2131	register	L3	2042	register	N	Q				
+2132	register	L3	2073	register	N	Q				
+2133	register	L3	2100	register	N	Q				
+2134	register	L3	2317	register	N	Q				
+2135	register	L3	2329	register	N	Q				
+2136	register	L3	2339	register	N	Q				
+2137	register	voice-leading axis	208	register	N	F				
+2138	register	voice-leading axis	467	Register	N		U	**Register entry D-479	**Decisions-register entry D-479	
+2139	register	voice-leading axis	575	register	N		U	register entry D-479's per-voice	decisions-register entry D-479's per-voice	
+2140	register	voice-leading axis	712	Register	N		U	Register entry D-479,	Decisions-register entry D-479,	
+2141	register	voice-leading axis	766	register	N		U	its register entries	its decisions-register entries	
+2142	register	voice-leading axis	1061	Register	N		U	Register entry D-389	Decisions-register entry D-389	
+2143	register	voice-leading axis	1092	Register	N		U	Register entry **D-408**	Decisions-register entry **D-408**	
+2144	register	measurement design	75	register	N		U	their register rows	their decisions-register rows	
+2145	register	measurement design	772	register	N		U	D-352's register row	D-352's decisions-register row	
+2146	register	measurement design	2813	register	M					
+2147	register	measurement design	6471	register	M					
+2623	sharpen	FRAMEWORK	317	sharpens	N		U	relevant sharpens the harmonic analysis	relevant makes the harmonic analysis more precise	
+2624	sharpen	FRAMEWORK	538	sharpened	N		U	its ground is sharpened:**	its ground is strengthened:**	
+2625	sharpen	L0/L1	428	sharpened	N		U	Given (charter), sharpened.	Given (charter), refined.	
+2626	sharpen	L0/L1	509	sharpened	N		U	Given (charter), sharpened.	Given (charter), refined.	
+2627	sharpen	L0/L1	1698	sharpened	N		U	proxy hazard, sharpened.	proxy hazard, refined.	
+2628	flat	FRAMEWORK	88	flat	M					
+2629	flat	FRAMEWORK	115	flat	M					
+2630	flat	FRAMEWORK	1307	flat	N		U	a flat sequence cannot	an unnested sequence cannot	the unnested sense; *featureless* would change the meaning
+2631	flat	L2	156	flat	M					
+2632	flat	L2	346	flat	M					
+2633	flat	L2	391	flat	M					
+2634	flat	L2	612	flat	N		U	flat (continuous Baroque textures)	absent (continuous Baroque textures)	the line before ends *a repertoire whose gradient is*
+2635	flat	L2	1411	flat	N	Q				
+2636	flat	L2	1414	flat	N	Q				
+2637	flat	voice-leading axis	672	flat	N		C	the strengths there are flat and	the strengths there are featureless and	
+2638	flat	voice-leading axis	675	flat	N		C	a flat profile.	a featureless profile.	
+2639	flat	measurement design	3596	flat	N		U	the annotation is read flat and	the annotation is read as one level and	the one-level sense; *featureless* would change the meaning

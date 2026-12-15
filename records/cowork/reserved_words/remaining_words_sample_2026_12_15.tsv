@@ -1,0 +1,186 @@
+id	word	file	line	form	sense	kept
+1	instrument	FRAMEWORK	197	instrument	N	
+2	instrument	FRAMEWORK	1429	instrument	N	
+3	instrument	FRAMEWORK	1544	instrument	N	
+4	instrument	L0/L1	246	instrument	M	
+5	instrument	L2	314	instrument	M	
+6	instrument	L2	317	instrument	M	
+7	instrument	L2	556	instrument	M	
+8	instrument	L2	2608	instrument	M	
+9	instrument	L3	600	instrument	N	
+10	instrument	measurement design	6220	instrument	M	
+11	score	FRAMEWORK	203	score	M	
+12	score	FRAMEWORK	607	score	N	
+13	score	FRAMEWORK	940	score	N	
+14	score	L0/L1	532	scores	M	
+15	score	L0/L1	1015	score	M	
+16	score	L0/L1	1289	score	M	
+17	score	voice-leading axis	86	score	M	
+18	score	voice-leading axis	835	score	M	
+19	score	measurement design	2409	scores	M	
+20	score	measurement design	4501	scores	M	
+21	key	L3	1090	key	M	
+22	key	L3	2175	Key	M	
+23	key	measurement design	377	key	M	
+24	key	measurement design	1906	key	M	
+25	key	measurement design	2043	key	M	
+26	key	measurement design	4907	key	M	
+27	key	measurement design	5176	key	M	
+28	key	measurement design	5241	key	M	
+29	key	measurement design	5504	key	M	
+30	key	measurement design	6737	key	M	
+31	measure	FRAMEWORK	1421	measures	V	
+32	measure	FRAMEWORK	1742	measures	V	
+33	measure	L2	1752	measure	N	Q
+34	measure	L3	2094	measure	N	
+35	measure	voice-leading axis	1498	measures	V	
+36	measure	measurement design	334	measures	V	
+37	measure	measurement design	1950	measure	M	
+38	measure	measurement design	3207	measures	M	
+39	measure	measurement design	3553	measure	M	
+40	measure	measurement design	3566	measure	M	
+41	stem	L0/L1	184	stem	M	
+42	stem	L0/L1	240	stem	M	
+43	stem	L0/L1	265	stem	M	
+44	stem	L0/L1	288	stem	M	
+45	stem	L0/L1	378	Stem	M	
+46	stem	L0/L1	382	stems	M	
+47	stem	L0/L1	397	stem	M	
+48	stem	L0/L1	437	stem	M	
+49	stem	L0/L1	1803	stem	M	
+50	stem	measurement design	1725	stem	N	Q
+51	note	L0/L1	240	note	M	
+52	note	L0/L1	574	note	M	
+53	note	L0/L1	760	notes	M	
+54	note	L0/L1	1286	note	M	
+55	note	L0/L1	1578	note	M	
+56	note	L2	1405	note	N	
+57	note	voice-leading axis	324	note	M	
+58	note	voice-leading axis	944	note	M	
+59	note	voice-leading axis	1345	note	M	
+60	note	measurement design	2602	notes	M	
+61	mode	L2	138	modes	M	
+62	mode	L2	347	mode	M	
+63	mode	L2	363	mode	M	
+64	mode	L2	956	mode	M	
+65	mode	L3	2418	mode	M	
+66	mode	voice-leading axis	806	mode	M	
+67	mode	measurement design	136	mode	M	
+68	mode	measurement design	340	mode	M	
+69	mode	measurement design	1143	mode	M	
+70	mode	measurement design	1167	mode	M	
+71	tie	FRAMEWORK	576	tie	N	
+72	tie	FRAMEWORK	1711	ties	N	
+73	tie	L0/L1	258	tie	M	
+74	tie	L0/L1	778	tie	M	
+75	tie	L0/L1	830	tie	M	
+76	tie	L0/L1	1747	ties	M	
+77	tie	L2	1988	ties	N	
+78	tie	L2	2084	tie	N	
+79	tie	L3	1518	tie	N	
+80	tie	measurement design	4181	tie	N	
+81	dynamic	FRAMEWORK	814	dynamics	M	
+82	dynamic	L0/L1	376	dynamic	M	
+83	dynamic	L0/L1	392	dynamic	M	
+84	dynamic	L0/L1	395	dynamic	M	
+85	dynamic	L0/L1	396	dynamic	M	
+86	dynamic	L0/L1	402	dynamics	M	
+87	dynamic	L0/L1	438	dynamics	M	
+88	dynamic	L3	465	dynamic	M	
+89	dynamic	L3	466	dynamic	M	
+90	dynamic	L3	1547	dynamics	M	
+91	register	FRAMEWORK	1723	register	N	
+92	register	L0/L1	1330	Register	M	
+93	register	L2	838	register	N	
+94	register	L2	1870	register	N	Q
+95	register	L3	438	register	M	
+96	register	L3	1882	register	N	
+97	register	L3	1882	register	N	
+98	register	L3	2329	register	N	
+99	register	voice-leading axis	467	Register	N	
+100	register	voice-leading axis	712	Register	N	
+101	beat	FRAMEWORK	493	beats	M	
+102	beat	L0/L1	60	beat	M	
+103	beat	L0/L1	1000	beat	M	
+104	beat	L0/L1	1426	beats	M	
+105	beat	L2	634	beat	M	
+106	beat	L2	1508	beats	M	
+107	beat	L3	96	beats	M	
+108	beat	measurement design	675	beats	M	
+109	beat	measurement design	1683	beats	M	
+110	beat	measurement design	1941	beat	M	
+111	scale	FRAMEWORK	1052	scale	N	
+112	scale	FRAMEWORK	1145	scale	N	
+113	scale	L2	2718	scale	M	
+114	scale	L3	209	scale	M	
+115	scale	voice-leading axis	899	scale	M	
+116	scale	voice-leading axis	922	scale	M	
+117	scale	voice-leading axis	1483	scale	M	
+118	scale	measurement design	2805	scale	M	
+119	scale	measurement design	2814	scale	M	
+120	scale	measurement design	3161	scale	M	
+121	interval	FRAMEWORK	776	intervals	M	
+122	interval	L2	2636	intervals	M	
+123	interval	L2	2684	interval	N	
+124	interval	L3	1212	interval	M	
+125	interval	L3	1245	interval	M	
+126	interval	voice-leading axis	160	interval	N	Q
+127	interval	voice-leading axis	445	interval	N	
+128	interval	voice-leading axis	1345	intervals	M	
+129	interval	voice-leading axis	1464	intervals	M	
+130	interval	measurement design	6151	intervals	M	
+131	resolution	FRAMEWORK	423	resolution	M	
+132	resolution	FRAMEWORK	459	resolution	M	
+133	resolution	L2	42	resolution	M	
+134	resolution	L2	42	resolution	M	
+135	resolution	L2	2748	resolution	M	
+136	resolution	L2	2753	resolution	M	
+137	resolution	L3	74	resolution	M	
+138	resolution	L3	1142	resolution	M	
+139	resolution	voice-leading axis	1281	resolution	M	
+140	resolution	measurement design	2637	resolution	M	
+141	sharpen	FRAMEWORK	317	sharpens	N	
+142	sharpen	FRAMEWORK	538	sharpened	N	
+143	sharpen	L0/L1	428	sharpened	N	
+144	sharpen	L0/L1	509	sharpened	N	
+145	sharpen	L0/L1	1698	sharpened	N	
+146	flat	FRAMEWORK	88	flat	M	
+147	flat	FRAMEWORK	115	flat	M	
+148	flat	FRAMEWORK	1307	flat	N	
+149	flat	L2	156	flat	M	
+150	flat	L2	346	flat	M	
+151	flat	L2	391	flat	M	
+152	flat	L2	1414	flat	N	
+153	flat	voice-leading axis	672	flat	N	
+154	flat	voice-leading axis	675	flat	N	
+155	flat	measurement design	3596	flat	N	
+156	root	FRAMEWORK	97	root	M	
+157	root	L2	1157	root	M	
+158	root	L3	1307	root	M	
+159	root	measurement design	197	root	M	
+160	root	measurement design	1258	root	M	
+161	root	measurement design	1264	root	M	
+162	root	measurement design	2515	root	M	
+163	root	measurement design	3947	root	M	
+164	root	measurement design	4193	root	M	
+165	root	measurement design	5076	root	M	
+166	part	L0/L1	1191	parts	N	
+167	part	L0/L1	1743	part	M	
+168	part	L2	143	parts	N	
+169	part	L2	1236	parts	N	
+170	part	L3	1268	part	N	F
+171	part	L3	2341	part	N	
+172	part	voice-leading axis	52	part	N	F
+173	part	voice-leading axis	86	part	M	
+174	part	voice-leading axis	423	part	N	F
+175	part	voice-leading axis	1164	part	N	F
+176	rest	FRAMEWORK	727	rest	M	
+177	rest	FRAMEWORK	1621	rests	N	
+178	rest	L0/L1	469	rests	M	
+179	rest	L0/L1	476	rest	M	
+180	rest	L2	2148	rests	N	
+181	rest	L3	437	rest	M	
+182	rest	L3	2329	rests	N	
+183	rest	voice-leading axis	444	rest	M	
+184	rest	voice-leading axis	858	rest	N	F
+185	rest	measurement design	3395	rest	M	

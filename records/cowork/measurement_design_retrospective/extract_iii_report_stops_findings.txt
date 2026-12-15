@@ -1,0 +1,779 @@
+=== records/cc/reports/cc_report_chapter4_application_2026_12_11.md
+1: # CC report — chapter 4 of the measurement-design specification applied, 2026-12-11
+36:    No STOP class appeared. The listing held 410 records: 5 modified (the 4 table files and the archive file) and 405
+39:    the STOP classes, so it was listed and not landed.
+121: ## 7. The self-check
+122: 
+123: Method: `git diff` between Z1 and Z2 on the four files was written to `<scratchpad>/z2_diff.txt` and read in full. Then
+124: `docs/rules/self_check.md`, `docs/rules/conventions.md` and `DEFECT_TYPES.md` were read whole. The principle numbers in
+125: item 1 are those of `CLAUDE.md`'s core as loaded at session start. I did not re-read it.
+126: 
+127: 1. **Guiding principles touched and conformance.**
+128:    - #12 (no information loss): the banner keeps its former wording. The M-S28 (f) and M-S3 (e) former wordings are
+129:      pointed to §C4.3. The OI-179 row is kept verbatim and a dated note is added below it. The §C4.1 terms table is moved
+130:      to §0 in the same words, with a pointer left in §C4.1. I found no loss.
+131:    - #10 and the rule of 2026-08-15 (a disagreement between specification and code is evidence, reserved for the audit):
+132:      the diff changes documentation only. No code was touched and no document was corrected on the ground that the code
+133:      says otherwise.
+134:    - #14 and #16 (one revertible, provenance-stamped commit; reproducibility): Z1 and Z2 are separate commits, each
+135:      carrying the edit list's own subject or a plain record subject. The blobs were checked against the predictions.
+136:    - #17 (f) (no hand-transcribed measurement numbers): the diff changes counts of the starred questions ("5 of 18" to "5
+137:      of 37" in L2, "5 of 15" to "5 of 17" in L3). They are counts of the document itself, written by the edit list. I did
+138:      not recount the ★ marks, since the instruction says this run judges no edit. This is noted for the Cowork side to
+139:      confirm.
+140:    - #19 and #24: act 3's comparison is an exact equality, with no sampling in it. See item 4.
+141: 2. **Conventions.**
+142:    - American English: the added text has no British spelling that I found.
+143:    - No self-invented labels: the new §0 terms (pair, reference side, compared side, true annotator agreement,
+144:      between-tradition agreement, source, phrase boundary) are defined in §0 before use there. The edit list introduced
+145:      them, not this run.
+146:    - Music-theory words: the diff replaces the bare noun "measure" with "measurement" in the L2 file, in line with the
+147:      convention. The new §0 row for *phrase boundary* uses a musical word in its musical sense. The new row for *source*
+148:      is a non-musical word that is not on the conventions' collision list.
+149:    - One thing I could not settle: the sentence in the OI-179 note and in M-S3 (e) uses "measure's line" (RomanText's
+150:      line for a bar). The conventions reserve bare "measure" for the bar, so this is the musical sense and conforms.
+151: 3. **Every number is cited to its object.** Yes: blobs, sizes and counts come from the commands named in §1 to §6. None is
+152:    copied from the instruction. The instruction's own expected values were compared with them and not substituted for
+153:    them.
+154: 4. **File-tools rule.** Working-tree files were read with the Read and Grep tools, and `changed_paths.py` was used in place
+155:    of `git status`. Shell reads were of git objects by hash, plus `git hash-object` on working files, which the instruction
+156:    itself orders. One shell call using `tail` on a scratchpad file was refused by the hook. I then used the Read tool.
+157: 5. **Uncertainty (#24).** Every comparison here is an exact equality of blobs or JSON fields, with no sampling. The one
+158:    difference found, in act 3, is a difference in the text of a failing tool's stderr. It shows the guard runner's output
+159:    is not stable between two runs in the same state of the repository.
+160: 
+161: **Findings, recorded for the Cowork side and not fixed:**
+162: - `gen_retirement_caller_check.py --check` fails with a `KeyError` in both guard runs. That failure was already there at
+163:   the start of this run.
+164: - Its stderr differs between runs only in the drive-letter case. The guard runner's equality check therefore cannot
+165:   hold across two runs in the same state while this tool fails.
+166: - The differences in §2 between the start run and the committed state were not examined.
+167: 
+168: I found no violation in the diff of Z2 against the principles, the conventions, the gate policy or `DEFECT_TYPES.md`.
+169: 
+=== records/cc/reports/cc_report_chapter5_portion1_application_2026_12_11.md
+1: # CC report — chapter 5's first portion and elaborations applied, 2026-12-11
+9: Every act ran and every expected result appeared. No STOP. Three commits landed on `master` and were pushed, each
+41:    `__pycache__/census_elaborations.cpython-310.pyc` (rule 7: never staged). No STOP-class path was present. Untracked
+76: ## 6. Self-check (the diff of Z2, `git diff 9fcebe1730 90bbc0b8e6` on the two files)
+77: 
+78: Read in full, with `docs/rules/self_check.md`, `docs/rules/conventions.md` and `DEFECT_TYPES.md` read whole.
+79: 
+80: 1. **Principles touched.** The diff is documentation only: 11 edits, no code, test, golden, register or tool. Principle
+81:    #10 (specification in sync): the status banner, §0 and the stale "owed" and "not yet ratified" statements are moved
+82:    to the ratified state. #12 (no information loss): every replaced wording is kept as a *Former wording, kept* note or
+83:    stays in git. #6: the new sentence in the L2 file points at the specification and the rulings log and does not copy
+84:    the rule. #17(f): no hand-transcribed measurement number is added. No conformance problem found.
+85: 2. **Conventions.** American English holds in the added text. The thirteen new §0 rows define terms before the chapters
+86:    that use them, in the musical sense (*figure*, *tone*, *bass*, *pedal* keep their musical meaning); *share* and
+87:    *recall* are defined in the rows themselves. No self-invented label was found beyond the ratified terms.
+88: 3. **Numbers cited to objects.** The diff adds no measurement figures; the line counts and sizes above are from the
+89:    applier's output and `git show --stat`.
+90: 4. **File-tools rule.** Working-tree files were read with the Read and Grep tools. One shell exception to report: the
+91:    first `git push` of act 1 was combined in one call with a `tail` aimed at a scratchpad file; the project hook
+92:    refused the whole call, so nothing ran, and the push was re-run alone. I also hashed the 20 files of §2 check 6 in
+93:    one loop call and not one call each (the values read the same); both are departures from the instruction's wording.
+94: 5. **Uncertainty (#24).** Every comparison here is an exact equality of blobs, byte counts or the guard runner's fields;
+95:    no sampling is involved.
+96: 
+97: **Findings for the Cowork side, none fixed:** (a) in the diff, the L2 sentence's date wording reads "on 2026-12-11,
+98: 17:39 the user widened…", which is correct against the rulings log but carries the time without a comma; stylistic only.
+99: (b) The three start-run differences of §3 date from before this run and are not explained by it; which artifact moved is
+100: for the Cowork side to establish. The instruction's expected drive-letter difference did not occur.
+101: 
+102: ## 7. What was not done
+103: 
+104: No analysis code, test, golden, register, open-items status or tool was changed; nothing outside the 20 paths, the two
+105: target files, `guard_state.json` and this report was staged.
+106: 
+=== records/cc/reports/cc_report_chapter5_portion2_application_2026_12_11.md
+1: # CC report — chapter 5's second portion applied, 2026-12-11
+15: | Working tree | `changed_paths.py` listed the four *modified* rows and the 12 *untracked* rows of the table, `tools/audit/claude_md_finer_archive.json` modified, and the other untracked paths. `git hash-object` on each of the 15 table paths printed the blob shown in the table; the target file `cowork_derived_specification_l3_2026_11_08.md` printed its expected blob both on disk and at the start commit; the archive file printed its expected blob. No STOP-class condition was met. |
+62: ## 7. Self-check
+63: 
+64: The diff of Z2 against Z1 for the two files was read in full from the scratchpad file
+65: `C:\Users\vince\AppData\Local\Temp\claude\s\538282299155\scratchpad\z2_diff.txt` (generated with `git diff <Z1> <Z2> -- <the two files>`),
+66: and checked against `docs/rules/self_check.md`, `docs/rules/conventions.md` and `DEFECT_TYPES.md`, each read whole.
+67: 
+68: 1. **Guiding principles touched.** The diff writes into the L3 specification the instant the user ruled at 19:32 and the wordings
+69:    ruled at 21:01, which the banner of the instruction declares as an algorithm change of L3's specification "exactly as ruled". It
+70:    moves seven terms to §0 of the measurement-design specification and fixes staleness. Principles 10 (documentation in sync with
+71:    code and specification), 12 (every changed wording keeps its former wording in a `was:` note) and 14 (one commit carrying the
+72:    provenance in its subject and in each `was:` note) are the ones the diff touches. No code, test, golden or tool changed, so
+73:    principles 11 and 15 are not engaged. Conformance: no violation found.
+74: 2. **Conventions.** American English: no British spelling seen in the added text. No self-invented label was introduced; the seven
+75:    terms moved to §0 were already in the portion. Music-theory words carry their musical meaning in the added text: *phrase end*,
+76:    *cadence*, *section* and *type* are musical; *share*, *place* and *position* are qualified in the terms-table rows
+77:    (*type share*, *cadence place*, *phrase-end position*). The bare word *figure* appears nowhere in the added text.
+78: 3. **Numbers cited to their objects.** Every blob and byte count in this report was read in this session (commands named in §1 to
+79:    §6). The diff adds no measurement number; the census figures were not read into any specification.
+80: 4. **File-tools rule.** Working-tree files were read with the Read, Grep and Glob tools. `git hash-object`, `git rev-parse`,
+81:    `git cat-file`, `git diff <sha> <sha>` and `git show --stat` were used as object queries. One `wc` aimed at the census file was
+82:    refused by the guard hook and was not retried; the census file's line count comes from Z3's `--stat` instead. No `git status`
+83:    or `git grep` was used.
+84: 5. **Uncertainty (#24).** Every comparison in this run is an exact equality of blobs, counts or file contents, so none carries a
+85:    sampling range.
+86: 
+87: **Findings for the Cowork side (recorded, not fixed).**
+88: 
+89: - **F1, anchor drift risk (`DEFECT_TYPES.md` DT-12).** The edit list updated the L3 line citations at the three places where the
+90:    Grep tool shows them in the measurement-design specification (the premise of M-S47 and two places in M-S49 (d) and (e)). L3
+91:    grew by 6 lines at its early part, which moves every later L3 line number. I did not search the other files that cite L3 lines
+92:    (for example the rulings log, the standing file, `records/cowork/progress.md`) for citations now off by 6, and the Grep pattern
+93:    I used finds only citations in the form "L3 specification ... lines N". Whether any other citation drifted is not known.
+94: - **F2, the instruction's expected difference did not occur.** §0 of the instruction predicted a drive-letter-case difference in
+95:    the stderr of `gen_retirement_caller_check.py --check`. The end run equalled the start run with `differences 0`, so no such
+96:    difference was seen here. This is a fact about this run only; it does not show the difference cannot occur.
+97: 
+98: The run changed no analysis code, test, golden, register, open-items status or tool, ratified nothing and judged no edit.
+99: 
+=== records/cc/reports/cc_report_chapter5_portion2_census_placement_2026_12_12.md
+1: # CC report — the census of the TAVERN pairs and the chorales placed in chapter 5's second portion, 2026-12-12
+5: No stop occurred. Documentation only: no analysis code, test, golden, register or tool was changed.
+60: ## 6. Self-check
+61: 
+62: Read: the diff of Z2 against Z1 (`git diff` of the two commits on the target file), `docs/rules/self_check.md`,
+63: `docs/rules/conventions.md` and `DEFECT_TYPES.md`, each whole. The figures were not re-derived from the census files
+64: (that was not this run's task); the checks below are of the diff as it stands.
+65: 
+66: 1. **Principles touched.** #10 (specification kept true to its evidence): the three corrected descriptions replace
+67:    statements read at one pair (K025) with counts on all 27, and the text says which counts are checked and which are
+68:    relayed. #12 (no information loss): the corrected sentences keep what they say about K025 and add the counts; the
+69:    first-census file's missing commit stamp stays recorded. #17(f): the numbers come from a cited generated artifact
+70:    (`census_tavern_pairs_chorales_2026_12_11.tsv`, `listing_tavern_pairs_2026_12_12.txt`), each tagged `[checked: ...]`
+71:    or `[relayed: ...]`. #18: the claims of the new text are labeled `[checked]`, `[reading]` or `[relayed]`. The edits
+72:    change no decision, as the closing note of the diff says. No violation found.
+73: 2. **Conventions.** American English holds in the added text. Two points for the Cowork side, not fixed here:
+74:    (a) the added text uses *side A* and *side B* for the two annotators' files; they may be defined elsewhere in the
+75:    document, but the hunks of the diff do not define them, so a reader of those hunks meets them undefined;
+76:    (b) the added text uses *block* (a stretch of lines between two `||`) and *figures* (reported values) in senses that
+77:    are not musical and not qualified; *figure* is on the reserved-words list of `docs/rules/conventions.md`. No other
+78:    new collision was seen.
+79: 3. **Numbers cited to their object.** The arithmetic inside the diff holds where it can be checked from the diff alone:
+80:    23 + 4 = 27 pairs; 1,063 + 4 = 1,067 and 1,108 + 2 = 1,110; 301 + 809 = 1,110; 1,110 − 1,060 = 50; 27 − 8 = 19 and
+81:    27 − 6 = 21; 4,758 − 3 = 4,755 and 1,663 − 2 = 1,661 and 559 − 1 = 558 (the last three against the figures the
+82:    diff already carried). Whether each count equals the census file's is not re-checked here.
+83: 4. **File-tools rule.** Working-tree files were read with the Read and Grep tools; the shell was used for git object
+84:    queries, `changed_paths.py`, the guard runner, the applier and `git add`/`commit`/`push`. The PreToolUse hook refused
+85:    two shell calls that ended in `cat` of a scratchpad copy; both were rerun without it and the files read with the
+86:    Read tool.
+87: 5. **Uncertainty (#24).** Every comparison in this run is an exact equality of blobs, byte counts or counts, so none
+88:    carries a sampling uncertainty. The census counts the edit list places are counts over the whole corpus held (all 27
+89:    pairs, all 371 native chorale files), not samples.
+90: 
+91: Findings for the Cowork side, none fixed: the undefined *side A* / *side B* and the bare *block* and *figures* of item 2.
+92: 
+=== records/cc/reports/cc_report_chapter5_portion3_application_2026_12_13.md
+1: # CC report — chapter 5's third portion applied, 2026-12-13
+5: > 13:41:09 (+01:00) and ended at 14:01:36 for its last act before this report. **No stop.** Every expected result
+33: This route does not read modification times. No STOP-class item appeared. The one untracked file under
+83: ## 7. The self-check (§1, order (ii)), on the diff of Z2
+84: 
+85: Read: the diff of Z2 whole (`git diff` between Z1 and Z2 on the one file, 731 lines, read in place); `docs/rules/self_check.md`,
+86: `docs/rules/conventions.md` and `DEFECT_TYPES.md`, each read whole.
+87: 
+88: 1. **Principles touched.** The edit list writes ruled wordings into the specification and changes no ratified statement
+89:    of the analysis's algorithm, no code, gate or committed reference. #12: every reworded sentence in the diff carries
+90:    its former wording kept beside it. #14: one commit, one file, provenance in the subject and in each amended sentence
+91:    (the rulings log, 2026-12-13, 13:15). #17f and DT-11: the five numbers newly entered at M-S47 (c) (4,353; 299; 278;
+92:    21; 2) are cited to `census_alternatives_checks_2026_12_13.txt`, item C, and I read that file: its lines 9 to 14 give
+93:    4353, 299, 278, 21 and 2. They match. #6: the removals of way (A) leave no second way standing in the text I read.
+94: 2. **Conventions.** American English: I searched the added lines for *-our*, *-ise*, *-yser* and *labell-* spellings and
+95:    found none; that is a pattern search, not a reading of every word. No self-invented label is introduced by this run:
+96:    "A2", "way (B)" and the term names are the rulings' and the edit list's own. Music-theory words: see finding 1 and 2
+97:    below.
+98: 3. **Numbers at their object.** Every number in this report was read in this session at the command named in the
+99:    section where it stands.
+100: 4. **File-tools rule.** Working-tree files were read with the Read and Grep tools. Departures, declared: `changed_paths.py`'s
+101:    own output was once piped through `grep` (act 0, to look for two paths and the count line), and `wc -c` was run on
+102:    the scratchpad copy of the diff to see whether it fits one read. Neither reads a working-tree file of the
+103:    repository.
+104: 5. **Uncertainty (#24).** Every comparison in this run is an exact equality of blobs, byte counts, line counts or
+105:    summary fields; none samples a corpus, so none carries an uncertainty range.
+106: 
+107: **Against `DEFECT_TYPES.md`.** DT-12 (stale anchor): the edit list moved two line anchors in M-S59 (c) (the lines of M-S33 (c) and of M-S38 (a)); I read
+108: the file at both: lines 1833 to 1836 are M-S33 (c) and lines 1951 to 1953 are M-S38 (a). Other line anchors that point into this same file
+109: (for example in kept former wordings) I did not re-read. DT-20 (a pin performable only from outside the file): the pin of
+110: this instruction file, taken after it was read, equals the blob committed in Z1 (`git rev-parse` on Z1's copy gave
+111: the pin of section 2), so the file did not move between the read and the commit. The other types were looked at and none was
+112: found to apply to a change of specification wording.
+113: 
+114: ## 8. Findings for the Cowork side (recorded, not fixed)
+115: 
+116: 1. The new §0 row *log score* uses *score* in its numerical sense. The convention (`docs/rules/conventions.md`) wants
+117:    the numerical sense never bare, and a research-tied name to carry its introduction-site explanation and annotation.
+118:    I did not check whether M-S55 (e) carries that explanation.
+119: 2. Unchanged lines in M-S59 (c) and M-S33 (c), which this run's diff shows as context, use *figure* in the numerical
+120:    sense (*the analysis's figure*, *the ceiling's figure*, *the two figures*). The convention lists *figure* among the
+121:    collided words and wants *number* or *value*. These lines are not from this edit list.
+122: 3. Former wordings kept inside M-S59 (b) and OQ-M23 cite line positions of this file (`lines 3843 to 3847`, `line 3537`).
+123:    They stand as quoted former text and no longer point to those lines; no action is needed if they are read as history.
+124: 
+125: ## 9. What this run did not do
+126: 
+127: It changed no analysis code, test, golden, register, open-items status or tool, decided no algorithm and ratified
+128: nothing. It judged no edit. It did not touch `records/cowork/handoff/cowork_rules_and_plan_in_force.md`. It ran no
+129: tool's writing form except the guard runner (twice) and the applier (once).
+130: 
+=== records/cc/reports/cc_report_chapter6_portion1_application_2026_12_13.md
+1: # CC report — chapter 6's first portion applied, 2026-12-13
+5: > this session at the object named beside it. No stop occurred; every expected result appeared.
+26: `caff599294…`). The archive file printed `1df4f20771b6782cbb965c293db4d445bc7ec892`. No STOP-class condition: no other
+78: ## 6. What was left
+79: 
+80: After Z2 and the restoration, `changed_paths.py` listed 401 records: 1 modified (`tools/audit/claude_md_finer_archive.json`,
+81: never staged) and 400 untracked entries (a folder counts as one entry). The untracked entries include the `-1.md` file of
+82: rule 7, the `.mscx` file of rule 7, and the entries under `scratch_artifacts/`, `Claude outputs/`,
+83: `Codex research inventory/`, `docs/research_papers/` and `external resarch summary/`. This report is not yet in that
+84: number.
+85: 
+86: ## 7. Deviations to report
+87: 
+88: - One shell command (`python cmp_guard.py … ; cat <scratchpad file>`) was refused by the repository's shell hook because it
+89:   named a path with `cat`. The hook refused before the command ran. The comparison was re-run without `cat` and its
+90:   output read with the Read tool. No file was changed by the refused call.
+91: - Git printed "LF will be replaced by CRLF" warnings on every `git add` of working-tree files and on the two writes of
+92:   the guard runner. They changed no blob: every blob listed above was read after the warnings.
+93: 
+94: ## 8. Self-check (`docs/rules/self_check.md`; `docs/rules/conventions.md` and `DEFECT_TYPES.md` read whole)
+95: 
+96: The diff of Z2 against Z1 for the target file was written to a scratchpad file and read in full (182 lines).
+97: 
+98: 1. **Guiding principles touched, and conformance.** #12 (no information loss): every wording the edits replace is kept
+99:    in place as a "former wording, kept" clause, in the banner, the terms row, M-S64 (b), its premise and the open-questions
+100:    paragraph; ways (A) and (B) stand word for word in M-S64 (b)'s closing paragraph. #14 (user-ratified): the entries cited
+101:    in the diff, 2026-12-13 at 19:07 and 19:08, exist in `records/cowork/rulings/cowork_rulings_log.md` at its headings
+102:    (Grep: lines 2652 and 2681). #17 (f) (no hand-transcribed measurement numbers): the diff holds no measurement figure,
+103:    only dates, times, statement numbers and paths. #10: the edit moves the specification to match the ruling, so code
+104:    remains comparable against it. #6: the removed ways stand once, in the former-wording paragraph, not twice. #11, #16,
+105:    #20 to #23 are not touched: no code, corpus, fit, gate or baseline changed.
+106: 2. **Conventions.** American English: Grep of the diff for British spellings (colour, behaviour, analyse, neighbour,
+107:    labelled, favour, centre, organis, recognis, catalogue) found none. No self-invented label, abbreviation or jargon
+108:    enters: "way (C)" is the ruling's own wording. Music-theory words keep their musical meaning (pedal point, passing and
+109:    neighbor tones, cadential six-four, chord, root, quality, inversion, figure in "a `9` figure" is figured bass, quoted
+110:    in a former wording); the non-musical senses of *share*, *subset* and *spell* are defined in the terms row, as before.
+111: 3. **Every number cited to its object.** The blobs, sizes and line feeds are from the applier's output and `git
+112:    hash-object`; the guard summary is from the copy of the start run; the carriage-return counts are from Grep; the
+113:    commit hashes are from the ref files and `git commit` output; the 401 and 400 are from `changed_paths.py`.
+114: 4. **File-tools rule.** Working-tree files were read with Read, Grep and Glob. The shell was used for the commands this
+115:    instruction orders (hashing, staging, committing, pushing, the scripts) and for git object queries; the one `cat` was
+116:    refused by the hook and did not run (section 7).
+117: 5. **Uncertainty of each comparison (#24).** Every comparison here is an exact equality of blobs, byte counts, line-feed
+118:    counts or JSON documents. None rests on a sample, so no sampling uncertainty applies.
+119: 
+120: `DEFECT_TYPES.md`: DT-4 (silent overwrite of a committed field) is met by the kept former wordings; DT-11 (hand-transcribed
+121: number) finds none in the diff; DT-12 (dangling reference): the three files the diff cites by path
+122: (`ratification_surfaces/…chapter6_portion1_ratification_surface…`, the edit list, the rulings log) resolve, Glob and the
+123: heading search; DT-17, DT-22 and the rest concern code or tools and are not touched.
+124: 
+125: ## 9. Finding for the Cowork side (recorded, not fixed)
+126: 
+127: Two places in the target file, outside the edit list's twelve edits, still speak of the choice among M-S64 (b)'s ways as
+128: open: the sentence in the portion's dependencies paragraph, "on the choice among M-S64 (b)'s three ways, all of which
+129: this portion's ratification decides" (line 5589 of the file now), and the first reader's corrections list, "the subset
+130: given three ways, (A) …, (B) …, (C) …; §C6.3. The choice is put at this portion's ratification." (lines 6064 to 6066).
+131: Both are accounts of the state before the ruling, so they may be history to be kept under #12; whether to leave them, add
+132: a former-wording pointer as the edit list did elsewhere, or edit them is the Cowork side's decision. This run changed
+133: neither.
+134: 
+=== records/cc/reports/cc_report_chapter6_portion2_application_2026_12_13.md
+1: # CC report — chapter 6's comparisons portion applied, 2026-12-13
+5: > below was read in this session at the object and with the command named. No expected result missed; no stop.
+19: All session-start values held, so none of the three files was read. This route does not read modification times. No STOP
+62: ## 6. Self-check
+63: 
+64: The diff of Z2 (`git diff 8052ee558f c89e22d009` on the specification, read in full) was read against
+65: `docs/rules/self_check.md`, `docs/rules/conventions.md` and `DEFECT_TYPES.md`, each read whole.
+66: 
+67: 1. **Guiding principles touched and conformance.** #12 (no information loss): each replaced clause is kept as a former
+68:    wording in the banner, and the five status lines carry the ruling's date and time. #14 (user-ratified, revertible,
+69:    provenance-stamped): one commit for the specification edit, pointing to the rulings log entry of 21:40. #6 (one
+70:    path): the ruling is cited by its log and surface, not copied. #17 (f) (no hand-transcribed measurement numbers): the
+71:    diff carries no measurement number. #24: every comparison in this run is an exact equality of blobs or of
+72:    counts, so no sampling uncertainty applies. No violation found.
+73: 2. **Conventions.** American English in the lines the diff adds. No label or abbreviation invented here: the added text is
+74:    the edit list's wording, applied byte for byte, and this report adds none. Music-theory words appear only in their
+75:    musical sense in this report; the word *key* does not occur outside file names.
+76: 3. **Numbers cited to their objects.** Every number above was read in this session with the command named in its row or
+77:    paragraph; none was copied from the instruction. The blob checks in §1 were each run in their own call.
+78: 4. **File-tools rule.** Working-tree files were read with the Read and Grep tools; shell calls were git object queries,
+79:    the named tools, `git hash-object`, `git cat-file`, `git add` and the commits. One shell call carried a `grep` on a
+80:    scratchpad path and was refused by the repository hook before it ran; it was redone with the Grep tool.
+81: 5. **Uncertainty of each comparison.** Exact equality throughout (blobs, byte and line counts, guard-run fields); the
+82:    guard comparison covers all 76 runs and every top-level field.
+83: 
+84: **Findings for the Cowork side (recorded, not fixed).** (a) After the edits, the Grep tool finds the status lines of
+85: the five rows ending `(§C6.12); ratified` and none ending `not ratified` in the specification, and the specification
+86: has no line ending in a carriage return; nothing in the diff contradicts the ruling. (b) The banner now names the
+87: comparisons portion as §C6.7 to §C6.11 where the former wording named §C6.7 to §C6.12, and the added closing paragraph
+88: says §C6.12 and the readers' records stand as the record of the checking; the two agree. No other finding.
+89: 
+90: ## 7. What did not run
+91: 
+92: No analysis code, test, golden, register, open-items row or tool was changed. The writing form of
+93: `gen_evidence_pin_membership.py` did not run. `guard_state.json` was not committed.
+94: 
+=== records/cc/reports/cc_report_chapter6_portion3_application_2026_12_14.md
+1: # CC report — chapter 6's voice-leading portion applied, 2026-12-14
+5: the instruction appeared; no stop was needed.
+69: ## 6. Self-check (the diffs of Z2, read at `z2_diff_1.txt` and `z2_diff_2.txt`; `self_check.md`, `conventions.md`, `DEFECT_TYPES.md` read whole)
+70: 
+71: 1. **Guiding principles.** No algorithm or code changed (#8 not engaged). The L2 diff adds one paragraph beneath OQ-L2-13, as the
+72:    edit list says. The measurement-design diff: banner clause made ratified; the *Status* lines of five statements of the portion (the
+73:    diff's hunks at its lines 202, 223, 232, 241 and 494 to 500, the last being M-S74) made ratified; OQ-M32 marked settled and its two readers (M-S70 (c), §C6.13 *Premise*) changed to match; M-S74 (b) split into twelve
+74:    numbered items and four paragraph splits in §C6.13, words unchanged (proved for the ten edits by the comparison script, which
+75:    checks word equality, not that no other change was made). #12: the banner's former wordings are removed from the file as the
+76:    ruling enters them; they stay in git, and I did not check that `CLAUDE_ARCHIVE.md` or another file carries them, which is the
+77:    Cowork side's to confirm. #16: blobs stamped above.
+78: 2. **Conventions.** American English in the added text (no British spelling seen). No new label or abbreviation beyond those the edit
+79:    list gives. Music-theory words are used in their musical senses (consecutives, chord tones, phrase, voice); "class agreement",
+80:    "stream" and "precision" and "recall" are the measurement's qualified terms as the specification already defines them.
+81: 3. **Numbers.** Every number above was read at its object in this session with the command named; none was copied from the instruction.
+82: 4. **File-tools rule.** Working-tree files read with Read and Grep; shell used for git object queries, the scripts and the commits. The
+83:    hook refused two commands (a working-tree `git diff`, and a stray `cat`); each refusal blocked the whole call, so nothing ran
+84:    from them, and both were re-run in a permitted form (the diff taken between the two blob hashes).
+85: 5. **Uncertainty (#24).** Every comparison here is an exact equality of hashes, byte counts, line counts or word sequences; none carries
+86:    sampling uncertainty.
+87: 
+88: **Findings for the Cowork side, not fixed.** (a) In the measurement-design specification, the §C6.13 paragraph splits left two short
+89: lines mid-sentence ("failed the authors'" followed by "check in their saved run, …", and "…the authors' / check" at the head of the
+90: (c) ruling text); this is a line-break artifact of the edit, with words unchanged, and affects no reading. (b) `DEFECT_TYPES.md`
+91: lists no type this run touched; no new type found.
+92: 
+93: Landed with this report: nothing else. The report is staged alone.
+94: 
+=== records/cc/reports/cc_report_gathered_specification_fixes_first_run_2026_12_14.md
+1: # CC report — the gathered specification edits of 2026-12-14, first run
+5: > the instruction appeared; no step stopped. Nothing was decided here; the run applied ruled wordings and a ruled move.
+24:   were listed; of the untracked ones outside `scratch_artifacts/`, not landed and not a stop: `Claude outputs/`,
+96: ## 9. Self-check
+97: 
+98: Read in full: `docs/rules/self_check.md`, `docs/rules/conventions.md`, `DEFECT_TYPES.md`. Read: the diff of Z2, of Z3 for
+99: each of its two files, and of Z4 for the specification (the added lines of Z4's diff by the Grep tool; its deleted lines
+100: were proved equal to the record files by the move script's own proof), and the head of each of the six record files to
+101: its first section heading.
+102: 
+103: 1. *Principles touched and conformance.* Z2's Edit 2 is the one change of an algorithm as the voice-leading axis
+104:    specification defines it (the Simple Picker threshold: weighted mean and unweighted sample standard deviation). It
+105:    applies the ruled wording of 2026-12-14, 13:29 and 13:46; its defense cites the IDyOM source lines and says that this
+106:    code's production of row 2's results is not established (#1, #2, #17, #18). The cited record
+107:    `ch6_portion3_lookups_picker_and_schema_history_2026_12_14.md` exists in the tree (found with the Glob tool). Z3 and Z4
+108:    change no word beyond the ruled ones (#12): the split of §C6.13 was proved word-equal, the move was proved byte-equal.
+109: 2. *Conventions.* American English held in every added line I read. No label or abbreviation was invented. In Z2's added
+110:    text, *part* in "the earliest weighted 1" and similar is not used in a non-musical sense; "rival boundary" and
+111:    "boundary" are the specification's own terms. The L2 banner edit replaces a bare *part* with *portion*, as the
+112:    conventions require. The pointer lines of Z4 are one sentence each, identical but for the path.
+113: 3. *Numbers.* Every number in this report was read at its object in this session: blobs by `git hash-object` or `git
+114:    rev-parse`, sizes by `git cat-file -s`, counts by the Grep tool, line and byte counts from the applier's and the move
+115:    script's outputs, stats from `git show --stat`.
+116: 4. *File-tools rule.* Working-tree files were read with Read, Grep and Glob. Shell was used for git object queries, the
+117:    named tools and `git hash-object` on working-tree files, as the instruction orders. **One violation, attempted and
+118:    refused:** a `cat` of a scratchpad file was refused by the shell hook before it ran, and nothing was done by it. The
+119:    three- and six-way loops of §1 combine commands the instruction says to run each in its own call; the outputs are
+120:    per-path and were checked per path.
+121: 5. *Uncertainty.* Every comparison here is an exact equality of blobs, bytes or text; no sampling is involved.
+122: 
+123: **Findings for the Cowork side (recorded, not fixed):**
+124: 
+125: - The start run of the guard runner differs from the committed state in three runs' stdout (§2). The end run equals the
+126:   start run, so nothing in this run moved them; whether the three are standing differences was not examined here.
+127: - Z4's diff for the specification is long (1487 lines); I read its added lines in full and checked its deletions by the
+128:   move script's proof, not line by line.
+129: - Z2's added text in the Status line of MP-3 is one long line, as the earlier text was; no defect, noted for a reader of
+130:   the diff.
+131: 
+=== records/cc/reports/cc_report_gathered_specification_fixes_second_run_2026_12_14.md
+1: # CC report — the gathered specification edits of 2026-12-14, second run
+16:   and no Z3 exists. Details in §5. No check passed at the start and failed at the end, so the run's first-line STOP does not
+37: `records/cowork/`, `records/cc/reports/`, `ratification_surfaces/` or `reading_pass/` fell outside the table. No STOP class
+101: ## 6. Self-check of Z2's diff
+102: 
+103: I read `git diff -U0` of the parent against Z2 for each file (into the session scratchpad), and read `docs/rules/self_check.md`,
+104: `docs/rules/conventions.md` and `DEFECT_TYPES.md` whole.
+105: 
+106: 1. **Guiding principles touched.** Only #10 (documentation in step with its sources) and #12 (the second list's `(was: …)`
+107:    and "before the second gathered list" wordings keep what the old text said where a reader needs it). No code, no
+108:    baseline, no analysis change; #8, #14 to #16 and #20 do not arise. Edit 10 and 11 change a record of what DP-P once said
+109:    into a dated statement, which keeps the history (#12).
+110: 2. **Conventions.** American English: the one spelling the diff changes is *optimise* to *optimize* (FRAMEWORK.md, DP-O),
+111:    which conforms. No new self-invented label: *mean log mass* replaces *log score* and is defined at its row (edit 15 and the
+112:    M-S55 (e) paragraph, which adds that published practice calls the form the average log-probability). It removes the
+113:    bare non-musical *score* the conventions list as a known collision. Music-theory words are used in their musical sense:
+114:    *degree*, *applied target*, *key*, *deceptive*, *n-hat* (1̂, 3̂ replacing `^1`, `^3`). The Applied-chord edit's *temporary
+115:    key* is the tonality sense. No bare non-musical use of *note, root, mode, register, part, rest* appears in the added text.
+116: 3. **Every number cited to its object.** The numbers I report here were read in this session with the command named in each
+117:    section. For the edits' own figures (11.3 against 17.2; 12.2 against 19.6; 39.43%) I read them in the diff, which carries
+118:    the list's wording; I did not check them against Och's paper, which is the list's own premise and outside this run.
+119:    `FRAMEWORK.md`'s DP-P stands at lines 1320 (heading) and 1323 to 1324 (the figure), read with the Grep tool; the
+120:    measurement-design text's "lines 1320 to 1324" matches. The L3 specification line numbers the edits write (796 to 805,
+121:    1720 to 1722, 859) I did **not** check against the L3 specification; they come from the list.
+122: 4. **File-tools rule.** Working-tree files were read with Read and Grep. Shell was used for git object queries, the named
+123:    tools, hashing and `git diff` between two named commits. Two attempts at `git diff` through a shell variable holding the
+124:    hash were refused by the repository's hook; the same diffs then ran with the hashes written out.
+125: 5. **Uncertainty.** Every comparison in this run is an exact equality of blobs, sizes, counts or text. No sampled figure is
+126:    reported, so no interval applies.
+127: 
+128: **Findings for the Cowork side (recorded, not fixed):**
+129: 
+130: - (a) The `gen_derivation_boot_pack.py --check` stdout carries rendered-length figures for the frozen pack files. It moved
+131:   with Z2, so the guard state's committed copy now differs from the live run in that one place. `guard_state.json` was
+132:   deliberately not committed by this run; the Cowork side decides whether to commit a refreshed state.
+133: - (b) Edit 10's "DP-P now stands at lines 1320 to 1324" is a line coordinate that will drift with the next edit above it
+134:   (the defect type DT-12, stale anchor). It is a history-bearing sentence, so it is not wrong today.
+135: - (c) The Z1 `--stat` shows the standing file and the progress file with both insertions and deletions; those files were
+136:   landed as they stand and not edited, per the dispatch.
+137: 
+138: ## 7. What was not done
+139: 
+140: No tool's writing form ran except the guard runner and the applier. `CLAUDE.md`, `docs/rules/conventions.md`, the decisions
+141: register's anchors and every other artifact were left alone. `guard_state.json` stands at the committed content; the
+142: scratch files this run created are under the session scratchpad, and nothing under `scratch_artifacts/` was staged.
+143: 
+=== records/cc/reports/cc_report_l3_dcml_cadence_vocabulary_application_2026_12_12.md
+1: # CC report — the DCML cadence vocabulary declared at L3, application run of 2026-12-12
+4: No stop occurred. Every expected result appeared. No analysis code, test, golden, register, open-items status or
+70: ## 6. The self-check
+71: 
+72: I re-read the diff of Z2 (`git diff` of the two files between Z1 and Z2, read whole) against `docs/rules/self_check.md`,
+73: `docs/rules/conventions.md` and `DEFECT_TYPES.md`, read whole. The five items:
+74: 
+75: 1. **Principles touched.** The edits enter a ruled fourth vocabulary and update the descriptions that counted three. #10
+76:    (documentation in sync) is served. #12: in the L3 file each replaced sentence keeps its former wording in a `(was: …)`
+77:    mark; the edits to the measurement design file replace wording with no `was` mark in the diff (git history keeps it). #17f
+78:    holds: no measurement figure entered. #14 holds: one revertible commit. Nothing was built.
+79: 2. **Conventions.** American English holds in the added text. The music-theory words (*ultima*, *upper voice*, *bass*,
+80:    *degree*, *tonic chord*) are in their musical sense. The vocabulary's own type names (PAC, IAC, HC, DC, EC, PC)
+81:    are defined in the entry's table. The two names for the tonic-chord case in view (i) are marked in the entry as coined
+82:    for this vocabulary and ruled; that is the ruling's, not mine.
+83: 3. **Numbers.** Every number in this report was read at its object in this session; none is copied from the
+84:    instruction.
+85: 4. **File tools.** Working-tree content was read with the Read and Grep tools. Two shell reads of git objects by
+86:    explicit hash (`git show <commit>:path | sed`) were used for the finding below.
+87: 5. **Uncertainty.** Every comparison here is an exact equality of blobs, counts or file contents; no sampling
+88:    uncertainty applies (#24).
+89: 
+90: **Findings, recorded for the Cowork side, none fixed:**
+91: 
+92: - **F1, a line anchor made stale.** The measurement design file's text for M-S52 (d) still reads
+93:   `[checked: the L3 specification, lines 787 to 796]` for rules R3 to R5. Edit 8 inserted 8 lines above them, so those
+94:   rules now stand at lines 795 to 804 (read at the two versions of the L3 file). The edit list did not touch that sentence. Under the doc-sync reach test of D-639 a stale anchor is outside what must be fixed; it
+95:   is also a case of DT-12.
+96: - **F2, two spellings of one degree mark.** The L3 entry writes the first degree as `1̂` and the measurement design
+97:   edit writes it as `^1`. The measurement design file used `^1` already; the L3 file's own entry uses `1̂`. Both are
+98:   the ruled wordings, so this is reported, not changed.
+99: - **F3, no defense line in the new entry.** The new fourth-vocabulary entry states its definitions and points to the
+100:   rulings log for the ruling, but carries no *Defense* line of its own, as L3-S17's other entries do. Convention:
+101:   *every design decision carries its defense at its home*. The ruling's text may supply it; I did not check, since
+102:   this run judges no edit.
+103: 
+104: ## 7. What this run did not do
+105: 
+106: No analysis code, test, golden, register, open-items status or tool changed. `cowork_rules_and_plan_in_force.md` was
+107: not touched. No tool was run in its writing form except the guard runner and the applier.
+108: 
+=== records/cc/reports/cc_report_l3_oq_m26_m27_application_2026_12_15.md
+1: # CC report — the owed L3 act on OQ-M26 and OQ-M27: the edit list applied, 2026-12-15
+4: `records/cc/instructions/cc_instruction_l3_oq_m26_m27_application_2026_12_15.md`. No stop occurred. Every act gave its expected
+21:   the one shown. No STOP-class path was present.
+61: ## 7. Untracked paths left
+62: 
+63: `changed_paths.py` after the run: 412 records, being one modified path (`tools/audit/claude_md_finer_archive.json`, never staged)
+64: and 411 untracked paths (under `scratch_artifacts/`, `Claude outputs/`, `Codex research inventory/`, `docs/research_papers/`,
+65: `external resarch summary/`, the `.mscx` file and the `-1.md` instruction file of rule 7). None was touched.
+66: 
+67: ## 8. Self-check
+68: 
+69: I re-read the diff of Z2 for each of its two files (`git diff <Z1> <Z2> -- <file>`, read in full from scratchpad copies
+70: `diff_1.txt` and `diff_2.txt`), against `docs/rules/self_check.md`, `docs/rules/conventions.md` and `DEFECT_TYPES.md`, each read
+71: whole in this session.
+72: 
+73: 1. **Guiding principles.** Every added or changed sentence carries its ruling citation (the rulings log, 2026-12-15, 17:06,
+74:    17:08 or 17:09) and, where a wording is replaced, the former wording kept in place (#12; the applier's check C-checks passed).
+75:    No measurement number was added (#17f): the only figures are line numbers and clause numbers of citations. No code or
+76:    behavior changed here; the algorithm change is the user's ruling, entered, not decided (#14). Nothing in the diffs is a
+77:    comparison needing an uncertainty range (#24): every comparison in this run is an exact equality of blobs.
+78: 2. **Conventions.** American English throughout the added text (I found no British spelling). No new label, abbreviation or jargon
+79:    was introduced. Music-theory words: *figure*, *root*, *bar*, *tonality*, *interval* and *quality* are used in their musical
+80:    senses in the added text.
+81: 3. **Numbers.** Every number in this report was read at its object in this session with the command named in the section.
+82: 4. **File-tools rule.** Working-tree files were read with Read and Grep. Shell was used for git object queries, the named
+83:    tools, and writing the scratchpad copies. One `cat` call was refused by the hook and not run again.
+84: 5. **Uncertainty.** Exact equalities only, as item 1 says.
+85: 
+86: **Findings, recorded for the Cowork side and not fixed:**
+87: 
+88: - F1 (conventions, music-theory words). In the measurement-design file's added text of the OQ-M27 line of M-S52 (b) (edit 11),
+89:   the phrase "the note carried beside L2-S44's Ruling 2" uses bare *note* in the sense of a remark. The convention says the bare
+90:   word is a pitch event and the other sense is *remark* or *annotation*. The phrase was carried over unchanged from the former
+91:   wording, so the finding concerns inherited text that this edit reproduced, and the same phrase stands in the kept former
+92:   wording of OQ-M27. Whether to change it is the Cowork side's to rule.
+93: - F2 (a check I did not make). Edit 11 removes the sentence "M-S58 (h) points to it". I did not read M-S58 (h) to see whether
+94:   it still points at M-S52 (b)'s rule for a boundary at a silent span's edge. I also did not check that the changed L2 line
+95:   numbers in edit 11 (2023 to 2027 and 2075 to 2077) match the L2 file as it stands. This run applies ruled wordings and
+96:   judges none.
+97: 
+104: - No stop.
+=== records/cc/reports/cc_report_landing_chapter6_portion3_records_2026_12_14.md
+1: # CC report — the Cowork side's files of chapter 6's voice-leading portion landed and pushed, 2026-12-14
+5: > code, test, golden, register, specification or tool was edited. No expected result failed; nothing stopped the run.
+37: modified. For the report only; not a stop.
+65: ## 5. What is left
+66: 
+67: After Z1 and before this report, `changed_paths.py` listed 402 records: 1 modified
+68: (`tools/audit/claude_md_finer_archive.json`, never staged) and 401 untracked (the untracked entries under
+69: `scratch_artifacts/`, `Claude outputs/`, `Codex research inventory/`, `docs/research_papers/`,
+70: `external resarch summary/`, the `.mscx` file and the `-1.md` instruction file of rule 7). None of these was touched.
+71: 
+72: ## 6. Findings for the Cowork side (recorded, not fixed)
+73: 
+74: 1. `gen_retirement_caller_check.py --check` fails in the guard runner with a `KeyError` on
+75:    `cc_report_amendment_landing.md` (a base name absent from its count table), run after run; one of the 13 failing
+76:    runs. It is a standing failure, not caused by this landing, and not examined further here.
+77: 2. The same run's stderr is not byte-stable across guard runs: the drive-letter case in its traceback paths varied
+78:    between the two runs here. It makes the guard comparison fail on a case difference, not on a content difference.
+79: 
+80: ## 7. Self-check of this report
+81: 
+82: 1. **Principles touched:** #16 (reproducibility: every blob above is read at its object), #19 (the guard comparison
+83:    script is checked by its hash before use), #24 (every comparison is an exact equality, so no sampling uncertainty
+84:    enters; the one inequality is named and traced to a case difference). Conformant; no behavior changed (#14).
+85: 2. **Conventions:** American English; no new labels; music-theory words not used.
+86: 3. **Numbers cited to their objects:** each is read in this session at the command named in its section.
+87: 4. **File-tools rule:** working-tree files were read with the Read and Grep tools; shell reads were of git objects and
+88:    tool output only (two shell attempts at `wc` and `grep` on a repository path were refused by the hook and redone with
+89:    the file tools).
+90: 5. **Uncertainty:** exact equalities throughout; the single non-equality (§4) is accounted for line by line.
+91: 
+=== records/cc/reports/cc_report_landing_run_080e212571.md
+1: # CC report — the landing run of 080e212571 (2026-12-12)
+14:   - No untracked file under `records/cowork/handoff/`, `records/cowork/rulings/`, `ratification_surfaces/` or `reading_pass/`; no untracked root `cowork_*.md`; no untracked or modified file under `records/cc/instructions/` outside the landing set other than the one the instruction names as not a STOP.
+32: Not landed, not a STOP:
+33: - `records/cc/instructions/cc_instruction_l3_application_session_18_task_3_stretch_9_2026_11_24-1.md` (named by §1 check 4 as not a STOP).
+36: - Other untracked paths, listed and not landed (the instruction says to list them; they fall in no landing class and sit outside the folders that make a STOP): `records/cowork/measurement_design_ch5/census_alternatives.py`; `records/cowork/measurement_design_ch5/census_alternatives_2026_12_12.tsv`.
+43: ## 5. Departures
+44: 
+45: - Every commit message carries the trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` after the exact subject, because the session's attribution rule requires it. The subject line is exactly as the instruction gives it.
+46: - No other departure.
+47: 
+48: ## 6. Self-check
+49: 
+50: Re-read: the staged diff's file list (two paths, as named) and this report. Checked against the guiding principles (#16 reproducibility: every value below is read at its object; #19: the checks were run, not assumed), the conventions (American English; no self-invented labels; "pin" and "blob" used in their git sense as the instruction uses them), D-253 (working-tree reads through the file tools; the shell was used for git object queries and the sanctioned tools, and for one `grep -v` over the scratchpad copy of the enumeration), and `DEFECT_TYPES.md` (no row applies: no code, no constant, no number transcribed by hand). No artifact was regenerated, so there was no artifact diff to re-read.
+51: 
+=== records/cc/reports/cc_report_landing_run_1d95f0dc8b.md
+1: # Report — the landing run of 1d95f0dc8b, STOPPED at act 2 (movement not admitted)
+1: # Report — the landing run of 1d95f0dc8b, STOPPED at act 2 (movement not admitted)
+2: 
+3: Instruction: `records/cc/instructions/cc_instruction_landing_run_2026_11_30.md`. Model `claude-sonnet-5-5`.
+4: 
+21: - Not landed, not a STOP: `records/cc/instructions/cc_instruction_l3_application_session_18_task_3_stretch_9_2026_11_24-1.md`
+49:   Not admitted. §5: STOP.
+51: ## 3. Departures, state left, recommendation
+52: 
+53: - Departures: the pin-after-read order (declared above); the run stopped at act 2 and did not do acts 2's
+54:   regeneration commit, or act 4 (the end-state guard run). Act 3 (this report) is written as §4 item 7 orders for a stop.
+55: - **State left:** `tools/audit/evidence_pin_membership.json` is rewritten in the working tree and not staged or
+56:   committed (the instruction says to restore nothing that is committed; the rewrite is not a commit). Nothing else was
+57:   changed. No recommendation is written anywhere in this report.
+58: 
+59: ## 4. Self-check (CLAUDE.md last section, order (ii))
+60: 
+61: Re-read: this report and the one-hunk diff of the rewritten artifact. Principles touched: #16 (figures stamped to the
+62: commit and command named), #19 (the establishment check run, not assumed), #12 (nothing dropped; the rewrite kept
+63: uncommitted, not discarded), #13 (the surprise surfaced as a STOP). Conventions: American English, no new labels, no
+64: hand-transcribed measurement figures other than the sizes quoted from their commands. `DEFECT_TYPES.md` read; DT-12
+65: (a stale generated artifact against its inputs) is the nearest shape; nothing else found.
+66: 
+=== records/cc/reports/cc_report_landing_run_248f90256b.md
+1: # Report — the landing run of 248f90256b (2026-12-12)
+32:   check 4 as not landed, not a STOP.
+36:   STOP (`progress.md` says they wait for the dispatch of its *Next* item 4).
+51: ## 3. Departures
+52: 
+53: - Pin read-before-pin, as declared in §1. The modification time of the three files was not read (§1).
+54: - No recommendation is written anywhere in this report.
+55: 
+56: ## 4. Self-check
+57: 
+58: Re-read the diff of the landing commit by `git show --stat` (two writing-side files, no code, no specification of the
+59: analysis changed by this run) and this report against the five items and `DEFECT_TYPES.md`: American English; no
+60: self-invented labels; every figure above was read at its object in this session with the command named in §1/§2;
+61: no regenerated artifact existed to re-read. Found nothing.
+62: 
+=== records/cc/reports/cc_report_landing_run_7130137d5b.md
+1: # CC report — the landing run of 7130137d5b
+20:   - Not landed, not a STOP: `records/cc/instructions/cc_instruction_l3_application_session_18_task_3_stretch_9_2026_11_24-1.md` (untracked; named in §1 check 4).
+45: ## 3. Departures
+46: 
+47: None from the instruction. The shell guard refused `cat` on `.git` paths; those were read with the Read tool instead (the guard's route, not a departure from the order). No recommendation is written anywhere in this report.
+48: 
+49: ## 4. Self-check
+50: 
+51: Re-read: this report against the five items and `DEFECT_TYPES.md`. Principles touched: #16 (stamped to commit hashes), #19 (the two `--check` tools' exit codes read, not assumed), #24 (no comparison drawn; sizes are exact equalities). Conventions: American English; no invented labels. Every number is at its object with the command named in §1 and §2 (D-431). Files read with the file tools; shell used only for git object queries and the sanctioned tools (D-253). No artifact was regenerated, so there is no regenerated diff to re-read; the landing commit's content is the Cowork side's files, which this run does not read, by §2.
+52: 
+=== records/cc/reports/cc_report_landing_run_8af54b9b50.md
+1: # CC report — the landing run of 8af54b9b50
+38: Not landed, not a STOP: `tools/audit/claude_md_finer_archive.json` (equal blob, above);
+54: ## 4. Departures, self-check
+55: 
+56: - Departures: the pin was taken after the first read (declared above, as the opening line orders); the `.git` ref files
+57:   were read with the Read tool because the shell guard refuses `cat` on repository paths; the commit message carries the
+58:   attribution line the session's reminder orders, after the subject.
+59: - Self-check: the report and the landing commit's file list were re-read against the five items. Principles: no code or
+60:   specification changed (#6, #7 untouched); conventions: American English, no new labels; every number is read at its
+61:   object (§5); the file-tools rule was followed (refs and instruction read with Read/Grep; shell used only for git
+62:   object queries and the sanctioned tools); uncertainty: no comparison is made beyond exact equality of sizes and hashes.
+63:   No `DEFECT_TYPES.md` signature applies to what was done. No artifact was regenerated, so no regenerated diff exists to
+64:   re-read.
+65: 
+=== records/cc/reports/cc_report_landing_run_c69b240a40.md
+1: # CC report — the landing run of c69b240a40 (2026-12-09)
+27:   - **Not landed, not a STOP:** `records/cc/instructions/cc_instruction_l3_application_session_18_task_3_stretch_9_2026_11_24-1.md`
+62: ## 3. Departures
+63: 
+64: - The pre-pin read of the instruction (declared above; the user's opening line orders it).
+65: - `cat` on `.git` files was refused by the shell guard; the same three values were read with the Read tool instead.
+66: - No other departure. No recommendation is written anywhere in this report.
+67: 
+68: ## 4. Self-check
+69: 
+70: The report and the commit were re-read against the five items and `DEFECT_TYPES.md`: American English; no self-invented
+71: labels; no music-theory term used here; every number below is read at its object (§5); no uncertainty comparison was
+72: made (no measurement). The landing commit's stat shows no path beyond the set. No artifact was regenerated, so no
+73: regeneration diff exists to re-read. Found: nothing.
+74: 
+=== records/cc/reports/cc_report_landing_run_dbe32c3ab6.md
+1: # CC report — the landing run of dbe32c3ab6
+24:   - Not landed, not a STOP: `records/cc/instructions/cc_instruction_l3_application_session_18_task_3_stretch_9_2026_11_24-1.md`.
+75: ## 5. Departures, and recommendations
+76: 
+77: - Declared departures: (a) the pre-pin read of this file (above); (b) the shell guard refused `cat` on `.git/` paths, so
+78:   check 2 was read with the Read tool; (c) the modification-time field was not read (above); (d) the commit message
+79:   carries the harness's required co-author trailer after the ordered subject.
+80: - No recommendation is written anywhere.
+81: 
+82: ## 6. Self-check
+83: 
+84: Re-read the commit's file list and stat against §1 check 4's landing set: six paths, no other. No code, specification
+85: or script was changed by this run, no artifact regenerated, so no diff of a regenerated artifact exists to re-read. The
+86: report was checked against the five items: no guiding principle is touched beyond #16 (the pin) and #19 (artifacts
+87: established by `--check`); American English used; no invented labels or non-musical uses of reserved words; every
+88: number cited to the command that printed it (§7); the file-tools rule (D-253) was followed, the one guard refusal
+89: answered with the Read tool; no comparison carries sampling uncertainty (none made). `DEFECT_TYPES.md` read; no type
+90: found in this run's own acts.
+91: 
+=== records/cc/reports/cc_report_landing_run_finish_1d95f0dc8b.md
+1: # CC report — the landing run of 1d95f0dc8b finished, 2026-12-12
+14: - Working tree: `changed_paths.py` listed 404 records at the start. Blobs on disk: evidence-pin artifact `caff59929450d13a171d4817bd956af158367bdc`, progress file `628345cf21d245f3d91655de2086f77ff4e853d4`, `claude_md_finer_archive.json` `1df4f20771b6782cbb965c293db4d445bc7ec892`. Committed artifact blob `fb02ea5d5665a2a9b22736a323d5d5f4db0fecdf`. `guard_state.json` committed and on disk `1a675cb9cdec98641bf9077e651c2a028d77e1d7`. No STOP-class path appeared.
+38: ## 5. Untracked paths left
+39: 
+40: `changed_paths.py` after Z3: 401 records. Of these, `tools/audit/claude_md_finer_archive.json` is the one tracked modification; the rest are untracked and listed, not landed.
+41: 
+42: ## 6. Departures
+43: 
+44: - One shell call was refused by the repository's read hook because it contained a `cat` aimed at a scratchpad path; it ran nothing and was re-issued without it. No other departure.
+45: 
+46: ## 7. Self-check
+47: 
+48: - Diff of Z2 (`git diff` of the artifact between Z1 and Z2, read): one added key `cowork_measurement_design_granularity_surface_2026_12_09.md` with the record `records/cowork/rulings/cowork_rulings_log.md`, three added lines, none removed, as the dispatch states.
+49: - `DEFECT_TYPES.md` read whole. No row's signature fits this run: no code or constant was written, no instrument's default output was used, and no scope was assumed in an enumeration (each comparison was an exact equality over the whole file).
+50: - Guiding principles touched: #14 (each commit is one revertible, stamped change; none was a behavior change), #16 and #19 (the artifact was re-derived by the tool's check before commit; the guard state came from the guard runner, not by hand), #15 (verified at objects: blobs, refs and stat read back). Conformant.
+51: - Conventions: American English; no new labels or jargon; music-theory words not used. Every number above was read at its object in this session by the command named. Files were read with the file tools; shell was used only for git object queries and the named tools. Uncertainty (#24): every comparison here is an exact equality, so no sampling uncertainty applies.
+52: - No finding for the Cowork side.
+53: 
+=== records/cc/reports/cc_report_research_lines_application_2026_12_11.md
+1: # CC report — the research lines applied to the six specification files, 2026-12-11
+13: - No stop occurred before act 4. Nothing was undone.
+26:   never-touched `-1.md`. No STOP.
+115: ## 7. State left behind
+116: 
+117: `changed_paths.py` at the end lists 400 records: 399 untracked (`??`) and one tracked modification,
+118: `tools/audit/claude_md_finer_archive.json` (the standing exception, not staged). Of the untracked paths under
+119: `records/`, `reading_pass/`, `docs/`: the `-1.md` instruction, `docs/research_papers/desktop.ini`,
+120: `docs/research_papers/polyph9-release/`, `docs/research_papers/rowe`; the rest are under `scratch_artifacts/`,
+121: `Claude outputs/`, `Codex research inventory/`, `external resarch summary/` and one `.mscx` under
+122: `tools/audit/derivation_exemplars/`. None of these was staged.
+123: 
+124: ## 8. Self-check (instruction §1, order (ii))
+125: 
+126: I re-read the whole diff of Z2 (`git diff Z1 Z2 -- <the six files>`, 1438 lines, read in three pages) against
+127: `docs/rules/self_check.md`, `docs/rules/conventions.md` and `DEFECT_TYPES.md`, each read whole.
+128: 
+129: 1. **Principles touched.** The diff is insertions only (442, no deletions). Each inserted line is either a pointer
+130:    bullet "Research. <class>: <row labels>" (documentation, #10), a banner paragraph, or an open-question text the
+131:    instruction says the user ruled on 2026-12-10 (OQ-L2-19 to 37, OQ-L3-16 and 17, the §8.7 candidate listing and the
+132:    "Open beside §8.7" bullet). No algorithm, code, test, golden or register is touched (#8, #14). The banner states a
+133:    candidate parallel method is not admitted, which keeps #6/#23 intact. I did not judge the content of any inserted
+134:    line (§4 of the instruction).
+135: 2. **Conventions.** American English: **violated** in the inserted lines. A search of the diff's added lines found
+136:    normalised and normalisation (OQ-L2-20), recognised and recognises (OQ-L2-22 to 25 region), neighbour (OQ-L2-31),
+137:    licence (OQ-L2-32) and analysing (OQ-L2-36); see finding 5. Music-theory words: instrument, scale degree, mode,
+138:    resolution, interval are used in their musical senses. One bare non-musical use found, see finding 3.
+139: 3. **Every number cited to its object.** Every number in this report was read in this session from the command or file
+140:    named; none is copied from the instruction except the expected values I compared against.
+141: 4. **File-tools rule.** Working-tree files were read with Read and Grep. Shell calls were git object queries, `git hash-object`
+142:    on paths (as the instruction orders), the named scripts and `git diff` between two explicit hashes. The hook refused
+143:    two of my calls (`cat` of `.git` files; inline Python naming a repository path); I redid both with the Read tool and
+144:    a scratchpad script. One Python call printed non-ASCII text and failed on the console encoding; rerun with `-X utf8`.
+145: 5. **Uncertainty (#24).** Every comparison here is an exact equality of a blob, a count or a text line. No sampled figure
+146:    is reported.
+147: 
+148: ## 9. Findings for the Cowork side (recorded, not fixed)
+149: 
+150: 1. **Act 4 differs from act 0** (§6). Not fixed; `guard_state.json` not committed.
+151: 2. **Stale question counts beside the new open questions.**
+152:    - L2 file: the line "Questions the session would put to the user, counted from the ★ marks above: 5 of 18" is
+153:      unchanged by Z2, while OQ-L2-19 to OQ-L2-37 were added after OQ-L2-18. If "of 18" means the number of open
+154:      questions, it is now 37.
+155:    - L3 file: the line "Questions for the user, counted from the ★ marks: 5 of 15" is unchanged, while OQ-L3-16 and
+156:      OQ-L3-17 were added. If "of 15" means the number of open questions, it is now 17.
+157:    The new questions carry no ★ mark, so the count of five ★ questions stands; only the denominator is in doubt. Seen in
+158:    the diff context lines. Doc-sync (DT-12 shape); not fixed (outside this run's authority).
+159: 3. **Bare "measure" as a noun in OQ-L2-29** ("would need a defined measure"). Under the disambiguation convention the
+160:    bare noun is the bar; the gauging sense is "measurement". One use, in an inserted text the user ruled on.
+161: 4. **Published-study figures written into the specifications by hand** (OQ-L2-34: "1,420 of 1,761 internal cadences";
+162:    OQ-L2-35: F1 scores of 90% and 86% against 93% and 95%). Each is worded as the study's or extract's figure ("as its
+163:    extract reports it"), not as our measurement. #17(f) forbids hand-transcribed measurement numbers; whether a
+164:    published-study figure falls under it is a reading for the Cowork side (DT-11 shape).
+165: 5. **British spellings in the added lines** (conventions: American English throughout): normalised and normalisation
+166:    (the added OQ-L2-20 text), recognised and recognises, neighbour (the added OQ-L2-31 text), licence and licences
+167:    (the added OQ-L2-32 text), analysing (the added OQ-L2-36 text). The files' existing text also uses British forms
+168:    (for example L2-S35 "normalised"), so a fix is a spelling pass over the file as well as these lines; not fixed here
+169:    (the applier's edit list is the ruled wording, and the Cowork side owns it).
+170: 6. **The boot pack's `--check` output moved** as a consequence of the application (§6); the tool's frozen subjects were
+171:    stated as unchanged in §0 of the instruction, and the three 07 files' rendered length is not one of them.
+172: 
+=== records/cc/reports/cc_report_reserved_word_figure_run_2026_12_15.md
+1: # CC report — the *figure* edit list's run, 2026-12-15
+8: **Outcome: the run went through acts 0 to 3 with no stop.** Every expected result appeared. Four commits landed
+22: | Working tree | `changed_paths.py` into a file, then `git hash-object` on each of the 17 table paths and on the pin | All 17 blobs equal the table; the second table's 17 paths each equal at the start commit and on disk and none is listed; the finer archive file is at `1df4f20771b6782cbb965c293db4d445bc7ec892`. No path of the STOP class. |
+96: ## 7. One departure from the instruction's wording
+97: 
+98: Act 2 step 5 says to read the two artifacts' diffs with `git diff -- <path>` and `git diff --stat -- <path>` on the
+99: working tree. The repository's shell hook refused that form (working-tree `git diff` is not an object query). I got
+100: the same content by writing each file's blob with `git hash-object -w` and running `git diff <old blob> <new blob>`
+101: (an object query), which gave the 3 and 3 and the 1 and 1 line counts above. Nothing else was changed to do so. One
+102: earlier command, which put a `grep` on a scratchpad path inside it, was also refused before it ran; I re-ran its
+103: `changed_paths.py` part alone and read the result with the Grep tool.
+104: 
+105: ## 8. Findings, recorded for the Cowork side and not fixed
+106: 
+107: 1. **Principle #17 (f) now reads differently in two homes.** `CLAUDE.md` (diff line 68) says *"values enter docs only via generated artifacts"*; `docs/rules/guiding_principles.md` (diff line 98) says *"measured values enter docs only via generated artifacts"*. The edit list gave each its own ruled wording, and both are conformant with the ruling as applied; but the core file says its text is a pointer to the full file, and the two sentences are no longer word for word the same. Whether the core should carry *measured* is a decision for the Cowork side.
+108: 2. **A historical changelog line was edited.** `ARCHITECTURE.md` line 8264, the document-version line, holds the history of versions 2.4 to 3.34; its three occurrences of *figure* became *value* (edits 19 to 21, each `occurrences 1`). This follows the list, and the list's wording is unchanged by me; I record it because that line quotes the old wordings of earlier versions, so the history now reads in the new vocabulary.
+109: 3. **The register quotes** D-180, D-182, D-183, D-187 and D-607 moved off their homes, as the instruction predicted (the standing file's Owed item 20). `cmp_predicted.py` held exactly those lines, so nothing beyond the prediction occurred.
+110: 4. **Two citations were brought to where their items stand** (measurement design specification, edits at its lines 4612 and 4618 to 4620: *lines 1833 to 1836* became *lines 1753 to 1757*, and *lines 1951 to 1953* became *lines 1871 to 1875*). I did not re-check those line numbers against the document; the list rules them and the applier located each edit once.
+111: 
+112: ## 9. The self-check
+113: 
+114: I read the diff of every one of the ten files of Z2 (`git diff -U0 <parent> <commit> -- <file>`, into scratchpad files
+115: `diff_1.txt` to `diff_10.txt`, read in full with the Read tool), then `docs/rules/self_check.md`,
+116: `docs/rules/conventions.md` and `DEFECT_TYPES.md` whole.
+117: 
+118: 1. **Guiding principles touched and conformance.** #12 (no information loss): each edit replaces one word or phrase by its ruled wording; no row, quote or number was removed; the diff shows no deletion without a same-line replacement. #17 (f) and #24: only the word *figure* changes where it named a number; every number in the diffs is unchanged. #14: one revertible commit (Z2) per behavior change, the two regeneration commits and the guard state each their own. #15: results were verified at the git objects and at the artifacts, not by assertion (blob of each file, `--stat`, the comparison scripts). #16 and #19: the start and end guard runs were compared by a script whose hash was checked before use. The run decides no algorithm and changes no code, test, golden, register or tool.
+119: 2. **Conventions.** American English is kept (*analyzer*, *behavior*). No new label or abbreviation was written: this report uses the repository's own names (*the document set*, *the period split*, *guard state*). Music-theory words are used only in their musical sense; the non-musical senses of *figure*, *score*, *key*, *note* and *register* are the very ones the edits and this report qualify (*measured value*, *candidate score*, *the open-items register*), and this report's own uses of *key axis* and *key* are the musical key.
+120: 3. **Every number cited to its object.** Each number in sections 1 to 6 was read in this session at the command named in its row; none is copied from the instruction.
+121: 4. **The file-tools rule.** Working-tree files were read with Read and Grep; the shell was used for git object queries, the named tools and hash checks. The two refused commands are described in section 7.
+122: 5. **Uncertainty (#24).** Every comparison here is an exact equality of a blob, a count or a script's output, so no sampling noise applies; the one non-equality (the two predicted guard differences) matched its prediction line for line.
+123: 
+124: Self-check outcome: no violation found in the ten diffs; four findings recorded above for the Cowork side, none an
+125: open-items row of this run.
+126: 

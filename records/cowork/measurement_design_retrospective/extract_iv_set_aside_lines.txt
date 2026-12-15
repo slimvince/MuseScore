@@ -1,0 +1,422 @@
+=== records/cc/reports/cc_report_chapter4_application_2026_12_11.md (4 lines)
+27:    `git hash-object` call. The instruction file's blob is the pin of check 4. The listing carried exactly the *modified* and
+36:    No STOP class appeared. The listing held 410 records: 5 modified (the 4 table files and the archive file) and 405
+131:    - #10 and the rule of 2026-08-15 (a disagreement between specification and code is evidence, reserved for the audit):
+165:   hold across two runs in the same state while this tool fails.
+=== records/cc/reports/cc_report_chapter5_portion1_application_2026_12_11.md (2 lines)
+37:    All three held; none was read. This route does not read modification times.
+81:    #10 (specification in sync): the status banner, §0 and the stale "owed" and "not yet ratified" statements are moved
+=== records/cc/reports/cc_report_chapter5_portion2_application_2026_12_11.md (5 lines)
+14: | Session-start values | `git rev-parse e1e3793935:<path>` equalled `git hash-object <path>` for `STATUS.md`, `DECISIONS.md` and `tools/audit/nongating_apparatus_rows.json`. Size plus lines ending in a carriage return (Grep count): 12041 + 0, 121681 + 772 and 175758 + 2651, which are 12041, 122453 and 178409. All hold, so none of the three was read. This route does not read modification times. |
+32: | Z3 `4c36321ea775894968b1b0acbf3d95f44ec42f9d` | record: census of the TAVERN pairs' phrase and section marks and of the chorales' phrase marks per source, owed before any figure rests on M-S47 to M-S51 (2026-12-11) | one file added (59 lines), nothing else |
+35: held the new commit (read with the Read tool). Z4 (the guard state) was not made; see §6.
+75:    terms moved to §0 were already in the portion. Music-theory words carry their musical meaning in the added text: *phrase end*,
+91:    grew by 6 lines at its early part, which moves every later L3 line number. I did not search the other files that cite L3 lines
+=== records/cc/reports/cc_report_chapter5_portion2_census_placement_2026_12_12.md (2 lines)
+82:    diff already carried). Whether each count equals the census file's is not re-checked here.
+88:    carries a sampling uncertainty. The census counts the edit list places are counts over the whole corpus held (all 27
+=== records/cc/reports/cc_report_chapter5_portion3_application_2026_12_13.md (2 lines)
+55:   members 8, pinned 6, UNRESOLVED 0. The owed branch (act 1 step 3) was therefore skipped and nothing was committed
+117:    the numerical sense never bare, and a research-tied name to carry its introduction-site explanation and annotation.
+=== records/cc/reports/cc_report_chapter6_portion1_application_2026_12_13.md (5 lines)
+19: All three sums held, so none of the three files was read. This route does not read modification times.
+49:   else (the name-status count read 27 `A` and 4 `M`). Pushed; both ref files hold that commit.
+52:   (pinned 6, unresolved 0). Step 3's owed branch did not run, so there is no Z1b.
+67:   difference). Pushed; both ref files hold that commit.
+83: `Codex research inventory/`, `docs/research_papers/` and `external resarch summary/`. This report is not yet in that
+=== records/cc/reports/cc_report_chapter6_portion2_application_2026_12_13.md (4 lines)
+19: All session-start values held, so none of the three files was read. This route does not read modification times. No STOP
+40: owed branch (step 3) did not run; no Z1b commit.
+68:    wording in the banner, and the five status lines carry the ruling's date and time. #14 (user-ratified, revertible,
+79:    the named tools, `git hash-object`, `git cat-file`, `git add` and the commits. One shell call carried a `grep` on a
+=== records/cc/reports/cc_report_chapter6_portion3_application_2026_12_14.md (0 lines)
+=== records/cc/reports/cc_report_gathered_specification_fixes_first_run_2026_12_14.md (2 lines)
+47: Each push was followed by reading `.git/refs/heads/master` and `.git/refs/remotes/origin/master`: both held the new
+109: 2. *Conventions.* American English held in every added line I read. No label or abbreviation was invented. In Z2's added
+=== records/cc/reports/cc_report_gathered_specification_fixes_second_run_2026_12_14.md (2 lines)
+11:   `.git/refs/heads/master` and `.git/refs/remotes/origin/master` were read with the Read tool after each push and held the
+31: The three session-start sums all held, so none of the three files was read. This route does not read modification times.
+=== records/cc/reports/cc_report_l3_dcml_cadence_vocabulary_application_2026_12_12.md (2 lines)
+25:   All three held, so none was read. This route does not read modification times.
+31:   After act 1 the list held 401 records; the untracked paths left are 400 (401 minus the one modified archive file).
+=== records/cc/reports/cc_report_l3_oq_m26_m27_application_2026_12_15.md (5 lines)
+1: # CC report — the owed L3 act on OQ-M26 and OQ-M27: the edit list applied, 2026-12-15
+37: Both pushes were verified: `.git/refs/heads/master` and `.git/refs/remotes/origin/master` held the new commit each time.
+76:    behavior changed here; the algorithm change is the user's ruling, entered, not decided (#14). Nothing in the diffs is a
+89:   the phrase "the note carried beside L2-S44's Ruling 2" uses bare *note* in the sense of a remark. The convention says the bare
+90:   word is a pitch event and the other sense is *remark* or *annotation*. The phrase was carried over unchanged from the former
+=== records/cc/reports/cc_report_landing_chapter6_portion3_records_2026_12_14.md (0 lines)
+=== records/cc/reports/cc_report_landing_run_080e212571.md (1 lines)
+54: Every hash, size, count and exit code above comes from the command named at its place in this report. The scratchpad files `paths_start.txt`, `paths_after1.txt`, `sbb.txt` and `epm.txt` hold the enumerations and tool outputs. Start time `2026-12-12T20:11:03+01:00`; `date -Iseconds` before the report `2026-12-12T20:12:03+01:00`; difference 60 seconds.
+=== records/cc/reports/cc_report_landing_run_1d95f0dc8b.md (0 lines)
+=== records/cc/reports/cc_report_landing_run_248f90256b.md (1 lines)
+36:   STOP (`progress.md` says they wait for the dispatch of its *Next* item 4).
+=== records/cc/reports/cc_report_landing_run_7130137d5b.md (0 lines)
+=== records/cc/reports/cc_report_landing_run_8af54b9b50.md (0 lines)
+=== records/cc/reports/cc_report_landing_run_c69b240a40.md (0 lines)
+=== records/cc/reports/cc_report_landing_run_dbe32c3ab6.md (0 lines)
+=== records/cc/reports/cc_report_landing_run_finish_1d95f0dc8b.md (0 lines)
+=== records/cc/reports/cc_report_research_lines_application_2026_12_11.md (1 lines)
+157:    The new questions carry no ★ mark, so the count of five ★ questions stands; only the denominator is in doubt. Seen in
+=== records/cc/reports/cc_report_reserved_word_figure_run_2026_12_15.md (4 lines)
+44: both held the new commit each time.
+81: fields: two hold `ARCHITECTURE.md`'s version line, one holds *"subset; the values live in the committed evidence"*.
+107: 1. **Principle #17 (f) now reads differently in two homes.** `CLAUDE.md` (diff line 68) says *"values enter docs only via generated artifacts"*; `docs/rules/guiding_principles.md` (diff line 98) says *"measured values enter docs only via generated artifacts"*. The edit list gave each its own ruled wording, and both are conformant with the ruling as applied; but the core file says its text is a pointer to the full file, and the two sentences are no longer word for word the same. Whether the core should carry *measured* is a decision for the Cowork side.
+109: 3. **The register quotes** D-180, D-182, D-183, D-187 and D-607 moved off their homes, as the instruction predicted (the standing file's Owed item 20). `cmp_predicted.py` held exactly those lines, so nothing beyond the prediction occurred.
+=== ratification_surfaces/cowork_five_working_method_proposals_check_2026_12_14.md (6 lines)
+26: later readers' first-kind findings fell in those two subjects (the nine answers files were not read); the proposal's
+29: **Correction: where the line goes.** The ruling of 21:23 covers *"every later portion of the measurement design"*, and
+31: further. To save readers in the audit and the owed L3 act, as the proposal says it would, it has to be a standing rule
+56: §C6.6, §C6.12, §C6.18) hold 1,434 of the file's 8,168 lines, about 144 KB of 852 KB (17%). Principle #10 says the
+76: **Correction: not yet ratified.** M-S74 and §C6.13 are on the open ratification surface (its question 4), so they are
+81: the whole-file checker held by item 24 of the standing file is a different thing [reading].
+=== ratification_surfaces/cowork_l3_dcml_cadence_vocabulary_surface_2026_12_12.md (34 lines)
+1: # Decision surface — the fourth cadence vocabulary at L3, DCML's (the L3 act owed by the ruling of 2026-12-11, 21:05), 2026-12-12
+6: > else in it was changed. The edit list is not yet written.** Written by Cowork, the session started 17:16 on 2026-12-12
+34: > **Labels** on claims that carry a decision: [checked] read at the object by this session; [relayed] taken from a
+37: > **The form.** Five questions, each put alone in a later turn. Questions 1 to 4 each decide part of the algorithm as
+42: **The layers.** The analysis is built in layers. L2 decides the *harmonic spans*: stretches of music that carry one
+73:   type not computable until OQ-L3-5"* (OQ-L3-5 is an open question of the L3 file; see §8 item 2).
+81: and their bass only. *View (ii)* also reads feature (6), the highest pitch, and is marked *not yet validated*: nothing
+152: **The label counts held** [checked: the corpus check, lines 2 to 13; the check itself not re-run]: 9,662 cadence
+173: 3640 to 3641) [checked]. That point is open for all four vocabularies and is not decided here.
+187:   IAC on a tonic chord with its bass on 1̂ lives in view (ii) and carries *not yet validated*.
+299: - *Towards the objective.* A gives a type at every arrival whose features carry values. It disagrees with the
+303:   is not known, and a count from the graded labels could not lawfully choose between them without a held-out part
+310:   arrival. If a later measurement gives reason to think B agrees better, your ruling of 2026-10-07 opens it for
+329: everyday sense, were seen in the search output only]. None says which chords may carry an applied target. One passage
+332: exemplars writes `I/III` (lines 822 to 823). So the answer below has to hold whether or not L2 publishes such chords,
+333: and the open point is carried to you (§8 item 3).
+463: - *Towards the principles (#20, #19).* Lawful only with a held-out part of the corpora declared before counting, and
+474:   not. E changes a ratified grading rule. F is the right course only if the question were worth a held-out count and
+477: - If the measured type share later gives reason to think B agrees better, your ruling of 2026-10-07 opens it for
+478:   investigation, with a held-out part declared first (#20).
+513: **Z. DCML's types enter as candidate terms**, admitted only if a held-out measurement repays them. The L3 file has
+514: this form already for another term: *"enters as a candidate term admitted only if a held-out measurement repays it"*
+526:   alone, and belongs to the fit of the weights, which is an open question of the L3 file already (OQ-L3-11) and must
+559: (It stands inside a bold run that opens before it and closes two sentences later, at line 721; the bold marks stay
+583: >   a major nor a minor chord, so that its temporary key is not settled (OQ-L3-1's answer, item 3), the type is *type
+614: This is an algorithm consequence carried by (1), and the ruling's record names it.
+634: carried, not declared (OQ-L3-2)."* is added: *"(Added, the rulings log, <date, time>: a fourth vocabulary, DCML's, is
+643: **(8) OQ-L3-17, L3 lines 1768 to 1769** (the L3 file's open question on an order of closure strength among cadence
+667: vocabulary at L3, DCML's: an L3 act, changing what L3 publishes, by its own surface, ruling and edit list, not yet
+677: by an act of its own, not yet worded."* becomes *"21:05, a fourth cadence vocabulary, DCML's, declared at L3 by the
+690: 1. **Not decided:** when a span *"completes a cadential progression"* (L3-S10), open for all four vocabularies;
+697:    ruled rule of the algorithm, so this is carried to you as an open point of the L3 file, not fixed as a stale line.
+698: 3. **Found, not fixed: the places read in the L2 file do not say which chords may carry an applied target**
+704:    temporary tonic (the same line; L3 lines 1640 to 1641). To the next gathered specification-edit list.
+=== ratification_surfaces/cowork_l3_oq_m26_m27_surface_2026_12_15.md (23 lines)
+1: # The owed L3 act on OQ-M26 (1), OQ-M26 (2) and OQ-M27 — ratification surface
+3: > **What this is.** The L3 act with its own surface owed by the ruling of 2026-12-13, 13:15 (the rulings log, *The
+4: > portion*; the standing file §4, Owed item 16). Written by the Cowork session of 2026-12-15 from 16:38
+18: > because each answer changes L3's publication, which the ruling of 2026-12-13, 13:15 reserved to the user as *"an owed
+53:   stretch"* (lines 1446 to 1447), and that a view at a position an L3 decision fixes carry both masses (lines 1449 to
+67:     match (§5.1 item 4), makes L3-S34's sum-to-one falsifier hold for both forms (#6, #10).
+72:     the ranked list beside L3-S35's remainder, and carry L3-S35's remainder of each form instead, since the marginal
+135:   the figure, with L2's withheld mass carried as unaccounted.
+174:   - *Towards the objective:* a rest inside one held harmony (chord, rest, the same chord) would show two root and two
+178: - **B — the four chord classes carry a named reason; tonality compared (derived).** At a boundary where the span on
+191:   - *Cost:* which edge carries a tonality change depends on L2's unsettled point; that is stated in the falsifier's
+192:     *Not falsified by*, not decided here.
+193: - **C — all five classes carry the named reason, tonality included, until L2 settles which tonality a silent span
+197:     be worked out again from them (#12's exception for what is recomputable); it makes an L3 statement wait on an L2
+209: tonality; towards the principles, A stretches an absent value against L3-S5 as applied here, and C makes L3 wait on an L2
+212: **Found while deriving, carried and not decided here:** L3-S30 does not state either which classes it publishes at a
+279:     tonality is the one L2 publishes for it; which tonality that is, is left to the application (the note carried
+280:     beside L2-S44's Ruling 2, marked unsettled (*"Left for the application, not ruled"*) [checked: L2 file lines 2075
+303:     at its edge is a boundary of none of the four chord classes (they carry a named reason), so L3-S31's sums for those
+313:     on <date of ruling>), so its table has a single mass bin."* The hold on this table is lifted, so M-S54's existing
+322: 17. **The standing file** §4 Owed item 16: OQ-M26 (1), (2) and OQ-M27 marked done once the edit list is applied and
+332: reader limited to the corrections of the subjects the third reader left open (the standing file §1 item 27). Every
+344:   recommended alternatives carry a *Cost* line; every alternative carries its three grounds, which state its costs.
+=== ratification_surfaces/cowork_measurement_design_chapter1_ratification_surface_2026_12_09.md (25 lines)
+10: > §C1.6), on disk at sha256 `a201597c…` and not yet in git [checked by staging it back].
+15: > say the short form would have done]. The questions come in later turns, one per turn.
+17: > **Labels**, only on claims that carry a decision: [checked] read at the object by this sitting; [relayed] taken from a
+55: - files nine findings comparing chapter 1 with today's measurement (§C1.4). Each is a finding for the audit phase, and
+72: divisor; L2's rule combining pair terms at a repeat junction; L3's continuo-grain figure under a held bass note; L2's
+77: What chapter 1 does change, once the audit applies it, is what today's measurement may **report as ground truth**
+98:   supplies that global key was not read; it is an audit question (§C1.4 item 1).
+106:   unverified premise) hold without exception; convention 3's two columns stay, and the global one says where it has a
+109: - *Cost:* today's global-key column on the chorales loses its standing as a ground-truth figure when the audit applies
+116: - *Towards the guiding principles:* the rule is ours, so it must be carried as an ASSUMPTION under #18 with a
+154:   future analysis that produces these modes, not on the decided method.
+156:   explanation agree, is in its report, which chapter 1 set aside as audit question A3 and did not read.
+158: ### A — leave OQ-M3 open; chapter 1 is ratified without settling it, and it goes to the audit with A3
+161:   answer is decided on the measured evidence once the audit has read the report.
+162: - *Towards the guiding principles:* #18 and #19: no decision rests on a measurement not yet read.
+163: - *Meta level:* acts on the analysis's measurement, later.
+164: - *Cost:* a convention that is internally ambiguous for three modes stays in force for today's tool until the audit.
+172: - *Cost:* a correction to a ruled convention, later possibly reversed by the audit.
+184: The decided method does not produce these modes, the measurement that grounds convention 2 is unread, and the audit is
+192: fourteen sections of `cowork_design_doc_template.md`; how the chapters sit in them is not settled here."*
+209: - *Cost:* one open point carried, which already exists for L2 and L3.
+237: nine findings of §C1.4, for the audit; and the check record of §C1.6.
+255: ### B — ratify with named statements held back
+257: - *Towards the ultimate objective (#4):* chapters 2 and 3 can be derived only where they do not rest on a held
+261: - *Cost:* a further sitting for the held statements.
+=== ratification_surfaces/cowork_measurement_design_chapter2_ratification_surface_2026_12_09.md (22 lines)
+10: > §C2.6), on disk and not yet in git.
+12: > **The form.** Question 2 bears on how L2's combination weights are fitted, which the L2 specification left open, so
+14: > would have done for question 1]. The questions come in later turns, one per turn.
+16: > **Labels**, only on claims that carry a decision: [checked] read at the object by this sitting; [relayed] taken from a
+36:    its main reading is published beside it. This answers chapter 1's open question OQ-M1.
+45:    has been found in every corpus held, so that no piece is on both sides under another name.
+48:     held-out test pieces, where it decides nothing (question 2 below).
+57: - files the twelve statements, the answer to OQ-M1, one new open question (OQ-M4: what shows that a moment ought to have
+60:   finding is for the audit phase, and none changes a running measurement tool, gate or committed reference now (the
+68: held-out ones. This is already the standing file's Owed item 4, which gathers the wording fix for the next
+81: **One part of chapter 2 fills in what that method left open.** L2-S38 carries two points as unsettled: *"what exactly
+111: - *Cost:* a few long pieces can carry the headline; the mean beside it shows when they do.
+121: - *Towards the guiding principles:* #12 fully; leaves the choice to each later decision.
+122: - *Meta level:* acts on the analysis's measurement; the choice comes back at every later decision.
+123: - *Cost:* repeated choices later.
+133: **Documentation or algorithm.** This fills in L2-S38's unsettled *"what exactly the graded measure is"*. It changes no
+169: - *Cost:* one open question carried.
+179: the new open question OQ-M4; the nine findings of §C2.4 and audit questions A4 to A8, for the audit; and the check
+189: - M-S19 (c): that the held-out split is made by work, a stricter form of the split by piece that L2-S38 names among
+201: ### B — ratify with named statements held back
+202: - *Towards the ultimate objective (#4):* chapter 3 can be derived only where it does not rest on a held statement
+206: - *Cost:* a further sitting for the held statements.
+=== ratification_surfaces/cowork_measurement_design_chapter3_ratification_surface_2026_12_09.md (15 lines)
+10: > §C3.6), on disk and not yet in git.
+14: > form. The questions come in later turns, one per turn.
+16: > **Labels**, only on claims that carry a decision: [checked] read at the object by this sitting; [relayed] taken from a
+48:    later is published; where the human writes a pivot chord in two keys, our change counts at either of its edges.
+59: - the eight statements, one new open question (OQ-M5, for chapter 4: how far two human analysts differ in placing a key
+62:   the audit phase; none changes a running measurement tool, gate or committed reference now (the phase's constraint,
+69: is the case of the standing file's Owed item 7, and M-S23 now requires any reading program to be checked against those
+85: sixth (L3-S2, L3-S5); applied and diatonic-in-a-new-key readings both carried as rivals (L2-S18); the cadential
+86: six-four under two readings, carried as rivals, no theory principal (L2-S29) [checked at the specifications].
+88: **One statement of chapter 3 fills in what that method left open.** The ruling beside L2-S29 leaves to this phase
+180: **What is ratified:** statements M-S23 to M-S30, with the results of questions 1 and 2; the new open question OQ-M5;
+181: the ten new terms; the eight findings of §C3.4 and audit questions A9 to A11, for the audit; and the check record of
+210: ### B — ratify with named statements held back
+211: - *Towards the ultimate objective (#4):* chapter 4 can be designed only where it does not rest on a held statement
+215: - *Cost:* a further sitting for the held statements.
+=== ratification_surfaces/cowork_measurement_design_chapter4_ceiling_basis_surface_2026_12_11.md (6 lines)
+5: > put in a separate, later message, after this surface has been read.
+46: (Dilemmadata, named in the record as holding 84 doubly analysed pieces, is not held as data; its paper says 70 of its
+47: 99 overlapping pieces are one analysis held in both of its sources, so at most 29 are two readings.)
+67: - *Towards the principles:* on the music #21 is about; but the August proxy premise says its validation is owed before
+88:   Rome*'s copy; whether DCML's and BPS's originals are held here was not checked for this surface).
+92: Statements M-S31 to M-S33 and M-S35 to M-S39 of chapter 4 hold under all three: the ceiling is measured by the same
+=== ratification_surfaces/cowork_measurement_design_chapter4_ratification_surface_2026_12_11.md (17 lines)
+8: > §C4.6), on disk and not yet in git. M-S34 (what the ceiling is measured on) is already ruled "C" (2026-12-11, 11:30)
+13: > a choice you have not named, so it gets the short form (the standing file §1 item 22). The questions come in later
+16: > **Labels**, only on claims that carry a decision: [checked] read at the object by this sitting; [relayed] taken from a
+34:    worked apart under one standard), unknown, or not independent. The pairs held are: TAVERN (27 Mozart and Beethoven
+37:    Tymoczko); 21 Beethoven sonata movements (BPS against DCML). Where the original of a converted file is held, the
+74: audit question (A12: whether chapter 2 should name the tests that establish the comparison tool); and the record of the
+129: - *Cost:* none now; a misreading inside the main chorale corpus later.
+147: two numerals (`I || f: III`) (M-S3 (e)). Both numerals hold the one span of that chord; the second has no onset or
+170:   credited at the very place L2-S19 was ruled to carry both.
+188:   with the key change one chord later and no credit for either key at the pivot; the fit would be pushed to change key
+209: - **A — narrow as derived.** Objective: no error of ours is set aside as unremovable on the strength of one other
+217: nothing now, since no ceiling held could support B's verdict on the chorales.
+231: **Carried, not decided here:** the words *figure* and *interval* in their non-musical sense, which chapters 1 to 4 share
+232: (the whole-file reserved-word finding); the audit questions A9 to A12; OQ-M6 to OQ-M8.
+241: ### B — ratify with named statements held back
+242: - *Towards the ultimate objective (#4):* chapter 5 can still start; whatever is held back stays open.
+245: - *Cost:* a later sitting for what is held back.
+=== ratification_surfaces/cowork_measurement_design_chapter5_portion1_ratification_surface_2026_12_11.md (31 lines)
+6: > `cowork_derived_specification_measurement_design_2026_12_09.md`, on disk at blob `5fdd4507d5…` and not yet in git:
+11: > day (`claude-opus-5-5`) checked those corrections at the surface, chapter 5 and their objects: 15 held, 6 held only
+16: > fitted weights are adopted (part 0 below, "Second"), so all three get the full form. The questions come in later
+19: > **Labels**, only on claims that carry a decision: [checked] read at the object by this sitting; [relayed] taken from a
+45:    seventh, augmented major seventh; 436 label rows in the held DCML corpora) are left out of the strict quality share,
+48: 3. *The figured bass's reference* (M-S42) is the figures written in the score by the composer or a named editor, held
+49:    to chapter 1's provenance rules and never read by the analysis. Held and usable now: the Bach Chorales Figured Bass
+56:    under every bass note) are graded apart. **What to do with bass notes that carry no figure is question 1.**
+61: 5. *What the held annotations record* (M-S44). No held annotation names these relations note by note. The DCML labels
+63:    in the bass (`[ ]`); RomanText labels can add notes in brackets (`[add4]`) and write `V54`; the held files also write `V9`, a form the
+68:    known corpora labeled note by note are not held (OQ-M12).
+95: over a changed bass note is graded; OQ-M11: who wrote the figures held without a named writer) and one by the
+96: elaborations (OQ-M12: whether to hold the two corpora labeled note by note); the comparisons with today's measurement
+155:   the three corpora that hold references now, Couperin's share taken over all 82 of its figured files and not over the 24
+161:   held, the chord there is still graded by chapters 3 and 5.
+183: C's side share can be added later without changing A. B adds duration whose disagreement is partly the rule's own.
+190: them [checked: OQ-L2-13 and the cost carried beside L2-S25]. Read by its words, the DCML changes and pedal marks and
+208: - The interim was ruled because no corpus then known carried per-note chord-tone and elaboration labels made
+210:   labeled note by note by people are now known, one published for download; neither is held, and whether their labels
+213: - Every held DCML corpus with harmony tables writes changes, and all but one write pedal points; in the *When in Rome*
+214:   clone, 182 files carry a pedal line, one of them a test resource [checked: the census, corrected].
+235: - *Towards the guiding principles:* the strictest reading of the interim and its carried cost.
+237: - *Cost:* M-S45 and M-S46 are struck or held; M-S44 stays.
+246: elaborations until a corpus labeled note by note is held and judged independent of the chord labels (OQ-M12,
+272: **Also ratified with the chapter, as readings the specification marks [reading] that carry a decision:**
+281: - A future corpus labeled note by note would be graded relation by relation, all or nothing per relation (M-S44 (d)).
+283: - Which held figures are a reference: Corelli's, added by a transcription service the corpus names after the music was
+284:   converted, so the rule that a held original replaces its conversion does not reach them; and Couperin's concerts 1
+290: **Carried, not decided here:** OQ-M9 to OQ-M12; the audit questions of §C5.5 and §C5.11; the readings left to be fixed
+299: - *Towards the ultimate objective (#4):* every fact of one chord that the analysis publishes and a held reference
+314: ### C — ratify the first portion only; hold the elaborations for another check
+=== ratification_surfaces/cowork_measurement_design_chapter5_portion2_ratification_surface_2026_12_11.md (26 lines)
+7: > git's fingerprint of a file's exact content), not yet in git. That is the text the progress file names (blob
+15: > form. They come in later turns, one per turn.
+17: > **Labels**, only on claims that carry a decision: [checked] read at the object by this session; [relayed] taken from a
+44:   later, for example when that harmony is held for a bar. At an elision one moment both closes a phrase and opens the
+48:   *When in Rome* is the collection of RomanText annotations we hold. It marks phrase boundaries with `||` and sections
+50:   analyses held in it.
+63:    No held RomanText annotation carries a cadence the measurement can read.
+70:    adoption of fitted weights; no held pair of annotations gives a measured ceiling for any of them, so each carries the
+83: behind; a sentence in M-S47's false-negative path and a new open question, OQ-M18, on a rest after a phrase's last
+86: way 1 made the same as way 3), and a new open question, OQ-M19 (L3's phrase-length term; see question 1's facts).
+95: one audit question (§C5.17: whether the two existing tools that grade the earlier pipeline's phrase and cadence stages
+151: - *Documentation:* which words carry it, and where; and the rewordings of L3-S8 and L3-S9, which change no candidate
+181: - **A point found while wording the act, recorded as OQ-M18 and not decided here.** IC-L1's S-31 publishes a silence as
+191: - **A second point, recorded as OQ-M19 and not decided here.** L3-S9's phrase-length term is *"the distance in bars
+226: - *Cost:* two definition sentences (terms table and L3-S10) that later readers have to know about.
+261:   L3 act needing its own wordings, ruling and edit list later; this surface does not word it. Ways 2 and 3 change
+274:   of the highest sounding pitch at the arrival, and is marked *not yet validated* (L3-S17). Six rules, R1 to R6, govern
+292: - How many DCML cadence labels of each type the held corpora carry is not counted (the census counts labels, not
+321: - *Cost:* no type value until 1 or 2 is chosen later.
+340: **Four readings that carry a decision**, each marked [reading] in the specification:
+348:   `analysis_B.txt` is graded on its own beside it. For the Mozart and Beethoven sonatas held both in DCML and in
+375: **Carried, not decided here:** OQ-M14 (whether a cadential six-four's other reading is credited for the cadence's
+378: (where L3's phrase-length term is measured from); the audit question of §C5.17; and the census owed in part 4.
+414: ## 4. What is owed after the rulings, and what this surface does NOT do
+416: **Owed:** an edit list that applies the rulings (the L3 act of question 1 and the move of this portion's terms to §0),
+417: and one Claude Code run that lands the portion's files and the rulings log, applies the list, and runs the census owed
+=== ratification_surfaces/cowork_measurement_design_chapter5_portion3_ratification_surface_2026_12_13.md (40 lines)
+8: > is git's fingerprint of a file's exact content), not yet in git [checked: `git hash-object` on the device]. This
+20: > analysis adopts, through values that can stop a fit. They come in later turns, one per turn, after you have read
+24: > **Labels**, only on claims that carry a decision: [checked] read at the object by this session; [relayed] taken from
+82:   ones. *Rival recall* grades whether the rivals hold the annotator's reading where the main reading misses it.
+89: - *Ceiling pairs.* Pieces held with two human annotations; one is set in the analysis's place to measure how far humans
+109: 6. All of it is graded on test pieces only; a future *reliability map* (a fitted function turning masses into
+118: **Points that need no question now: answered by the record or the principles, or carried with the reason given.**
+141:   not available: the DCML standard, as read, lets no annotator write shares, and the other held formats were not
+149:   matched table already uses the one matching procedure (#6). The fraction form can be formed later from the same
+154:   value mass, which only the measurement forms) is an L2 design question. Carried open. No statement of this portion
+155:   waits on its answer [reading: M-S59 (a) leaves all three points unruled and builds nothing on them].
+165:   a ratified specification, so each is worth fixing (#10 (b)). I recommend carrying them as owed, to be taken together
+179: tools this specification defines are not yet built; today's tools grade the earlier pipeline by rules of their own
+189: two hits, with precision and recall one [checked: the arithmetic]. How often such passages occur in the held corpora
+256: A script over the held annotations counts marks of one kind closer than twice each tolerance.
+288: rhythm two ways [checked: lines 4240 to 4277]. How much music the held annotations mark as no-harmony was not counted
+296: carried through counts as missing boundaries at the edges. What it gives up, by M-S52 (d)'s own account [checked: lines
+302:   often than the annotator", would carry the second as well.
+304:   edge rules of its own (the sixth kind, the withholding at a stretch's edges). Four of the later readers' findings
+305:   against rules the corrections had derived stood in those rules, among them the two the record says carried real
+330: the later findings stood. The departure is narrow and named. My confidence is moderate: A's case is that it needs no
+347: the pairs hold was not counted here.
+362: publishes the number of such label starts left out, the bars that hold their edges, and their duration with its cause,
+394: *agreement value*: the bar-count share, and the coverage curve at each declared coverage. Both carry an uncertainty
+430: sentence: the same holds for every calibration value and for the curve. The curve can be made a stop value later, by a
+456: behind. The ranking of masses across working spans is not yet something it stands behind. B keeps the stop on what is
+459: ## 5. Question 5: the M-S47 (c) clause that DCML phrase marks *"carry no alternative"*
+465: gives the reason after a colon: *"the DCML reference's phrase marks carry no alternative [checked: lines 683 to 699],
+466: and RomanText's `||` is not read here as carrying one"* [checked: lines 3552 to 3553]. In the held DCML tables, 4,353
+467: labels carry an alternative, and 299 of them write a phrase mark in the alternative. In 278 of those the main reading
+470: item C of its output, as §C5.19 and §C5.24 (iii) report it; not re-run here]. So the clause is wider than the held
+471: files. How many phrase marks the held DCML files write in all was not counted here, so how large 23 cases are against
+505: defined over moments, not positions, and M-S47 (c) says so. Whether that reason would carry the decision alone is my
+522: - the comparison of §C5.22, and the three audit questions of §C5.23 for the audit phase;
+525:   OQ-M21 carried as an L2 question; OQ-M26 (1), OQ-M26 (2) and OQ-M27 carried as owed;
+534: - *Towards the principles:* #14 (one ratified step); #10 (b) (the L3 gaps recorded as owed, not dropped); #15 (every
+543: - *Towards the objective:* the held rules cannot carry a measurement until checked; under question 2's B, way (A)'s
+550: - *Towards the objective:* chapter 6 waits, and nothing is gained unless a defect is named that the checks missed.
+556: The portion has been through six readers and every finding was answered. The points still open are named and carried,
+565: of OQ-M26 and OQ-M27 are owed as an L3 act with its own surface; when to take it is yours to place. This surface changes
+=== ratification_surfaces/cowork_measurement_design_chapter6_portion1_ratification_surface_2026_12_13.md (24 lines)
+6: > *blob* is git's fingerprint of a file's exact content), not yet in git [checked: `git hash-object` on the device].
+19: > recommendation. Question 2 is the ratification, with the question of an eighth reader inside it. They come in later
+25: > **Labels**, only on claims that carry a decision: [checked] read at the object by this session; [relayed] taken from
+107: - *Ceiling pair* (chapter 4). A piece held with two human annotations; one is set in the analysis's place to measure how
+112: - *Derived, ratified, landed.* A statement is *derived* when written and checked but not yet ruled on by you; *ratified*
+127:    changes not graded since the global key has none; a level between is not graded, since no held annotation writes
+134:    and for M-S29 (c)'s values (on moments where one side writes an applied chord and the other a change of key), once each is reproduced at copies we hold; no rate is taken from it, and it is not a
+151:   share over the ornament subset; and the over-segmentation over the annotation's spans that hold any moment of that
+168:   (convention 9); the held standards write no level
+196: - *No open question is handed on* (§C6.3). The matched set's rule and which of BS-4 (a)'s three excerpts (BWV 40.8, a
+197:   Corelli suspension chain, the opening of K. 545) we hold are settled at the measurement's build, before it runs. The
+200: - *One question for the audit phase* (§C6.4 item 3, §C6.5): whether caveat (D) of `docs/rules/gate_and_preset_policy.md`,
+203: - *M-S63's set is reproduced first* (its (e)): none of the eight revisions it pins is held in our clones [relayed:
+205: - *Owed elsewhere, not on this surface:* the L3 gaps OQ-M26 (1), OQ-M26 (2) and OQ-M27, owed as an L3 act with its own
+206:   surface (the standing file's Owed item 16, when is yours to place); two wording findings of an earlier
+208:   the chapter 5 run, all for the next gathered specification-edit run.
+221: (a), lines 2867 to 2893]. RomanText's marks are permitted, not required, and the held clone uses them unevenly
+225: ground-truth cadential six-four are left out (M-S26). How many moments each way yields on the held corpora was not
+262:   the pedal marks for M-S46 [reading]. What C adds is a larger subset to check by hand before the tool's values carry
+285: item 3 of the granularity surface; §C6.3 (no open question handed on); §C6.4's comparison as findings for you; §C6.5's
+286: question for the audit phase; and the rules marked [reading], as written. §C6.6 and the readers' records in
+295: - *Cost:* one edit list and one Claude Code run, landed with the Cowork side's files not yet in git.
+310: - *Towards the objective:* the comparisons portion waits, and nothing is gained unless a defect is named that the
+328: *ratified*, and M-S64 (b) takes the way ruled. Claude Code applies it and lands the Cowork side's files not yet in git
+=== ratification_surfaces/cowork_measurement_design_chapter6_portion2_ratification_surface_2026_12_13.md (25 lines)
+8: > is git's fingerprint of a file's exact content), not yet in git [checked: `git hash-object` on the device]. This
+19: > later turn, after you have read this.
+25: > **Labels**, only on claims that carry a decision: [checked] read at the object named, by this session; [relayed] taken
+104: - *Derived, ratified, landed.* A statement is *derived* when written and checked but not yet ruled on by you;
+149:    material is not held.
+154:    (latency, memory). A function label beyond the Roman numeral is not graded, cadences apart [reading there: no held
+162:    component one arm does not publish is not graded for it (C1); the passage endpoints wait on OQ-M28. C6 is a design
+183: **Open questions handed on** (§C6.9; not decided now; the next number becomes OQ-M30).
+202: **Audit questions set aside** (§C6.11): none.
+220: carry a rule; readings of a fact only (what a cited file says) are not listed:
+228:   development pieces; under route (3), how the third item is judged is not settled here.
+235:   since no held standard writes one; permissible-span survival for the decided method reduces to OQ-M29's question; the
+249:   arm's own publication, never to the measurement; M-S17's bar on filling a gap carried to any arm; its protected kinds
+255: adds no value of the decided method, and every comparison that could change the analysis waits on a separate ruling
+264: - *BS-2* (both spellings of an enharmonic pivot kept reachable): whether it bears on the decided method waits on
+265:   OQ-L2-1, an open question of the L2 specification, not of this file.
+275: - *Owed elsewhere, not on this surface* (`records/cowork/progress.md`, *State*), for the next gathered
+279:   L3 gaps OQ-M26 (1), OQ-M26 (2) and OQ-M27, owed as an L3 act with its own surface, when is yours to place.
+291: OQ-M28 and OQ-M29 handed on, open; §C6.10's comparison as findings for you; §C6.11 (no audit question); the corrections
+295:   proposed for admission, so a later admission can be judged on measured differences with their uncertainty, not on the
+301: - *Cost:* one edit list and one Claude Code run, landed with the Cowork side's files not yet in git.
+305: - *Towards the objective:* the voice-leading portion waits, and nothing is gained unless a defect is named that the
+309: - *Cost:* the portion stays derived, and a later sitting rereads it.
+315: waits on a separate ruling. My confidence is fairly high.
+322: files not yet in git (the progress file lists them). Then the voice-leading portion of chapter 6, whose literature
+=== ratification_surfaces/cowork_measurement_design_chapter6_portion3_ratification_surface_2026_12_14.md (49 lines)
+8: > is git's fingerprint of a file's exact content), not yet in git [checked: `git hash-object` on the device, this
+16: > **The form.** Four questions, one per turn, each put alone in a later turn after you have read this: question 1,
+28: > **Labels**, only on claims that carry a decision: [checked] read at the object named, by this session; [relayed] taken
+42: which ground truth, or why none is held. **It adopts nothing.** Its first portion was ratified 2026-12-13 at 19:08, its
+88: - *Derived, ratified, landed.* A statement is *derived* when written and checked but not yet ruled on by you;
+125:    (OQ-M34). The voicing positions follow from VC-1 by definition: checked on hand-worked slices, no ground truth held
+140:    annotation and are not graded against one; row 13's taxonomy has no held annotation (OQ-M33); the held per-bar
+143: 5. *M-S74, the six axis facts no layer reads.* Each is declared dormant with its future reader named, and checked or
+175: **Audit questions set aside** (§C6.17): four, each from §C6.16 or the outgoing voice-leading design: whether block
+177: outgoing design's texture-classifier reproduction is a check of computation or a result; whether its counts of the held
+184: Each question is put alone, in a later turn, in the order given. Question 4 ratifies the portion as questions 1 to 3
+202: hold some tens of departures in all (Dahn 54 with six more apart, Fitsioris and Conklin 15 kept) [relayed: M-S70 (b),
+217: and pinned before the measurement runs. OQ-M32 is settled. Owed by the edit list: M-S70's heading, (c), *Defense* and
+224: - *Towards the principles:* #12 (human evidence that is held is used, not dropped); #14 (one ratified step); the
+225:   precedent of 17:39 [reading]. The small count and missing agreement are carried as bounds (#21, #24), not as a reason
+233: M-S70 (c) stands as written: class agreement not formed; the recall per class formed. OQ-M32 waits until M-S70 is
+236:   later with the lists transcribed and their classes read.
+239: - *Meta level:* leaves an open question open.
+240: - *Cost:* none now; a later surface.
+246:   analysis's own decisions at the departures; a held human judgment is left unused.
+247: - *Towards the principles:* contrary to #12 (information dropped, not carried) [reading].
+251: #### D — form class agreement for the fermata class now; the two classes that grade L2 wait on OQ-M32
+254: L3 phrase end; the non-structural and structural classes, and Fitsioris and Conklin's elaboration types, wait on OQ-M32,
+274: pin does not hold, and the kept counts equal Table 1's in all twenty subtypes; so the authors' code is not run on the
+284: entry in K309-3 that the clone does not hold, so the authors' run was not on the clone's state [relayed: §C6.13, lines
+297:   the best-supported one held.
+314: #### C — not failed now; the authors' code run on the clone at the build, before any value of (c) carries load
+316: A as written, plus: at the build, before M-S74 (c) is first measured, the authors' check is run on the clone at the pin
+323: - *Cost:* nothing now; one step at the build. One sentence added to M-S74 (c) and one to its *Falsifier*, the wordings
+344: annotation file, one schema in one movement. At the pin, fifteen files hold only entries that are not admitted
+345: (entries among the 29); they lie in twelve movements, three of which carry two such files [relayed: M-S74 (c), lines
+349: no instance (747 of its 865 files hold none [relayed: the eighth answers file, S7]), which reads as *the annotators
+402:   checked before it is proposed for admission, or the open question that must be settled first (MP-5's rival waits on
+410:   Code run, landed with the Cowork side's files not yet in git.
+418: - *Cost:* the portion stays derived, and a later sitting rereads it.
+440: - *T7:* §C6.17's audit question (4) and §C6.13's sentence on it reworded beside the history census.
+451: that carry a rule, as they stand now; readings of a fact only (what a cited file says) are not listed, nor are §C6.16's
+468:   its range in the direction named before the run; on the test pieces its named gain must hold, and no stopping value
+484:   of solo writing; the elaboration values are named first; the carried item *"with the heard lines
+487:   movements can carry no decision of the comparison on their own.
+500:   implementation computes its declared rule; the Essen values decide nothing; the Bach solo pieces carry the grading a reader may rest on; the phrase marks of a
+507: - *M-S74's Defense:* the future readers named are none of them new architecture; stage positions are matched, extending
+518:   unmatched in M-S47's values. M-S74 (b) avoids this by its own rule. Where the held files put their first `{` is not
+519:   established at any object read, so this is not yet a finding. It is carried for you to place. Proposed, if you
+520:   want it: a read-only check of the held DCML files in a later Claude Code run; if any held file does so, it becomes a
+532:   rulings of 13:29, the census no longer decides which entries are graded; it bears on §C6.17's audit question (4) and
+535: - *Owed elsewhere, not on this surface* (`records/cowork/progress.md`, *State*): the MP-3 edit list and the findings
+536:   listed there go to the next gathered specification-edit run; the L3 gaps OQ-M26 (1), (2) and OQ-M27 are owed as an L3
+544: not yet in git (the progress file lists them), with the MP-3 edit list where the gathered run takes it. With that,

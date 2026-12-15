@@ -75,8 +75,9 @@
 20. **The redesign of the working method** (Ruling 1 "B" of
     `records/cowork/rulings/cowork_rulings_2026_12_08_working_method_redesign_sitting.md`): stage 1 is R1 to R3; work per
     sitting is measured on the next real step against 6 to 9 edits per sitting; R4 to R10 come after that. The
-    retrospective's P-2 to P-6 are held until the redesign is done; P-1 stands (Ruling 1 "A" of
-    `records/cowork/rulings/cowork_rulings_2026_12_08_redesign_first_sitting.md`).
+    retrospective's P-2 to P-6 were held until the redesign was done; P-1 stands (Ruling 1 "A" of
+    `records/cowork/rulings/cowork_rulings_2026_12_08_redesign_first_sitting.md`); P-2 to P-6 are judged by the
+    measurement-design phase's retrospective (the rulings log, 2026-12-15, 18:52; §4 Owed item 10).
 21. **Rulings are appended to one log**, `records/cowork/rulings/cowork_rulings_log.md`, one dated entry per ruling,
     in the form its header gives (R4, begun 2026-12-08); no new per-sitting ruling-record file is written. Like any
     ruling record, the log is landed by the next Claude Code run's first act (item 13).
@@ -93,7 +94,10 @@
     with its question, and the user answers it directly; one that still needs a check after it is presented says so at
     its top, and its question comes alone in a later turn, after that check (the rulings log, 2026-12-14, 16:52 for
     the short form and 16:53 for the full form; this replaces *"the question alone in a later turn"* in both forms,
-    and `docs/rules/conventions.md` and `CLAUDE.md` were brought into line the same day).
+    and `docs/rules/conventions.md` and `CLAUDE.md` were brought into line the same day). **Amended by R-3** of the
+    measurement-design phase's retrospective (the rulings log, 2026-12-15, 18:52): a surface with several questions that
+    needs no check after it is presented ends with all of them, and they may be answered together; its wording here and
+    at the other two homes comes with the next gathered list.
 23. **Model routing** (R8 of the same surface, adopted with the same ruling). Opus (`claude-opus-5-5`) for design,
     derivation and decisions; Claude Code with Sonnet, or Codex with Sol 6.2 (the user's words of 2026-12-03: *"For
     mechanical work Sol 6.2 is sufficient"*), for mechanical batches; paper reading by a subagent that returns a short
@@ -105,7 +109,9 @@
 24. **Checks by tool, judgment by a fresh reader** (R7; the rulings log, 2026-12-09, 08:01). Mechanical checks are
     scripts run by the writer; a check that needs judgment goes to a fresh subagent or new session given only the
     artifact and the question; the labels [checked], [relayed] and [reading] are kept only on claims that carry a
-    decision. No new script now: the whole-file convention checker (the retrospective's P-4) stays held (item 20).
+    decision. The whole-file convention checker (the retrospective's P-4) stays held; a check of an edit list's added
+    text is adopted as R-1 of the measurement-design phase's retrospective (the rulings log, 2026-12-15, 18:52), its
+    script and wording to come with the next gathered list.
 25. **Rules enforced by hook or guard** (R9; the rulings log, 2026-12-09, 08:05). The working-tree read rule is the
     armed hook `tools/audit/shell_read_guard.py`, checked by `tools/audit/guard_armed_check.py`. The push ban toward
     `musescore/MuseScore` (`docs/rules/local_patches.md`) is enforced by `pushurl = disabled` for the `upstream` remote
@@ -173,7 +179,7 @@ decision, and entered the five specification files by the two edit lists applied
 divisor; L2's rule combining pair terms at a repeat junction; L3's continuo-grain figure under a held bass note; L2's
 degree counts on the natural-minor collection in minor; and L3's three declared cadence vocabularies. The rulings are
 the group C item 10 records of 2026-12-07 under `records/cowork/rulings/`. **The five specification files at the second
-list's H4 blobs are the currently decided method, the L3 file since at its blob of commit `38b4829e8b…` (below)**; the research lines written into them in commit `c3c0a8efbe`
+list's H4 blobs are the currently decided method, the L3 file since at its blob of commit `9a649062ff…` (below)**; the research lines written into them in commit `c3c0a8efbe`
 (the ruling of 2026-12-09, 22:21) are documentation only. Two measurement-design rulings bear on the method through
 M-S20 (a), which fits L2's combination weights to the acceptable share of the whole label, without changing any
 ratified wording of the analysis: M-S26 (the rulings log, 2026-12-09, 21:55) and M-S28 (f) as amended (2026-12-11,
@@ -187,7 +193,7 @@ the elided position; 21:01, the wordings that write this into the L3 file, enter
 21:05, a fourth cadence vocabulary, DCML's, declared at L3 by the act ruled 2026-12-12, 17:45 and entered by its edit
 list in commit `38b4829e8b…`. None of these three changes a unit, candidate set, rival or mass L3 decides. Through
 L3-S23 (ii), whose text is unchanged, the act of 2026-12-12, 17:45 brings DCML's view (i) types into the evidence for
-section boundaries as fitted terms (the rulings log, that entry); since that act the L3 file's decided text is its
+section boundaries as fitted terms (the rulings log, that entry); since that act the L3 file's decided text was its
 blob `6b1d31e333…` at commit `38b4829e8b…`.
 Chapter 5's third portion, ratified 2026-12-13, 13:15 (the rulings log), changes no ratified statement of the
 analysis's algorithm and adds nothing to what L2's fit aims at. Through the widening of M-S20 (b), narrowed by that
@@ -203,12 +209,23 @@ changes the algorithm as the voice-leading axis specification defines it. It was
 objects, 2026-12-14: the axis file's blob there is `1c84767508…`, the list's expected blob), so since that commit the
 axis file's decided text is that blob. The first gathered list and the move of the checking records, applied in the
 same run, and the second gathered list (both §4 item 3) change no algorithm.
+The owed L3 act on OQ-M26 and OQ-M27 (the rulings log, 2026-12-15, 17:06, 17:08 and 17:09) changes L3's algorithm as
+its specification defines it: L3 publishes an unaccounted remainder beside each of an L3 rival's two masses, and a view
+read at a position an L3 decision fixes carries that remainder of each form (L3-S35, L3-S34); the continuo-grain figure
+carries mass one and no unaccounted mass (L3-S28, L3-S32); and at a boundary where either span is silent, L3-S30
+publishes the root, quality, figure and applied-target classes with a named reason and counts none of them, and the
+tonality class as at any boundary. No unit, candidate set, rival or stated mass of L3 changes, and nothing reaches L2.
+With the rules of the measurement that follow (M-S52 (b), M-S54 (d), M-S58 (a) and (h)), it was entered by
+`records/cowork/edit_lists/edit_list_l3_oq_m26_m27_2026_12_15.md` in commit `9a649062ff…` (verified at the objects: the
+L3 file's blob there is `b4462a8d62…` and the measurement-design file's `9a42c2a6d0…`, the list's expected blobs), so
+since that commit the L3 file's decided text is that blob.
 
 ## 4. The plan
 
 **Where we are:** the detail-specification phase is closed, with its retrospective ratified (2026-12-08, 09:32). The
 redesign of the working method (Ruling 1 "A" of the redesign-first record) is done, verified at the git objects
-2026-12-09. The measurement-design phase is open (item 3).
+2026-12-09. The measurement-design phase is closed, its retrospective ratified (2026-12-15, 18:52); the work before
+the audit is under way (the end of item 3).
 
 1. **Done — redesign stage 1 landed.** R1 (the `CLAUDE.md` core and `docs/rules/`), R2 (this file) and R3
    (`records/cowork/progress.md`) stand in the tree of commit `d947e06242` (read at the git objects, 2026-12-08).
@@ -219,7 +236,8 @@ redesign of the working method (Ruling 1 "A" of the redesign-first record) is do
    and R10 are ruled (the rulings log, 2026-12-09) and written as §1 items 24 to 26. The mechanical close (formerly
    Owed items 12 and 13) landed in commits `ffb495d744` to `6ca1896e17` and was verified at the git objects on
    2026-12-09, the corrected standing landing run checked against its banner the same day.
-3. **Now — the measurement-design phase is open.** Its standing reads were ruled "A" on 2026-12-09, 09:33 (the rulings
+3. **Done — the measurement-design phase, closed 2026-12-15, 18:52; now the work before the audit (the end of this
+   item).** Its standing reads were ruled "A" on 2026-12-09, 09:33 (the rulings
    log; surface `ratification_surfaces/cowork_measurement_design_standing_reads_surface_2026_12_09.md`): the sittings'
    reads are that surface's §1, and a sitting that writes specification statements reads the ten conventions first and
    the rest of today's measurement design only after its own statement is written. The phase's cut was ruled "B" on
@@ -253,9 +271,34 @@ blobs). The second gathered list
 `FRAMEWORK.md` and the L2 and measurement-design files; the rulings log, 2026-12-14, 21:24 to 21:42) is applied in
 commit `7714418649…` (verified at the objects, 2026-12-14: the blobs there are `76a468411d…` for `FRAMEWORK.md`,
 `0040d38187…` for the L2 file and `fc48147d97…` for the measurement-design file, the list's expected blobs). The
-retrospective's §3 guides what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
-4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
-   1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
+retrospective's §3 guides what goes to Academia and Codex. Each input routed to the phase is given its measurement
+(*For the measurement-design phase* below), and the phase's postcondition is met (§3.5 of
+`ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md`) [reading]. **The close:** the phase's
+retrospective, the closing act of every phase (§3.9 of that surface), its lessons drawn by route C of
+`ratification_surfaces/cowork_measurement_design_close_surface_2026_12_15.md` (the rulings log, 2026-12-15, 18:19):
+the full sweep of the phase's record by the retrospective sitting's own scripts, with that surface's §3 as its agenda
+and its §4 as its reads. **The retrospective is ratified**
+(`cowork_measurement_design_phase_retrospective_2026_12_15.md`; the rulings log, 2026-12-15, 18:52), **so the phase is
+closed.** Its §7 places each of its proposals. **Before the audit opens:** R-8's count is done
+(`records/cowork/reserved_words/remaining_words_count_2026_12_15.md`, its script beside it), and R-4's placements are
+made (`records/cowork/edit_lists/placement_list_owed_and_report_findings_2026_12_15.md`; each Owed item still owed below
+carries its placement). The short-form surface `ratification_surfaces/cowork_pre_audit_cleanup_surface_2026_12_15.md` is
+answered *as recommended* (the rulings log, 2026-12-15, 19:15): a sample of 10 bare uses of each of the 19 remaining
+reserved words is read and sorted before any word is chosen; principle #17 (f) does not reach a published study's
+value; the wordings of R-1, R-3, R-5, R-6, R-7 and R-10 are adopted as the surface writes them. The sample, read and
+sorted 2026-12-15 from 19:15 (`records/cowork/reserved_words/remaining_words_sample_2026_12_15.md`), is answered A (the
+rulings log, 2026-12-15, 19:26): the next gathered list takes *sharpen*, *register*, *tie*, *flat* and *instrument*.
+R-1's script is written, using the counting script's form rules, and checked once against a hand search
+(`records/cowork/edit_lists/added_text_check.py`, the record of its check beside it; 2026-12-15 from 19:26).
+**Next, in order:** each of the five words' bare uses sorted whole; the gathered list (Owed
+items 20 and 21, the six wordings, the staleness fix at the measurement-design file's line 4799, the five words' edits,
+any verb rewordings put to the user); the two route C instructions corrected (Owed items 6 and 15, with R-9) and checked by
+another sitting; then **the coming Claude Code run**, the one run before the audit, holding that list, the tool fixes
+of Owed items 14 and 17, item 7's check and row, item 8's test, item 18's re-aim, the start-state comparison in
+which the report findings of cluster G are placed (the placement list §2), and the landing of the records that
+`records/cowork/progress.md` lists as not yet committed.
+4. **After it:** the audit (§3.6 of the phase surface), its standing reads put to the user first (§1 item 9); then the
+   fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
    `records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md`). #8's gate is unmoved.
 5. **The route for any later ruling that carries an edit list** is §2: the list written and checked, landed and applied
@@ -267,14 +310,19 @@ questions answered (entry 1420), P-X0 and P-A0 compared with our L2 (entry 1421)
 comparison C7 sent to measurement design. Its step 2, the axis file's ratification act, is done (entry 1532). Its step 3
 is the standing route of item 5 above.
 
-### Owed, not yet placed
+### Owed, each placed
 
-1. **P-1:** `tools/audit/l3_outgoing_population.json` and `tools/audit/per_session_reading.json` back to the blobs they
-   held when their tools were retired; carried by the landing dispatch of plan item 1.
-2. **The axis's six unread facts** (melodic-phrase boundaries, stock-pattern instances, relative motion, vertical
-   intervals, voicing, stand-in): each gets a reader named or is declared dormant with its future reader named, at
-   measurement design (Ruling 1 "A" of
-   `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_joint_ratification_sitting.md`).
+Each item still owed carries its placement from R-4's placement list
+(`records/cowork/edit_lists/placement_list_owed_and_report_findings_2026_12_15.md` §1, brought in 2026-12-15 after the
+rulings of 19:15): *the coming Claude Code run* (item 3 above), *carried to the audit*, or done.
+
+1. *(Done: P-1, `tools/audit/l3_outgoing_population.json` and `tools/audit/per_session_reading.json` restored to the
+   blobs they held when their tools were retired, commit `f5a66a862e` of 2026-12-08, by its subject; neither path has
+   changed since [checked: `git log` on both paths, 2026-12-15]. The blobs against the frozen ones were not re-checked.
+   Corrected as staleness, 2026-12-15.)*
+2. *(Done: the axis's six unread facts declared dormant, each with its future reader named, by M-S74 of the
+   measurement-design file, under Ruling 1 "A" of
+   `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_joint_ratification_sitting.md`.)*
 3. *(Done: the convention fixes in text the coherence review added, commit `bf49da3cc6`, verified at the git objects
    2026-12-08. The reserved-word cleanup as a whole stays at OI-229.)*
 4. *(Done: the six wordings of ours wider than, or not matching, the papers they cite, narrowed by the second gathered
@@ -288,20 +336,27 @@ is the standing route of item 5 above.
    `records/cowork/rulings/cowork_rulings_2026_11_11_l3_application_release_part2_sitting.md` (its lines 76 to 77) leaves
    whether an entry is made open, *"not decided here"*, the same open point as its working list's item (xxxvii). It is
    an open point, not an edit-list item; whether the working list's item (xxxvii) settles it or it waits on the user is
-   not checked. The surface relayed it as a correction without opening that record.
+   not checked. The surface relayed it as a correction without opening that record. *Placed:* finding 10's two other
+   rows carried to the audit (they concern statements of the L0/L1 specification, and what they say is not
+   established); the §10 entry carried to the audit's opening surface, a decision a ruling left open.
 6. **The lighter applier-run instruction** changed to carry §2 item 4's regeneration rule before its next use (ruling
-   2 of 2026-12-02, 23:50).
+   2 of 2026-12-02, 23:50). *Placed:* the coming Claude Code run's instructions, corrected with item 15 and R-9 by the
+   writer of the next dispatch and checked by another sitting before use.
 7. **The grading tool's reading of a sharp before a lower-case vi or vii in minor** (`tools/dcml_parser.py`,
    `_compute_root_pc`; found at entry 1548): an open-items row (index row and detail file, its gating left to the
    derivation) with a read-only check of how music21 roots `#viio` in minor under RomanText's four settings and whether
-   the gate's ground truth writes such numerals. A dispatch of its own; no fix, no re-measurement (entry 1588 §2 item 5).
+   the gate's ground truth writes such numerals. No fix, no re-measurement (entry 1588 §2 item 5). *Placed:* the
+   coming Claude Code run, in place of a dispatch of its own; an establishment obligation (#19), never discarded.
 8. **Why the shell guard admitted `Get-Item`** in the two landing runs of 2026-12-02 is not established (entries 1418
-   §2 item 5 and 1425 §2).
+   §2 item 5 and 1425 §2). *Placed:* the coming Claude Code run: one test, whether the guard refuses `Get-Item` on a
+   repository path today, the result reported (looked at once, cheaply: #10's second carve-out).
 9. **Carried by the L3 ratification act's close, unsettled** (entry 1327): the catalog's final content that rows 46.14
    and 57.453 wait on; D-406 and D-341; the register status of D-033, D-034 and D-472; Δ7 (what earns a layer). Whether
-   the coherence review took Δ7 was not re-checked.
-10. **The retrospective's P-2 to P-6**, held until the redesign was done (§1 item 20). The redesign is done
-    (2026-12-09), so the hold no longer applies; where each goes is not yet placed.
+   the coherence review took Δ7 was not re-checked. *Placed:* carried to the audit; each concerns what the ground truth
+   or the specification says, and a catalog change needs the user.
+10. *(Done: P-2 to P-6 of 2026-12-08 judged by the measurement-design phase's retrospective, ratified 2026-12-15,
+    18:52: P-2 (b) discarded under #10; P-2 (a), P-3 for application runs, and P-5 absorbed; P-3's remainder is its R-9,
+    P-4 its R-1, P-6 its R-2. The OI-229 cleanup continues by its R-8: each remaining word counted first.)*
 11. **Two findings of the part-2 run's report** (`records/cc/reports/cc_report_documentation_fixes_part2_2026_12_08.md`
     §6), both checked at the file, both to the next gathered specification-edit run: (A) edit 4 added *"Every part of
     the file has since been through a ratification act"* to the L2 file's banner (its line 16), a bare *part* in the
@@ -327,7 +382,9 @@ is the standing route of item 5 above.
     redesign-close dispatch; stating it as a blind spot instead would leave a known false pass in an established check
     (#19), at no saving. (B) New non-musical uses of reserved words (`docs/rules/conventions.md`): bare *key* in that
     check's docstring (line 18), and the option `--root` with its docstring in `tools/audit/size_cap_check.py` (lines
-    25 and 60). The `ROOT` constant in other tools is older and stays with OI-229.
+    25 and 60). The `ROOT` constant in other tools is older and stays with OI-229. *Placed:* the coming Claude Code
+    run for (A), established on the two extra test copies, and for (B)'s two docstrings; the option name `--root`, a
+    code identifier, carried to OI-229.
 15. **The standing landing run has no branch for an end-state guard run that reproduces the committed file**
     (`records/cc/instructions/cc_instruction_landing_run_2026_11_30.md` §3 act 4 and the last sentence of its §4
     item 7). In the run of 2026-12-09 the regenerated `tools/audit/guard_state.json` equaled its committed blob, so
@@ -337,17 +394,23 @@ is the standing route of item 5 above.
    landing commit `76374a32a1` (the blob unchanged at its start commit `ef0440729f` and its tip `d1c4378fbf`, read at
    the git objects). The fix is one clause in act 4 and a second form of
     the closing sentence, at the next correction of that file, which then needs its check by another sitting (its §1
-    check 0). Documentation only.
-16. **Carried by chapter 5's third-portion ruling** (the rulings log, 2026-12-13, 13:15, *The portion*): OQ-M26 (1),
-    OQ-M26 (2) and OQ-M27 as an owed L3 act with its own surface, the user placing when; OQ-M21 as an L2 question;
-    OQ-M22, OQ-M24 and OQ-M25 open; the comparison of §C5.22 and the audit questions of §C5.23 for the audit phase.
+    check 0). Documentation only. *Placed:* the coming Claude Code run's instructions, with item 6 and R-9.
+16. **Carried by chapter 5's third-portion ruling** (the rulings log, 2026-12-13, 13:15, *The portion*): OQ-M21 as an
+    L2 question; OQ-M22, OQ-M24 and OQ-M25 open; the comparison of §C5.22 and the audit questions of §C5.23 for the
+    audit phase. *(Done: OQ-M26 (1), OQ-M26 (2) and OQ-M27, the owed L3 act, ruled on
+    `ratification_surfaces/cowork_l3_oq_m26_m27_surface_2026_12_15.md` (the rulings log, 2026-12-15, 17:06, 17:08 and
+    17:09) and entered by `records/cowork/edit_lists/edit_list_l3_oq_m26_m27_2026_12_15.md` in commit `9a649062ff…`,
+    verified at the git objects.)* Found while deriving that act, carried and not decided: which classes L3-S30
+    publishes at a boundary beside an augmented sixth, whose root field carries a named reason (the surface's §4).
+    *Placed by R-11* (the rulings log, 2026-12-15, 18:52): OQ-M21 and the classes beside an augmented sixth to the
+    audit's opening surface; OQ-M22, OQ-M24 and OQ-M25 to the build of their value; §C5.22 and §C5.23 to the audit.
 17. **Two findings on `tools/audit/gen_retirement_caller_check.py --check`**
     (`records/cc/reports/cc_report_landing_chapter6_portion3_records_2026_12_14.md` §6), for the next Claude Code run
     that edits a tool, with item 14: (A) it fails in the guard runner, run after run, with a `KeyError` on
     `cc_report_amendment_landing.md`, a base name absent from its count table (its line 1187 in `build`, relayed); (B)
     its stderr is not byte-stable across guard runs (the drive letter's case in its traceback's paths), so a guard
     comparison can fail on case alone. Moved here from the specification-edit run's list on 2026-12-14: they are tool
-    fixes, not specification edits.
+    fixes, not specification edits. *Placed:* the coming Claude Code run, both fixed.
 18. **Two decisions-register anchors made stale by the edit of `docs/rules/conventions.md` landed in commit
     `257e3212d8…`** (3 lines added at its line 290, 1 at its line 347): D-253, cited at that file's lines 371 to 389,
     now starts at line 375, and D-254, cited at 414 to 421, now starts at 418 (the guard state committed in
@@ -356,8 +419,9 @@ is the standing route of item 5 above.
     correct, 464 before; that check fails in both guard states, its verdict unchanged). A mechanical re-aim in `DECISIONS.md` for a later Claude Code run;
     `reaim_home_anchors.py` has one option, `--check` (*"report, write nothing"*, its line 94 at the git object), so
     run without it the tool writes; what it would write was not predicted, so it is not in the second gathered list's
-    run (2026-12-14). Documentation only.
-19. ***figure* for a number: the next word of the OI-229 cleanup, its own step after the second gathered list** (the
+    run (2026-12-14). Documentation only. *Placed:* the coming Claude Code run: `--check` first, then the writing form
+    only if `--check` names exactly D-253 and D-254, else stop.
+19. **Done in every part — *figure* for a number, the word of the OI-229 cleanup taken after the second gathered list** (the
     rulings log, 2026-12-14, 21:32). The inventory is done and checked by a fresh reader
     (`records/cowork/reserved_words/`, from the git objects of `70537e5271…`, `docs/rules/` included), and the words are
     ruled (the rulings log, 2026-12-14, 22:39): *value(s)* on the 211 rows sorted as *number*, *works out* for the one
@@ -370,31 +434,54 @@ is the standing route of item 5 above.
     2026-09-22), checked by tool and by a second fresh reader, 2026-12-15: 189 edits (its banner and §3). The route C
     dispatch is written and checked, 2026-12-15 from 10:09
     (`records/cc/instructions/cc_instruction_reserved_word_figure_run_2026_12_15.md`; its banner says how the guard runs
-    were predicted). **Owed:** its run, then the Cowork side's check of the report at the git objects
-    (`records/cowork/progress.md`). Documentation only.
+    were predicted). Its run landed on 2026-12-15 in commits `b8d63f78ac…` to `e72d1a1b12…`, the edits in
+    `04e9859acd…` [checked: `git log` at commit `8f4c24d687…`]. *(Done: the Cowork side's check of that run at the git
+    objects, 2026-12-15 from 17:52, `claude-opus-5-5`. The five commits follow one another on the start commit
+    `70537e5271…`, each with its dispatch's subject. In the three commits of acts 1 and 2 (18, 10 and 2 paths), every
+    path's blob and each commit's insertions and deletions are those that the dispatch's §2 check 7 and acts 1 and 2
+    and the list's H4 predict; no evidence-pin commit, as predicted. The dispatch's own `cmp_guard.py` and `cmp_predicted.py`, at their stated hashes, run on the start
+    run's blob `70651d4f74…` (named by the report, present in the object store) and the committed end state
+    `56c9c5706d…`, give the two predicted differences and `predicted runs 2 mismatches 0`; against the start commit's
+    guard state the start run differs in the boot pack's line alone. The applier's printed checks (H5) are relayed from
+    the report; their result is checked through the ten blobs. The report's findings need nothing new: F1 is declared
+    as ruled in the list's §1 item 9, F2 is settled in its §1 item 3, F3 is item 20 below, and F4's two corrected
+    ranges were found correct on 2026-12-15 [relayed: the progress file of that day].)* Documentation only.
 20. **Five decisions-register quotes that the *figure* edits move off their homes** [checked: the run rebuilt on a clone
     at `70537e5271…` by the Cowork session of 2026-12-15 from 10:09]: after the edit list's run,
     `tools/audit/decisions/gen_cluster_dispositions.py --verify` (failing before and after) reports D-180, D-182, D-183
     and D-187 (cited in `docs/rules/guiding_principles.md`) and D-607 (`ARCHITECTURE.md`, lines 1612 to 1624) as
     *"verbatim NOT FOUND in the cited home"*: 468 of 477 quotes found, 473 before. Each quoted passage holds a row the
     ruling of 2026-12-14, 22:39 changed. Whether the register's quotes follow the ruled wording, and by which act, is
-    not settled; it is not part of the figure run, nor of item 18 (anchors, not quotes). Documentation only.
+    not settled; it is not part of the figure run, nor of item 18 (anchors, not quotes). Documentation only. *Placed:*
+    the coming Claude Code run, in the gathered list (item 3 above).
+21. **One finding of the owed L3 act's run** (`records/cc/reports/cc_report_l3_oq_m26_m27_application_2026_12_15.md`
+    §8, F1), for the next gathered specification-edit run: M-S52 (b), at line 3960 of the measurement-design file
+    (blob `9a42c2a6d0…`), reads *"the note carried beside L2-S44's Ruling 2"*, a bare *note* in the sense *remark*,
+    which `docs/rules/conventions.md` (its lines 65 to 66) forbids [checked at the file]. The wording was ruled
+    2026-12-15, 17:09, so the change of word is that list's to put as §2 item 5 requires. The same phrase in OQ-M27's
+    kept former wording (line 4711) is history and stays. Documentation only. The report's F2 needs nothing [checked
+    at the files]: M-S58 (h) names a silent span's edge only in its kept former wording (lines 4494 to 4498), and the
+    L2 file's lines 2023 to 2027 and 2075 to 2077 hold L2-S44's statement and the unsettled entry beside its Ruling 2,
+    as M-S52 (b) cites them. *Placed:* the coming Claude Code run, in the gathered list (item 3 above).
 
 ### For the measurement-design phase
 
-Each is measured before anything is adopted (#18 to #20; the user's rule of 2026-10-07):
-- the greatest-mass merged chord symbol as the principal symbol (Ruling 3 of the face (a) record, entry 1313);
-- a nested, weighed key-area grouping (key-areas Ruling 2, the 2026-11-03 record §2b);
+Each is given its measurement and ground truth, or the reason none is held, in the measurement-design file; each is
+still measured before anything is adopted (#18 to #20; the user's rule of 2026-10-07), and an adoption is a ruling of
+its own (§C6.1 there):
+- the greatest-mass merged chord symbol as the principal symbol (Ruling 3 of the face (a) record, entry 1313): M-S60;
+- a nested, weighed key-area grouping (key-areas Ruling 2, the 2026-11-03 record §2b): M-S61;
 - the three rival routes for weighing readings of different inference methods (Ruling 3 of
-  `records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md`);
-- principle 21's ceiling (OI-179): the candidate brackets of entry 1524 §2 item 3, desk simulation first;
+  `records/cowork/rulings/cowork_rulings_2026_12_02_research_protection_sitting.md`): M-S62;
+- principle 21's ceiling (OI-179): the candidate brackets of entry 1524 §2 item 3, desk simulation first: chapter 4;
 - Aldwell, Schachter and Cadwallader's four-part rules and voicing types for PW-3 (b) and VC-2 (b) (Ruling 1 of the
-  group D item 11 record of 2026-12-07);
+  group D item 11 record of 2026-12-07): M-S70;
 - the per-moment coupling of axis facts to spine layers; stream inference for L2-S24's declared loss; VL-C's texture
-  classifier and row 13's layer taxonomy (the group A and group B records of 2026-12-07);
+  classifier and row 13's layer taxonomy (the group A and group B records of 2026-12-07): M-S71 to M-S73;
 - the research compilation's empirical comparisons, C7 among them, read through its handover
-  `C:\s\ms-antigravity\PHASE6_SOFTWARE_PROJECT_HANDOFF_2026_12_02.md` (the antigravity placement record of 2026-11-29);
-- the axis's six unread facts (Owed item 2).
+  `C:\s\ms-antigravity\PHASE6_SOFTWARE_PROJECT_HANDOFF_2026_12_02.md` (the antigravity placement record of 2026-11-29):
+  M-S65 to M-S69;
+- the axis's six unread facts (Owed item 2): M-S74.
 
 ### Open with the user, not ruled
 

@@ -32,6 +32,48 @@
 > step (1)'s *"the file's content equals the start commit's"* holds with line ends normalized as git normalizes
 > them, which steps (3) and (4) account for; what the run does and concludes does not change with it. No correction
 > made.
+>
+> **Corrected 2026-12-15** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 1) at 20:14, for
+> the standing file's Owed item 6 and §2 items 4 and 8, and its Owed item 15 carried to the end-state act here. The
+> former wordings are in git, in the blob this file had before the correction (`384d2eafa2…`), and are not marked at
+> their places. Five changes: (1) act 5a, the user's ruling 2 of 2026-12-02, 23:50, which orders this file changed to
+> say it before its next use (Owed item 6): what the application commit makes stale is regenerated and committed in
+> this run; a movement is admitted where a file this run's commits changed caused it, so that a one-off act's change
+> is not taken for an unexplained one; §4 item 5 and §5 follow. (2) Act 7 gains the branch Owed item 15 names for the
+> landing run's act 4, the same defect in the end-state act here: where the end-state guard run reproduces the
+> committed `tools/audit/guard_state.json`, nothing is committed; §4 item 10 gains a second form of the closing
+> sentence for an act 7 that commits nothing. (3) Act 2 runs only the two of its six tools that are live guard checks; the other four
+> stand under `historical_records` in `tools/audit/guard_state.json` at commit `8f4c24d687` (§2 item 8; the landing run
+> made the same change on 2026-12-09). (4) §0's reason for the untracked-handoff STOP follows (3): the tool it named is
+> one of the four; the STOP is kept as the order of work. (5) §1 check 0 no longer asks a check to name a handoff
+> entry, which `progress.md` replaced (R3); it names the sitting. **Not yet checked; the run waits for a check by a
+> Cowork sitting other than the one that made this correction (§1 check 0).**
+>
+> **Checked and corrected 2026-12-15** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 1)
+> at 20:28, which wrote none of this file's earlier text: against the blob this file had before the correction of 20:14
+> (`384d2eafa2…`), the file differs only at the places that correction names. Act 5a quotes ruling 2 of 2026-12-02,
+> 23:50 as it stands at the standing file's blob in commit `b741be90cc`, lines 135 and 136, and carries out the
+> standing file's §2 item 4 and Owed item 6; act 7 and §4 item 10 agree with Owed item 15. At `8f4c24d687`,
+> `tools/audit/guard_state.json` lists the four tools taken out of act 2 under `historical_records` → `tools`, runs the
+> two kept, both passing, and gives `failing_tools` as tool and arguments together; `gen_cluster_dispositions.py` runs
+> there with three sets of arguments and fails with `--verify` alone, so act 5a's *"taken by tool and arguments
+> together"* is needed. One correction, at act 5a's bound and §4 item 5: the ruling reaches *"every derived measurement
+> file"* the application makes stale, and act 5a finds staleness only through the guards the runner runs; the bound
+> now says so. The former wording is in this file's blob `d68c5f7aa8…`. **Not yet checked; the run waits for a check
+> by a Cowork sitting other than the two that corrected it on 2026-12-15 (§1 check 0).**
+>
+> **Checked 2026-12-15** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 1) at 20:36,
+> which wrote none of this file's earlier text: against the blob this file had before the correction of 20:28
+> (`d68c5f7aa8…`), the file differs only at its banner, act 5a's bound and §4 item 5 [checked: `git diff` of the two
+> blobs]. Act 5a finds a newly failing guard only by comparing `summary` → `failing_tools` of the `guard_state.json`
+> that `gen_guard_state.py` writes with the start commit's (its step (a)); the bound's added sentence says that, and
+> §4 item 5 follows it. Ruling 2's *"every derived measurement file"* stands at the standing file's blob in commit
+> `b741be90cc`, line 136. At `8f4c24d687`, `tools/audit/guard_state.json` lists under `historical_records` → `tools`
+> the four tools act 2 dropped (`gen_session_start_read_size.py`, `gen_defense_share.py`,
+> `gen_l3_outgoing_population.py`, `gen_per_session_reading.py`, as named in act 2 at commit `13bda7563c`), runs the
+> two kept with exit 0, gives 13 `failing_tools` by tool and arguments, and runs `gen_cluster_dispositions.py` with
+> `--verify` (exit 1), `--check` and `--producible` (exit 0 each) [checked]. No correction; the run's §1 check 0 is
+> met for this file.
 
 ## 0. What this file is
 
@@ -55,10 +97,11 @@ values. H4: each file the edits change, with its blob before and its expected bl
 exit code and outcome (exit 0, `applied`, checks C1 to C4 `true`, every edit found once). H7: the application commit's
 subject. H8: one-off acts, YES or NO; if YES, the edit list's one-off section gives them in full.
 
-**Why the run first checks that no handoff entry is untracked** [checked by the writing side at the tool]:
-`tools/audit/gen_per_session_reading.py` lists `records/cowork/handoff/` from the disk and stops, exit 2, on any file
-there with no commit that added it. An untracked handoff entry or log therefore turns that guard red. The landing run
-comes first whenever one exists.
+**Why the run first checks that no handoff entry is untracked.** When this file was written,
+`tools/audit/gen_per_session_reading.py` listed `records/cowork/handoff/` from the disk and stopped, exit 2, on any
+file there with no commit that added it, so an untracked handoff entry or log turned that guard red. That tool now
+stands under `historical_records` in `tools/audit/guard_state.json` and is not run (the standing file §2 item 8). The
+check is kept as the order of work: the landing run comes first whenever one exists.
 
 **What this file does NOT do.** It ratifies nothing and decides no algorithm. No file is changed except those this file,
 the header and the edit list name. No `src/` edit, no golden, no test, nothing under `tools/corpus/` or
@@ -85,7 +128,8 @@ Every shell command carries `; echo "exit:$?"` (`CLAUDE.md`, the bash-rules sect
 be long is redirected to a file in your session scratchpad and read with the Read tool (Rule 2).
 
 0. **The banners.** This file's banner must record a check by a Cowork sitting other than its writer, naming that
-   sitting's handoff entry, made after its latest correction if it records one. Then run
+   sitting (by its handoff entry, or by the item of `records/cowork/progress.md` it was started on), made after its
+   latest correction if it records one. Then run
    `python tools/audit/changed_paths.py > "<your scratchpad>/paths_start.txt" 2>&1; echo "exit:$?"` (the sanctioned
    enumeration; the guard refuses `git status`) and read the output with the Read tool. Do not pipe it, and do not put a
    repository path inside a `python -c` string. Find the edit list there by §0's rule; read its banner and its §0 with
@@ -173,9 +217,8 @@ scratchpad.
    file may remain under `records/cowork/rulings/`, `records/cowork/edit_lists/` or `ratification_surfaces/`, and the
    tracked modifications must be the recorded set less what act 1 landed; otherwise STOP. Then run each of these with
    `--check`, each in its own call, and record the exit code: `tools/audit/gen_status_batch_bound.py`,
-   `tools/audit/gen_evidence_pin_membership.py`, `tools/audit/gen_session_start_read_size.py`,
-   `tools/audit/gen_defense_share.py`, `tools/audit/gen_l3_outgoing_population.py`,
-   `tools/audit/gen_per_session_reading.py`.
+   `tools/audit/gen_evidence_pin_membership.py`. Never run a tool listed under `historical_records` in
+   `tools/audit/guard_state.json`.
    - **Exit 0:** nothing more.
    - **Exit 1, except `gen_status_batch_bound.py`:** run the writing form (`python <tool>; echo "exit:$?"`), then
      `--check` again, which must give 0. Then `git diff <the landing commit> -- <its artifact> > "<your
@@ -209,6 +252,35 @@ scratchpad.
    Anything other than expected in (a), (b) or (c), or a start blob in (d) that differs: STOP.
 5. **The application commit.** Stage exactly H4's files by name. Subject: H7's, exactly. PUSH; verify;
    `git show --stat` must show exactly H4's files, modified.
+5a. **What the application commit makes stale, regenerated and committed in this run** (the user's ruling 2 of
+   2026-12-02, 23:50: *"The run that applies an edit list regenerates and commits, in that same run, every derived
+   measurement file that its own application commit makes stale. They are no longer left stale for a separate
+   regeneration instruction, check sitting and Claude Code run."*; the standing file §2 item 4).
+   - **(a) Which guards.** `git show <the start commit>:tools/audit/guard_state.json > "<your
+     scratchpad>/guard_start.json"; echo "exit:$?"` (act 7 uses the same file). Then
+     `python tools/audit/gen_guard_state.py > "<your scratchpad>/guard_5a.txt" 2>&1; echo "exit:$?"`, and compare
+     `tools/audit/guard_state.json` → `summary` → `failing_tools` with the same field in the start commit's copy. A
+     guard, taken by tool and arguments together, that fails now and did not fail at the start commit is **newly
+     failing**. Then `git restore tools/audit/guard_state.json; echo "exit:$?"`. No guard newly failing: this act ends,
+     with no commit.
+   - **(b) Each newly failing guard, in turn.** Read the tool's docstring for the form that writes its artifact, and
+     nothing else of the tool; where the docstring gives none: STOP. Run `tools/audit/changed_paths.py` as in §1 check
+     0, then that form, then `changed_paths.py` again: the files the writing form changed are those listed as modified
+     after it and not before it. Run the guard again with the arguments `failing_tools` gives, which must exit 0. For
+     each of those files,
+     `git diff <the application commit> -- <that file> > "<your scratchpad>/<tool>_5a_diff.txt"; echo "exit:$?"`, read
+     it, and report the movement by field. **A movement is admitted only where every moved field is caused by a file
+     this run's commits changed, as `git diff --name-only <the start commit> <the application commit>; echo "exit:$?"`
+     lists them, or by a file regenerated earlier in this act**; name the cause. Otherwise STOP.
+   - **(c) Again, until none is left.** After (b), repeat (a): a guard newly failing now is taken by (b) in turn; a
+     guard (b) has already regenerated that fails again: STOP.
+   - **(d) The commit.** If any file was rewritten: stage exactly those files by name, subject exactly
+     `record: artifacts the application made stale, regenerated in the applier run on <the edit list's file name>`,
+     PUSH, verify, and `git show --stat` must show those files alone.
+   - **The bound, declared in the report:** a guard that already failed at the start commit is not judged by this
+     act, since it fails either way; list each by tool and arguments. The start commit's `guard_state.json` is taken
+     as the guards' state at the start commit, as act 7 takes it. This act finds a stale file only through a guard
+     that `gen_guard_state.py` runs; a derived file that no such guard checks is outside what it can find.
 6. **The report**, `records/cc/reports/cc_report_applier_run_<the edit list's file name without .md>.md`, carrying §4
    items 1 to 9. If that path is already tracked, use `…_run_<n>.md` with `<n>` the smallest number from 2 up not yet
    present, and add `, run <n>` to the subject. Stage it alone, subject exactly
@@ -218,10 +290,13 @@ scratchpad.
    `unclassified_candidates`, and the same fields at the start commit
    (`git show <the start commit>:tools/audit/guard_state.json > "<your scratchpad>/guard_start.json"; echo "exit:$?"`).
    Expected: `run`, `passing`, `failing` and the set of `failing_tools` equal, and `unclassified_candidates` empty. If
-   all hold: stage `tools/audit/guard_state.json` alone, subject exactly
+   all hold, first, each in its own call: `git hash-object tools/audit/guard_state.json; echo "exit:$?"` and
+   `git rev-parse <the report commit>:tools/audit/guard_state.json; echo "exit:$?"`. The same blob: the run reproduced
+   the committed file and there is nothing to commit; make no commit and report both values. Different blobs: stage
+   `tools/audit/guard_state.json` alone, subject exactly
    `close: end-state guard run after the applier run on <the edit list's file name>`, PUSH, verify, `git show --stat`
-   showing that path alone. If not: do not commit it; `git restore tools/audit/guard_state.json; echo "exit:$?"`, and
-   report the difference tool by tool.
+   showing that path alone. If not all hold: do not commit it; `git restore tools/audit/guard_state.json; echo
+   "exit:$?"`, and report the difference tool by tool.
 
 ## 4. What the report states, and the same in your closing message
 
@@ -233,16 +308,22 @@ scratchpad.
    commit's hash; or "H8: NO".
 4. Act 4: the applier's printed output and its JSON report whole, for (a) and (b); the hashes; (c)'s result; the diff's
    added and removed lines per file.
-5. The application commit by full hash, verified.
+5. The application commit by full hash, verified. Act 5a: each newly failing guard by tool and arguments, its writing
+   form and every exit code, the movement by field and its cause, and the regeneration commit's hash if one was made;
+   or that no guard was newly failing. Its bound: every guard that already failed at the start commit, by tool and
+   arguments, and the sentence on derived files that no guard checks, as act 5a gives it.
 6. Every departure from this file or the header, declared; and a sentence that no recommendation is written anywhere.
 7. **The self-check** (`CLAUDE.md`, its last section, with order (ii)): re-read the diff of every file you created or
    changed (the edit list's targets, any regenerated artifact, any file the one-off acts changed) against all five items
    and `DEFECT_TYPES.md`; say, per file and item, what you checked and found. A violation found is reported.
 8. Every value read at its object in this session, with the command or tool named (order (iii)).
 9. The start time and `date -Iseconds` taken just before the report, with the difference.
-10. **In the closing message only:** the report commit and the end-state commit by full hash, verified, and
-    `origin/master` at the last; act 7's result. Last sentence, exactly: *"The applier run ends here. The landing, the
-    application, the report and the end-state guard run are committed and pushed. Nothing else was done."* If the run
+10. **In the closing message only:** the report commit and the end-state commit by full hash, verified (or that act 7
+    made no commit), and `origin/master` at the last; act 7's result. Last sentence, exactly: *"The applier run ends
+    here. The landing, the application, the report and the end-state guard run are committed and pushed. Nothing else
+    was done."* Where act 7 made no commit, for either reason it gives, write *"The landing, the application and the
+    report are committed and pushed; the end-state guard run was not committed, for the reason act 7's result gives."*
+    in place of the second sentence. If the run
     stopped, write *"The applier run stopped as the report says"* in place of the second sentence; if the report was not
     yet written, write it with what was done, commit it alone with the subject
     `report: the applier run on <the edit list's file name>, stopped as the report says` (with `, run <n>` as act 6
@@ -255,5 +336,7 @@ exists (§1 check 4); any other check in §1 fails, or a file §1 check 4 names 
 context; a check before act 1 fails, or act 1's commit shows another path; act 2 finds an untracked file left, a
 different set of modifications, `gen_status_batch_bound.py` red, an exit 2, a failing second `--check`, or a movement not
 admitted; a check in the one-off section fails; act 4 (a), (b) or (c) differs from what is expected, or a start blob in
-(d) differs; a push cannot be verified; this file seems to conflict with `CLAUDE.md`, the header or itself.
+(d) differs; act 5a finds a tool whose docstring gives no writing form, a guard that does not exit 0 after its writing
+form, a movement not admitted, or a regenerated guard failing again; a push cannot be verified; this file seems to
+conflict with `CLAUDE.md`, the header or itself.
 **Not a STOP:** an end-state guard result other than expected (reported, not committed); the diff (reported).

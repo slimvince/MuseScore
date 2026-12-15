@@ -106,6 +106,76 @@
 > `1d0aac6a02` is the one §1 check 4 lists as not a STOP. Noted, not corrected: §2 reads `progress.md` "at the one
 > line" that records the comparison values, and `progress.md` keeps those values on one physical line so that the
 > wording holds. No correction made.
+>
+> **Corrected 2026-12-15** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 1) at 20:14, for
+> the standing file's Owed item 15 and R-9 of `cowork_measurement_design_phase_retrospective_2026_12_15.md`. The former
+> wordings are in git, in the blob this file had before the correction (`72ce8cfed5…`), and are not marked at their
+> places. Three changes: (1) §1 gains check 5 (R-9): the two `--check`s act 2 runs are run first on a clean copy of the
+> start commit, and any failure stops the run before act 1. R-9 calls this act 0; it is placed as a first check because
+> §1 is where this file's checks before act 1 stand. The clean copy is needed because the tools read the working tree,
+> where the landing set already stands: `gen_evidence_pin_membership.py` lists the ruling records from the disk (§0), so
+> a run there can fail on a ruling record the landing set holds, a movement act 2 admits. (2) Act 4 gains the branch
+> Owed item 15 names: where the end-state guard run reproduces the committed `tools/audit/guard_state.json`, nothing
+> is committed. (3) §4 item 7 gains
+> a second form of the closing sentence for an act 4 that commits nothing, for either reason act 4 gives; §5 follows (1).
+> **Not yet checked; the run waits for a check by a Cowork sitting other than the one that made this correction (§1
+> check 0).**
+>
+> **Checked and corrected 2026-12-15** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 1)
+> at 20:28, which wrote none of this file's earlier text: against the blob this file had before the correction of 20:14
+> (`72ce8cfed5…`), the file differs only at the places that correction names, §5 included. Changes (2) and (3) agree
+> with the standing file's Owed item 15. Change (1) agrees with R-9 (each `--check` act 2 runs, run at the start commit
+> before the landing commit, every failure listed); both tools find the repository from their own location (`HERE` and
+> `ROOT` in each, at `8f4c24d687`), and the shell guard refuses neither `git worktree` nor `git -c` (its lines 225 to
+> 240, 384 to 440 and 640 to 700 at `8f4c24d687`; its other lines not read). One correction, at §1 check 5 and §5: the
+> clean copy is made with LF line ends, and its line ends are checked before the tools run. `.gitattributes` gives
+> `text=auto` to every file it names no other rule for, `STATUS.md` and `STATUS_ARCHIVE.md` among them; in this working tree `README.md` and `src/composing/CMakeLists.txt` stand LF in the index and
+> CRLF on the disk (`git ls-files --eol`), the likeliest cause being that git here checks such files out with CRLF (the
+> computer's git configuration was not read). `gen_status_batch_bound.py` keeps each moved entry's LF ending
+> (`splitlines(keepends=True)` on a git object) and counts that entry in `STATUS_ARCHIVE.md` read with `newline=""`, so
+> on a CRLF copy `every_moved_entry_is_byte_present_in_STATUS_ARCHIVE_md_exactly_once` comes out false against the
+> committed true and its `--check` exits 1 (read from its code at `8f4c24d687`, not run): a STOP before act 1 whether
+> or not anything is stale. That the `-c` settings reach the
+> checkout `git worktree add` makes is not established here; check 5 (2) shows it at the copy, and STOPs where it does
+> not hold. `gen_evidence_pin_membership.py` reads ruling records with line ends translated and its `.py` files are
+> `eol=lf`; the untracked `.py` files under `tools/` on the disk are absent from the copy, and its committed artifact
+> names none of them [checked at the git objects of `8f4c24d687`]. The former wording is in this file's blob
+> `290afb0d02…`. **Not yet checked; the run waits for a check by a Cowork sitting other than the two that corrected it
+> on 2026-12-15 (§1 check 0).**
+>
+> **Checked and corrected 2026-12-15** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 1)
+> at 20:36, which wrote none of this file's earlier text: against the blob this file had before the correction of 20:28
+> (`290afb0d02…`), the file differed only at its banner, §1 check 5 and §5 [checked: `git diff` of the two blobs].
+> Checked at the objects, at `8f4c24d687` unless another commit is named: `.gitattributes` gives `* text=auto` and no
+> other rule matching `STATUS.md` or `STATUS_ARCHIVE.md`; `git ls-files --eol` gives `i/lf w/crlf attr/text=auto` for
+> `README.md` and `src/composing/CMakeLists.txt` and `i/lf w/lf attr/text=auto` for the two status files in the working
+> tree; `gen_status_batch_bound.py`'s `git_show` decodes the git object without translating line ends, `moved_entries`
+> keeps each entry's LF, `read` opens with `newline=""`, `build` counts each entry in `STATUS_ARCHIVE.md`, the committed
+> `status_batch_bound.json` has that count's field `true`, and `main` returns 1 when it is false;
+> `gen_evidence_pin_membership.py`'s `read` translates line ends and `TOOL_DIRS` is `("tools",)`, walked on the disk;
+> `git ls-files -o` lists 29 ignored `.py` files under `tools/`, none named in its committed artifact; and the shell
+> guard, unmodified in the working tree, run through its own `decide` on the five commands of check 5 (with a
+> scratchpad path outside the repository), refuses none. One correction, at the reason sentence of §1 check 5: two
+> wordings were wider than what established them, *"give the copy LF line ends"* (that the settings reach the checkout
+> is not established; (2) shows it) and *"git on this computer checks such files out with CRLF"* (the computer's git
+> configuration was not read; the repository's own sets no line-end setting [checked: `git config --local`]); both
+> narrowed. No command and no STOP changed. The former wording is in this file's blob `38c67a18c4…`. **Not yet
+> checked; the run waits for a check by a Cowork sitting other than the three that corrected it on 2026-12-15 (§1
+> check 0).**
+>
+> **Checked 2026-12-15** by the Cowork sitting started on `records/cowork/progress.md` ("Next", item 1) at 20:44,
+> which wrote none of this file's text: against the blob this file had before the correction of 20:36
+> (`38c67a18c4…`), the file differs only at its banner (the paragraph above, added) and at the reason sentence of §1
+> check 5 [checked: `git diff` of the two blobs]. The narrowed sentence holds at the objects named:
+> `git ls-files --eol` gives `i/lf w/crlf attr/text=auto` for `README.md` and `src/composing/CMakeLists.txt`; the
+> repository's own configuration (`git config --local`) has no `core.autocrlf`, no `core.eol` and no `include`;
+> `.gitattributes` at `8f4c24d687` gives `* text=auto` and no other rule matching `STATUS.md` or `STATUS_ARCHIVE.md`;
+> and (2) of check 5 is `git ls-files --eol` run in the copy, so it shows whether the settings in (1) took. The
+> paragraph above also holds where this sitting checked it: the correction of 20:28 changed the banner, §1 check 5 and
+> §5 [checked: the hunk headers of `git diff 290afb0d02 38c67a18c4`]; the 29 untracked `.py` files under `tools/` are
+> all ignored, and the committed `tools/audit/evidence_pin_membership.json` at `8f4c24d687` names none of them. Not
+> re-checked by this sitting: the shell guard's `decide` run and the reading of the two tools' functions. No
+> correction. §1 check 0 is met for this file.
 
 ## 0. What this file is
 
@@ -209,6 +279,24 @@ Every shell command carries `; echo "exit:$?"`; long output goes to a scratchpad
      an artifact act 2 may rewrite (`tools/audit/evidence_pin_membership.json`, `tools/audit/per_session_reading.json`,
      `tools/audit/guard_state.json`, or the artifact of any other act-2 tool): STOP. Any other not in the landing set:
      report it, never stage it. *(Corrected 2026-12-02, entry 1413: "not in the landing set" added.)* **Record the set of tracked modifications.**
+5. **The files act 2 checks, at the start commit** (R-9 of the measurement-design phase's retrospective). The two tools
+   read the working tree, where the landing set already stands, so they are run on a clean copy of the start commit,
+   each command in its own call: (1) `git -c core.autocrlf=false -c core.eol=lf worktree add --detach "<your
+   scratchpad>/start_tree" <the start commit>; echo "exit:$?"`; (2) `git -C "<your scratchpad>/start_tree" ls-files
+   --eol -- STATUS.md STATUS_ARCHIVE.md; echo "exit:$?"`, which must show `w/lf` for both files; (3) only if it does,
+   `python "<your scratchpad>/start_tree/tools/audit/gen_status_batch_bound.py" --check; echo "exit:$?"` and
+   `python "<your scratchpad>/start_tree/tools/audit/gen_evidence_pin_membership.py" --check; echo "exit:$?"`, the
+   second run whatever the first gives; (4) in every case, `git worktree remove --force "<your
+   scratchpad>/start_tree"; echo "exit:$?"`. Each tool resolves the repository from its own location, so each reads
+   that copy. The two settings in (1) are there to give the copy LF line ends, as the blobs have, and (2) shows whether
+   they did: `.gitattributes` gives these two files `text=auto`, git on this computer may check such files out with
+   CRLF (`README.md` and `src/composing/CMakeLists.txt`, also `text=auto`, stand LF in the index and CRLF on the disk;
+   the repository's own configuration sets no line-end setting, and the computer's was not read), and
+   `gen_status_batch_bound.py` looks for each
+   entry it moved, ending in LF as read from a git object, in `STATUS_ARCHIVE.md` read from the disk with its line ends
+   kept, so on a CRLF copy its `--check` fails whatever the state of its artifact. (2) must show `w/lf` and both tools
+   must exit 0. Otherwise STOP before act 1, and list in the report what (2) printed, or every tool that did not exit
+   0, with its exit code and its whole output.
 
 ## 2. What you read
 
@@ -264,9 +352,12 @@ the files it lands are **not** read. The guard runner: `python tools/audit/gen_g
    Compare `tools/audit/guard_state.json` → `summary` and `the_population` → `unclassified_candidates` with the same
    fields at the start commit (`git show <the start commit>:tools/audit/guard_state.json > "<your
    scratchpad>/guard_start.json"; echo "exit:$?"`). Expected: `run`, `passing`, `failing` and the set of
-   `failing_tools` equal, `unclassified_candidates` empty. If all hold: stage that file alone, subject exactly
-   `close: end-state guard run after the landing run of <those ten characters>`, PUSH, verify. If not: do not commit
-   it; `git restore tools/audit/guard_state.json; echo "exit:$?"`, and report the difference tool by tool.
+   `failing_tools` equal, `unclassified_candidates` empty. If all hold, first, each in its own call:
+   `git hash-object tools/audit/guard_state.json; echo "exit:$?"` and `git rev-parse <the report
+   commit>:tools/audit/guard_state.json; echo "exit:$?"`. The same blob: the run reproduced the committed file and there
+   is nothing to commit; make no commit and report both values. Different blobs: stage that file alone, subject exactly
+   `close: end-state guard run after the landing run of <those ten characters>`, PUSH, verify. If not all hold: do not
+   commit it; `git restore tools/audit/guard_state.json; echo "exit:$?"`, and report the difference tool by tool.
 
 ## 4. What the report states, and the same in your closing message
 
@@ -280,10 +371,12 @@ the files it lands are **not** read. The guard runner: `python tools/audit/gen_g
    regenerated, and the report itself, against the five items and `DEFECT_TYPES.md`; say what you checked and found.
 5. Every value read at its object in this session, with the command named.
 6. The start time and `date -Iseconds` before the report, with the difference.
-7. **In the closing message only:** the report commit and the end-state commit by full hash, verified, and
-   `origin/master` at the last; act 4's result. Last sentence, exactly: *"The landing run ends here. The landing, the
-   report and the end-state guard run are committed and pushed. Nothing else was done."* If it stopped, write *"The
-   landing run stopped as the report says"* in place of the second sentence; if the report was not yet written, write it
+7. **In the closing message only:** the report commit and the end-state commit by full hash, verified (or that act 4
+   made no commit), and `origin/master` at the last; act 4's result. Last sentence, exactly: *"The landing run ends
+   here. The landing, the report and the end-state guard run are committed and pushed. Nothing else was done."* Where
+   act 4 made no commit, for either reason it gives, write *"The landing and the report are committed and pushed; the
+   end-state guard run was not committed, for the reason act 4's result gives."* in place of the second sentence. If
+   it stopped, write *"The landing run stopped as the report says"* in place of the second sentence; if the report was not yet written, write it
    with what was done, commit it alone with the subject
    `report: the landing run of <those ten characters>, stopped as the report says` (or, before any landing commit,
    `report: the landing run, stopped before landing as the report says`, at
@@ -292,8 +385,9 @@ the files it lands are **not** read. The guard runner: `python tools/audit/gen_g
 ## 5. Stop conditions
 
 STOP and do nothing further except §4 item 7 when: the banner lacks its check; any §1 check fails or a file §1 check 4
-names as a STOP appears; the landing set is empty; `CLAUDE.md` is absent; a check before act 1 fails or act 1's commit
-shows another path; act 2 finds an untracked file left, a different set of modifications, `gen_status_batch_bound.py`
+names as a STOP appears; §1 check 5 finds its copy's line ends other than LF, or a tool that does not exit 0 at the
+start commit; the landing set is empty;
+`CLAUDE.md` is absent; a check before act 1 fails or act 1's commit shows another path; act 2 finds an untracked file left, a different set of modifications, `gen_status_batch_bound.py`
 red, an exit 2, a failing second `--check`, or a movement not admitted; a push cannot be verified; this file seems to
 conflict with `CLAUDE.md` or itself. **Not a STOP:** an end-state guard result other than expected (reported, not
 committed).

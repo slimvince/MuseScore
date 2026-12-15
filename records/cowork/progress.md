@@ -5,8 +5,10 @@ The rules and the plan: `records/cowork/handoff/cowork_rules_and_plan_in_force.m
 is `records/cowork/progress_full_before_consolidation_2026_12_11.md`.
 
 **A new session's first act is `device_stage_files` on this file, then the Read tool; no device shell before it.**
-**Working-tree files are read as staged copies through the Read tool, never with `cat`, `sed`, `grep`, `wc`, `awk`,
-`head`, `tail` or `diff` in either shell, container copies included** (`docs/rules/conventions.md` lines 375 to 416).
+**Working-tree files on the computer are read as staged copies, never with `cat`, `sed`, `grep`, `wc`, `awk`, `head`,
+`tail` or `diff` in the device shell** (`docs/rules/conventions.md` lines 375 to 416). Container files (staged copies,
+the session's own scratch) and git object output may be read with shell text utilities (R-6 of the retrospective,
+ratified 2026-12-15, 18:52; `conventions.md` follows with the next gathered list).
 The device shell is for git object queries (`git hash-object`, `git rev-parse`, `git cat-file`, `git ls-tree`, `git show
 <hash>:<path>`, `git grep` on `HEAD`, `git diff <blob> <blob>`), `git ls-files -m` and `git ls-files -o`, `stat` for the
 session-start comparison, and running scripts. **No `git status` in any form and no `git diff` of the whole tree
@@ -18,58 +20,59 @@ list the repository's root folder or `records/cowork/handoff/`. For a file not i
 short Python script over the staged copy; to find passages, a Python script may print line numbers only, never content.
 `git ls-files -o` on a whole folder lists ignored files too and is slow on the device: name the folders. The
 modification time in milliseconds for the landing guard: `stat -c '%.3Y' <path>` on the device, not a folder listing.
+**A landing call waits for the edit it lands; never send both in one parallel batch.**
 
-## State (session of 2026-12-15 from about 17:10, `claude-opus-5-5`)
+## State (session of 2026-12-15 from 23:04, `claude-opus-5-5`)
 
-- **The owed L3 act's edit list and its dispatch are written and checked.** The list
-  `records/cowork/edit_lists/edit_list_l3_oq_m26_m27_2026_12_15.md` carries the surface's §5 items 1 to 16 as 18
-  edits to the L3 file (edits 1 to 10, algorithm as L3's specification defines it) and the measurement-design file
-  (edits 11 to 18: rules of the measurement and documentation), from their blobs at `e72d1a1b12` (`782e8290aa`,
-  `d47c4f2c92`). Checked by tool: current texts cut by an asserting script; the applier run on copies gave
-  `b4462a8d62` and `9a42c2a6d0` [checked]. Its §1 declares the form chosen (the L3 file's *(was: …)* and *(added; …)*
-  parentheses; the date and time of each ruling for *<date of ruling>*; item 15's one sentence taken from the
-  questions as ruled). Its §3 holds the surface's item 17 (the standing file's Owed item 16 marked done) and three
-  staleness fixes of the standing file's §3, ready but for the application commit's hash.
-- **The dispatch** `records/cc/instructions/cc_instruction_l3_oq_m26_m27_application_2026_12_15.md` (route C,
-  following the checked dispatch of the second gathered run): lands this file, the rulings log, the surface,
-  `reading_pass/research_sorting.md`, the list and itself; applies the list; guard runs at start and end, expected
-  equal. Its blobs, the evidence-pin check, the size cap and the upstream check were run on the device [checked].
-- **Found while deriving, carried, not decided:** L3-S30 does not state its classes beside an augmented sixth (the
-  surface §4). The list's §3 (a) gives it a line in the standing file's Owed item 16.
-- **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` is listed as modified (`git ls-files -m`), not
-  touched. The user may delete `scratch_artifacts/fw_f978eba6f8.tmp_md`, `fw_7714418649.tmp_md`,
-  `figure_run_gs_head.json`, `figure_run_gs_live.txt`, `figure_run_crlf_md.txt`, `figure_run_crlf_other.txt`,
-  `figure_run_expected_blobs.txt`, `figure_run_sizecap.txt`, `figure_run_upstream.txt` and `figure_run_pin.txt`.
-- **Owed, not placed:** the measurement-design file's citations of its own lines may be stale after the move of the
-  checking records (the figure edit list's §3, `records/cowork/edit_lists/edit_list_reserved_word_figure_2026_12_14.md`; two re-pointed ones were found correct on 2026-12-15, the rest are not checked); the
-  five register quotes (Owed item 20).
-- **Not yet committed:** this file, the rulings log, the surface, `reading_pass/research_sorting.md`, the list and the
-  dispatch; all six go with the dispatch's act 1.
+- **Pace (R-2):** step in hand: the work before the audit. 7 of its 8 acts are done and checked; 13 sittings so far.
+  The eighth act, the one Claude Code run before the audit, is written and now checked by a sitting that wrote none
+  of it; it waits for the user to hand it to Claude Code.
+- **Checked this sitting:** `records/cc/instructions/cc_instruction_pre_audit_run_2026_12_15.md`, its three portions
+  under `records/cowork/pre_audit_run/`, the third list's Edit 10 as moved by the ruling of 2026-12-15, 21:36, and
+  correction (b)'s four coordinates of the rulings-sort surface. The dispatch's banner records what was run at which
+  object [checked]. Nothing in the dispatch or the portions was found wrong. One change: this file was rewritten to
+  hand over, so the dispatch's §2 check 7 carries its new blob.
+- **Not reproduced by the check** (only the run gives them): the guard runs of acts 0 and 7 on the computer, item 7's
+  check on the computer's own Python and music21, and item 8's test.
+- **Open with the user:** nothing to rule.
+- **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` is listed as modified, not touched. The user may
+  delete ten files under `scratch_artifacts/` (`fw_f978eba6f8.tmp_md`, `fw_7714418649.tmp_md` and eight
+  `figure_run_*` files). Under `.git/objects`, 141 `tmp_obj_*` files remain; none is a lock file.
+- **Not yet committed:** the 35 paths of the dispatch's §2 check 7, this file and the dispatch among them. They go
+  with that run's act 1.
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,409.
 - Their modification times at this session's start: 1795856653, 1796750283, 1796597307 [checked: `stat` on the
-  device, unchanged].
-- **Errors of this session, classed:** (1) a line number in the build script was one short (4489 for 4490); its
-  assertion stopped the script, nothing was written. (2) Two declarations in the list's §1 item 4 named one edit too
-  many and one kind of parenthesis too few; found on re-reading before landing and corrected. Degradation tells: none
-  of the seven.
+  device, unchanged]. **After the run** both of the last two change by design: act 4 rewrites `DECISIONS.md`
+  unchanged, and act 5 adds OI-385 to the gating answer. The run's report gives their new sizes and times.
+- **Errors of this session, classed:** three, each caught by the next run of the same step and corrected before
+  anything rested on it; noise. (1) A device shell command redirected its output to `/dev/stdout`, which that shell
+  refuses. (2) The test of item 14 (A)'s fix was first run on a copy of the check without
+  `tools/audit/output_encoding.py` beside it, so every copy failed on the import; run beside it, it gave the portion's
+  result. (3) A script cutting the first portion's replacement texts at first took its `~~~python` block for a text
+  block. None is a degradation tell.
 
 ## Next
 
-1. **The dispatch's run by Claude Code** (who does what, step 1).
-2. **Verification at the git objects** of the run's commits against the dispatch's predictions (route C, its first act),
-   then the list's §3 entered into the standing file in place, with the application commit's hash; the standing
-   file, this file and any finding of the report go with the next Claude Code landing run.
+1. **The user hands the dispatch to Claude Code** ("Who does what", steps 1 and 2). While it runs, no Cowork session
+   writes any file the dispatch names.
+2. **A new Cowork session verifies the run at the git objects** (the standing file §4 item 4). It reads Claude Code's
+   report in full as unverified, checks each commit against the dispatch's predictions, and reads in full the two
+   session-start files the run changes by design (`DECISIONS.md` and `tools/audit/nongating_apparatus_rows.json`),
+   recording their new sizes and modification times here. Then the audit opens, its standing reads put to the user
+   first (the standing file §1 item 9).
 
 ## Who does what
 
-1. **Now: the user** opens a new Claude Code session on Sonnet (`claude-sonnet-5-5`), effort medium [judgment: every
-   result of the run is predicted; nothing is derived], in `C:\s\MS`, and pastes exactly: "Read and execute
-   `records/cc/instructions/cc_instruction_l3_oq_m26_m27_application_2026_12_15.md`. Your first tool call must be one
-   read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow
-   the order it gives." Wait for its closing message. Do not start a Cowork session while it runs.
-2. **Then: the user** starts a new Cowork session on Opus (`claude-opus-5-5`), effort medium [judgment: a
-   verification against written predictions and four located edits whose words are given], attached to `C:\s\MS`, and
-   pastes: "C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section. Your first act is to stage that file
-   with device_stage_files and read the staged copy with the Read tool; use no device shell before you have read it."
-   If the run stopped, paste its closing message after that line.
-3. This session writes nothing further once this file is landed; it answers questions from what it has read.
+1. **Now: the user** starts Claude Code in `C:\s\MS` on Sonnet (`claude-sonnet-5-5`), effort medium [the dispatch's own
+   opening: a mechanical run whose results are predicted], and pastes:
+   "Read and execute `records/cc/instructions/cc_instruction_pre_audit_run_2026_12_15.md`. Your first tool call must
+   be one read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then
+   follow the order it gives."
+2. **Wait** for Claude Code's closing message. If it stops, give it no new instruction; take its closing message to
+   step 3.
+3. **Then: the user** selects Opus (`claude-opus-5-5`), effort medium [judgment: a check of commits against predictions
+   already written down], starts a new Cowork session attached to `C:\s\MS`, and pastes:
+   "C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section. Your first act is to stage that file with
+   device_stage_files and read the staged copy with the Read tool; use no device shell before you have read it."
+4. This session writes nothing further once this file and the dispatch are landed; it answers questions from what
+   it has read.
