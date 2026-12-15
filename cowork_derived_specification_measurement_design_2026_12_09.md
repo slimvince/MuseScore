@@ -3953,20 +3953,22 @@ analysis; neither standard's label writes it as a fact of its own.**
   sixths, as M-S25 (c) treats the root share [reading]. *Silent spans.* The analysis publishes no class *no harmony*:
   L3-S30's classes are the five above [checked: L3-S30's statement, L3 file lines 1299 to 1305]. It does publish a
   boundary where a span L2 publishes with the chord field *silent* (L2-S44) begins or ends, since such a span is one of
-  L2's spans and a boundary in L2's sense is the start of a span [checked: L2-S44's statement, L2 file lines 2022 to
-  2026; L2's §0, *Boundary*, line 54]. Which of the five classes L3-S30 publishes with such a boundary is not stated: a
-  silent span has no root (L3-S5 (iii) [checked: L3 file lines 277 to 278]), and which tonality it carries is left to
-  the application (the note carried beside L2-S44's Ruling 2, marked unsettled (*"Left for the application, not
-  ruled"*) [checked: L2 file lines 2074 to 2076]) (OQ-M27). Such a boundary, where the span on its other side is not
+  L2's spans and a boundary in L2's sense is the start of a span [checked: L2-S44's statement, L2 file lines 2023 to
+  2027; L2's §0, *Boundary*, line 54]. L3-S30 publishes with such a boundary the tonality class as at any other, and the other four with a named reason
+  (OQ-M27, answered on 2026-12-15, 17:09): a silent span has no chord (L2-S44; L3-S5 (iii) [checked: L3 file lines
+  277 to 278]; M-S54 (a)), and its tonality is the one L2 publishes for it; which tonality that is, is left to the
+  application (the note carried beside L2-S44's Ruling 2, marked unsettled (*"Left for the application, not
+  ruled"*) [checked: L2 file lines 2075 to 2077]). Such a boundary, where the span on its other side is not
   silent, is counted in the values for all boundaries whatever classes L3-S30 publishes with it, and is not one of
   (c)'s, since a silent span is a value of the analysis (M-S16 (b)) and counts as no chord against a no-harmony label
-  (M-S16 (a)). Such a boundary carries no class read on the analysis's side until OQ-M27 is
-  answered, and its number is published. This withholding is the analysis's side's only: it does not remove the
+  (M-S16 (a)). At such a boundary the analysis's side reads the tonality class as
+  L3-S30 publishes it, and no other class; its number is published. This withholding of four classes is the analysis's side's only: it does not remove the
   classes of a ground-truth boundary in the same bar. So where the annotation carries a chord across the analysis's
   silent span, the ground truth's classes at its boundaries are read, and the analysis's boundaries at the silent span's
-  edges, carrying no class read, count against them as a disagreement, as M-S16 (b) and (d) count the analysis's
+  edges, carrying the tonality class only, count against them as a disagreement in the root, quality, figure and
+  applied-target classes, as M-S16 (b) and (d) count the analysis's
   silence and its unreadable output. This is the rule for an analysis boundary at a silent span's edge wherever this
-  file names one; M-S58 (h) points to it [reading].
+  file names one [reading].
 - (c) *Label starts that are not boundaries.* A label start at which none of the five values differs is not a boundary:
   a label written again, or a label written anew where only its marked tones change (`V65(4) V65`, M-S30 (a)). Their
   number is published per corpus as a count of how the annotation is written. On the analysis's side alike (M-S30
@@ -4207,11 +4209,8 @@ value, formed from the published rivals as they are published; measuring it chan
   of the L2 readings that give it; L3-S32 [checked]): the bass note and the quality graded as facts of their own (M-S40,
   M-S41), and the span figure (M-S42, M-S43). The continuo-grain figure graded beside the span figure is read off the
   spelled intervals above the lowest sounding pitch that L1 publishes at every slice, not off an L2 span (L3-S28), so
-  L3-S34's sentence does not reach it; L3-S32 requires it to carry a mass of L2-S40's class, and neither statement states
-  that mass for the continuo-grain figure; L3-S32's defense forms L3's masses from L2's (L3-S34) or with L3's model
-  (L3-S35), and the figure, read off L1's publication at every slice, rests on neither [relayed: L3-S28 and L3-S32's
-  defense, L3 file lines 1237 to 1240 and 1379 to 1380, checked by the session started 07:05 on 2026-12-13]. No table
-  is formed for it until L3 states that mass (OQ-M26) [reading]. *The elaborations* [reading]: for M-S45 and M-S46 the
+  L3-S34's sentence does not reach it; L3-S28 states its mass as one wherever it is published, since nothing it
+  reads carries a rival (OQ-M26 (2), answered on 2026-12-15, 17:08), so its table has a single mass bin. *The elaborations* [reading]: for M-S45 and M-S46 the
   value is whether the analysis marks a spelled pitch at the moment (M-S45 (b)'s relations; M-S46 (b)'s pedal point);
   its value mass is the sum of the span-rival masses whose reading marks that pitch so. The table is formed over the
   duration precision divides by, each spelled pitch apart, sorted by that pitch's value mass: for M-S45 the duration of
@@ -4454,10 +4453,8 @@ defines; and the harmonic rhythm's expected counts are set against the ground tr
   place it, once from the masses given L2's principal reading and once from the marginal masses (L3-S35) [reading:
   L3-S34's defense, that a view's probability is the sum of the probabilities of the readings mapping to it, applied
   to a phrase event, which is a function of the phrase reading; no new L3 publication is needed]. For the marginal
-  form, L3-S35's unaccounted remainder is published beside it. For the form given L2's principal reading: L3-S35's
-  statement attaches the remainder to the marginal; the record beside it and L3-S34 can be read as covering both masses
-  [relayed: L3 file lines 1458 to 1461, 1483, 1426 to 1428 and 1446 to 1447, checked by the session started 07:05 on
-  2026-12-13]; which holds is OQ-M26 (1), and the table says which reading it was formed under. A cadence's two masses
+  form, L3-S35's marginal remainder is published beside it. For the form given L2's principal reading, the remainder
+  L3-S35 publishes for that form is published beside it (OQ-M26 (1), answered on 2026-12-15, 17:06). A cadence's two masses
   are L3-S34's.
 - (b) *The table.* The events are sorted into M-S55 (a)'s mass bins by their mass. At each tolerance of M-S47, per
   corpus, for each bin: the number of events, their mean mass, and the share of them matched to a ground-truth event by
@@ -4487,17 +4484,18 @@ defines; and the harmonic rhythm's expected counts are set against the ground tr
   expected-count ratio, so that the two stand on one duration [reading]. L3-S31 publishes the expected count per bar and
   per class, so these things, present on the analysis's side only, are included in it and cannot be taken out: the
   analysis's boundaries at augmented sixths that M-S52 (b) sets apart; its boundaries with no class (M-S52 (c)), which
-  are included in the count of all boundaries only, since they enter no per-class count; and its boundary mass at an
+  are included in the count of all boundaries only, since they enter no per-class count; its boundary mass at an
   edge of the counted duration that begins a counted bar (M-S52 (a): after a passage left out, after a
   no-harmony stretch that ends at a bar line, and at a piece's start), where M-S52 counts no ground-truth boundary,
-  the number of such edges being published; its per-class boundary mass at its
-  boundaries at a silent span's edge where the span on the other side is not silent, where M-S52 (b) reads no change
-  class on its side, which enters the per-class counts only, since those boundaries enter the count of all boundaries
-  (M-S52 (b)); and, in the bars where M-S52 (a) reads a partly readable label's classes only, its per-class mass for
+  the number of such edges being published; and, in the bars where M-S52 (a) reads a partly readable label's classes only, its per-class mass for
   the classes not read there, and in the count of all boundaries the mass of its boundaries there that carry only
   those classes [reading]. (Reworded with way (A) of M-S52 (d) removed, the rulings log, 2026-12-13, 13:15; *former
   wordings, kept:* "M-S52 (a)'s, (b)'s, (c)'s and (d) (A)'s exclusions"; "under way (B) after a no-harmony stretch";
-  "under either of M-S52 (d)'s ways, its per-class boundary mass".)
+  "under either of M-S52 (d)'s ways, its per-class boundary mass".) (A clause and an *and* removed with OQ-M27's
+  answer, the rulings log, 2026-12-15, 17:09; *former wordings, kept:* "; and its boundary mass at an edge of the
+  counted duration"; "its per-class boundary mass at its boundaries at a silent span's edge where the span on the
+  other side is not silent, where M-S52 (b) reads no change class on its side, which enters the per-class counts
+  only, since those boundaries enter the count of all boundaries (M-S52 (b));".)
 - (i) *Uncertainty.* Each value of (b), (c), (e) and (h) carries an uncertainty range from resampling as M-S18 (a) sets the
   unit, as M-S55 (f) gives it [reading].
 - *Defense.* Academia found no music study, on scores or on audio, that checks the calibration of event probabilities
@@ -4702,28 +4700,15 @@ weights".)
   beside M-S58's matched-event table. The at-least-one form (MD5-Q5-C54 (b)) needs whole readings and is not taken.
   Calibrating against several annotators' agreement (MD5-Q5-C51) needs more than one annotation of a piece, held only
   for M-S34's pairs; it is recorded here and not taken. A choice that changes no algorithm; kept open (the rulings log, 2026-12-13, 13:15).
-- **OQ-M26 (M-S58 (a); M-S54 (d); L3-S28, L3-S32, L3-S34, L3-S35).** Two L3 questions. (1) Which reading of L3 holds
-  for an L3 rival's mass given L2's principal reading: L3-S35's statement attaches the unaccounted remainder to the
-  marginal mass, while the record beside it and L3-S34 can be read as covering both masses; and, if the remainder is
-  the marginal's only, whether L3 publishes one for the mass given L2's principal reading too. M-S58 (a) forms a phrase
-  event's mass in both forms, publishes the marginal form's remainder, and says which reading its table was formed
-  under. (2) Which mass the
-  continuo-grain figure carries and how it is formed: L3-S32 requires one, and L3-S28 reads the figure off L1's
-  publication at every slice and not off an L2 span, so L3-S34 does not give it one; M-S54 (d) forms no table for it
-  until then. Either answer that adds to what L3 publishes is an L3 publication change, for the user. (1) and (2) are carried, with
-  OQ-M27, as an owed L3 act with its own surface (the rulings log, 2026-12-13, 13:15).
-- **OQ-M27 (M-S52 (b); M-S58 (h); L3-S30, L3-S5 (iii); L2-S44).** Which of its five change classes L3-S30 publishes with
-  a boundary where a span L2 publishes as *silent* begins or ends. L3-S30 does not state it: a silent span has no root
-  (L3-S5 (iii)); no quality or inversion (M-S54 (a), this file's reading [checked: M-S54 (a), by the session started
-  08:49 on 2026-12-13]); and which tonality it carries is left to the application (the note carried beside L2-S44's
-  Ruling 2, marked unsettled (*"Left for the application, not ruled"*)). M-S52 (b) counts such a boundary in the values
-  for all boundaries. No change class is read there on the analysis's side until this
-  question is answered, and the classes of a ground-truth boundary in the same bar are still read (M-S52 (b)); the
-  answer decides whether the analysis's classes can then be read at these boundaries. An answer completes an L3
-  statement, for the user. Added by the fourth correction; its citations and its point on way (A) by the fifth, that
-  point restated for both ways and the analysis's side only by the sixth [reading]; way (A) removed with the ruling of 2026-12-13, 13:15 (*former wording, kept:* "Under
-  either of M-S52 (d)'s ways, no change class is read there").
-  Carried with OQ-M26 (1) and (2) as an owed L3 act with its own surface (the rulings log, 2026-12-13, 13:15).
+- **OQ-M26 (M-S58 (a); M-S54 (d); L3-S28, L3-S32, L3-S34, L3-S35).** **Answered** on 2026-12-15 (the rulings log, 17:06 for (1)
+  and 17:08 for (2)): (1) L3 publishes an unaccounted remainder beside each of the two masses of an L3 rival (L3-S35,
+  L3-S34); (2) the continuo-grain figure, wherever it is published, carries mass one and no unaccounted remainder,
+  because nothing it reads has a rival (L3-S28). *Former wording of this entry, kept:* "Two L3 questions. (1) Which reading of L3 holds for an L3 rival's mass given L2's principal reading: L3-S35's statement attaches the unaccounted remainder to the marginal mass, while the record beside it and L3-S34 can be read as covering both masses; and, if the remainder is the marginal's only, whether L3 publishes one for the mass given L2's principal reading too. M-S58 (a) forms a phrase event's mass in both forms, publishes the marginal form's remainder, and says which reading its table was formed under. (2) Which mass the continuo-grain figure carries and how it is formed: L3-S32 requires one, and L3-S28 reads the figure off L1's publication at every slice and not off an L2 span, so L3-S34 does not give it one; M-S54 (d) forms no table for it until then. Either answer that adds to what L3 publishes is an L3 publication change, for the user. (1) and (2) are carried, with OQ-M27, as an owed L3 act with its own surface (the rulings log, 2026-12-13, 13:15)."
+- **OQ-M27 (M-S52 (b); M-S58 (h); L3-S30, L3-S5 (iii); L2-S44).** **Answered** on 2026-12-15, 17:09 (the rulings
+  log): at a boundary where either span is silent, L3-S30 publishes the root, quality, figure and applied-target
+  classes with the named reason *a silent span at this boundary*, counts none of them as a boundary of its class, and
+  publishes the tonality class from the tonalities L2 publishes for the two spans. *Former wording of this entry,
+  kept:* "Which of its five change classes L3-S30 publishes with a boundary where a span L2 publishes as *silent* begins or ends. L3-S30 does not state it: a silent span has no root (L3-S5 (iii)); no quality or inversion (M-S54 (a), this file's reading [checked: M-S54 (a), by the session started 08:49 on 2026-12-13]); and which tonality it carries is left to the application (the note carried beside L2-S44's Ruling 2, marked unsettled (*"Left for the application, not ruled"*)). M-S52 (b) counts such a boundary in the values for all boundaries. No change class is read there on the analysis's side until this question is answered, and the classes of a ground-truth boundary in the same bar are still read (M-S52 (b)); the answer decides whether the analysis's classes can then be read at these boundaries. An answer completes an L3 statement, for the user. Added by the fourth correction; its citations and its point on way (A) by the fifth, that point restated for both ways and the analysis's side only by the sixth [reading]; way (A) removed with the ruling of 2026-12-13, 13:15 (*former wording, kept:* "Under either of M-S52 (d)'s ways, no change class is read there"). Carried with OQ-M26 (1) and (2) as an owed L3 act with its own surface (the rulings log, 2026-12-13, 13:15)."
 
 ### C5.22 Comparison with today's measurement design (written after the statements)
 

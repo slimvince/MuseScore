@@ -1237,10 +1237,12 @@ names when it asks for one.**
 **L3-S28. L3 publishes a second figured bass, at the continuo grain, named apart from the span figure of L3-S25.
 Under every bass note, passing bass notes included, it gives what actually sounds above it. It is read off the
 spelled intervals above the lowest sounding pitch that L1 publishes at every slice, and written by L3-S26's
-accidental rule and L3-S27's full-figure rule. L3 does not compute that interval content itself. Where the sound above one
+accidental rule and L3-S27's full-figure rule. L3 does not compute that interval content itself. The continuo-grain figure has
+no rival, since nothing it reads carries one, and it reads no reading of L2 or L3: wherever it is published it
+carries mass one and no unaccounted mass (L3-S32), and the status L3-S33 gives a view. Where the sound above one
 bass note changes while the bass note is held, it carries a succession of continuo-grain figures, one for each slice
 over which it sounds, each placed at its slice's start and lasting its slice's duration; merging equal neighboring
-figures is a view (L3-S27).** (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) **The span figure of
+figures is a view (L3-S27).** (was: nothing here; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) (added: the sentence after "L3 does not compute that interval content itself."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:08 (question 2); wording ratified there) **The span figure of
 L3-S25 is unchanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was: "A figured bass at the continuo grain, where every bass note including passing bass notes is figured by the sonority actually sounding above it, needs the spelled interval content above the lowest sounding pitch at every slice. No layer beneath publishes it. L3 does not compute it, and the want is OQ-L3-7, naming IC-L1 S-49 and S-50."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17)
 - *Defense.* IC-L1 publishes the interval content above the lowest sounding pitch only at the two
   slices of a cue, Y and Z, as unspelled semitone distances [RULED — IC-L1 S-49], and the lowest
@@ -1270,7 +1272,7 @@ L3-S25 is unchanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was
   by L3-S26's and L3-S27's rules; if the two figured basses are published under one name; if adding the
   continuo-grain output changes any span figure of L3-S25 (the same music analysed with and without it); or if a held
   bass note over which the sound changes carries one continuo-grain figure only, or a figure at a slice that differs
-  from that slice's spelled intervals. (was: "or if adding the continuo-grain output changes any span figure of L3-S25 (the same music analysed with and without it)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6) **Not
+  from that slice's spelled intervals (was: "or if adding the continuo-grain output changes any span figure of L3-S25 (the same music analysed with and without it)."; records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_group_c_item_10_finding_4_parts_iii_iv_sitting.md, Ruling 2; wording ratified by records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_edit_list_wordings_sitting.md, Ruling 6); or if a continuo-grain figure carries a mass other than one, or an unaccounted mass. (added; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:08 (question 2); wording ratified there) **Not
   falsified by:** L3 computing an interval between two events that L2's facts name, such as a suspended event and the
   structural bass (L3-S25). (was: "CODE. **Observable:** L3's figured bass inputs. **Decision rule:** falsified if L3 computes interval content over the sounding set itself. **Not falsified by:** L3 computing an interval between two events that L2's facts name, such as a suspended event and the structural bass (L3-S25)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_figured_bass_sitting.md, Ruling 1; text ratified, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_sixth_sitting.md, Ruling 17) **Not falsified by:** an empty figure under a bass note with nothing sounding above it. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_e_sitting.md, Ruling 2)
 
@@ -1302,7 +1304,11 @@ boundaries inside it, each referenced by identity and carrying its metric streng
 tonality. It also gives the count of boundaries per class in each bar. Per phrase unit it adds the
 series of the durations, in beats of the notated meter, of the parts of L2's spans that lie inside it;
 where a span runs past the unit's edge, its part inside the unit is given and marked as cut at that edge.
-It does not republish the segmentation.** (was: "Per phrase unit it adds the series of its span durations in beats of the notated meter."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2)
+At a boundary where the span on either side is one L2 publishes with the chord field *silent* (L2-S44), the root,
+quality, figure and applied-target classes are published neither as changed nor as unchanged, each with the named
+reason *a silent span at this boundary* (L3-S5 (iii)); the tonality class is published as at any other boundary,
+from the tonalities L2 publishes for the two spans (L2-S16). A class carrying that reason enters no count of
+boundaries of that class. It does not republish the segmentation.** (was: "Per phrase unit it adds the series of its span durations in beats of the notated meter."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2) (added: the two sentences before "It does not republish the segmentation."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:09 (question 3); wording ratified there)
 - *Defense.* Harmonic rhythm is the rhythm of the changes of harmony, read against the meter, at the
   grain of the bar and the beat [THEORY — standard harmony; no source fetched]. Harmonic change is
   measured to follow the metrical hierarchy: 71.5% of the beats at the level above the tactus carry a
@@ -1324,9 +1330,14 @@ It does not republish the segmentation.** (was: "Per phrase unit it adds the ser
 - *Falsifier.* CODE. **Observable:** the harmonic-rhythm record of a bar. **Decision rule:** falsified
   if a listed boundary is not one of L2's, if its metric class differs from L1's, if a change class is
   wrong for the two adjacent spans, or if the record restates a span's chord fields; or if a phrase
-  unit's durations do not add up to its length. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2) **Not falsified by:** a bar
+  unit's durations do not add up to its length (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2); or if a boundary where
+  either span is silent carries the root, quality, figure or applied-target class as changed or as unchanged.
+  (added; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:09 (question 3); wording ratified there) **Not falsified by:** a bar
   with no boundary, published as an empty list with its reason; a first or last duration shorter than
-  its span, marked as cut at the unit's edge. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2)
+  its span, marked as cut at the unit's edge. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_f_sitting.md, Ruling 2) **Not falsified by:** a
+  change of tonality across a silent span published at the edge where it begins rather than where it ends, or the
+  reverse, or at both edges where L2 gives the silent span a tonality different from both neighbors, as the
+  tonality L2 gives the silent span places it. (added; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:09 (question 3); wording ratified there)
 - *Beside L3-S30 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_harmonic_rhythm_sitting.md, Ruling 1).*
   > L3 publishes no separate grouping of L2's spans by root and quality. The coarse view is formed by a consumer from L3-S30's change classes (the changes marked root or quality changed), a view and not a re-derivation.
 - *Recorded (records/cowork/rulings/cowork_rulings_2026_11_03_l3_harmonic_rhythm_sitting.md, §2 (e)).* Stands as derived — recorded by the record as this side's derivation, not ruled; challengeable.
@@ -1387,7 +1398,8 @@ and never read as a frequency of being right.**
   L3 fact. The class would then change for that fact by its own ruling, as L2-S40 provides for L2.
 - *Falsifier.* CODE. **Observable:** every published L3 item. **Decision rule:** falsified if an item
   lacks a mass or an establishment status, or if a mass is labelled calibrated. **Not falsified by:** a
-  mass of one where L2 publishes a single reading.
+  mass of one where L2 publishes a single reading, or on a fact that reads nothing with a rival (the
+  continuo-grain figure, L3-S28). (was: "Not falsified by: a mass of one where L2 publishes a single reading."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:08 (question 2); wording ratified there)
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_mass_and_status_sitting.md, Ruling 2).* Stands as derived.
   > L3-S32, L3-S33, L3-S34 and L3-S36 as derived
 - *Beside L3-S32 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_mass_and_status_sitting.md, Ruling 2).*
@@ -1423,9 +1435,13 @@ decision fixes (the cadence, a phrase unit's harmonic-rhythm record) has its mas
 phrase readings as L3-S35 composes them: the total mass, over L2's published readings and L3's phrase
 readings given each, of the pairs that give it. Each such view, and each of its rivals, is published
 with both masses, under distinct names, as L3-S35's rivals are: its mass given L2's principal reading,
-and its mass over L2's published readings. The mass not covered is published as unaccounted: L2's
-withheld mass (L2-S42), where whole readings are needed the mass beyond the ranked list, and, for a
-view read at a position an L3 decision fixes, L3-S35's unaccounted remainder.** (was: "The mass of a view is the total mass of the L2 readings that give it. It is computed from the L2 rival form that covers the view's extent: per-span marginals for a fact read off one span (the chord symbol, the span figure), and rival objects or ranked whole readings for a fact read off several spans (the cadence, a count distribution). The mass not covered is published as unaccounted: L2's withheld mass (L2-S42) and, where whole readings are needed, the mass beyond the ranked list."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 2)
+and its mass over L2's published readings. The mass not covered is published as unaccounted. For
+a view read at positions L2's reading fixes, it is L2's withheld mass (L2-S42) and, where whole readings are
+needed, the mass beyond the ranked list. For a view read at a position an L3 decision fixes, it is L3-S35's
+remainder of the same form beside each of its two masses, and no L2 item is added to it: beside its mass given
+L2's principal reading, the remainder given that reading, which no L2 item enters since that reading is fixed;
+beside its mass over L2's published readings, the marginal remainder, which already holds the mass of the L2
+readings not published.** (was: "The mass of a view is the total mass of the L2 readings that give it. It is computed from the L2 rival form that covers the view's extent: per-span marginals for a fact read off one span (the chord symbol, the span figure), and rival objects or ranked whole readings for a fact read off several spans (the cadence, a count distribution). The mass not covered is published as unaccounted: L2's withheld mass (L2-S42) and, where whole readings are needed, the mass beyond the ranked list."; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 2) (was: "The mass not covered is published as unaccounted: L2's withheld mass (L2-S42), where whole readings are needed the mass beyond the ranked list, and, for a view read at a position an L3 decision fixes, L3-S35's unaccounted remainder."; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:06 (question 1); wording ratified there)
 - *Defense.* A view is a function of the reading, so its probability is the sum of the probabilities of
   the readings mapping to it [THEORY — elementary probability]. Products of per-span marginals assign
   mass to combinations no reading contains [RULED — L2-S41, citing charter DP-A]. L2 publishes the
@@ -1444,7 +1460,7 @@ view read at a position an L3 decision fixes, L3-S35's unaccounted remainder.** 
   falsified if a single-span view's mass differs from the sum of the span marginals giving it; if a
   multi-span view's mass is formed from per-span marginals, as a product or otherwise, where a covering
   rival object or whole reading exists (was: "if a multi-span view's mass is a product of marginals where a covering rival object or whole reading exists"; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 3); or if a view's published masses and its
-  unaccounted mass do not sum to one for the stretch; or if a view read at a position an L3 decision
+  unaccounted mass do not sum to one for the stretch, in each form the view is published in (was: "do not sum to one for the stretch"; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:06 (question 1); wording ratified there); or if a view read at a position an L3 decision
   fixes carries a mass taken from L2's readings alone where L3 publishes a rival phrase reading that
   changes it (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 1); or if a view read at a position an L3 decision fixes lacks either
   of the two masses. (added; records/cowork/rulings/cowork_rulings_2026_11_29_l3_ratification_face_g_sitting.md, Ruling 2)
@@ -1456,9 +1472,13 @@ view read at a position an L3 decision fixes, L3-S35's unaccounted remainder.** 
 **L3-S35. The mass of an L3 decision (a phrase reading, a section reading) composes L2's rivals with
 L3's own model. L3's model gives, for each L2 reading r, a normalised distribution over L3 readings d,
 given r and the L0 and L1 evidence. The marginal mass of d is the sum over L2's published readings of
-r's mass times d's mass given r, with the unaccounted remainder published. The principal L3 reading is
-the best d given L2's principal reading. For each L3 rival, L3 publishes under distinct names both its
-mass given L2's principal reading and its marginal mass.**
+r's mass times d's mass given r. The principal L3 reading is the best d given L2's principal reading.
+For each L3 rival, L3 publishes under distinct names both its
+mass given L2's principal reading and its marginal mass. Each of the two masses is published with its own
+unaccounted remainder: beside the masses given L2's principal reading, the mass they do not cover, which is that
+of the L3 readings withheld given that reading (for phrase readings, those below L3's declared cut-off, L3-S13),
+zero where none is withheld; beside the marginal masses, the mass they do not cover, which holds both L2's
+unpublished readings and the L3 readings withheld given L2's published ones.** (was: "The marginal mass of d is the sum over L2's published readings of r's mass times d's mass given r, with the unaccounted remainder published."; the statement's last sentence added; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:06 (question 1); wording ratified there)
 - *Defense.* The law of total probability gives the marginal [THEORY — elementary probability]. The
   principal is fixed by the bar on revision. An L3 principal chosen by the marginal could rest on an L2
   reading L2 did not commit, which would publish a second decision about L2's question [RULED —
@@ -1466,7 +1486,10 @@ mass given L2's principal reading and its marginal mass.**
   homes. The conditional is L3's own uncertainty given the settled reading, which is the charter's
   premise for L3 (*"given a settled tonal reading"*) [RULED — charter, L3 "Question"]. The marginal adds
   what L2's rivals contribute. A consumer weighing an L3 rival needs to know which source its doubt
-  comes from, and neither number recovers the other [CONJECTURE].
+  comes from, and neither number recovers the other [CONJECTURE]. A rival L3 withholds (for phrase
+  readings, below its cut-off, L3-S13) takes mass from both forms, so each has its own remainder; an absence with
+  no reason is a hidden fact [RULED — IC-L1 beside S-52, Ruling 62 item 7, as L2-S42 applies it], and the two
+  masses were ruled on publishing everything [RULED — mass-and-status Ruling 1, D-295]. (added; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:06 (question 1); wording ratified there)
 - *Source class.* Derived. *Measured* for L3's model (L3-S14), UNESTABLISHED.
 - *Status.* Settled in form. **Open** in value (OQ-L3-11).
 - *Premise.* L3's decision given a reading depends on that reading and the evidence only. **False-
@@ -1475,8 +1498,11 @@ mass given L2's principal reading and its marginal mass.**
   Since L2 publishes no intermediate quantity (L2-S45), it stays unexpressed.
 - *Falsifier.* CODE. **Observable:** published phrase rivals with both masses. **Decision rule:**
   falsified if the principal phrase reading is not the best given L2's principal reading; if the
-  marginal differs from the stated sum; or if either mass is missing. **Not falsified by:** a rival's
-  marginal mass exceeding the principal's.
+  marginal differs from the stated sum; or if either mass is missing; or if either mass
+  lacks its unaccounted remainder, or if the published masses of either form and its remainder do not sum to one.
+  (added; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:06 (question 1); wording ratified there) **Not falsified by:** a rival's
+  marginal mass exceeding the principal's. **Not falsified by:** a remainder of zero for the masses given L2's
+  principal reading where L3 withholds no rival. (added; records/cowork/rulings/cowork_rulings_log.md, 2026-12-15, 17:06 (question 1); wording ratified there)
 - *Ruled (records/cowork/rulings/cowork_rulings_2026_11_03_l3_mass_and_status_sitting.md, Ruling 2).* Stands as derived.
   > L3-S35 as derived and in the form of Ruling 1 (both masses per rival), its principal the best L3 reading given L2's principal reading (charter line 532).
 - *Beside L3-S35 (records/cowork/rulings/cowork_rulings_2026_11_03_l3_mass_and_status_sitting.md, Ruling 1).*
