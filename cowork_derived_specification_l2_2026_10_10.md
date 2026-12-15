@@ -591,7 +591,7 @@ reading a boundary there. No metric level forbids a boundary. The term reads the
 as L1 publishes them. Its weights are fitted per class, and none is set here.**
 - *Defense.* Harmonic change was counted at 71.5% of beats at the level above the tactus, 22.3% at the
   tactus and 2.4% at the level below [FACT (relayed, 08) — Temperley 2009, Table 1, p. 6; the charter
-  carries the same figures, RULED]. The lowest figure is small but not zero, so a rule forbidding
+  carries the same values, RULED]. The lowest value is small but not zero, so a rule forbidding
   sub-tactus boundaries would exclude real changes. The paper that imposes exactly that restriction
   states its cost as "only a small loss of accuracy" and gives no value [FACT (relayed, 08) —
   Temperley 2009, p. 7]. A fixed coarse grid "results in a somewhat overanalyzed labeling" when refined
@@ -905,7 +905,7 @@ read a global pitch-class profile of the span.**
   "current diatonic pitch set" alone named the reference tonality on 67.3% of beats of a Mozart corpus,
   against 50.0% for "no modulation" [FACT (relayed, 08) — Feisthauer et al. 2020, pp. 324–325, Table 2;
   that system fitted its three weights on the same 38 movements it reports, by its own statement, so
-  the figure is not a held-out figure]. Choice of profile changes a reading materially, and one whole
+  the value is not a held-out value]. Choice of profile changes a reading materially, and one whole
   piece is read wrong under one profile and right under another [FACT (relayed, 08) — Sapp 2005,
   §examples]. Reading the proposed chords is what the joint decision is for [RULED — charter, DP-B;
   the measured cost of separating tonality from chord is 4.6 points on tonality and 1.8 on chord in the
@@ -1382,7 +1382,7 @@ reading, not a fixed grid.**
   Cwitkowitz & Duan 2023, eq. 3]. The second states it as "segment-level scores that are dependent only
   on the current and the previous segments". Removing the semi-Markov decode was the largest loss of
   any component in the one published ablation (root −0.012, quality −0.028, under-segmentation −0.044)
-  [FACT (relayed, 08) — Yang, Cwitkowitz & Duan 2023, Table 2; single figures, no spread reported].
+  [FACT (relayed, 08) — Yang, Cwitkowitz & Duan 2023, Table 2; single values, no spread reported].
 - *Source class.* Derived (inside the charter's DP-C).
 - *Status.* Settled.
 - *Premise.* Pairwise dependence between adjacent spans is enough. **False-negative path:** longer

@@ -1028,7 +1028,7 @@ subdivision that aligns with no halving) receives the class *off-grid*, ranked b
   FACT — Temperley 2009 p. 7]. The charter's own evidence that this class carries information is stated
   over exactly three levels: harmonic change at 71.5% of the beats at the level above the tactus,
   22.3% at the tactus, 2.4% at the level below [FACT — Temperley 2009 Table 1, p. 5, fetched; the
-  charter carries the same figures after its 2026-08-31 correction]. Publishing the period beside
+  charter carries the same values after its 2026-08-31 correction]. Publishing the period beside
   the rank is needed because a rank-1 class in 3/4 (the beat) and in 4/4 (the half-bar) are not the
   same thing; a consumer comparing scores needs the period. *Off-grid* rather than "nearest level":
   rounding would assert a beat the notation does not write.

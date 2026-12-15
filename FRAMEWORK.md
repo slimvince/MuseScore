@@ -529,7 +529,7 @@ metrical-accent features from a segmental analyser costs about six points of F-m
 Ruling 2 of `records/cowork/rulings/cowork_rulings_2026_08_31_decision_surface_sitting.md` §3a, Option A — correct
 minimally. **THE FORMER WORDING WAS:** *"harmonic change was counted at 71.5% of tactus beats
 against 2.4% of the lowest metrical level"*. *Why it was corrected:* the primary-source reading pass
-read Temperley 2009 at the object and returned a DIVERGES verdict on this figure, written up at
+read Temperley 2009 at the object and returned a DIVERGES verdict on this value, written up at
 `reading_pass/stop_v4_divergence_2026_08_30.md` and decided at
 `ratification_surfaces/cowork_v4_divergence_surface_2026_08_31.md`. Both numbers are at the primary,
 but its Table 1 attaches 71.5% to the level ABOVE the tactus, the tactus row itself reads 22.3%, and
@@ -1137,7 +1137,7 @@ later system in that lineage adds machinery to undo the separation:** re-fusing 
 into one joint label before combining with tonality and figure; a learned reconciliation pass over all
 heads, raising the Roman numeral from .462 to .491; attention across every head's outputs, .503 to .516;
 conditioning the degree head on the tonality, raising degree accuracy from .762 to .859. [FACT — every
-figure reported by the paper named.] **That literature is strong evidence about what an analysis must
+value reported by the paper named.] **That literature is strong evidence about what an analysis must
 PUBLISH and evidence against dividing the DECIDING along the same lines.**
 
 - Research. Our current method rules otherwise, unmeasured: P-GNN0 (b), L2-05 (b). Alternative path or building block: L2-17. Measurement input: N-196.
@@ -1196,7 +1196,7 @@ seven error classes the 26% does not cover, the authors attribute two to tonal c
 structural voice leading, and for the other five they name beat information, a two-pass relabeling,
 the answer key itself and performed timing. **Second, the measurement's own conditions were absent**
 (that extract's §5.1, which records the segmentation as taken from the answer key): the errors were
-counted under given boundaries, so the figure bears on labeling and not on what a segmenter of that
+counted under given boundaries, so the value bears on labeling and not on what a segmenter of that
 design produces — which is the question this design point decides. **The replacement text was
 checked at the paper's printed pages 31–35, at the page images, by the writing side on 2026-09-20**,
 on the user's ruling of that date that the check be made there, recorded at
@@ -1341,7 +1341,7 @@ record states that which governs is not settled. Appendix A item 3.)*
 
 **Correctness first, at a stated width.** Every claim about how well the analysis does is bounded by
 three things this document treats as standing: the ground-truth ceiling is unmeasured for this
-repertoire and no published figure exists to cite (C-7); a rule that admits candidates to the search
+repertoire and no published value exists to cite (C-7); a rule that admits candidates to the search
 bounds every ceiling claim, because a reading the search cannot reach cannot be found; and a fitted
 value is graded only on data that did not help fit it.
 
@@ -1434,7 +1434,7 @@ statement resting on one would be exactly the unestablished instrument C-7 forbi
 
 **R-1 — The ground-truth ceiling is unmeasured for this repertoire, and it gates.** No published study
 reports per-axis inter-annotator agreement for Roman-numeral or tonality annotation of Baroque and
-classical symbolic music. Every axis-level agreement figure this document cites comes from popular
+classical symbolic music. Every axis-level agreement value this document cites comes from popular
 music or from figured bass. **Until that quantity exists, no target for any axis can be stated as
 anything but provisional**, and a system measured above the unknown ceiling cannot be distinguished
 from a system fitted to one annotator.
@@ -1905,7 +1905,7 @@ rests on it.
   statements; ten risks; and this record, carrying fifteen agreements, eight differences and thirteen
   changes.
 - **Not measured:** time per statement; the share of design points needing a ruling expressed as a
-  rate rather than a count. **This is not a budget, and no figure here is an estimate of anything
+  rate rather than a count. **This is not a budget, and no value here is an estimate of anything
   future.**
 
 ---

@@ -95,7 +95,7 @@ override convenience.
     link is itself a ledger premise** (a structural proxy never stands in for a behavioral
     quantity unvalidated); (e) every **insulation claim** ("X cannot affect Y") must enumerate
     the false-negative path explicitly; (f) **no hand-transcribed measurement numbers** —
-    figures enter docs only via generated artifacts (the `manifest.json` pattern).
+    measured values enter docs only via generated artifacts (the `manifest.json` pattern).
     **★ WHAT A DESK SIMULATION'S TABLE VALUES ARE, AND WHAT THEY MAY NEVER BECOME (user-ratified
     2026-07-19).** Every table value a desk simulation under (c) uses is **PROVISIONAL** — declared
     before use, each labeled with its provenance class, and hand-declared stand-ins whose only job
@@ -117,17 +117,17 @@ override convenience.
     boot, its context, what reached it — is not checkable from outside that session, and is
     therefore declared, not established.
 19. **Unestablished instruments are FORBIDDEN (Class B).** An instrument, corpus, gate, or
-    recorded figure is trusted only after being *positively established* (oracle cross-check,
+    recorded value is trusted only after being *positively established* (oracle cross-check,
     derivation of what the measurement unit actually measures, reproduce-check) — never
     because it is merely unfalsified.
     The objects of this principle are the four it names and no others — a measurement tool, a
-    corpus, a gate, a recorded figure — and each is an inspectable, re-runnable artifact,
+    corpus, a gate, a recorded value — and each is an inspectable, re-runnable artifact,
     because each of the three establishment methods named here requires one. A session, a
     person or a conversation is never the object of a Class B demand.
 20. **Fit/evaluation separation.** No value is graded on data that helped fit it. Every fit
     event declares its held-out data (split or k-fold) and its capacity budget (parameter
     count, regularization, justified against corpus size) BEFORE fitting; the headline claim
-    is the held-out figure. A fitted-and-self-measured number is not established (#19).
+    is the held-out measured value. A fitted-and-self-measured number is not established (#19).
 21. **Ground truth is an instrument too.** The accuracy of ground truth is itself a measured
     quantity — per-axis annotator agreement, not an assumed binary (sharpens #9's "accurate").
     Every precision target and every "irreducible residual" verdict is interpreted against
@@ -205,7 +205,7 @@ override convenience.
     violate an end-state principle (e.g. #6, one path per concern, during a parallel build),
     the violation is declared, bounded, and pre-ratified with a retirement map — migration is
     a first-class state, never an undeclared exception.
-24. **Every reported figure carries its uncertainty.** Sampling noise on the measurement
+24. **Every reported value carries its uncertainty.** Sampling noise on the measurement
     corpus is quantified; a difference within the uncertainty is not a finding, and no
     decision rests on one. (The companion of #16: reproducibility bounds instrument error,
     this bounds sampling error.)

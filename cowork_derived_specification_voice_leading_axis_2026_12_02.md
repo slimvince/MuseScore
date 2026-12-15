@@ -539,7 +539,7 @@ added value are fitted only under the fit gates (#20), on this project's materia
   §3]; its three inputs are exactly what L1 publishes (MP-1); its output is graded, which the spine's
   rule that every fact carries its own mass needs [RULED — the charter, *NOT A LAYER*, first item]; and on row 2's
   corpus, where several methods were run side by side under one picker, LBDM's mean F1 was 0.63 against Grouper's
-  0.66 and IDyOM's 0.58 [FACT (page) — row 2, Table 1, folk melody, *k* chosen on the reported data]. That figure is off
+  0.66 and IDyOM's 0.58 [FACT (page) — row 2, Table 1, folk melody, *k* chosen on the reported data]. That value is off
   repertoire and fitted on its own data, so it supports only that LBDM is not a weak member of the class, not any
   accuracy here (#9, #20, #21). It is also the family the project's former phrase-boundary primitive used: a gap-dominant
   local-change profile per eligible voice [FACT — `cowork_phrase_boundary_design.md` §4.1, §4.3, read at its headings and

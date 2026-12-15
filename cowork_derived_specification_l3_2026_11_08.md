@@ -1078,7 +1078,7 @@ weight measured, UNESTABLISHED until then (sections record, Ruling 1 item (4)). 
   hard. A published thesis locates the medial caesura of sonata expositions correctly for half its
   corpus [FACT (relayed, 08) — Feisthauer 2021, ch. 6], and a published global-segmentation model on
   popular music reaches pairwise F1 near 0.6 [FACT (relayed, 08) — Lazzari 2023, Table 6.2]. The
-  domains differ and neither figure is a target here. Thematic parallelism is a computable relation
+  domains differ and neither value is a target here. Thematic parallelism is a computable relation
   over the notes that needs no tonality, chord or boundary as input. By IC-L1's test it is therefore an
   L1-kind item [RULED — IC-L1 S-51], and computing it at L3 from L0 would put an L1-kind fact in a
   second home. It was the want OQ-L3-5, now answered: L1 publishes it (thematic-parallelism record, Ruling 1). (was: "It is the want OQ-L3-5."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_thematic_parallelism_sitting.md, Ruling 1; staleness fix shown, records/cowork/rulings/cowork_rulings_2026_11_14_l3_application_release_statement_texts_fourth_sitting.md)
@@ -1399,7 +1399,7 @@ is fitted and established on held-out music. *Provisional* is carried by anythin
 weight, a stand-in value or a provisional input. Until L3-S14's fit exists, every L3 decision, and every
 fact read at a position an L3 decision fixes, is provisional.**
 - *Defense.* IC-L1's scheme distinguishes notated, computed and provisional, and forbids a consumer
-  from putting a provisional item under load [RULED — IC-L1 S-52]. An instrument or recorded figure is
+  from putting a provisional item under load [RULED — IC-L1 S-52]. An instrument or recorded value is
   trusted only after it is positively established [RULED — pack principle #19]. A view cannot be
   better established than what it reads [CONJECTURE — elementary: a function of an unestablished input
   is unestablished]. The cadence is read at a phrase end that L3 decides (L3-S15), so its status
