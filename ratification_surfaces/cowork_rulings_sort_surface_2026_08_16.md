@@ -484,7 +484,7 @@ recorded act.
 
 ### D-268 — A confidence attaches to a named decision, is compared only within its class and a declared frame, and keeps its identity downstream
 
-- **Recorded at:** `cowork_confidence_contract.md:36-48` · **status:** `live` · **group:** C
+- **Recorded at:** `cowork_confidence_contract.md:54-66` · **status:** `live` · **group:** C
 - **What the entry says the decision is:** Five rules of use. A confidence belongs to a named decision, never to a layer in general. At a layer boundary it is zero-to-one, class-declared and decision-named. A consumer may compare two confidences only within one class and one declared comparison frame. A carried-forward confidence keeps its source layer, decision and class, with no silent reinterpretation. An abstention means the decision's confidence is below that layer's declared bar - the same meaning everywhere, not a separate ad-hoc judgment.
 - **Decided by:** USER-RULED at the 2026-08-17 sitting — the rule returned this entry rather than guessing, and the user placed it at the 2026-08-17 rulings-sort sitting by the ruled criterion: an entry whose statement binds the SYSTEM (what the analysis is, does, or must satisfy) is DESIGN-INTENT; one whose statement binds the WORK (how we decide, verify, record, sequence) is IMPLEMENTATION-MANAGEMENT
 
@@ -514,13 +514,13 @@ recorded act.
 
 ### D-278 — The joint key-and-chord step is SHELVED - measured not to pay
 
-- **Recorded at:** `cowork_engage_arc_plan.md:108-117` · **status:** `shelved-with-evidence` · **group:** C
+- **Recorded at:** `cowork_engage_arc_plan.md:113-122` · **status:** `shelved-with-evidence` · **group:** C
 - **What the entry says the decision is:** The separate joint key-and-chord decision was measured before being built and does not pay: about a tenth of a percentage point net over roughly 6200 stretches, with harm at three quarters to nine tenths of the correction, an oracle ceiling under a percentage point, and a firing rate of 1.4 per cent. The cause is that the carried alternative keys are siblings within one collection, so the chord is almost always stable across them. It drops off the build inventory. DEPRECATION MADE EXPLICIT (user, 2026-08-02): the shelved step's subject is deprecated legacy-era machinery, to be entirely discarded with the legacy path at the retirement map; the shelving binds that class only and does not bear on the joint estimator (D-001), a different mechanism class.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
 ### D-279 — The Stage-3 entry gate - seven conditions before any engagement wiring reaches production
 
-- **Recorded at:** `cowork_engage_arc_plan.md:69-72` · **status:** `live` · **group:** T
+- **Recorded at:** `cowork_engage_arc_plan.md:74-77` · **status:** `live` · **group:** T
 - **What the entry says the decision is:** Before the rebuilt path's wiring can reach production, seven conditions hold: the two measured-harmful mechanisms are defused or provably bypassed; the go/no-go measurement runs under the full Premise Gate with its measurement tool established first; the pedal reader waits on its underpowered premise being settled; the confidence-commensurability premise owes a ledger and a desk simulation before any threshold is fitted; the fit surface is completed; the Jazz preset's validation status is declared honestly; and no step opens until every layer it depends on has passed its audit.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
@@ -1552,7 +1552,7 @@ recorded act.
 
 ### D-601 — Before any constant that would make two differently-scaled confidences comparable is fitted, the premise that a fitted constant CAN do so must itself pass a premise ledger and a desk simulation
 
-- **Recorded at:** `cowork_confidence_contract.md:89-101` · **status:** `live` · **group:** C
+- **Recorded at:** `cowork_confidence_contract.md:107-119` · **status:** `live` · **group:** C
 - **What the entry says the decision is:** Two confidence numbers in the program are on different scales — one runs from zero to one, the other is an unbounded total — and a comparison between them treats them as the same kind of quantity. Fitting a conversion factor is not allowed to be the first move: the assumption that any single factor could make the two comparable has to be written down as a premise and traced by hand first, because the one attempt at such a calibration did not behave monotonically.
 - **Decided by:** the authored word recognizers, over the decisions register's own restatement — the entry's own title and plain restatement carry the subject of the analysis and nothing of the working process
 
