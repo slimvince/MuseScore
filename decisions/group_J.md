@@ -163,7 +163,7 @@ computational prior** — a defensible, **low-risk SOFT prior / tie-breaker** fo
 > comparable validated rule set. What DOES transfer is named rather than assumed: the **gap cue**
 > generalizes cleanly, because a phrase boundary in polyphony is a near-simultaneous rest or long note
 > across all voices — which is what makes chorale texture an unusually favourable case and is a reason
-> to distrust a figure measured only there. (This bounds what the primitive whose contract is
+> to distrust a value measured only there. (This bounds what the primitive whose contract is
 > delegated two paragraphs above may claim; it does not change what that contract specifies.)
 
 **In plain words.** Almost all published work on finding phrase endings is about single melodic lines. Our music has several lines at once, and nothing comparable has been established for that case. So carrying the single-line cues over to several voices is our own engineering and has to be checked against our own annotated music; it may not be presented as established method.

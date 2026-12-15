@@ -255,7 +255,7 @@
 >     link is itself a ledger premise** (a structural proxy never stands in for a behavioral
 >     quantity unvalidated); (e) every **insulation claim** ("X cannot affect Y") must enumerate
 >     the false-negative path explicitly; (f) **no hand-transcribed measurement numbers** —
->     figures enter docs only via generated artifacts (the `manifest.json` pattern).
+>     measured values enter docs only via generated artifacts (the `manifest.json` pattern).
 
 **In plain words.** Before anything that affects the analysis is built or even probed: every load-bearing causal claim is written down and labelled as an established fact, a published theory, or an assumption; every assumption gets a written numerical prediction BEFORE anything is measured; the mechanism is traced by hand through three to five real failing cases, asking first whether it fires at all and only then what it changes; any stand-in quantity must itself be justified; any claim that one thing cannot affect another must name how it could; and no number enters a document by being typed in by hand.
 
@@ -289,11 +289,11 @@
 ### D-182 — #19 - an unestablished measurement tool is forbidden (Class B)
 
 > 19. **Unestablished instruments are FORBIDDEN (Class B).** An instrument, corpus, gate, or
->     recorded figure is trusted only after being *positively established* (oracle cross-check,
+>     recorded value is trusted only after being *positively established* (oracle cross-check,
 >     derivation of what the measurement unit actually measures, reproduce-check) — never
 >     because it is merely unfalsified.
 >     The objects of this principle are the four it names and no others — a measurement tool, a
->     corpus, a gate, a recorded figure — and each is an inspectable, re-runnable artifact,
+>     corpus, a gate, a recorded value — and each is an inspectable, re-runnable artifact,
 >     because each of the three establishment methods named here requires one. A session, a
 >     person or a conversation is never the object of a Class B demand.
 
@@ -312,7 +312,7 @@
 > 20. **Fit/evaluation separation.** No value is graded on data that helped fit it. Every fit
 >     event declares its held-out data (split or k-fold) and its capacity budget (parameter
 >     count, regularization, justified against corpus size) BEFORE fitting; the headline claim
->     is the held-out figure. A fitted-and-self-measured number is not established (#19).
+>     is the held-out measured value. A fitted-and-self-measured number is not established (#19).
 
 **In plain words.** No number is graded on the same music that helped choose it. Before any fitting, the held-back music and the budget of how many free values may be fitted are declared; the headline figure is always the one measured on the held-back music.
 
@@ -379,7 +379,7 @@
 
 ### D-187 — #24 - every reported figure carries its uncertainty
 
-> 24. **Every reported figure carries its uncertainty.** Sampling noise on the measurement
+> 24. **Every reported value carries its uncertainty.** Sampling noise on the measurement
 >     corpus is quantified; a difference within the uncertainty is not a finding, and no
 >     decision rests on one. (The companion of #16: reproducibility bounds instrument error,
 >     this bounds sampling error.)
@@ -471,7 +471,7 @@
 
 **Status.** LIVE · decided 2026-07-28 · ratified by user
 
-**Home.** `docs/rules/conventions.md:255-257`  — a decision about how the work is done, not about the system; this is its correct home.
+**Home.** `docs/rules/conventions.md:262-264`  — a decision about how the work is done, not about the system; this is its correct home.
 
 **Provenance.** Re-homed 2026-08-02 (the phase-1 specification-completion pass): formerly recorded only at cowork_handoff.md (the user's rulings at the analysis-cost session, 2026-07-28), a session handoff block that ages into an archive outside the session-start read. It corrects a Cowork misreading of 'implementation efficiency is not very relevant', which meant BUILD effort, not runtime. OPEN_ITEMS OI-240 closes on this move
 
@@ -517,7 +517,7 @@
 
 **Status.** LIVE · decided 2026-07-28 · ratified by user
 
-**Home.** `docs/rules/conventions.md:265-267`  — a decision about how the work is done, not about the system; this is its correct home.
+**Home.** `docs/rules/conventions.md:272-274`  — a decision about how the work is done, not about the system; this is its correct home.
 
 **Provenance.** Re-homed 2026-08-02 (the phase-1 specification-completion pass): formerly recorded only at cowork_handoff.md, the user's ruling at the OI-199 pass-2 session, 2026-07-28. Homed beside #8 in CLAUDE.md because it is a ruling about what #8 permits; what the admission rule IS, and that it has no specified form, is in the estimator's own specification (D-098) and at OPEN_ITEMS OI-226. Cross-read with STATUS.md's earlier note that the classification 'is the user's to settle' - this row records that it was settled. OPEN_ITEMS OI-240 closes on this move
 
@@ -533,7 +533,7 @@
 
 **Status.** LIVE · decided 2026-07-28 · ratified by user
 
-**Home.** `docs/rules/conventions.md:276-278`  — a decision about how the work is done, not about the system; this is its correct home.
+**Home.** `docs/rules/conventions.md:283-285`  — a decision about how the work is done, not about the system; this is its correct home.
 
 **Provenance.** Re-homed 2026-08-02 (the phase-1 specification-completion pass): formerly recorded only at cowork_handoff.md, recorded at the OI-199 pass-2 session, 2026-07-28. OPEN_ITEMS OI-240 closes on this move
 
@@ -586,7 +586,7 @@
 
 **Entry ratified.** 2026-08-02 · by user
 
-**Home.** `cowork_engage_arc_plan.md:102-107`  — a decision about how the work is done, not about the system; this is its correct home.
+**Home.** `cowork_engage_arc_plan.md:107-112`  — a decision about how the work is done, not about the system; this is its correct home.
 
 **Provenance.** cowork_engage_arc_plan.md:3 records the user's ratification of this plan, dated 2026-07-07; the gate at :97-102, amended 2026-07-10 to become the middle stage of the Premise-Gate funnel (:128-130). The CLAUDE.md principles provenance paragraph names this gate, in this file, as a companion standing rule; register entry D-189 records the funnel it sits in. Found by the phase-1d enumeration wave, 2026-08-02. ★ RATIFIED (user, 2026-08-02, the phase-1d queue).
 
