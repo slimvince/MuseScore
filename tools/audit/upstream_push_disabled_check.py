@@ -14,10 +14,12 @@ and the TEST of it enter the record while the setting itself stays local.
 
 WHAT IT CHECKS.  It reads the repository's own `.git/config` as a file and finds the section of
 the remote named `upstream`, written either `[remote "upstream"]` or `[remote.upstream]`.  It
-passes only when that section exists, holds at least one `pushurl` entry (the key is matched
-without regard to letter case, as git matches it), and every `pushurl` value is exactly
+passes only when that section exists, holds at least one `pushurl` entry (the lookup key is
+matched without regard to letter case, as git matches it), and every `pushurl` value is exactly
 `disabled` once surrounding quotes and a trailing comment are removed.  Git pushes to every
-`pushurl` a remote carries, so one real address among several fails the check.
+`pushurl` a remote carries, so one real address among several fails the check.  An entry written
+on a section's header line, after its closing bracket, is read as an entry of that section, as
+git reads it.
 
 WHAT IT CANNOT SEE, stated rather than guessed.
   * Configuration outside that file: the user-level and system-level git configuration, and any
@@ -117,7 +119,10 @@ def main(argv: list[str]) -> int:
                 includes.append(s)
             if current == ("remote", REMOTE):
                 found_section = True
-            continue
+            # Git reads an entry written after the header's closing bracket as an entry of that section.
+            s = s[HEADER.match(s).end():].strip()
+            if not s or s[0] in ";#":
+                continue
         if current != ("remote", REMOTE):
             continue
         key, sep, raw = s.partition("=")

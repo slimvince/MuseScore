@@ -85,7 +85,7 @@ QUALIFIERS = {
     "score": {"candidate", "content", "total"},
     "key": {"map", "cache", "lookup"},
     "mode": {"operating"},
-    "register": {"open-items"},
+    "register": {"open-items", "decisions", "citation"},
 }
 # ... and as the word directly after it.
 QUALIFIERS_AFTER = {"dynamic": {"programming"}}

@@ -117,6 +117,9 @@ population: it is re-imported on every run and reconciled with the graded set in
 
 THE STOPS:
   * a flagged class the committed inventory does not carry STOPS the tool;
+  * a member of the live population whose base name the tracked tree at the measured commit does
+    not carry STOPS it — it cannot be measured at that commit, and is named rather than met as a
+    `KeyError`;
   * a flagged class the inventory publishes no members for STOPS it — the member list cannot be
     derived, and nothing here is hand-listed;
   * a candidacy with no authored condition record, or a condition record naming a candidacy the
@@ -1132,6 +1135,14 @@ def build(commit: str) -> dict:
 
     # ── the ruled reading's kind derivation, over exactly the callers this run found ─────────────
     tracked = set(tree_paths(commit))
+    # A member of the live population whose base name the tracked tree at the measured commit does
+    # not carry cannot be measured there; it is a STOP, never a KeyError further down.
+    tracked_bases = {posixpath.basename(p) for p in tracked}
+    absent = sorted(p for p in every_member if posixpath.basename(p) not in tracked_bases)
+    if absent:
+        raise Stop(f"{len(absent)} member(s) of the live population have no base name in the tracked "
+                   f"tree at {commit}, so they cannot be measured there; measure again with --at at a "
+                   "commit that carries them:\n  " + "\n  ".join(absent))
     facts = parse_python_sources(commit, sorted(tracked))
     enumerating, ambiguous, written_by = generator_status(facts)
     enumerator_artifacts = {a for p in enumerating for a in facts[p].writes}
