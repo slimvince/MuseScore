@@ -1,0 +1,708 @@
+F0001 number      judgment                     CLAUDE.md:68 [[figures]] enter docs only via generated artifacts (the
+F0002 number      judgment                     CLAUDE.md:76 recorded [[figure]] is trusted only after being *positively esta
+F0003 number      judgment                     CLAUDE.md:80 corpus, a gate, a recorded [[figure]] — and each is an inspectable, re-runnable ar
+F0004 number      judgment                     CLAUDE.md:86 is the held-out [[figure]]. A fitted-and-self-measured number is not es
+F0005 number      judgment                     CLAUDE.md:101 24. **Every reported [[figure]] carries its uncertainty.** Sampling noise on
+F0006 number      judgment                     ARCHITECTURE.md:1311 subset; the [[figures]] live in the committed evidence `docs/p3_gran
+F0007 number      judgment                     ARCHITECTURE.md:1623 to distrust a [[figure]] measured only there. (This bounds what the p
+F0008 number      judgment                     ARCHITECTURE.md:2184 > remainder is brief enough for either reading to be defensible. **No [[figure]] is carried here** —
+F0009 number      judgment                     ARCHITECTURE.md:2392 > **Re-baselined 2026-06-13 (corrected GT parser).** The [[figures]] in this paragraph are the
+F0010 number      judgment                     ARCHITECTURE.md:2397 > identity sets, which this paragraph's pre-delta [[figures]] and Default-swap detail do not reflect)* — a
+F0011 number      judgment                     ARCHITECTURE.md:2399 gitimate ambiguity). The `30/14` `analyze_inversion_errors` three-way [[figure]]
+F0012 number      judgment                     ARCHITECTURE.md:2773 0.0% (WIR structural, 2026-04-09; supersedes 83.7% onset-only/music21 [[figure]])** |
+F0013 number      judgment                     ARCHITECTURE.md:2859 0.0% (WIR structural, 2026-04-09; supersedes 83.7% onset-only/music21 [[figure]]) | **50.0% (WIR structural, 2026-04-09; supe
+F0014 number      judgment                     ARCHITECTURE.md:2859 0.0% (WIR structural, 2026-04-09; supersedes 83.7% onset-only/music21 [[figure]])** |
+F0015 musical     R-FB                         ARCHITECTURE.md:3884 ("IM7"), [[figured]] bass (for baroque contexts — see note below)
+F0016 musical     R-FB                         ARCHITECTURE.md:3893 #### Note on [[figured]] bass
+F0017 musical     R-FB                         ARCHITECTURE.md:3895 [[Figured]] bass (basso continuo) is interval notation a
+F0018 musical     R-FB                         ARCHITECTURE.md:3908 is not required.  Importantly, [[figured]] bass annotates *all* sounding pitches includ
+F0019 musical     R-FB                         ARCHITECTURE.md:3914 [[Figured]] bass generation is feasible with the current
+F0020 number      judgment (lines before read) ARCHITECTURE.md:4564 comparable to this [[figure]].
+F0021 verb        judgment                     ARCHITECTURE.md:7408 the user preference (§11.2a).  The analysis engine [[figures]] out the harmonic context
+F0022 number      judgment                     ARCHITECTURE.md:7784 the most diagnostically meaningful [[figure]], counting cases where root pitch class and
+F0023 number      judgment                     ARCHITECTURE.md:7830 The 75–80% [[figure]] on complete voicings vs 64.6% weighted corpu
+F0024 number      judgment                     ARCHITECTURE.md:7830 The 75–80% figure on complete voicings vs 64.6% weighted corpus [[figure]] reflects the
+F0025 number      judgment                     ARCHITECTURE.md:7832 bass notes and complete chord voicings are present. Both [[figures]] are cited in the RFC
+F0026 musical     R-FB                         ARCHITECTURE.md:7951 UI, natural language instruction, education mode, [[figured]] bass input and output,
+F0027 number      judgment                     ARCHITECTURE.md:8264 ly (harmonic summary vs as-written), and the Mozart 26.7% direct-DCML [[figure]] is explicitly marked as a thin-texture/non-c
+F0028 number      judgment                     ARCHITECTURE.md:8264 eference is corrected to the current 26.7% direct-DCML root-agreement [[figure]]; previous: 3.19 — `batch_analyze` now skips
+F0029 number      judgment                     ARCHITECTURE.md:8264 ructural (2026-04-09), superseding the older 83.7% onset-only/music21 [[figure]]; previous: 3.4 — §4.1c batch classical path
+F0030 word-named  judgment                     docs/rules/conventions.md:55 eat* (to defeat vs the pulse), *scale* (to scale vs the collection), *[[figure]]* (a reported
+F0031 word-named  judgment                     docs/rules/conventions.md:56 [[figure]] vs figuration), *interval* (confidence inter   NOTE: the convention's own gloss of the number sense ('a reported figure'), inside the word's entry
+F0032 word-named  judgment (fresh reader)      docs/rules/conventions.md:56 figure vs [[figuration]]), *interval* (confidence interval vs pitch i
+F0033 word-named  judgment                     docs/rules/conventions.md:71 *uncertainty range*), *[[figure]]* (figuration; the other is *number* / *value
+F0034 word-named  judgment (fresh reader)      docs/rules/conventions.md:71 *uncertainty range*), *figure* ([[figuration]]; the other is *number* / *value*), *resoluti
+F0035 number      judgment                     docs/rules/gate_and_preset_policy.md:30 d** (#17f): `tools/robust_stop_restamp.py` regenerates every recorded [[figure]] from the
+F0036 number      judgment (lines before read) docs/rules/gate_and_preset_policy.md:73 ports **less damage than a reader or listener would see**, and a root [[figure]]
+F0037 number      judgment                     docs/rules/gate_and_preset_policy.md:78 itten HERE rather than only at its own home:* this block is where the [[figures]] it qualifies are
+F0038 number      judgment                     docs/rules/gate_and_preset_policy.md:79 the same act was performed for the four grading conventions below — a [[figure]] and the
+F0039 number      judgment                     docs/rules/gate_and_preset_policy.md:256 [[figures]] contain is READ; neither moves a value in th
+F0040 number      judgment                     docs/rules/gate_and_preset_policy.md:344 WiR + git-unchanged key-path code cannot move the [[figure]]. The earlier-recorded 2.2e key column
+F0041 number      judgment                     docs/rules/guiding_principles.md:98 [[figures]] enter docs only via generated artifacts (the
+F0042 number      judgment                     docs/rules/guiding_principles.md:120 recorded [[figure]] is trusted only after being *positively esta
+F0043 number      judgment                     docs/rules/guiding_principles.md:124 corpus, a gate, a recorded [[figure]] — and each is an inspectable, re-runnable ar
+F0044 number      judgment                     docs/rules/guiding_principles.md:130 is the held-out [[figure]]. A fitted-and-self-measured number is not es
+F0045 number      judgment                     docs/rules/guiding_principles.md:208 24. **Every reported [[figure]] carries its uncertainty.** Sampling noise on
+F0046 musical     judgment                     FRAMEWORK.md:99 | **[[Figure]]** | A chord's inversion, written in the figu
+F0047 musical     R-FB                         FRAMEWORK.md:99 | **Figure** | A chord's inversion, written in the [[figured]]-bass manner the ground truth uses. |
+F0048 musical     judgment                     FRAMEWORK.md:100 | **Roman numeral** | Degree, quality, [[figure]] and applied target together, read against a
+F0049 musical     judgment                     FRAMEWORK.md:232 Per harmonic span: the tonality; the chord as degree, quality, [[figure]] and applied target; the
+F0050 musical     R-FB                         FRAMEWORK.md:235 grouping, the chord symbols as a derived view, the [[figured]] bass, the harmonic rhythm, the modal counts
+F0051 musical     judgment                     FRAMEWORK.md:247 S:** *"Per harmonic span: the tonality; the chord as degree, quality, [[figure]] and applied target; the
+F0052 musical     R-FB                         FRAMEWORK.md:249 phrase and section grouping, the chord symbols as a derived view, the [[figured]] bass, and the
+F0053 musical     judgment                     FRAMEWORK.md:313 common cadential [[figure]] in m4. If G♯ is an incomplete neighbor, it i
+F0054 musical     R-FB                         FRAMEWORK.md:349 and section grouping, chord symbols, [[figured]] bass, harmonic rhythm. A later fact that con
+F0055 musical     R-FB                         FRAMEWORK.md:414 [[figured]]-bass record);
+F0056 musical     judgment                     FRAMEWORK.md:445 mended:* the ruling's ground as put — towards the objective (#4), the [[figure]] term gets its evidence at
+F0057 musical     R-FB                         FRAMEWORK.md:470 tervals** above its lowest sounding pitch (Ruling 1 of the 2026-11-03 [[figured]]-bass
+F0058 number      judgment (lines before read) FRAMEWORK.md:532 Temperley 2009 at the object and returned a DIVERGES verdict on this [[figure]], written up at
+F0059 musical     judgment                     FRAMEWORK.md:568 - per span, the **chord** as degree, quality, [[figure]] and applied target, read against that tonali
+F0060 musical     R-FB                         FRAMEWORK.md:643 **[[figured]] bass**; the **harmonic rhythm**; the **form-
+F0061 musical     R-FB                         FRAMEWORK.md:661 **chord symbol** — root pitch class, quality and bass note; the **[[figured]] bass**; the **harmonic rhythm**."*
+F0062 musical     R-FB                         FRAMEWORK.md:674 **[[figured]] bass**; the **harmonic rhythm**; the **form-
+F0063 musical     judgment                     FRAMEWORK.md:902 **6.8 A contradiction found downstream.** A cadential [[figure]] at L3 makes no sense against the chords
+F0064 musical     judgment                     FRAMEWORK.md:1091 disagreement about decisions — is this a chord, which [[figure]], which tonality [FACT]; the ledger's
+F0065 musical     judgment                     FRAMEWORK.md:1130 decider, a [[figure]] decider)?**
+F0066 musical     judgment                     FRAMEWORK.md:1137 into one joint label before combining with tonality and [[figure]]; a learned reconciliation pass over all
+F0067 number      judgment (lines before read) FRAMEWORK.md:1140 [[figure]] reported by the paper named.] **That literat
+F0068 publication judgment                     FRAMEWORK.md:1179 percentage is the value printed in [[Figure]] 8, in small numerals.]
+F0069 number      judgment                     FRAMEWORK.md:1199 counted under given boundaries, so the [[figure]] bears on labeling and not on what a segmente
+F0070 number      judgment                     FRAMEWORK.md:1344 repertoire and no published [[figure]] exists to cite (C-7); a rule that admits can
+F0071 number      judgment                     FRAMEWORK.md:1437 classical symbolic music. Every axis-level agreement [[figure]] this document cites comes from popular
+F0072 musical     R-FB                         FRAMEWORK.md:1438 music or from [[figured]] bass. **Until that quantity exists, no targe
+F0073 musical     judgment                     FRAMEWORK.md:1757 quality, [[figure]] and applied target are what that settlement
+F0074 number      judgment                     FRAMEWORK.md:1908 rate rather than a count. **This is not a budget, and no [[figure]] here is an estimate of anything
+F0075 musical     judgment                     FRAMEWORK.md:1990 | **[[Figure]]** | The inversion of a chord, written in the
+F0076 musical     R-FB                         FRAMEWORK.md:1990 | **Figure** | The inversion of a chord, written in the [[figured]]-bass manner the ground truth uses. |
+F0077 musical     judgment                     FRAMEWORK.md:1991 | **Roman numeral** | Degree, quality, [[figure]] and applied target together, read against a
+F0078 musical     judgment                     FRAMEWORK.md:2026 **A chord is written relative to that tonality**, as degree, quality, [[figure]] and applied target
+F0079 musical     judgment                     FRAMEWORK.md:2043 003`, the note above m4, quoted whole:] *"reasonably common cadential [[figure]] in m4. If G♯ is an
+F0080 musical     judgment                     FRAMEWORK.md:2065 independent readers; the chord-tone question, the [[figure]], the presence of a seventh and the
+F0081 musical     R-FB                         FRAMEWORK.md:2075 subjective"**. The Bach chorale [[figured]]-bass work finds Bach himself inconsistent wi
+F0082 musical     judgment (lines before read) FRAMEWORK.md:2076 [[figures]], and reports that a rule-based labeller matc   NOTE: Bach's thoroughbass figures (FRAMEWORK.md lines 2075 to 2076)
+F0083 musical     judgment                     FRAMEWORK.md:2076 figures, and reports that a rule-based labeller matches his [[figures]] exactly 3% of the time and 85.3%   NOTE: Bach's thoroughbass figures (FRAMEWORK.md lines 2075 to 2076)
+F0084 number      judgment                     FRAMEWORK.md:2081 **And no such [[figure]] exists for this repertoire.** [FACT — record
+F0085 number      judgment                     FRAMEWORK.md:2084 symbolic music. Every agreement [[figure]] quoted above is from popular music or from f
+F0086 musical     R-FB                         FRAMEWORK.md:2084 ic. Every agreement figure quoted above is from popular music or from [[figured]] bass.
+F0087 musical     judgment                     FRAMEWORK.md:2128 ublished field — a tonality layer, a degree layer, a quality layer, a [[figure]] layer.**
+F0088 musical     judgment                     FRAMEWORK.md:2140 joint label before combining with tonality and [[figure]]; ChordGNN adds a learned reconciliation pass
+F0089 number      judgment                     FRAMEWORK.md:2145 the DECIDING along the same lines.** [FACT: every [[figure]] in this paragraph is reported by the paper
+F0090 musical     judgment                     FRAMEWORK.md:2148 y time scale — global tonality, then local tonality, then chord, then [[figure]].**
+F0091 musical     judgment                     FRAMEWORK.md:2283 - per span, the **chord** as degree, quality, [[figure]] and applied target, read against that tonali
+F0092 musical     R-FB                         FRAMEWORK.md:2310 the degree and is therefore a derivation, not a decision; the **[[figured]] bass**; the **harmonic
+F0093 musical     judgment                     FRAMEWORK.md:2385 which [[figure]], which tonality [FACT]; the ledger's admitte
+F0094 musical     judgment                     FRAMEWORK.md:2490 revise it. Where L3's own evidence contradicts it — a cadential [[figure]] that makes no sense against
+F0095 musical     judgment                     FRAMEWORK.md:2498 Where a decision is one of the axes the world does not agree on — the [[figure]], the seventh, the
+F0096 number      judgment                     FRAMEWORK.md:2500 its confidence.** [Ground: the agreement [[figures]] at §S2; and Koops's finding that systems sco
+F0097 number      judgment                     FRAMEWORK.md:2560 The ground-truth ceiling.** No published per-axis annotator-agreement [[figure]] exists for this
+F0098 musical     judgment                     FRAMEWORK.md:2561 axis-level agreement number in this draft comes from popular music or [[figured]]
+F0099 musical     R-FB                         FRAMEWORK.md:2579 on the [[figured]]-bass work. The reachability report's coverag
+F0100 number      judgment                     FRAMEWORK.md:2611 than a count. **This is not a budget and no [[figure]] here is an estimate of anything future.**
+F0101 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:80 bass note, which L3 publishes, read off the [[figure]] L2 decides, and names no L1 object (Rulings
+F0102 musical     R-FB                         cowork_derived_specification_l0_l1_2026_09_03.md:218 composer's own [[figured]] bass under a continuo part is on the page an
+F0103 musical     R-FB                         cowork_derived_specification_l0_l1_2026_09_03.md:406 **S-8. [[Figured]] bass and chord symbols written by the compos
+F0104 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:408 - *Defense.* They pass S-1 (i) and fail (ii): a [[figure]] is the composer's harmonic claim about the
+F0105 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:410 read a composer's [[figures]] as input would be consuming a decision, whic
+F0106 word-named  judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:411 They are carried beside L0 as annotation of a named kind ("composer's [[figures]]"),
+F0107 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:418 and the [[figures]] are the only record of it; the analysis then
+F0108 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:420 UAL — a modelling premise; falsified only by a ruling that composer's [[figures]] are
+F0109 number      judgment (lines before read) cowork_derived_specification_l0_l1_2026_09_03.md:1031 charter carries the same [[figures]] after its 2026-08-31 correction]. Publishing
+F0110 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:1282 publishes, read off the [[figure]] L2 decides.** (was: "The word *bass* is rese
+F0111 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:1314 t L3" become "the chord's bass note, which L3 publishes, read off the [[figure]] L2 decides",
+F0112 publication judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:1430 harmonic rhythm"* [FACT — extract, §2.1, §2.3, [[Figure]] 3]. That per-corpus choice is itself evidenc
+F0113 musical     R-FB                         cowork_derived_specification_l0_l1_2026_09_03.md:1491 (Ruling 1 of the 2026-11-03 [[figured]]-bass record, OQ-L3-7); the span's two edges
+F0114 musical     R-FB                         cowork_derived_specification_l0_l1_2026_09_03.md:1781 - **OQ-16 ★ (L0; S-8).** *Question:* are a composer's own [[figured]]-bass figures input to the analysis
+F0115 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:1781 **OQ-16 ★ (L0; S-8).** *Question:* are a composer's own figured-bass [[figures]] input to the analysis
+F0116 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:1783 *ANSWERED (Ruling 67, §3bv):** S-8 ratified as derived — a composer's [[figures]] are annotation of a
+F0117 word-named  judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:1784 named kind, *composer's [[figures]]*, usable by a measurement layer as a referen
+F0118 musical     judgment                     cowork_derived_specification_l0_l1_2026_09_03.md:1786 composer's [[figures]] and the ruling deciding the case on their pr
+F0119 word-named  judgment                     cowork_derived_specification_l2_2026_10_10.md:41 ty*), bare *score* is a musical score, bare *note* is a pitch event, *[[figure]]* is the
+F0120 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:42 [[figure]] of a chord, *root* is a chord root, *resolut
+F0121 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:56 ed, augmented, and the seventh-chord and augmented-sixth qualities. **[[Figure]]**: which chord member is in the bass (L2-S28
+F0122 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:56 seventh chord's inversion symbol (65, 43, 42) is read off quality and [[figure]] together. (was: "which chord member is in th
+F0123 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:94 as been scored. Together with a large joint state (tonality × chord × [[figure]] × applied
+F0124 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:127 [[figure]], and an applied-target chain that may be emp
+F0125 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:246 Neapolitan, as ♭II major; (iv) the three augmented sixths; (v) every [[figure]] of each: root
+F0126 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:263 [[figure]] (`ii%65(119)`), so the annotation tradition
+F0127 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:463 f the repertoire writes for a single note. **False-negative path:** a [[figure]] named
+F0128 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:508 sed only if a boundary is placed there, which L2-S14 permits when the [[figure]] changes.
+F0129 number      judgment (lines before read) cowork_derived_specification_l2_2026_10_10.md:594 carries the same [[figures]], RULED]. The lowest figure is small but not
+F0130 number      judgment (lines before read) cowork_derived_specification_l2_2026_10_10.md:594 carries the same figures, RULED]. The lowest [[figure]] is small but not zero, so a rule forbidding
+F0131 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:662 [[figure]] and applied target all equal). A change of f
+F0132 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:662 figure and applied target all equal). A change of [[figure]] alone, such as V to V6, is a change of
+F0133 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:669 [[Figure]] is a field of the charter's chord [RULED — c
+F0134 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:672 the seventh over the same bass, so it is a change of quality, not of [[figure]]
+F0135 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:673 alone (§0; L2-S28). (was: "[[Figure]] is a field of the charter's chord [RULED — c
+F0136 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:673 d the other `V6/5 b3 I` [FACT at the files — exemplars 1 and 2]. So a [[figure]]-only boundary is a real rival."; records/cow
+F0137 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:687 published spans are identical in all five fields, or if a [[figure]] change is inadmissible as a
+F0138 publication judgment                     cowork_derived_specification_l2_2026_10_10.md:702 Condit-Schultz, Ju & Fujinaga, [[Figure]] 3].
+F0139 number      judgment                     cowork_derived_specification_l2_2026_10_10.md:908 the [[figure]] is not a held-out figure]. Choice of profile
+F0140 number      judgment                     cowork_derived_specification_l2_2026_10_10.md:908 the figure is not a held-out [[figure]]]. Choice of profile changes a reading materi
+F0141 musical     R-FIG                        cowork_derived_specification_l2_2026_10_10.md:1056 decide [[figuration]] relative to "a candidate chord label y" insi
+F0142 musical     R-FIG                        cowork_derived_specification_l2_2026_10_10.md:1097 in one line [THEORY]. The published [[figuration]] heuristics define them by "anchor notes, ste
+F0143 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1231 **L2-S27. L2 decides the chord as degree, quality, [[figure]] and applied target, read against the span's
+F0144 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1251 **L2-S28. The [[figure]] is decided in the reading. It is the chord m
+F0145 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1253 The candidate score has a term relating the [[figure]] to the lowest sounding pitch of each slice o
+F0146 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1264 (relayed, 08) — McLeod & Rohrmeier 2021, §results]. That is where the [[figure]]
+F0147 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1265 decision is weakest, so the [[figure]] must be carried in the rivals (L2-S14). L1 p
+F0148 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1276 [[figure]] analysts read from the first bass note regar
+F0149 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1278 - *Falsifier.* CODE. **Observable:** [[figures]] over an Alberti span. **Decision rule:** fal
+F0150 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1279 [[figure]] is set by a fixed rule from one slice's lowe
+F0151 number      judgment                     cowork_derived_specification_l2_2026_10_10.md:1385 [FACT (relayed, 08) — Yang, Cwitkowitz & Duan 2023, Table 2; single [[figures]], no spread reported].
+F0152 musical     R-FIG                        cowork_derived_specification_l2_2026_10_10.md:1434 and accent-weighted forms, with "[[figuration]]-controlled" twins that ignore the notes dete
+F0153 musical     R-FIG                        cowork_derived_specification_l2_2026_10_10.md:1435 [[figuration]] [FACT (relayed, 08) — Masada & Bunescu, §4 a
+F0154 musical     R-FIG                        cowork_derived_specification_l2_2026_10_10.md:1442 - *Premise.* [[Figuration]]-controlled forms are well defined because th
+F0155 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1622 [[figures]] and applied chains × the pair-term dependenc
+F0156 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:1732 ass.* *Measured*: the fit needs annotated spans with tonality, chord, [[figure]] and applied
+F0157 musical     R-FB                         cowork_derived_specification_l2_2026_10_10.md:2272 [[figured]] bass, harmonic rhythm or other fact `FRAMEWO
+F0158 musical     R-FB                         cowork_derived_specification_l2_2026_10_10.md:2273 ecided from instead. The dependency is one-way: L3 reads L2.** (was: "[[figured]] bass or harmonic rhythm."; records/cowork/ru
+F0159 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:2401 candidate score carries a term on which chord, with which [[figure]], a bass scale degree usually carries (the
+F0160 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:2522 slice. The [[figure]] term wants it for every slice. *The input-co
+F0161 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:2634 - **OQ-L2-24 (L2-S34 (iii), L2-S28, L2-S31) — the [[figure]] in the progression term.** L2-S34 (iii) puts
+F0162 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:2636 intervals and a continuing root, not the [[figure]]. L2-S31 lets a pair term read both spans' fi
+F0163 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:2636 t the figure. L2-S31 lets a pair term read both spans' fields, so the [[figure]]
+F0164 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:2638 does. If it does not, two readings that differ only in [[figure]], such as V to I against V to I6, receive the
+F0165 musical     judgment                     cowork_derived_specification_l2_2026_10_10.md:2639 value from this term. Whether the progression term reads the [[figure]] is not stated (research row N-290).
+F0166 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1 cts: cadence and its type, phrase and section grouping, chord symbol, [[figured]] bass, harmonic rhythm — as amended by the L3
+F0167 word-named  judgment                     cowork_derived_specification_l3_2026_11_08.md:46 *candidate score*; *note* is a pitch event; *[[figure]]* is the figure of a chord or a figured-bass
+F0168 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:46 *candidate score*; *note* is a pitch event; *figure* is the [[figure]] of a chord or a figured-bass figure;
+F0169 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:46 ore*; *note* is a pitch event; *figure* is the figure of a chord or a [[figured]]-bass figure;
+F0170 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:46 is a pitch event; *figure* is the figure of a chord or a figured-bass [[figure]];
+F0171 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:60 tion, and a raised sixth or seventh degree carries ♯), **quality**, **[[figure]]** (which chord member is in the bass; whethe
+F0172 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:60 "Four fields (IC-L2 §0): **degree** (with alteration), **quality**, **[[figure]]** (which chord member is in the bass, togeth
+F0173 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:60 6_12_07_coherence_review_group_c_item_9_sitting.md, Ruling 1, for the [[figure]]; wording ratified by records/cowork/rulings/
+F0174 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:61 | **Structural bass** | The chord member L2's [[figure]] names as the bass of a span. By L2-S28 it is
+F0175 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:74 | **[[Figured]] bass** | In this file: the thoroughbass figu
+F0176 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:74 | **Figured bass** | In this file: the thoroughbass [[figures]] (the intervals above a bass, with accidental
+F0177 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:74 ls above a bass, with accidentals, and with suspension and resolution [[figures]]) published by L3 in two forms: the span figu
+F0178 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:74 ension and resolution figures) published by L3 in two forms: the span [[figure]], describing the harmony L2 decided (L3-S25),
+F0179 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:74 the span figure, describing the harmony L2 decided (L3-S25), and the [[figure]] at the continuo grain, giving what sounds ab
+F0180 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:74 t_1_sitting.md, Ruling 1 item 2) It is distinct from the **composer's [[figures]]**, the figures the notation itself carries.
+F0181 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:74 Ruling 1 item 2) It is distinct from the **composer's figures**, the [[figures]] the notation itself carries. IC-L1 S-8 makes
+F0182 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:76 xemplar 3 is `op01n08a.mscx` with its inline analysis and its notated [[figures]]. They are **met as cases and never counted**
+F0183 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:111 ds two kinds of fact, and the faces mix them.** The chord symbol, the [[figured]] bass and the
+F0184 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:243 **L3-S4. The bass note is the chord member that L2's [[figure]] names, spelled from the root and quality.
+F0185 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:246 - *Defense.* L2's [[figure]] is *"which chord member is in the bass"* (IC
+F0186 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:246 s figure is *"which chord member is in the bass"* (IC-L2 §0), and the [[figure]] is *"the
+F0187 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:250 the notes and could contradict L2's [[figure]], a second chance to disagree with one fact [
+F0188 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:256 carried through L2's [[figure]] rivals (L3-S6), and the chord symbol does no
+F0189 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:258 off the [[figure]] L2 decides"*. This session met it before wri
+F0190 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:259 derived from the charter's *view* and from L2-S28's definition of the [[figure]] alone. It coincides with
+F0191 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:263 - *Premise.* L2's [[figure]] names exactly one chord member. **False-nega
+F0192 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:264 bass L2 holds as a near-tie between two members. L2 publishes that as [[figure]] rivals, and
+F0193 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:268 the lowest sounding pitch rather than the member L2's [[figure]] names. **Not falsified by:** the two
+F0194 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:275 ot written into the chord symbol. They are read in the continuo-grain [[figured]] bass (L3-S28), which gives under every bass
+F0195 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:276 above it; of the elaborations, the span [[figure]] (L3-S25) figures only those L2 assigns as a
+F0196 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:276 above it; of the elaborations, the span figure (L3-S25) [[figures]] only those L2 assigns as a suspension or an
+F0197 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:277 appoggiatura. (was: "They are read in the [[figured]] bass (L3-S25)."; records/cowork/rulings/cowo
+F0198 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:288 would then be a second view of the assignments beside the [[figured]] bass, one fact in two homes
+F0199 number      judgment (lines before read) cowork_derived_specification_l3_2026_11_08.md:1081 domains differ and neither [[figure]] is a target here. Thematic parallelism is a
+F0200 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1136 ### 3e. Face (e) — the [[figured]] bass
+F0201 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1138 **L3-S25. The [[figured]] bass L3 publishes describes the harmony L2 d
+F0202 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1139 harmonic span it gives the [[figure]] of L2's chord as the spelled intervals above
+F0203 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1143 to 5/3). Elaborations of the other relations are not [[figured]]. Where the lowest sounding pitch of a
+F0204 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1145 the [[figures]] for as long as it sounds. Nothing is decided
+F0205 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1146 - *Defense.* A thoroughbass [[figure]] names the intervals above the bass, and a su
+F0206 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1146 ghbass figure names the intervals above the bass, and a suspension is [[figured]]
+F0207 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1148 Arnold not fetched]. A published [[figured]]-bass study figures each note-onset slice by
+F0208 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1148 Arnold not fetched]. A published figured-bass study [[figures]] each note-onset slice by the intervals
+F0209 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1149 above the bass. It removes from the [[figure]] the number of an ornamental note in an upper
+F0210 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1150 figured when the ornamental note is in the bass, and keeps suspension [[figures]] as the
+F0211 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1152 [[figures]] show the shapes this statement reproduces: `
+F0212 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1155 statement reads a decided fact. The chord and its [[figure]] are L2's (IC-L2 §0, L2-S28). The
+F0213 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1158 [RULED — IC-L1, IC-L2]. A thoroughbass [[figure]] is written above the bass and names no root,
+F0214 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1160 oughbass practice; no source fetched]. Under `I6/4` it is the chord's [[figure]], and under
+F0215 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1161 `V(64)` it is two suspension-class elaborations resolving. The [[figured]] bass therefore agrees across
+F0216 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1164 - *Status.* Settled for the span [[figure]] and the suspension and appoggiatura figures.
+F0217 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1164 tus.* Settled for the span figure and the suspension and appoggiatura [[figures]]. The pedal-point
+F0218 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1166 - *Premise.* The span [[figure]] plus the suspension and appoggiatura figures
+F0219 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1166 - *Premise.* The span figure plus the suspension and appoggiatura [[figures]] is what a thoroughbass
+F0220 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1168 that a continuo player would [[figure]] on its own. That grain is served by the seco
+F0221 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1168 uo player would figure on its own. That grain is served by the second [[figured]] bass of L3-S28, read off the spelled interva
+F0222 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1169 sounding pitch that L1 publishes at every slice (OQ-L3-7 ANSWERED — [[figured]]-bass record, Ruling 1). (was: "That grain ne
+F0223 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1170 of exemplar 3 whose [[figures]] were read (staff 4, bars 1 to 6), the passin
+F0224 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1171 [[figure]], and the `6` that follows it stands on the E
+F0225 name        judgment (fresh reader)      cowork_derived_specification_l3_2026_11_08.md:1172 this session reads a `<[[FiguredBass]]>` element as attached to the chord that foll
+F0226 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1174 - *Falsifier.* CODE. **Observable:** [[figures]] over a span with a 4–3 suspension and over a
+F0227 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1175 ix-four under both readings. **Decision rule:** falsified if a span's [[figure]] differs from the
+F0228 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1177 [[figured]] with its resolution; if a passing note is fi
+F0229 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1177 figured with its resolution; if a passing note is [[figured]]; or if the two six-four readings give
+F0230 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1178 different [[figures]] over the same bass. **Not falsified by:** th
+F0231 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1178 different figures over the same bass. **Not falsified by:** the [[figure]] being abbreviated in a
+F0232 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1181 > **(e) The span [[figure]]** (L3-S25 to L3-S27) rests on the charter's
+F0233 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1181 25 to L3-S27) rests on the charter's list, L2-S28's definition of the [[figure]] and the method stated with the 2026-10-08 Ru
+F0234 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1185 **L3-S26. Accidentals in the [[figures]] are written relative to the key signature in
+F0235 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1186 the notation and not as a tonality. An accidental is written where a [[figured]]
+F0236 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1188 - *Defense.* In thoroughbass notation an accidental in a [[figure]] alters the interval from what the key
+F0237 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1189 ives [THEORY — thoroughbass practice; no source fetched]. A published [[figured]]-bass system
+F0238 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1190 needs the score's spelling to write its [[figures]] with the right accidentals [FACT (relayed, 0
+F0239 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1192 accidental, and [[figures]] the leading tone over G as `♮` [FACT at the
+F0240 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1194 C14]. A [[figure]] relative to the written signature reproduces
+F0241 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1202 - *Premise.* The [[figures]] are meant to be read against the written sig
+F0242 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1203 consumer wanting [[figures]] against a modern signature for the decided t
+F0243 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1205 - *Falsifier.* CODE. **Observable:** [[figure]] accidentals under a changed key signature wi
+F0244 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1207 als do not change to match the new signature. **Not falsified by:** a [[figure]] carrying no
+F0245 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1210 > **(e) The span [[figure]]** (L3-S25 to L3-S27) rests on the charter's
+F0246 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1210 25 to L3-S27) rests on the charter's list, L2-S28's definition of the [[figure]] and the method stated with the 2026-10-08 Ru
+F0247 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1212 **L3-S27. The full [[figure]] (every spelled interval of L3-S25) is the pu
+F0248 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1213 [[figure]] in the conventional short forms is a view of
+F0249 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1216 — thoroughbass practice; no source fetched]. A published study grades [[figures]] with
+F0250 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1220 reports that Bach was inconsistent with himself in what he [[figured]], for accidentals, suspensions,
+F0251 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1228 Any conventional abbreviation is a deterministic function of the full [[figure]]. **False-
+F0252 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1229 negative path:** a convention whose omissions depend on the preceding [[figure]], such as a continuation
+F0253 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1230 line. Such a view reads two adjacent full [[figures]] and is still a function of published facts.
+F0254 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1231 - *Falsifier.* CODE. **Observable:** published [[figures]]. **Decision rule:** falsified if L3 publishe
+F0255 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1232 only an abbreviated [[figure]], or if an abbreviated rendering cannot be re
+F0256 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1232 e, or if an abbreviated rendering cannot be regenerated from the full [[figure]]
+F0257 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1233 ed convention. **Not falsified by:** two conventions abbreviating one [[figure]] differently.
+F0258 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1235 > **(e) The span [[figure]]** (L3-S25 to L3-S27) rests on the charter's
+F0259 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1235 25 to L3-S27) rests on the charter's list, L2-S28's definition of the [[figure]] and the method stated with the 2026-10-08 Ru
+F0260 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1237 **L3-S28. L3 publishes a second [[figured]] bass, at the continuo grain, named apart fro
+F0261 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1237 second figured bass, at the continuo grain, named apart from the span [[figure]] of L3-S25.
+F0262 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1240 accidental rule and L3-S27's full-[[figure]] rule. L3 does not compute that interval cont
+F0263 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1241 hile the bass note is held, it carries a succession of continuo-grain [[figures]], one for each slice
+F0264 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1243 [[figures]] is a view (L3-S27).** (was: nothing here; re
+F0265 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1243 _coherence_review_edit_list_wordings_sitting.md, Ruling 6) **The span [[figure]] of
+F0266 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1244 L3-S25 is unchanged (OQ-L3-7 ANSWERED — [[figured]]-bass record, Ruling 1).** (was: "A figured b
+F0267 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1244 hanged (OQ-L3-7 ANSWERED — figured-bass record, Ruling 1).** (was: "A [[figured]] bass at the continuo grain, where every bass
+F0268 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1244 continuo grain, where every bass note including passing bass notes is [[figured]] by the sonority actually sounding above it,
+F0269 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1247 itch at every slice [RULED — IC-L1 S-50]. *[as IC-L1 stood before the [[figured]]-bass record's Ruling 1; IC-L1 S-50 now also
+F0270 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1253 answer]. No staged case of a [[figured]] passing bass note was met (L3-S25's premise;
+F0271 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1254 reads its continuo-grain [[figure]] off that publication (figured-bass record, R
+F0272 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1254 reads its continuo-grain figure off that publication ([[figured]]-bass record, Ruling 1, alternative B); L3 co
+F0273 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1256 of B named, a reader mistaking the continuo [[figure]] for the harmony, is reduced by naming the tw
+F0274 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1257 continuo [[figure]]'s use in comparison with composer figures is
+F0275 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1257 continuo figure's use in comparison with composer [[figures]] is not shown. (added; records/cowork/rulings
+F0276 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1259 [[figured]]-bass record, Ruling 1) and IC-L2 (the preced
+F0277 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1259 ord, Ruling 1) and IC-L2 (the precedent). Derived (the continuo-grain [[figure]] written from them). (was: "Given — IC-L1 (wh
+F0278 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1260 - *Status.* Settled (OQ-L3-7 ANSWERED — [[figured]]-bass record, Ruling 1). The record gives the
+F0279 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1261 from the span [[figure]]"*. A bass note held under moving upper voice
+F0280 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1261 *. A bass note held under moving upper voices carries a succession of [[figures]], one for each
+F0281 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1262 state whether a bass note held under moving upper voices carries one [[figure]] or one at each slice."; records/cowork/rulin
+F0282 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1262 e_review_edit_list_wordings_sitting.md, Ruling 6) No staged case of a [[figured]] passing bass note was met (OQ-L3-14, which t
+F0283 word-named  judgment (fresh reader)      cowork_derived_specification_l3_2026_11_08.md:1264 - *Premise.* The continuo grain is part of what the charter's *[[figured]] bass* means. **False-negative path:** the ch
+F0284 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1265 only the span [[figure]]. The second output is then an addition to L3
+F0285 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1265 second output is then an addition to L3's *Publishes* list, which the [[figured]]-bass record
+F0286 word-named  judgment (fresh reader)      cowork_derived_specification_l3_2026_11_08.md:1266 reads as not needed, since the list names *"the [[figured]] bass"* without a grain (the record's reading
+F0287 word-named  judgment (fresh reader)      cowork_derived_specification_l3_2026_11_08.md:1266 t a ruling). (was: "The continuo grain is part of what the charter's *[[figured]] bass* means. **False-negative path:** the ch
+F0288 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1266 bass* means. **False-negative path:** the charter means only the span [[figure]]. L3-S25 then suffices and the want lapses. T
+F0289 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1267 - *Falsifier.* CODE. **Observable:** L3's [[figured]] bass inputs and outputs. **Decision rule:**
+F0290 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1268 a bass note, a passing bass note included, carries no continuo-grain [[figure]];
+F0291 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1269 if a continuo-grain [[figure]] differs from the spelled intervals L1 publis
+F0292 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1270 by L3-S26's and L3-S27's rules; if the two [[figured]] basses are published under one name; if addi
+F0293 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1271 continuo-grain output changes any span [[figure]] of L3-S25 (the same music analysed with and
+F0294 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1272 bass note over which the sound changes carries one continuo-grain [[figure]] only, or a figure at a slice that differs
+F0295 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1272 which the sound changes carries one continuo-grain figure only, or a [[figure]] at a slice that differs
+F0296 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1273 rvals. (was: "or if adding the continuo-grain output changes any span [[figure]] of L3-S25 (the same music analysed with and
+F0297 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1275 structural bass (L3-S25). (was: "CODE. **Observable:** L3's [[figured]] bass inputs. **Decision rule:** falsified if
+F0298 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1275 ent_texts_sixth_sitting.md, Ruling 17) **Not falsified by:** an empty [[figure]] under a bass note with nothing sounding abov
+F0299 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1277 **L3-S29. L3 never reads the composer's [[figures]], and publishes no comparison between its fig
+F0300 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1277 reads the composer's figures, and publishes no comparison between its [[figured]] bass
+F0301 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1279 - *Defense.* *"[[Figured]] bass and chord symbols written by the compos
+F0302 name        judgment (fresh reader)      cowork_derived_specification_l3_2026_11_08.md:1285 falsifier]. Exemplar 3 carries `<[[FiguredBass]]>` elements on its fourth staff [FACT at the
+F0303 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1286 session read them as a case of what [[figures]] look like, never as input to a statement abo
+F0304 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1291 written out, the notes under-determine the harmony and the [[figures]] are its only record [RULED — IC-L1
+F0305 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1292 S-8, premise]. L3's [[figured]] bass there describes a thinner harmony than
+F0306 name        judgment (fresh reader)      cowork_derived_specification_l3_2026_11_08.md:1294 rule:** falsified if any L3 output changes when every `<[[FiguredBass]]>` element is removed. **Not
+F0307 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1301 IC-L1 S-35) and the classes of what changed across it: root, quality, [[figure]], applied target,
+F0308 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1315 ACT at the files; L2-S14]. (was: "Exemplar 1 bar 4 writes `V6 V65`, a [[figure]]-only change, where exemplar 2 writes one `V6
+F0309 number      judgment                     cowork_derived_specification_l3_2026_11_08.md:1402 ional item under load [RULED — IC-L1 S-52]. An instrument or recorded [[figure]] is
+F0310 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1420 for a fact read off one span (the chord symbol, the span [[figure]]), and rival objects or ranked whole
+F0311 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1428 an marginals for a fact read off one span (the chord symbol, the span [[figure]]), and rival objects or ranked whole readings
+F0312 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1574 ling 2), OQ-L3-5 (thematic-parallelism record, Ruling 1) and OQ-L3-7 ([[figured]]-bass record, Ruling 1). OQ-L3-1 stays open,
+F0313 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1766 - **OQ-L3-7 (faces (e), (h); L3-S28) — the continuo grain.** A [[figured]] bass that figures passing bass
+F0314 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1766 (faces (e), (h); L3-S28) — the continuo grain.** A figured bass that [[figures]] passing bass
+F0315 word-named  judgment (fresh reader)      cowork_derived_specification_l3_2026_11_08.md:1770 whether the charter's *[[figured]] bass* means the continuo grain at all.
+F0316 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1773 lled intervals above its lowest sounding pitch. L3 publishes a second [[figured]] bass at the continuo grain, read off that pu
+F0317 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1773 continuo grain, read off that publication, named apart from the span [[figure]], giving under every bass note — passing bass
+F0318 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1773 ounds above it, written by L3-S26's accidental rule and L3-S27's full-[[figure]] rule. The span figure of L3-S25 is unchanged
+F0319 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1773 n by L3-S26's accidental rule and L3-S27's full-figure rule. The span [[figure]] of L3-S25 is unchanged.
+F0320 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1810 L3-S17's types. A [[figured]] bass over a pedal point (L3-S25's pedal clau
+F0321 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1810 s types. A figured bass over a pedal point (L3-S25's pedal clause). A [[figured]] passing bass
+F0322 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1883 >   the [[figured]] bass: the full figure *"is the published fac
+F0323 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1883 >   the figured bass: the full [[figure]] *"is the published fact"*, an abbreviated fi
+F0324 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1883 gured bass: the full figure *"is the published fact"*, an abbreviated [[figure]] *"a view of it under a declared
+F0325 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1885 s 892–893 and 909–910 **[checked]**: a comparison with the composer's [[figures]] is *"the
+F0326 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1887 r wording: "L3-S25's status line (863 [checked]) says the same of the [[figured]] bass:
+F0327 musical     judgment                     cowork_derived_specification_l3_2026_11_08.md:1902 ublishes some facts in the form the ground-truth annotations use (the [[figure]] *"written in the figured-bass manner
+F0328 musical     R-FB                         cowork_derived_specification_l3_2026_11_08.md:1902 he form the ground-truth annotations use (the figure *"written in the [[figured]]-bass manner
+F0329 publication judgment                     cowork_derived_specification_voice_leading_axis_2026_12_02.md:464 related Fonte example of [[Figure]] 3.3). The extract does not carry the prototy
+F0330 number      judgment                     cowork_derived_specification_voice_leading_axis_2026_12_02.md:542 — row 2, Table 1, folk melody, *k* chosen on the reported data]. That [[figure]] is off
+F0331 musical     R-FB                         cowork_derived_specification_voice_leading_axis_2026_12_02.md:1344 d intervals above the lowest sounding pitch keep their octave, as the [[figured]]-bass ruling's reading that octave reduction
+F0332 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:13 > (the bass note, the quality and the [[figured]] bass, §C5.1 to §C5.6) and its elaborations (
+F0333 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:155 ich a choice is made by grading; pieces graded once for the published [[figure]] (statement M-S19). |
+F0334 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:179 | **written [[figures]]** | The thoroughbass figures written under a
+F0335 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:179 | **written figures** | The thoroughbass [[figures]] written under a bass line in the score, by t
+F0336 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:179 e composer or by the editor of a named edition: the reference for the [[figured]] bass only, never read by the analysis (state
+F0337 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:180 | **[[figure]] stretch** | The stretch over which a written
+F0338 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:180 | **figure stretch** | The stretch over which a written [[figure]] holds: from its position to the next written
+F0339 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:180 r which a written figure holds: from its position to the next written [[figure]] or the next bass-note onset, whichever comes
+F0340 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:181 | **spelled [[figure]] share** | Graded over duration across the fi
+F0341 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:181 | **spelled figure share** | Graded over duration across the [[figure]] stretches (M-S43 (a)): the agreement of a wr
+F0342 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:181 n across the figure stretches (M-S43 (a)): the agreement of a written [[figure]], restored to its full form by a declared set
+F0343 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:181 full form by a declared set of equivalence rules, with the analysis's [[figure]]; at a moment the two agree when their sets o
+F0344 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:182 | **[[figure]]-number share** | Beside the spelled figure s
+F0345 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:182 | **figure-number share** | Beside the spelled [[figure]] share, the same comparison on the interval n
+F0346 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:197 onality* for the local key, *applied target*, *root*, *quality*, and *[[figure]]* for the inversion; one boundary may carry s
+F0347 number      judgment (lines before read) cowork_derived_specification_measurement_design_2026_12_09.md:449 conventions 8 and 9 *"bind on how a disagreement this block's [[figures]] contain is READ; neither moves a value in   NOTE: quotes the block of docs/rules/gate_and_preset_policy.md line 256 (row F0039)
+F0348 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:635 the unit in which agreement is counted, and how a corpus [[figure]] is formed from it (M-S11, M-S12); how the pl
+F0349 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:639 declines to answer (M-S17); the uncertainty of every [[figure]] and the comparison of two versions (M-S18);
+F0350 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:682 - *Falsifier.* A [[figure]] is falsified as an M-S11 figure if any momen
+F0351 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:682 - *Falsifier.* A figure is falsified as an M-S11 [[figure]] if any moment is weighted other than by its
+F0352 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:685 **M-S12. A corpus [[figure]] is the pooled duration share over its pieces
+F0353 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:686 per corpus.** The pooled [[figure]] is the agreeing duration summed over the cor
+F0354 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:688 (convention 5); a [[figure]] over several corpora is published only besid
+F0355 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:688 a figure over several corpora is published only beside its per-corpus [[figures]].
+F0356 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:695 pieces carry the pooled [[figure]]. Publishing both keeps the information (#12)
+F0357 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:700 - *Falsifier.* A corpus [[figure]] published without its per-corpus breakdown,
+F0358 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:707 beside every label agreement [[figure]]. A boundary is not graded by an exact-match
+F0359 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:716 label [[figure]] of M-S11 does not show segmentation, while w
+F0360 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:721 no rule of its own: the label [[figure]] grades each piece of time against the label
+F0361 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:723 ather than an error (M-S2, MD2-Q1-C36). It is not removed from either [[figure]]; it is read against the
+F0362 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:729 - *Falsifier.* A label agreement [[figure]] published without both segmentation figures
+F0363 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:729 sifier.* A label agreement figure published without both segmentation [[figures]] beside it.
+F0364 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:735 chord's target) is a separate agreement [[figure]]. A part that the ground truth's label does n
+F0365 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:738 the measurement and stated with it. The agreement [[figures]] are all-or-nothing per part at each moment;
+F0366 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:742 parts are defined and combined moves the [[figure]]: about 5 points between two definitions of t
+F0367 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:743 set (MD2-Q2-C6, a table not checked here), and two papers' part [[figures]] are not comparable (MD2-Q2-C9); so the
+F0368 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:750 - *Falsifier.* A whole-label [[figure]] counted from fewer parts than chapter 3 defi
+F0369 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:750 l figure counted from fewer parts than chapter 3 defines, or any part [[figure]] whose definition
+F0370 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:760 - (b) *Two [[figures]].* *Strict agreement* grades against the anno
+F0371 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:763 ons.* Each annotation of a piece is also graded on its own, and those [[figures]] are published.
+F0372 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:765 another, a combination no single annotator wrote; the per-annotation [[figures]] show how much that
+F0373 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:785 per-annotation [[figures]] are published with it [reading]. (d) The ann
+F0374 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:787 h L2-S38) for crediting any recorded reading; derived for the pair of [[figures]] and
+F0375 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:790 - *Falsifier.* An acceptable agreement [[figure]] published without the strict figure and the
+F0376 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:790 lsifier.* An acceptable agreement figure published without the strict [[figure]] and the contested share beside it; or
+F0377 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:791 a strict [[figure]] graded against an annotation that was not na
+F0378 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:821 [[figure]] by emitting labels the comparison cannot rea
+F0379 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:832 denominator and its duration is published beside the [[figure]], with any rise between two versions flagged
+F0380 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:856 Falsifier.* A declined moment given a value by the measurement; a key [[figure]] published without the declined duration
+F0381 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:859 **M-S18. Every agreement [[figure]] carries an interval from resampling pieces,
+F0382 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:863 - (b) *The interval* of every [[figure]] of M-S11 to M-S17 is obtained by resampling
+F0383 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:865 with the [[figure]], per corpus.
+F0384 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:867 mple (a paired bootstrap), or a paired permutation test over per-unit [[figures]]. Its
+F0385 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:877 bootstrap tests (MD2-Q4-C20). Published symbolic work reports single [[figures]] or spreads over folds or training
+F0386 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:884 ers most (MD2-Q4-C32). A borrowed threshold would be an unestablished [[figure]] (#19).
+F0387 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:890 small for it says so with its [[figures]].
+F0388 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:891 - *Falsifier.* A [[figure]] published without its interval; a comparison
+F0389 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:901 pieces*, graded once, for the [[figures]] that are published; no choice is made on the
+F0390 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:902 s it uses; the test pieces are used by none. The headline is the test [[figure]] (#20). Where L2-S38's ruling sets a
+F0391 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:915 is the held-out [[figure]] (#20). A test set reused for tuning becomes
+F0392 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:916 chose its stopping point and reported its best [[figure]] on the data it was graded on, which makes th
+F0393 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:916 eported its best figure on the data it was graded on, which makes the [[figure]] optimistic
+F0394 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:939 - *Falsifier.* A test [[figure]] from pieces that share a work, or the same m
+F0395 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:944 e fitted to the acceptable agreement of this chapter, with the strict [[figure]]
+F0396 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:952 [[figure]], both segmentation figures (M-S13), the clas
+F0397 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:952 figure, both segmentation [[figures]] (M-S13), the classes of M-S16, and modulatio
+F0398 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:959 The conventions that bar gaming bind the objective as they bind every [[figure]]:* the root axis counts declining as
+F0399 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:975 e measure can move others, not that BLEU was exploited]. The held-out [[figure]] of #20
+F0400 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:985 - *What DP-P's [[figure]] is, checked at the paper.* `FRAMEWORK.md` DP
+F0401 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:989 17.2 (Table 3) [checked: `och-2003-mert.pdf` pp. 6 and 7]. So DP-P's [[figures]] are
+F0402 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:991 was the standing file's Owed item 4 (Och's development-corpus [[figure]] at DP-P, DP16 and L2-S38); the second gather
+F0403 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1013 (c)) excludes zero; (c) every other [[figure]] of this chapter is published for the increme
+F0404 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1016 target before measuring keeps a direction from being chosen after the [[figures]] are seen (#17 (b), #20's
+F0405 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1022 rest of the chapter's [[figures]].
+F0406 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1025 of violations with the pieces named; they are not agreement [[figures]].**
+F0407 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1069 and no over-segmentation or under-segmentation [[figure]] stands beside the published percentages (lin
+F0408 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1070 M-S11 keeps that invariance for the label [[figures]]; M-S13 adds the two segmentation figures bes
+F0409 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1070 hat invariance for the label figures; M-S13 adds the two segmentation [[figures]] beside them.
+F0410 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1071 3. **No interval on any published [[figure]], and a hard stop with no allowance for uncer
+F0411 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1071 re, and a hard stop with no allowance for uncertainty.** The ratified [[figures]]
+F0412 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1073 bound on the same [[figures]]). The hard stop fails on any increase of one
+F0413 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1079 5. **The published [[figures]] may be fitted and graded on the same chorale
+F0414 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1080 the direct-metric SELECTED weight vector"* (lines 56 to 57), and its [[figures]] are stated *"at 326/352
+F0415 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1081 e 61). If the tables were counted from the 326 chorales graded, those [[figures]] are fitted and
+F0416 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1092 alternative readings, analyst variants, or a strict and an acceptable [[figure]] [checked: a search of the draft for
+F0417 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1094 M-S15 credits any recorded reading and publishes the strict [[figure]] beside it. How today's measuring tool reads
+F0418 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1099 tool leaves out of its [[figures]] a piece whose output is missing or fails to
+F0419 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1112 se analysis output is missing or fails to read is left out of today's [[figures]], and whether
+F0420 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1139 d, decided as four fields read against the tonality: degree, quality, [[figure]] (which
+F0421 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1145 quality, and the bass note as the chord member L2's [[figure]] names (L3-S2 to L3-S4); for an augmented six
+F0422 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1609 > of two human annotations is measured, and how the analysis's [[figures]] are read against it. **It changes no algorit
+F0423 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1637 [[figures]] and their uncertainty (M-S36); the condition
+F0424 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1637 figures and their uncertainty (M-S36); the conditions each [[figure]] carries on its face (M-S37); how the analysi
+F0425 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1638 [[figures]] are read against the ceiling (M-S38); and th
+F0426 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1649 measurement that grades the analysis, at every [[figure]] that measurement publishes.** One annotation
+F0427 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1651 corpus [[figures]] (M-S12), segmentation figures (M-S13), compo
+F0428 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1651 corpus figures (M-S12), segmentation [[figures]] (M-S13), components and whole label (M-S14,
+F0429 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1658 another rule of crediting, than the [[figure]] it bounds cannot be compared with that figur
+F0430 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1658 of crediting, than the figure it bounds cannot be compared with that [[figure]]; the 2026-08-08 draft
+F0431 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1663 - *Falsifier.* A ceiling [[figure]] computed by a rule of unit, crediting or rea
+F0432 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1666 **M-S32. A pair may give a ceiling [[figure]] only if both annotations are human and meet
+F0433 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1678 on its face (M-S37), and the original is compared with it before any [[figure]] from
+F0434 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1690 ss belongs to the pair's provenance record and is declared with every [[figure]]
+F0435 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1698 beside the adjudicated ones; no agreement [[figure]] is published [checked: `devaney-et-al-2015-t
+F0436 publication judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1727 `hentschel-et-al-2026-dilemmadata-arxiv-v1.pdf`, [[Figure]] 1's caption and §2.3]. So at most 29 of its
+F0437 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1733 quantity, an ASSUMPTION whose validation is owed before a [[figure]] from it carries load [relayed: OI-179's deta
+F0438 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1734 A class recorded per pair keeps that distinction on the face of every [[figure]] (#24, second paragraph).
+F0439 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1737 - *Falsifier.* A ceiling [[figure]] from a pair one of whose annotations is not
+F0440 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1741 alternatives, never with the reference's; every [[figure]] is published in both orientations.**
+F0441 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1753 - (c) *Orientation.* Every ceiling [[figure]] is published in both orientations. The share
+F0442 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1756 sagreement on the compared side (M-S16 (d)). M-S13's two segmentation [[figures]] and
+F0443 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1766 able share one by construction. (c) With the asymmetries (c) names, a [[figure]] read off one orientation says something abou
+F0444 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1767 orientation only; and the directional [[figures]] of chapters 2 and 3 would hide which annotat
+F0445 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1772 under M-S26 (d)'s named widening; a ceiling [[figure]]
+F0446 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1776 give the ceiling the analysis's [[figures]] are read against, and in what roles. Three a
+F0447 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1777 her music only.** TAVERN's two encoders (M-S32 (d) 1). The analysis's [[figures]] on
+F0448 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1780 [[figures]] on the chorales are read against a ceiling m
+F0449 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1782 - **C. A stated combination, each pair in a fixed role, no [[figure]] standing in for another.** (1) The chorale p
+F0450 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1784 published as its own [[figure]], declared off-repertoire. (3) The Mozart and
+F0451 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1790 chorales, as a proxy. Under A, no [[figure]] is measured on the chorales; under B, the pr
+F0452 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1792 license abandoning error that is ours [relayed]. C keeps each [[figure]] as what it is and gives the one measured
+F0453 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1798 - *Falsifier (for C).* A chorale [[figure]] read against TAVERN's ceiling as if it were
+F0454 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1799 shortfall applied as a correction to a ceiling [[figure]].
+F0455 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1802 gives, under M-S11; the rule's premise is counted before any [[figure]] carries load.**
+F0456 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1807 P3; how many labels it checked there is not stated]. Before a [[figure]] carries load, the onsets on all 100 are coun
+F0457 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1811 - (c) *What the reduction changes stays in the [[figures]].* Where the reduction places a passing seven
+F0458 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1816 [[figure]] and checked at the corpus's files before any
+F0459 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1826 - *Falsifier.* A BCMH label moved by a rule of ours; a chorale [[figure]] carrying load before the onset count of (b),
+F0460 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1829 **M-S36. Every ceiling [[figure]] is formed per corpus over many pieces, by wo
+F0461 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1835 and a corpus too small says so with its [[figures]].
+F0462 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1836 - (b) The spread of the per-piece ceiling [[figures]] is published with them, so that a few pieces
+F0463 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1839 2026-12-11, 10:40); a piece or passage is outside a ceiling [[figure]] only where chapter 2's rules leave it out of
+F0464 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1846 every reading difference in one chorale (§5 finding 3); a pooled [[figure]] alone hides how its disagreement is spread.
+F0465 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1850 - *Falsifier.* A ceiling quoted from one piece; a ceiling [[figure]] without its interval or its spread; a passag
+F0466 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1851 or discounted by a rule of ours, or left out of a ceiling [[figure]] other than under M-S16 (c) or (d).
+F0467 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1853 **M-S37. Each ceiling [[figure]] carries on its face, stated beside it, the c
+F0468 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1855 repertoire, and whether it is the music the analysis's [[figures]] are read on; whether either side is a conver
+F0469 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1858 conversion's changes (M-S32 (b)). A between-tradition [[figure]]
+F0470 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1859 is not called annotator agreement, and an off-repertoire [[figure]] is not called the ceiling of the chorales.
+F0471 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1866 - *Falsifier.* A ceiling [[figure]] published without its pair's conditions, or
+F0472 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1868 **M-S38. The analysis's [[figures]] are read against the ceiling on the same pie
+F0473 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1871 - (a) On each axis, the analysis's [[figure]] and the ceiling's figure are taken on the sa
+F0474 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1871 - (a) On each axis, the analysis's figure and the ceiling's [[figure]] are taken on the same pieces, with the same
+F0475 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1884 - (d) Until the ceiling is measured on an axis, every [[figure]] on that axis carries M-S10's declared bound;
+F0476 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1900 Falsifier.* A residual called irreducible on the ceiling; an analysis [[figure]] read against a ceiling taken on other
+F0477 publication judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:1934 mark standing before a beat token (§2.4); its own [[Figure]] 1, an analysis of the chorale BWV 269, write
+F0478 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2131 its first portion (§C5.1 to §C5.6: the bass note, the quality and the [[figured]] bass) and
+F0479 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2146 > the bass note, the quality and the [[figured]] bass) is DERIVED and CHECKED by a fresh read
+F0480 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2161 > note, the quality and the [[figured]] bass the analysis publishes are graded. **It
+F0481 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2201 e qualities the analysis cannot write, and the ninth (M-S41); and the [[figured]] bass graded against the figures written
+F0482 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2201 write, and the ninth (M-S41); and the figured bass graded against the [[figures]] written
+F0483 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2208 arried unchanged (L3-S3) and whose bass note is the chord member L2's [[figure]] names,
+F0484 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2211 in the chord (L3-S5 (ii)). It publishes two [[figured]] basses, named apart: the span figure, per ha
+F0485 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2211 (L3-S5 (ii)). It publishes two figured basses, named apart: the span [[figure]], per harmonic span the
+F0486 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2212 intervals of L2's chord above the structural bass, with the [[figures]] of the events L2 assigns as a suspension or
+F0487 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2214 assigns as a pedal point, that event as the bass of the [[figures]] while it sounds (L3-S25);
+F0488 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2215 and the continuo-grain [[figure]], under every bass note, passing bass notes i
+F0489 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2216 lowest sounding pitch that L1 publishes at every slice, one [[figure]] for each slice while a bass note is held (L3
+F0490 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2218 w under a declared convention (L3-S27). L3 never reads the composer's [[figures]]; a comparison
+F0491 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2225 writes both, through its numeral, its quality signs and its inversion [[figure]] (the
+F0492 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2227 in Rome*'s RomanText labels write both the same way (MD5-Q4-C11). The [[figured]] bass: written figures are held in
+F0493 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2227 abels write both the same way (MD5-Q4-C11). The figured bass: written [[figures]] are held in
+F0494 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2228 BCFB (the Bach Chorales [[Figured]] Bass dataset; all 143 MusicXML files of its
+F0495 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2231 OpenScore copy holds [[figures]], in one song (M-S42 (c)). Not all of them me
+F0496 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2232 The DCML `figbass` column is not a [[figured]] bass (M-S42 (d)).
+F0497 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2236 *triad-reduced quality share* (M-S41); *written [[figures]]* (M-S42); *figure stretch*, *spelled figure
+F0498 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2236 *triad-reduced quality share* (M-S41); *written figures* (M-S42); *[[figure]] stretch*, *spelled figure share*,
+F0499 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2236 share* (M-S41); *written figures* (M-S42); *figure stretch*, *spelled [[figure]] share*,
+F0500 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2237 *[[figure]]-number share* (M-S43).
+F0501 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2243 he analysis's side, the bass note L3 publishes: the chord member L2's [[figure]] names, spelled
+F0502 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2246 he lowest sounding pitch. The DCML standard writes the inversion as a [[figure]] on the numeral (`6` and `64` for
+F0503 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2249 RomanText writes the same [[figures]] after the numeral (MD5-Q4-C11). A bass colum
+F0504 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2264 s `viio65(b3)/V`, `Fr6` as `V43(b5)/V`; the forms with their standard [[figures]]
+F0505 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2265 ` or `Ger65`, `Fr6` or `Fr43`) put scale degree ♭6 in the bass, other [[figures]] name inversions (`Ger7`
+F0506 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2266 has ♯4 in the bass, `Fr7` scale degree 2), and `It` without a [[figure]] is the root position `viio(b3)/V` [checked:
+F0507 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2379 **M-S42. The [[figured]] bass is graded against the figures written i
+F0508 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2379 **M-S42. The figured bass is graded against the [[figures]] written in the score by its composer or by a
+F0509 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2381 - (a) *The reference.* Written [[figures]] are the thoroughbass figures written under a
+F0510 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2381 - (a) *The reference.* Written figures are the thoroughbass [[figures]] written under a bass line in the score, by t
+F0511 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2383 and no key) and are the reference for the [[figured]] bass only. They are written by people and pu
+F0512 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2384 of them; a [[figuring]] generated by a program (a rule set, a traine
+F0513 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2386 - (b) *Provenance.* M-S9 applies, read for [[figures]]: the record names who wrote the figures, the
+F0514 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2386 ance.* M-S9 applies, read for figures: the record names who wrote the [[figures]], the composer through a
+F0515 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2387 ion, or a named person who added them (a); the corpus pinned (b); the [[figures]] paired with the
+F0516 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2390 converted [[figures]] is held, the original is the reference and t
+F0517 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2390 is held, the original is the reference and the conversion is not (e). [[Figures]] whose writer the
+F0518 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2393 Bach Chorales [[Figured]] Bass dataset of Ju and others): the held clo
+F0519 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2395 [[figures]] from the Neue Bach-Ausgabe, in 143 files bec
+F0520 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2396 L files at the top of `FB_source/musicXML_master`, every one carrying [[figures]] (5,737 elements). The folders
+F0521 name        judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2399 lines, and converted the kern to MEI [checked: `q4-ju-et-al-2020-[[figured]]-bass-annotation-ismir.pdf` p. 3]; under (b)
+F0522 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2402 [checked: the folder listing]. **Corelli's trio sonatas** (DCML): [[figures]] in all 149 files, added throughout by a
+F0523 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2404 ously wrong. The music was converted from KernScores files before the [[figures]] were
+F0524 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2405 added, so (e) does not reach the [[figures]] [reading: the README's lines 122 to 137 say
+F0525 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2407 he corpus's `MS3` folder holds it]. **Couperin's *Concerts*** (DCML): [[figures]] in 82 of 91 files. The README
+F0526 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2408 credits the [[figures]] of the *Concerts Royaux* to a named person w
+F0527 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2410 118]. So the 24 files of concerts 1 to 4 with [[figures]] meet (a) with their print "not stated", and
+F0528 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2411 with [[figures]] do not meet (a) [reading: concerts 1 to 4 ar
+F0529 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2412 numbers; typesetting a score is not writing its [[figures]]]. **Peri's *Euridice*** (DCML): figures in a
+F0530 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2412 ng a score is not writing its figures]. **Peri's *Euridice*** (DCML): [[figures]] in all 6 files; the
+F0531 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2414 [[figures]] under a bass line in the files the census se
+F0532 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2416 not established here. The census's other hits are not written [[figures]]: Hooktheory's own `<fb>` element (11 files;
+F0533 name        judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2417 empty in the file read), and `<[[figured]]-bass>` elements in 4 piano scores of the ASA
+F0534 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2418 ballade, the element is empty). The DCML [[figures]] stand in the `chords/` tables as rows of the
+F0535 name        judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2418 The DCML figures stand in the `chords/` tables as rows of the event `[[FiguredBass]]`, in
+F0536 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2421 - (d) *Not a [[figured]] bass.* The DCML `figbass` column of the harm
+F0537 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2421 ss.* The DCML `figbass` column of the harmony tables is the inversion [[figure]] of the Roman-numeral
+F0538 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2423 labels that carry an inversion [[figure]].
+F0539 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2424 - (e) *The reference's accuracy.* Bach's own [[figures]] vary in accidentals, in suspensions and in 6
+F0540 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2425 them cannot be expected (MD5-Q4-C64) [relayed]. The agreement of two [[figurings]] of the same
+F0541 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2426 music is this reference's ceiling (#21); until it is measured, every [[figured]]-bass share carries that as a declared
+F0542 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2428 *Never read by the analysis.* The input contract of L0 and L1 classes [[figures]] and chord symbols written by the
+F0543 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2433 - *Defense.* (a) L3-S29 hands the comparison with the composer's [[figures]] to this layer. The one evaluation of generat
+F0544 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2434 [[figures]] against a composer's that Academia found is
+F0545 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2434 demia found is Ju and others (2020) (MD5-Q4-C74, inferred), on Bach's [[figures]] in
+F0546 name        judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2435 BCFB [checked: `q4-ju-et-al-2020-[[figured]]-bass-annotation-ismir.pdf` p. 3]; the realiz
+F0547 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2436 one analyst, or not at all (MD5-Q4-C68 to C73) [relayed]. A generated [[figuring]] is excluded for
+F0548 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2438 read for [[figures]]; requirement (a) is kept as a requirement, s
+F0549 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2438 read for figures; requirement (a) is kept as a requirement, so [[figures]] with no named writer wait until it is
+F0550 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2442 - *Premise.* Written [[figures]] say what their writer meant to be played. **
+F0551 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2442 say what their writer meant to be played. **False-negative path:** a [[figure]] an editor or a
+F0552 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2445 - *Falsifier.* A [[figured]]-bass share graded against generated figures,
+F0553 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2445 - *Falsifier.* A figured-bass share graded against generated [[figures]], or against the DCML `figbass` column, or ag
+F0554 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2446 [[figures]] whose writer the record does not name; one p
+F0555 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2447 graded where its original is held; written [[figures]] read by any layer of the analysis.
+F0556 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2449 - Research. Rows the measurement list marks for the [[figured]] bass: S1 (partly).
+F0557 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2451 **M-S43. How the [[figured]] bass is compared: over the stretch each writ
+F0558 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2451 -S43. How the figured bass is compared: over the stretch each written [[figure]] holds, as spelled intervals above the
+F0559 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2453 [[figured]] basses graded apart.**
+F0560 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2454 - (a) *The [[figure]] stretch.* A written figure holds from its po
+F0561 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2454 - (a) *The figure stretch.* A written [[figure]] holds from its position to the next written
+F0562 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2454 tretch.* A written figure holds from its position to the next written [[figure]] or the next bass-note
+F0563 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2457 pitch before it with no [[figure]] of its own is an unfigured bass note under (
+F0564 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2459 Where an encoding records a duration for a [[figure]] (the DCML `thoroughbass_duration`), whether
+F0565 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2460 shed, so the rule above holds, and the duration over which an encoded [[figure]] duration reaches
+F0566 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2462 - (b) *Unfigured bass notes.* A bass note with no written [[figure]] is outside the graded duration (M-S16 (c)),
+F0567 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2468 notes are passing is a reading the written [[figures]] do not record, and the measurement does not
+F0568 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2472 erin's *Concerts* (of it, 1,752.7 quarter notes lie inside an encoded [[figure]]
+F0569 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2474 - (c) *What is compared.* A written [[figure]] is restored to its full form by a declared s
+F0570 name        judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2478 ies an accidental; a 6 in 6/4/3 and 6/4/2 [checked: `q4-ju-et-al-2020-[[figured]]-bass-annotation-ismir.pdf` p. 3].
+F0571 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2479 orm is restored, so the declared set states it for each form the held [[figures]]
+F0572 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2482 duration and cause published. The restored [[figure]] is read as spelled intervals above its bass
+F0573 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2484 analysis's [[figure]] is already full (L3-S27). At a moment the tw
+F0574 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2487 and a 2 become one interval, the two [[figurings]] still differing in their other members [read
+F0575 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2488 [[figure]] share*. Beside it, the *figure-number share*
+F0576 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2488 figure share*. Beside it, the *[[figure]]-number share* compares the interval numbers
+F0577 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2490 - (d) *L3's two [[figured]] basses.* Both are graded against the same wr
+F0578 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2490 ) *L3's two figured basses.* Both are graded against the same written [[figures]] and published apart under their own
+F0579 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2491 names (L3-S28 names them apart). The continuo-grain [[figure]] states what sounds above every bass note (L3
+F0580 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2492 s as L1 publishes them, written by L3's rules, agree with the written [[figures]].
+F0581 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2493 The span [[figure]] states the decided harmony with its suspensi
+F0582 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2493 igure states the decided harmony with its suspension and appoggiatura [[figures]] (L3-S25), so its shares
+F0583 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2494 show the decision. Neither is named the headline [reading]. The span [[figure]] stands over the structural bass, and the
+F0584 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2495 continuo-grain [[figure]] over the lowest sounding pitch (L3-S28), whi
+F0585 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2495 west sounding pitch (L3-S28), which can differ from the bass line the [[figures]] stand
+F0586 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2497 note than the [[figured]] bass line is graded like any other, and its
+F0587 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2499 ned to the shares (#20). Ju and others' improved rules for generating [[figures]] were chosen by their
+F0588 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2500 agreement with the same [[figures]] they were then graded on [checked: p. 4, foo
+F0589 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2503 ules.* M-S15 applies: where the same music carries more than one held [[figuring]] that meets M-S42,
+F0590 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2505 3 applies with M-S30 (a)'s refinement: each side's segmentation for a [[figure]] share is made of the
+F0591 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2506 edges where its restored [[figure]] changes, so a continuo-grain figure repeated
+F0592 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2506 edges where its restored figure changes, so a continuo-grain [[figure]] repeated slice by slice over one harmony is
+F0593 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2509 or every measurement here, so the slice becomes the stretch a written [[figure]]
+F0594 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2511 of a written [[figure]] is rarely written, and even its start can be
+F0595 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2513 tten strings: generating every interval above the bass matched Bach's [[figures]] exactly in 3 % of cases,
+F0596 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2517 (b) As stated there. (d) L3 publishes two [[figured]] basses of different grain on purpose (L3-S28
+F0597 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2518 e which one moved. (f) M-S13, M-S15 and M-S30 (a), ratified, read for [[figures]].
+F0598 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2522 - *Falsifier.* A [[figured]]-bass share counted per written string, per s
+F0599 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2524 unstated reading; an unfigured bass note given a [[figure]] by the measurement; the two
+F0600 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2525 [[figured]] basses merged into one share.
+F0601 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2527 - Research. Rows the measurement list marks for the [[figured]] bass: S1 (partly).
+F0602 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2531 - **OQ-M9 (M-S42 (e)).** The ceiling of the [[figured]] bass: which held pairs of figurings of the s
+F0603 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2531 9 (M-S42 (e)).** The ceiling of the figured bass: which held pairs of [[figurings]] of the same music exist. BCFB
+F0604 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2533 their [[figures]], in their music, or in both is not establish
+F0605 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2537 - **OQ-M11 (M-S42 (b), (c)).** Who wrote the [[figures]] held without a named writer, and from which
+F0606 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2545 *bass*, *quality* and *[[figured]]* outside the conventions passage (lines 68 t
+F0607 word-named  judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2548 `docs/` for *thoroughbass*, *BCFB*, *Bach_chorale_FB* and *[[figured]] bass*. Nothing read here changed a statement
+F0608 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2551 and its seventh [[figures]]) and uses that token only where the case of
+F0609 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2563 label and never in their place. 3. **The [[figured]] bass.** Today grades no figured bass against
+F0610 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2563 el and never in their place. 3. **The figured bass.** Today grades no [[figured]] bass against written figures [checked:
+F0611 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2563 3. **The figured bass.** Today grades no figured bass against written [[figures]] [checked:
+F0612 word-named  judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2565 today's design says "[[figured]] bass" it means the label's own figures: `com
+F0613 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2565 today's design says "figured bass" it means the label's own [[figures]]: `compare_rn.py` strips the parenthesized DC
+F0614 word-named  judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2566 changes it calls *"[[figured]]-bass tokens"* before comparing [checked: lin
+F0615 word-named  judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:2567 last step, "L4 — [[figured]] bass", is a sub-split of `partial` by invers
+F0616 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2567 t step, "L4 — figured bass", is a sub-split of `partial` by inversion [[figure]] [checked: lines 139 to 142 and 282].
+F0617 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2569 The score inventory lists BCFB as [[figured]]-bass ground truth with 139 chorales in 143 f
+F0618 musical     R-FB                         cowork_derived_specification_measurement_design_2026_12_09.md:2577 [[figured]] bass [checked: lines 175 to 313]. One questi
+F0619 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2622 and RomanText's pedal lines. The [[figures]] L3 writes for suspensions and appoggiaturas
+F0620 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2622 3 writes for suspensions and appoggiaturas are graded inside the span [[figure]]
+F0621 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2623 against the written [[figures]] (M-S43 (d)) and get no grading of their own
+F0622 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2636 inth is an elaboration and not a member of the chord (L3-S5 (ii)). L3 [[figures]] each
+F0623 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2637 suspension and appoggiatura with its resolution in the span [[figure]], and takes an event assigned as a pedal poin
+F0624 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2638 the bass of the [[figures]] where it is the witness of the lowest soundi
+F0625 musical     judgment (lines before read) cowork_derived_specification_measurement_design_2026_12_09.md:2645 below, its *When in Rome* file list and [[figure]] counts against a count by a separate script   NOTE: 'figure counts': counts of written label figures; checked by the fresh reader at line 2653 ('a figure holding 9, 11 or 13 written after a numeral')
+F0626 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2653 dded two counts: a `54` written after a numeral other than `V`, and a [[figure]] holding
+F0627 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2711 or neighbor tones, and none for a [[figure]] of 9, 11 or 13 or for a `54` on another nume
+F0628 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2715 `Corpus/` folder, one of them holding one pedal line and one `V9`); a [[figure]] holding 9 is
+F0629 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2747 hanges and pedal marks and RomanText's bracketed notes, `V54` and `9` [[figures]] are written in
+F0630 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2801 ext label: each `[add…]`; the fourth of `V54`; and the ninth of a `9` [[figure]] (`V9`),
+F0631 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2803 no `9` [[figure]]]. A `9` figure on another numeral (18 of the
+F0632 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2803 no `9` figure]. A `9` [[figure]] on another numeral (18 of the 337 figures ho
+F0633 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2803 no `9` figure]. A `9` figure on another numeral (18 of the 337 [[figures]] holding 9 in the held clone, on `ii`, `IV`,
+F0634 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2828 class), a RomanText `54` on a numeral other than `V`, and a RomanText [[figure]] of 11 or 13 written after a numeral (no
+F0635 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2829 such [[figure]] in the held clone [checked: the census, corr
+F0636 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2844 the lowest sounding pitch (the bass of the [[figures]] under L3-S25), or where it holds a pedal poi
+F0637 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2852 replacement does, and they are the two relations L3-S25 [[figures]]; a pedal in a voice other than the bass is t
+F0638 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2951 in Rome*, which writes no `[add`, no `V54` and three `9` [[figures]] in 560 files [checked: the census, corrected
+F0639 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:2998 of the [[figures]] under L3-S25); a pedal-point event in anothe
+F0640 word-named  judgment (fresh reader)      cowork_derived_specification_measurement_design_2026_12_09.md:3065 *"[[figured]]-bass tokens"*, so that a pair differing only
+F0641 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3178 *Concerts*. These [[figures]] reproduce, on our held copies, the counts Ac
+F0642 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3196 at that commit matches the census's `||` [[figures]] exactly (4,758 in 559 of 1,663 files, MD5-Q3
+F0643 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3202 from the [[figures]] above is the two files under `Tests` [relaye
+F0644 number      judgment (lines before read) cowork_derived_specification_measurement_design_2026_12_09.md:3320 the second is seen in its own [[figures]], not credited to the analysis.
+F0645 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3517 a reading, the reading is written in the table and published with the [[figures]] (Illescas's *Subdominant half
+F0646 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3527 es errors of the analysis with differences between theories, which no [[figure]] separates; under 1
+F0647 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3621 S32 (b), whose comparison with the originals, OQ-M7, comes before any [[figure]])
+F0648 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3634 The published [[figures]] (over 95 % identical encodings of cadence ev
+F0649 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3777 counted duration; the [[figure]] checked at L3-S4; the no-harmony stretches g
+F0650 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3779 continuo-grain [[figure]]), M-S52's premise, M-S55 (d) and its defense
+F0651 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3781 census [[figures]], now reproduced by a script that is kept, th
+F0652 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3788 readings; the two withheld [[figures]] named; the elaborations' table; the continuo
+F0653 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3788 o withheld figures named; the elaborations' table; the continuo-grain [[figure]]), M-S56 (c), (d) and its
+F0654 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3817 M-S33 (c) narrowed; the two [[figures]]' different counted durations under M-S38 (a)
+F0655 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3843 nd period and *"the classes of what changed across it: root, quality, [[figure]], applied target, tonality"*; the
+F0656 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3944 *applied target*, *root*, *quality*, and *[[figure]]* for the inversion. These are the five class
+F0657 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3945 [checked]. L3-S30's *[[figure]]* is the figure of L2's chord, which names th
+F0658 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3945 [checked]. L3-S30's *figure* is the [[figure]] of L2's chord, which names the chord member
+F0659 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:3950 label on either side of it is an augmented sixth, the *root* and *[[figure]]* classes are not read, on either side; such
+F0660 word-named  judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4089 path:** a change the analysis classes as *[[figure]]* that no label of a standard can write, or t
+F0661 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4202 span can cover a moment and the two [[figures]] need not be equal [reading]. Both figures, t
+F0662 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4202 cover a moment and the two figures need not be equal [reading]. Both [[figures]], the withheld mass at a moment
+F0663 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4208 M-S41), and the span [[figure]] (M-S42, M-S43). The continuo-grain figure gr
+F0664 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4208 M-S41), and the span figure (M-S42, M-S43). The continuo-grain [[figure]] graded beside the span figure is read off th
+F0665 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4208 gure (M-S42, M-S43). The continuo-grain figure graded beside the span [[figure]] is read off the
+F0666 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4211 that mass for the continuo-grain [[figure]]; L3-S32's defense forms L3's masses from L2'
+F0667 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4212 (L3-S35), and the [[figure]], read off L1's publication at every slice, r
+F0668 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4424 principal value agrees with no recorded reading. Both [[figures]] of M-S54 (c), the withheld mass at a moment
+F0669 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4442 nd not ruled out; rival recall is therefore stated with both withheld [[figures]] of M-S54 (c), and
+F0670 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4600 eading: the logarithm is chosen so that the two orientations give one [[figure]]]; M-S38 (b)
+F0671 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4604 ters M-S38 (a)'s paired per-piece differences, which need a per-piece [[figure]] on both the
+F0672 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4608 M-S33 (c)'s two orientations give one [[figure]] for all four values, the ratio through its l
+F0673 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4615 -S16 (d)'s reason for the asymmetry, that an analysis could raise its [[figure]] by
+F0674 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4618 which takes the analysis's [[figure]] and the ceiling's on the same pieces, with t
+F0675 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4620 so the two [[figures]] stand on one duration; under the symmetric r
+F0676 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4621 duration out of the ceiling's counted duration, while the analysis's [[figure]] on the same piece,
+F0677 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4625 the analysis's [[figure]] keeps both, so the two figures then differ i
+F0678 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4625 the analysis's figure keeps both, so the two [[figures]] then differ in which boundaries and classes
+F0679 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4711 continuo-grain [[figure]] carries and how it is formed: L3-S32 require
+F0680 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:4711 rries and how it is formed: L3-S32 requires one, and L3-S28 reads the [[figure]] off L1's
+F0681 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:5088 (an `[add…]`, the fourth of `V54`, the ninth of a `9` [[figure]]), the guide naming no notation for passing o
+F0682 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:5421 (d) and its defense, *"A borrowed threshold would be an unestablished [[figure]] (#19)"* [checked]. The protocol itself   NOTE: quotes M-S18 (d) of the same file (row F0386)
+F0683 publication judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:5949 program's display with its highlights ([[Figure]] 3) and beside its manual analysis (Figure 4)
+F0684 publication judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:5949 isplay with its highlights (Figure 3) and beside its manual analysis ([[Figure]] 4), whose marked departures
+F0685 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:6149 over L2's span-rivals (M-S54 to M-S57); for L3, among them M-S43's [[figure]] shares, which grade L3's figures (M-S43
+F0686 musical     judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:6149 to M-S57); for L3, among them M-S43's figure shares, which grade L3's [[figures]] (M-S43
+F0687 number      judgment (lines before read) cowork_derived_specification_measurement_design_2026_12_09.md:6685 aveat of block (D) books some root failures to voice leading, with no [[figure]] for it.**
+F0688 number      judgment (lines before read) cowork_derived_specification_measurement_design_2026_12_09.md:6690 [[figure]] for voice leading alone [checked: lines 470
+F0689 number      judgment (lines before read) cowork_derived_specification_measurement_design_2026_12_09.md:6693 corrupting the bass, and names no [[figure]] for voice leading either [checked]. It is th
+F0690 number      judgment                     cowork_derived_specification_measurement_design_2026_12_09.md:6756 they bind every [[figure]] (M-S20 (d)); the portion adds no rule to the
+F0691 name        R-NAME                       FRAMEWORK.md:452 Ruling 1 of `records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md`, written by the
+F0692 name        R-NAME                       cowork_derived_specification_l0_l1_2026_09_03.md:1472 - *Amended by Ruling 1 of cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md (OQ-L3-7) — the spelled inte
+F0693 name        R-NAME                       cowork_derived_specification_l0_l1_2026_09_03.md:1542 cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1)
+F0694 name        R-NAME                       cowork_derived_specification_l0_l1_2026_09_03.md:1593 - *Amended by Ruling 1 of cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md (OQ-L3-7) — the spelled
+F0695 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:74 published by L3"; records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1; staleness fix sho
+F0696 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1169 -S28, OQ-L3-7)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1; staleness fix sho
+F0697 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1180 - *Recorded (records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, §2 (e)).* Stands as derived
+F0698 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1209 - *Recorded (records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, §2 (e)).* Stands as derived
+F0699 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1234 - *Recorded (records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, §2 (e)).* Stands as derived
+F0700 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1244 S-49 and S-50."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1; text ratified, re
+F0701 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1257 ot shown. (added; records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1; text ratified, re
+F0702 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1259 ved (the want)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1; text ratified, re
+F0703 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1263 en** (OQ-L3-7)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1; text ratified, re
+F0704 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1266 t with OQ-L3-7."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1; text ratified, re
+F0705 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1275 bass (L3-S25)."; records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1; text ratified, re
+F0706 name        R-NAME                       cowork_derived_specification_l3_2026_11_08.md:1772 **ANSWERED (records/cowork/rulings/cowork_rulings_2026_11_03_l3_[[figured]]_bass_sitting.md, Ruling 1):**
+F0707 name        R-NAME                       cowork_derived_specification_measurement_design_2026_12_09.md:2223 `census_[[figures]]_2026_12_11.tsv` in the same folder, each fro
+F0708 name        R-NAME                       cowork_derived_specification_measurement_design_2026_12_09.md:2392 - (c) *What is held* [checked: `census_[[figures]]_2026_12_11.tsv`, its script, and each corpus

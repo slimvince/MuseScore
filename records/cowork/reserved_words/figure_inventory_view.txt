@@ -1,0 +1,577 @@
+F0001 CLAUDE:68 [[figures]] enter docs only via generated artifacts (the
+F0002 CLAUDE:76 recorded [[figure]] is trusted only after being *positively esta
+F0003 CLAUDE:80 corpus, a gate, a recorded [[figure]] — and each is an inspectable, re-runnable ar
+F0004 CLAUDE:86 is the held-out [[figure]]. A fitted-and-self-measured number is not es
+F0005 CLAUDE:101 24. **Every reported [[figure]] carries its uncertainty.** Sampling noise on
+F0006 ARCHITECTURE:1311 subset; the [[figures]] live in the committed evidence `docs/p3_gran
+F0007 ARCHITECTURE:1623 to distrust a [[figure]] measured only there. (This bounds what the p
+F0008 ARCHITECTURE:2184 > remainder is brief enough for either reading to be defensible. **No [[figure]] is carried here** —
+F0009 ARCHITECTURE:2392 > **Re-baselined 2026-06-13 (corrected GT parser).** The [[figures]] in this paragraph are the
+F0010 ARCHITECTURE:2397 > identity sets, which this paragraph's pre-delta [[figures]] and Default-swap detail do not reflect)* — a
+F0011 ARCHITECTURE:2399 gitimate ambiguity). The `30/14` `analyze_inversion_errors` three-way [[figure]]
+F0012 ARCHITECTURE:2773 0.0% (WIR structural, 2026-04-09; supersedes 83.7% onset-only/music21 [[figure]])** |
+F0013 ARCHITECTURE:2859 0.0% (WIR structural, 2026-04-09; supersedes 83.7% onset-only/music21 [[figure]]) | **50.0% (WIR structural, 2026-04-09; supe
+F0014 ARCHITECTURE:2859 0.0% (WIR structural, 2026-04-09; supersedes 83.7% onset-only/music21 [[figure]])** |
+F0020 ARCHITECTURE:4564 comparable to this [[figure]].
+F0021 ARCHITECTURE:7408 the user preference (§11.2a).  The analysis engine [[figures]] out the harmonic context
+F0022 ARCHITECTURE:7784 the most diagnostically meaningful [[figure]], counting cases where root pitch class and
+F0023 ARCHITECTURE:7830 The 75–80% [[figure]] on complete voicings vs 64.6% weighted corpu
+F0024 ARCHITECTURE:7830 The 75–80% figure on complete voicings vs 64.6% weighted corpus [[figure]] reflects the
+F0025 ARCHITECTURE:7832 bass notes and complete chord voicings are present. Both [[figures]] are cited in the RFC
+F0027 ARCHITECTURE:8264 ly (harmonic summary vs as-written), and the Mozart 26.7% direct-DCML [[figure]] is explicitly marked as a thin-texture/non-c
+F0028 ARCHITECTURE:8264 eference is corrected to the current 26.7% direct-DCML root-agreement [[figure]]; previous: 3.19 — `batch_analyze` now skips
+F0029 ARCHITECTURE:8264 ructural (2026-04-09), superseding the older 83.7% onset-only/music21 [[figure]]; previous: 3.4 — §4.1c batch classical path
+F0030 docs/rules/conventions:55 eat* (to defeat vs the pulse), *scale* (to scale vs the collection), *[[figure]]* (a reported
+F0031 docs/rules/conventions:56 [[figure]] vs figuration), *interval* (confidence inter
+F0033 docs/rules/conventions:71 *uncertainty range*), *[[figure]]* (figuration; the other is *number* / *value
+F0035 docs/rules/gate_and_preset_policy:30 d** (#17f): `tools/robust_stop_restamp.py` regenerates every recorded [[figure]] from the
+F0036 docs/rules/gate_and_preset_policy:73 ports **less damage than a reader or listener would see**, and a root [[figure]]
+F0037 docs/rules/gate_and_preset_policy:78 itten HERE rather than only at its own home:* this block is where the [[figures]] it qualifies are
+F0038 docs/rules/gate_and_preset_policy:79 the same act was performed for the four grading conventions below — a [[figure]] and the
+F0039 docs/rules/gate_and_preset_policy:256 [[figures]] contain is READ; neither moves a value in th
+F0040 docs/rules/gate_and_preset_policy:344 WiR + git-unchanged key-path code cannot move the [[figure]]. The earlier-recorded 2.2e key column
+F0041 docs/rules/guiding_principles:98 [[figures]] enter docs only via generated artifacts (the
+F0042 docs/rules/guiding_principles:120 recorded [[figure]] is trusted only after being *positively esta
+F0043 docs/rules/guiding_principles:124 corpus, a gate, a recorded [[figure]] — and each is an inspectable, re-runnable ar
+F0044 docs/rules/guiding_principles:130 is the held-out [[figure]]. A fitted-and-self-measured number is not es
+F0045 docs/rules/guiding_principles:208 24. **Every reported [[figure]] carries its uncertainty.** Sampling noise on
+F0046 FRAMEWORK:99 | **[[Figure]]** | A chord's inversion, written in the figu
+F0048 FRAMEWORK:100 | **Roman numeral** | Degree, quality, [[figure]] and applied target together, read against a
+F0049 FRAMEWORK:232 Per harmonic span: the tonality; the chord as degree, quality, [[figure]] and applied target; the
+F0051 FRAMEWORK:247 S:** *"Per harmonic span: the tonality; the chord as degree, quality, [[figure]] and applied target; the
+F0053 FRAMEWORK:313 common cadential [[figure]] in m4. If G♯ is an incomplete neighbor, it i
+F0056 FRAMEWORK:445 mended:* the ruling's ground as put — towards the objective (#4), the [[figure]] term gets its evidence at
+F0058 FRAMEWORK:532 Temperley 2009 at the object and returned a DIVERGES verdict on this [[figure]], written up at
+F0059 FRAMEWORK:568 - per span, the **chord** as degree, quality, [[figure]] and applied target, read against that tonali
+F0063 FRAMEWORK:902 **6.8 A contradiction found downstream.** A cadential [[figure]] at L3 makes no sense against the chords
+F0064 FRAMEWORK:1091 disagreement about decisions — is this a chord, which [[figure]], which tonality [FACT]; the ledger's
+F0065 FRAMEWORK:1130 decider, a [[figure]] decider)?**
+F0066 FRAMEWORK:1137 into one joint label before combining with tonality and [[figure]]; a learned reconciliation pass over all
+F0067 FRAMEWORK:1140 [[figure]] reported by the paper named.] **That literat
+F0068 FRAMEWORK:1179 percentage is the value printed in [[Figure]] 8, in small numerals.]
+F0069 FRAMEWORK:1199 counted under given boundaries, so the [[figure]] bears on labeling and not on what a segmente
+F0070 FRAMEWORK:1344 repertoire and no published [[figure]] exists to cite (C-7); a rule that admits can
+F0071 FRAMEWORK:1437 classical symbolic music. Every axis-level agreement [[figure]] this document cites comes from popular
+F0073 FRAMEWORK:1757 quality, [[figure]] and applied target are what that settlement
+F0074 FRAMEWORK:1908 rate rather than a count. **This is not a budget, and no [[figure]] here is an estimate of anything
+F0075 FRAMEWORK:1990 | **[[Figure]]** | The inversion of a chord, written in the
+F0077 FRAMEWORK:1991 | **Roman numeral** | Degree, quality, [[figure]] and applied target together, read against a
+F0078 FRAMEWORK:2026 **A chord is written relative to that tonality**, as degree, quality, [[figure]] and applied target
+F0079 FRAMEWORK:2043 003`, the note above m4, quoted whole:] *"reasonably common cadential [[figure]] in m4. If G♯ is an
+F0080 FRAMEWORK:2065 independent readers; the chord-tone question, the [[figure]], the presence of a seventh and the
+F0082 FRAMEWORK:2076 [[figures]], and reports that a rule-based labeller matc
+F0083 FRAMEWORK:2076 figures, and reports that a rule-based labeller matches his [[figures]] exactly 3% of the time and 85.3%
+F0084 FRAMEWORK:2081 **And no such [[figure]] exists for this repertoire.** [FACT — record
+F0085 FRAMEWORK:2084 symbolic music. Every agreement [[figure]] quoted above is from popular music or from f
+F0087 FRAMEWORK:2128 ublished field — a tonality layer, a degree layer, a quality layer, a [[figure]] layer.**
+F0088 FRAMEWORK:2140 joint label before combining with tonality and [[figure]]; ChordGNN adds a learned reconciliation pass
+F0089 FRAMEWORK:2145 the DECIDING along the same lines.** [FACT: every [[figure]] in this paragraph is reported by the paper
+F0090 FRAMEWORK:2148 y time scale — global tonality, then local tonality, then chord, then [[figure]].**
+F0091 FRAMEWORK:2283 - per span, the **chord** as degree, quality, [[figure]] and applied target, read against that tonali
+F0093 FRAMEWORK:2385 which [[figure]], which tonality [FACT]; the ledger's admitte
+F0094 FRAMEWORK:2490 revise it. Where L3's own evidence contradicts it — a cadential [[figure]] that makes no sense against
+F0095 FRAMEWORK:2498 Where a decision is one of the axes the world does not agree on — the [[figure]], the seventh, the
+F0096 FRAMEWORK:2500 its confidence.** [Ground: the agreement [[figures]] at §S2; and Koops's finding that systems sco
+F0097 FRAMEWORK:2560 The ground-truth ceiling.** No published per-axis annotator-agreement [[figure]] exists for this
+F0098 FRAMEWORK:2561 axis-level agreement number in this draft comes from popular music or [[figured]]
+F0100 FRAMEWORK:2611 than a count. **This is not a budget and no [[figure]] here is an estimate of anything future.**
+F0101 spec_l0_l1_2026_09_03:80 bass note, which L3 publishes, read off the [[figure]] L2 decides, and names no L1 object (Rulings
+F0104 spec_l0_l1_2026_09_03:408 - *Defense.* They pass S-1 (i) and fail (ii): a [[figure]] is the composer's harmonic claim about the
+F0105 spec_l0_l1_2026_09_03:410 read a composer's [[figures]] as input would be consuming a decision, whic
+F0106 spec_l0_l1_2026_09_03:411 They are carried beside L0 as annotation of a named kind ("composer's [[figures]]"),
+F0107 spec_l0_l1_2026_09_03:418 and the [[figures]] are the only record of it; the analysis then
+F0108 spec_l0_l1_2026_09_03:420 UAL — a modelling premise; falsified only by a ruling that composer's [[figures]] are
+F0109 spec_l0_l1_2026_09_03:1031 charter carries the same [[figures]] after its 2026-08-31 correction]. Publishing
+F0110 spec_l0_l1_2026_09_03:1282 publishes, read off the [[figure]] L2 decides.** (was: "The word *bass* is rese
+F0111 spec_l0_l1_2026_09_03:1314 t L3" become "the chord's bass note, which L3 publishes, read off the [[figure]] L2 decides",
+F0112 spec_l0_l1_2026_09_03:1430 harmonic rhythm"* [FACT — extract, §2.1, §2.3, [[Figure]] 3]. That per-corpus choice is itself evidenc
+F0115 spec_l0_l1_2026_09_03:1781 **OQ-16 ★ (L0; S-8).** *Question:* are a composer's own figured-bass [[figures]] input to the analysis
+F0116 spec_l0_l1_2026_09_03:1783 *ANSWERED (Ruling 67, §3bv):** S-8 ratified as derived — a composer's [[figures]] are annotation of a
+F0117 spec_l0_l1_2026_09_03:1784 named kind, *composer's [[figures]]*, usable by a measurement layer as a referen
+F0118 spec_l0_l1_2026_09_03:1786 composer's [[figures]] and the ruling deciding the case on their pr
+F0119 spec_l2_2026_10_10:41 ty*), bare *score* is a musical score, bare *note* is a pitch event, *[[figure]]* is the
+F0120 spec_l2_2026_10_10:42 [[figure]] of a chord, *root* is a chord root, *resolut
+F0121 spec_l2_2026_10_10:56 ed, augmented, and the seventh-chord and augmented-sixth qualities. **[[Figure]]**: which chord member is in the bass (L2-S28
+F0122 spec_l2_2026_10_10:56 seventh chord's inversion symbol (65, 43, 42) is read off quality and [[figure]] together. (was: "which chord member is in th
+F0123 spec_l2_2026_10_10:94 as been scored. Together with a large joint state (tonality × chord × [[figure]] × applied
+F0124 spec_l2_2026_10_10:127 [[figure]], and an applied-target chain that may be emp
+F0125 spec_l2_2026_10_10:246 Neapolitan, as ♭II major; (iv) the three augmented sixths; (v) every [[figure]] of each: root
+F0126 spec_l2_2026_10_10:263 [[figure]] (`ii%65(119)`), so the annotation tradition
+F0127 spec_l2_2026_10_10:463 f the repertoire writes for a single note. **False-negative path:** a [[figure]] named
+F0128 spec_l2_2026_10_10:508 sed only if a boundary is placed there, which L2-S14 permits when the [[figure]] changes.
+F0129 spec_l2_2026_10_10:594 carries the same [[figures]], RULED]. The lowest figure is small but not
+F0130 spec_l2_2026_10_10:594 carries the same figures, RULED]. The lowest [[figure]] is small but not zero, so a rule forbidding
+F0131 spec_l2_2026_10_10:662 [[figure]] and applied target all equal). A change of f
+F0132 spec_l2_2026_10_10:662 figure and applied target all equal). A change of [[figure]] alone, such as V to V6, is a change of
+F0133 spec_l2_2026_10_10:669 [[Figure]] is a field of the charter's chord [RULED — c
+F0134 spec_l2_2026_10_10:672 the seventh over the same bass, so it is a change of quality, not of [[figure]]
+F0135 spec_l2_2026_10_10:673 alone (§0; L2-S28). (was: "[[Figure]] is a field of the charter's chord [RULED — c
+F0136 spec_l2_2026_10_10:673 d the other `V6/5 b3 I` [FACT at the files — exemplars 1 and 2]. So a [[figure]]-only boundary is a real rival."; records/cow
+F0137 spec_l2_2026_10_10:687 published spans are identical in all five fields, or if a [[figure]] change is inadmissible as a
+F0138 spec_l2_2026_10_10:702 Condit-Schultz, Ju & Fujinaga, [[Figure]] 3].
+F0139 spec_l2_2026_10_10:908 the [[figure]] is not a held-out figure]. Choice of profile
+F0140 spec_l2_2026_10_10:908 the figure is not a held-out [[figure]]]. Choice of profile changes a reading materi
+F0143 spec_l2_2026_10_10:1231 **L2-S27. L2 decides the chord as degree, quality, [[figure]] and applied target, read against the span's
+F0144 spec_l2_2026_10_10:1251 **L2-S28. The [[figure]] is decided in the reading. It is the chord m
+F0145 spec_l2_2026_10_10:1253 The candidate score has a term relating the [[figure]] to the lowest sounding pitch of each slice o
+F0146 spec_l2_2026_10_10:1264 (relayed, 08) — McLeod & Rohrmeier 2021, §results]. That is where the [[figure]]
+F0147 spec_l2_2026_10_10:1265 decision is weakest, so the [[figure]] must be carried in the rivals (L2-S14). L1 p
+F0148 spec_l2_2026_10_10:1276 [[figure]] analysts read from the first bass note regar
+F0149 spec_l2_2026_10_10:1278 - *Falsifier.* CODE. **Observable:** [[figures]] over an Alberti span. **Decision rule:** fal
+F0150 spec_l2_2026_10_10:1279 [[figure]] is set by a fixed rule from one slice's lowe
+F0151 spec_l2_2026_10_10:1385 [FACT (relayed, 08) — Yang, Cwitkowitz & Duan 2023, Table 2; single [[figures]], no spread reported].
+F0155 spec_l2_2026_10_10:1622 [[figures]] and applied chains × the pair-term dependenc
+F0156 spec_l2_2026_10_10:1732 ass.* *Measured*: the fit needs annotated spans with tonality, chord, [[figure]] and applied
+F0159 spec_l2_2026_10_10:2401 candidate score carries a term on which chord, with which [[figure]], a bass scale degree usually carries (the
+F0160 spec_l2_2026_10_10:2522 slice. The [[figure]] term wants it for every slice. *The input-co
+F0161 spec_l2_2026_10_10:2634 - **OQ-L2-24 (L2-S34 (iii), L2-S28, L2-S31) — the [[figure]] in the progression term.** L2-S34 (iii) puts
+F0162 spec_l2_2026_10_10:2636 intervals and a continuing root, not the [[figure]]. L2-S31 lets a pair term read both spans' fi
+F0163 spec_l2_2026_10_10:2636 t the figure. L2-S31 lets a pair term read both spans' fields, so the [[figure]]
+F0164 spec_l2_2026_10_10:2638 does. If it does not, two readings that differ only in [[figure]], such as V to I against V to I6, receive the
+F0165 spec_l2_2026_10_10:2639 value from this term. Whether the progression term reads the [[figure]] is not stated (research row N-290).
+F0167 spec_l3_2026_11_08:46 *candidate score*; *note* is a pitch event; *[[figure]]* is the figure of a chord or a figured-bass
+F0168 spec_l3_2026_11_08:46 *candidate score*; *note* is a pitch event; *figure* is the [[figure]] of a chord or a figured-bass figure;
+F0170 spec_l3_2026_11_08:46 is a pitch event; *figure* is the figure of a chord or a figured-bass [[figure]];
+F0171 spec_l3_2026_11_08:60 tion, and a raised sixth or seventh degree carries ♯), **quality**, **[[figure]]** (which chord member is in the bass; whethe
+F0172 spec_l3_2026_11_08:60 "Four fields (IC-L2 §0): **degree** (with alteration), **quality**, **[[figure]]** (which chord member is in the bass, togeth
+F0173 spec_l3_2026_11_08:60 6_12_07_coherence_review_group_c_item_9_sitting.md, Ruling 1, for the [[figure]]; wording ratified by records/cowork/rulings/
+F0174 spec_l3_2026_11_08:61 | **Structural bass** | The chord member L2's [[figure]] names as the bass of a span. By L2-S28 it is
+F0176 spec_l3_2026_11_08:74 | **Figured bass** | In this file: the thoroughbass [[figures]] (the intervals above a bass, with accidental
+F0177 spec_l3_2026_11_08:74 ls above a bass, with accidentals, and with suspension and resolution [[figures]]) published by L3 in two forms: the span figu
+F0178 spec_l3_2026_11_08:74 ension and resolution figures) published by L3 in two forms: the span [[figure]], describing the harmony L2 decided (L3-S25),
+F0179 spec_l3_2026_11_08:74 the span figure, describing the harmony L2 decided (L3-S25), and the [[figure]] at the continuo grain, giving what sounds ab
+F0180 spec_l3_2026_11_08:74 t_1_sitting.md, Ruling 1 item 2) It is distinct from the **composer's [[figures]]**, the figures the notation itself carries.
+F0181 spec_l3_2026_11_08:74 Ruling 1 item 2) It is distinct from the **composer's figures**, the [[figures]] the notation itself carries. IC-L1 S-8 makes
+F0182 spec_l3_2026_11_08:76 xemplar 3 is `op01n08a.mscx` with its inline analysis and its notated [[figures]]. They are **met as cases and never counted**
+F0184 spec_l3_2026_11_08:243 **L3-S4. The bass note is the chord member that L2's [[figure]] names, spelled from the root and quality.
+F0185 spec_l3_2026_11_08:246 - *Defense.* L2's [[figure]] is *"which chord member is in the bass"* (IC
+F0186 spec_l3_2026_11_08:246 s figure is *"which chord member is in the bass"* (IC-L2 §0), and the [[figure]] is *"the
+F0187 spec_l3_2026_11_08:250 the notes and could contradict L2's [[figure]], a second chance to disagree with one fact [
+F0188 spec_l3_2026_11_08:256 carried through L2's [[figure]] rivals (L3-S6), and the chord symbol does no
+F0189 spec_l3_2026_11_08:258 off the [[figure]] L2 decides"*. This session met it before wri
+F0190 spec_l3_2026_11_08:259 derived from the charter's *view* and from L2-S28's definition of the [[figure]] alone. It coincides with
+F0191 spec_l3_2026_11_08:263 - *Premise.* L2's [[figure]] names exactly one chord member. **False-nega
+F0192 spec_l3_2026_11_08:264 bass L2 holds as a near-tie between two members. L2 publishes that as [[figure]] rivals, and
+F0193 spec_l3_2026_11_08:268 the lowest sounding pitch rather than the member L2's [[figure]] names. **Not falsified by:** the two
+F0195 spec_l3_2026_11_08:276 above it; of the elaborations, the span [[figure]] (L3-S25) figures only those L2 assigns as a
+F0196 spec_l3_2026_11_08:276 above it; of the elaborations, the span figure (L3-S25) [[figures]] only those L2 assigns as a suspension or an
+F0199 spec_l3_2026_11_08:1081 domains differ and neither [[figure]] is a target here. Thematic parallelism is a
+F0202 spec_l3_2026_11_08:1139 harmonic span it gives the [[figure]] of L2's chord as the spelled intervals above
+F0203 spec_l3_2026_11_08:1143 to 5/3). Elaborations of the other relations are not [[figured]]. Where the lowest sounding pitch of a
+F0204 spec_l3_2026_11_08:1145 the [[figures]] for as long as it sounds. Nothing is decided
+F0205 spec_l3_2026_11_08:1146 - *Defense.* A thoroughbass [[figure]] names the intervals above the bass, and a su
+F0206 spec_l3_2026_11_08:1146 ghbass figure names the intervals above the bass, and a suspension is [[figured]]
+F0208 spec_l3_2026_11_08:1148 Arnold not fetched]. A published figured-bass study [[figures]] each note-onset slice by the intervals
+F0209 spec_l3_2026_11_08:1149 above the bass. It removes from the [[figure]] the number of an ornamental note in an upper
+F0210 spec_l3_2026_11_08:1150 figured when the ornamental note is in the bass, and keeps suspension [[figures]] as the
+F0211 spec_l3_2026_11_08:1152 [[figures]] show the shapes this statement reproduces: `
+F0212 spec_l3_2026_11_08:1155 statement reads a decided fact. The chord and its [[figure]] are L2's (IC-L2 §0, L2-S28). The
+F0213 spec_l3_2026_11_08:1158 [RULED — IC-L1, IC-L2]. A thoroughbass [[figure]] is written above the bass and names no root,
+F0214 spec_l3_2026_11_08:1160 oughbass practice; no source fetched]. Under `I6/4` it is the chord's [[figure]], and under
+F0216 spec_l3_2026_11_08:1164 - *Status.* Settled for the span [[figure]] and the suspension and appoggiatura figures.
+F0217 spec_l3_2026_11_08:1164 tus.* Settled for the span figure and the suspension and appoggiatura [[figures]]. The pedal-point
+F0218 spec_l3_2026_11_08:1166 - *Premise.* The span [[figure]] plus the suspension and appoggiatura figures
+F0219 spec_l3_2026_11_08:1166 - *Premise.* The span figure plus the suspension and appoggiatura [[figures]] is what a thoroughbass
+F0220 spec_l3_2026_11_08:1168 that a continuo player would [[figure]] on its own. That grain is served by the seco
+F0223 spec_l3_2026_11_08:1170 of exemplar 3 whose [[figures]] were read (staff 4, bars 1 to 6), the passin
+F0224 spec_l3_2026_11_08:1171 [[figure]], and the `6` that follows it stands on the E
+F0225 spec_l3_2026_11_08:1172 this session reads a `<[[FiguredBass]]>` element as attached to the chord that foll
+F0226 spec_l3_2026_11_08:1174 - *Falsifier.* CODE. **Observable:** [[figures]] over a span with a 4–3 suspension and over a
+F0227 spec_l3_2026_11_08:1175 ix-four under both readings. **Decision rule:** falsified if a span's [[figure]] differs from the
+F0228 spec_l3_2026_11_08:1177 [[figured]] with its resolution; if a passing note is fi
+F0229 spec_l3_2026_11_08:1177 figured with its resolution; if a passing note is [[figured]]; or if the two six-four readings give
+F0230 spec_l3_2026_11_08:1178 different [[figures]] over the same bass. **Not falsified by:** th
+F0231 spec_l3_2026_11_08:1178 different figures over the same bass. **Not falsified by:** the [[figure]] being abbreviated in a
+F0232 spec_l3_2026_11_08:1181 > **(e) The span [[figure]]** (L3-S25 to L3-S27) rests on the charter's
+F0233 spec_l3_2026_11_08:1181 25 to L3-S27) rests on the charter's list, L2-S28's definition of the [[figure]] and the method stated with the 2026-10-08 Ru
+F0234 spec_l3_2026_11_08:1185 **L3-S26. Accidentals in the [[figures]] are written relative to the key signature in
+F0235 spec_l3_2026_11_08:1186 the notation and not as a tonality. An accidental is written where a [[figured]]
+F0236 spec_l3_2026_11_08:1188 - *Defense.* In thoroughbass notation an accidental in a [[figure]] alters the interval from what the key
+F0238 spec_l3_2026_11_08:1190 needs the score's spelling to write its [[figures]] with the right accidentals [FACT (relayed, 0
+F0239 spec_l3_2026_11_08:1192 accidental, and [[figures]] the leading tone over G as `♮` [FACT at the
+F0240 spec_l3_2026_11_08:1194 C14]. A [[figure]] relative to the written signature reproduces
+F0241 spec_l3_2026_11_08:1202 - *Premise.* The [[figures]] are meant to be read against the written sig
+F0242 spec_l3_2026_11_08:1203 consumer wanting [[figures]] against a modern signature for the decided t
+F0243 spec_l3_2026_11_08:1205 - *Falsifier.* CODE. **Observable:** [[figure]] accidentals under a changed key signature wi
+F0244 spec_l3_2026_11_08:1207 als do not change to match the new signature. **Not falsified by:** a [[figure]] carrying no
+F0245 spec_l3_2026_11_08:1210 > **(e) The span [[figure]]** (L3-S25 to L3-S27) rests on the charter's
+F0246 spec_l3_2026_11_08:1210 25 to L3-S27) rests on the charter's list, L2-S28's definition of the [[figure]] and the method stated with the 2026-10-08 Ru
+F0247 spec_l3_2026_11_08:1212 **L3-S27. The full [[figure]] (every spelled interval of L3-S25) is the pu
+F0248 spec_l3_2026_11_08:1213 [[figure]] in the conventional short forms is a view of
+F0249 spec_l3_2026_11_08:1216 — thoroughbass practice; no source fetched]. A published study grades [[figures]] with
+F0250 spec_l3_2026_11_08:1220 reports that Bach was inconsistent with himself in what he [[figured]], for accidentals, suspensions,
+F0251 spec_l3_2026_11_08:1228 Any conventional abbreviation is a deterministic function of the full [[figure]]. **False-
+F0252 spec_l3_2026_11_08:1229 negative path:** a convention whose omissions depend on the preceding [[figure]], such as a continuation
+F0253 spec_l3_2026_11_08:1230 line. Such a view reads two adjacent full [[figures]] and is still a function of published facts.
+F0254 spec_l3_2026_11_08:1231 - *Falsifier.* CODE. **Observable:** published [[figures]]. **Decision rule:** falsified if L3 publishe
+F0255 spec_l3_2026_11_08:1232 only an abbreviated [[figure]], or if an abbreviated rendering cannot be re
+F0256 spec_l3_2026_11_08:1232 e, or if an abbreviated rendering cannot be regenerated from the full [[figure]]
+F0257 spec_l3_2026_11_08:1233 ed convention. **Not falsified by:** two conventions abbreviating one [[figure]] differently.
+F0258 spec_l3_2026_11_08:1235 > **(e) The span [[figure]]** (L3-S25 to L3-S27) rests on the charter's
+F0259 spec_l3_2026_11_08:1235 25 to L3-S27) rests on the charter's list, L2-S28's definition of the [[figure]] and the method stated with the 2026-10-08 Ru
+F0261 spec_l3_2026_11_08:1237 second figured bass, at the continuo grain, named apart from the span [[figure]] of L3-S25.
+F0262 spec_l3_2026_11_08:1240 accidental rule and L3-S27's full-[[figure]] rule. L3 does not compute that interval cont
+F0263 spec_l3_2026_11_08:1241 hile the bass note is held, it carries a succession of continuo-grain [[figures]], one for each slice
+F0264 spec_l3_2026_11_08:1243 [[figures]] is a view (L3-S27).** (was: nothing here; re
+F0265 spec_l3_2026_11_08:1243 _coherence_review_edit_list_wordings_sitting.md, Ruling 6) **The span [[figure]] of
+F0268 spec_l3_2026_11_08:1244 continuo grain, where every bass note including passing bass notes is [[figured]] by the sonority actually sounding above it,
+F0270 spec_l3_2026_11_08:1253 answer]. No staged case of a [[figured]] passing bass note was met (L3-S25's premise;
+F0271 spec_l3_2026_11_08:1254 reads its continuo-grain [[figure]] off that publication (figured-bass record, R
+F0273 spec_l3_2026_11_08:1256 of B named, a reader mistaking the continuo [[figure]] for the harmony, is reduced by naming the tw
+F0274 spec_l3_2026_11_08:1257 continuo [[figure]]'s use in comparison with composer figures is
+F0275 spec_l3_2026_11_08:1257 continuo figure's use in comparison with composer [[figures]] is not shown. (added; records/cowork/rulings
+F0277 spec_l3_2026_11_08:1259 ord, Ruling 1) and IC-L2 (the precedent). Derived (the continuo-grain [[figure]] written from them). (was: "Given — IC-L1 (wh
+F0279 spec_l3_2026_11_08:1261 from the span [[figure]]"*. A bass note held under moving upper voice
+F0280 spec_l3_2026_11_08:1261 *. A bass note held under moving upper voices carries a succession of [[figures]], one for each
+F0281 spec_l3_2026_11_08:1262 state whether a bass note held under moving upper voices carries one [[figure]] or one at each slice."; records/cowork/rulin
+F0282 spec_l3_2026_11_08:1262 e_review_edit_list_wordings_sitting.md, Ruling 6) No staged case of a [[figured]] passing bass note was met (OQ-L3-14, which t
+F0284 spec_l3_2026_11_08:1265 only the span [[figure]]. The second output is then an addition to L3
+F0288 spec_l3_2026_11_08:1266 bass* means. **False-negative path:** the charter means only the span [[figure]]. L3-S25 then suffices and the want lapses. T
+F0290 spec_l3_2026_11_08:1268 a bass note, a passing bass note included, carries no continuo-grain [[figure]];
+F0291 spec_l3_2026_11_08:1269 if a continuo-grain [[figure]] differs from the spelled intervals L1 publis
+F0293 spec_l3_2026_11_08:1271 continuo-grain output changes any span [[figure]] of L3-S25 (the same music analysed with and
+F0294 spec_l3_2026_11_08:1272 bass note over which the sound changes carries one continuo-grain [[figure]] only, or a figure at a slice that differs
+F0295 spec_l3_2026_11_08:1272 which the sound changes carries one continuo-grain figure only, or a [[figure]] at a slice that differs
+F0296 spec_l3_2026_11_08:1273 rvals. (was: "or if adding the continuo-grain output changes any span [[figure]] of L3-S25 (the same music analysed with and
+F0298 spec_l3_2026_11_08:1275 ent_texts_sixth_sitting.md, Ruling 17) **Not falsified by:** an empty [[figure]] under a bass note with nothing sounding abov
+F0299 spec_l3_2026_11_08:1277 **L3-S29. L3 never reads the composer's [[figures]], and publishes no comparison between its fig
+F0302 spec_l3_2026_11_08:1285 falsifier]. Exemplar 3 carries `<[[FiguredBass]]>` elements on its fourth staff [FACT at the
+F0303 spec_l3_2026_11_08:1286 session read them as a case of what [[figures]] look like, never as input to a statement abo
+F0304 spec_l3_2026_11_08:1291 written out, the notes under-determine the harmony and the [[figures]] are its only record [RULED — IC-L1
+F0306 spec_l3_2026_11_08:1294 rule:** falsified if any L3 output changes when every `<[[FiguredBass]]>` element is removed. **Not
+F0307 spec_l3_2026_11_08:1301 IC-L1 S-35) and the classes of what changed across it: root, quality, [[figure]], applied target,
+F0308 spec_l3_2026_11_08:1315 ACT at the files; L2-S14]. (was: "Exemplar 1 bar 4 writes `V6 V65`, a [[figure]]-only change, where exemplar 2 writes one `V6
+F0309 spec_l3_2026_11_08:1402 ional item under load [RULED — IC-L1 S-52]. An instrument or recorded [[figure]] is
+F0310 spec_l3_2026_11_08:1420 for a fact read off one span (the chord symbol, the span [[figure]]), and rival objects or ranked whole
+F0311 spec_l3_2026_11_08:1428 an marginals for a fact read off one span (the chord symbol, the span [[figure]]), and rival objects or ranked whole readings
+F0314 spec_l3_2026_11_08:1766 (faces (e), (h); L3-S28) — the continuo grain.** A figured bass that [[figures]] passing bass
+F0317 spec_l3_2026_11_08:1773 continuo grain, read off that publication, named apart from the span [[figure]], giving under every bass note — passing bass
+F0318 spec_l3_2026_11_08:1773 ounds above it, written by L3-S26's accidental rule and L3-S27's full-[[figure]] rule. The span figure of L3-S25 is unchanged
+F0319 spec_l3_2026_11_08:1773 n by L3-S26's accidental rule and L3-S27's full-figure rule. The span [[figure]] of L3-S25 is unchanged.
+F0321 spec_l3_2026_11_08:1810 s types. A figured bass over a pedal point (L3-S25's pedal clause). A [[figured]] passing bass
+F0323 spec_l3_2026_11_08:1883 >   the figured bass: the full [[figure]] *"is the published fact"*, an abbreviated fi
+F0324 spec_l3_2026_11_08:1883 gured bass: the full figure *"is the published fact"*, an abbreviated [[figure]] *"a view of it under a declared
+F0325 spec_l3_2026_11_08:1885 s 892–893 and 909–910 **[checked]**: a comparison with the composer's [[figures]] is *"the
+F0327 spec_l3_2026_11_08:1902 ublishes some facts in the form the ground-truth annotations use (the [[figure]] *"written in the figured-bass manner
+F0329 spec_voice_leading_axis_2026_12_02:464 related Fonte example of [[Figure]] 3.3). The extract does not carry the prototy
+F0330 spec_voice_leading_axis_2026_12_02:542 — row 2, Table 1, folk melody, *k* chosen on the reported data]. That [[figure]] is off
+F0333 spec_measurement_design_2026_12_09:155 ich a choice is made by grading; pieces graded once for the published [[figure]] (statement M-S19). |
+F0334 spec_measurement_design_2026_12_09:179 | **written [[figures]]** | The thoroughbass figures written under a
+F0335 spec_measurement_design_2026_12_09:179 | **written figures** | The thoroughbass [[figures]] written under a bass line in the score, by t
+F0337 spec_measurement_design_2026_12_09:180 | **[[figure]] stretch** | The stretch over which a written
+F0338 spec_measurement_design_2026_12_09:180 | **figure stretch** | The stretch over which a written [[figure]] holds: from its position to the next written
+F0339 spec_measurement_design_2026_12_09:180 r which a written figure holds: from its position to the next written [[figure]] or the next bass-note onset, whichever comes
+F0340 spec_measurement_design_2026_12_09:181 | **spelled [[figure]] share** | Graded over duration across the fi
+F0341 spec_measurement_design_2026_12_09:181 | **spelled figure share** | Graded over duration across the [[figure]] stretches (M-S43 (a)): the agreement of a wr
+F0342 spec_measurement_design_2026_12_09:181 n across the figure stretches (M-S43 (a)): the agreement of a written [[figure]], restored to its full form by a declared set
+F0343 spec_measurement_design_2026_12_09:181 full form by a declared set of equivalence rules, with the analysis's [[figure]]; at a moment the two agree when their sets o
+F0344 spec_measurement_design_2026_12_09:182 | **[[figure]]-number share** | Beside the spelled figure s
+F0345 spec_measurement_design_2026_12_09:182 | **figure-number share** | Beside the spelled [[figure]] share, the same comparison on the interval n
+F0346 spec_measurement_design_2026_12_09:197 onality* for the local key, *applied target*, *root*, *quality*, and *[[figure]]* for the inversion; one boundary may carry s
+F0347 spec_measurement_design_2026_12_09:449 conventions 8 and 9 *"bind on how a disagreement this block's [[figures]] contain is READ; neither moves a value in
+F0348 spec_measurement_design_2026_12_09:635 the unit in which agreement is counted, and how a corpus [[figure]] is formed from it (M-S11, M-S12); how the pl
+F0349 spec_measurement_design_2026_12_09:639 declines to answer (M-S17); the uncertainty of every [[figure]] and the comparison of two versions (M-S18);
+F0350 spec_measurement_design_2026_12_09:682 - *Falsifier.* A [[figure]] is falsified as an M-S11 figure if any momen
+F0351 spec_measurement_design_2026_12_09:682 - *Falsifier.* A figure is falsified as an M-S11 [[figure]] if any moment is weighted other than by its
+F0352 spec_measurement_design_2026_12_09:685 **M-S12. A corpus [[figure]] is the pooled duration share over its pieces
+F0353 spec_measurement_design_2026_12_09:686 per corpus.** The pooled [[figure]] is the agreeing duration summed over the cor
+F0354 spec_measurement_design_2026_12_09:688 (convention 5); a [[figure]] over several corpora is published only besid
+F0355 spec_measurement_design_2026_12_09:688 a figure over several corpora is published only beside its per-corpus [[figures]].
+F0356 spec_measurement_design_2026_12_09:695 pieces carry the pooled [[figure]]. Publishing both keeps the information (#12)
+F0357 spec_measurement_design_2026_12_09:700 - *Falsifier.* A corpus [[figure]] published without its per-corpus breakdown,
+F0358 spec_measurement_design_2026_12_09:707 beside every label agreement [[figure]]. A boundary is not graded by an exact-match
+F0359 spec_measurement_design_2026_12_09:716 label [[figure]] of M-S11 does not show segmentation, while w
+F0360 spec_measurement_design_2026_12_09:721 no rule of its own: the label [[figure]] grades each piece of time against the label
+F0361 spec_measurement_design_2026_12_09:723 ather than an error (M-S2, MD2-Q1-C36). It is not removed from either [[figure]]; it is read against the
+F0362 spec_measurement_design_2026_12_09:729 - *Falsifier.* A label agreement [[figure]] published without both segmentation figures
+F0363 spec_measurement_design_2026_12_09:729 sifier.* A label agreement figure published without both segmentation [[figures]] beside it.
+F0364 spec_measurement_design_2026_12_09:735 chord's target) is a separate agreement [[figure]]. A part that the ground truth's label does n
+F0365 spec_measurement_design_2026_12_09:738 the measurement and stated with it. The agreement [[figures]] are all-or-nothing per part at each moment;
+F0366 spec_measurement_design_2026_12_09:742 parts are defined and combined moves the [[figure]]: about 5 points between two definitions of t
+F0367 spec_measurement_design_2026_12_09:743 set (MD2-Q2-C6, a table not checked here), and two papers' part [[figures]] are not comparable (MD2-Q2-C9); so the
+F0368 spec_measurement_design_2026_12_09:750 - *Falsifier.* A whole-label [[figure]] counted from fewer parts than chapter 3 defi
+F0369 spec_measurement_design_2026_12_09:750 l figure counted from fewer parts than chapter 3 defines, or any part [[figure]] whose definition
+F0370 spec_measurement_design_2026_12_09:760 - (b) *Two [[figures]].* *Strict agreement* grades against the anno
+F0371 spec_measurement_design_2026_12_09:763 ons.* Each annotation of a piece is also graded on its own, and those [[figures]] are published.
+F0372 spec_measurement_design_2026_12_09:765 another, a combination no single annotator wrote; the per-annotation [[figures]] show how much that
+F0373 spec_measurement_design_2026_12_09:785 per-annotation [[figures]] are published with it [reading]. (d) The ann
+F0374 spec_measurement_design_2026_12_09:787 h L2-S38) for crediting any recorded reading; derived for the pair of [[figures]] and
+F0375 spec_measurement_design_2026_12_09:790 - *Falsifier.* An acceptable agreement [[figure]] published without the strict figure and the
+F0376 spec_measurement_design_2026_12_09:790 lsifier.* An acceptable agreement figure published without the strict [[figure]] and the contested share beside it; or
+F0377 spec_measurement_design_2026_12_09:791 a strict [[figure]] graded against an annotation that was not na
+F0378 spec_measurement_design_2026_12_09:821 [[figure]] by emitting labels the comparison cannot rea
+F0379 spec_measurement_design_2026_12_09:832 denominator and its duration is published beside the [[figure]], with any rise between two versions flagged
+F0380 spec_measurement_design_2026_12_09:856 Falsifier.* A declined moment given a value by the measurement; a key [[figure]] published without the declined duration
+F0381 spec_measurement_design_2026_12_09:859 **M-S18. Every agreement [[figure]] carries an interval from resampling pieces,
+F0382 spec_measurement_design_2026_12_09:863 - (b) *The interval* of every [[figure]] of M-S11 to M-S17 is obtained by resampling
+F0383 spec_measurement_design_2026_12_09:865 with the [[figure]], per corpus.
+F0384 spec_measurement_design_2026_12_09:867 mple (a paired bootstrap), or a paired permutation test over per-unit [[figures]]. Its
+F0385 spec_measurement_design_2026_12_09:877 bootstrap tests (MD2-Q4-C20). Published symbolic work reports single [[figures]] or spreads over folds or training
+F0386 spec_measurement_design_2026_12_09:884 ers most (MD2-Q4-C32). A borrowed threshold would be an unestablished [[figure]] (#19).
+F0387 spec_measurement_design_2026_12_09:890 small for it says so with its [[figures]].
+F0388 spec_measurement_design_2026_12_09:891 - *Falsifier.* A [[figure]] published without its interval; a comparison
+F0389 spec_measurement_design_2026_12_09:901 pieces*, graded once, for the [[figures]] that are published; no choice is made on the
+F0390 spec_measurement_design_2026_12_09:902 s it uses; the test pieces are used by none. The headline is the test [[figure]] (#20). Where L2-S38's ruling sets a
+F0391 spec_measurement_design_2026_12_09:915 is the held-out [[figure]] (#20). A test set reused for tuning becomes
+F0392 spec_measurement_design_2026_12_09:916 chose its stopping point and reported its best [[figure]] on the data it was graded on, which makes th
+F0393 spec_measurement_design_2026_12_09:916 eported its best figure on the data it was graded on, which makes the [[figure]] optimistic
+F0394 spec_measurement_design_2026_12_09:939 - *Falsifier.* A test [[figure]] from pieces that share a work, or the same m
+F0395 spec_measurement_design_2026_12_09:944 e fitted to the acceptable agreement of this chapter, with the strict [[figure]]
+F0396 spec_measurement_design_2026_12_09:952 [[figure]], both segmentation figures (M-S13), the clas
+F0397 spec_measurement_design_2026_12_09:952 figure, both segmentation [[figures]] (M-S13), the classes of M-S16, and modulatio
+F0398 spec_measurement_design_2026_12_09:959 The conventions that bar gaming bind the objective as they bind every [[figure]]:* the root axis counts declining as
+F0399 spec_measurement_design_2026_12_09:975 e measure can move others, not that BLEU was exploited]. The held-out [[figure]] of #20
+F0400 spec_measurement_design_2026_12_09:985 - *What DP-P's [[figure]] is, checked at the paper.* `FRAMEWORK.md` DP
+F0401 spec_measurement_design_2026_12_09:989 17.2 (Table 3) [checked: `och-2003-mert.pdf` pp. 6 and 7]. So DP-P's [[figures]] are
+F0402 spec_measurement_design_2026_12_09:991 was the standing file's Owed item 4 (Och's development-corpus [[figure]] at DP-P, DP16 and L2-S38); the second gather
+F0403 spec_measurement_design_2026_12_09:1013 (c)) excludes zero; (c) every other [[figure]] of this chapter is published for the increme
+F0404 spec_measurement_design_2026_12_09:1016 target before measuring keeps a direction from being chosen after the [[figures]] are seen (#17 (b), #20's
+F0405 spec_measurement_design_2026_12_09:1022 rest of the chapter's [[figures]].
+F0406 spec_measurement_design_2026_12_09:1025 of violations with the pieces named; they are not agreement [[figures]].**
+F0407 spec_measurement_design_2026_12_09:1069 and no over-segmentation or under-segmentation [[figure]] stands beside the published percentages (lin
+F0408 spec_measurement_design_2026_12_09:1070 M-S11 keeps that invariance for the label [[figures]]; M-S13 adds the two segmentation figures bes
+F0409 spec_measurement_design_2026_12_09:1070 hat invariance for the label figures; M-S13 adds the two segmentation [[figures]] beside them.
+F0410 spec_measurement_design_2026_12_09:1071 3. **No interval on any published [[figure]], and a hard stop with no allowance for uncer
+F0411 spec_measurement_design_2026_12_09:1071 re, and a hard stop with no allowance for uncertainty.** The ratified [[figures]]
+F0412 spec_measurement_design_2026_12_09:1073 bound on the same [[figures]]). The hard stop fails on any increase of one
+F0413 spec_measurement_design_2026_12_09:1079 5. **The published [[figures]] may be fitted and graded on the same chorale
+F0414 spec_measurement_design_2026_12_09:1080 the direct-metric SELECTED weight vector"* (lines 56 to 57), and its [[figures]] are stated *"at 326/352
+F0415 spec_measurement_design_2026_12_09:1081 e 61). If the tables were counted from the 326 chorales graded, those [[figures]] are fitted and
+F0416 spec_measurement_design_2026_12_09:1092 alternative readings, analyst variants, or a strict and an acceptable [[figure]] [checked: a search of the draft for
+F0417 spec_measurement_design_2026_12_09:1094 M-S15 credits any recorded reading and publishes the strict [[figure]] beside it. How today's measuring tool reads
+F0418 spec_measurement_design_2026_12_09:1099 tool leaves out of its [[figures]] a piece whose output is missing or fails to
+F0419 spec_measurement_design_2026_12_09:1112 se analysis output is missing or fails to read is left out of today's [[figures]], and whether
+F0420 spec_measurement_design_2026_12_09:1139 d, decided as four fields read against the tonality: degree, quality, [[figure]] (which
+F0421 spec_measurement_design_2026_12_09:1145 quality, and the bass note as the chord member L2's [[figure]] names (L3-S2 to L3-S4); for an augmented six
+F0422 spec_measurement_design_2026_12_09:1609 > of two human annotations is measured, and how the analysis's [[figures]] are read against it. **It changes no algorit
+F0423 spec_measurement_design_2026_12_09:1637 [[figures]] and their uncertainty (M-S36); the condition
+F0424 spec_measurement_design_2026_12_09:1637 figures and their uncertainty (M-S36); the conditions each [[figure]] carries on its face (M-S37); how the analysi
+F0425 spec_measurement_design_2026_12_09:1638 [[figures]] are read against the ceiling (M-S38); and th
+F0426 spec_measurement_design_2026_12_09:1649 measurement that grades the analysis, at every [[figure]] that measurement publishes.** One annotation
+F0427 spec_measurement_design_2026_12_09:1651 corpus [[figures]] (M-S12), segmentation figures (M-S13), compo
+F0428 spec_measurement_design_2026_12_09:1651 corpus figures (M-S12), segmentation [[figures]] (M-S13), components and whole label (M-S14,
+F0429 spec_measurement_design_2026_12_09:1658 another rule of crediting, than the [[figure]] it bounds cannot be compared with that figur
+F0430 spec_measurement_design_2026_12_09:1658 of crediting, than the figure it bounds cannot be compared with that [[figure]]; the 2026-08-08 draft
+F0431 spec_measurement_design_2026_12_09:1663 - *Falsifier.* A ceiling [[figure]] computed by a rule of unit, crediting or rea
+F0432 spec_measurement_design_2026_12_09:1666 **M-S32. A pair may give a ceiling [[figure]] only if both annotations are human and meet
+F0433 spec_measurement_design_2026_12_09:1678 on its face (M-S37), and the original is compared with it before any [[figure]] from
+F0434 spec_measurement_design_2026_12_09:1690 ss belongs to the pair's provenance record and is declared with every [[figure]]
+F0435 spec_measurement_design_2026_12_09:1698 beside the adjudicated ones; no agreement [[figure]] is published [checked: `devaney-et-al-2015-t
+F0436 spec_measurement_design_2026_12_09:1727 `hentschel-et-al-2026-dilemmadata-arxiv-v1.pdf`, [[Figure]] 1's caption and §2.3]. So at most 29 of its
+F0437 spec_measurement_design_2026_12_09:1733 quantity, an ASSUMPTION whose validation is owed before a [[figure]] from it carries load [relayed: OI-179's deta
+F0438 spec_measurement_design_2026_12_09:1734 A class recorded per pair keeps that distinction on the face of every [[figure]] (#24, second paragraph).
+F0439 spec_measurement_design_2026_12_09:1737 - *Falsifier.* A ceiling [[figure]] from a pair one of whose annotations is not
+F0440 spec_measurement_design_2026_12_09:1741 alternatives, never with the reference's; every [[figure]] is published in both orientations.**
+F0441 spec_measurement_design_2026_12_09:1753 - (c) *Orientation.* Every ceiling [[figure]] is published in both orientations. The share
+F0442 spec_measurement_design_2026_12_09:1756 sagreement on the compared side (M-S16 (d)). M-S13's two segmentation [[figures]] and
+F0443 spec_measurement_design_2026_12_09:1766 able share one by construction. (c) With the asymmetries (c) names, a [[figure]] read off one orientation says something abou
+F0444 spec_measurement_design_2026_12_09:1767 orientation only; and the directional [[figures]] of chapters 2 and 3 would hide which annotat
+F0445 spec_measurement_design_2026_12_09:1772 under M-S26 (d)'s named widening; a ceiling [[figure]]
+F0446 spec_measurement_design_2026_12_09:1776 give the ceiling the analysis's [[figures]] are read against, and in what roles. Three a
+F0447 spec_measurement_design_2026_12_09:1777 her music only.** TAVERN's two encoders (M-S32 (d) 1). The analysis's [[figures]] on
+F0448 spec_measurement_design_2026_12_09:1780 [[figures]] on the chorales are read against a ceiling m
+F0449 spec_measurement_design_2026_12_09:1782 - **C. A stated combination, each pair in a fixed role, no [[figure]] standing in for another.** (1) The chorale p
+F0450 spec_measurement_design_2026_12_09:1784 published as its own [[figure]], declared off-repertoire. (3) The Mozart and
+F0451 spec_measurement_design_2026_12_09:1790 chorales, as a proxy. Under A, no [[figure]] is measured on the chorales; under B, the pr
+F0452 spec_measurement_design_2026_12_09:1792 license abandoning error that is ours [relayed]. C keeps each [[figure]] as what it is and gives the one measured
+F0453 spec_measurement_design_2026_12_09:1798 - *Falsifier (for C).* A chorale [[figure]] read against TAVERN's ceiling as if it were
+F0454 spec_measurement_design_2026_12_09:1799 shortfall applied as a correction to a ceiling [[figure]].
+F0455 spec_measurement_design_2026_12_09:1802 gives, under M-S11; the rule's premise is counted before any [[figure]] carries load.**
+F0456 spec_measurement_design_2026_12_09:1807 P3; how many labels it checked there is not stated]. Before a [[figure]] carries load, the onsets on all 100 are coun
+F0457 spec_measurement_design_2026_12_09:1811 - (c) *What the reduction changes stays in the [[figures]].* Where the reduction places a passing seven
+F0458 spec_measurement_design_2026_12_09:1816 [[figure]] and checked at the corpus's files before any
+F0459 spec_measurement_design_2026_12_09:1826 - *Falsifier.* A BCMH label moved by a rule of ours; a chorale [[figure]] carrying load before the onset count of (b),
+F0460 spec_measurement_design_2026_12_09:1829 **M-S36. Every ceiling [[figure]] is formed per corpus over many pieces, by wo
+F0461 spec_measurement_design_2026_12_09:1835 and a corpus too small says so with its [[figures]].
+F0462 spec_measurement_design_2026_12_09:1836 - (b) The spread of the per-piece ceiling [[figures]] is published with them, so that a few pieces
+F0463 spec_measurement_design_2026_12_09:1839 2026-12-11, 10:40); a piece or passage is outside a ceiling [[figure]] only where chapter 2's rules leave it out of
+F0464 spec_measurement_design_2026_12_09:1846 every reading difference in one chorale (§5 finding 3); a pooled [[figure]] alone hides how its disagreement is spread.
+F0465 spec_measurement_design_2026_12_09:1850 - *Falsifier.* A ceiling quoted from one piece; a ceiling [[figure]] without its interval or its spread; a passag
+F0466 spec_measurement_design_2026_12_09:1851 or discounted by a rule of ours, or left out of a ceiling [[figure]] other than under M-S16 (c) or (d).
+F0467 spec_measurement_design_2026_12_09:1853 **M-S37. Each ceiling [[figure]] carries on its face, stated beside it, the c
+F0468 spec_measurement_design_2026_12_09:1855 repertoire, and whether it is the music the analysis's [[figures]] are read on; whether either side is a conver
+F0469 spec_measurement_design_2026_12_09:1858 conversion's changes (M-S32 (b)). A between-tradition [[figure]]
+F0470 spec_measurement_design_2026_12_09:1859 is not called annotator agreement, and an off-repertoire [[figure]] is not called the ceiling of the chorales.
+F0471 spec_measurement_design_2026_12_09:1866 - *Falsifier.* A ceiling [[figure]] published without its pair's conditions, or
+F0472 spec_measurement_design_2026_12_09:1868 **M-S38. The analysis's [[figures]] are read against the ceiling on the same pie
+F0473 spec_measurement_design_2026_12_09:1871 - (a) On each axis, the analysis's [[figure]] and the ceiling's figure are taken on the sa
+F0474 spec_measurement_design_2026_12_09:1871 - (a) On each axis, the analysis's figure and the ceiling's [[figure]] are taken on the same pieces, with the same
+F0475 spec_measurement_design_2026_12_09:1884 - (d) Until the ceiling is measured on an axis, every [[figure]] on that axis carries M-S10's declared bound;
+F0476 spec_measurement_design_2026_12_09:1900 Falsifier.* A residual called irreducible on the ceiling; an analysis [[figure]] read against a ceiling taken on other
+F0477 spec_measurement_design_2026_12_09:1934 mark standing before a beat token (§2.4); its own [[Figure]] 1, an analysis of the chorale BWV 269, write
+F0482 spec_measurement_design_2026_12_09:2201 write, and the ninth (M-S41); and the figured bass graded against the [[figures]] written
+F0483 spec_measurement_design_2026_12_09:2208 arried unchanged (L3-S3) and whose bass note is the chord member L2's [[figure]] names,
+F0485 spec_measurement_design_2026_12_09:2211 (L3-S5 (ii)). It publishes two figured basses, named apart: the span [[figure]], per harmonic span the
+F0486 spec_measurement_design_2026_12_09:2212 intervals of L2's chord above the structural bass, with the [[figures]] of the events L2 assigns as a suspension or
+F0487 spec_measurement_design_2026_12_09:2214 assigns as a pedal point, that event as the bass of the [[figures]] while it sounds (L3-S25);
+F0488 spec_measurement_design_2026_12_09:2215 and the continuo-grain [[figure]], under every bass note, passing bass notes i
+F0489 spec_measurement_design_2026_12_09:2216 lowest sounding pitch that L1 publishes at every slice, one [[figure]] for each slice while a bass note is held (L3
+F0490 spec_measurement_design_2026_12_09:2218 w under a declared convention (L3-S27). L3 never reads the composer's [[figures]]; a comparison
+F0491 spec_measurement_design_2026_12_09:2225 writes both, through its numeral, its quality signs and its inversion [[figure]] (the
+F0493 spec_measurement_design_2026_12_09:2227 abels write both the same way (MD5-Q4-C11). The figured bass: written [[figures]] are held in
+F0495 spec_measurement_design_2026_12_09:2231 OpenScore copy holds [[figures]], in one song (M-S42 (c)). Not all of them me
+F0497 spec_measurement_design_2026_12_09:2236 *triad-reduced quality share* (M-S41); *written [[figures]]* (M-S42); *figure stretch*, *spelled figure
+F0498 spec_measurement_design_2026_12_09:2236 *triad-reduced quality share* (M-S41); *written figures* (M-S42); *[[figure]] stretch*, *spelled figure share*,
+F0499 spec_measurement_design_2026_12_09:2236 share* (M-S41); *written figures* (M-S42); *figure stretch*, *spelled [[figure]] share*,
+F0500 spec_measurement_design_2026_12_09:2237 *[[figure]]-number share* (M-S43).
+F0501 spec_measurement_design_2026_12_09:2243 he analysis's side, the bass note L3 publishes: the chord member L2's [[figure]] names, spelled
+F0502 spec_measurement_design_2026_12_09:2246 he lowest sounding pitch. The DCML standard writes the inversion as a [[figure]] on the numeral (`6` and `64` for
+F0503 spec_measurement_design_2026_12_09:2249 RomanText writes the same [[figures]] after the numeral (MD5-Q4-C11). A bass colum
+F0504 spec_measurement_design_2026_12_09:2264 s `viio65(b3)/V`, `Fr6` as `V43(b5)/V`; the forms with their standard [[figures]]
+F0505 spec_measurement_design_2026_12_09:2265 ` or `Ger65`, `Fr6` or `Fr43`) put scale degree ♭6 in the bass, other [[figures]] name inversions (`Ger7`
+F0506 spec_measurement_design_2026_12_09:2266 has ♯4 in the bass, `Fr7` scale degree 2), and `It` without a [[figure]] is the root position `viio(b3)/V` [checked:
+F0508 spec_measurement_design_2026_12_09:2379 **M-S42. The figured bass is graded against the [[figures]] written in the score by its composer or by a
+F0509 spec_measurement_design_2026_12_09:2381 - (a) *The reference.* Written [[figures]] are the thoroughbass figures written under a
+F0510 spec_measurement_design_2026_12_09:2381 - (a) *The reference.* Written figures are the thoroughbass [[figures]] written under a bass line in the score, by t
+F0512 spec_measurement_design_2026_12_09:2384 of them; a [[figuring]] generated by a program (a rule set, a traine
+F0513 spec_measurement_design_2026_12_09:2386 - (b) *Provenance.* M-S9 applies, read for [[figures]]: the record names who wrote the figures, the
+F0514 spec_measurement_design_2026_12_09:2386 ance.* M-S9 applies, read for figures: the record names who wrote the [[figures]], the composer through a
+F0515 spec_measurement_design_2026_12_09:2387 ion, or a named person who added them (a); the corpus pinned (b); the [[figures]] paired with the
+F0516 spec_measurement_design_2026_12_09:2390 converted [[figures]] is held, the original is the reference and t
+F0517 spec_measurement_design_2026_12_09:2390 is held, the original is the reference and the conversion is not (e). [[Figures]] whose writer the
+F0519 spec_measurement_design_2026_12_09:2395 [[figures]] from the Neue Bach-Ausgabe, in 143 files bec
+F0520 spec_measurement_design_2026_12_09:2396 L files at the top of `FB_source/musicXML_master`, every one carrying [[figures]] (5,737 elements). The folders
+F0522 spec_measurement_design_2026_12_09:2402 [checked: the folder listing]. **Corelli's trio sonatas** (DCML): [[figures]] in all 149 files, added throughout by a
+F0523 spec_measurement_design_2026_12_09:2404 ously wrong. The music was converted from KernScores files before the [[figures]] were
+F0524 spec_measurement_design_2026_12_09:2405 added, so (e) does not reach the [[figures]] [reading: the README's lines 122 to 137 say
+F0525 spec_measurement_design_2026_12_09:2407 he corpus's `MS3` folder holds it]. **Couperin's *Concerts*** (DCML): [[figures]] in 82 of 91 files. The README
+F0526 spec_measurement_design_2026_12_09:2408 credits the [[figures]] of the *Concerts Royaux* to a named person w
+F0527 spec_measurement_design_2026_12_09:2410 118]. So the 24 files of concerts 1 to 4 with [[figures]] meet (a) with their print "not stated", and
+F0528 spec_measurement_design_2026_12_09:2411 with [[figures]] do not meet (a) [reading: concerts 1 to 4 ar
+F0529 spec_measurement_design_2026_12_09:2412 numbers; typesetting a score is not writing its [[figures]]]. **Peri's *Euridice*** (DCML): figures in a
+F0530 spec_measurement_design_2026_12_09:2412 ng a score is not writing its figures]. **Peri's *Euridice*** (DCML): [[figures]] in all 6 files; the
+F0531 spec_measurement_design_2026_12_09:2414 [[figures]] under a bass line in the files the census se
+F0532 spec_measurement_design_2026_12_09:2416 not established here. The census's other hits are not written [[figures]]: Hooktheory's own `<fb>` element (11 files;
+F0534 spec_measurement_design_2026_12_09:2418 ballade, the element is empty). The DCML [[figures]] stand in the `chords/` tables as rows of the
+F0535 spec_measurement_design_2026_12_09:2418 The DCML figures stand in the `chords/` tables as rows of the event `[[FiguredBass]]`, in
+F0537 spec_measurement_design_2026_12_09:2421 ss.* The DCML `figbass` column of the harmony tables is the inversion [[figure]] of the Roman-numeral
+F0538 spec_measurement_design_2026_12_09:2423 labels that carry an inversion [[figure]].
+F0539 spec_measurement_design_2026_12_09:2424 - (e) *The reference's accuracy.* Bach's own [[figures]] vary in accidentals, in suspensions and in 6
+F0540 spec_measurement_design_2026_12_09:2425 them cannot be expected (MD5-Q4-C64) [relayed]. The agreement of two [[figurings]] of the same
+F0542 spec_measurement_design_2026_12_09:2428 *Never read by the analysis.* The input contract of L0 and L1 classes [[figures]] and chord symbols written by the
+F0543 spec_measurement_design_2026_12_09:2433 - *Defense.* (a) L3-S29 hands the comparison with the composer's [[figures]] to this layer. The one evaluation of generat
+F0544 spec_measurement_design_2026_12_09:2434 [[figures]] against a composer's that Academia found is
+F0545 spec_measurement_design_2026_12_09:2434 demia found is Ju and others (2020) (MD5-Q4-C74, inferred), on Bach's [[figures]] in
+F0547 spec_measurement_design_2026_12_09:2436 one analyst, or not at all (MD5-Q4-C68 to C73) [relayed]. A generated [[figuring]] is excluded for
+F0548 spec_measurement_design_2026_12_09:2438 read for [[figures]]; requirement (a) is kept as a requirement, s
+F0549 spec_measurement_design_2026_12_09:2438 read for figures; requirement (a) is kept as a requirement, so [[figures]] with no named writer wait until it is
+F0550 spec_measurement_design_2026_12_09:2442 - *Premise.* Written [[figures]] say what their writer meant to be played. **
+F0551 spec_measurement_design_2026_12_09:2442 say what their writer meant to be played. **False-negative path:** a [[figure]] an editor or a
+F0553 spec_measurement_design_2026_12_09:2445 - *Falsifier.* A figured-bass share graded against generated [[figures]], or against the DCML `figbass` column, or ag
+F0554 spec_measurement_design_2026_12_09:2446 [[figures]] whose writer the record does not name; one p
+F0555 spec_measurement_design_2026_12_09:2447 graded where its original is held; written [[figures]] read by any layer of the analysis.
+F0558 spec_measurement_design_2026_12_09:2451 -S43. How the figured bass is compared: over the stretch each written [[figure]] holds, as spelled intervals above the
+F0560 spec_measurement_design_2026_12_09:2454 - (a) *The [[figure]] stretch.* A written figure holds from its po
+F0561 spec_measurement_design_2026_12_09:2454 - (a) *The figure stretch.* A written [[figure]] holds from its position to the next written
+F0562 spec_measurement_design_2026_12_09:2454 tretch.* A written figure holds from its position to the next written [[figure]] or the next bass-note
+F0563 spec_measurement_design_2026_12_09:2457 pitch before it with no [[figure]] of its own is an unfigured bass note under (
+F0564 spec_measurement_design_2026_12_09:2459 Where an encoding records a duration for a [[figure]] (the DCML `thoroughbass_duration`), whether
+F0565 spec_measurement_design_2026_12_09:2460 shed, so the rule above holds, and the duration over which an encoded [[figure]] duration reaches
+F0566 spec_measurement_design_2026_12_09:2462 - (b) *Unfigured bass notes.* A bass note with no written [[figure]] is outside the graded duration (M-S16 (c)),
+F0567 spec_measurement_design_2026_12_09:2468 notes are passing is a reading the written [[figures]] do not record, and the measurement does not
+F0568 spec_measurement_design_2026_12_09:2472 erin's *Concerts* (of it, 1,752.7 quarter notes lie inside an encoded [[figure]]
+F0569 spec_measurement_design_2026_12_09:2474 - (c) *What is compared.* A written [[figure]] is restored to its full form by a declared s
+F0571 spec_measurement_design_2026_12_09:2479 orm is restored, so the declared set states it for each form the held [[figures]]
+F0572 spec_measurement_design_2026_12_09:2482 duration and cause published. The restored [[figure]] is read as spelled intervals above its bass
+F0573 spec_measurement_design_2026_12_09:2484 analysis's [[figure]] is already full (L3-S27). At a moment the tw
+F0574 spec_measurement_design_2026_12_09:2487 and a 2 become one interval, the two [[figurings]] still differing in their other members [read
+F0575 spec_measurement_design_2026_12_09:2488 [[figure]] share*. Beside it, the *figure-number share*
+F0576 spec_measurement_design_2026_12_09:2488 figure share*. Beside it, the *[[figure]]-number share* compares the interval numbers
+F0578 spec_measurement_design_2026_12_09:2490 ) *L3's two figured basses.* Both are graded against the same written [[figures]] and published apart under their own
+F0579 spec_measurement_design_2026_12_09:2491 names (L3-S28 names them apart). The continuo-grain [[figure]] states what sounds above every bass note (L3
+F0580 spec_measurement_design_2026_12_09:2492 s as L1 publishes them, written by L3's rules, agree with the written [[figures]].
+F0581 spec_measurement_design_2026_12_09:2493 The span [[figure]] states the decided harmony with its suspensi
+F0582 spec_measurement_design_2026_12_09:2493 igure states the decided harmony with its suspension and appoggiatura [[figures]] (L3-S25), so its shares
+F0583 spec_measurement_design_2026_12_09:2494 show the decision. Neither is named the headline [reading]. The span [[figure]] stands over the structural bass, and the
+F0584 spec_measurement_design_2026_12_09:2495 continuo-grain [[figure]] over the lowest sounding pitch (L3-S28), whi
+F0585 spec_measurement_design_2026_12_09:2495 west sounding pitch (L3-S28), which can differ from the bass line the [[figures]] stand
+F0587 spec_measurement_design_2026_12_09:2499 ned to the shares (#20). Ju and others' improved rules for generating [[figures]] were chosen by their
+F0588 spec_measurement_design_2026_12_09:2500 agreement with the same [[figures]] they were then graded on [checked: p. 4, foo
+F0589 spec_measurement_design_2026_12_09:2503 ules.* M-S15 applies: where the same music carries more than one held [[figuring]] that meets M-S42,
+F0590 spec_measurement_design_2026_12_09:2505 3 applies with M-S30 (a)'s refinement: each side's segmentation for a [[figure]] share is made of the
+F0591 spec_measurement_design_2026_12_09:2506 edges where its restored [[figure]] changes, so a continuo-grain figure repeated
+F0592 spec_measurement_design_2026_12_09:2506 edges where its restored figure changes, so a continuo-grain [[figure]] repeated slice by slice over one harmony is
+F0593 spec_measurement_design_2026_12_09:2509 or every measurement here, so the slice becomes the stretch a written [[figure]]
+F0594 spec_measurement_design_2026_12_09:2511 of a written [[figure]] is rarely written, and even its start can be
+F0595 spec_measurement_design_2026_12_09:2513 tten strings: generating every interval above the bass matched Bach's [[figures]] exactly in 3 % of cases,
+F0597 spec_measurement_design_2026_12_09:2518 e which one moved. (f) M-S13, M-S15 and M-S30 (a), ratified, read for [[figures]].
+F0599 spec_measurement_design_2026_12_09:2524 unstated reading; an unfigured bass note given a [[figure]] by the measurement; the two
+F0603 spec_measurement_design_2026_12_09:2531 9 (M-S42 (e)).** The ceiling of the figured bass: which held pairs of [[figurings]] of the same music exist. BCFB
+F0604 spec_measurement_design_2026_12_09:2533 their [[figures]], in their music, or in both is not establish
+F0605 spec_measurement_design_2026_12_09:2537 - **OQ-M11 (M-S42 (b), (c)).** Who wrote the [[figures]] held without a named writer, and from which
+F0606 spec_measurement_design_2026_12_09:2545 *bass*, *quality* and *[[figured]]* outside the conventions passage (lines 68 t
+F0608 spec_measurement_design_2026_12_09:2551 and its seventh [[figures]]) and uses that token only where the case of
+F0611 spec_measurement_design_2026_12_09:2563 3. **The figured bass.** Today grades no figured bass against written [[figures]] [checked:
+F0613 spec_measurement_design_2026_12_09:2565 today's design says "figured bass" it means the label's own [[figures]]: `compare_rn.py` strips the parenthesized DC
+F0616 spec_measurement_design_2026_12_09:2567 t step, "L4 — figured bass", is a sub-split of `partial` by inversion [[figure]] [checked: lines 139 to 142 and 282].
+F0619 spec_measurement_design_2026_12_09:2622 and RomanText's pedal lines. The [[figures]] L3 writes for suspensions and appoggiaturas
+F0620 spec_measurement_design_2026_12_09:2622 3 writes for suspensions and appoggiaturas are graded inside the span [[figure]]
+F0621 spec_measurement_design_2026_12_09:2623 against the written [[figures]] (M-S43 (d)) and get no grading of their own
+F0622 spec_measurement_design_2026_12_09:2636 inth is an elaboration and not a member of the chord (L3-S5 (ii)). L3 [[figures]] each
+F0623 spec_measurement_design_2026_12_09:2637 suspension and appoggiatura with its resolution in the span [[figure]], and takes an event assigned as a pedal poin
+F0624 spec_measurement_design_2026_12_09:2638 the bass of the [[figures]] where it is the witness of the lowest soundi
+F0625 spec_measurement_design_2026_12_09:2645 below, its *When in Rome* file list and [[figure]] counts against a count by a separate script
+F0626 spec_measurement_design_2026_12_09:2653 dded two counts: a `54` written after a numeral other than `V`, and a [[figure]] holding
+F0627 spec_measurement_design_2026_12_09:2711 or neighbor tones, and none for a [[figure]] of 9, 11 or 13 or for a `54` on another nume
+F0628 spec_measurement_design_2026_12_09:2715 `Corpus/` folder, one of them holding one pedal line and one `V9`); a [[figure]] holding 9 is
+F0629 spec_measurement_design_2026_12_09:2747 hanges and pedal marks and RomanText's bracketed notes, `V54` and `9` [[figures]] are written in
+F0630 spec_measurement_design_2026_12_09:2801 ext label: each `[add…]`; the fourth of `V54`; and the ninth of a `9` [[figure]] (`V9`),
+F0631 spec_measurement_design_2026_12_09:2803 no `9` [[figure]]]. A `9` figure on another numeral (18 of the
+F0632 spec_measurement_design_2026_12_09:2803 no `9` figure]. A `9` [[figure]] on another numeral (18 of the 337 figures ho
+F0633 spec_measurement_design_2026_12_09:2803 no `9` figure]. A `9` figure on another numeral (18 of the 337 [[figures]] holding 9 in the held clone, on `ii`, `IV`,
+F0634 spec_measurement_design_2026_12_09:2828 class), a RomanText `54` on a numeral other than `V`, and a RomanText [[figure]] of 11 or 13 written after a numeral (no
+F0635 spec_measurement_design_2026_12_09:2829 such [[figure]] in the held clone [checked: the census, corr
+F0636 spec_measurement_design_2026_12_09:2844 the lowest sounding pitch (the bass of the [[figures]] under L3-S25), or where it holds a pedal poi
+F0637 spec_measurement_design_2026_12_09:2852 replacement does, and they are the two relations L3-S25 [[figures]]; a pedal in a voice other than the bass is t
+F0638 spec_measurement_design_2026_12_09:2951 in Rome*, which writes no `[add`, no `V54` and three `9` [[figures]] in 560 files [checked: the census, corrected
+F0639 spec_measurement_design_2026_12_09:2998 of the [[figures]] under L3-S25); a pedal-point event in anothe
+F0641 spec_measurement_design_2026_12_09:3178 *Concerts*. These [[figures]] reproduce, on our held copies, the counts Ac
+F0642 spec_measurement_design_2026_12_09:3196 at that commit matches the census's `||` [[figures]] exactly (4,758 in 559 of 1,663 files, MD5-Q3
+F0643 spec_measurement_design_2026_12_09:3202 from the [[figures]] above is the two files under `Tests` [relaye
+F0644 spec_measurement_design_2026_12_09:3320 the second is seen in its own [[figures]], not credited to the analysis.
+F0645 spec_measurement_design_2026_12_09:3517 a reading, the reading is written in the table and published with the [[figures]] (Illescas's *Subdominant half
+F0646 spec_measurement_design_2026_12_09:3527 es errors of the analysis with differences between theories, which no [[figure]] separates; under 1
+F0647 spec_measurement_design_2026_12_09:3621 S32 (b), whose comparison with the originals, OQ-M7, comes before any [[figure]])
+F0648 spec_measurement_design_2026_12_09:3634 The published [[figures]] (over 95 % identical encodings of cadence ev
+F0649 spec_measurement_design_2026_12_09:3777 counted duration; the [[figure]] checked at L3-S4; the no-harmony stretches g
+F0650 spec_measurement_design_2026_12_09:3779 continuo-grain [[figure]]), M-S52's premise, M-S55 (d) and its defense
+F0651 spec_measurement_design_2026_12_09:3781 census [[figures]], now reproduced by a script that is kept, th
+F0652 spec_measurement_design_2026_12_09:3788 readings; the two withheld [[figures]] named; the elaborations' table; the continuo
+F0653 spec_measurement_design_2026_12_09:3788 o withheld figures named; the elaborations' table; the continuo-grain [[figure]]), M-S56 (c), (d) and its
+F0654 spec_measurement_design_2026_12_09:3817 M-S33 (c) narrowed; the two [[figures]]' different counted durations under M-S38 (a)
+F0655 spec_measurement_design_2026_12_09:3843 nd period and *"the classes of what changed across it: root, quality, [[figure]], applied target, tonality"*; the
+F0656 spec_measurement_design_2026_12_09:3944 *applied target*, *root*, *quality*, and *[[figure]]* for the inversion. These are the five class
+F0657 spec_measurement_design_2026_12_09:3945 [checked]. L3-S30's *[[figure]]* is the figure of L2's chord, which names th
+F0658 spec_measurement_design_2026_12_09:3945 [checked]. L3-S30's *figure* is the [[figure]] of L2's chord, which names the chord member
+F0659 spec_measurement_design_2026_12_09:3950 label on either side of it is an augmented sixth, the *root* and *[[figure]]* classes are not read, on either side; such
+F0660 spec_measurement_design_2026_12_09:4089 path:** a change the analysis classes as *[[figure]]* that no label of a standard can write, or t
+F0661 spec_measurement_design_2026_12_09:4202 span can cover a moment and the two [[figures]] need not be equal [reading]. Both figures, t
+F0662 spec_measurement_design_2026_12_09:4202 cover a moment and the two figures need not be equal [reading]. Both [[figures]], the withheld mass at a moment
+F0663 spec_measurement_design_2026_12_09:4208 M-S41), and the span [[figure]] (M-S42, M-S43). The continuo-grain figure gr
+F0664 spec_measurement_design_2026_12_09:4208 M-S41), and the span figure (M-S42, M-S43). The continuo-grain [[figure]] graded beside the span figure is read off th
+F0665 spec_measurement_design_2026_12_09:4208 gure (M-S42, M-S43). The continuo-grain figure graded beside the span [[figure]] is read off the
+F0666 spec_measurement_design_2026_12_09:4211 that mass for the continuo-grain [[figure]]; L3-S32's defense forms L3's masses from L2'
+F0667 spec_measurement_design_2026_12_09:4212 (L3-S35), and the [[figure]], read off L1's publication at every slice, r
+F0668 spec_measurement_design_2026_12_09:4424 principal value agrees with no recorded reading. Both [[figures]] of M-S54 (c), the withheld mass at a moment
+F0669 spec_measurement_design_2026_12_09:4442 nd not ruled out; rival recall is therefore stated with both withheld [[figures]] of M-S54 (c), and
+F0670 spec_measurement_design_2026_12_09:4600 eading: the logarithm is chosen so that the two orientations give one [[figure]]]; M-S38 (b)
+F0671 spec_measurement_design_2026_12_09:4604 ters M-S38 (a)'s paired per-piece differences, which need a per-piece [[figure]] on both the
+F0672 spec_measurement_design_2026_12_09:4608 M-S33 (c)'s two orientations give one [[figure]] for all four values, the ratio through its l
+F0673 spec_measurement_design_2026_12_09:4615 -S16 (d)'s reason for the asymmetry, that an analysis could raise its [[figure]] by
+F0674 spec_measurement_design_2026_12_09:4618 which takes the analysis's [[figure]] and the ceiling's on the same pieces, with t
+F0675 spec_measurement_design_2026_12_09:4620 so the two [[figures]] stand on one duration; under the symmetric r
+F0676 spec_measurement_design_2026_12_09:4621 duration out of the ceiling's counted duration, while the analysis's [[figure]] on the same piece,
+F0677 spec_measurement_design_2026_12_09:4625 the analysis's [[figure]] keeps both, so the two figures then differ i
+F0678 spec_measurement_design_2026_12_09:4625 the analysis's figure keeps both, so the two [[figures]] then differ in which boundaries and classes
+F0679 spec_measurement_design_2026_12_09:4711 continuo-grain [[figure]] carries and how it is formed: L3-S32 require
+F0680 spec_measurement_design_2026_12_09:4711 rries and how it is formed: L3-S32 requires one, and L3-S28 reads the [[figure]] off L1's
+F0681 spec_measurement_design_2026_12_09:5088 (an `[add…]`, the fourth of `V54`, the ninth of a `9` [[figure]]), the guide naming no notation for passing o
+F0682 spec_measurement_design_2026_12_09:5421 (d) and its defense, *"A borrowed threshold would be an unestablished [[figure]] (#19)"* [checked]. The protocol itself
+F0683 spec_measurement_design_2026_12_09:5949 program's display with its highlights ([[Figure]] 3) and beside its manual analysis (Figure 4)
+F0684 spec_measurement_design_2026_12_09:5949 isplay with its highlights (Figure 3) and beside its manual analysis ([[Figure]] 4), whose marked departures
+F0685 spec_measurement_design_2026_12_09:6149 over L2's span-rivals (M-S54 to M-S57); for L3, among them M-S43's [[figure]] shares, which grade L3's figures (M-S43
+F0686 spec_measurement_design_2026_12_09:6149 to M-S57); for L3, among them M-S43's figure shares, which grade L3's [[figures]] (M-S43
+F0687 spec_measurement_design_2026_12_09:6685 aveat of block (D) books some root failures to voice leading, with no [[figure]] for it.**
+F0688 spec_measurement_design_2026_12_09:6690 [[figure]] for voice leading alone [checked: lines 470
+F0689 spec_measurement_design_2026_12_09:6693 corrupting the bass, and names no [[figure]] for voice leading either [checked]. It is th
+F0690 spec_measurement_design_2026_12_09:6756 they bind every [[figure]] (M-S20 (d)); the portion adds no rule to the

@@ -1,0 +1,31 @@
+# The per-row wordings of the ruling of 2026-12-15, 08:58 (the rulings log; B), and two staleness fixes (S1, S2: the user's ruling of 2026-09-22), for figure_edit_list_gen.py. Each old text stands once on its line, holding the row's token; the new text is the ruled wording's part on that line.
+key	file	line	old	new
+F0004	CLAUDE.md	86	is the held-out figure.	is the held-out measured value.
+F0041	docs/rules/guiding_principles.md	98	figures enter docs	measured values enter docs
+F0044	docs/rules/guiding_principles.md	130	is the held-out figure.	is the held-out measured value.
+F0333	cowork_derived_specification_measurement_design_2026_12_09.md	155	published figure (statement	published measured value (statement
+F0370	cowork_derived_specification_measurement_design_2026_12_09.md	760	Two figures.	Two measured values.
+F0371	cowork_derived_specification_measurement_design_2026_12_09.md	763	and those figures are published	and those measured values are published
+F0372	cowork_derived_specification_measurement_design_2026_12_09.md	765	per-annotation figures show	per-annotation measured values show
+F0373	cowork_derived_specification_measurement_design_2026_12_09.md	785	per-annotation figures are published	per-annotation measured values are published
+F0374	cowork_derived_specification_measurement_design_2026_12_09.md	787	the pair of figures	the pair of measured values
+F0379	cowork_derived_specification_measurement_design_2026_12_09.md	832	beside the figure,	beside the measured value,
+F0380	cowork_derived_specification_measurement_design_2026_12_09.md	856	a key figure published	a measured value of the key axis published
+F0389	cowork_derived_specification_measurement_design_2026_12_09.md	901	for the figures that are published	for the measured values that are published
+F0390	cowork_derived_specification_measurement_design_2026_12_09.md	902	The headline is the test figure (#20).	The headline is the measured value on the test pieces (#20).
+F0391	cowork_derived_specification_measurement_design_2026_12_09.md	915	is the held-out figure (#20)	is the held-out measured value (#20)
+F0392	cowork_derived_specification_measurement_design_2026_12_09.md	916	reported its best figure on	reported its best measured value on
+F0393	cowork_derived_specification_measurement_design_2026_12_09.md	916	which makes the figure optimistic	which makes the measured value optimistic
+F0394	cowork_derived_specification_measurement_design_2026_12_09.md	939	A test figure from pieces	A measured value from test pieces
+F0661	cowork_derived_specification_measurement_design_2026_12_09.md	4202	the two figures need	the two measured values need
+F0662	cowork_derived_specification_measurement_design_2026_12_09.md	4202	Both figures, the withheld	Both measured values, the withheld
+F0668	cowork_derived_specification_measurement_design_2026_12_09.md	4424	Both figures of M-S54 (c)	Both measured values of M-S54 (c)
+F0669	cowork_derived_specification_measurement_design_2026_12_09.md	4442	stated with both withheld figures of M-S54 (c),	stated with M-S54 (c)'s two measured values of the withheld mass,
+F0672	cowork_derived_specification_measurement_design_2026_12_09.md	4608	give one figure for all four values	give the same measured value for each of the four values
+S2	cowork_derived_specification_measurement_design_2026_12_09.md	4612	[checked: lines 1833 to 1836]	[checked: lines 1753 to 1757]
+F0674	cowork_derived_specification_measurement_design_2026_12_09.md	4618	analysis's figure and the ceiling's	analysis's measured value and the ceiling's
+S1	cowork_derived_specification_measurement_design_2026_12_09.md	4619	[checked: lines 1951 to 1953]	[checked: lines 1871 to 1875]
+F0675	cowork_derived_specification_measurement_design_2026_12_09.md	4620	the two figures stand	the two measured values stand
+F0676	cowork_derived_specification_measurement_design_2026_12_09.md	4621	analysis's figure on the same piece	analysis's measured value on the same piece
+F0677	cowork_derived_specification_measurement_design_2026_12_09.md	4625	analysis's figure keeps both	analysis's measured value keeps both
+F0678	cowork_derived_specification_measurement_design_2026_12_09.md	4625	the two figures then differ	the two measured values then differ

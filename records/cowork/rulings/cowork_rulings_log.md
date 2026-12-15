@@ -3384,3 +3384,76 @@ method currently decided is the one the standing file's section 3 states.
 
 *Provenance:* the chat of 2026-12-14 from 21:37; the measurement-design specification at blob `51abfc3fc9…`, at commit
 `2a059a730b`; `records/cowork/measurement_design_ch5/listing_tavern_pairs_2026_12_12.txt`.
+
+## 2026-12-14, 22:39: *value* for *figure* where it names a number, and *works out* for the one verb
+
+The surface, in the short form, ending with its question, given at about 22:38 in the chat of the session started
+22:23 on 2026-12-14 (`claude-opus-5-5`), on the inventory ruled at 21:32: `records/cowork/reserved_words/figure_inventory_sorted.tsv`,
+derived by `figure_inventory.py` and `figure_inventory_sort.py` beside it from the git objects of commit `70537e5271…`
+across `CLAUDE.md`, `ARCHITECTURE.md`, `docs/rules/` (which holds the rule text R1 moved out of `CLAUDE.md` unchanged)
+and the six specification files, checked by one fresh reader (`figure_reader_findings.md`, every finding of the
+second kind and answered in `figure_reader_findings_answers.md`): 708 occurrences, of which 211 name a number, 435 are
+musical, 27 name the word as a word, 26 stand inside a file, element or event name, 8 are numbered pictures in a
+paper and 1 is the verb *figures out* (`ARCHITECTURE.md` line 7408). Stated as settled: the musical, word-named and
+name rows and the pictures' labels stay as written; former wordings kept in the text stay as written; the two rows
+quoting a live passage (F0347, F0682) follow their source. Put: A, *value(s)* on all 211 number rows; B, *number(s)*;
+C, a word chosen per row; each given with one line towards the objective, towards the principles and on the meta level
+and cost; and *works out* for the verb. Cowork recommended A. The question asked whether A and *works out* were adopted
+as written.
+
+**The user's words:** *"yes"*
+
+**What is ruled:** A: on every row the inventory sorts as *number*, *figure* becomes *value* and *figures* becomes
+*values*, the rest of each sentence unchanged, except a row standing inside a former wording kept in the text, which
+stays as written; *"figures out"* at `ARCHITECTURE.md` line 7408 becomes *"works out"*. The words are entered by an edit
+list written against the inventory's rows, applied by route C. Bare *interval* for an uncertainty range, beside several
+of these rows, is not part of this ruling (OI-229's own collision).
+
+**Algorithm:** none. Documentation only: which word names a number. What is measured, on which pieces, and what any
+value stops do not change. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-14 from 22:23; the inventory files named above, at commit `70537e5271…`.
+
+## 2026-12-15, 08:58: *measured value(s)* on the 27 colliding rows of the *figure* edit list (B)
+
+The surface, in the short form, ending with its question, given at about 08:50 in the chat of the session started
+08:28 on 2026-12-15 (`claude-opus-5-5`), on the sort written into §3 of
+`records/cowork/edit_lists/edit_list_reserved_word_figure_2026_12_14.md` (*Owed item (1), done*; landed, blob
+`5b55119662…`): of the 53 rows `figure_value_neighbors.py` lists, 17 same sense, 13 another sense nearby but reading
+right, 23 colliding; and 4 more colliding weakly in the same statements outside its three-line window (F0372, F0373,
+F0374, F0394), so 27. Rows 4442 (F0669) and 4608 (F0672) of the measurement-design file are wrong under the bare
+replacement whichever word stands, so both alternatives reworded them. Put: A, the ruled *value(s)* kept on all 27, only
+those two reworded; B, *measured value(s)* on the 27, with the word order changed at lines 856, 902 and 939 as well;
+each row's wording under both given in full, one line towards the objective, towards the principles and on the meta
+level and cost. Cowork recommended B. The question named B and A in one sentence; the user's first answer, *"Yes"*
+(08:51), did not say which, and was not recorded; Cowork asked once more, naming B.
+
+**The user's words:** *"Adopt B as written"*
+
+**What is ruled:** B, the wordings as given in that chat, row by row:
+F0004 (`CLAUDE.md` line 86) and F0044 (`docs/rules/guiding_principles.md` line 130): *"the headline claim is the held-out
+measured value."* F0041 (`docs/rules/guiding_principles.md` line 98): *"measured values enter docs only via generated
+artifacts"*. In the measurement-design file: F0333 (line 155) *"pieces graded once for the published measured value"*;
+F0389 (901) *"graded once, for the measured values that are published"*; F0390 (902) *"The headline is the measured value
+on the test pieces (#20)."*; F0391 (915) *"the headline is the held-out measured value (#20)"*; F0392 and F0393 (916)
+*"reported its best measured value on the data it was graded on, which makes the measured value optimistic"*; F0394
+(939) *"A measured value from test pieces that share a work, or the same music, with any fit or development piece"*;
+F0370 (760) the heading of (b), *Two measured values.*; F0371 (763) *"and those measured values are published"*; F0372 (765) *"the
+per-annotation measured values show how much that matters"*; F0373 (785) *"the per-annotation measured values are
+published with it"*; F0374 (787) *"derived for the pair of measured values"*; F0379 (832) *"its duration is published
+beside the measured value"*; F0380 (856) *"A declined moment given a value by the measurement; a measured value of the
+key axis published without the declined duration beside it."*; F0661 and F0662 (4202) *"the two measured values need
+not be equal [reading]. Both measured values, the withheld mass at a moment and L2-S42's withheld total mass per span,
+are published"*; F0668 (4424) *"Both measured values of M-S54 (c), the withheld mass at a moment and"*; F0669 (4442)
+*"rival recall is therefore stated with M-S54 (c)'s two measured values of the withheld mass"*; F0672 (4608) *"M-S33
+(c)'s two orientations give the same measured value for each of the four values"*; F0674 (4618) *"which takes the
+analysis's measured value and the ceiling's on the same pieces"*; F0675 (4620) *"so the two measured values stand on one
+duration"*; F0676 (4621) *"while the analysis's measured value on the same piece, formed against the reference side,
+keeps it"*; F0677 and F0678 (4625) *"while the analysis's measured value keeps both, so the two measured values then
+differ"*. Every other edited row keeps the ruling of 2026-12-14, 22:39 (*value(s)*, the rest of the sentence unchanged).
+
+**Algorithm:** none. Documentation only: which words name a number on 27 rows. What is measured, on which pieces, and
+what any value stops do not change. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-15 from 08:28; the ten files at the H4 start blobs of the edit list (commit
+`70537e5271…`), read at the file; the edit list's §3 at blob `5b55119662…`.

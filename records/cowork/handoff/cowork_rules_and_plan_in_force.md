@@ -202,7 +202,7 @@ changes the algorithm as the voice-leading axis specification defines it. It was
 `records/cowork/edit_lists/edit_list_axis_mp3_picker_threshold_2026_12_14.md` in commit `7099028529…` (verified at the
 objects, 2026-12-14: the axis file's blob there is `1c84767508…`, the list's expected blob), so since that commit the
 axis file's decided text is that blob. The first gathered list and the move of the checking records, applied in the
-same run (§4 item 3), change no algorithm.
+same run, and the second gathered list (both §4 item 3) change no algorithm.
 
 ## 4. The plan
 
@@ -247,12 +247,13 @@ list of documentation fixes (`records/cowork/edit_lists/edit_list_gathered_speci
 applied in commit `2bd31c7290…`, and the eleven sections recording the fresh-reader checks are moved out of the
 measurement-design file into one record file per chapter under `records/cowork/measurement_design_ch1/` to `ch6/`
 (the rulings log, 2026-12-14, 16:56) in commit `8f3ffc578a…`, in the same run as MP-3 (§3) (verified at the objects,
-2026-12-14: the measurement-design file's blob is now `51abfc3fc9…` and the L2 file's `dc40e5cf7e…`, the expected
+2026-12-14: the measurement-design file's blob was then `51abfc3fc9…` and the L2 file's `dc40e5cf7e…`, the expected
 blobs). The second gathered list
 (`records/cowork/edit_lists/edit_list_gathered_specification_fixes_second_2026_12_14.md`, 29 documentation edits to
-`FRAMEWORK.md` and the L2 and measurement-design files; the rulings log, 2026-12-14, 21:24 to 21:42) is written and
-checked and runs under `records/cc/instructions/cc_instruction_gathered_specification_fixes_second_run_2026_12_14.md`
-(`records/cowork/progress.md`). The retrospective's §3 guides what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
+`FRAMEWORK.md` and the L2 and measurement-design files; the rulings log, 2026-12-14, 21:24 to 21:42) is applied in
+commit `7714418649…` (verified at the objects, 2026-12-14: the blobs there are `76a468411d…` for `FRAMEWORK.md`,
+`0040d38187…` for the L2 file and `fc48147d97…` for the measurement-design file, the list's expected blobs). The
+retrospective's §3 guides what goes to Academia and Codex. The phase's inputs are listed under *For the measurement-design phase* below.
 4. **After it:** the voice-leading second axis, *"with its own layers"*, *"not ready"*; the boundary contracts (entry
    1259 §2 item 4); the audit; then the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
@@ -276,14 +277,9 @@ is the standing route of item 5 above.
    `records/cowork/rulings/cowork_rulings_2026_12_07_coherence_review_joint_ratification_sitting.md`).
 3. *(Done: the convention fixes in text the coherence review added, commit `bf49da3cc6`, verified at the git objects
    2026-12-08. The reserved-word cleanup as a whole stays at OI-229.)*
-4. **Six wordings of ours wider than, or not matching, the papers they cite**, wording only, to the next gathered
-   specification-edit run: Koops and others (`FRAMEWORK.md` §S2, DP11, §S7); Och's development-corpus figure
-   (`FRAMEWORK.md` DP-P, DP16, L2-S38); the Rocher and others sentence given to Catteau; Raphael and Stoddard's voices;
-   DP-O's unnamed sources; Tsushima and others' *"only while the models are small"* (entries 1471 to 1473 §2, which hold
-   the pages). Whether the coherence review's edit lists took any of them was not re-checked. **Carried by the second
-   gathered list**, Edits 4 to 11, in `FRAMEWORK.md`'s main text, L2-S38's Defense and the measurement-design file
-   (the rulings log, 2026-12-14, 21:24); Appendix B of `FRAMEWORK.md` is never edited. Done once that list's run is
-   verified at the objects.
+4. *(Done: the six wordings of ours wider than, or not matching, the papers they cite, narrowed by the second gathered
+   list's Edits 4 to 11 (the rulings log, 2026-12-14, 21:24), applied in commit `7714418649…`, verified at the git
+   objects 2026-12-14. Appendix B of `FRAMEWORK.md` is never edited.)*
 5. **Three staleness fixes from the external audit** (finding 10's S-41 row, finding 11 and the L2 half of 16;
    `ratification_surfaces/cowork_next_work_after_l3_cycle_surface_rewrite_2026_11_30.md` §4 item 3): done, commit
    `010ad22011`, verified at the git objects 2026-12-08. Finding 10's other two
@@ -362,9 +358,27 @@ is the standing route of item 5 above.
     run without it the tool writes; what it would write was not predicted, so it is not in the second gathered list's
     run (2026-12-14). Documentation only.
 19. ***figure* for a number: the next word of the OI-229 cleanup, its own step after the second gathered list** (the
-    rulings log, 2026-12-14, 21:32): an inventory derived by script across `CLAUDE.md`, `ARCHITECTURE.md` and the
-    specifications (265 lines of the measurement-design file alone hold the word, in both senses), sorted by sense and
-    checked by a fresh reader, then a surface to the user with the replacement words. Documentation only.
+    rulings log, 2026-12-14, 21:32). The inventory is done and checked by a fresh reader
+    (`records/cowork/reserved_words/`, from the git objects of `70537e5271…`, `docs/rules/` included), and the words are
+    ruled (the rulings log, 2026-12-14, 22:39): *value(s)* on the 211 rows sorted as *number*, *works out* for the one
+    verb, every other row as written. The edit list is written and checked by tool
+    (`records/cowork/edit_lists/edit_list_reserved_word_figure_2026_12_14.md`, 2026-12-14 from 23:16: 187 edits on 206
+    rows, FRAMEWORK.md's Appendix B kept as a former wording); its fresh reader's four findings that the ruled word
+    collides with another sense of *value* in some passages are upheld at the files (its §3). The 53 candidate rows
+    are sorted, and the 27 colliding rows ruled *measured value(s)* (the rulings log, 2026-12-15, 08:58, B). The list
+    is regenerated with those words and two stale citations of the measurement-design file (the user's ruling of
+    2026-09-22), checked by tool and by a second fresh reader, 2026-12-15: 189 edits (its banner and §3). The route C
+    dispatch is written and checked, 2026-12-15 from 10:09
+    (`records/cc/instructions/cc_instruction_reserved_word_figure_run_2026_12_15.md`; its banner says how the guard runs
+    were predicted). **Owed:** its run, then the Cowork side's check of the report at the git objects
+    (`records/cowork/progress.md`). Documentation only.
+20. **Five decisions-register quotes that the *figure* edits move off their homes** [checked: the run rebuilt on a clone
+    at `70537e5271…` by the Cowork session of 2026-12-15 from 10:09]: after the edit list's run,
+    `tools/audit/decisions/gen_cluster_dispositions.py --verify` (failing before and after) reports D-180, D-182, D-183
+    and D-187 (cited in `docs/rules/guiding_principles.md`) and D-607 (`ARCHITECTURE.md`, lines 1612 to 1624) as
+    *"verbatim NOT FOUND in the cited home"*: 468 of 477 quotes found, 473 before. Each quoted passage holds a row the
+    ruling of 2026-12-14, 22:39 changed. Whether the register's quotes follow the ruled wording, and by which act, is
+    not settled; it is not part of the figure run, nor of item 18 (anchors, not quotes). Documentation only.
 
 ### For the measurement-design phase
 

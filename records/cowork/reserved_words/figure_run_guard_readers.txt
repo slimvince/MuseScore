@@ -1,0 +1,55 @@
+# Live guard runs whose tool source names one of the ten files the figure edit list changes, 2026-12-15.
+# Found on the user's computer by the Cowork session started 09:01: for each tool in the runs of
+# tools/audit/guard_state.json at commit 70537e5271, `git show HEAD:<tool>` searched for these strings:
+# CLAUDE.md, ARCHITECTURE.md, gate_and_preset_policy, guiding_principles, FRAMEWORK.md, specification_l0_l1,
+# specification_l2_2026, specification_l3_2026, voice_leading_axis_2026, measurement_design_2026, docs/rules.
+# A tool reaching a file under another spelling is not found. Naming a file is not reading or rendering it:
+# which of these runs would change output under the edits is NOT established here.
+# Columns: tool | args | verdict in the committed guard state | names found
+tools/audit/changed_paths.py | --establish | PASS | CLAUDE.md
+tools/audit/claude_md_rule_triage.py | --check | PASS | CLAUDE.md, docs/rules
+tools/audit/corpus_arm_stamp.py | --check; --establish --check | PASS; PASS | CLAUDE.md
+tools/audit/decisions/gen_cluster_dispositions.py | --verify; --check; --producible | FAIL; PASS; PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/decisions/gen_decision_clusters.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/decisions/gen_decisions_register.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/decisions/gen_home_classification.py | --check | FAIL | ARCHITECTURE.md
+tools/audit/decisions/gen_live_prohibition_pointers.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/decisions/gen_phase1p_delegation_bar.py | --check | FAIL | CLAUDE.md, ARCHITECTURE.md, guiding_principles, docs/rules
+tools/audit/decisions/gen_phase1w_legacy_verification.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/decisions/gen_reads5_repack.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md, docs/rules
+tools/audit/decisions/gen_retired_subject_moves.py | --check | PASS | CLAUDE.md
+tools/audit/decisions/gen_true_half_reach.py | --check | PASS | CLAUDE.md
+tools/audit/decisions/gen_true_half_reach_rows.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_artifact_inventory.py | --check | FAIL | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_artifact_inventory_surface.py | --check | FAIL | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_census_movement_classification.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_claude_md_finer_spans.py | --check | PASS | CLAUDE.md
+tools/audit/gen_claude_md_finer_surface.py | --check | PASS | CLAUDE.md
+tools/audit/gen_claude_md_growth.py | --check | PASS | CLAUDE.md
+tools/audit/gen_decisions_filter.py | --check | PASS | CLAUDE.md
+tools/audit/gen_derivation_boot_pack.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md, guiding_principles, FRAMEWORK.md, specification_l2_2026, docs/rules
+tools/audit/gen_discard_reach_split.py | --check | PASS | ARCHITECTURE.md
+tools/audit/gen_discard_records.py | --check | PASS | CLAUDE.md
+tools/audit/gen_doc_change_candidates.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_evidence_pin_membership.py | --check | PASS | CLAUDE.md
+tools/audit/gen_gating_row_sizing.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_governing_surface_readers.py | --check | PASS | CLAUDE.md
+tools/audit/gen_governing_surface_spans.py | --check | PASS | CLAUDE.md
+tools/audit/gen_governing_surface_split.py | --check --pair CLAUDE.md (and four other pairs) | PASS | CLAUDE.md
+tools/audit/gen_july_screen.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_nongating_apparatus_rows.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_period_stratum_split.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_phase1_gate_readers.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_phase3_gate_partition.py | --check | FAIL | CLAUDE.md, ARCHITECTURE.md, docs/rules
+tools/audit/gen_retirement_census_movement.py | --check | PASS | CLAUDE.md
+tools/audit/gen_sole_carrier_subclass.py | --check | PASS | CLAUDE.md
+tools/audit/gen_specification_document_set.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md, docs/rules
+tools/audit/gen_status_batch_bound.py | --check | PASS | CLAUDE.md, FRAMEWORK.md
+tools/audit/gen_status_residue_move.py | --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/gen_test_construction_evidence.py | --check | FAIL | ARCHITECTURE.md
+tools/audit/gen_withheld_family_reading.py | --subject l2 --check; --subject l3 --check | PASS; PASS | CLAUDE.md, ARCHITECTURE.md, FRAMEWORK.md
+tools/audit/instrument_arm_declaration_effect.py | --check | PASS | CLAUDE.md
+tools/audit/local_patches_check.py | (no args); --establish --check | PASS; PASS | CLAUDE.md
+tools/audit/process_check.py | --establish --check | PASS | CLAUDE.md, ARCHITECTURE.md
+tools/audit/prune_at_amendment_lint.py | --check | PASS | CLAUDE.md, docs/rules
+tools/audit/shell_read_guard.py | --establish --check | PASS | CLAUDE.md, ARCHITECTURE.md
