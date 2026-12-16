@@ -33,6 +33,7 @@
 #include "engraving/dom/spanner.h"
 #include "engraving/types/fraction.h"
 #include "engraving/types/types.h"
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::scoreharvest {
 
@@ -57,13 +58,13 @@ mu::engraving::BeatType safeBeatType(const mu::engraving::Measure* measure,
 {
     using namespace mu::engraving;
 
-    if (!measure || !segment) {
+    if (audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:60:branches:1", !measure || !segment)) {
         return BeatType::SUBBEAT;
     }
 
     const int numerator = measure->timesig().numerator();
     const int denominator = measure->timesig().denominator();
-    if (numerator <= 0 || denominator <= 0) {
+    if (audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:66:branches:1", numerator <= 0 || denominator <= 0)) {
         return BeatType::SUBBEAT;
     }
 
@@ -139,28 +140,28 @@ buildPedalWindowIndex(const mu::engraving::Score* sc,
     std::map<std::size_t, std::vector<PedalWindow>> result;
     for (const auto& spannerEntry : sc->spanner()) {
         const Spanner* spanner = spannerEntry.second;
-        if (!spanner || spanner->type() != ElementType::PEDAL) {
+        if (audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:142:branches:1", !spanner || spanner->type() != ElementType::PEDAL)) {
             continue;
         }
 
         const Pedal* pedal = toPedal(spanner);
-        if (!pedal) {
+        if (audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:147:branches:1", !pedal)) {
             continue;
         }
 
         const auto& beginText = pedal->beginText();
-        if (beginText == u"<sym>keyboardPedalSost</sym>" || beginText == u"<sym>keyboardPedalS</sym>") {
+        if (audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:152:branches:1", beginText == u"<sym>keyboardPedalSost</sym>" || beginText == u"<sym>keyboardPedalS</sym>")) {
             continue;
         }
 
         const int pedalStartTick = pedal->tick().ticks();
         const int pedalEndTick = pedal->tick2().ticks();
-        if (pedalEndTick <= pedalStartTick || pedalEndTick <= startTickInt || pedalStartTick >= endTickInt) {
+        if (audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:158:branches:1", pedalEndTick <= pedalStartTick || pedalEndTick <= startTickInt || pedalStartTick >= endTickInt)) {
             continue;
         }
 
         const std::size_t staffIdx = static_cast<std::size_t>(pedal->track() / VOICES);
-        if (staffIdx >= sc->nstaves() || excludeStaves.count(staffIdx) || !isStaffEligible(staffIdx)) {
+        if (audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:163:branches:1", staffIdx >= sc->nstaves() || excludeStaves.count(staffIdx) || !isStaffEligible(staffIdx))) {
             continue;
         }
 
@@ -170,7 +171,7 @@ buildPedalWindowIndex(const mu::engraving::Score* sc,
     for (auto& entry : result) {
         auto& windows = entry.second;
         std::sort(windows.begin(), windows.end(), [](const PedalWindow& lhs, const PedalWindow& rhs) {
-            if (lhs.startTick != rhs.startTick) {
+            if (audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:173:branches:1", lhs.startTick != rhs.startTick)) {
                 return lhs.startTick < rhs.startTick;
             }
             return lhs.endTick < rhs.endTick;

@@ -41,6 +41,7 @@
 #include "engraving/types/fraction.h"
 #include "engraving/dom/pitchspelling.h"     // Tpc::TPC_C (line-of-fifths origin)
 #include "engraving/types/types.h"           // Key, KeyMode
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 
@@ -66,17 +67,17 @@ double round4(double x)
 // (no meter) gen_note_events forces sub_tactus.
 int beatClass(double pos, int nQuarter)
 {
-    if (nQuarter <= 0) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:69:branches:1", nQuarter <= 0)) {
         return MC_SUB_TACTUS;
     }
-    if (pos != std::trunc(pos)) {          // Python: pos != int(pos)
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:72:branches:1", pos != std::trunc(pos))) {          // Python: pos != int(pos)
         return MC_SUB_TACTUS;
     }
     const int ib = static_cast<int>(pos);
-    if (ib == 1) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:76:branches:1", ib == 1)) {
         return MC_DOWNBEAT;
     }
-    if (ib == 3 && nQuarter == 4) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:79:branches:1", ib == 3 && nQuarter == 4)) {
         return MC_MID_STRONG;
     }
     return MC_OTHER_TACTUS;
@@ -113,10 +114,10 @@ struct Grid {
 // dotted-quarter units (720t); simple meters beat in the denominator note value ((4/den)*480t).
 int beatDurTicks(int numerator, int denominator)
 {
-    if (denominator <= 0) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:116:branches:1", denominator <= 0)) {
         return kTicksPerQuarter;
     }
-    if (denominator == 8 && numerator > 3 && numerator % 3 == 0) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:119:branches:1", denominator == 8 && numerator > 3 && numerator % 3 == 0)) {
         return 3 * (4 * kTicksPerQuarter / 8);   // dotted quarter = 720
     }
     return 4 * kTicksPerQuarter / denominator;   // 4/4->480, 3/2->960, 3/8->240
@@ -131,7 +132,7 @@ Grid buildGrid(const Score* sc)
 {
     Grid g;
     const Measure* first = sc->firstMeasure();
-    if (!first) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:134:branches:1", !first)) {
         g.meas.push_back({ 0, 1, kTicksPerQuarter });
         return g;
     }
@@ -141,48 +142,48 @@ Grid buildGrid(const Score* sc)
     for (const Measure* m = first; m; m = m->nextMeasure()) {
         const Fraction ts = m->timesig();
         const int nl = ts.ticks();
-        if (nl <= 0) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:144:branches:1", nl <= 0)) {
             continue;
         }
         const int bd = beatDurTicks(ts.numerator(), ts.denominator());
-        if (segs.empty() || segs.back().nominal != nl || segs.back().beatDur != bd) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:148:branches:1", segs.empty() || segs.back().nominal != nl || segs.back().beatDur != bd)) {
             segs.push_back({ m->tick().ticks(), nl, bd });
         }
     }
     const auto lenAt = [&](int pos) {
         int v = 0;
-        for (const Seg& s : segs) { if (s.start <= pos) { v = s.nominal; } else { break; } }
+        for (const Seg& s : segs) { if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:154:branches:1", s.start <= pos)) { v = s.nominal; } else { break; } }
         return v;
     };
     const auto beatDurAtPos = [&](int pos) {
         int v = 0;
-        for (const Seg& s : segs) { if (s.start <= pos) { v = s.beatDur; } else { break; } }
-        return v > 0 ? v : kTicksPerQuarter;
+        for (const Seg& s : segs) { if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:159:branches:1", s.start <= pos)) { v = s.beatDur; } else { break; } }
+        return audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:160:branches:1", v > 0) ? v : kTicksPerQuarter;
     };
     const int scoreEnd = sc->endTick().ticks();
     const int firstNominal = first->timesig().ticks();
     const int firstActual = first->ticks().ticks();
-    if (firstNominal > 0 && firstActual > 0 && firstActual < firstNominal) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:165:branches:1", firstNominal > 0 && firstActual > 0 && firstActual < firstNominal)) {
         g.hasPickup = true;
         g.anacrusis = firstActual;
         g.pickupNominal = firstNominal;
     }
     int number = 1;
     int pos = 0;
-    if (g.hasPickup) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:172:branches:1", g.hasPickup)) {
         g.meas.push_back({ 0, 0, beatDurAtPos(0) });   // pickup = metrical measure 0
         pos = g.anacrusis;
     }
     for (int guard = 0; pos < scoreEnd && guard < 1000000; ++guard) {
         const int L = lenAt(pos);
-        if (L <= 0) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:178:branches:1", L <= 0)) {
             break;
         }
         g.meas.push_back({ pos, number, beatDurAtPos(pos) });
         pos += L;
         ++number;
     }
-    if (g.meas.empty()) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:185:branches:1", g.meas.empty())) {
         g.meas.push_back({ 0, 1, kTicksPerQuarter });
     }
     return g;
@@ -193,7 +194,7 @@ int gridIndexOf(const Grid& g, int tick)
     int lo = 0, hi = static_cast<int>(g.meas.size());
     while (lo < hi) {                          // first downbeat > tick
         const int mid = (lo + hi) / 2;
-        if (g.meas[mid].downbeat <= tick) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:196:branches:1", g.meas[mid].downbeat <= tick)) {
             lo = mid + 1;
         } else {
             hi = mid;
@@ -204,20 +205,20 @@ int gridIndexOf(const Grid& g, int tick)
 
 int measureNumberOf(const Grid& g, int tick)
 {
-    return g.meas.empty() ? 0 : g.meas[gridIndexOf(g, tick)].number;
+    return audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:207:branches:1", g.meas.empty()) ? 0 : g.meas[gridIndexOf(g, tick)].number;
 }
 
 // music21 native .beat of a note at `onset`: metrical-grid position in the time-signature BEAT UNIT,
 // PADDED for the leading pickup (paddingLeft = the pickup's nominal - actual, in ticks).
 double notePaddedBeat(const Grid& g, int onset)
 {
-    if (g.meas.empty()) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:214:branches:1", g.meas.empty())) {
         return 1.0;
     }
     const int i = gridIndexOf(g, onset);
-    const int bd = (g.meas[i].beatDur > 0) ? g.meas[i].beatDur : kTicksPerQuarter;
+    const int bd = audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:218:branches:1", (g.meas[i].beatDur > 0)) ? g.meas[i].beatDur : kTicksPerQuarter;
     double offset = static_cast<double>(onset - g.meas[i].downbeat);
-    if (i == 0 && g.hasPickup) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:220:branches:1", i == 0 && g.hasPickup)) {
         offset += static_cast<double>(g.pickupNominal - g.anacrusis);
     }
     return round4(offset / bd + 1.0);
@@ -255,13 +256,13 @@ EventMeasMap buildEventMeasMap(const Score* sc, const Grid& g)
 // _tick_to_measure_beat: the LAST map entry whose start <= tick gives (measure number, beat).
 std::pair<int, double> eventMeasureBeat(const EventMeasMap& em, int tick)
 {
-    if (em.byStart.empty()) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:258:branches:1", em.byStart.empty())) {
         return { 0, 1.0 };
     }
     int lo = 0, hi = static_cast<int>(em.byStart.size());
     while (lo < hi) {                            // first entry with start > tick
         const int mid = (lo + hi) / 2;
-        if (em.byStart[mid].first <= tick) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:264:branches:1", em.byStart[mid].first <= tick)) {
             lo = mid + 1;
         } else {
             hi = mid;
@@ -326,7 +327,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     using namespace mu::engraving;
 
     AdapterFacts fx;
-    if (!score) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:329:branches:1", !score)) {
         fx.error = "null score";
         return fx;
     }
@@ -341,11 +342,11 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     std::set<std::pair<int, int> > sigs;
     for (const Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {
         const Fraction ts = m->timesig();
-        if (ts.numerator() > 0 && ts.denominator() > 0) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:344:branches:1", ts.numerator() > 0 && ts.denominator() > 0)) {
             sigs.insert({ ts.numerator(), ts.denominator() });
         }
     }
-    if (!sigs.empty()) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:348:branches:1", !sigs.empty())) {
         const Fraction ts0 = score->firstMeasure()->timesig();
         fx.meterBeats = ts0.numerator();
         fx.meterBeatType = ts0.denominator();
@@ -355,13 +356,13 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
 
     // signature fifths + declared mode — the initial KeySigEvent (regionanalyzer.cpp pattern; the
     // Stage-4a <mode> import). read_xml_header reads the FIRST <fifths>/<mode>; staff 0 at tick 0.
-    if (score->nstaves() > 0 && score->staff(0)) {
+    if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:358:branches:1", score->nstaves() > 0 && score->staff(0))) {
         const KeySigEvent kse = score->staff(0)->keySigEvent(Fraction(0, 1));
         fx.sigFifths = static_cast<int>(kse.concertKey());
         const KeyMode km = kse.mode();
-        if (km == KeyMode::MAJOR || km == KeyMode::IONIAN) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:362:branches:1", km == KeyMode::MAJOR || km == KeyMode::IONIAN)) {
             fx.declaredMode = "major";
-        } else if (km == KeyMode::MINOR || km == KeyMode::AEOLIAN) {
+        } else if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:364:branches:1", km == KeyMode::MINOR || km == KeyMode::AEOLIAN)) {
             fx.declaredMode = "minor";
         }
     }
@@ -378,9 +379,9 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
         }
         for (size_t s = 0; s < score->nstaves(); ++s) {
             const Staff* st = score->staff(s);
-            const Part* pt = st ? st->part() : nullptr;
-            const auto it = pt ? partIndex.find(pt) : partIndex.end();
-            staffToPart[static_cast<int>(s)] = (it != partIndex.end()) ? it->second : static_cast<int>(s);
+            const Part* pt = audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:381:branches:1", st) ? st->part() : nullptr;
+            const auto it = audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:382:branches:1", pt) ? partIndex.find(pt) : partIndex.end();
+            staffToPart[static_cast<int>(s)] = audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:383:branches:1", (it != partIndex.end())) ? it->second : static_cast<int>(s);
         }
     }
 
@@ -390,13 +391,13 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     std::vector<NoteRec> notes;
     notes.reserve(model.notatedNotes().size());
     for (const nm::NotatedNote& nn : model.notatedNotes()) {
-        if (nn.isGrace) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:393:branches:1", nn.isGrace)) {
             continue;                       // music21 skips grace (duration.quarterLength == 0 => dur<=0)
         }
-        if (nn.duration <= 0) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:396:branches:1", nn.duration <= 0)) {
             continue;                       // music21: if dur <= 0: continue
         }
-        if (excludeStaves.count(static_cast<size_t>(nn.staff))) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:399:branches:1", excludeStaves.count(static_cast<size_t>(nn.staff)))) {
             continue;                       // OI-204 input-scoping: an excluded (chord-track) staff's
                                             // notes never enter the fact surface — no self-feedback on
                                             // a populated chord track. Empty set skips nothing.
@@ -408,14 +409,14 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
         n.midi = nn.pitch;
         n.lof = nn.tpc - static_cast<int>(Tpc::TPC_C);
         const auto pit = staffToPart.find(nn.staff);
-        n.part = (pit != staffToPart.end()) ? pit->second : nn.staff;
+        n.part = audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:411:branches:1", (pit != staffToPart.end())) ? pit->second : nn.staff;
         n.measure = measureNumberOf(grid, nn.onset);
         n.beat = notePaddedBeat(grid, nn.onset);
         n.mc = beatClass(n.beat, nQuarter);
         n.ap = MV_NONE;                     // filled per-part below
         n.dp = MV_NONE;
-        n.tied = nn.tieContinuation ? 1 : 0;
-        n.ferm = nn.hasFermata ? 1 : 0;
+        n.tied = audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:417:branches:1", nn.tieContinuation) ? 1 : 0;
+        n.ferm = audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:418:branches:1", nn.hasFermata) ? 1 : 0;
         notes.push_back(n);
     }
 
@@ -428,7 +429,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     for (auto& kv : byPart) {
         std::vector<size_t>& idxs = kv.second;
         std::sort(idxs.begin(), idxs.end(), [&](size_t a, size_t b) {
-            return notes[a].onset != notes[b].onset ? notes[a].onset < notes[b].onset
+            return audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:431:branches:1", notes[a].onset != notes[b].onset) ? notes[a].onset < notes[b].onset
                                                     : notes[a].midi < notes[b].midi;
         });
         std::vector<std::tuple<int, int, int> > pn;
@@ -444,10 +445,10 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
 
     // final global order: (onset, part, midi) — gen_note_events.notes.sort.
     std::sort(notes.begin(), notes.end(), [](const NoteRec& a, const NoteRec& b) {
-        if (a.onset != b.onset) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:447:branches:1", a.onset != b.onset)) {
             return a.onset < b.onset;
         }
-        if (a.part != b.part) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:450:branches:1", a.part != b.part)) {
             return a.part < b.part;
         }
         return a.midi < b.midi;
@@ -469,14 +470,14 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
         bool anySounding = false;
         bool anyFerm = false;
         for (const NoteRec& n : notes) {
-            if (n.onset <= a && n.onset + n.dur >= b) {
+            if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:472:branches:1", n.onset <= a && n.onset + n.dur >= b)) {
                 anySounding = true;
-                if (n.ferm != 0) {
+                if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:474:branches:1", n.ferm != 0)) {
                     anyFerm = true;
                 }
             }
         }
-        if (!anySounding) {
+        if (audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:479:branches:1", !anySounding)) {
             continue;                       // a silent gap is not a harmonic event
         }
         EventRec ev;
@@ -486,7 +487,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
         ev.measure = mb.first;
         ev.beat = mb.second;
         ev.mc = beatClass(ev.beat, nQuarter);
-        ev.ferm = anyFerm ? 1 : 0;
+        ev.ferm = audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:489:branches:1", anyFerm) ? 1 : 0;
         events.push_back(ev);
     }
 

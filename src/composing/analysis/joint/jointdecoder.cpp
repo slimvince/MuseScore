@@ -32,6 +32,7 @@
 
 #include "serialization/json.h"
 #include "types/bytearray.h"
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 namespace {
@@ -73,13 +74,13 @@ std::string keyString(int tonic, bool major)
 
 std::optional<int> eventBassPc(const Piece& p, const std::vector<int>& noteIdx)
 {
-    if (noteIdx.empty()) {
+    if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:76:branches:1", noteIdx.empty())) {
         return std::nullopt;
     }
     int loMidi = std::numeric_limits<int>::max();
     int loPc = 0;
     for (int idx : noteIdx) {
-        if (p.notes[idx].midi < loMidi) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:82:branches:1", p.notes[idx].midi < loMidi)) {
             loMidi = p.notes[idx].midi;
             loPc = p.notes[idx].pc;
         }
@@ -100,14 +101,14 @@ void Piece::prepare()
     }
     for (size_t ni = 0; ni < notes.size(); ++ni) {
         const NoteRec& n = notes[ni];
-        if (n.measure == 0) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:103:branches:1", n.measure == 0)) {
             continue;                       // anacrusis notes excluded (OI-184(a))
         }
         // event whose [start,end) contains the note's onset (events partition by onset/offset)
         const auto it = std::upper_bound(starts.begin(), starts.end(), n.onset);
         const long i = (it - starts.begin()) - 1;
-        if (i >= 0 && i < static_cast<long>(nEv)
-            && events[i].start <= n.onset && n.onset < events[i].end) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:109:branches:1", i >= 0 && i < static_cast<long>(nEv)
+            && events[i].start <= n.onset && n.onset < events[i].end)) {
             notesByEvent[i].push_back(static_cast<int>(ni));
         }
     }
@@ -123,7 +124,7 @@ void Piece::prepare()
     }
     liveNotes.clear();
     for (const NoteRec& n : notes) {
-        if (n.measure != 0) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:126:branches:1", n.measure != 0)) {
             liveNotes.push_back({ n.onset, n.onset + n.dur, n.pc });
         }
     }
@@ -133,7 +134,7 @@ void Piece::prepare()
     // the boundary factor's fermata covariate per event — gen_fermata_boundary.event_ferm_ctx_flags.
     std::vector<int> fermOff, fermOn;    // ends/begins of non-anacrusis fermata notes
     for (const NoteRec& n : notes) {
-        if (n.measure == 0 || n.ferm == 0) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:136:branches:1", n.measure == 0 || n.ferm == 0)) {
             continue;
         }
         fermOn.push_back(n.onset);
@@ -146,7 +147,7 @@ void Piece::prepare()
         const bool own = events[e].ferm != 0;
         const bool endsAtStart = std::binary_search(fermOff.begin(), fermOff.end(), events[e].start);
         const bool beginsAtEnd = std::binary_search(fermOn.begin(), fermOn.end(), events[e].end);
-        evFermCtx[e] = (own || endsAtStart || beginsAtEnd) ? 1 : 0;
+        evFermCtx[e] = audit::fire("src/composing/analysis/joint/jointdecoder.cpp:149:branches:1", (own || endsAtStart || beginsAtEnd)) ? 1 : 0;
     }
 }
 
@@ -156,10 +157,10 @@ PcMask Piece::overlapPcs(int i, int j) const
     const int end = events[j - 1].end;
     PcMask m = 0;
     for (const std::array<int, 3>& ln : liveNotes) {
-        if (ln[0] >= end) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:159:branches:1", ln[0] >= end)) {
             break;
         }
-        if (ln[1] > start) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:162:branches:1", ln[1] > start)) {
             m |= static_cast<PcMask>(1u << ln[2]);
         }
     }
@@ -172,10 +173,10 @@ PcMask Piece::approachWindowPcs(int i) const
     const int lo = std::max(0, t0 - kCadenceApproachTicks);
     PcMask m = 0;
     for (const std::array<int, 3>& ln : liveNotes) {
-        if (ln[0] >= t0) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:175:branches:1", ln[0] >= t0)) {
             break;
         }
-        if (ln[1] > lo) {
+        if (audit::fire("src/composing/analysis/joint/jointdecoder.cpp:178:branches:1", ln[1] > lo)) {
             m |= static_cast<PcMask>(1u << ln[2]);
         }
     }
