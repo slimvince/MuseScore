@@ -29,12 +29,17 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   293, statements 54 of 54, searches 25, remainder 205, findings 79, problems 0`, re-run on the clone. **Its sample
   (seed 41592653, recorded before it ran): 0 disagreements in 120, upper bound 3.1%**
   (`records/cowork/audit_rewrite1/p6_sample_check_rewrite1_portion1_2026_12_16.md`, `d220cbbaef…`).
-- **Landed on the device, not in git:** under `records/cowork/audit_pass1/`, the first pass's withholding settlement
-  (`a4a103af20…`) and its P6 record, table and addresses (`72ac497739…`, `8b1b2a2227…`, `91437d9e8c…`); under
-  `records/cowork/audit_rewrite1/`, the rewrite's withholding settlement (`2db0160e63…`) and its P6 record, table and
-  addresses (`d220cbbaef…`, `1a25e5ad1e…`, `d7425f63e1…`); `records/cowork/audit_withholding/withholding_requirements.tsv`
-  (`bf668fd463…`); this file. All wait for the landing run of "Next" item 1, with the rulings log (`614de036a7…`) and the standing file
-  (`e6d1224908…`).
+- **In git since the landing run** (`afad1c8ad7`, report `59a4dca768`, verified at the objects 16:35): both passes'
+  withholding settlements and P6 records, the withholding requirements, the rulings-log entry of 15:13, the standing
+  file's §4 item 4 and the landing dispatch.
+- **The adjudication of the rewrite's 79 findings** (Cowork, Opus, 2026-12-16 16:50), on the device, not in git:
+  `records/cowork/audit_rewrite1/adjudication_rewrite1_portion1_2026_12_16.md` and its `.csv`. Sorted: 37 live code
+  against the ratified specification (fix plan), 23 L1 items never built (fix plan, one item), 8 legacy-only (retire,
+  no fix), 7 apparatus rows, 3 for other homes (F-1 and F-14 decisions never taken; F-33 to L3's portion). Corrections:
+  F-23, F-39 narrower (the slicer and `collectNoteChangeTicks` are legacy-only); F-28/F-29 not live; `NoteModel::extend`
+  is legacy-only, no placement owed. Its decision surface was posted in the chat (three questions).
+- **Ruled 16:35, as recommended** (the rulings log's entry of that time, on the device, not in git): the sort and
+  routes adopted; F-1 and F-14 to the phase-3 inventory; F-2 kept in the fix plan's order.
 - **The first pass's tables** (`tools/audit/specaudit/pass1_portion1/`) are superseded whole by the rewrite's,
   the write-back CHARTER finding included; kept in git as history.
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -44,20 +49,18 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **The landing run** (Claude Code, Sonnet), written and checked:
-   `records/cc/instructions/cc_instruction_audit_portion1_records_landing_2026_12_16.md`. It commits the records above,
-   the rulings-log entry of 15:13 and the standing file's §4 item 4 brought up to date, with guard runs at the start
-   and the end.
-2. **A Cowork session (Opus)** adjudicates the rewrite's 79 findings and its self-check's points: S-32, S-40 to S-42,
-   S-52 and S-54 to be searched again by the code's own names (one such search found `collectMarkerTicks`);
-   `NoteModel::extend` missing from the row list (rule 3: place it); copied constants and one back-edge noted in
-   reasons but not filed. A decision surface for the user follows (short form, recommendations).
-3. **Then, before the portion is certified:** the second pass with the catalogue (P8) and P4's fire counts.
+1. **The second pass (P8, item 2)** over the first portion, Claude Code on Opus:
+   `records/cc/instructions/cc_instruction_audit_pass2_portion1_2026_12_16.md`, with its check script
+   `records/cowork/audit_pass2/pass2_check.py`. Its act 1 lands the adjudication records, the 16:35 entry of the
+   rulings log, this file, the check script and the dispatch.
+2. **Then a Cowork session (Opus)** verifies it at the objects and judges its new hits and disagreements.
+3. **P4's fire counts** for the portion's 94 branches: a separate run with a build and a default-OFF counter
+   instrument (the OI-110 disposition), still to be written. Then the portion's certification goes to the user.
 
 ## Who does what
 
-1. **Now: the user** starts Claude Code on Sonnet (`claude-sonnet-5-5`), effort medium, in `C:\s\MS`, and pastes:
-   "Read and execute `records/cc/instructions/cc_instruction_audit_portion1_records_landing_2026_12_16.md`. Your first
-   tool call must be one read of that file and nothing else. Then follow the order it gives."
+1. **Now: the user** starts Claude Code on Opus (`claude-opus-5-5`), effort high, in `C:\s\MS`, and pastes:
+   "Read and execute `records/cc/instructions/cc_instruction_audit_pass2_portion1_2026_12_16.md`. Your first tool
+   call must be one read of that file and nothing else. Then follow the order it gives."
 2. **Wait** for Claude Code's closing message. Edit no file under `C:\s\MS` while it runs.
-3. **Then:** a Cowork session on Opus verifies the landing at the objects and does item 2 of "Next".
+3. **Then:** a Cowork session on Opus does item 2 of "Next".

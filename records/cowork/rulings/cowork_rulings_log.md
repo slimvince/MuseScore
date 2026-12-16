@@ -4123,3 +4123,29 @@ of these. For the audit this extends P2's premise set and principle 17 (a)'s FAC
 **Algorithm:** none. The audit's rubric. The method currently decided is the one the standing file's section 3 states.
 
 *Provenance:* the decision card and the chat of 2026-12-16 from 15:05; the P6 record above.
+
+## 2026-12-16, 16:35: the adjudication of the first portion's findings, three questions, as recommended
+
+The adjudication of the Opus rewrite's 79 findings over the first portion
+(`records/cowork/audit_rewrite1/adjudication_rewrite1_portion1_2026_12_16.md`, with its `.csv`) sorted them by the
+ruled method (`cowork_spec_code_audit_adjudication_method.md`: the arm question first, then the standard, then the
+class) and put three questions in the project chat (2026-12-16, about 16:30). (1) Adopt the sort and its routes: 37
+findings of live code against the ratified L0/L1 specification and 23 of L1 items never built go to the fix plan; 8
+reached only through the legacy arm retire with it and owe no fix; 7 apparatus findings are rowed; F-1 and F-14 go
+elsewhere (question 2); F-33 goes to L3's portion. (2) F-1 (write-back has no charter) and F-14 (the chord-track staff
+found by its name) go to the phase-3 inventory of decisions never taken. (3) F-2 (on a transposing part shown
+transposed the note model reads the written spelling) is kept in the fix plan's order, or fixed now as a one-off.
+Cowork recommended yes, yes, and the fix plan's order.
+
+**The user's words:** *"as recommended"* (2026-12-16, 16:35).
+
+**What is ruled:** (1) the sort and its routes are adopted as the adjudication record states them, with its three
+corrections (F-23 and F-39 narrower; F-28 and F-29 not live; `NoteModel::extend` legacy-only, no placement owed) and
+its two cautions (the joint arm's fixes move with the training extraction and a refit; the legacy-only reader of the
+boundary marks must be replaced by the L1 build before the legacy arm retires). (2) F-1 and F-14 go to the phase-3
+inventory of decisions never taken; the audit decides neither. (3) F-2 stays in the fix plan's order, after the
+audit; no one-off fix now.
+
+**Algorithm:** none. No code is changed by these rulings.
+
+*Provenance:* the project chat of 2026-12-16 from 16:30; the adjudication record above.
