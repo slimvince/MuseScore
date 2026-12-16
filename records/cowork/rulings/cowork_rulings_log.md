@@ -4149,3 +4149,24 @@ audit; no one-off fix now.
 **Algorithm:** none. No code is changed by these rulings.
 
 *Provenance:* the project chat of 2026-12-16 from 16:30; the adjudication record above.
+
+## 2026-12-16, 20:39: the second pass over the first portion, two questions, as recommended
+
+The Cowork side's check of the audit's second pass over the first portion
+(`records/cowork/audit_pass2/pass2_judgment_portion1_2026_12_16.md`) put two questions in the project chat (2026-12-16,
+about 20:38). (1) The pass moved four constants of `jointfactadapter.cpp` (lines 53, 56 twice, 58) from ESTABLISHED to
+UNCLEAR. P2 gives UNCLEAR one meaning, consumer status ambiguous, and sends it to the user; each value is fixed by
+definition and the defect is that each is a copy. Keep ESTABLISHED, record the four copies as DT-3 findings, and count
+0 verdict errors from this pass; or take UNCLEAR. (2) Add a catalogue type for a comment that states the wrong arm
+(four instances in the portion's files). Cowork recommended keeping ESTABLISHED, and adding the type.
+
+**The user's words:** *"As recommended"* (2026-12-16, 20:39).
+
+**What is ruled:** (1) The four verdicts stay ESTABLISHED; hits H-9 to H-12 of the pass stand as DT-3 findings (fix
+plan, class 1); the pass's disagreements count 0 verdict errors toward the audit's error estimate (P6). UNCLEAR stays
+the information-loss sweep's word, not a constant's. (2) `DEFECT_TYPES.md` gains DT-27, a wrong-arm comment, with the
+four instances as its founding record; the row is written by Cowork and landed by Claude Code.
+
+**Algorithm:** none. No code is changed by these rulings.
+
+*Provenance:* the project chat of 2026-12-16 from 20:37; the check record above.

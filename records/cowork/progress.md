@@ -47,20 +47,30 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,752.
 - Their modification times: 1795856653, 1797373985, 1797374192 [unchanged at 16:00, `stat`].
 
+- **The second pass (P8, item 2) ran** (Opus): landing `9d2396a962`, freeze `6d7a7a7c29`, report `b518af54bb`;
+  check `catalogue 26 of 26, rows 293 of 293, hits 87 (new 16), patterns 17, remainder 854, disagreements 4,
+  problems 0`, re-run on the clone. Checked by Cowork (2026-12-16, about 20:50):
+  `records/cowork/audit_pass2/pass2_judgment_portion1_2026_12_16.md`, on the device, not in git. Two questions put to
+  the user in the chat: the four UNCLEAR constants (proposed: ESTABLISHED stands, the copies are DT-3 findings, 0
+  verdict errors), and a new catalogue type DT-27, a comment that states the wrong arm (proposed: add).
+- **Ruled 20:39, as recommended** (the rulings log's entry of that time): the four constants stay ESTABLISHED, H-9 to
+  H-12 are DT-3 findings, 0 verdict errors from the second pass; DT-27 (a wrong-arm comment) is added to
+  `DEFECT_TYPES.md` (written by Cowork, on the device, not in git).
+
 ## Next
 
-1. **The second pass (P8, item 2)** over the first portion, Claude Code on Opus:
-   `records/cc/instructions/cc_instruction_audit_pass2_portion1_2026_12_16.md`, with its check script
-   `records/cowork/audit_pass2/pass2_check.py`. Its act 1 lands the adjudication records, the 16:35 entry of the
-   rulings log, this file, the check script and the dispatch.
-2. **Then a Cowork session (Opus)** verifies it at the objects and judges its new hits and disagreements.
-3. **P4's fire counts** for the portion's 94 branches: a separate run with a build and a default-OFF counter
-   instrument (the OI-110 disposition), still to be written. Then the portion's certification goes to the user.
+1. **P4's fire counts** over the portion's 94 branches, Claude Code on Sonnet:
+   `records/cc/instructions/cc_instruction_audit_p4_portion1_2026_12_16.md`, with its check script
+   `records/cowork/audit_p4/p4_check.py`. Its act 1 lands the second pass's check record, the 20:39 rulings, DT-27,
+   this file, the check script and the dispatch; its act 6 removes the counter, leaving `src/` as it was.
+2. **Then a Cowork session (Opus)** verifies it at the objects, reads the dead and one-sided branches, and puts the
+   first portion's certification to the user.
 
 ## Who does what
 
-1. **Now: the user** starts Claude Code on Opus (`claude-opus-5-5`), effort high, in `C:\s\MS`, and pastes:
-   "Read and execute `records/cc/instructions/cc_instruction_audit_pass2_portion1_2026_12_16.md`. Your first tool
-   call must be one read of that file and nothing else. Then follow the order it gives."
+1. **Now: the user** starts Claude Code on Sonnet (`claude-sonnet-5-5`), effort high, in `C:\s\MS`, and pastes:
+   "Read and execute `records/cc/instructions/cc_instruction_audit_p4_portion1_2026_12_16.md`. Your first tool call
+   must be one read of that file and nothing else. Then follow the order it gives." It builds and runs tests, so it
+   takes a while.
 2. **Wait** for Claude Code's closing message. Edit no file under `C:\s\MS` while it runs.
 3. **Then:** a Cowork session on Opus does item 2 of "Next".
