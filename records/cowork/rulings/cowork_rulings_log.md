@@ -4011,3 +4011,54 @@ bound exceeds 5% (more than one disagreement in 120) has its rows rewritten by O
 states.
 
 *Provenance:* as the entries above.
+
+## 2026-12-16, 11:17: the batch tool's diagnostic options neither keep code in the audit nor take it out (question 1 of the audit's settling surface, C)
+
+The short-form surface `ratification_surfaces/cowork_audit_settling_surface_2026_12_16.md` (landed, not yet in git,
+blob `09396a535f…`), checked by a fresh reader before it was presented, delivered in the chat of the session started
+09:08 on 2026-12-16 (`claude-opus-5-5`), ending with all three of its questions. Question 1: what the batch tool's
+diagnostic options count as in ruling (1)'s settling step. Strict, production callers (5 module functions exempt, 24
+rows); C, neither production nor the legacy arm, so code only they run is audited as unreached (203 functions and 95
+types exempt, 2,735 rows of A, 12 caller units outside the module); wide, the legacy arm (304 functions and 168 types,
+3,739 rows). Cowork recommended C, as a reading, not as the ruling's literal test.
+
+**The user's words:** *"as recommended"* (2026-12-16, 11:17, answering all three questions together).
+
+**What is ruled:** C. The diagnostic options are treated as tests are: they run code, but no production output depends
+on them. The settling record's reading C (`records/cowork/audit_settling/settling_record_2026_12_16.md`, output
+`out/rows_settled_reading_c.csv`) is the settling step's result.
+
+**Algorithm:** none. The audit's scope. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the surface above; the user's words in the session's chat.
+
+## 2026-12-16, 11:17: mixed units with an L0 or L1 charter go in the first portion (question 2 of the audit's settling surface, A)
+
+The same surface (blob `09396a535f…`), its question 2: where the six mixed units whose charters include L0 or L1 and
+that stay in the audit go (`buildGrid`, `buildEventMeasMap`, `buildAdapterFacts`, `analyzeSectionFromRecord`, and the
+file scopes of `regiontonecollector.h` and `regiontoneprimitives.cpp`; 64 rows). A, the first portion, each row
+compared there with every charter of its unit; B, each of their charters' portions; C, the portion of their last
+charter. Cowork recommended A.
+
+**The user's words:** as the entry above.
+
+**What is ruled:** A.
+
+**Algorithm:** none. The audit's order. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* as the entry above.
+
+## 2026-12-16, 11:17: the caller units outside the module are tagged by unit before the first pass (question 3 of the audit's settling surface, A)
+
+The same surface (blob `09396a535f…`), its question 3: the scan's caller units outside the module, which carry no
+layer tag (56 outside tests, 12 of them exempt under C; 99 in test files, not rows of the audit). A, tagged by unit
+first under the unit taggers' brief with a second tagger's sample, their L0 and L1 units joining the first portion; B,
+after the layers, with write-back, as seams. Cowork recommended A.
+
+**The user's words:** as the entries above.
+
+**What is ruled:** A. The tagging runs in a Claude Code batch with the first portion's mechanical cut.
+
+**Algorithm:** none. The audit's order. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* as the entries above.

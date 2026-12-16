@@ -1,0 +1,14 @@
+outside_units: caller units outside tests 56, exempt under reading C 12, to tag 44 (function 32, file-scope 12)
+  rows to tag: branches 378 literals 61; exempt: branches 41 literals 20
+  exempt F:src/notation/internal/notationcomposingbridge.cpp:85:applySparseChordKeyContext
+  exempt F:src/notation/internal/notationcomposingbridge.cpp:121:inferSparseChordResult
+  exempt F:src/notation/internal/notationcomposingbridge.cpp:241:buildRegionalContextFromSection
+  exempt F:src/notation/internal/notationcomposingbridge.cpp:318:buildWindowSection
+  exempt F:src/notation/internal/notationcomposingbridge.cpp:408:cachedWindowSection
+  exempt F:src/notation/internal/notationcomposingbridge.cpp:470:analyzeNoteHarmonicContextRegionallyInWindow
+  exempt F:src/notation/internal/notationcomposingbridge.cpp:621:analyzeHarmonicContextLocallyAtTick
+  exempt F:src/notation/internal/notationcomposingbridgehelpers.cpp:105:refineSparseChordQualityFromKeyContext
+  exempt F:src/notation/internal/notationcomposingbridgehelpers.cpp:123:forceChordTrackQualityFromKeyContext
+  exempt F:src/notation/internal/notationcomposingbridgehelpers.cpp:140:resolveKeyAndMode
+  exempt F:src/notation/internal/notationcomposingbridgehelpers.cpp:231:findTemporalContext
+  exempt F:src/notation/internal/notationharmonicrhythmbridge.cpp:69:analyzeHarmonicRhythm

@@ -1,0 +1,83 @@
+## bassRootBonusMultiplier analysis/chord/chordanalyzer.cpp 756
+   chordanalyzer.cpp:756 in bassRootBonusMultiplier [exempt] double bassRootBonusMultiplier(const TemplateDef& tpl,
+   chordanalyzer.cpp:882 in appliedBassRootBonus [exempt] return prefs.bassNoteRootBonus * bassRootBonusMultiplier(tpl, rootPc, 
+## supportsContextualInversionBonuses analysis/chord/chordanalyzer.cpp 855
+   chordanalyzer.cpp:855 in supportsContextualInversionBonuses [exempt] bool supportsContextualInversionBonuses(const TemplateDef& tpl,
+   chordanalyzer.cpp:1602 in analyzeChord [exempt] && supportsContextualInversionBonuses(tpl, rootPc, candBassPc, pcWeigh
+## templateHasMatchingThird analysis/chord/chordanalyzer.cpp 807
+   chordanalyzer.cpp:807 in templateHasMatchingThird [exempt] bool templateHasMatchingThird(const TemplateDef& tpl,
+   chordanalyzer.cpp:851 in qualifiesForCompleteTriadInversionBonus [exempt] return templateHasMatchingThird(tpl, rootPc, pcWeight)
+   chordanalyzer.cpp:869 in supportsContextualInversionBonuses [exempt] return isInvertedSupportedQuality && templateHasMatchingThird(tpl, roo
+## analyzeChord analysis/chord/chordanalyzer.cpp 1105
+   CMakeLists.txt:65 in target_sources [not-RL] # analyzeChord() output and the final chord label). E1 is a pass-throu
+   chordanalyzer.cpp:1105 in analyzeChord [exempt] std::vector<ChordAnalysisResult> RuleBasedChordAnalyzer::analyzeChord(
+   chordanalyzer.h:449 in <file-scope> [not-RL] virtual std::vector<ChordAnalysisResult> analyzeChord(
+   chordanalyzer.h:749 in inferNextRootPc [exempt] auto candidates = analyzer->analyzeChord(
+   chordanalyzer.h:761 in <file-scope> [not-RL] std::vector<ChordAnalysisResult> analyzeChord(
+   chorddiagnose.cpp:54 in diagnoseChord [exempt] analyzeChord(tones, keySignatureFifths, keyMode, context, prefs, &gate
+   chordpostpasses.cpp:246 in applyIter8691Pedal [exempt] auto pass2 = RuleBasedChordAnalyzer{}.analyzeChord(
+   chordslicedecoder.cpp:464 in candidatesForWindow [exempt] analyzer.analyzeChord(tones, keySignatureFifths, keyMode,
+   keycollectionprobe.h:90 in <file-scope> [not-RL] unsigned long long analyzeChordCalls = 0;                ///< every an
+   regiontoneprimitives.cpp:507 in findTemporalContext [exempt] chordAnalyzer->analyzeChord(prevTones, keyFifths, keyMode, nullptr,
+   regiontoneprimitives.cpp:565 in findTemporalContext [exempt] chordAnalyzer->analyzeChord(nextTones, keyFifths, keyMode, nullptr,
+   harmonicsegmenter.cpp:391 in fillGap [exempt] auto cands = chordAnalyzer->analyzeChord(
+   harmonicsegmenter.cpp:400 in fillGap [exempt] auto localCands = chordAnalyzer->analyzeChord(
+   harmonicsegmenter.cpp:543 in fillGap [exempt] auto cands = chordAnalyzer->analyzeChord(
+   harmonicsegmenter.cpp:738 in greedyExpandSegmentation [exempt] auto chordCands = chordAnalyzer->analyzeChord(
+   harmonicsegmenter.cpp:817 in greedyExpandSegmentation [exempt] auto headCands = chordAnalyzer->analyzeChord(
+   harmonicsegmenter.cpp:909 in greedyExpandSegmentation [exempt] auto tailCands = chordAnalyzer->analyzeChord(
+   harmonicrhythm.h:82 in <file-scope> [not-RL] std::vector<ChordAnalysisResult> alternatives;  ///< Candidates [1..N-
+   regionanalyzer.cpp:999 in analyzeRegions [exempt] auto results = chordAnalyzer->analyzeChord(
+   regionanalyzer.cpp:1208 in analyzeRegions [exempt] auto subResults = chordAnalyzer->analyzeChord(
+   regionanalyzer.cpp:1397 in analyzeRegions [exempt] auto subResults = chordAnalyzer->analyzeChord(
+   sectionanalyzer.cpp:443 in analyzeSection [exempt] auto results = chordAnalyzer->analyzeChord(gapTones,
+   notationcomposingbridge.cpp:656 in analyzeHarmonicContextLocallyAtTick [exempt] context.chordResults = bridgeAnalyzer->analyzeChord(analysisTones,
+## computeRawFanoutSummary analysis/chord/chordanalyzer.h 598
+   chordanalyzer.h:598 in computeRawFanoutSummary [exempt] inline RawFanoutSummary computeRawFanoutSummary(const PostScoringGateC
+   regionanalyzer.cpp:1066 in analyzeRegions [exempt] region.fanout        = analysis::computeRawFanoutSummary(gateCtx);
+   regionanalyzer.cpp:1262 in analyzeRegions [exempt] subRegion.fanout           = analysis::computeRawFanoutSummary(subGate
+   regionanalyzer.cpp:1454 in analyzeRegions [exempt] subRegion.fanout           = analysis::computeRawFanoutSummary(subGate
+## normalizeMergedBassTone analysis/chord/chordanalyzer.h 130
+   chordanalyzer.h:130 in normalizeMergedBassTone [exempt] inline void normalizeMergedBassTone(std::vector<ChordAnalysisTone>& to
+   chordanalyzer.h:183 in mergeChordAnalysisTones [exempt] normalizeMergedBassTone(existingTones);
+## stepwiseSignals analysis/chord/chordslicedecoder.cpp 269
+   chordslicedecoder.cpp:269 in stepwiseSignals [exempt] StepwiseSignals stepwiseSignals(const FocalNote& note,
+   chordslicedecoder.cpp:349 in classifyTone [exempt] const StepwiseSignals s = stepwiseSignals(note, window, chord, prevCho
+## allFocalAreTemplateTonesOf analysis/chord/chordslicedecoder.cpp 384
+   chordslicedecoder.cpp:384 in allFocalAreTemplateTonesOf [exempt] bool allFocalAreTemplateTonesOf(const ChordSliceCandidate& chord,
+   chordslicedecoder.cpp:1057 in applyCommitDecision [exempt] inherit = allFocalAreTemplateTonesOf(*prevailing, focal);
+## isSemitoneStep analysis/chord/chordslicedecoder.cpp 243
+   chordslicedecoder.cpp:243 in isSemitoneStep [exempt] inline bool isSemitoneStep(int p1, int p2)
+   chordslicedecoder.cpp:301 in stepwiseSignals [exempt] s.stepIn  = pred && isSemitoneStep(pred->pitch, note.pitch)
+   chordslicedecoder.cpp:303 in stepwiseSignals [exempt] s.stepOut = succ && isSemitoneStep(note.pitch, succ->pitch)
+   chordslicedecoder.cpp:308 in stepwiseSignals [exempt] s.leapIn  = pred && !isSemitoneStep(pred->pitch, note.pitch);
+   chordslicedecoder.cpp:309 in stepwiseSignals [exempt] s.leapOut = succ && !isSemitoneStep(note.pitch, succ->pitch);
+## wStepOutBonus analysis/function/harmonicfunctionlayer.cpp 101
+   chorddiagnose.cpp:147 in diagnoseChord [exempt] cc.stepOutBonus = fn::wStepOutBonus(winBassPc, cell->rootPc,
+   harmonicfunctionlayer.cpp:101 in wStepOutBonus [exempt] double wStepOutBonus(int candBassPc, int rootPc,
+   harmonicfunctionlayer.cpp:324 in applyStepBonusGuard [exempt] const double stepOut = wStepOutBonus(candBassPc, cand.rootPc,
+   harmonicfunctionlayer.h:169 in <file-scope> [not-RL] double wStepOutBonus(int candBassPc, int rootPc,
+## applyPairwiseDisambiguation analysis/key/keymodeanalyzer.cpp 455
+   keymodeanalyzer.cpp:455 in applyPairwiseDisambiguation [exempt] void applyPairwiseDisambiguation(
+   keymodeanalyzer.cpp:632 in analyzeKeyMode [exempt] applyPairwiseDisambiguation(evalA, evalB, prefs);
+## cofDistance analysis/key/keymodesequence.cpp 62
+   jointadapter.cpp:335 in keyTransLogp [not-RL] const int dist = cofDistance(tonicPrev, tonic);
+   jointprimitives.cpp:506 in cofDistance [not-RL] int cofDistance(int a, int b)
+   jointprimitives.h:164 in <file-scope> [not-RL] int cofDistance(int a, int b);
+   keymodesequence.cpp:62 in cofDistance [exempt] int cofDistance(int ionianPcA, int ionianPcB)
+   keymodesequence.cpp:237 in changeCost [exempt] const int cof = cofDistance(a.ionianPc, b.ionianPc);
+## populateEmissionConfidence analysis/key/keymodesequence.cpp 201
+   keymodesequence.cpp:201 in populateEmissionConfidence [exempt] void populateEmissionConfidence(std::vector<SliceKeyMode>& out, const 
+   keymodesequence.cpp:412 in decode [exempt] populateEmissionConfidence(out, lat, keyPrefs);
+   keymodesequence.cpp:453 in redecodeRange [not-RL] populateEmissionConfidence(out, lat, keyPrefs);   // sliceIndex now gl
+## tryCollapseSameChordRegion analysis/region/regionanalyzer.cpp 211
+   regionanalyzer.cpp:211 in tryCollapseSameChordRegion [exempt] bool tryCollapseSameChordRegion(std::vector<HarmonicRegion>& regions,
+   regionanalyzer.cpp:1053 in analyzeRegions [exempt] if (!tryCollapseSameChordRegion(regions, chosenResult,
+   regionanalyzer.cpp:1251 in analyzeRegions [exempt] if (!tryCollapseSameChordRegion(pass2Regions, chosenSub,
+## distinctPitchClassCount analysis/section/sectionanalyzer.cpp 98
+   sparsechordrefinement.cpp:92 in distinctPitchClassCount [live] int distinctPitchClassCount(const std::vector<ChordAnalysisTone>& tone
+   sparsechordrefinement.cpp:135 in refineSparseChordQualityFromKeyContext [exempt] const int uniquePitchClasses = distinctPitchClassCount(tones);
+   sparsechordrefinement.cpp:205 in applyTonicPriorToSparseChord [live] if (distinctPitchClassCount(tones) > 2) {
+   sectionanalyzer.cpp:98 in distinctPitchClassCount [exempt] int distinctPitchClassCount(const std::vector<mu::composing::analysis:
+   sectionanalyzer.cpp:731 in analyzeSection [exempt] && distinctPitchClassCount(measureRegions.front().tones) < 3
+   sectionanalyzer.cpp:732 in analyzeSection [exempt] && distinctPitchClassCount(measureRegions[1].tones) >= 3

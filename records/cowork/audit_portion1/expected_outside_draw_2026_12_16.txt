@@ -1,0 +1,21 @@
+candidate units 44
+sample F:src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:481:makeTuneSelectionItem
+sample F:src/notation/internal/notationcomposingbridge.cpp:1001:formatChordResultForStatusBar
+sample F:src/notation/internal/notationcomposingbridge.cpp:1386:addHarmonicAnnotationsToSelection
+sample F:src/notation/internal/notationcomposingbridge.cpp:703:analyzeHarmonicContextAtTick
+sample F:src/notation/internal/notationcomposingbridgehelpers.cpp:77:scoreNoteSpelling
+sample F:src/notation/internal/notationimplodebridge.cpp:107:fallbackModeSuffix
+sample F:src/notation/internal/notationimplodebridge.cpp:304:sameUserFacingInference
+sample F:src/notation/internal/notationimplodebridge.cpp:331:addChordChainFromPitches
+sample F:src/notation/internal/notationinteraction.cpp:8256:addAnalyzedHarmonyToSelection
+sample F:src/notation/internal/notationinteraction.cpp:8822:addAnalyzedTuning
+sample F:src/notation/internal/notationtuningbridge.cpp:170:computeTieChainOffset
+sample F:src/notation/internal/notationtuningbridge.cpp:479:hasTuningAnchorExpression
+sample F:src/notation/internal/notationtuningbridge.cpp:512:computeSusceptibility
+sample F:src/notation/internal/notationtuningbridge.cpp:81:preferredTuningSystem
+sample F:src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.cpp:337:setTuningMode
+sample S:src/notation/internal/notationcomposingbridge.cpp
+sample S:src/notation/internal/notationcomposingbridgehelpers.cpp
+sample S:src/notation/internal/notationcomposingbridgehelpers.h
+sample S:src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h
+sample S:src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h

@@ -315,9 +315,13 @@ comparison, in commits `af575508a4…` to `ba72321172…` of 2026-12-15 [checked
    The sizing run, which measured the inventory under tags taken from `FRAMEWORK.md` §5, landed in commits
    `d180a9c1bc…` to `65c6a95e60…`; the surface on how the audit is cut and ordered
    (`ratification_surfaces/cowork_audit_cut_and_order_surface_2026_12_16.md`) is ruled as recommended (the rulings
-   log, 2026-12-16, 09:05, six entries). Next in it: the run of the caller scan and the mixed files' unit tagging
-   (`records/cc/instructions/cc_instruction_audit_calls_and_units_run_2026_12_16.md`), then question 1's settling step
-   and the first portion's cut (`records/cowork/progress.md`). After the audit: the fix plan, carried out in dependency order from the facts taken from the score,
+   log, 2026-12-16, 09:05, six entries). The caller scan and the mixed files' unit tagging landed in commits
+   `58b37d93ce…` to `2bcb585bb3…`; question 1's settling step is computed
+   (`records/cowork/audit_settling/settling_record_2026_12_16.md`) and its surface ruled as recommended (the rulings
+   log, 2026-12-16, 11:17, three entries). Next in it: the run that tags the caller units outside the module and
+   writes the first portion's row list
+   (`records/cc/instructions/cc_instruction_audit_portion1_run_2026_12_16.md`), then ruling (4)'s wordings and ruling
+   (1)'s withholding script before the first pass (`records/cowork/progress.md`). After the audit: the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
    `records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md`). #8's gate is unmoved.
 5. **The route for any later ruling that carries an edit list** is §2: the list written and checked, landed and applied

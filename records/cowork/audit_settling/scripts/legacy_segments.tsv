@@ -1,0 +1,8 @@
+file	first_line	last_line	what
+src/notation/internal/notationcomposingbridge.cpp	742	756	analyzeHarmonicContextAtTick: the flag-false tail after the record arm's return (Pass-0 regional, then the local fallback)
+src/notation/internal/notationcomposingbridge.cpp	1231	1272	emitHarmonicAnnotations: the else branch of if (record), the legacy arm's re-contextualization and formatting
+src/notation/internal/notationcomposingbridge.cpp	1511	1521	the annotation entry: the flag-false tail (analyzeHarmonicRhythm, analyzeSection, emit without a record)
+src/notation/internal/notationimplodebridge.cpp	1200	1214	emitImplodedChordTrack: the else branch after else-if (recordArm), the legacy Roman and its Unknown-quality refinement
+src/notation/internal/notationimplodebridge.cpp	1435	1444	the implode entry: the flag-false tail (analyzeHarmonicRhythm, analyzeSection, emit without a record)
+src/notation/internal/notationtuningbridge.cpp	794	796	the tuning entry: the else branch of the flag test (analyzeHarmonicRhythm)
+tools/batch_analyze.cpp	5620	5759	main: the default pipeline after the --joint-inference return (analyzeScore and its writers)
