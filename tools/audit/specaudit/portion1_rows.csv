@@ -1,0 +1,294 @@
+part,file,line,kind,n,owner,unit,tag,charters,file_tag,file_status
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,73,functions,1,isChordTrackStaff,F:src/composing/analysis/engravingbridge/regiontonecollector.h:73:isChordTrackStaff,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,76,branches,1,isChordTrackStaff,F:src/composing/analysis/engravingbridge/regiontonecollector.h:73:isChordTrackStaff,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,79,decls,1,isChordTrackStaff,F:src/composing/analysis/engravingbridge/regiontonecollector.h:73:isChordTrackStaff,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,80,branches,1,isChordTrackStaff,F:src/composing/analysis/engravingbridge/regiontonecollector.h:73:isChordTrackStaff,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,83,branches,1,isChordTrackStaff,F:src/composing/analysis/engravingbridge/regiontonecollector.h:73:isChordTrackStaff,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,86,decls,1,isChordTrackStaff,F:src/composing/analysis/engravingbridge/regiontonecollector.h:73:isChordTrackStaff,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,87,decls,1,isChordTrackStaff,F:src/composing/analysis/engravingbridge/regiontonecollector.h:73:isChordTrackStaff,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,92,functions,1,staffIsEligible,F:src/composing/analysis/engravingbridge/regiontonecollector.h:92:staffIsEligible,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,95,decls,1,staffIsEligible,F:src/composing/analysis/engravingbridge/regiontonecollector.h:92:staffIsEligible,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,96,branches,1,staffIsEligible,F:src/composing/analysis/engravingbridge/regiontonecollector.h:92:staffIsEligible,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,99,branches,1,staffIsEligible,F:src/composing/analysis/engravingbridge/regiontonecollector.h:92:staffIsEligible,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/engravingbridge/regiontonecollector.h,102,branches,1,staffIsEligible,F:src/composing/analysis/engravingbridge/regiontonecollector.h:92:staffIsEligible,L0,,mixed,partly retires R5
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,74,functions,1,eventBassPc,F:src/composing/analysis/joint/jointdecoder.cpp:74:eventBassPc,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,76,branches,1,eventBassPc,F:src/composing/analysis/joint/jointdecoder.cpp:74:eventBassPc,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,82,branches,1,eventBassPc,F:src/composing/analysis/joint/jointdecoder.cpp:74:eventBassPc,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,93,functions,1,prepare,F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,103,branches,1,prepare,F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,109,branches,1,prepare,F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,126,branches,1,prepare,F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,131,literals,1,prepare,F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,131,literals,2,prepare,F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,136,branches,1,prepare,F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,149,branches,1,prepare,F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,153,functions,1,overlapPcs,F:src/composing/analysis/joint/jointdecoder.cpp:153:overlapPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,158,literals,1,overlapPcs,F:src/composing/analysis/joint/jointdecoder.cpp:153:overlapPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,159,branches,1,overlapPcs,F:src/composing/analysis/joint/jointdecoder.cpp:153:overlapPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,162,branches,1,overlapPcs,F:src/composing/analysis/joint/jointdecoder.cpp:153:overlapPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,163,literals,1,overlapPcs,F:src/composing/analysis/joint/jointdecoder.cpp:153:overlapPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,169,functions,1,approachWindowPcs,F:src/composing/analysis/joint/jointdecoder.cpp:169:approachWindowPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,174,literals,1,approachWindowPcs,F:src/composing/analysis/joint/jointdecoder.cpp:169:approachWindowPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,175,branches,1,approachWindowPcs,F:src/composing/analysis/joint/jointdecoder.cpp:169:approachWindowPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,178,branches,1,approachWindowPcs,F:src/composing/analysis/joint/jointdecoder.cpp:169:approachWindowPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.cpp,179,literals,1,approachWindowPcs,F:src/composing/analysis/joint/jointdecoder.cpp:169:approachWindowPcs,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,50,fields,1,NoteRec,T:src/composing/analysis/joint/jointdecoder.h:NoteRec,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,50,literals,1,NoteRec,T:src/composing/analysis/joint/jointdecoder.h:NoteRec,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,55,fields,1,EventRec,T:src/composing/analysis/joint/jointdecoder.h:EventRec,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,56,fields,1,EventRec,T:src/composing/analysis/joint/jointdecoder.h:EventRec,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,56,literals,1,EventRec,T:src/composing/analysis/joint/jointdecoder.h:EventRec,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,61,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,62,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,63,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,64,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,67,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,68,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,69,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,70,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,71,fields,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,71,literals,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,73,decls,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,74,decls,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointdecoder.h,75,decls,1,Piece,T:src/composing/analysis/joint/jointdecoder.h:Piece,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,23,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,34,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,37,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,38,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,39,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,40,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,41,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,42,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,43,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,53,literals,1,,S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,56,literals,1,(unnamed enum at src/composing/analysis/joint/jointfactadapter.cpp:56:1),S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,56,literals,2,(unnamed enum at src/composing/analysis/joint/jointfactadapter.cpp:56:1),S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,58,literals,1,(unnamed enum at src/composing/analysis/joint/jointfactadapter.cpp:58:1),S:src/composing/analysis/joint/jointfactadapter.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,60,functions,1,round4,F:src/composing/analysis/joint/jointfactadapter.cpp:60:round4,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,62,literals,1,round4,F:src/composing/analysis/joint/jointfactadapter.cpp:60:round4,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,62,literals,2,round4,F:src/composing/analysis/joint/jointfactadapter.cpp:60:round4,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,67,functions,1,beatClass,F:src/composing/analysis/joint/jointfactadapter.cpp:67:beatClass,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,69,branches,1,beatClass,F:src/composing/analysis/joint/jointfactadapter.cpp:67:beatClass,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,72,branches,1,beatClass,F:src/composing/analysis/joint/jointfactadapter.cpp:67:beatClass,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,76,branches,1,beatClass,F:src/composing/analysis/joint/jointfactadapter.cpp:67:beatClass,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,79,branches,1,beatClass,F:src/composing/analysis/joint/jointfactadapter.cpp:67:beatClass,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,79,literals,1,beatClass,F:src/composing/analysis/joint/jointfactadapter.cpp:67:beatClass,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,79,literals,2,beatClass,F:src/composing/analysis/joint/jointfactadapter.cpp:67:beatClass,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,114,functions,1,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,116,branches,1,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,119,branches,1,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,119,literals,1,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,119,literals,2,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,119,literals,3,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,120,literals,1,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,120,literals,2,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,120,literals,3,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,122,literals,1,beatDurTicks,F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,191,functions,1,gridIndexOf,F:src/composing/analysis/joint/jointfactadapter.cpp:191:gridIndexOf,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,195,literals,1,gridIndexOf,F:src/composing/analysis/joint/jointfactadapter.cpp:191:gridIndexOf,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,196,branches,1,gridIndexOf,F:src/composing/analysis/joint/jointfactadapter.cpp:191:gridIndexOf,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,205,functions,1,measureNumberOf,F:src/composing/analysis/joint/jointfactadapter.cpp:205:measureNumberOf,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,207,branches,1,measureNumberOf,F:src/composing/analysis/joint/jointfactadapter.cpp:205:measureNumberOf,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,212,functions,1,notePaddedBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:212:notePaddedBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,214,branches,1,notePaddedBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:212:notePaddedBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,215,literals,1,notePaddedBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:212:notePaddedBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,218,branches,1,notePaddedBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:212:notePaddedBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,220,branches,1,notePaddedBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:212:notePaddedBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,223,literals,1,notePaddedBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:212:notePaddedBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,256,functions,1,eventMeasureBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:256:eventMeasureBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,258,branches,1,eventMeasureBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:256:eventMeasureBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,259,literals,1,eventMeasureBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:256:eventMeasureBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,263,literals,1,eventMeasureBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:256:eventMeasureBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,264,branches,1,eventMeasureBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:256:eventMeasureBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.cpp,272,literals,1,eventMeasureBeat,F:src/composing/analysis/joint/jointfactadapter.cpp:256:eventMeasureBeat,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,31,crosslayer,1,,S:src/composing/analysis/joint/jointfactadapter.h,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,73,fields,1,AdapterFacts,T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,74,fields,1,AdapterFacts,T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,76,fields,1,AdapterFacts,T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,77,fields,1,AdapterFacts,T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,78,fields,1,AdapterFacts,T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,79,fields,1,AdapterFacts,T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,81,fields,1,AdapterFacts,T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts,L1,,mixed,survives
+A-L0L1,src/composing/analysis/joint/jointfactadapter.h,82,fields,1,AdapterFacts,T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts,L1,,mixed,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,23,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,30,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,31,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,32,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,33,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,34,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,35,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,36,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,40,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,48,functions,1,makeEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,73,functions,1,chordHasFermata,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,77,branches,1,chordHasFermata,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,81,branches,1,chordHasFermata,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,91,functions,1,makeNotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,118,functions,1,scoreSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,121,branches,1,scoreSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,125,branches,1,scoreSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,132,functions,1,build,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,142,functions,1,build,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,161,functions,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,173,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,178,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,199,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,206,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,227,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,236,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,244,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,256,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,275,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,276,branches,1,rebuildForLoadedSpan,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,320,functions,1,build,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,329,branches,1,build,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,342,literals,1,build,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,347,literals,1,build,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,347,literals,2,build,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,351,functions,1,onsetLowerBound,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,357,functions,1,overlapIndices,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,359,branches,1,overlapIndices,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,365,functions,1,collect,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,368,branches,1,collect,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,371,branches,1,collect,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,374,branches,1,collect,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,381,literals,1,collect,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,382,literals,1,collect,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,383,literals,1,collect,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,386,functions,1,overlapping,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,389,branches,1,overlapping,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,406,functions,1,onsetIn,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.cpp,409,branches,1,onsetIn,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,57,crosslayer,1,,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,81,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,82,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,83,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,84,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,85,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,86,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,87,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,88,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,89,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,90,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,91,fields,1,NoteEvent,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,108,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,109,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,110,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,111,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,112,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,113,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,114,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,115,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,116,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,117,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,118,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,119,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,120,fields,1,NotatedNote,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,147,decls,1,NoteQueryIndex,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,150,decls,1,NoteQueryIndex,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,154,decls,1,NoteQueryIndex,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,211,decls,1,NoteModel,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,218,decls,1,NoteModel,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,228,decls,1,NoteModel,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,230,functions,1,score,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,231,functions,1,notes,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,237,functions,1,notatedNotes,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,239,functions,1,loadedStart,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,240,functions,1,loadedEnd,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,241,functions,1,selectionStart,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,242,functions,1,selectionEnd,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,247,functions,1,scoreStart,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,248,functions,1,scoreEnd,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,255,decls,1,NoteModel,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,259,decls,1,NoteModel,,L0,,L0,survives
+A-L0L1,src/composing/analysis/notemodel/note_model.h,266,decls,1,NoteModel,,L0,,L0,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,23,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,28,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,29,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,30,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,31,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,32,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,33,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,34,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,35,crosslayer,1,,S:src/composing/analysis/scoreharvest/metricweights.cpp,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,55,functions,1,safeBeatType,F:src/composing/analysis/scoreharvest/metricweights.cpp:55:safeBeatType,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,60,branches,1,safeBeatType,F:src/composing/analysis/scoreharvest/metricweights.cpp:55:safeBeatType,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,66,branches,1,safeBeatType,F:src/composing/analysis/scoreharvest/metricweights.cpp:55:safeBeatType,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,131,functions,1,buildPedalWindowIndex,F:src/composing/analysis/scoreharvest/metricweights.cpp:131:buildPedalWindowIndex,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,142,branches,1,buildPedalWindowIndex,F:src/composing/analysis/scoreharvest/metricweights.cpp:131:buildPedalWindowIndex,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,147,branches,1,buildPedalWindowIndex,F:src/composing/analysis/scoreharvest/metricweights.cpp:131:buildPedalWindowIndex,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,152,branches,1,buildPedalWindowIndex,F:src/composing/analysis/scoreharvest/metricweights.cpp:131:buildPedalWindowIndex,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,158,branches,1,buildPedalWindowIndex,F:src/composing/analysis/scoreharvest/metricweights.cpp:131:buildPedalWindowIndex,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,163,branches,1,buildPedalWindowIndex,F:src/composing/analysis/scoreharvest/metricweights.cpp:131:buildPedalWindowIndex,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.cpp,173,branches,1,buildPedalWindowIndex,F:src/composing/analysis/scoreharvest/metricweights.cpp:131:buildPedalWindowIndex,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.h,113,fields,1,PedalWindow,T:src/composing/analysis/scoreharvest/metricweights.h:PedalWindow,L1,,mixed,survives
+A-L0L1,src/composing/analysis/scoreharvest/metricweights.h,114,fields,1,PedalWindow,T:src/composing/analysis/scoreharvest/metricweights.h:PedalWindow,L1,,mixed,survives
+A-L0L1,src/composing/analysis/slicing/slicer.cpp,23,crosslayer,1,,,L1,,L1,survives
+A-L0L1,src/composing/analysis/slicing/slicer.h,75,crosslayer,1,,,L1,,L1,survives
+A-L0L1,src/composing/analysis/slicing/slicer.h,105,decls,1,,,L1,,L1,survives
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,52,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,53,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,54,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,55,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,56,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,57,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,58,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,133,decls,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,194,literals,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontonecollector.h,207,literals,1,,S:src/composing/analysis/engravingbridge/regiontonecollector.h,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,23,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,30,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,31,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,32,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,33,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,34,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,35,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,37,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,38,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,39,crosslayer,1,,S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L1,L2",mixed,partly retires R5
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,130,functions,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,134,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,144,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,148,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,154,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,159,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,160,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,165,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,172,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,176,literals,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,178,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,185,branches,1,buildGrid,F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,239,functions,1,buildEventMeasMap,F:src/composing/analysis/joint/jointfactadapter.cpp:239:buildEventMeasMap,mixed,"L0,L1",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,323,functions,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,329,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,344,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,348,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,352,literals,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,358,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,362,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,364,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,381,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,382,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,383,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,393,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,396,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,399,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,407,literals,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,407,literals,2,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,407,literals,3,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,411,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,417,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,418,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,431,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,447,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,450,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,472,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,474,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,479,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/joint/jointfactadapter.cpp,489,branches,1,buildAdapterFacts,F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts,mixed,"L0,L1,voice-leading",mixed,survives
+A-mixed,src/composing/analysis/section/sectionrecordadapter.cpp,310,functions,1,analyzeSectionFromRecord,F:src/composing/analysis/section/sectionrecordadapter.cpp:310:analyzeSectionFromRecord,mixed,"L1,L2,L3",mixed,survives
+A-mixed,src/composing/analysis/section/sectionrecordadapter.cpp,320,branches,1,analyzeSectionFromRecord,F:src/composing/analysis/section/sectionrecordadapter.cpp:310:analyzeSectionFromRecord,mixed,"L1,L2,L3",mixed,survives
+A-mixed,src/composing/analysis/section/sectionrecordadapter.cpp,344,branches,1,analyzeSectionFromRecord,F:src/composing/analysis/section/sectionrecordadapter.cpp:310:analyzeSectionFromRecord,mixed,"L1,L2,L3",mixed,survives
+A-mixed,src/composing/analysis/section/sectionrecordadapter.cpp,347,branches,1,analyzeSectionFromRecord,F:src/composing/analysis/section/sectionrecordadapter.cpp:310:analyzeSectionFromRecord,mixed,"L1,L2,L3",mixed,survives
+outside,src/notation/internal/notationcomposingbridgehelpers.h,44,unit,1,<file-scope>,S:src/notation/internal/notationcomposingbridgehelpers.h,mixed,"L0,L1,L2,write-back",,
+outside,src/notation/internal/notationcomposingbridgehelpers.h,121,literals,1,<file-scope>,S:src/notation/internal/notationcomposingbridgehelpers.h,mixed,"L0,L1,L2,write-back",,
+outside,src/notation/internal/notationcomposingbridgehelpers.h,136,literals,1,<file-scope>,S:src/notation/internal/notationcomposingbridgehelpers.h,mixed,"L0,L1,L2,write-back",,
