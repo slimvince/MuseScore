@@ -4100,3 +4100,26 @@ entry.
 section 3 states.
 
 *Provenance:* as the entry above.
+
+## 2026-12-16, 15:13: a premise fixed by a ruling, not research, takes the new word RULED (decision card, A)
+
+The P6 check of the first blind pass over the first portion
+(`records/cowork/audit_pass1/p6_sample_check_portion1_2026_12_16.md`) found that the dispatch gave the premise family
+no word for a condition a ratified specification statement or a ruling fixes with no research cited, and that the pass
+had read such premises as THEORY. The rewrite's dispatch needed the word settled first. A decision card in the thread
+of the session started 15:05 (`claude-opus-5-5`) asked: *"Which word should a premise get when a ruling, not
+research, fixes it?"* A, add a word, RULED: premises fixed by a ratified statement or ruling get RULED, plain
+definitions get FACT; B, keep THEORY for anything a specification statement fixes; C, use FACT for both. Cowork
+recommended A.
+
+**The user's words:** the tap on option A, *"Add a word, RULED"* (2026-12-16, 15:13).
+
+**What is ruled:** A. In the audit's premise family, `RULED` is a condition fixed by a ratified specification statement
+or by a ruling stated in the pass's reads, with no research cited for that point; `FACT` covers a condition the code or
+a measurement bears out, or one true by definition; `THEORY` is kept for cited published research; `ASSUMPTION` is none
+of these. For the audit this extends P2's premise set and principle 17 (a)'s FACT; the rewrite's dispatch
+(`records/cc/instructions/cc_instruction_audit_rewrite1_portion1_2026_12_16.md`) and its check carry it.
+
+**Algorithm:** none. The audit's rubric. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the decision card and the chat of 2026-12-16 from 15:05; the P6 record above.
