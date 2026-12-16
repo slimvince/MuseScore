@@ -94,31 +94,82 @@ origin, and the fact that it is **not ruled**. A pending entry binds nothing.
   and neither statement reaches the constraint text. **The route is the user's ruling either way**, so
   nothing turns on it — but this entry does not assert which of the two it is.
 
+**2.2 The AUDIT phase — five rules of how the audit is run**
+
+- **Phase:** AUDIT (`ratification_surfaces/cowork_phase_definition_surface_2026_08_15.md` §3.6). **Scope:** this phase
+  only. **Date:** 2026-12-16.
+- **The clause amended:** NEW. Each rule is added to the audit's constraints or stop rules; none replaces a clause of
+  §3.6.
+- **The amendment.** Each rule is stated without its recorded instances, which name suspects (P5 of
+  `cowork_audit_protocol.md`); the instances stay at their homes, cited by row. A blind pass's dispatch carries the
+  rules' bodies only, without the parenthesis after each rule's title, and does not require this file as a read.
+  1. **A dispatch does not leak what its pass withholds** (from DT-20; a constraint). Before any pass of the audit is
+     dispatched, every read and every act it requires, those its boot files make mandatory included, and the
+     dispatch's own text are checked against every withholding or independence requirement of that pass and against
+     every precondition. A read, an act or a passage that carries what the pass withholds, or that a precondition
+     defeats, is a conflict, resolved before the dispatch is released. For a blind pass the reads and the text are
+     checked by the withholding script `records/cowork/audit_withholding/withholding_check.py`, once that script has
+     been checked against a hand check; the acts, and every read the script reports only as a pointer, are checked by
+     the dispatch's writer.
+  2. **A row's layer is taken only from a tag checked at the code** (from DT-21; a constraint). When a portion of the
+     audit opens, every layer or unit tag it inherits is checked again at the code. A unit tagged outside the portion
+     that the code shows belongs to it, where the portion's work meets one, is a finding and joins the portion; a row in the portion whose tag names the
+     wrong layer or concern is a finding and goes to the portion of its layer; neither is dispositioned under the wrong
+     tag.
+  3. **An enumeration is complete only over the whole tree it answers for** (from DT-26; a stop rule). Every
+     enumeration the audit relies on for completeness (its inventory, a caller scan, a sweep for a pattern) is run
+     over the whole tree its question concerns. Where a narrower scope is used, the same pattern is also run over the
+     whole tree, every hit outside the scope is listed and dispositioned, and the counts are reconciled: the whole
+     tree's hits less the scope's equal the sum of the listed remainder. A mismatch is a STOP; a hit of the remainder
+     left unexplained is a finding. The reconciliation is kept in the artifact the enumeration produces. The scope's
+     exclusion is written on exact paths, and the listed remainder is derived from that same exclusion, never from a
+     list kept by hand.
+  4. **A group named for a cause is not a division by cause** (from C31's half (a); a constraint). Where the audit's
+     residual errors, or its findings, are grouped under a named cause, the grouping is not reported as a division of
+     them by cause until each member has been read at its object against that cause. Until then the group is reported
+     as sorted by an assumed cause, and a member found to have another cause is moved and recorded.
+  5. **A predicted benefit is graded against its whole prediction** (from C40's method half; a constraint). Where a
+     verdict or a finding depends on a benefit predicted from the structure of the code or of the design, the
+     prediction is written before it is measured and states both the size of the benefit and the way the mechanism is
+     expected to fail. The outcome is graded against both, and a miss on either is recorded as a miss.
+- **Ruled at the same time, and not written as rules:** DT-17 and DT-22 stay signatures of the catalog for the audit's
+  second pass (P8), the first pass covering them through P3's direction from the specification to the code; C45's
+  reading three stays pending until tuning (§3, P-4); the other rows of `DEFECT_TYPES.md` are absorbed through the
+  self-check, which reads the catalog after every coding exercise.
+- **Ruling records:** the rulings log `records/cowork/rulings/cowork_rulings_log.md`, the entry of 2026-12-16, 01:39
+  (question 4 of `ratification_surfaces/cowork_audit_standing_reads_surface_2026_12_16.md`, B), **the user's words,
+  verbatim:** *"as recommended"*; and the entry of 2026-12-16, 13:07 that adopts these wordings (question 2 of
+  `ratification_surfaces/cowork_audit_rules_wordings_surface_2026_12_16.md`), **the user's words, verbatim:**
+  *"as recommended"*.
+
 ---
 
-## 3. PENDING — routed here, never written anywhere, none of it ruled
+## 3. PENDING — routed here; P-1 to P-3 answered (§2.2), P-4 not ruled
 
-**Everything in this section is a PROPOSAL. None of it binds.** It is listed so that the queue is
+**Everything in this section is a PROPOSAL, except rows P-1 to P-3, which are answered and written at §2.2. No
+pending row binds.** It is listed so that the queue is
 visible in one place for the first time; **its content is not reproduced here**, because none of it
-has been put to the user and a pending proposal is not made stronger by being retyped (#12, D-431).
+had been put to the user when it was listed, and a pending proposal is not made stronger by being retyped (#12, D-431).
 
 **The standing record of the queue** is `EMPIRICAL_FINDINGS_LEDGER.md` §8, which states in terms that
 **nothing routed to the phase definitions' constraints and stop rules has been written anywhere**, and
-that no artifact existed that could receive it.
+that no artifact existed that could receive it. *(That statement predates §2.2, which writes P-1 to P-3 as
+ruled.)*
 
 | # | Origin | Where its content stands | Status |
 |---|---|---|---|
-| P-1 | **Twenty-one of the twenty-six `DEFECT_TYPES.md` rows** | `DEFECT_TYPES.md` — twenty-six DT rows counted at the file; **which twenty-one are the routed set is RELAYED from the ledger's §8 and is not established here** | Not ruled |
-| P-2 | **C31's half (a)** | `cowork_empirical_findings_candidates.md` at C31 | Not ruled |
-| P-3 | **C40** | `cowork_empirical_findings_candidates.md` at C40 | Not ruled |
-| P-4 | **C45's reading three** — *diagnose whether an error is a search failure or a model failure before widening the search* | `EMPIRICAL_FINDINGS_LEDGER.md` §8; ruled ROUTED at `records/cowork/rulings/cowork_rulings_2026_08_26_ledger_dispositions_sitting.md` §3 | Routed by ruling; **the amendment itself not ruled** |
+| P-1 | **Twenty-one of the twenty-six `DEFECT_TYPES.md` rows** | `DEFECT_TYPES.md` — twenty-six DT rows counted at the file; **which twenty-one are the routed set is RELAYED from the ledger's §8 and is not established here** | Routed 2026-12-16, 01:39 (B); worded 2026-12-16, 13:07: DT-20, DT-21 and DT-26 written at §2.2; DT-17 and DT-22 kept as signatures of the catalog for the audit's second pass; the other rows absorbed through the self-check |
+| P-2 | **C31's half (a)** | `cowork_empirical_findings_candidates.md` at C31 | Routed 2026-12-16, 01:39 (B); worded 2026-12-16, 13:07: written at §2.2, rule 4 |
+| P-3 | **C40** | `cowork_empirical_findings_candidates.md` at C40 | Routed 2026-12-16, 01:39 (B); worded 2026-12-16, 13:07: its method half written at §2.2, rule 5 |
+| P-4 | **C45's reading three** — *diagnose whether an error is a search failure or a model failure before widening the search* | `EMPIRICAL_FINDINGS_LEDGER.md` §8; ruled ROUTED at `records/cowork/rulings/cowork_rulings_2026_08_26_ledger_dispositions_sitting.md` §3 | Routed by ruling; **the amendment itself not ruled**; kept pending until tuning (the rulings log, 2026-12-16, 01:39, question 4) |
 
 **Two of the DT rows are flagged at the ledger as bearing on phases not yet run, and are named here so
 they are not lost in the twenty-one:** **DT-20**, an instruction whose mandatory preconditions defeat
 one of its own requirements, recorded as live in the present arrangement; and **DT-26**, scope-assumed
-enumeration.
+enumeration (both now written at §2.2, rules 1 and 3).
 
-**★ THE DISTINCTION THAT MATTERS FOR P-4, and it applies to all four rows.** *Routing is a
+**★ THE DISTINCTION THAT MATTERS FOR P-4, and it applied to all four rows until P-1 to P-3 were worded and
+ruled (§2.2).** *Routing is a
 disposition, not a transfer.* The user ruled that C45's reading three belongs here; he has not ruled
 what it says as a constraint. **Landing a routed item is a second act and is his**, and the ruling
 that routed it declined the alternative of not admitting it *"because it would lose a real rule to buy
@@ -131,11 +182,11 @@ a tidier count"* — so the queue is not a holding pen for material anyone inten
 It **restates no phase definition** — the surface is the one home for those (#6), and this document is
 readable only beside it.
 
-It **ratifies nothing by being written.** §2's single entry is ratified by the ruling record it cites
+It **ratifies nothing by being written.** §2's entries are ratified by the ruling records they cite
 and by nothing here; §3 is ratified by nothing at all.
 
-It **lands none of the pending items**, proposes no content for them, and takes no view on any of
-them.
+It **lands no pending item** (P-4 is the one left), proposes no content for it, and takes no view on
+it.
 
 It **edits no tracked file.** The superseded banner at `cowork_blind_session_brief_framework.md` is
 ordered by `records/cc/instructions/cc_instruction_framework_arrangement_landing.md` Task 2. The pointer at the frozen surface
@@ -154,7 +205,8 @@ ratification gets an entry. **`DECISIONS.md` is generated from
 `tools/audit/decisions/backbone_decisions.json`, and regenerating and committing are shell acts the
 writing side did not have.** So §2.1 stands recorded here and **not** in the register. The discharge
 route is the one already ruled for a missed rule (c) — the accumulated rulings classified, the
-classification put to the user, the entries landed in one commit (**D-652**).
+classification put to the user, the entries landed in one commit (**D-652**). The amendment of §2.2 is a second
+ratification in the same position: recorded here and in the rulings log, **not** in `DECISIONS.md`.
 
 **This is at least the fifth consecutive act shaped to route around a register that cannot accept an
 entry**, the blocker being that `apply_soft_discard.py --check` and `apply_residue_discard.py --check`
