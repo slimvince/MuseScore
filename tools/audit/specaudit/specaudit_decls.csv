@@ -1,0 +1,562 @@
+file,line,type_owner,name,context
+src/composing/analysis/chord/analysisutils.h,40,<namespace>,length,const size_t suffixLen = std::char_traits<char>::length(suffix);
+src/composing/analysis/chord/analysisutils.h,91,<namespace>,normalizePc,m |= static_cast<uint16_t>(1u << normalizePc(7 * i));
+src/composing/analysis/chord/analysisutils.h,110,<namespace>,normalizePc,m |= static_cast<uint16_t>(1u << normalizePc(tonicPc + d));
+src/composing/analysis/chord/analysisutils.h,114,<namespace>,normalizePc,m |= static_cast<uint16_t>(1u << normalizePc(tonicPc + d));
+src/composing/analysis/chord/chordanalyzer.h,120,<namespace>,templateIntervalMask,masks[t] = templateIntervalMask(t);
+src/composing/analysis/chord/chordanalyzer.h,162,<namespace>,push_back,existingTones.push_back(newTone);
+src/composing/analysis/chord/chordanalyzer.h,183,<namespace>,normalizeMergedBassTone,normalizeMergedBassTone(existingTones);
+src/composing/analysis/chord/chordanalyzer.h,204,<namespace>,abs,int interval = std::abs(pc1 - pc2);
+src/composing/analysis/chord/chordanalyzer.h,205,<namespace>,min,"interval = std::min(interval, 12 - interval);"
+src/composing/analysis/chord/chordanalyzer.h,241,<namespace>,hasExtension,"|| hasExtension(ext, Extension::SharpNinth);"
+src/composing/analysis/chord/chordanalyzer.h,248,<namespace>,hasExtension,"|| hasExtension(ext, Extension::SharpThirteenth);"
+src/composing/analysis/chord/chordanalyzer.h,432,<namespace>,IChordAnalyzer,virtual ~IChordAnalyzer() = default;
+src/composing/analysis/chord/chordanalyzer.h,560,<namespace>,advanceTemporalContext,"advanceTemporalContext(ctx, runningStepwiseCount, recentRootsBuf, chosen);"
+src/composing/analysis/chord/chordanalyzer.h,601,<namespace>,size,s.total = static_cast<int>(gateCtx.rawCandidates.size());
+src/composing/analysis/chord/chordanalyzer.h,752,<namespace>,applyIter8691Pedal,"applyIter8691Pedal(candidates, igCtx, nullptr, prefs);"
+src/composing/analysis/chord/chordanalyzer.h,753,<namespace>,applyPostScoringGates,"applyPostScoringGates(candidates, prefs, nullptr, igCtx);"
+src/composing/analysis/chord/chordanalyzer.h,834,<namespace>,formatRomanNumeral,std::string formatRomanNumeral(const ChordAnalysisResult& result);
+src/composing/analysis/chord/chordanalyzer.h,838,<namespace>,formatNashvilleNumber,"std::string formatNashvilleNumber(const ChordAnalysisResult& result, int keySignatureFifths);"
+src/composing/analysis/chord/chordanalyzer.h,856,<namespace>,closePositionVoicing,ClosePositionVoicing closePositionVoicing(const ChordAnalysisResult& result);
+src/composing/analysis/chord/chordanalyzer.h,867,<namespace>,chordTonePitchClasses,std::vector<int> chordTonePitchClasses(const ChordAnalysisResult& result);
+src/composing/analysis/chord/keycollectionprobe.h,138,<namespace>,counters,Counters& counters();
+src/composing/analysis/chord/keycollectionprobe.h,150,<namespace>,writeCounters,void writeCounters(const std::string& path);
+src/composing/analysis/decode/chordpathdecoder.h,120,<namespace>,recordNode,void recordNode(ChordPathNode node) { m_path.push_back(std::move(node)); }
+src/composing/analysis/engravingbridge/phraseboundaryview.h,143,<namespace>,changeRatio,"double changeRatio(double a, double b);"
+src/composing/analysis/engravingbridge/phraseboundaryview.h,151,<namespace>,localChangeProfile,std::vector<double> localChangeProfile(const std::vector<double>& values);
+src/composing/analysis/engravingbridge/phraseboundaryview.h,155,<namespace>,maxNormalizeInPlace,void maxNormalizeInPlace(std::vector<double>& profile);
+src/composing/analysis/engravingbridge/phraseboundaryview.h,162,<namespace>,pickPeaks,"std::vector<int> pickPeaks(const std::vector<double>& strength, double k);"
+src/composing/analysis/engravingbridge/phraseboundaryview.h,175,<namespace>,phraseBoundaryTicks,std::set<int> phraseBoundaryTicks(const mu::engraving::Score* score);
+src/composing/analysis/engravingbridge/regiontonecollector.h,79,<namespace>,staff,const mu::engraving::Part* part = sc->staff(si)->part();
+src/composing/analysis/engravingbridge/regiontonecollector.h,86,<namespace>,instrument,const mu::engraving::Instrument* instrument = part->instrument();
+src/composing/analysis/engravingbridge/regiontonecollector.h,87,<namespace>,trackName,return instrument && instrument->trackName().contains(CHORD_TRACK_MARKER);
+src/composing/analysis/engravingbridge/regiontonecollector.h,95,<namespace>,staff,const mu::engraving::Staff* st = sc->staff(si);
+src/composing/analysis/engravingbridge/regiontonecollector.h,133,<namespace>,buildTones,buildTones(const std::vector<SoundingNote>& sounding);
+src/composing/analysis/engravingbridge/spellingview.h,86,<namespace>,lineOfFifths,int lineOfFifths(int tpc);
+src/composing/analysis/engravingbridge/spellingview.h,91,<namespace>,sharpFlatSense,int sharpFlatSense(int tpc);
+src/composing/analysis/engravingbridge/spellingview.h,108,<namespace>,spanSpelling,SpanSpelling spanSpelling(const std::vector<int>& tpcs);
+src/composing/analysis/function/forwardoverride.h,118,OnePassClosure,markFinal,bool markFinal(int decisionId);
+src/composing/analysis/function/forwardoverride.h,140,OnePassClosure,void,const std::function<void(int /*sliceId*/)>& reread);
+src/composing/analysis/function/forwardoverride.h,146,OnePassClosure,closedCount,int closedCount() const noexcept { return static_cast<int>(m_closed.size()); }
+src/composing/analysis/function/forwardoverride.h,149,OnePassClosure,reset,void reset() noexcept;
+src/composing/analysis/function/functioncadence.h,214,<namespace>,isRootPosition,bool isRootPosition(const CadenceEvent& e) noexcept;
+src/composing/analysis/function/functioncadence.h,220,<namespace>,isSecondInversionTonicTriad,bool isSecondInversionTonicTriad(const CadenceEvent& e) noexcept;
+src/composing/analysis/function/functioncadence.h,227,<namespace>,leadingToneResolves,"bool leadingToneResolves(const CadenceEvent& dom, const CadenceEvent& arr, int tonicPc) noexcept;"
+src/composing/analysis/function/functioncadence.h,233,<namespace>,dominantSeventhPresent,bool dominantSeventhPresent(const CadenceEvent& dom) noexcept;
+src/composing/analysis/function/functioncadence.h,242,<namespace>,isGenuineDominant,"bool isGenuineDominant(const CadenceEvent& dom, const CadenceEvent& arr, int tonicPc) noexcept;"
+src/composing/analysis/function/functionprogression.h,154,<namespace>,isDescendingFifth,"bool isDescendingFifth(int fromRootPc, int toRootPc) noexcept;"
+src/composing/analysis/function/functionprogression.h,158,<namespace>,isDescendingThird,"bool isDescendingThird(int fromRootPc, int toRootPc) noexcept;"
+src/composing/analysis/function/functionprogression.h,162,<namespace>,isAscendingSecond,"bool isAscendingSecond(int fromRootPc, int toRootPc) noexcept;"
+src/composing/analysis/function/functionprogression.h,170,<namespace>,isAscendingFifth,"bool isAscendingFifth(int fromRootPc, int toRootPc) noexcept;"
+src/composing/analysis/function/functionprogression.h,175,<namespace>,isDescendingSecond,"bool isDescendingSecond(int fromRootPc, int toRootPc) noexcept;"
+src/composing/analysis/function/functionprogression.h,182,<namespace>,isDiatonicDiminishedFifth,"bool isDiatonicDiminishedFifth(const ProgressionChord& from, const ProgressionChord& to) noexcept;"
+src/composing/analysis/function/functionprogression.h,197,<namespace>,isAppliedResolution,"bool isAppliedResolution(const ProgressionChord& from, const ProgressionChord& to) noexcept;"
+src/composing/analysis/function/functionprogression.h,212,<namespace>,isLicensedProgression,"bool isLicensedProgression(const ProgressionChord& from, const ProgressionChord& to) noexcept;"
+src/composing/analysis/function/functionprogression.h,228,<namespace>,isMetricallyStrong,"bool isMetricallyStrong(const Progression& region, int sliceIndex) noexcept;"
+src/composing/analysis/function/functionprogression.h,235,<namespace>,prevailingHarmonyIndex,"int prevailingHarmonyIndex(const Progression& region, int sliceIndex) noexcept;"
+src/composing/analysis/function/functionprogression.h,242,<namespace>,establishedNextFunctionIndex,"int establishedNextFunctionIndex(const Progression& region, int sliceIndex) noexcept;"
+src/composing/analysis/function/functionrelationallabel.h,157,<namespace>,classifyRelationalLabel,RelationalLabel classifyRelationalLabel(const RelationalLabelInput& in);
+src/composing/analysis/function/functionrelationallabel.h,167,<namespace>,emitAppliedLabel,RelationalLabel emitAppliedLabel(const RelationalLabelInput& in);
+src/composing/analysis/function/functionresolver.h,232,<namespace>,degreeFunctionalBias,FunctionalBias degreeFunctionalBias(int degree) noexcept;
+src/composing/analysis/function/functionresolver.h,236,<namespace>,bassScaleDegreeBias,"FunctionalBias bassScaleDegreeBias(int bassPc, const ResolverKey& key);"
+src/composing/analysis/function/functionromannumeral.h,90,<namespace>,deriveBaseRomanNumeral,BaseRomanNumeral deriveBaseRomanNumeral(const BaseRomanNumeralInput& in);
+src/composing/analysis/function/harmonicfunctionlayer.h,290,<namespace>,bassIsTemplateChordTone,"bool bassIsTemplateChordTone(int rootPc, int tiePriority, int bassPc) noexcept;"
+src/composing/analysis/function/tonicizationlabeler.h,154,<namespace>,labelTonicizations,labelTonicizations(const std::vector<TonicizationRegionInput>& regions);
+src/composing/analysis/harmony/harmonicsegmenter.h,111,<namespace>,placedRegionsToTicks,placedRegionsToTicks(const std::vector<PlacedRegion>& regions);
+src/composing/analysis/joint/jointadapter.h,46,<namespace>,log0Floor,inline double log0Floor() { return std::log(1e-9); }         // LOG0_FLOOR
+src/composing/analysis/joint/jointadapter.h,47,<namespace>,safeLog,double safeLog(double p);                                     // _safe_log
+src/composing/analysis/joint/jointadapter.h,70,<namespace>,cadenceWeight,"double cadenceWeight(const std::string& feature) const { return m_weights.get(""cad_"" + feature); }"
+src/composing/analysis/joint/jointadapter.h,71,<namespace>,anyCadenceWeight,bool anyCadenceWeight() const;
+src/composing/analysis/joint/jointadapter.h,74,<namespace>,priorLogp,"double priorLogp(int tonic, bool isMajor, std::optional<int> sigFifths, const std::string& declaredMode) const;"
+src/composing/analysis/joint/jointadapter.h,79,<namespace>,entryLogp,"double entryLogp(const LabelClass& cls, bool isMajor) const;"
+src/composing/analysis/joint/jointadapter.h,80,<namespace>,keyTransLogp,"double keyTransLogp(int tonicPrev, bool majorPrev, int tonic, bool isMajor) const;"
+src/composing/analysis/joint/jointadapter.h,81,<namespace>,chordTransLogp,"double chordTransLogp(const LabelClass& prev, const LabelClass& cls, bool isMajor) const;"
+src/composing/analysis/joint/jointadapter.h,84,<namespace>,spellingLogp,"double spellingLogp(const std::string& sbin, bool isMajor) const;"
+src/composing/analysis/joint/jointadapter.h,87,<namespace>,factorAbsentLogp,"double factorAbsentLogp(const std::string& role, const std::string& family) const;"
+src/composing/analysis/joint/jointadapter.h,88,<namespace>,boundaryLogp,"double boundaryLogp(const std::string& beatClass, bool isBoundary, bool fermCtx) const;"
+src/composing/analysis/joint/jointadapter.h,93,<namespace>,modeName,static const std::string& modeName(bool isMajor);
+src/composing/analysis/joint/jointadapter.h,94,<namespace>,modeMarginal,"const std::unordered_map<std::string, double>& modeMarginal(bool isMajor) const;"
+src/composing/analysis/joint/jointadapter.h,97,<namespace>,firstBucket,"std::optional<std::string> firstBucket(const Dist& dist, Node start, ParentFn parentFn) const;"
+src/composing/analysis/joint/jointdecoder.h,73,Piece,prepare,void prepare();
+src/composing/analysis/joint/jointdecoder.h,74,Piece,overlapPcs,"PcMask overlapPcs(int i, int j) const;           // pcs sounding in [start_i, end_{j-1})"
+src/composing/analysis/joint/jointdecoder.h,75,Piece,approachWindowPcs,PcMask approachWindowPcs(int i) const;           // pcs sounding in the 4 beats before event i (★R1)
+src/composing/analysis/joint/jointdecoder.h,88,<namespace>,get,"const ChordInfo& get(const LabelClass& cls, int tonic, bool isMajor);"
+src/composing/analysis/joint/jointdecoder.h,95,<namespace>,chromaticRootPc,"int chromaticRootPc(const LabelClass& cls, int tonic, bool isMajor);"
+src/composing/analysis/joint/jointdecoder.h,102,<namespace>,Vocabulary,explicit Vocabulary(const JointTables& tables);
+src/composing/analysis/joint/jointdecoder.h,104,<namespace>,find,const LabelClass* find(const std::string& ckey) const;
+src/composing/analysis/joint/jointdecoder.h,175,<namespace>,loadPiecesFromNoteEvents,LoadedCorpus loadPiecesFromNoteEvents(const std::string& noteEventsPath);
+src/composing/analysis/joint/jointembeddedartifacts.h,56,EmbeddedBlob,bytes,std::string bytes() const;   ///< reconstruct the verbatim file bytes
+src/composing/analysis/joint/jointnotationproducer.h,90,<namespace>,spanViewSegments,"std::vector<int> spanViewSegments(const NotationRecord& rec, int startTick, int endTick);"
+src/composing/analysis/joint/jointnotationproducer.h,104,<namespace>,noteView,"NoteView noteView(const NotationRecord& rec, int tick);"
+src/composing/analysis/joint/jointnotationrecord.h,179,<namespace>,recordDiatonicToKey,bool recordDiatonicToKey(const LabelClass& cls);
+src/composing/analysis/joint/jointnotationrecord.h,185,<namespace>,recordAugSixthSubType,"std::string recordAugSixthSubType(const Piece& piece, int i, int j, int tonicPc);"
+src/composing/analysis/joint/jointprimitives.h,100,<namespace>,startsWith,"bool startsWith(const std::string& s, const std::string& prefix);"
+src/composing/analysis/joint/jointprimitives.h,104,<namespace>,pcToFifths,int pcToFifths(int pc);
+src/composing/analysis/joint/jointprimitives.h,109,<namespace>,pcKeyName,const std::string& pcKeyName(int pc);
+src/composing/analysis/joint/jointprimitives.h,120,<namespace>,frameworkAndRoot,"Framework frameworkAndRoot(const LabelClass& cls, int tonic, bool isMajor);"
+src/composing/analysis/joint/jointprimitives.h,122,<namespace>,memberPcs,"std::optional<PcMask> memberPcs(const LabelClass& cls, int tonic, bool isMajor);"
+src/composing/analysis/joint/jointprimitives.h,124,<namespace>,chordFactorPcs,"std::optional<std::vector<ChordFactor> > chordFactorPcs(const LabelClass& cls, int tonic, bool isMajor);"
+src/composing/analysis/joint/jointprimitives.h,126,<namespace>,noteCategory,"std::string noteCategory(int pc, PcMask mem, int tonic, bool isMajor);"
+src/composing/analysis/joint/jointprimitives.h,128,<namespace>,keyCollectionMask,"PcMask keyCollectionMask(int tonic, bool isMajor);"
+src/composing/analysis/joint/jointprimitives.h,135,<namespace>,keySignatureFifths,"int keySignatureFifths(int tonicPc, bool isMajor, int referenceFifths);"
+src/composing/analysis/joint/jointprimitives.h,142,<namespace>,rootSpellingLof,"std::optional<int> rootSpellingLof(const LabelClass& cls, int tonicPc, bool isMajor, int referenceFifths);"
+src/composing/analysis/joint/jointprimitives.h,147,<namespace>,factorSpellingLof,"std::optional<int> factorSpellingLof(int rootLof, int rootPc, int factorPc);"
+src/composing/analysis/joint/jointprimitives.h,150,<namespace>,spellingBin,"std::string spellingBin(int rel, bool isMajor);"
+src/composing/analysis/joint/jointprimitives.h,152,<namespace>,spellingParent,std::optional<std::string> spellingParent(const std::string& cell);
+src/composing/analysis/joint/jointprimitives.h,156,<namespace>,emitDisplay,"std::string emitDisplay(const std::string& mc, const std::string& ap, const std::string& dp, bool tied);"
+src/composing/analysis/joint/jointprimitives.h,162,<namespace>,collectionFifths,"int collectionFifths(int tonic, bool isMajor);"
+src/composing/analysis/joint/jointprimitives.h,163,<namespace>,foldFifthsDiff,int foldFifthsDiff(int d);
+src/composing/analysis/joint/jointprimitives.h,164,<namespace>,cofDistance,"int cofDistance(int a, int b);"
+src/composing/analysis/joint/jointprimitives.h,165,<namespace>,keyChangeKind,"std::string keyChangeKind(int ta, bool ma, int tb, bool mb);"
+src/composing/analysis/joint/jointprimitives.h,168,<namespace>,t1CtxChain,std::vector<std::string> t1CtxChain(const LabelClass& fromCls);
+src/composing/analysis/joint/jointprimitives.h,169,<namespace>,t4CtxChain,"std::vector<std::string> t4CtxChain(const std::string& deg, const std::string& qual, const std::string& mode);"
+src/composing/analysis/joint/jointprimitives.h,183,<namespace>,t1OutcomeParent,std::optional<std::string> t1OutcomeParent(const Node& node);
+src/composing/analysis/joint/jointprimitives.h,184,<namespace>,t3EntryParent,std::optional<std::string> t3EntryParent(const Node& node);
+src/composing/analysis/joint/jointprimitives.h,185,<namespace>,appliedRelParent,std::optional<std::string> appliedRelParent(const Node& node);
+src/composing/analysis/joint/jointprimitives.h,188,<namespace>,relationCell,"std::string relationCell(const LabelClass& a, const LabelClass& b);"
+src/composing/analysis/joint/jointrender.h,51,<namespace>,jointOursQuality,std::string jointOursQuality(const std::string& quality);
+src/composing/analysis/joint/jointrender.h,56,<namespace>,jointChordSymbol,"std::string jointChordSymbol(std::optional<int> rootPc, const std::string& quality);"
+src/composing/analysis/joint/jointrender.h,63,<namespace>,jointRenderRn,"std::string jointRenderRn(const LabelClass& cls, const std::string& bassRole, bool hasSeventh);"
+src/composing/analysis/joint/jointtables.h,81,<namespace>,load,"static JointTables load(const std::string& artifactDir, const std::string& tableSet = ""all"");"
+src/composing/analysis/joint/jointtables.h,87,<namespace>,loadEmbedded,"static JointTables loadEmbedded(const std::string& tableSet = ""all"");"
+src/composing/analysis/joint/jointweights.h,53,WeightVector,get,double get(const std::string& name) const;
+src/composing/analysis/joint/jointweights.h,58,<namespace>,identityWeights,WeightVector identityWeights();
+src/composing/analysis/joint/jointweights.h,64,<namespace>,selectedWeights,WeightVector selectedWeights();
+src/composing/analysis/joint/labelclass.h,45,<namespace>,LabelClass,LabelClass() = default;
+src/composing/analysis/joint/labelclass.h,56,<namespace>,key,std::string key() const;
+src/composing/analysis/joint/labelclass.h,60,<namespace>,inversionFree,LabelClass inversionFree() const;
+src/composing/analysis/joint/labelclass.h,64,<namespace>,family,LabelClass family() const;
+src/composing/analysis/joint/labelclass.h,79,<namespace>,isSeventhQuality,bool isSeventhQuality(const std::string& quality);
+src/composing/analysis/joint/labelclass.h,84,<namespace>,classFromKey,LabelClass classFromKey(const std::string& key);
+src/composing/analysis/key/keymodeanalyzer.h,37,<namespace>,exp,return 1.0 / (1.0 + std::exp(-steepness * (gap - midpoint)));
+src/composing/analysis/key/keymodeanalyzer.h,114,KeyModeAnalysisResult,isMajor,bool isMajor() const { return keyModeIsMajor(mode); }
+src/composing/analysis/key/keymodeanalyzer.h,189,<namespace>,keyModeScaleIntervals,"const std::array<int, 7>& keyModeScaleIntervals(KeySigMode mode);"
+src/composing/analysis/key/keymodeanalyzer.h,195,<namespace>,ionianTonicPcForMode,"int ionianTonicPcForMode(int tonicPc, size_t modeIndex);"
+src/composing/analysis/key/keymodeanalyzer.h,203,<namespace>,keySignatureFifthsForKey,"int keySignatureFifthsForKey(int tonicPc, bool isMajor, int referenceFifths);"
+src/composing/analysis/key/keymodeanalyzer.h,210,<namespace>,keyModeSignatureFifths,"int keyModeSignatureFifths(int tonicPc, KeySigMode mode, int referenceFifths);"
+src/composing/analysis/key/keymodeanalyzer.h,216,<namespace>,keyModeTonicName,"const char* keyModeTonicName(int fifths, KeySigMode mode);"
+src/composing/analysis/key/keymodeanalyzer.h,220,<namespace>,keyModeSuffix,const char* keyModeSuffix(KeySigMode mode);
+src/composing/analysis/key/modepriorpresets.h,74,<namespace>,modePriorPresets,std::vector<ModePriorPreset> modePriorPresets();
+src/composing/analysis/key/modepriorpresets.h,90,<namespace>,modePriorAppDefaults,ModePriorPreset modePriorAppDefaults();
+src/composing/analysis/notemodel/note_model.h,147,<namespace>,build,void build(const std::vector<NoteEvent>& notes);
+src/composing/analysis/notemodel/note_model.h,150,<namespace>,onsetLowerBound,int onsetLowerBound(int t) const;
+src/composing/analysis/notemodel/note_model.h,154,<namespace>,overlapIndices,"void overlapIndices(int qHi, int t0, std::vector<int>& out) const;"
+src/composing/analysis/notemodel/note_model.h,211,<namespace>,build,static NoteModel build(const mu::engraving::Score* sc);
+src/composing/analysis/notemodel/note_model.h,218,<namespace>,build,"static NoteModel build(const mu::engraving::Score* sc, int loadedStart, int loadedEnd);"
+src/composing/analysis/notemodel/note_model.h,228,<namespace>,extend,"void extend(Direction dir, int amountTicks);"
+src/composing/analysis/notemodel/note_model.h,255,<namespace>,overlapping,"std::vector<const NoteEvent*> overlapping(int t0, int t1) const;"
+src/composing/analysis/notemodel/note_model.h,259,<namespace>,onsetIn,"std::vector<const NoteEvent*> onsetIn(int t0, int t1) const;"
+src/composing/analysis/notemodel/note_model.h,266,<namespace>,rebuildForLoadedSpan,void rebuildForLoadedSpan();
+src/composing/analysis/param/paramoverride.h,59,<namespace>,registerDouble,"void registerDouble(const char* name, double* slot);"
+src/composing/analysis/param/paramoverride.h,60,<namespace>,registerInt,"void registerInt(const char* name, int* slot);"
+src/composing/analysis/param/paramoverride.h,61,<namespace>,registerBool,"void registerBool(const char* name, bool* slot);"
+src/composing/analysis/param/paramoverride.h,87,<namespace>,postScoringRuleNames,std::vector<std::string> postScoringRuleNames();
+src/composing/analysis/param/paramoverride.h,89,<namespace>,postScoringRuleId,"bool postScoringRuleId(const std::string& name, PostScoringRule& out);"
+src/composing/analysis/param/paramoverride.h,91,<namespace>,isKnownRuleName,bool isKnownRuleName(const std::string& name);
+src/composing/analysis/param/paramoverride.h,93,<namespace>,disableRuleByName,bool disableRuleByName(const std::string& name);
+src/composing/analysis/param/paramoverride.h,95,<namespace>,setRuleDisabled,"void setRuleDisabled(PostScoringRule rule, bool disabled);"
+src/composing/analysis/param/paramoverride.h,96,<namespace>,resetPostScoringRules,void resetPostScoringRules();
+src/composing/analysis/param/paramoverride.h,98,<namespace>,isRuleDisabled,bool isRuleDisabled(PostScoringRule rule);
+src/composing/analysis/param/paramoverride.h,111,<namespace>,applyGlobalOverride,"bool applyGlobalOverride(const std::string& name, double value);"
+src/composing/analysis/param/paramoverride.h,135,<namespace>,isRegisteredGlobal,bool isRegisteredGlobal(const std::string& name);
+src/composing/analysis/param/paramoverride.h,136,<namespace>,getRegisteredGlobal,double getRegisteredGlobal(const std::string& name);   ///< reads the current slot value; throws if unknown
+src/composing/analysis/param/paramoverride.h,137,<namespace>,registeredGlobalCount,std::size_t registeredGlobalCount();
+src/composing/analysis/param/paramoverride.h,138,<namespace>,registeredGlobalNames,std::vector<std::string> registeredGlobalNames();
+src/composing/analysis/param/paramoverride.h,139,<namespace>,isKnownName,bool isKnownName(const std::string& name);             ///< registered global OR prefs field
+src/composing/analysis/param/paramoverride.h,140,<namespace>,prefsFieldNames,std::vector<std::string> prefsFieldNames();            ///< the settable ChordAnalyzerPreferences field names
+src/composing/analysis/progression/progressionrecognizer.h,101,<namespace>,idiomIndex,std::size_t idiomIndex(Idiom idiom);
+src/composing/analysis/progression/progressionrecognizer.h,106,<namespace>,maxWeightOverIdioms,"double maxWeightOverIdioms(const IdiomWeights& w, IdiomSet idioms);"
+src/composing/analysis/region/sparsechordrefinement.h,42,<namespace>,diatonicDegreeForRootPc,"int diatonicDegreeForRootPc(int rootPc, int keyFifths, KeySigMode keyMode);"
+src/composing/analysis/scoreharvest/metricweights.h,83,<namespace>,regionMetricWeightForBeatType,double regionMetricWeightForBeatType(mu::engraving::BeatType bt);
+src/composing/analysis/scoreharvest/metricweights.h,91,<namespace>,beatTypeForOnsetTick,"mu::engraving::BeatType beatTypeForOnsetTick(const mu::engraving::Score* sc, int onsetTick);"
+src/composing/analysis/scoreharvest/metricweights.h,97,<namespace>,regionMetricWeightForOnsetTick,"double regionMetricWeightForOnsetTick(const mu::engraving::Score* sc, int onsetTick);"
+src/composing/analysis/scoreharvest/metricweights.h,104,<namespace>,timeDecay,"double timeDecay(double beatsAgo, double decayRate = DECAY_RATE, double beatsPerUnit = 4.0);"
+src/composing/analysis/scoreharvest/metricweights.h,107,<namespace>,distinctPitchClasses,int distinctPitchClasses(const std::vector<KeyModeAnalyzer::PitchContext>& ctx);
+src/composing/analysis/section/cadencekeyanchor.h,156,<namespace>,aggregateGlobalAnchor,aggregateGlobalAnchor(const std::vector<AuthenticCadence>& cadences);
+src/composing/analysis/section/jointkeydecision.h,214,<namespace>,setJointKeyWiringEnabled,void setJointKeyWiringEnabled(bool enabled);
+src/composing/analysis/section/jointkeydecision.h,215,<namespace>,jointKeyWiringEnabled,bool jointKeyWiringEnabled();
+src/composing/analysis/slicing/slicer.h,105,<namespace>,changePointSlices,std::vector<Slice> changePointSlices(const notemodel::NoteModel& model);
+src/composing/analysis/vocabulary/harmonicvocabulary.h,221,FunctionalSkeleton,length,int length() const;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,225,FunctionalSkeleton,specificity,int specificity() const;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,328,<namespace>,HarmonicVocabulary,HarmonicVocabulary();
+src/composing/analysis/vocabulary/harmonicvocabulary.h,334,<namespace>,browse,browse(IdiomSet idiomSubset = kAllIdioms) const;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,356,<namespace>,expand,std::vector<GenerativeSlot> expand(int targetDegreeOffset) const;
+src/composing/analysis/voiceleading/textureclassifier.h,141,<namespace>,buildFeature,"std::array<double, kVlFeatureDim> buildFeature(const MotionProfile& motion, const IntervalProfile& interval);"
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,133,<namespace>,classifyMotion,"bool classifyMotion(int pu0, int pu1, int pv0, int pv1, MotionType& out);"
+src/composing/analysis/voiceleading/voicelinearview.h,115,<namespace>,isProfileEligible,bool isProfileEligible(const VoiceNote& n);
+src/composing/analysis/voiceleading/voicelinearview.h,120,<namespace>,reducedPitch,"std::optional<int> reducedPitch(const VoiceEvent& e, ReductionRule rule = ReductionRule::TopNote);"
+src/composing/analysis/voiceleading/voicelinearview.h,127,<namespace>,buildVoiceLinearView,VoiceLinearView buildVoiceLinearView(const std::vector<notemodel::NoteEvent>& notes);
+src/composing/analysis/voiceleading/voicelinearview.h,131,<namespace>,buildVoiceLinearView,VoiceLinearView buildVoiceLinearView(const notemodel::NoteModel& model);
+src/composing/analysis/voiceleading/voicelinearview.h,135,<namespace>,flattenToNotes,std::vector<notemodel::NoteEvent> flattenToNotes(const VoiceLinearView& view);
+src/composing/analyzed_section.h,67,<namespace>,push_back,out.push_back(carry[i]);
+src/composing/composingconfiguration.h,31,<namespace>,init,void init();
+src/composing/composingconfiguration.h,34,<namespace>,setAnalyzeForChordSymbols,void setAnalyzeForChordSymbols(bool value) override;
+src/composing/composingconfiguration.h,38,<namespace>,setAnalyzeForChordFunction,void setAnalyzeForChordFunction(bool value) override;
+src/composing/composingconfiguration.h,42,<namespace>,setInferKeyMode,void setInferKeyMode(bool value) override;
+src/composing/composingconfiguration.h,46,<namespace>,setAnalysisAlternatives,void setAnalysisAlternatives(int count) override;
+src/composing/composingconfiguration.h,50,<namespace>,setTuningSystemKey,void setTuningSystemKey(const std::string& key) override;
+src/composing/composingconfiguration.h,54,<namespace>,setTonicAnchoredTuning,void setTonicAnchoredTuning(bool value) override;
+src/composing/composingconfiguration.h,58,<namespace>,setTuningMode,void setTuningMode(mu::composing::intonation::TuningMode mode) override;
+src/composing/composingconfiguration.h,62,<namespace>,setAllowSplitSlurOfSustainedEvents,void setAllowSplitSlurOfSustainedEvents(bool value) override;
+src/composing/composingconfiguration.h,66,<namespace>,setMinimizeTuningDeviation,void setMinimizeTuningDeviation(bool value) override;
+src/composing/composingconfiguration.h,70,<namespace>,setAnnotateTuningOffsets,void setAnnotateTuningOffsets(bool value) override;
+src/composing/composingconfiguration.h,74,<namespace>,setAnnotateDriftAtBoundaries,void setAnnotateDriftAtBoundaries(bool value) override;
+src/composing/composingconfiguration.h,78,<namespace>,setUseRegionalAccumulation,void setUseRegionalAccumulation(bool value) override;
+src/composing/composingconfiguration.h,82,<namespace>,setOnsetBoundaryThreshold,void setOnsetBoundaryThreshold(double value) override;
+src/composing/composingconfiguration.h,86,<namespace>,setModeNameConfidenceThreshold,void setModeNameConfidenceThreshold(double value) override;
+src/composing/composingconfiguration.h,90,<namespace>,setMinimumDisplayDurationBeats,void setMinimumDisplayDurationBeats(double value) override;
+src/composing/composingconfiguration.h,94,<namespace>,setMinKeyStabilityBeats,void setMinKeyStabilityBeats(double value) override;
+src/composing/composingconfiguration.h,98,<namespace>,setUseJointNotationRecord,void setUseJointNotationRecord(bool value) override;
+src/composing/composingconfiguration.h,102,<namespace>,setShowKeyModeInStatusBar,void setShowKeyModeInStatusBar(bool value) override;
+src/composing/composingconfiguration.h,106,<namespace>,setShowChordSymbolsInStatusBar,void setShowChordSymbolsInStatusBar(bool value) override;
+src/composing/composingconfiguration.h,110,<namespace>,setShowRomanNumeralsInStatusBar,void setShowRomanNumeralsInStatusBar(bool value) override;
+src/composing/composingconfiguration.h,114,<namespace>,setShowNashvilleNumbersInStatusBar,void setShowNashvilleNumbersInStatusBar(bool value) override;
+src/composing/composingconfiguration.h,118,<namespace>,setChordStaffWriteChordSymbols,void setChordStaffWriteChordSymbols(bool value) override;
+src/composing/composingconfiguration.h,122,<namespace>,setChordStaffFunctionNotation,void setChordStaffFunctionNotation(const std::string& value) override;
+src/composing/composingconfiguration.h,126,<namespace>,setChordStaffWriteKeyAnnotations,void setChordStaffWriteKeyAnnotations(bool value) override;
+src/composing/composingconfiguration.h,130,<namespace>,setChordStaffHighlightNonDiatonic,void setChordStaffHighlightNonDiatonic(bool value) override;
+src/composing/composingconfiguration.h,134,<namespace>,setChordStaffWriteCadenceMarkers,void setChordStaffWriteCadenceMarkers(bool value) override;
+src/composing/composingconfiguration.h,140,<namespace>,setModePriorIonian,void setModePriorIonian(double value) override;
+src/composing/composingconfiguration.h,144,<namespace>,setModePriorDorian,void setModePriorDorian(double value) override;
+src/composing/composingconfiguration.h,148,<namespace>,setModePriorPhrygian,void setModePriorPhrygian(double value) override;
+src/composing/composingconfiguration.h,152,<namespace>,setModePriorLydian,void setModePriorLydian(double value) override;
+src/composing/composingconfiguration.h,156,<namespace>,setModePriorMixolydian,void setModePriorMixolydian(double value) override;
+src/composing/composingconfiguration.h,160,<namespace>,setModePriorAeolian,void setModePriorAeolian(double value) override;
+src/composing/composingconfiguration.h,164,<namespace>,setModePriorLocrian,void setModePriorLocrian(double value) override;
+src/composing/composingconfiguration.h,169,<namespace>,setModePriorMelodicMinor,void setModePriorMelodicMinor(double value) override;
+src/composing/composingconfiguration.h,173,<namespace>,setModePriorDorianB2,void setModePriorDorianB2(double value) override;
+src/composing/composingconfiguration.h,177,<namespace>,setModePriorLydianAugmented,void setModePriorLydianAugmented(double value) override;
+src/composing/composingconfiguration.h,181,<namespace>,setModePriorLydianDominant,void setModePriorLydianDominant(double value) override;
+src/composing/composingconfiguration.h,185,<namespace>,setModePriorMixolydianB6,void setModePriorMixolydianB6(double value) override;
+src/composing/composingconfiguration.h,189,<namespace>,setModePriorAeolianB5,void setModePriorAeolianB5(double value) override;
+src/composing/composingconfiguration.h,193,<namespace>,setModePriorAltered,void setModePriorAltered(double value) override;
+src/composing/composingconfiguration.h,198,<namespace>,setModePriorHarmonicMinor,void setModePriorHarmonicMinor(double value) override;
+src/composing/composingconfiguration.h,202,<namespace>,setModePriorLocrianSharp6,void setModePriorLocrianSharp6(double value) override;
+src/composing/composingconfiguration.h,206,<namespace>,setModePriorIonianSharp5,void setModePriorIonianSharp5(double value) override;
+src/composing/composingconfiguration.h,210,<namespace>,setModePriorDorianSharp4,void setModePriorDorianSharp4(double value) override;
+src/composing/composingconfiguration.h,214,<namespace>,setModePriorPhrygianDominant,void setModePriorPhrygianDominant(double value) override;
+src/composing/composingconfiguration.h,218,<namespace>,setModePriorLydianSharp2,void setModePriorLydianSharp2(double value) override;
+src/composing/composingconfiguration.h,222,<namespace>,setModePriorAlteredDomBB7,void setModePriorAlteredDomBB7(double value) override;
+src/composing/composingconfiguration.h,225,<namespace>,applyModePriorPreset,void applyModePriorPreset(const std::string& name) override;
+src/composing/composingmodule.h,35,<namespace>,registerExports,void registerExports() override;
+src/composing/composingmodule.h,36,<namespace>,onInit,void onInit(const muse::IApplication::RunMode&) override;
+src/composing/icomposinganalysisconfiguration.h,41,<namespace>,IComposingAnalysisConfiguration,virtual ~IComposingAnalysisConfiguration() = default;
+src/composing/icomposinganalysisconfiguration.h,46,<namespace>,setAnalyzeForChordSymbols,virtual void setAnalyzeForChordSymbols(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,50,<namespace>,setAnalyzeForChordFunction,virtual void setAnalyzeForChordFunction(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,54,<namespace>,setInferKeyMode,virtual void setInferKeyMode(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,59,<namespace>,setAnalysisAlternatives,virtual void setAnalysisAlternatives(int count) = 0;
+src/composing/icomposinganalysisconfiguration.h,64,<namespace>,setTuningSystemKey,virtual void setTuningSystemKey(const std::string& key) = 0;
+src/composing/icomposinganalysisconfiguration.h,68,<namespace>,setTonicAnchoredTuning,virtual void setTonicAnchoredTuning(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,74,<namespace>,setTuningMode,virtual void setTuningMode(mu::composing::intonation::TuningMode mode) = 0;
+src/composing/icomposinganalysisconfiguration.h,82,<namespace>,setAllowSplitSlurOfSustainedEvents,virtual void setAllowSplitSlurOfSustainedEvents(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,86,<namespace>,setMinimizeTuningDeviation,virtual void setMinimizeTuningDeviation(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,90,<namespace>,setAnnotateTuningOffsets,virtual void setAnnotateTuningOffsets(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,97,<namespace>,setAnnotateDriftAtBoundaries,virtual void setAnnotateDriftAtBoundaries(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,104,<namespace>,setUseRegionalAccumulation,virtual void setUseRegionalAccumulation(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,110,<namespace>,setOnsetBoundaryThreshold,virtual void setOnsetBoundaryThreshold(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,118,<namespace>,setModeNameConfidenceThreshold,virtual void setModeNameConfidenceThreshold(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,126,<namespace>,setMinimumDisplayDurationBeats,virtual void setMinimumDisplayDurationBeats(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,134,<namespace>,setMinKeyStabilityBeats,virtual void setMinKeyStabilityBeats(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,147,<namespace>,setUseJointNotationRecord,virtual void setUseJointNotationRecord(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,153,<namespace>,setShowKeyModeInStatusBar,virtual void setShowKeyModeInStatusBar(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,157,<namespace>,setShowChordSymbolsInStatusBar,virtual void setShowChordSymbolsInStatusBar(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,161,<namespace>,setShowRomanNumeralsInStatusBar,virtual void setShowRomanNumeralsInStatusBar(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,165,<namespace>,setShowNashvilleNumbersInStatusBar,virtual void setShowNashvilleNumbersInStatusBar(bool value) = 0;
+src/composing/icomposinganalysisconfiguration.h,171,<namespace>,setModePriorIonian,virtual void setModePriorIonian(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,175,<namespace>,setModePriorDorian,virtual void setModePriorDorian(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,179,<namespace>,setModePriorPhrygian,virtual void setModePriorPhrygian(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,183,<namespace>,setModePriorLydian,virtual void setModePriorLydian(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,187,<namespace>,setModePriorMixolydian,virtual void setModePriorMixolydian(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,191,<namespace>,setModePriorAeolian,virtual void setModePriorAeolian(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,195,<namespace>,setModePriorLocrian,virtual void setModePriorLocrian(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,200,<namespace>,setModePriorMelodicMinor,virtual void setModePriorMelodicMinor(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,204,<namespace>,setModePriorDorianB2,virtual void setModePriorDorianB2(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,208,<namespace>,setModePriorLydianAugmented,virtual void setModePriorLydianAugmented(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,212,<namespace>,setModePriorLydianDominant,virtual void setModePriorLydianDominant(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,216,<namespace>,setModePriorMixolydianB6,virtual void setModePriorMixolydianB6(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,220,<namespace>,setModePriorAeolianB5,virtual void setModePriorAeolianB5(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,224,<namespace>,setModePriorAltered,virtual void setModePriorAltered(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,229,<namespace>,setModePriorHarmonicMinor,virtual void setModePriorHarmonicMinor(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,233,<namespace>,setModePriorLocrianSharp6,virtual void setModePriorLocrianSharp6(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,237,<namespace>,setModePriorIonianSharp5,virtual void setModePriorIonianSharp5(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,241,<namespace>,setModePriorDorianSharp4,virtual void setModePriorDorianSharp4(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,245,<namespace>,setModePriorPhrygianDominant,virtual void setModePriorPhrygianDominant(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,249,<namespace>,setModePriorLydianSharp2,virtual void setModePriorLydianSharp2(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,253,<namespace>,setModePriorAlteredDomBB7,virtual void setModePriorAlteredDomBB7(double value) = 0;
+src/composing/icomposinganalysisconfiguration.h,261,<namespace>,applyModePriorPreset,virtual void applyModePriorPreset(const std::string& name) = 0;
+src/composing/icomposingchordstaffconfiguration.h,37,<namespace>,IComposingChordStaffConfiguration,virtual ~IComposingChordStaffConfiguration() = default;
+src/composing/icomposingchordstaffconfiguration.h,42,<namespace>,setChordStaffWriteChordSymbols,virtual void setChordStaffWriteChordSymbols(bool value) = 0;
+src/composing/icomposingchordstaffconfiguration.h,48,<namespace>,setChordStaffFunctionNotation,virtual void setChordStaffFunctionNotation(const std::string& value) = 0;
+src/composing/icomposingchordstaffconfiguration.h,53,<namespace>,setChordStaffWriteKeyAnnotations,virtual void setChordStaffWriteKeyAnnotations(bool value) = 0;
+src/composing/icomposingchordstaffconfiguration.h,58,<namespace>,setChordStaffHighlightNonDiatonic,virtual void setChordStaffHighlightNonDiatonic(bool value) = 0;
+src/composing/icomposingchordstaffconfiguration.h,63,<namespace>,setChordStaffWriteCadenceMarkers,virtual void setChordStaffWriteCadenceMarkers(bool value) = 0;
+src/composing/icomposingconfiguration.h,44,<namespace>,IComposingConfiguration,virtual ~IComposingConfiguration() = default;
+src/composing/intonation/tuning_system.h,63,<namespace>,find_first_not_of,"const size_t start = text.find_first_not_of("" \t\r\n"");"
+src/composing/intonation/tuning_system.h,65,<namespace>,find_last_not_of,"const size_t end = text.find_last_not_of("" \t\r\n"");"
+src/composing/intonation/tuning_system.h,66,<namespace>,result,"std::string result(text.substr(start, end - start + 1));"
+src/composing/intonation/tuning_system.h,68,<namespace>,tolower,c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+src/composing/intonation/tuning_system.h,81,<namespace>,trimAndLowercase,const std::string t = trimAndLowercase(text);
+src/composing/intonation/tuning_system.h,141,TuningSystem,TuningSystem,virtual ~TuningSystem() = default;
+src/composing/intonation/tuning_system.h,201,TuningRegistry,all,static const std::vector<std::unique_ptr<TuningSystem>>& all();
+src/composing/intonation/tuning_system.h,204,TuningRegistry,byId,static const TuningSystem* byId(TuningSystemId id);
+src/composing/intonation/tuning_system.h,208,TuningRegistry,byKey,static const TuningSystem* byKey(const std::string& key);
+src/composing/intonation/tuning_system.h,212,TuningRegistry,byDisplayName,static const TuningSystem* byDisplayName(const std::string& displayName);
+src/composing/intonation/tuning_system.h,215,TuningRegistry,byName,static const TuningSystem* byName(const std::string& name);
+src/composing/intonation/tuning_system.h,218,TuningRegistry,allIds,static std::vector<TuningSystemId> allIds();
+src/composing/intonation/tuning_system.h,221,TuningRegistry,allKeys,static std::vector<std::string> allKeys();
+src/composing/intonation/tuning_system.h,224,TuningRegistry,allDisplayNames,static std::vector<std::string> allDisplayNames();
+src/composing/intonation/tuning_utils.h,128,<namespace>,tuningOffset,"const double deviation = tuningSystem.tuningOffset(keyMode, quality, rootPc, semitones);"
+src/composing/intonation/tuning_utils.h,129,<namespace>,setTuning,note->setTuning(deviation);
+src/composing/tests/comparison_utils.h,57,<namespace>,kAddRe,"static const QRegularExpression kAddRe(QStringLiteral(R""(\(add[#b]?\d+\))""));"
+src/composing/tests/comparison_utils.h,60,<namespace>,match,"const QRegularExpressionMatch m = kAddRe.match(s, offset);"
+src/composing/tests/comparison_utils.h,65,<namespace>,captured,"const QString inner = m.captured(0);            // e.g. ""(add#11)"""
+src/composing/tests/comparison_utils.h,74,<namespace>,toInt,const int deg = degStr.toInt();
+src/composing/tests/comparison_utils.h,76,<namespace>,remove,"s.remove(m.capturedStart(), m.capturedLength());"
+src/composing/tests/comparison_utils.h,79,<namespace>,capturedEnd,offset = m.capturedEnd();
+src/composing/tests/comparison_utils.h,96,<namespace>,remove,"s.remove(QStringLiteral(""#11""));"
+src/composing/tests/comparison_utils.h,99,<namespace>,remove,"s.remove(QStringLiteral(""b13""));"
+src/composing/tests/comparison_utils.h,102,<namespace>,remove,"s.remove(QStringLiteral(""b9""));"
+src/composing/tests/comparison_utils.h,103,<namespace>,remove,"s.remove(QStringLiteral(""#9""));"
+src/composing/tests/comparison_utils.h,105,<namespace>,remove,"s.remove(QStringLiteral(""b5""));"
+src/composing/tests/comparison_utils.h,106,<namespace>,remove,"s.remove(QStringLiteral(""#5""));"
+src/composing/tests/comparison_utils.h,120,<namespace>,contains,"const bool isSus = s.contains(QStringLiteral(""sus""));"
+src/composing/tests/comparison_utils.h,135,<namespace>,indexOf,"const int idx = s.indexOf(entry.str, pos);"
+src/composing/tests/comparison_utils.h,144,<namespace>,remove,"s.remove(idx, entry.str.size());"
+src/composing/tests/comparison_utils.h,148,<namespace>,number,const QString replacement = QString::number(maxExtensionDegree);
+src/composing/tests/comparison_utils.h,149,<namespace>,replace,"s.replace(idx, entry.str.size(), replacement);"
+src/composing/tests/comparison_utils.h,150,<namespace>,length,pos = idx + replacement.length();
+src/composing/tests/comparison_utils.h,154,<namespace>,size,pos = idx + entry.str.size();
+src/composing/tests/comparison_utils.h,166,<namespace>,indexOf,"const int idx = s.indexOf(QLatin1Char('7'), pos);"
+src/composing/tests/comparison_utils.h,174,<namespace>,remove,"s.remove(idx, 1);"
+src/composing/tests/test_helpers.h,39,<namespace>,reserve,"out.reserve(std::distance(std::begin(pitches), std::end(pitches)));"
+src/composing/tests/test_helpers.h,46,<namespace>,push_back,out.push_back(t);
+src/composing/tests/test_helpers.h,54,<namespace>,tonesFromRange,return tonesFromRange(pitches);
+src/composing/tests/test_helpers.h,73,<namespace>,reserve,out.reserve(midiPitches.size());
+src/composing/tests/test_helpers.h,76,<namespace>,push_back,"out.push_back(makePitch(p, 1.0, 1.0, first));"
+src/composing/tests/test_helpers.h,122,<namespace>,applyIter8691Pedal,"applyIter8691Pedal(results, gateCtx, context, prefs);"
+src/composing/tests/test_helpers.h,123,<namespace>,applyPostScoringGates,"applyPostScoringGates(results, prefs, context, gateCtx);"
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,59,<namespace>,QML_NAMED_ELEMENT,QML_NAMED_ELEMENT(PlatformAppMenuModel);
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,86,<namespace>,AppMenuModel,explicit AppMenuModel(QObject* parent = nullptr);
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,88,<namespace>,load,Q_INVOKABLE void load() override;
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,89,<namespace>,isGlobalMenuAvailable,Q_INVOKABLE bool isGlobalMenuAvailable();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,92,<namespace>,setupConnections,void setupConnections();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,94,<namespace>,onActionsStateChanges,void onActionsStateChanges(const muse::actions::ActionCodeList& codes) override;
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,96,<namespace>,isMuseSamplerModuleAdded,bool isMuseSamplerModuleAdded() const;
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,99,<namespace>,makeMenuItem,"muse::uicomponents::MenuItem* makeMenuItem(const muse::actions::ActionCode& actionCode, muse::uicomponents::MenuItemRole role);"
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,101,<namespace>,makeFileMenu,muse::uicomponents::MenuItem* makeFileMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,102,<namespace>,makeSaveOtherSubItems,muse::uicomponents::MenuItemList makeSaveOtherSubItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,103,<namespace>,makePublishOnlineSubItems,muse::uicomponents::MenuItemList makePublishOnlineSubItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,105,<namespace>,makeEditMenu,muse::uicomponents::MenuItem* makeEditMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,106,<namespace>,makeViewMenu,muse::uicomponents::MenuItem* makeViewMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,107,<namespace>,makeAddMenu,muse::uicomponents::MenuItem* makeAddMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,108,<namespace>,makeFormatMenu,muse::uicomponents::MenuItem* makeFormatMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,109,<namespace>,makeToolsMenu,muse::uicomponents::MenuItem* makeToolsMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,110,<namespace>,makeChordTrackTargetItems,muse::uicomponents::MenuItemList makeChordTrackTargetItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,111,<namespace>,rebuildChordTrackMenu,void rebuildChordTrackMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,112,<namespace>,makeTuneSelectionItem,muse::uicomponents::MenuItem* makeTuneSelectionItem();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,113,<namespace>,makePluginsMenu,muse::uicomponents::MenuItem* makePluginsMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,114,<namespace>,makePluginsMenuSubitems,muse::uicomponents::MenuItemList makePluginsMenuSubitems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,115,<namespace>,makeHelpMenu,muse::uicomponents::MenuItem* makeHelpMenu(bool addDiagnosticsSubMenu);
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,116,<namespace>,makeDiagnosticsMenu,muse::uicomponents::MenuItem* makeDiagnosticsMenu();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,118,<namespace>,makeRecentScoresItems,muse::uicomponents::MenuItemList makeRecentScoresItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,119,<namespace>,appendClearRecentSection,muse::uicomponents::MenuItemList appendClearRecentSection(const muse::uicomponents::MenuItemList& recentScores);
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,121,<namespace>,makeNotesItems,muse::uicomponents::MenuItemList makeNotesItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,122,<namespace>,makeIntervalsItems,muse::uicomponents::MenuItemList makeIntervalsItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,123,<namespace>,makeTupletsItems,muse::uicomponents::MenuItemList makeTupletsItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,124,<namespace>,makeMeasuresItems,muse::uicomponents::MenuItemList makeMeasuresItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,125,<namespace>,makeFramesItems,muse::uicomponents::MenuItemList makeFramesItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,126,<namespace>,makeFramesAppendItems,muse::uicomponents::MenuItemList makeFramesAppendItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,127,<namespace>,makeTextItems,muse::uicomponents::MenuItemList makeTextItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,128,<namespace>,makeLinesItems,muse::uicomponents::MenuItemList makeLinesItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,129,<namespace>,makeChordAndFretboardDiagramsItems,muse::uicomponents::MenuItemList makeChordAndFretboardDiagramsItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,130,<namespace>,makeToolbarsItems,muse::uicomponents::MenuItemList makeToolbarsItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,131,<namespace>,makeWorkspacesItems,muse::uicomponents::MenuItemList makeWorkspacesItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,132,<namespace>,makeShowItems,muse::uicomponents::MenuItemList makeShowItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,133,<namespace>,makePluginsItems,muse::uicomponents::MenuItemList makePluginsItems();
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,135,<namespace>,undoStack,mu::notation::INotationUndoStackPtr undoStack() const;
+src/appshell/qml/MuseScore/AppShell/appmenumodel.h,136,<namespace>,updateUndoRedoItems,void updateUndoRedoItems();
+src/notation/internal/notationanalysisinternal.h,56,<namespace>,staff,const mu::engraving::Part* part = sc->staff(si)->part();
+src/notation/internal/notationanalysisinternal.h,65,<namespace>,instrument,const mu::engraving::Instrument* instrument = part->instrument();
+src/notation/internal/notationanalysisinternal.h,66,<namespace>,trackName,return instrument && instrument->trackName().contains(CHORD_TRACK_MARKER);
+src/notation/internal/notationanalysisinternal.h,74,<namespace>,staff,const mu::engraving::Staff* st = sc->staff(si);
+src/notation/internal/notationanalysisinternal.h,95,<namespace>,insert,out.insert(si);
+src/notation/internal/notationanalysisinternal.h,106,<namespace>,setHarmonicRegionDebugCapture,void setHarmonicRegionDebugCapture(HarmonicRegionDebugCapture* capture);
+src/notation/internal/notationanalysisinternal.h,107,<namespace>,harmonicRegionDebugCapture,HarmonicRegionDebugCapture* harmonicRegionDebugCapture();
+src/notation/internal/notationanalysisinternal.h,114,ScopedHarmonicRegionDebugCapture,setHarmonicRegionDebugCapture,setHarmonicRegionDebugCapture(capture);
+src/notation/internal/notationanalysisinternal.h,119,ScopedHarmonicRegionDebugCapture,setHarmonicRegionDebugCapture,setHarmonicRegionDebugCapture(m_previous);
+src/notation/internal/notationanalysisinternal.h,122,ScopedHarmonicRegionDebugCapture,ScopedHarmonicRegionDebugCapture,ScopedHarmonicRegionDebugCapture(const ScopedHarmonicRegionDebugCapture&) = delete;
+src/notation/internal/notationcomposingbridge.h,90,<namespace>,harmonicAnnotation,std::string harmonicAnnotation(const mu::engraving::Note* note);
+src/notation/internal/notationcomposingbridge.h,94,<namespace>,analyzeNoteHarmonicContextDetails,NoteHarmonicContext analyzeNoteHarmonicContextDetails(const mu::engraving::Note* note);
+src/notation/internal/notationcomposingbridge.h,98,<namespace>,analyzeRestHarmonicContextDetails,NoteHarmonicContext analyzeRestHarmonicContextDetails(const mu::engraving::Rest* rest);
+src/notation/internal/notationcomposingbridge.h,127,<namespace>,clearHarmonicDecodeCache,void clearHarmonicDecodeCache();
+src/notation/internal/notationcomposingbridge.h,144,<namespace>,clearHarmonicDecodeCacheForTesting,void clearHarmonicDecodeCacheForTesting();
+src/notation/internal/notationcomposingbridge.h,148,<namespace>,harmonicDecodeCacheBuildCountForTesting,size_t harmonicDecodeCacheBuildCountForTesting();
+src/notation/internal/notationcomposingbridge.h,197,<namespace>,chordTrackExcludeStaves,std::set<size_t> chordTrackExcludeStaves(const mu::engraving::Score* sc);
+src/notation/internal/notationtuningbridge.h,42,<namespace>,hasTuningAnchorExpression,bool hasTuningAnchorExpression(const mu::engraving::Note* note);
+src/notation/tests/test_helpers.h,39,<namespace>,globalIoc,"return muse::modularity::globalIoc()->resolve<mu::composing::IComposingAnalysisConfiguration>(""composing"");"
+src/notation/tests/test_helpers.h,44,<namespace>,globalIoc,"return muse::modularity::globalIoc()->resolve<mu::composing::IComposingChordStaffConfiguration>(""composing"");"
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,43,<namespace>,loadItems,Q_INVOKABLE void loadItems(int elementType);
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,46,<namespace>,makeItemsByElementType,muse::uicomponents::MenuItemList makeItemsByElementType(ElementType type);
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,48,<namespace>,makePageItems,muse::uicomponents::MenuItemList makePageItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,49,<namespace>,makeDefaultCopyPasteItems,muse::uicomponents::MenuItemList makeDefaultCopyPasteItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,50,<namespace>,makeMeasureItems,muse::uicomponents::MenuItemList makeMeasureItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,51,<namespace>,makeStaffTextItems,muse::uicomponents::MenuItemList makeStaffTextItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,52,<namespace>,makeSystemTextItems,muse::uicomponents::MenuItemList makeSystemTextItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,53,<namespace>,makeTimeSignatureItems,muse::uicomponents::MenuItemList makeTimeSignatureItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,54,<namespace>,makeInstrumentNameItems,muse::uicomponents::MenuItemList makeInstrumentNameItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,55,<namespace>,makeHarmonyItems,muse::uicomponents::MenuItemList makeHarmonyItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,56,<namespace>,makeFretboardDiagramItems,muse::uicomponents::MenuItemList makeFretboardDiagramItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,57,<namespace>,makeElementInFretBoxItems,muse::uicomponents::MenuItemList makeElementInFretBoxItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,58,<namespace>,makeSelectItems,muse::uicomponents::MenuItemList makeSelectItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,59,<namespace>,makeElementItems,muse::uicomponents::MenuItemList makeElementItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,60,<namespace>,makeInsertMeasuresItems,muse::uicomponents::MenuItemList makeInsertMeasuresItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,61,<namespace>,makeMoveMeasureItems,muse::uicomponents::MenuItemList makeMoveMeasureItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,62,<namespace>,makeChangeInstrumentItems,muse::uicomponents::MenuItemList makeChangeInstrumentItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,63,<namespace>,makeVerticalBoxItems,muse::uicomponents::MenuItemList makeVerticalBoxItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,64,<namespace>,makeHorizontalBoxItems,muse::uicomponents::MenuItemList makeHorizontalBoxItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,65,<namespace>,makeHairpinItems,muse::uicomponents::MenuItemList makeHairpinItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,66,<namespace>,makeGradualTempoChangeItems,muse::uicomponents::MenuItemList makeGradualTempoChangeItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,67,<namespace>,makeTextItems,muse::uicomponents::MenuItemList makeTextItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,68,<namespace>,makeNoteItems,muse::uicomponents::MenuItemList makeNoteItems();
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,69,<namespace>,appendNoteAnalysisItems,"void appendNoteAnalysisItems(muse::uicomponents::MenuItemList& items, const mu::engraving::Note* note);"
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,73,<namespace>,makeEditStyle,muse::uicomponents::MenuItem* makeEditStyle(const mu::engraving::EngravingItem* element);
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,75,<namespace>,isSingleSelection,bool isSingleSelection() const;
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,76,<namespace>,canSelectSimilarInRange,bool canSelectSimilarInRange() const;
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,77,<namespace>,canSelectSimilar,bool canSelectSimilar() const;
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,78,<namespace>,isDrumsetStaff,bool isDrumsetStaff() const;
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,80,<namespace>,interaction,INotationInteractionPtr interaction() const;
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,81,<namespace>,selection,INotationSelectionPtr selection() const;
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,83,<namespace>,currentElement,const EngravingItem* currentElement() const;
+src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.h,85,<namespace>,hitElementContext,const INotationInteraction::HitElementContext& hitElementContext() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,97,<namespace>,ComposingPreferencesModel,explicit ComposingPreferencesModel(QObject* parent = nullptr);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,99,<namespace>,load,Q_INVOKABLE void load();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,101,<namespace>,analyzeForChordSymbols,bool analyzeForChordSymbols() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,102,<namespace>,analyzeForChordFunction,bool analyzeForChordFunction() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,103,<namespace>,inferKeyMode,bool inferKeyMode() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,104,<namespace>,analysisAlternatives,int  analysisAlternatives() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,105,<namespace>,tuningSystemKey,QString tuningSystemKey() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,106,<namespace>,tonicAnchoredTuning,bool tonicAnchoredTuning() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,107,<namespace>,tuningMode,int  tuningMode() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,108,<namespace>,allowSplitSlurOfSustainedEvents,bool allowSplitSlurOfSustainedEvents() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,109,<namespace>,minimizeTuningDeviation,bool minimizeTuningDeviation() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,110,<namespace>,annotateTuningOffsets,bool annotateTuningOffsets() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,111,<namespace>,annotateDriftAtBoundaries,bool annotateDriftAtBoundaries() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,112,<namespace>,useRegionalAccumulation,bool useRegionalAccumulation() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,115,<namespace>,modePriorIonian,double modePriorIonian() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,116,<namespace>,modePriorDorian,double modePriorDorian() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,117,<namespace>,modePriorPhrygian,double modePriorPhrygian() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,118,<namespace>,modePriorLydian,double modePriorLydian() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,119,<namespace>,modePriorMixolydian,double modePriorMixolydian() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,120,<namespace>,modePriorAeolian,double modePriorAeolian() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,121,<namespace>,modePriorLocrian,double modePriorLocrian() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,123,<namespace>,modePriorMelodicMinor,double modePriorMelodicMinor() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,124,<namespace>,modePriorDorianB2,double modePriorDorianB2() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,125,<namespace>,modePriorLydianAugmented,double modePriorLydianAugmented() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,126,<namespace>,modePriorLydianDominant,double modePriorLydianDominant() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,127,<namespace>,modePriorMixolydianB6,double modePriorMixolydianB6() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,128,<namespace>,modePriorAeolianB5,double modePriorAeolianB5() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,129,<namespace>,modePriorAltered,double modePriorAltered() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,131,<namespace>,modePriorHarmonicMinor,double modePriorHarmonicMinor() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,132,<namespace>,modePriorLocrianSharp6,double modePriorLocrianSharp6() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,133,<namespace>,modePriorIonianSharp5,double modePriorIonianSharp5() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,134,<namespace>,modePriorDorianSharp4,double modePriorDorianSharp4() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,135,<namespace>,modePriorPhrygianDominant,double modePriorPhrygianDominant() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,136,<namespace>,modePriorLydianSharp2,double modePriorLydianSharp2() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,137,<namespace>,modePriorAlteredDomBB7,double modePriorAlteredDomBB7() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,138,<namespace>,currentModePriorPreset,QString currentModePriorPreset() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,140,<namespace>,chordStaffWriteChordSymbols,bool    chordStaffWriteChordSymbols() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,141,<namespace>,chordStaffFunctionNotation,QString chordStaffFunctionNotation() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,142,<namespace>,chordStaffWriteKeyAnnotations,bool    chordStaffWriteKeyAnnotations() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,143,<namespace>,chordStaffHighlightNonDiatonic,bool    chordStaffHighlightNonDiatonic() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,144,<namespace>,chordStaffWriteCadenceMarkers,bool    chordStaffWriteCadenceMarkers() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,146,<namespace>,showKeyModeInStatusBar,bool showKeyModeInStatusBar() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,147,<namespace>,showChordSymbolsInStatusBar,bool showChordSymbolsInStatusBar() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,148,<namespace>,showRomanNumeralsInStatusBar,bool showRomanNumeralsInStatusBar() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,149,<namespace>,showNashvilleNumbersInStatusBar,bool showNashvilleNumbersInStatusBar() const;
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,152,<namespace>,setAnalyzeForChordSymbols,void setAnalyzeForChordSymbols(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,153,<namespace>,setAnalyzeForChordFunction,void setAnalyzeForChordFunction(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,154,<namespace>,setInferKeyMode,void setInferKeyMode(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,155,<namespace>,setAnalysisAlternatives,void setAnalysisAlternatives(int count);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,156,<namespace>,setTuningSystemKey,void setTuningSystemKey(const QString& key);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,157,<namespace>,setTonicAnchoredTuning,void setTonicAnchoredTuning(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,158,<namespace>,setTuningMode,void setTuningMode(int mode);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,159,<namespace>,setAllowSplitSlurOfSustainedEvents,void setAllowSplitSlurOfSustainedEvents(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,160,<namespace>,setMinimizeTuningDeviation,void setMinimizeTuningDeviation(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,161,<namespace>,setAnnotateTuningOffsets,void setAnnotateTuningOffsets(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,162,<namespace>,setAnnotateDriftAtBoundaries,void setAnnotateDriftAtBoundaries(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,163,<namespace>,setUseRegionalAccumulation,void setUseRegionalAccumulation(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,166,<namespace>,setModePriorIonian,void setModePriorIonian(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,167,<namespace>,setModePriorDorian,void setModePriorDorian(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,168,<namespace>,setModePriorPhrygian,void setModePriorPhrygian(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,169,<namespace>,setModePriorLydian,void setModePriorLydian(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,170,<namespace>,setModePriorMixolydian,void setModePriorMixolydian(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,171,<namespace>,setModePriorAeolian,void setModePriorAeolian(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,172,<namespace>,setModePriorLocrian,void setModePriorLocrian(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,174,<namespace>,setModePriorMelodicMinor,void setModePriorMelodicMinor(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,175,<namespace>,setModePriorDorianB2,void setModePriorDorianB2(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,176,<namespace>,setModePriorLydianAugmented,void setModePriorLydianAugmented(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,177,<namespace>,setModePriorLydianDominant,void setModePriorLydianDominant(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,178,<namespace>,setModePriorMixolydianB6,void setModePriorMixolydianB6(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,179,<namespace>,setModePriorAeolianB5,void setModePriorAeolianB5(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,180,<namespace>,setModePriorAltered,void setModePriorAltered(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,182,<namespace>,setModePriorHarmonicMinor,void setModePriorHarmonicMinor(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,183,<namespace>,setModePriorLocrianSharp6,void setModePriorLocrianSharp6(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,184,<namespace>,setModePriorIonianSharp5,void setModePriorIonianSharp5(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,185,<namespace>,setModePriorDorianSharp4,void setModePriorDorianSharp4(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,186,<namespace>,setModePriorPhrygianDominant,void setModePriorPhrygianDominant(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,187,<namespace>,setModePriorLydianSharp2,void setModePriorLydianSharp2(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,188,<namespace>,setModePriorAlteredDomBB7,void setModePriorAlteredDomBB7(double value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,189,<namespace>,applyModePriorPreset,void applyModePriorPreset(const QString& name);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,191,<namespace>,setChordStaffWriteChordSymbols,void setChordStaffWriteChordSymbols(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,192,<namespace>,setChordStaffFunctionNotation,void setChordStaffFunctionNotation(const QString& value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,193,<namespace>,setChordStaffWriteKeyAnnotations,void setChordStaffWriteKeyAnnotations(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,194,<namespace>,setChordStaffHighlightNonDiatonic,void setChordStaffHighlightNonDiatonic(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,195,<namespace>,setChordStaffWriteCadenceMarkers,void setChordStaffWriteCadenceMarkers(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,197,<namespace>,setShowKeyModeInStatusBar,void setShowKeyModeInStatusBar(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,198,<namespace>,setShowChordSymbolsInStatusBar,void setShowChordSymbolsInStatusBar(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,199,<namespace>,setShowRomanNumeralsInStatusBar,void setShowRomanNumeralsInStatusBar(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,200,<namespace>,setShowNashvilleNumbersInStatusBar,void setShowNashvilleNumbersInStatusBar(bool value);
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,203,<namespace>,analyzeForChordSymbolsChanged,void analyzeForChordSymbolsChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,204,<namespace>,analyzeForChordFunctionChanged,void analyzeForChordFunctionChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,205,<namespace>,inferKeyModeChanged,void inferKeyModeChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,206,<namespace>,analysisAlternativesChanged,void analysisAlternativesChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,207,<namespace>,tuningSystemKeyChanged,void tuningSystemKeyChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,208,<namespace>,tonicAnchoredTuningChanged,void tonicAnchoredTuningChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,209,<namespace>,tuningModeChanged,void tuningModeChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,210,<namespace>,allowSplitSlurOfSustainedEventsChanged,void allowSplitSlurOfSustainedEventsChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,211,<namespace>,minimizeTuningDeviationChanged,void minimizeTuningDeviationChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,212,<namespace>,annotateTuningOffsetsChanged,void annotateTuningOffsetsChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,213,<namespace>,annotateDriftAtBoundariesChanged,void annotateDriftAtBoundariesChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,214,<namespace>,useRegionalAccumulationChanged,void useRegionalAccumulationChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,217,<namespace>,modePriorIonianChanged,void modePriorIonianChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,218,<namespace>,modePriorDorianChanged,void modePriorDorianChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,219,<namespace>,modePriorPhrygianChanged,void modePriorPhrygianChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,220,<namespace>,modePriorLydianChanged,void modePriorLydianChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,221,<namespace>,modePriorMixolydianChanged,void modePriorMixolydianChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,222,<namespace>,modePriorAeolianChanged,void modePriorAeolianChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,223,<namespace>,modePriorLocrianChanged,void modePriorLocrianChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,225,<namespace>,modePriorMelodicMinorChanged,void modePriorMelodicMinorChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,226,<namespace>,modePriorDorianB2Changed,void modePriorDorianB2Changed();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,227,<namespace>,modePriorLydianAugmentedChanged,void modePriorLydianAugmentedChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,228,<namespace>,modePriorLydianDominantChanged,void modePriorLydianDominantChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,229,<namespace>,modePriorMixolydianB6Changed,void modePriorMixolydianB6Changed();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,230,<namespace>,modePriorAeolianB5Changed,void modePriorAeolianB5Changed();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,231,<namespace>,modePriorAlteredChanged,void modePriorAlteredChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,233,<namespace>,modePriorHarmonicMinorChanged,void modePriorHarmonicMinorChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,234,<namespace>,modePriorLocrianSharp6Changed,void modePriorLocrianSharp6Changed();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,235,<namespace>,modePriorIonianSharp5Changed,void modePriorIonianSharp5Changed();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,236,<namespace>,modePriorDorianSharp4Changed,void modePriorDorianSharp4Changed();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,237,<namespace>,modePriorPhrygianDominantChanged,void modePriorPhrygianDominantChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,238,<namespace>,modePriorLydianSharp2Changed,void modePriorLydianSharp2Changed();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,239,<namespace>,modePriorAlteredDomBB7Changed,void modePriorAlteredDomBB7Changed();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,240,<namespace>,currentModePriorPresetChanged,void currentModePriorPresetChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,242,<namespace>,chordStaffWriteChordSymbolsChanged,void chordStaffWriteChordSymbolsChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,243,<namespace>,chordStaffFunctionNotationChanged,void chordStaffFunctionNotationChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,244,<namespace>,chordStaffWriteKeyAnnotationsChanged,void chordStaffWriteKeyAnnotationsChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,245,<namespace>,chordStaffHighlightNonDiatonicChanged,void chordStaffHighlightNonDiatonicChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,246,<namespace>,chordStaffWriteCadenceMarkersChanged,void chordStaffWriteCadenceMarkersChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,248,<namespace>,showKeyModeInStatusBarChanged,void showKeyModeInStatusBarChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,249,<namespace>,showChordSymbolsInStatusBarChanged,void showChordSymbolsInStatusBarChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,250,<namespace>,showRomanNumeralsInStatusBarChanged,void showRomanNumeralsInStatusBarChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,251,<namespace>,showNashvilleNumbersInStatusBarChanged,void showNashvilleNumbersInStatusBarChanged();
+src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h,254,<namespace>,setupConnections,void setupConnections();

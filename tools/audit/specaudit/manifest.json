@@ -1,0 +1,72 @@
+{
+ "instrument": "tools/audit/gen_inventory.py",
+ "audit": "the code audit against the derived specifications: the inventory that sizes it (no tag of the July layers is read or written)",
+ "audit_layer": "specaudit",
+ "head_commit": "d180a9c1bcca0669d784058b0c32adfca6e96fc9",
+ "script_blob_sha": "2bbbf6af4fdf552ac21a7435b672f952299cad39",
+ "corpus_hash": null,
+ "corpus_note": "no corpus is read: the fire rates of P4 are not part of this inventory",
+ "populations": {
+  "A": "every tracked file under src/composing/",
+  "B": "list_instrument_scope(): top-level tracked tools/*.py, *.cpp, *.json and tools/tests/*.py",
+  "C": "every tracked file under src/ outside src/composing/ with an extension in .cpp, .h, .hpp, .cc, .cxx, .mm and an #include line matching ^\\s*#\\s*include\\s*[<\"][^>\"]*composing/"
+ },
+ "extraction_method": "C++ (.cpp/.h, and in population C also .hpp/.cc/.cxx/.mm): regex/brace-depth scan over comment/string/preproc-blanked source (heuristic, over-capture-biased). Python (.py): exact `ast` scan. Other files: no rows. The same extraction as every other --layer; see the module docstring.",
+ "totals": {
+  "A": {
+   "files": 255,
+   "code_files": 191,
+   "functions": 2419,
+   "literals": 11049,
+   "branches": 3027,
+   "fields": 1108,
+   "decls": 336,
+   "crosslayer": 591,
+   "io": 3
+  },
+  "B": {
+   "files": 144,
+   "code_files": 135,
+   "functions": 1076,
+   "literals": 3072,
+   "branches": 5195,
+   "fields": 142,
+   "decls": 0,
+   "crosslayer": 264,
+   "io": 702
+  },
+  "C": {
+   "files": 26,
+   "code_files": 26,
+   "functions": 735,
+   "literals": 513,
+   "branches": 2183,
+   "fields": 13,
+   "decls": 225,
+   "crosslayer": 479,
+   "io": 0
+  }
+ },
+ "population_A_split": {
+  "under_tests": {
+   "files": 123,
+   "functions": 1582,
+   "literals": 7892,
+   "branches": 501,
+   "fields": 39,
+   "decls": 28,
+   "crosslayer": 217,
+   "io": 3
+  },
+  "outside_tests": {
+   "files": 132,
+   "functions": 837,
+   "literals": 3157,
+   "branches": 2526,
+   "fields": 1069,
+   "decls": 308,
+   "crosslayer": 374,
+   "io": 0
+  }
+ }
+}

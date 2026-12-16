@@ -1,0 +1,706 @@
+file,line,call,func,context
+src/composing/tests/verify_chord_track.py,1148,open,verify_file,with zf.open(xml_names[0]) as xml_file:
+src/composing/tests/verify_chord_track.py,1318,glob,main,"sorted(list(target.glob(""*.musicxml"")) + list(target.glob(""*.mxl"")))"
+src/composing/tests/verify_chord_track.py,1318,glob,main,"sorted(list(target.glob(""*.musicxml"")) + list(target.glob(""*.mxl"")))"
+tools/a8_rebaseline_measure.py,537,write_text,measure_preset,"(out_dir / f""{preset}_mapping.json"").write_text("
+tools/a8_rebaseline_measure.py,566,write_text,_write_cells,"path.write_text(""\n"".join(lines) + ""\n"", encoding=""utf-8"")"
+tools/a8_rebaseline_measure.py,576,write_text,_write_runs,"path.write_text(""\n"".join(lines) + ""\n"", encoding=""utf-8"")"
+tools/a8_rebaseline_measure.py,642,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/a8_rebaseline_measure.py,662,write_text,main,"(out_dir / ""summary.json"").write_text(json.dumps(summary, indent=1), encoding=""utf-8"")"
+tools/a8_rebaseline_measure.py,309,glob,measure_preset,"ours_files = sorted(corpus_dir.glob(""*.ours.json""))"
+tools/a8_rebaseline_measure.py,538,dumps,measure_preset,"json.dumps(mapping, indent=1), encoding=""utf-8"")"
+tools/a8_rebaseline_measure.py,662,dumps,main,"(out_dir / ""summary.json"").write_text(json.dumps(summary, indent=1), encoding=""utf-8"")"
+tools/a8_rebaseline_measure.py,402,read_bytes,measure_preset,wir_bytes = Path(wir_path).read_bytes()
+tools/a8_rebaseline_measure.py,646,read_text,main,scores = {s.strip() for s in Path(args.scores).read_text().splitlines() if s.strip()}
+tools/analyze_bir_true_iter19.py,253,glob,main,"ours_files = sorted(_CORPUS_DIR.glob(""*.ours.json""))"
+tools/analyze_cat1_minor_iter24.py,70,open,<module-scope>,"with open(CORPUS / f""{stem}.ours.json"") as f:"
+tools/analyze_cat1_minor_iter24.py,71,load,<module-scope>,ours_data = json.load(f)
+tools/analyze_cat1_minor_iter24.py,72,open,<module-scope>,"with open(CORPUS / f""{stem}.music21.json"") as f:"
+tools/analyze_cat1_minor_iter24.py,73,load,<module-scope>,m21_data = json.load(f)
+tools/analyze_diag20.py,80,open,load_diag,"with path.open(encoding='utf-8', errors='replace') as fh:"
+tools/analyze_inversion_errors.py,114,glob,main,"ours_files = sorted(ours_dir.glob(""*.ours.json""))"
+tools/analyze_iter90_regressions.py,31,glob,main,"ours_files = sorted(_CORPUS_DIR.glob(""*.ours.json""))"
+tools/analyze_iter90_regressions.py,78,load,main,d = json.load(open(ours_path))
+tools/analyze_iter90_regressions.py,78,open,main,d = json.load(open(ours_path))
+tools/analyze_pdmx.py,4,read_csv,<module-scope>,"df = pd.read_csv(r""C:\s\MS\tools\pdmx\PDMX.csv"", low_memory=False)"
+tools/analyze_wrong_root_iter90.py,82,glob,main,"ours_files = sorted(_CORPUS_DIR.glob(""*.ours.json""))"
+tools/analyze_wrong_root_iter90.py,260,open,main,"with open(out_path, ""w"", encoding=""utf-8"") as fh:"
+tools/build_score_census_registry.py,140,glob,_layer_counts,"for t in hdir.glob(""*.harmonies.tsv""):"
+tools/build_score_census_registry.py,1131,write_text,main,"OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding=""utf-8"")"
+tools/build_score_census_registry.py,480,open,_file_sha256,"with open(p, ""rb"") as f:"
+tools/build_score_census_registry.py,1131,dumps,main,"OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding=""utf-8"")"
+tools/build_score_census_registry.py,124,open,_harmony_versions,"with open(md, newline="""", encoding=""utf-8"") as f:"
+tools/build_score_census_registry.py,142,open,_layer_counts,"with open(t, newline="""", encoding=""utf-8"") as f:"
+tools/build_score_census_registry.py,158,glob,dlc_rows,"mscx = len(list((d / ""MS3"").glob(""*.mscx"")))"
+tools/build_score_census_registry.py,159,glob,dlc_rows,"tsv = len(list((d / ""harmonies"").glob(""*.harmonies.tsv""))) if (d / ""harmonies"").is_dir() else 0"
+tools/c1_gen_devbed.py,52,mkdir,main,"cdir.mkdir(parents=True, exist_ok=True)"
+tools/c1_gen_substrate.py,110,mkdir,main,"sub.mkdir(parents=True, exist_ok=True)"
+tools/c1_gen_substrate.py,113,glob,main,for stale in sub.glob(pat):
+tools/c1_gen_substrate.py,100,glob,main,"xml_files = sorted(f for f in corpus_dir.glob(""*.xml"") if not f.stem.endswith(""_m21""))"
+tools/c1_reliability.py,187,glob,measure_l3,"for ours_path in sorted(corpus_dir.glob(""*.ours.json"")):"
+tools/c1_reliability.py,208,loads,measure_l3,"km = json.loads(km_path.read_text(encoding=""utf-8""))"
+tools/c1_reliability.py,235,glob,measure_l4_l5,"for fs_path in sorted(Path(fs_dir).glob(""*.ours.json"")):"
+tools/c1_reliability.py,255,loads,measure_l4_l5,"raw = json.loads(fs_path.read_text(encoding=""utf-8""))"
+tools/c1_reliability.py,419,write_text,main,"Path(args.out).write_text(json.dumps(report, indent=1), encoding=""utf-8"")"
+tools/c1_reliability.py,208,read_text,measure_l3,"km = json.loads(km_path.read_text(encoding=""utf-8""))"
+tools/c1_reliability.py,255,read_text,measure_l4_l5,"raw = json.loads(fs_path.read_text(encoding=""utf-8""))"
+tools/c1_reliability.py,419,dumps,main,"Path(args.out).write_text(json.dumps(report, indent=1), encoding=""utf-8"")"
+tools/c1_reliability.py,298,loads,measure_devbeds,"fs = json.loads(fj.read_text(encoding=""utf-8""))"
+tools/c1_reliability.py,298,read_text,measure_devbeds,"fs = json.loads(fj.read_text(encoding=""utf-8""))"
+tools/calibration_fit.py,52,loads,_load_splits,"reg = json.loads(SPLIT_REGISTRY.read_text(encoding=""utf-8""))"
+tools/calibration_fit.py,332,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/calibration_fit.py,52,read_text,_load_splits,"reg = json.loads(SPLIT_REGISTRY.read_text(encoding=""utf-8""))"
+tools/calibration_fit.py,70,glob,collect_l3,"for ours_path in sorted(corpus_dir.glob(""*.ours.json"")):"
+tools/calibration_fit.py,94,loads,collect_l3,"km = json.loads(km_path.read_text(encoding=""utf-8""))"
+tools/calibration_fit.py,113,glob,collect_l4,"for fs_path in sorted(Path(fs_dir).glob(""*.ours.json"")):"
+tools/calibration_fit.py,136,loads,collect_l4,"raw = json.loads(fs_path.read_text(encoding=""utf-8""))"
+tools/calibration_fit.py,94,read_text,collect_l3,"km = json.loads(km_path.read_text(encoding=""utf-8""))"
+tools/calibration_fit.py,136,read_text,collect_l4,"raw = json.loads(fs_path.read_text(encoding=""utf-8""))"
+tools/calibration_fit.py,380,write_text,main,"p.write_text(json.dumps(art, indent=1), encoding=""utf-8"")"
+tools/calibration_fit.py,390,write_text,main,"p.write_text(json.dumps(art, indent=1), encoding=""utf-8"")"
+tools/calibration_fit.py,59,loads,_corpus_git_hash,"return json.loads(mani.read_text(encoding=""utf-8"")).get(""git_hash"", ""?"")"
+tools/calibration_fit.py,341,glob,main,"for p in (_ROOT / ""tools"" / ""corpus"" / carrier).glob(""*.ours.json"")}"
+tools/calibration_fit.py,380,dumps,main,"p.write_text(json.dumps(art, indent=1), encoding=""utf-8"")"
+tools/calibration_fit.py,390,dumps,main,"p.write_text(json.dumps(art, indent=1), encoding=""utf-8"")"
+tools/calibration_fit.py,59,read_text,_corpus_git_hash,"return json.loads(mani.read_text(encoding=""utf-8"")).get(""git_hash"", ""?"")"
+tools/calibration_fit.py,344,glob,main,"km_have = ({p.stem.replace("".keymargin"", """") for p in km_dir.glob(""*.keymargin.json"")}"
+tools/calibration_fit.py,346,glob,main,"fs_have = ({p.stem.replace("".ours"", """") for p in fs_dir.glob(""*.ours.json"")}"
+tools/cc_e0_fullspine_measure.py,107,glob,measure_preset,"fs_files = sorted(fs_dir.glob(""*.ours.json""))"
+tools/cc_eg2_probe.py,431,mkdir,main,"out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)"
+tools/cc_eg2_probe.py,486,write_text,main,"(out / f""{args.preset}_summary.json"").write_text(json.dumps(summary, indent=1), encoding=""utf-8"")"
+tools/cc_eg2_probe.py,170,glob,compute_ref_spans,"for ours_path in sorted(corpus_dir.glob(""*.ours.json"")):"
+tools/cc_eg2_probe.py,198,glob,grade_arm,"ours_files = sorted(corpus_dir.glob(""*.ours.json""))"
+tools/cc_eg2_probe.py,486,dumps,main,"(out / f""{args.preset}_summary.json"").write_text(json.dumps(summary, indent=1), encoding=""utf-8"")"
+tools/cc_eg2_probe.py,493,write_text,dump_runs,"Path(path).write_text(""\n"".join(lines) + ""\n"", encoding=""utf-8"")"
+tools/cc_eg2_probe.py,499,write_text,main,"(out / f""{args.preset}_coverage_mismatch.txt"").write_text("
+tools/cc_eg2_probe.py,503,dumps,main,"print(json.dumps(summary, indent=1))"
+tools/cc_eg2_probe.py,337,glob,grade_both_intersect,"stems = sorted({p.stem.replace("".ours"", """") for p in reb_dir.glob(""*.ours.json"")} &"
+tools/cc_eg2_probe.py,338,glob,grade_both_intersect,"{p.stem.replace("".ours"", """") for p in leg_dir.glob(""*.ours.json"")})"
+tools/cc_layer3_keymode_baseline.py,197,glob,score_corpus,"ours_files = sorted(ours_dir.glob(""*.ours.json""))"
+tools/cc_layer3_keymode_baseline.py,276,write_text,legacy_main,"Path(args.json).write_text(json.dumps(out, indent=2))"
+tools/cc_layer3_keymode_baseline.py,520,glob,b_score_corpus,"for p in sorted(ours_dir.glob(""*"" + suffix)):"
+tools/cc_layer3_keymode_baseline.py,669,write_text,increment_b_main,"Path(args.json).write_text(json.dumps(out, indent=2))"
+tools/cc_layer3_keymode_baseline.py,765,glob,_region_records,"for p in sorted(d.glob(""*.decode.json"")):"
+tools/cc_layer3_keymode_baseline.py,961,glob,per_beat_grade,"for p in sorted(d.glob(""*.decode.json"")):"
+tools/cc_layer3_keymode_baseline.py,1101,write_text,characterize_main,"Path(args.json).write_text(json.dumps(out, indent=2))"
+tools/cc_layer3_keymode_baseline.py,1301,glob,_decompose_signals,"for p in sorted(d.glob(""*.decode.json"")):"
+tools/cc_layer3_keymode_baseline.py,1562,write_text,decompose_main,"Path(args.json).write_text(json.dumps(out, indent=2))"
+tools/cc_layer3_keymode_baseline.py,276,dumps,legacy_main,"Path(args.json).write_text(json.dumps(out, indent=2))"
+tools/cc_layer3_keymode_baseline.py,669,dumps,increment_b_main,"Path(args.json).write_text(json.dumps(out, indent=2))"
+tools/cc_layer3_keymode_baseline.py,1101,dumps,characterize_main,"Path(args.json).write_text(json.dumps(out, indent=2))"
+tools/cc_layer3_keymode_baseline.py,1562,dumps,decompose_main,"Path(args.json).write_text(json.dumps(out, indent=2))"
+tools/cc_layer3_sweep_grade.py,42,glob,grade_dir,"for p in sorted(d.glob(""*.decode.json"")):"
+tools/cc_layer3_sweep_grade.py,142,write_text,main,"Path(args.json).write_text(json.dumps(result, indent=2))"
+tools/cc_layer3_sweep_grade.py,142,dumps,main,"Path(args.json).write_text(json.dumps(result, indent=2))"
+tools/cc_layer4_chord_baseline.py,224,glob,score_corpus,"for p in sorted(src_dir.glob(""*"" + suffix)):"
+tools/cc_oi125_extrapolation_probe.py,57,glob,main,"for ours_path in sorted(corpus_dir.glob(""*.ours.json"")):"
+tools/cc_oi168_probe_report.py,71,open,_sha256,"with open(path, ""rb"") as fh:"
+tools/cc_oi168_probe_report.py,86,glob,cmd_byteid,"files_a = sorted(glob.glob(os.path.join(dir_a, ""*.ours.json"")))"
+tools/cc_oi168_probe_report.py,110,glob,cmd_counters,"files = sorted(glob.glob(os.path.join(directory, ""*.probe.json"")))"
+tools/cc_oi168_probe_report.py,140,glob,cmd_flips,"base_files = sorted(glob.glob(os.path.join(base_dir, ""*.ours.json"")))"
+tools/cc_oi168_probe_report.py,87,glob,cmd_byteid,"files_b = {_stem(p) for p in glob.glob(os.path.join(dir_b, ""*.ours.json""))}"
+tools/cc_oi168_probe_report.py,118,open,cmd_counters,with open(p) as fh:
+tools/cc_oi168_probe_report.py,119,load,cmd_counters,block = json.load(fh)
+tools/cc_oi168_probe_report.py,150,open,cmd_flips,with open(pb) as fh:
+tools/cc_oi168_probe_report.py,151,load,cmd_flips,base = json.load(fh)
+tools/cc_oi168_probe_report.py,152,open,cmd_flips,with open(pv) as fh:
+tools/cc_oi168_probe_report.py,153,load,cmd_flips,var = json.load(fh)
+tools/cc_stepM_l5_measure.py,53,glob,measure_preset,"files = sorted(corpus_dir.glob(""*.ours.json""))"
+tools/characterise_bir_false.py,118,loads,validate_corpus_dir,"manifest = json.loads(manifest_path.read_text(encoding=""utf-8""))"
+tools/characterise_bir_false.py,226,glob,run,"ours_files = sorted(corpus_dir.glob(""*.ours.json""))"
+tools/characterise_bir_false.py,118,read_text,validate_corpus_dir,"manifest = json.loads(manifest_path.read_text(encoding=""utf-8""))"
+tools/characterise_bir_false.py,132,glob,validate_corpus_dir,"present = {p.stem.replace("".ours"", """") for p in corpus_dir.glob(""*.ours.json"")}"
+tools/characterise_bir_false.py,147,read_bytes,validate_corpus_dir,digest = hashlib.sha256(path.read_bytes()).hexdigest()
+tools/characterise_bir_false.py,163,read_bytes,validate_corpus_dir,if hashlib.sha256(m21_path.read_bytes()).hexdigest() != m21_expected:
+tools/check_corelli_g.py,3,load,<module-scope>,data = json.load(open('C:/s/MS/tools/check_corelli_raw.json'))
+tools/check_corelli_g.py,3,open,<module-scope>,data = json.load(open('C:/s/MS/tools/check_corelli_raw.json'))
+tools/check_iter46_candidates.py,43,loads,check_targets,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/check_iter46_candidates.py,43,read_text,check_targets,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/check_parity.py,90,loads,_load_json,"return json.loads(path.read_text(encoding=""utf-8""))"
+tools/check_parity.py,90,read_text,_load_json,"return json.loads(path.read_text(encoding=""utf-8""))"
+tools/check_parity.py,497,mkdir,main,"output_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/check_parity.py,498,write_text,main,"output_path.write_text(report, encoding=""utf-8"")"
+tools/classify_key_disagreement.py,745,loads,_load_a8_ref,d = json.loads(Path(a8_summary_path).read_text())
+tools/classify_key_disagreement.py,850,mkdir,main,"Path(args.out).parent.mkdir(parents=True, exist_ok=True)"
+tools/classify_key_disagreement.py,851,write_text,main,"Path(args.out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/classify_key_disagreement.py,210,loads,_run_probe_menus,"raw = json.loads(out_path.read_text(encoding=""utf-8""))"
+tools/classify_key_disagreement.py,745,read_text,_load_a8_ref,d = json.loads(Path(a8_summary_path).read_text())
+tools/classify_key_disagreement.py,851,dumps,main,"Path(args.out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/classify_key_disagreement.py,210,read_text,_run_probe_menus,"raw = json.loads(out_path.read_text(encoding=""utf-8""))"
+tools/classify_key_disagreement.py,789,loads,main,"report[""corpus_git_hash""] = json.loads(mp.read_text())[""git_hash""]"
+tools/classify_key_disagreement.py,773,glob,main,"xml_files = sorted(f for f in corpus_dir.glob(""*.xml"") if not f.stem.endswith(""_m21""))"
+tools/classify_key_disagreement.py,789,read_text,main,"report[""corpus_git_hash""] = json.loads(mp.read_text())[""git_hash""]"
+tools/compare_analyses.py,118,open,load_analysis,"with open(path, encoding=""utf-8"") as fh:"
+tools/compare_analyses.py,119,load,load_analysis,data = json.load(fh)
+tools/compare_analyses.py,1330,write_text,main,"Path(args.html).write_text(fragment, encoding=""utf-8"")"
+tools/compare_bach_wir.py,28,glob,collect_json_files,"return sorted(glob.glob(str(Path(ours_dir) / ""*.ours.json"")))"
+tools/compare_bach_wir.py,197,write_text,main,"Path(args.summary_json).write_text(json.dumps(summary, indent=2), encoding=""utf-8"")"
+tools/compare_bach_wir.py,197,dumps,main,"Path(args.summary_json).write_text(json.dumps(summary, indent=2), encoding=""utf-8"")"
+tools/compare_gatej.py,14,open,<module-scope>,with open(str(ROOT / 'tools' / 'bir_true_baseline.json')) as f:
+tools/compare_gatej.py,15,load,<module-scope>,base_true = json.load(f)
+tools/compare_gatej.py,16,open,<module-scope>,with open(str(ROOT / 'tools' / 'bir_false_baseline.json')) as f:
+tools/compare_gatej.py,17,load,<module-scope>,base_false = json.load(f)
+tools/compare_gatej.py,19,glob,<module-scope>,ours_files = sorted(CORPUS_DIR.glob('*.ours.json'))
+tools/compare_inversion_regressions.py,66,glob,_load_genuine_nonbir_errors,"ours_files = sorted(ours_dir.glob(""*.ours.json""))"
+tools/compare_l6_oracle.py,372,mkdir,measure,"_OUT_ROOT.mkdir(parents=True, exist_ok=True)"
+tools/compare_l6_oracle.py,443,mkdir,measure_l6,"(_OUT_ROOT / ""_l6"").mkdir(parents=True, exist_ok=True)"
+tools/compare_l6_oracle.py,359,glob,_corpus_pieces,"for mscx in sorted(ms3.glob(""*.mscx"")):"
+tools/compare_l6_oracle.py,380,mkdir,measure,"cdir.mkdir(parents=True, exist_ok=True)"
+tools/compare_l6_oracle.py,451,mkdir,measure_l6,"cdir.mkdir(parents=True, exist_ok=True)"
+tools/compare_l6_oracle.py,586,write_text,main,"Path(args.out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/compare_l6_oracle.py,562,write_text,main,"Path(args.out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/compare_l6_oracle.py,586,dumps,main,"Path(args.out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/compare_l6_oracle.py,239,open,_run_fullspine,"with open(out, ""wb"") as fh:"
+tools/compare_l6_oracle.py,391,loads,measure,"fs = json.loads(fj.read_text(encoding=""utf-8""))"
+tools/compare_l6_oracle.py,461,loads,measure_l6,"fs = json.loads(fj.read_text(encoding=""utf-8""))"
+tools/compare_l6_oracle.py,562,dumps,main,"Path(args.out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/compare_l6_oracle.py,391,read_text,measure,"fs = json.loads(fj.read_text(encoding=""utf-8""))"
+tools/compare_l6_oracle.py,461,read_text,measure_l6,"fs = json.loads(fj.read_text(encoding=""utf-8""))"
+tools/compare_omnibook.py,229,glob,main,"files = sorted(glob.glob(os.path.join(args.ours_dir, ""*.ours.json"")))"
+tools/compare_omnibook.py,251,open,main,"with open(path, encoding=""utf-8"") as handle:"
+tools/compare_omnibook.py,252,load,main,data = json.load(handle)
+tools/compare_progressions_oracle.py,151,mkdir,_grade_corpus,"cdir.mkdir(parents=True, exist_ok=True)"
+tools/compare_progressions_oracle.py,122,glob,_corpus_pieces,"for mscx in sorted(ms3.glob(""*.mscx"")):"
+tools/compare_progressions_oracle.py,247,write_text,main,"Path(args.json_out).write_text(json.dumps(dict(rows=rows, total=dict(total),"
+tools/compare_progressions_oracle.py,165,loads,_grade_corpus,"d = json.loads(outj.read_text(encoding=""utf-8"", errors=""replace""))"
+tools/compare_progressions_oracle.py,247,dumps,main,"Path(args.json_out).write_text(json.dumps(dict(rows=rows, total=dict(total),"
+tools/compare_progressions_oracle.py,109,open,_run_dump,"with open(out, ""wb"") as fh:"
+tools/compare_progressions_oracle.py,165,read_text,_grade_corpus,"d = json.loads(outj.read_text(encoding=""utf-8"", errors=""replace""))"
+tools/compare_rn.py,658,glob,score_corpus,"ours_files = sorted(ours_dir.glob(""*.ours.json""))"
+tools/compare_rn.py,789,glob,grid_score_corpus_tsv,"for p in sorted(ours_dir.glob(""*.ours.json"")):"
+tools/compare_rn.py,826,glob,score_corpus_wir,"ours_files = sorted(ours_dir.glob(""*.ours.json""))"
+tools/compare_rn.py,1113,write_text,main,"Path(args.output).write_text(text + ""\n"", encoding=""utf-8"")"
+tools/compare_rn.py,678,glob,discover_corpora,"for cand in sorted(root.glob(cfg[""ours_glob""])):"
+tools/compare_vl_parity.py,63,open,dump_vl,"with open(out_path, encoding=""utf-8"") as fh:"
+tools/compare_vl_parity.py,64,load,dump_vl,return json.load(fh)
+tools/compare_when_in_rome.py,72,glob,build_analysis_index,"for analysis_path in wir_root.glob(""**/analysis.txt""):"
+tools/compare_when_in_rome.py,111,open,load_our_regions,"with open(json_path, encoding=""utf-8"") as handle:"
+tools/compare_when_in_rome.py,112,load,load_our_regions,data = json.load(handle)
+tools/compare_when_in_rome.py,229,glob,collect_json_files,"return sorted(glob.glob(os.path.join(str(ours_dir), ""*.ours.json"")))"
+tools/conformal_check.py,37,loads,_map_fn,"art = json.loads(Path(path).read_text(encoding=""utf-8""))"
+tools/conformal_check.py,37,read_text,_map_fn,"art = json.loads(Path(path).read_text(encoding=""utf-8""))"
+tools/conformal_check.py,159,write_text,main,"Path(args.out).write_text(json.dumps(out, indent=1), encoding=""utf-8"")"
+tools/conformal_check.py,159,dumps,main,"Path(args.out).write_text(json.dumps(out, indent=1), encoding=""utf-8"")"
+tools/dcml_parser.py,234,open,parse_abc_harmonies_file,"with open(path, newline='', encoding='utf-8') as f:"
+tools/dcml_parser.py,336,open,parse_cadence_phrase_markers,"with open(path, newline='', encoding='utf-8') as f:"
+tools/dcml_parser.py,517,open,parse_rntxt_file,"with open(path, encoding='utf-8') as f:"
+tools/dcml_parser.py,614,listdir,_build_wir_index,folders = os.listdir(chorales_dir)
+tools/dcml_parser.py,624,open,_build_wir_index,"with open(rjson_path, encoding='utf-8') as f:"
+tools/dcml_parser.py,625,load,_build_wir_index,data = _json.load(f)
+tools/dcml_parser.py,673,open,_load_transposition_offsets,"with open(_TRANSPOSE_OFFSETS_PATH, encoding='utf-8') as f:"
+tools/dcml_parser.py,674,load,_load_transposition_offsets,data = json.load(f)
+tools/decode_chord_corpus.py,136,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/decode_chord_corpus.py,129,glob,main,"stems = sorted(corpus.glob(""*.xml""))"
+tools/decode_chord_corpus.py,91,loads,_run_one,parsed = json.loads(out)
+tools/decode_chord_corpus.py,153,write_text,main,"(out_dir / f""{stem}.decode.json"").write_text("
+tools/decode_chord_corpus.py,154,dumps,main,"json.dumps(parsed, indent=2), encoding=""utf-8"")"
+tools/decode_keymode_corpus.py,135,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/decode_keymode_corpus.py,128,glob,main,"stems = sorted(corpus.glob(""*.xml""))"
+tools/decode_keymode_corpus.py,90,loads,_run_one,parsed = json.loads(out)
+tools/decode_keymode_corpus.py,152,write_text,main,"(out_dir / f""{stem}.decode.json"").write_text("
+tools/decode_keymode_corpus.py,153,dumps,main,"json.dumps(parsed, indent=2), encoding=""utf-8"")"
+tools/diag_genuine32_characterize.py,42,glob,main,"for ours_path in sorted(_CORPUS_DIR.glob(""*.ours.json"")):"
+tools/diag_iter28_gate_k.py,15,glob,<module-scope>,for f in sorted(glob.glob('tools/corpus/*.ours.json')):
+tools/diag_iter28_gate_k.py,17,load,<module-scope>,data = json.load(open(f))
+tools/diag_iter28_gate_k.py,17,open,<module-scope>,data = json.load(open(f))
+tools/diag_iter32_gate_l.py,51,glob,<module-scope>,"ours_files = sorted(CORPUS_DIR.glob(""*.ours.json""))"
+tools/diag_iter32_gate_l.py,96,load,<module-scope>,data = json.load(open(ours_path))
+tools/diag_iter32_gate_l.py,96,open,<module-scope>,data = json.load(open(ours_path))
+tools/diag_iter47_gate_m.py,74,glob,<module-scope>,for fpath in sorted(CORPUS.glob('*.ours.json')):
+tools/diag_iter47_gate_m.py,32,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_m.py,77,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_m.py,32,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_m.py,77,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_q.py,29,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_q.py,90,glob,<module-scope>,for fpath in sorted(CORPUS.glob('*.ours.json')):
+tools/diag_iter47_gate_q.py,29,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_q.py,93,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_q.py,161,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_q.py,93,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter47_gate_q.py,161,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/diag_iter48_step2.py,10,glob,<module-scope>,for ours_path in sorted(CORPUS.glob('*.ours.json')):
+tools/diag_iter48_step2.py,16,loads,<module-scope>,ours = json.loads(ours_path.read_text(encoding='utf-8'))
+tools/diag_iter48_step2.py,17,loads,<module-scope>,m21  = json.loads(m21_path.read_text(encoding='utf-8'))
+tools/diag_iter48_step2.py,16,read_text,<module-scope>,ours = json.loads(ours_path.read_text(encoding='utf-8'))
+tools/diag_iter48_step2.py,17,read_text,<module-scope>,m21  = json.loads(m21_path.read_text(encoding='utf-8'))
+tools/diag_iter48_step3.py,10,loads,<module-scope>,ours = json.loads((CORPUS / f'{STEM}.ours.json').read_text(encoding='utf-8'))
+tools/diag_iter48_step3.py,11,loads,<module-scope>,m21  = json.loads((CORPUS / f'{STEM}.music21.json').read_text(encoding='utf-8'))
+tools/diag_iter48_step3.py,10,read_text,<module-scope>,ours = json.loads((CORPUS / f'{STEM}.ours.json').read_text(encoding='utf-8'))
+tools/diag_iter48_step3.py,11,read_text,<module-scope>,m21  = json.loads((CORPUS / f'{STEM}.music21.json').read_text(encoding='utf-8'))
+tools/diag_iter54_alts_full.py,26,glob,main,"for ours_path in sorted(_CORPUS_DIR.glob(""*.ours.json"")):"
+tools/diag_iter54_bir_false_enumerate.py,25,glob,main,"for ours_path in sorted(_CORPUS_DIR.glob(""*.ours.json"")):"
+tools/diag_iter63_genuine6_enumerate.py,34,glob,main,"for ours_path in sorted(_CORPUS_DIR.glob(""*.ours.json"")):"
+tools/diag_iter63_genuine6_enumerate.py,93,loads,main,"data = json.loads(fpath.read_text(encoding=""utf-8""))"
+tools/diag_iter63_genuine6_enumerate.py,93,read_text,main,"data = json.loads(fpath.read_text(encoding=""utf-8""))"
+tools/diag_iter8_bir_false.py,203,glob,main,"ours_files = sorted(CORPUS_DIR.glob(""*.ours.json""))"
+tools/diag_iter8_bir_false.py,90,loads,analyze_file,"raw_regions = json.loads(ours_path.read_text(encoding=""utf-8"")).get(""regions"", [])"
+tools/diag_iter8_bir_false.py,90,read_text,analyze_file,"raw_regions = json.loads(ours_path.read_text(encoding=""utf-8"")).get(""regions"", [])"
+tools/diag_iter8_gates_detailed.py,269,glob,main,"ours_files = sorted(CORPUS_DIR.glob(""*.ours.json""))"
+tools/diag_iter8_gates_detailed.py,153,loads,analyze_file,"raw_regs    = json.loads(ours_path.read_text(encoding=""utf-8"")).get(""regions"", [])"
+tools/diag_iter8_gates_detailed.py,153,read_text,analyze_file,"raw_regs    = json.loads(ours_path.read_text(encoding=""utf-8"")).get(""regions"", [])"
+tools/diff_iter90_classification.py,18,glob,<module-scope>,"for stem_path in sorted(POST.glob(""*.ours.json"")):"
+tools/diff_iter90_flips.py,44,glob,<module-scope>,"for stem_path in sorted(POST.glob(""*.ours.json"")):"
+tools/dump_birfalse_cases.py,21,glob,main,"for ours_path in sorted(_CORPUS_DIR.glob(""*.ours.json"")):"
+tools/enumerate_near_agree_iter38.py,91,glob,main,"ours_files = sorted(_CORPUS_DIR.glob(""*.ours.json""))"
+tools/filter_effendi.py,39,glob,main,"files = sorted(glob.glob(""tools/corpus_effendi_src/*.xml""))"
+tools/filter_effendi.py,51,open,main,"with open(""tools/effendi_qualifying.txt"", ""w"", encoding=""utf-8"") as out:"
+tools/find_enharmonic_errors_temp.py,34,glob,<module-scope>,ours_files = sorted(CORPUS_DIR.glob('*.ours.json'))
+tools/find_maj_to_dom7.py,51,glob,main,"for ours_path in sorted(ours_dir.glob(""*.ours.json"")):"
+tools/find_maj_to_dom7.py,72,loads,main,"raw = json.loads(ours_path.read_text(encoding=""utf-8""))"
+tools/find_maj_to_dom7.py,72,read_text,main,"raw = json.loads(ours_path.read_text(encoding=""utf-8""))"
+tools/fix_keysig.py,121,glob,main,for xml_path in sorted(corpus_dir.glob('*.xml')):
+tools/fix_keysig.py,128,read_text,main,"xml = xml_path.read_text(encoding='utf-8', errors='ignore')"
+tools/fix_keysig.py,138,open,main,"with open(m21_path, encoding='utf-8') as f:"
+tools/fix_keysig.py,170,write_text,main,"xml_path.write_text(new_xml, encoding='utf-8')"
+tools/fix_keysig.py,139,load,main,"detected = norm(json.load(f).get('detectedKey', '?'))"
+tools/gate_n_fp_scan_iter39.py,45,glob,scan,for ours_path in sorted(_CORPUS.glob('*.ours.json')):
+tools/gate_n_fp_scan_iter39.py,47,loads,scan,data = json.loads(ours_path.read_text(encoding='utf-8'))
+tools/gate_n_fp_scan_iter39.py,47,read_text,scan,data = json.loads(ours_path.read_text(encoding='utf-8'))
+tools/grieg_modal_diagnostic.py,104,open,main,"with open(tsv_path, newline='', encoding='utf-8') as fh:"
+tools/grieg_modal_diagnostic.py,85,glob,main,"mscx_stems = sorted(p.name.removesuffix('.ours.json') for p in ours_dir.glob(""*.ours.json""))"
+tools/inject_dcml_rn.py,129,mkdir,ensure_batch_json,"json_dir.mkdir(parents=True, exist_ok=True)"
+tools/inject_dcml_rn.py,147,write_text,ensure_batch_json,"out_path.write_text(cp.stdout, encoding=""utf-8"")"
+tools/inject_dcml_rn.py,154,loads,load_our_regions,"data = json.loads(json_path.read_text(encoding=""utf-8""))"
+tools/inject_dcml_rn.py,185,read_text,inject,"xml_text = xml_path.read_text(encoding=""utf-8"")"
+tools/inject_dcml_rn.py,302,mkdir,inject,"out_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/inject_dcml_rn.py,303,write_text,inject,"out_path.write_text(new_xml, encoding=""utf-8"")"
+tools/inject_dcml_rn.py,333,mkdir,main,"OUT_DIR.mkdir(parents=True, exist_ok=True)"
+tools/inject_dcml_rn.py,154,read_text,load_our_regions,"data = json.loads(json_path.read_text(encoding=""utf-8""))"
+tools/inject_dcml_rn.py,88,read_text,parse_dcml,"for raw_line in analysis_path.read_text(encoding=""utf-8"").splitlines():"
+tools/inject_dcml_rn_qa.py,137,mkdir,ensure_batch_json,"json_dir.mkdir(parents=True, exist_ok=True)"
+tools/inject_dcml_rn_qa.py,155,write_text,ensure_batch_json,"out_path.write_text(cp.stdout, encoding=""utf-8"")"
+tools/inject_dcml_rn_qa.py,162,loads,load_our_regions,"data = json.loads(json_path.read_text(encoding=""utf-8""))"
+tools/inject_dcml_rn_qa.py,193,read_text,inject,"xml_text = xml_path.read_text(encoding=""utf-8"")"
+tools/inject_dcml_rn_qa.py,310,mkdir,inject,"out_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/inject_dcml_rn_qa.py,311,write_text,inject,"out_path.write_text(new_xml, encoding=""utf-8"")"
+tools/inject_dcml_rn_qa.py,341,mkdir,main,"OUT_DIR.mkdir(parents=True, exist_ok=True)"
+tools/inject_dcml_rn_qa.py,162,read_text,load_our_regions,"data = json.loads(json_path.read_text(encoding=""utf-8""))"
+tools/inject_dcml_rn_qa.py,96,read_text,parse_dcml,"for raw_line in analysis_path.read_text(encoding=""utf-8"").splitlines():"
+tools/inject_m21_rn.py,49,glob,find_corpus_file,"for f in corpus_dir.glob(""*.xml""):"
+tools/inject_m21_rn.py,78,read_text,inject,"xml_text = xml_path.read_text(encoding=""utf-8"")"
+tools/inject_m21_rn.py,162,mkdir,inject,"out_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/inject_m21_rn.py,163,write_text,inject,"out_path.write_text(new_xml, encoding=""utf-8"")"
+tools/inject_m21_rn.py,233,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/inject_m21_rn.py,79,open,inject,"with open(m21_json_path, encoding=""utf-8"") as f:"
+tools/inject_m21_rn.py,80,load,inject,m21 = json.load(f)
+tools/inject_m21_rn.py,213,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/inject_m21_rn.py,197,glob,main,"for xml_path in sorted(corpus_dir.glob(""*.xml"")):"
+tools/iter45_cluster_a_diagnostic.py,20,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,21,loads,<module-scope>,m21 = json.loads(m21path.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,20,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,21,read_text,<module-scope>,m21 = json.loads(m21path.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,63,loads,<module-scope>,data = json.loads(full_path.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,95,loads,<module-scope>,data = json.loads(full_path.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,166,glob,<module-scope>,for fpath in sorted(CORPUS_DIR.glob('*.ours.json')):
+tools/iter45_cluster_a_diagnostic.py,168,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,246,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,275,loads,<module-scope>,data = json.loads(full_path.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,63,read_text,<module-scope>,data = json.loads(full_path.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,95,read_text,<module-scope>,data = json.loads(full_path.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,168,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,246,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/iter45_cluster_a_diagnostic.py,275,read_text,<module-scope>,data = json.loads(full_path.read_text(encoding='utf-8'))
+tools/iter45_step4_cluster_b.py,33,loads,<module-scope>,data = json.loads(full_path.read_text(encoding='utf-8'))
+tools/iter45_step4_cluster_b.py,33,read_text,<module-scope>,data = json.loads(full_path.read_text(encoding='utf-8'))
+tools/iter45_step4_cluster_b.py,74,loads,<module-scope>,m21_data = json.loads(m21_path.read_text(encoding='utf-8'))
+tools/iter45_step4_cluster_b.py,56,loads,<module-scope>,m21_data = json.loads(m21_path.read_text(encoding='utf-8'))
+tools/iter45_step4_cluster_b.py,74,read_text,<module-scope>,m21_data = json.loads(m21_path.read_text(encoding='utf-8'))
+tools/iter45_step4_cluster_b.py,56,read_text,<module-scope>,m21_data = json.loads(m21_path.read_text(encoding='utf-8'))
+tools/iter45_step4_detail.py,36,loads,<module-scope>,ours_data = json.loads(ours_path.read_text(encoding='utf-8'))
+tools/iter45_step4_detail.py,116,loads,<module-scope>,ours_data = json.loads(ours_path.read_text(encoding='utf-8'))
+tools/iter45_step4_detail.py,36,read_text,<module-scope>,ours_data = json.loads(ours_path.read_text(encoding='utf-8'))
+tools/iter45_step4_detail.py,72,loads,<module-scope>,m21_data = json.loads(m21_path.read_text(encoding='utf-8'))
+tools/iter45_step4_detail.py,116,read_text,<module-scope>,ours_data = json.loads(ours_path.read_text(encoding='utf-8'))
+tools/iter45_step4_detail.py,72,read_text,<module-scope>,m21_data = json.loads(m21_path.read_text(encoding='utf-8'))
+tools/iter58_diagnostic.py,373,write_text,<module-scope>,"Path('tools/iter58_blocker_c_investigation.txt').write_text('\n'.join(out_lines), encoding='utf-8')"
+tools/iter58_diagnostic.py,159,glob,<module-scope>,for jp in sorted(CORPUS.glob('*.ours.json')):
+tools/iter58_diagnostic.py,41,glob,collect_genuine_bir_true,for of in sorted(CORPUS.glob('*.ours.json')):
+tools/iter58_diagnostic.py,62,loads,collect_genuine_bir_true,raw = json.loads(of.read_text(encoding='utf-8'))
+tools/iter58_diagnostic.py,127,loads,get_json,corpus_cache[stem] = json.loads((CORPUS / f'{stem}.ours.json').read_text(encoding='utf-8'))
+tools/iter58_diagnostic.py,161,loads,<module-scope>,d = json.loads(jp.read_text(encoding='utf-8'))
+tools/iter58_diagnostic.py,62,read_text,collect_genuine_bir_true,raw = json.loads(of.read_text(encoding='utf-8'))
+tools/iter58_diagnostic.py,127,read_text,get_json,corpus_cache[stem] = json.loads((CORPUS / f'{stem}.ours.json').read_text(encoding='utf-8'))
+tools/iter58_diagnostic.py,161,read_text,<module-scope>,d = json.loads(jp.read_text(encoding='utf-8'))
+tools/iter92_jazz_bir_true_analysis.py,87,glob,main,"ours_files = sorted(_CORPUS_DIR.glob(""*.ours.json""))"
+tools/iter92_jazz_bir_true_analysis.py,100,open,main,"with open(ours_path, encoding=""utf-8"") as fh:"
+tools/iter92_jazz_bir_true_analysis.py,101,load,main,ours_raw = json.load(fh)
+tools/iter94_birtrue_dump.py,22,glob,main,"for ours_path in sorted(_CORPUS_DIR.glob(""*.ours.json"")):"
+tools/iter94_birtrue_dump.py,27,open,main,"with open(ours_path,encoding=""utf-8"") as fh:"
+tools/iter94_birtrue_dump.py,28,load,main,raw = json.load(fh)
+tools/iter94_jazz_regression_analysis.py,88,glob,main,"ours_files = sorted(_CORPUS_DIR.glob(""*.ours.json""))"
+tools/iter94_jazz_regression_analysis.py,100,open,main,"with open(ours_path, encoding=""utf-8"") as fh:"
+tools/iter94_jazz_regression_analysis.py,101,load,main,ours_raw = json.load(fh)
+tools/iter94_jazz_regression_analysis.py,319,open,main,"with open(_CORPUS_DIR / f""{r['stem']}.ours.json"", encoding=""utf-8"") as fh:"
+tools/iter94_jazz_regression_analysis.py,320,load,main,rraw = json.load(fh)
+tools/iter95_enumerate_errors.py,132,glob,load_pairs,"ours_files = sorted(_CORPUS_DIR.glob(""*.ours.json""))"
+tools/iter97_categorize_birfalse.py,91,write_text,main,"out_path.write_text(""\n"".join(lines), encoding=""utf-8"")"
+tools/iter97_categorize_birfalse.py,61,open,main,with open(json_path) as f:
+tools/iter97_categorize_birfalse.py,62,load,main,data = json.load(f)
+tools/l15_split.py,155,write_text,main,"Path(args.out).write_text(json.dumps(report, indent=1), encoding=""utf-8"")"
+tools/l15_split.py,155,dumps,main,"Path(args.out).write_text(json.dumps(report, indent=1), encoding=""utf-8"")"
+tools/l15_split.py,79,loads,measure,"fs = json.loads(fj.read_text(encoding=""utf-8""))"
+tools/l15_split.py,79,read_text,measure,"fs = json.loads(fj.read_text(encoding=""utf-8""))"
+tools/measure_fanout.py,202,mkdir,main,"Path(out).parent.mkdir(parents=True, exist_ok=True)"
+tools/measure_fanout.py,203,write_text,main,"Path(out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/measure_fanout.py,44,loads,_collect_one,"data = json.loads(out_path.read_text(encoding=""utf-8""))"
+tools/measure_fanout.py,203,dumps,main,"Path(out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/measure_fanout.py,44,read_text,_collect_one,"data = json.loads(out_path.read_text(encoding=""utf-8""))"
+tools/measure_fanout.py,147,glob,main,"xml_files = sorted(f for f in corpus_dir.glob(""*.xml"")"
+tools/measure_fanout.py,164,loads,main,"report[""corpus_git_hash""] = json.loads(mp.read_text())[""git_hash""]"
+tools/measure_fanout.py,164,read_text,main,"report[""corpus_git_hash""] = json.loads(mp.read_text())[""git_hash""]"
+tools/measure_joint_probe.py,574,mkdir,main,"Path(out).parent.mkdir(parents=True, exist_ok=True)"
+tools/measure_joint_probe.py,575,write_text,main,"Path(out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/measure_joint_probe.py,163,loads,_collect_one,"raw = json.loads(out_path.read_text(encoding=""utf-8""))"
+tools/measure_joint_probe.py,575,dumps,main,"Path(out).write_text(json.dumps(report, indent=2), encoding=""utf-8"")"
+tools/measure_joint_probe.py,163,read_text,_collect_one,"raw = json.loads(out_path.read_text(encoding=""utf-8""))"
+tools/measure_joint_probe.py,509,loads,main,"report[""corpus_git_hash""] = json.loads(mp.read_text())[""git_hash""]"
+tools/measure_joint_probe.py,494,glob,main,"xml_files = sorted(f for f in corpus_dir.glob(""*.xml"") if not f.stem.endswith(""_m21""))"
+tools/measure_joint_probe.py,509,read_text,main,"report[""corpus_git_hash""] = json.loads(mp.read_text())[""git_hash""]"
+tools/mode_grading_adjudication_probe.py,309,loads,establishment,"committed = json.loads(COMMITTED_SUMMARY.read_text(encoding=""utf-8""))"
+tools/mode_grading_adjudication_probe.py,392,mkdir,main,"out.parent.mkdir(parents=True, exist_ok=True)"
+tools/mode_grading_adjudication_probe.py,405,write_text,main,"out.write_text(json.dumps(payload, indent=1), encoding=""utf-8"")"
+tools/mode_grading_adjudication_probe.py,226,glob,measure_preset,"for ours_path in sorted(corpus_dir.glob(""*.ours.json"")):"
+tools/mode_grading_adjudication_probe.py,309,read_text,establishment,"committed = json.loads(COMMITTED_SUMMARY.read_text(encoding=""utf-8""))"
+tools/mode_grading_adjudication_probe.py,405,dumps,main,"out.write_text(json.dumps(payload, indent=1), encoding=""utf-8"")"
+tools/music21_batch.py,468,mkdir,run_batch,"output_dir.mkdir(parents=True, exist_ok=True)"
+tools/music21_batch.py,461,open,process_chorale,"with open(json_path, ""w"", encoding=""utf-8"") as fh:"
+tools/music21_batch.py,462,dump,process_chorale,"json.dump(analysis, fh, indent=2)"
+tools/music21_batch.py,455,open,process_chorale,"with open(fail_path, ""w"", encoding=""utf-8"") as fh:"
+tools/music21_batch.py,456,dump,process_chorale,"json.dump(analysis, fh, indent=2)"
+tools/open_items_split_check.py,107,open,read_index_ids,"with open(path, encoding=""utf-8"") as f:"
+tools/open_items_split_check.py,121,open,read_detail_row,"with open(path, encoding=""utf-8"") as f:"
+tools/open_items_split_check.py,142,open,check_status_discipline,"with open(path, encoding=""utf-8"") as f:"
+tools/open_items_split_check.py,229,open,run_living,"with open(LIVING_REPORT_PATH, ""w"", encoding=""utf-8"", newline=""\n"") as f:"
+tools/open_items_split_check.py,230,dump,run_living,"json.dump(report, f, ensure_ascii=False, indent=1)"
+tools/open_items_split_check.py,310,open,run_split_baseline,"with open(REPORT_PATH, ""w"", encoding=""utf-8"", newline=""\n"") as f:"
+tools/open_items_split_check.py,311,dump,run_split_baseline,"json.dump(report, f, ensure_ascii=False, indent=1)"
+tools/open_items_split_check.py,159,listdir,detail_file_ids,f[:-3] for f in os.listdir(DETAIL_DIR)
+tools/open_items_split_check.py,279,listdir,run_split_baseline,f[:-3] for f in os.listdir(DETAIL_DIR)
+tools/oracle_root_metric.py,167,glob,load_dir,"for ours_path in sorted(corpus_dir.glob(""*.ours.json"")):"
+tools/oracle_root_metric.py,462,write_text,main,Path(args.emit_json).write_text(
+tools/oracle_root_metric.py,463,dumps,main,"json.dumps(emit_json(results), indent=1), encoding=""utf-8"")"
+tools/pdmx_jazz_candidates.py,4,read_csv,<module-scope>,"df = pd.read_csv(r""C:\s\MS\tools\pdmx\PDMX.csv"", low_memory=False)"
+tools/pdmx_jazz_candidates.py,19,to_csv,<module-scope>,candidates[cols].to_csv(
+tools/pdmx_spot_check.py,13,read_csv,<module-scope>,"candidates = pd.read_csv(r""C:\s\MS\tools\pdmx\jazz_candidates.csv"")"
+tools/pdmx_spot_check.py,16,makedirs,<module-scope>,"os.makedirs(r""C:\s\MS\tools\pdmx\spot_check"", exist_ok=True)"
+tools/pdmx_spot_check.py,31,open,<module-scope>,"with tarfile.open(fileobj=response, mode=""r|gz"") as tar:"
+tools/pdmx_spot_check.py,52,open,<module-scope>,"with open(local, ""wb"") as handle:"
+tools/producer_key_modes.py,45,read_text,mode_names_in_enum_order,"text = _TYPES_H.read_text(encoding=""utf-8"")"
+tools/producer_key_modes.py,58,read_text,mode_suffixes,"text = _FORMATTING_CPP.read_text(encoding=""utf-8"")"
+tools/producer_key_modes.py,72,read_text,major_mode_names,"text = _ANALYZER_H.read_text(encoding=""utf-8"")"
+tools/reconcile_counts.py,43,loads,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/reconcile_counts.py,43,read_text,<module-scope>,data = json.loads(fpath.read_text(encoding='utf-8'))
+tools/rerun_dcml_comparison.py,131,glob,_aggregate_corpus,"ours_files = sorted(ours_dir.glob(""*.ours.json""))"
+tools/rerun_dcml_comparison.py,279,glob,run_bach,"ours_files = sorted(corpus_dir.glob(""*.ours.json""))"
+tools/rerun_dcml_comparison.py,65,glob,_check_corpus_freshness,"for jf in sorted(reports_dir.glob(""*.json"")):"
+tools/rerun_dcml_comparison.py,232,glob,run_cross_corpus,"for cand in sorted(root.glob(cfg[""ours_glob""])):"
+tools/rerun_dcml_comparison.py,67,loads,_check_corpus_freshness,"stamps[jf.name] = json.loads(jf.read_text(encoding=""utf-8"")).get(""git_hash"", ""?"")"
+tools/rerun_dcml_comparison.py,67,read_text,_check_corpus_freshness,"stamps[jf.name] = json.loads(jf.read_text(encoding=""utf-8"")).get(""git_hash"", ""?"")"
+tools/robust_stop_diff.py,85,load,class_durs_from_summary,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,91,load,ref_class_durs,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,99,load,key_pcts_from_summary,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,111,load,ref_key_pcts,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,119,load,cand_coverage,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,128,load,ref_coverage,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,139,load,ref_summary_class_b,"S = json.load(open(sp, encoding=""utf-8""))"
+tools/robust_stop_diff.py,145,load,wir_source_from_summary,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,151,load,ref_wir_source,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,160,load,key_abstain_from_summary,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,168,load,ref_key_abstain,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,85,open,class_durs_from_summary,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,91,open,ref_class_durs,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,99,open,key_pcts_from_summary,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,111,open,ref_key_pcts,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,119,open,cand_coverage,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,128,open,ref_coverage,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,139,open,ref_summary_class_b,"S = json.load(open(sp, encoding=""utf-8""))"
+tools/robust_stop_diff.py,145,open,wir_source_from_summary,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,151,open,ref_wir_source,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,160,open,key_abstain_from_summary,"S = json.load(open(summary_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,168,open,ref_key_abstain,"M = json.load(open(manifest_path, encoding=""utf-8""))"
+tools/robust_stop_diff.py,66,read_text,parse_runs,"for i, ln in enumerate(path.read_text(encoding=""utf-8"").splitlines()):"
+tools/robust_stop_restamp.py,104,load,main,"summary = json.load(open(args.candidate / ""summary.json"", encoding=""utf-8""))"
+tools/robust_stop_restamp.py,105,load,main,"old = json.load(open(REF_DIR / ""manifest.json"", encoding=""utf-8""))"
+tools/robust_stop_restamp.py,104,open,main,"summary = json.load(open(args.candidate / ""summary.json"", encoding=""utf-8""))"
+tools/robust_stop_restamp.py,105,open,main,"old = json.load(open(REF_DIR / ""manifest.json"", encoding=""utf-8""))"
+tools/robust_stop_restamp.py,185,open,main,"with open(REF_DIR / ""manifest.json"", ""w"", encoding=""utf-8"") as f:"
+tools/robust_stop_restamp.py,186,dump,main,"json.dump(manifest, f, indent=1, ensure_ascii=False)"
+tools/robust_stop_restamp.py,177,dumps,main,"print(json.dumps(manifest[""presets""], indent=1))"
+tools/run_bach_preset.py,242,write_text,_write_manifest,(out_dir / MANIFEST_NAME).write_text(
+tools/run_bach_preset.py,476,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_bach_preset.py,611,mkdir,main,"report_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_bach_preset.py,613,write_text,main,sp.write_text(json.dumps({
+tools/run_bach_preset.py,120,read_bytes,_file_fingerprint,data = path.read_bytes()
+tools/run_bach_preset.py,130,glob,_detect_music21_version,"for xml in sorted(corpus_dir.glob(""*.xml"")):"
+tools/run_bach_preset.py,243,dumps,_write_manifest,"json.dumps(manifest, indent=2, sort_keys=True), encoding=""utf-8"")"
+tools/run_bach_preset.py,496,open,main,"diag_fh = open(args.diag_out, 'w', encoding='utf-8')"
+tools/run_bach_preset.py,613,dumps,main,sp.write_text(json.dumps({
+tools/run_bach_preset.py,132,read_text,_detect_music21_version,"head = xml.read_text(encoding=""utf-8"", errors=""replace"")[:4000]"
+tools/run_bach_preset.py,169,read_bytes,_write_manifest,data = ours.read_bytes()
+tools/run_bach_preset.py,484,glob,main,"for stale in list(out_dir.glob(""*.ours.json"")) + [out_dir / MANIFEST_NAME]:"
+tools/run_bach_preset.py,499,glob,main,"xml_files = sorted(f for f in corpus_dir.glob(""*.xml"")"
+tools/run_bach_suites_validation.py,86,glob,_modal_dist,for f in ours_dir.glob('*.ours.json'):
+tools/run_bach_suites_validation.py,106,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_bach_suites_validation.py,168,mkdir,main,"sp.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_bach_suites_validation.py,169,write_text,main,sp.write_text(json.dumps({
+tools/run_bach_suites_validation.py,113,glob,main,"mscx_files = sorted(_MSCX_DIR.glob(""*.mscx""))"
+tools/run_bach_suites_validation.py,169,dumps,main,sp.write_text(json.dumps({
+tools/run_bach_suites_validation.py,88,loads,_modal_dist,"for r in json.loads(f.read_text(encoding='utf-8')).get('regions', []):"
+tools/run_bach_suites_validation.py,88,read_text,_modal_dist,"for r in json.loads(f.read_text(encoding='utf-8')).get('regions', []):"
+tools/run_beethoven_validation.py,146,mkdir,main,"beethoven_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_beethoven_validation.py,243,mkdir,main,"summary_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_beethoven_validation.py,260,write_text,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_beethoven_validation.py,155,glob,main,"mscx_files = sorted(_ABC_MSCX.glob(""*.mscx""))"
+tools/run_beethoven_validation.py,260,dumps,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_chopin_validation.py,157,mkdir,main,"chopin_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_chopin_validation.py,251,mkdir,main,"summary_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_chopin_validation.py,270,write_text,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_chopin_validation.py,166,glob,main,"mscx_files = sorted(_CHOPIN_MSCX.glob(""*.mscx""))"
+tools/run_chopin_validation.py,270,dumps,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_corelli_validation.py,153,mkdir,main,"corelli_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_corelli_validation.py,247,mkdir,main,"summary_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_corelli_validation.py,266,write_text,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_corelli_validation.py,162,glob,main,"mscx_files = sorted(_CORELLI_MSCX.glob(""*.mscx""))"
+tools/run_corelli_validation.py,266,dumps,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_cpe_bach_validation.py,86,glob,_modal_dist,for f in ours_dir.glob('*.ours.json'):
+tools/run_cpe_bach_validation.py,106,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_cpe_bach_validation.py,168,mkdir,main,"sp.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_cpe_bach_validation.py,169,write_text,main,sp.write_text(json.dumps({
+tools/run_cpe_bach_validation.py,113,glob,main,"mscx_files = sorted(_MSCX_DIR.glob(""*.mscx""))"
+tools/run_cpe_bach_validation.py,169,dumps,main,sp.write_text(json.dumps({
+tools/run_cpe_bach_validation.py,88,loads,_modal_dist,"for r in json.loads(f.read_text(encoding='utf-8')).get('regions', []):"
+tools/run_cpe_bach_validation.py,88,read_text,_modal_dist,"for r in json.loads(f.read_text(encoding='utf-8')).get('regions', []):"
+tools/run_diag20_targeted.py,77,write_text,main,"_DIAG.write_text("""", encoding='utf-8')"
+tools/run_diag20_targeted.py,85,open,main,"with _DIAG.open('a', encoding='utf-8') as diag_fh:"
+tools/run_diag20_targeted.py,123,read_text,main,diag_lines = sum(1 for l in _DIAG.read_text(encoding='utf-8').splitlines()
+tools/run_dlc_baseline.py,146,mkdir,main,"_OUT_ROOT.mkdir(parents=True, exist_ok=True)"
+tools/run_dlc_baseline.py,161,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_dlc_baseline.py,213,write_text,main,"results_path.write_text(json.dumps(results, indent=1), encoding=""utf-8"")"
+tools/run_dlc_baseline.py,151,loads,main,"results = json.loads(results_path.read_text(encoding=""utf-8""))"
+tools/run_dlc_baseline.py,162,glob,main,"mscx_files = sorted(ms3.glob(""*.mscx""))"
+tools/run_dlc_baseline.py,213,dumps,main,"results_path.write_text(json.dumps(results, indent=1), encoding=""utf-8"")"
+tools/run_dlc_baseline.py,151,read_text,main,"results = json.loads(results_path.read_text(encoding=""utf-8""))"
+tools/run_dlc_baseline.py,178,glob,main,"""movements_mscx"": len(list(ms3.glob(""*.mscx""))),"
+tools/run_dvorak_validation.py,100,glob,_modal_distribution,for f in ours_dir.glob('*.ours.json'):
+tools/run_dvorak_validation.py,125,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_dvorak_validation.py,212,mkdir,main,"summary_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_dvorak_validation.py,229,write_text,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_dvorak_validation.py,133,glob,main,"mscx_files = sorted(_DVORAK_MSCX.glob(""*.mscx""))"
+tools/run_dvorak_validation.py,229,dumps,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_dvorak_validation.py,102,loads,_modal_distribution,d = json.loads(f.read_text(encoding='utf-8'))
+tools/run_dvorak_validation.py,102,read_text,_modal_distribution,d = json.loads(f.read_text(encoding='utf-8'))
+tools/run_grieg_validation.py,146,glob,_modal_distribution,for f in ours_dir.glob('*.ours.json'):
+tools/run_grieg_validation.py,291,mkdir,main,"summary_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_grieg_validation.py,311,write_text,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_grieg_validation.py,189,mkdir,main,"grieg_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_grieg_validation.py,198,glob,main,"mscx_files = sorted(_GRIEG_MSCX.glob(""*.mscx""))"
+tools/run_grieg_validation.py,311,dumps,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_grieg_validation.py,148,loads,_modal_distribution,d = json.loads(f.read_text(encoding='utf-8'))
+tools/run_grieg_validation.py,148,read_text,_modal_distribution,d = json.loads(f.read_text(encoding='utf-8'))
+tools/run_mozart_validation.py,149,mkdir,main,"mozart_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_mozart_validation.py,243,mkdir,main,"summary_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_mozart_validation.py,260,write_text,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_mozart_validation.py,158,glob,main,"mscx_files = sorted(_MOZART_MSCX.glob(""*.mscx""))"
+tools/run_mozart_validation.py,260,dumps,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_schumann_validation.py,100,glob,_modal_distribution,for f in ours_dir.glob('*.ours.json'):
+tools/run_schumann_validation.py,125,mkdir,main,"schumann_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_schumann_validation.py,212,mkdir,main,"summary_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_schumann_validation.py,229,write_text,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_schumann_validation.py,133,glob,main,"mscx_files = sorted(_SCHUMANN_MSCX.glob(""*.mscx""))"
+tools/run_schumann_validation.py,229,dumps,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_schumann_validation.py,102,loads,_modal_distribution,d = json.loads(f.read_text(encoding='utf-8'))
+tools/run_schumann_validation.py,102,read_text,_modal_distribution,d = json.loads(f.read_text(encoding='utf-8'))
+tools/run_tchaikovsky_validation.py,100,glob,_modal_distribution,for f in ours_dir.glob('*.ours.json'):
+tools/run_tchaikovsky_validation.py,125,mkdir,main,"out_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_tchaikovsky_validation.py,212,mkdir,main,"summary_path.parent.mkdir(parents=True, exist_ok=True)"
+tools/run_tchaikovsky_validation.py,229,write_text,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_tchaikovsky_validation.py,133,glob,main,"mscx_files = sorted(_TCHAIKOVSKY_MSCX.glob(""*.mscx""))"
+tools/run_tchaikovsky_validation.py,229,dumps,main,"summary_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')"
+tools/run_tchaikovsky_validation.py,102,loads,_modal_distribution,d = json.loads(f.read_text(encoding='utf-8'))
+tools/run_tchaikovsky_validation.py,102,read_text,_modal_distribution,d = json.loads(f.read_text(encoding='utf-8'))
+tools/run_validation.py,363,mkdir,run_single,"corpus_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_validation.py,412,mkdir,run_full,"corpus_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_validation.py,413,mkdir,run_full,"reports_dir.mkdir(parents=True, exist_ok=True)"
+tools/run_validation.py,524,write_text,run_full,"report_path.write_text(html, encoding=""utf-8"")"
+tools/run_validation.py,424,glob,run_full,"xml_files = sorted(f for f in corpus_dir.glob(""*.xml"")"
+tools/section_7_3_diagnostic.py,116,glob,collect_bir_errors,for ours_path in sorted(ours_dir.glob(corpus['ours_glob'])):
+tools/section_7_3_diagnostic.py,229,loads,main,rpt = json.loads(report_path.read_text(encoding='utf-8'))
+tools/section_7_3_diagnostic.py,229,read_text,main,rpt = json.loads(report_path.read_text(encoding='utf-8'))
+tools/stage5_15_13_population.py,35,glob,measure,"files = sorted(fs_dir.glob(""*.ours.json""))"
+tools/stage5_15_13_population.py,171,write_text,main,"Path(args.json_out).write_text(json.dumps(compact, indent=1, sort_keys=True), encoding=""utf-8"")"
+tools/stage5_15_13_population.py,56,loads,measure,"data = json.loads(p.read_text(encoding=""utf-8""))"
+tools/stage5_15_13_population.py,171,dumps,main,"Path(args.json_out).write_text(json.dumps(compact, indent=1, sort_keys=True), encoding=""utf-8"")"
+tools/stage5_15_13_population.py,56,read_text,measure,"data = json.loads(p.read_text(encoding=""utf-8""))"
+tools/stage5_2_2b_analyze.py,44,load,main,"audit = load(AUDIT, ""audit"")"
+tools/stage5_2_2b_analyze.py,45,load,main,"firing = load(FIRING, ""firing"")"
+tools/stage5_2_2b_analyze.py,33,read_text,load,"for ln in path.read_text(encoding=""utf-8"").splitlines():"
+tools/stage5_2_2b_analyze.py,35,loads,load,d = json.loads(ln)
+tools/stage5_2_2b_dlc_probe.py,52,mkdir,main,"LEDGER.parent.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2b_dlc_probe.py,39,loads,run_cfg,"res = json.loads(RESULTS.read_text(encoding=""utf-8""))"
+tools/stage5_2_2b_dlc_probe.py,59,open,main,"with open(LEDGER, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2b_dlc_probe.py,39,read_text,run_cfg,"res = json.loads(RESULTS.read_text(encoding=""utf-8""))"
+tools/stage5_2_2b_dlc_probe.py,60,dumps,main,"f.write(json.dumps({""record"": ""dlc"", ""config"": name, ""override"": override,"
+tools/stage5_2_2b_evidence.py,213,mkdir,main,"scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2b_evidence.py,214,mkdir,main,"FIT_LEDGER_DIR.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2b_evidence.py,237,glob,main,"for bp in sorted((base_root_dir / plower).glob(""*.ours.json"")):"
+tools/stage5_2_2b_evidence.py,259,mkdir,main,"off_root_dir.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2b_evidence.py,194,read_text,done_keys,"for ln in path.read_text(encoding=""utf-8"").splitlines():"
+tools/stage5_2_2b_evidence.py,196,loads,done_keys,d = json.loads(ln)
+tools/stage5_2_2b_evidence.py,242,open,main,"with open(AUDIT_LEDGER, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2b_evidence.py,266,open,main,"with open(AUDIT_LEDGER, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2b_evidence.py,272,open,main,"with open(FIRING_LEDGER, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2b_evidence.py,273,glob,main,"for op in sorted((off_root_dir / plower).glob(""*.ours.json"")):"
+tools/stage5_2_2b_evidence.py,243,dumps,main,f.write(json.dumps({
+tools/stage5_2_2b_evidence.py,267,dumps,main,"f.write(json.dumps(ar, sort_keys=True) + ""\n"")"
+tools/stage5_2_2b_evidence.py,287,dumps,main,"f.write(json.dumps(rec, sort_keys=True) + ""\n"")"
+tools/stage5_2_2b_jointfit.py,98,mkdir,main,"scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2b_jointfit.py,101,mkdir,main,"out.parent.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2b_jointfit.py,121,write_text,flush_cache,"cache_path.write_text(json.dumps(cache), encoding=""utf-8"")"
+tools/stage5_2_2b_jointfit.py,234,open,main,"with open(out, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2b_jointfit.py,236,dumps,main,"print(""\nJOINTFIT SUMMARY"", json.dumps(summary, indent=1), flush=True)"
+tools/stage5_2_2b_jointfit.py,116,loads,main,cache = json.loads(cache_path.read_text())
+tools/stage5_2_2b_jointfit.py,121,dumps,flush_cache,"cache_path.write_text(json.dumps(cache), encoding=""utf-8"")"
+tools/stage5_2_2b_jointfit.py,151,open,eval_vec,"with open(out, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2b_jointfit.py,116,read_text,main,cache = json.loads(cache_path.read_text())
+tools/stage5_2_2b_jointfit.py,235,dumps,main,"f.write(json.dumps(summary, sort_keys=True) + ""\n"")"
+tools/stage5_2_2b_jointfit.py,152,dumps,eval_vec,"f.write(json.dumps({""record"": ""eval"", ""config"": args.config, ""carrier"": carrier,"
+tools/stage5_2_2b_snapshot_preview.py,46,mkdir,main,"tmp.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2b_snapshot_preview.py,57,read_bytes,main,if base.read_bytes() == cand.read_bytes():
+tools/stage5_2_2b_snapshot_preview.py,57,read_bytes,main,if base.read_bytes() == cand.read_bytes():
+tools/stage5_2_2b_surface.py,81,mkdir,main,"scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2b_surface.py,41,loads,read_best_vector,d = json.loads(ln)
+tools/stage5_2_2b_surface.py,167,open,main,"with open(out, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2b_surface.py,40,read_text,read_best_vector,"for ln in p.read_text(encoding=""utf-8"").splitlines():"
+tools/stage5_2_2b_surface.py,168,dumps,main,"f.write(json.dumps(surface, sort_keys=True) + ""\n"")"
+tools/stage5_2_2c_3way.py,35,load,main,frozen = load(CORPUS / preset)
+tools/stage5_2_2c_3way.py,42,load,main,baseline = load(base_dir)
+tools/stage5_2_2c_3way.py,43,load,main,retire = load(ret_dir)
+tools/stage5_2_2c_3way.py,20,glob,load,"return {p.name: p for p in d.glob(""*.ours.json"")}"
+tools/stage5_2_2c_3way.py,25,read_bytes,diffset,out = [n for n in sorted(common) if a[n].read_bytes() != b[n].read_bytes()]
+tools/stage5_2_2c_3way.py,25,read_bytes,diffset,out = [n for n in sorted(common) if a[n].read_bytes() != b[n].read_bytes()]
+tools/stage5_2_2c_byteproof.py,68,mkdir,main,"scratch_root.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2c_byteproof.py,43,glob,diff_preset,"frozen_files = {p.name: p for p in frozen.glob(""*.ours.json"")}"
+tools/stage5_2_2c_byteproof.py,44,glob,diff_preset,"scratch_files = {p.name: p for p in scratch_out.glob(""*.ours.json"")}"
+tools/stage5_2_2c_byteproof.py,49,read_bytes,diff_preset,if frozen_files[name].read_bytes() != scratch_files[name].read_bytes():
+tools/stage5_2_2c_byteproof.py,49,read_bytes,diff_preset,if frozen_files[name].read_bytes() != scratch_files[name].read_bytes():
+tools/stage5_2_2c_sweep.py,37,loads,fitting_scores,"reg = json.loads((_ROOT / ""tools"" / ""stage5_split_registry.json"").read_text())"
+tools/stage5_2_2c_sweep.py,42,write_text,write_scores,"Path(path).write_text(""\n"".join(stems) + ""\n"")"
+tools/stage5_2_2c_sweep.py,51,mkdir,main,"SCRATCH.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2c_sweep.py,52,mkdir,main,"A8_OUT.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2c_sweep.py,63,write_text,main,"LEDGER.write_text("""")  # fresh"
+tools/stage5_2_2c_sweep.py,37,read_text,fitting_scores,"reg = json.loads((_ROOT / ""tools"" / ""stage5_split_registry.json"").read_text())"
+tools/stage5_2_2c_sweep.py,102,open,main,"with open(LEDGER, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2c_sweep.py,103,dumps,main,"f.write(json.dumps(row, sort_keys=True) + ""\n"")"
+tools/stage5_2_2c_winnerdiff.py,23,loads,winners,"d = json.loads(path.read_text(encoding=""utf-8""))"
+tools/stage5_2_2c_winnerdiff.py,23,read_text,winners,"d = json.loads(path.read_text(encoding=""utf-8""))"
+tools/stage5_2_2c_winnerdiff.py,34,glob,main,"a_files = {p.name: p for p in a_root.glob(""*.ours.json"")}"
+tools/stage5_2_2c_winnerdiff.py,35,glob,main,"b_files = {p.name: p for p in b_root.glob(""*.ours.json"")}"
+tools/stage5_2_2c_winnerdiff.py,40,read_bytes,main,"ab, bb = a_files[name].read_bytes(), b_files[name].read_bytes()"
+tools/stage5_2_2c_winnerdiff.py,40,read_bytes,main,"ab, bb = a_files[name].read_bytes(), b_files[name].read_bytes()"
+tools/stage5_2_2d_surface.py,108,mkdir,snapshot_preview,"tmp.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2d_surface.py,138,mkdir,main,"SCRATCH.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2d_surface.py,139,write_text,main,"LEDGER.write_text("""")"
+tools/stage5_2_2d_surface.py,169,mkdir,main,"scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2d_surface.py,94,loads,dlc_probe,"data = json.loads(DLC_RESULTS.read_text(encoding=""utf-8""))"
+tools/stage5_2_2d_surface.py,121,read_text,snapshot_preview,"b = base_out.read_text(encoding=""utf-8"", errors=""replace"")"
+tools/stage5_2_2d_surface.py,122,read_text,snapshot_preview,"c = cand_out.read_text(encoding=""utf-8"", errors=""replace"")"
+tools/stage5_2_2d_surface.py,252,open,main,"with open(LEDGER, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2d_surface.py,94,read_text,dlc_probe,"data = json.loads(DLC_RESULTS.read_text(encoding=""utf-8""))"
+tools/stage5_2_2d_surface.py,253,dumps,main,"f.write(json.dumps(rec, sort_keys=True) + ""\n"")"
+tools/stage5_2_2d_sweep.py,56,loads,fitting_scores,"reg = json.loads((_ROOT / ""tools"" / ""stage5_split_registry.json"").read_text())"
+tools/stage5_2_2d_sweep.py,61,write_text,write_scores,"Path(path).write_text(""\n"".join(stems) + ""\n"")"
+tools/stage5_2_2d_sweep.py,70,mkdir,main,"SCRATCH.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2d_sweep.py,71,mkdir,main,"A8_OUT.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2d_sweep.py,82,write_text,main,"LEDGER.write_text("""")  # fresh committed trade-curve ledger"
+tools/stage5_2_2d_sweep.py,56,read_text,fitting_scores,"reg = json.loads((_ROOT / ""tools"" / ""stage5_split_registry.json"").read_text())"
+tools/stage5_2_2d_sweep.py,128,open,main,"with open(LEDGER, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2d_sweep.py,129,dumps,main,"f.write(json.dumps(row, sort_keys=True) + ""\n"")"
+tools/stage5_2_2e_liveness.py,63,mkdir,main,"SCRATCH.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2e_liveness.py,64,mkdir,main,"LEDGER.parent.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2e_liveness.py,65,write_text,main,"LEDGER.write_text("""")   # fresh compact per-run ledger"
+tools/stage5_2_2e_liveness.py,56,glob,baseline_regions,"for bp in sorted((CORPUS / plower).glob(""*.ours.json"")):"
+tools/stage5_2_2e_liveness.py,80,mkdir,main,"off_root.mkdir(parents=True, exist_ok=True)"
+tools/stage5_2_2e_liveness.py,85,glob,main,"for op in sorted((off_root / plower).glob(""*.ours.json"")):"
+tools/stage5_2_2e_liveness.py,106,open,main,"with open(LEDGER, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_2_2e_liveness.py,107,dumps,main,"f.write(json.dumps(rec, sort_keys=True) + ""\n"")"
+tools/stage5_fit_driver.py,241,loads,split_scores_file,"split = json.loads((_ROOT / ""tools"" / ""stage5_split_registry.json"").read_text())"
+tools/stage5_fit_driver.py,244,write_text,split_scores_file,"p.write_text(""\n"".join(stems) + ""\n"")"
+tools/stage5_fit_driver.py,261,write_text,write_override,"Path(path).write_text(""\n"".join(lines) + ""\n"")"
+tools/stage5_fit_driver.py,288,loads,measure,"mapping = json.loads((Path(a8_out) / f""{preset.lower()}_mapping.json"").read_text())"
+tools/stage5_fit_driver.py,354,dumps,stable_row,"return json.dumps(row, sort_keys=True)"
+tools/stage5_fit_driver.py,431,mkdir,main,"ledger.parent.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,187,glob,wir_covered_stems,"for xml in sorted((_ROOT / ""tools"" / ""corpus"").glob(""*.xml"")):"
+tools/stage5_fit_driver.py,241,read_text,split_scores_file,"split = json.loads((_ROOT / ""tools"" / ""stage5_split_registry.json"").read_text())"
+tools/stage5_fit_driver.py,287,loads,measure,"summ = json.loads((Path(a8_out) / ""summary.json"").read_text())[preset.lower()]"
+tools/stage5_fit_driver.py,288,read_text,measure,"mapping = json.loads((Path(a8_out) / f""{preset.lower()}_mapping.json"").read_text())"
+tools/stage5_fit_driver.py,348,open,ledger_append,"with open(path, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_fit_driver.py,439,mkdir,main,"outp.parent.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,440,write_text,main,"outp.write_text(json.dumps({""strata"": strata, ""scores"": registry},"
+tools/stage5_fit_driver.py,452,mkdir,main,"scratch = Path(args.scratch); scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,470,mkdir,main,"scratch = Path(args.scratch); scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,475,mkdir,main,"outp = Path(args.out.replace(""<param>"", name)); outp.parent.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,553,mkdir,main,"scratch = Path(args.scratch); scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,557,mkdir,main,"outp = Path(args.out); outp.parent.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,612,mkdir,main,"scratch = Path(args.scratch); scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,621,loads,main,"split = json.loads((_ROOT / ""tools"" / ""stage5_split_registry.json"").read_text())"
+tools/stage5_fit_driver.py,624,write_text,main,"scores_file.write_text(""\n"".join(fit_stems) + ""\n"")"
+tools/stage5_fit_driver.py,642,mkdir,main,"scratch = Path(args.scratch); scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,655,mkdir,main,"scratch = Path(args.scratch); scratch.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,658,mkdir,main,"outp = Path(args.out); outp.parent.mkdir(parents=True, exist_ok=True)"
+tools/stage5_fit_driver.py,287,read_text,measure,"summ = json.loads((Path(a8_out) / ""summary.json"").read_text())[preset.lower()]"
+tools/stage5_fit_driver.py,440,dumps,main,"outp.write_text(json.dumps({""strata"": strata, ""scores"": registry},"
+tools/stage5_fit_driver.py,466,dumps,main,"print(json.dumps(row, indent=1))"
+tools/stage5_fit_driver.py,621,read_text,main,"split = json.loads((_ROOT / ""tools"" / ""stage5_split_registry.json"").read_text())"
+tools/stage5_fit_driver.py,349,dumps,ledger_append,"f.write(json.dumps(full, sort_keys=True) + ""\n"")"
+tools/stage5_fit_driver.py,499,open,eval_at,"with open(outp, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_fit_driver.py,576,open,main,"with open(outp, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_fit_driver.py,602,open,main,"with open(outp, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_fit_driver.py,671,open,main,"with open(outp, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_fit_driver.py,561,read_text,main,for ln in outp.read_text().splitlines():
+tools/stage5_fit_driver.py,563,loads,main,d = json.loads(ln)
+tools/stage5_fit_driver.py,661,read_text,main,for ln in outp.read_text().splitlines():
+tools/stage5_fit_driver.py,663,loads,main,"d = json.loads(ln); done.add((d[""param""], d[""dir""], d[""preset""]))"
+tools/stage5_fit_driver.py,701,open,main,"with open(outp, ""a"", encoding=""utf-8"") as f:"
+tools/stage5_fit_driver.py,500,dumps,eval_at,"f.write(json.dumps(rec, sort_keys=True) + ""\n"")"
+tools/stage5_fit_driver.py,577,dumps,main,"f.write(json.dumps({""record"": ""baseline"", ""carrier"": carrier,"
+tools/stage5_fit_driver.py,603,dumps,main,"f.write(json.dumps(rec, sort_keys=True) + ""\n"")"
+tools/stage5_fit_driver.py,672,dumps,main,"f.write(json.dumps({""param"": ""__baseline__"", ""dir"": ""-"", ""preset"": carrier,"
+tools/stage5_fit_driver.py,197,loads,score_mode,"dk = (json.loads(m21.read_text()).get(""detectedKey"") or """").lower()"
+tools/stage5_fit_driver.py,702,dumps,main,"f.write(json.dumps(rec, sort_keys=True) + ""\n"")"
+tools/stage5_fit_driver.py,197,read_text,score_mode,"dk = (json.loads(m21.read_text()).get(""detectedKey"") or """").lower()"
+tools/status_archive_sweep_check.py,43,open,read_disk,"with open(os.path.join(REPO_ROOT, rel), ""r"", encoding=""utf-8"") as fh:"
+tools/survey_1pc_dominant_slices.py,85,mkdir,run_one,"out.parent.mkdir(parents=True, exist_ok=True)"
+tools/survey_1pc_dominant_slices.py,283,mkdir,main,"OUT_ROOT.mkdir(parents=True, exist_ok=True)"
+tools/survey_1pc_dominant_slices.py,107,glob,discover_scores,"return sorted(ms3_dir.glob(""*.mscx""))"
+tools/survey_1pc_dominant_slices.py,143,open,analyze_dump,with open(dump_path) as f:
+tools/survey_1pc_dominant_slices.py,144,load,analyze_dump,d = json.load(f)
+tools/survey_iii_slash_correct_iter90.py,41,glob,main,"for ours_path in sorted(_CORPUS.glob(""*.ours.json"")):"
+tools/survey_pc8_flat_authored_bass.py,255,listdir,main,"files = sorted(f for f in os.listdir(CORPUS_DIR) if f.endswith("".ours.json""))"
+tools/survey_pc8_flat_authored_bass.py,275,open,main,"with open(path, ""r"") as f:"
+tools/survey_pc8_flat_authored_bass.py,276,load,main,data = json.load(f)
+tools/test_batch_analyze_regressions.py,34,open,run_batch_analyze,"with output_path.open(encoding=""utf-8"") as handle:"
+tools/test_batch_analyze_regressions.py,35,load,run_batch_analyze,return json.load(handle)
+tools/tests/test_cross_language_constants.py,50,read_text,_cpp_pref_default,"text = header.read_text(encoding=""utf-8"")"
+tools/tests/test_cross_language_constants.py,59,read_text,_cpp_int_constant,"text = header.read_text(encoding=""utf-8"")"
+tools/tests/test_cross_language_constants.py,69,read_text,_emitted_quality_strings,"text = _BATCH_ANALYZE_CPP.read_text(encoding=""utf-8"")"
+tools/tests/test_metric_primitives_l0l1.py,260,write_text,setUp,"(self.dir / ""probeA.ours.json"").write_text(_OURS_JSON, encoding=""utf-8"")"
+tools/tests/test_metric_primitives_l0l1.py,261,write_text,setUp,"(self.dir / ""probeB.ours.json"").write_text(_OURS_JSON, encoding=""utf-8"")"
+tools/tests/test_metric_primitives_l0l1.py,263,write_text,setUp,"self.wir.write_text(_WIR_TXT, encoding=""utf-8"")"
+tools/tests/test_metric_primitives_l0l1.py,452,read_text,test_producer_emits_the_expected_number_of_modes,"header = (_SRC_KEY_DIR / ""keymodeanalyzer.h"").read_text(encoding=""utf-8"")"
+tools/tests/test_metric_scripts.py,554,write_text,_write_ours,"p.write_text(body, encoding=""utf-8"")"
+tools/tests/test_metric_scripts.py,609,write_text,test_validate_rejects_contamination_by_overwrite,"(self.dir / ""bwv1.ours.json"").write_text("
+tools/tests/test_snapshot_sources.py,43,loads,_load_manifest,"return json.loads(_MANIFEST.read_text(encoding=""utf-8""))"
+tools/tests/test_snapshot_sources.py,43,read_text,_load_manifest,"return json.loads(_MANIFEST.read_text(encoding=""utf-8""))"
+tools/tests/test_snapshot_sources.py,39,read_bytes,_sha256,return hashlib.sha256(path.read_bytes()).hexdigest()
+tools/theta_fit.py,56,loads,_load_splits,"reg = json.loads(SPLIT_REGISTRY.read_text(encoding=""utf-8""))"
+tools/theta_fit.py,64,loads,_load_l4_map,"art = json.loads(p.read_text(encoding=""utf-8""))"
+tools/theta_fit.py,56,read_text,_load_splits,"reg = json.loads(SPLIT_REGISTRY.read_text(encoding=""utf-8""))"
+tools/theta_fit.py,64,read_text,_load_l4_map,"art = json.loads(p.read_text(encoding=""utf-8""))"
+tools/theta_fit.py,89,glob,collect_fb_fires,"for p in sorted(Path(fs_dir).glob(""*.ours.json"")):"
+tools/theta_fit.py,138,glob,collect_fa_mods,"for p in sorted(Path(fs_dir).glob(""*.ours.json"")):"
+tools/theta_fit.py,347,write_text,main,"Path(args.out).write_text(json.dumps(report, indent=1), encoding=""utf-8"")"
+tools/theta_fit.py,347,dumps,main,"Path(args.out).write_text(json.dumps(report, indent=1), encoding=""utf-8"")"
+tools/validate_slices_corpus.py,264,write_text,main,"Path(args.out).write_text(json.dumps(summary, indent=2, sort_keys=True),"
+tools/validate_slices_corpus.py,129,glob,main,"stems = sorted(corpus.glob(""*.xml""))"
+tools/validate_slices_corpus.py,264,dumps,main,"Path(args.out).write_text(json.dumps(summary, indent=2, sort_keys=True),"
+tools/validate_slices_corpus.py,93,loads,_run_one,parsed = json.loads(out)

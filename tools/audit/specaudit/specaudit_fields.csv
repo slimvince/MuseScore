@@ -1,0 +1,1264 @@
+file,line,type_owner,field_type,name,context
+src/composing/analysis/chord/chordanalyzer.h,261,ChordIdentity,double,score,double score = 0.0;                ///< Template match score (higher = better); ranking only.
+src/composing/analysis/chord/chordanalyzer.h,262,ChordIdentity,int,rootPc,int rootPc = 0;           ///< Root pitch class (0–11)
+src/composing/analysis/chord/chordanalyzer.h,263,ChordIdentity,int,rootTpc,int rootTpc = -1;         ///< Root TPC for enharmonic-correct naming; -1 = unknown
+src/composing/analysis/chord/chordanalyzer.h,264,ChordIdentity,int,bassPc,int bassPc = 0;           ///< Bass pitch class (0–11)
+src/composing/analysis/chord/chordanalyzer.h,265,ChordIdentity,int,bassTpc,int bassTpc = -1;         ///< Bass TPC for enharmonic-correct naming; -1 = unknown
+src/composing/analysis/chord/chordanalyzer.h,269,ChordIdentity,bool,naturalFifthPresent,bool naturalFifthPresent = false;
+src/composing/analysis/chord/chordanalyzer.h,270,ChordIdentity,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;
+src/composing/analysis/chord/chordanalyzer.h,271,ChordIdentity,int,tiePriority,int tiePriority = -1;     ///< Template index (E2c: used by applyHarmonicFunction
+src/composing/analysis/chord/chordanalyzer.h,273,ChordIdentity,uint32_t,extensions,uint32_t extensions = 0;  ///< Extension/alteration bitmask (see Extension enum)
+src/composing/analysis/chord/chordanalyzer.h,280,ChordIdentity,bool,isPedalPoint,bool isPedalPoint = false;
+src/composing/analysis/chord/chordanalyzer.h,281,ChordIdentity,int,pedalBassPc,int pedalBassPc = -1;  ///< Pedal bass pitch class; -1 when isPedalPoint is false
+src/composing/analysis/chord/chordanalyzer.h,288,ChordFunction,int,degree,int degree = -1;           ///< 0..6 when diatonic degree is known; -1 otherwise
+src/composing/analysis/chord/chordanalyzer.h,289,ChordFunction,bool,diatonicToKey,bool diatonicToKey = false;
+src/composing/analysis/chord/chordanalyzer.h,293,ChordFunction,int,keyTonicPc,int keyTonicPc = 0;
+src/composing/analysis/chord/chordanalyzer.h,294,ChordFunction,KeySigMode,keyMode,KeySigMode keyMode = KeySigMode::Ionian;
+src/composing/analysis/chord/chordanalyzer.h,300,ChordFunction,int,nextRootPc,int nextRootPc = -1;
+src/composing/analysis/chord/chordanalyzer.h,308,ChordAnalysisResult,ChordIdentity,identity,ChordIdentity identity;
+src/composing/analysis/chord/chordanalyzer.h,309,ChordAnalysisResult,ChordFunction,function,ChordFunction function;
+src/composing/analysis/chord/chordanalyzer.h,317,RawCandidate,double,score,double score;
+src/composing/analysis/chord/chordanalyzer.h,318,RawCandidate,double,appliedBassBonus,double appliedBassBonus;
+src/composing/analysis/chord/chordanalyzer.h,319,RawCandidate,int,rootPc,int rootPc;
+src/composing/analysis/chord/chordanalyzer.h,320,RawCandidate,ChordQuality,quality,ChordQuality quality;
+src/composing/analysis/chord/chordanalyzer.h,321,RawCandidate,int,tiePriority,int tiePriority;  // template index; lower = preferred on equal score
+src/composing/analysis/chord/chordanalyzer.h,322,RawCandidate,double,wDimDelta,double wDimDelta; // Iter 97a-v3 — w_dim bonus applied to score (for post-bonus quality guard)
+src/composing/analysis/chord/chordanalyzer.h,354,DiagnosticOracleCell,int,bassPc,int          bassPc           = -1;
+src/composing/analysis/chord/chordanalyzer.h,355,DiagnosticOracleCell,int,rootPc,int          rootPc           = 0;
+src/composing/analysis/chord/chordanalyzer.h,356,DiagnosticOracleCell,int,templateIdx,int          templateIdx      = 0;   ///< tiePriority (index into the template array)
+src/composing/analysis/chord/chordanalyzer.h,357,DiagnosticOracleCell,ChordQuality,quality,ChordQuality quality          = ChordQuality::Unknown;
+src/composing/analysis/chord/chordanalyzer.h,358,DiagnosticOracleCell,double,basisIndep,double       basisIndep       = 0.0; ///< vertical pitch evidence (no progression signal; Stage 3.3)
+src/composing/analysis/chord/chordanalyzer.h,359,DiagnosticOracleCell,double,basisDep,double       basisDep         = 0.0; ///< bass-dependent delta: nonBassAdjustment + appliedBassBonus
+src/composing/analysis/chord/chordanalyzer.h,361,DiagnosticOracleCell,double,complexityFactor,double       complexityFactor = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,362,DiagnosticOracleCell,double,augFactor,double       augFactor        = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,363,DiagnosticOracleCell,double,wCompleteBonus,double       wCompleteBonus   = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,364,DiagnosticOracleCell,double,appliedBassBonus,double       appliedBassBonus = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,367,DiagnosticOracleCell,double,verticalScore,double       verticalScore    = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,374,DiagnosticCompetitionCandidate,int,bassPc,int          bassPc       = -1;
+src/composing/analysis/chord/chordanalyzer.h,375,DiagnosticCompetitionCandidate,int,rootPc,int          rootPc       = 0;
+src/composing/analysis/chord/chordanalyzer.h,376,DiagnosticCompetitionCandidate,int,templateIdx,int          templateIdx  = 0;
+src/composing/analysis/chord/chordanalyzer.h,377,DiagnosticCompetitionCandidate,ChordQuality,quality,ChordQuality quality      = ChordQuality::Unknown;
+src/composing/analysis/chord/chordanalyzer.h,379,DiagnosticCompetitionCandidate,double,rootContinuityBonus,double       rootContinuityBonus           = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,381,DiagnosticCompetitionCandidate,double,rootContinuityBonusRaw,double       rootContinuityBonusRaw        = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,382,DiagnosticCompetitionCandidate,bool,rootContinuityWithheldByGateR,bool         rootContinuityWithheldByGateR = false;
+src/composing/analysis/chord/chordanalyzer.h,387,DiagnosticCompetitionCandidate,double,resolutionBonus,double       resolutionBonus      = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,388,DiagnosticCompetitionCandidate,double,inversionContextBonus,double       inversionContextBonus = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,389,DiagnosticCompetitionCandidate,double,wSeqBonus,double       wSeqBonus     = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,390,DiagnosticCompetitionCandidate,double,wDimBonus,double       wDimBonus     = 0.0;   ///< exact value the pipeline applied (RawCandidate::wDimDelta)
+src/composing/analysis/chord/chordanalyzer.h,391,DiagnosticCompetitionCandidate,double,stepInBonus,double       stepInBonus   = 0.0;   ///< potential w_stepIn (the surgical guard may suppress it)
+src/composing/analysis/chord/chordanalyzer.h,392,DiagnosticCompetitionCandidate,double,stepOutBonus,double       stepOutBonus  = 0.0;   ///< potential w_stepOut (the surgical guard may suppress it)
+src/composing/analysis/chord/chordanalyzer.h,394,DiagnosticCompetitionCandidate,double,competitionScore,double       competitionScore = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,400,DiagnosticPostGateTrail,bool,hasCompetitionWinner,bool         hasCompetitionWinner    = false;
+src/composing/analysis/chord/chordanalyzer.h,401,DiagnosticPostGateTrail,int,competitionWinnerRootPc,int          competitionWinnerRootPc  = -1;
+src/composing/analysis/chord/chordanalyzer.h,402,DiagnosticPostGateTrail,int,competitionWinnerBassPc,int          competitionWinnerBassPc  = -1;
+src/composing/analysis/chord/chordanalyzer.h,403,DiagnosticPostGateTrail,ChordQuality,competitionWinnerQuality,ChordQuality competitionWinnerQuality = ChordQuality::Unknown;
+src/composing/analysis/chord/chordanalyzer.h,404,DiagnosticPostGateTrail,double,competitionWinnerScore,double       competitionWinnerScore   = 0.0;
+src/composing/analysis/chord/chordanalyzer.h,405,DiagnosticPostGateTrail,bool,iter8691ChangedWinner,bool         iter8691ChangedWinner    = false;  ///< applyIter8691Pedal moved results.front()
+src/composing/analysis/chord/chordanalyzer.h,406,DiagnosticPostGateTrail,bool,gatesChangedWinner,bool         gatesChangedWinner       = false;  ///< applyPostScoringGates moved results.front()
+src/composing/analysis/chord/chordanalyzer.h,412,ChordAnalysisDiagnosticResult,int,bassPc,int                    bassPc      = -1;       ///< winner bass PC (production); -1 if no winner
+src/composing/analysis/chord/chordanalyzer.h,414,ChordAnalysisDiagnosticResult,int,distinctPcs,int                    distinctPcs = 0;        ///< distinct PCs with weight > 0.05
+src/composing/analysis/chord/chordanalyzer.h,415,ChordAnalysisDiagnosticResult,int,keyTonicPc,int                    keyTonicPc  = -1;
+src/composing/analysis/chord/chordanalyzer.h,418,ChordAnalysisDiagnosticResult,std::vector<DiagnosticOracleCell>,oracleCells,"std::vector<DiagnosticOracleCell>           oracleCells;  ///< ORACLE (all cells, score-sorted)"
+src/composing/analysis/chord/chordanalyzer.h,419,ChordAnalysisDiagnosticResult,std::vector<DiagnosticCompetitionCandidate>,competition,std::vector<DiagnosticCompetitionCandidate> competition;  ///< COMPETITION (winning bass group)
+src/composing/analysis/chord/chordanalyzer.h,420,ChordAnalysisDiagnosticResult,DiagnosticPostGateTrail,postGates,DiagnosticPostGateTrail                     postGates;     ///< POST-GATES trail
+src/composing/analysis/chord/chordanalyzer.h,421,ChordAnalysisDiagnosticResult,ChordAnalysisResult,finalWinner,ChordAnalysisResult                         finalWinner;   ///< production winner by construction
+src/composing/analysis/chord/chordanalyzer.h,422,ChordAnalysisDiagnosticResult,bool,hasWinner,bool                                        hasWinner = false;
+src/composing/analysis/chord/chordanalyzer.h,587,RawFanoutSummary,int,total,int total              = 0;  ///< all rawCandidates (uncapped winning-bass fan-out)
+src/composing/analysis/chord/chordanalyzer.h,588,RawFanoutSummary,int,aboveThreshold,int aboveThreshold     = 0;  ///< rawCandidates with score >= gateCtx.threshold (pre-cap ranked set)
+src/composing/analysis/chord/chordanalyzer.h,589,RawFanoutSummary,int,distinctRootsTotal,int distinctRootsTotal = 0;  ///< distinct rootPc across all rawCandidates
+src/composing/analysis/chord/chordanalyzer.h,590,RawFanoutSummary,int,distinctRootsAbove,int distinctRootsAbove = 0;  ///< distinct rootPc across the above-threshold set
+src/composing/analysis/chord/chordanalyzer.h,618,BuildChordResultContext,"const std::array<double, 12>&",pcWeight,"const std::array<double, 12>& pcWeight;"
+src/composing/analysis/chord/chordanalyzer.h,619,BuildChordResultContext,"const std::array<int, 12>&",tpcForPc,"const std::array<int, 12>&    tpcForPc;"
+src/composing/analysis/chord/chordanalyzer.h,620,BuildChordResultContext,int,bassPc,int                           bassPc;
+src/composing/analysis/chord/chordanalyzer.h,621,BuildChordResultContext,int,bassTpc,int                           bassTpc;
+src/composing/analysis/chord/chordanalyzer.h,622,BuildChordResultContext,int,keyTonicPc,int                           keyTonicPc;
+src/composing/analysis/chord/chordanalyzer.h,623,BuildChordResultContext,KeySigMode,keyMode,KeySigMode                    keyMode;
+src/composing/analysis/chord/chordanalyzer.h,624,BuildChordResultContext,"const std::array<int, 7>&",scale,"const std::array<int, 7>&     scale;"
+src/composing/analysis/chord/chordanalyzer.h,629,BuildChordResultContext,int,keySignatureFifths,int                           keySignatureFifths;
+src/composing/analysis/chord/chordanalyzer.h,660,PromotionTarget,int,rootPc,int          rootPc  = -1;
+src/composing/analysis/chord/chordanalyzer.h,661,PromotionTarget,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;
+src/composing/analysis/chord/chordanalyzer.h,687,ChordExtensionInfo,uint32_t,extensions,uint32_t extensions = 0;          ///< Extension/alteration bitmask (see Extension enum)
+src/composing/analysis/chord/chordanalyzer.h,688,ChordExtensionInfo,bool,naturalFifthPresent,bool     naturalFifthPresent = false;  ///< P5 above root sounding (It+6 vs Ger+6 discriminator)
+src/composing/analysis/chord/chordanalyzer.h,821,Options,NoteSpelling,spelling,NoteSpelling spelling = NoteSpelling::Standard;
+src/composing/analysis/chord/chordanalyzer.h,845,ClosePositionVoicing,int,bassPitch,int bassPitch = -1;                  ///< Root MIDI pitch in C2–C3 range (-1 = empty)
+src/composing/analysis/chord/chordanalyzer.h,846,ClosePositionVoicing,std::vector<int>,treblePitches,std::vector<int> treblePitches;      ///< Upper chord tones in C4–C5 close position
+src/composing/analysis/chord/chordslicedecoder.h,165,ChordSliceDecoderPreferences,int,contextSlices,int contextSlices = 1;
+src/composing/analysis/chord/chordslicedecoder.h,169,ChordSliceDecoderPreferences,int,topK,int topK = 6;
+src/composing/analysis/chord/chordslicedecoder.h,174,ChordSliceDecoderPreferences,double,uncertaintyMargin,double uncertaintyMargin = 0.5;
+src/composing/analysis/chord/chordslicedecoder.h,182,ChordSliceDecoderPreferences,int,minDistinctPcs,int minDistinctPcs = 1;
+src/composing/analysis/chord/chordslicedecoder.h,196,ChordSliceDecoderPreferences,int,maxContextSlices,int maxContextSlices = 3;
+src/composing/analysis/chord/chordslicedecoder.h,199,ChordSliceDecoderPreferences,int,minHarmonyPcs,int minHarmonyPcs = 3;
+src/composing/analysis/chord/chordslicedecoder.h,215,ChordSliceDecoderPreferences,bool,enableMembership,bool enableMembership = true;
+src/composing/analysis/chord/chordslicedecoder.h,219,ChordSliceDecoderPreferences,bool,twoPass,bool twoPass = true;
+src/composing/analysis/chord/chordslicedecoder.h,227,ChordSliceDecoderPreferences,double,membershipSalienceThreshold,double membershipSalienceThreshold = 0.55;
+src/composing/analysis/chord/chordslicedecoder.h,230,ChordSliceDecoderPreferences,double,membershipReferenceDurationQn,double membershipReferenceDurationQn = 1.0;
+src/composing/analysis/chord/chordslicedecoder.h,238,ChordSliceDecoderPreferences,double,membershipPenaltyWeight,double membershipPenaltyWeight = 0.6;
+src/composing/analysis/chord/chordslicedecoder.h,242,ChordSliceDecoderPreferences,int,stepwiseGapToleranceTicks,int stepwiseGapToleranceTicks = 0;
+src/composing/analysis/chord/chordslicedecoder.h,256,ChordSliceDecoderPreferences,bool,enableCommitDecision,bool enableCommitDecision = true;
+src/composing/analysis/chord/chordslicedecoder.h,263,ChordSliceDecoderPreferences,int,sufficiencyChordTones,int sufficiencyChordTones = 3;
+src/composing/analysis/chord/chordslicedecoder.h,283,ChordSliceDecoderPreferences,bool,enableSpellingPin,bool enableSpellingPin = true;
+src/composing/analysis/chord/chordslicedecoder.h,303,ChordSliceDecoderPreferences,bool,enableEdgeExtension,bool enableEdgeExtension = false;
+src/composing/analysis/chord/chordslicedecoder.h,308,ChordSliceDecoderPreferences,int,maxEdgeExtendSteps,int maxEdgeExtendSteps = 4;
+src/composing/analysis/chord/chordslicedecoder.h,314,ChordSliceDecoderPreferences,int,edgeExtendIncrementSlices,int edgeExtendIncrementSlices = 1;
+src/composing/analysis/chord/chordslicedecoder.h,329,ChordSliceCandidate,int,rootPc,int rootPc = -1;
+src/composing/analysis/chord/chordslicedecoder.h,330,ChordSliceCandidate,int,rootTpc,int rootTpc = -1;
+src/composing/analysis/chord/chordslicedecoder.h,331,ChordSliceCandidate,int,bassPc,int bassPc = -1;
+src/composing/analysis/chord/chordslicedecoder.h,332,ChordSliceCandidate,int,bassTpc,int bassTpc = -1;
+src/composing/analysis/chord/chordslicedecoder.h,333,ChordSliceCandidate,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;
+src/composing/analysis/chord/chordslicedecoder.h,334,ChordSliceCandidate,int,tiePriority,int tiePriority = -1;
+src/composing/analysis/chord/chordslicedecoder.h,335,ChordSliceCandidate,double,score,double score = 0.0;
+src/composing/analysis/chord/chordslicedecoder.h,349,ChordSliceCandidate,uint32_t,extensions,uint32_t extensions = 0;          ///< ChordIdentity.extensions bitmask (see chord Extension enum)
+src/composing/analysis/chord/chordslicedecoder.h,350,ChordSliceCandidate,bool,naturalFifthPresent,bool naturalFifthPresent = false; ///< P5 above root sounding (It+6 vs Ger+6)
+src/composing/analysis/chord/chordslicedecoder.h,351,ChordSliceCandidate,bool,extensionsKnown,bool extensionsKnown = false;     ///< true = extensions/naturalFifthPresent are a real extraction
+src/composing/analysis/chord/chordslicedecoder.h,405,SliceConfidence,double,margin,double margin = 0.0;                ///< raw margin to the best DIFFERENT reading (== SliceChord.confidence)
+src/composing/analysis/chord/chordslicedecoder.h,406,SliceConfidence,double,sufficiency,"double sufficiency = 0.0;           ///< present / required template tones of the chosen chord, [0,1]"
+src/composing/analysis/chord/chordslicedecoder.h,407,SliceConfidence,double,membershipCleanliness,"double membershipCleanliness = 1.0; ///< chord-tone fraction of the focal pitch classes, [0,1]"
+src/composing/analysis/chord/chordslicedecoder.h,408,SliceConfidence,double,composite,"double composite = 0.0;             ///< combined certainty [0,1] = min(marginCertainty, sufficiency, cleanliness)"
+src/composing/analysis/chord/chordslicedecoder.h,418,OpenQuestionLabel,OpenQuestion,question,OpenQuestion question = OpenQuestion::None;
+src/composing/analysis/chord/chordslicedecoder.h,419,OpenQuestionLabel,AmbiguityKind,ambiguity,AmbiguityKind ambiguity = AmbiguityKind::None;
+src/composing/analysis/chord/chordslicedecoder.h,420,OpenQuestionLabel,ChordSliceCandidate,readingA,ChordSliceCandidate readingA;     ///< the chosen / top reading (valid when question != None)
+src/composing/analysis/chord/chordslicedecoder.h,421,OpenQuestionLabel,ChordSliceCandidate,readingB,ChordSliceCandidate readingB;     ///< the best DIFFERENT competing reading (valid when hasReadingB)
+src/composing/analysis/chord/chordslicedecoder.h,422,OpenQuestionLabel,bool,hasReadingB,bool hasReadingB = false;         ///< false when no different reading exists (e.g. an empty/insufficient slice)
+src/composing/analysis/chord/chordslicedecoder.h,423,OpenQuestionLabel,int,contestedPc,int contestedPc = -1;             ///< NoteMembership: the contested pc (else -1; reserved this increment)
+src/composing/analysis/chord/chordslicedecoder.h,428,SliceChord,int,sliceIndex,int sliceIndex = 0;                            ///< index into the slice vector
+src/composing/analysis/chord/chordslicedecoder.h,429,SliceChord,bool,hasChord,bool hasChord = false;                         ///< false = no committed chord (empty/sub-gate slice OR an abstain)
+src/composing/analysis/chord/chordslicedecoder.h,430,SliceChord,ChordSliceCandidate,chosen,ChordSliceCandidate chosen;                    ///< the decided chord (root + quality + bass/inversion); on Inherit = the prevailing chord
+src/composing/analysis/chord/chordslicedecoder.h,431,SliceChord,std::vector<ChordSliceCandidate>,alternatives,"std::vector<ChordSliceCandidate> alternatives; ///< other distinct chords, ranked (∪ prevailing)"
+src/composing/analysis/chord/chordslicedecoder.h,432,SliceChord,double,confidence,"double confidence = 0.0;                       ///< margin to the best DIFFERENT (root,quality) chord"
+src/composing/analysis/chord/chordslicedecoder.h,433,SliceChord,bool,uncertain,bool uncertain = false;                        ///< confidence < uncertaintyMargin (the margin cue feeding the decision)
+src/composing/analysis/chord/chordslicedecoder.h,434,SliceChord,SliceDecision,decision,SliceDecision decision = SliceDecision::Commit; ///< G1: commit / inherit / abstain (see applyCommitDecision)
+src/composing/analysis/chord/chordslicedecoder.h,440,SliceChord,SliceConfidence,confidenceModel,SliceConfidence confidenceModel;               ///< G6 composite confidence (margin + sufficiency + cleanliness)
+src/composing/analysis/chord/chordslicedecoder.h,441,SliceChord,OpenQuestionLabel,openQuestion,OpenQuestionLabel openQuestion;                ///< G6 named open question + the two competing readings (on abstain)
+src/composing/analysis/chord/chordslicedecoder.h,452,SliceChord,std::vector<int>,chordTonePcs,std::vector<int> chordTonePcs;                 ///< focal pcs the chosen chord explains
+src/composing/analysis/chord/chordslicedecoder.h,453,SliceChord,std::vector<int>,nonChordTonePcs,std::vector<int> nonChordTonePcs;              ///< focal pcs called non-chord tones
+src/composing/analysis/chord/chordslicedecoder.h,459,SliceChord,bool,clippedBySelectionEdge,bool clippedBySelectionEdge = false;   ///< the focal window truncated at the LOADED (non-score) edge
+src/composing/analysis/chord/chordslicedecoder.h,460,SliceChord,bool,cueDenied,bool cueDenied = false;                ///< a decision-relevant edge-extension request was REFUSED (hard bound)
+src/composing/analysis/chord/chordslicedecoder.h,471,FocalNote,int,pitch,int pitch = 0;             ///< ppitch
+src/composing/analysis/chord/chordslicedecoder.h,472,FocalNote,int,tpc,int tpc = -1;              ///< notated spelling (line-of-fifths tpc; -1 = not provided) — the
+src/composing/analysis/chord/chordslicedecoder.h,475,FocalNote,int,onset,int onset = 0;             ///< tie-resolved onset tick
+src/composing/analysis/chord/chordslicedecoder.h,476,FocalNote,int,release,int release = 0;           ///< tie-resolved release tick
+src/composing/analysis/chord/chordslicedecoder.h,477,FocalNote,int,voice,int voice = 0;             ///< voice (the stepwise test is per-voice / melodic)
+src/composing/analysis/chord/chordslicedecoder.h,478,FocalNote,double,metricWeight,"double metricWeight = 1.0; ///< normalised beat weight at onset [0.5,1.0]"
+src/composing/analysis/chord/chordslicedecoder.h,479,FocalNote,double,durationQn,double durationQn = 0.0;   ///< sounding duration in quarter notes
+src/composing/analysis/chord/chordslicedecoder.h,486,MembershipResult,std::vector<int>,chordTonePcs,std::vector<int> chordTonePcs;
+src/composing/analysis/chord/chordslicedecoder.h,487,MembershipResult,std::vector<int>,nonChordTonePcs,std::vector<int> nonChordTonePcs;
+src/composing/analysis/chord/chordslicedecoder.h,501,MembershipResult,double,implausibilityPenalty,double implausibilityPenalty = 0.0;
+src/composing/analysis/chord/keycollectionprobe.h,79,Counters,unsigned long long,sparseRefineEntries,unsigned long long sparseRefineEntries = 0;
+src/composing/analysis/chord/keycollectionprobe.h,83,Counters,unsigned long long,sparseGuardShapeMatched,unsigned long long sparseGuardShapeMatched = 0;
+src/composing/analysis/chord/keycollectionprobe.h,86,Counters,unsigned long long,sparseAeolianGuardFires,unsigned long long sparseAeolianGuardFires = 0;
+src/composing/analysis/chord/keycollectionprobe.h,90,Counters,unsigned long long,analyzeChordCalls,unsigned long long analyzeChordCalls = 0;                ///< every analyzeChord entry
+src/composing/analysis/chord/keycollectionprobe.h,91,Counters,unsigned long long,analyzeChordCallsAltered,unsigned long long analyzeChordCallsAltered = 0;
+src/composing/analysis/chord/keycollectionprobe.h,92,Counters,unsigned long long,analyzeChordCallsAlteredDomBB7,unsigned long long analyzeChordCallsAlteredDomBB7 = 0;
+src/composing/analysis/chord/keycollectionprobe.h,93,Counters,unsigned long long,regionCommitCalls,unsigned long long regionCommitCalls = 0;                ///< regionanalyzer's committing call
+src/composing/analysis/chord/keycollectionprobe.h,94,Counters,unsigned long long,regionCommitCallsAltered,unsigned long long regionCommitCallsAltered = 0;
+src/composing/analysis/chord/keycollectionprobe.h,95,Counters,unsigned long long,regionCommitCallsAlteredDomBB7,unsigned long long regionCommitCallsAlteredDomBB7 = 0;
+src/composing/analysis/chord/keycollectionprobe.h,96,Counters,unsigned long long,decoderWindowCalls,unsigned long long decoderWindowCalls = 0;               ///< ChordSliceDecoder's slice window
+src/composing/analysis/chord/keycollectionprobe.h,97,Counters,unsigned long long,decoderWindowCallsAltered,unsigned long long decoderWindowCallsAltered = 0;
+src/composing/analysis/chord/keycollectionprobe.h,98,Counters,unsigned long long,decoderWindowCallsAlteredDomBB7,unsigned long long decoderWindowCallsAlteredDomBB7 = 0;
+src/composing/analysis/chord/keycollectionprobe.h,102,Counters,unsigned long long,diatonicFlagTests,unsigned long long diatonicFlagTests = 0;
+src/composing/analysis/chord/keycollectionprobe.h,104,Counters,unsigned long long,diatonicFlagDiffers,unsigned long long diatonicFlagDiffers = 0;
+src/composing/analysis/chord/keycollectionprobe.h,108,Counters,unsigned long long,gateIDiatonicTests,unsigned long long gateIDiatonicTests = 0;
+src/composing/analysis/chord/keycollectionprobe.h,110,Counters,unsigned long long,gateIDiatonicDiffers,unsigned long long gateIDiatonicDiffers = 0;
+src/composing/analysis/chord/keycollectionprobe.h,112,Counters,unsigned long long,gateISwapDiffers,unsigned long long gateISwapDiffers = 0;
+src/composing/analysis/chord/keycollectionprobe.h,115,Counters,unsigned long long,gateLDiatonicTests,unsigned long long gateLDiatonicTests = 0;
+src/composing/analysis/chord/keycollectionprobe.h,116,Counters,unsigned long long,gateLDiatonicDiffers,unsigned long long gateLDiatonicDiffers = 0;
+src/composing/analysis/chord/keycollectionprobe.h,117,Counters,unsigned long long,gateLSwapDiffers,unsigned long long gateLSwapDiffers = 0;
+src/composing/analysis/chord/keycollectionprobe.h,121,Counters,unsigned long long,gateGEFires,unsigned long long gateGEFires = 0;
+src/composing/analysis/chord/keycollectionprobe.h,123,Counters,unsigned long long,tonicPriorEntries,unsigned long long tonicPriorEntries = 0;
+src/composing/analysis/chord/keycollectionprobe.h,125,Counters,unsigned long long,tonicPriorApplied,unsigned long long tonicPriorApplied = 0;
+src/composing/analysis/decode/chordpathdecoder.h,70,ChordPathNode,ChordAnalysisResult,committed,ChordAnalysisResult              committed;              ///< gate-corrected committed identity
+src/composing/analysis/decode/chordpathdecoder.h,71,ChordPathNode,std::vector<ChordAnalysisResult>,alternatives,std::vector<ChordAnalysisResult> alternatives;          ///< emitted alternatives (results[1..])
+src/composing/analysis/decode/chordpathdecoder.h,72,ChordPathNode,double,winnerScore,double                           winnerScore  = 0.0;     ///< committed winner's competition score
+src/composing/analysis/decode/chordpathdecoder.h,73,ChordPathNode,double,winnerMargin,double                           winnerMargin = -1.0;    ///< score gap to runner-up; -1 if none
+src/composing/analysis/engravingbridge/phraseboundaryview.h,85,PhraseBoundaryParams,double,wGap,double wGap        = 0.50;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,86,PhraseBoundaryParams,double,wInterOnset,double wInterOnset = 0.30;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,87,PhraseBoundaryParams,double,wPitch,double wPitch      = 0.20;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,91,PhraseBoundaryParams,double,k,double k = 1.0;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,97,PhraseBoundaryParams,int,tauTicks,int tauTicks = 0;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,103,PhraseBoundaryParams,double,coincidenceWeight,double coincidenceWeight = 0.0;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,107,PhraseBoundaryParams,int,minSilenceTicks,int minSilenceTicks = 240;   // eighth note at 480 ticks / quarter
+src/composing/analysis/engravingbridge/phraseboundaryview.h,114,PhraseBoundaryParams,double,spikeCeilingFactor,double spikeCeilingFactor = 1.5;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,123,VoiceBoundaryProfile,int,staff,int              staff = 0;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,124,VoiceBoundaryProfile,int,voice,int              voice = 0;
+src/composing/analysis/engravingbridge/phraseboundaryview.h,125,VoiceBoundaryProfile,std::vector<int>,onsets,"std::vector<int>    onsets;    ///< the voice's event onsets (ascending), one per sampled point"
+src/composing/analysis/engravingbridge/phraseboundaryview.h,126,VoiceBoundaryProfile,std::vector<double>,strength,std::vector<double> strength;  ///< per-onset combined surface strength (parallel to onsets)
+src/composing/analysis/engravingbridge/phraseboundaryview.h,133,PhraseBoundaryProfile,std::vector<VoiceBoundaryProfile>,perVoice,std::vector<VoiceBoundaryProfile> perVoice;   ///< §4.3 per-eligible-voice profiles
+src/composing/analysis/engravingbridge/phraseboundaryview.h,134,PhraseBoundaryProfile,std::vector<int>,textureTicks,"std::vector<int>    textureTicks;             ///< §4.3/§4.4 texture grid ticks (ascending, unique)"
+src/composing/analysis/engravingbridge/phraseboundaryview.h,135,PhraseBoundaryProfile,std::vector<double>,textureStrength,std::vector<double> textureStrength;          ///< texture combined strength incl. marker spikes (parallel)
+src/composing/analysis/engravingbridge/phraseboundaryview.h,136,PhraseBoundaryProfile,std::set<int>,pickedTicks,std::set<int>       pickedTicks;              ///< §4.4 peak-picked phrase-boundary ticks
+src/composing/analysis/engravingbridge/regiontonecollector.h,249,SpanWindowWeights,double,decayRate,double decayRate         = 0.7;  ///< == scoreharvest DECAY_RATE
+src/composing/analysis/engravingbridge/regiontonecollector.h,250,SpanWindowWeights,double,lookaheadWeight,double lookaheadWeight   = 0.5;  ///< == scoreharvest LOOKAHEAD_WEIGHT
+src/composing/analysis/engravingbridge/regiontonecollector.h,251,SpanWindowWeights,double,beatsPerDecayUnit,double beatsPerDecayUnit = 4.0;  ///< beats per time-decay unit (one 4/4 measure)
+src/composing/analysis/engravingbridge/spellingview.h,100,SpanSpelling,int,count,int    count        = 0;    ///< number of valid (tpcIsValid) spellings aggregated
+src/composing/analysis/engravingbridge/spellingview.h,101,SpanSpelling,double,lofCentroid,double lofCentroid  = 0.0;  ///< mean line-of-fifths position over the valid spellings (0.0 if count == 0)
+src/composing/analysis/engravingbridge/spellingview.h,102,SpanSpelling,int,sharpCount,int    sharpCount   = 0;    ///< valid spellings on the sharp side (line-of-fifths > 0)
+src/composing/analysis/engravingbridge/spellingview.h,103,SpanSpelling,int,flatCount,int    flatCount    = 0;    ///< valid spellings on the flat side (line-of-fifths < 0)
+src/composing/analysis/engravingbridge/spellingview.h,104,SpanSpelling,int,naturalCount,int    naturalCount = 0;    ///< valid spellings at C (line-of-fifths == 0)
+src/composing/analysis/function/forwardoverride.h,81,ForwardOverrideParams,double,baseBar,double baseBar         = 1.0;  ///< contradiction strength required at zero earlier-confidence
+src/composing/analysis/function/forwardoverride.h,82,ForwardOverrideParams,double,confidenceScale,"double confidenceScale = 1.0;  ///< extra bar per unit of earlier-layer confidence [0,1]"
+src/composing/analysis/function/forwardoverride.h,152,OnePassClosure,std::set<int>,m_closed,std::set<int> m_closed;        ///< the closed-decision ids (grows-only within a pass)
+src/composing/analysis/function/forwardoverride.h,153,OnePassClosure,bool,m_recomputing,bool m_recomputing = false;    ///< true during an active forwardRecompute sweep (no nesting)
+src/composing/analysis/function/functioncadence.h,125,CadenceVoiceNote,int,voice,int voice = 0;   ///< voice id (the resolution is tested per voice / melodically)
+src/composing/analysis/function/functioncadence.h,126,CadenceVoiceNote,int,pitch,int pitch = 0;   ///< MIDI pitch (ppitch)
+src/composing/analysis/function/functioncadence.h,137,CadenceEvent,int,rootPc,int rootPc = -1;                              ///< committed root pitch class (0–11); -1 = none
+src/composing/analysis/function/functioncadence.h,138,CadenceEvent,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown; ///< committed chord quality
+src/composing/analysis/function/functioncadence.h,139,CadenceEvent,int,bassPc,int bassPc = -1;                              ///< committed bass pitch class (0–11); -1 = none
+src/composing/analysis/function/functioncadence.h,141,CadenceEvent,std::vector<CadenceVoiceNote>,notes,"std::vector<CadenceVoiceNote> notes;          ///< the event's sounding notes, per voice"
+src/composing/analysis/function/functioncadence.h,143,CadenceEvent,double,metricWeight,"double metricWeight = 1.0;   ///< §3 metric weight of the event's onset [0.5,1.0]; higher = stronger"
+src/composing/analysis/function/functioncadence.h,144,CadenceEvent,int,startTick,int startTick = 0;           ///< event start tick (raw integer)
+src/composing/analysis/function/functioncadence.h,145,CadenceEvent,int,endTick,"int endTick = 0;             ///< event end tick, exclusive"
+src/composing/analysis/function/functioncadence.h,151,CadenceEvent,bool,endsPhrase,bool endsPhrase = false;
+src/composing/analysis/function/functioncadence.h,154,CadenceEvent,bool,isFinalBar,bool isFinalBar = false;
+src/composing/analysis/function/functioncadence.h,171,FunctionalCadence,FunctionalCadenceType,type,FunctionalCadenceType type = FunctionalCadenceType::None;
+src/composing/analysis/function/functioncadence.h,172,FunctionalCadence,int,approachTick,int approachTick = -1;       ///< startTick of the approach (dominant / pre-dominant) event
+src/composing/analysis/function/functioncadence.h,173,FunctionalCadence,int,arrivalTick,int arrivalTick = -1;        ///< startTick of the arrival event
+src/composing/analysis/function/functioncadence.h,175,FunctionalCadence,int,tonicPc,"int tonicPc = -1;            ///< the TONIC this cadence votes for (key-agnostic — derived, not read)"
+src/composing/analysis/function/functioncadence.h,176,FunctionalCadence,bool,minorMode,bool minorMode = false;      ///< the cadential tonic's mode (best-effort from the arrival/pre-dominant)
+src/composing/analysis/function/functioncadence.h,178,FunctionalCadence,double,tonicVote,double tonicVote = 0.0;      ///< the §5.2 weighted tonic vote (firewall seeds; direction fixed)
+src/composing/analysis/function/functioncadence.h,181,FunctionalCadence,bool,bassFiveToOne,bool bassFiveToOne = false;       ///< the bass moves scale-degree 5̂→1̂ (root-position cadential bass)
+src/composing/analysis/function/functioncadence.h,182,FunctionalCadence,bool,leadingToneResolves,bool leadingToneResolves = false; ///< the 7̂→1̂ same-voice resolution event fired across the boundary
+src/composing/analysis/function/functioncadence.h,183,FunctionalCadence,bool,genuineDominant,bool genuineDominant = false;     ///< the dominant carries a seventh or a resolving tritone
+src/composing/analysis/function/functioncadence.h,184,FunctionalCadence,bool,sixFourCollapsed,bool sixFourCollapsed = false;    ///< a cadential six-four was collapsed into this dominant approach
+src/composing/analysis/function/functioncadence.h,195,FunctionCadenceParams,double,wBase,double wBase            = 1.0;   ///< every admitted cadence
+src/composing/analysis/function/functioncadence.h,196,FunctionCadenceParams,double,wBassFiveToOne,double wBassFiveToOne   = 1.0;   ///< evidence: bass 5̂→1̂
+src/composing/analysis/function/functioncadence.h,197,FunctionCadenceParams,double,wLeadingTone,double wLeadingTone     = 1.0;   ///< evidence: leading-tone resolution
+src/composing/analysis/function/functioncadence.h,198,FunctionCadenceParams,double,wSeventh,double wSeventh         = 1.0;   ///< evidence: genuine dominant (seventh / resolving tritone)
+src/composing/analysis/function/functioncadence.h,199,FunctionCadenceParams,double,wMetric,"double wMetric          = 1.0;   ///< salience: multiplied by the event metric weight [0.5,1.0]"
+src/composing/analysis/function/functioncadence.h,200,FunctionCadenceParams,double,wPhraseBoundary,double wPhraseBoundary  = 2.0;   ///< salience: fermata / section end (the structural primary)
+src/composing/analysis/function/functioncadence.h,201,FunctionCadenceParams,double,wFinalBar,double wFinalBar        = 1.0;   ///< salience: the final bar
+src/composing/analysis/function/functioncadence.h,203,FunctionCadenceParams,double,discountHalf,double discountHalf     = 0.5;   ///< half is the weakest reading — held lower by rule
+src/composing/analysis/function/functioncadence.h,204,FunctionCadenceParams,double,discountPlagal,double discountPlagal   = 0.5;   ///< plagal is a possible post-cadential prolongation — lower by rule
+src/composing/analysis/function/functioncadence.h,205,FunctionCadenceParams,double,discountEvaded,double discountEvaded   = 0.5;   ///< evaded — lower by rule
+src/composing/analysis/function/functionmodulation.h,111,ModulationParams,double,baseChangeCost,double baseChangeCost   = 1.0;  ///< the cost to commit a key change at zero persistence evidence
+src/composing/analysis/function/functionmodulation.h,112,ModulationParams,double,wDuration,double wDuration        = 1.0;  ///< evidence per whole-note of cadence-confirmed candidate-area duration
+src/composing/analysis/function/functionmodulation.h,113,ModulationParams,double,wCadentialWeight,double wCadentialWeight = 1.0;  ///< evidence per unit of accumulated §5.2 cadential vote inside the area
+src/composing/analysis/function/functionmodulation.h,114,ModulationParams,double,wSpelling,"double wSpelling        = 0.5;  ///< §5.3 notated-spelling support (function-gated), SOFT — one input to (b)"
+src/composing/analysis/function/functionmodulation.h,117,ModulationParams,ForwardOverrideParams,override,ForwardOverrideParams override; ///< the cadence-strength-vs-key-confidence bar (firewall seeds)
+src/composing/analysis/function/functionmodulation.h,137,ModulationDecision,int,startTick,int startTick = 0;
+src/composing/analysis/function/functionmodulation.h,138,ModulationDecision,int,endTick,int endTick = 0;
+src/composing/analysis/function/functionmodulation.h,139,ModulationDecision,int,tonicPc,int tonicPc = -1;
+src/composing/analysis/function/functionmodulation.h,140,ModulationDecision,bool,minorMode,bool minorMode = false;
+src/composing/analysis/function/functionmodulation.h,142,ModulationDecision,bool,isHomeKey,bool isHomeKey = false;            ///< the span agrees with the key-agnostic home anchor (never a modulation)
+src/composing/analysis/function/functionmodulation.h,143,ModulationDecision,bool,cadenceConfirmed,bool cadenceConfirmed = false;     ///< §5.3 (a): a §5.2 cadence in the candidate key confirms it (necessary)
+src/composing/analysis/function/functionmodulation.h,144,ModulationDecision,int,confirmingCadenceCount,int  confirmingCadenceCount = 0;   ///< §5.2 cadences (any authentic/half) to this tonic inside the span
+src/composing/analysis/function/functionmodulation.h,145,ModulationDecision,double,cadentialWeight,double cadentialWeight = 0.0;      ///< §5.3 (b): the summed §5.2 tonic-votes of those cadences
+src/composing/analysis/function/functionmodulation.h,146,ModulationDecision,double,durationWholeNotes,double durationWholeNotes = 0.0;   ///< §5.3 (b): the candidate area's duration in whole notes
+src/composing/analysis/function/functionmodulation.h,147,ModulationDecision,bool,spellingSupport,bool spellingSupport = false;      ///< §5.3: the function-gated notated-spelling key signal (soft input to b)
+src/composing/analysis/function/functionmodulation.h,149,ModulationDecision,double,persistenceEvidence,double persistenceEvidence = 0.0;  ///< §5.3 (b): wDuration·dur + wCadentialWeight·weight + wSpelling·spelling
+src/composing/analysis/function/functionmodulation.h,150,ModulationDecision,double,changeCost,double changeCost = 0.0;           ///< §5.3 (b): the change-cost the evidence is tested against (baseChangeCost)
+src/composing/analysis/function/functionmodulation.h,152,ModulationDecision,bool,isModulation,bool isModulation = false;         ///< the §5.3 verdict — false ⇒ TONICIZATION (the default; break-even tonicizes)
+src/composing/analysis/function/functionmodulation.h,190,ModulationRecomputeResult,bool,fired,bool fired = false;        ///< the §8 override fired (the modulation overturned the *confident* home key)
+src/composing/analysis/function/functionmodulation.h,191,ModulationRecomputeResult,int,slicesReread,int slicesReread = 0;      ///< forwardRecompute's count (0 if not fired; -1 if the sweep was refused)
+src/composing/analysis/function/functionmodulation.h,192,ModulationRecomputeResult,int,newTonicPc,int newTonicPc = -1;       ///< the committed new local tonic (when fired)
+src/composing/analysis/function/functionmodulation.h,193,ModulationRecomputeResult,bool,newMinorMode,bool newMinorMode = false; ///< the committed new local mode (when fired)
+src/composing/analysis/function/functionoutput.h,86,FunctionConfidence,double,cadenceVoteWeight,double cadenceVoteWeight = 0.0;       ///< §5.2: the tonic-vote of the cadence anchoring this unit (0 if none)
+src/composing/analysis/function/functionoutput.h,87,FunctionConfidence,double,licensedProgressionFit,double licensedProgressionFit = 0.0;  ///< §5.0: 1.0 when the motion INTO this unit is a licensed progression
+src/composing/analysis/function/functionoutput.h,88,FunctionConfidence,double,nextBestMargin,double nextBestMargin = 0.0;          ///< §5.5: the resolver's margin-to-next-best (its functionConfidence)
+src/composing/analysis/function/functionoutput.h,89,FunctionConfidence,double,combined,double combined = 0.0;                ///< the default-weighted combination (firewall — weights precision-phase)
+src/composing/analysis/function/functionoutput.h,98,FunctionConfidence,double,combinedBoundary,"double combinedBoundary = 0.0;        ///< combined / (combined + kBoundary) ∈ [0,1) — the U2 boundary form"
+src/composing/analysis/function/functionoutput.h,103,FunctionOutputParams,double,wCadenceVote,double wCadenceVote    = 1.0;   ///< weight of the §5.2 cadence-vote component
+src/composing/analysis/function/functionoutput.h,104,FunctionOutputParams,double,wLicensedFit,double wLicensedFit    = 1.0;   ///< weight of the §5.0 licensed-progression-fit component
+src/composing/analysis/function/functionoutput.h,105,FunctionOutputParams,double,wNextBestMargin,double wNextBestMargin = 1.0;   ///< weight of the §5.5 margin component
+src/composing/analysis/function/functionoutput.h,108,FunctionOutputParams,double,kBoundary,double kBoundary       = 1.0;
+src/composing/analysis/function/functionoutput.h,116,FunctionAnalysisUnit,int,sliceIndex,int sliceIndex = -1;
+src/composing/analysis/function/functionoutput.h,117,FunctionAnalysisUnit,int,startTick,int startTick = 0;
+src/composing/analysis/function/functionoutput.h,118,FunctionAnalysisUnit,int,endTick,int endTick = 0;
+src/composing/analysis/function/functionoutput.h,120,FunctionAnalysisUnit,std::string,romanNumeral,"std::string romanNumeral;             ///< the FULL DCML numeral (base RN + relational label), no simplification"
+src/composing/analysis/function/functionoutput.h,121,FunctionAnalysisUnit,RelationalRole,relationalRole,RelationalRole relationalRole = RelationalRole::None;
+src/composing/analysis/function/functionoutput.h,123,FunctionAnalysisUnit,FunctionConfidence,confidence,FunctionConfidence confidence;        ///< §7 function confidence
+src/composing/analysis/function/functionoutput.h,124,FunctionAnalysisUnit,bool,openMark,"bool openMark = false;                ///< §7 honest open mark (genuinely undecided — carried, not a guess)"
+src/composing/analysis/function/functionoutput.h,126,FunctionAnalysisUnit,ChordIdentity,committedIdentity,"ChordIdentity committedIdentity;      ///< the L4 committed chord — carried, NOT replaced (additive §7)"
+src/composing/analysis/function/functionoutput.h,131,FunctionRegionMarkers,int,startTick,int startTick = 0;
+src/composing/analysis/function/functionoutput.h,132,FunctionRegionMarkers,int,endTick,int endTick = 0;
+src/composing/analysis/function/functionoutput.h,134,FunctionRegionMarkers,int,localTonicPc,int localTonicPc = -1;                ///< the region's local key tonic (possibly changed by a confirmed modulation)
+src/composing/analysis/function/functionoutput.h,135,FunctionRegionMarkers,bool,localMinorMode,bool localMinorMode = false;
+src/composing/analysis/function/functionoutput.h,136,FunctionRegionMarkers,bool,modulated,bool modulated = false;               ///< §5.4: a confirmed modulation changed the key from the home key
+src/composing/analysis/function/functionoutput.h,138,FunctionRegionMarkers,std::vector<FunctionalCadence>,cadences,"std::vector<FunctionalCadence> cadences;  ///< §5.2 cadence markers (type, location, salience)"
+src/composing/analysis/function/functionoutput.h,143,FunctionLayerOutput,std::vector<FunctionAnalysisUnit>,units,"std::vector<FunctionAnalysisUnit> units;   ///< the per-unit Roman numerals + confidence + open marks, in order"
+src/composing/analysis/function/functionoutput.h,144,FunctionLayerOutput,FunctionRegionMarkers,region,FunctionRegionMarkers region;              ///< the region's local key + cadence markers
+src/composing/analysis/function/functionoutput.h,155,FunctionUnitAssembly,int,startTick,int startTick = 0;
+src/composing/analysis/function/functionoutput.h,156,FunctionUnitAssembly,int,endTick,int endTick = 0;
+src/composing/analysis/function/functionoutput.h,158,FunctionUnitAssembly,ChordIdentity,committedIdentity,"ChordIdentity committedIdentity;      ///< L4's committed chord (carried, NOT replaced — additive §7)"
+src/composing/analysis/function/functionoutput.h,159,FunctionUnitAssembly,ProgressionChord,chord,"ProgressionChord chord;               ///< root + quality, for the §5.0 licensed-fit query"
+src/composing/analysis/function/functionoutput.h,160,FunctionUnitAssembly,bool,committed,bool committed = true;                ///< an L4 commit/inherit (vs an abstain) — drives the licensed-fit chain
+src/composing/analysis/function/functionoutput.h,162,FunctionUnitAssembly,RelationalLabel,relational,RelationalLabel relational;           ///< Step-5 relational label (its `.label` IS the full RN; `.role` the role)
+src/composing/analysis/function/functionoutput.h,165,FunctionUnitAssembly,bool,openMark,bool openMark = false;                ///< the honest open mark (§7)
+src/composing/analysis/function/functionoutput.h,166,FunctionUnitAssembly,double,resolverConfidence,double resolverConfidence = 0.0;      ///< the resolver's functionConfidence (the §7 margin-to-next-best component)
+src/composing/analysis/function/functionprogression.h,128,ProgressionChord,int,rootPc,int rootPc = -1;                              ///< committed root pitch class (0–11); -1 = none
+src/composing/analysis/function/functionprogression.h,129,ProgressionChord,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown; ///< committed chord quality
+src/composing/analysis/function/functionprogression.h,139,ProgressionSlice,ProgressionChord,chord,ProgressionChord chord;       ///< the committed chord (valid only when committed == true)
+src/composing/analysis/function/functionprogression.h,140,ProgressionSlice,bool,committed,"bool committed = false;       ///< a committed, non-abstained chord (L4 decision Commit/Inherit)"
+src/composing/analysis/function/functionprogression.h,141,ProgressionSlice,double,metricWeight,double metricWeight = 1.0;    ///< slice metric weight (§3); higher == metrically stronger
+src/composing/analysis/function/functionprogression.h,142,ProgressionSlice,int,startTick,int startTick = 0;            ///< slice start tick (raw integer)
+src/composing/analysis/function/functionprogression.h,143,ProgressionSlice,int,endTick,"int endTick = 0;              ///< slice end tick, exclusive"
+src/composing/analysis/function/functionrelationallabel.h,115,RelationalLabelInput,ChordIdentity,identity,ChordIdentity identity;
+src/composing/analysis/function/functionrelationallabel.h,117,RelationalLabelInput,int,keyFifths,"int keyFifths = 0;                       ///< prevailing key signature fifths (-7..+7, Ionian convention)"
+src/composing/analysis/function/functionrelationallabel.h,118,RelationalLabelInput,KeySigMode,keyMode,KeySigMode keyMode = KeySigMode::Ionian; ///< prevailing mode
+src/composing/analysis/function/functionrelationallabel.h,119,RelationalLabelInput,int,keyTonicPc,int keyTonicPc = 0;                      ///< prevailing tonic pitch class (0=C)
+src/composing/analysis/function/functionrelationallabel.h,125,RelationalLabelInput,int,nextRootPc,int nextRootPc = -1;
+src/composing/analysis/function/functionrelationallabel.h,131,RelationalLabelInput,std::vector<int>,noteTpcs,std::vector<int> noteTpcs;
+src/composing/analysis/function/functionrelationallabel.h,135,RelationalLabelInput,uint16_t,pitchClassMask,uint16_t pitchClassMask = 0;
+src/composing/analysis/function/functionrelationallabel.h,140,RelationalLabel,RelationalRole,role,RelationalRole role = RelationalRole::None;
+src/composing/analysis/function/functionrelationallabel.h,141,RelationalLabel,std::string,label,std::string label;               ///< the emitted RN string (from formatRomanNumeral / emitAppliedLabel)
+src/composing/analysis/function/functionrelationallabel.h,143,RelationalLabel,int,targetDegree,int targetDegree = -1;           ///< applied: 0..6 tonicized degree in the LOCAL key; else -1
+src/composing/analysis/function/functionrelationallabel.h,144,RelationalLabel,int,targetPc,int targetPc = -1;               ///< applied: pitch class of the tonicized degree; else -1
+src/composing/analysis/function/functionrelationallabel.h,146,RelationalLabel,bool,spellingConsulted,bool spellingConsulted = false;  ///< the aug6 path read the notated spelling (transparency)
+src/composing/analysis/function/functionrelationallabel.h,147,RelationalLabel,bool,spelledAsAugSixth,bool spelledAsAugSixth = false;  ///< the +10 tone is spelled as an augmented sixth (vs a minor seventh)
+src/composing/analysis/function/functionresolver.h,108,ResolverKey,int,keyFifths,int keyFifths = 0;
+src/composing/analysis/function/functionresolver.h,109,ResolverKey,KeySigMode,keyMode,KeySigMode keyMode = KeySigMode::Ionian;
+src/composing/analysis/function/functionresolver.h,110,ResolverKey,int,tonicPc,int tonicPc = 0;
+src/composing/analysis/function/functionresolver.h,123,FunctionSlice,ProgressionChord,chord,ProgressionChord chord;        ///< the committed chord (valid when committed == true)
+src/composing/analysis/function/functionresolver.h,124,FunctionSlice,bool,committed,bool committed = false;        ///< an L4 Commit/Inherit (non-abstained) chord
+src/composing/analysis/function/functionresolver.h,125,FunctionSlice,double,metricWeight,double metricWeight = 1.0;     ///< slice metric weight (§3); higher == metrically stronger
+src/composing/analysis/function/functionresolver.h,126,FunctionSlice,int,startTick,int startTick = 0;
+src/composing/analysis/function/functionresolver.h,127,FunctionSlice,int,endTick,int endTick = 0;
+src/composing/analysis/function/functionresolver.h,130,FunctionSlice,SliceDecision,decision,SliceDecision decision = SliceDecision::Commit;  ///< G1 Commit / Inherit / Abstain
+src/composing/analysis/function/functionresolver.h,131,FunctionSlice,OpenQuestionLabel,openQuestion,OpenQuestionLabel openQuestion;                  ///< named question + readingA / readingB (on abstain)
+src/composing/analysis/function/functionresolver.h,132,FunctionSlice,std::vector<ChordSliceCandidate>,alternatives,std::vector<ChordSliceCandidate> alternatives;   ///< the ranked carried alternatives
+src/composing/analysis/function/functionresolver.h,133,FunctionSlice,SliceConfidence,confidence,SliceConfidence confidence;                      ///< composite confidence (the §8 earlier-layer confidence)
+src/composing/analysis/function/functionresolver.h,147,FunctionSlice,ChordSliceCandidate,chosen,ChordSliceCandidate chosen;
+src/composing/analysis/function/functionresolver.h,167,ResolvedReading,int,sliceIndex,int sliceIndex = -1;
+src/composing/analysis/function/functionresolver.h,168,ResolvedReading,bool,wasAbstain,bool wasAbstain = false;       ///< the slice was an L4 abstain (case 2) vs a commit (case 4)
+src/composing/analysis/function/functionresolver.h,169,ResolvedReading,bool,resolved,bool resolved = false;         ///< an abstain was resolved (a reading selected)
+src/composing/analysis/function/functionresolver.h,170,ResolvedReading,bool,openMark,bool openMark = false;         ///< the honest open mark — genuinely undecidable (§7)
+src/composing/analysis/function/functionresolver.h,171,ResolvedReading,bool,overrodeCommit,bool overrodeCommit = false;   ///< the §8 case-4 fine-grain override fired on a commit
+src/composing/analysis/function/functionresolver.h,173,ResolvedReading,ChordSliceCandidate,reading,ChordSliceCandidate reading;   ///< the selected/corrected reading (else the committed chord)
+src/composing/analysis/function/functionresolver.h,174,ResolvedReading,AmbiguityKind,kind,"AmbiguityKind kind = AmbiguityKind::None;    ///< the L4 kind, echoed for transparency"
+src/composing/analysis/function/functionresolver.h,175,ResolvedReading,ResolutionBasis,basis,ResolutionBasis basis = ResolutionBasis::None;
+src/composing/analysis/function/functionresolver.h,176,ResolvedReading,double,functionConfidence,double functionConfidence = 0.0;             ///< §7 confidence from the deciding evidence (seed; firewall)
+src/composing/analysis/function/functionresolver.h,182,ResolvedReading,bool,clippedBySelectionEdge,bool clippedBySelectionEdge = false;   ///< the decision-context span was cut by the selection edge
+src/composing/analysis/function/functionresolver.h,183,ResolvedReading,bool,cueDenied,bool cueDenied = false;                ///< a forward-extension request was REFUSED (proceeds on truncated evidence)
+src/composing/analysis/function/functionresolver.h,197,ResolvedReading,bool,bothLicensed,bool bothLicensed = false;
+src/composing/analysis/function/functionresolver.h,202,ResolverResult,std::vector<ResolvedReading>,readings,"std::vector<ResolvedReading> readings;   ///< one per region slice, in order"
+src/composing/analysis/function/functionresolver.h,203,ResolverResult,OnePassClosure,closure,OnePassClosure closure;                  ///< the one-pass closure ledger after the pass (§8)
+src/composing/analysis/function/functionresolver.h,211,FunctionResolverParams,double,wLicensedOut,double wLicensedOut   = 1.0;   ///< §5.5: a licensed progression OUT of the prevailing harmony
+src/composing/analysis/function/functionresolver.h,212,FunctionResolverParams,double,wLicensedIn,double wLicensedIn    = 1.0;   ///< §5.5: a licensed progression INTO the established next function
+src/composing/analysis/function/functionresolver.h,213,FunctionResolverParams,double,wCadentialFit,double wCadentialFit  = 1.0;   ///< §5.5: the reading's root receives a cadence tonic-vote
+src/composing/analysis/function/functionresolver.h,214,FunctionResolverParams,double,decidingMargin,double decidingMargin = 0.5;   ///< §5.5: min plausibility margin to decide (below ⇒ tie ⇒ prior/open)
+src/composing/analysis/function/functionresolver.h,215,FunctionResolverParams,ForwardOverrideParams,override,ForwardOverrideParams override;///< §8: the fine-grain override threshold (firewall seeds)
+src/composing/analysis/function/functionresolver.h,271,L5ForwardExtensionParams,bool,enableForwardExtension,"bool enableForwardExtension = false;   ///< OFF ⇒ no request, byte-identical to resolveCarriedReadings"
+src/composing/analysis/function/functionresolver.h,272,L5ForwardExtensionParams,int,maxForwardExtendSlices,int  maxForwardExtendSlices = 8;       ///< K — the decision-context span's hard bound in slices
+src/composing/analysis/function/functionresolver.h,273,L5ForwardExtensionParams,int,maxForwardExtendBeats,int  maxForwardExtendBeats  = 0;       ///< B — the bound in beats (0 ⇒ slice bound only)
+src/composing/analysis/function/functionromannumeral.h,67,BaseRomanNumeralInput,ChordIdentity,identity,ChordIdentity identity;
+src/composing/analysis/function/functionromannumeral.h,69,BaseRomanNumeralInput,int,keyFifths,"int keyFifths = 0;                       ///< prevailing key signature fifths (-7..+7, Ionian convention)"
+src/composing/analysis/function/functionromannumeral.h,70,BaseRomanNumeralInput,KeySigMode,keyMode,KeySigMode keyMode = KeySigMode::Ionian; ///< prevailing mode
+src/composing/analysis/function/functionromannumeral.h,71,BaseRomanNumeralInput,int,keyTonicPc,int keyTonicPc = 0;                      ///< prevailing tonic pitch class (0=C)
+src/composing/analysis/function/functionromannumeral.h,77,BaseRomanNumeralInput,int,nextRootPc,int nextRootPc = -1;
+src/composing/analysis/function/functionromannumeral.h,82,BaseRomanNumeral,std::string,label,std::string label;        ///< the full numeral (formatRomanNumeral output); empty when undecidable
+src/composing/analysis/function/functionromannumeral.h,83,BaseRomanNumeral,int,degree,int degree = -1;          ///< 0..6 diatonic degree of the root in the key; -1 when chromatic
+src/composing/analysis/function/functionromannumeral.h,84,BaseRomanNumeral,bool,diatonicToKey,bool diatonicToKey = false;
+src/composing/analysis/function/harmonicfunctionlayer.h,203,ScoringCell,int,bassPc,int                    bassPc;
+src/composing/analysis/function/harmonicfunctionlayer.h,204,ScoringCell,int,bassTpc,int                    bassTpc;
+src/composing/analysis/function/harmonicfunctionlayer.h,205,ScoringCell,int,rootPc,int                    rootPc;
+src/composing/analysis/function/harmonicfunctionlayer.h,206,ScoringCell,int,tiePriority,int                    tiePriority;        ///< Template index.
+src/composing/analysis/function/harmonicfunctionlayer.h,207,ScoringCell,analysis::ChordQuality,quality,analysis::ChordQuality quality;
+src/composing/analysis/function/harmonicfunctionlayer.h,217,ScoringCell,double,basisIndep,double basisIndep;
+src/composing/analysis/function/harmonicfunctionlayer.h,218,ScoringCell,double,basisDep,double basisDep;            ///< Bass-dependent delta: nonBassAdjustment + appliedBassBonus.
+src/composing/analysis/function/harmonicfunctionlayer.h,222,ScoringCell,double,complexityFactor,double complexityFactor;    ///< complexityFactorMatrix[rootPc][tiePriority].
+src/composing/analysis/function/harmonicfunctionlayer.h,223,ScoringCell,double,augFactor,double augFactor;           ///< augFactorMatrix[rootPc][tiePriority].
+src/composing/analysis/function/harmonicfunctionlayer.h,225,ScoringCell,double,wCompleteBonus,"double wCompleteBonus;      ///< 0 or kWComplete (joint, region-local — not a progression signal)."
+src/composing/analysis/function/harmonicfunctionlayer.h,229,ScoringCell,double,appliedBassBonus,double appliedBassBonus;
+src/composing/analysis/function/harmonicfunctionlayer.h,246,ScoringSnapshot,std::vector<ScoringCell>,cells,std::vector<ScoringCell> cells;
+src/composing/analysis/function/tonicizationlabeler.h,73,TonicizationRegionInput,int,startTick,int startTick = 0;
+src/composing/analysis/function/tonicizationlabeler.h,74,TonicizationRegionInput,int,endTick,int endTick = 0;
+src/composing/analysis/function/tonicizationlabeler.h,78,TonicizationRegionInput,int,rootPc,int rootPc = -1;
+src/composing/analysis/function/tonicizationlabeler.h,81,TonicizationRegionInput,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;
+src/composing/analysis/function/tonicizationlabeler.h,86,TonicizationRegionInput,bool,hasMinorSeventh,bool hasMinorSeventh = false;
+src/composing/analysis/function/tonicizationlabeler.h,87,TonicizationRegionInput,bool,hasDiminishedSeventh,bool hasDiminishedSeventh = false;
+src/composing/analysis/function/tonicizationlabeler.h,92,TonicizationRegionInput,uint16_t,pitchClassMask,uint16_t pitchClassMask = 0;
+src/composing/analysis/function/tonicizationlabeler.h,102,TonicizationRegionInput,int,keyTonicPc,int keyTonicPc = 0;
+src/composing/analysis/function/tonicizationlabeler.h,103,TonicizationRegionInput,bool,keyIsMajor,bool keyIsMajor = true;
+src/composing/analysis/function/tonicizationlabeler.h,104,TonicizationRegionInput,int,keySignatureFifths,int keySignatureFifths = 0;
+src/composing/analysis/function/tonicizationlabeler.h,117,TonicizationLabel,bool,isApplied,bool isApplied = false;            ///< true ⇒ this region is an applied chord of a degree d
+src/composing/analysis/function/tonicizationlabeler.h,118,TonicizationLabel,AppliedKind,kind,AppliedKind kind = AppliedKind::None;
+src/composing/analysis/function/tonicizationlabeler.h,120,TonicizationLabel,int,targetPc,int targetPc = -1;        ///< pitch class of the tonicized degree d (== next region root)
+src/composing/analysis/function/tonicizationlabeler.h,121,TonicizationLabel,int,targetDegree,int targetDegree = -1;    ///< 1..6 scale degree of d in the prevailing key (0=tonic excluded)
+src/composing/analysis/function/tonicizationlabeler.h,122,TonicizationLabel,bool,targetIsMajor,bool targetIsMajor = false; ///< the degree triad has a major third ⇒ uppercase degree token
+src/composing/analysis/function/tonicizationlabeler.h,123,TonicizationLabel,bool,hasSeventh,bool hasSeventh = false;  ///< the applied chord carries a seventh (V7 / viio7)
+src/composing/analysis/function/tonicizationlabeler.h,125,TonicizationLabel,int,leadingTonePc,"int leadingTonePc = -1;   ///< raised leading tone of d ((d+11) mod 12), the chromatic marker"
+src/composing/analysis/function/tonicizationlabeler.h,131,TonicizationLabel,std::string,label,std::string label;
+src/composing/analysis/grouping/groupinglayer.h,88,BoundaryInput,int,tick,int tick = 0;
+src/composing/analysis/grouping/groupinglayer.h,89,BoundaryInput,double,strength,double strength = 0.0;          ///< §4.4 texture strength at the picked tick (codetta margin input)
+src/composing/analysis/grouping/groupinglayer.h,90,BoundaryInput,BoundaryCue,cue,BoundaryCue cue = BoundaryCue::Unknown;
+src/composing/analysis/grouping/groupinglayer.h,91,BoundaryInput,BoundaryScope,scope,BoundaryScope scope = BoundaryScope::Unknown;
+src/composing/analysis/grouping/groupinglayer.h,100,GroupingUnit,int,startTick,int startTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,101,GroupingUnit,int,endTick,int endTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,103,GroupingUnit,int,localTonicPc,int localTonicPc = -1;          ///< the unit's local key tonic (Layers 3/5 carry)
+src/composing/analysis/grouping/groupinglayer.h,104,GroupingUnit,bool,localMinorMode,bool localMinorMode = false;
+src/composing/analysis/grouping/groupinglayer.h,109,GroupingUnit,double,keyConfidence,double keyConfidence = 0.0;
+src/composing/analysis/grouping/groupinglayer.h,111,GroupingUnit,bool,openMark,"bool openMark = false;          ///< §5.4 Layer-5 honest residual — surfaced, NEVER resolved here"
+src/composing/analysis/grouping/groupinglayer.h,122,AnalyzedSpan,int,startTick,int startTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,123,AnalyzedSpan,int,endTick,int endTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,124,AnalyzedSpan,bool,startIsSelectionEdge,bool startIsSelectionEdge = false;  ///< true = artificial clip at start; false = true score start
+src/composing/analysis/grouping/groupinglayer.h,125,AnalyzedSpan,bool,endIsSelectionEdge,bool endIsSelectionEdge = false;    ///< true = artificial clip at end;   false = true score end
+src/composing/analysis/grouping/groupinglayer.h,135,GroupingParams,int,alignmentWindowTicks,int alignmentWindowTicks = 480;
+src/composing/analysis/grouping/groupinglayer.h,141,GroupingParams,int,codettaWindowTicks,int codettaWindowTicks = 0;
+src/composing/analysis/grouping/groupinglayer.h,146,GroupingParams,double,codettaStrengthMargin,double codettaStrengthMargin = 0.0;
+src/composing/analysis/grouping/groupinglayer.h,158,PunctuationSpan,int,startTick,int startTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,159,PunctuationSpan,int,endTick,"int endTick = 0;                ///< the span's end (its codetta, if any, extends past structuralEndTick)"
+src/composing/analysis/grouping/groupinglayer.h,161,PunctuationSpan,int,firstUnit,"int firstUnit = -1;            ///< index range [firstUnit, lastUnit] into the units stream (-1 = none)"
+src/composing/analysis/grouping/groupinglayer.h,162,PunctuationSpan,int,lastUnit,int lastUnit = -1;
+src/composing/analysis/grouping/groupinglayer.h,165,PunctuationSpan,BoundaryCue,openCue,BoundaryCue openCue = BoundaryCue::Unknown;
+src/composing/analysis/grouping/groupinglayer.h,166,PunctuationSpan,BoundaryScope,openScope,BoundaryScope openScope = BoundaryScope::Unknown;
+src/composing/analysis/grouping/groupinglayer.h,167,PunctuationSpan,double,openStrength,double openStrength = 0.0;
+src/composing/analysis/grouping/groupinglayer.h,168,PunctuationSpan,BoundaryCue,closeCue,BoundaryCue closeCue = BoundaryCue::Unknown;
+src/composing/analysis/grouping/groupinglayer.h,169,PunctuationSpan,BoundaryScope,closeScope,BoundaryScope closeScope = BoundaryScope::Unknown;
+src/composing/analysis/grouping/groupinglayer.h,170,PunctuationSpan,double,closeStrength,double closeStrength = 0.0;
+src/composing/analysis/grouping/groupinglayer.h,172,PunctuationSpan,int,closingCadenceIndex,"int closingCadenceIndex = -1;  ///< §5.3 index into the cadence stream, or -1 (ends without a cadence)"
+src/composing/analysis/grouping/groupinglayer.h,175,PunctuationSpan,bool,clippedAtStart,"bool clippedAtStart = false;   ///< opening tick is a selection edge, not a musical boundary"
+src/composing/analysis/grouping/groupinglayer.h,176,PunctuationSpan,bool,clippedAtEnd,"bool clippedAtEnd = false;     ///< closing tick is a selection edge, not a musical boundary"
+src/composing/analysis/grouping/groupinglayer.h,177,PunctuationSpan,bool,extensionCue,bool extensionCue = false;     ///< reaches a selection END edge with NO closing boundary and NO cadence
+src/composing/analysis/grouping/groupinglayer.h,179,PunctuationSpan,bool,carriesOpenMark,bool carriesOpenMark = false;  ///< §5.4 contains a Layer-5 open mark
+src/composing/analysis/grouping/groupinglayer.h,184,PunctuationSpan,int,structuralEndTick,int structuralEndTick = -1;    ///< = endTick unless a codetta refinement fired
+src/composing/analysis/grouping/groupinglayer.h,185,PunctuationSpan,int,codettaEndTick,"int codettaEndTick = -1;       ///< the codetta's end, or -1 when there is no codetta"
+src/composing/analysis/grouping/groupinglayer.h,192,KeyAreaSpan,int,startTick,int startTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,193,KeyAreaSpan,int,endTick,int endTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,195,KeyAreaSpan,int,localTonicPc,int localTonicPc = -1;
+src/composing/analysis/grouping/groupinglayer.h,196,KeyAreaSpan,bool,localMinorMode,bool localMinorMode = false;
+src/composing/analysis/grouping/groupinglayer.h,202,KeyAreaSpan,double,confidence,double confidence = 0.0;
+src/composing/analysis/grouping/groupinglayer.h,204,KeyAreaSpan,int,firstUnit,int firstUnit = -1;
+src/composing/analysis/grouping/groupinglayer.h,205,KeyAreaSpan,int,lastUnit,int lastUnit = -1;
+src/composing/analysis/grouping/groupinglayer.h,207,KeyAreaSpan,bool,clippedAtStart,bool clippedAtStart = false;
+src/composing/analysis/grouping/groupinglayer.h,208,KeyAreaSpan,bool,clippedAtEnd,bool clippedAtEnd = false;
+src/composing/analysis/grouping/groupinglayer.h,209,KeyAreaSpan,bool,carriesOpenMark,bool carriesOpenMark = false;  ///< §5.4 contains a Layer-5 open mark
+src/composing/analysis/grouping/groupinglayer.h,218,CadenceAlignment,int,cadenceIndex,int cadenceIndex = -1;                                  ///< index into the input cadence stream
+src/composing/analysis/grouping/groupinglayer.h,219,CadenceAlignment,CadenceAlignmentKind,kind,CadenceAlignmentKind kind = CadenceAlignmentKind::Internal;
+src/composing/analysis/grouping/groupinglayer.h,220,CadenceAlignment,int,punctuationSpanIndex,"int punctuationSpanIndex = -1;                          ///< the span it closes (ClosesSpan), else -1"
+src/composing/analysis/grouping/groupinglayer.h,227,SchemaSpan,int,startTick,int startTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,228,SchemaSpan,int,endTick,int endTick = 0;
+src/composing/analysis/grouping/groupinglayer.h,229,SchemaSpan,std::string,schemaName,std::string schemaName;        ///< the matched schema (consumer-supplied)
+src/composing/analysis/grouping/groupinglayer.h,230,SchemaSpan,std::string,idiomTag,std::string idiomTag;          ///< style/idiom tag
+src/composing/analysis/grouping/groupinglayer.h,231,SchemaSpan,double,matchScore,double matchScore = 0.0;
+src/composing/analysis/grouping/groupinglayer.h,236,GroupingLayerOutput,std::vector<PunctuationSpan>,punctuationSpans,std::vector<PunctuationSpan> punctuationSpans;   ///< §5.1 the flat partition (tiles the analysed span)
+src/composing/analysis/grouping/groupinglayer.h,237,GroupingLayerOutput,std::vector<KeyAreaSpan>,keyAreas,std::vector<KeyAreaSpan> keyAreas;               ///< §5.2 the independent key-span partition
+src/composing/analysis/grouping/groupinglayer.h,238,GroupingLayerOutput,std::vector<CadenceAlignment>,cadenceAlignments,std::vector<CadenceAlignment> cadenceAlignments; ///< §5.3 one entry per input cadence
+src/composing/analysis/grouping/groupinglayer.h,239,GroupingLayerOutput,std::vector<SchemaSpan>,schemaSpans,std::vector<SchemaSpan> schemaSpans;             ///< §5.5 empty absent the recognition consumer
+src/composing/analysis/harmony/harmonicsegmenter.h,58,PlacedRegion,int,startTick,int startTick = 0;
+src/composing/analysis/harmony/harmonicsegmenter.h,59,PlacedRegion,int,endTick,int endTick   = 0;
+src/composing/analysis/harmony/harmonicsegmenter.h,62,PlacedRegion,int,round,"int    round      = 0;      ///< 0 = candidate (not yet placed), 1+ = placed in that round"
+src/composing/analysis/harmony/harmonicsegmenter.h,63,PlacedRegion,double,confidence,double confidence = 0.0;    ///< chord-score confidence at placement time
+src/composing/analysis/harmony/harmonicsegmenter.h,64,PlacedRegion,bool,isAnchor,bool   isAnchor   = false;  ///< true if placed in round 1 (structural anchor)
+src/composing/analysis/harmony/harmonicsegmenter.h,65,PlacedRegion,std::string,reason,std::string reason;         ///< human-readable placement rationale
+src/composing/analysis/harmony/harmonicsegmenter.h,68,PlacedRegion,int,rootPitchClass,int    rootPitchClass = -1;
+src/composing/analysis/harmony/harmonicsegmenter.h,69,PlacedRegion,int,bassPitchClass,int    bassPitchClass = -1;
+src/composing/analysis/harmony/harmonicsegmenter.h,71,PlacedRegion,std::string,quality,std::string quality;
+src/composing/analysis/joint/jointdecoder.h,50,NoteRec,double,beat,double beat = 0.0;
+src/composing/analysis/joint/jointdecoder.h,55,EventRec,int,start,"int start = 0, end = 0, measure = 0, mc = 0, ferm = 0;"
+src/composing/analysis/joint/jointdecoder.h,56,EventRec,double,beat,double beat = 0.0;
+src/composing/analysis/joint/jointdecoder.h,61,Piece,std::string,stem,std::string stem;
+src/composing/analysis/joint/jointdecoder.h,62,Piece,std::vector<EventRec>,events,std::vector<EventRec> events;
+src/composing/analysis/joint/jointdecoder.h,63,Piece,std::vector<NoteRec>,notes,std::vector<NoteRec> notes;
+src/composing/analysis/joint/jointdecoder.h,64,Piece,int,nQuarter,int nQuarter = 0;
+src/composing/analysis/joint/jointdecoder.h,67,Piece,std::vector<std::vector<int> >,notesByEvent,std::vector<std::vector<int> > notesByEvent;    // note indices whose ONSET is in event e (non-anacrusis)
+src/composing/analysis/joint/jointdecoder.h,68,Piece,std::vector<std::optional<int> >,evBass,"std::vector<std::optional<int> > evBass;         // per event: lowest-midi note's pc, or none"
+src/composing/analysis/joint/jointdecoder.h,69,Piece,std::vector<PcMask>,evOnsetPcs,std::vector<PcMask> evOnsetPcs;                  // per event: onset pcs
+src/composing/analysis/joint/jointdecoder.h,70,Piece,std::vector<char>,evFermCtx,std::vector<char> evFermCtx;                     // per event: gfb fermata-context flag
+src/composing/analysis/joint/jointdecoder.h,71,Piece,"std::vector<std::array<int, 3> >",liveNotes,"std::vector<std::array<int, 3> > liveNotes;       // (onset, offset, pc) for non-anacrusis notes, by onset"
+src/composing/analysis/joint/jointdecoder.h,80,ChordInfo,std::optional<PcMask>,mem,std::optional<PcMask> mem;
+src/composing/analysis/joint/jointdecoder.h,81,ChordInfo,std::optional<std::vector<ChordFactor> >,fac,std::optional<std::vector<ChordFactor> > fac;
+src/composing/analysis/joint/jointdecoder.h,82,ChordInfo,std::optional<int>,root,std::optional<int> root;
+src/composing/analysis/joint/jointdecoder.h,112,SegmentSummary,int,i,"int i = 0, j = 0, startTick = 0, endTick = 0, tonicPc = 0;"
+src/composing/analysis/joint/jointdecoder.h,113,SegmentSummary,bool,isMajor,bool isMajor = true;
+src/composing/analysis/joint/jointdecoder.h,114,SegmentSummary,"std::string key,",classKey,"std::string key, classKey;"
+src/composing/analysis/joint/jointdecoder.h,115,SegmentSummary,std::optional<int>,rootPc,std::optional<int> rootPc;
+src/composing/analysis/joint/jointdecoder.h,116,SegmentSummary,"std::string degree, quality, inversion,",target,"std::string degree, quality, inversion, target;"
+src/composing/analysis/joint/jointdecoder.h,120,DecodeResult,std::string,stem,std::string stem;
+src/composing/analysis/joint/jointdecoder.h,121,DecodeResult,std::vector<SegmentSummary>,segments,std::vector<SegmentSummary> segments;
+src/composing/analysis/joint/jointdecoder.h,122,DecodeResult,double,totalScore,double totalScore = 0.0;
+src/composing/analysis/joint/jointdecoder.h,123,DecodeResult,int,nEvents,int nEvents = 0;
+src/composing/analysis/joint/jointdecoder.h,124,DecodeResult,bool,complete,bool complete = false;
+src/composing/analysis/joint/jointdecoder.h,139,PosteriorAxis,std::vector<std::string>,labels,std::vector<std::string> labels;   // key strings (key axis) or class keys (chord axis)
+src/composing/analysis/joint/jointdecoder.h,140,PosteriorAxis,std::vector<double>,scores,"std::vector<double> scores;        // weighted within-segment content score, lock-step with labels"
+src/composing/analysis/joint/jointdecoder.h,141,PosteriorAxis,int,committed,int committed = -1;                // index of the committed reading in labels/scores
+src/composing/analysis/joint/jointdecoder.h,144,SegmentSlice,PosteriorAxis,keyAxis,PosteriorAxis keyAxis;
+src/composing/analysis/joint/jointdecoder.h,145,SegmentSlice,PosteriorAxis,chordAxis,PosteriorAxis chordAxis;
+src/composing/analysis/joint/jointdecoder.h,170,LoadedCorpus,bool,ok,bool ok = false;
+src/composing/analysis/joint/jointdecoder.h,171,LoadedCorpus,std::string,error,std::string error;
+src/composing/analysis/joint/jointdecoder.h,172,LoadedCorpus,int,ticksPerQuarter,int ticksPerQuarter = 0;
+src/composing/analysis/joint/jointdecoder.h,173,LoadedCorpus,"std::map<std::string, Piece>",pieces,"std::map<std::string, Piece> pieces;"
+src/composing/analysis/joint/jointembeddedartifacts.h,50,EmbeddedBlob,const char* const*,chunks,const char* const* chunks;
+src/composing/analysis/joint/jointembeddedartifacts.h,51,EmbeddedBlob,std::size_t,chunkCount,std::size_t chunkCount;
+src/composing/analysis/joint/jointembeddedartifacts.h,52,EmbeddedBlob,std::size_t,byteLen,std::size_t byteLen;   ///< total verbatim byte length
+src/composing/analysis/joint/jointembeddedartifacts.h,53,EmbeddedBlob,const char*,sha256,const char* sha256;    ///< lowercase-hex sha256 of the verbatim bytes
+src/composing/analysis/joint/jointembeddedartifacts.h,54,EmbeddedBlob,const char*,name,const char* name;      ///< source artifact name
+src/composing/analysis/joint/jointfactadapter.h,73,AdapterFacts,bool,ok,bool ok = false;
+src/composing/analysis/joint/jointfactadapter.h,74,AdapterFacts,std::string,error,std::string error;
+src/composing/analysis/joint/jointfactadapter.h,76,AdapterFacts,Piece,piece,Piece piece;                          ///< notes/events populated + prepare() called.
+src/composing/analysis/joint/jointfactadapter.h,77,AdapterFacts,std::optional<int>,meterBeats,std::optional<int> meterBeats;        ///< first time-signature numerator (music21 _time_signature).
+src/composing/analysis/joint/jointfactadapter.h,78,AdapterFacts,std::optional<int>,meterBeatType,std::optional<int> meterBeatType;     ///< first time-signature denominator.
+src/composing/analysis/joint/jointfactadapter.h,79,AdapterFacts,bool,multiMeter,bool multiMeter = false;              ///< more than one distinct time signature.
+src/composing/analysis/joint/jointfactadapter.h,81,AdapterFacts,std::optional<int>,sigFifths,std::optional<int> sigFifths;         ///< initial key-signature fifths (read_xml_header init_fifths).
+src/composing/analysis/joint/jointfactadapter.h,82,AdapterFacts,std::string,declaredMode,"std::string declaredMode;             ///< ""major"" | ""minor"" | """" (read_xml_header declared_mode)."
+src/composing/analysis/joint/jointnotationproducer.h,58,NotationRecordResult,bool,ok,bool ok = false;
+src/composing/analysis/joint/jointnotationproducer.h,59,NotationRecordResult,std::string,error,"std::string error;          ///< human-readable cause, set iff !ok"
+src/composing/analysis/joint/jointnotationproducer.h,60,NotationRecordResult,NotationRecord,record,NotationRecord record;      ///< valid iff ok
+src/composing/analysis/joint/jointnotationproducer.h,98,NoteView,bool,found,bool found = false;
+src/composing/analysis/joint/jointnotationproducer.h,99,NoteView,int,segmentIndex,int segmentIndex = -1;
+src/composing/analysis/joint/jointnotationproducer.h,100,NoteView,const RecordSegment*,segment,const RecordSegment* segment = nullptr;   ///< &rec.segments[segmentIndex] when found
+src/composing/analysis/joint/jointnotationproducer.h,101,NoteView,const SegmentSlice*,slice,const SegmentSlice* slice = nullptr;      ///< &rec.slices[segmentIndex] when found (null if the
+src/composing/analysis/joint/jointnotationrecord.h,60,RecordProvenance,"std::vector<std::pair<std::string, std::string> >",tableArtifacts,"std::vector<std::pair<std::string, std::string> > tableArtifacts;   ///< (artifact name, sha256) ×5"
+src/composing/analysis/joint/jointnotationrecord.h,61,RecordProvenance,std::string,weightVectorIdentity,std::string weightVectorIdentity;                                   ///< the SELECTED weight identity
+src/composing/analysis/joint/jointnotationrecord.h,62,RecordProvenance,std::string,decoderVersion,std::string decoderVersion;                                         ///< the joint decoder's version
+src/composing/analysis/joint/jointnotationrecord.h,63,RecordProvenance,std::string,corpusGitHash,std::string corpusGitHash;                                          ///< the fitting corpus (tables provenance)
+src/composing/analysis/joint/jointnotationrecord.h,70,EventBassFact,int,eventIndex,int eventIndex = 0;                 ///< event index in the Piece's event lattice
+src/composing/analysis/joint/jointnotationrecord.h,71,EventBassFact,std::optional<int>,bassPc,std::optional<int> bassPc;          ///< the event's lowest-sounding pc (none if the event is empty)
+src/composing/analysis/joint/jointnotationrecord.h,72,EventBassFact,std::string,role,"std::string role;                   ///< the bass pc's factor role, or """" when it is not a member"
+src/composing/analysis/joint/jointnotationrecord.h,73,EventBassFact,std::optional<int>,spellingLof,"std::optional<int> spellingLof;     ///< the bass factor's tonal spelling (line-of-fifths, C=0), when"
+src/composing/analysis/joint/jointnotationrecord.h,81,RecordSegment,int,startTick,"int startTick = 0, endTick = 0;"
+src/composing/analysis/joint/jointnotationrecord.h,82,RecordSegment,int,tonicPc,int tonicPc = 0;
+src/composing/analysis/joint/jointnotationrecord.h,83,RecordSegment,bool,isMajor,bool isMajor = true;
+src/composing/analysis/joint/jointnotationrecord.h,84,RecordSegment,std::string,key,"std::string key;                    ///< the decoder key string (""Cmaj""/""Amin"")"
+src/composing/analysis/joint/jointnotationrecord.h,85,RecordSegment,std::string,classKey,std::string classKey;               ///< the vocabulary class identity
+src/composing/analysis/joint/jointnotationrecord.h,86,RecordSegment,"std::string degree, quality, inversion,",target,"std::string degree, quality, inversion, target;"
+src/composing/analysis/joint/jointnotationrecord.h,87,RecordSegment,std::optional<int>,rootPc,std::optional<int> rootPc;
+src/composing/analysis/joint/jointnotationrecord.h,90,RecordSegment,int,keySignatureFifths,"int keySignatureFifths = 0;                  ///< (tonic, mode) -> notated key-signature fifths"
+src/composing/analysis/joint/jointnotationrecord.h,91,RecordSegment,std::optional<int>,rootSpellingLof,"std::optional<int> rootSpellingLof;          ///< the root's tonal spelling (line-of-fifths, C=0);"
+src/composing/analysis/joint/jointnotationrecord.h,93,RecordSegment,std::vector<ChordFactor>,members,std::vector<ChordFactor> members;            ///< member pcs with factor roles (EMPTY for a chromatic
+src/composing/analysis/joint/jointnotationrecord.h,95,RecordSegment,std::optional<PcMask>,memberPcs,std::optional<PcMask> memberPcs;             ///< the raw member pc set (carries chromatic-class members
+src/composing/analysis/joint/jointnotationrecord.h,97,RecordSegment,std::string,chordSymbol,"std::string chordSymbol;                     ///< jointChordSymbol(rootPc, quality)"
+src/composing/analysis/joint/jointnotationrecord.h,98,RecordSegment,std::string,romanNumeral,std::string romanNumeral;                    ///< jointRenderRn (first-event bass role; batch-render form)
+src/composing/analysis/joint/jointnotationrecord.h,99,RecordSegment,bool,diatonicToKey,bool diatonicToKey = false;                  ///< the class-native diatonic-vs-chromatic/applied answer
+src/composing/analysis/joint/jointnotationrecord.h,100,RecordSegment,std::vector<EventBassFact>,bassPerEvent,"std::vector<EventBassFact> bassPerEvent;     ///< the per-event bass factor role over [i, j)"
+src/composing/analysis/joint/jointnotationrecord.h,101,RecordSegment,std::string,augSixthSubType,"std::string augSixthSubType;                 ///< ""Italian""/""German""/""French"" for an AugSixth class; else """""
+src/composing/analysis/joint/jointnotationrecord.h,113,ModalInflection,int,pcOffset,int pcOffset = 0;                ///< (note pc - tonic pc) mod 12 — the inflection identity
+src/composing/analysis/joint/jointnotationrecord.h,114,ModalInflection,int,notatedLofOffset,int notatedLofOffset = 0;        ///< the note's tonal spelling relative to the tonic (note lof - key
+src/composing/analysis/joint/jointnotationrecord.h,116,ModalInflection,long long,durationTicks,long long durationTicks = 0;     ///< summed notated duration of notes ONSETTING in the run at this cell
+src/composing/analysis/joint/jointnotationrecord.h,117,ModalInflection,int,onsetCount,int onsetCount = 0;              ///< number of such note onsets
+src/composing/analysis/joint/jointnotationrecord.h,121,ModalDegree,int,degree,int degree = 0;                  ///< 1..7 (the letter-based scale degree of the key)
+src/composing/analysis/joint/jointnotationrecord.h,122,ModalDegree,std::vector<ModalInflection>,inflections,std::vector<ModalInflection> inflections;
+src/composing/analysis/joint/jointnotationrecord.h,127,ModalKeyRun,int,startTick,"int startTick = 0, endTick = 0;"
+src/composing/analysis/joint/jointnotationrecord.h,128,ModalKeyRun,int,tonicPc,int tonicPc = 0;
+src/composing/analysis/joint/jointnotationrecord.h,129,ModalKeyRun,bool,isMajor,bool isMajor = true;
+src/composing/analysis/joint/jointnotationrecord.h,130,ModalKeyRun,std::vector<ModalDegree>,degrees,std::vector<ModalDegree> degrees;
+src/composing/analysis/joint/jointnotationrecord.h,135,NotationRecord,std::string,stem,std::string stem;
+src/composing/analysis/joint/jointnotationrecord.h,138,NotationRecord,int,spanStartTick,"int spanStartTick = 0, spanEndTick = 0;      ///< the analyzed span (ticks)"
+src/composing/analysis/joint/jointnotationrecord.h,139,NotationRecord,std::optional<int>,sigFifths,"std::optional<int> sigFifths;                ///< notated initial signature fifths, INPUT ECHO"
+src/composing/analysis/joint/jointnotationrecord.h,140,NotationRecord,std::string,declaredMode,"std::string declaredMode;                    ///< notated declared mode (""major""/""minor""/""""), INPUT ECHO"
+src/composing/analysis/joint/jointnotationrecord.h,144,NotationRecord,RecordProvenance,provenance,RecordProvenance provenance;
+src/composing/analysis/joint/jointnotationrecord.h,147,NotationRecord,std::vector<RecordSegment>,segments,std::vector<RecordSegment> segments;
+src/composing/analysis/joint/jointnotationrecord.h,150,NotationRecord,std::vector<SegmentSlice>,slices,std::vector<SegmentSlice> slices;
+src/composing/analysis/joint/jointnotationrecord.h,153,NotationRecord,std::vector<ModalKeyRun>,modalReading,std::vector<ModalKeyRun> modalReading;
+src/composing/analysis/joint/jointprimitives.h,84,ChordFactor,std::string,role,std::string role;
+src/composing/analysis/joint/jointprimitives.h,85,ChordFactor,int,pc,int pc;
+src/composing/analysis/joint/jointprimitives.h,92,Framework,bool,valid,bool valid = false;
+src/composing/analysis/joint/jointprimitives.h,93,Framework,int,fwTonic,int fwTonic = 0;
+src/composing/analysis/joint/jointprimitives.h,94,Framework,bool,fwMajor,bool fwMajor = true;
+src/composing/analysis/joint/jointprimitives.h,95,Framework,bool,hasRoot,bool hasRoot = false;
+src/composing/analysis/joint/jointprimitives.h,96,Framework,int,root,int root = 0;
+src/composing/analysis/joint/jointprimitives.h,173,Node,bool,isClass,bool isClass = false;
+src/composing/analysis/joint/jointprimitives.h,174,Node,LabelClass,cls,LabelClass cls;
+src/composing/analysis/joint/jointprimitives.h,175,Node,std::string,str,std::string str;
+src/composing/analysis/joint/jointtables.h,55,KatzRow,std::string,contextUsed,std::string contextUsed;
+src/composing/analysis/joint/jointtables.h,56,KatzRow,Dist,dist,Dist dist;
+src/composing/analysis/joint/jointtables.h,63,KatzTable,"std::unordered_map<std::string, KatzRow>",rows,"std::unordered_map<std::string, KatzRow> rows;"
+src/composing/analysis/joint/jointtables.h,64,KatzTable,"std::unordered_map<std::string, Dist>",levels,"std::unordered_map<std::string, Dist> levels;"
+src/composing/analysis/joint/jointtables.h,70,BoundaryCell,bool,present,bool present = false;
+src/composing/analysis/joint/jointtables.h,71,BoundaryCell,bool,reliable,bool reliable = false;
+src/composing/analysis/joint/jointtables.h,72,BoundaryCell,double,prob,double prob = 0.0;
+src/composing/analysis/joint/jointweights.h,49,WeightVector,"std::unordered_map<std::string, double>",w,"std::unordered_map<std::string, double> w;"
+src/composing/analysis/key/keymodeanalyzer.h,107,KeyModeAnalysisResult,int,keySignatureFifths,"int keySignatureFifths = 0;          ///< Resolved key signature (-7..+7, Ionian convention)"
+src/composing/analysis/key/keymodeanalyzer.h,108,KeyModeAnalysisResult,KeySigMode,mode,KeySigMode mode = KeySigMode::Ionian;      ///< Detected mode
+src/composing/analysis/key/keymodeanalyzer.h,109,KeyModeAnalysisResult,int,tonicPc,"int tonicPc = 0;                     ///< Pitch class of the mode's tonic (0=C, 2=D, etc.)"
+src/composing/analysis/key/keymodeanalyzer.h,110,KeyModeAnalysisResult,double,score,double score = 0.0;                  ///< Raw confidence score; higher is better
+src/composing/analysis/key/keymodeanalyzer.h,111,KeyModeAnalysisResult,double,normalizedConfidence,"double normalizedConfidence = 0.0;   ///< [0,1] EMISSION SIGMOID (see §5.7). Role (confidence contract §3 / D-L3a): an INTERNAL gate input (the 0.8 KeyArea/cade"
+src/composing/analysis/key/keymodeanalyzer.h,130,KeyCandidateScore,int,tonicPc,int tonicPc = 0;
+src/composing/analysis/key/keymodeanalyzer.h,131,KeyCandidateScore,std::size_t,modeIndex,std::size_t modeIndex = 0;
+src/composing/analysis/key/keymodeanalyzer.h,132,KeyCandidateScore,double,scaleMembership,double scaleMembership       = 0.0;  ///< scoreScaleMembership
+src/composing/analysis/key/keymodeanalyzer.h,133,KeyCandidateScore,double,triadEvidence,double triadEvidence         = 0.0;  ///< scoreTriadEvidence (triad + complete-triad/missing-tonic + extra-scale)
+src/composing/analysis/key/keymodeanalyzer.h,134,KeyCandidateScore,double,characteristicPitch,double characteristicPitch   = 0.0;  ///< scoreCharacteristicPitch
+src/composing/analysis/key/keymodeanalyzer.h,135,KeyCandidateScore,double,trueLeadingTone,double trueLeadingTone       = 0.0;  ///< scoreTrueLeadingTone
+src/composing/analysis/key/keymodeanalyzer.h,136,KeyCandidateScore,double,keySignatureProximity,double keySignatureProximity = 0.0;  ///< scoreKeySignatureProximity
+src/composing/analysis/key/keymodeanalyzer.h,137,KeyCandidateScore,double,modePrior,double modePrior             = 0.0;  ///< scoreModePrior
+src/composing/analysis/key/keymodeanalyzer.h,138,KeyCandidateScore,double,declaredPenalty,"double declaredPenalty       = 0.0;  ///< prefs.declaredModePenalty when mode incompatible with declared, else 0 (SUBTRACTED)"
+src/composing/analysis/key/keymodeanalyzer.h,139,KeyCandidateScore,double,disambiguationDelta,double disambiguationDelta   = 0.0;  ///< post-hoc pairwise mutation applied to this candidate (signed)
+src/composing/analysis/key/keymodeanalyzer.h,140,KeyCandidateScore,double,finalScore,double finalScore            = 0.0;  ///< eval.score after all adjustments (the ranking score)
+src/composing/analysis/key/keymodeanalyzer.h,141,KeyCandidateScore,double,tonalCenterScore,double tonalCenterScore      = 0.0;  ///< family-selection tonal-centre comparison score
+src/composing/analysis/key/keymodeanalyzer.h,142,KeyCandidateScore,double,tonicWeight,double tonicWeight           = 0.0;
+src/composing/analysis/key/keymodeanalyzer.h,143,KeyCandidateScore,double,thirdWeight,double thirdWeight           = 0.0;
+src/composing/analysis/key/keymodeanalyzer.h,144,KeyCandidateScore,double,fifthWeight,double fifthWeight           = 0.0;
+src/composing/analysis/key/keymodeanalyzer.h,145,KeyCandidateScore,double,leadingToneWeight,double leadingToneWeight     = 0.0;
+src/composing/analysis/key/keymodeanalyzer.h,146,KeyCandidateScore,bool,hasCompleteTriad,bool   hasCompleteTriad      = false;
+src/composing/analysis/key/keymodesequence.h,116,KeyModeSequencePreferences,int,topK,int topK = 8;
+src/composing/analysis/key/keymodesequence.h,125,KeyModeSequencePreferences,double,changeBaseCost,double changeBaseCost = kDefaultKeyModeAnalyzerPreferences.hysteresisMargin;
+src/composing/analysis/key/keymodesequence.h,128,KeyModeSequencePreferences,double,changePerFifthStep,double changePerFifthStep = kDefaultKeyModeAnalyzerPreferences.keySignatureDistancePenalty;
+src/composing/analysis/key/keymodesequence.h,131,KeyModeSequencePreferences,double,relativePairExtraCost,double relativePairExtraCost = kDefaultKeyModeAnalyzerPreferences.relativeKeyHysteresisMargin;
+src/composing/analysis/key/keymodesequence.h,137,KeyModeSequencePreferences,double,windowBeats,double windowBeats = 4.0;
+src/composing/analysis/key/keymodesequence.h,139,KeyModeSequencePreferences,double,decayRate,double decayRate = scoreharvest::DECAY_RATE;
+src/composing/analysis/key/keymodesequence.h,141,KeyModeSequencePreferences,double,lookaheadWeight,double lookaheadWeight = scoreharvest::LOOKAHEAD_WEIGHT;
+src/composing/analysis/key/keymodesequence.h,143,KeyModeSequencePreferences,double,beatsPerDecayUnit,double beatsPerDecayUnit = 4.0;
+src/composing/analysis/key/keymodesequence.h,147,KeyModeSequencePreferences,double,uncertainThreshold,double uncertainThreshold = 1.0;
+src/composing/analysis/key/keymodesequence.h,151,KeyModeSequencePreferences,int,maxAlternatives,int maxAlternatives = 4;
+src/composing/analysis/key/keymodesequence.h,159,SliceKeyMode,int,sliceIndex,int sliceIndex = 0;                                   ///< index into the slice vector
+src/composing/analysis/key/keymodesequence.h,160,SliceKeyMode,KeyModeAnalysisResult,chosen,KeyModeAnalysisResult chosen;                         ///< the decided key/mode
+src/composing/analysis/key/keymodesequence.h,161,SliceKeyMode,std::vector<KeyModeAnalysisResult>,alternatives,"std::vector<KeyModeAnalysisResult> alternatives;      ///< other surviving candidates, ranked"
+src/composing/analysis/key/keymodesequence.h,162,SliceKeyMode,double,confidence,double confidence = 0.0;                              ///< sequence margin (best vs best-different-key/mode)
+src/composing/analysis/key/keymodesequence.h,163,SliceKeyMode,bool,uncertain,bool uncertain = false;                               ///< confidence < uncertainThreshold
+src/composing/analysis/key/keymodesequence.h,175,State,int,tonicPc,int tonicPc = 0;
+src/composing/analysis/key/keymodesequence.h,176,State,KeySigMode,mode,KeySigMode mode = KeySigMode::Ionian;
+src/composing/analysis/key/keymodesequence.h,177,State,int,keySignatureFifths,int keySignatureFifths = 0;
+src/composing/analysis/key/keymodesequence.h,178,State,int,ionianPc,int ionianPc = 0;
+src/composing/analysis/key/keyresolver.h,71,KeyResolveDump,int,notatedFifths,int notatedFifths   = 0;          ///< key signature fifths read at the tick (pre-correction)
+src/composing/analysis/key/keyresolver.h,72,KeyResolveDump,int,correctedFifths,int correctedFifths = 0;          ///< after partialSignatureCorrection
+src/composing/analysis/key/keyresolver.h,73,KeyResolveDump,int,declaredModeOrdinal,"int declaredModeOrdinal = -1;     ///< KeySigMode ordinal of the declared mode, or -1 if none"
+src/composing/analysis/key/keyresolver.h,74,KeyResolveDump,const char*,pathTaken,"const char* pathTaken = ""normal""; ///< ""fallback"" | ""normal"" (""anchor"" removed in 4b-i)"
+src/composing/analysis/key/keyresolver.h,75,KeyResolveDump,int,lookaheadBeatsUsed,int lookaheadBeatsUsed = 0;       ///< window beats at the final analyzeKeyMode call
+src/composing/analysis/key/keyresolver.h,76,KeyResolveDump,bool,hysteresisPromoted,bool hysteresisPromoted   = false; ///< the hysteresis block reordered the winner
+src/composing/analysis/key/keyresolver.h,77,KeyResolveDump,bool,strongPriorPromoted,bool strongPriorPromoted  = false; ///< always false since 4b-i (strong declared-mode prior removed; field kept for dump-format stability)
+src/composing/analysis/key/keyresolver.h,78,KeyResolveDump,std::vector<mu::composing::analysis::KeyCandidateScore>,candidates,std::vector<mu::composing::analysis::KeyCandidateScore> candidates; ///< emission breakdown (empty on anchor/fallback)
+src/composing/analysis/key/keyresolver.h,96,KeySignatureContext,int,notatedFifths,int notatedFifths   = 0;
+src/composing/analysis/key/keyresolver.h,97,KeySignatureContext,int,correctedFifths,int correctedFifths = 0;
+src/composing/analysis/key/keyresolver.h,98,KeySignatureContext,std::optional<mu::composing::analysis::KeySigMode>,declaredMode,std::optional<mu::composing::analysis::KeySigMode> declaredMode;
+src/composing/analysis/key/modepriorpresets.h,42,ModePriorPreset,std::string,name,"std::string name;               ///< Display name (e.g. ""Standard"", ""Jazz"")"
+src/composing/analysis/key/modepriorpresets.h,45,ModePriorPreset,double,ionian,double ionian          =  1.20;
+src/composing/analysis/key/modepriorpresets.h,46,ModePriorPreset,double,dorian,double dorian          = -0.50;
+src/composing/analysis/key/modepriorpresets.h,47,ModePriorPreset,double,phrygian,double phrygian        = -1.50;
+src/composing/analysis/key/modepriorpresets.h,48,ModePriorPreset,double,lydian,double lydian          = -1.50;
+src/composing/analysis/key/modepriorpresets.h,49,ModePriorPreset,double,mixolydian,double mixolydian      = -0.50;
+src/composing/analysis/key/modepriorpresets.h,50,ModePriorPreset,double,aeolian,double aeolian         =  1.00;
+src/composing/analysis/key/modepriorpresets.h,51,ModePriorPreset,double,locrian,double locrian         = -3.00;
+src/composing/analysis/key/modepriorpresets.h,54,ModePriorPreset,double,melodicMinor,double melodicMinor    = -0.50;
+src/composing/analysis/key/modepriorpresets.h,55,ModePriorPreset,double,dorianB2,double dorianB2        = -1.50;
+src/composing/analysis/key/modepriorpresets.h,56,ModePriorPreset,double,lydianAugmented,double lydianAugmented = -2.00;
+src/composing/analysis/key/modepriorpresets.h,57,ModePriorPreset,double,lydianDominant,double lydianDominant  = -1.00;
+src/composing/analysis/key/modepriorpresets.h,58,ModePriorPreset,double,mixolydianB6,double mixolydianB6    = -1.50;
+src/composing/analysis/key/modepriorpresets.h,59,ModePriorPreset,double,aeolianB5,double aeolianB5       = -2.50;
+src/composing/analysis/key/modepriorpresets.h,60,ModePriorPreset,double,altered,double altered         = -3.50;
+src/composing/analysis/key/modepriorpresets.h,63,ModePriorPreset,double,harmonicMinor,double harmonicMinor      = -0.30;
+src/composing/analysis/key/modepriorpresets.h,64,ModePriorPreset,double,locrianSharp6,double locrianSharp6      = -2.50;
+src/composing/analysis/key/modepriorpresets.h,65,ModePriorPreset,double,ionianSharp5,double ionianSharp5       = -2.00;
+src/composing/analysis/key/modepriorpresets.h,66,ModePriorPreset,double,dorianSharp4,double dorianSharp4       = -2.00;
+src/composing/analysis/key/modepriorpresets.h,67,ModePriorPreset,double,phrygianDominant,double phrygianDominant   = -0.80;
+src/composing/analysis/key/modepriorpresets.h,68,ModePriorPreset,double,lydianSharp2,double lydianSharp2       = -2.50;
+src/composing/analysis/key/modepriorpresets.h,69,ModePriorPreset,double,alteredDomBB7,double alteredDomBB7      = -3.50;
+src/composing/analysis/notemodel/note_model.h,81,NoteEvent,int,pitch,int  pitch  = 0;     ///< ppitch — MIDI playback pitch (honours ottavas/transpositions).
+src/composing/analysis/notemodel/note_model.h,82,NoteEvent,int,tpc,"int  tpc    = -1;    ///< TPC (0-34, circle-of-fifths spelling). -1 = not provided."
+src/composing/analysis/notemodel/note_model.h,83,NoteEvent,int,staff,"int  staff  = 0;     ///< Owning staff index (the note's actual track staff, not visual placement)."
+src/composing/analysis/notemodel/note_model.h,84,NoteEvent,int,voice,int  voice  = 0;     ///< Voice 0..VOICES-1.
+src/composing/analysis/notemodel/note_model.h,85,NoteEvent,int,onset,int  onset  = 0;     ///< Tie-resolved onset tick (onset of the first tied note).
+src/composing/analysis/notemodel/note_model.h,86,NoteEvent,int,release,int  release = 0;    ///< Tie-resolved release tick (release of the last tied note).
+src/composing/analysis/notemodel/note_model.h,87,NoteEvent,int,duration,int  duration = 0;   ///< release - onset (== Note::playTicksFraction()).
+src/composing/analysis/notemodel/note_model.h,88,NoteEvent,bool,isGrace,bool isGrace = false;       ///< Grace note (kept + flagged; attaches to its parent chord's tick).
+src/composing/analysis/notemodel/note_model.h,89,NoteEvent,bool,plays,bool plays   = true;        ///< Note::play() (false for user-muted AND imported cue notes).
+src/composing/analysis/notemodel/note_model.h,90,NoteEvent,bool,visible,bool visible = true;        ///< Note::visible().
+src/composing/analysis/notemodel/note_model.h,91,NoteEvent,bool,staffEligible,bool staffEligible = true;  ///< staffIsEligible() at this note's onset (hidden/drumset/chord-track => false).
+src/composing/analysis/notemodel/note_model.h,108,NotatedNote,int,pitch,int  pitch   = 0;    ///< ppitch — MIDI playback pitch (as NoteEvent::pitch).
+src/composing/analysis/notemodel/note_model.h,109,NotatedNote,int,tpc,"int  tpc     = -1;   ///< TPC (0-34, circle-of-fifths spelling). -1 = not provided."
+src/composing/analysis/notemodel/note_model.h,110,NotatedNote,int,staff,int  staff   = 0;    ///< Owning staff index.
+src/composing/analysis/notemodel/note_model.h,111,NotatedNote,int,voice,int  voice   = 0;    ///< Voice 0..VOICES-1.
+src/composing/analysis/notemodel/note_model.h,112,NotatedNote,int,onset,int  onset   = 0;    ///< This notated note's OWN onset tick (its chord's segment tick).
+src/composing/analysis/notemodel/note_model.h,113,NotatedNote,int,duration,int  duration = 0;   ///< This notated note's OWN notated length (Chord::actualTicks) — NOT tie-resolved.
+src/composing/analysis/notemodel/note_model.h,114,NotatedNote,bool,tieContinuation,bool tieContinuation = false;  ///< This note continues a tie begun by an earlier note (Note::tieBack()).
+src/composing/analysis/notemodel/note_model.h,115,NotatedNote,bool,hasFermata,bool hasFermata = false;       ///< A Fermata is attached to this note's chord (segment annotation at its track).
+src/composing/analysis/notemodel/note_model.h,116,NotatedNote,bool,isGrace,bool isGrace = false;          ///< Grace note (kept + flagged).
+src/composing/analysis/notemodel/note_model.h,117,NotatedNote,bool,plays,bool plays   = true;           ///< Note::play().
+src/composing/analysis/notemodel/note_model.h,118,NotatedNote,bool,visible,bool visible = true;           ///< Note::visible().
+src/composing/analysis/notemodel/note_model.h,119,NotatedNote,bool,staffEligible,bool staffEligible = true;     ///< staffIsEligible() at this note's onset.
+src/composing/analysis/notemodel/note_model.h,120,NotatedNote,int,resolvedIndex,int  resolvedIndex = -1;       ///< Index into notes() of the tie-resolved NoteEvent this note belongs to
+src/composing/analysis/param/paramoverride.h,102,LoadStats,int,applied,int applied = 0;        ///< total override entries applied (name=value pairs + disable_rule lines)
+src/composing/analysis/param/paramoverride.h,103,LoadStats,int,globals,int globals = 0;        ///< applied to registered global constants
+src/composing/analysis/param/paramoverride.h,104,LoadStats,int,prefsFields,int prefsFields = 0;    ///< applied to ChordAnalyzerPreferences fields
+src/composing/analysis/param/paramoverride.h,105,LoadStats,int,rulesDisabled,int rulesDisabled = 0;  ///< §6 rules disabled via `disable_rule <Name>` (measurement-only)
+src/composing/analysis/progression/progressionrecognizer.h,115,RecognitionParams,double,blendRate,double blendRate = 1.0;
+src/composing/analysis/progression/progressionrecognizer.h,120,RecognitionParams,double,admissionThreshold,double admissionThreshold = 0.0;
+src/composing/analysis/progression/progressionrecognizer.h,126,RecognitionParams,double,modeCueFactor,double modeCueFactor = 0.5;
+src/composing/analysis/progression/progressionrecognizer.h,132,RecognitionParams,double,chordsOnlyFactor,double chordsOnlyFactor = 0.5;
+src/composing/analysis/progression/progressionrecognizer.h,150,CandidateReading,int,rootPc,int rootPc = -1;
+src/composing/analysis/progression/progressionrecognizer.h,151,CandidateReading,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;
+src/composing/analysis/progression/progressionrecognizer.h,152,CandidateReading,uint32_t,extensions,uint32_t extensions = 0;
+src/composing/analysis/progression/progressionrecognizer.h,153,CandidateReading,double,functionalPlausibility,"double functionalPlausibility = 0.0;  ///< the §5.5 ""close""-rule score for this reading"
+src/composing/analysis/progression/progressionrecognizer.h,163,CommittedChord,SpanChord,chord,SpanChord chord;                          ///< the recognise-query chord (REUSED Vocabulary type)
+src/composing/analysis/progression/progressionrecognizer.h,164,CommittedChord,int,startTick,int startTick = 0;
+src/composing/analysis/progression/progressionrecognizer.h,165,CommittedChord,int,endTick,int endTick = 0;
+src/composing/analysis/progression/progressionrecognizer.h,167,CommittedChord,bool,committed,bool committed = true;                    ///< an L4 Commit/Inherit (vs an abstain) — §0/§4.3
+src/composing/analysis/progression/progressionrecognizer.h,168,CommittedChord,double,compositeConfidence,"double compositeConfidence = 1.0;         ///< L4's [0,1] composite confidence — the §8 threshold-scaling input"
+src/composing/analysis/progression/progressionrecognizer.h,170,CommittedChord,std::vector<CandidateReading>,rankedCandidates,std::vector<CandidateReading> rankedCandidates;  ///< §4.3 abstained: the readings to select among
+src/composing/analysis/progression/progressionrecognizer.h,180,SchemaSubstitution,int,position,int position = -1;                                    ///< committed-progression index
+src/composing/analysis/progression/progressionrecognizer.h,181,SchemaSubstitution,SubstitutionType,substitution,SubstitutionType substitution = SubstitutionType::TritoneSub;
+src/composing/analysis/progression/progressionrecognizer.h,182,SchemaSubstitution,std::string,readOut,"std::string readOut;                                  ///< e.g. ""♭II7 = subV7/I (tritone substitution)"""
+src/composing/analysis/progression/progressionrecognizer.h,190,ProgressionSchemaSpan,std::string,name,std::string name;                         ///< the recognised entry's conventional name
+src/composing/analysis/progression/progressionrecognizer.h,191,ProgressionSchemaSpan,IdiomSet,idioms,IdiomSet idioms = 0;                      ///< the entry's idiom set (multi-valued)
+src/composing/analysis/progression/progressionrecognizer.h,192,ProgressionSchemaSpan,int,startIndex,"int startIndex = 0;                       ///< covered position range [startIndex, endIndex)"
+src/composing/analysis/progression/progressionrecognizer.h,193,ProgressionSchemaSpan,int,endIndex,int endIndex = 0;
+src/composing/analysis/progression/progressionrecognizer.h,194,ProgressionSchemaSpan,int,startTick,int startTick = 0;                        ///< covered tick range (for the L6 host)
+src/composing/analysis/progression/progressionrecognizer.h,195,ProgressionSchemaSpan,int,endTick,int endTick = 0;
+src/composing/analysis/progression/progressionrecognizer.h,196,ProgressionSchemaSpan,double,matchScore,"double matchScore = 0.0;                  ///< the Vocabulary's match score (v1: 1.0, an exact realisation)"
+src/composing/analysis/progression/progressionrecognizer.h,197,ProgressionSchemaSpan,double,priorStrength,double priorStrength = 0.0;               ///< §4.5 prior strength (this span passed admission)
+src/composing/analysis/progression/progressionrecognizer.h,198,ProgressionSchemaSpan,bool,chordsOnly,"bool chordsOnly = false;                  ///< D7 — a voiceLeadingDefined entry, recognised by chords alone"
+src/composing/analysis/progression/progressionrecognizer.h,199,ProgressionSchemaSpan,std::vector<SchemaSubstitution>,substitutedMembers,std::vector<SchemaSubstitution> substitutedMembers;   ///< §4.2 the substituted-member read-outs (may be empty)
+src/composing/analysis/progression/progressionrecognizer.h,212,AbstainedFeature,int,position,int position = -1;                        ///< committed-progression index (Layer 4 abstained here)
+src/composing/analysis/progression/progressionrecognizer.h,213,AbstainedFeature,int,memberRootPc,int memberRootPc = -1;                    ///< the reading that fills the member (the surface realisation)
+src/composing/analysis/progression/progressionrecognizer.h,214,AbstainedFeature,ChordQuality,memberQuality,ChordQuality memberQuality = ChordQuality::Unknown;
+src/composing/analysis/progression/progressionrecognizer.h,215,AbstainedFeature,double,weight,double weight = 0.0;                      ///< = the recognition's prior strength (the feature weight)
+src/composing/analysis/progression/progressionrecognizer.h,216,AbstainedFeature,int,selectedCandidateIndex,"int selectedCandidateIndex = -1;          ///< the ranked candidate that fills the member, or -1 if none"
+src/composing/analysis/progression/progressionrecognizer.h,217,AbstainedFeature,std::string,schemaName,std::string schemaName;                   ///< the recognition supplying this feature
+src/composing/analysis/progression/progressionrecognizer.h,236,CommittedOverrideContribution,int,position,int position = -1;
+src/composing/analysis/progression/progressionrecognizer.h,237,CommittedOverrideContribution,int,committedRootPc,int committedRootPc = -1;                 ///< the L4 committed reading (differs from the member)
+src/composing/analysis/progression/progressionrecognizer.h,238,CommittedOverrideContribution,ChordQuality,committedQuality,ChordQuality committedQuality = ChordQuality::Unknown;
+src/composing/analysis/progression/progressionrecognizer.h,239,CommittedOverrideContribution,int,memberRootPc,int memberRootPc = -1;                    ///< the recognised member's demanded realisation (the selection)
+src/composing/analysis/progression/progressionrecognizer.h,240,CommittedOverrideContribution,ChordQuality,memberQuality,ChordQuality memberQuality = ChordQuality::Unknown;
+src/composing/analysis/progression/progressionrecognizer.h,241,CommittedOverrideContribution,double,priorStrength,double priorStrength = 0.0;               ///< enters the F-B contradiction quantity
+src/composing/analysis/progression/progressionrecognizer.h,242,CommittedOverrideContribution,double,compositeConfidence,double compositeConfidence = 0.0;         ///< the committed reading's confidence (the §8 threshold-scaling input)
+src/composing/analysis/progression/progressionrecognizer.h,243,CommittedOverrideContribution,std::string,schemaName,std::string schemaName;
+src/composing/analysis/progression/progressionrecognizer.h,254,HarmonicSequence,std::string,name,std::string name;                         ///< the repeated progression entry's name
+src/composing/analysis/progression/progressionrecognizer.h,255,HarmonicSequence,int,transpositionStep,"int transpositionStep = 0;                ///< the constant nonzero semitone shift between repetitions [1,11]"
+src/composing/analysis/progression/progressionrecognizer.h,256,HarmonicSequence,int,startIndex,"int startIndex = 0;                       ///< covered position range [startIndex, endIndex)"
+src/composing/analysis/progression/progressionrecognizer.h,257,HarmonicSequence,int,endIndex,int endIndex = 0;
+src/composing/analysis/progression/progressionrecognizer.h,258,HarmonicSequence,int,startTick,int startTick = 0;
+src/composing/analysis/progression/progressionrecognizer.h,259,HarmonicSequence,int,endTick,int endTick = 0;
+src/composing/analysis/progression/progressionrecognizer.h,260,HarmonicSequence,int,repetitions,int repetitions = 0;                      ///< number of transposed repetitions (≥ 2 by construction)
+src/composing/analysis/progression/progressionrecognizer.h,261,HarmonicSequence,double,priorStrength,double priorStrength = 0.0;               ///< the max prior strength among the repeated recognitions
+src/composing/analysis/progression/progressionrecognizer.h,266,ProgressionRecognitionOutput,IdiomWeights,weights,IdiomWeights weights = kEqualSeed;                       ///< §4.5 phase-2 mixture w (exposed — the future auto-detect)
+src/composing/analysis/progression/progressionrecognizer.h,267,ProgressionRecognitionOutput,std::vector<ProgressionSchemaSpan>,schemaSpans,"std::vector<ProgressionSchemaSpan> schemaSpans;          ///< §4.4 the annotation (ordered: longer, then more specific)"
+src/composing/analysis/progression/progressionrecognizer.h,268,ProgressionRecognitionOutput,std::vector<AbstainedFeature>,abstainedFeatures,std::vector<AbstainedFeature> abstainedFeatures;         ///< §4.3 abstained-position §5.5 features
+src/composing/analysis/progression/progressionrecognizer.h,269,ProgressionRecognitionOutput,std::vector<CommittedOverrideContribution>,overrides,std::vector<CommittedOverrideContribution> overrides;    ///< §4.3 committed-position F-B contributions
+src/composing/analysis/progression/progressionrecognizer.h,270,ProgressionRecognitionOutput,std::vector<HarmonicSequence>,sequences,std::vector<HarmonicSequence> sequences;                 ///< §4.6 always-emitted key-evidence output
+src/composing/analysis/region/harmonicrhythm.h,42,ChordTemporalExtensions,int,previousRootPc,int previousRootPc = -1;
+src/composing/analysis/region/harmonicrhythm.h,43,ChordTemporalExtensions,int,previousBassPc,int previousBassPc = -1;
+src/composing/analysis/region/harmonicrhythm.h,44,ChordTemporalExtensions,ChordQuality,previousQuality,ChordQuality previousQuality = ChordQuality::Unknown;
+src/composing/analysis/region/harmonicrhythm.h,45,ChordTemporalExtensions,bool,bassIsStepwiseFromPrevious,bool bassIsStepwiseFromPrevious = false;
+src/composing/analysis/region/harmonicrhythm.h,46,ChordTemporalExtensions,bool,bassIsStepwiseToNext,bool bassIsStepwiseToNext = false;
+src/composing/analysis/region/harmonicrhythm.h,47,ChordTemporalExtensions,int,nextRootPc,int nextRootPc = -1;                           ///< Root PC of next region; -1 = unknown.
+src/composing/analysis/region/harmonicrhythm.h,48,ChordTemporalExtensions,int,consecutiveBassStepwiseCount,int consecutiveBassStepwiseCount = 0;          ///< Consecutive stepwise bass moves ending here.
+src/composing/analysis/region/harmonicrhythm.h,49,ChordTemporalExtensions,"std::array<int, 3>",recentRootPcs,"std::array<int, 3> recentRootPcs = {-1,-1,-1}; ///< Root PCs of 3 most recent regions."
+src/composing/analysis/region/harmonicrhythm.h,50,ChordTemporalExtensions,double,regionMetricWeight,"double regionMetricWeight = 1.0;               ///< Metric weight [0,1]; 1 = downbeat."
+src/composing/analysis/region/harmonicrhythm.h,79,HarmonicRegion,int,startTick,int startTick = 0;                              ///< First tick of this region (raw tick integer)
+src/composing/analysis/region/harmonicrhythm.h,80,HarmonicRegion,int,endTick,int endTick = 0;                                ///< First tick of the next region (exclusive)
+src/composing/analysis/region/harmonicrhythm.h,81,HarmonicRegion,ChordAnalysisResult,chordResult,"ChordAnalysisResult chordResult;                ///< Root, quality, extensions, degree"
+src/composing/analysis/region/harmonicrhythm.h,82,HarmonicRegion,std::vector<ChordAnalysisResult>,alternatives,std::vector<ChordAnalysisResult> alternatives;  ///< Candidates [1..N-1] from the per-region analyzeChord (Phase 3c)
+src/composing/analysis/region/harmonicrhythm.h,83,HarmonicRegion,bool,hasAnalyzedChord,bool hasAnalyzedChord = true;                   ///< False when note-based chord analysis produced no candidate for this region
+src/composing/analysis/region/harmonicrhythm.h,84,HarmonicRegion,KeyModeAnalysisResult,keyModeResult,KeyModeAnalysisResult keyModeResult;            ///< Key and mode context for this region
+src/composing/analysis/region/harmonicrhythm.h,85,HarmonicRegion,std::vector<ChordAnalysisTone>,tones,std::vector<ChordAnalysisTone> tones;           ///< The sounding tones that produced the analysis
+src/composing/analysis/region/harmonicrhythm.h,86,HarmonicRegion,ChordTemporalExtensions,temporalExtensions,ChordTemporalExtensions temporalExtensions;     ///< Snapshot of the temporal context used to analyze this region (Phase 3c)
+src/composing/analysis/region/harmonicrhythm.h,118,HarmonicRegion,std::vector<KeyModeAnalysisResult>,keyAlternatives,std::vector<KeyModeAnalysisResult> keyAlternatives; ///< region-level ranked candidate keys (excl. the chosen)
+src/composing/analysis/region/harmonicrhythm.h,119,HarmonicRegion,double,keyConfidence,double keyConfidence = 0.0;                          ///< THE Layer-3 boundary confidence: chosen key's Class-M sequence margin (D-L3a; ≠ keyModeResult.normaliz
+src/composing/analysis/region/regionanalyzer.h,77,RegionAnalysisHooks,std::vector<HarmonicRegion>*,preMergeRegions,std::vector<HarmonicRegion>* preMergeRegions = nullptr;
+src/composing/analysis/region/regionanalyzer.h,78,RegionAnalysisHooks,std::vector<HarmonicRegion>*,postMergeRegions,std::vector<HarmonicRegion>* postMergeRegions = nullptr;
+src/composing/analysis/region/regionanalyzer.h,98,ReachBackOptions,bool,enabled,bool enabled = false;
+src/composing/analysis/region/regionanalyzer.h,102,ReachBackOptions,int,maxReachSteps,int maxReachSteps = 8;
+src/composing/analysis/region/regionanalyzer.h,108,ReachBackOptions,int,incrementTicks,int incrementTicks = 0;
+src/composing/analysis/region/regionanalyzer.h,119,ReachBackOptions,double,minOpeningConfidence,double minOpeningConfidence = 0.0;
+src/composing/analysis/region/regionanalyzer.h,126,AnalyzeRegionsOptions,HarmonicRegionGranularity,granularity,HarmonicRegionGranularity granularity = HarmonicRegionGranularity::Smoothed;
+src/composing/analysis/region/regionanalyzer.h,132,AnalyzeRegionsOptions,double,onsetBoundaryThreshold,double onsetBoundaryThreshold = kDefaultOnsetBoundaryThreshold;
+src/composing/analysis/region/regionanalyzer.h,147,AnalyzeRegionsOptions,bool,excludeLookAheadOnDenseStart,bool excludeLookAheadOnDenseStart = false;
+src/composing/analysis/region/regionanalyzer.h,175,AnalyzeRegionsOptions,int,pass1MinDistinctPcsForCandidate,int pass1MinDistinctPcsForCandidate = -1;
+src/composing/analysis/region/regionanalyzer.h,178,AnalyzeRegionsOptions,RegionAnalysisHooks*,hooks,RegionAnalysisHooks* hooks = nullptr;
+src/composing/analysis/scoreharvest/metricweights.h,113,PedalWindow,int,startTick,int startTick = 0;
+src/composing/analysis/scoreharvest/metricweights.h,114,PedalWindow,int,endTick,int endTick   = 0;
+src/composing/analysis/section/cadencekeyanchor.h,61,CadenceRegionInput,int,startTick,int startTick = 0;
+src/composing/analysis/section/cadencekeyanchor.h,62,CadenceRegionInput,int,endTick,int endTick = 0;
+src/composing/analysis/section/cadencekeyanchor.h,66,CadenceRegionInput,int,rootPc,int rootPc = -1;
+src/composing/analysis/section/cadencekeyanchor.h,69,CadenceRegionInput,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;
+src/composing/analysis/section/cadencekeyanchor.h,74,CadenceRegionInput,uint16_t,pitchClassMask,uint16_t pitchClassMask = 0;
+src/composing/analysis/section/cadencekeyanchor.h,81,CadenceRegionInput,bool,endsPhrase,bool endsPhrase = false;
+src/composing/analysis/section/cadencekeyanchor.h,88,AuthenticCadence,int,dominantTick,int dominantTick = -1;   ///< startTick of the dominant region (a)
+src/composing/analysis/section/cadencekeyanchor.h,89,AuthenticCadence,int,tonicTick,int tonicTick = -1;      ///< startTick of the resolution region (b)
+src/composing/analysis/section/cadencekeyanchor.h,90,AuthenticCadence,int,tonicPc,int tonicPc = -1;        ///< root pc of b — the cadential tonic
+src/composing/analysis/section/cadencekeyanchor.h,91,AuthenticCadence,bool,minorMode,"bool minorMode = false;  ///< b's quality: true = minor triad, false = major triad"
+src/composing/analysis/section/cadencekeyanchor.h,98,AuthenticCadence,bool,endsPhrase,bool endsPhrase = false;
+src/composing/analysis/section/cadencekeyanchor.h,106,AuthenticCadence,bool,chromaticLeadingTone,bool chromaticLeadingTone = false;
+src/composing/analysis/section/cadencekeyanchor.h,111,CadenceKeyAnchor,bool,detected,bool detected = false;   ///< false when no authentic cadence was found in the span
+src/composing/analysis/section/cadencekeyanchor.h,112,CadenceKeyAnchor,int,tonicPc,int tonicPc = -1;        ///< winning cadential tonic pitch class (0–11)
+src/composing/analysis/section/cadencekeyanchor.h,113,CadenceKeyAnchor,bool,minorMode,"bool minorMode = false;  ///< winning mode (true = minor, false = major)"
+src/composing/analysis/section/cadencekeyanchor.h,114,CadenceKeyAnchor,double,confidence,"double confidence = 0.0; ///< finality-weighted vote share of the winning (tonic, mode) ∈ [0,1]"
+src/composing/analysis/section/cadencekeyanchor.h,115,CadenceKeyAnchor,int,cadenceCount,int cadenceCount = 0;    ///< number of authentic cadences detected in the span
+src/composing/analysis/section/jointkeydecision.h,94,JointKeyChordAlt,int,rootPc,int rootPc = -1;
+src/composing/analysis/section/jointkeydecision.h,95,JointKeyChordAlt,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;
+src/composing/analysis/section/jointkeydecision.h,101,JointKeyLocalCandidate,int,tonicPc,int tonicPc = -1;
+src/composing/analysis/section/jointkeydecision.h,102,JointKeyLocalCandidate,bool,isMajor,bool isMajor = true;
+src/composing/analysis/section/jointkeydecision.h,103,JointKeyLocalCandidate,double,confidence,double confidence = 0.0;   ///< normalizedConfidence of the local candidate (0..1)
+src/composing/analysis/section/jointkeydecision.h,113,JointKeyRegionInput,int,startTick,int startTick = 0;
+src/composing/analysis/section/jointkeydecision.h,114,JointKeyRegionInput,int,endTick,int endTick = 0;
+src/composing/analysis/section/jointkeydecision.h,115,JointKeyRegionInput,int,rootPc,int rootPc = -1;                                ///< -1 ⇒ gap / sparse region
+src/composing/analysis/section/jointkeydecision.h,116,JointKeyRegionInput,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;
+src/composing/analysis/section/jointkeydecision.h,117,JointKeyRegionInput,uint16_t,pitchClassMask,uint16_t pitchClassMask = 0;
+src/composing/analysis/section/jointkeydecision.h,118,JointKeyRegionInput,bool,endsPhrase,bool endsPhrase = false;
+src/composing/analysis/section/jointkeydecision.h,120,JointKeyRegionInput,int,bassPc,"int bassPc = -1;                                ///< lowest sounding pc, or -1"
+src/composing/analysis/section/jointkeydecision.h,123,JointKeyRegionInput,std::vector<JointKeyLocalCandidate>,localCandidates,std::vector<JointKeyLocalCandidate> localCandidates;
+src/composing/analysis/section/jointkeydecision.h,126,JointKeyRegionInput,std::vector<JointKeyChordAlt>,chordAlts,std::vector<JointKeyChordAlt> chordAlts;
+src/composing/analysis/section/jointkeydecision.h,130,JointKeyRegionInput,int,prodTonicPc,int prodTonicPc = -1;
+src/composing/analysis/section/jointkeydecision.h,131,JointKeyRegionInput,bool,prodIsMajor,bool prodIsMajor = true;
+src/composing/analysis/section/jointkeydecision.h,134,JointKeyRegionInput,bool,declaredModeKnown,bool declaredModeKnown = false;
+src/composing/analysis/section/jointkeydecision.h,135,JointKeyRegionInput,bool,declaredModeMinor,bool declaredModeMinor = false;
+src/composing/analysis/section/jointkeydecision.h,142,JointKeyWeights,double,scalePrior,double scalePrior        = 1.0;   ///< per-region collection-fit fraction
+src/composing/analysis/section/jointkeydecision.h,143,JointKeyWeights,double,localPrior,double localPrior        = 0.5;   ///< matches an analyzeKeyMode local candidate (× its confidence)
+src/composing/analysis/section/jointkeydecision.h,144,JointKeyWeights,double,cadenceAnchor,double cadenceAnchor     = 0.8;   ///< SOFT: matches the key-agnostic global anchor
+src/composing/analysis/section/jointkeydecision.h,145,JointKeyWeights,double,modulation,double modulation        = 1.0;   ///< SOFT: matches a committed modulation span covering the region
+src/composing/analysis/section/jointkeydecision.h,146,JointKeyWeights,double,bassIsRootTonic,double bassIsRootTonic   = 0.15;  ///< SOFT: region bass pc == hypothesis tonic
+src/composing/analysis/section/jointkeydecision.h,147,JointKeyWeights,double,declaredHint,double declaredHint      = 1.0;   ///< SOFT: signature-pair mode matches the declared mode (shipped 1.0)
+src/composing/analysis/section/jointkeydecision.h,148,JointKeyWeights,double,transitionPenalty,double transitionPenalty = 1.2;   ///< global key-path: cost of switching key vs the previous region
+src/composing/analysis/section/jointkeydecision.h,149,JointKeyWeights,double,couplingBonus,double couplingBonus     = 0.6;   ///< config B only: best chord candidate is diatonic to the key
+src/composing/analysis/section/jointkeydecision.h,157,JointKeyLatticeState,int,tonicPc,int  tonicPc = -1;
+src/composing/analysis/section/jointkeydecision.h,158,JointKeyLatticeState,bool,isMajor,bool isMajor = true;
+src/composing/analysis/section/jointkeydecision.h,164,JointKeyDecision,int,startTick,int startTick = 0;
+src/composing/analysis/section/jointkeydecision.h,165,JointKeyDecision,int,endTick,int endTick = 0;
+src/composing/analysis/section/jointkeydecision.h,167,JointKeyDecision,int,softTonicPc,int  softTonicPc  = -1;           ///< config A (soft-only) tonic pc
+src/composing/analysis/section/jointkeydecision.h,168,JointKeyDecision,bool,softIsMajor,bool softIsMajor  = true;         ///< config A mode
+src/composing/analysis/section/jointkeydecision.h,169,JointKeyDecision,int,jointTonicPc,int  jointTonicPc = -1;           ///< config B (soft + scoped-joint) tonic pc
+src/composing/analysis/section/jointkeydecision.h,170,JointKeyDecision,bool,jointIsMajor,bool jointIsMajor = true;         ///< config B mode
+src/composing/analysis/section/jointkeydecision.h,171,JointKeyDecision,int,prodTonicPc,int  prodTonicPc  = -1;           ///< ECHOED production reference
+src/composing/analysis/section/jointkeydecision.h,172,JointKeyDecision,bool,prodIsMajor,bool prodIsMajor  = true;
+src/composing/analysis/section/jointkeydecision.h,174,JointKeyDecision,bool,keyHardPinned,bool keyHardPinned = false;       ///< home-key region (no committed modulation span covers it) —
+src/composing/analysis/section/jointkeydecision.h,177,JointKeyDecision,bool,chordPinned,bool chordPinned   = false;       ///< complete-clear-vertical-chord (residual-probe PINNED class)
+src/composing/analysis/section/jointkeydecision.h,178,JointKeyDecision,bool,keyAmbiguous,bool keyAmbiguous  = false;       ///< covered by / adjacent to a committed modulation span
+src/composing/analysis/section/jointkeydecision.h,179,JointKeyDecision,bool,coupled,bool coupled       = false;       ///< chord-ambiguous AND key-ambiguous ⇒ scoped joint applies here
+src/composing/analysis/section/jointkeydecision.h,180,JointKeyDecision,bool,jointChanged,bool jointChanged  = false;       ///< config B decision differs from config A
+src/composing/analysis/section/jointkeydecision.h,182,JointKeyDecision,bool,anchorContributed,bool anchorContributed     = false;  ///< the config-A winner drew a nonzero cadence-anchor bonus
+src/composing/analysis/section/jointkeydecision.h,183,JointKeyDecision,bool,modulationContributed,bool modulationContributed = false;  ///< the config-A winner drew a nonzero modulation bonus
+src/composing/analysis/section/jointkeydecision.h,185,JointKeyDecision,int,homeMajorTonicPc,int homeMajorTonicPc = -1;        ///< notated-signature relative pair = the HARD home backbone
+src/composing/analysis/section/jointkeydecision.h,186,JointKeyDecision,int,homeMinorTonicPc,int homeMinorTonicPc = -1;        ///< (J-key-i strong-signature-backbone)
+src/composing/analysis/section/jointkeydecision.h,192,JointKeyResult,std::vector<JointKeyDecision>,decisions,std::vector<JointKeyDecision> decisions;
+src/composing/analysis/section/jointkeydecision.h,193,JointKeyResult,CadenceKeyAnchor,anchor,CadenceKeyAnchor anchor;
+src/composing/analysis/section/jointkeydecision.h,194,JointKeyResult,int,modulationSpanCount,int modulationSpanCount = 0;
+src/composing/analysis/section/jointkeydecision.h,195,JointKeyResult,int,coupledCount,int coupledCount = 0;
+src/composing/analysis/section/jointkeydecision.h,196,JointKeyResult,int,hardPinnedCount,int hardPinnedCount = 0;
+src/composing/analysis/section/jointkeydecision.h,202,JointKeyResult,std::vector<JointKeyLatticeState>,latticeStates,std::vector<JointKeyLatticeState> latticeStates;
+src/composing/analysis/section/localmodulationdetector.h,63,LocalKeySpan,int,startTick,int startTick = 0;          ///< startTick of the first region in the span
+src/composing/analysis/section/localmodulationdetector.h,64,LocalKeySpan,int,endTick,int endTick = 0;            ///< endTick of the last region in the span
+src/composing/analysis/section/localmodulationdetector.h,65,LocalKeySpan,int,tonicPc,int tonicPc = -1;           ///< local tonic pitch class (0–11)
+src/composing/analysis/section/localmodulationdetector.h,66,LocalKeySpan,bool,minorMode,"bool minorMode = false;     ///< local mode (true = minor, false = major)"
+src/composing/analysis/section/localmodulationdetector.h,70,LocalKeySpan,int,establishmentChords,int establishmentChords = 0;
+src/composing/analysis/section/localmodulationdetector.h,74,LocalKeySpan,int,confirmingCadenceCount,int confirmingCadenceCount = 0;
+src/composing/analysis/section/localmodulationdetector.h,77,LocalKeySpan,int,firstCadenceTonicTick,int firstCadenceTonicTick = -1;
+src/composing/analysis/section/localmodulationdetector.h,84,LocalKeySpan,bool,agreesWithAnchor,bool agreesWithAnchor = false;
+src/composing/analysis/section/localmodulationdetector.h,90,ModulationDetectionResult,std::vector<LocalKeySpan>,spans,std::vector<LocalKeySpan> spans;   ///< committed candidate local-key spans (ascending startTick)
+src/composing/analysis/section/localmodulationdetector.h,91,ModulationDetectionResult,CadenceKeyAnchor,anchor,CadenceKeyAnchor anchor;           ///< key-agnostic global (home) anchor
+src/composing/analysis/section/sectionanalyzer.h,118,CadenceMarker,int,tick,int tick;
+src/composing/analysis/section/sectionanalyzer.h,119,CadenceMarker,std::string,label,std::string label;
+src/composing/analysis/section/sectionanalyzer.h,124,PivotLabel,int,tick,int tick;
+src/composing/analysis/section/sectionanalyzer.h,125,PivotLabel,std::string,label,std::string label;
+src/composing/analysis/slicing/slicer.h,85,Slice,int,start,int start = 0;   ///< inclusive lower bound (a note onset or release tick).
+src/composing/analysis/slicing/slicer.h,86,Slice,int,end,int end   = 0;   ///< exclusive upper bound (the next boundary tick).
+src/composing/analysis/types/analysistypes.h,108,ParameterBound,double,min,double min;
+src/composing/analysis/types/analysistypes.h,109,ParameterBound,double,max,double max;
+src/composing/analysis/types/analysistypes.h,110,ParameterBound,bool,isManual,bool   isManual = false;
+src/composing/analysis/types/analysistypes.h,154,ChordAnalysisTone,int,pitch,int pitch = 0;      // MIDI playback pitch (ppitch — honours ottavas and transpositions)
+src/composing/analysis/types/analysistypes.h,155,ChordAnalysisTone,int,tpc,"int tpc = -1;       // MuseScore TPC (0–34, circle-of-fifths spelling). -1 = not provided."
+src/composing/analysis/types/analysistypes.h,156,ChordAnalysisTone,double,weight,"double weight = 1;  // Relative evidence weight (duration × metric weight, normalised to [0,1])"
+src/composing/analysis/types/analysistypes.h,157,ChordAnalysisTone,bool,isBass,bool isBass = false;
+src/composing/analysis/types/analysistypes.h,164,ChordAnalysisTone,int,durationInRegion,int durationInRegion = 0;
+src/composing/analysis/types/analysistypes.h,169,ChordAnalysisTone,int,distinctMetricPositions,int distinctMetricPositions = 0;
+src/composing/analysis/types/analysistypes.h,174,ChordAnalysisTone,int,simultaneousVoiceCount,int simultaneousVoiceCount = 0;
+src/composing/analysis/types/analysistypes.h,181,ChordAnalysisTone,bool,onsetAtRegionStart,bool onsetAtRegionStart = false;
+src/composing/analysis/types/analysistypes.h,196,ChordAnalyzerPreferences,double,bassNoteRootBonus,double bassNoteRootBonus = 0.70;
+src/composing/analysis/types/analysistypes.h,202,ChordAnalyzerPreferences,double,bassRootThirdOnlyMultiplier,double bassRootThirdOnlyMultiplier = 0.3;
+src/composing/analysis/types/analysistypes.h,207,ChordAnalyzerPreferences,double,bassRootAloneMultiplier,double bassRootAloneMultiplier = 0.1;
+src/composing/analysis/types/analysistypes.h,210,ChordAnalyzerPreferences,double,diatonicRootBonus,double diatonicRootBonus = 0.30;
+src/composing/analysis/types/analysistypes.h,215,ChordAnalyzerPreferences,double,tpcConsistencyBonusPerTone,double tpcConsistencyBonusPerTone = 0.20;
+src/composing/analysis/types/analysistypes.h,219,ChordAnalyzerPreferences,double,rootContinuityBonus,double rootContinuityBonus = 0.40;
+src/composing/analysis/types/analysistypes.h,226,ChordAnalyzerPreferences,double,resolutionBonus,double resolutionBonus = 0.35;
+src/composing/analysis/types/analysistypes.h,245,ChordAnalyzerPreferences,double,stepwiseBassInversionBonus,double stepwiseBassInversionBonus = 0.5;
+src/composing/analysis/types/analysistypes.h,254,ChordAnalyzerPreferences,double,stepwiseBassLookaheadBonus,double stepwiseBassLookaheadBonus = 0.5;
+src/composing/analysis/types/analysistypes.h,262,ChordAnalyzerPreferences,double,completeTriadInversionBonus,double completeTriadInversionBonus = 0.45;
+src/composing/analysis/types/analysistypes.h,271,ChordAnalyzerPreferences,double,sameRootInversionBonus,double sameRootInversionBonus = 0.4;
+src/composing/analysis/types/analysistypes.h,287,ChordAnalyzerPreferences,double,maxTotalInversionContextBonus,double maxTotalInversionContextBonus = 2.0;
+src/composing/analysis/types/analysistypes.h,312,ChordAnalyzerPreferences,double,inversionSuspicionMargin,double inversionSuspicionMargin = 0.70;
+src/composing/analysis/types/analysistypes.h,317,ChordAnalyzerPreferences,double,inversionBonusReduction,double inversionBonusReduction = 0.0;
+src/composing/analysis/types/analysistypes.h,327,ChordAnalyzerPreferences,bool,preferMinorOverMajorAdd6,bool preferMinorOverMajorAdd6 = false;
+src/composing/analysis/types/analysistypes.h,338,ChordAnalyzerPreferences,double,harmonicBoundaryJaccardThreshold,double harmonicBoundaryJaccardThreshold = 0.6;
+src/composing/analysis/types/analysistypes.h,344,ChordAnalyzerPreferences,double,pedalTailWeightMultiplier,double pedalTailWeightMultiplier = 0.3;
+src/composing/analysis/types/analysistypes.h,351,ChordAnalyzerPreferences,double,bassPassingToneMinWeightFraction,double bassPassingToneMinWeightFraction = 0.05;
+src/composing/analysis/types/analysistypes.h,365,ChordAnalyzerPreferences,double,extensionThreshold,double extensionThreshold = 0.20;
+src/composing/analysis/types/analysistypes.h,374,ChordAnalyzerPreferences,int,minDistinctPcsForCandidate,int minDistinctPcsForCandidate = 3;
+src/composing/analysis/types/analysistypes.h,386,ChordAnalyzerPreferences,function::ScoringPhase,scoringPhase,function::ScoringPhase scoringPhase = function::ScoringPhase::Final;
+src/composing/analysis/types/analysistypes.h,394,ChordAnalyzerPreferences,DecodeQualityLevel,decodeQualityLevel,DecodeQualityLevel decodeQualityLevel = DecodeQualityLevel::FastBeam1;
+src/composing/analysis/types/analysistypes.h,405,ChordAnalyzerPreferences,double,pedalConfidenceThreshold,double pedalConfidenceThreshold = 0.65;
+src/composing/analysis/types/analysistypes.h,413,ChordAnalyzerPreferences,bool,useExistingChordSymbols,bool useExistingChordSymbols = false;       // TODO: implement
+src/composing/analysis/types/analysistypes.h,416,ChordAnalyzerPreferences,bool,useRomanNumeralAnnotations,bool useRomanNumeralAnnotations = false;    // TODO: implement
+src/composing/analysis/types/analysistypes.h,419,ChordAnalyzerPreferences,bool,useNashvilleAnnotations,bool useNashvilleAnnotations = false;       // TODO: implement
+src/composing/analysis/types/analysistypes.h,491,ChordTemporalContext,int,previousRootPc,int previousRootPc = -1;
+src/composing/analysis/types/analysistypes.h,494,ChordTemporalContext,ChordQuality,previousQuality,ChordQuality previousQuality = ChordQuality::Unknown;
+src/composing/analysis/types/analysistypes.h,499,ChordTemporalContext,int,previousBassPc,int previousBassPc = -1;
+src/composing/analysis/types/analysistypes.h,506,ChordTemporalContext,bool,bassIsStepwiseFromPrevious,bool bassIsStepwiseFromPrevious = false;
+src/composing/analysis/types/analysistypes.h,510,ChordTemporalContext,bool,bassIsStepwiseToNext,bool bassIsStepwiseToNext = false;
+src/composing/analysis/types/analysistypes.h,516,ChordTemporalContext,int,nextBassPc,int nextBassPc = -1;
+src/composing/analysis/types/analysistypes.h,520,ChordTemporalContext,int,nextRootPc,int nextRootPc = -1;
+src/composing/analysis/types/analysistypes.h,526,ChordTemporalContext,int,consecutiveBassStepwiseCount,int consecutiveBassStepwiseCount = 0;
+src/composing/analysis/types/analysistypes.h,531,ChordTemporalContext,"std::array<int, 3>",recentRootPcs,"std::array<int, 3> recentRootPcs = {-1, -1, -1};"
+src/composing/analysis/types/analysistypes.h,536,ChordTemporalContext,double,regionMetricWeight,double regionMetricWeight = 1.0;
+src/composing/analysis/types/analysistypes.h,606,KeyModeAnalyzerPreferences,double,noteWeightCap,double noteWeightCap = 3.0;          // [empirical]
+src/composing/analysis/types/analysistypes.h,610,KeyModeAnalyzerPreferences,double,bassMultiplier,"double bassMultiplier = 2.0;         // [theory-grounded ordering, empirical value]"
+src/composing/analysis/types/analysistypes.h,619,KeyModeAnalyzerPreferences,double,scaleScoreInBoth,double scaleScoreInBoth    =  1.00;  ///< Note is in candidate scale AND key-sig scale [theory-grounded ordering]
+src/composing/analysis/types/analysistypes.h,620,KeyModeAnalyzerPreferences,double,scaleScoreInCandidateOnly,double scaleScoreInCandidateOnly = 0.25;  ///< In candidate scale but not key-sig scale [empirical]
+src/composing/analysis/types/analysistypes.h,621,KeyModeAnalyzerPreferences,double,scaleScoreInKeySigOnly,double scaleScoreInKeySigOnly    = -0.20; ///< In key-sig scale but not candidate (chromatic neighbour) [empirical]
+src/composing/analysis/types/analysistypes.h,622,KeyModeAnalyzerPreferences,double,scaleScoreInNeither,double scaleScoreInNeither       = -0.05; ///< Outside both scales [empirical]
+src/composing/analysis/types/analysistypes.h,630,KeyModeAnalyzerPreferences,double,tonicWeight,"double tonicWeight       = 1.60;  ///< Tonic note present [theory-grounded ordering, empirical value]"
+src/composing/analysis/types/analysistypes.h,631,KeyModeAnalyzerPreferences,double,thirdWeight,"double thirdWeight       = 0.70;  ///< Third (M3 for major, m3 for minor) [empirical]"
+src/composing/analysis/types/analysistypes.h,632,KeyModeAnalyzerPreferences,double,fifthWeight,double fifthWeight       = 0.50;  ///< Perfect fifth [empirical]
+src/composing/analysis/types/analysistypes.h,633,KeyModeAnalyzerPreferences,double,leadingToneWeight,"double leadingToneWeight = 0.40;  ///< Leading tone (tonicPc + 11, used for both modes) [empirical]"
+src/composing/analysis/types/analysistypes.h,635,KeyModeAnalyzerPreferences,double,completeTriadBonus,double completeTriadBonus  =  2.50;  ///< All three triad notes present simultaneously [empirical]
+src/composing/analysis/types/analysistypes.h,636,KeyModeAnalyzerPreferences,double,missingTonicPenalty,double missingTonicPenalty = -2.50;  ///< Tonic entirely absent [empirical]
+src/composing/analysis/types/analysistypes.h,638,KeyModeAnalyzerPreferences,double,extraScaleFactor,double extraScaleFactor    = 0.10;   ///< Per-unit weight of non-triad in-scale notes [empirical]
+src/composing/analysis/types/analysistypes.h,639,KeyModeAnalyzerPreferences,double,extraScaleCap,double extraScaleCap       = 5.0;    ///< Cap on total extra-scale weight [empirical]
+src/composing/analysis/types/analysistypes.h,648,KeyModeAnalyzerPreferences,double,characteristicPitchBoost,double characteristicPitchBoost   = 1.80;  ///< Boost when characteristic pitch is present [empirical]
+src/composing/analysis/types/analysistypes.h,649,KeyModeAnalyzerPreferences,double,characteristicPitchPenalty,double characteristicPitchPenalty = -0.60;  ///< Penalty when characteristic pitch is absent [empirical]
+src/composing/analysis/types/analysistypes.h,659,KeyModeAnalyzerPreferences,double,trueLeadingToneBoost,double trueLeadingToneBoost = 1.20;  ///< Bonus when semitone-below-tonic is present [empirical]
+src/composing/analysis/types/analysistypes.h,671,KeyModeAnalyzerPreferences,double,modePriorIonian,double modePriorIonian          =  1.20;  ///< [empirical — was tier1+0.2]
+src/composing/analysis/types/analysistypes.h,672,KeyModeAnalyzerPreferences,double,modePriorDorian,double modePriorDorian          = -0.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,673,KeyModeAnalyzerPreferences,double,modePriorPhrygian,double modePriorPhrygian        = -1.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,674,KeyModeAnalyzerPreferences,double,modePriorLydian,double modePriorLydian          = -1.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,675,KeyModeAnalyzerPreferences,double,modePriorMixolydian,double modePriorMixolydian      = -0.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,676,KeyModeAnalyzerPreferences,double,modePriorAeolian,double modePriorAeolian         =  1.00;  ///< [empirical — was tier1]
+src/composing/analysis/types/analysistypes.h,677,KeyModeAnalyzerPreferences,double,modePriorLocrian,double modePriorLocrian         = -3.00;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,680,KeyModeAnalyzerPreferences,double,modePriorMelodicMinor,double modePriorMelodicMinor    = -0.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,681,KeyModeAnalyzerPreferences,double,modePriorDorianB2,double modePriorDorianB2        = -1.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,682,KeyModeAnalyzerPreferences,double,modePriorLydianAugmented,double modePriorLydianAugmented  = -2.00;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,683,KeyModeAnalyzerPreferences,double,modePriorLydianDominant,double modePriorLydianDominant   = -1.00;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,684,KeyModeAnalyzerPreferences,double,modePriorMixolydianB6,double modePriorMixolydianB6    = -1.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,685,KeyModeAnalyzerPreferences,double,modePriorAeolianB5,double modePriorAeolianB5       = -2.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,686,KeyModeAnalyzerPreferences,double,modePriorAltered,double modePriorAltered         = -3.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,689,KeyModeAnalyzerPreferences,double,modePriorHarmonicMinor,double modePriorHarmonicMinor   = -0.30;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,690,KeyModeAnalyzerPreferences,double,modePriorLocrianSharp6,double modePriorLocrianSharp6   = -2.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,691,KeyModeAnalyzerPreferences,double,modePriorIonianSharp5,double modePriorIonianSharp5    = -2.00;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,692,KeyModeAnalyzerPreferences,double,modePriorDorianSharp4,double modePriorDorianSharp4    = -2.00;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,693,KeyModeAnalyzerPreferences,double,modePriorPhrygianDominant,double modePriorPhrygianDominant = -0.80;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,694,KeyModeAnalyzerPreferences,double,modePriorLydianSharp2,double modePriorLydianSharp2    = -2.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,695,KeyModeAnalyzerPreferences,double,modePriorAlteredDomBB7,double modePriorAlteredDomBB7   = -3.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,709,KeyModeAnalyzerPreferences,double,tonalCenterTonicWeight,double tonalCenterTonicWeight  = 2.20;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,710,KeyModeAnalyzerPreferences,double,tonalCenterThirdWeight,double tonalCenterThirdWeight  = 1.00;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,711,KeyModeAnalyzerPreferences,double,tonalCenterFifthWeight,double tonalCenterFifthWeight  = 0.70;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,712,KeyModeAnalyzerPreferences,double,tonalCenterLeadingTone,double tonalCenterLeadingTone  = 0.50;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,713,KeyModeAnalyzerPreferences,double,tonalCenterTriadBonus,double tonalCenterTriadBonus   = 2.00;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,714,KeyModeAnalyzerPreferences,double,tonalCenterDeltaThreshold,double tonalCenterDeltaThreshold = 0.25; ///< Min delta to choose winner outright [empirical]
+src/composing/analysis/types/analysistypes.h,723,KeyModeAnalyzerPreferences,double,keySignatureDistancePenalty,double keySignatureDistancePenalty = 0.60;  ///< Per circle-of-fifths step of distance [empirical]
+src/composing/analysis/types/analysistypes.h,733,KeyModeAnalyzerPreferences,double,disambiguationTriadBonus,double disambiguationTriadBonus  = 4.50;  ///< One side has complete triad + tonic [empirical]
+src/composing/analysis/types/analysistypes.h,734,KeyModeAnalyzerPreferences,double,disambiguationTriadCost,double disambiguationTriadCost   = 1.50;  ///< Applied to the other side [empirical]
+src/composing/analysis/types/analysistypes.h,735,KeyModeAnalyzerPreferences,double,disambiguationTonicBonus,double disambiguationTonicBonus  = 1.00;  ///< Only-tonic-present (no complete triad) [empirical]
+src/composing/analysis/types/analysistypes.h,752,KeyModeAnalyzerPreferences,double,declaredModePenalty,"double declaredModePenalty = 1.0;  ///< Small declared-mode hint, outside-class candidates [empirical — Stage-5 fits]"
+src/composing/analysis/types/analysistypes.h,760,KeyModeAnalyzerPreferences,bool,ignoreDeclaredMode,bool ignoreDeclaredMode = false;  ///< Force mode-absent resolution (measurement floor)
+src/composing/analysis/types/analysistypes.h,777,KeyModeAnalyzerPreferences,double,confidenceSigmoidMidpoint,double confidenceSigmoidMidpoint  = 2.0;   ///< Gap at which confidence = 0.5 [empirical]
+src/composing/analysis/types/analysistypes.h,778,KeyModeAnalyzerPreferences,double,confidenceSigmoidSteepness,double confidenceSigmoidSteepness = 1.5;   ///< Rate of confidence rise [empirical]
+src/composing/analysis/types/analysistypes.h,789,KeyModeAnalyzerPreferences,double,dynamicLookaheadConfidenceThreshold,double dynamicLookaheadConfidenceThreshold = 0.60; ///< Stop expanding when confidence ≥ this [empirical]
+src/composing/analysis/types/analysistypes.h,790,KeyModeAnalyzerPreferences,int,dynamicLookaheadStepBeats,int    dynamicLookaheadStepBeats            = 2;    ///< Beats added per expansion step [empirical]
+src/composing/analysis/types/analysistypes.h,791,KeyModeAnalyzerPreferences,int,dynamicLookaheadMaxBeats,int    dynamicLookaheadMaxBeats             = 24;   ///< Hard cap on lookahead [empirical]
+src/composing/analysis/types/analysistypes.h,801,KeyModeAnalyzerPreferences,double,hysteresisMargin,double hysteresisMargin = 2.0;  ///< Score advantage required to switch modes when key sigs differ [empirical]
+src/composing/analysis/types/analysistypes.h,807,KeyModeAnalyzerPreferences,double,relativeKeyHysteresisMargin,"double relativeKeyHysteresisMargin = 2.0;  ///< Same-key-sig switch barrier [empirical, = hysteresisMargin by default]"
+src/composing/analysis/types/analysistypes.h,816,KeyModeAnalyzerPreferences,double,beatWeightDownbeat,double beatWeightDownbeat            = 1.0;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,817,KeyModeAnalyzerPreferences,double,beatWeightCompoundStressed,double beatWeightCompoundStressed    = 0.7;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,818,KeyModeAnalyzerPreferences,double,beatWeightSimpleStressed,double beatWeightSimpleStressed      = 0.7;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,819,KeyModeAnalyzerPreferences,double,beatWeightCompoundUnstressed,double beatWeightCompoundUnstressed  = 0.4;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,820,KeyModeAnalyzerPreferences,double,beatWeightSimpleUnstressed,double beatWeightSimpleUnstressed    = 0.4;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,821,KeyModeAnalyzerPreferences,double,beatWeightCompoundSubbeat,double beatWeightCompoundSubbeat     = 0.2;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,822,KeyModeAnalyzerPreferences,double,beatWeightSubbeat,double beatWeightSubbeat             = 0.2;  ///< [empirical]
+src/composing/analysis/types/analysistypes.h,931,PitchContext,int,pitch,int pitch = 0;               ///< MIDI pitch number
+src/composing/analysis/types/analysistypes.h,932,PitchContext,double,durationWeight,double durationWeight = 1.0; ///< Duration in quarter-note units; larger = more influence
+src/composing/analysis/types/analysistypes.h,933,PitchContext,double,beatWeight,"double beatWeight = 1.0;     ///< Metric position: 1.0=downbeat, ~0.2=offbeat"
+src/composing/analysis/types/analysistypes.h,934,PitchContext,bool,isBass,bool isBass = false;         ///< True if lowest sounding pitch at this time instant
+src/composing/analysis/vocabulary/harmonicvocabulary.h,198,ChordDegreeStep,int,degreeOffset,"int degreeOffset = 0;                              ///< semitones above the tonic, [0,11] (♭II=1, V=7, ♭VII=10)"
+src/composing/analysis/vocabulary/harmonicvocabulary.h,199,ChordDegreeStep,ChordQuality,triadQuality,ChordQuality triadQuality = ChordQuality::Major;   ///< the triad quality (reused enum)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,200,ChordDegreeStep,SeventhRequirement,seventh,SeventhRequirement seventh = SeventhRequirement::Unspecified;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,210,LineDegreeStep,int,degreeOffset,"int degreeOffset = 0;   ///< semitones above the tonic, [0,11]"
+src/composing/analysis/vocabulary/harmonicvocabulary.h,217,FunctionalSkeleton,SkeletonKind,kind,SkeletonKind kind = SkeletonKind::ChordDegrees;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,218,FunctionalSkeleton,std::vector<ChordDegreeStep>,chordSteps,std::vector<ChordDegreeStep> chordSteps;  ///< valid when kind == ChordDegrees
+src/composing/analysis/vocabulary/harmonicvocabulary.h,219,FunctionalSkeleton,std::vector<LineDegreeStep>,lineSteps,std::vector<LineDegreeStep>  lineSteps;   ///< valid when kind == BassLine / MelodyLine
+src/composing/analysis/vocabulary/harmonicvocabulary.h,247,SubstitutionMapping,SubstitutionType,type,SubstitutionType type = SubstitutionType::DiatonicFunctional;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,248,SubstitutionMapping,std::string,rule,"std::string rule;                ///< the surface→underlying rule, human-readable (§3/§5.3)"
+src/composing/analysis/vocabulary/harmonicvocabulary.h,249,SubstitutionMapping,std::string,underlyingFunction,"std::string underlyingFunction;  ///< the function the surface stands for (e.g. ""V7/x"")"
+src/composing/analysis/vocabulary/harmonicvocabulary.h,256,Entry,std::string,name,std::string name;                  ///< the conventional name
+src/composing/analysis/vocabulary/harmonicvocabulary.h,257,Entry,IdiomSet,idioms,"IdiomSet idioms = 0;               ///< the idiom set (multi-valued), verbatim from the entry-mapping"
+src/composing/analysis/vocabulary/harmonicvocabulary.h,258,Entry,Mode,mode,Mode mode = Mode::Both;                            ///< cross-attribute — the key mode (orthogonal to idiom)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,259,Entry,Chromaticism,chromaticism,Chromaticism chromaticism = Chromaticism::Both;    ///< cross-attribute — diatonic ↔ chromatic (orthogonal)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,264,Entry,bool,voiceLeadingDefined,bool voiceLeadingDefined = false;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,265,Entry,EntryKind,kind,EntryKind kind = EntryKind::Progression;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,266,Entry,std::string,provenance,std::string provenance;            ///< the established source (§11)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,268,Entry,FunctionalSkeleton,skeleton,FunctionalSkeleton skeleton;       ///< valid when kind == Progression
+src/composing/analysis/vocabulary/harmonicvocabulary.h,269,Entry,SubstitutionMapping,substitution,SubstitutionMapping substitution;  ///< valid when kind == Substitution
+src/composing/analysis/vocabulary/harmonicvocabulary.h,279,SpanChord,int,rootPc,int rootPc = -1;                                ///< committed root pitch class (0–11)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,280,SpanChord,int,bassPc,int bassPc = -1;                                ///< committed bass pitch class (0–11); for bass-line matching
+src/composing/analysis/vocabulary/harmonicvocabulary.h,281,SpanChord,ChordQuality,quality,ChordQuality quality = ChordQuality::Unknown;   ///< committed triad quality
+src/composing/analysis/vocabulary/harmonicvocabulary.h,282,SpanChord,uint32_t,extensions,uint32_t extensions = 0;                        ///< committed Extension bitmask (the seventh type)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,283,SpanChord,int,localTonicPc,int localTonicPc = 0;                           ///< the chord's local key tonic pitch class
+src/composing/analysis/vocabulary/harmonicvocabulary.h,284,SpanChord,bool,localMinorMode,bool localMinorMode = false;                    ///< the chord's local key mode (minor vs major)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,294,SubstitutedMember,int,spanIndex,int spanIndex = -1;                                    ///< position in the span
+src/composing/analysis/vocabulary/harmonicvocabulary.h,295,SubstitutedMember,SubstitutionType,substitution,SubstitutionType substitution = SubstitutionType::TritoneSub;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,296,SubstitutedMember,std::string,mapping,"std::string mapping;                                   ///< e.g. ""D♭7 = subV7/I (tritone sub of V)"""
+src/composing/analysis/vocabulary/harmonicvocabulary.h,303,VocabularyCandidate,const Entry*,entry,const Entry* entry = nullptr;   ///< the matched/offered entry (non-owning; points into the catalog)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,304,VocabularyCandidate,double,matchScore,double matchScore = 0.0;        ///< v1: 1.0 for an exact realisation (structural completeness)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,306,VocabularyCandidate,int,spanStart,"int spanStart = 0;              ///< recognise: the covered span range [start, end)"
+src/composing/analysis/vocabulary/harmonicvocabulary.h,307,VocabularyCandidate,int,spanEnd,int spanEnd = 0;
+src/composing/analysis/vocabulary/harmonicvocabulary.h,309,VocabularyCandidate,std::vector<SubstitutedMember>,substitutedMembers,std::vector<SubstitutedMember> substitutedMembers;  ///< recognise: the substituted members (may be empty)
+src/composing/analysis/vocabulary/harmonicvocabulary.h,315,GenerativeSlot,std::string,name,"std::string name;        ///< ""V7/x"", ""viio7/x"", ""IIm7/x"", ""subV7/x"", ""IIm7 of subV7/x"""
+src/composing/analysis/vocabulary/harmonicvocabulary.h,316,GenerativeSlot,ChordDegreeStep,chord,"ChordDegreeStep chord;   ///< the slot's chord, as a degree offset relative to the home tonic given x"
+src/composing/analysis/vocabulary/harmonicvocabulary.h,317,GenerativeSlot,double,matchScore,double matchScore = 1.0; ///< structural completeness — a fully-specified generated slot
+src/composing/analysis/voiceleading/textureclassifier.h,99,ClassFit,TextureClass,cls,TextureClass cls = TextureClass::ModerateMixed;
+src/composing/analysis/voiceleading/textureclassifier.h,100,ClassFit,double,distance,double distance = 0.0;   ///< z-space euclidean distance to this class's centroid
+src/composing/analysis/voiceleading/textureclassifier.h,101,ClassFit,double,fit,"double fit = 0.0;        ///< exp(-distance/fitScale) — absolute fit in (0,1]"
+src/composing/analysis/voiceleading/textureclassifier.h,102,ClassFit,double,weight,double weight = 0.0;     ///< normalized fit (sum to 1 over classes) — the ranked-list weight
+src/composing/analysis/voiceleading/textureclassifier.h,108,VoiceLeadingSpan,int,startTick,int startTick = 0;
+src/composing/analysis/voiceleading/textureclassifier.h,109,VoiceLeadingSpan,int,endTick,int endTick = 0;
+src/composing/analysis/voiceleading/textureclassifier.h,111,VoiceLeadingSpan,TextureClass,committed,TextureClass committed = TextureClass::ModerateMixed;   ///< top of `ranked` (meaningful iff !abstained)
+src/composing/analysis/voiceleading/textureclassifier.h,112,VoiceLeadingSpan,std::vector<ClassFit>,ranked,"std::vector<ClassFit> ranked;                           ///< ALL classes, fit-descending (empty iff no feature)"
+src/composing/analysis/voiceleading/textureclassifier.h,113,VoiceLeadingSpan,double,confidence,"double confidence = 0.0;                                ///< Class-M texture-of-span, squashed [0,1]"
+src/composing/analysis/voiceleading/textureclassifier.h,115,VoiceLeadingSpan,bool,abstained,bool abstained = false;
+src/composing/analysis/voiceleading/textureclassifier.h,116,VoiceLeadingSpan,AbstentionReason,reason,AbstentionReason reason = AbstentionReason::None;
+src/composing/analysis/voiceleading/textureclassifier.h,118,VoiceLeadingSpan,ReductionRule,reduction,ReductionRule reduction = ReductionRule::TopNote;       ///< provenance: the reduction the profiles used
+src/composing/analysis/voiceleading/textureclassifier.h,119,VoiceLeadingSpan,int,motionSampleCount,int motionSampleCount = 0;                              ///< the evidence the decision rested on
+src/composing/analysis/voiceleading/textureclassifier.h,124,VoiceLeadingSpan,int,evidenceStartTick,int evidenceStartTick = 0;
+src/composing/analysis/voiceleading/textureclassifier.h,125,VoiceLeadingSpan,int,evidenceEndTick,int evidenceEndTick = 0;
+src/composing/analysis/voiceleading/textureclassifier.h,126,VoiceLeadingSpan,bool,clippedBySelectionEdge,bool clippedBySelectionEdge = false;   ///< rested on a window truncated at a NON-score loaded edge
+src/composing/analysis/voiceleading/textureclassifier.h,127,VoiceLeadingSpan,bool,cueDenied,bool cueDenied = false;                ///< a decision-relevant extension request was refused (hard bound)
+src/composing/analysis/voiceleading/textureclassifier.h,133,TextureClassifierParams,double,fitScale,double fitScale = kVlFitScaleDefault;       ///< distance -> fit scale (median best-distance)
+src/composing/analysis/voiceleading/textureclassifier.h,134,TextureClassifierParams,double,fitFloor,double fitFloor = kVlFitFloorDefault;       ///< min absolute best fit (~p05)
+src/composing/analysis/voiceleading/textureclassifier.h,135,TextureClassifierParams,double,marginFloor,double marginFloor = kVlMarginFloorDefault; ///< min best-vs-second fit margin (~p05)
+src/composing/analysis/voiceleading/textureclassifier.h,136,TextureClassifierParams,int,evidentialFloor,int evidentialFloor = kMinMotionEvents;     ///< min motion-sample count (study min_events)
+src/composing/analysis/voiceleading/textureclassifier.h,162,VlExtensionParams,bool,enableExtension,bool enableExtension = false;   ///< DORMANT default OFF (no request fires; byte-identical)
+src/composing/analysis/voiceleading/textureclassifier.h,163,VlExtensionParams,int,maxSteps,int maxSteps = 4;               ///< hard bound — the §3.7 safety cap (settings)
+src/composing/analysis/voiceleading/textureclassifier.h,164,VlExtensionParams,int,incrementBars,int incrementBars = 2;         ///< extension increment in bars (the requester's natural unit)
+src/composing/analysis/voiceleading/textureclassifier.h,165,VlExtensionParams,int,ticksPerBar,int ticksPerBar = 1920;        ///< bars->ticks default (4/4 at 480/quarter); precision-phase
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,87,MotionEvent,int,staffU,"int staffU = 0, voiceU = 0;          ///< line u (the lower-indexed line of the pair)"
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,88,MotionEvent,int,staffV,"int staffV = 0, voiceV = 0;          ///< line v (the higher-indexed line)"
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,89,MotionEvent,int,sampleTick,int sampleTick = 0;                  ///< the arrival sample tick t (of `after`)
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,90,MotionEvent,MotionType,type,MotionType type = MotionType::Oblique;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,91,MotionEvent,int,harmonicIntervalBefore,int harmonicIntervalBefore = 0;      ///< pitchU - pitchV at the previous sample
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,92,MotionEvent,int,harmonicIntervalAfter,int harmonicIntervalAfter = 0;       ///< pitchU - pitchV at this sample
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,99,MotionProfile,double,parallel,double parallel = 0.0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,100,MotionProfile,double,similar,double similar = 0.0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,101,MotionProfile,double,contrary,double contrary = 0.0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,102,MotionProfile,double,oblique,double oblique = 0.0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,103,MotionProfile,int,sampleCount,int sampleCount = 0;                 ///< total classified motions across all pairs
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,104,MotionProfile,int,eligibleVoiceCount,int eligibleVoiceCount = 0;          ///< # lines with >= 2 profile-eligible events (a pair needs 2)
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,105,MotionProfile,int,voicePairCount,int voicePairCount = 0;              ///< # concurrent voice pairs aggregated
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,106,MotionProfile,ReductionRule,reduction,ReductionRule reduction = ReductionRule::TopNote;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,107,MotionProfile,bool,defined,bool defined = false;                ///< sampleCount >= kMinMotionEvents
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,115,IntervalProfile,double,repeat,double repeat = 0.0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,116,IntervalProfile,double,step,double step = 0.0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,117,IntervalProfile,double,leap,double leap = 0.0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,118,IntervalProfile,int,intervalCount,int intervalCount = 0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,119,IntervalProfile,bool,defined,bool defined = false;                ///< intervalCount >= kMinIntervals
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,124,VoiceIntervalProfile,int,staff,int staff = 0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,125,VoiceIntervalProfile,int,voice,int voice = 0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,126,VoiceIntervalProfile,IntervalProfile,profile,IntervalProfile profile;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,154,ReducedLine,int,staff,int staff = 0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,155,ReducedLine,int,voice,int voice = 0;
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,156,ReducedLine,"std::vector<std::pair<int, int>>",onsets,"std::vector<std::pair<int, int>> onsets;   ///< (onset, top-pitch) over eligible events, ascending"
+src/composing/analysis/voiceleading/voicelinearview.h,83,VoiceNote,int,pitch,int  pitch = 0;             ///< ppitch (== NoteEvent::pitch)
+src/composing/analysis/voiceleading/voicelinearview.h,84,VoiceNote,int,tpc,int  tpc = -1;             ///< notated spelling (== NoteEvent::tpc); -1 = not provided
+src/composing/analysis/voiceleading/voicelinearview.h,85,VoiceNote,int,release,int  release = 0;          ///< tie-resolved release tick
+src/composing/analysis/voiceleading/voicelinearview.h,86,VoiceNote,int,duration,int  duration = 0;         ///< release - onset
+src/composing/analysis/voiceleading/voicelinearview.h,87,VoiceNote,bool,isGrace,bool isGrace = false;      ///< grace note (retained + flagged; NOT profile-eligible-excluded here)
+src/composing/analysis/voiceleading/voicelinearview.h,88,VoiceNote,bool,plays,bool plays = true;         ///< NoteEvent::plays
+src/composing/analysis/voiceleading/voicelinearview.h,89,VoiceNote,bool,visible,bool visible = true;       ///< NoteEvent::visible
+src/composing/analysis/voiceleading/voicelinearview.h,90,VoiceNote,bool,staffEligible,bool staffEligible = true; ///< NoteEvent::staffEligible
+src/composing/analysis/voiceleading/voicelinearview.h,96,VoiceEvent,int,onset,int  onset = 0;
+src/composing/analysis/voiceleading/voicelinearview.h,97,VoiceEvent,bool,chordal,bool chordal = false;              ///< notes.size() > 1
+src/composing/analysis/voiceleading/voicelinearview.h,98,VoiceEvent,std::vector<VoiceNote>,notes,std::vector<VoiceNote> notes;      ///< build order (as in the L1 model); size >= 1
+src/composing/analysis/voiceleading/voicelinearview.h,103,VoiceLine,int,staff,int staff = 0;
+src/composing/analysis/voiceleading/voicelinearview.h,104,VoiceLine,int,voice,int voice = 0;
+src/composing/analysis/voiceleading/voicelinearview.h,105,VoiceLine,std::vector<VoiceEvent>,events,std::vector<VoiceEvent> events;    ///< ascending onset
+src/composing/analysis/voiceleading/voicelinearview.h,110,VoiceLinearView,std::vector<VoiceLine>,lines,"std::vector<VoiceLine> lines;      ///< sorted by (staff, voice)"
+src/composing/analyzed_section.h,78,AnalyzedRegion,int,startTick,int startTick = 0;
+src/composing/analyzed_section.h,81,AnalyzedRegion,int,endTick,int endTick = 0;
+src/composing/analyzed_section.h,86,AnalyzedRegion,ChordAnalysisResult,chordResult,ChordAnalysisResult chordResult;
+src/composing/analyzed_section.h,94,AnalyzedRegion,std::vector<ChordAnalysisResult>,alternatives,std::vector<ChordAnalysisResult> alternatives;
+src/composing/analyzed_section.h,99,AnalyzedRegion,bool,hasAnalyzedChord,bool hasAnalyzedChord = true;
+src/composing/analyzed_section.h,104,AnalyzedRegion,KeyModeAnalysisResult,keyModeResult,KeyModeAnalysisResult keyModeResult;
+src/composing/analyzed_section.h,109,AnalyzedRegion,std::vector<ChordAnalysisTone>,tones,std::vector<ChordAnalysisTone> tones;
+src/composing/analyzed_section.h,115,AnalyzedRegion,bool,hasAssertiveExposure,bool hasAssertiveExposure = false;
+src/composing/analyzed_section.h,128,AnalyzedRegion,int,keyExposureBucket,int keyExposureBucket = 0;
+src/composing/analyzed_section.h,134,AnalyzedRegion,ChordTemporalExtensions,temporalExtensions,ChordTemporalExtensions temporalExtensions;
+src/composing/analyzed_section.h,140,AnalyzedRegion,int,keyAreaId,int keyAreaId = -1;
+src/composing/analyzed_section.h,149,KeyArea,int,startTick,int startTick = 0;
+src/composing/analyzed_section.h,152,KeyArea,int,endTick,int endTick = 0;
+src/composing/analyzed_section.h,156,KeyArea,int,keyFifths,int keyFifths = 0;
+src/composing/analyzed_section.h,159,KeyArea,KeySigMode,mode,KeySigMode mode = KeySigMode::Ionian;
+src/composing/analyzed_section.h,165,KeyArea,double,confidence,double confidence = 0.0;
+src/composing/analyzed_section.h,173,AnalyzedSection,int,startTick,int startTick = 0;
+src/composing/analyzed_section.h,176,AnalyzedSection,int,endTick,int endTick = 0;
+src/composing/analyzed_section.h,179,AnalyzedSection,std::vector<AnalyzedRegion>,regions,std::vector<AnalyzedRegion> regions;
+src/composing/analyzed_section.h,184,AnalyzedSection,std::vector<KeyArea>,keyAreas,std::vector<KeyArea> keyAreas;
+src/composing/intonation/just_intonation.h,80,JustIntonation,using,Q,using Q = mu::composing::analysis::ChordQuality;
+src/composing/intonation/pythagorean.h,83,PythagoreanTuning,using,Q,using Q = mu::composing::analysis::ChordQuality;
+src/composing/intonation/quarter_comma_meantone.h,85,QuarterCommaMeantone,using,Q,using Q = mu::composing::analysis::ChordQuality;
+src/composing/tests/comparison_utils.h,199,ComparisonResult,Kind,kind,Kind kind = RealDiff;
+src/composing/tests/comparison_utils.h,200,ComparisonResult,int,matchedAtDegree,int  matchedAtDegree = 0;                  // valid only for ConventionDiff
+src/composing/tests/comparison_utils.h,201,ComparisonResult,bool,matchedWithAlterationsPreserved,bool matchedWithAlterationsPreserved = false; // valid only for ConventionDiff
+src/composing/tests/verify_chord_track.py,106,ChordSymbol,int,root_pc,root_pc: int
+src/composing/tests/verify_chord_track.py,107,ChordSymbol,str,root_name,root_name: str
+src/composing/tests/verify_chord_track.py,108,ChordSymbol,str,kind,"kind: str           # MusicXML kind value (e.g. ""minor-seventh"")"
+src/composing/tests/verify_chord_track.py,109,ChordSymbol,str,kind_text,"kind_text: str      # display text (e.g. ""m7"")"
+src/composing/tests/verify_chord_track.py,110,ChordSymbol,Optional[int],bass_pc,bass_pc: Optional[int] = None
+src/composing/tests/verify_chord_track.py,111,ChordSymbol,Optional[str],bass_name,bass_name: Optional[str] = None
+src/composing/tests/verify_chord_track.py,112,ChordSymbol,Optional[int],inversion,inversion: Optional[int] = None
+src/composing/tests/verify_chord_track.py,118,RomanNumeral,str,text,"text: str           # e.g. ""V"", ""vi"", ""bIII"""
+src/composing/tests/verify_chord_track.py,119,RomanNumeral,int,degree,degree: int         # zero-based: I=0 .. VII=6
+src/composing/tests/verify_chord_track.py,120,RomanNumeral,str,kind,kind: str           # MusicXML kind in the numeral harmony
+src/composing/tests/verify_chord_track.py,121,RomanNumeral,Optional[int],inversion,inversion: Optional[int] = None
+src/composing/tests/verify_chord_track.py,122,RomanNumeral,int,accidental,"accidental: int = 0  # -1 for flat prefix, +1 for sharp prefix"
+src/composing/tests/verify_chord_track.py,128,Annotation,str,text,text: str
+src/composing/tests/verify_chord_track.py,129,Annotation,int,staff,staff: int = 1
+src/composing/tests/verify_chord_track.py,135,MeasureData,str,number,"number: str = """""
+src/composing/tests/verify_chord_track.py,136,MeasureData,List[ChordSymbol],chord_symbols,chord_symbols: List[ChordSymbol] = field(default_factory=list)
+src/composing/tests/verify_chord_track.py,137,MeasureData,List[RomanNumeral],roman_numerals,roman_numerals: List[RomanNumeral] = field(default_factory=list)
+src/composing/tests/verify_chord_track.py,138,MeasureData,List[Annotation],annotations,annotations: List[Annotation] = field(default_factory=list)
+src/composing/tests/verify_chord_track.py,140,MeasureData,Optional[str],key_label,"key_label: Optional[str] = None           # e.g. ""D major"""
+src/composing/tests/verify_chord_track.py,141,MeasureData,bool,key_tentative,"key_tentative: bool = False               # ends with ""?"""
+src/composing/tests/verify_chord_track.py,142,MeasureData,bool,non_diatonic,non_diatonic: bool = False                # star marker present (any chord)
+src/composing/tests/verify_chord_track.py,143,MeasureData,List[str],borrowed_from,"borrowed_from: List[str] = field(default_factory=list)  # e.g. [""from G major""]"
+src/composing/tests/verify_chord_track.py,144,MeasureData,Optional[str],cadence,"cadence: Optional[str] = None             # PAC, PC, DC, HC (measure-level)"
+src/composing/tests/verify_chord_track.py,145,MeasureData,int,cadence_chord_idx,cadence_chord_idx: int = 0               # chord index the cadence label belongs to
+src/composing/tests/verify_chord_track.py,146,MeasureData,Optional[str],pivot,pivot: Optional[str] = None               # pivot text
+src/composing/tests/verify_chord_track.py,147,MeasureData,Optional[str],key_relationship,key_relationship: Optional[str] = None    # relationship text
+src/composing/tests/verify_chord_track.py,149,MeasureData,"Dict[int, bool]",per_chord_stars,"per_chord_stars: Dict[int, bool] = field(default_factory=dict)"
+src/composing/tests/verify_chord_track.py,150,MeasureData,"Dict[int, List[str]]",per_chord_borrowed,"per_chord_borrowed: Dict[int, List[str]] = field(default_factory=dict)"
+src/composing/tests/verify_chord_track.py,155,MeasureData,"Dict[int, 'RomanNumeral']",chord_to_rn,"chord_to_rn: Dict[int, ""RomanNumeral""] = field(default_factory=dict)"
+src/composing/tests/verify_chord_track.py,161,KeyState,int,tonic_pc,tonic_pc: int = 2     # default D
+src/composing/tests/verify_chord_track.py,162,KeyState,str,mode,"mode: str = ""major""   # default major"
+src/composing/tests/verify_chord_track.py,163,KeyState,str,label,"label: str = ""D major"""
+src/composing/tests/verify_chord_track.py,179,CheckResult,str,measure,measure: str
+src/composing/tests/verify_chord_track.py,180,CheckResult,str,level,"level: str      # ""PASS"", ""WARN"", ""FAIL"""
+src/composing/tests/verify_chord_track.py,181,CheckResult,str,message,message: str
+src/composing/tests/verify_chord_track.py,182,CheckResult,str,category,"category: str = """""
+tools/analyze_bir_true_iter19.py,150,CaseInfo,str,file,file:             str
+tools/analyze_bir_true_iter19.py,151,CaseInfo,int,measure,measure:          int
+tools/analyze_bir_true_iter19.py,152,CaseInfo,float,beat,beat:             float
+tools/analyze_bir_true_iter19.py,153,CaseInfo,str,winner_symbol,winner_symbol:    str
+tools/analyze_bir_true_iter19.py,154,CaseInfo,int,winner_root_pc,winner_root_pc:   int
+tools/analyze_bir_true_iter19.py,155,CaseInfo,int,winner_bass_pc,winner_bass_pc:   int
+tools/analyze_bir_true_iter19.py,156,CaseInfo,str,winner_quality,winner_quality:   str
+tools/analyze_bir_true_iter19.py,157,CaseInfo,float,winner_score,winner_score:     float
+tools/analyze_bir_true_iter19.py,158,CaseInfo,float,stored_margin,stored_margin:    float
+tools/analyze_bir_true_iter19.py,159,CaseInfo,str,alt_symbol,alt_symbol:       str
+tools/analyze_bir_true_iter19.py,160,CaseInfo,int,alt_root_pc,alt_root_pc:      int
+tools/analyze_bir_true_iter19.py,161,CaseInfo,int,alt_bass_pc,alt_bass_pc:      int
+tools/analyze_bir_true_iter19.py,162,CaseInfo,str,alt_quality,alt_quality:      str
+tools/analyze_bir_true_iter19.py,163,CaseInfo,float,alt_score,alt_score:        float
+tools/analyze_bir_true_iter19.py,164,CaseInfo,float,raw_margin,raw_margin:       float
+tools/analyze_bir_true_iter19.py,165,CaseInfo,str,key_str,key_str:          str
+tools/analyze_bir_true_iter19.py,166,CaseInfo,int,key_tonic_pc,key_tonic_pc:     int
+tools/analyze_bir_true_iter19.py,167,CaseInfo,str,key_mode,key_mode:         str
+tools/analyze_bir_true_iter19.py,169,CaseInfo,bool,alt_root_is_winner_bass,alt_root_is_winner_bass: bool = False
+tools/analyze_bir_true_iter19.py,170,CaseInfo,bool,alt_bass_is_winner_bass,alt_bass_is_winner_bass: bool = False
+tools/analyze_bir_true_iter19.py,171,CaseInfo,bool,alt_is_clean,alt_is_clean:            bool = False
+tools/analyze_bir_true_iter19.py,172,CaseInfo,int,category,"category:                int  = 0  # 1, 2, 3, or 4"
+tools/check_parity.py,31,MeasureRange,int,start,start: int
+tools/check_parity.py,32,MeasureRange,int,end,end: int
+tools/check_parity.py,33,MeasureRange,str,label,label: str
+tools/check_parity.py,41,MatchResult,dict,batch_region,batch_region: dict
+tools/check_parity.py,42,MatchResult,dict | None,notation_region,notation_region: dict | None
+tools/check_parity.py,43,MatchResult,int,tick_diff,tick_diff: int
+tools/check_parity.py,44,MatchResult,bool,tick_match,tick_match: bool
+tools/check_parity.py,45,MatchResult,bool,exact_start_match,exact_start_match: bool
+tools/check_parity.py,46,MatchResult,bool,exact_span_match,exact_span_match: bool
+tools/check_parity.py,47,MatchResult,bool,root_match,root_match: bool
+tools/check_parity.py,48,MatchResult,bool,quality_match,quality_match: bool
+tools/check_parity.py,49,MatchResult,bool,tone_set_match,tone_set_match: bool
+tools/compare_analyses.py,47,Region,int,measure_number,measure_number:   int
+tools/compare_analyses.py,48,Region,float,beat,beat:             float
+tools/compare_analyses.py,49,Region,int,start_tick,start_tick:       int
+tools/compare_analyses.py,50,Region,int,end_tick,end_tick:         int
+tools/compare_analyses.py,51,Region,float,duration,duration:         float
+tools/compare_analyses.py,52,Region,int,root_pc,root_pc:          int
+tools/compare_analyses.py,53,Region,str,quality,quality:          str
+tools/compare_analyses.py,54,Region,str,chord_symbol,chord_symbol:     str
+tools/compare_analyses.py,55,Region,str,roman_numeral,roman_numeral:    str
+tools/compare_analyses.py,56,Region,str,key,key:              str
+tools/compare_analyses.py,57,Region,float,key_confidence,key_confidence:   float
+tools/compare_analyses.py,58,Region,Optional[bool],diatonic_to_key,diatonic_to_key:  Optional[bool]
+tools/compare_analyses.py,59,Region,list[dict],alternatives,alternatives:     list[dict] = field(default_factory=list)
+tools/compare_analyses.py,61,Region,Optional[float],chord_score,chord_score:      Optional[float] = None
+tools/compare_analyses.py,62,Region,Optional[float],chord_score_margin,chord_score_margin: Optional[float] = None
+tools/compare_analyses.py,63,Region,Optional[int],bass_pc,bass_pc:          Optional[int]   = None
+tools/compare_analyses.py,64,Region,Optional[bool],bass_is_root,bass_is_root:     Optional[bool]  = None
+tools/compare_analyses.py,65,Region,Optional[int],note_count,note_count:       Optional[int]   = None
+tools/compare_analyses.py,66,Region,Optional[int],pitch_class_set,pitch_class_set:  Optional[int]   = None
+tools/compare_analyses.py,67,Region,Optional[dict],key_runner_up,"key_runner_up:    Optional[dict]  = None   # {""key"": str, ""confidence"": float} or None"
+tools/compare_analyses.py,72,ComparedRegion,Region,ours,ours:           Region
+tools/compare_analyses.py,73,ComparedRegion,Optional[Region],theirs,theirs:         Optional[Region]
+tools/compare_analyses.py,74,ComparedRegion,str,category,category:       str
+tools/compare_analyses.py,75,ComparedRegion,str,notes,"notes:          str = """""
+tools/compare_analyses.py,77,ComparedRegion,Optional[object],dcml_region,"dcml_region:    Optional[object] = field(default=None, repr=False)  # DcmlRegion | None"
+tools/compare_analyses.py,78,ComparedRegion,str,three_way_cat,"three_way_cat:  str = ""no_dcml"""
+tools/compare_analyses.py,731,DcmlDirectResult,Region,ours,ours:       Region
+tools/compare_analyses.py,732,DcmlDirectResult,Optional[object],dcml,dcml:       Optional[object]   # DcmlRegion | None
+tools/compare_analyses.py,733,DcmlDirectResult,str,category,category:   str                # 'dcml_agree' | 'dcml_disagree' | 'unaligned'
+tools/compare_analyses.py,741,DcmlDirectResult,Optional[bool],rn_agree,rn_agree:   Optional[bool] = None
+tools/compare_analyses.py,794,DcmlAnchoredResult,object,dcml,dcml:       object                 # DcmlRegion
+tools/compare_analyses.py,795,DcmlAnchoredResult,Optional[Region],ours,ours:       Optional[Region]       # best-overlapping ours region (or None)
+tools/compare_analyses.py,796,DcmlAnchoredResult,str,category,category:   str                    # 'dcml_agree' | 'dcml_disagree' | 'no_ours_coverage'
+tools/compare_analyses.py,801,DcmlAnchoredResult,Optional[bool],rn_agree,rn_agree:   Optional[bool] = None
+tools/compare_l6_oracle.py,72,MatchResult,int,matched,matched: int                       # # of 1-1 matched pairs (within tol)
+tools/compare_l6_oracle.py,73,MatchResult,int,ours_total,ours_total: int
+tools/compare_l6_oracle.py,74,MatchResult,int,gt_total,gt_total: int
+tools/compare_l6_oracle.py,75,MatchResult,list,ours_unmatched,ours_unmatched: list = field(default_factory=list)  # OUR ticks with no GT
+tools/compare_l6_oracle.py,76,MatchResult,list,gt_unmatched,gt_unmatched: list = field(default_factory=list)     # GT ticks with no OUR
+tools/compare_l6_oracle.py,77,MatchResult,list,pairs,"pairs: list = field(default_factory=list)            # (our_tick, gt_tick, gt_idx)"
+tools/compare_l6_oracle.py,123,PieceBoundary,str,stem,stem: str
+tools/compare_l6_oracle.py,124,PieceBoundary,MatchResult,match,match: MatchResult
+tools/compare_l6_oracle.py,125,PieceBoundary,int,gt_dropped_no_tick,gt_dropped_no_tick: int = 0   # GT phraseend markers with no abs_tick
+tools/compare_l6_oracle.py,130,PieceCadence,str,stem,stem: str
+tools/compare_l6_oracle.py,131,PieceCadence,MatchResult,match,match: MatchResult
+tools/compare_l6_oracle.py,132,PieceCadence,int,gt_dropped_no_tick,gt_dropped_no_tick: int = 0
+tools/compare_l6_oracle.py,134,PieceCadence,dict,confusion,confusion: dict = field(default_factory=dict)
+tools/compare_rn.py,428,RnPair,int,measure,measure:      int
+tools/compare_rn.py,429,RnPair,float,beat,beat:         float
+tools/compare_rn.py,430,RnPair,str,ours_rn_raw,ours_rn_raw:  str
+tools/compare_rn.py,431,RnPair,str,dcml_rn_raw,dcml_rn_raw:  str
+tools/compare_rn.py,432,RnPair,str,ours_rn,ours_rn:      str          # normalised
+tools/compare_rn.py,433,RnPair,str,dcml_rn,dcml_rn:      str          # normalised
+tools/compare_rn.py,434,RnPair,int,ours_root_pc,ours_root_pc: int
+tools/compare_rn.py,435,RnPair,Optional[int],dcml_root_pc,dcml_root_pc: Optional[int]
+tools/compare_rn.py,436,RnPair,str,category,category:     str          # one of RN_CATEGORIES
+tools/compare_rn.py,510,PieceStats,int,movements,movements:        int = 0
+tools/compare_rn.py,511,PieceStats,int,matched,matched:          int = 0
+tools/compare_rn.py,512,PieceStats,int,exact,exact:            int = 0
+tools/compare_rn.py,513,PieceStats,int,partial,partial:          int = 0
+tools/compare_rn.py,514,PieceStats,int,key_disagree,key_disagree:     int = 0
+tools/compare_rn.py,515,PieceStats,int,quality_disagree,quality_disagree: int = 0
+tools/compare_rn.py,516,PieceStats,int,root_err,root_err:         int = 0
+tools/compare_rn.py,517,PieceStats,Counter,patterns,patterns:         Counter = None    # type: ignore[assignment]
+tools/compare_rn.py,520,PieceStats,Counter,qe_quality_pairs,qe_quality_pairs: Counter = None    # type: ignore[assignment]
+tools/compare_rn.py,521,PieceStats,Counter,qe_rn_pairs,qe_rn_pairs:      Counter = None    # type: ignore[assignment]
+tools/compare_rn.py,525,PieceStats,int,root_aligned,root_aligned:     int = 0           # aligned with DCML root_pc resolved
+tools/compare_rn.py,526,PieceStats,int,root_agree,root_agree:       int = 0
+tools/compare_rn.py,531,PieceStats,int,kd_eq_global,kd_eq_global:     int = 0           # S1: our key == DCML global (≠local)
+tools/compare_rn.py,532,PieceStats,int,kd_ne_global,kd_ne_global:     int = 0           # S2: our key  != DCML global
+tools/compare_rn.py,533,PieceStats,int,kd_keyfail,kd_keyfail:       int = 0           # subset of S2: our key did not parse
+tools/compare_rn.py,536,PieceStats,int,keyparse_fail,keyparse_fail:    int = 0
+tools/compare_rn.py,699,GridStats,int,pieces,pieces:       int = 0
+tools/compare_rn.py,700,GridStats,int,scored_dur,scored_dur:   int = 0           # Σ duration of cells that yielded a scoreable pair
+tools/compare_rn.py,701,GridStats,int,unscored_dur,unscored_dur: int = 0           # Σ duration of cells with no scoreable pair (gap/unaligned)
+tools/compare_rn.py,702,GridStats,Counter,bucket_dur,bucket_dur:   Counter = None    # type: ignore[assignment]  bucket -> Σ duration
+tools/compare_rn.py,811,WirCoverage,int,total,total:   int = 0   # all *.ours.json in the dir
+tools/compare_rn.py,812,WirCoverage,int,covered,covered: int = 0   # those with a resolvable WiR analysis.txt that parsed
+tools/compare_when_in_rome.py,40,Annotation,int,measure,measure: int
+tools/compare_when_in_rome.py,41,Annotation,float,beat,beat: float
+tools/compare_when_in_rome.py,42,Annotation,int,tick,tick: int
+tools/compare_when_in_rome.py,43,Annotation,int,root_pc,root_pc: int
+tools/compare_when_in_rome.py,44,Annotation,str,figure,figure: str
+tools/compare_when_in_rome.py,45,Annotation,str,key,key: str
+tools/compare_when_in_rome.py,50,Region,int,measure,measure: int
+tools/compare_when_in_rome.py,51,Region,float,beat,beat: float
+tools/compare_when_in_rome.py,52,Region,int,start_tick,start_tick: int
+tools/compare_when_in_rome.py,53,Region,int,end_tick,end_tick: int
+tools/compare_when_in_rome.py,54,Region,int,root_pc,root_pc: int
+tools/compare_when_in_rome.py,55,Region,str,quality,quality: str
+tools/dcml_parser.py,36,DcmlRegion,int,measure_number,measure_number: int
+tools/dcml_parser.py,37,DcmlRegion,float,beat,beat: float
+tools/dcml_parser.py,38,DcmlRegion,str,global_key,global_key: str
+tools/dcml_parser.py,39,DcmlRegion,str,local_key,local_key: str
+tools/dcml_parser.py,40,DcmlRegion,str,chord_symbol,"chord_symbol: str       # raw DCML chord string (e.g. ""V65"")"
+tools/dcml_parser.py,41,DcmlRegion,str,roman_numeral,"roman_numeral: str      # extracted numeral (e.g. ""V"")"
+tools/dcml_parser.py,42,DcmlRegion,Optional[int],root_pc,"root_pc: Optional[int]  # computed from numeral + local key, or None"
+tools/dcml_parser.py,49,DcmlRegion,Optional[int],abs_tick,abs_tick: Optional[int] = None
+tools/dcml_parser.py,60,DcmlRegion,Optional[str],cadence,cadence: Optional[str] = None
+tools/dcml_parser.py,61,DcmlRegion,Optional[str],phraseend,phraseend: Optional[str] = None
+tools/dcml_parser.py,73,DcmlRegion,Optional[str],figbass,figbass: Optional[str] = None
+tools/dcml_parser.py,74,DcmlRegion,Optional[str],pedal,pedal: Optional[str] = None
+tools/dcml_parser.py,303,DcmlMarker,Optional[int],abs_tick,"abs_tick: Optional[int]   # round(Fraction(<quarterbeats col>) * 480), or None"
+tools/dcml_parser.py,304,DcmlMarker,str,label,"label: str                # verbatim cell value (e.g. ""PAC"", ""HC.SIM"", ""}{"")"
+tools/dcml_parser.py,305,DcmlMarker,int,measure_number,measure_number: int
+tools/dcml_parser.py,306,DcmlMarker,float,beat,beat: float
+tools/dcml_parser.py,307,DcmlMarker,str,kind,kind: str                 # 'cadence' or 'phraseend'
+tools/tests/test_metric_primitives_l0l1.py,511,TestDcmlTickExtrapolation,,TPB,TPB = 480.0
+src/notation/internal/notationanalysisinternal.h,102,HarmonicRegionDebugCapture,std::vector<mu::composing::analysis::HarmonicRegion>*,preMergeRegions,std::vector<mu::composing::analysis::HarmonicRegion>* preMergeRegions = nullptr;
+src/notation/internal/notationanalysisinternal.h,103,HarmonicRegionDebugCapture,std::vector<mu::composing::analysis::HarmonicRegion>*,postMergeRegions,std::vector<mu::composing::analysis::HarmonicRegion>* postMergeRegions = nullptr;
+src/notation/internal/notationanalysisinternal.h,126,ScopedHarmonicRegionDebugCapture,HarmonicRegionDebugCapture*,m_previous,HarmonicRegionDebugCapture* m_previous = nullptr;
+src/notation/internal/notationcomposingbridge.h,60,NoteHarmonicContext,std::vector<mu::composing::analysis::ChordAnalysisResult>,chordResults,std::vector<mu::composing::analysis::ChordAnalysisResult> chordResults;
+src/notation/internal/notationcomposingbridge.h,61,NoteHarmonicContext,int,keyFifths,int keyFifths = 0;
+src/notation/internal/notationcomposingbridge.h,62,NoteHarmonicContext,mu::composing::analysis::KeySigMode,keyMode,mu::composing::analysis::KeySigMode keyMode = mu::composing::analysis::KeySigMode::Ionian;
+src/notation/internal/notationcomposingbridge.h,63,NoteHarmonicContext,double,keyConfidence,double keyConfidence = 0.0;
+src/notation/internal/notationcomposingbridge.h,71,NoteHarmonicContext,mu::composing::analysis::ChordTemporalExtensions,temporalExtensions,mu::composing::analysis::ChordTemporalExtensions temporalExtensions;
+src/notation/internal/notationcomposingbridge.h,77,NoteHarmonicContext,bool,wasRegional,bool wasRegional = true;
+src/notation/internal/notationcomposingbridge.h,84,NoteHarmonicContext,std::optional<mu::composing::analysis::KeyArea>,enclosingKeyArea,std::optional<mu::composing::analysis::KeyArea> enclosingKeyArea;
+src/notation/internal/notationcomposingbridge.h,180,FormattedChordResult,std::string,symbol,std::string symbol;
+src/notation/internal/notationcomposingbridge.h,181,FormattedChordResult,std::string,roman,std::string roman;
+src/notation/internal/notationcomposingbridge.h,182,FormattedChordResult,std::string,nashville,std::string nashville;
