@@ -1,0 +1,54 @@
+{
+ "instrument": "tools/audit/gen_inventory.py --layer specaudit --calls",
+ "ruling": "the rulings log, 2026-12-16, 09:05, question 3 (A); DT-26's reconciliation",
+ "head_commit": "58b37d93ce815630bdcb3c2fa970de9658c8d651",
+ "script_blob_sha": "21a029c16fb1e36cb5832f3b5c6950d399a3a313",
+ "src_files_read": 2615,
+ "reaching": {
+  "direct": 26,
+  "through_header": 6,
+  "total": 32
+ },
+ "population_C": {
+  "files": 26,
+  "direct": 26,
+  "not_direct": []
+ },
+ "direct_not_in_C": [],
+ "through_header": [
+  "src/appshell/qml/MuseScore/AppShell/navigableappmenumodel.cpp",
+  "src/appshell/qml/MuseScore/AppShell/navigableappmenumodel.h",
+  "src/notation/internal/notation.cpp",
+  "src/notation/internal/notationaccessibility.cpp",
+  "src/notation/tests/notationdecodecache_tests.cpp",
+  "src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.cpp"
+ ],
+ "names": {
+  "total": 1020,
+  "specific": 810
+ },
+ "callers": {
+  "files": 27,
+  "files_not_in_C": [
+   "src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.cpp"
+  ],
+  "units": 155,
+  "branches": 584,
+  "literals": 358,
+  "units_under_tests": 99
+ },
+ "ambiguous_only_units": 542,
+ "ambiguous_only_rows": {
+  "branches": 1489,
+  "literals": 153
+ },
+ "reaching_files_without_caller": [
+  "src/appshell/qml/MuseScore/AppShell/navigableappmenumodel.cpp",
+  "src/appshell/qml/MuseScore/AppShell/navigableappmenumodel.h",
+  "src/notation/internal/notation.cpp",
+  "src/notation/internal/notationaccessibility.cpp",
+  "src/notation/tests/notationdecodecache_tests.cpp"
+ ],
+ "module_edges": 3535,
+ "arithmetic": "every sum holds (identities kept against a slip in the code; the comparison DT-26 asks for is the lists above)"
+}
