@@ -1,0 +1,128 @@
+search,place,hits,disposition,finding
+Q-1,src/composing/analysis/joint/jointadapter.cpp:270,4,FittedAdapter::priorLogp and priorTerms turn declaredMode into a mode prior term of the joint decode: the tag consumed as evidence.,F-1
+Q-1,src/composing/analysis/joint/jointadapter.h:74,2,Declarations of priorLogp and priorTerms with the declaredMode parameter.,F-1
+Q-1,src/composing/analysis/joint/jointnotationproducer.cpp:33,4,"produceNotationRecord takes declaredMode, passes it to decodePiece (line 57) and the record assembly (58); the score wrapper forwards fx.declaredMode (74).",F-1
+Q-1,src/composing/analysis/joint/jointnotationproducer.h:78,3,Declaration and comments of the same producer.,F-1
+Q-1,src/composing/analysis/joint/jointnotationrecord.cpp:177,2,assembleNotationRecord stores declaredMode on the record (line 190) as the input echo.,
+Q-1,src/composing/analysis/joint/jointnotationrecord.h:51,4,"The record's declaredMode field, commented 'notated declared mode, INPUT ECHO' (line 140): a labelled carry.",
+Q-1,src/composing/analysis/key/keymodeanalyzer.cpp:546,8,"analyzeKeyMode subtracts prefs.declaredModePenalty from candidate modes outside the declared mode's class (lines 595-603, 799-803): the tag consumed as key evidence.",F-1
+Q-1,src/composing/analysis/key/keymodeanalyzer.h:138,4,The declaredPenalty field and the declaredMode parameter's documentation.,F-1
+Q-1,src/composing/analysis/key/keymodesequence.cpp:130,6,"buildLattice and the decoder entry points thread declaredMode into analyzeKeyMode (147, 409, 441).",F-1
+Q-1,src/composing/analysis/key/keymodesequence.h:185,4,Documentation and parameter of those entry points.,F-1
+Q-1,src/composing/analysis/key/keyresolver.cpp:56,18,"Maps the key signature event's KeyMode to a declared KeySigMode (227-243), uses it as the fallback mode (62) and as analyzeKeyMode's argument (314, 331).",F-1
+Q-1,src/composing/analysis/key/keyresolver.h:44,5,Documentation and the declaredMode field of the key signature context.,F-1
+Q-1,src/composing/analysis/region/regionanalyzer.cpp:420,7,"Derives declaredModeOrdinal from the initial key signature event (420-429) into the joint key input (488-489) and passes keySigCtx.declaredMode to the key sequence decoder (637, 708).",F-1
+Q-1,src/composing/analysis/section/jointkeydecision.cpp:266,2,Compares a candidate key's mode with declaredModeKnown/declaredModeMinor in a key decision.,F-1
+Q-1,src/composing/analysis/section/jointkeydecision.h:134,2,The two fields.,F-1
+Q-1,src/composing/analysis/types/analysistypes.h:748,4,"The declaredModePenalty preference (default 1.0, '[empirical -- Stage-5 fits]', fit bound at line 897).",F-1
+Q-1,src/composing/tests/data/s1c_a_minor_amb.mscx:32,1,A comment in a test score fixture ('No key signature (declaredMode = none)').,
+Q-1,src/composing/tests/decode_keymode_tests.cpp:379,2,Test: declaredMode threads to the emission and orders the candidates.,
+Q-1,src/composing/tests/joint_producer_tests.cpp:95,2,Test: declaredMode equality on facts; the wrapper forwards it.,
+Q-1,src/composing/tests/joint_record_tests.cpp:209,2,Test: the record's declaredMode is '' or 'major'.,
+Q-1,src/composing/tests/keymode_branch_tests.cpp:264,1,Test: sets declaredModePenalty to make the threading visible.,
+Q-1,src/composing/tests/l3_coverage_tests.cpp:37,5,Test: analyzeKeyMode subtracts the penalty; the ordinal is kept or dropped.,
+Q-1,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2574,2,Test: passes fx.declaredMode to decodePiece and the record assembly.,
+Q-2,src/composing/tests/note_notated_tests.cpp:42,1,Test alias NNote of NotatedNote; the tests exercise the notated surface.,
+Q-3,src/composing/analysis/engravingbridge/regiontonecollector.cpp:110,1,weightedPcView passes the predicate to buildPedalWindowIndex as a lambda.,
+Q-3,src/composing/analysis/harmony/harmonicsegmenter.cpp:97,10,"A std::function parameter named staffIsEligible that the segmenter calls per staff (109, 188, 235, 291, 609); callers pass ebr::staffIsEligible.",
+Q-3,src/composing/analysis/harmony/harmonicsegmenter.h:83,1,The callback member of the segmenter's callbacks struct.,
+Q-3,src/composing/analysis/key/keyresolver.cpp:156,1,The key resolver applies the predicate per staff when it checks the signature against the notes.,
+Q-3,src/composing/analysis/region/regionanalyzer.cpp:600,3,Calls ebr::staffIsEligible (600) and passes it as the segmenter callback (865-866).,
+Q-3,src/composing/tests/data/eb_steps.musicxml:5,2,Comment in a test score fixture naming the predicate.,
+Q-3,src/composing/tests/data/nm_staff_eligibility.musicxml:7,1,Comment in a test score fixture naming the predicate.,
+Q-3,src/composing/tests/engravingbridge_branch_tests.cpp:166,12,Test of the predicate's branches.,
+Q-3,src/composing/tests/note_model_tests.cpp:298,1,Comment in a note model test.,
+Q-3,src/composing/tests/regionanalysis_tests.cpp:336,1,Test passes ebr::staffIsEligible as the segmenter callback.,
+Q-3,src/notation/internal/notationanalysisinternal.h:71,1,A second definition of staffIsEligible (isChordTrackStaff at line 50): the duplicate of regiontonecollector.h:92.,F-21
+Q-3,src/notation/internal/notationcomposingbridge.cpp:65,3,"Uses the notation-side definition (using at 65; calls at 210, 213).",F-21
+Q-3,src/notation/internal/notationimplodebridge.cpp:286,1,Calls the notation-side definition per staff.,F-21
+Q-3,src/notation/internal/notationtuningbridge.cpp:68,7,Uses the notation-side definition (using at 68; calls at 858 to 1205).,F-21
+Q-3,src/notation/tests/notationimplode_tests.cpp:141,1,Test code calling the notation-side definition.,
+Q-4,src/composing/tests/data/eb_steps.musicxml:5,1,Comment in a test score fixture.,
+Q-4,src/composing/tests/engravingbridge_branch_tests.cpp:180,6,Test of the predicate.,
+Q-4,src/notation/internal/notationanalysisinternal.h:50,3,"The second definition of isChordTrackStaff (50) and its uses inside the second staffIsEligible (81, 94).",F-21
+Q-4,src/notation/internal/notationcomposingbridge.cpp:64,3,"Uses it to choose the staves a selection analysis covers (1444, 1456).",
+Q-4,src/notation/internal/notationtuningbridge.cpp:67,2,Uses it in a staff filter (586).,
+Q-4,src/notation/tests/notationinteraction_harmony_pinning_tests.cpp:51,1,Test comment: a staff named Chord Track is read as the chord staff.,
+Q-5,src/composing/tests/note_notated_tests.cpp:114,3,Test: the flag is populated on fermata chords and false elsewhere.,
+Q-5,src/importexport/musicxml/internal/export/exportmusicxml.cpp:2047,2,A local variable in the MusicXML exporter's bar-line writer (barlineHasFermata); not an analysis path.,
+Q-6,src/composing/analysis/engravingbridge/regiontonecollector.cpp:107,3,weightedPcView builds the index (107-108) and reads each window (120) for the pedal-tail pass.,F-13
+Q-6,src/composing/tests/data/eb_pedal.musicxml:5,1,Header comment of a test score fixture naming the function.,
+Q-6,src/composing/tests/engravingbridge_branch_tests.cpp:114,12,Tests of the index.,
+Q-9,src/composing/analysis/chord/chordslicedecoder.cpp:151,1,Re-applies plays && visible && staffEligible && !isGrace to the slicer's own notes: the grace exclusion made downstream of the slicer.,F-27
+Q-9,src/composing/analysis/engravingbridge/regiontonecollector.cpp:83,1,The tone view's pass predicate tests !isGrace.,
+Q-9,src/composing/analysis/voiceleading/voicelinearview.cpp:74,2,Copies the grace flag into the voice view's note record.,
+Q-9,src/composing/tests/note_model_tests.cpp:163,4,Tests of the grace flag.,
+Q-9,src/composing/tests/note_notated_tests.cpp:75,3,Tests of the grace flag on notated notes.,
+Q-9,src/composing/tests/slicer_tests.cpp:256,1,A slicer test that finds a grace note by pitch.,
+Q-9,src/composing/tests/voiceleading_tests.cpp:78,2,Test helper sets and compares the flag.,
+Q-9,src/engraving/rendering/score/beamtremololayout.cpp:121,8,"Engraving layout code reading a layout-data isGrace member to size beams and tremolos; a different object, not an analysis path.",
+Q-10,src/composing/tests/note_notated_tests.cpp:61,6,Tests of the tie flag and the resolved link.,
+Q-15,src/composing/analysis/engravingbridge/regiontonecollector.cpp:158,3,Weights a tone by regionMetricWeightForBeatType(safeBeatType(...)).,F-26
+Q-15,src/composing/analysis/region/regionanalyzer.cpp:986,3,Reads safeBeatType at region starts and sub-boundaries.,F-26
+Q-15,src/composing/tests/engravingbridge_branch_tests.cpp:306,1,"A test asserts TimeSigFrac(12, 8).rtick2beatType(1440) == COMPOUND_STRESSED.",
+Q-15,src/engraving/dom/durationtype.cpp:582,4,Engraving's rhythmic grouping code reads rtick2beatType.,
+Q-15,src/engraving/dom/sig.cpp:53,3,The definition of TimeSigFrac::rtick2beatType (58) and a use (112): the record's own beat-strength definition.,
+Q-15,src/engraving/dom/sig.h:86,1,The declaration.,
+Q-15,src/engraving/dom/utils.cpp:268,1,A DOM utility returning rtick2beatType.,
+Q-15,src/engraving/playback/playbackeventsrenderer.cpp:244,2,Playback rendering reads the beat type.,
+Q-16,src/importexport/musicxml/internal/import/importmusicxmlpass2.cpp:2984,1,A comment in the MusicXML importer ('how to handle unmetered music'); not a class.,
+Q-20,src/composing/analysis/key/modepriorpresets.cpp:35,1,A comment using the word ('the explicit standard.*= restatement'); not a note relation.,
+Q-24,src/engraving/rendering/score/measurelayout.cpp:2780,3,Layout: a local keySigChangeHappensHere.,
+Q-24,src/engraving/tests/timesig_tests.cpp:420,2,Engraving test names.,
+Q-24,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1976,3,A test-side counter of key signature changes in a boundary profile (keySigChanges); not an L1 flag.,
+Q-24,src/notationscene/widgets/editstaff.cpp:79,2,UI handler showTimeSigChanged of the staff dialog.,
+Q-24,src/notationscene/widgets/editstaff.h:74,1,Its declaration.,
+Q-25,src/composing/analysis/joint/jointembeddedartifacts.cpp:112,1,A long generated line (an embedded artifact) containing the token; not read beyond the match.,
+Q-25,src/composing/analysis/joint/jointnotationrecord.cpp:129,1,A comment 'non-anacrusis' beside the pickup skip of line 132.,F-5
+Q-25,src/composing/tests/joint_record_tests.cpp:107,1,Test comment 'measure=1 (non-anacrusis)'.,
+Q-25,src/engraving/dom/durationtype.cpp:523,1,Uses Measure::anacrusisOffset when grouping a rhythm.,
+Q-25,src/engraving/dom/groups.cpp:131,1,Uses anacrusisOffset for beat grouping.,
+Q-25,src/engraving/dom/measure.cpp:578,4,"Measure numbering and anacrusisOffset (3448), the DOM's own anacrusis definition.",
+Q-25,src/engraving/dom/measure.h:204,2,isIrregular() is m_timesig != m_len; the anacrusisOffset declaration.,
+Q-25,src/engraving/dom/score.cpp:437,4,Collects anacrusis measures for tempo fixing.,
+Q-25,src/engraving/dom/swing.cpp:60,1,Uses anacrusisOffset.,
+Q-25,src/engraving/dom/utils.cpp:264,1,isAnacrusis in a beat-type helper.,
+Q-25,src/engraving/playback/playbackeventsrenderer.cpp:289,1,isAnacrusis in playback rendering.,
+Q-25,src/engraving/rendering/score/measurelayout.cpp:618,3,isIrregular in layout.,
+Q-25,src/engraving/rendering/score/tdraw.cpp:894,1,isIrregular in drawing.,
+Q-25,src/engraving/tests/playback/playbackeventsrendering_tests.cpp:3405,5,Playback tests on an anacrusis measure.,
+Q-25,src/importexport/midi/tests/midiexport_data/testMetronomeAnacrusis.mscx:81,2,Text in a test score fixture defining anacrusis.,
+Q-26,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:135,1,Reads the initial concert key as the previous key of a phrase-boundary view.,
+Q-26,src/composing/analysis/key/keyresolver.cpp:152,2,Reads the key signature at a tick for the resolver's context.,
+Q-26,src/composing/analysis/region/regionanalyzer.cpp:422,1,Reads the initial key signature event (the pattern the adapter's comment names).,
+Q-26,src/engraving/dom/chordrest.cpp:412,1,DOM: a key signature element's event.,
+Q-26,src/engraving/dom/instrchange.cpp:119,1,DOM: tests a staff's key for atonality.,
+Q-26,src/engraving/dom/keysig.cpp:89,3,DOM: the key signature element's own accessor.,
+Q-26,src/engraving/dom/keysig.h:63,1,DOM: the accessor.,
+Q-26,src/engraving/dom/masterscore.cpp:665,1,DOM: reading a key signature element.,
+Q-26,src/engraving/dom/measure.cpp:393,4,DOM: accidental state from the key at a tick.,
+Q-26,src/engraving/dom/score.cpp:2131,3,DOM: copying and checking key signatures.,
+Q-26,src/engraving/dom/segment.cpp:788,1,DOM: setting the staff key from an element.,
+Q-26,src/engraving/dom/staff.cpp:939,1,DOM: the definition of Staff::keySigEvent.,
+Q-26,src/engraving/dom/staff.h:123,3,DOM: key() and concertKey() derived from keySigEvent.,
+Q-26,src/engraving/editing/addremoveelement.cpp:424,1,Editing: adds a key signature to a staff.,
+Q-26,src/engraving/editing/edit.cpp:2856,5,Editing: key signature changes.,
+Q-26,src/engraving/editing/editkeysig.cpp:47,1,Editing: key signature edit.,
+Q-26,src/engraving/editing/editmeasures.cpp:130,1,Editing: measure edit keeps the key.,
+Q-26,src/engraving/editing/transpose.cpp:141,3,Editing: transposition rewrites key signatures.,
+Q-26,src/engraving/rendering/score/measurelayout.cpp:495,6,Layout of key signatures.,
+Q-26,src/engraving/rendering/score/modifydom.cpp:92,2,Layout state from the key at a tick.,
+Q-26,src/engraving/rendering/score/tlayout.cpp:3587,1,Layout of a key signature's naturals.,
+Q-26,src/engraving/rw/read114/read114.cpp:1857,1,Reader (format 1.14) sets the staff key.,
+Q-26,src/engraving/rw/read206/read206.cpp:3019,1,Reader (format 2.06) sets the staff key.,
+Q-26,src/engraving/rw/read400/measurerw.cpp:429,2,Reader (format 4.00).,
+Q-26,src/engraving/rw/read410/measureread.cpp:412,1,Reader (format 4.10).,
+Q-26,src/engraving/rw/read460/measureread.cpp:403,1,Reader (format 4.60).,
+Q-26,src/engraving/rw/read500/measureread.cpp:403,1,Reader (format 5.00).,
+Q-26,src/engraving/tests/tuplet_tests.cpp:180,1,Engraving test reading the initial key.,
+Q-26,src/importexport/bww/tests/tst_bww_io.cpp:129,1,Import test.,
+Q-26,src/importexport/capella/internal/capella.cpp:878,1,Capella import reads the key at a tick.,
+Q-26,src/importexport/mnx/internal/export/mnxexportglobal.cpp:128,1,MNX export reads the key.,
+Q-26,src/importexport/mnx/internal/export/mnxexportsequences.cpp:111,1,MNX export reads the key.,
+Q-26,src/importexport/mnx/internal/import/mnximporter.cpp:579,1,MNX import sets the key.,
+Q-26,src/importexport/musicxml/internal/import/importmusicxmlpass2.cpp:2991,2,MusicXML import reads the key at a time.,
+Q-26,src/notation/internal/notationimplodebridge.cpp:748,3,Write-back: reads the key at a region start to choose a source key (889-890).,
+Q-26,src/notation/internal/notationinteraction.cpp:2633,1,Notation interaction copies a key signature event.,
+Q-26,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2024,1,Test reads the initial concert key.,
+Q-26,src/notationscene/qml/MuseScore/NotationScene/continuouspanel.cpp:308,1,UI panel reads the current staff's key event.,

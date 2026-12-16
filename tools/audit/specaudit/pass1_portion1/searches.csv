@@ -1,0 +1,27 @@
+search,pattern,purpose,total,in_portion,outside
+Q-1,declaredMode,"S-1, S-2: where the declared-mode tag is read or carried",101,7,94
+Q-2,NotatedNote,S-3: the per-note surface of L0,13,12,1
+Q-3,staffIsEligible,"S-3, S-15, S-18, S-20: the eligibility predicate and its readers",56,10,46
+Q-4,isChordTrackStaff,S-2: the chord-track staff excluded as annotation,18,2,16
+Q-5,hasFermata|chordHasFermata,"S-4, S-7, S-39: the fermata fact",13,8,5
+Q-6,PedalWindow|buildPedalWindowIndex,"S-7, S-54: pedal marks with spans",23,7,16
+Q-7,PEDAL-HELD|pedalHeld|PedalHeld|PEDAL_HELD,S-54: the PEDAL-HELD attribute,0,0,0
+Q-8,[Dd]efectFlag|defect_flag|isDefect,"S-10, S-22, S-24, S-25: the defect flags",0,0,0
+Q-9,(\.|->)isGrace([^(A-Za-z_]|$),"S-15, S-16: who reads the grace flag",27,5,22
+Q-10,tieContinuation|resolvedIndex|tieStartIdx,S-23: the tie link,19,13,6
+Q-11,ornamentalAttach|ornamentAttach|attachedGrace|ornamentAttr,"S-16, S-17: ornamental attachments",0,0,0
+Q-12,silentNote|SilentNote|silent_note,"S-18, S-20: the silent-notes carrier",0,0,0
+Q-13,enteredSounding|cutBySpan|EnteredSounding|CutBySpan|recordEdge,"S-32, S-25: span-edge marks",0,0,0
+Q-14,junctionAdjac|JunctionAdjac|unfoldedOrder|notatedOrder,"S-27, S-42: junction adjacencies",0,0,0
+Q-15,beatTypeForOnsetTick|safeBeatType|rtick2beatType,"S-34, S-35: the metric class producers",31,13,18
+Q-16,unmetered|Unmetered|offGrid|off-grid|metricStrengthClass|MetricStrengthClass,"S-12, S-35: unmetered and off-grid classes",1,0,1
+Q-17,boundaryFlag|BoundaryFlag|restBegins|REST_BEGINS|marksList|MarksList|PositionedMark|positionedMark,"S-39, S-40, S-41: boundary flags and the marks list",0,0,0
+Q-18,lowestSoundingPitch|highestSoundingPitch|LowestSounding|HighestSounding|lowestSounding|highestSounding,"S-44, S-50: the lowest and highest sounding pitch",0,0,0
+Q-19,cadenceFired|cueWindow|approachWindowPcs|kCadenceApproachTicks,S-45 to S-48: the cue window and the cadence evidence,7,7,0
+Q-20,restatement|Restatement,S-50: the restatement relation,1,0,1
+Q-21,spelledInterval|SpelledInterval|intervalsAbove,"S-49, S-50: spelled intervals above the lowest pitch",0,0,0
+Q-22,chordalCount|ChordalCount|voiceRelation|precedingAttack|silenceBefore,"S-39 (Rulings 49, 61): per-voice relations",0,0,0
+Q-23,establishmentStatus|EstablishmentStatus|establishment_status,S-52: establishment status,0,0,0
+Q-24,TimeSigChange|timeSigChange|KeySigChange|keySigChange|TIME_SIGNATURE_CHANGE|KEY_SIGNATURE_CHANGE,S-43: the signature-change flags,11,0,11
+Q-25,anacrusis|hasPickup|isIrregular|pickupNominal,"S-5, S-36: the irregular bar and the pickup",46,17,29
+Q-26,keySigEvent\(,"S-6, S-9: where the key signature is read",65,1,64

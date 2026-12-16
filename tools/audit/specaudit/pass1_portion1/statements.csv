@@ -1,0 +1,55 @@
+statement,outcome,located,reason,finding
+S-1,NOT-CODE,-,"States an admission test for facts (the copyist test, the not-a-claim condition); no code does it. Its observable is which facts reach the analysis; the violations show at S-2.",
+S-2,PARTIAL,src/composing/analysis/notemodel/note_model.cpp:73;src/composing/analysis/engravingbridge/regiontonecollector.h:73;src/composing/analysis/joint/jointfactadapter.cpp:399,"The note model reads only a Fermata of the segment's annotations; the chord-track staff, the analysis's own written annotation, is excluded as input by isChordTrackStaff and the adapter's excludeStaves. The declared-mode tag is consumed as evidence (Q-1: the joint prior, the key analyzer's penalty, jointkeydecision), which S-2/Ruling 57 bar.",F-1;F-37
+S-3,PARTIAL,src/composing/analysis/notemodel/note_model.h:81;src/composing/analysis/notemodel/note_model.h:108;src/composing/analysis/notemodel/note_model.cpp:91,"Per-note spelled pitch, own duration with tuplet ratio, staff, voice, tie-to-preceding, grace, played, visible, fermata, folded eligibility are published. The rest of S-3 is not (see the finding).",F-34;F-7;F-22;F-21
+S-4,ABSENT,-,No rest record or per-rest fermata (note_model.cpp:228 drops rests; Q-17 no hit).,F-23
+S-5,PARTIAL,src/composing/analysis/joint/jointfactadapter.cpp:141;src/composing/analysis/joint/jointfactadapter.cpp:162,"Nominal and actual length of the first measure and the signature are read privately; bar-line types, repeat counts, endings and the irregular mark are not published (see the finding).",F-34;F-18;F-39
+S-6,PARTIAL,src/composing/analysis/joint/jointfactadapter.cpp:141;src/composing/analysis/joint/jointfactadapter.cpp:338,The signature in force per measure and the initial key signature are read; the positions of every change are not published (the adapter keeps the first signature and a boolean).,F-14;F-34
+S-7,PARTIAL,src/composing/analysis/notemodel/note_model.cpp:73;src/composing/analysis/scoreharvest/metricweights.cpp:131,"Fermatas on chords and sustain-pedal spans are read; breath marks, caesuras, tempo marks, slurs, articulation, dynamics and tremolo marks are not published; pedal spans are not in a marks list.",F-34;F-13
+S-8,UNCLEAR,-,The code reads no figured bass or chord symbol in the 14 files; whether a carrier labelled 'composer's figures' exists was not searched over src/ (the identifiers hit the engraving tree widely). A search for the carrier's own name would settle it.,
+S-9,LOCATED,src/composing/analysis/joint/jointfactadapter.cpp:334,"No computation of the adapter's grid, events or classes reads the key signature; it is read once (359) and forwarded to L2, which the boundary row L0 -> L2 allows. The slicer and the note model read none.",
+S-10,ABSENT,-,"No defect flag exists (Q-8); the adapter skips an invalid signature or a zero-length note silently (jointfactadapter.cpp:144,344,396).",F-16
+S-11,LOCATED,src/composing/analysis/slicing/slicer.cpp:99,A voice's silence is the absence of any event: the slicer makes an interior stretch with no eligible overlap an empty slice; no rest need be written. The adapter drops such a stretch (F-2).,F-2
+S-12,ABSENT,-,No 'bar'/'unmetered' class; the adapter's no-meter branch returns sub_tactus (jointfactadapter.cpp:69-71); Q-16 has no class.,F-39
+S-13,LOCATED,src/composing/analysis/notemodel/note_model.h:111;src/composing/analysis/notemodel/note_model.cpp:224,The notated voice is read from the track and published per note; no line is inferred by the L0 or slicer code.,F-7
+S-14,ABSENT,-,No refusal of an absent spelling: tpc -1 is 'not provided' and flows on.,F-35
+S-15,PARTIAL,src/composing/analysis/slicing/slicer.cpp:37;src/composing/analysis/joint/jointfactadapter.cpp:392,Eligibility is applied in several places with different subsets of S-15's conditions (see the finding).,F-36;F-27;F-3;F-21
+S-16,PARTIAL,src/composing/analysis/joint/jointfactadapter.cpp:393,A grace note opens no change point in the adapter; the slicer relies on the DOM's grace duration; no ornamental attachment is published (Q-11).,F-17;F-27
+S-17,ABSENT,-,No ornament attribute is published (Q-11).,F-17
+S-18,PARTIAL,src/composing/analysis/notemodel/note_model.cpp:198,"Not-played, invisible and hidden-staff notes are kept flagged and the slicer opens no boundary on them; no labelled carrier (Q-12).",F-37
+S-19,LOCATED,src/composing/analysis/notemodel/note_model.h:71;src/composing/analysis/notemodel/note_model.cpp:65,"Cue size is not read; the played flag is (a cue and a muted note coincide), as the ruling beside S-19 says.",
+S-20,PARTIAL,src/composing/analysis/engravingbridge/regiontonecollector.h:99,Unpitched notes are excluded by the drumset proxy on the staff; no per-note pitched flag; no carrier.,F-21;F-37
+S-21,LOCATED,src/composing/analysis/notemodel/note_model.cpp:253,The notated note is one event; no tremolo test exists in the 14 files read. (No whole-tree search was run; the engraving tree contains the word widely.),
+S-22,PARTIAL,src/composing/analysis/joint/jointfactadapter.cpp:396;src/composing/analysis/slicing/slicer.cpp:44,A zero-length note is dropped by the adapter; the slicer lets it dedup away; no defect flag.,F-16
+S-23,LOCATED,src/composing/analysis/notemodel/note_model.cpp:61;src/composing/analysis/notemodel/note_model.cpp:244,A tie group is one event with the first note's pitch and voice and the last note's release (playTicksFraction); only the start emits an event. The adapter breaks it at tie continuations (F-2).,F-2
+S-24,ABSENT,-,"A DOM tie link is taken as a tie without the pitch, voice and adjacency tests; no flag.",F-24
+S-25,ABSENT,-,A dangling tie is not flagged and no span-cut mark exists.,F-24;F-25
+S-26,PARTIAL,src/composing/analysis/slicing/slicer.cpp:39,A tie across a bar line opens no boundary in the slicer (the event's own release); the bar line's evidence and class are not placed in a marks list.,F-40;F-2
+S-27,ABSENT,-,No junction adjacencies (Q-14).,F-38
+S-28,LOCATED,src/composing/analysis/slicing/slicer.cpp:53;src/composing/analysis/joint/jointfactadapter.cpp:458,Positions are integer ticks compared exactly; sort and unique make equal positions one boundary; no tolerance. (round4's four decimals does not enter a boundary.),
+S-29,LOCATED,src/composing/analysis/slicing/slicer.cpp:99;src/composing/analysis/notemodel/note_model.cpp:386,"A slice is [boundary_i, boundary_i+1); the sounding set is the overlap query onset < t1 and release > t0 with no backward bound. The point query soundingAt (regiontoneprimitives.cpp:47) is an L1 unit outside the portion.",F-46
+S-30,LOCATED,src/composing/analysis/slicing/slicer.cpp:53;src/composing/analysis/slicing/slicer.cpp:95,Boundaries are distinct; fewer than two give no slice; no zero-length slice is emitted.,
+S-31,LOCATED,src/composing/analysis/slicing/slicer.cpp:99;src/composing/analysis/slicing/slicer.h:60,"An interior stretch with no eligible overlap is an explicit empty slice, kept. (The adapter's lattice drops it, F-2.)",F-2
+S-32,PARTIAL,src/composing/analysis/slicing/slicer.cpp:81;src/composing/analysis/notemodel/note_model.cpp:142,The tiling is clipped to the loaded span; span edges are not published as edges and no entered/cut marks exist (Q-13).,F-25
+S-33,LOCATED,src/composing/analysis/slicing/slicer.cpp:39;src/composing/analysis/slicing/slicer.h:52,"Every eligible note's onset and release is a boundary, so an octave doubling's onset is one; identity is the eligible note set.",
+S-34,PARTIAL,src/composing/analysis/joint/jointfactadapter.cpp:114;src/composing/analysis/scoreharvest/metricweights.cpp:55,"Beat units and MuseScore's BeatType give part of the hierarchy; the half-bar for 12/8, the compound denominators 16 and the halving levels are not as S-34 states.",F-39;F-4;F-26
+S-35,ABSENT,-,"No ordinal-with-period class and no off-grid class; the adapter's four-valued class and MuseScore's BeatType differ (Q-15, Q-16). beatTypeForOnsetTick (L1) and beatWeightForOnsetTick are units outside the portion.",F-39;F-48;F-49
+S-36,PARTIAL,src/composing/analysis/joint/jointfactadapter.cpp:165;src/composing/analysis/joint/jointfactadapter.cpp:220,A leading pickup is aligned by the end of the notional bar (offset + nominal - actual); a non-leading short bar and the irregular mark are not handled.,F-39
+S-37,PARTIAL,src/composing/analysis/joint/jointfactadapter.cpp:141,A new segment starts at a measure whose nominal length or beat unit differs; a mid-bar change is not seen; no class is published from it.,F-39
+S-38,NOT-CODE,-,States what L1 does not publish (the felt accent). No code reads the felt accent in the 14 files; the notated class it concerns is the S-35 finding.,
+S-39,ABSENT,-,"No scoped boundary flags and no per-voice relations (Q-17, Q-22).",F-40;F-41;F-19;F-9
+S-40,ABSENT,-,No flag set exists to hold several flags (Q-17).,F-40
+S-41,ABSENT,-,No positioned marks list (Q-17).,F-40
+S-42,ABSENT,-,"No REPEAT flags and no junctions (Q-14, Q-17).",F-38;F-40
+S-43,ABSENT,-,"No signature-change flags (Q-24: the hits are layout, tests and a dialog).",F-40
+S-44,PARTIAL,src/composing/analysis/joint/jointdecoder.cpp:74;src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:102;src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:237,The lowest pitch of a sounding set is computed per call (and onset-only in the decoder); not published per slice under that name (Q-18); cues are not computed at onset change points by L1. buildTones (L1) is a unit outside the portion.,F-42;F-8;F-28;F-47
+S-45,ABSENT,-,No LOWEST-PITCH-FALLS-A-FIFTH cue; the only related code is L2's decoder cadence factor and the legacy detector (Q-19).,F-43
+S-46,ABSENT,-,No tonality-free leading-tone cue; the legacy leadingToneResolves takes a tonic (functioncadence.cpp:117).,F-43
+S-47,PARTIAL,src/composing/analysis/joint/jointdecoder.cpp:169,"approachWindowPcs gives the pitch classes sounding in four quarters before the event, the presence set the cue is read from; the two anchored flags are not published (Q-19).",F-43;F-10
+S-48,PARTIAL,src/composing/analysis/joint/jointdecoder.cpp:40,"The window is the constant 4*480 ticks, not labelled provisional and not in beats.",F-43;F-10;F-45
+S-49,ABSENT,-,No interval content published with a cue (Q-21).,F-42;F-43
+S-50,PARTIAL,src/composing/analysis/slicing/slicer.cpp:29;src/composing/analysis/notemodel/note_model.cpp:386,Only the slice list and the sounding-set query exist of S-50's list (see the finding).,F-44
+S-51,NOT-CODE,-,States a test for whether an output is a claim; its CODE half is S-50's falsifier.,
+S-52,ABSENT,-,No establishment status on any published item (Q-23).,F-45
+S-53,LOCATED,src/composing/analysis/notemodel/note_model.cpp:142;src/composing/analysis/slicing/slicer.cpp:81,The L1 code reads the DOM and the span only; nothing in the 14 files reads an L2 output. The enlargement steps (extend) are the requester's.,
+S-54,PARTIAL,src/composing/analysis/scoreharvest/metricweights.cpp:131,A pedal's notated span is read; releases stay notated; the span is not in a marks list and no PEDAL-HELD attribute is set (Q-7).,F-13
