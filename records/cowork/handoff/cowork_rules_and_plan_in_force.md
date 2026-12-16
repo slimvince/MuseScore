@@ -312,9 +312,12 @@ comparison, in commits `af575508a4…` to `ba72321172…` of 2026-12-15 [checked
    entries): the blind passes are carried out by executing sessions booted from `CLAUDE.md` and their dispatch; the
    per-row verdicts are written by Sonnet first, its error rate measured; Claude Code with Sonnet does the mechanical
    batches, Codex when the user says credits are low; and five recorded lessons become rules of how the audit is run.
-   Next in it: the sizing run, which measures the inventory under tags taken from `FRAMEWORK.md` §5
-   (`records/cc/instructions/cc_instruction_audit_sizing_run_2026_12_16.md`); then the surface on how the audit is cut
-   and ordered, with the sizes (`records/cowork/progress.md`). After the audit: the fix plan, carried out in dependency order from the facts taken from the score,
+   The sizing run, which measured the inventory under tags taken from `FRAMEWORK.md` §5, landed in commits
+   `d180a9c1bc…` to `65c6a95e60…`; the surface on how the audit is cut and ordered
+   (`ratification_surfaces/cowork_audit_cut_and_order_surface_2026_12_16.md`) is ruled as recommended (the rulings
+   log, 2026-12-16, 09:05, six entries). Next in it: the run of the caller scan and the mixed files' unit tagging
+   (`records/cc/instructions/cc_instruction_audit_calls_and_units_run_2026_12_16.md`), then question 1's settling step
+   and the first portion's cut (`records/cowork/progress.md`). After the audit: the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
    `records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md`). #8's gate is unmoved.
 5. **The route for any later ruling that carries an edit list** is §2: the list written and checked, landed and applied

@@ -1,0 +1,22 @@
+gen_inventory specaudit --calls: src files read 2615
+  reaching the module: 32 (direct 26, through a header 6); population C 26, of them direct 26
+    through a header: src/appshell/qml/MuseScore/AppShell/navigableappmenumodel.cpp (22: navigableappmenumodel.h)
+    through a header: src/appshell/qml/MuseScore/AppShell/navigableappmenumodel.h (30: appmenumodel.h)
+    through a header: src/notation/internal/notation.cpp (40: notationcomposingbridge.h)
+    through a header: src/notation/internal/notationaccessibility.cpp (23: notationcomposingbridge.h)
+    through a header: src/notation/tests/notationdecodecache_tests.cpp (48: notation/internal/notationcomposingbridge.h)
+    through a header: src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.cpp (22: composingpreferencesmodel.h)
+  module names 1020: specific 810, ambiguous 210
+  hits 5812; caller units 155 (functions 137, file scopes 18) in 27 files (1 of them outside population C)
+    a caller outside population C: src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.cpp
+  ambiguous-only units 542 (functions 540, file scopes 2)
+  ambiguous-only units' rows: branches 1489, literals 153 (each to be read at the code before its portion is cut)
+  caller units' rows: branches 584, literals 358
+  of the caller units, under a tests/ folder: 99 in 9 files (branches 165, literals 277)
+    reaching, no caller: src/appshell/qml/MuseScore/AppShell/navigableappmenumodel.cpp
+    reaching, no caller: src/appshell/qml/MuseScore/AppShell/navigableappmenumodel.h
+    reaching, no caller: src/notation/internal/notation.cpp
+    reaching, no caller: src/notation/internal/notationaccessibility.cpp
+    reaching, no caller: src/notation/tests/notationdecodecache_tests.cpp
+  module edges 3535
+arithmetic: ok

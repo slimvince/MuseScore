@@ -12,80 +12,70 @@ ratified 2026-12-15, 18:52; `conventions.md` follows with the next gathered list
 The device shell is for git object queries (`git hash-object`, `git rev-parse`, `git cat-file`, `git ls-tree`, `git show
 <hash>:<path>`, `git grep` on `HEAD`, `git diff <blob> <blob>`), `git ls-files -m` and `git ls-files -o`, `stat` for the
 session-start comparison, and running scripts. **No `git status` in any form and no `git diff` of the whole tree
-there.** The device has no scratch folder and `/tmp` there is not writable: a file the shell writes goes beside the
-records it serves. **A line range or a count put into a reader's brief is read at its object first.** A file given to
-a subagent is staged first and given by its staged path. Edit on a container copy with the Edit tool, land with
-`device_commit_files` guarded by the device file's modification time, prove by `git hash-object` on both sides. Do not
-list the repository's root folder or `records/cowork/handoff/`. For a file not in git, a heading list is printed by a
-short Python script over the staged copy; to find passages, a Python script may print line numbers only, never content.
-`git ls-files -o` on a whole folder lists ignored files too and is slow on the device: name the folders. The
-modification time in milliseconds for the landing guard: `stat -c '%.3Y' <path>` on the device, not a folder listing.
-**A landing call waits for the edit it lands; never send both in one parallel batch.**
+there.** The device has no scratch folder and `/tmp` there is not writable: print to standard output rather than write
+a file; a file the shell must write goes beside the records it serves. **A line range or a count put into a reader's
+brief is read at its object first.** A file given to a subagent is staged first and given by its staged path. Edit on
+a container copy with the Edit tool, land with `device_commit_files` guarded by the device file's modification time,
+prove by `git hash-object` on both sides. Do not list the repository's root folder or `records/cowork/handoff/`. For a
+file not in git, a heading list is printed by a short Python script over the staged copy; to find passages, a Python
+script may print line numbers only, never content. `git ls-files -o` on a whole folder lists ignored files too and is
+slow on the device: name the folders. The modification time in milliseconds for the landing guard: `stat -c '%.3Y'
+<path>` on the device, not a folder listing. **A landing call waits for the edit it lands; never send both in one
+parallel batch.** A clone of the central repository in the container (`git clone --filter=blob:none`, sparse checkout,
+`core.autocrlf true`) gives the device's blobs; a dispatch's tools are built and tested there.
 
-## State (session of 2026-12-16 from 01:50, `claude-opus-5-5`)
+## State (session of 2026-12-16 from 09:08, `claude-opus-5-5`)
 
-- **Pace (R-2):** step in hand: the audit's sizing run. Done in 1 sitting: its dispatch
-  `records/cc/instructions/cc_instruction_audit_sizing_run_2026_12_16.md`, with the generator patch, the taggers' brief,
-  two expected outputs and seven scripts under `records/cowork/audit_sizing/`; every expected value rebuilt on a clone
-  of the central repository at `ba72321172…`; checked by a fresh reader, its upheld findings corrected, the corrections checked by a second, whose own
-  findings were corrected and not checked by a third (the dispatch's banner).
-- **The design of the last sitting, as written into the dispatch** (each part checked at its source), with these
-  changes, each with its ground [checked]:
-  (1) a third population counted apart: the 26 tracked C++ files under `src/` outside `src/composing/` that include a
-  path containing `composing/` (the notation bridges and their tests, menus, preferences), since DT-26, made a rule of
-  the audit at 01:39, asks that an enumeration's own scope be checked;
-  (2) the generator extracted only from files its July tags mark deep, and writes those tags: the new mode
-  `--layer specaudit` extracts from every code file and writes no July tag (DT-21);
-  (3) "tuning" in the design is the temperaments under `intonation/`, tagged `outside`; the priors and weights a layer
-  judges with are that layer's (`FRAMEWORK.md` §3.3); writing the reading back and displaying it gets its own tag,
-  `write-back`, since §1.1 makes it part of what the analysis does while no §5 block charters it, so the next surface
-  rules on its scope;
-  (4) the extraction is checked on today's code by a fresh reader's hand count on three files drawn by seed (#19);
-  the writer's own hand count agrees exactly. Found doing it: a constructor with a member-initializer list is counted
-  but named by its last initializer; the patch adds this to the generator's stated limits;
-  (5) the status takes `unclear` beside survives, retires and partly retires, never guessed (#1);
-  (6) declared before the run: the second tagger agrees on at least 17 of 20 tags and 17 of 20 statuses.
-- **Corrected** [checked: `git ls-tree -r` at `ba72321172…`]: the surface's §1 item 11 said 256 tracked files under
-  `src/composing/`; there are 255. Corrected in place, both former wordings kept (the file is not yet in git).
-- **Staleness fixed in the standing file** (the user's rule of 2026-09-22): §3 names the specification files' blobs of
-  commit `8409830204…`; §4 records the pre-audit run as done and the audit as open, with its standing reads ruled;
-  Owed item 5's §10 entry recorded as settled by the record.
+- **The dispatch is written and checked:**
+  `records/cc/instructions/cc_instruction_audit_calls_and_units_run_2026_12_16.md` (Claude Code on Sonnet, effort
+  medium). Act 1 lands this step's 16 files; act 2 adds `--calls` to `gen_inventory.py --layer specaudit` (patch
+  `records/cowork/audit_calls/gen_inventory_calls_patch_2026_12_16.md`); act 4 checks the scan by hand on three files;
+  acts 3 and 5 to 7 cut the 25 mixed files into 233 units (`tools/audit/specaudit_units.py`) and tag them under
+  `records/cowork/audit_calls/unit_tagger_brief_2026_12_16.md`, with a second tagger's 30. Its banner records its checks.
+- **What the scan gave on the writer's clone** [checked: the clone at `65c6a95e60`, the scan's output]: 32 files
+  outside the module reach it (the 26 of population C directly, 6 through a header); 810 of the module's 1,020 names
+  are specific (no file outside the module uses or defines them); 155 caller units (137 functions, 18 file scopes) in
+  27 files, one outside C (the composing preferences model), 99 of them in 9 files under a `tests/` folder, holding
+  584 branches and 358 literals; 542 units name only ambiguous names (1,489 branches, 153 literals), listed apart and
+  to be read at the code before their portion is cut; 3,535 candidate call edges inside the module. A second route
+  (gcc's comment stripper) found the same 1,107 specific and qualified hits. The dispatch's banner states the scan's
+  five known limits.
+- **Judged:** the scan's edges serve ruling (1)'s settling step as its caller list; reachability through the legacy
+  arm is still read at the code by Opus.
 - **Open with the user:** nothing to rule.
-- **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; ten files under
+- **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
   `scratch_artifacts/` the user may delete; 141 `tmp_obj_*` files under `.git/objects`, none a lock file.
-- **Not yet committed:** this file, the standing file, the rulings log's four entries of 2026-12-16, 01:39, the
-  surface, and the dispatch with its files under `records/cowork/audit_sizing/`. They go with the run's act 1.
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,752.
-- Their modification times: 1795856653, 1797373985, 1797374192 [checked: `stat` on the device, 2026-12-16 from
-  01:50; all equal to the values recorded, so none was read again]. The run changes none of the three.
-- **Errors, classed:** one of the last sitting's, corrected above (a count of files given as 256). This sitting's,
-  all caught before landing: the brief cited §1.1 for putting write-back outside the analysis, the opposite of what
-  §1.1 says (a citation not read for that claim; found by the fresh reader); the patch file's banner kept an earlier
-  blob after a change (found by the fresh reader); a fault procedure, a batch listing and the order of the merges that
-  could not be followed as written (found by the fresh reader); a weak first draw for the hand check and a dash a
-  Windows console may not encode (found by the writer). None is one of the seven degradation tells; the first is close
-  to one, so a second like it would mean handing over.
+- Their modification times: 1795856653, 1797373985, 1797374192 [checked: `stat` on the device, 2026-12-16 at 09:10;
+  all equal to the values recorded, so none was read again].
+- **Errors, classed:** a commit identifier written into the dispatch before it was read at its object (the sizing
+  run's act 1, written `1d4c9d1a0d…`, is `d180a9c1bc…`; found by the writer's check, corrected): a value asserted
+  without being derived, one of the seven tells. Four fresh readers in turn (the banner): the
+  first found that names a file outside the module defines counted as the module's, so units calling nothing in the
+  module were callers, and that arithmetic identities were called DT-26's reconciliation (a defined term glossed, the
+  second tell); the rest were faults of design or wording, each corrected. Two tells: handed over at this
+  verified stop.
 
 ## Next
 
-1. **Claude Code runs the sizing run** (who does what, item 1).
-2. **A new Cowork session verifies the run at the objects** (its report, the commits, the tag table and counts under
-   `tools/audit/specaudit/`), then writes the surface on how the audit is cut and ordered, with: the sizes per tag and
-   status; the threshold and first portion of ruling (2) of 01:39; whether populations B (measurement tools) and C
-   (code outside the module that includes it) are in the audit; the second tagger's disagreements and every `unclear`
-   status, each settled by a look-up where the record can; the scope of `write-back`; how the run's statuses map to P2's
-   RETIRES (R1 to R9) and SURVIVES; and the wordings of ruling (4)'s five rules. The tag table's free-text reasons
-   become a read of the blind pass, so the withholding script of ruling (1) must cover them.
+1. **The user hands the dispatch to Claude Code** (below).
+2. **After that run, a new Cowork session (Opus) verifies it at the objects**: the commits and blobs the dispatch
+   predicts, the hand check, the unit counts and the agreement; files whose units differ from their file-level tag
+   (DT-21) are findings to place. Then ruling (1)'s settling step (Opus), from
+   `tools/audit/specaudit/calls_module_edges.csv` and the code; then the first portion's cut (the L0 and L1 rows).
+3. **Before the first pass's dispatch:** ruling (4)'s five wordings with their edit list, put to the user; ruling
+   (1)'s withholding script, checked once against a hand check.
 
 ## Who does what
 
-1. **Now: the user** opens Claude Code on `C:\s\MS`, selects Opus (`claude-opus-5-5`), effort medium [judgment: the
-   taggers' judgment is the run's substance, the rules are fixed in the brief and a second tagger measures the result],
-   and pastes: "Read and execute `records/cc/instructions/cc_instruction_audit_sizing_run_2026_12_16.md`. Your first
-   tool call must be one read of that file and nothing else: no other file in that call, and nothing read in parallel
-   with it. Then follow the order it gives."
-2. **When Claude Code has reported: the user** selects Opus (`claude-opus-5-5`), effort high [judgment: verifying a
-   judgment run and writing a full-form surface], starts a new Cowork session attached to `C:\s\MS`, and pastes:
+1. **Now: the user** starts Claude Code on Sonnet (`claude-sonnet-5-5`), effort medium [judgment: mechanical batches
+   and bounded tagging, measured by a second tagger], in `C:\s\MS`, and pastes: "Read and execute
+   `records/cc/instructions/cc_instruction_audit_calls_and_units_run_2026_12_16.md`. Your first tool call must be one
+   read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow
+   the order it gives."
+2. **Wait** for Claude Code's closing message. Edit no file under `C:\s\MS` while it runs.
+3. **Then: the user** selects Opus (`claude-opus-5-5`), effort high [judgment: verification at the objects, then the
+   settling step's design], starts a new Cowork session attached to `C:\s\MS`, and pastes:
    "C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section. Your first act is to stage that file with
    device_stage_files and read the staged copy with the Read tool; use no device shell before you have read it."
-3. This session writes nothing further once this file is landed; it answers questions from what it has read.
+4. This session writes nothing further once this file is landed; it answers questions from what it has read.

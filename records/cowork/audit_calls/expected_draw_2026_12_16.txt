@@ -1,0 +1,35 @@
+candidates for the hand check 13 of 27
+handcheck src/notation/internal/notationanalysisinternal.h
+handcheck src/notation/internal/notationcomposingbridgehelpers.cpp
+handcheck src/notation/internal/notationtuningbridge.h
+candidate units 233
+sample F:src/composing/analysis/chord/chordanalyzer.h:116:makeTemplateMasks
+sample F:src/composing/analysis/chord/chordanalyzer.h:513:advanceTemporalContext
+sample F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:243:maxNormalizeInPlace
+sample F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:98:collectMarkerTicks
+sample F:src/composing/analysis/harmony/harmonicsegmenter.cpp:93:countParticipatingStaves
+sample F:src/composing/analysis/harmony/harmonicsegmenter.cpp:940:placedRegionsToTicks
+sample F:src/composing/analysis/joint/jointdecoder.cpp:153:overlapPcs
+sample F:src/composing/analysis/joint/jointdecoder.cpp:187:chromaticRootPc
+sample F:src/composing/analysis/joint/jointdecoder.cpp:398:candidateKeys
+sample F:src/composing/analysis/joint/jointdecoder.cpp:458:segmentContentScore
+sample F:src/composing/analysis/joint/jointdecoder.h:103:ordered
+sample F:src/composing/analysis/joint/jointprimitives.cpp:346:frameworkTonicLof
+sample F:src/composing/analysis/joint/jointprimitives.cpp:88:minRelColl
+sample F:src/composing/analysis/key/keyresolver.cpp:55:fallbackResult
+sample F:src/composing/analysis/region/regionanalyzer.cpp:118:coalesceShortSameRootRuns
+sample F:src/composing/analysis/region/regionanalyzer.cpp:276:inheritRegionKeyContext
+sample F:src/composing/analysis/region/regionanalyzer.cpp:94:measureTicksBefore
+sample F:src/composing/analysis/scoreharvest/metricweights.cpp:115:distinctPitchClasses
+sample F:src/composing/analysis/section/sectionrecordadapter.cpp:109:qualityFromOursString
+sample F:src/composing/analysis/section/sectionrecordadapter.cpp:159:keyAxisGap
+sample F:src/composing/analysis/section/sectionrecordadapter.cpp:272:regionFromRecordSegment
+sample S:src/composing/analysis/engravingbridge/phraseboundaryview.cpp
+sample S:src/composing/analysis/joint/jointprimitives.h
+sample S:src/composing/analysis/key/keyresolver.cpp
+sample S:src/composing/analysis/section/sectionrecordadapter.h
+sample T:src/composing/analysis/engravingbridge/phraseboundaryview.h:VoiceBoundaryProfile
+sample T:src/composing/analysis/joint/jointnotationrecord.h:ModalKeyRun
+sample T:src/composing/analysis/joint/jointprimitives.h:Node
+sample T:src/composing/analysis/key/keyresolver.h:KeySignatureContext
+sample T:src/composing/analysis/scoreharvest/metricweights.h:PedalWindow

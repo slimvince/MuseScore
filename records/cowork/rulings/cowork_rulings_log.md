@@ -3905,3 +3905,109 @@ wordings are not adopted here: they go to the user with the edit list that write
 section 3 states.
 
 *Provenance:* as the entry above.
+
+## 2026-12-16, 09:05: which code P9 leaves out of the audit (question 1 of the audit's cut-and-order surface, B)
+
+The short-form surface `ratification_surfaces/cowork_audit_cut_and_order_surface_2026_12_16.md` (landed, not yet in
+git, blob `ef7888b91d…`), checked by two fresh readers in turn before it was presented (the standing file §1 item 27),
+delivered in the chat of the session started 08:38 on 2026-12-16 (`claude-opus-5-5`). It needed no check after it was
+presented, so it ended with all six of its questions. Question 1: which code P9 leaves out of the audit, given two
+open retirement maps (R1 to R10, OI-65; the joint estimator's six-item map with the legacy path OI-180's note names)
+and OI-259's record that R1 to R10's fate is left to the fix plan. A, what either map names; B, what the six-item map
+and OI-180's legacy path name, code that only R1 to R10 names audited with its verdict recording RETIRES(R<n>); C,
+everything audited, P9's partition set aside; D, OI-259 put to the user first. Each exemption follows a settling step,
+function by function, and a row the step cannot settle is audited. Cowork recommended B.
+
+**The user's words:** *"A"* (09:04), which Cowork asked him to place, then *"sorry, I go with all of your
+recommendations"* (2026-12-16, 09:05, answering all six questions together).
+
+**What is ruled:** B. P9's partition is made against the six-item map and the legacy path OI-180's note names, settled
+function by function before the inventory is cut, never reaching the joint estimator module (P9's boundary ruling);
+code that only R1 to R10 names is audited, its verdict recording RETIRES(R<n>).
+
+**Algorithm:** none. The audit's scope. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-16 from 08:38; the surface at blob `ef7888b91d…`, read against the git objects at
+commit `65c6a95e60`.
+
+## 2026-12-16, 09:05: the measurement tools that enter the audit (question 2 of the audit's cut-and-order surface, B)
+
+The same surface (blob `ef7888b91d…`), its question 2: whether population B, the 144 measurement tools, enters the
+audit. A, not now; B, the 45 files outside the flagged class (the class's 30 cited members, nine data files, six
+tests) and `tools/stage5_fit_driver.py`, held by a caller, the other 98 flagged files waiting for their fact check; C,
+all 144. Cowork recommended B.
+
+**The user's words:** as the entry above.
+
+**What is ruled:** B. The 46 files enter (4,539 rows), each compared with the measurement-design file where it
+computes what that file specifies, and given a disposition outside a charter otherwise; the 98 others enter only if
+their fact check keeps them.
+
+**Algorithm:** none. The audit's scope. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* as the entry above.
+
+## 2026-12-16, 09:05: code outside the module that calls into it enters the audit, found by a caller scan (question 3 of the audit's cut-and-order surface, A)
+
+The same surface (blob `ef7888b91d…`), its question 3: whether code outside the module that includes or calls it
+enters the audit. A, the functions that call into the module, found by a caller scan over the whole of `src/` outside
+the module, reconciled as DT-26 requires and checked once against a hand count; B, the 26 including files whole; C, out.
+Cowork recommended A.
+
+**The user's words:** as the entries above.
+
+**What is ruled:** A. The caller scan is added to the inventory generator as a mechanical batch, checked once against
+a hand count before it carries load (#19); the rows it finds are sized and enter the audit.
+
+**Algorithm:** none. The audit's scope and a measurement tool. The method currently decided is the one the standing
+file's section 3 states.
+
+*Provenance:* as the entries above.
+
+## 2026-12-16, 09:05: write-back code is audited as a consumer of the published facts (question 4 of the audit's cut-and-order surface, A)
+
+The same surface (blob `ef7888b91d…`), its question 4: the scope of the code that writes the reading back into the
+score, for which no charter of `FRAMEWORK.md` §5 exists. A, audited as a consumer, after L3 and the voice-leading axis,
+the absent charter recorded once as a finding; B, out; C, a charter written first. Cowork recommended A.
+
+**The user's words:** as the entries above.
+
+**What is ruled:** A.
+
+**Algorithm:** none. The audit's scope and order. The method currently decided is the one the standing file's section
+3 states.
+
+*Provenance:* as the entries above.
+
+## 2026-12-16, 09:05: the first portion is the L0 and L1 rows, after the mixed files' functions are tagged by layer (question 5 of the audit's cut-and-order surface, B)
+
+The same surface (blob `ef7888b91d…`), its question 5, left to it by ruling (2) of 01:39: which rows make the first
+portion. A, L0 and L1 with each mixed file placed whole by its first charter; B, the functions of the 25 mixed files
+tagged by layer first (a mechanical batch with a second tagger's sample, also DT-21's re-verification of those files),
+then the L0 and L1 rows only; C, a random portion. Cowork recommended B.
+
+**The user's words:** as the entries above.
+
+**What is ruled:** B. The first portion is cut after question 1's settling step.
+
+**Algorithm:** none. The audit's order. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* as the entries above.
+
+## 2026-12-16, 09:05: the threshold, 5% on the upper bound, 120 rows checked by Opus in every portion (question 6 of the audit's cut-and-order surface, A)
+
+The same surface (blob `ef7888b91d…`), its question 6, left to it by ruling (2) of 01:39: the threshold above which
+Opus takes over, and how often Sonnet's error rate is measured. A, 5% judged on the upper bound of the 95% Wilson
+interval, a random sample of 120 rows per portion (every row of a smaller portion) drawn by a seed recorded first and
+checked by Opus; B, the first portion only, 60 rows, 5% on the point estimate; C, as A at 2% with 200 rows. Cowork
+recommended A.
+
+**The user's words:** as the entries above.
+
+**What is ruled:** A, with its two extensions of ruling (2): the rate is measured in every portion, and a portion whose
+bound exceeds 5% (more than one disagreement in 120) has its rows rewritten by Opus, who then writes the rest.
+
+**Algorithm:** none. The audit's conduct. The method currently decided is the one the standing file's section 3
+states.
+
+*Provenance:* as the entries above.
