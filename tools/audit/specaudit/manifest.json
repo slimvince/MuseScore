@@ -2,7 +2,7 @@
  "instrument": "tools/audit/gen_inventory.py",
  "audit": "the code audit against the derived specifications: the inventory that sizes it (no tag of the July layers is read or written)",
  "audit_layer": "specaudit",
- "head_commit": "d180a9c1bcca0669d784058b0c32adfca6e96fc9",
+ "head_commit": "ed09b6440c64eaeb421e37f8cb74c7a56d61feb8",
  "script_blob_sha": "2bbbf6af4fdf552ac21a7435b672f952299cad39",
  "corpus_hash": null,
  "corpus_note": "no corpus is read: the fire rates of P4 are not part of this inventory",
@@ -68,5 +68,331 @@
    "crosslayer": 374,
    "io": 0
   }
+ },
+ "tag_counts": {
+  "status: n/a": {
+   "files": 123,
+   "functions": 1582,
+   "literals": 7892,
+   "branches": 501,
+   "fields": 39,
+   "decls": 28,
+   "crosslayer": 217,
+   "io": 3
+  },
+  "status: partly retires": {
+   "files": 5,
+   "functions": 20,
+   "literals": 46,
+   "branches": 111,
+   "fields": 14,
+   "decls": 5,
+   "crosslayer": 38,
+   "io": 0
+  },
+  "status: retires": {
+   "files": 3,
+   "functions": 5,
+   "literals": 66,
+   "branches": 76,
+   "fields": 17,
+   "decls": 1,
+   "crosslayer": 7,
+   "io": 0
+  },
+  "status: survives": {
+   "files": 109,
+   "functions": 689,
+   "literals": 2055,
+   "branches": 1671,
+   "fields": 800,
+   "decls": 267,
+   "crosslayer": 247,
+   "io": 0
+  },
+  "status: unclear": {
+   "files": 15,
+   "functions": 123,
+   "literals": 990,
+   "branches": 668,
+   "fields": 238,
+   "decls": 35,
+   "crosslayer": 82,
+   "io": 0
+  },
+  "tag: L0": {
+   "files": 2,
+   "functions": 24,
+   "literals": 6,
+   "branches": 27,
+   "fields": 24,
+   "decls": 9,
+   "crosslayer": 10,
+   "io": 0
+  },
+  "tag: L1": {
+   "files": 2,
+   "functions": 1,
+   "literals": 3,
+   "branches": 3,
+   "fields": 2,
+   "decls": 1,
+   "crosslayer": 2,
+   "io": 0
+  },
+  "tag: L2": {
+   "files": 51,
+   "functions": 283,
+   "literals": 1704,
+   "branches": 979,
+   "fields": 467,
+   "decls": 70,
+   "crosslayer": 109,
+   "io": 0
+  },
+  "tag: L3": {
+   "files": 14,
+   "functions": 107,
+   "literals": 278,
+   "branches": 237,
+   "fields": 232,
+   "decls": 12,
+   "crosslayer": 28,
+   "io": 0
+  },
+  "tag: measurement": {
+   "files": 2,
+   "functions": 4,
+   "literals": 0,
+   "branches": 4,
+   "fields": 23,
+   "decls": 2,
+   "crosslayer": 1,
+   "io": 0
+  },
+  "tag: mixed": {
+   "files": 25,
+   "functions": 162,
+   "literals": 582,
+   "branches": 785,
+   "fields": 233,
+   "decls": 69,
+   "crosslayer": 159,
+   "io": 0
+  },
+  "tag: outside": {
+   "files": 24,
+   "functions": 217,
+   "literals": 139,
+   "branches": 94,
+   "fields": 14,
+   "decls": 137,
+   "crosslayer": 49,
+   "io": 0
+  },
+  "tag: test": {
+   "files": 123,
+   "functions": 1582,
+   "literals": 7892,
+   "branches": 501,
+   "fields": 39,
+   "decls": 28,
+   "crosslayer": 217,
+   "io": 3
+  },
+  "tag: voice-leading": {
+   "files": 8,
+   "functions": 19,
+   "literals": 213,
+   "branches": 88,
+   "fields": 66,
+   "decls": 7,
+   "crosslayer": 10,
+   "io": 0
+  },
+  "tag: write-back": {
+   "files": 4,
+   "functions": 20,
+   "literals": 232,
+   "branches": 309,
+   "fields": 8,
+   "decls": 1,
+   "crosslayer": 6,
+   "io": 0
+  },
+  "tag+status: L0 / survives": {
+   "files": 2,
+   "functions": 24,
+   "literals": 6,
+   "branches": 27,
+   "fields": 24,
+   "decls": 9,
+   "crosslayer": 10,
+   "io": 0
+  },
+  "tag+status: L1 / survives": {
+   "files": 2,
+   "functions": 1,
+   "literals": 3,
+   "branches": 3,
+   "fields": 2,
+   "decls": 1,
+   "crosslayer": 2,
+   "io": 0
+  },
+  "tag+status: L2 / retires": {
+   "files": 3,
+   "functions": 5,
+   "literals": 66,
+   "branches": 76,
+   "fields": 17,
+   "decls": 1,
+   "crosslayer": 7,
+   "io": 0
+  },
+  "tag+status: L2 / survives": {
+   "files": 40,
+   "functions": 220,
+   "literals": 882,
+   "branches": 628,
+   "fields": 303,
+   "decls": 67,
+   "crosslayer": 83,
+   "io": 0
+  },
+  "tag+status: L2 / unclear": {
+   "files": 8,
+   "functions": 58,
+   "literals": 756,
+   "branches": 275,
+   "fields": 147,
+   "decls": 2,
+   "crosslayer": 19,
+   "io": 0
+  },
+  "tag+status: L3 / partly retires": {
+   "files": 1,
+   "functions": 3,
+   "literals": 7,
+   "branches": 20,
+   "fields": 0,
+   "decls": 0,
+   "crosslayer": 5,
+   "io": 0
+  },
+  "tag+status: L3 / survives": {
+   "files": 13,
+   "functions": 104,
+   "literals": 271,
+   "branches": 217,
+   "fields": 232,
+   "decls": 12,
+   "crosslayer": 23,
+   "io": 0
+  },
+  "tag+status: measurement / survives": {
+   "files": 2,
+   "functions": 4,
+   "literals": 0,
+   "branches": 4,
+   "fields": 23,
+   "decls": 2,
+   "crosslayer": 1,
+   "io": 0
+  },
+  "tag+status: mixed / partly retires": {
+   "files": 4,
+   "functions": 17,
+   "literals": 39,
+   "branches": 91,
+   "fields": 14,
+   "decls": 5,
+   "crosslayer": 33,
+   "io": 0
+  },
+  "tag+status: mixed / survives": {
+   "files": 16,
+   "functions": 106,
+   "literals": 316,
+   "branches": 348,
+   "fields": 132,
+   "decls": 48,
+   "crosslayer": 65,
+   "io": 0
+  },
+  "tag+status: mixed / unclear": {
+   "files": 5,
+   "functions": 39,
+   "literals": 227,
+   "branches": 346,
+   "fields": 87,
+   "decls": 16,
+   "crosslayer": 61,
+   "io": 0
+  },
+  "tag+status: outside / survives": {
+   "files": 22,
+   "functions": 191,
+   "literals": 132,
+   "branches": 47,
+   "fields": 10,
+   "decls": 120,
+   "crosslayer": 47,
+   "io": 0
+  },
+  "tag+status: outside / unclear": {
+   "files": 2,
+   "functions": 26,
+   "literals": 7,
+   "branches": 47,
+   "fields": 4,
+   "decls": 17,
+   "crosslayer": 2,
+   "io": 0
+  },
+  "tag+status: test / n/a": {
+   "files": 123,
+   "functions": 1582,
+   "literals": 7892,
+   "branches": 501,
+   "fields": 39,
+   "decls": 28,
+   "crosslayer": 217,
+   "io": 3
+  },
+  "tag+status: voice-leading / survives": {
+   "files": 8,
+   "functions": 19,
+   "literals": 213,
+   "branches": 88,
+   "fields": 66,
+   "decls": 7,
+   "crosslayer": 10,
+   "io": 0
+  },
+  "tag+status: write-back / survives": {
+   "files": 4,
+   "functions": 20,
+   "literals": 232,
+   "branches": 309,
+   "fields": 8,
+   "decls": 1,
+   "crosslayer": 6,
+   "io": 0
+  }
+ },
+ "reconciliation": "every sum equals population A's total",
+ "second_tagger": {
+  "files": 20,
+  "tag_agreements": 17,
+  "status_agreements": 19,
+  "tag_wilson95": [
+   0.64,
+   0.948
+  ],
+  "status_wilson95": [
+   0.764,
+   0.991
+  ]
  }
 }

@@ -1,0 +1,32 @@
+group_kind,group,files,functions,literals,branches,fields,decls,crosslayer,io
+status,n/a,123,1582,7892,501,39,28,217,3
+status,partly retires,5,20,46,111,14,5,38,0
+status,retires,3,5,66,76,17,1,7,0
+status,survives,109,689,2055,1671,800,267,247,0
+status,unclear,15,123,990,668,238,35,82,0
+tag,L0,2,24,6,27,24,9,10,0
+tag,L1,2,1,3,3,2,1,2,0
+tag,L2,51,283,1704,979,467,70,109,0
+tag,L3,14,107,278,237,232,12,28,0
+tag,measurement,2,4,0,4,23,2,1,0
+tag,mixed,25,162,582,785,233,69,159,0
+tag,outside,24,217,139,94,14,137,49,0
+tag,test,123,1582,7892,501,39,28,217,3
+tag,voice-leading,8,19,213,88,66,7,10,0
+tag,write-back,4,20,232,309,8,1,6,0
+tag+status,L0 / survives,2,24,6,27,24,9,10,0
+tag+status,L1 / survives,2,1,3,3,2,1,2,0
+tag+status,L2 / retires,3,5,66,76,17,1,7,0
+tag+status,L2 / survives,40,220,882,628,303,67,83,0
+tag+status,L2 / unclear,8,58,756,275,147,2,19,0
+tag+status,L3 / partly retires,1,3,7,20,0,0,5,0
+tag+status,L3 / survives,13,104,271,217,232,12,23,0
+tag+status,measurement / survives,2,4,0,4,23,2,1,0
+tag+status,mixed / partly retires,4,17,39,91,14,5,33,0
+tag+status,mixed / survives,16,106,316,348,132,48,65,0
+tag+status,mixed / unclear,5,39,227,346,87,16,61,0
+tag+status,outside / survives,22,191,132,47,10,120,47,0
+tag+status,outside / unclear,2,26,7,47,4,17,2,0
+tag+status,test / n/a,123,1582,7892,501,39,28,217,3
+tag+status,voice-leading / survives,8,19,213,88,66,7,10,0
+tag+status,write-back / survives,4,20,232,309,8,1,6,0

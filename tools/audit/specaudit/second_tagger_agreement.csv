@@ -1,0 +1,21 @@
+file,first_tag,first_charters,second_tag,second_charters,tag_agrees,first_status,second_status,status_agrees
+src/composing/analysis/chord/chordslicedecoder.h,L2,,L2,,yes,survives,survives,yes
+src/composing/analysis/chord/keycollectionprobe.h,measurement,,measurement,,yes,survives,survives,yes
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp,mixed,"L1,voice-leading,L3",mixed,"L1,voice-leading",no,survives,survives,yes
+src/composing/analysis/engravingbridge/regiontoneprimitives.cpp,mixed,"L0,L2",mixed,"L1,L2",no,partly retires R5,partly retires R5,yes
+src/composing/analysis/function/functionrelationallabel.h,L2,,L2,,yes,survives,survives,yes
+src/composing/analysis/function/functionresolver.h,L2,,L2,,yes,survives,survives,yes
+src/composing/analysis/function/tonicizationlabeler.cpp,L2,,L2,,yes,survives,survives,yes
+src/composing/analysis/joint/jointfactadapter.cpp,mixed,"L0,L1",mixed,"L0,L1",yes,survives,survives,yes
+src/composing/analysis/joint/jointweights.cpp,L2,,L2,,yes,survives,survives,yes
+src/composing/analysis/notemodel/note_model.h,L0,,L0,,yes,survives,survives,yes
+src/composing/analysis/param/paramoverride.h,outside,,outside,,yes,unclear,partly retires R1,no
+src/composing/analysis/scoreharvest/metricweights.cpp,mixed,"L0,L1,L2",mixed,"L1,L2",no,survives,survives,yes
+src/composing/analysis/vocabulary/harmonicvocabulary.h,L3,,L3,,yes,survives,survives,yes
+src/composing/analysis/voiceleading/voiceleadingprofiles.h,voice-leading,,voice-leading,,yes,survives,survives,yes
+src/composing/analysis/voiceleading/voicelinearview.cpp,voice-leading,,voice-leading,,yes,survives,survives,yes
+src/composing/analysis/voiceleading/voicelinearview.h,voice-leading,,voice-leading,,yes,survives,survives,yes
+src/composing/icomposinganalysisconfiguration.h,outside,,outside,,yes,survives,survives,yes
+src/composing/intonation/CMakeLists.txt,outside,,outside,,yes,survives,survives,yes
+src/composing/intonation/tuning_keys.h,outside,,outside,,yes,survives,survives,yes
+src/composing/intonation/tuning_registry.cpp,outside,,outside,,yes,survives,survives,yes
