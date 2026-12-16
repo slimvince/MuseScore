@@ -1,0 +1,5 @@
+address,rewrite_verdict,pass2_verdict,dt,hit
+src/composing/analysis/joint/jointfactadapter.cpp:53:literals:1,ESTABLISHED,UNCLEAR,DT-3,H-9
+src/composing/analysis/joint/jointfactadapter.cpp:56:literals:1,ESTABLISHED,UNCLEAR,DT-3,H-10
+src/composing/analysis/joint/jointfactadapter.cpp:56:literals:2,ESTABLISHED,UNCLEAR,DT-3,H-11
+src/composing/analysis/joint/jointfactadapter.cpp:58:literals:1,ESTABLISHED,UNCLEAR,DT-3,H-12

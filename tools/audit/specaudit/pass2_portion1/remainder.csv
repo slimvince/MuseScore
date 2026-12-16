@@ -1,0 +1,855 @@
+pattern,where,disposition
+P-1,src/composing/analysis/joint/jointdecoder.cpp:40,"kCadenceApproachTicks = 4 * 480: a second literal copy of the tick division in the joint arm, beside kTicksPerQuarter at jointfactadapter.cpp:53; recorded with that scope hit as a hit"
+P-1,src/composing/tests/joint_record_tests.cpp:108,"test code: a literal 480 (one quarter at the record's division) in a test, not production"
+P-1,src/composing/tests/regionanalysis_tests.cpp:76,"test code: a literal 480 (one quarter at the record's division) in a test, not production"
+P-1,src/engraving/tests/playback/playbackcontext_tests.cpp:45,"test code: a literal 480 (one quarter at the record's division) in a test, not production"
+P-1,src/engraving/types/constants.h:105,"Constants::DIVISION = 480, the record's own division: the definition the copies agree with by value, not a copy"
+P-1,src/notation/internal/notationimplodebridge.cpp:94,"kSameChordReannotationGap = 2 * 480, a value copy of two divisions in the implode bridge (its own comment names Constants::DIVISION): an instance of the type in another portion's code, not this portion's"
+P-1,src/notation/tests/notationannotate_tests.cpp:54,"test code: a literal 480 (one quarter at the record's division) in a test, not production"
+P-1,src/notation/tests/notationinteraction_harmony_pinning_tests.cpp:333,"test code: a literal 480 (one quarter at the record's division) in a test, not production"
+P-2,src/composing/analysis/types/analysistypes.h:94,"kDefaultOnsetBoundaryThreshold = 0.25, the named home of the onset sub-boundary threshold (read by regionanalyzer.h:132 and composingconfiguration.cpp:153); the two portion defaults copy its value instead of naming it; recorded with those scope hits as a hit"
+P-2,src/composing/analysis/types/analysistypes.h:620,"scaleScoreInCandidateOnly = 0.25, a key-scoring preference: a different decision equal in value, not a copy"
+P-2,src/composing/analysis/types/analysistypes.h:714,"tonalCenterDeltaThreshold = 0.25, a key-decision preference: a different decision equal in value, not a copy"
+P-2,src/composing/tests/functionlayer_tests.cpp:431,"test code: a literal 0.25 in a test or its comment, not production"
+P-2,src/composing/tests/progressionrecognizer_tests.cpp:205,"test code: a literal 0.25 in a test or its comment, not production"
+P-2,src/composing/tests/synthetic_tests.cpp:571,"test code: a literal 0.25 in a test or its comment, not production"
+P-2,src/composing/tests/synthetic_tests.cpp:618,"test code: a literal 0.25 in a test or its comment, not production"
+P-2,src/engraving/dom/shadownote.cpp:278,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:47,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:187,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:218,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:219,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:220,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:352,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:354,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:359,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:365,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:370,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:379,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:381,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:386,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:397,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:406,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:408,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:413,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/paddingtable.cpp:417,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/beamtremololayout.cpp:174,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/dynamicslayout.cpp:195,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/guitarbendlayout.cpp:472,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/guitarbendlayout.cpp:587,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/guitardivelayout.cpp:222,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/guitardivelayout.cpp:239,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/guitardivelayout.cpp:468,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/horizontalspacing.cpp:161,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/measurenumberlayout.cpp:206,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/parenthesislayout.cpp:288,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/slurtielayout.cpp:249,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/slurtielayout.cpp:1815,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/tappinglayout.cpp:179,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/tlayout.cpp:1644,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/rendering/score/tlayout.cpp:4959,"engraving layout or rendering geometry (fractions of a spatium and the like): a different quantity, outside the analysis"
+P-2,src/engraving/tests/midi/midirenderer_bend_tests.cpp:994,"test code: a literal 0.25 in a test or its comment, not production"
+P-2,src/notation/internal/masternotation.cpp:417,"tempo arithmetic in the notation module (qpm *= 0.25): a different quantity, outside the analysis"
+P-2,src/notationscene/qml/MuseScore/NotationScene/noteinputcursor.cpp:89,"a cursor geometry constant of the notation scene: a different quantity, outside the analysis"
+P-3,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:344,const int minGapTicks = 2 * Constants::DIVISION inside detectOnsetSubBoundaries (legacy-only): a third statement of the two-quarter gap the defaults at regiontonecollector.h:207 and notationcomposingbridgehelpers.h:136 state; recorded with those scope hits as a hit
+P-3,src/composing/analysis/harmony/harmonicsegmenter.h:47,"kAnchorMinDurationTicks = 1 * DIVISION, the legacy segmenter's anchor length: a different decision, not a copy of the two-quarter gap"
+P-3,src/composing/analysis/region/regionanalyzer.cpp:67,"kPass2MinRegionTicks = 4 * DIVISION, the legacy Pass-2 minimum parent region; equal in value to kPass2bMinRegionTicks (metricweights.h:69), and neither says whether the two passes share one decision; legacy (R6); named in the report"
+P-3,src/composing/analysis/scoreharvest/metricweights.h:69,"kPass2bMinRegionTicks = 4 * DIVISION, in a portion file outside the rows: the legacy Pass-2b minimum parent region, equal in value to kPass2MinRegionTicks (regionanalyzer.cpp:67); whether one decision is not recorded; legacy (R6); named in the report"
+P-3,src/importexport/bww/internal/bww/importbww.cpp:341,note-length arithmetic of the bagpipe importer: outside the analysis
+P-4,src/importexport/mei/thirdparty/libmei/att.cpp:36,the third-party MEI library's own four-decimal rounding: outside the analysis; round4 has no copy in the analysis
+P-4,src/importexport/mei/thirdparty/libmei/att.cpp:386,the third-party MEI library's own four-decimal rounding: outside the analysis; round4 has no copy in the analysis
+P-5,src/composing/analysis/joint/jointdecoder.cpp:44,"kMcName, the decoder's code-to-name array: the other half of the MC_* codes at jointfactadapter.cpp:56, agreeing with them by position only; recorded with that scope hit"
+P-5,src/composing/analysis/joint/jointdecoder.cpp:45,"kMvName, the decoder's code-to-name array: the other half of the MV_* codes at jointfactadapter.cpp:58, agreeing with them by position only; recorded with that scope hit"
+P-6,src/braille/thirdparty/liblouis/.clang-format:71,a third-party formatting setting: outside the analysis
+P-6,src/composing/analysis/chord/chordslicedecoder.cpp:615,"kContradictedLof = -1000000, a sentinel of the chord-slice decoder: a different decision, not a copy of the grid guard"
+P-6,src/composing/tests/voiceleading_tests.cpp:568,"test code: a literal 1000000 in a test, not production"
+P-6,src/composing/tests/voiceleading_tests.cpp:608,"test code: a literal 1000000 in a test, not production"
+P-6,src/composing/tests/voiceleading_tests.cpp:628,"test code: a literal 1000000 in a test, not production"
+P-6,src/composing/tests/voiceleading_tests.cpp:645,"test code: a literal 1000000 in a test, not production"
+P-6,src/converter/internal/compat/backendapi.cpp:627,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/engraving/dom/select.cpp:1155,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/engraving/playback/metaparsers/chordarticulationsparser.cpp:250,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/engraving/playback/utils/arrangementutils.h:36,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/engraving/playback/utils/arrangementutils.h:41,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/engraving/playback/utils/arrangementutils.h:47,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/engraving/playback/utils/arrangementutils.h:84,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/engraving/playback/utils/arrangementutils.h:90,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/engraving/tests/playback/playbackcontext_tests.cpp:853,"test code: a literal 1000000 in a test, not production"
+P-6,src/engraving/tests/playback/playbackmodel_tests.cpp:645,"test code: a literal 1000000 in a test, not production"
+P-6,src/importexport/midi/internal/midiexport/exportmidi.cpp:193,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/importexport/midi/internal/midiimport/importmidi_tempo.cpp:62,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/importexport/midi/internal/midiimport/importmidi_tempo.cpp:126,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/importexport/midi/internal/midiimport/importmidi_tempo.cpp:127,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-6,src/importexport/videoexport/internal/videowriter.cpp:105,"microsecond, bitrate, random-name or sentinel arithmetic outside the analysis: a different quantity"
+P-7,src/composing/analysis/joint/jointdecoder.cpp:927,"loadPiecesFromNoteEvents (the batch path's loader) filling the record once from the committed note_events.json before prepare(): a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointdecoder.cpp:928,"loadPiecesFromNoteEvents (the batch path's loader) filling the record once from the committed note_events.json before prepare(): a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointdecoder.cpp:939,"loadPiecesFromNoteEvents (the batch path's loader) filling the record once from the committed note_events.json before prepare(): a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointdecoder.cpp:943,"loadPiecesFromNoteEvents (the batch path's loader) filling the record once from the committed note_events.json before prepare(): a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointdecoder.cpp:944,"loadPiecesFromNoteEvents (the batch path's loader) filling the record once from the committed note_events.json before prepare(): a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointdecoder.cpp:945,"loadPiecesFromNoteEvents (the batch path's loader) filling the record once from the committed note_events.json before prepare(): a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointdecoder.cpp:946,"loadPiecesFromNoteEvents (the batch path's loader) filling the record once from the committed note_events.json before prepare(): a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointdecoder.cpp:947,"loadPiecesFromNoteEvents (the batch path's loader) filling the record once from the committed note_events.json before prepare(): a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:350,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:351,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:354,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:360,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:363,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:365,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:409,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:414,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:415,placeholder MV_NONE written before the per-part pass fills ap at line 440; no reader sees it before the Piece is assembled: a first write
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:416,placeholder MV_NONE written before the per-part pass fills dp at line 441; no reader sees it before the Piece is assembled: a first write
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:440,fills ap over the placeholder of line 415 before the Piece is assembled and published: not a change after publication
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:441,fills dp over the placeholder of line 416 before the Piece is assembled and published: not a change after publication
+P-7,src/composing/analysis/joint/jointfactadapter.cpp:488,"buildAdapterFacts writing the field once while it builds the record, before the Piece is assembled and returned: a first write, not a change after publication"
+P-7,src/composing/analysis/joint/jointfactadapter.h:57,a comment line describing the adapter's field derivations: no write
+P-7,src/composing/analysis/joint/jointfactadapter.h:61,a comment line describing the adapter's field derivations: no write
+P-7,src/composing/analysis/joint/jointfactadapter.h:63,a comment line describing the adapter's field derivations: no write
+P-7,src/composing/analysis/joint/jointfactadapter.h:64,a comment line describing the adapter's field derivations: no write
+P-7,src/composing/analysis/joint/jointnotationrecord.cpp:189,assembleNotationRecord copying the adapter's sigFifths into the record once: a first write
+P-7,src/composing/analysis/joint/jointnotationrecord.cpp:190,assembleNotationRecord copying the adapter's declaredMode into the record once: a first write
+P-7,src/composing/analysis/key/keyresolver.cpp:227,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/key/keyresolver.cpp:229,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/key/keyresolver.cpp:230,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/key/keyresolver.cpp:231,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/key/keyresolver.cpp:232,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/key/keyresolver.cpp:233,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/key/keyresolver.cpp:234,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/key/keyresolver.cpp:235,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/key/keyresolver.cpp:243,"the key resolver's own KeySigContext.declaredMode (legacy, R5), written once in a switch: another record's first write"
+P-7,src/composing/analysis/notemodel/note_model.cpp:66,"makeEvent or makeNotatedNote building the record before the walk retains it: a first write, not a change after publication"
+P-7,src/composing/analysis/notemodel/note_model.cpp:102,"makeEvent or makeNotatedNote building the record before the walk retains it: a first write, not a change after publication"
+P-7,src/composing/analysis/notemodel/note_model.cpp:103,"makeEvent or makeNotatedNote building the record before the walk retains it: a first write, not a change after publication"
+P-7,src/composing/analysis/notemodel/note_model.cpp:107,"makeEvent or makeNotatedNote building the record before the walk retains it: a first write, not a change after publication"
+P-7,src/composing/analysis/notemodel/note_model.cpp:108,sets resolvedIndex to -1 at construction; the phase-2 link at line 276 fills it before m_notated is published: a first write
+P-7,src/composing/analysis/voiceleading/voicelinearview.cpp:77,the voice-linear view copying staffEligible into its own note record once: a first write of another record
+P-7,src/composing/analysis/voiceleading/voicelinearview.cpp:119,the voice-linear view copying staffEligible into its own event record once: a first write of another record
+P-7,src/composing/tests/joint_modal_tests.cpp:75,test code building a record: not production
+P-7,src/composing/tests/voiceleading_tests.cpp:77,test code building a record: not production
+P-7,src/composing/tests/voiceleading_tests.cpp:184,test code building a record: not production
+P-7,src/importexport/guitarpro/internal/importptb.cpp:435,an importer's own note record: outside the analysis
+P-7,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2286,test code building a record: not production
+P-8,src/composing/analysis/joint/jointdecoder.cpp:298,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:315,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:318,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:332,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:363,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:366,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:369,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:370,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:429,"a production consumer of the field inside the decoder (segmentFeatures, cadenceFired, candidateStates)"
+P-8,src/composing/analysis/joint/jointdecoder.cpp:918,"the batch loader writing nQuarter from note_events.json: a write, not a consumer"
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:350,"buildAdapterFacts writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:351,"buildAdapterFacts writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:354,"buildAdapterFacts writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:360,"buildAdapterFacts writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:363,"buildAdapterFacts writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:365,"buildAdapterFacts writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:391,buildAdapterFacts reading notatedNotes(): the production consumer of the notated surface
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:392,buildAdapterFacts reading notatedNotes(): the production consumer of the notated surface
+P-8,src/composing/analysis/joint/jointfactadapter.cpp:495,"buildAdapterFacts writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/joint/jointfactadapter.h:63,a comment line describing the adapter's field derivations
+P-8,src/composing/analysis/joint/jointfactadapter.h:64,a comment line describing the adapter's field derivations
+P-8,src/composing/analysis/joint/jointnotationproducer.cpp:74,produceNotationRecord reading sigFifths and declaredMode: their production consumer (the decode and the record)
+P-8,src/composing/analysis/joint/jointnotationrecord.cpp:189,assembleNotationRecord: a write into the record (lines 189-190) or the production consumer of evBass in the record's bass factor (lines 237-250)
+P-8,src/composing/analysis/joint/jointnotationrecord.cpp:190,assembleNotationRecord: a write into the record (lines 189-190) or the production consumer of evBass in the record's bass factor (lines 237-250)
+P-8,src/composing/analysis/joint/jointnotationrecord.cpp:237,assembleNotationRecord: a write into the record (lines 189-190) or the production consumer of evBass in the record's bass factor (lines 237-250)
+P-8,src/composing/analysis/joint/jointnotationrecord.cpp:240,assembleNotationRecord: a write into the record (lines 189-190) or the production consumer of evBass in the record's bass factor (lines 237-250)
+P-8,src/composing/analysis/joint/jointnotationrecord.cpp:241,assembleNotationRecord: a write into the record (lines 189-190) or the production consumer of evBass in the record's bass factor (lines 237-250)
+P-8,src/composing/analysis/joint/jointnotationrecord.cpp:250,assembleNotationRecord: a write into the record (lines 189-190) or the production consumer of evBass in the record's bass factor (lines 237-250)
+P-8,src/composing/analysis/key/keyresolver.cpp:227,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:229,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:230,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:231,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:232,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:233,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:234,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:235,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:243,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:247,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:249,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/key/keyresolver.cpp:274,"the key resolver's own declaredMode (legacy, R5): another record's field of the same name"
+P-8,src/composing/analysis/notemodel/note_model.cpp:102,"the note model writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/notemodel/note_model.cpp:103,"the note model writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/notemodel/note_model.cpp:108,"the note model writing the field it publishes: the producer, not a consumer"
+P-8,src/composing/analysis/region/regionanalyzer.cpp:637,the region analyzer's keySigCtx.declaredMode (legacy): another record's field of the same name
+P-8,src/composing/analysis/region/regionanalyzer.cpp:708,the region analyzer's keySigCtx.declaredMode (legacy): another record's field of the same name
+P-8,src/composing/analysis/section/sectionrecordadapter.cpp:332,analyzeSectionFromRecord reading the record's sigFifths as the spelling reference: a production consumer
+P-8,src/composing/tests/joint_producer_tests.cpp:94,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/joint_producer_tests.cpp:95,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/joint_producer_tests.cpp:225,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/joint_record_tests.cpp:112,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/joint_record_tests.cpp:208,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/joint_record_tests.cpp:209,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/joint_record_tests.cpp:308,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/joint_record_tests.cpp:309,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/note_notated_tests.cpp:49,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/note_notated_tests.cpp:97,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/note_notated_tests.cpp:98,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/note_notated_tests.cpp:103,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/note_notated_tests.cpp:107,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/note_notated_tests.cpp:121,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/note_notated_tests.cpp:123,"test code reading or writing the field: a test consumer, not production"
+P-8,src/composing/tests/note_notated_tests.cpp:124,"test code reading or writing the field: a test consumer, not production"
+P-8,src/notation/internal/notationcomposingbridge.cpp:598,the notation bridge reading the record's sigFifths: a production consumer
+P-8,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2105,"test code reading or writing the field: a test consumer, not production"
+P-8,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2286,"test code reading or writing the field: a test consumer, not production"
+P-8,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2293,"test code reading or writing the field: a test consumer, not production"
+P-8,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2352,"test code reading or writing the field: a test consumer, not production"
+P-8,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2574,"test code reading or writing the field: a test consumer, not production"
+P-8,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2585,"test code reading or writing the field: a test consumer, not production"
+P-8,tools/batch_analyze.cpp:4404,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4405,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4409,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4410,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4412,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4413,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4417,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4570,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4576,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4582,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4719,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4720,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4728,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4729,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-8,tools/batch_analyze.cpp:4805,"the batch tool reading the field for its dumps, its input-parity check or its decode call: a measurement consumer, not production; the only consumer of meterBeats, meterBeatType, nQuarter and multiMeter"
+P-9,src/composing/analysis/CMakeLists.txt:194,"DT-12 reference outside the portion's files; mechanical resolution: regionanalyzer.cpp:581: resolves to src/composing/analysis/region/regionanalyzer.cpp, line 581 within its length (content at the line not read here)"
+P-9,src/composing/analysis/CMakeLists.txt:245,"DT-12 reference outside the portion's files; mechanical resolution: regionanalyzer.cpp:1369: resolves to src/composing/analysis/region/regionanalyzer.cpp, line 1369 within its length (content at the line not read here)"
+P-9,src/composing/analysis/CMakeLists.txt:315,"DT-12 reference outside the portion's files; mechanical resolution: regionanalyzer.cpp:579: resolves to src/composing/analysis/region/regionanalyzer.cpp, line 579 within its length (content at the line not read here)"
+P-9,src/composing/analysis/chord/chordanalyzer.h:576,"DT-12 reference outside the portion's files; mechanical resolution: harmonicfunctionlayer.cpp:521: resolves to src/composing/analysis/function/harmonicfunctionlayer.cpp, line 521 within its length (content at the line not read here)"
+P-9,src/composing/analysis/chord/chordanalyzer.h:580,"DT-12 reference outside the portion's files; mechanical resolution: harmonicfunctionlayer.cpp:524: resolves to src/composing/analysis/function/harmonicfunctionlayer.cpp, line 524 within its length (content at the line not read here)"
+P-9,src/composing/analysis/chord/chordanalyzer.h:807,"DT-12 reference outside the portion's files; mechanical resolution: pitchspelling.cpp:343: resolves to src/engraving/dom/pitchspelling.cpp, line 343 within its length (content at the line not read here)"
+P-9,src/composing/analysis/chord/chordsymbolformatter.cpp:39,"DT-12 reference outside the portion's files; mechanical resolution: pitchspelling.cpp:343: resolves to src/engraving/dom/pitchspelling.cpp, line 343 within its length (content at the line not read here)"
+P-9,src/composing/analysis/chord/chordsymbolformatter.cpp:84,"DT-12 reference outside the portion's files; mechanical resolution: pitchspelling.cpp:343: resolves to src/engraving/dom/pitchspelling.cpp, line 343 within its length (content at the line not read here)"
+P-9,src/composing/analysis/engravingbridge/spellingview.h:41,"DT-12 reference outside the portion's files; mechanical resolution: chordslicedecoder.cpp:553: resolves to src/composing/analysis/chord/chordslicedecoder.cpp, line 553 within its length (content at the line not read here)"
+P-9,src/composing/analysis/harmony/harmonicsegmenter.cpp:156,"DT-12 reference outside the portion's files; mechanical resolution: regionanalyzer.cpp:579: resolves to src/composing/analysis/region/regionanalyzer.cpp, line 579 within its length (content at the line not read here)"
+P-9,src/composing/analysis/harmony/harmonicsegmenter.cpp:158,"DT-12 reference outside the portion's files; mechanical resolution: regionanalyzer.cpp:749: resolves to src/composing/analysis/region/regionanalyzer.cpp, line 749 within its length (content at the line not read here)"
+P-9,src/composing/analysis/key/keymodesequence.cpp:189,"DT-12 reference outside the portion's files; mechanical resolution: keymodeanalyzer.cpp:762: resolves to src/composing/analysis/key/keymodeanalyzer.cpp, line 762 within its length (content at the line not read here)"
+P-9,src/composing/analysis/notemodel/note_model.h:194,stale anchor: regionanalyzer.cpp:702 is a 'break;' line; the gated extend() call is at line 704; recorded as a hit
+P-9,src/composing/analysis/notemodel/note_model.h:195,stale anchor: chordslicedecoder.cpp:1387/1393 are a condition and a comment line; the two extend() calls are at lines 1398 and 1404; recorded as a hit
+P-9,src/composing/analysis/notemodel/note_model.h:196,"textureclassifier.cpp:183/187: read at the lines, the two extend() calls are there; the anchor holds"
+P-9,src/composing/analysis/section/sectionanalyzer.h:84,"DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md:149: resolves to docs/unified_analysis_pipeline.md, line 149 within its length (content at the line not read here)"
+P-9,src/composing/tests/chordanalyzer_tests.cpp:1681,"DT-12 reference outside the portion's files; mechanical resolution: pitchspelling.cpp:343: resolves to src/engraving/dom/pitchspelling.cpp, line 343 within its length (content at the line not read here)"
+P-9,src/composing/tests/chordvoicing_tests.cpp:242,"DT-12 reference outside the portion's files; mechanical resolution: chordanalyzer.h:1115: resolves to src/composing/analysis/chord/chordanalyzer.h, but line 1115 is past its end (does not resolve)"
+P-9,src/notation/internal/notationcomposingbridge.cpp:350,"DT-12 reference outside the portion's files; mechanical resolution: undo.h:289: resolves to src/engraving/editing/undo.h, line 289 within its length (content at the line not read here)"
+P-9,src/notation/tests/notationinteraction_harmony_pinning_tests.cpp:35,"DT-12 reference outside the portion's files; mechanical resolution: notationinteraction.cpp:8258: resolves to src/notation/internal/notationinteraction.cpp, line 8258 within its length (content at the line not read here)"
+P-9,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2147,"DT-12 reference outside the portion's files; mechanical resolution: jointdecoder.cpp:444: resolves to src/composing/analysis/joint/jointdecoder.cpp, line 444 within its length (content at the line not read here)"
+P-10,src/composing/analysis/slicing/slicer.h:68,"bare anchors into regionanalyzer.cpp: ':634' holds (the first changePointSlices call); ':705' is stale, the second call is at line 706; recorded as a hit"
+P-11,src/braille/thirdparty/liblouis/.dockerignore:151,DT-12 reference outside the portion's files; mechanical resolution: python/setup.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/.dockerignore:156,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/.gitignore:152,DT-12 reference outside the portion's files; mechanical resolution: python/setup.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/.gitignore:157,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:287,DT-12 reference outside the portion's files; mechanical resolution: tests/runHarness.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:328,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:430,DT-12 reference outside the portion's files; mechanical resolution: tests/check_doctests.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:478,DT-12 reference outside the portion's files; mechanical resolution: tests/harness/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:479,DT-12 reference outside the portion's files; mechanical resolution: tests/harness/en-GB-g2_harness.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:480,DT-12 reference outside the portion's files; mechanical resolution: tests/runHarness.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:488,DT-12 reference outside the portion's files; mechanical resolution: tests/check_doctests.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:497,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:837,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:848,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:860,DT-12 reference outside the portion's files; mechanical resolution: python/setup.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:877,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:885,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:892,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:900,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:910,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:1122,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:1249,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:1286,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:1325,DT-12 reference outside the portion's files; mechanical resolution: python/setup.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/ChangeLog:1326,DT-12 reference outside the portion's files; mechanical resolution: python/louis/__init__.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/Dockerfile:25,DT-12 reference outside the portion's files; mechanical resolution: setup.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/HACKING:432,DT-12 reference outside the portion's files; mechanical resolution: WEBSITE/downloads/index.md: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/NEWS:2334,DT-12 reference outside the portion's files; mechanical resolution: runHarness.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/NEWS:2517,DT-12 reference outside the portion's files; mechanical resolution: runHarness.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/braille/thirdparty/liblouis/configure.ac:247,DT-12 reference outside the portion's files; mechanical resolution: python/setup.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/composing/CMakeLists.txt:40,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/composing/analysis/CMakeLists.txt:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md
+P-11,src/composing/analysis/CMakeLists.txt:35,DT-12 reference outside the portion's files; mechanical resolution: cowork_stage5_fitter_design.md: resolves to cowork_stage5_fitter_design.md; cc_stage5_phase1_report.md: resolves to records/cc/reports/cc_stage5_phase1_report.md
+P-11,src/composing/analysis/CMakeLists.txt:47,DT-12 reference outside the portion's files; mechanical resolution: cc_refactor1_split_design_dossier.md: resolves to records/cc/reports/cc_refactor1_split_design_dossier.md
+P-11,src/composing/analysis/CMakeLists.txt:60,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer4_chordsymbol_design.md: resolves to cowork_layer4_chordsymbol_design.md; cc_layer4_audit_dossier.md: resolves to records/cc/reports/cc_layer4_audit_dossier.md
+P-11,src/composing/analysis/CMakeLists.txt:67,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/CMakeLists.txt:72,DT-12 reference outside the portion's files; mechanical resolution: docs/stage6_functional_layer_design.md: resolves to docs/stage6_functional_layer_design.md
+P-11,src/composing/analysis/CMakeLists.txt:87,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/CMakeLists.txt:101,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/CMakeLists.txt:112,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/CMakeLists.txt:127,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/CMakeLists.txt:141,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/CMakeLists.txt:154,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/CMakeLists.txt:168,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_dictionary.md: resolves to cowork_progression_schema_dictionary.md; cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/analysis/CMakeLists.txt:175,DT-12 reference outside the portion's files; mechanical resolution: docs/decoder_design.md: resolves to docs/decoder_design.md; docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/CMakeLists.txt:186,DT-12 reference outside the portion's files; mechanical resolution: cc_refactor_keymodeanalyzer_report.md: resolves to records/cc/reports/cc_refactor_keymodeanalyzer_report.md
+P-11,src/composing/analysis/CMakeLists.txt:197,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer3_keymode_design.md: resolves to cowork_layer3_keymode_design.md; cc_layer3_decoder_audit_dossier.md: resolves to records/cc/reports/cc_layer3_decoder_audit_dossier.md
+P-11,src/composing/analysis/CMakeLists.txt:204,DT-12 reference outside the portion's files; mechanical resolution: docs/implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/analysis/CMakeLists.txt:222,DT-12 reference outside the portion's files; mechanical resolution: cowork_notation_output_contract.md: resolves to cowork_notation_output_contract.md; cc_instruction_notation_seams_2.md: resolves to records/cc/instructions/cc_instruction_notation_seams_2.md
+P-11,src/composing/analysis/CMakeLists.txt:226,DT-12 reference outside the portion's files; mechanical resolution: docs/stage4c_cadence_key_design.md: resolves to docs/stage4c_cadence_key_design.md
+P-11,src/composing/analysis/CMakeLists.txt:231,DT-12 reference outside the portion's files; mechanical resolution: docs/stage4d_local_modulation_design.md: resolves to docs/stage4d_local_modulation_design.md
+P-11,src/composing/analysis/CMakeLists.txt:239,DT-12 reference outside the portion's files; mechanical resolution: docs/scoped_joint_design.md: resolves to docs/scoped_joint_design.md
+P-11,src/composing/analysis/CMakeLists.txt:252,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/composing/analysis/CMakeLists.txt:266,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/composing/analysis/CMakeLists.txt:274,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer1_note_model_design.md: resolves to cowork_layer1_note_model_design.md; cc_layer1_audit_dossier.md: resolves to records/cc/reports/cc_layer1_audit_dossier.md
+P-11,src/composing/analysis/CMakeLists.txt:281,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/composing/analysis/CMakeLists.txt:289,DT-12 reference outside the portion's files; mechanical resolution: cc_module_layering_assessment_dossier.md: resolves to records/cc/reports/cc_module_layering_assessment_dossier.md
+P-11,src/composing/analysis/CMakeLists.txt:298,DT-12 reference outside the portion's files; mechanical resolution: cowork_tpc_capability_design.md: resolves to cowork_tpc_capability_design.md; cc_tpc_capability_build_report.md: resolves to records/cc/reports/cc_tpc_capability_build_report.md
+P-11,src/composing/analysis/CMakeLists.txt:307,DT-12 reference outside the portion's files; mechanical resolution: cowork_phrase_boundary_design.md: resolves to cowork_phrase_boundary_design.md
+P-11,src/composing/analysis/CMakeLists.txt:317,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer2_slicing_design.md: resolves to cowork_layer2_slicing_design.md; cc_layer2_audit_dossier.md: resolves to records/cc/reports/cc_layer2_audit_dossier.md
+P-11,src/composing/analysis/CMakeLists.txt:330,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer6_grouping_design.md: resolves to cowork_layer6_grouping_design.md; cc_l6_build_report.md: resolves to records/cc/reports/cc_l6_build_report.md
+P-11,src/composing/analysis/CMakeLists.txt:347,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/analysis/CMakeLists.txt:348,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_dictionary.md: resolves to cowork_progression_schema_dictionary.md
+P-11,src/composing/analysis/CMakeLists.txt:353,DT-12 reference outside the portion's files; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md
+P-11,src/composing/analysis/CMakeLists.txt:373,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_note_events.py: resolves to tools/joint_estimator/gen_note_events.py
+P-11,src/composing/analysis/CMakeLists.txt:403,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_embedded_tables.py: resolves to tools/joint_estimator/gen_embedded_tables.py
+P-11,src/composing/analysis/CMakeLists.txt:418,DT-12 reference outside the portion's files; mechanical resolution: run_vl_feature_space.py: resolves to idiom_discovery/run_vl_feature_space.py
+P-11,src/composing/analysis/CMakeLists.txt:423,DT-12 reference outside the portion's files; mechanical resolution: cowork_voiceleading_axis_design.md: resolves to cowork_voiceleading_axis_design.md
+P-11,src/composing/analysis/CMakeLists.txt:424,DT-12 reference outside the portion's files; mechanical resolution: cc_vl_foundation_build_report.md: resolves to records/cc/reports/cc_vl_foundation_build_report.md
+P-11,src/composing/analysis/chord/analysisutils.h:35,DT-12 reference outside the portion's files; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:142,DT-12 reference outside the portion's files; mechanical resolution: cowork_stage5_fitter_design.md: resolves to cowork_stage5_fitter_design.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:554,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:900,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:1341,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:1351,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:1429,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:1448,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:1465,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:1557,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.cpp:1617,DT-12 reference outside the portion's files; mechanical resolution: cc_step3_key_investigation_report.md: resolves to records/cc/reports/cc_step3_key_investigation_report.md
+P-11,src/composing/analysis/chord/chordanalyzer.h:42,DT-12 reference outside the portion's files; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md
+P-11,src/composing/analysis/chord/chordanalyzer.h:62,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.h:128,DT-12 reference outside the portion's files; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md
+P-11,src/composing/analysis/chord/chordanalyzer.h:333,DT-12 reference outside the portion's files; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md
+P-11,src/composing/analysis/chord/chordanalyzer.h:649,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/chordanalyzer.h:650,DT-12 reference outside the portion's files; mechanical resolution: cowork_gateA_unification_design.md: resolves to cowork_gateA_unification_design.md
+P-11,src/composing/analysis/chord/chordanalyzer.h:696,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer4_chordsymbol_design.md: resolves to cowork_layer4_chordsymbol_design.md
+P-11,src/composing/analysis/chord/chordpostpasses.cpp:154,DT-12 reference outside the portion's files; mechanical resolution: docs/iter90_bass_as_root_promotion_shelved.md: resolves to docs/iter90_bass_as_root_promotion_shelved.md
+P-11,src/composing/analysis/chord/chordslicedecoder.h:35,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer4_chordsymbol_design.md: resolves to cowork_layer4_chordsymbol_design.md
+P-11,src/composing/analysis/chord/chordslicedecoder.h:36,DT-12 reference outside the portion's files; mechanical resolution: cc_layer4_audit_dossier.md: resolves to records/cc/reports/cc_layer4_audit_dossier.md
+P-11,src/composing/analysis/chord/chordslicedecoder.h:286,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/analysis/chord/chordslicedecoder.h:297,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/analysis/chord/chordslicedecoder.h:311,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/analysis/chord/chordslicedecoder.h:554,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/analysis/chord/keycollectionprobe.h:44,DT-12 reference outside the portion's files; mechanical resolution: cc_oi168_fix_report.md: resolves to records/cc/reports/cc_oi168_fix_report.md
+P-11,src/composing/analysis/chord/postscoringgates.cpp:44,DT-12 reference outside the portion's files; mechanical resolution: cowork_stage5_fitter_design.md: resolves to cowork_stage5_fitter_design.md
+P-11,src/composing/analysis/chord/postscoringgates.cpp:167,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/chord/postscoringgates.cpp:271,DT-12 reference outside the portion's files; mechanical resolution: cowork_gateA_unification_design.md: resolves to cowork_gateA_unification_design.md
+P-11,src/composing/analysis/chord/postscoringgates.cpp:316,DT-12 reference outside the portion's files; mechanical resolution: cc_stage5_phase2_2b_report.md: resolves to records/cc/reports/cc_stage5_phase2_2b_report.md
+P-11,src/composing/analysis/chord/postscoringgates.cpp:526,DT-12 reference outside the portion's files; mechanical resolution: cc_stage5_phase2_2b_report.md: resolves to records/cc/reports/cc_stage5_phase2_2b_report.md
+P-11,src/composing/analysis/decode/chordpathdecoder.h:27,DT-12 reference outside the portion's files; mechanical resolution: docs/decoder_design.md: resolves to docs/decoder_design.md
+P-11,src/composing/analysis/engravingbridge/phraseboundaryview.h:35,DT-12 reference outside the portion's files; mechanical resolution: cowork_phrase_boundary_design.md: resolves to cowork_phrase_boundary_design.md
+P-11,src/composing/analysis/engravingbridge/phraseboundaryview.h:36,DT-12 reference outside the portion's files; mechanical resolution: cowork_phrase_boundary_methods.md: resolves to cowork_phrase_boundary_methods.md; contrapunctus_findings.md: resolves to contrapunctus_findings.md
+P-11,src/composing/analysis/engravingbridge/regiontonecollector.h:32,"DT-12 reference in a portion file, outside the rows; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md"
+P-11,src/composing/analysis/engravingbridge/regiontonecollector.h:46,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md"
+P-11,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:471,"DT-12 reference in a portion file, outside the rows; mechanical resolution: docs/layer_architecture_audit.md: resolves to docs/layer_architecture_audit.md"
+P-11,src/composing/analysis/engravingbridge/spellingview.h:49,DT-12 reference outside the portion's files; mechanical resolution: cowork_tpc_capability_design.md: resolves to cowork_tpc_capability_design.md
+P-11,src/composing/analysis/engravingbridge/spellingview.h:85,DT-12 reference outside the portion's files; mechanical resolution: cowork_tpc_capability_design.md: resolves to cowork_tpc_capability_design.md
+P-11,src/composing/analysis/function/forwardoverride.h:29,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/function/forwardoverride.h:30,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_l5_build_plan.md: resolves to cowork_phase5c_l5_build_plan.md
+P-11,src/composing/analysis/function/functioncadence.h:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/function/functioncadence.h:29,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_l5_build_plan.md: resolves to cowork_phase5c_l5_build_plan.md
+P-11,src/composing/analysis/function/functioncadence.h:36,DT-12 reference outside the portion's files; mechanical resolution: cc_phase5c_step2_report.md: resolves to records/cc/reports/cc_phase5c_step2_report.md
+P-11,src/composing/analysis/function/functioncadence.h:55,DT-12 reference outside the portion's files; mechanical resolution: cc_phase5c_step2_amendment.md: resolves to records/cc/reports/cc_phase5c_step2_amendment.md
+P-11,src/composing/analysis/function/functionmodulation.h:28,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/function/functionmodulation.h:29,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_l5_build_plan.md: resolves to cowork_phase5c_l5_build_plan.md
+P-11,src/composing/analysis/function/functionoutput.h:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/function/functionoutput.h:28,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_l5_build_plan.md: resolves to cowork_phase5c_l5_build_plan.md
+P-11,src/composing/analysis/function/functionprogression.h:28,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/function/functionprogression.h:29,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_l5_build_plan.md: resolves to cowork_phase5c_l5_build_plan.md
+P-11,src/composing/analysis/function/functionprogression.h:78,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/analysis/function/functionrelationallabel.h:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/function/functionrelationallabel.h:28,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_l5_build_plan.md: resolves to cowork_phase5c_l5_build_plan.md
+P-11,src/composing/analysis/function/functionresolver.cpp:619,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/analysis/function/functionresolver.h:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/function/functionresolver.h:29,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_l5_build_plan.md: resolves to cowork_phase5c_l5_build_plan.md
+P-11,src/composing/analysis/function/functionresolver.h:59,DT-12 reference outside the portion's files; mechanical resolution: cc_phase5c_step3_report.md: resolves to records/cc/reports/cc_phase5c_step3_report.md
+P-11,src/composing/analysis/function/functionresolver.h:254,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/analysis/function/functionromannumeral.h:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/function/functionromannumeral.h:28,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_l5_build_plan.md: resolves to cowork_phase5c_l5_build_plan.md
+P-11,src/composing/analysis/function/harmonicfunctionlayer.cpp:186,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/function/harmonicfunctionlayer.cpp:266,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/function/harmonicfunctionlayer.cpp:515,DT-12 reference outside the portion's files; mechanical resolution: cowork_gateA_unification_design.md: resolves to cowork_gateA_unification_design.md
+P-11,src/composing/analysis/function/harmonicfunctionlayer.h:27,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/function/harmonicfunctionlayer.h:71,DT-12 reference outside the portion's files; mechanical resolution: cc_step3_key_investigation_report.md: resolves to records/cc/reports/cc_step3_key_investigation_report.md
+P-11,src/composing/analysis/function/harmonicfunctionlayer.h:117,DT-12 reference outside the portion's files; mechanical resolution: cowork_stage5_fitter_design.md: resolves to cowork_stage5_fitter_design.md
+P-11,src/composing/analysis/function/harmonicfunctionlayer.h:283,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/function/harmonicfunctionlayer.h:308,DT-12 reference outside the portion's files; mechanical resolution: docs/decoder_design.md: resolves to docs/decoder_design.md; docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/function/tonicizationlabeler.h:27,DT-12 reference outside the portion's files; mechanical resolution: docs/stage6_functional_layer_design.md: resolves to docs/stage6_functional_layer_design.md
+P-11,src/composing/analysis/grouping/groupinglayer.h:26,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer6_grouping_design.md: resolves to cowork_layer6_grouping_design.md
+P-11,src/composing/analysis/grouping/groupinglayer.h:28,DT-12 reference outside the portion's files; mechanical resolution: cc_tsv_oracle_report.md: resolves to records/cc/reports/cc_tsv_oracle_report.md
+P-11,src/composing/analysis/grouping/groupinglayer.h:224,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/analysis/joint/jointadapter.h:43,DT-12 reference outside the portion's files; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md
+P-11,src/composing/analysis/joint/jointdecoder.cpp:571,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md"
+P-11,src/composing/analysis/joint/jointdecoder.h:43,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md"
+P-11,src/composing/analysis/joint/jointembeddedartifacts.cpp:24,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_embedded_tables.py: resolves to tools/joint_estimator/gen_embedded_tables.py
+P-11,src/composing/analysis/joint/jointembeddedartifacts.cpp:50,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_label_tables.py: resolves to tools/joint_estimator/gen_label_tables.py; cowork_prefit_gates.md: resolves to cowork_prefit_gates.md
+P-11,src/composing/analysis/joint/jointembeddedartifacts.cpp:113,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_note_tables.py: resolves to tools/joint_estimator/gen_note_tables.py; cowork_prefit_gates.md: resolves to cowork_prefit_gates.md
+P-11,src/composing/analysis/joint/jointembeddedartifacts.cpp:118,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_factor_presence.py: resolves to tools/joint_estimator/gen_factor_presence.py
+P-11,src/composing/analysis/joint/jointembeddedartifacts.cpp:119,DT-12 reference outside the portion's files; mechanical resolution: cowork_prefit_gates.md: resolves to cowork_prefit_gates.md; cowork_sensitive_cell_probe.md: resolves to cowork_sensitive_cell_probe.md
+P-11,src/composing/analysis/joint/jointembeddedartifacts.cpp:128,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_fermata_boundary.py: resolves to tools/joint_estimator/gen_fermata_boundary.py; cowork_prefit_gates.md: resolves to cowork_prefit_gates.md
+P-11,src/composing/analysis/joint/jointembeddedartifacts.cpp:132,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_mode_marginal.py: resolves to tools/joint_estimator/gen_mode_marginal.py
+P-11,src/composing/analysis/joint/jointembeddedartifacts.cpp:157,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_embedded_tables.py: resolves to tools/joint_estimator/gen_embedded_tables.py
+P-11,src/composing/analysis/joint/jointembeddedartifacts.h:24,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_embedded_tables.py: resolves to tools/joint_estimator/gen_embedded_tables.py
+P-11,src/composing/analysis/joint/jointembeddedartifacts.h:26,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_embedded_tables.py: resolves to tools/joint_estimator/gen_embedded_tables.py
+P-11,src/composing/analysis/joint/jointfactadapter.cpp:51,"DT-12 reference in a portion file, outside the rows; mechanical resolution: music21_batch.py: resolves to tools/music21_batch.py"
+P-11,src/composing/analysis/joint/jointfactadapter.h:49,"DT-12 reference in a portion file, outside the rows; mechanical resolution: tools/joint_estimator/gen_note_events.py: resolves to tools/joint_estimator/gen_note_events.py"
+P-11,src/composing/analysis/joint/jointfactadapter.h:50,"DT-12 reference in a portion file, outside the rows; mechanical resolution: gen_input_parity.py: resolves to tools/joint_estimator/gen_input_parity.py"
+P-11,src/composing/analysis/joint/jointfactadapter.h:53,"DT-12 reference in a portion file, outside the rows; mechanical resolution: gen_note_events.py: resolves to tools/joint_estimator/gen_note_events.py"
+P-11,src/composing/analysis/joint/jointfactadapter.h:68,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md; gen_note_events.py: resolves to tools/joint_estimator/gen_note_events.py"
+P-11,src/composing/analysis/joint/jointnotationproducer.h:48,DT-12 reference outside the portion's files; mechanical resolution: cowork_notation_output_contract.md: resolves to cowork_notation_output_contract.md
+P-11,src/composing/analysis/joint/jointnotationrecord.h:38,DT-12 reference outside the portion's files; mechanical resolution: cowork_notation_output_contract.md: resolves to cowork_notation_output_contract.md
+P-11,src/composing/analysis/joint/jointnotationrecord.h:53,DT-12 reference outside the portion's files; mechanical resolution: cowork_notation_output_contract.md: resolves to cowork_notation_output_contract.md; cowork_notation_adoption_increment.md: resolves to cowork_notation_adoption_increment.md
+P-11,src/composing/analysis/joint/jointprimitives.h:49,DT-12 reference outside the portion's files; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md; probe_decoder.py: resolves to tools/joint_estimator/probe_decoder.py; gen_note_tables.py: resolves to tools/joint_estimator/gen_note_tables.py
+P-11,src/composing/analysis/joint/jointprimitives.h:50,DT-12 reference outside the portion's files; mechanical resolution: gen_label_tables.py: resolves to tools/joint_estimator/gen_label_tables.py
+P-11,src/composing/analysis/joint/jointrender.h:44,DT-12 reference outside the portion's files; mechanical resolution: cowork_notation_output_contract.md: resolves to cowork_notation_output_contract.md
+P-11,src/composing/analysis/joint/jointrender.h:45,DT-12 reference outside the portion's files; mechanical resolution: probe_run.py: resolves to tools/joint_estimator/probe_run.py; probe_decoder.py: resolves to tools/joint_estimator/probe_decoder.py
+P-11,src/composing/analysis/joint/jointtables.h:44,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/probe_decoder.py: resolves to tools/joint_estimator/probe_decoder.py
+P-11,src/composing/analysis/joint/jointtables.h:45,DT-12 reference outside the portion's files; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md
+P-11,src/composing/analysis/joint/jointweights.h:39,DT-12 reference outside the portion's files; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md; probe_decoder.py: resolves to tools/joint_estimator/probe_decoder.py
+P-11,src/composing/analysis/joint/labelclass.h:29,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/normalize.py: resolves to tools/joint_estimator/normalize.py
+P-11,src/composing/analysis/joint/labelclass.h:39,DT-12 reference outside the portion's files; mechanical resolution: cowork_joint_estimator_factorization.md: resolves to cowork_joint_estimator_factorization.md
+P-11,src/composing/analysis/key/keymodeanalyzer.h:44,DT-12 reference outside the portion's files; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md
+P-11,src/composing/analysis/key/keymodeanalyzer.h:151,DT-12 reference outside the portion's files; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md
+P-11,src/composing/analysis/key/keymodeanalyzer.h:160,DT-12 reference outside the portion's files; mechanical resolution: cowork_types_header_design.md: resolves to cowork_types_header_design.md
+P-11,src/composing/analysis/key/keymodesequence.h:85,DT-12 reference outside the portion's files; mechanical resolution: CLAUDE.md: resolves to CLAUDE.md
+P-11,src/composing/analysis/key/keymodesequence.h:88,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer3_reachback_design.md: resolves to cowork_layer3_reachback_design.md
+P-11,src/composing/analysis/key/keymodesequence.h:92,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer3_keymode_design.md: resolves to cowork_layer3_keymode_design.md; cc_layer3_decoder_audit_dossier.md: resolves to records/cc/reports/cc_layer3_decoder_audit_dossier.md
+P-11,src/composing/analysis/key/keyresolver.cpp:87,DT-12 reference outside the portion's files; mechanical resolution: docs/key_detection_baroque_partial_signature.md: resolves to docs/key_detection_baroque_partial_signature.md
+P-11,src/composing/analysis/key/keyresolver.h:29,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/composing/analysis/key/modepriorpresets.h:28,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/composing/analysis/notemodel/note_model.h:77,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cc_layer1_impl_report.md: resolves to records/cc/reports/cc_layer1_impl_report.md"
+P-11,src/composing/analysis/notemodel/note_model.h:104,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_prefit_gates.md: resolves to cowork_prefit_gates.md"
+P-11,src/composing/analysis/notemodel/note_model.h:174,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md; cowork_layer1_extend_design.md: resolves to cowork_layer1_extend_design.md"
+P-11,src/composing/analysis/notemodel/note_model.h:176,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md"
+P-11,src/composing/analysis/notemodel/note_model.h:246,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md"
+P-11,src/composing/analysis/param/paramoverride.h:41,DT-12 reference outside the portion's files; mechanical resolution: cowork_stage5_fitter_design.md: resolves to cowork_stage5_fitter_design.md
+P-11,src/composing/analysis/param/paramoverride.h:65,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/progression/progressionrecognizer.h:28,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/analysis/progression/progressionrecognizer.h:31,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_dictionary.md: resolves to cowork_progression_schema_dictionary.md
+P-11,src/composing/analysis/region/harmonicrhythm.h:96,DT-12 reference outside the portion's files; mechanical resolution: cc_c1_reliability_report.md: resolves to records/cc/reports/cc_c1_reliability_report.md
+P-11,src/composing/analysis/region/harmonicrhythm.h:101,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/region/regionanalyzer.cpp:210,DT-12 reference outside the portion's files; mechanical resolution: docs/implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/analysis/region/regionanalyzer.cpp:263,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/analysis/region/regionanalyzer.cpp:536,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_step4_report.md: no file of that name in the tree at the commit (does not resolve)
+P-11,src/composing/analysis/region/regionanalyzer.cpp:590,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer3_reachback_design.md: resolves to cowork_layer3_reachback_design.md
+P-11,src/composing/analysis/region/regionanalyzer.cpp:653,DT-12 reference outside the portion's files; mechanical resolution: cc_layer3_phase3_report.md: resolves to records/cc/reports/cc_layer3_phase3_report.md
+P-11,src/composing/analysis/region/regionanalyzer.cpp:817,DT-12 reference outside the portion's files; mechanical resolution: cowork_phase5c_step4_report.md: no file of that name in the tree at the commit (does not resolve)
+P-11,src/composing/analysis/region/regionanalyzer.cpp:919,DT-12 reference outside the portion's files; mechanical resolution: docs/decoder_design.md: resolves to docs/decoder_design.md
+P-11,src/composing/analysis/region/regionanalyzer.cpp:1052,DT-12 reference outside the portion's files; mechanical resolution: docs/implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/analysis/region/regionanalyzer.cpp:1250,DT-12 reference outside the portion's files; mechanical resolution: docs/implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/analysis/region/regionanalyzer.h:27,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/composing/analysis/region/regionanalyzer.h:94,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer3_reachback_design.md: resolves to cowork_layer3_reachback_design.md
+P-11,src/composing/analysis/region/sparsechordrefinement.h:28,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/composing/analysis/scoreharvest/metricweights.h:31,"DT-12 reference in a portion file, outside the rows; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md"
+P-11,src/composing/analysis/section/cadencekeyanchor.h:29,DT-12 reference outside the portion's files; mechanical resolution: design.md: no file of that name in the tree at the commit (does not resolve)
+P-11,src/composing/analysis/section/cadencekeyanchor.h:41,DT-12 reference outside the portion's files; mechanical resolution: dossier.md: no file of that name in the tree at the commit (does not resolve)
+P-11,src/composing/analysis/section/jointkeydecision.cpp:69,DT-12 reference outside the portion's files; mechanical resolution: tools/cc_joint_residual_probe.py: no file of that name in the tree at the commit (does not resolve)
+P-11,src/composing/analysis/section/jointkeydecision.h:27,DT-12 reference outside the portion's files; mechanical resolution: docs/scoped_joint_design.md: resolves to docs/scoped_joint_design.md
+P-11,src/composing/analysis/section/localmodulationdetector.h:27,DT-12 reference outside the portion's files; mechanical resolution: modulation_design.md: no file of that name in the tree at the commit (does not resolve)
+P-11,src/composing/analysis/section/sectionanalyzer.cpp:193,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/composing/analysis/section/sectionanalyzer.h:30,DT-12 reference outside the portion's files; mechanical resolution: docs/implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/analysis/section/sectionanalyzer.h:84,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/composing/analysis/section/sectionanalyzer.h:109,DT-12 reference outside the portion's files; mechanical resolution: cowork_stage5_fitter_design.md: resolves to cowork_stage5_fitter_design.md
+P-11,src/composing/analysis/section/sectionrecordadapter.h:30,DT-12 reference outside the portion's files; mechanical resolution: cc_instruction_notation_seams_2.md: resolves to records/cc/instructions/cc_instruction_notation_seams_2.md
+P-11,src/composing/analysis/section/sectionrecordadapter.h:45,DT-12 reference outside the portion's files; mechanical resolution: cowork_notation_output_contract.md: resolves to cowork_notation_output_contract.md
+P-11,src/composing/analysis/section/sectionrecordadapter.h:46,DT-12 reference outside the portion's files; mechanical resolution: cowork_notation_adoption_increment.md: resolves to cowork_notation_adoption_increment.md
+P-11,src/composing/analysis/slicing/slicer.cpp:63,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_layer2_reslice_design.md: resolves to cowork_layer2_reslice_design.md"
+P-11,src/composing/analysis/slicing/slicer.h:71,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_layer2_slicing_design.md: resolves to cowork_layer2_slicing_design.md; cc_layer2_audit_dossier.md: resolves to records/cc/reports/cc_layer2_audit_dossier.md"
+P-11,src/composing/analysis/slicing/slicer.h:99,"DT-12 reference in a portion file, outside the rows; mechanical resolution: cowork_layer2_reslice_design.md: resolves to cowork_layer2_reslice_design.md"
+P-11,src/composing/analysis/types/analysistypes.h:93,DT-12 reference outside the portion's files; mechanical resolution: docs/implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/analysis/types/analysistypes.h:118,DT-12 reference outside the portion's files; mechanical resolution: docs/decoder_design.md: resolves to docs/decoder_design.md
+P-11,src/composing/analysis/types/analysistypes.h:230,DT-12 reference outside the portion's files; mechanical resolution: ARCHITECTURE.md: resolves to ARCHITECTURE.md
+P-11,src/composing/analysis/types/analysistypes.h:285,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/types/analysistypes.h:388,DT-12 reference outside the portion's files; mechanical resolution: docs/decoder_design.md: resolves to docs/decoder_design.md
+P-11,src/composing/analysis/types/analysistypes.h:427,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/analysis/vocabulary/harmonicvocabulary.cpp:59,DT-12 reference outside the portion's files; mechanical resolution: cowork_idiom_entry_mapping.md: resolves to cowork_idiom_entry_mapping.md
+P-11,src/composing/analysis/vocabulary/harmonicvocabulary.h:30,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_dictionary.md: resolves to cowork_progression_schema_dictionary.md
+P-11,src/composing/analysis/vocabulary/harmonicvocabulary.h:31,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/analysis/vocabulary/harmonicvocabulary.h:32,DT-12 reference outside the portion's files; mechanical resolution: cowork_target_architecture.md: resolves to cowork_target_architecture.md; ARCHITECTURE.md: resolves to ARCHITECTURE.md
+P-11,src/composing/analysis/vocabulary/harmonicvocabulary.h:74,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/analysis/vocabulary/harmonicvocabulary.h:115,DT-12 reference outside the portion's files; mechanical resolution: cowork_style_taxonomy_proposal.md: resolves to cowork_style_taxonomy_proposal.md
+P-11,src/composing/analysis/vocabulary/harmonicvocabulary.h:124,DT-12 reference outside the portion's files; mechanical resolution: cowork_idiom_entry_mapping.md: resolves to cowork_idiom_entry_mapping.md
+P-11,src/composing/analysis/vocabulary/harmonicvocabulary.h:159,DT-12 reference outside the portion's files; mechanical resolution: cowork_idiom_entry_mapping.md: resolves to cowork_idiom_entry_mapping.md
+P-11,src/composing/analysis/voiceleading/textureclassifier.h:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_voiceleading_axis_design.md: resolves to cowork_voiceleading_axis_design.md
+P-11,src/composing/analysis/voiceleading/textureclassifier.h:39,DT-12 reference outside the portion's files; mechanical resolution: run_vl_feature_space.py: resolves to idiom_discovery/run_vl_feature_space.py
+P-11,src/composing/analysis/voiceleading/textureclassifier.h:46,DT-12 reference outside the portion's files; mechanical resolution: cowork_confidence_contract.md: resolves to cowork_confidence_contract.md
+P-11,src/composing/analysis/voiceleading/textureclassifierreference.h:1,DT-12 reference outside the portion's files; mechanical resolution: idiom_discovery/run_vl_feature_space.py: resolves to idiom_discovery/run_vl_feature_space.py
+P-11,src/composing/analysis/voiceleading/textureclassifierreference.h:2,DT-12 reference outside the portion's files; mechanical resolution: cowork_voiceleading_axis_design.md: resolves to cowork_voiceleading_axis_design.md
+P-11,src/composing/analysis/voiceleading/textureclassifierreference.h:5,DT-12 reference outside the portion's files; mechanical resolution: run_vl_feature_space.py: resolves to idiom_discovery/run_vl_feature_space.py
+P-11,src/composing/analysis/voiceleading/textureclassifierreference.h:7,DT-12 reference outside the portion's files; mechanical resolution: cc_vl_idiom_discovery_report.md: resolves to records/cc/reports/cc_vl_idiom_discovery_report.md
+P-11,src/composing/analysis/voiceleading/voiceleadingprofiles.h:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_voiceleading_axis_design.md: resolves to cowork_voiceleading_axis_design.md
+P-11,src/composing/analysis/voiceleading/voiceleadingprofiles.h:30,DT-12 reference outside the portion's files; mechanical resolution: idiom_discovery/parsers/voiceleading.py: resolves to idiom_discovery/parsers/voiceleading.py
+P-11,src/composing/analysis/voiceleading/voiceleadingprofiles.h:31,DT-12 reference outside the portion's files; mechanical resolution: voiceleading2.py: resolves to idiom_discovery/parsers/voiceleading2.py
+P-11,src/composing/analysis/voiceleading/voiceleadingprofiles.h:40,DT-12 reference outside the portion's files; mechanical resolution: voiceleading2.py: resolves to idiom_discovery/parsers/voiceleading2.py
+P-11,src/composing/analysis/voiceleading/voiceleadingprofiles.h:78,DT-12 reference outside the portion's files; mechanical resolution: voiceleading.py: resolves to idiom_discovery/parsers/voiceleading.py; voiceleading2.py: resolves to idiom_discovery/parsers/voiceleading2.py
+P-11,src/composing/analysis/voiceleading/voicelinearview.h:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_voiceleading_axis_design.md: resolves to cowork_voiceleading_axis_design.md
+P-11,src/composing/analyzed_section.h:32,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/composing/analyzed_section.h:45,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/composing/composingconfiguration.cpp:856,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/composing/intonation/tuning_system.h:102,DT-12 reference outside the portion's files; mechanical resolution: backlog_drift_reset.md: no file of that name in the tree at the commit (does not resolve)
+P-11,src/composing/tests/analyzechord_robustness_tests.cpp:28,DT-12 reference outside the portion's files; mechanical resolution: cc_tree_repair_and_coverage_report.md: resolves to records/cc/reports/cc_tree_repair_and_coverage_report.md
+P-11,src/composing/tests/chord_branch_tests.cpp:34,DT-12 reference outside the portion's files; mechanical resolution: cc_union_branch_coverage_report.md: resolves to records/cc/reports/cc_union_branch_coverage_report.md
+P-11,src/composing/tests/chordanalyzer_tests.cpp:2594,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer4_chordsymbol_design.md: resolves to cowork_layer4_chordsymbol_design.md
+P-11,src/composing/tests/chordsymbolformatter_branch_tests.cpp:35,DT-12 reference outside the portion's files; mechanical resolution: cc_backfill_formatter_report.md: resolves to records/cc/reports/cc_backfill_formatter_report.md
+P-11,src/composing/tests/chordvoicing_tests.cpp:26,DT-12 reference outside the portion's files; mechanical resolution: cc_tree_repair_and_coverage_report.md: resolves to records/cc/reports/cc_tree_repair_and_coverage_report.md
+P-11,src/composing/tests/comparison_utils.h:187,DT-12 reference outside the portion's files; mechanical resolution: extension_stripping_policy.md: resolves to docs/extension_stripping_policy.md
+P-11,src/composing/tests/data/reachback_anchor.musicxml:4,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer3_reachback_design.md: resolves to cowork_layer3_reachback_design.md
+P-11,src/composing/tests/decode_chord_tests.cpp:1496,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/tests/decode_chord_tests.cpp:1524,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/tests/decode_keymode_tests.cpp:382,DT-12 reference outside the portion's files; mechanical resolution: cc_layer3_decoder_build_report.md: resolves to records/cc/reports/cc_layer3_decoder_build_report.md
+P-11,src/composing/tests/decode_tests.cpp:26,DT-12 reference outside the portion's files; mechanical resolution: docs/decoder_design.md: resolves to docs/decoder_design.md
+P-11,src/composing/tests/diagnose_tests.cpp:23,DT-12 reference outside the portion's files; mechanical resolution: implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/tests/engravingbridge_branch_tests.cpp:28,DT-12 reference outside the portion's files; mechanical resolution: cc_union_branch_coverage_report.md: resolves to records/cc/reports/cc_union_branch_coverage_report.md
+P-11,src/composing/tests/engravingbridge_branch_tests.cpp:52,DT-12 reference outside the portion's files; mechanical resolution: cc_backfill_engravingbridge_report.md: resolves to records/cc/reports/cc_backfill_engravingbridge_report.md
+P-11,src/composing/tests/forwardoverride_tests.cpp:31,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/functioncadence_tests.cpp:35,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/functioncadence_tests.cpp:377,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/functioncadence_tests.cpp:378,DT-12 reference outside the portion's files; mechanical resolution: cc_phase5c_step2_amendment.md: resolves to records/cc/reports/cc_phase5c_step2_amendment.md
+P-11,src/composing/tests/functionlayer_tests.cpp:23,DT-12 reference outside the portion's files; mechanical resolution: implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/tests/functionlayer_tests.cpp:26,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/tests/functionmodulation_tests.cpp:29,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/functionoutput_tests.cpp:30,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/functionprogression_tests.cpp:29,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/functionrelationallabel_tests.cpp:33,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/functionresolver_tests.cpp:36,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/functionresolver_tests.cpp:545,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/tests/functionresolver_tests.cpp:603,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/tests/functionromannumeral_tests.cpp:30,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/gater_tests.cpp:25,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/tests/grouping_tests.cpp:25,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer6_grouping_design.md: resolves to cowork_layer6_grouping_design.md
+P-11,src/composing/tests/harmonicvocabulary_tests.cpp:27,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_dictionary.md: resolves to cowork_progression_schema_dictionary.md
+P-11,src/composing/tests/inference_presentation_boundary_tests.cpp:26,DT-12 reference outside the portion's files; mechanical resolution: cowork_notation_output_contract.md: resolves to cowork_notation_output_contract.md
+P-11,src/composing/tests/inference_presentation_boundary_tests.cpp:30,DT-12 reference outside the portion's files; mechanical resolution: cc_instruction_notation_pstrings.md: resolves to records/cc/instructions/cc_instruction_notation_pstrings.md
+P-11,src/composing/tests/joint_spelling_tests.cpp:28,DT-12 reference outside the portion's files; mechanical resolution: tools/joint_estimator/gen_spelling_establishment.py: resolves to tools/joint_estimator/gen_spelling_establishment.py
+P-11,src/composing/tests/l3_coverage_tests.cpp:26,DT-12 reference outside the portion's files; mechanical resolution: cc_tree_repair_and_coverage_report.md: resolves to records/cc/reports/cc_tree_repair_and_coverage_report.md
+P-11,src/composing/tests/modepriorpresets_tests.cpp:25,DT-12 reference outside the portion's files; mechanical resolution: cc_tree_repair_and_coverage_report.md: resolves to records/cc/reports/cc_tree_repair_and_coverage_report.md
+P-11,src/composing/tests/note_model_tests.cpp:662,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer1_extend_design.md: resolves to cowork_layer1_extend_design.md
+P-11,src/composing/tests/note_model_tests.cpp:663,DT-12 reference outside the portion's files; mechanical resolution: cowork_bounded_context_design.md: resolves to cowork_bounded_context_design.md
+P-11,src/composing/tests/paramoverride_tests.cpp:264,DT-12 reference outside the portion's files; mechanical resolution: cowork_gateA_unification_design.md: resolves to cowork_gateA_unification_design.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:23,DT-12 reference outside the portion's files; mechanical resolution: implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:25,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:31,DT-12 reference outside the portion's files; mechanical resolution: cc_stage1b_report.md: resolves to records/cc/reports/cc_stage1b_report.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:287,DT-12 reference outside the portion's files; mechanical resolution: cowork_gateA_unification_design.md: resolves to cowork_gateA_unification_design.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:420,DT-12 reference outside the portion's files; mechanical resolution: cc_stage5_phase2_2b_report.md: resolves to records/cc/reports/cc_stage5_phase2_2b_report.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:625,DT-12 reference outside the portion's files; mechanical resolution: cc_stage5_phase2_2b_report.md: resolves to records/cc/reports/cc_stage5_phase2_2b_report.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:846,DT-12 reference outside the portion's files; mechanical resolution: docs/iter90_bass_as_root_promotion_shelved.md: resolves to docs/iter90_bass_as_root_promotion_shelved.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:959,DT-12 reference outside the portion's files; mechanical resolution: docs/scoring_model.md: resolves to docs/scoring_model.md
+P-11,src/composing/tests/postscoringgates_tests.cpp:960,DT-12 reference outside the portion's files; mechanical resolution: cc_union_branch_coverage_report.md: resolves to records/cc/reports/cc_union_branch_coverage_report.md
+P-11,src/composing/tests/progressionrecognizer_tests.cpp:25,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/tests/progressionrecognizer_tests.cpp:384,DT-12 reference outside the portion's files; mechanical resolution: cowork_progression_schema_design.md: resolves to cowork_progression_schema_design.md
+P-11,src/composing/tests/reachback_tests.cpp:30,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer3_reachback_design.md: resolves to cowork_layer3_reachback_design.md
+P-11,src/composing/tests/regionanalysis_tests.cpp:38,DT-12 reference outside the portion's files; mechanical resolution: cc_stage1c_report.md: resolves to records/cc/reports/cc_stage1c_report.md
+P-11,src/composing/tests/regionanalysis_tests.cpp:39,DT-12 reference outside the portion's files; mechanical resolution: implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/composing/tests/regionanalysis_tests.cpp:499,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer5_function_design.md: resolves to cowork_layer5_function_design.md
+P-11,src/composing/tests/slicer_tests.cpp:413,DT-12 reference outside the portion's files; mechanical resolution: cowork_layer2_reslice_design.md: resolves to cowork_layer2_reslice_design.md
+P-11,src/composing/tests/spellingview_tests.cpp:28,DT-12 reference outside the portion's files; mechanical resolution: cowork_tpc_capability_design.md: resolves to cowork_tpc_capability_design.md
+P-11,src/composing/tests/verify_chord_track.py:11,DT-12 reference outside the portion's files; mechanical resolution: verify_chord_track.py: resolves to src/composing/tests/verify_chord_track.py
+P-11,src/composing/tests/verify_chord_track.py:1296,DT-12 reference outside the portion's files; mechanical resolution: verify_chord_track.py: resolves to src/composing/tests/verify_chord_track.py
+P-11,src/composing/tests/voiceleading_tests.cpp:25,DT-12 reference outside the portion's files; mechanical resolution: cowork_voiceleading_axis_design.md: resolves to cowork_voiceleading_axis_design.md
+P-11,src/engraving/dom/drumset.cpp:323,DT-12 reference outside the portion's files; mechanical resolution: share/instruments/update_instruments_xml.py: resolves to share/instruments/update_instruments_xml.py
+P-11,src/notation/internal/notationcomposingbridge.cpp:248,DT-12 reference outside the portion's files; mechanical resolution: docs/divergence_d_recon.md: resolves to docs/divergence_d_recon.md
+P-11,src/notation/internal/notationcomposingbridge.cpp:337,DT-12 reference outside the portion's files; mechanical resolution: docs/p3_granularity_ab_3_1b.md: resolves to docs/p3_granularity_ab_3_1b.md
+P-11,src/notation/internal/notationcomposingbridge.cpp:702,DT-12 reference outside the portion's files; mechanical resolution: docs/p3_granularity_ab_3_1b.md: resolves to docs/p3_granularity_ab_3_1b.md
+P-11,src/notation/internal/notationcomposingbridge.cpp:850,DT-12 reference outside the portion's files; mechanical resolution: docs/divergence_d_recon.md: resolves to docs/divergence_d_recon.md
+P-11,src/notation/internal/notationcomposingbridge.cpp:1038,DT-12 reference outside the portion's files; mechanical resolution: docs/divergence_c_observation.md: resolves to docs/divergence_c_observation.md
+P-11,src/notation/internal/notationcomposingbridge.h:54,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/notation/internal/notationcomposingbridgehelpers.cpp:33,DT-12 reference outside the portion's files; mechanical resolution: docs/implementation_roadmap.md: resolves to docs/implementation_roadmap.md
+P-11,src/notation/internal/notationcomposingbridgehelpers.cpp:98,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/notation/internal/notationcomposingbridgehelpers.cpp:138,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/notation/internal/notationharmonicrhythmbridge.cpp:25,DT-12 reference outside the portion's files; mechanical resolution: docs/duplication_audit.md: resolves to docs/duplication_audit.md
+P-11,src/notation/internal/notationtuningbridge.cpp:520,DT-12 reference outside the portion's files; mechanical resolution: backlog_tone_weight.md: no file of that name in the tree at the commit (does not resolve)
+P-11,src/notation/tests/CMakeLists.txt:55,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/notation/tests/CMakeLists.txt:56,"DT-12 reference outside the portion's files; mechanical resolution: pipeline_snapshot_tests/corpus/README.md: 34 files of that name, first .vscode_template/README.md"
+P-11,src/notation/tests/notationimplode_tests.cpp:772,DT-12 reference outside the portion's files; mechanical resolution: cc_keyregression_diagnosis_report.md: resolves to records/cc/reports/cc_keyregression_diagnosis_report.md
+P-11,src/notation/tests/notationimplode_tests.cpp:1751,DT-12 reference outside the portion's files; mechanical resolution: cc_foundation_stage3b_report.md: resolves to records/cc/reports/cc_foundation_stage3b_report.md
+P-11,src/notation/tests/notationinteraction_harmony_pinning_tests.cpp:215,DT-12 reference outside the portion's files; mechanical resolution: cc_keyregression_diagnosis_report.md: resolves to records/cc/reports/cc_keyregression_diagnosis_report.md
+P-11,src/notation/tests/notationinteraction_harmony_pinning_tests.cpp:269,DT-12 reference outside the portion's files; mechanical resolution: cc_keyregression_diagnosis_report.md: resolves to records/cc/reports/cc_keyregression_diagnosis_report.md
+P-11,src/notation/tests/pipeline_snapshot_tests/CMakeLists.txt:23,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/notation/tests/pipeline_snapshot_tests/corpus/README.md:4,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:26,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:199,"DT-12 reference outside the portion's files; mechanical resolution: corpus/README.md: 34 files of that name, first .vscode_template/README.md"
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1000,DT-12 reference outside the portion's files; mechanical resolution: choose_exposure_constants.py: resolves to tools/notation_seams/choose_exposure_constants.py
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1402,DT-12 reference outside the portion's files; mechanical resolution: docs/perf_p3_baseline.md: resolves to docs/perf_p3_baseline.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1649,DT-12 reference outside the portion's files; mechanical resolution: docs/perf_p3_baseline.md: resolves to docs/perf_p3_baseline.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1879,DT-12 reference outside the portion's files; mechanical resolution: cc_instruction_analysis_cost_profile.md: resolves to records/cc/instructions/cc_instruction_analysis_cost_profile.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1891,DT-12 reference outside the portion's files; mechanical resolution: gen_content_dp_split.py: resolves to tools/joint_estimator/gen_content_dp_split.py
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1910,DT-12 reference outside the portion's files; mechanical resolution: docs/score_inventory.md: resolves to docs/score_inventory.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2447,DT-12 reference outside the portion's files; mechanical resolution: cc_instruction_analysis_cost_profile.md: resolves to records/cc/instructions/cc_instruction_analysis_cost_profile.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2633,DT-12 reference outside the portion's files; mechanical resolution: cc_instruction_analysis_cost_profile.md: resolves to records/cc/instructions/cc_instruction_analysis_cost_profile.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2669,DT-12 reference outside the portion's files; mechanical resolution: docs/p3_granularity_ab_3_1b.md: resolves to docs/p3_granularity_ab_3_1b.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2876,DT-12 reference outside the portion's files; mechanical resolution: docs/divergence_c_observation.md: resolves to docs/divergence_c_observation.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2883,DT-12 reference outside the portion's files; mechanical resolution: docs/unified_analysis_pipeline.md: resolves to docs/unified_analysis_pipeline.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2969,DT-12 reference outside the portion's files; mechanical resolution: docs/divergence_c_observation.md: resolves to docs/divergence_c_observation.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:3060,DT-12 reference outside the portion's files; mechanical resolution: divergence_c_observation.md: resolves to docs/divergence_c_observation.md
+P-11,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:3075,DT-12 reference outside the portion's files; mechanical resolution: tools/notation_seams/classify_dualarm.py: resolves to tools/notation_seams/classify_dualarm.py
+P-11,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:71,DT-12 reference outside the portion's files; mechanical resolution: docs/divergence_d_recon.md: resolves to docs/divergence_d_recon.md
+P-12,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:183,"a raw read of the record inside a legacy-only walk of this file (collectPitchContext, detectOnsetSubBoundaries or detectBassMovementSubBoundaries) beside the note model: the instance F-29 states, recorded as a hit"
+P-12,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:330,"a raw read of the record inside a legacy-only walk of this file (collectPitchContext, detectOnsetSubBoundaries or detectBassMovementSubBoundaries) beside the note model: the instance F-29 states, recorded as a hit"
+P-12,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:416,"a raw read of the record inside a legacy-only walk of this file (collectPitchContext, detectOnsetSubBoundaries or detectBassMovementSubBoundaries) beside the note model: the instance F-29 states, recorded as a hit"
+P-12,src/composing/analysis/key/keyresolver.cpp:170,"a raw ppitch read in the key resolver's own note walk (legacy, R5): an instance of the type in another portion's code, not this portion's"
+P-12,src/composing/analysis/notemodel/note_model.cpp:53,"the note model's own read of the record, the fact layer itself (L0 and L1), not a consumer re-reading the score"
+P-12,src/composing/analysis/notemodel/note_model.cpp:61,"the note model's own read of the record, the fact layer itself (L0 and L1), not a consumer re-reading the score"
+P-12,src/composing/analysis/notemodel/note_model.cpp:96,"the note model's own read of the record, the fact layer itself (L0 and L1), not a consumer re-reading the score"
+P-12,src/composing/analysis/notemodel/note_model.cpp:235,"the note model's own read of the record, the fact layer itself (L0 and L1), not a consumer re-reading the score"
+P-12,src/composing/analysis/notemodel/note_model.cpp:274,"the note model's own read of the record, the fact layer itself (L0 and L1), not a consumer re-reading the score"
+P-12,src/composing/analysis/scoreharvest/metricweights.cpp:120,a comment naming ppitch in distinctPitchClasses: no read of the record
+P-12,src/composing/tests/note_model_tests.cpp:110,test code reading the record directly: not production
+P-12,src/composing/tests/note_model_tests.cpp:121,test code reading the record directly: not production
+P-12,src/engraving/api/v1/elements.h:1466,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/api/v1/elements.h:1746,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/compat/engravingcompat.cpp:374,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/compat/midi/compatmidirenderinternal.cpp:270,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/compat/midi/compatmidirenderinternal.cpp:830,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/chord.cpp:1142,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/excerpt.cpp:1379,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/glissando.cpp:178,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/glissando.cpp:179,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/guitarbend.cpp:1061,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/measure.cpp:413,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/measure.cpp:485,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/navigate.cpp:186,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/navigate.cpp:209,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/note.cpp:3758,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/range.cpp:967,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/range.cpp:973,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/score.cpp:873,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/score.cpp:5485,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/score.cpp:5486,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/score.cpp:5949,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/select.cpp:1380,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/utils.cpp:607,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/dom/utils.cpp:1362,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/clonevoice.cpp:204,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/clonevoice.cpp:205,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/clonevoice.cpp:206,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/cmd.cpp:1169,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/edit.cpp:458,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/edit.cpp:5988,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/edit.cpp:5994,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/edit.cpp:5995,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/editcapo.cpp:91,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/editclef.cpp:55,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/editnote.cpp:587,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/implodeexplode.cpp:85,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/implodeexplode.cpp:144,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/transpose.cpp:227,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/editing/transpose.cpp:446,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/playback/metaparsers/chordarticulationsparser.cpp:190,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/playback/playbackmodel.cpp:1206,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/beamlayout.cpp:673,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/beamlayout.cpp:813,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:88,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:103,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:355,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:781,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:1020,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:1690,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:2289,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:2837,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:3017,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/chordlayout.cpp:3083,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/masklayout.cpp:348,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/measurelayout.cpp:139,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/measurelayout.cpp:1140,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/measurelayout.cpp:1257,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/measurelayout.cpp:1561,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/modifydom.cpp:172,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/modifydom.cpp:203,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/pagelayout.cpp:332,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/scorehorizontalviewlayout.cpp:202,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/scorehorizontalviewlayout.cpp:480,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/segmentlayout.cpp:107,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/segmentlayout.cpp:180,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/segmentlayout.cpp:203,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/segmentlayout.cpp:227,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/systemlayout.cpp:1746,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/systemlayout.cpp:1820,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/systemlayout.cpp:1985,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/systemlayout.cpp:1986,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/systemlayout.cpp:2016,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/tdraw.cpp:2376,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/score/tlayout.cpp:4873,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rendering/single/singledraw.cpp:570,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/rw/write/twrite.cpp:986,"the engraving module, the record's own implementation: not an analysis consumer"
+P-12,src/engraving/tests/changevisibility_tests.cpp:208,test code reading the record directly: not production
+P-12,src/engraving/tests/note_tests.cpp:308,test code reading the record directly: not production
+P-12,src/engraving/tests/note_tests.cpp:362,test code reading the record directly: not production
+P-12,src/importexport/capella/internal/capella.cpp:474,an import or export module: not an analysis consumer
+P-12,src/importexport/capella/internal/capella.cpp:495,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/continiouselementsbuilder.cpp:294,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/continiouselementsbuilder.cpp:295,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/continiouselementsbuilder.cpp:301,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/continiouselementsbuilder.cpp:303,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/continiouselementsbuilder.cpp:314,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/continiouselementsbuilder.cpp:315,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:573,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:719,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:1249,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:1250,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:1256,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:1258,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:1269,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:1270,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/gtp/gpconverter.cpp:2862,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/guitarbendimport/benddataprocessor.cpp:232,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/importgtp.cpp:1852,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/importgtp.cpp:1853,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/importgtp.cpp:2625,an import or export module: not an analysis consumer
+P-12,src/importexport/guitarpro/internal/importgtp.cpp:2626,an import or export module: not an analysis consumer
+P-12,src/importexport/mei/internal/meiconverter.cpp:2852,an import or export module: not an analysis consumer
+P-12,src/importexport/mei/internal/meiexporter.cpp:1243,an import or export module: not an analysis consumer
+P-12,src/importexport/mei/internal/meiexporter.cpp:1304,an import or export module: not an analysis consumer
+P-12,src/importexport/mnx/internal/shared/mnxtypesconv.cpp:198,an import or export module: not an analysis consumer
+P-12,src/importexport/mnx/internal/shared/mnxtypesconv.cpp:207,an import or export module: not an analysis consumer
+P-12,src/importexport/musicxml/internal/export/exportmusicxml.cpp:1667,an import or export module: not an analysis consumer
+P-12,src/importexport/musicxml/internal/export/exportmusicxml.cpp:1679,an import or export module: not an analysis consumer
+P-12,src/importexport/musicxml/internal/export/exportmusicxml.cpp:4345,an import or export module: not an analysis consumer
+P-12,src/importexport/musicxml/internal/import/importmusicxmlpass2.cpp:1028,an import or export module: not an analysis consumer
+P-12,src/importexport/musicxml/internal/import/importmusicxmlpass2.cpp:7394,an import or export module: not an analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:205,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:614,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:642,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:695,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:713,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:723,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:872,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:914,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:1005,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:1014,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:1079,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:1134,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:1157,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:1242,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:1265,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notation/internal/notationtuningbridge.cpp:1279,the tuning bridge (intonation write-back): not a harmonic-analysis consumer
+P-12,src/notationscene/qml/MuseScore/NotationScene/pianokeyboard/pianokeyboardcontroller.cpp:156,"the notation scene's piano keyboard view: a user-interface reader, not an analysis consumer"
+P-12,src/notationscene/qml/MuseScore/NotationScene/pianokeyboard/pianokeyboardcontroller.cpp:158,"the notation scene's piano keyboard view: a user-interface reader, not an analysis consumer"
+P-12,src/project/internal/mdlmigrator.cpp:146,the project migrator: not an analysis consumer
+P-13,src/composing/analysis/region/regionanalyzer.cpp:592,"the one non-test caller of the span build: taken only when opts.reachBack.enabled, which is false on production and set true by the batch tool's --reachback-ab mode (batch_analyze.cpp:2646) and by reachback_tests.cpp:91; legacy region path"
+P-13,src/composing/tests/decode_chord_tests.cpp:1560,test code building a span note model: not production
+P-13,src/composing/tests/decode_chord_tests.cpp:1588,test code building a span note model: not production
+P-13,src/composing/tests/decode_chord_tests.cpp:1609,test code building a span note model: not production
+P-13,src/composing/tests/decode_chord_tests.cpp:1676,test code building a span note model: not production
+P-13,src/composing/tests/decode_chord_tests.cpp:1704,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:733,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:783,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:808,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:860,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:862,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:892,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:945,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:974,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:1031,test code building a span note model: not production
+P-13,src/composing/tests/note_model_tests.cpp:1041,test code building a span note model: not production
+P-13,src/composing/tests/slicer_tests.cpp:490,test code building a span note model: not production
+P-13,src/composing/tests/slicer_tests.cpp:519,test code building a span note model: not production
+P-13,src/composing/tests/slicer_tests.cpp:545,test code building a span note model: not production
+P-13,src/composing/tests/slicer_tests.cpp:572,test code building a span note model: not production
+P-13,src/composing/tests/slicer_tests.cpp:597,test code building a span note model: not production
+P-13,src/composing/tests/slicer_tests.cpp:644,test code building a span note model: not production
+P-13,src/composing/tests/slicer_tests.cpp:690,test code building a span note model: not production
+P-13,src/composing/tests/slicer_tests.cpp:692,test code building a span note model: not production
+P-13,src/composing/tests/voiceleading_tests.cpp:566,test code building a span note model: not production
+P-13,src/composing/tests/voiceleading_tests.cpp:586,test code building a span note model: not production
+P-13,src/composing/tests/voiceleading_tests.cpp:606,test code building a span note model: not production
+P-13,src/composing/tests/voiceleading_tests.cpp:626,test code building a span note model: not production
+P-13,src/composing/tests/voiceleading_tests.cpp:644,test code building a span note model: not production
+P-14,src/composing/analysis/chord/chordslicedecoder.cpp:1398,"a gated extend() caller, one of the three production files note_model.h:194-196 names; the comment's list is complete over src/ and the batch tool"
+P-14,src/composing/analysis/chord/chordslicedecoder.cpp:1404,"a gated extend() caller, one of the three production files note_model.h:194-196 names; the comment's list is complete over src/ and the batch tool"
+P-14,src/composing/analysis/region/regionanalyzer.cpp:704,"a gated extend() caller, one of the three production files note_model.h:194-196 names; the comment's list is complete over src/ and the batch tool"
+P-14,src/composing/analysis/voiceleading/textureclassifier.cpp:183,"a gated extend() caller, one of the three production files note_model.h:194-196 names; the comment's list is complete over src/ and the batch tool"
+P-14,src/composing/analysis/voiceleading/textureclassifier.cpp:187,"a gated extend() caller, one of the three production files note_model.h:194-196 names; the comment's list is complete over src/ and the batch tool"
+P-14,src/composing/tests/note_model_tests.cpp:784,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:786,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:812,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:818,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:863,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:865,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:901,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:903,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:907,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:912,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:918,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:924,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:975,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:976,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:1002,test code calling extend(): not production
+P-14,src/composing/tests/note_model_tests.cpp:1003,test code calling extend(): not production
+P-14,src/composing/tests/slicer_tests.cpp:607,test code calling extend(): not production
+P-14,src/composing/tests/slicer_tests.cpp:649,test code calling extend(): not production
+P-14,src/composing/tests/slicer_tests.cpp:693,test code calling extend(): not production
+P-14,src/composing/tests/slicer_tests.cpp:694,test code calling extend(): not production
+P-15,src/composing/analysis/chord/chordslicedecoder.cpp:1336,the chord-slice decoder calling the slicer on its model (legacy-only under reading C)
+P-15,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:199,the phrase-boundary view calling the slicer on a whole-score model built at line 293 (legacy-only)
+P-15,src/composing/analysis/region/regionanalyzer.cpp:634,the region analyzer's first call of the slicer (legacy region path)
+P-15,src/composing/analysis/region/regionanalyzer.cpp:706,"the region analyzer's call after extend(), over a span model, on the reach-back path only (legacy region path)"
+P-15,src/composing/analysis/slicing/slicer.cpp:29,the slicer's own definition (legacy-only)
+P-15,src/composing/tests/decode_chord_tests.cpp:1215,test code calling the slicer: not production
+P-15,src/composing/tests/decode_chord_tests.cpp:1251,test code calling the slicer: not production
+P-15,src/composing/tests/decode_chord_tests.cpp:1286,test code calling the slicer: not production
+P-15,src/composing/tests/decode_chord_tests.cpp:1311,test code calling the slicer: not production
+P-15,src/composing/tests/decode_chord_tests.cpp:1340,test code calling the slicer: not production
+P-15,src/composing/tests/decode_chord_tests.cpp:1417,test code calling the slicer: not production
+P-15,src/composing/tests/decode_chord_tests.cpp:1533,test code calling the slicer: not production
+P-15,src/composing/tests/decode_chord_tests.cpp:1640,test code calling the slicer: not production
+P-15,src/composing/tests/decode_chord_tests.cpp:1700,test code calling the slicer: not production
+P-15,src/composing/tests/decode_keymode_tests.cpp:301,test code calling the slicer: not production
+P-15,src/composing/tests/decode_keymode_tests.cpp:323,test code calling the slicer: not production
+P-15,src/composing/tests/decode_keymode_tests.cpp:343,test code calling the slicer: not production
+P-15,src/composing/tests/decode_keymode_tests.cpp:364,test code calling the slicer: not production
+P-15,src/composing/tests/decode_keymode_tests.cpp:391,test code calling the slicer: not production
+P-15,src/composing/tests/decode_keymode_tests.cpp:424,test code calling the slicer: not production
+P-15,src/composing/tests/decode_keymode_tests.cpp:448,test code calling the slicer: not production
+P-15,src/composing/tests/l3_coverage_tests.cpp:233,test code calling the slicer: not production
+P-15,src/composing/tests/l3_coverage_tests.cpp:259,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:136,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:159,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:182,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:203,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:224,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:265,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:286,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:305,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:317,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:335,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:360,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:382,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:402,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:492,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:493,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:522,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:548,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:573,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:598,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:609,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:645,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:651,test code calling the slicer: not production
+P-15,src/composing/tests/slicer_tests.cpp:698,test code calling the slicer: not production
+P-15,tools/batch_analyze.cpp:2254,the batch tool calling the slicer on a whole-score model (NoteModel::build(score) in the same function): a measurement caller
+P-15,tools/batch_analyze.cpp:2256,the batch tool calling the slicer on a whole-score model (NoteModel::build(score) in the same function): a measurement caller
+P-15,tools/batch_analyze.cpp:2503,the batch tool calling the slicer on a whole-score model (NoteModel::build(score) in the same function): a measurement caller
+P-15,tools/batch_analyze.cpp:2707,the batch tool calling the slicer on a whole-score model (NoteModel::build(score) in the same function): a measurement caller
+P-15,tools/batch_analyze.cpp:3147,the batch tool calling the slicer on a whole-score model (NoteModel::build(score) in the same function): a measurement caller
+P-15,tools/batch_analyze.cpp:3759,the batch tool calling the slicer on a whole-score model (NoteModel::build(score) in the same function): a measurement caller
+P-16,src/composing/analysis/engravingbridge/regiontonecollector.h:190,the declaration whose default 0.25 is the scope hit at line 194
+P-16,src/composing/analysis/engravingbridge/regiontonecollector.h:203,the declaration whose default two-quarter gap is the scope hit at line 207
+P-16,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:280,the definition of detectOnsetSubBoundaries (legacy-only by the adjudication's correction)
+P-16,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:371,the definition of detectBassMovementSubBoundaries (legacy-only by the adjudication's correction)
+P-16,src/composing/analysis/region/regionanalyzer.cpp:1095,"the legacy region path's call of detectOnsetSubBoundaries; it passes opts.onsetBoundaryThreshold, so the default 0.25 is not read here"
+P-16,src/composing/analysis/region/regionanalyzer.cpp:1294,"the legacy region path's call of detectBassMovementSubBoundaries without minGapTicks, so the default two quarters is read here (F-28)"
+P-16,src/composing/tests/engravingbridge_branch_tests.cpp:639,test code calling a sub-boundary detector: not production
+P-16,src/composing/tests/engravingbridge_branch_tests.cpp:641,test code calling a sub-boundary detector: not production
+P-16,src/composing/tests/engravingbridge_branch_tests.cpp:660,test code calling a sub-boundary detector: not production
+P-16,src/composing/tests/engravingbridge_branch_tests.cpp:676,test code calling a sub-boundary detector: not production
+P-16,src/composing/tests/engravingbridge_branch_tests.cpp:678,test code calling a sub-boundary detector: not production
+P-16,src/composing/tests/engravingbridge_branch_tests.cpp:697,test code calling a sub-boundary detector: not production
+P-16,src/notation/internal/notationcomposingbridgehelpers.cpp:211,the notation wrapper's definition (no unit in the settling table; called by no production code)
+P-16,src/notation/internal/notationcomposingbridgehelpers.cpp:217,the notation wrapper forwarding its own threshold to the composing detector
+P-16,src/notation/internal/notationcomposingbridgehelpers.cpp:221,the notation wrapper's definition (no unit in the settling table; called by no production code)
+P-16,src/notation/internal/notationcomposingbridgehelpers.cpp:227,the notation wrapper forwarding its own minGapTicks to the composing detector
+P-16,src/notation/internal/notationcomposingbridgehelpers.h:117,the wrapper's declaration whose default 0.25 is the scope hit at line 121
+P-16,src/notation/internal/notationcomposingbridgehelpers.h:132,the wrapper's declaration whose default two-quarter gap is the scope hit at line 136
+P-16,src/notation/tests/notationimplode_tests.cpp:1721,test code calling a sub-boundary detector: not production
+P-17,src/composing/analysis/region/regionanalyzer.cpp:586,a comment of the region analyzer stating the production default (reach-back off)
+P-17,src/composing/analysis/region/regionanalyzer.cpp:641,a comment of the region analyzer stating the production default (reach-back off)
+P-17,src/composing/tests/reachback_tests.cpp:91,test code turning reach-back on: not production
+P-17,tools/batch_analyze.cpp:2646,"the batch tool's --reachback-ab mode setting reach-back on: a tooling path that builds a span note model and runs the slicer's clip and extend(), against slicer.cpp:78's 'every production/tooling caller builds a whole-score model'; recorded as a hit"
