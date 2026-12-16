@@ -1,0 +1,24 @@
+sample src/composing/analysis/chord/chordslicedecoder.h
+sample src/composing/analysis/chord/keycollectionprobe.h
+sample src/composing/analysis/engravingbridge/phraseboundaryview.cpp
+sample src/composing/analysis/engravingbridge/regiontoneprimitives.cpp
+sample src/composing/analysis/function/functionrelationallabel.h
+sample src/composing/analysis/function/functionresolver.h
+sample src/composing/analysis/function/tonicizationlabeler.cpp
+sample src/composing/analysis/joint/jointfactadapter.cpp
+sample src/composing/analysis/joint/jointweights.cpp
+sample src/composing/analysis/notemodel/note_model.h
+sample src/composing/analysis/param/paramoverride.h
+sample src/composing/analysis/scoreharvest/metricweights.cpp
+sample src/composing/analysis/vocabulary/harmonicvocabulary.h
+sample src/composing/analysis/voiceleading/voiceleadingprofiles.h
+sample src/composing/analysis/voiceleading/voicelinearview.cpp
+sample src/composing/analysis/voiceleading/voicelinearview.h
+sample src/composing/icomposinganalysisconfiguration.h
+sample src/composing/intonation/CMakeLists.txt
+sample src/composing/intonation/tuning_keys.h
+sample src/composing/intonation/tuning_registry.cpp
+handcheck candidates 43
+handcheck src/composing/analysis/chord/chordvoicing.cpp
+handcheck src/composing/analysis/engravingbridge/spellingview.cpp
+handcheck src/composing/analysis/voiceleading/textureclassifier.cpp

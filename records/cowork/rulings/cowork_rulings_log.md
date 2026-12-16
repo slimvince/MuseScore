@@ -3822,3 +3822,86 @@ measured on the clone: both checks stay as at the start.
 standing file's section 3 states.
 
 *Provenance:* the chat of 2026-12-15 from 21:11.
+
+## 2026-12-16, 01:39: the audit's blind passes are carried out by executing sessions (question 1 of the audit's standing-reads surface, A)
+
+The full-form surface `ratification_surfaces/cowork_audit_standing_reads_surface_2026_12_16.md` (landed, not yet in git, blob `e249aa09a9…`), the audit's opening surface under ruling 5 of
+2026-11-27 (the standing file §1 item 9) and the retrospective's §7, delivered in the chat of the session started 01:25
+on 2026-12-16 (`claude-opus-5-5`). It needed no check after it was presented, so it ended with all four of its
+questions (R-3). Question 1: who carries out the blind passes of `cowork_audit_protocol.md` (P5, P8), given that the
+progress file and the standing file, mandatory start reads of every Cowork sitting, name suspects, and that the
+self-check of `CLAUDE.md` reads `DEFECT_TYPES.md`. A, executing sessions (Claude Code, or a fresh session of another
+kind for the second pass) booted from `CLAUDE.md` and their dispatch alone; B, fresh Cowork sittings from a curated boot
+list, the carried items moved out of the two files behind a pointer; C, blinding set aside for this audit. Cowork
+recommended A.
+
+**The user's words:** *"as recommended"* (2026-12-16, 01:39, answering all four questions together).
+
+**What is ruled:** A. Each blind pass is a dispatch to an executing session that boots from `CLAUDE.md` and its dispatch
+alone. Before release, a script cross-checks the dispatch's required reads and its body against every withholding
+requirement (P5, DT-20); the script is checked once against a hand check before it carries load. The open-items detail
+files, the list of what is carried to the audit and `DEFECT_TYPES.md` enter with the second pass, not the first. A
+first-pass session makes its freeze commit before it runs `CLAUDE.md`'s self-check. Cowork sittings write, check and
+adjudicate, with their start reads unchanged.
+
+**Algorithm:** none. How the audit is run and what its sessions read. The method currently decided is the one the
+standing file's section 3 states.
+
+*Provenance:* the chat of 2026-12-16 from 01:25; the surface at blob `e249aa09a9…`, read against the git objects at
+commit `ba72321172`.
+
+## 2026-12-16, 01:39: the per-row verdicts are written by Sonnet first, its error rate measured (question 2 of the audit's standing-reads surface, B)
+
+The same surface (blob `e249aa09a9…`), its question 2, answered in the same message: on which model the executing
+sessions write the verdict for each row of the audit's inventory (P2). A, Opus throughout; B, Sonnet on the first
+portion of the inventory, its error rate measured by P6's random sample verified in depth by Opus, and Opus for the
+remaining rows only if that rate exceeds a threshold declared before the portion is run; C, Codex with Sol 6.2.
+Cowork recommended B.
+
+**The user's words:** *"as recommended"*
+
+**What is ruled:** B. The threshold, and which rows make the first portion, are put on the next surface (how the audit
+is cut and ordered), with the inventory's size, before the portion is run.
+
+**Algorithm:** none. The model of the audit's executing sessions. The method currently decided is the one the standing
+file's section 3 states.
+
+*Provenance:* as the entry above.
+
+## 2026-12-16, 01:39: Claude Code with Sonnet for the audit's mechanical batches, Codex when the user says credits are low (question 3 of the audit's standing-reads surface, A)
+
+The same surface (blob `e249aa09a9…`), its question 3, answered in the same message, answering the retrospective's §5
+item 6: which of the audit's mechanical batches go to Codex with Sol 6.2. A, Claude Code with Sonnet by default, Codex
+for a batch that makes no commit once the user says Claude credits are low; B, Codex by default for every batch that
+makes no commit. Cowork recommended A.
+
+**The user's words:** *"as recommended"*
+
+**What is ruled:** A. A batch done by Codex is an untrusted draft, landed and committed by Claude Code and checked at
+the files (the standing file §1 items 2 and 23). The user may switch any batch to Codex at any time.
+
+**Algorithm:** none. The routing of mechanical work. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* as the entry above.
+
+## 2026-12-16, 01:39: five recorded lessons become rules of how the audit is run; DT-17 and DT-22 stay catalog signatures (question 4 of the audit's standing-reads surface, B)
+
+The same surface (blob `e249aa09a9…`), its question 4, answered in the same message, answering the retrospective's §5
+item 1 and the pending rows of `PHASE_CONSTRAINTS_AND_STOP_RULES.md` §3: which of DT-17, DT-20, DT-21, DT-22, DT-26,
+C31's half (a) and C40's method half become constraints or stop rules of the audit. A, all seven; B, all but DT-17 and
+DT-22, which name defect types and would hand the blind first pass a portion of the catalog P8 withholds, P3 covering
+them in that pass; C, none now. Cowork recommended B.
+
+**The user's words:** *"as recommended"*
+
+**What is ruled:** B. DT-20, DT-21, DT-26, C31's half (a) and C40's method half become constraints or stop rules of the
+audit, each stated without its recorded instances. DT-17 and DT-22 stay catalog signatures for the second pass (P8).
+C45's reading three stays pending until tuning; the other DT rows are recorded as absorbed through the self-check. The
+wordings are not adopted here: they go to the user with the edit list that writes them into
+`PHASE_CONSTRAINTS_AND_STOP_RULES.md` §2 (the standing file §2 item 5).
+
+**Algorithm:** none. Rules of how the audit is run. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* as the entry above.
