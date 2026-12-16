@@ -1,0 +1,234 @@
+unit	tag	charters	reason
+F:src/composing/analysis/chord/chordanalyzer.h:103:templateIntervalMask	L2		L2 chord templates: interval bitmask derived from kTemplateIntervals for Gate R
+F:src/composing/analysis/chord/chordanalyzer.h:116:makeTemplateMasks	L2		L2 chord templates: builds the per-template interval mask table
+F:src/composing/analysis/chord/chordanalyzer.h:130:normalizeMergedBassTone	L2		L2 chord-tone input: marks the lowest ChordAnalysisTone as isBass
+F:src/composing/analysis/chord/chordanalyzer.h:149:mergeChordAnalysisTones	L2		L2 chord-tone input: merges ChordAnalysisTone by pitch class (weight, duration, tpc, isBass)
+F:src/composing/analysis/chord/chordanalyzer.h:186:bassToneFromTones	L2		L2 chord-tone input: finds the lowest tone flagged isBass
+F:src/composing/analysis/chord/chordanalyzer.h:202:isDiatonicStep	L2		L2: pitch-class interval of 1 or 2 semitones test used in chord scoring
+F:src/composing/analysis/chord/chordanalyzer.h:232:hasExtension	L2		L2 chord identity: tests an Extension flag in the extensions bitmask
+F:src/composing/analysis/chord/chordanalyzer.h:237:hasAnyNinth	L2		L2 chord identity: tests flat, natural or sharp ninth flags
+F:src/composing/analysis/chord/chordanalyzer.h:244:hasAnyThirteenth	L2		L2 chord identity: tests flat, natural or sharp thirteenth flags
+F:src/composing/analysis/chord/chordanalyzer.h:251:setExtension	L2		L2 chord identity: sets an Extension flag in the bitmask
+F:src/composing/analysis/chord/chordanalyzer.h:483:advanceTemporalContext	L2		L2 decision context: advances ChordTemporalContext (previous root, bass, quality, recent roots) after a region's chord is chosen
+F:src/composing/analysis/chord/chordanalyzer.h:513:advanceTemporalContext	L2		L2 decision context: ChordIdentity overload forwarding root, bass, quality to the temporal context advance
+F:src/composing/analysis/chord/chordanalyzer.h:552:advanceTemporalContext	L2		L2 decision context: advances temporal context and sets predecessor-confidence fields from PostScoringGateContext rawCandidates, pcWeight
+F:src/composing/analysis/chord/chordanalyzer.h:598:computeRawFanoutSummary	L2		L2 rivals: counts raw candidates above threshold and distinct roots from PostScoringGateContext
+F:src/composing/analysis/chord/chordanalyzer.h:740:inferNextRootPc	L2		L2: runs analyzeChord, applyIter8691Pedal and applyPostScoringGates to read the root of a neighbouring region
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:222:changeRatio	voice-leading		Voice-leading: the local-change ratio |a-b|/(a+b) used in the per-voice local-change profiles.
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:231:localChangeProfile	voice-leading		Voice-leading Publishes: per-voice local-change profile of a value sequence (value times left and right change ratios).
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:243:maxNormalizeInPlace	voice-leading		Voice-leading: max-normalizes a local-change profile to [0,1].
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:257:pickPeaks	voice-leading		Voice-leading: picks phrase-boundary peaks from a strength profile (local maximum above mean plus k standard deviations).
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:285:computePhraseBoundaryProfile	mixed	voice-leading,L1	Voice-leading: per-voice gap, inter-onset and pitch local-change profiles, texture sum, peak picking; also adds the notated-marker ticks of collectMarkerTicks (L1 boundary evidence) as spikes.
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:461:phraseBoundaryTicks	voice-leading		Voice-leading: returns the picked phrase-boundary ticks of computePhraseBoundaryProfile.
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:61:isEligible	voice-leading		Voice-leading: selects the notes (plays, visible, staffEligible) that form the notated voices the per-voice phrase profiles are computed over.
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:70:collectVoiceLines	voice-leading		Voice-leading: groups eligible notes per (staff, voice) and folds chords to one monophonic line event, the input of the per-voice profiles.
+F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:98:collectMarkerTicks	L1		L1 Publishes: notated boundary evidence: reads fermata, tempo text, breath, key-signature change, double/final/repeat barlines, ritardando spanners and all-voice-rest slices (changePointSlices).
+F:src/composing/analysis/engravingbridge/regiontonecollector.h:73:isChordTrackStaff	L0		L0 input contract: reads the part name and instrument track name from the score's objects to say whether a staff is the chord-track staff.
+F:src/composing/analysis/engravingbridge/regiontonecollector.h:92:staffIsEligible	L0		L0 input contract: reads staff show flag, instrument useDrumset and chord-track status from the score to say whether a staff's notes enter the analysis.
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:102:buildTones	L1		L1 lowest sounding pitch: turns sounding notes into ChordAnalysisTone with pitch, tpc and isBass set on the lowest pitch.
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:124:collectPitchContext	mixed	L0,L2	Walks ChordRest segments reading notes from the score (L0), and forms the weighted pitch evidence (beat weight, time decay, lookahead, bass flag) that key/mode scoring consumes (L2).
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:210:beatWeightForOnsetTick	L1		L1 metric strength class: looks up the beat type at an onset tick (beatTypeForOnsetTick) and maps it to a prefs-weighted value.
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:218:pitchContextOverSpan	L2		Builds the weighted pitch evidence for the tonality scoring from NoteModel overlap: duration, time decay, lookahead halving, beat weight and per-onset bass flag into PitchContext.
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:280:detectOnsetSubBoundaries	L2		Decides sub-boundaries inside a region by Jaccard distance between consecutive onset pitch-class sets against a threshold with a minimum gap: a segmentation decision, reading notes from segments.
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:371:detectBassMovementSubBoundaries	L2		Decides sub-boundaries inside a region where the lowest pitch class changes from the last accepted boundary after a minimum gap: a segmentation decision, reading notes from segments.
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:452:findTemporalContext	L2		Cold-analyzes the neighboring sounding chords with ChordAnalyzer and gates, and fills previous/next root, quality, bass and stepwise-bass flags: chord readings against a key.
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:47:soundingAt	L1		L1 Publishes: the sounding set at a tick, from NoteModel::overlapping filtered by plays, visible, staffEligible, non-grace; orders anchor-onset notes then sustained ones.
+F:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:91:collectSoundingAt	L1		L1 sounding set: builds NoteModel from the score and delegates to soundingAt at the anchor segment's tick.
+F:src/composing/analysis/harmony/harmonicsegmenter.cpp:162:collectNoteChangeTicks	L1		L1 Publishes: change points; every onset and every release of an eligible note (tie-aware), sorted and deduplicated, with mid-tuplet ticks snapped to the tuplet start.
+F:src/composing/analysis/harmony/harmonicsegmenter.cpp:333:fillGap	L2		L2 segmentation and chord scoring: promotes candidate regions in a gap by analyzeChord scores with anchor neighbours as context, post-scoring gates, distinctness from neighbours, then re-scores promoted regions.
+F:src/composing/analysis/harmony/harmonicsegmenter.cpp:576:greedyExpandSegmentation	L2		L2 segmentation: builds candidate regions from change ticks, places anchors by analyzeChord winner score and thresholds, fills gaps, synthesizes head and tail regions with a tonic prior; returns placed regions.
+F:src/composing/analysis/harmony/harmonicsegmenter.cpp:63:qualityToString	write-back		Formats a ChordQuality enum value as text (Major, Minor, HalfDiminished...) for the placed region's quality string; formatting a published fact as text, not computing it.
+F:src/composing/analysis/harmony/harmonicsegmenter.cpp:81:isOnBeat	L1		L1 Publishes: metric strength; tests whether a tick lies on a quarter-note beat of its measure (tick2measure, offset % DIVISION).
+F:src/composing/analysis/harmony/harmonicsegmenter.cpp:93:countParticipatingStaves	L1		L1 sounding set: counts eligible staves with a playing, visible, non-grace note sounding in [startTick,endTick), walking ChordRest segments, voices and notes of the Score.
+F:src/composing/analysis/harmony/harmonicsegmenter.cpp:940:placedRegionsToTicks	L2		L2 segmentation: converts placed regions of round 1 or later into a sorted, deduplicated list of boundary ticks.
+F:src/composing/analysis/joint/jointdecoder.cpp:153:overlapPcs	L1		L1 Publishes: the slice content; pitch classes of notes sounding over an event span from liveNotes
+F:src/composing/analysis/joint/jointdecoder.cpp:169:approachWindowPcs	L1		L1 notated/local cadence cue input: pitch classes sounding in the four beats before an event, from liveNotes
+F:src/composing/analysis/joint/jointdecoder.cpp:187:chromaticRootPc	L2		L2 chord: root of a chromatic class (AugSixth, Neapolitan) from frameworkAndRoot and the fw tonic
+F:src/composing/analysis/joint/jointdecoder.cpp:205:get	L2		L2 chord: ChordCache::get computes and caches member pcs, factors and root of a class under a key (memberPcs, chordFactorPcs)
+F:src/composing/analysis/joint/jointdecoder.cpp:226:Vocabulary	L2		L2 chord: builds the vocabulary of inversion-free chord classes from table keys, plus the Neapolitan completion
+F:src/composing/analysis/joint/jointdecoder.cpp:269:find	L2		L2 chord: Vocabulary::find looks up a chord class by its key
+F:src/composing/analysis/joint/jointdecoder.cpp:283:segmentFeatures	L2		L2 scoring of candidate readings: emission, spelling, bass, missing-factor and boundary log-probabilities of a segment under a chord class and key via the adapter
+F:src/composing/analysis/joint/jointdecoder.cpp:337:weightedContent	L2		L2 scoring: weighted sum of the content features with the weight vector (emission, spelling, bass, boundary)
+F:src/composing/analysis/joint/jointdecoder.cpp:356:cadenceFired	L2		L2 scoring: four cadence features (leading tone, tritone pair, dominant-tonic bass, fermata) toward a candidate tonic at a boundary, feeding the cadence factor of the decode
+F:src/composing/analysis/joint/jointdecoder.cpp:398:candidateKeys	L2		L2 tonality: top-K candidate keys by onset-pc overlap with the key collection, keeping the signature key
+F:src/composing/analysis/joint/jointdecoder.cpp:423:candidateStates	L2		L2 candidate readings: (key, chord class) states for a segment filtered by root present, member overlap and fit
+F:src/composing/analysis/joint/jointdecoder.cpp:458:segmentContentScore	L2		L2 scoring: weighted content score of one candidate reading for a segment, from segmentFeatures and weightedContent
+F:src/composing/analysis/joint/jointdecoder.cpp:466:computePosteriorSlice	L2		L2 rivals with their mass: re-scores each committed segment under every candidate key and every vocabulary class, giving key-axis and chord-axis score lists
+F:src/composing/analysis/joint/jointdecoder.cpp:49:popcount	L2		L2 candidate generation helper: counts set bits of a pitch-class mask for the overlap tests in candidateKeys and candidateStates
+F:src/composing/analysis/joint/jointdecoder.cpp:537:decodePiece	L2		L2 segmentation, tonality and chord: the exact semi-Markov Viterbi over segments with key and chord transitions, entry prior, cadence factor, tie-break and backtrack to segments
+F:src/composing/analysis/joint/jointdecoder.cpp:59:stateEnc	L2		L2 decode state key: encodes (tonic, mode, class key) as a string for the Viterbi tables and caches
+F:src/composing/analysis/joint/jointdecoder.cpp:64:keyEnc	L2		L2 decode state key: encodes (tonic, mode) as a string for per-key best tables
+F:src/composing/analysis/joint/jointdecoder.cpp:69:keyString	L2		L2 tonality label: spells a decoded key as pc key name plus maj/min via pcKeyName
+F:src/composing/analysis/joint/jointdecoder.cpp:74:eventBassPc	L1		L1 Publishes: the lowest sounding pitch; returns the pitch class of the lowest-midi onset note of an event
+F:src/composing/analysis/joint/jointdecoder.cpp:894:loadPiecesFromNoteEvents	measurement		Measurement: reads the committed note_events.json corpus file into prepared Pieces (JSON parse of events and notes); a corpus loader, not a score reader
+F:src/composing/analysis/joint/jointdecoder.cpp:93:prepare	L1		L1 Publishes: slices and lowest pitch; assigns notes to events, per-event bass pc and onset pcs, live-note list, and fermata context per event
+F:src/composing/analysis/joint/jointdecoder.h:103:ordered	L2		L2 chord: Vocabulary accessor returning the ordered chord classes
+F:src/composing/analysis/joint/jointfactadapter.cpp:114:beatDurTicks	L1		L1 metric structure: beat unit length in ticks from the time signature (compound vs simple)
+F:src/composing/analysis/joint/jointfactadapter.cpp:130:buildGrid	mixed	L0,L1	L0 reads measure time signatures, pickup and score end from the Score; L1 builds the metrical grid of downbeats and beat units
+F:src/composing/analysis/joint/jointfactadapter.cpp:191:gridIndexOf	L1		L1 metric structure: binary search of the metrical measure holding a tick
+F:src/composing/analysis/joint/jointfactadapter.cpp:205:measureNumberOf	L1		L1 metric structure: metrical measure number of a tick via the grid
+F:src/composing/analysis/joint/jointfactadapter.cpp:212:notePaddedBeat	L1		L1 metric structure: beat of a note onset in the beat unit, padded for the leading pickup
+F:src/composing/analysis/joint/jointfactadapter.cpp:239:buildEventMeasMap	mixed	L0,L1	L0 walks the Score's measures for start ticks; L1 builds the start-tick to measure-number map used for event measure and beat
+F:src/composing/analysis/joint/jointfactadapter.cpp:256:eventMeasureBeat	L1		L1 metric structure: measure number and beat of an event start from the event measure map
+F:src/composing/analysis/joint/jointfactadapter.cpp:279:melodic	voice-leading		Voice-leading: per-voice step, leap or none motion of a note against the temporally adjacent same-part note
+F:src/composing/analysis/joint/jointfactadapter.cpp:323:buildAdapterFacts	mixed	L0,L1,voice-leading	L0 reads meter, initial key signature and mode, staff-to-part from the Score; L1 builds notes from notatedNotes, metric class and the event slice lattice; voice-leading sets approach/departure motion via melodic
+F:src/composing/analysis/joint/jointfactadapter.cpp:60:round4	L1		L1 metric helper: rounds a beat position to four decimals for the metric class
+F:src/composing/analysis/joint/jointfactadapter.cpp:67:beatClass	L1		L1 Publishes: the metric strength class; maps a beat position and quarter count to downbeat, mid strong, other tactus or sub tactus
+F:src/composing/analysis/joint/jointprimitives.cpp:110:chordRoot	L2		L2 chord (degree, quality) read against the tonality: chord root pitch class from degree base, quality, tonic and mode
+F:src/composing/analysis/joint/jointprimitives.cpp:128:splitByPipe	L2		String helper splitting a label class key on ' | ', used on L2 chord-label keys by familyKeyOf
+F:src/composing/analysis/joint/jointprimitives.cpp:147:familyKeyOf	L2		L2 chord label pooling: derives the chord-family key (triad or seventh) from an inversion-free label key
+F:src/composing/analysis/joint/jointprimitives.cpp:159:startsWith	L2		String prefix test used by the back-off parent functions on L2 chord-label keys and spelling cells
+F:src/composing/analysis/joint/jointprimitives.cpp:164:pcToFifths	L2		L2 tonality: pitch class to signed circle-of-fifths position, used by collectionFifths for key arithmetic
+F:src/composing/analysis/joint/jointprimitives.cpp:170:pcKeyName	L2		L2 tonality: pitch class to canonical key name, the source of the decoder's key string (the chord-symbol renderer also reads it)
+F:src/composing/analysis/joint/jointprimitives.cpp:177:frameworkAndRoot	L2		L2 chord against tonality: the tonicized framework (applied target) a label class is read in, and its chord root
+F:src/composing/analysis/joint/jointprimitives.cpp:238:memberPcs	L2		L2 chord-tone content: the pitch-class set of a label class's chord members, from the framework and quality templates
+F:src/composing/analysis/joint/jointprimitives.cpp:263:chordFactorPcs	L2		L2 chord-tone content: ordered root, third, fifth, seventh factors with their pitch classes for a label class
+F:src/composing/analysis/joint/jointprimitives.cpp:279:noteCategory	L2		L2 chord-tone assignment: classifies a pitch class as member, within the key's collection, or outside
+F:src/composing/analysis/joint/jointprimitives.cpp:310:intervalLof	L3		L3 chord symbol root (spelled): canonical line-of-fifths spelling of a tertian chord-factor interval
+F:src/composing/analysis/joint/jointprimitives.cpp:330:degreeLofOffset	L3		L3 chord symbol root (spelled): line-of-fifths offset of a scale degree with accidentals in the mode's scale
+F:src/composing/analysis/joint/jointprimitives.cpp:346:frameworkTonicLof	L3		L3 chord symbol root (spelled): line-of-fifths of the key or applied-target tonic a chord is read in
+F:src/composing/analysis/joint/jointprimitives.cpp:380:keySignatureFifths	L3		L3 key spelling: maps tonic and mode to key-signature fifths, nearest a reference, as the basis of the spelled chord root
+F:src/composing/analysis/joint/jointprimitives.cpp:388:rootSpellingLof	L3		L3 chord symbol: spelled root (line of fifths) derived from the decided key and degree/class, including chromatic classes
+F:src/composing/analysis/joint/jointprimitives.cpp:412:factorSpellingLof	L3		L3 chord symbol: spelling of a chord factor from the root's line-of-fifths and the tertian interval
+F:src/composing/analysis/joint/jointprimitives.cpp:422:keyCollectionMask	L2		L2 tonality: the key's diatonic collection (major scale, minor with raised 6th and 7th) as a pitch-class mask
+F:src/composing/analysis/joint/jointprimitives.cpp:441:spellingBin	L2		L2 scoring tables: bins a notated spelling's offset from the tonic (diatonic, raised, chromatic) as a table key
+F:src/composing/analysis/joint/jointprimitives.cpp:461:spellingParent	L2		L2 scoring tables: back-off parent of a spelling table cell (CLASS:diatonic, CLASS:raised, BASE)
+F:src/composing/analysis/joint/jointprimitives.cpp:479:emitDisplay	L2		L2 scoring tables: display key of the emission covariates metric class, approach, departure and tied
+F:src/composing/analysis/joint/jointprimitives.cpp:47:degreeNum	L2		L2 chord (degree): Roman numeral to degree number, used to read a label class's degree and target
+F:src/composing/analysis/joint/jointprimitives.cpp:484:emitContextChain	L2		L2 scoring tables: back-off chain of emission keys over the covariates metric class, approach, departure, tied
+F:src/composing/analysis/joint/jointprimitives.cpp:494:collectionFifths	L2		L2 tonality: circle-of-fifths position of a key's collection (relative major for minor)
+F:src/composing/analysis/joint/jointprimitives.cpp:500:foldFifthsDiff	L2		L2 tonality: folds a circle-of-fifths difference to the range -5..6, used for key-change distance
+F:src/composing/analysis/joint/jointprimitives.cpp:506:cofDistance	L2		L2 tonality: circle-of-fifths distance between two pitch classes, used for key-change scoring
+F:src/composing/analysis/joint/jointprimitives.cpp:514:keyChangeKind	L2		L2 tonality: classifies a change between two keys as parallel, relative or other
+F:src/composing/analysis/joint/jointprimitives.cpp:528:t1CtxChain	L2		L2 scoring tables: back-off chain of chord-transition table keys from a label class to inversion-free, family and BASE
+F:src/composing/analysis/joint/jointprimitives.cpp:536:t4CtxChain	L2		L2 scoring tables: back-off chain of table keys over degree, quality and mode
+F:src/composing/analysis/joint/jointprimitives.cpp:543:t1OutcomeParent	L2		L2 scoring tables: pooled parent of a chord-transition outcome node (inversion-free, family, BASE)
+F:src/composing/analysis/joint/jointprimitives.cpp:565:t3EntryParent	L2		L2 scoring tables: pooled parent of an entry node (inversion-free pool, BASE)
+F:src/composing/analysis/joint/jointprimitives.cpp:580:appliedRelParent	L2		L2 scoring tables: pooled parent of an applied-chord relation cell (resolve cells)
+F:src/composing/analysis/joint/jointprimitives.cpp:598:relationCell	L2		L2 applied target: relation of a continuation chord to an applied chord's target (resolves or elsewhere)
+F:src/composing/analysis/joint/jointprimitives.cpp:61:qualTemplates	L2		L2 chord (quality): table of chord-quality interval templates (Maj, Dom7, Dim7 ...) giving the chord members of a label class
+F:src/composing/analysis/joint/jointprimitives.cpp:72:isDimQuality	L2		L2 chord (quality): tests whether a quality is of the diminished family, used to place the chord root in minor
+F:src/composing/analysis/joint/jointprimitives.cpp:77:maskOf	L2		L2 chord-member sets: builds a 12-bit pitch-class mask from pitch classes, used for chord members and collections
+F:src/composing/analysis/joint/jointprimitives.cpp:87:majRelColl	L2		L2 tonality: major diatonic collection as tonic-relative pitch-class mask, used to categorize notes against a key
+F:src/composing/analysis/joint/jointprimitives.cpp:88:minRelColl	L2		L2 tonality: minor collection (natural plus raised 6th and 7th) as tonic-relative mask, used to categorize notes against a key
+F:src/composing/analysis/joint/jointprimitives.cpp:90:pythonMod	L2		Arithmetic helper (non-negative modulo) used by the key-distance functions foldFifthsDiff and cofDistance that serve L2 tonality tables
+F:src/composing/analysis/joint/jointprimitives.cpp:93:splitDegree	L2		L2 chord (degree): splits a degree string into accidentals and degree number, used by chordRoot and rootSpellingLof
+F:src/composing/analysis/joint/jointprimitives.h:176:keyStr	L2		L2 scoring tables: key string of a back-off node (class key or pooled string)
+F:src/composing/analysis/joint/jointprimitives.h:177:ofClass	L2		L2 scoring tables: constructs a back-off node from a label class
+F:src/composing/analysis/joint/jointprimitives.h:178:ofStr	L2		L2 scoring tables: constructs a back-off node from a pooled-bucket string
+F:src/composing/analysis/joint/jointprimitives.h:66:neumaierSum	L2		Compensated summation used by the joint decoder's scoring sums (weighted content, emission floor) that decide L2 readings
+F:src/composing/analysis/joint/jointrender.cpp:34:jointOursQuality	measurement		Maps joint chord quality to the coarse quality string the grading comparison reads (kMap Major/Minor/Diminished...): a grading convention
+F:src/composing/analysis/joint/jointrender.cpp:49:jointChordSymbol	L3		L3 Publishes: chord symbol, root pc name (pcKeyName) plus class quality
+F:src/composing/analysis/joint/jointrender.cpp:59:jointRenderRn	L3		L3 Publishes: Roman numeral with degree case, quality sigil, figured-bass figure from bassRole and hasSeventh, applied target
+F:src/composing/analysis/key/keyresolver.cpp:107:partialSignatureCorrection	L2		Decides whether the notated signature is one accidental short by a duration-weighted pitch-class histogram with a pervasiveness floor and a dominance ratio, and returns the corrected fifths.
+F:src/composing/analysis/key/keyresolver.cpp:195:promoteWinnerInPlace	L2		Reorders ranked key/mode candidates so the one matching a predicate is first; the rank decision of the tonality reading.
+F:src/composing/analysis/key/keyresolver.cpp:206:resolveKeySignatureContext	mixed	L0,L2	Reads the key signature event at a tick and maps its KeyMode to a declared mode (L0), then applies the declared-gated partial-signature correction to get corrected fifths (L2).
+F:src/composing/analysis/key/keyresolver.cpp:255:resolveKeyAndModeRanked	L2		Resolves tonic and mode at a tick: collects pitch context, runs KeyModeAnalyzer with growing lookahead, falls back on sparse pitch classes, and applies hysteresis against the previous result.
+F:src/composing/analysis/key/keyresolver.cpp:55:fallbackResult	L2		Builds a one-element key/mode result (notated fifths, declared or Ionian mode, tonic pc, score, confidence) for the sparse-evidence path of the tonality reading.
+F:src/composing/analysis/key/keyresolver.cpp:71:ionianScaleSet	L2		Computes the pitch-class membership set of a major scale from key-signature fifths, a tonality helper for the signature correction.
+F:src/composing/analysis/region/regionanalyzer.cpp:118:coalesceShortSameRootRuns	L2		L2 segmentation: merges runs of short contiguous regions sharing a root into one region, keeping the longest member's chord identity, merging tones and recomputing the bass.
+F:src/composing/analysis/region/regionanalyzer.cpp:211:tryCollapseSameChordRegion	L2		L2 segmentation: merges a candidate into the previous region when adjacent with the same root and quality, extending the end, merging tones and recomputing the bass.
+F:src/composing/analysis/region/regionanalyzer.cpp:241:absorbShortRegions	L2		L2 segmentation: absorbs every region shorter than the minimum duration into its predecessor by extending the predecessor's end tick.
+F:src/composing/analysis/region/regionanalyzer.cpp:276:inheritRegionKeyContext	L2		L2 tonality: copies a parent region's key result, key alternatives and key confidence to a sub-region.
+F:src/composing/analysis/region/regionanalyzer.cpp:286:backfillNextRootPc	L2		L2 chord applied target: sets each region's chordResult.function.nextRootPc from the next region's root pitch class.
+F:src/composing/analysis/region/regionanalyzer.cpp:307:restampBassMinorSeventhAfterMerge	L2		L2 chord reading: adds the MinorSeventh extension to a major or minor chord whose bass is a minor seventh above the root, when the bass pitch class's tone weight exceeds the extension threshold.
+F:src/composing/analysis/region/regionanalyzer.cpp:338:denseBoundaryTicks	L1		L1 Publishes: change points; a boundary at each ChordRest segment where the sounding pitch-class set changes, read through soundingAt over the note model.
+F:src/composing/analysis/region/regionanalyzer.cpp:398:applyJointKeyWiring	L2		L2 tonality: re-resolves ranked local keys per region, builds joint-key inputs (chord, tones, phrase ends, notated fifths), calls decideJointKey and overrides each region's key, alternatives and confidence.
+F:src/composing/analysis/region/regionanalyzer.cpp:561:analyzeRegions	mixed	L0,L1,L2	Orchestrator: builds the note model (L0), slices by changePointSlices and dense or segmenter boundaries (L1), then key sequence decode, chord analysis, sub-boundary passes, merging and joint key (L2).
+F:src/composing/analysis/region/regionanalyzer.cpp:679:sameKey	L2		L2 tonality: member of the reach-back lead-key struct comparing two keys by tonic and mode, used to detect convergence of the leading-edge key.
+F:src/composing/analysis/region/regionanalyzer.cpp:74:makeChordPathNode	L2		L2 chord decision: builds a chord-path node from the committed winner, its alternatives and the raw candidate winner score and margin (rivals with mass).
+F:src/composing/analysis/region/regionanalyzer.cpp:94:measureTicksBefore	L0		L0 notated record: reads the length in ticks of the measure before a tick from the score's measures (tick2measure, ticks()), defaulting to a 4/4 measure.
+F:src/composing/analysis/scoreharvest/metricweights.cpp:105:regionMetricWeightForOnsetTick	L2		L2 weights: metric weight at an onset tick, regionMetricWeightForBeatType of beatTypeForOnsetTick.
+F:src/composing/analysis/scoreharvest/metricweights.cpp:110:timeDecay	L2		L2 weights: exponential time-decay weight (decayRate to the beatsAgo/beatsPerUnit power) of the windowed pitch evidence for key reading.
+F:src/composing/analysis/scoreharvest/metricweights.cpp:115:distinctPitchClasses	L2		L2: counts distinct pitch classes in a KeyModeAnalyzer::PitchContext vector, evidence for the key judgment.
+F:src/composing/analysis/scoreharvest/metricweights.cpp:131:buildPedalWindowIndex	L1		L1 Publishes: PEDAL-HELD attribute source: sustain-pedal spans (Pedal spanners, sostenuto and soft skipped) per eligible staff with start and end ticks.
+F:src/composing/analysis/scoreharvest/metricweights.cpp:39:beatTypeToWeight	L2		L2 weights: maps BeatType to the beatWeight* preference weights (KeyModeAnalyzerPreferences) used in key/mode scoring.
+F:src/composing/analysis/scoreharvest/metricweights.cpp:55:safeBeatType	L1		L1 Publishes: metric strength class: BeatType of a segment from the measure time signature (rtick2beatType).
+F:src/composing/analysis/scoreharvest/metricweights.cpp:73:regionMetricWeightForBeatType	L2		L2 weights: fixed metric weights (1.0, 0.85, 0.75, 0.5) per BeatType that region and chord-tone judgment weigh by.
+F:src/composing/analysis/scoreharvest/metricweights.cpp:86:beatTypeForOnsetTick	L1		L1 Publishes: metric strength class of an onset tick via tick2measure and rtick2beatType.
+F:src/composing/analysis/section/sectionanalyzer.cpp:113:stabilizeHarmonicRegionsForDisplay	L2		L2: smooths one-region key islands, then sets chord degree (diatonicDegreeForRootPc), key tonic, mode, diatonicToKey and sparse chord quality refinement per region.
+F:src/composing/analysis/section/sectionanalyzer.cpp:197:analyzeSection	mixed	L1,L2,L3	Converts HarmonicRegion to AnalyzedRegion, fills gaps by chord inference (analyzeChord, gates, inferSparseGapChord: L2), weightedPcView tones (L1), stabilization, groupKeyAreas key areas (L3).
+F:src/composing/analysis/section/sectionanalyzer.cpp:772:groupKeyAreas	L3		L3 Publishes: key areas: groups regions into KeyArea by key change (fifths, mode) when assertively exposed and stamps keyAreaId.
+F:src/composing/analysis/section/sectionanalyzer.cpp:87:legacyKeyExposureBucket	L2		L2: buckets a region key-reading confidence (normalizedConfidence) into below-tentative, tentative and assertive by thresholds.
+F:src/composing/analysis/section/sectionanalyzer.cpp:98:distinctPitchClassCount	L2		L2: counts distinct pitch classes among ChordAnalysisTone, evidence for chord reading of a region.
+F:src/composing/analysis/section/sectionrecordadapter.cpp:109:qualityFromOursString	L2		L2: chord quality: maps the joint coarse quality string to the ChordQuality enum.
+F:src/composing/analysis/section/sectionrecordadapter.cpp:136:seventhExtensionFromJointQuality	L2		L2: chord quality: sets the seventh extension bits from the record's fine class quality string.
+F:src/composing/analysis/section/sectionrecordadapter.cpp:149:twoModeOf	L2		L2: tonality: maps the record's isMajor to Ionian or Aeolian.
+F:src/composing/analysis/section/sectionrecordadapter.cpp:159:keyAxisGap	L2		L2: rivals with mass: gap between the committed key score and the best other key score on the slice's keyAxis.
+F:src/composing/analysis/section/sectionrecordadapter.cpp:183:recordAlternatives	L2		L2: rivals with mass: builds the alternative chord readings from the chord-axis labels and scores (root, spelling, quality, degree, diatonicToKey) ranked by score.
+F:src/composing/analysis/section/sectionrecordadapter.cpp:235:chordResultFromRecordSegment	L2		L2: chord: converts a committed record segment to ChordAnalysisResult (root, bass, spelling, quality, seventh, degree, key tonic and mode).
+F:src/composing/analysis/section/sectionrecordadapter.cpp:272:regionFromRecordSegment	L2		L2: builds an AnalyzedRegion from a record segment and slice: chord reading, two-mode key, key-axis gap as confidence, exposure bucket and chord alternatives.
+F:src/composing/analysis/section/sectionrecordadapter.cpp:310:analyzeSectionFromRecord	mixed	L1,L2,L3	Maps each record segment to a region (L2), re-collects tones by weightedPcView over NoteModel (L1), then groupKeyAreas for key areas (L3).
+F:src/composing/analysis/section/sectionrecordadapter.cpp:90:recordFunctionDegree	L2		L2: chord degree: maps the record's published degreeBase and applied target to a 0-based diatonic degree index, -1 when altered or applied.
+F:src/composing/analyzed_section.h:62:appendCappedAlternatives	L2		L2 rivals: projects the first cap ranked alternatives of the carry (ChordAnalysisResult) onto an output list
+S:src/composing/analysis/chord/chordanalyzer.h	mixed	L2,write-back	L2 scorer declarations (kTemplateIntervals, Extension flags, IChordAnalyzer, PostScoringGateContext, gates, buildChordResult); write-back: ChordSymbolFormatter formatSymbol/formatRomanNumeral/formatNashvilleNumber, closePositionVoicing decl
+S:src/composing/analysis/engravingbridge/phraseboundaryview.cpp	voice-leading		Voice-leading Publishes: per-voice phrase boundaries; file scope holds includes, the NoteModel/NoteEvent usings and the VoiceEvent struct (one collapsed line event per voice).
+S:src/composing/analysis/engravingbridge/phraseboundaryview.h	voice-leading		Voice-leading: include lines, forward declaration of Score, the pure-helper and primitive declarations (localChangeProfile, pickPeaks, computePhraseBoundaryProfile, phraseBoundaryTicks).
+S:src/composing/analysis/engravingbridge/regiontonecollector.h	mixed	L0,L1,L2	Includes and declarations of the score-walking helpers: SoundingNote, soundingAt and buildTones (L1 sounding set), weightedPcView and collectPitchContext (L2 evidence), sub-boundary detectors, findTemporalContext (L2), staff-eligibility reads (L0).
+S:src/composing/analysis/engravingbridge/regiontoneprimitives.cpp	mixed	L0,L1,L2	Includes of engraving dom (chord, measure, note, segment, sig), analysisutils, chordanalyzer, metricweights; namespace alias shv and using isDiatonicStep serve the sounding-set, beat-weight and temporal-context functions of this file.
+S:src/composing/analysis/harmony/harmonicsegmenter.cpp	L2		L2 segmentation: includes of the chord analyzer's analysisutils, engraving DOM headers, using-declarations and the anonymous namespace that serve the greedy-expand segmentation and its helpers.
+S:src/composing/analysis/joint/jointdecoder.cpp	L2		L2 Scoring/decoding: file-scope constants (key prune K, mc/mv name tables, start marker), includes, and the loader's json/fstream includes; all serve the semi-Markov decode
+S:src/composing/analysis/joint/jointdecoder.h	L2		L2: include lines, include guard, and the declarations of ChordCache, chromaticRootPc, Vocabulary, computePosteriorSlice, segmentContentScore, decodePiece, loadPiecesFromNoteEvents for the decoder
+S:src/composing/analysis/joint/jointfactadapter.cpp	L1		L1: includes of the note model and engraving structure headers, the 480 tick constant, metric class and melodic code enums, and the file-local Grid, GridMeas and EventMeasMap structs for the metrical grid
+S:src/composing/analysis/joint/jointfactadapter.h	L1		L1: include lines, include guard and forward declaration of Score for the adapter that builds the fact surface
+S:src/composing/analysis/joint/jointnotationrecord.h	L3		L3 Publishes: includes and declarations of assembleNotationRecord, computeModalReading (modal counts), recordDiatonicToKey, recordAugSixthSubType over the decoded piece
+S:src/composing/analysis/joint/jointprimitives.cpp	L2		L2 tonal reading's tables: pooling sigil constants kBase, kPoolInvfree, kRel and includes of the label classes and normalizePc serve the joint decoder's label keys
+S:src/composing/analysis/joint/jointprimitives.h	L2		L2 joint estimator primitives: PcMask alias, includes, and declarations of pooling sigils, chord-content, key-arithmetic and table-key functions over label classes
+S:src/composing/analysis/joint/jointrender.cpp	L3		Includes jointrender.h and jointprimitives.h (pcKeyName) serving chord-symbol and Roman numeral rendering of L3
+S:src/composing/analysis/joint/jointrender.h	L3		L3 declarations: jointOursQuality, jointChordSymbol, jointRenderRn, presentation-derived chord symbol and Roman numeral facts; includes labelclass.h
+S:src/composing/analysis/key/keyresolver.cpp	L2		Includes engraving key signature, chord, note and score headers, keyresolver.h, regiontonecollector, metricweights and the namespace aliases ebr and shv, serving the key/mode resolution of this file.
+S:src/composing/analysis/key/keyresolver.h	L2		Include lines and forward declarations of Score, Fraction and staff_idx_t for the key/mode resolver's interface.
+S:src/composing/analysis/region/regionanalyzer.cpp	L2		L2 orchestration scope: includes of chord, key, decode, slicing and segmenter headers, namespace aliases, pass constants, and the RegionKeyReduction struct carrying a region's chosen key, alternative keys and confidence.
+S:src/composing/analysis/scoreharvest/metricweights.cpp	L1		Includes of engraving dom Measure, Pedal, Segment, Sig, Spanner and types, serving the metric-strength and pedal-window readers of this file.
+S:src/composing/analysis/scoreharvest/metricweights.h	L2		L2 weights and constants: LOOKBACK/LOOKAHEAD beats, DECAY_RATE, kMinRegionTicks, kPass2bMinRegionTicks, plus declarations of the helpers and the StaffEligibilityPredicate.
+S:src/composing/analysis/section/sectionanalyzer.cpp	L2		Includes, the registration of the kAnnotateKeyConfidenceThreshold parameter override, and the legacy key-exposure thresholds 0.5 and 0.8 on key confidence.
+S:src/composing/analysis/section/sectionanalyzer.h	mixed	L2,L3	Declares analyzeSection (L2 reading with L3 key areas), groupKeyAreas (L3) and kAnnotateKeyConfidenceThreshold, the key-confidence bar for cadence and pivot detection (L3).
+S:src/composing/analysis/section/sectionrecordadapter.cpp	L2		Includes of the joint estimator record types, the kAssertiveKeyExposureGap and kTentativeKeyExposureGap constants on the key-axis score gap, and the kTpcC origin.
+S:src/composing/analysis/section/sectionrecordadapter.h	L2		Declares chordResultFromRecordSegment, regionFromRecordSegment and analyzeSectionFromRecord over the joint record types, plus includes and forward declarations.
+S:src/composing/analyzed_section.h	L2		Includes chordanalyzer.h, keymodeanalyzer.h, harmonicrhythm.h for the per-region chord and key results the section carries
+T:src/composing/analysis/chord/chordanalyzer.h:BuildChordResultContext	L2		L2 chord building inputs: pcWeight, tpcForPc, bassPc, keyTonicPc, keyMode, scale for degree and diatonic check
+T:src/composing/analysis/chord/chordanalyzer.h:ChordAnalysisDiagnosticResult	L2		Serves L2 scoring: view of oracle cells, competition candidates, post-gate trail and finalWinner (ChordAnalysisResult)
+T:src/composing/analysis/chord/chordanalyzer.h:ChordAnalysisResult	L2		L2: pairs ChordIdentity and ChordFunction, the chord read over a span
+T:src/composing/analysis/chord/chordanalyzer.h:ChordExtensionInfo	L2		L2 chord identity: extensions bitmask and naturalFifthPresent of a chord
+T:src/composing/analysis/chord/chordanalyzer.h:ChordFunction	L2		L2 Publishes: chord degree against the tonality; fields degree, keyTonicPc, keyMode, diatonicToKey
+T:src/composing/analysis/chord/chordanalyzer.h:ChordIdentity	L2		L2 Publishes: the chord as quality, root, bass; fields rootPc, quality, extensions, score, tiePriority
+T:src/composing/analysis/chord/chordanalyzer.h:ClosePositionVoicing	write-back		Voicing output (bassPitch, treblePitches) for populating the chord track staves
+T:src/composing/analysis/chord/chordanalyzer.h:DiagnosticCompetitionCandidate	L2		Serves L2 candidate scoring: per-candidate progression-bonus terms (rootContinuityBonus, wSeqBonus, wDimBonus, stepIn/Out) and competitionScore
+T:src/composing/analysis/chord/chordanalyzer.h:DiagnosticOracleCell	L2		Serves L2 candidate scoring: per-cell vertical score terms basisIndep, basisDep, complexityFactor, verticalScore copied from the scoring snapshot
+T:src/composing/analysis/chord/chordanalyzer.h:DiagnosticPostGateTrail	L2		Serves L2 decision: winner root, bass, quality, score after each post-scoring gate stage
+T:src/composing/analysis/chord/chordanalyzer.h:Options	write-back		Display options for chord symbol text: NoteSpelling for root and bass names in ChordSymbolFormatter
+T:src/composing/analysis/chord/chordanalyzer.h:PromotionTarget	L2		L2 decision: the (rootPc, quality) reading a promotion makes the winner
+T:src/composing/analysis/chord/chordanalyzer.h:RawCandidate	L2		L2 scoring of candidate readings: raw per-cell score, rootPc, quality, tiePriority, bass bonus
+T:src/composing/analysis/chord/chordanalyzer.h:RawFanoutSummary	L2		L2 rivals: counts of raw candidates above threshold and distinct roots
+T:src/composing/analysis/engravingbridge/phraseboundaryview.h:PhraseBoundaryParams	voice-leading		Voice-leading: weights wGap, wInterOnset, wPitch, threshold k, tauTicks and spike factor the per-voice phrase-boundary computation judges with.
+T:src/composing/analysis/engravingbridge/phraseboundaryview.h:PhraseBoundaryProfile	voice-leading		Voice-leading Publishes: per-voice profiles, texture ticks and strength, and the picked phrase-boundary ticks.
+T:src/composing/analysis/engravingbridge/phraseboundaryview.h:VoiceBoundaryProfile	voice-leading		Voice-leading Publishes: per notated voice (staff, voice) onsets and boundary strength.
+T:src/composing/analysis/engravingbridge/regiontonecollector.h:SpanWindowWeights	L2		Weighting knobs (decayRate, lookaheadWeight, beatsPerDecayUnit) for the pitch evidence the key/mode analysis scores, used by pitchContextOverSpan.
+T:src/composing/analysis/joint/jointdecoder.h:ChordInfo	L2		L2 chord: member pcs, ordered chord factors and root of a chord class under a key
+T:src/composing/analysis/joint/jointdecoder.h:DecodeResult	L2		L2 segmentation: decode result with the segments, total score, event count and completeness
+T:src/composing/analysis/joint/jointdecoder.h:EventRec	L1		L1 Publishes: the slice record with start, end, measure, beat, metric class and fermata flag
+T:src/composing/analysis/joint/jointdecoder.h:LoadedCorpus	measurement		Measurement: result of loading the committed note_events.json corpus (ok flag, error, ticks per quarter, pieces by stem)
+T:src/composing/analysis/joint/jointdecoder.h:NoteRec	L1		L1 facts: note record with onset, duration, pitch, line of fifths, measure, beat, metric class, approach/departure motion, tie and fermata flags
+T:src/composing/analysis/joint/jointdecoder.h:Piece	L1		L1 Publishes: event lattice and notes with derived per-event facts (notes by event, bass pc, onset pcs, fermata context, live notes) and overlap queries
+T:src/composing/analysis/joint/jointdecoder.h:PosteriorAxis	L2		L2 rivals with their mass: labels, scores and the committed index of one candidate axis
+T:src/composing/analysis/joint/jointdecoder.h:SegmentSlice	L2		L2 rivals with their mass: key axis and chord axis of one segment's alternative readings
+T:src/composing/analysis/joint/jointdecoder.h:SegmentSummary	L2		L2 chord and tonality: decoded segment with span, key, tonic, class key, root, degree, quality, inversion and applied target
+T:src/composing/analysis/joint/jointfactadapter.h:AdapterFacts	L1		L1 facts: adapter result carrying the Piece of notes and events, meter, multi-meter flag, signature fifths and declared mode
+T:src/composing/analysis/joint/jointnotationrecord.h:EventBassFact	L3		L3 Publishes: chord member (role) of the lowest sounding note per event: bassPc, role, spellingLof
+T:src/composing/analysis/joint/jointnotationrecord.h:ModalDegree	L3		L3 Publishes: modal counts per scale degree with its inflections
+T:src/composing/analysis/joint/jointnotationrecord.h:ModalInflection	L3		L3 Publishes: modal counts, un-rounded inflection by pcOffset with durationTicks and onsetCount
+T:src/composing/analysis/joint/jointnotationrecord.h:ModalKeyRun	L3		L3 Publishes: modal counts per key run (key area) with degrees
+T:src/composing/analysis/joint/jointnotationrecord.h:NotationRecord	mixed	L2,L3	L2 decided segments and posterior slices (segments, slices); L3 modalReading and derived chord facts; plus input echo sigFifths, declaredMode and provenance
+T:src/composing/analysis/joint/jointnotationrecord.h:RecordProvenance	L2		Carries which fitted tables, weight vector, decoder version and corpus produced the reading: tableArtifacts, weightVectorIdentity, decoderVersion
+T:src/composing/analysis/joint/jointnotationrecord.h:RecordSegment	mixed	L2,L3	L2 decided reading fields (key, tonicPc, degree, quality, rootPc); L3 derived facts (chordSymbol, romanNumeral, members, bassPerEvent, augSixthSubType)
+T:src/composing/analysis/joint/jointprimitives.h:ChordFactor	L2		L2 chord-tone content: a chord factor's role (root, third, fifth, seventh) and pitch class
+T:src/composing/analysis/joint/jointprimitives.h:Framework	L2		L2 chord against tonality: the tonicized framework (tonic, mode) and chord root a label class is read in
+T:src/composing/analysis/joint/jointprimitives.h:Node	L2		L2 scoring tables: a back-off node, either a label class or a pooled-bucket string, with keyStr, ofClass and ofStr
+T:src/composing/analysis/key/keyresolver.h:KeyResolveDump	L2		Trace of the tonality reading: notated and corrected fifths, declared mode, path taken, lookahead beats, hysteresis flag, per-candidate emission breakdown (KeyCandidateScore).
+T:src/composing/analysis/key/keyresolver.h:KeySignatureContext	L2		Carries the signature-derived inputs to the tonality reading: notatedFifths, correctedFifths after partial-signature correction, and the declared KeySigMode.
+T:src/composing/analysis/scoreharvest/metricweights.h:PedalWindow	L1		L1 Publishes: PEDAL-HELD span as startTick and endTick on a staff.
+T:src/composing/analysis/section/sectionanalyzer.h:CadenceMarker	L3		L3 Publishes: cadence label (PAC, PC, DC, HC) at a tick.
+T:src/composing/analysis/section/sectionanalyzer.h:PivotLabel	L3		L3 Publishes: pivot chord label at a tick.
+T:src/composing/analyzed_section.h:AnalyzedRegion	L2		L2 Publishes: per-region chord (chordResult), rivals (alternatives), tonality (keyModeResult), tones, with temporalExtensions and key exposure flags
+T:src/composing/analyzed_section.h:AnalyzedSection	mixed	L2,L3	L2 regions (chord and tonality per span) and L3 keyAreas grouping, covering the same tick span
+T:src/composing/analyzed_section.h:KeyArea	L3		L3 Publishes: key areas, span with keyFifths, mode, confidence
