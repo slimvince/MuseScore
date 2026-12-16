@@ -45,7 +45,6 @@
 #include "composing/analysis/joint/jointprimitives.h"              // frameworkAndRoot / rootSpellingLof / Framework
 #include "composing/analysis/joint/jointrender.h"                  // jointOursQuality
 #include "composing/analysis/joint/labelclass.h"                   // classFromKey / LabelClass
-#include "composing/analysis/auditfirecounter.h"
 
 namespace ebr = mu::composing::analysis::engravingbridge;
 
@@ -318,7 +317,7 @@ AnalyzedSection analyzeSectionFromRecord(const mu::engraving::Score* sc,
     out.startTick = from.ticks();
     out.endTick   = to.ticks();
 
-    if (audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:320:branches:1", !sc || to <= from)) {
+    if (!sc || to <= from) {
         return out;
     }
 
@@ -342,10 +341,10 @@ AnalyzedSection analyzeSectionFromRecord(const mu::engraving::Score* sc,
     out.regions.reserve(rec.segments.size());
     for (size_t si = 0; si < rec.segments.size(); ++si) {
         const joint::RecordSegment& seg = rec.segments[si];
-        if (audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:344:branches:1", seg.endTick <= fromTick || seg.startTick >= toTick)) {
+        if (seg.endTick <= fromTick || seg.startTick >= toTick) {
             continue;                                    // segment does not overlap the window
         }
-        const joint::SegmentSlice* slice = audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:347:branches:1", (si < rec.slices.size())) ? &rec.slices[si] : nullptr;
+        const joint::SegmentSlice* slice = (si < rec.slices.size()) ? &rec.slices[si] : nullptr;
 
         // The committed reading + key + exposure + §3.3 alternatives via the SHARED per-segment mapping
         // (#6 — the same path the note-seam record arm takes).

@@ -38,7 +38,6 @@
 // Reuse the existing staff-eligibility predicate (hidden / drumset / chord-track)
 // as a per-note annotation — derived, not duplicated. See design §1/§4.1.
 #include "composing/analysis/engravingbridge/regiontonecollector.h"
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::notemodel {
 
@@ -75,11 +74,11 @@ bool chordHasFermata(const mu::engraving::Chord* chord)
 {
     using namespace mu::engraving;
     const Segment* seg = chord->segment();
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:77:branches:1", !seg)) {
+    if (!seg) {
         return false;
     }
     for (const EngravingItem* a : seg->annotations()) {
-        if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:81:branches:1", a && a->isFermata() && a->track() == chord->track())) {
+        if (a && a->isFermata() && a->track() == chord->track()) {
             return true;
         }
     }
@@ -119,11 +118,11 @@ namespace {
 std::pair<int, int> scoreSpan(const mu::engraving::Score* sc)
 {
     using namespace mu::engraving;
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:121:branches:1", !sc)) {
+    if (!sc) {
         return { 0, 0 };
     }
     const Measure* firstMeasure = sc->firstMeasure();
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:125:branches:1", !firstMeasure)) {
+    if (!firstMeasure) {
         return { 0, 0 };
     }
     return { firstMeasure->tick().ticks(), sc->endTick().ticks() };
@@ -171,12 +170,12 @@ void NoteModel::rebuildForLoadedSpan()
     m_notated.clear();
 
     const Score* sc = m_score;
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:173:branches:1", !sc)) {
+    if (!sc) {
         m_index.build(m_notes);
         return;
     }
     const Measure* firstMeasure = sc->firstMeasure();
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:178:branches:1", !firstMeasure)) {
+    if (!firstMeasure) {
         m_index.build(m_notes);
         return;
     }
@@ -197,14 +196,14 @@ void NoteModel::rebuildForLoadedSpan()
     // order is unchanged, so the retained subsequence preserves build order
     // (ascending onset, staff, voice, chord-note) and stays onset-sorted.
     const auto considerEvent = [&](const Note* n, NoteEvent e) {
-        if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:199:branches:1", e.onset < t1 && e.release > t0)) {
+        if (e.onset < t1 && e.release > t0) {
             tieStartIdx[n] = static_cast<int>(m_notes.size());
             m_notes.push_back(e);
         }
     };
     // Notated notes are retained by the SAME overlap test on their OWN notated span (onset..onset+dur).
     const auto considerNotated = [&](const Note* n, NotatedNote nn) {
-        if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:206:branches:1", nn.onset < t1 && nn.onset + nn.duration > t0)) {
+        if (nn.onset < t1 && nn.onset + nn.duration > t0) {
             pendingNotated.push_back({ n, nn });
         }
     };
@@ -225,7 +224,7 @@ void NoteModel::rebuildForLoadedSpan()
             for (int v = 0; v < VOICES; ++v) {
                 const ChordRest* cr
                     = s->cr(static_cast<track_idx_t>(si) * VOICES + v);
-                if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:227:branches:1", !cr || !cr->isChord())) {
+                if (!cr || !cr->isChord()) {
                     continue;  // rests and empty slots contribute no notes
                 }
                 const Chord* chord = toChord(cr);
@@ -234,7 +233,7 @@ void NoteModel::rebuildForLoadedSpan()
                 // slot). Keep them, flagged isGrace, attached to the parent
                 // chord's tick (so they group with that slice downstream).
                 for (const Chord* grace : chord->graceNotes()) {
-                    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:236:branches:1", !grace)) {
+                    if (!grace) {
                         continue;
                     }
                     const bool graceFerm = chordHasFermata(grace);
@@ -242,7 +241,7 @@ void NoteModel::rebuildForLoadedSpan()
                         // notated: EVERY note incl. tie continuations
                         considerNotated(gn, makeNotatedNote(gn, segTick, static_cast<int>(si), v,
                                                             true, eligible, graceFerm));
-                        if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:244:branches:1", gn->tieBack())) {
+                        if (gn->tieBack()) {
                             continue;  // resolved event: continuation subsumed into its tie-start
                         }
                         considerEvent(gn, makeEvent(gn, segTick, static_cast<int>(si), v, true, eligible));
@@ -254,7 +253,7 @@ void NoteModel::rebuildForLoadedSpan()
                 for (const Note* n : chord->notes()) {
                     considerNotated(n, makeNotatedNote(n, segTick, static_cast<int>(si), v,
                                                        false, eligible, chordFerm));
-                    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:256:branches:1", n->tieBack())) {
+                    if (n->tieBack()) {
                         // Tie continuation: already represented by the tie-start
                         // note's resolved span. Exactly one onset per tied group.
                         continue;
@@ -273,8 +272,8 @@ void NoteModel::rebuildForLoadedSpan()
     m_notated.reserve(pendingNotated.size());
     for (auto& pn : pendingNotated) {
         const Note* start = pn.first->firstTiedNote();
-        const auto it = audit::fire("src/composing/analysis/notemodel/note_model.cpp:275:branches:1", start) ? tieStartIdx.find(start) : tieStartIdx.end();
-        pn.second.resolvedIndex = audit::fire("src/composing/analysis/notemodel/note_model.cpp:276:branches:1", (it != tieStartIdx.end())) ? it->second : -1;
+        const auto it = start ? tieStartIdx.find(start) : tieStartIdx.end();
+        pn.second.resolvedIndex = (it != tieStartIdx.end()) ? it->second : -1;
         m_notated.push_back(pn.second);
     }
 
@@ -327,7 +326,7 @@ void NoteQueryIndex::build(const std::vector<NoteEvent>& notes)
         m_onsets.push_back(e.onset);  // notes are onset-sorted ⇒ m_onsets ascending.
     }
 
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:329:branches:1", m_n == 0)) {
+    if (m_n == 0) {
         m_segSize = 0;
         m_segMaxRel.clear();
         return;
@@ -357,7 +356,7 @@ int NoteQueryIndex::onsetLowerBound(int t) const
 
 void NoteQueryIndex::overlapIndices(int qHi, int t0, std::vector<int>& out) const
 {
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:359:branches:1", qHi <= 0 || m_segSize == 0)) {
+    if (qHi <= 0 || m_segSize == 0) {
         return;
     }
     collect(1, 0, m_segSize, qHi, t0, out);
@@ -366,13 +365,13 @@ void NoteQueryIndex::overlapIndices(int qHi, int t0, std::vector<int>& out) cons
 void NoteQueryIndex::collect(int node, int nodeLo, int nodeHi, int qHi, int t0,
                              std::vector<int>& out) const
 {
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:368:branches:1", nodeLo >= qHi)) {
+    if (nodeLo >= qHi) {
         return;  // node's whole range is beyond the onset prefix [0, qHi).
     }
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:371:branches:1", m_segMaxRel[node] <= t0)) {
+    if (m_segMaxRel[node] <= t0) {
         return;  // no leaf in this subtree has release > t0 ⇒ none overlaps.
     }
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:374:branches:1", nodeHi - nodeLo == 1)) {
+    if (nodeHi - nodeLo == 1) {
         // Reaching a leaf means nodeLo < qHi (first guard) AND its release > t0
         // (second guard) — so it qualifies unconditionally. Padded leaves carry
         // INT_MIN and are pruned above, so nodeLo is always a real index here.
@@ -387,7 +386,7 @@ void NoteQueryIndex::collect(int node, int nodeLo, int nodeHi, int qHi, int t0,
 std::vector<const NoteEvent*> NoteModel::overlapping(int t0, int t1) const
 {
     std::vector<const NoteEvent*> out;
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:389:branches:1", t1 <= t0 || m_notes.empty())) {
+    if (t1 <= t0 || m_notes.empty()) {
         return out;
     }
     // A note overlaps [t0, t1) iff onset < t1 && release > t0. The onset bound is
@@ -407,7 +406,7 @@ std::vector<const NoteEvent*> NoteModel::overlapping(int t0, int t1) const
 std::vector<const NoteEvent*> NoteModel::onsetIn(int t0, int t1) const
 {
     std::vector<const NoteEvent*> out;
-    if (audit::fire("src/composing/analysis/notemodel/note_model.cpp:409:branches:1", t1 <= t0 || m_notes.empty())) {
+    if (t1 <= t0 || m_notes.empty()) {
         return out;
     }
     // Onsets are sorted ascending: the notes whose onset lies in [t0, t1) form the

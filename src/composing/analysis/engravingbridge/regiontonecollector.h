@@ -49,7 +49,6 @@
 #include <set>
 #include <vector>
 
-#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/types/analysistypes.h"
 #include "composing/analysis/notemodel/note_model.h"
 #include "engraving/dom/part.h"
@@ -74,14 +73,14 @@ namespace mu::composing::analysis::engravingbridge {
 inline bool isChordTrackStaff(const mu::engraving::Score* sc, std::size_t si)
 {
     static const muse::String CHORD_TRACK_MARKER = u"Chord Track";
-    if (audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.h:76:branches:1", si >= sc->nstaves())) {
+    if (si >= sc->nstaves()) {
         return false;
     }
     const mu::engraving::Part* part = sc->staff(si)->part();
-    if (audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.h:80:branches:1", !part)) {
+    if (!part) {
         return false;
     }
-    if (audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.h:83:branches:1", part->partName().contains(CHORD_TRACK_MARKER))) {
+    if (part->partName().contains(CHORD_TRACK_MARKER)) {
         return true;
     }
     const mu::engraving::Instrument* instrument = part->instrument();
@@ -94,13 +93,13 @@ inline bool staffIsEligible(const mu::engraving::Score* sc, std::size_t si,
                             const mu::engraving::Fraction& tick)
 {
     const mu::engraving::Staff* st = sc->staff(si);
-    if (audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.h:96:branches:1", !st->show())) {
+    if (!st->show()) {
         return false;
     }
-    if (audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.h:99:branches:1", st->part()->instrument(tick)->useDrumset())) {
+    if (st->part()->instrument(tick)->useDrumset()) {
         return false;
     }
-    if (audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.h:102:branches:1", isChordTrackStaff(sc, si))) {
+    if (isChordTrackStaff(sc, si)) {
         return false;
     }
     return true;
