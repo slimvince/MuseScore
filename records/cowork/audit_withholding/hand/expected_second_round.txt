@@ -1,0 +1,14 @@
+By hand, before the corrected script ran.
+empty_dispatch.md: required reads 2 (CLAUDE.md, STATUS.md). CLAUDE.md: POINTER 4 (lines 116, 122, 176 twice), no conflict.
+  STATUS.md (read whole, 30 lines): CONFLICT-TOKEN 6 (OI-222 at lines 8, 20, 22, 26; OI-379 at 28; OI-205 at 30);
+  POINTER 8 (line 8: the folder records/cc/reports/ and the report cc_report_l3_application_2026_11_08.md under it;
+  lines 10, 12, 14, 16, 18: that report; line 28: OPEN_ITEMS.md). Exit 1.
+forms_dispatch.md: CONFLICT-READ 7 (line 3 OPEN_ITEMS.md, 4 DEFECT_TYPES.md, 5 DEFECT_TYPES.md, 6 open_items/OI-2.md,
+  7 records/cc/reports/, 8 open_items/, 11 EMPIRICAL_FINDINGS_LEDGER.md); CONFLICT-TOKEN 1 in the dispatch (line 6 OI-2);
+  line 9 (docs, tools) nothing; line 10 not a marker; freeze marker none. Plus the boot's rows. Exit 1.
+two_markers_dispatch.md: exit 2, the marker matching lines 3 and 5.
+constructed_dispatch.md: as the first round, plus STATUS.md's rows; marker line 13.
+Third round (after the second reader): forms_dispatch.md gains line 12, two paths with line numbers: expected
+  CONFLICT-READ DEFECT_TYPES.md and the report, line 12 (so 9 in all). The portion-1 dispatch's required reads go back
+  to 60, the number of the first round. Line 13, a unit label `F:src/…:73:…`, names a file that is not withheld: a
+  required read (3 in all), no conflict row of the dispatch; the hits inside that file are listed as its own.

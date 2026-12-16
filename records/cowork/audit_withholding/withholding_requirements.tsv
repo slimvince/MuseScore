@@ -1,0 +1,25 @@
+kind	pattern	source
+path	DEFECT_TYPES.md	P8: the catalog is withheld from the first pass; the rulings log, 2026-12-16, 01:39, question 1
+path	OPEN_ITEMS.md	the open-items feed enters with the second pass; the rulings log, 2026-12-16, 01:39, question 1
+path	open_items/	the open-items detail files enter with the second pass; the rulings log, 2026-12-16, 01:39, question 1
+path	EMPIRICAL_FINDINGS_LEDGER.md	P5: the first pass is given no prior findings
+path	cowork_empirical_findings_candidates.md	P5: the first pass is given no prior findings
+path	records/cc/reports/	P5: earlier runs' reports record prior findings
+path	records/cowork/progress.md	names suspects (the standing-reads surface, question 1, its facts)
+path	records/cowork/handoff/	the standing file names suspects (the standing-reads surface, question 1, its facts)
+path	records/cowork/rulings/cowork_rulings_log.md	quotes the surfaces that name suspects
+path	ratification_surfaces/cowork_audit_standing_reads_surface_2026_12_16.md	holds the list of what is carried to the audit (its section 1, item 13)
+token	\bDT-\d+\b	an identifier of the defect-type catalog (P8)
+token	\bOI-\d+\b	an identifier of an open-items row (P5)
+token	_compute_root_pc	a suspect named in the standing file's Owed item 7 and DT-23
+token	\bdcml_parser\b	a suspect named in the standing file's Owed item 7
+token	\bS-(9|10|13|43)\b	the external audit's finding 10 (the carried list)
+token	\b(46\.14|57\.453)\b	catalog content rows (the carried list)
+token	\bD-(406|341|033|034|472)\b	decisions-register entries of the carried list
+token	Δ7	the carried list
+token	§C(5\.22|5\.23|6\.16|6\.17)\b	audit questions carried from the measurement-design file
+token	\bOQ-M(3|17|18|19|21)\b	open questions carried to the audit as known gaps
+review	\bsuspect(s|ed)?\b	P5: no list of suspects; the writer reads each use
+review	\bknown (defect|issue|bug)s?\b	P5: no prior findings named
+review	\bprior findings?\b	P5: no prior findings named
+review	\bdefect types?\b	P8: the catalog's content is withheld

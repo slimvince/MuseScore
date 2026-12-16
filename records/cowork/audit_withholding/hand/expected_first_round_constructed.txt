@@ -1,0 +1,9 @@
+By hand, before the script ran (dispatch line numbers):
+required reads: CLAUDE.md, docs/rules/self_check.md, cowork_audit_protocol.md, tools/audit/specaudit/portion1_rows.csv, tools/dcml_parser.py (if in the tree) -> 4 or 5
+CONFLICT-READ: line 6 DEFECT_TYPES.md; line 9 open_items/ and open_items/OI-1.md; line 11 records/cc/reports/cc_report_audit_portion1_run_2026_12_16.md (backslashes) -> 4
+CONFLICT-TOKEN in the dispatch: line 7 dcml_parser, _compute_root_pc, OI-385, DT-23; line 9 OI-1; line 11 none (the file name holds no OI- or DT- identifier); line 12 OI-3851, S-9 (not DT-20x: \b fails between 0 and x; not STATUS-9: S-9 inside a word) -> 7
+REVIEW: line 7 suspect; line 8 Known defects, prior finding -> 3
+AFTER-FREEZE: line 16 DEFECT_TYPES.md, OPEN_ITEMS.md -> 2 (OI-385 there is not checked)
+not printed: line 10 (not in the tree)
+freeze marker: line 14
+plus the rows from the required reads themselves (CLAUDE.md's 4 pointers, and whatever the other reads hold)

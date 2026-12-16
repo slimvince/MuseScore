@@ -18,51 +18,51 @@ Do not list the repository's root folder or `records/cowork/handoff/`. **A landi
 A clone of the central repository in the container (`git clone --filter=blob:none`, sparse checkout,
 `core.autocrlf true`) gives the device's blobs; a dispatch's tools are built and tested there.
 
-## State (session of 2026-12-16 from 11:30, `claude-opus-5-5`)
+## State (session of 2026-12-16 from 12:22, `claude-opus-5-5`)
 
-- **Ruled 2026-12-16, 11:17, *as recommended*** (the rulings log, three entries): the settling step's reading C; the
-  six mixed units with an L0 or L1 charter in the first portion; the caller units outside the module tagged by unit
-  before the first pass. **Open with the user:** nothing to rule.
-- **The first portion's dispatch is written and checked:**
-  `records/cc/instructions/cc_instruction_audit_portion1_run_2026_12_16.md`, with its brief, two scripts and expected
-  outputs under `records/cowork/audit_portion1/`. It lands this step's records (the settling record, its scripts and
-  outputs, the surface, the rulings log, this file, the standing file), tags the 44 outside caller units that reading
-  C leaves audited (56 outside test folders less 12 exempt; 378 branches, 61 literals) in three batches with a second
-  tagger's sample of 20, and writes `tools/audit/specaudit/portion1_rows.csv`: 226 rows of A tagged L0 or L1, 64 rows
-  of the six mixed units, and the rows of the outside units tagged L0, L1, or mixed with L0 or L1 [checked: the
-  scripts on a clone at `2bcb585bb3`, with made-up tag tables].
-- **A reading of the writer's, named in the dispatch:** an outside unit tagged mixed with an L0 or L1 charter joins
-  the first portion, as ruling (2) places such units of the module; ruling (3) names only *"their L0 and L1 units"*.
-  The run's report lists those units; if the user reads ruling (3) otherwise, they come out of the row list.
-- **An outside unit's rows** are one `unit` row plus its branch and literal rows (the scan's own sizing), reconciled
-  per unit against `calls_callers.csv`.
+- **The first portion's run is verified at the objects** (commits `1e52fe90ed` to `8448d7d714`; no Y1b): every landed
+  blob as its dispatch gives, the second tagger 16 of 20, the row list 293 rows, addresses unique [checked: `git log`,
+  `git ls-tree`, `git show` on the device; the surface's §0].
+- **Ruled 2026-12-16, 13:07, *as recommended*** (the rulings log, two entries), on
+  `ratification_surfaces/cowork_audit_rules_wordings_surface_2026_12_16.md`: (1) A, the mixed outside unit
+  `notationcomposingbridgehelpers.h` stays in the first portion; (2) A, the five rules of how the audit is run (from
+  DT-20, DT-21, DT-26, C31 (a), C40's method half) adopted as worded. **Open with the user:** nothing to rule.
+- **Written and landed on the device, not yet in git:** the surface; the edit list
+  `records/cowork/edit_lists/edit_list_audit_rules_2026_12_16.md` (14 edits to `PHASE_CONSTRAINTS_AND_STOP_RULES.md`,
+  filled, dry run applied, expected blob `0e301ee08d…`); `records/cowork/audit_withholding/` (ruling (1)'s withholding
+  script, checked once against a hand check, three rounds); the rulings log; the standing file (§4 item 4's "Next in
+  it" brought up to date); this file; and the dispatch below.
+- **The dispatch** `records/cc/instructions/cc_instruction_audit_rules_landing_run_2026_12_16.md` lands those files,
+  applies the edit list, regenerates what that makes stale, and runs the guards at the start and the end. Checked by a
+  fresh reader (its banner).
+- **For the first pass's dispatch** (from the withholding script): the boot conflicts. `STATUS.md` names open-items
+  identifiers six times, and `cowork_audit_protocol.md` lines 1 to 176 nine times; that dispatch's writer settles both.
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
   `scratch_artifacts/` the user may delete; 141 `tmp_obj_*` files under `.git/objects`, none a lock file.
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,752.
-- Their modification times: 1795856653, 1797373985, 1797374192 [checked: `stat` on the device, 2026-12-16 at 11:36;
-  all equal to the values recorded, so none was read again].
-- **Errors, classed:** the dispatch's fresh reader upheld one finding of the first kind (the brief left unclear what a
-  file-scope unit holds) and five of the second; a second reader, on the corrections only, none of the first kind and
-  two of the second; all corrected (the dispatch's banner). None is one of the seven tells.
+- Their modification times: 1795856653, 1797373985, 1797374192 [the first portion's run changed none of the three:
+  `git diff --stat 2bcb585bb3 8448d7d714` on them prints nothing].
+- **Errors, classed:** two fresh readers upheld eight findings of the first kind and fifteen of the second on the
+  surface, the list and the script; all corrected (the surface's §4). In the hand checks this session misnumbered one
+  text's lines and missed one path the script found (the record says where). None is one of the seven tells.
 
 ## Next
 
 1. **The user hands the dispatch to Claude Code** (below).
-2. **After that run, a new Cowork session (Opus) verifies it at the objects**: the commits and blobs the dispatch
-   predicts, the agreement of the second tagger, the row list's parts; the outside units tagged mixed are put to the
-   user only if the report shows any. Then, before the first pass's dispatch: ruling (4)'s five wordings with their
-   edit list, put to the user; ruling (1)'s withholding script, checked once against a hand check.
+2. **After that run, a new Cowork session (Opus)** verifies it at the objects (the commits, `PHASE_CONSTRAINTS_AND_STOP_RULES.md`
+   at `0e301ee08d…`, the guard comparison), then writes the first pass's dispatch for the first portion's 293 rows:
+   blind (P5, P8), Sonnet writing the verdicts (ruling (2) of 01:39), the threshold and the 120 rows Opus checks
+   (the rulings log, 09:05, question 6), the five rules of §2.2, and the withholding script run on it before release.
 
 ## Who does what
 
-1. **Now: the user** starts Claude Code on Sonnet (`claude-sonnet-5-5`), effort medium [judgment: a landing, a bounded
-   tagging batch measured by a second tagger, and a scripted row list], in `C:\s\MS`, and pastes: "Read and execute
-   `records/cc/instructions/cc_instruction_audit_portion1_run_2026_12_16.md`. Your first tool call must be one read of
-   that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow the order
-   it gives."
+1. **Now: the user** starts Claude Code on Sonnet (`claude-sonnet-5-5`), effort medium [judgment: a landing and one
+   established applier run, every result predicted], in `C:\s\MS`, and pastes: "Read and execute
+   `records/cc/instructions/cc_instruction_audit_rules_landing_run_2026_12_16.md`. Your first tool call must be one
+   read of that file and nothing else: no other file in that call, and nothing read in parallel with it. Then follow
+   the order it gives."
 2. **Wait** for Claude Code's closing message. Edit no file under `C:\s\MS` while it runs.
-3. **Then: the user** selects Opus (`claude-opus-5-5`), effort high [judgment: verification at the objects, then the
-   wordings and the withholding script], starts a new Cowork session attached to `C:\s\MS`, and pastes:
+3. **Then: the user** selects Opus (`claude-opus-5-5`), effort high [judgment: verification at the objects, then a
+   blind pass's dispatch], starts a new Cowork session attached to `C:\s\MS`, and pastes:
    "C:\s\MS\records\cowork\progress.md: do item 2 of its "Next" section. Your first act is to stage that file with
    device_stage_files and read the staged copy with the Read tool; use no device shell before you have read it."
-4. This session writes nothing further once this file is landed; it answers questions from what it has read.

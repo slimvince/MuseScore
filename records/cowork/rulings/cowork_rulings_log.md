@@ -4062,3 +4062,41 @@ after the layers, with write-back, as seams. Cowork recommended A.
 **Algorithm:** none. The audit's order. The method currently decided is the one the standing file's section 3 states.
 
 *Provenance:* as the entries above.
+
+## 2026-12-16, 13:07: the mixed outside unit `notationcomposingbridgehelpers.h` stays in the first portion (question 1 of the audit's rules-wordings surface, A)
+
+The short-form surface `ratification_surfaces/cowork_audit_rules_wordings_surface_2026_12_16.md` (landed, not yet in
+git, blob `b1105f78d9…`), checked by two fresh readers before it was presented, delivered in the project chat by the
+session started 12:22 on 2026-12-16 (`claude-opus-5-5`), ending with both its questions. Question 1: the one caller unit
+outside the module that the first portion's run tagged `mixed` with an L0 or L1 charter, the file scope of
+`src/notation/internal/notationcomposingbridgehelpers.h` (charters L0, L1, L2 and write-back; 3 rows), placed in the
+first portion by the dispatch writer's reading of ruling (3) of 11:17. A, it stays, each row compared there with every
+charter of its unit, as ruling (2) of 11:17 treats the module's mixed units; B, it comes out and goes to the portion of
+its next charter, L2, the row list going from 293 rows to 290. Cowork recommended A.
+
+**The user's words:** *"as recommended"* (2026-12-16, 13:07, answering both questions together).
+
+**What is ruled:** A. `tools/audit/specaudit/portion1_rows.csv` stands as committed in `d9d66a2039`.
+
+**Algorithm:** none. The audit's order. The method currently decided is the one the standing file's section 3 states.
+
+*Provenance:* the surface above; the user's words in the project chat.
+
+## 2026-12-16, 13:07: the five rules of how the audit is run, adopted as worded (question 2 of the audit's rules-wordings surface, A)
+
+The same surface (blob `b1105f78d9…`), its question 2: the wordings that ruling (4) of 2026-12-16, 01:39 (B) left to
+the user, of the five rules taken from DT-20, DT-21, DT-26, C31's half (a) and C40's method half, with the edit list
+`records/cowork/edit_lists/edit_list_audit_rules_2026_12_16.md` that writes them into
+`PHASE_CONSTRAINTS_AND_STOP_RULES.md` as its §2.2. A, adopted as written; B, amended in the user's words. Cowork
+recommended A.
+
+**The user's words:** as the entry above.
+
+**What is ruled:** A. The five rules stand as the surface's §2 words them, for the audit phase; a blind pass's dispatch
+carries their bodies only. The edit list is applied by the next Claude Code run, its placeholders filled from this
+entry.
+
+**Algorithm:** none. Rules of how the audit is run. The method currently decided is the one the standing file's
+section 3 states.
+
+*Provenance:* as the entry above.
