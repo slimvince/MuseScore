@@ -1,0 +1,26 @@
+search,pattern,purpose,total,in_portion,outside
+Q-1,declaredModePenalty|priorLogp\(,"S-2: where the declared-mode tag is consumed as evidence (the joint prior's and the key analyzer's names)",23,0,23
+Q-2,NotatedNote,"S-3, S-13: the analysis's per-note L0 surface",13,12,1
+Q-3,contribute no notes,"S-4, S-11: the note model's decision to skip rests (its own words at note_model.cpp:228)",1,1,0
+Q-4,struct GridMeas,"S-5, S-36: the joint arm's per-bar record",1,1,0
+Q-5,concertKey\(\),"S-6, S-9, S-43: where the key signature's value is read",32,1,31
+Q-6,chordHasFermata,"S-7, S-39: the fermata read",3,3,0
+Q-7,buildPedalWindowIndex,"S-7, S-54: the pedal-mark read",13,2,11
+Q-8,[Dd]efectFlag|DEFECT,"S-10, S-22, S-24, S-25: any defect flag",5,0,5
+Q-9,[Uu]nmetered|UNMETERED,"S-12, S-35: the unmetered class",1,0,1
+Q-10,not provided,"S-14: how an absent spelling is carried (the code's own words for tpc -1)",5,2,3
+Q-11,"plays && ","S-15, S-18, S-19, S-20: where the eligibility conditions are applied",19,7,12
+Q-12,[Oo]rnamental|[Oo]ff-?[Gg]rid|OFF_GRID,"S-16, S-17, S-35: ornamental attachments and the off-grid class",6,1,5
+Q-13,playTicksFraction|firstTiedNote\(\),"S-23, S-24, S-25, S-54: the tie resolution the note model uses",22,7,15
+Q-14,[Jj]unction,"S-27, S-42: junction adjacencies",6,0,6
+Q-15,changePointSlices,"S-26, S-28 to S-33, S-50: the slice list and its readers and rivals",55,3,52
+Q-16,[Ee]nteredSounding|[Cc]utBySpan|entered sounding|cut by the span|recordEdge|[Ss]panEdge,"S-25, S-32, S-50: span edges and the entered and cut marks",0,0,0
+Q-17,beatClass\(|rtick2beatType\(,"S-34 to S-38: the metric class computations",16,5,11
+Q-18,REST_BEGINS|ALL_SILENT|TIME_SIGNATURE_CHANGE|KEY_SIGNATURE_CHANGE,"S-39, S-40, S-42, S-43: the boundary flags by their specification names",0,0,0
+Q-19,positionedMarks|PositionedMark|marksList|MarksList,"S-26, S-41: the positioned marks list",0,0,0
+Q-20,eventBassPc|lowestByOnset|lowestPitch|lowestPpitch,"S-44, S-49, S-50: the homes of the lowest sounding pitch",48,20,28
+Q-21,kCadenceApproachTicks|cadenceFired,"S-44 to S-48: the cue window and the cadence features",4,4,0
+Q-22,[Rr]estatement|highestSounding|HighestSounding|[Ss]pelledInterval|[Cc]hordalCount,"S-49, S-50: the restatement relation, highest pitch, spelled intervals, chordal count",1,0,1
+Q-23,[Ee]stablishmentStatus,"S-52: the establishment status field",0,0,0
+Q-24,PEDAL_HELD|pedalHeld|PedalHeld,"S-54: the PEDAL-HELD attribute",0,0,0
+Q-25,void NoteModel::extend,"S-53: the enlargement step",1,1,0

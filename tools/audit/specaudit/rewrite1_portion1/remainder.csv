@@ -1,0 +1,86 @@
+search,place,hits,disposition,finding
+Q-1,src/composing/analysis/joint/jointadapter.cpp:270,3,"FittedAdapter::priorLogp takes the declared mode and scores the initial key prior with it (sigOnly against full at lines 309-310): the joint decoder consumes the declared-mode tag as evidence. Bears on S-2.",F-11
+Q-1,src/composing/analysis/joint/jointadapter.h:74,1,"The declaration of priorLogp with its declaredMode parameter. Bears on S-2.",F-11
+Q-1,src/composing/analysis/key/keymodeanalyzer.cpp:595,3,"The legacy key analyzer subtracts declaredModePenalty from candidates outside the declared mode's class (lines 598-601, 799-803): a second consumer of the tag. Bears on S-2.",F-11
+Q-1,src/composing/analysis/key/keymodeanalyzer.h:138,2,"The dump field holding the declared-mode penalty applied, and the parameter's documentation. Bears on S-2.",F-11
+Q-1,src/composing/analysis/key/keymodesequence.h:187,1,"Documentation: the sequence decoder applies the declared mode through the penalty. Bears on S-2.",F-11
+Q-1,src/composing/analysis/key/keyresolver.h:44,1,"Comment: the declared-mode hint is applied inside analyzeKeyMode. Bears on S-2.",F-11
+Q-1,src/composing/analysis/types/analysistypes.h:752,2,"The preference declaredModePenalty = 1.0 and its fitter range: the weight with which the tag is consumed. Bears on S-2.",F-11
+Q-1,src/composing/tests/decode_keymode_tests.cpp:405,1,"A test sets a strong penalty to make the threading visible; a test, no production output.",
+Q-1,src/composing/tests/joint_adapter_tests.cpp:59,5,"Tests of priorLogp's values with and without a declared mode; a test.",
+Q-1,src/composing/tests/keymode_branch_tests.cpp:264,1,"A test sets a strong penalty; a test.",
+Q-1,src/composing/tests/l3_coverage_tests.cpp:37,3,"Test comments and a read of the default penalty; a test.",
+Q-2,src/composing/tests/note_notated_tests.cpp:42,1,"A test's alias for the NotatedNote type; it exercises S-3's surface and publishes nothing.",
+Q-5,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:135,2,"collectMarkerTicks reads the concert key at tick 0 and at each KeySig segment to mark the tick of a key-signature change, never publishing the value: S-43's fact, read outside the portion by an L1 unit.",F-42
+Q-5,src/composing/analysis/key/keyresolver.cpp:152,2,"The legacy key resolver reads the notated signature at a tick for its key prior (an L2 read of the L0 value, allowed by the L0 → L2 row). No L1 output depends on it (S-9).",
+Q-5,src/composing/analysis/region/regionanalyzer.cpp:423,1,"The region analyzer reads the initial key signature (and nearby the declared mode) as joint-key inputs, an L2 read of the value. No L1 output depends on it.",
+Q-5,src/engraving/dom/key.h:75,1,"KeySigEvent::concertKey, the record's own key-signature accessor (the L0 source); not analysis.",
+Q-5,src/engraving/dom/keysig.cpp:223,2,"KeySig property get and set in the engraving layer; not analysis.",
+Q-5,src/engraving/dom/keysig.h:56,1,"KeySig accessor in the engraving layer; not analysis.",
+Q-5,src/engraving/dom/masterscore.cpp:746,1,"The engraving layer resets a transposing key; not analysis.",
+Q-5,src/engraving/dom/score.cpp:2690,2,"Key-signature transposition in the engraving layer; not analysis.",
+Q-5,src/engraving/dom/staff.h:124,1,"Staff::concertKey(tick), the key signature in force at a position (S-6's lookup at the record); the engraving layer's accessor, not analysis.",
+Q-5,src/engraving/editing/edit.cpp:2858,4,"Editing commands that change or transpose key signatures; not analysis.",
+Q-5,src/engraving/editing/transpose.cpp:241,3,"Transposition of key signatures; not analysis.",
+Q-5,src/engraving/rw/write/twrite.cpp:2238,2,"The file writer serialises the concert key; not analysis.",
+Q-5,src/importexport/midi/internal/midiexport/exportmidi.cpp:151,1,"MIDI export of key signatures; not analysis.",
+Q-5,src/importexport/mnx/internal/export/mnxexportglobal.cpp:133,1,"MNX export of the key; not analysis.",
+Q-5,src/importexport/mnx/internal/export/mnxexportsequences.cpp:113,1,"MNX export computing relative steps; not analysis.",
+Q-5,src/notation/internal/notationimplodebridge.cpp:889,2,"The implode bridge reads the key signature to spell the chords it writes back; write-back, not an L1 output.",
+Q-5,src/notation/internal/notationinteraction.cpp:2634,1,"An editing interaction on key signatures; not analysis.",
+Q-5,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2024,2,"A test reproducing the marker scan's key-change reading; a test.",
+Q-5,src/notationscene/widgets/timeline.cpp:1300,1,"The timeline widget shows the key; UI, not analysis.",
+Q-7,src/composing/analysis/engravingbridge/regiontonecollector.cpp:108,1,"weightedPcView (L2 tone weighting) builds the pedal index and adds discounted tails after a note's written release: the consumer's pedal-extended set that S-54 leaves to the consumer; L1 releases unchanged.",
+Q-7,src/composing/tests/data/eb_pedal.musicxml:5,1,"A test fixture's comment naming the function; a test.",
+Q-7,src/composing/tests/engravingbridge_branch_tests.cpp:114,9,"Tests of the pedal index (grouping, exclusion, eligibility, sostenuto skip); a test.",
+Q-8,src/braille/thirdparty/liblouis/COPYING:597,1,"Licence text ('PROVE DEFECTIVE'); not analysis.",
+Q-8,src/braille/thirdparty/liblouis/COPYING.LESSER:444,1,"Licence text; not analysis.",
+Q-8,src/braille/thirdparty/liblouis/License.md:444,1,"Licence text; not analysis.",
+Q-8,src/composing/tests/chordsymbolformatter_branch_tests.cpp:315,1,"A test comment on a surfaced formatter defect; no defect flag of the record.",
+Q-8,src/importexport/midi/thirdparty/beatroot/COPYING:267,1,"Licence text; not analysis.",
+Q-9,src/importexport/musicxml/internal/import/importmusicxmlpass2.cpp:2984,1,"An importer comment on how to handle unmetered music; no class is published by it.",
+Q-10,src/composing/analysis/chord/chordslicedecoder.h:472,1,"The L2 chord-slice decoder's tone record documents tpc -1 as 'not provided': an absent spelling is carried, not refused (S-14).",
+Q-10,src/composing/analysis/types/analysistypes.h:155,1,"ChordAnalysisTone documents tpc -1 as 'not provided'; carried, not refused.",
+Q-10,src/composing/analysis/voiceleading/voicelinearview.h:84,1,"The voice-leading line event documents tpc -1 as 'not provided'; carried, not refused.",
+Q-11,src/composing/analysis/chord/chordslicedecoder.cpp:140,2,"The L2 chord-slice decoder re-states the eligibility filter (plays, visible, staffEligible, not grace) over the note model: a consumer re-applying S-15's predicate.",F-12
+Q-11,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:63,1,"phraseboundaryview's isEligible re-states the predicate without the grace condition, for the per-voice lines and the all-voice-rest test.",F-12
+Q-11,src/composing/analysis/engravingbridge/regiontonecollector.cpp:83,1,"weightedPcView's own copy of the filter (L2 tone view).",F-12
+Q-11,src/composing/analysis/voiceleading/voicelinearview.cpp:37,1,"The voice-leading axis's line filter re-states the predicate without the grace condition.",F-12
+Q-11,src/composing/analysis/voiceleading/voicelinearview.h:53,2,"Documentation of the same filter.",F-12
+Q-11,src/composing/tests/note_model_tests.cpp:674,1,"A test comparing flags; a test.",
+Q-11,src/composing/tests/slicer_tests.cpp:66,3,"Tests restating the slicer's eligibility; a test.",
+Q-11,src/composing/tests/voiceleading_tests.cpp:86,1,"A test comparing flags; a test.",
+Q-12,src/composing/analysis/chord/chordanalyzer.cpp:113,2,"Comments on 'ornamental' fourths and notes in L2's chord scoring; no ornamental attachment is published.",
+Q-12,src/composing/analysis/types/analysistypes.h:335,2,"Preference comments on ignoring ornamental tones; no attachment, no off-grid class.",
+Q-12,src/palette/widgets/specialcharactersdialog.cpp:388,1,"A Unicode range named 'Ornamental Dingbats'; not analysis.",
+Q-13,src/composing/tests/note_model_tests.cpp:121,1,"A test reading a tie start's span; a test.",
+Q-13,src/composing/tests/slicer_tests.cpp:241,1,"A test comment: a grace note's playTicksFraction is its own chord's written value, which the slicer turns into a release boundary; a test, it records F-3's mechanism.",
+Q-13,src/engraving/api/v1/elements.h:1466,1,"The plugin API wrapper of firstTiedNote; not analysis.",
+Q-13,src/engraving/dom/note.cpp:566,9,"The DOM's tie machinery: playTicksFraction is the last tied note's end minus the first's tick, following tie links with no spelled-pitch test; the record's own mechanism, which the note model trusts (S-24).",F-21
+Q-13,src/engraving/dom/note.h:171,1,"The declaration of playTicksFraction; the engraving layer.",
+Q-13,src/engraving/editing/editnote.cpp:587,1,"An editing command walking tied notes; not analysis.",
+Q-13,src/engraving/playback/playbackmodel.cpp:1206,1,"Playback walking tied notes; not analysis.",
+Q-14,src/appshell/resources/win_opengl_buglist.json:147,1,"A GPU bug list's prose ('in conjunction with'); not analysis.",
+Q-14,src/braille/thirdparty/liblouis/NEWS:1480,3,"A third-party changelog's prose; not analysis.",
+Q-14,src/engraving/api/v1/cursor.h:115,1,"Plugin API documentation prose; not analysis.",
+Q-14,src/importexport/musicxml/schema/musicxml.xsd:2749,1,"Schema documentation prose; not analysis.",
+Q-15,src/composing/analysis/CMakeLists.txt:315,1,"A build-file comment naming the slicer's consumer; not code.",
+Q-15,src/composing/analysis/chord/chordslicedecoder.cpp:1336,1,"The L2 chord-slice decoder reads the slicer's slice list, a reader of L1's publication.",
+Q-15,src/composing/analysis/harmony/harmonicsegmenter.cpp:153,2,"Comments naming the slicer as successor of collectNoteChangeTicks, which still runs on the legacy segmentation path: a third live change-point producer, an L1 unit outside the portion.",F-41
+Q-15,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:199,1,"collectMarkerTicks reads the slices to find all-voice rests as boundary evidence, an L1 unit outside the portion.",F-42
+Q-15,src/composing/analysis/region/regionanalyzer.cpp:634,2,"The region analyzer passes the slicer's slices to the key sequence decoder (L2), a reader of L1's publication.",
+Q-15,src/composing/tests/decode_chord_tests.cpp:54,10,"Tests of the chord decoder over the slicer's slices; a test.",
+Q-15,src/composing/tests/decode_keymode_tests.cpp:56,8,"Tests of the key decoder over the slicer's slices; a test.",
+Q-15,src/composing/tests/l3_coverage_tests.cpp:70,3,"Tests over the slicer's slices; a test.",
+Q-15,src/composing/tests/slicer_tests.cpp:52,24,"The slicer's own tests; a test.",
+Q-17,src/composing/tests/engravingbridge_branch_tests.cpp:306,1,"A test asserting 12/8's beat type at the dotted half; a test.",
+Q-17,src/engraving/dom/durationtype.cpp:582,4,"The engraving layer splits durations for notation by beat type; layout, not analysis.",
+Q-17,src/engraving/dom/sig.cpp:58,2,"TimeSigFrac::rtick2beatType, the engraving beat typing scoreharvest delegates to: DOWNBEAT only at rtick 0, one SUBBEAT below the denominator unit, 5/4 grouped 3+2; and its use in strongestBeatInRange. Bears on S-34 to S-36.",F-22
+Q-17,src/engraving/dom/sig.h:86,1,"The declaration of rtick2beatType; the engraving layer.",
+Q-17,src/engraving/dom/utils.cpp:268,1,"An engraving helper returning the beat type for layout; not analysis.",
+Q-17,src/engraving/playback/playbackeventsrenderer.cpp:244,2,"Playback accents by beat type; not analysis.",
+Q-20,src/composing/analysis/chord/chordanalyzer.cpp:1128,10,"L2 chord scoring computes its own lowest pitch among the tones (bass register cutoff, structural-bass test): another home of the lowest sounding pitch.",F-30
+Q-20,src/composing/analysis/engravingbridge/regiontonecollector.cpp:90,12,"weightedPcView keeps a lowest pitch per pitch class and picks the bass from them: another home of the lowest pitch (L2 tone view).",F-30
+Q-20,src/importexport/midi/internal/midiimport/importmidi_clef.cpp:211,2,"MIDI import chooses a clef from the lowest pitch; not analysis.",
+Q-20,src/notation/internal/notationcomposingbridge.cpp:642,4,"The tick-local bridge path (analyzeHarmonicContextLocallyAtTick) recomputes the lowest sounding pitch for currentBassPc: another home.",F-30
+Q-22,src/composing/analysis/key/modepriorpresets.cpp:35,1,"A comment using 'restatement' for preset values; not the restatement relation.",
