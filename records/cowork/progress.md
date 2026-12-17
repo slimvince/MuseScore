@@ -45,10 +45,15 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 - **Run 2** (Opus, batch 2, the joint estimator's primitives): freeze `1164da958a`, report `fe0d48b5c3`, landing
   `f052af463a`; check re-run on the clone, `rows 376 of 376, findings 24, problems 0` (33 rows to L3). Open for
   adjudication: five DEAD verdicts on identity weights rest on the batch tool, which the pass could not read.
-- **Run 3's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch3_2026_12_17.md`,
-  batch 3, 355 rows, the 3 rows from the first portion among them), checked by a fresh reader (its banner). Its act 7
-  lands run 2's withholding settlement and this file, unread. Each run's settlement is written in the project's
-  files (`ms_portion2_2026_12_17/withholding/`) and landed by the next run's act 7.
+- **Run 3** (Opus, batch 3, the joint adapter and decoder): freeze `2a07bf7dbb`, report `b6db56de76`, landing
+  `eb5d191884`; check re-run on the clone, `rows 355 of 355, findings 28, problems 0`. For adjudication: 11 mixed
+  L2/L3 rows written `WRONG:L2` under a literal reading of the tag rule (run 4 on: a mixed row whose code answers to
+  one of its charters is CONFIRMED); 8 constants on zero-weighted features written DEAD (run 4 on: not DEAD); four
+  `DecodeResult` fields UNCLEAR for want of the batch tool's source.
+- **Run 4's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch4_2026_12_17.md`,
+  batch 4, the key folder, 421 rows), checked by a fresh reader (its banner). Its act 7 lands run 3's withholding
+  settlement and this file, unread. Each run's settlement is written in the project's files
+  (`ms_portion2_2026_12_17/withholding/`) and landed by the next run's act 7.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -58,12 +63,12 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs run 3** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
-   run 4's dispatch (batch 4, `key/`) from run 3's, with its unit order (seed 1704) and its withholding check; and so
+1. **Claude Code runs run 4** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
+   run 5's dispatch (batch 5, `function/`) from run 4's, with its unit order (seed 1705) and its withholding check; and so
    on to run 9. After run 9: one P6 sample of 120 over
    the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands run 3 (Opus, high) to Claude Code; nothing else waits on the user.
+1. **Now:** the user hands run 4 (Opus, high) to Claude Code; nothing else waits on the user.
