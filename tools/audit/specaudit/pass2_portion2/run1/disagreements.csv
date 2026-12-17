@@ -1,0 +1,5 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/composing/analysis/joint/jointdecoder.h:120:fields:1,UNCLEAR,TRAPPED,DT-5,H-1-15
+src/composing/analysis/joint/jointdecoder.h:122:fields:1,UNCLEAR,TRAPPED,DT-5,H-1-16
+src/composing/analysis/joint/jointdecoder.h:123:fields:1,UNCLEAR,TRAPPED,DT-5,H-1-14
+src/composing/analysis/joint/jointdecoder.h:124:fields:1,UNCLEAR,TRAPPED,DT-5,H-1-13
