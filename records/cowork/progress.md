@@ -34,15 +34,17 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 - **The blind pass is written by Opus in 9 runs** (8 batches, then run 9 locates L2-S1 to L2-S49), on the user's
   choice, put in the chat 2026-12-17 about 07:40 (recommended: one portion, one P6 sample of 120 after run 9).
   `p2_batch_check.py` checks each run's tables (tested on made-up tables: every planted error found).
-- **Two dispatches wait on the device, in this order:** (1) the row-list run, Sonnet, medium
-  (`records/cc/instructions/cc_instruction_audit_portion2_rowlist_run_2026_12_17.md`): lands the P4 check record, the
-  rulings log's entry of 07:13, this file, the scripts and run 1's dispatch, then writes and commits the row list;
-  (2) run 1, Opus, high (`records/cc/instructions/cc_instruction_audit_portion2_batch1_2026_12_17.md`, batch 1, the
-  shared types). Both checked by a fresh reader (their banners).
-- **Kept in the project's files until run 1's freeze commit** (they name withheld content): the amended withholding
-  requirements and run 1's withholding settlement, `ms_portion2_2026_12_17/withholding/`. The next landing after
-  run 1's freeze lands them at `records/cowork/audit_withholding/withholding_requirements.tsv` and
-  `records/cowork/audit_portion2/withholding_settlement_batch1_2026_12_17.md`.
+- **Done since:** the row-list run (`0bef5abf8d`, row list `4c54cc8ad9`, report `65147615b9`), verified at the
+  objects; the split ruled A (the rulings log, 2026-12-17, 07:45). **Run 1** (Opus, batch 1, the shared types):
+  freeze `9594e9e48c`, report `cbc28200f4`; check re-run on the clone, `rows 381 of 381, findings 37, problems 0`
+  (DEAD 249, UNFIT 1, PUBLISHED 114, UNCLEAR 10, five rows to other layers). Its two OUTSIDE-UNIT findings
+  (`appendCappedAlternatives`, `PitchContext`) are units the settling step exempted (reading C), not row-list errors.
+  Its DEAD verdicts on the legacy scorers rest on the legacy arm being off by default; under the scope ruling (09:05,
+  question 1) such rows sort as legacy-only at adjudication. Its self-check's slips (a misnamed struct, British
+  spellings, three contradicted comments left out) are for adjudication; run 2's dispatch adds rules against them.
+- **Run 2's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch2_2026_12_17.md`,
+  batch 2, 376 rows), checked by a fresh reader (its banner). Its act 7, after its report, lands run 1's withholding
+  settlement, the amended requirements, the rulings log and this file, unread.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -52,12 +54,12 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs the two dispatches above, in order** (the user pastes each). Then the Cowork side checks run
-   1's tables at the objects and writes run 2's dispatch (batch 2, the joint estimator's primitives) from run 1's,
-   with its unit order (seed) and its withholding check; and so on to run 9. After run 9: one P6 sample of 120 over
+1. **Claude Code runs run 2** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
+   run 3's dispatch (batch 3, the joint adapter and decoder) from run 2's, with its unit order (seed 1703) and its
+   withholding check; and so on to run 9. After run 9: one P6 sample of 120 over
    the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands the row-list run (Sonnet) to Claude Code, then run 1 (Opus); nothing else waits on the user.
+1. **Now:** the user hands run 2 (Opus, high) to Claude Code; nothing else waits on the user.

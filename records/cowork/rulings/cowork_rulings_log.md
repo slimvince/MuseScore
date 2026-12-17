@@ -4193,3 +4193,19 @@ either set.
 **Algorithm:** none. No code is changed by these rulings.
 
 *Provenance:* the project chat of 2026-12-17 from 07:11; the check record above.
+
+## 2026-12-17, 07:45: the second portion's blind pass is one portion written in nine runs (question in the project chat, A)
+
+The Cowork session started 07:14 (`claude-opus-5-5`) put one question in the project chat (2026-12-17, about 07:40):
+the second portion (L2) holds 2,643 rows, about nine times the first, too many for one Opus session. A, one portion
+written in 8 runs by folder (213 to 421 rows each, each with its own freeze commit) and a 9th run that locates L2-S1
+to L2-S49, then one P6 sample of 120 over the whole portion and one adjudication, second pass and P4; B, each run its
+own portion with its own sample and cycle; C, one run. Cowork recommended A.
+
+**The user's words:** *"as recommended"* (2026-12-17, 07:45).
+
+**What is ruled:** A. A failed sample puts the whole portion's rows up for rewriting.
+
+**Algorithm:** none. The audit's conduct.
+
+*Provenance:* the project chat of 2026-12-17 from 07:40.
