@@ -61,10 +61,15 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   (213 rows, 13 findings), report `c5fc690a28`, landing `f7a0ac5150`; check re-run on the clone, 0 problems. Its
   Grep over the L3 specification's headings is within its reads. For adjudication: the name "RegionAnalyzer" in 66
   cells (the function is `analyzeRegions`), and the missed findings its self-check lists.
-- **Run 8's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch8_2026_12_17.md`,
-  batch 8, the region and section folders, 257 rows, the last batch), checked by a fresh reader (its banner). Its act 7
-  lands run 7's withholding settlement and this file, unread. Run 8's own settlement waits in the project's files
-  (`ms_portion2_2026_12_17/withholding/`) for run 9's act 7.
+- **Run 8** (Opus, batch 8, the region and section folders): freeze `f0a80c8c82` (257 rows, 14 findings), report
+  `02b50fdffb`, landing `4bbf2113b5`; check re-run on the clone, 0 problems. All eight batches are written (2,643
+  rows). For adjudication: about 58 DEAD verdicts rest on the batch tool's joint path not reaching the key and
+  cadence code; rows answering to both L2 and L3 in a non-mixed unit were written `CONFIRMED` (no tag value for it).
+- **Run 9's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch9_2026_12_17.md`,
+  the 49 statements L2-S1 to L2-S49 located in the code, a new form; its check script's run-9 branch tested on made-up
+  tables), checked by a fresh reader (its banner). Its act 7 lands run 8's withholding settlement and this file,
+  unread. Run 9's own settlement waits in the project's files (`ms_portion2_2026_12_17/withholding/`) for the next
+  Claude Code run after run 9's freeze.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -74,11 +79,10 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs run 8** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
-   run 9's dispatch (locate every statement L2-S1 to L2-S49 in the code; a new form, not generated from run 8's) and its withholding check. After run 9: one P6 sample of 120 over
+1. **Claude Code runs run 9** (the user pastes it). Then the Cowork side checks its tables at the objects. After run 9: one P6 sample of 120 over
    the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands run 8 (Opus, high) to Claude Code; nothing else waits on the user.
+1. **Now:** the user hands run 9 (Opus, high) to Claude Code; nothing else waits on the user.
