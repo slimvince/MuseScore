@@ -57,11 +57,14 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   `2c4c0d7ed8`, landing `d8d670fa1e`; check re-run on the clone, 0 problems. Its note that `collectionMask` is missing
   from the row list: all 17 rows exempt at the settling step (legacy key decision only); the row list is right. For
   adjudication: its self-check's four missed "production" comments and British spellings.
-- **Run 7's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch7_2026_12_17.md`,
-  batch 7, the engraving bridge, harmony and score-harvest folders and the L2 units outside the analysis folder,
-  213 rows), checked by a fresh reader (its banner). Its act 7 lands run 6's withholding settlement and this file,
-  unread. Each run's settlement is written in the project's files (`ms_portion2_2026_12_17/withholding/`) and landed
-  by the next run's act 7.
+- **Run 7** (Opus, batch 7, the engraving bridge, harmony, score-harvest and outside units): freeze `8cdc52a32c`
+  (213 rows, 13 findings), report `c5fc690a28`, landing `f7a0ac5150`; check re-run on the clone, 0 problems. Its
+  Grep over the L3 specification's headings is within its reads. For adjudication: the name "RegionAnalyzer" in 66
+  cells (the function is `analyzeRegions`), and the missed findings its self-check lists.
+- **Run 8's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch8_2026_12_17.md`,
+  batch 8, the region and section folders, 257 rows, the last batch), checked by a fresh reader (its banner). Its act 7
+  lands run 7's withholding settlement and this file, unread. Run 8's own settlement waits in the project's files
+  (`ms_portion2_2026_12_17/withholding/`) for run 9's act 7.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -71,12 +74,11 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs run 7** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
-   run 8's dispatch (batch 8, the region and section folders) from run 7's, with its unit order (seed 1708) and its withholding check; and so
-   on to run 9. After run 9: one P6 sample of 120 over
+1. **Claude Code runs run 8** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
+   run 9's dispatch (locate every statement L2-S1 to L2-S49 in the code; a new form, not generated from run 8's) and its withholding check. After run 9: one P6 sample of 120 over
    the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands run 7 (Opus, high) to Claude Code; nothing else waits on the user.
+1. **Now:** the user hands run 8 (Opus, high) to Claude Code; nothing else waits on the user.
