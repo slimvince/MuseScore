@@ -4170,3 +4170,26 @@ four instances as its founding record; the row is written by Cowork and landed b
 **Algorithm:** none. No code is changed by these rulings.
 
 *Provenance:* the project chat of 2026-12-16 from 20:37; the check record above.
+
+## 2026-12-17, 07:13: P4 over the first portion, two questions, as recommended; the first portion signed off
+
+The Cowork side's check of P4's fire counts over the first portion
+(`records/cowork/audit_p4/p4_judgment_portion1_2026_12_17.md`) put two questions in the project chat (2026-12-17, about
+07:12). (1) The 361 DCML chorale files store fermatas as chord articulations, which `chordHasFermata`
+(`note_model.cpp:73-86`) does not read, so no chorale fermata reaches the analysis: route it to the fix plan like the
+other live findings, with a note to establish later which measurements ran on such files, or look into it now.
+(2) Certify the first portion as audited, its findings carried by the fix plan, the six pedal branches recorded as
+counted on no score. Cowork recommended the fix plan, and yes.
+
+**The user's words:** *"As recommended"* (2026-12-17, 07:13).
+
+**What is ruled:** (1) The fermata finding is class 1 and goes to the fix plan, with the note that which measurements
+ran on articulation-encoded fermatas is to be established there. (2) **The first portion of the audit (the 293 rows of
+L0 and L1, `tools/audit/specaudit/portion1_rows.csv`) is certified as audited**: both passes of P8 done, P6 measured,
+P4 counted, its findings routed by the rulings of 2026-12-16 16:35 and 20:39 and this one; the six pedal branches
+(`metricweights.cpp:147`, `:152`, `:158`, `:163`, `:173`, `note_model.cpp:409`) are recorded as exercised by no score of
+either set.
+
+**Algorithm:** none. No code is changed by these rulings.
+
+*Provenance:* the project chat of 2026-12-17 from 07:11; the check record above.

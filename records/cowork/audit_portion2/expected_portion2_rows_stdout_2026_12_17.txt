@@ -1,0 +1,6 @@
+second portion: rows 2643 (A-L2 2500, A-mixed 104, outside 36, from-P1 3)
+  files 72, units 164
+  by kind: branches 560, crosslayer 213, decls 108, fields 378, functions 203, literals 1174, unit 7
+  by batch: 1: 381, 2: 376, 3: 355, 4: 421, 5: 367, 6: 273, 7: 213, 8: 257
+  outside: units 7 (L2 5, mixed 2)
+reconciliation: ok
