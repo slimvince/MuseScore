@@ -50,9 +50,14 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   L2/L3 rows written `WRONG:L2` under a literal reading of the tag rule (run 4 on: a mixed row whose code answers to
   one of its charters is CONFIRMED); 8 constants on zero-weighted features written DEAD (run 4 on: not DEAD); four
   `DecodeResult` fields UNCLEAR for want of the batch tool's source.
-- **Run 4's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch4_2026_12_17.md`,
-  batch 4, the key folder, 421 rows), checked by a fresh reader (its banner). Its act 7 lands run 3's withholding
-  settlement and this file, unread. Each run's settlement is written in the project's files
+- **Run 4** (Opus, batch 4, the key folder): freeze `0bc1a154d9`, report `12b3da2406`, landing `652e364853`; check
+  re-run on the clone, `rows 421 of 421, findings 12, problems 0`; 307 of 325 constants DEAD, `legacy arm only:`.
+  Its feared memory leak into F-4-2 (D-575) traced to the L2 specification's line 802, a required read. Runs 2 to 4
+  had Claude Code's own auto-memory index loaded at start (not visible to Cowork); the user is advised to turn it off
+  for the remaining runs.
+- **Run 5's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch5_2026_12_17.md`,
+  batch 5, the function folder, 367 rows), checked by a fresh reader (its banner). Its act 7 lands run 4's
+  withholding settlement and this file, unread. Each run's settlement is written in the project's files
   (`ms_portion2_2026_12_17/withholding/`) and landed by the next run's act 7.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
@@ -63,12 +68,12 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs run 4** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
-   run 5's dispatch (batch 5, `function/`) from run 4's, with its unit order (seed 1705) and its withholding check; and so
+1. **Claude Code runs run 5** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
+   run 6's dispatch (batch 6, `chord/` and `decode/`) from run 5's, with its unit order (seed 1706) and its withholding check; and so
    on to run 9. After run 9: one P6 sample of 120 over
    the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands run 4 (Opus, high) to Claude Code; nothing else waits on the user.
+1. **Now:** the user hands run 5 (Opus, high) to Claude Code; nothing else waits on the user.
