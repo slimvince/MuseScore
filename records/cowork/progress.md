@@ -53,10 +53,15 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   line 802. Run 5's note of fewer rows than the tag table for two function files: the settling step's exemptions,
   checked (the row list is right). Claude Code's own auto-memory index loads at each run's start (not visible to
   Cowork); the user is advised to turn it off.
-- **Run 6's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch6_2026_12_17.md`,
-  batch 6, `chord/` and `decode/`, 273 rows), checked by a fresh reader (its banner). Its act 7 lands run 5's
-  withholding settlement and this file, unread. Each run's settlement is written in the project's files
-  (`ms_portion2_2026_12_17/withholding/`) and landed by the next run's act 7.
+- **Run 6** (Opus, batch 6, `chord/` and `decode/`): freeze `c75da1569e` (273 rows, 23 findings), report
+  `2c4c0d7ed8`, landing `d8d670fa1e`; check re-run on the clone, 0 problems. Its note that `collectionMask` is missing
+  from the row list: all 17 rows exempt at the settling step (legacy key decision only); the row list is right. For
+  adjudication: its self-check's four missed "production" comments and British spellings.
+- **Run 7's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch7_2026_12_17.md`,
+  batch 7, the engraving bridge, harmony and score-harvest folders and the L2 units outside the analysis folder,
+  213 rows), checked by a fresh reader (its banner). Its act 7 lands run 6's withholding settlement and this file,
+  unread. Each run's settlement is written in the project's files (`ms_portion2_2026_12_17/withholding/`) and landed
+  by the next run's act 7.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -66,12 +71,12 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs run 6** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
-   run 7's dispatch (batch 7, the bridge, harvest and outside units) from run 6's, with its unit order (seed 1707) and its withholding check; and so
+1. **Claude Code runs run 7** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
+   run 8's dispatch (batch 8, the region and section folders) from run 7's, with its unit order (seed 1708) and its withholding check; and so
    on to run 9. After run 9: one P6 sample of 120 over
    the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands run 6 (Opus, high) to Claude Code; nothing else waits on the user.
+1. **Now:** the user hands run 7 (Opus, high) to Claude Code; nothing else waits on the user.
