@@ -45,18 +45,16 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 - **Run 2** (Opus, batch 2, the joint estimator's primitives): freeze `1164da958a`, report `fe0d48b5c3`, landing
   `f052af463a`; check re-run on the clone, `rows 376 of 376, findings 24, problems 0` (33 rows to L3). Open for
   adjudication: five DEAD verdicts on identity weights rest on the batch tool, which the pass could not read.
-- **Run 3** (Opus, batch 3, the joint adapter and decoder): freeze `2a07bf7dbb`, report `b6db56de76`, landing
-  `eb5d191884`; check re-run on the clone, `rows 355 of 355, findings 28, problems 0`. For adjudication: 11 mixed
-  L2/L3 rows written `WRONG:L2` under a literal reading of the tag rule (run 4 on: a mixed row whose code answers to
-  one of its charters is CONFIRMED); 8 constants on zero-weighted features written DEAD (run 4 on: not DEAD); four
-  `DecodeResult` fields UNCLEAR for want of the batch tool's source.
-- **Run 4** (Opus, batch 4, the key folder): freeze `0bc1a154d9`, report `12b3da2406`, landing `652e364853`; check
-  re-run on the clone, `rows 421 of 421, findings 12, problems 0`; 307 of 325 constants DEAD, `legacy arm only:`.
-  Its feared memory leak into F-4-2 (D-575) traced to the L2 specification's line 802, a required read. Runs 2 to 4
-  had Claude Code's own auto-memory index loaded at start (not visible to Cowork); the user is advised to turn it off
-  for the remaining runs.
-- **Run 5's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch5_2026_12_17.md`,
-  batch 5, the function folder, 367 rows), checked by a fresh reader (its banner). Its act 7 lands run 4's
+- **Runs 3 to 5** (Opus): run 3 freeze `2a07bf7dbb` (355 rows, 28 findings), run 4 `0bc1a154d9` (421, 12), run 5
+  `5a4473a751` (367, 21); each re-checked on the clone, 0 problems; last landing `07090f9b7e`. For adjudication:
+  run 3's 11 mixed rows written `WRONG:L2` and 8 zero-weight constants written DEAD (rules clarified from run 4);
+  UNCLEAR fields and legacy-only verdicts that rest on the batch tool's source, which the passes may not read; run 5's
+  six rows naming F-5-12 only in their reason. Run 4's feared memory leak (D-575) traced to the L2 specification's
+  line 802. Run 5's note of fewer rows than the tag table for two function files: the settling step's exemptions,
+  checked (the row list is right). Claude Code's own auto-memory index loads at each run's start (not visible to
+  Cowork); the user is advised to turn it off.
+- **Run 6's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch6_2026_12_17.md`,
+  batch 6, `chord/` and `decode/`, 273 rows), checked by a fresh reader (its banner). Its act 7 lands run 5's
   withholding settlement and this file, unread. Each run's settlement is written in the project's files
   (`ms_portion2_2026_12_17/withholding/`) and landed by the next run's act 7.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
@@ -68,12 +66,12 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs run 5** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
-   run 6's dispatch (batch 6, `chord/` and `decode/`) from run 5's, with its unit order (seed 1706) and its withholding check; and so
+1. **Claude Code runs run 6** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
+   run 7's dispatch (batch 7, the bridge, harvest and outside units) from run 6's, with its unit order (seed 1707) and its withholding check; and so
    on to run 9. After run 9: one P6 sample of 120 over
    the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands run 5 (Opus, high) to Claude Code; nothing else waits on the user.
+1. **Now:** the user hands run 6 (Opus, high) to Claude Code; nothing else waits on the user.
