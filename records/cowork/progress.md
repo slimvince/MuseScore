@@ -42,9 +42,13 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   Its DEAD verdicts on the legacy scorers rest on the legacy arm being off by default; under the scope ruling (09:05,
   question 1) such rows sort as legacy-only at adjudication. Its self-check's slips (a misnamed struct, British
   spellings, three contradicted comments left out) are for adjudication; run 2's dispatch adds rules against them.
-- **Run 2's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch2_2026_12_17.md`,
-  batch 2, 376 rows), checked by a fresh reader (its banner). Its act 7, after its report, lands run 1's withholding
-  settlement, the amended requirements, the rulings log and this file, unread.
+- **Run 2** (Opus, batch 2, the joint estimator's primitives): freeze `1164da958a`, report `fe0d48b5c3`, landing
+  `f052af463a`; check re-run on the clone, `rows 376 of 376, findings 24, problems 0` (33 rows to L3). Open for
+  adjudication: five DEAD verdicts on identity weights rest on the batch tool, which the pass could not read.
+- **Run 3's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch3_2026_12_17.md`,
+  batch 3, 355 rows, the 3 rows from the first portion among them), checked by a fresh reader (its banner). Its act 7
+  lands run 2's withholding settlement and this file, unread. Each run's settlement is written in the project's
+  files (`ms_portion2_2026_12_17/withholding/`) and landed by the next run's act 7.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -54,12 +58,12 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs run 2** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
-   run 3's dispatch (batch 3, the joint adapter and decoder) from run 2's, with its unit order (seed 1703) and its
-   withholding check; and so on to run 9. After run 9: one P6 sample of 120 over
+1. **Claude Code runs run 3** (the user pastes it). Then the Cowork side checks its tables at the objects and writes
+   run 4's dispatch (batch 4, `key/`) from run 3's, with its unit order (seed 1704) and its withholding check; and so
+   on to run 9. After run 9: one P6 sample of 120 over
    the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands run 2 (Opus, high) to Claude Code; nothing else waits on the user.
+1. **Now:** the user hands run 3 (Opus, high) to Claude Code; nothing else waits on the user.
