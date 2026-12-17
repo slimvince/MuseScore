@@ -1,0 +1,77 @@
+search,place,hits,disposition,finding
+Q-9-1,src/composing/analysis/joint/jointnotationproducer.cpp:57,1,"The production entry produceNotationRecord decodes the whole score once with a segment cap of 4 and the signature and declared-mode inputs. Bears on L2-S7, L2-S22 and L2-S48 (cited there). Its unit is tagged outside although it fixes an L2 admission constant.",F-9-39
+Q-9-1,src/composing/tests/joint_decoder_tests.cpp:95,1,"Test: decodes the committed corpus pieces with cap 4 and each piece's own signature and declared mode, to compare with the reference decode. Confers no production reach; shows only the decode's inputs.",
+Q-9-1,src/composing/tests/joint_modal_tests.cpp:140,1,"Test: decodes one chorale with its notated prior inputs to check the modal reading built on the decode. No production reach.",
+Q-9-1,src/composing/tests/joint_producer_tests.cpp:178,1,"Test: decodes by parts and assembles the record directly, to compare with produceNotationRecord. No production reach.",
+Q-9-1,src/composing/tests/joint_record_tests.cpp:194,2,"Test: decodes fixture chorales with cap 4 to check the record assembly. No production reach.",
+Q-9-1,src/composing/tests/joint_slice_tests.cpp:89,2,"Test: decodes a fixture chorale with cap 4 to check the posterior slice built on the committed segments. No production reach.",
+Q-9-1,src/composing/tests/joint_spelling_tests.cpp:155,1,"Test: decodes fixture pieces with cap 4 to check the root and bass spellings. No production reach.",
+Q-9-1,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1886,2,"Test: a comment naming decodePiece as one phase of a timing breakdown, and the timed decode call. No production reach.",
+Q-9-4,src/composing/tests/joint_tables_tests.cpp:86,2,"Test: checks that inversionFree drops the figure from a class key (I | Maj | 6 becomes I | Maj with an empty figure). No production reach; confirms the figure is dropped (L2-S28).",
+Q-9-5,src/composing/analysis/joint/jointnotationrecord.cpp:53,2,"Record assembly (tagged L3): marks the AugSixth class as not diatonic, and derives the Italian, German or French display sub-type from the sounding pitch classes because the vocabulary has one augmented-sixth class. Bears on L2-S4.",F-9-8
+Q-9-5,src/composing/analysis/joint/jointrender.cpp:40,2,"Rendering (tagged measurement and write-back): maps the AugSixth quality to a coarse grading string and to the major case of a Roman numeral. Does not bear on what L2 admits.",
+Q-9-5,src/composing/tests/joint_record_tests.cpp:71,2,"Test: checks the record's chromatic-class handling and that the sub-type is present only for an AugSixth class. No production reach.",
+Q-9-5,src/composing/tests/joint_tables_tests.cpp:102,1,"Test: iterates qualities to check class-key parsing. No production reach.",
+Q-9-5,src/composing/tests/section_record_adapter_tests.cpp:367,1,"Test: builds a rootless AugSixth committed segment to check the section adapter. No production reach.",
+Q-9-5,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1217,2,"Test: checks that grading-only quality tokens, AugSixth among them, do not reach display strings. No production reach.",
+Q-9-7,src/composing/analysis/joint/jointrender.cpp:54,1,"Rendering: the chord symbol names the root by the same fixed spelling per pitch class. A view that consumes the spelling; bears on L2-S6 only as a second reader of it.",
+Q-9-8,src/composing/tests/joint_decoder_tests.cpp:96,1,"Test: passes a segment cap of 4 to the reference-parity decode. No production reach.",
+Q-9-8,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2092,8,"Test diagnostic: counts events no segment within the cap can cover; its comments record that a run of onset-empty events longer than the cap leaves the decode with no segments (complete false). No production reach; bears on L2-S1 and L2-S7 as evidence of the failure path.",F-9-6
+Q-9-9,src/composing/tests/chordanalyzer_tests.cpp:2124,8,"Test: checks the legacy chord identity's pedal flag. No production reach; the legacy scorer is reached in-app only on the legacy arm.",
+Q-9-9,src/composing/tests/postscoringgates_tests.cpp:1400,9,"Test: checks the legacy post-scoring pedal gate. No production reach.",
+Q-9-9,src/composing/tests/section_record_adapter_tests.cpp:141,1,"Test: checks that the record path leaves the pedal flag false. No production reach; confirms no relation is set on the record path (L2-S8).",
+Q-9-9,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1139,1,"Test comment: the pedal staff text is suspended on the record path because it sets the flag false. No production reach.",
+Q-9-11,src/composing/tests/joint_primitives_tests.cpp:89,5,"Test: checks noteCategory on pitch-class inputs (member, within, outside). No production reach; confirms the category is read on pitch classes (L2-S10).",
+Q-9-12,src/composing/tests/joint_adapter_tests.cpp:125,3,"Test: checks boundaryLogp values per beat class and fermata flag. No production reach.",
+Q-9-13,src/composing/analysis/joint/jointfactadapter.cpp:67,3,"Fact adapter (tagged L0 and L1): defines beatClass and sets each note's and each event's class to downbeat, beat three of a 4/4 bar, other beat or off the beat, with no period. This is the class the boundary and emission terms read; bears on L2-S12.",F-9-13
+Q-9-15,src/composing/tests/joint_adapter_tests.cpp:85,3,"Test: checks chordTransLogp values for sample class pairs. No production reach.",
+Q-9-16,src/composing/analysis/joint/jointnotationrecord.cpp:261,1,"Record assembly (tagged L3) attaches the posterior slice to the record as its only rival publication. Bears on L2-S45; the unit assembles L2's publication.",F-9-40
+Q-9-16,src/composing/tests/joint_slice_tests.cpp:95,4,"Test: checks the slice's key and chord axes against the reference. No production reach.",
+Q-9-16,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2594,1,"Test: times the slice phase of the record build. No production reach.",
+Q-9-17,src/composing/tests/joint_decoder_tests.cpp:93,1,"Test: reads each fixture's declared mode from the corpus file to pass it to the decode. No production reach.",
+Q-9-17,src/composing/tests/joint_embedded_tests.cpp:184,1,"Test: asserts that the selected declared_mode weight is 1.0. No production reach; confirms the weight with which the tag enters production (L2-S17).",F-9-17
+Q-9-18,src/composing/tests/joint_adapter_tests.cpp:64,1,"Test: checks the split of the prior into its signature and declared-mode parts. No production reach.",
+Q-9-19,src/composing/analysis/joint/jointfactadapter.cpp:361,3,"Fact adapter: reads the initial key-signature event's mode and sets declaredMode to major or minor. This is the tag the decode reads; bears on L2-S17.",F-9-17
+Q-9-19,src/composing/analysis/joint/jointnotationproducer.cpp:74,1,"Production entry passes the adapter's declaredMode into the decode. Bears on L2-S17.",F-9-17
+Q-9-19,src/composing/tests/joint_producer_tests.cpp:225,1,"Test: produces a record from adapter facts including the declared mode. No production reach.",
+Q-9-19,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2574,2,"Test: times the decode and the assembly with the adapter's declared mode. No production reach.",
+Q-9-20,src/composing/tests/joint_adapter_tests.cpp:103,3,"Test: checks spellingLogp values for sample spelling bins. No production reach.",
+Q-9-22,src/composing/analysis/joint/jointnotationproducer.cpp:32,3,"The production entry's definitions: build the facts, load the embedded tables and selected weights, decode the whole score once and assemble the record. Bears on L2-S22 and L2-S48 (cited there).",F-9-39
+Q-9-22,src/composing/analysis/joint/jointnotationproducer.h:74,2,"Declarations of the two production entries. No further bearing.",
+Q-9-22,src/composing/tests/joint_producer_tests.cpp:183,7,"Test: produces records from fixtures and checks them. No production reach.",
+Q-9-22,src/composing/tests/section_record_adapter_tests.cpp:113,3,"Test: produces a record to feed the section adapter. No production reach.",
+Q-9-22,src/notation/internal/notationimplodebridge.cpp:1421,1,"The in-app record arm of the chord-track write (populateChordTrack, tagged write-back) produces the whole-score record and windows it. A production caller only; bears on L2-S48 as one more whole-score decode.",
+Q-9-22,src/notation/internal/notationtuningbridge.cpp:778,1,"The in-app record arm of region tuning (applyRegionTuning, tagged outside) produces the whole-score record and maps its regions. A production caller only.",
+Q-9-22,src/notation/tests/notationnoteseam_record_tests.cpp:152,2,"Test: produces records for the note-seam view tests. No production reach.",
+Q-9-22,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1076,6,"Test: produces records over the snapshot corpus for snapshot and timing checks. No production reach.",
+Q-9-24,src/composing/analysis/joint/jointfactadapter.cpp:279,3,"Fact adapter: melodic gives step, leap or none by semitone size against the time-adjacent onset of the same part, choosing the nearest pitch of a chordal onset; it sets the approach and departure the emission reads. Unit tagged voice-leading. Bears on L2-S24.",F-9-21
+Q-9-25,src/composing/tests/joint_adapter_tests.cpp:97,2,"Test: checks emissionLogp values for sample categories and covariates. No production reach.",
+Q-9-26,src/composing/analysis/joint/jointfactadapter.cpp:393,1,"Fact adapter skips grace notes, so they never reach the decode. Bears on L2-S26.",F-9-24
+Q-9-26,src/composing/analysis/notemodel/note_model.cpp:104,1,"Note model (tagged L0) records each notated note's grace flag, which the adapter reads. No further bearing.",
+Q-9-27,src/composing/analysis/joint/jointrender.cpp:49,1,"Rendering: the chord symbol takes the root pitch class; a view, not L2's decision. No further bearing.",
+Q-9-27,src/composing/analysis/joint/jointrender.h:56,1,"Declaration of the chord-symbol rendering. No further bearing.",
+Q-9-27,src/composing/tests/section_record_adapter_tests.cpp:278,1,"Test helper: builds committed segments with a root pitch class. No production reach.",
+Q-9-28,src/composing/tests/joint_adapter_tests.cpp:112,3,"Test: checks bassLogp values for sample roles. No production reach.",
+Q-9-29,src/composing/analysis/joint/jointnotationrecord.cpp:251,1,"Record assembly sets the published Roman numeral's figure from the first event's bass role. Bears on L2-S28.",F-9-26
+Q-9-29,src/composing/analysis/joint/jointrender.cpp:59,1,"Rendering: jointRenderRn writes the figure from the bass role and seventh flag it is given; the text form of the rule. Bears on L2-S28.",F-9-26
+Q-9-29,src/composing/analysis/joint/jointrender.h:63,1,"Declaration of the Roman numeral rendering. No further bearing.",
+Q-9-30,src/composing/tests/joint_adapter_tests.cpp:119,2,"Test: checks factorAbsentLogp values. No production reach.",
+Q-9-31,src/composing/tests/joint_adapter_tests.cpp:77,4,"Test: checks keyTransLogp values for stay, relative, fifth and far changes. No production reach.",
+Q-9-32,src/composing/tests/joint_adapter_tests.cpp:71,2,"Test: checks entryLogp values for sample classes. No production reach.",
+Q-9-35,src/composing/analysis/joint/jointnotationproducer.cpp:48,1,"Production entry loads the selected weight vector. The place the weights enter production; bears on L2-S38 as a caller only.",
+Q-9-35,src/composing/tests/joint_embedded_tests.cpp:140,2,"Test: checks the embedded selected vector. No production reach.",
+Q-9-35,src/composing/tests/joint_modal_tests.cpp:135,1,"Test: loads the adapter with the selected weights. No production reach.",
+Q-9-35,src/composing/tests/joint_producer_tests.cpp:76,1,"Test fixture: loads the adapter with the selected weights. No production reach.",
+Q-9-35,src/composing/tests/joint_record_tests.cpp:97,1,"Test fixture: loads the adapter with the selected weights. No production reach.",
+Q-9-35,src/composing/tests/joint_spelling_tests.cpp:145,1,"Test: loads the adapter with the selected weights. No production reach.",
+Q-9-35,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2317,3,"Test: loads the selected weights for timing and diagnostic decodes. No production reach.",
+Q-9-37,src/composing/tests/joint_primitives_tests.cpp:147,5,"Test: checks cofDistance values. No production reach.",
+Q-9-39,src/composing/analysis/joint/jointfactadapter.cpp:469,3,"Fact adapter keeps an event only where a note sounds and drops silent gaps from the lattice. Bears on L2-S44.",F-9-34
+Q-9-40,src/appshell/resources/win_opengl_buglist.json:147,1,"Prose (in conjunction with) in a graphics bug list. No bearing on repeat junctions.",
+Q-9-40,src/braille/thirdparty/liblouis/NEWS:1480,3,"Third-party release notes prose (in conjunction with). No bearing.",
+Q-9-40,src/engraving/api/v1/cursor.h:115,1,"Plugin API doc comment (in conjunction with). No bearing.",
+Q-9-40,src/importexport/musicxml/schema/musicxml.xsd:2749,1,"MusicXML schema documentation prose (in conjunction with). No bearing.",
+Q-9-41,src/composing/analysis/joint/jointnotationrecord.cpp:237,4,"Record assembly reads evBass per event for the published bass roles and the first event's bass for the Roman numeral. Bears on L2-S28.",F-9-26
+Q-9-42,src/composing/analysis/joint/jointnotationrecord.cpp:78,1,"Record assembly reads the segment's sounding pitch classes to derive the augmented-sixth sub-type. Bears on L2-S4.",F-9-8
+Q-9-42,src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2294,1,"Test diagnostic: checks events with an empty sounding set. No production reach.",
+Q-9-46,src/composing/tests/decode_chord_tests.cpp:1537,11,"Test: calls the chord-slice decoder's decodeSelection; within src the only caller. No production reach from src; the batch tool's reach is unchecked (L2-S22).",

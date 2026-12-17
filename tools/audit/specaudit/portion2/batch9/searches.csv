@@ -1,0 +1,47 @@
+search,pattern,purpose,total,in_portion,outside
+Q-9-1,decodePiece\(,"L2-S1, L2-S11, L2-S16, L2-S31, L2-S36, L2-S49: every caller and the definition of the whole-reading decode, and its inputs",13,2,11
+Q-9-2,candidateStates\(|candidateKeys\(,"L2-S2, L2-S3, L2-S10, L2-S36: the per-span candidate generation that admits keys and chord classes",4,4,0
+Q-9-3,kKeyPruneTopK,"L2-S3, L2-S36: the top-K key prune applied before scoring",2,2,0
+Q-9-4,inversionFree\(\),"L2-S4, L2-S14, L2-S28, L2-S29: where the chord class drops its figure, and whether the decode's vocabulary keeps any figure",10,8,2
+Q-9-5,"""AugSixth""","L2-S4: how the augmented sixths are represented in the class vocabulary",14,4,10
+Q-9-6,target\.find\('/'\),"L2-S5, L2-S1: the applied-target chain depth the chord framework admits",1,1,0
+Q-9-7,pcKeyName\(,"L2-S6, L2-S1: how the tonic is named, spelled or by pitch class",4,3,1
+Q-9-8,\bsegCap\b,"L2-S7: the maximum span length of the decode",13,4,9
+Q-9-9,isPedalPoint,"L2-S8: the only elaboration-like relation field the chord identity carries, and who sets it",29,10,19
+Q-9-10,notesByEvent,"L2-S9, L2-S32: which notes the content term counts in a span (attached by onset)",10,10,0
+Q-9-11,noteCategory\(,"L2-S8, L2-S10, L2-S23, L2-S32: the per-note chord-tone category, its inputs and where it is computed",8,3,5
+Q-9-12,boundaryLogp\(,"L2-S12, L2-S13: the boundary term and the evidence it reads",6,3,3
+Q-9-13,\bbeatClass\(,"L2-S12: where the metric class the boundary and emission terms read is computed",3,0,3
+Q-9-14,evFermCtx,"L2-S13: the notated boundary evidence that enters the boundary term",4,4,0
+Q-9-15,chordTransLogp\(,"L2-S14, L2-S30, L2-S34: the chord-pair term, and whether a class may follow itself",6,3,3
+Q-9-16,computePosteriorSlice\(,"L2-S15, L2-S18, L2-S19, L2-S29, L2-S35, L2-S40, L2-S41, L2-S42, L2-S45: the only rival publication, its form and its callers",8,2,6
+Q-9-17,"wDmode|""declared_mode""","L2-S17: the weight with which the declared-mode tag enters the score",6,4,2
+Q-9-18,priorTerms\(,"L2-S17: the signature and declared-mode prior and where it acts",4,3,1
+Q-9-19,fx\.declaredMode|kse\.mode\(\),"L2-S17: where the declared-mode tag is read from the record file and passed to the decode",8,1,7
+Q-9-20,spellingLogp\(,"L2-S20: the spelled-degree evidence the tonality terms read",6,3,3
+Q-9-21,minRelColl,"L2-S21: the minor collection with both forms of the sixth and seventh",2,2,0
+Q-9-22,produceNotationRecord\(,"L2-S22, L2-S48: the production entry, how much music it decodes and who calls it",27,2,25
+Q-9-23,kMvName,"L2-S24: where the decoder reads the approach and departure relations",2,2,0
+Q-9-24,\bmelodic\(,"L2-S24: where the approach and departure relations the decoder reads are computed",3,0,3
+Q-9-25,emissionLogp\(,"L2-S25, L2-S32: the note emission term and its covariates",5,3,2
+Q-9-26,nn\.isGrace,"L2-S26: how grace notes reach, or do not reach, the decode",2,0,2
+Q-9-27,std::optional<int> rootPc,"L2-S27: root pitch class fields in L2's output types",5,2,3
+Q-9-28,bassLogp\(,"L2-S28: the term relating the chord to the bass",6,3,3
+Q-9-29,jointRenderRn\(,"L2-S28: where the published figure is set",3,0,3
+Q-9-30,factorAbsentLogp\(,"L2-S32: the coverage cost for an absent chord member",5,3,2
+Q-9-31,keyTransLogp\(,"L2-S34: the key-change cost and its form",8,4,4
+Q-9-32,entryLogp\(,"L2-S34: the entry term used at a key change",5,3,2
+Q-9-33,(?i)logsumexp|log_sum_exp|forwardBackward|forward-backward,"L2-S35, L2-S40: any normalization over whole readings or marginal computation",1,1,0
+Q-9-34,cadenceFired\(|approachWindowPcs\(,"L2-S37, L2-S47: where cadence cues are computed and read",5,5,0
+Q-9-35,selectedWeights\(,"L2-S38: where the shipped weight vector comes from and who loads it",13,3,10
+Q-9-36,safeLog\(0\.|log0Floor\(\),"L2-S38, L2-S3: hand-set floor probabilities in the scoring",8,8,0
+Q-9-37,cofDistance\(,"L2-S34, L2-S39: the distance between tonalities the key-change term reads",10,5,5
+Q-9-38,sigLess,"L2-S43: the declared tie-break order",3,3,0
+Q-9-39,anySounding,"L2-S44: how silent stretches are treated when the event lattice is built",3,0,3
+Q-9-40,(?i)junction,"L2-S46: any reading of repeat junction adjacencies",6,0,6
+Q-9-41,\bevBass\b,"L2-S28, L2-S47: the per-event bass the bass term and the published figure read",10,6,4
+Q-9-42,overlapPcs\(,"L2-S47, L2-S32: the sounding pitch classes the decoder computes itself",6,4,2
+Q-9-43,keyAxisGap\(,"L2-S45: the content-score gap published as key confidence",2,2,0
+Q-9-44,struct RecordProvenance|RecordProvenance provenance,"L2-S45: the provenance block of the publication",2,2,0
+Q-9-45,membershipSalienceThreshold,"L2-S25: the fixed threshold of the chord-slice decoder's membership ladder",3,3,0
+Q-9-46,decodeSelection\(,"L2-S22: the chord-slice decoder's enlargement loop and its callers",16,5,11
