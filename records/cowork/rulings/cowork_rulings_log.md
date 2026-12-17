@@ -4209,3 +4209,38 @@ own portion with its own sample and cycle; C, one run. Cowork recommended A.
 **Algorithm:** none. The audit's conduct.
 
 *Provenance:* the project chat of 2026-12-17 from 07:40.
+
+## 2026-12-17, 22:49: the second portion's findings, adjudicated (question in the project chat, as recommended)
+
+The Cowork session started 07:14 (`claude-opus-5-5`) adjudicated the 212 findings of the second portion's blind pass
+(`records/cowork/audit_portion2/adjudication_portion2_2026_12_17.md` and its `.csv`) and put three points in the
+project chat (2026-12-17, about 22:47): (1) adopt the sort and its routes (A 70 and B 24 class 1 into the fix plan;
+C 68 class 6, no fix; D 33 apparatus; E 13 comment rows; F 4 class 4); (2) the four class-4 findings go to the phase-3
+inventory of decisions never taken; (3) the augmented sixth that production shows as a Major chord (F-8-3, F-6-11)
+and the German and French sixths scored with the Italian's members (F-2-9) stay in the fix plan's order, after the
+audit, or the write-back mapping is fixed now as a one-off. Cowork recommended yes, yes, and after the audit.
+
+**The user's words:** *"As recommended"* (2026-12-17, 22:49).
+
+**What is ruled:** (1) the sort and routes as written, with the corrections the record states (run 2's four identity
+weights ESTABLISHED; run 3's 11 mixed rows CONFIRMED; F-1-17 class 1); (2) the four class-4 findings to the phase-3
+inventory; (3) the augmented-sixth output is fixed in the fix plan's order, after the audit.
+
+**Algorithm:** none. No code is changed by this ruling.
+
+*Provenance:* the project chat of 2026-12-17 from 22:47; the adjudication record above.
+
+## 2026-12-17, 22:52: the second portion's second pass is written in nine runs (decision card, A)
+
+The Cowork session started 07:14 asked (2026-12-17, about 22:51) how P8's second pass over the 2,643 rows of the
+second portion is split: A, nine runs like the blind pass (run 1 classes every catalogue type and runs the mechanical
+ones over all rows, and lands the waiting records; runs 2 to 9 review one batch each against the review types, one
+disagreement count at the end); B, five runs of two batches each; C, one run. Cowork recommended A.
+
+**The user's choice:** A, "Nine runs, like pass 1" (2026-12-17, 22:52, on the card).
+
+**What is ruled:** A.
+
+**Algorithm:** none. The audit's conduct.
+
+*Provenance:* the project's thread of 2026-12-17 from 22:51.

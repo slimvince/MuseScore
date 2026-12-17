@@ -65,11 +65,20 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   `02b50fdffb`, landing `4bbf2113b5`; check re-run on the clone, 0 problems. All eight batches are written (2,643
   rows). For adjudication: about 58 DEAD verdicts rest on the batch tool's joint path not reaching the key and
   cadence code; rows answering to both L2 and L3 in a non-mixed unit were written `CONFIRMED` (no tag value for it).
-- **Run 9's dispatch waits on the device** (Opus, high; `records/cc/instructions/cc_instruction_audit_portion2_batch9_2026_12_17.md`,
-  the 49 statements L2-S1 to L2-S49 located in the code, a new form; its check script's run-9 branch tested on made-up
-  tables), checked by a fresh reader (its banner). Its act 7 lands run 8's withholding settlement and this file,
-  unread. Run 9's own settlement waits in the project's files (`ms_portion2_2026_12_17/withholding/`) for the next
-  Claude Code run after run 9's freeze.
+- **Run 9** (Opus, the 49 statements): freeze `7d01ed776e`, report `2e88f27ca7`, landing `0fc996936a`; check re-run
+  on the clone: `statements 49 of 49, searches 46, remainder 175, findings 40, problems 0` (24 LOCATED, 17 PARTIAL,
+  8 ABSENT). **The blind pass over the second portion is written.** Run 9's own withholding settlement waits in the
+  project's files for the next Claude Code run.
+- **P6 seed, recorded before the draw (2026-12-17, 22:45):** `27182818`; the draw is
+  `random.Random(27182818).sample(sorted(addresses), 120)` over the 2,643 row addresses of `portion2_rows.csv`
+  (`<file>:<line>:<kind>:<n>`), each checked at its code against the definitions of its run's dispatch.
+- **P6 done: 1 in 120 disagree (found at the adjudication; 3 on a reading), Wilson upper bound 4.6%: the verdicts stand.** Record in
+  the project's files `ms_portion2_2026_12_17/p6/` (to land with the next Claude Code run, beside run 9's settlement).
+- **Adjudication written (2026-12-17):** `ms_portion2_2026_12_17/adjudication/` (record and per-finding table). The
+  batch tool read: its joint path reaches only the joint module; run 2's identity weights corrected to ESTABLISHED.
+  Sort: A 70 and B 24 (class 1, fix plan), C 68 (dormant: 39 legacy, 29 unwired), D 33 apparatus, E 13 comments,
+  F 4 (class 4). **RULED 22:49 "As recommended"** (sort and routes; class 4 to phase 3; augmented sixth after the
+  audit); entry appended to the rulings log's copy in the project's files, to land with pass 2's first run.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -79,10 +88,10 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Claude Code runs run 9** (the user pastes it). Then the Cowork side checks its tables at the objects. After run 9: one P6 sample of 120 over
-   the portion (seed recorded first), then the adjudication, the second pass and P4, as in the first portion.
+1. **P8's second pass over the portion** (the catalogue, the adjudication's corrections, the two placements), then the adjudication, the second pass and P4, as in the first portion.
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands run 9 (Opus, high) to Claude Code; nothing else waits on the user.
+1. **Now:** the user hands pass 2's run 1 (Opus, high) to Claude Code. Pass 2 is nine runs (ruled 22:52): run 1 the
+   catalogue sweep over all rows; runs 2 to 9 review batches 1 to 8.
