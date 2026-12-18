@@ -32,6 +32,7 @@
 #include "composing/analysis/engravingbridge/regiontonecollector.h"   // weightedPcView (indexed window)
 #include "composing/analysis/engravingbridge/spellingview.h"          // lineOfFifths (the shared per-note spelling primitive, G4/C1)
 #include "composing/analysis/scoreharvest/metricweights.h"            // regionMetricWeightForOnsetTick (indexed per-note beat weight)
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::chordslice {
 
@@ -682,7 +683,7 @@ int ChordSliceDecoder::spellingPinnedRoot(
     const std::vector<FocalNote>& focal,
     const ChordSliceDecoderPreferences& decoderPrefs)
 {
-    if (!decoderPrefs.enableSpellingPin) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:685:branches:1", !decoderPrefs.enableSpellingPin)) {
         return -1;
     }
     return spellingRootOf(symmetricRotationSet(chosen, focal), focal);
@@ -1325,7 +1326,7 @@ std::vector<SliceChord> ChordSliceDecoder::decodeSelection(
     const std::set<std::size_t>& excludeStaves)
 {
     std::vector<SliceChord> out;
-    if (selectionEnd <= selectionStart) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1328:branches:1", selectionEnd <= selectionStart)) {
         return out;
     }
     const int maxSteps = std::max(0, decoderPrefs.maxEdgeExtendSteps);
@@ -1335,7 +1336,7 @@ std::vector<SliceChord> ChordSliceDecoder::decodeSelection(
         // re-run over the enlarged span — the edge slice extends, the interior is stable.
         const std::vector<slicing::Slice> slices = slicing::changePointSlices(model);
         const int T = static_cast<int>(slices.size());
-        if (T == 0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1338:branches:1", T == 0)) {
             return out;   // nothing loaded overlaps the selection
         }
 
@@ -1344,13 +1345,13 @@ std::vector<SliceChord> ChordSliceDecoder::decodeSelection(
         // context slices are evidence, never output — §2 invariant).
         int selFirst = -1, selLast = -1;
         for (int i = 0; i < T; ++i) {
-            if (slices[static_cast<std::size_t>(i)].start < selectionEnd
-                && slices[static_cast<std::size_t>(i)].end > selectionStart) {
-                if (selFirst < 0) { selFirst = i; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1347:branches:1", slices[static_cast<std::size_t>(i)].start < selectionEnd
+                && slices[static_cast<std::size_t>(i)].end > selectionStart)) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1349:branches:1", selFirst < 0)) { selFirst = i; }
                 selLast = i;
             }
         }
-        if (selFirst < 0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1353:branches:1", selFirst < 0)) {
             return out;   // the selection falls in an unloaded / empty gap
         }
 
@@ -1362,11 +1363,11 @@ std::vector<SliceChord> ChordSliceDecoder::decodeSelection(
         const std::vector<SliceChord> full =
             decodeWindowed(slices, model, keySignatureFifths, keyMode, chordPrefs,
                            decoderPrefs, excludeStaves, 0, T - 1);
-        if (static_cast<int>(full.size()) != T) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1365:branches:1", static_cast<int>(full.size()) != T)) {
             return out;   // defensive — decode covered fewer slices than the whole span
         }
         std::vector<SliceChord> decoded(full.begin() + selFirst, full.begin() + selLast + 1);
-        if (decoded.empty()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1369:branches:1", decoded.empty())) {
             return out;
         }
 
@@ -1391,21 +1392,21 @@ std::vector<SliceChord> ChordSliceDecoder::decodeSelection(
         // forward re-run continues over the enlarged span. (When relevant, loadedStart >
         // scoreStart / loadedEnd < scoreEnd holds, so extend always grows — the no-grow branch
         // is defensive.)
-        if ((earlierRelevant || laterRelevant) && attempt < maxSteps) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1394:branches:1", (earlierRelevant || laterRelevant) && attempt < maxSteps)) {
             bool grew = false;
-            if (earlierRelevant) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1396:branches:1", earlierRelevant)) {
                 const int before = model.loadedStart();
                 model.extend(notemodel::NoteModel::Direction::Earlier,
                              edgeIncrementTicks(slices, selFirst, decoderPrefs));
                 grew = grew || (model.loadedStart() < before);
             }
-            if (laterRelevant) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1402:branches:1", laterRelevant)) {
                 const int before = model.loadedEnd();
                 model.extend(notemodel::NoteModel::Direction::Later,
                              edgeIncrementTicks(slices, selLast, decoderPrefs));
                 grew = grew || (model.loadedEnd() > before);
             }
-            if (grew) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1408:branches:1", grew)) {
                 continue;   // forward re-run over the enlarged loaded span
             }
         }
@@ -1415,11 +1416,11 @@ std::vector<SliceChord> ChordSliceDecoder::decodeSelection(
         // reading presented as if it saw all context). cueDenied: a decision-relevant request
         // was REFUSED because the hard bound was spent (a score-boundary truncation is not a
         // denial — nothing was requestable there).
-        if (earlierClip) { decoded.front().clippedBySelectionEdge = true; }
-        if (laterClip)   { decoded.back().clippedBySelectionEdge = true; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1418:branches:1", earlierClip)) { decoded.front().clippedBySelectionEdge = true; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1419:branches:1", laterClip))   { decoded.back().clippedBySelectionEdge = true; }
         const bool hardBoundSpent = attempt >= maxSteps;
-        if (earlierRelevant && hardBoundSpent) { decoded.front().cueDenied = true; }
-        if (laterRelevant && hardBoundSpent)   { decoded.back().cueDenied = true; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1421:branches:1", earlierRelevant && hardBoundSpent)) { decoded.front().cueDenied = true; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordslicedecoder.cpp:1422:branches:1", laterRelevant && hardBoundSpent))   { decoded.back().cueDenied = true; }
 
         out = std::move(decoded);
         return out;

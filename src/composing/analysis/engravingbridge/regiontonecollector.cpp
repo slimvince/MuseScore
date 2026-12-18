@@ -36,6 +36,7 @@
 
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/scoreharvest/metricweights.h"
+#include "composing/analysis/auditfirecounter.h"
 
 namespace shv = mu::composing::analysis::scoreharvest;
 
@@ -55,14 +56,14 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     using notemodel::NoteEvent;
 
     const Score* sc = noteModel.score();
-    if (!sc || endTickInt <= startTickInt) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:58:branches:1", !sc || endTickInt <= startTickInt)) {
         return {};
     }
 
     // Iter 93: onsetAtRegionStart is computed against parentStartTickInt so
     // that sub-region calls (Pass 2 / Pass 2b) see the parent-scope onset
     // truth. Default to startTickInt for parent-scope / unsplit callers.
-    if (parentStartTickInt < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:65:branches:1", parentStartTickInt < 0)) {
         parentStartTickInt = startTickInt;
     }
 
@@ -112,30 +113,30 @@ weightedPcView(const notemodel::NoteModel& noteModel,
 
     auto earliestPedalReleaseTick = [&](const PedalTailCandidate& candidate) -> int {
         const auto it = pedalWindowsByStaff.find(candidate.staffIdx);
-        if (it == pedalWindowsByStaff.end()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:115:branches:1", it == pedalWindowsByStaff.end())) {
             return -1;
         }
 
         int pedalReleaseTick = std::numeric_limits<int>::max();
         for (const shv::PedalWindow& window : it->second) {
-            if (window.startTick >= candidate.writtenEndTick) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:121:branches:1", window.startTick >= candidate.writtenEndTick)) {
                 break;
             }
-            if (window.endTick <= candidate.writtenEndTick) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:124:branches:1", window.endTick <= candidate.writtenEndTick)) {
                 continue;
             }
             pedalReleaseTick = std::min(pedalReleaseTick, window.endTick);
         }
 
-        return pedalReleaseTick == std::numeric_limits<int>::max() ? -1 : pedalReleaseTick;
+        return mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:130:branches:1", pedalReleaseTick == std::numeric_limits<int>::max()) ? -1 : pedalReleaseTick;
     };
 
     auto recordPedalTailCandidate = [&](std::size_t staffIdx, int writtenEndTick,
                                         double attackBeatWeight, int pitch, int tpc) {
-        if (writtenEndTick >= endTickInt || pedalWindowsByStaff.empty()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:135:branches:1", writtenEndTick >= endTickInt || pedalWindowsByStaff.empty())) {
             return;
         }
-        if (pedalWindowsByStaff.find(staffIdx) == pedalWindowsByStaff.end()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:138:branches:1", pedalWindowsByStaff.find(staffIdx) == pedalWindowsByStaff.end())) {
             return;
         }
         pedalTailCandidates.push_back({
@@ -152,9 +153,9 @@ weightedPcView(const notemodel::NoteModel& noteModel,
 
     const double bwAtRegionStart = [&]() -> double {
         const Measure* m0 = sc->tick2measure(startTick);
-        if (!m0) { return 0.75; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:155:branches:1", !m0)) { return 0.75; }
         const Segment* s0 = sc->tick2segment(startTick, true, SegmentType::ChordRest);
-        if (!s0) { return 0.75; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:157:branches:1", !s0)) { return 0.75; }
         return shv::regionMetricWeightForBeatType(shv::safeBeatType(m0, s0));
     }();
 
@@ -162,9 +163,9 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     auto beatWeightAtOnset = [&](int onsetTick) -> double {
         const Fraction t = Fraction::fromTicks(onsetTick);
         const Measure* m = sc->tick2measure(t);
-        if (!m) { return bwAtRegionStart; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:165:branches:1", !m)) { return bwAtRegionStart; }
         const Segment* s = sc->tick2segment(t, true, SegmentType::ChordRest);
-        if (!s) { return bwAtRegionStart; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:167:branches:1", !s)) { return bwAtRegionStart; }
         return shv::regionMetricWeightForBeatType(shv::safeBeatType(m, s));
     };
 
@@ -174,18 +175,18 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     // (sustains reaching in + onsets exactly at start) — the model-native form of
     // the legacy post-backward-walk accum count.
     bool excludeLookAhead = false;
-    if (excludeLookAheadOnDenseStart) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:177:branches:1", excludeLookAheadOnDenseStart)) {
         const auto soundingAtStart = noteModel.overlapping(startTickInt, startTickInt + 1);
         // (1) DISTINCT pitch classes sustaining INTO the region (the legacy
         //     post-backward-walk accum>0 count).
         bool backwardPc[12] = { false };
         int pcsSoundingAtStart = 0;
         for (const NoteEvent* ne : soundingAtStart) {
-            if (!passes(*ne) || ne->onset >= startTickInt) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:184:branches:1", !passes(*ne) || ne->onset >= startTickInt)) {
                 continue;
             }
             const int pc = ne->pitch % 12;
-            if (!backwardPc[pc]) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:188:branches:1", !backwardPc[pc])) {
                 backwardPc[pc] = true;
                 ++pcsSoundingAtStart;
             }
@@ -196,10 +197,10 @@ weightedPcView(const notemodel::NoteModel& noteModel,
         //     downbeat counts twice. Reproduced exactly (changing it would alter
         //     un-fixed cases — not a tie/cap fix).
         for (const NoteEvent* ne : soundingAtStart) {
-            if (!passes(*ne) || ne->onset != startTickInt) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:199:branches:1", !passes(*ne) || ne->onset != startTickInt)) {
                 continue;
             }
-            if (!backwardPc[ne->pitch % 12]) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:202:branches:1", !backwardPc[ne->pitch % 12])) {
                 ++pcsSoundingAtStart;
             }
         }
@@ -209,28 +210,28 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     // ── Weighting pass — true-span overlap (no horizon; the cap fix). Each
     // overlapping note contributes ONCE (the tie fix: one onset per tied group).
     for (const NoteEvent* ne : noteModel.overlapping(startTickInt, endTickInt)) {
-        if (!passes(*ne)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:212:branches:1", !passes(*ne))) {
             continue;
         }
         const int pc = ne->pitch % 12;
         PcAccum& a = accum[pc];
 
-        if (ne->onset >= startTickInt) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:218:branches:1", ne->onset >= startTickInt)) {
             // Onsets within the region (the legacy forward walk).
-            if (excludeLookAhead && ne->onset > startTickInt) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:220:branches:1", excludeLookAhead && ne->onset > startTickInt)) {
                 continue;
             }
             const Fraction t = Fraction::fromTicks(ne->onset);
             const Measure* m = sc->tick2measure(t);
-            if (!m) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:225:branches:1", !m)) {
                 continue;  // legacy forward walk skips measure-less segments
             }
             const Segment* fs = sc->tick2segment(t, true, SegmentType::ChordRest);
-            const double bw = fs ? shv::regionMetricWeightForBeatType(shv::safeBeatType(m, fs)) : bwAtRegionStart;
+            const double bw = mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:229:branches:1", fs) ? shv::regionMetricWeightForBeatType(shv::safeBeatType(m, fs)) : bwAtRegionStart;
 
             const int clippedEnd  = std::min(ne->release, endTickInt);
             const int durInRegion = clippedEnd - ne->onset;
-            if (durInRegion <= 0) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:233:branches:1", durInRegion <= 0)) {
                 continue;
             }
             const double baseWeight
@@ -239,10 +240,10 @@ weightedPcView(const notemodel::NoteModel& noteModel,
             a.durationInRegion += durInRegion;
             a.metricTicks.insert(ne->onset);
             voiceCountAtTick[pc][ne->onset]++;
-            if (ne->onset == parentStartTickInt) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:242:branches:1", ne->onset == parentStartTickInt)) {
                 a.trueAttackAtStart = true;
             }
-            if (ne->pitch < a.lowestPitch) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:245:branches:1", ne->pitch < a.lowestPitch)) {
                 a.lowestPitch = ne->pitch;
                 a.tpc = ne->tpc;
             }
@@ -251,7 +252,7 @@ weightedPcView(const notemodel::NoteModel& noteModel,
             // backward walk). overlap guarantees release > startTick.
             const int clippedEnd  = std::min(ne->release, endTickInt);
             const int durInRegion = clippedEnd - startTickInt;
-            if (durInRegion <= 0) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:254:branches:1", durInRegion <= 0)) {
                 continue;
             }
             const double baseWeight
@@ -260,7 +261,7 @@ weightedPcView(const notemodel::NoteModel& noteModel,
             a.durationInRegion += durInRegion;
             a.metricTicks.insert(startTickInt);
             voiceCountAtTick[pc][startTickInt]++;
-            if (ne->pitch < a.lowestPitch) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:263:branches:1", ne->pitch < a.lowestPitch)) {
                 a.lowestPitch = ne->pitch;
                 a.tpc = ne->tpc;
             }
@@ -272,12 +273,12 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     // coverage. (Order is irrelevant: Pass 4 sums them.) Only when a pedal index
     // exists. The look-ahead exclusion suppresses post-start onsets here too, as
     // the legacy segment-level skip did.
-    if (!pedalWindowsByStaff.empty()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:275:branches:1", !pedalWindowsByStaff.empty())) {
         for (const NoteEvent* ne : noteModel.onsetIn(backLimitInt, endTickInt)) {
-            if (!passes(*ne)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:277:branches:1", !passes(*ne))) {
                 continue;
             }
-            if (excludeLookAhead && ne->onset > startTickInt) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:280:branches:1", excludeLookAhead && ne->onset > startTickInt)) {
                 continue;
             }
             const double bw = beatWeightAtOnset(ne->onset);
@@ -289,11 +290,11 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     // Pass 2: repetition boost
     for (int pc = 0; pc < 12; ++pc) {
         PcAccum& a = accum[pc];
-        if (a.totalWeight == 0.0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:292:branches:1", a.totalWeight == 0.0)) {
             continue;
         }
         const int distinct = static_cast<int>(a.metricTicks.size());
-        if (distinct > 1) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:296:branches:1", distinct > 1)) {
             a.totalWeight *= (1.0 + 0.3 * (distinct - 1));
         }
     }
@@ -301,30 +302,30 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     // Pass 3: cross-voice boost
     for (int pc = 0; pc < 12; ++pc) {
         PcAccum& a = accum[pc];
-        if (a.totalWeight == 0.0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:304:branches:1", a.totalWeight == 0.0)) {
             continue;
         }
         int maxVoices = 0;
         for (const auto& kv : voiceCountAtTick[pc]) {
             maxVoices = std::max(maxVoices, kv.second);
         }
-        if (maxVoices > 1) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:311:branches:1", maxVoices > 1)) {
             a.totalWeight *= 1.5;
         }
     }
 
     // Pass 4: discounted sustain-pedal tails
-    if (prefs.pedalTailWeightMultiplier > 0.0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:317:branches:1", prefs.pedalTailWeightMultiplier > 0.0)) {
         for (const PedalTailCandidate& candidate : pedalTailCandidates) {
             const int pedalReleaseTick = earliestPedalReleaseTick(candidate);
-            if (pedalReleaseTick < 0) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:320:branches:1", pedalReleaseTick < 0)) {
                 continue;
             }
 
             const int tailStartTick = std::max(candidate.writtenEndTick, startTickInt);
             const int tailEndTick = std::min(pedalReleaseTick, endTickInt);
             const int tailDuration = tailEndTick - tailStartTick;
-            if (tailDuration <= 0) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:327:branches:1", tailDuration <= 0)) {
                 continue;
             }
 
@@ -333,7 +334,7 @@ weightedPcView(const notemodel::NoteModel& noteModel,
                              * candidate.attackBeatWeight
                              * prefs.pedalTailWeightMultiplier;
             a.durationInRegion += tailDuration;
-            if (candidate.pitch < a.lowestPitch) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:336:branches:1", candidate.pitch < a.lowestPitch)) {
                 a.lowestPitch = candidate.pitch;
                 a.tpc = candidate.tpc;
             }
@@ -345,31 +346,31 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     for (int pc = 0; pc < 12; ++pc) {
         totalWeight += accum[pc].totalWeight;
     }
-    if (totalWeight == 0.0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:348:branches:1", totalWeight == 0.0)) {
         return {};
     }
 
     const double bassMinWeight = totalWeight * prefs.bassPassingToneMinWeightFraction;
     int bassPitch = std::numeric_limits<int>::max();
     for (int pc = 0; pc < 12; ++pc) {
-        if (accum[pc].totalWeight >= bassMinWeight && accum[pc].lowestPitch < bassPitch) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:355:branches:1", accum[pc].totalWeight >= bassMinWeight && accum[pc].lowestPitch < bassPitch)) {
             bassPitch = accum[pc].lowestPitch;
         }
     }
-    if (bassPitch == std::numeric_limits<int>::max()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:359:branches:1", bassPitch == std::numeric_limits<int>::max())) {
         for (int pc = 0; pc < 12; ++pc) {
-            if (accum[pc].totalWeight > 0.0 && accum[pc].lowestPitch < bassPitch) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:361:branches:1", accum[pc].totalWeight > 0.0 && accum[pc].lowestPitch < bassPitch)) {
                 bassPitch = accum[pc].lowestPitch;
             }
         }
     }
-    const int bassPC = (bassPitch < std::numeric_limits<int>::max())
+    const int bassPC = mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:367:branches:1", (bassPitch < std::numeric_limits<int>::max()))
                        ? (bassPitch % 12) : -1;
 
     std::vector<ChordAnalysisTone> tones;
     for (int pc = 0; pc < 12; ++pc) {
         PcAccum& a = accum[pc];
-        if (a.totalWeight == 0.0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontonecollector.cpp:372:branches:1", a.totalWeight == 0.0)) {
             continue;
         }
 

@@ -27,6 +27,7 @@
 
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/chord/keycollectionprobe.h"   // OI-168 counters (default-OFF)
+#include "composing/analysis/auditfirecounter.h"
 
 namespace kcp = mu::composing::analysis::keycollectionprobe;
 
@@ -37,7 +38,7 @@ namespace {
 std::optional<std::tuple<ChordQuality, int, int>> diatonicTriadShapeForDegree(
     int degree, KeySigMode keyMode)
 {
-    if (degree < 0 || degree > 6) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:40:branches:1", degree < 0 || degree > 6)) {
         return std::nullopt;
     }
 
@@ -46,22 +47,22 @@ std::optional<std::tuple<ChordQuality, int, int>> diatonicTriadShapeForDegree(
     const int thirdDegree = degree + 2;
     const int fifthDegree = degree + 4;
     const int thirdInterval = (scale[static_cast<size_t>(thirdDegree % 7)]
-                               + (thirdDegree >= 7 ? 12 : 0)
+                               + (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:49:branches:1", thirdDegree >= 7) ? 12 : 0)
                                - rootInterval) % 12;
     const int fifthInterval = (scale[static_cast<size_t>(fifthDegree % 7)]
-                               + (fifthDegree >= 7 ? 12 : 0)
+                               + (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:52:branches:1", fifthDegree >= 7) ? 12 : 0)
                                - rootInterval) % 12;
 
-    if (thirdInterval == 4 && fifthInterval == 7) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:55:branches:1", thirdInterval == 4 && fifthInterval == 7)) {
         return std::make_tuple(ChordQuality::Major, thirdInterval, fifthInterval);
     }
-    if (thirdInterval == 3 && fifthInterval == 7) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:58:branches:1", thirdInterval == 3 && fifthInterval == 7)) {
         return std::make_tuple(ChordQuality::Minor, thirdInterval, fifthInterval);
     }
-    if (thirdInterval == 3 && fifthInterval == 6) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:61:branches:1", thirdInterval == 3 && fifthInterval == 6)) {
         return std::make_tuple(ChordQuality::Diminished, thirdInterval, fifthInterval);
     }
-    if (thirdInterval == 4 && fifthInterval == 8) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:64:branches:1", thirdInterval == 4 && fifthInterval == 8)) {
         return std::make_tuple(ChordQuality::Augmented, thirdInterval, fifthInterval);
     }
 
@@ -95,7 +96,7 @@ int distinctPitchClassCount(const std::vector<ChordAnalysisTone>& tones)
     int count = 0;
     for (const auto& tone : tones) {
         const int pitchClass = tone.pitch % 12;
-        if (seenPitchClasses[pitchClass]) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:98:branches:1", seenPitchClasses[pitchClass])) {
             continue;
         }
         seenPitchClasses[pitchClass] = true;
@@ -112,7 +113,7 @@ int diatonicDegreeForRootPc(int rootPc, int keyFifths, KeySigMode keyMode)
                          + keyModeTonicOffset(keyMode)) % 12;
     const auto& scale = keyModeScaleIntervals(keyMode);
     for (size_t i = 0; i < scale.size(); ++i) {
-        if ((tonicPc + scale[i]) % 12 == rootPc) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:115:branches:1", (tonicPc + scale[i]) % 12 == rootPc)) {
             return static_cast<int>(i);
         }
     }
@@ -189,7 +190,7 @@ void applyTonicPriorToSparseChord(
     const bool isThin = (q == ChordQuality::Power
                       || q == ChordQuality::Suspended2
                       || q == ChordQuality::Suspended4);
-    if (!isThin) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:192:branches:1", !isThin)) {
         return;
     }
 
@@ -202,18 +203,18 @@ void applyTonicPriorToSparseChord(
 
     // Dense regions (3+ PCs) carry their own quality evidence; overriding
     // them with a diatonic assumption would suppress legitimate chord color.
-    if (distinctPitchClassCount(tones) > 2) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:205:branches:1", distinctPitchClassCount(tones) > 2)) {
         return;
     }
 
     const int degree = diatonicDegreeForRootPc(
         result.identity.rootPc, keyFifths, keyMode);
-    if (degree < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:211:branches:1", degree < 0)) {
         return;
     }
 
     const auto triadShape = diatonicTriadShapeForDegree(degree, keyMode);
-    if (!triadShape) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:216:branches:1", !triadShape)) {
         return;
     }
     const auto diatonicQuality = std::get<0>(*triadShape);

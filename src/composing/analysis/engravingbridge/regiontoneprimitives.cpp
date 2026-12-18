@@ -37,6 +37,7 @@
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/scoreharvest/metricweights.h"
+#include "composing/analysis/auditfirecounter.h"
 
 namespace shv = mu::composing::analysis::scoreharvest;
 
@@ -294,7 +295,7 @@ detectOnsetSubBoundaries(const mu::engraving::Score* sc,
     std::vector<Fraction> subBoundaries;
 
     const Segment* firstSeg = sc->tick2segment(startTick, true, SegmentType::ChordRest);
-    if (!firstSeg) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:297:branches:1", !firstSeg)) {
         return subBoundaries;
     }
 
@@ -312,19 +313,19 @@ detectOnsetSubBoundaries(const mu::engraving::Score* sc,
         const int segTick = s->tick().ticks();
 
         for (std::size_t si = 0; si < sc->nstaves(); ++si) {
-            if (excludeStaves.count(si) || !staffIsEligible(sc, si, s->tick())) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:315:branches:1", excludeStaves.count(si) || !staffIsEligible(sc, si, s->tick()))) {
                 continue;
             }
             for (int v = 0; v < VOICES; ++v) {
                 const ChordRest* cr = s->cr(static_cast<track_idx_t>(si) * VOICES + v);
-                if (!cr || !cr->isChord() || cr->isGrace()) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:320:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                     continue;
                 }
-                if (cr->tick().ticks() != segTick) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:323:branches:1", cr->tick().ticks() != segTick)) {
                     continue;
                 }
                 for (const Note* n : toChord(cr)->notes()) {
-                    if (!n->play() || !n->visible()) {
+                    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:327:branches:1", !n->play() || !n->visible())) {
                         continue;
                     }
                     bits |= static_cast<uint16_t>(1u << (n->ppitch() % 12));
@@ -332,12 +333,12 @@ detectOnsetSubBoundaries(const mu::engraving::Score* sc,
             }
         }
 
-        if (bits != 0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:335:branches:1", bits != 0)) {
             onsets.push_back({ s->tick(), bits });
         }
     }
 
-    if (onsets.size() < 2) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:340:branches:1", onsets.size() < 2)) {
         return subBoundaries;
     }
 
@@ -352,12 +353,12 @@ detectOnsetSubBoundaries(const mu::engraving::Score* sc,
         const uint16_t uni      = prevBits | bits;
         const int interCount    = popcount16(inter);
         const int uniCount      = popcount16(uni);
-        const double jaccard    = (uniCount > 0)
+        const double jaccard    = mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:356:branches:1", (uniCount > 0))
                                   ? (1.0 - static_cast<double>(interCount) / uniCount)
                                   : 0.0;
 
         const int gapTicks = (onsets[i].tick - lastBoundaryTick).ticks();
-        if (jaccard >= threshold && gapTicks >= minGapTicks) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:360:branches:1", jaccard >= threshold && gapTicks >= minGapTicks)) {
             subBoundaries.push_back(onsets[i].tick);
             lastBoundaryTick = onsets[i].tick;
             prevBits = bits;
@@ -379,7 +380,7 @@ detectBassMovementSubBoundaries(const mu::engraving::Score* sc,
     std::vector<Fraction> subBoundaries;
 
     const Segment* firstSeg = sc->tick2segment(startTick, true, SegmentType::ChordRest);
-    if (!firstSeg) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:382:branches:1", !firstSeg)) {
         return subBoundaries;
     }
 
@@ -398,23 +399,23 @@ detectBassMovementSubBoundaries(const mu::engraving::Score* sc,
         int lowestPC    = -1;
 
         for (std::size_t si = 0; si < sc->nstaves(); ++si) {
-            if (excludeStaves.count(si) || !staffIsEligible(sc, si, s->tick())) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:401:branches:1", excludeStaves.count(si) || !staffIsEligible(sc, si, s->tick()))) {
                 continue;
             }
             for (int v = 0; v < VOICES; ++v) {
                 const ChordRest* cr = s->cr(static_cast<track_idx_t>(si) * VOICES + v);
-                if (!cr || !cr->isChord() || cr->isGrace()) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:406:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                     continue;
                 }
-                if (cr->tick().ticks() != segTick) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:409:branches:1", cr->tick().ticks() != segTick)) {
                     continue;
                 }
                 for (const Note* n : toChord(cr)->notes()) {
-                    if (!n->play() || !n->visible()) {
+                    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:413:branches:1", !n->play() || !n->visible())) {
                         continue;
                     }
                     const int pitch = n->ppitch();
-                    if (pitch < lowestPitch) {
+                    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:417:branches:1", pitch < lowestPitch)) {
                         lowestPitch = pitch;
                         lowestPC    = pitch % 12;
                     }
@@ -422,12 +423,12 @@ detectBassMovementSubBoundaries(const mu::engraving::Score* sc,
             }
         }
 
-        if (lowestPC >= 0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:425:branches:1", lowestPC >= 0)) {
             onsets.push_back({ s->tick(), lowestPC });
         }
     }
 
-    if (onsets.empty()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:430:branches:1", onsets.empty())) {
         return subBoundaries;
     }
 
@@ -438,7 +439,7 @@ detectBassMovementSubBoundaries(const mu::engraving::Score* sc,
         const int    curPC     = onsets[i].bassPC;
         const int    gapTicks  = (onsets[i].tick - lastBoundaryTick).ticks();
 
-        if (curPC != lastBoundaryBassPC && gapTicks >= minGapTicks) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:441:branches:1", curPC != lastBoundaryBassPC && gapTicks >= minGapTicks)) {
             subBoundaries.push_back(onsets[i].tick);
             lastBoundaryTick   = onsets[i].tick;
             lastBoundaryBassPC = curPC;

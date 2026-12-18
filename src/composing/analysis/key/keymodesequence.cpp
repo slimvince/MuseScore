@@ -32,6 +32,7 @@
 #include "engraving/types/constants.h"
 
 #include "composing/analysis/engravingbridge/regiontonecollector.h"
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::keymodeseq {
 
@@ -426,7 +427,7 @@ std::vector<SliceKeyMode> KeyModeSequenceDecoder::redecodeRange(
     const std::set<std::size_t>& excludeStaves)
 {
     const int T = static_cast<int>(slices.size());
-    if (first < 0 || last >= T || first > last) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodesequence.cpp:429:branches:1", first < 0 || last >= T || first > last)) {
         return {};
     }
 

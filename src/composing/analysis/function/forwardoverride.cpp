@@ -20,6 +20,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "forwardoverride.h"
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 
@@ -29,9 +30,9 @@ double overrideBar(double earlierConfidence, const ForwardOverrideParams& p) noe
     // commit demands decisively stronger contradicting evidence than a borderline one
     // (§8 case 4). Confidence is clamped to [0,1] so the bar is well-defined.
     double c = earlierConfidence;
-    if (c < 0.0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/forwardoverride.cpp:32:branches:1", c < 0.0)) {
         c = 0.0;
-    } else if (c > 1.0) {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/function/forwardoverride.cpp:34:branches:1", c > 1.0)) {
         c = 1.0;
     }
     return p.baseBar + p.confidenceScale * c;
@@ -58,10 +59,10 @@ bool OnePassClosure::markFinal(int decisionId)
 bool OnePassClosure::tryOverride(int decisionId, double earlierConfidence,
                                  double contradictionStrength, const ForwardOverrideParams& p)
 {
-    if (isClosed(decisionId)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/forwardoverride.cpp:61:branches:1", isClosed(decisionId))) {
         return false;                           // already overturned/closed — never re-target (§8)
     }
-    if (!overrides(earlierConfidence, contradictionStrength, p)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/forwardoverride.cpp:64:branches:1", !overrides(earlierConfidence, contradictionStrength, p))) {
         return false;                           // the contradiction is not decisive — incumbent holds
     }
     markFinal(decisionId);                      // overturned ⇒ closed for the rest of the pass
@@ -71,10 +72,10 @@ bool OnePassClosure::tryOverride(int decisionId, double earlierConfidence,
 int OnePassClosure::forwardRecompute(int firstSlice, int lastSlice,
                                      const std::function<void(int)>& reread)
 {
-    if (m_recomputing) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/forwardoverride.cpp:74:branches:1", m_recomputing)) {
         return -1;                              // re-entrant: refuse (one localized re-run, never a loop)
     }
-    if (firstSlice > lastSlice) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/forwardoverride.cpp:77:branches:1", firstSlice > lastSlice)) {
         return -1;                              // empty / inverted range
     }
     m_recomputing = true;
@@ -84,7 +85,7 @@ int OnePassClosure::forwardRecompute(int firstSlice, int lastSlice,
     // upstream). Closed decisions are still re-read (their now-final label re-derived);
     // the callback decides per slice and respects closure via tryOverride/isClosed.
     for (int sliceId = firstSlice; sliceId <= lastSlice; ++sliceId) {
-        if (reread) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/forwardoverride.cpp:87:branches:1", static_cast<bool>(reread))) {
             reread(sliceId);
         }
         ++n;

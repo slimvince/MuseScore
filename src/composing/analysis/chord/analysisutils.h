@@ -26,6 +26,7 @@
 #include <cstdint>
 #include <map>
 #include <string>
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 
@@ -45,7 +46,24 @@ inline bool endsWith(const std::string& value, const char* suffix)
 /// Maps a key signature (in fifths, -7..+7) to the pitch class of its Ionian (major) tonic.
 inline int ionianTonicPcFromFifths(int fifths)
 {
-    switch (fifths) {
+    const auto auditSwitchValue = fifths;
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:48:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:49:branches:1", auditSwitchValue == -7);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:50:branches:1", auditSwitchValue == -6);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:51:branches:1", auditSwitchValue == -5);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:52:branches:1", auditSwitchValue == -4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:53:branches:1", auditSwitchValue == -3);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:54:branches:1", auditSwitchValue == -2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:55:branches:1", auditSwitchValue == -1);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:56:branches:1", auditSwitchValue == 0);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:57:branches:1", auditSwitchValue == 1);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:58:branches:1", auditSwitchValue == 2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:59:branches:1", auditSwitchValue == 3);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:60:branches:1", auditSwitchValue == 4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:61:branches:1", auditSwitchValue == 5);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:62:branches:1", auditSwitchValue == 6);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:63:branches:1", auditSwitchValue == 7);
+    switch (auditSwitchValue) {
     case -7: return 11; // Cb
     case -6: return 6;  // Gb
     case -5: return 1;  // Db
@@ -69,7 +87,7 @@ inline int ionianTonicPcFromFifths(int fifths)
 inline int normalizePc(int pitch)
 {
     int pc = pitch % 12;
-    return pc < 0 ? pc + 12 : pc;
+    return mu::composing::analysis::audit::fire("src/composing/analysis/chord/analysisutils.h:72:branches:1", pc < 0) ? pc + 12 : pc;
 }
 
 /// True if pitch class \p pc is set in the 12-bit pitch-class \p mask.

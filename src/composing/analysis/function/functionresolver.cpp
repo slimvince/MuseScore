@@ -25,6 +25,7 @@
 #include <cmath>
 
 #include "composing/analysis/region/sparsechordrefinement.h"   // diatonicDegreeForRootPc
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 
@@ -71,12 +72,12 @@ Progression buildProgression(const std::vector<FunctionSlice>& region)
 /// (sum of the votes of cadences whose tonic is that pc). Region-scoped by construction.
 double cadenceVoteFor(int tonicPc, const std::vector<FunctionalCadence>& cadences) noexcept
 {
-    if (tonicPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:74:branches:1", tonicPc < 0)) {
         return 0.0;
     }
     double v = 0.0;
     for (const FunctionalCadence& c : cadences) {
-        if (c.tonicPc == tonicPc) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:79:branches:1", c.tonicPc == tonicPc)) {
             v += c.tonicVote;
         }
     }
@@ -94,13 +95,13 @@ double plausibility(const ProgressionChord& reading,
                     const FunctionResolverParams& params) noexcept
 {
     double p = 0.0;
-    if (hasPrev && isLicensedProgression(prevChord, reading)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:97:branches:1", hasPrev && isLicensedProgression(prevChord, reading))) {
         p += params.wLicensedOut;
     }
-    if (hasNext && isLicensedProgression(reading, nextChord)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:100:branches:1", hasNext && isLicensedProgression(reading, nextChord))) {
         p += params.wLicensedIn;
     }
-    if (cadenceVoteFor(reading.rootPc, cadences) > 0.0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:103:branches:1", cadenceVoteFor(reading.rootPc, cadences) > 0.0)) {
         p += params.wCadentialFit;
     }
     return p;
@@ -114,7 +115,15 @@ FunctionalBias degreeFunctionalBias(int degree) noexcept
 {
     // §5.7: 1̂/3̂ → tonic; 2̂/4̂ → pre-dominant; 5̂/7̂ → dominant; 6̂ → none. Degrees are
     // 0-based (diatonicDegreeForRootPc): 0=1̂ … 6=7̂; -1 (chromatic) → none.
-    switch (degree) {
+    const auto auditSwitchValue = degree;
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:117:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:118:branches:1", auditSwitchValue == 0);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:118:branches:2", auditSwitchValue == 2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:119:branches:1", auditSwitchValue == 1);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:119:branches:2", auditSwitchValue == 3);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:120:branches:1", auditSwitchValue == 4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:120:branches:2", auditSwitchValue == 6);
+    switch (auditSwitchValue) {
     case 0: case 2: return FunctionalBias::Tonic;        // 1̂, 3̂
     case 1: case 3: return FunctionalBias::Predominant;  // 2̂, 4̂
     case 4: case 6: return FunctionalBias::Dominant;     // 5̂, 7̂
@@ -124,7 +133,7 @@ FunctionalBias degreeFunctionalBias(int degree) noexcept
 
 FunctionalBias bassScaleDegreeBias(int bassPc, const ResolverKey& key)
 {
-    if (bassPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:127:branches:1", bassPc < 0)) {
         return FunctionalBias::None;
     }
     const int degree = region::diatonicDegreeForRootPc(normPc(bassPc), key.keyFifths, key.keyMode);
@@ -137,7 +146,7 @@ namespace {
 /// used to compare a tied reading against the bass-degree bias).
 FunctionalBias rootFunctionalBias(int rootPc, const ResolverKey& key)
 {
-    if (rootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:140:branches:1", rootPc < 0)) {
         return FunctionalBias::None;
     }
     const int degree = region::diatonicDegreeForRootPc(normPc(rootPc), key.keyFifths, key.keyMode);
@@ -170,8 +179,8 @@ ResolvedReading resolveAbstained(int i, const Progression& prog,
     const int prevIdx = prevailingHarmonyIndex(prog, i);
     const bool hasNext = nextIdx >= 0;
     const bool hasPrev = prevIdx >= 0;
-    const ProgressionChord nextChord = hasNext ? prog[static_cast<size_t>(nextIdx)].chord : ProgressionChord{};
-    const ProgressionChord prevChord = hasPrev ? prog[static_cast<size_t>(prevIdx)].chord : ProgressionChord{};
+    const ProgressionChord nextChord = mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:173:branches:1", hasNext) ? prog[static_cast<size_t>(nextIdx)].chord : ProgressionChord{};
+    const ProgressionChord prevChord = mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:174:branches:1", hasPrev) ? prog[static_cast<size_t>(prevIdx)].chord : ProgressionChord{};
 
     const ChordSliceCandidate& readA = oq.readingA;
     const ChordSliceCandidate& readB = oq.readingB;
@@ -197,59 +206,68 @@ ResolvedReading resolveAbstained(int i, const Progression& prog,
     // slice's bass degree biases a function class; prefer the reading whose own root
     // function-class matches that bias. If exactly one matches → pick it; else open mark.
     auto tieBreakOrOpen = [&]() -> ResolvedReading {
-        if (!hasB) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:200:branches:1", !hasB)) {
             return openMark();
         }
         const FunctionalBias bias = bassScaleDegreeBias(readA.bassPc, key);  // bassPc is the slice bass (shared)
-        if (bias == FunctionalBias::None) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:204:branches:1", bias == FunctionalBias::None)) {
             return openMark();
         }
         const bool aMatch = rootFunctionalBias(readA.rootPc, key) == bias;
         const bool bMatch = rootFunctionalBias(readB.rootPc, key) == bias;
-        if (aMatch != bMatch) {
-            return pick(aMatch ? readA : readB, ResolutionBasis::BassDegreePrior, 0.25);
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:209:branches:1", aMatch != bMatch)) {
+            return pick(mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:210:branches:1", aMatch) ? readA : readB, ResolutionBasis::BassDegreePrior, 0.25);
         }
         return openMark();
     };
 
-    switch (oq.ambiguity) {
+    const auto auditSwitchValue = oq.ambiguity;
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:215:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:216:branches:1", auditSwitchValue == AmbiguityKind::TransitionVsContinuation);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:237:branches:1", auditSwitchValue == AmbiguityKind::ShareTone);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:251:branches:1", auditSwitchValue == AmbiguityKind::RelativePair);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:268:branches:1", auditSwitchValue == AmbiguityKind::CloseReading);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:269:branches:1", auditSwitchValue == AmbiguityKind::InsufficientEvidence);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:284:branches:1", auditSwitchValue == AmbiguityKind::SymmetricRotation);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:343:branches:1", auditSwitchValue == AmbiguityKind::None);
+    switch (auditSwitchValue) {
     case AmbiguityKind::TransitionVsContinuation: {
-        if (!hasB) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:217:branches:1", !hasB)) {
             return openMark();
         }
         // Belong to the arriving function: a licensed progression INTO the next.
         const bool aIn = hasNext && isLicensedProgression(toPC(readA), nextChord);
         const bool bIn = hasNext && isLicensedProgression(toPC(readB), nextChord);
         r.bothLicensed = (aIn && bIn);   // §15-13 telemetry (fitter §4.4 family 4) — behaviour-neutral
-        if (aIn != bIn) {
-            return pick(aIn ? readA : readB, ResolutionBasis::Progression, 1.0);
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:224:branches:1", aIn != bIn)) {
+            return pick(mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:225:branches:1", aIn) ? readA : readB, ResolutionBasis::Progression, 1.0);
         }
         // Else a passing/neighbour figure within the prevailing harmony: the reading
         // that continues (matches) the prevailing harmony.
         const bool aPrev = hasPrev && sameRootQuality(readA, prevChord);
         const bool bPrev = hasPrev && sameRootQuality(readB, prevChord);
-        if (aPrev != bPrev) {
-            return pick(aPrev ? readA : readB, ResolutionBasis::NeighbourHarmony, 0.5);
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:231:branches:1", aPrev != bPrev)) {
+            return pick(mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:232:branches:1", aPrev) ? readA : readB, ResolutionBasis::NeighbourHarmony, 0.5);
         }
         return tieBreakOrOpen();
     }
 
     case AmbiguityKind::ShareTone: {
-        if (!hasB) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:238:branches:1", !hasB)) {
             return openMark();
         }
         // Select the reading that participates in a licensed progression into the next.
         const bool aIn = hasNext && isLicensedProgression(toPC(readA), nextChord);
         const bool bIn = hasNext && isLicensedProgression(toPC(readB), nextChord);
         r.bothLicensed = (aIn && bIn);   // §15-13 telemetry (fitter §4.4 family 4) — behaviour-neutral
-        if (aIn != bIn) {
-            return pick(aIn ? readA : readB, ResolutionBasis::Progression, 1.0);
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:245:branches:1", aIn != bIn)) {
+            return pick(mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:246:branches:1", aIn) ? readA : readB, ResolutionBasis::Progression, 1.0);
         }
         return tieBreakOrOpen();
     }
 
     case AmbiguityKind::RelativePair: {
-        if (!hasB) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:252:branches:1", !hasB)) {
             return openMark();
         }
         // A key/tonic question: the cadence tonic-vote (which candidate tonic receives the
@@ -257,8 +275,8 @@ ResolvedReading resolveAbstained(int i, const Progression& prog,
         // the authentic-cadence vote, §5.2). The two candidate tonics are the two roots.
         const double voteA = cadenceVoteFor(readA.rootPc, cadences);
         const double voteB = cadenceVoteFor(readB.rootPc, cadences);
-        if (voteA != voteB) {
-            return pick(voteA > voteB ? readA : readB, ResolutionBasis::CadenceVote,
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:260:branches:1", voteA != voteB)) {
+            return pick(mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:261:branches:1", voteA > voteB) ? readA : readB, ResolutionBasis::CadenceVote,
                         std::max(voteA, voteB));
         }
         // The cadence vote did not separate the two centres → the §5.7 prior, then open.
@@ -267,15 +285,15 @@ ResolvedReading resolveAbstained(int i, const Progression& prog,
 
     case AmbiguityKind::CloseReading:
     case AmbiguityKind::InsufficientEvidence: {
-        if (!hasB) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:270:branches:1", !hasB)) {
             return openMark();
         }
         // Break by functional plausibility (the §5.5 fixed-feature score); the §5.7 prior
         // is the tie-breaker, and where even that does not separate → the honest open mark.
         const double plausA = plausibility(toPC(readA), prevChord, hasPrev, nextChord, hasNext, cadences, params);
         const double plausB = plausibility(toPC(readB), prevChord, hasPrev, nextChord, hasNext, cadences, params);
-        if (std::fabs(plausA - plausB) > params.decidingMargin) {
-            return pick(plausA > plausB ? readA : readB, ResolutionBasis::Progression,
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:277:branches:1", std::fabs(plausA - plausB) > params.decidingMargin)) {
+            return pick(mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:278:branches:1", plausA > plausB) ? readA : readB, ResolutionBasis::Progression,
                         std::max(plausA, plausB));
         }
         return tieBreakOrOpen();
@@ -289,18 +307,18 @@ ResolvedReading resolveAbstained(int i, const Progression& prog,
         // (the gate-policy class-(a)) → carry the honest open mark, never a guess.
         std::vector<ChordSliceCandidate> pool;
         auto addRotation = [&](const ChordSliceCandidate& c) {
-            if (c.rootPc < 0) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:292:branches:1", c.rootPc < 0)) {
                 return;
             }
             for (const ChordSliceCandidate& e : pool) {
-                if (e.rootPc == c.rootPc && e.quality == c.quality) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:296:branches:1", e.rootPc == c.rootPc && e.quality == c.quality)) {
                     return;
                 }
             }
             pool.push_back(c);
         };
         addRotation(readA);
-        if (hasB) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:303:branches:1", hasB)) {
             addRotation(readB);
         }
         for (const ChordSliceCandidate& alt : s.alternatives) {
@@ -310,15 +328,15 @@ ResolvedReading resolveAbstained(int i, const Progression& prog,
         // (1) the unique rotation resolving as an applied/leading-tone chord into the next.
         int appliedHits = 0;
         ChordSliceCandidate appliedPick;
-        if (hasNext) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:313:branches:1", hasNext)) {
             for (const ChordSliceCandidate& c : pool) {
-                if (isAppliedResolution(toPC(c), nextChord)) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:315:branches:1", isAppliedResolution(toPC(c), nextChord))) {
                     ++appliedHits;
                     appliedPick = c;
                 }
             }
         }
-        if (appliedHits == 1) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:321:branches:1", appliedHits == 1)) {
             return pick(appliedPick, ResolutionBasis::Progression, 1.0);
         }
         // (2) the unique rotation a cadence pins as its leading-tone chord (a cadence whose
@@ -327,14 +345,14 @@ ResolvedReading resolveAbstained(int i, const Progression& prog,
         ChordSliceCandidate pinPick;
         for (const ChordSliceCandidate& c : pool) {
             for (const FunctionalCadence& cad : cadences) {
-                if (cad.tonicPc >= 0 && cad.tonicPc == normPc(c.rootPc + 1)) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:330:branches:1", cad.tonicPc >= 0 && cad.tonicPc == normPc(c.rootPc + 1))) {
                     ++pinHits;
                     pinPick = c;
                     break;
                 }
             }
         }
-        if (pinHits == 1) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:337:branches:1", pinHits == 1)) {
             return pick(pinPick, ResolutionBasis::CadenceVote, 1.0);
         }
         return openMark();
@@ -386,11 +404,11 @@ void attemptFineGrainOverride(int i, Progression& prog,
                               ResolverResult& result)
 {
     const FunctionSlice& s = region[static_cast<size_t>(i)];
-    if (s.decision != SliceDecision::Commit) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:389:branches:1", s.decision != SliceDecision::Commit)) {
         return;                                  // §5.5 case-4 is the *committed* override only
     }
     const ProgressionChord committed = s.chord;
-    if (committed.rootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:393:branches:1", committed.rootPc < 0)) {
         return;
     }
 
@@ -401,7 +419,7 @@ void attemptFineGrainOverride(int i, Progression& prog,
     // progresses out of and into.)
     int prevIdx = -1;
     for (int j = i - 1; j >= 0; --j) {
-        if (prog[static_cast<size_t>(j)].committed) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:404:branches:1", prog[static_cast<size_t>(j)].committed)) {
             prevIdx = j;
             break;
         }
@@ -409,8 +427,8 @@ void attemptFineGrainOverride(int i, Progression& prog,
     const int nextIdx = establishedNextFunctionIndex(prog, i);
     const bool hasNext = nextIdx >= 0;
     const bool hasPrev = prevIdx >= 0;
-    const ProgressionChord nextChord = hasNext ? prog[static_cast<size_t>(nextIdx)].chord : ProgressionChord{};
-    const ProgressionChord prevChord = hasPrev ? prog[static_cast<size_t>(prevIdx)].chord : ProgressionChord{};
+    const ProgressionChord nextChord = mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:412:branches:1", hasNext) ? prog[static_cast<size_t>(nextIdx)].chord : ProgressionChord{};
+    const ProgressionChord prevChord = mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:413:branches:1", hasPrev) ? prog[static_cast<size_t>(prevIdx)].chord : ProgressionChord{};
 
     const double committedPlaus =
         plausibility(committed, prevChord, hasPrev, nextChord, hasNext, cadences, params);
@@ -422,10 +440,10 @@ void attemptFineGrainOverride(int i, Progression& prog,
     // extensions intact (the source-identity-as-is choice — see the emission note below).
     // Pick the most plausible that is NOT the committed reading.
     std::vector<ChordSliceCandidate> pool = s.alternatives;
-    if (hasPrev) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:425:branches:1", hasPrev)) {
         pool.push_back(region[static_cast<size_t>(prevIdx)].chosen);
     }
-    if (hasNext) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:428:branches:1", hasNext)) {
         pool.push_back(region[static_cast<size_t>(nextIdx)].chosen);
     }
 
@@ -433,22 +451,22 @@ void attemptFineGrainOverride(int i, Progression& prog,
     double bestPlaus = 0.0;
     ChordSliceCandidate bestAlt;
     for (const ChordSliceCandidate& c : pool) {
-        if (c.rootPc < 0 || sameRootQuality(c, committed)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:436:branches:1", c.rootPc < 0 || sameRootQuality(c, committed))) {
             continue;                            // skip the committed reading itself
         }
         const double p = plausibility(toPC(c), prevChord, hasPrev, nextChord, hasNext, cadences, params);
-        if (!haveBest || p > bestPlaus) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:440:branches:1", !haveBest || p > bestPlaus)) {
             haveBest = true;
             bestPlaus = p;
             bestAlt = c;
         }
     }
-    if (!haveBest) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:446:branches:1", !haveBest)) {
         return;                                  // nothing carried to select among
     }
 
     const double contradictionStrength = bestPlaus - committedPlaus;
-    if (contradictionStrength <= 0.0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:451:branches:1", contradictionStrength <= 0.0)) {
         return;                                  // the context does not contradict the commit
     }
 
@@ -465,7 +483,7 @@ void attemptFineGrainOverride(int i, Progression& prog,
     // NOTE (D-L5a / D-FS): `FunctionConfidence.combined` is the OUTPUT confidence and is NOT read
     // here; the two quantities compared are the ones above. Their scale-commensurability and the
     // θ (baseBar/confidenceScale) are Stage-5 CALIBRATION items (contract §6 C1/C2), not set here.
-    if (!result.closure.tryOverride(i, s.confidence.composite, contradictionStrength, params.override)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:468:branches:1", !result.closure.tryOverride(i, s.confidence.composite, contradictionStrength, params.override))) {
         return;
     }
 
@@ -490,7 +508,7 @@ void attemptFineGrainOverride(int i, Progression& prog,
     prog[static_cast<size_t>(i)].chord = toPC(bestAlt);
     result.closure.forwardRecompute(i + 1, static_cast<int>(region.size()) - 1,
                                     [&](int j) {
-        if (region[static_cast<size_t>(j)].decision == SliceDecision::Abstain) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:493:branches:1", region[static_cast<size_t>(j)].decision == SliceDecision::Abstain)) {
             result.readings[static_cast<size_t>(j)] =
                 resolveAbstained(j, prog, region, cadences, key, params);
         }
@@ -515,7 +533,7 @@ resolveCarriedReadings(const std::vector<FunctionSlice>& region,
     // carry through unchanged (for now).
     for (int i = 0; i < n; ++i) {
         const FunctionSlice& s = region[static_cast<size_t>(i)];
-        if (s.decision == SliceDecision::Abstain) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:518:branches:1", s.decision == SliceDecision::Abstain)) {
             result.readings[static_cast<size_t>(i)] =
                 resolveAbstained(i, prog, region, cadences, key, params);
         } else {
@@ -545,7 +563,7 @@ bool hasForwardCadenceAnchor(int i, const std::vector<FunctionSlice>& region,
 {
     const int fromTick = region[static_cast<size_t>(i)].endTick;
     for (const FunctionalCadence& c : cadences) {
-        if (c.arrivalTick >= fromTick) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:548:branches:1", c.arrivalTick >= fromTick)) {
             return true;
         }
     }
@@ -564,25 +582,25 @@ bool isCutDecision(int i, const std::vector<FunctionSlice>& region,
                    const L5ForwardExtensionParams& ext)
 {
     const int n = static_cast<int>(region.size());
-    if (i < 0 || i >= n) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:567:branches:1", i < 0 || i >= n)) {
         return false;
     }
-    if (region[static_cast<size_t>(i)].decision != SliceDecision::Abstain) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:570:branches:1", region[static_cast<size_t>(i)].decision != SliceDecision::Abstain)) {
         return false;                                   // no forward decision-context to cut
     }
-    if (hasForwardCadenceAnchor(i, region, cadences)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:573:branches:1", hasForwardCadenceAnchor(i, region, cadences))) {
         return false;                                   // (i) held
     }
-    if (establishedNextFunctionIndex(prog, i) >= 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:576:branches:1", establishedNextFunctionIndex(prog, i) >= 0)) {
         return false;                                   // an established next function is in view
     }
     const int slicesPast = n - 1 - i;
-    if (slicesPast >= std::max(1, ext.maxForwardExtendSlices)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:580:branches:1", slicesPast >= std::max(1, ext.maxForwardExtendSlices))) {
         return false;                                   // (iii) the K-slice bound is realized
     }
-    if (ext.maxForwardExtendBeats > 0
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:583:branches:1", ext.maxForwardExtendBeats > 0
         && (region[static_cast<size_t>(n - 1)].endTick - region[static_cast<size_t>(i)].endTick)
-           >= ext.maxForwardExtendBeats) {
+           >= ext.maxForwardExtendBeats)) {
         return false;                                   // (iii) the B bound is realized
     }
     return true;                                        // cut: abstain, no (i)/(ii)/(iii) yet
@@ -596,7 +614,7 @@ int firstCutSelectionSlice(const std::vector<FunctionSlice>& region,
     const Progression prog = buildProgression(region);
     const int lim = std::min(selectionCount, static_cast<int>(region.size()));
     for (int i = 0; i < lim; ++i) {
-        if (isCutDecision(i, region, cadences, prog, ext)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:599:branches:1", isCutDecision(i, region, cadences, prog, ext))) {
             return i;
         }
     }
@@ -617,7 +635,7 @@ resolveCarriedReadingsExtending(std::vector<FunctionSlice> region,
 
     // DORMANT default: no extension requested ⇒ byte-identical to the base resolver, no
     // provenance (cowork_bounded_context_design.md §8 — the degenerate case).
-    if (!ext.enableForwardExtension || !provider.supply) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:620:branches:1", !ext.enableForwardExtension || !provider.supply)) {
         return resolveCarriedReadings(region, cadences, key, params);
     }
 
@@ -627,19 +645,19 @@ resolveCarriedReadingsExtending(std::vector<FunctionSlice> region,
     bool denied = false;
     const int roundCap = std::max(1, ext.maxForwardExtendSlices) + 4;   // never-terminates backstop
     for (int round = 0; round < roundCap; ++round) {
-        if (firstCutSelectionSlice(region, cadences, selectionCount, ext) < 0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:630:branches:1", firstCutSelectionSlice(region, cadences, selectionCount, ext) < 0)) {
             break;                                       // no cut remains → done
         }
         std::vector<FunctionSlice> more;
         std::vector<FunctionalCadence> moreCad;
-        const int fromTick = region.empty() ? 0 : region.back().endTick;
+        const int fromTick = mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:635:branches:1", region.empty()) ? 0 : region.back().endTick;
         const ForwardSupply st = provider.supply(fromTick, more, moreCad);
-        if (st == ForwardSupply::Supplied && !more.empty()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:637:branches:1", st == ForwardSupply::Supplied && !more.empty())) {
             region.insert(region.end(), more.begin(), more.end());              // append-only, forward
             cadences.insert(cadences.end(), moreCad.begin(), moreCad.end());
             continue;                                    // forward re-run over the enlarged region
         }
-        if (st == ForwardSupply::Refused) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:642:branches:1", st == ForwardSupply::Refused)) {
             denied = true;                               // a driver refusal is a DENIAL (item 10)
         }
         break;                                           // score boundary (clean) or refusal
@@ -652,7 +670,7 @@ resolveCarriedReadingsExtending(std::vector<FunctionSlice> region,
     ResolverResult result = resolveCarriedReadings(region, cadences, key, params);
 
     // Output covers the ORIGINAL selection only — the reached-forward slices are evidence (§2).
-    if (static_cast<int>(result.readings.size()) > selectionCount) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:655:branches:1", static_cast<int>(result.readings.size()) > selectionCount)) {
         result.readings.resize(static_cast<size_t>(selectionCount));
     }
 
@@ -662,9 +680,9 @@ resolveCarriedReadingsExtending(std::vector<FunctionSlice> region,
     const Progression finalProg = buildProgression(region);
     const int lim = std::min(selectionCount, static_cast<int>(region.size()));
     for (int i = 0; i < lim; ++i) {
-        if (isCutDecision(i, region, cadences, finalProg, ext)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:665:branches:1", isCutDecision(i, region, cadences, finalProg, ext))) {
             result.readings[static_cast<size_t>(i)].clippedBySelectionEdge = true;
-            if (denied) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionresolver.cpp:667:branches:1", denied)) {
                 result.readings[static_cast<size_t>(i)].cueDenied = true;
             }
         }

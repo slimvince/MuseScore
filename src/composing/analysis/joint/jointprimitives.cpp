@@ -29,6 +29,7 @@
 #include <unordered_map>
 
 #include "composing/analysis/chord/analysisutils.h"   // normalizePc (the sanctioned pitch leaf)
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 using mu::composing::analysis::normalizePc;
@@ -50,7 +51,7 @@ int degreeNum(const std::string& roman)
         { "I", 1 }, { "II", 2 }, { "III", 3 }, { "IV", 4 }, { "V", 5 }, { "VI", 6 }, { "VII", 7 }
     };
     const auto it = deg.find(roman);
-    return it != deg.end() ? it->second : -1;
+    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:53:branches:1", it != deg.end()) ? it->second : -1;
 }
 
 // gen_note_tables._MAJ_SCALE / _MIN_SCALE
@@ -87,7 +88,7 @@ PcMask maskOf(std::initializer_list<int> pcs)
 PcMask majRelColl() { static const PcMask m = maskOf({ 0, 2, 4, 5, 7, 9, 11 }); return m; }
 PcMask minRelColl() { static const PcMask m = maskOf({ 0, 2, 3, 5, 7, 8, 10, 9, 11 }); return m; }
 
-int pythonMod(int a, int m) { int r = a % m; return r < 0 ? r + m : r; }
+int pythonMod(int a, int m) { int r = a % m; return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:90:branches:1", r < 0) ? r + m : r; }
 
 // gen_note_tables._split_degree
 void splitDegree(const std::string& base, int& num, int& acc)
@@ -95,9 +96,9 @@ void splitDegree(const std::string& base, int& num, int& acc)
     acc = 0;
     size_t i = 0;
     for (; i < base.size(); ++i) {
-        if (base[i] == 'b') {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:98:branches:1", base[i] == 'b')) {
             --acc;
-        } else if (base[i] == '#') {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:100:branches:1", base[i] == '#')) {
             ++acc;
         } else {
             break;
@@ -111,14 +112,14 @@ int chordRoot(const std::string& base, const std::string& quality, int tonic, bo
 {
     int num, acc;
     splitDegree(base, num, acc);
-    if (num < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:114:branches:1", num < 0)) {
         return -1;
     }
-    int semi = (isMajor ? kMajScale : kMinScale)[num - 1] + acc;
-    if (!isMajor && acc == 0 && isDimQuality(quality)) {
-        if (num == 7) {
+    int semi = (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:117:branches:1", isMajor) ? kMajScale : kMinScale)[num - 1] + acc;
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:118:branches:1", !isMajor && acc == 0 && isDimQuality(quality))) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:119:branches:1", num == 7)) {
             semi = 11;
-        } else if (num == 6) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:121:branches:1", num == 6)) {
             semi = 9;
         }
     }
@@ -133,7 +134,7 @@ std::vector<std::string> splitByPipe(const std::string& s)
     size_t pos = 0;
     while (true) {
         const size_t next = s.find(sep, pos);
-        if (next == std::string::npos) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:136:branches:1", next == std::string::npos)) {
             out.push_back(s.substr(pos));
             break;
         }
@@ -147,10 +148,10 @@ std::vector<std::string> splitByPipe(const std::string& s)
 std::string familyKeyOf(const std::string& invfreeKey)
 {
     const std::vector<std::string> parts = splitByPipe(invfreeKey);
-    const std::string deg = parts.size() > 0 ? parts[0] : "";
-    const std::string qual = parts.size() > 1 ? parts[1] : "";
-    const std::string tgt = parts.size() > 3 ? parts[3] : "";
-    const std::string fam = isSeventhQuality(qual) ? "seventh" : "triad";
+    const std::string deg = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:150:branches:1", parts.size() > 0) ? parts[0] : "";
+    const std::string qual = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:151:branches:1", parts.size() > 1) ? parts[1] : "";
+    const std::string tgt = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:152:branches:1", parts.size() > 3) ? parts[3] : "";
+    const std::string fam = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:153:branches:1", isSeventhQuality(qual)) ? "seventh" : "triad";
     return deg + " | " + fam + " |  | " + tgt;
 }
 
@@ -177,15 +178,15 @@ const std::string& pcKeyName(int pc)
 Framework frameworkAndRoot(const LabelClass& cls, int tonic, bool isMajor)
 {
     Framework f;
-    if (cls.rawUnnormalized()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:180:branches:1", cls.rawUnnormalized())) {
         return f;
     }
     const std::string& q = cls.quality();
     int fwTonic = tonic;
     bool fwMajor = isMajor;
     const std::string& target = cls.target();
-    if (!target.empty()) {
-        if (target.find('/') != std::string::npos) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:187:branches:1", !target.empty())) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:188:branches:1", target.find('/') != std::string::npos)) {
             return f;                       // multi-level applied — unmappable
         }
         // tbase = target.lstrip("b#"); tnum = _DEG[tbase.upper()]
@@ -199,32 +200,32 @@ Framework frameworkAndRoot(const LabelClass& cls, int tonic, bool isMajor)
             c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
         }
         const int tnum = degreeNum(tbaseUpper);
-        if (tnum < 0) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:202:branches:1", tnum < 0)) {
             return f;
         }
         int tacc = 0;                       // sum over ALL '#'/'b' in the target
         for (char c : target) {
-            if (c == '#') {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:207:branches:1", c == '#')) {
                 ++tacc;
-            } else if (c == 'b') {
+            } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:209:branches:1", c == 'b')) {
                 --tacc;
             }
         }
-        fwTonic = normalizePc(tonic + (isMajor ? kMajScale : kMinScale)[tnum - 1] + tacc);
+        fwTonic = normalizePc(tonic + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:213:branches:1", isMajor) ? kMajScale : kMinScale)[tnum - 1] + tacc);
         fwMajor = !tbase.empty() && std::isupper(static_cast<unsigned char>(tbase[0]));
     }
-    if (q == "AugSixth" || q == "Neapolitan") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:216:branches:1", q == "AugSixth" || q == "Neapolitan")) {
         f.valid = true;
         f.fwTonic = fwTonic;
         f.fwMajor = fwMajor;
         f.hasRoot = false;
         return f;
     }
-    if (qualTemplates().find(q) == qualTemplates().end()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:223:branches:1", qualTemplates().find(q) == qualTemplates().end())) {
         return f;
     }
     const int root = chordRoot(cls.degreeBase(), q, fwTonic, fwMajor);
-    if (root < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:227:branches:1", root < 0)) {
         return f;
     }
     f.valid = true;
@@ -238,14 +239,14 @@ Framework frameworkAndRoot(const LabelClass& cls, int tonic, bool isMajor)
 std::optional<PcMask> memberPcs(const LabelClass& cls, int tonic, bool isMajor)
 {
     const Framework f = frameworkAndRoot(cls, tonic, isMajor);
-    if (!f.valid) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:241:branches:1", !f.valid)) {
         return std::nullopt;
     }
     const std::string& q = cls.quality();
-    if (q == "AugSixth") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:245:branches:1", q == "AugSixth")) {
         return maskOf({ f.fwTonic + 8, f.fwTonic + 0, f.fwTonic + 6 });
     }
-    if (q == "Neapolitan") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:248:branches:1", q == "Neapolitan")) {
         return maskOf({ f.fwTonic + 1, f.fwTonic + 5, f.fwTonic + 8 });
     }
     PcMask m = 0;
@@ -253,8 +254,8 @@ std::optional<PcMask> memberPcs(const LabelClass& cls, int tonic, bool isMajor)
         m |= static_cast<PcMask>(1u << normalizePc(f.root + iv));
     }
     const std::string& inv = cls.inversion();
-    if (!inv.empty() && inv[0] == '9') {
-        const int ninth = (inv.find("b9") != std::string::npos) ? 1 : 2;
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:256:branches:1", !inv.empty() && inv[0] == '9')) {
+        const int ninth = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:257:branches:1", (inv.find("b9") != std::string::npos)) ? 1 : 2;
         m |= static_cast<PcMask>(1u << normalizePc(f.root + ninth));
     }
     return m;
@@ -263,7 +264,7 @@ std::optional<PcMask> memberPcs(const LabelClass& cls, int tonic, bool isMajor)
 std::optional<std::vector<ChordFactor> > chordFactorPcs(const LabelClass& cls, int tonic, bool isMajor)
 {
     const Framework f = frameworkAndRoot(cls, tonic, isMajor);
-    if (!f.valid || !f.hasRoot) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:266:branches:1", !f.valid || !f.hasRoot)) {
         return std::nullopt;
     }
     static const std::array<const char*, 4> roles = { "root", "third", "fifth", "seventh" };
@@ -278,11 +279,11 @@ std::optional<std::vector<ChordFactor> > chordFactorPcs(const LabelClass& cls, i
 
 std::string noteCategory(int pc, PcMask mem, int tonic, bool isMajor)
 {
-    if ((mem >> normalizePc(pc)) & 1u) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:281:branches:1", (mem >> normalizePc(pc)) & 1u)) {
         return "member";
     }
-    const PcMask coll = isMajor ? majRelColl() : minRelColl();
-    return ((coll >> normalizePc(pc - tonic)) & 1u) ? "within" : "outside";
+    const PcMask coll = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:284:branches:1", isMajor) ? majRelColl() : minRelColl();
+    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:285:branches:1", ((coll >> normalizePc(pc - tonic)) & 1u)) ? "within" : "outside";
 }
 
 // ── notated key-signature fifths + tonal spelling (contract §3.2) ─────────────────────────────────
@@ -421,9 +422,9 @@ std::optional<int> factorSpellingLof(int rootLof, int rootPc, int factorPc)
 
 PcMask keyCollectionMask(int tonic, bool isMajor)
 {
-    const std::array<int, 7>& scale = isMajor ? kMajScale : kMinScale;
+    const std::array<int, 7>& scale = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:424:branches:1", isMajor) ? kMajScale : kMinScale;
     PcMask m = 0;
-    if (isMajor) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:426:branches:1", isMajor)) {
         for (int s : scale) {
             m |= static_cast<PcMask>(1u << normalizePc(tonic + s));
         }
@@ -440,37 +441,37 @@ PcMask keyCollectionMask(int tonic, bool isMajor)
 
 std::string spellingBin(int rel, bool isMajor)
 {
-    if (isMajor) {
-        if (rel >= -1 && rel <= 5) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:443:branches:1", isMajor)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:444:branches:1", rel >= -1 && rel <= 5)) {
             return "dia:" + std::to_string(rel);
         }
-        return rel < -1 ? "chr_flat" : "chr_sharp";
+        return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:447:branches:1", rel < -1) ? "chr_flat" : "chr_sharp";
     }
-    if (rel >= -4 && rel <= 2) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:449:branches:1", rel >= -4 && rel <= 2)) {
         return "dia:" + std::to_string(rel);
     }
-    if (rel == 3) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:452:branches:1", rel == 3)) {
         return "raised6";
     }
-    if (rel == 5) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:455:branches:1", rel == 5)) {
         return "raised7";
     }
-    return rel < -4 ? "chr_flat" : "chr_sharp";
+    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:458:branches:1", rel < -4) ? "chr_flat" : "chr_sharp";
 }
 
 std::optional<std::string> spellingParent(const std::string& cell)
 {
-    if (cell == "BASE") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:463:branches:1", cell == "BASE")) {
         return std::nullopt;
     }
-    if (startsWith(cell, "CLASS:")) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:466:branches:1", startsWith(cell, "CLASS:"))) {
         return std::string("BASE");
     }
-    if (startsWith(cell, "dia:")) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:469:branches:1", startsWith(cell, "dia:"))) {
         return std::string("CLASS:diatonic");
     }
     // _SPELL_CLASS: raised6/raised7 -> raised; chr_flat/chr_sharp -> chromatic; else chromatic
-    if (cell == "raised6" || cell == "raised7") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:473:branches:1", cell == "raised6" || cell == "raised7")) {
         return std::string("CLASS:raised");
     }
     return std::string("CLASS:chromatic");
@@ -478,29 +479,29 @@ std::optional<std::string> spellingParent(const std::string& cell)
 
 std::string emitDisplay(const std::string& mc, const std::string& ap, const std::string& dp, bool tied)
 {
-    return mc + " | " + ap + " | " + dp + " | " + (tied ? "1" : "0");
+    return mc + " | " + ap + " | " + dp + " | " + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:481:branches:1", tied) ? "1" : "0");
 }
 
 std::vector<std::string> emitContextChain(const std::string& mc, const std::string& ap,
                                            const std::string& dp, bool tied)
 {
     const bool cs = (ap == "step") || (dp == "step") || (mc == "sub_tactus") || tied;
-    return { "L0:" + mc + "|" + ap + "|" + dp + "|" + (tied ? "1" : "0"),
+    return { "L0:" + mc + "|" + ap + "|" + dp + "|" + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:488:branches:1", tied) ? "1" : "0"),
              "L1:" + ap + "|" + dp,
-             std::string("L2:") + (cs ? "1" : "0"),
+             std::string("L2:") + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:490:branches:1", cs) ? "1" : "0"),
              "BASE" };
 }
 
 int collectionFifths(int tonic, bool isMajor)
 {
-    const int base = isMajor ? tonic : normalizePc(tonic + 3);
+    const int base = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:496:branches:1", isMajor) ? tonic : normalizePc(tonic + 3);
     return pcToFifths(base);
 }
 
 int foldFifthsDiff(int d)
 {
     d = pythonMod(d, 12);
-    return d > 6 ? d - 12 : d;
+    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:503:branches:1", d > 6) ? d - 12 : d;
 }
 
 int cofDistance(int a, int b)
@@ -513,13 +514,13 @@ int cofDistance(int a, int b)
 
 std::string keyChangeKind(int ta, bool ma, int tb, bool mb)
 {
-    if (ta == tb && ma != mb) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:516:branches:1", ta == tb && ma != mb)) {
         return "parallel";
     }
-    if (ma && !mb && tb == normalizePc(ta + 9)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:519:branches:1", ma && !mb && tb == normalizePc(ta + 9))) {
         return "relative";
     }
-    if (!ma && mb && tb == normalizePc(ta + 3)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:522:branches:1", !ma && mb && tb == normalizePc(ta + 3))) {
         return "relative";
     }
     return "other";
@@ -542,21 +543,21 @@ std::vector<std::string> t4CtxChain(const std::string& deg, const std::string& q
 
 std::optional<std::string> t1OutcomeParent(const Node& node)
 {
-    if (node.isClass) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:545:branches:1", node.isClass)) {
         const LabelClass& to = node.cls;
-        if (!to.inversion().empty()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:547:branches:1", !to.inversion().empty())) {
             return kPoolInvfree + to.inversionFree().key();
         }
-        if (to.quality() != "triad" && to.quality() != "seventh") {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:550:branches:1", to.quality() != "triad" && to.quality() != "seventh")) {
             return kPoolFamily + to.family().key();
         }
         return kBase;
     }
     const std::string& s = node.str;
-    if (startsWith(s, kPoolInvfree)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:556:branches:1", startsWith(s, kPoolInvfree))) {
         return kPoolFamily + familyKeyOf(s.substr(kPoolInvfree.size()));
     }
-    if (startsWith(s, kPoolFamily)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:559:branches:1", startsWith(s, kPoolFamily))) {
         return kBase;
     }
     return kBase;                          // BASE (terminal: parent == self, caught by the seen set)
@@ -564,14 +565,14 @@ std::optional<std::string> t1OutcomeParent(const Node& node)
 
 std::optional<std::string> t3EntryParent(const Node& node)
 {
-    if (node.isClass) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:567:branches:1", node.isClass)) {
         const LabelClass& cls = node.cls;
-        if (!cls.inversion().empty()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:569:branches:1", !cls.inversion().empty())) {
             return kPoolInvfree + cls.inversionFree().key();
         }
         return kBase;
     }
-    if (startsWith(node.str, kPoolInvfree)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:574:branches:1", startsWith(node.str, kPoolInvfree))) {
         return kBase;
     }
     return kBase;
@@ -580,14 +581,14 @@ std::optional<std::string> t3EntryParent(const Node& node)
 std::optional<std::string> appliedRelParent(const Node& node)
 {
     const std::string s = node.keyStr();
-    if (s == kRelElsewhere || s == kRelResolve) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:583:branches:1", s == kRelElsewhere || s == kRelResolve)) {
         return std::nullopt;
     }
     const std::string prefix = kRelResolve + "|";
-    if (startsWith(s, prefix)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:587:branches:1", startsWith(s, prefix))) {
         const std::string body = s.substr(prefix.size());
         const size_t bar = body.find('|');
-        if (bar != std::string::npos) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:590:branches:1", bar != std::string::npos)) {
             return kRelResolve + "|" + body.substr(0, bar);
         }
         return kRelResolve;
@@ -601,7 +602,7 @@ std::string relationCell(const LabelClass& a, const LabelClass& b)
     std::string head = a.target();
     std::string rest;
     const size_t slash = head.find('/');
-    if (slash != std::string::npos) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:604:branches:1", slash != std::string::npos)) {
         rest = head.substr(slash + 1);
         head = head.substr(0, slash);
     }
@@ -612,11 +613,11 @@ std::string relationCell(const LabelClass& a, const LabelClass& b)
         return x;
     };
     const bool resolves = (upper(b.degreeBase()) == upper(head)) && (b.target() == rest);
-    if (!resolves) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:615:branches:1", !resolves)) {
         return kRelElsewhere;
     }
-    const std::string qf = isSeventhQuality(b.quality()) ? "seventh" : "triad";
-    const std::string pos = b.inversion().empty() ? "root" : "inv";
+    const std::string qf = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:618:branches:1", isSeventhQuality(b.quality())) ? "seventh" : "triad";
+    const std::string pos = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:619:branches:1", b.inversion().empty()) ? "root" : "inv";
     return kRelResolve + "|" + qf + "|" + pos;
 }
 } // namespace mu::composing::analysis::joint

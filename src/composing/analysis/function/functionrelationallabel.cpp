@@ -28,6 +28,7 @@
 #include "composing/analysis/region/sparsechordrefinement.h"   // diatonicDegreeForRootPc
 
 #include <array>
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 
@@ -75,25 +76,25 @@ inline int augSixthSpellingSign(const RelationalLabelInput& in) noexcept
     using engravingbridge::lineOfFifths;
 
     const int rootLof = lineOfFifths(in.identity.rootTpc);
-    if (rootLof == kNoLineOfFifths) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:78:branches:1", rootLof == kNoLineOfFifths)) {
         return 0;  // the root spelling is absent — cannot read the interval's spelling
     }
     const int targetPc = normalizePc(in.identity.rootPc + 10);
     for (int tpc : in.noteTpcs) {
         const int lof = lineOfFifths(tpc);
-        if (lof == kNoLineOfFifths) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:84:branches:1", lof == kNoLineOfFifths)) {
             continue;
         }
         // The pitch class of a spelling is (lineOfFifths · 7) mod 12 (each fifth is 7
         // semitones); compare against the +10 tone's pitch class.
-        if (normalizePc(lof * 7) != targetPc) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:89:branches:1", normalizePc(lof * 7) != targetPc)) {
             continue;
         }
         const int dist = lof - rootLof;
-        if (dist == 10) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:93:branches:1", dist == 10)) {
             return 1;   // augmented sixth — the aug6 spelling
         }
-        if (dist == -2) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:96:branches:1", dist == -2)) {
             return -1;  // minor seventh — the dominant-seventh spelling
         }
         return -1;      // any other spelling of that pitch class — not an augmented sixth
@@ -112,15 +113,15 @@ inline RelationalLabel tryAugmentedSixth(const RelationalLabelInput& in)
 {
     RelationalLabel out;
     const int root = in.identity.rootPc;
-    if (root < 0 || in.identity.quality != ChordQuality::Major) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:115:branches:1", root < 0 || in.identity.quality != ChordQuality::Major)) {
         return out;  // an augmented sixth is a Major-quality ♭6̂-rooted sonority
     }
-    if (root != normalizePc(in.keyTonicPc + 8)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:118:branches:1", root != normalizePc(in.keyTonicPc + 8))) {
         return out;  // not on the lowered sixth degree
     }
     const int sign = augSixthSpellingSign(in);
     out.spellingConsulted = (sign != 0);
-    if (sign != 1) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:123:branches:1", sign != 1)) {
         return out;  // a dominant-seventh spelling (or spelling absent) — not an aug6
     }
     ChordAnalysisResult r = makeResult(in, /*nextRootPc=*/-1);
@@ -139,10 +140,10 @@ inline RelationalLabel tryNeapolitan(const RelationalLabelInput& in)
 {
     RelationalLabel out;
     const int root = in.identity.rootPc;
-    if (root < 0 || in.identity.quality != ChordQuality::Major) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:142:branches:1", root < 0 || in.identity.quality != ChordQuality::Major)) {
         return out;
     }
-    if (root != normalizePc(in.keyTonicPc + 1)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:145:branches:1", root != normalizePc(in.keyTonicPc + 1))) {
         return out;  // not on the lowered second degree
     }
     out.label = baseNumeral(in);  // bII / bII6 (the inversion figure follows the bass)
@@ -166,7 +167,14 @@ constexpr std::array<ChordQuality, 7> kMajorKeyTriadQuality = {
 /// power chords are not mixture candidates (Unknown ⇒ the test is skipped).
 inline ChordQuality triadFamily(ChordQuality q) noexcept
 {
-    switch (q) {
+    const auto auditSwitchValue = q;
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:169:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:170:branches:1", auditSwitchValue == ChordQuality::Major);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:171:branches:1", auditSwitchValue == ChordQuality::Minor);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:172:branches:1", auditSwitchValue == ChordQuality::Diminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:173:branches:1", auditSwitchValue == ChordQuality::HalfDiminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:174:branches:1", auditSwitchValue == ChordQuality::Augmented);
+    switch (auditSwitchValue) {
     case ChordQuality::Major:          return ChordQuality::Major;
     case ChordQuality::Minor:          return ChordQuality::Minor;
     case ChordQuality::Diminished:     return ChordQuality::Diminished;
@@ -186,21 +194,21 @@ inline RelationalLabel tryModalMixture(const RelationalLabelInput& in)
 {
     RelationalLabel out;
     const int root = in.identity.rootPc;
-    if (root < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:189:branches:1", root < 0)) {
         return out;
     }
     const int degree = region::diatonicDegreeForRootPc(root, in.keyFifths, in.keyMode);
     bool borrowed = false;
-    if (degree < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:194:branches:1", degree < 0)) {
         borrowed = true;  // a chromatic root — borrowed by construction
-    } else if (in.keyMode == KeySigMode::Ionian && degree < 7) {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:196:branches:1", in.keyMode == KeySigMode::Ionian && degree < 7)) {
         const ChordQuality cq = triadFamily(in.identity.quality);
         const ChordQuality dq = kMajorKeyTriadQuality[static_cast<size_t>(degree)];
-        if (cq != ChordQuality::Unknown && cq != dq) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:199:branches:1", cq != ChordQuality::Unknown && cq != dq)) {
             borrowed = true;  // a borrowed (quality-altering) diatonic degree
         }
     }
-    if (!borrowed) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:203:branches:1", !borrowed)) {
         return out;
     }
     out.label = baseNumeral(in);
@@ -215,7 +223,7 @@ inline RelationalLabel tryModalMixture(const RelationalLabelInput& in)
 RelationalLabel emitAppliedLabel(const RelationalLabelInput& in)
 {
     RelationalLabel out;
-    if (in.identity.rootPc < 0 || in.nextRootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:218:branches:1", in.identity.rootPc < 0 || in.nextRootPc < 0)) {
         return out;  // no chord / no resolution target — the applied label cannot fire
     }
 
@@ -241,7 +249,7 @@ RelationalLabel emitAppliedLabel(const RelationalLabelInput& in)
 
     const std::vector<TonicizationLabel> labels = labelTonicizations(pair);
     const TonicizationLabel& tl = labels[0];
-    if (tl.isApplied) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:244:branches:1", tl.isApplied)) {
         out.role = RelationalRole::AppliedSecondary;
         out.label = tl.label;
         out.targetDegree = tl.targetDegree;
@@ -272,14 +280,14 @@ RelationalLabel emitAppliedLabel(const RelationalLabelInput& in)
                                   || id.quality == ChordQuality::HalfDiminished);
     const bool dominantRel = isDominantFn && id.rootPc == normalizePc(in.nextRootPc + 7);
     const bool leadingToneRel = isLeadingToneFn && id.rootPc == normalizePc(in.nextRootPc + 11);
-    if (!dominantRel && !leadingToneRel) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:275:branches:1", !dominantRel && !leadingToneRel)) {
         return out;  // role None — neither an applied dominant nor an applied leading-tone chord
     }
 
     // The target degree must be a non-tonic DIATONIC degree of the home key (so it can be
     // named as a plain numeral; a tonic target is V7→I / viio→I, not applied).
     const int targetDegree = region::diatonicDegreeForRootPc(in.nextRootPc, in.keyFifths, in.keyMode);
-    if (targetDegree <= 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:282:branches:1", targetDegree <= 0)) {
         return out;  // tonic target (not applied) or a chromatic target (out of slice)
     }
 
@@ -293,7 +301,7 @@ RelationalLabel emitAppliedLabel(const RelationalLabelInput& in)
     // carries the chromaticism.)
     const uint16_t collMask = diatonicMaskFromFifths(in.keyFifths);
     const bool hasForeignTone = (in.pitchClassMask & static_cast<uint16_t>(~collMask)) != 0;
-    if (!hasForeignTone) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:296:branches:1", !hasForeignTone)) {
         return out;  // fully diatonic — a genuinely diatonic chord, not applied
     }
 
@@ -304,7 +312,7 @@ RelationalLabel emitAppliedLabel(const RelationalLabelInput& in)
     // dominant TRIAD falls through to its base numeral. Confirm an applied label was
     // produced before committing the role — defensive (a non-applied label is carried as
     // role None, never re-derived here).
-    if (label.find('/') == std::string::npos) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:307:branches:1", label.find('/') == std::string::npos)) {
         return out;
     }
     out.role = RelationalRole::AppliedSecondary;
@@ -321,16 +329,16 @@ RelationalLabel classifyRelationalLabel(const RelationalLabelInput& in)
     using namespace relational_detail;
 
     // FIXED PRECEDENCE, first match wins (§5.6).
-    if (RelationalLabel a6 = tryAugmentedSixth(in); a6.role != RelationalRole::None) {
+    if (RelationalLabel a6 = tryAugmentedSixth(in); mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:324:branches:1", a6.role != RelationalRole::None)) {
         return a6;
     }
-    if (RelationalLabel neap = tryNeapolitan(in); neap.role != RelationalRole::None) {
+    if (RelationalLabel neap = tryNeapolitan(in); mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:327:branches:1", neap.role != RelationalRole::None)) {
         return neap;
     }
-    if (RelationalLabel app = emitAppliedLabel(in); app.role != RelationalRole::None) {
+    if (RelationalLabel app = emitAppliedLabel(in); mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:330:branches:1", app.role != RelationalRole::None)) {
         return app;
     }
-    if (RelationalLabel mix = tryModalMixture(in); mix.role != RelationalRole::None) {
+    if (RelationalLabel mix = tryModalMixture(in); mu::composing::analysis::audit::fire("src/composing/analysis/function/functionrelationallabel.cpp:333:branches:1", mix.role != RelationalRole::None)) {
         return mix;
     }
 

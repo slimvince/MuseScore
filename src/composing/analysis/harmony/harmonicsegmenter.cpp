@@ -38,6 +38,7 @@
 #include "engraving/types/fraction.h"
 #include "engraving/types/constants.h"
 #include "engraving/types/types.h"
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing {
 
@@ -941,7 +942,7 @@ placedRegionsToTicks(const std::vector<PlacedRegion>& regions)
 {
     std::vector<Fraction> ticks;
     for (const auto& r : regions) {
-        if (r.round >= 1) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/harmony/harmonicsegmenter.cpp:944:branches:1", r.round >= 1)) {
             ticks.push_back(Fraction::fromTicks(r.startTick));
         }
     }

@@ -24,6 +24,7 @@
 
 #include <array>
 #include <utility>
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 // normalize._SEVENTH_QUALITIES
@@ -54,7 +55,7 @@ LabelClass LabelClass::inversionFree() const
 
 LabelClass LabelClass::family() const
 {
-    const std::string fam = isSeventhQuality(m_quality) ? "seventh" : "triad";
+    const std::string fam = mu::composing::analysis::audit::fire("src/composing/analysis/joint/labelclass.cpp:57:branches:1", isSeventhQuality(m_quality)) ? "seventh" : "triad";
     return LabelClass(m_degreeBase, fam, "", m_target, m_rawUnnormalized);
 }
 
@@ -68,7 +69,7 @@ bool LabelClass::operator==(const LabelClass& o) const
 bool isSeventhQuality(const std::string& quality)
 {
     for (const char* q : kSeventhQualities) {
-        if (quality == q) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/labelclass.cpp:71:branches:1", quality == q)) {
             return true;
         }
     }
@@ -84,7 +85,7 @@ LabelClass classFromKey(const std::string& key)
     size_t pos = 0;
     while (field < 4) {
         const size_t next = key.find(kSep, pos);
-        if (next == std::string::npos) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/labelclass.cpp:87:branches:1", next == std::string::npos)) {
             parts[field] = key.substr(pos);
             break;
         }
