@@ -57,6 +57,11 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   clone: `rows 381 of 381, hits 61 (new 17), disagreements 0, problems 0`. One tag disagreement (H-2-23, 165 rows:
   the `bounds()` maps to measurement). For pass 2's adjudication: settle-table gaps (H-2-6's arm), H-2-43's search
   unnamed, two new types proposed.
+- **Pass 2, run 3** (batch 2): landing `be8c7b9421`, freeze `b5548a68ab`, report `1bc731a199`; check re-run on the
+  clone: `rows 376 of 376, hits 40 (new 18), disagreements 2, problems 0`. For pass 2's adjudication: its two routes to
+  measurement (identity weights, the disk loader) rest on reading C, where the adjudication's §1 counts the joint
+  diagnostics as production; the inventory generator drops fields of classes whose brace is on the next line (H-3-40,
+  likely every portion); the settle table's name-collision chains.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -71,5 +76,5 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Who does what
 
-1. **Now:** the user hands pass 2's run 3 (Opus, high; batch 2) to Claude Code. Pass 2 is nine runs (ruled 22:52):
-   run 1 the catalogue sweep and run 2 (batch 1) done; runs 3 to 9 review batches 2 to 8.
+1. **Now:** the user hands pass 2's run 4 (Opus, high; batch 3, with the owed zero-weight rows and two placements)
+   to Claude Code. Pass 2 is nine runs (ruled 22:52); runs 1 to 3 done.
