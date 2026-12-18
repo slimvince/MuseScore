@@ -1,0 +1,12 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/composing/analysis/joint/jointadapter.cpp:36:literals:1,ESTABLISHED,UNFIT,DT-2,H-4-1
+src/composing/analysis/joint/jointadapter.cpp:337:branches:1,ASSUMPTION,FACT,DT-1,H-4-6
+src/composing/analysis/joint/jointdecoder.cpp:39:literals:1,ESTABLISHED,UNFIT,DT-2,H-4-13
+src/composing/analysis/joint/jointdecoder.cpp:40:literals:1,DEAD,UNFIT,DT-2,H-4-14
+src/composing/analysis/joint/jointdecoder.cpp:40:literals:2,DEAD,ESTABLISHED,DT-2,H-4-15
+src/composing/analysis/joint/jointdecoder.cpp:359:literals:1,DEAD,ESTABLISHED,DT-2,H-4-25
+src/composing/analysis/joint/jointdecoder.cpp:360:literals:1,DEAD,ESTABLISHED,DT-2,H-4-26
+src/composing/analysis/joint/jointdecoder.cpp:382:literals:1,DEAD,ESTABLISHED,DT-2,H-4-27
+src/composing/analysis/joint/jointdecoder.cpp:382:literals:2,DEAD,ESTABLISHED,DT-2,H-4-28
+src/composing/analysis/joint/jointdecoder.cpp:392:literals:1,DEAD,ESTABLISHED,DT-2,H-4-29
+src/composing/analysis/joint/jointdecoder.cpp:393:literals:1,DEAD,ESTABLISHED,DT-2,H-4-30
