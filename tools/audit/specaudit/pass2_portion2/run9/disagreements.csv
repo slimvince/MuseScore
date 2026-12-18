@@ -1,0 +1,3 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/composing/analysis/section/sectionrecordadapter.cpp:70:literals:1,ESTABLISHED,UNFIT,DT-2,H-9-1
+src/composing/analysis/section/sectionrecordadapter.cpp:80:literals:1,ESTABLISHED,UNFIT,DT-2,H-9-2
