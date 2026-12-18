@@ -16,7 +16,9 @@ blind pass's tables, and every source file a table names. Read from disk, in the
 catalog.csv, hits.csv, patterns.csv, remainder.csv, disagreements.csv; for a later run, catalog.csv, hits.csv,
 disagreements.csv (UTF-8, comma-separated, one header line each, as the dispatch gives). A hit is H-<run>-<n>.
 In run 1 every catalogue type has a line (MECHANICAL, REVIEW or NOT-APPLICABLE; a REVIEW line checks no row there);
-in a later run only the REVIEW types have lines, each checking at most the rows of its batches.
+in a later run only the REVIEW types have lines: every type that run 1's frozen catalog.csv classes REVIEW, each
+checking every row of the run's batches; a later run's hit may also carry a type run 1 classed MECHANICAL (an
+instance the sweep missed), with no catalogue line for it (these rules added 2026-12-18, after run 1).
 
 EXIT STATUS: 0 when no problem is printed; 1 when any is; 2 on a usage error, an unreadable input or a failing git
 command. Each problem is printed on its own line as `PROBLEM <table>:<line> <what>`, then one count line.
@@ -31,6 +33,7 @@ import sys
 
 CATALOG = "DEFECT_TYPES.md"
 BLIND = "tools/audit/specaudit/portion2/batch%d/%s.csv"
+RUN1_CATALOG = "tools/audit/specaudit/pass2_portion2/run1/catalog.csv"
 
 HEADERS = {
     "catalog.csv": ["dt", "kind", "rows_checked", "hits", "script", "reason"],
@@ -177,6 +180,8 @@ def main():
 
     # catalog.csv
     catalog = {}
+    checked_of = {}
+    run1_mech = set()
     max_checked = 0
     for i, r in read_table(a.out, "catalog.csv"):
         dt = r["dt"]
@@ -207,11 +212,25 @@ def main():
         if a.run == 1 and r["kind"] == "MECHANICAL" and checked not in (n_rows, None):
             problem("catalog.csv", i, f"a MECHANICAL line checks all {n_rows} rows")
         catalog[dt] = (r["kind"], hits)
+        checked_of[dt] = checked
         if checked is not None:
             max_checked = max(max_checked, checked)
     if a.run == 1:
         for dt in sorted(dt_names - set(catalog), key=lambda s: int(s[3:])):
             problem("catalog.csv", "-", f"{dt} has no row")
+    else:
+        # A later run reviews every row of its batches against every type run 1 classed REVIEW (added 2026-12-18).
+        run1 = csv.DictReader(io.StringIO(git(a.repo, "show", f"{a.commit}:{RUN1_CATALOG}").decode("utf-8")))
+        run1 = list(run1)
+        review = {r["dt"] for r in run1 if r["kind"] == "REVIEW"}
+        run1_mech = {r["dt"] for r in run1 if r["kind"] == "MECHANICAL"}
+        for dt in sorted(review - set(catalog), key=lambda s: int(s[3:])):
+            problem("catalog.csv", "-", f"{dt} is REVIEW in run 1's catalogue and has no line")
+        for dt in sorted(set(catalog) - review, key=lambda s: int(s[3:])):
+            problem("catalog.csv", "-", f"{dt} is not REVIEW in run 1's catalogue")
+        for dt in sorted(set(catalog) & review, key=lambda s: int(s[3:])):
+            if checked_of.get(dt) != n_rows:
+                problem("catalog.csv", "-", f"{dt} checks {checked_of.get(dt)} rows; a batch run checks all {n_rows}")
 
     # hits.csv
     hit_rows = {}
@@ -223,9 +242,9 @@ def main():
             problem("hits.csv", i, f"hit '{r['hit']}' is not H-{a.run}-{expect} (numbered from H-{a.run}-1 in order)")
         expect += 1
         dt = r["dt"]
-        if dt not in catalog:
-            problem("hits.csv", i, f"dt '{dt}' has no catalogue line")
-        elif catalog[dt][0] == "NOT-APPLICABLE":
+        if dt not in catalog and dt not in run1_mech:
+            problem("hits.csv", i, f"dt '{dt}' has no catalogue line" + ("" if a.run == 1 else " and is not MECHANICAL in run 1's catalogue"))
+        elif dt in catalog and catalog[dt][0] == "NOT-APPLICABLE":
             problem("hits.csv", i, f"{dt} is NOT-APPLICABLE in catalog.csv")
         per_dt[dt] = per_dt.get(dt, 0) + 1
         if r["address"] != "-" and r["address"] not in mine:
