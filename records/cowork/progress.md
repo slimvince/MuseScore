@@ -46,14 +46,17 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   audit). Pass 2 is nine runs (ruled 22:52).
 - **Pass 2** (nine runs, ruled 22:52), each re-checked on the clone with 0 problems (history: git): run 1, the
   sweep (`4ed6fa6a6e`..`de211aee5a`; 44 hits, 4 disagreements); run 2 stopped on this file's size cap (`d6c3813b67`),
-  re-issued; runs 2 to 7 over batches 1 to 6 (last report `6af706b926`): hits 61, 40, 63, 21, 53, 48; verdict
-  disagreements 0, 2, 11 (the 8 owed zero-weight constants among them), 0, 0, 0. **For pass 2's adjudication** (from the
+  re-issued; runs 2 to 8 over batches 1 to 7 (last report `951c49d63a`): hits 61, 40, 63, 21, 53, 48, 39; verdict
+  disagreements 0, 2, 11 (the 8 owed zero-weight constants among them), 0, 0, 0, 0. **For pass 2's adjudication** (from the
   runs' reports): run 1's H-1-1 text and eight hits' arms; settle-table gaps and name-collision chains; run 3's two
   routes to measurement on reading C, against the adjudication's §1; the inventory generator dropping fields of
   classes whose brace is on the next line (H-3-40) and multi-line declarations; nine mixed record rows sent to L3 that
   read `CONFIRMED` under the mixed-row clarification (a ruling owed); run 5's arm of the mode-prior presets' name;
   units reached only by the diagnostic `--dump-l5` given an arm (run 6); the implode emitter testing minor keys on the natural-minor scale (`notationimplodebridge.cpp`, outside the
   portion); `keycollectionprobe.h:52`'s "production" comment (run 7, outside the portion); the new types proposed; problems the runs noted but did not file.
+- **Harvest step ruled** (the rulings log, 2026-12-18, 12:04): after each portion's adjudication. Portions 1 and 2
+  were harvested by the thread "Find useful code missing from specs" (2026-12-18, 11:48); the second portion's
+  sign-off carries its list. Run 8 noted the preferences page's mode priors reach only the legacy path.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -68,4 +71,5 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Who does what
 
-1. **Now:** the user hands pass 2's run 8 (Opus, high; batch 7) to Claude Code; runs 1 to 7 done.
+1. **Now:** the user hands pass 2's run 9 (Opus, high; batch 8, the last) to Claude Code; runs 1 to 8 done. Then the
+   pass's adjudication (its disagreement count, the points listed above), P4's run, and the sign-off.

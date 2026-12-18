@@ -325,8 +325,12 @@ comparison, in commits `af575508a4…` to `ba72321172…` of 2026-12-15 [checked
    (`records/cowork/audit_withholding/`). The five rules are in `PHASE_CONSTRAINTS_AND_STOP_RULES.md` §2.2 (commits
    `75673e6797…` to `5e243cbe10…`). The first portion's blind pass (Sonnet) failed its P6 sample (5 in 120); with the
    premise word RULED ruled (the rulings log, 2026-12-16, 15:13) Opus rewrote the portion (commits `4b77b537b6…`,
-   `2a207b8acc…`), whose sample gave 0 in 120, so its verdicts stand. Next in it: the adjudication of its findings,
-   then P8's second pass and P4's counts for the portion; then the next portions (`records/cowork/progress.md`). After the audit: the fix plan, carried out in dependency order from the facts taken from the score,
+   `2a207b8acc…`), whose sample gave 0 in 120, so its verdicts stand. Each portion runs: the blind pass, the P6 sample,
+   the adjudication, **the harvest** (every legacy, dormant or "both right" finding and the code the portion leaves
+   out gets a yes or no on "useful and missing from the specification"; the yeses to the phase-3 list, the short list
+   at the sign-off; no legacy code deleted before its harvest; a short roll-up across portions at the audit's end:
+   the rulings log, 2026-12-18, 12:04), P8's second pass, P4's counts, and the user's sign-off. The first portion is
+   certified (2026-12-17, 07:13); the second is in its second pass; the state is in `records/cowork/progress.md`. After the audit: the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
    `records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md`). #8's gate is unmoved.
 5. **The route for any later ruling that carries an edit list** is §2: the list written and checked, landed and applied

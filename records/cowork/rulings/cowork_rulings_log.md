@@ -4244,3 +4244,27 @@ disagreement count at the end); B, five runs of two batches each; C, one run. Co
 **Algorithm:** none. The audit's conduct.
 
 *Provenance:* the project's thread of 2026-12-17 from 22:51.
+
+## 2026-12-18, 12:04: a harvest step in every portion, after its adjudication (question in the project chat, as recommended)
+
+The coordinator put two choices in the project chat (2026-12-18, 11:48), after a look through the legacy and dormant
+code for useful behavior the specifications lack (the thread "Find useful code missing from specs"; six candidates
+kept, eight rejected): (A) measure the key-duration modulation test, which might lead to a change of L2-S31; (B) add a
+short harvest step to each later portion, after its adjudication. The user asked whether one large sweep after all
+the audit's steps would do instead; the coordinator recommended the step per portion (cheap while the adjudication's
+sort is fresh; a find can still shape that layer's design and the fix plan's order), with a short roll-up across
+portions at the end.
+
+**The user's words:** *"B, either this or we do one large sweep after all audit steps?"* (12:04:32), then, to the
+recommendation of a step per portion plus a roll-up, *"ok, go ahead."* (12:04:46).
+
+**What is ruled:** each portion gets a **harvest** step after its adjudication: every finding sorted legacy, dormant
+or "both right", and the code the portion leaves out of the audit (the settling step's exemptions), gets a yes or no
+on "useful and missing from the specification". The yeses go to the phase-3 list; the user gets the short list at
+the portion's sign-off. A short roll-up across portions comes at the audit's end. **No legacy code is deleted before
+its harvest.** The first and second portions were harvested by that thread (2026-12-18, 11:48); the second portion's
+sign-off carries its list. Choice A (the measurement) is not ruled here.
+
+**Algorithm:** none. The audit's conduct.
+
+*Provenance:* the project chat of 2026-12-18 from 11:48.
