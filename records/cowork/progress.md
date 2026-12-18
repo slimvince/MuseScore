@@ -62,6 +62,10 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   measurement (identity weights, the disk loader) rest on reading C, where the adjudication's §1 counts the joint
   diagnostics as production; the inventory generator drops fields of classes whose brace is on the next line (H-3-40,
   likely every portion); the settle table's name-collision chains.
+- **Pass 2, run 4** (batch 3, with the owed rows): landing `27a3275d3b`, freeze `82f802671f`, report `821fe51217`;
+  check re-run: `rows 355 of 355, hits 63 (new 30), disagreements 11, problems 0` (the 8 owed zero-weight constants:
+  7 ESTABLISHED, 1 UNFIT; K=6 and ALPHA to UNFIT; one premise to FACT). For pass 2's adjudication: nine mixed record
+  rows the adjudication's §3 sent to L3 read `CONFIRMED` under its own mixed-row clarification (a ruling owed).
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -76,5 +80,5 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Who does what
 
-1. **Now:** the user hands pass 2's run 4 (Opus, high; batch 3, with the owed zero-weight rows and two placements)
-   to Claude Code. Pass 2 is nine runs (ruled 22:52); runs 1 to 3 done.
+1. **Now:** the user hands pass 2's run 5 (Opus, high; batch 4, the key folder) to Claude Code. Pass 2 is nine runs
+   (ruled 22:52); runs 1 to 4 done.
