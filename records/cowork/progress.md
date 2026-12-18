@@ -53,6 +53,10 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   batch-run rules (every REVIEW type, every row of the batch; a hit may carry a mechanical type), landed with run 2.
 - **Pass 2, run 2, first try:** stopped at first check 3 (this file over its 10,000-byte cap after the Cowork side's
   edit); report `d6c3813b67`, nothing else committed. This file was shortened and run 2 re-issued.
+- **Pass 2, run 2** (batch 1): landing `adec410158`, freeze `5b84076814`, report `a06b4d7fd0`; check re-run on the
+  clone: `rows 381 of 381, hits 61 (new 17), disagreements 0, problems 0`. One tag disagreement (H-2-23, 165 rows:
+  the `bounds()` maps to measurement). For pass 2's adjudication: settle-table gaps (H-2-6's arm), H-2-43's search
+  unnamed, two new types proposed.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -67,5 +71,5 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Who does what
 
-1. **Now:** the user hands pass 2's run 2 (Opus, high; batch 1 against the ten REVIEW types) to Claude Code. Pass 2
-   is nine runs (ruled 22:52): run 1 the catalogue sweep (done); runs 2 to 9 review batches 1 to 8.
+1. **Now:** the user hands pass 2's run 3 (Opus, high; batch 2) to Claude Code. Pass 2 is nine runs (ruled 22:52):
+   run 1 the catalogue sweep and run 2 (batch 1) done; runs 3 to 9 review batches 2 to 8.
