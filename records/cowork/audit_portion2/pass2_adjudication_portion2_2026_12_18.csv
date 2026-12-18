@@ -1,0 +1,413 @@
+hit,dt,address,arm,covered_by,proposed_class,group,route
+H-1-1,DT-3,src/composing/analysis/key/modepriorpresets.h:45:literals:1,unreached,F-4-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-2,DT-3,src/composing/analysis/joint/jointprimitives.cpp:57:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-1-3,DT-3,src/composing/analysis/joint/jointprimitives.cpp:87:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-1-4,DT-3,src/composing/analysis/joint/jointprimitives.cpp:64:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-1-5,DT-3,src/composing/analysis/joint/jointprimitives.cpp:50:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-1-6,DT-3,src/composing/analysis/key/keymodeanalyzer.cpp:43:literals:1,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-7,DT-3,src/composing/analysis/section/sectionanalyzer.h:110:literals:1,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-8,DT-4,-,live,F-8-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-9,DT-4,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-10,DT-4,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-11,DT-4,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-12,DT-5,src/composing/analysis/joint/jointnotationrecord.h:101:fields:1,live,F-8-3;F-6-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-13,DT-5,src/composing/analysis/joint/jointdecoder.h:124:fields:1,live,F-3-21,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-14,DT-5,src/composing/analysis/joint/jointdecoder.h:123:fields:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-1-15,DT-5,src/composing/analysis/joint/jointdecoder.h:120:fields:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-1-16,DT-5,src/composing/analysis/joint/jointdecoder.h:122:fields:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-1-17,DT-12,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-1-18,DT-12,-,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-19,DT-12,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-1-20,DT-12,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-21,DT-12,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-22,DT-16,-,legacy-only,F-7-12;F-7-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-23,DT-16,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-24,DT-16,-,legacy-only,F-4-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-25,DT-16,-,legacy-only,F-4-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-26,DT-16,-,live,F-7-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-27,DT-16,-,legacy-only,F-7-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-28,DT-16,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-29,DT-26,-,legacy-only,F-8-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-30,DT-26,-,unreached,F-5-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-31,DT-27,-,legacy-only,F-6-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-32,DT-27,-,live,F-2-21;F-3-1;F-9-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-33,DT-27,-,live,F-3-1;F-9-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-34,DT-27,-,live,F-2-20,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-35,DT-27,-,live,F-2-19;F-3-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-36,DT-27,-,live,F-2-18;F-9-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-37,DT-27,-,legacy-only,F-4-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-38,DT-27,-,live,F-8-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-39,DT-27,-,live,F-7-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-1-40,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-41,DT-27,-,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-42,DT-27,-,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-43,DT-27,-,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-1-44,DT-27,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-2-1,DT-22,src/composing/analyzed_section.h:52:crosslayer:1,legacy-only,F-1-9,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-2,DT-9,src/composing/analyzed_section.h:86:fields:1,live,F-1-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-3,DT-17,src/composing/analyzed_section.h:86:fields:1,live,F-1-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-4,DT-22,src/composing/analyzed_section.h:86:fields:1,live,F-1-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-5,DT-27,src/composing/analyzed_section.h:86:fields:1,live,F-1-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-6,DT-9,src/composing/analyzed_section.h:94:fields:1,legacy-only,F-1-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-7,DT-17,src/composing/analyzed_section.h:99:fields:1,unreached,F-1-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-8,DT-8,src/composing/analyzed_section.h:104:fields:1,live,F-1-7;F-4-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-9,DT-17,src/composing/analyzed_section.h:104:fields:1,live,F-1-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-10,DT-6,src/composing/analyzed_section.h:109:fields:1,live,F-8-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-11,DT-19,src/composing/analyzed_section.h:115:fields:1,live,F-1-13;F-1-14;F-1-15;F-1-16,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-12,DT-21,src/composing/analyzed_section.h:115:fields:1,live,F-1-14,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-13,DT-27,src/composing/analyzed_section.h:115:fields:1,live,F-8-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-14,DT-21,src/composing/analyzed_section.h:128:fields:1,live,F-1-15,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-15,DT-22,src/composing/analyzed_section.h:128:fields:1,live,NEW,4,F,class 4: the phase-3 inventory
+H-2-16,DT-27,src/composing/analyzed_section.h:134:fields:1,legacy-only,F-8-14,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-17,DT-21,src/composing/analyzed_section.h:140:fields:1,live,F-1-16,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-18,DT-21,src/composing/analyzed_section.h:179:fields:1,live,F-1-12,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-19,DT-22,src/composing/analyzed_section.h:179:fields:1,live,F-1-17,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-20,DT-6,src/composing/analyzed_section.h:184:fields:1,live,F-1-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-21,DT-21,src/composing/analyzed_section.h:184:fields:1,live,F-1-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-22,DT-3,src/composing/analysis/types/analysistypes.h:94:literals:1,legacy-only,F-1-19,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-23,DT-21,src/composing/analysis/types/analysistypes.h:108:fields:1,unreached,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-2-24,DT-27,src/composing/analysis/types/analysistypes.h:108:fields:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-2-25,DT-9,src/composing/analysis/types/analysistypes.h:154:fields:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-2-26,DT-22,src/composing/analysis/types/analysistypes.h:155:fields:1,legacy-only,F-1-18,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-27,DT-22,src/composing/analysis/types/analysistypes.h:157:fields:1,legacy-only,F-7-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-28,DT-27,src/composing/analysis/types/analysistypes.h:169:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-2-29,DT-9,src/composing/analysis/types/analysistypes.h:174:fields:1,legacy-only,F-7-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-30,DT-22,src/composing/analysis/types/analysistypes.h:219:fields:1,legacy-only,F-1-20,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-31,DT-22,src/composing/analysis/types/analysistypes.h:226:fields:1,legacy-only,F-1-21,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-32,DT-22,src/composing/analysis/types/analysistypes.h:245:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-2-33,DT-10,src/composing/analysis/types/analysistypes.h:287:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-2-34,DT-22,src/composing/analysis/types/analysistypes.h:327:fields:1,legacy-only,F-1-22,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-35,DT-27,src/composing/analysis/types/analysistypes.h:338:fields:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-2-36,DT-2,src/composing/analysis/types/analysistypes.h:344:literals:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-2-37,DT-22,src/composing/analysis/types/analysistypes.h:365:fields:1,legacy-only,F-1-23,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-38,DT-22,src/composing/analysis/types/analysistypes.h:374:fields:1,legacy-only,F-1-24,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-39,DT-22,src/composing/analysis/types/analysistypes.h:374:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-2-40,DT-22,src/composing/analysis/types/analysistypes.h:386:fields:1,legacy-only,F-1-25,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-41,DT-22,src/composing/analysis/types/analysistypes.h:394:fields:1,legacy-only,F-1-26,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-42,DT-22,src/composing/analysis/types/analysistypes.h:405:fields:1,legacy-only,F-1-27,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-43,DT-17,src/composing/analysis/types/analysistypes.h:413:fields:1,unreached,F-1-28,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-44,DT-22,src/composing/analysis/types/analysistypes.h:491:fields:1,legacy-only,F-1-29,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-45,DT-22,src/composing/analysis/types/analysistypes.h:606:fields:1,legacy-only,F-1-37,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-46,DT-22,src/composing/analysis/types/analysistypes.h:619:fields:1,legacy-only,F-1-30,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-47,DT-22,src/composing/analysis/types/analysistypes.h:648:fields:1,legacy-only,F-1-32,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-48,DT-10,src/composing/analysis/types/analysistypes.h:752:fields:1,legacy-only,F-4-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-49,DT-22,src/composing/analysis/types/analysistypes.h:752:fields:1,legacy-only,F-1-31,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-50,DT-21,src/composing/analysis/types/analysistypes.h:760:fields:1,legacy-only,F-1-36,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-51,DT-9,src/composing/analysis/types/analysistypes.h:777:fields:1,legacy-only,F-1-33,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-52,DT-22,src/composing/analysis/types/analysistypes.h:789:fields:1,legacy-only,F-1-34,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-53,DT-8,src/composing/analysis/types/analysistypes.h:801:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-2-54,DT-22,src/composing/analysis/types/analysistypes.h:801:fields:1,legacy-only,F-1-35,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-55,DT-9,src/composing/analysis/types/analysistypes.h:807:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-2-56,DT-17,-,live,F-1-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-2-57,DT-27,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-2-58,DT-12,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-2-59,DT-12,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-2-60,DT-12,-,none,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-2-61,DT-26,-,none,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-3-1,DT-22,src/composing/analysis/joint/jointweights.cpp:30:literals:1,live,F-2-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-2,DT-17,src/composing/analysis/joint/jointweights.cpp:30:literals:1,live,F-2-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-3,DT-19,src/composing/analysis/joint/jointweights.cpp:30:literals:1,live,F-2-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-4,DT-3,src/composing/analysis/joint/jointweights.cpp:30:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-3-5,DT-21,src/composing/analysis/joint/jointweights.cpp:36:literals:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-3-6,DT-17,src/composing/analysis/joint/jointweights.cpp:64:functions:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-3-7,DT-27,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-3-8,DT-17,src/composing/analysis/joint/labelclass.cpp:50:functions:1,live,F-2-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-9,DT-12,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-3-10,DT-12,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-3-11,DT-9,src/composing/analysis/joint/jointprimitives.h:66:functions:1,live,F-2-17,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-12,DT-22,src/composing/analysis/joint/jointprimitives.h:85:fields:1,live,F-2-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-13,DT-22,src/composing/analysis/joint/jointprimitives.h:95:fields:1,live,F-2-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-14,DT-22,src/composing/analysis/joint/jointprimitives.h:96:fields:1,live,F-2-24,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-15,DT-6,src/composing/analysis/joint/jointprimitives.h:135:decls:1,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-3-16,DT-27,src/composing/analysis/joint/jointprimitives.h:183:decls:1,live,F-2-22,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-17,DT-22,src/composing/analysis/joint/jointprimitives.cpp:87:functions:1,live,F-2-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-18,DT-6,src/composing/analysis/joint/jointprimitives.cpp:90:functions:1,live,NEW,1,A,class 1: into the fix plan
+H-3-19,DT-1,src/composing/analysis/joint/jointprimitives.cpp:118:branches:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-3-20,DT-6,src/composing/analysis/joint/jointprimitives.cpp:118:branches:1,live,NEW,1,A,class 1: into the fix plan
+H-3-21,DT-6,src/composing/analysis/joint/jointprimitives.cpp:147:functions:1,live,NEW,1,A,class 1: into the fix plan
+H-3-22,DT-9,src/composing/analysis/joint/jointprimitives.cpp:164:functions:1,live,F-2-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-23,DT-22,src/composing/analysis/joint/jointprimitives.cpp:170:functions:1,live,F-2-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-24,DT-21,src/composing/analysis/joint/jointprimitives.cpp:170:functions:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-3-25,DT-22,src/composing/analysis/joint/jointprimitives.cpp:177:functions:1,live,F-2-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-26,DT-22,src/composing/analysis/joint/jointprimitives.cpp:245:branches:1,live,F-2-9,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-27,DT-22,src/composing/analysis/joint/jointprimitives.cpp:256:branches:1,live,F-2-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-28,DT-22,src/composing/analysis/joint/jointprimitives.cpp:263:functions:1,live,F-2-15,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-29,DT-17,src/composing/analysis/joint/jointprimitives.cpp:279:functions:1,live,F-2-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-30,DT-21,src/composing/analysis/joint/jointprimitives.cpp:298:literals:1,live,F-2-23,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-31,DT-19,src/composing/analysis/joint/jointprimitives.cpp:298:literals:1,live,F-2-23,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-32,DT-2,src/composing/analysis/joint/jointprimitives.cpp:304:literals:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-3-33,DT-22,src/composing/analysis/joint/jointprimitives.cpp:422:functions:1,live,F-2-14,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-34,DT-6,src/composing/analysis/joint/jointprimitives.cpp:506:functions:1,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-3-35,DT-21,src/composing/analysis/joint/jointtables.cpp:58:functions:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-3-36,DT-1,src/composing/analysis/joint/jointtables.cpp:98:branches:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-3-37,DT-17,src/composing/analysis/joint/jointtables.cpp:133:functions:1,live,NEW,1,A,class 1: into the fix plan
+H-3-38,DT-27,src/composing/analysis/joint/jointtables.h:81:decls:1,live,F-2-19,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-39,DT-27,src/composing/analysis/joint/jointembeddedartifacts.h:67:literals:1,live,F-2-20,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-3-40,DT-26,-,none,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-4-1,DT-2,src/composing/analysis/joint/jointadapter.cpp:36:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-4-2,DT-17,src/composing/analysis/joint/jointadapter.cpp:97:functions:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-4-3,DT-21,src/composing/analysis/joint/jointadapter.cpp:133:functions:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-4-4,DT-22,src/composing/analysis/joint/jointadapter.cpp:247:branches:1,live,NEW,1,A,class 1: into the fix plan
+H-4-5,DT-22,src/composing/analysis/joint/jointadapter.cpp:316:functions:1,live,F-3-18,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-6,DT-1,src/composing/analysis/joint/jointadapter.cpp:337:branches:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-4-7,DT-2,src/composing/analysis/joint/jointadapter.cpp:337:literals:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-4-8,DT-8,src/composing/analysis/joint/jointadapter.cpp:413:literals:1,live,F-3-16,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-9,DT-2,src/composing/analysis/joint/jointadapter.h:46:literals:1,live,F-3-16,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-10,DT-19,src/composing/analysis/joint/jointadapter.h:70:functions:1,live,F-3-15;F-2-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-11,DT-22,src/composing/analysis/joint/jointadapter.h:74:decls:1,live,F-3-2;F-2-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-12,DT-22,src/composing/analysis/joint/jointdecoder.cpp:39:literals:1,live,F-3-5;F-2-14,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-13,DT-2,src/composing/analysis/joint/jointdecoder.cpp:39:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-4-14,DT-2,src/composing/analysis/joint/jointdecoder.cpp:40:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-4-15,DT-2,src/composing/analysis/joint/jointdecoder.cpp:40:literals:2,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-4-16,DT-3,src/composing/analysis/joint/jointdecoder.cpp:40:literals:2,live,NEW,1,A,class 1: into the fix plan
+H-4-17,DT-6,src/composing/analysis/joint/jointdecoder.cpp:49:functions:1,live,NEW,1,A,class 1: into the fix plan
+H-4-18,DT-22,src/composing/analysis/joint/jointdecoder.cpp:64:functions:1,live,F-3-6;F-2-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-19,DT-1,src/composing/analysis/joint/jointdecoder.cpp:196:branches:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-4-20,DT-22,src/composing/analysis/joint/jointdecoder.cpp:226:functions:1,live,F-3-19;F-2-9,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-21,DT-9,src/composing/analysis/joint/jointdecoder.cpp:283:functions:1,live,F-3-22,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-22,DT-22,src/composing/analysis/joint/jointdecoder.cpp:289:branches:1,live,F-3-28;F-2-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-23,DT-12,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-4-24,DT-22,src/composing/analysis/joint/jointdecoder.cpp:356:functions:1,live,F-3-15,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-25,DT-2,src/composing/analysis/joint/jointdecoder.cpp:359:literals:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-4-26,DT-2,src/composing/analysis/joint/jointdecoder.cpp:360:literals:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-4-27,DT-2,src/composing/analysis/joint/jointdecoder.cpp:382:literals:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-4-28,DT-2,src/composing/analysis/joint/jointdecoder.cpp:382:literals:2,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-4-29,DT-2,src/composing/analysis/joint/jointdecoder.cpp:392:literals:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-4-30,DT-2,src/composing/analysis/joint/jointdecoder.cpp:393:literals:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-4-31,DT-22,src/composing/analysis/joint/jointdecoder.cpp:438:branches:1,live,F-3-4;F-2-15,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-32,DT-8,src/composing/analysis/joint/jointdecoder.cpp:448:branches:1,live,F-3-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-33,DT-27,src/composing/analysis/joint/jointdecoder.cpp:458:functions:1,live,F-3-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-34,DT-8,src/composing/analysis/joint/jointdecoder.cpp:466:functions:1,live,F-3-12;F-2-17,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-35,DT-9,src/composing/analysis/joint/jointdecoder.cpp:466:functions:1,live,NEW,1,A,class 1: into the fix plan
+H-4-36,DT-22,src/composing/analysis/joint/jointdecoder.cpp:537:functions:1,live,F-3-14;F-2-24,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-37,DT-2,src/composing/analysis/joint/jointdecoder.cpp:638:literals:1,live,NEW,5,F,class 5: the phase-3 inventory
+H-4-38,DT-17,src/composing/analysis/joint/jointdecoder.cpp:784:branches:1,live,F-3-3;F-2-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-39,DT-22,src/composing/analysis/joint/jointdecoder.cpp:795:branches:1,live,F-3-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-40,DT-19,src/composing/analysis/joint/jointdecoder.h:70:fields:1,live,F-3-23;F-3-27,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-41,DT-21,src/composing/analysis/joint/jointdecoder.h:70:fields:1,live,F-3-23,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-42,DT-22,src/composing/analysis/joint/jointdecoder.h:80:fields:1,live,F-3-7;F-2-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-43,DT-21,src/composing/analysis/joint/jointdecoder.h:82:fields:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-4-44,DT-17,src/composing/analysis/joint/jointdecoder.h:112:fields:1,live,F-3-8;F-2-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-45,DT-17,src/composing/analysis/joint/jointdecoder.h:112:fields:1,live,F-3-20,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-46,DT-17,src/composing/analysis/joint/jointdecoder.h:121:fields:1,live,F-3-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-47,DT-17,src/composing/analysis/joint/jointdecoder.h:124:fields:1,live,F-3-21,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-48,DT-17,src/composing/analysis/joint/jointdecoder.h:175:decls:1,live,NEW,1,A,class 1: into the fix plan
+H-4-49,DT-21,src/composing/analysis/joint/jointdecoder.h:175:decls:1,live,F-3-27,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-50,DT-27,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-4-51,DT-17,src/composing/analysis/joint/jointnotationrecord.h:86:fields:1,live,F-3-9;F-2-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-52,DT-21,src/composing/analysis/joint/jointnotationrecord.h:87:fields:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-4-53,DT-22,src/composing/analysis/joint/jointnotationrecord.h:98:fields:1,live,F-3-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-54,DT-9,src/composing/analysis/joint/jointnotationrecord.h:101:fields:1,live,F-3-19,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-55,DT-21,src/composing/analysis/joint/jointnotationrecord.h:139:fields:1,live,F-3-26,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-56,DT-21,-,live,F-9-39,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-57,DT-27,-,live,F-3-1;F-2-21,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-58,DT-6,-,live,NEW,1,A,class 1: into the fix plan
+H-4-59,DT-3,-,live,NEW,1,A,class 1: into the fix plan
+H-4-60,DT-27,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-4-61,DT-21,-,live,F-9-40,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-4-62,DT-9,-,live,NEW,5,F,class 5: the phase-3 inventory
+H-4-63,DT-6,-,live,NEW,1,A,class 1: into the fix plan
+H-5-1,DT-6,src/composing/analysis/key/keyresolver.cpp:29:crosslayer:1,legacy-only,F-4-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-2,DT-22,src/composing/analysis/key/keyresolver.cpp:29:crosslayer:1,legacy-only,F-4-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-3,DT-22,src/composing/analysis/key/keyresolver.cpp:31:crosslayer:1,legacy-only,F-4-1;F-1-31,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-4,DT-27,src/composing/analysis/key/keymodesequence.cpp:416:functions:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-5-5,DT-2,src/composing/analysis/key/modepriorpresets.cpp:27:functions:1,legacy-only,F-4-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-6,DT-22,src/composing/analysis/key/keymodesequence.h:116:fields:1,legacy-only,F-4-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-7,DT-9,src/composing/analysis/key/keymodesequence.h:143:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-5-8,DT-3,src/composing/analysis/key/keymodeanalyzer.h:81:functions:1,live,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-5-9,DT-21,src/composing/analysis/key/keymodeanalyzer.h:107:fields:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-5-10,DT-22,src/composing/analysis/key/keymodeanalyzer.h:110:fields:1,legacy-only,F-4-9,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-11,DT-27,src/composing/analysis/key/keymodeanalyzer.h:111:fields:1,live,F-4-3;F-1-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-12,DT-10,src/composing/analysis/key/keymodeanalyzer.h:111:literals:1,live,NEW,7,G,class 7: no action beyond the verdict it corrects
+H-5-13,DT-27,src/composing/analysis/key/keymodeanalyzer.h:195:decls:1,legacy-only,F-4-12,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-14,DT-21,src/composing/analysis/key/keymodeanalyzer.h:216:decls:1,live,F-4-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-15,DT-19,src/composing/analysis/key/keymodeanalyzer.h:216:decls:1,live,F-4-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-16,DT-22,src/composing/analysis/key/keymodeanalyzer.cpp:71:literals:1,legacy-only,F-4-5;F-1-32,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-17,DT-21,src/composing/analysis/key/modepriorpresets.h:42:fields:1,live,F-4-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-18,DT-19,src/composing/analysis/key/modepriorpresets.h:42:fields:1,live,F-4-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-5-19,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-5-20,DT-12,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-5-21,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-6-1,DT-2,src/composing/analysis/function/functionresolver.cpp:90:functions:1,unreached,F-5-12,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-2,DT-2,src/composing/analysis/function/functionresolver.h:272:literals:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-3,DT-2,src/composing/analysis/function/harmonicfunctionlayer.h:125:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-6-4,DT-6,src/composing/analysis/function/tonicizationlabeler.cpp:65:functions:1,unreached,F-5-9,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-5,DT-6,src/composing/analysis/function/functionresolver.cpp:36:functions:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-6,DT-6,src/composing/analysis/function/functionresolver.h:123:fields:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-7,DT-6,src/composing/analysis/function/functionresolver.h:124:fields:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-8,DT-6,src/composing/analysis/function/functionprogression.h:197:decls:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-6-9,DT-8,src/composing/analysis/function/functionresolver.cpp:468:branches:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-10,DT-8,src/composing/analysis/function/functionresolver.h:176:fields:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-11,DT-8,src/composing/analysis/function/functionresolver.cpp:561:functions:1,unreached,F-5-16,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-12,DT-9,src/composing/analysis/function/functionprogression.cpp:145:functions:1,unreached,F-5-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-13,DT-9,src/composing/analysis/function/tonicizationlabeler.cpp:144:literals:1,unreached,F-5-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-14,DT-9,src/composing/analysis/function/functionresolver.h:176:fields:1,unreached,F-5-19,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-15,DT-9,src/composing/analysis/function/functionrelationallabel.h:167:decls:1,unreached,F-5-17,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-16,DT-9,src/composing/analysis/function/functionresolver.cpp:251:branches:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-17,DT-9,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-18,DT-9,src/composing/analysis/function/functionrelationallabel.h:135:fields:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-19,DT-9,src/composing/analysis/function/functionrelationallabel.cpp:194:branches:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-20,DT-10,src/composing/analysis/function/functionresolver.cpp:609:functions:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-21,DT-10,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-6-22,DT-17,src/composing/analysis/function/functionrelationallabel.cpp:111:functions:1,unreached,F-5-18,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-23,DT-17,src/composing/analysis/function/functionrelationallabel.cpp:123:branches:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-24,DT-17,src/composing/analysis/function/functionprogression.h:242:decls:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-25,DT-19,src/composing/analysis/function/functionresolver.h:86:crosslayer:1,unreached,F-5-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-26,DT-19,src/composing/analysis/function/functionrelationallabel.cpp:59:functions:1,unreached,F-5-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-27,DT-19,src/composing/analysis/function/tonicizationlabeler.cpp:148:branches:1,unreached,F-5-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-28,DT-19,src/composing/analysis/function/harmonicfunctionlayer.cpp:26:crosslayer:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-6-29,DT-21,src/composing/analysis/function/tonicizationlabeler.cpp:148:branches:1,unreached,F-5-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-30,DT-21,src/composing/analysis/function/tonicizationlabeler.cpp:59:literals:1,unreached,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-6-31,DT-21,src/composing/analysis/function/harmonicfunctionlayer.cpp:26:crosslayer:1,legacy-only,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-6-32,DT-21,src/composing/analysis/function/forwardoverride.cpp:58:functions:1,unreached,F-5-21,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-33,DT-22,src/composing/analysis/function/functionprogression.cpp:162:functions:1,unreached,F-5-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-34,DT-22,src/composing/analysis/function/functionprogression.cpp:176:functions:1,unreached,F-5-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-35,DT-22,src/composing/analysis/function/functionprogression.h:128:fields:1,legacy-only,F-5-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-36,DT-22,src/composing/analysis/function/tonicizationlabeler.cpp:65:functions:1,unreached,F-5-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-37,DT-22,src/composing/analysis/function/tonicizationlabeler.cpp:65:functions:1,unreached,F-5-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-38,DT-22,src/composing/analysis/function/functionresolver.cpp:113:functions:1,unreached,F-5-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-39,DT-22,src/composing/analysis/function/functionresolver.cpp:381:functions:1,unreached,F-5-14,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-40,DT-22,src/composing/analysis/function/functionresolver.cpp:543:functions:1,unreached,F-5-15,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-41,DT-22,src/composing/analysis/function/functionresolver.cpp:154:functions:1,unreached,F-5-20,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-42,DT-22,src/composing/analysis/function/functionresolver.cpp:576:branches:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-43,DT-22,src/composing/analysis/function/harmonicfunctionlayer.h:135:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-6-44,DT-27,src/composing/analysis/function/tonicizationlabeler.h:154:decls:1,unreached,F-5-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-6-45,DT-3,src/composing/analysis/function/harmonicfunctionlayer.h:129:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-6-46,DT-3,src/composing/analysis/function/functionrelationallabel.cpp:159:literals:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-47,DT-3,src/composing/analysis/function/tonicizationlabeler.cpp:59:literals:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-48,DT-12,src/composing/analysis/function/harmonicfunctionlayer.h:125:literals:1,legacy-only,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-6-49,DT-27,src/composing/analysis/function/functionprogression.h:228:decls:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-50,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-6-51,DT-27,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-52,DT-27,src/composing/analysis/function/tonicizationlabeler.h:104:fields:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-6-53,DT-10,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-1,DT-1,src/composing/analysis/chord/chordslicedecoder.cpp:1394:branches:1,unreached,F-6-19,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-2,DT-2,src/composing/analysis/chord/chordanalyzer.cpp:60:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-3,DT-2,src/composing/analysis/chord/chordslicedecoder.h:169:literals:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-7-4,DT-2,src/composing/analysis/chord/chordslicedecoder.h:227:fields:1,unreached,F-6-22,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-5,DT-2,src/composing/analysis/chord/postscoringgates.cpp:46:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-6,DT-6,src/composing/analysis/chord/analysisutils.h:46:functions:1,live,NEW,1,A,class 1: into the fix plan
+H-7-7,DT-6,src/composing/analysis/chord/chordanalyzer.h:288:fields:1,live,F-6-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-8,DT-6,src/composing/analysis/decode/chordpathdecoder.h:72:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-9,DT-6,src/composing/analysis/chord/chordslicedecoder.h:481:functions:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-7-10,DT-6,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-7-11,DT-8,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-7-12,DT-9,src/composing/analysis/chord/chordanalyzer.h:202:functions:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-13,DT-9,src/composing/analysis/chord/chordanalyzer.h:261:fields:1,live,F-6-9,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-14,DT-9,src/composing/analysis/decode/chordpathdecoder.h:72:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-15,DT-9,src/composing/analysis/chord/chordslicedecoder.cpp:1308:functions:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-7-16,DT-10,src/composing/analysis/chord/chordslicedecoder.h:314:fields:1,unreached,F-6-19,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-17,DT-17,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-7-18,DT-19,src/composing/analysis/chord/chordanalyzer.h:834:decls:1,live,NEW,1,A,class 1: into the fix plan
+H-7-19,DT-19,src/composing/analysis/chord/postscoringgates.cpp:24:crosslayer:1,legacy-only,F-6-4;F-6-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-20,DT-21,src/composing/analysis/chord/analysisutils.h:38:functions:1,live,F-6-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-21,DT-21,src/composing/analysis/chord/chordanalyzer.h:587:fields:1,unreached,F-6-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-22,DT-21,src/composing/analysis/chord/postscoringgates.cpp:26:crosslayer:1,legacy-only,F-6-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-23,DT-21,src/composing/analysis/chord/postscoringgates.cpp:24:crosslayer:1,legacy-only,F-6-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-24,DT-21,src/composing/analysis/chord/chorddiagnose.cpp:23:crosslayer:1,legacy-only,F-6-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-25,DT-21,src/composing/analysis/chord/chordanalyzer.h:262:fields:1,live,F-6-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-26,DT-22,-,legacy-only,F-6-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-27,DT-22,src/composing/analysis/chord/chordanalyzer.h:244:functions:1,live,F-6-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-28,DT-22,src/composing/analysis/chord/chordanalyzer.h:280:fields:1,live,F-6-12,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-29,DT-22,src/composing/analysis/chord/chordanalyzer.h:293:fields:1,live,F-6-14,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-30,DT-22,src/composing/analysis/chord/chordslicedecoder.h:165:fields:1,unreached,F-6-18,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-31,DT-22,src/composing/analysis/chord/chordslicedecoder.h:169:fields:1,unreached,F-6-17,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-32,DT-22,src/composing/analysis/chord/chordslicedecoder.h:174:fields:1,unreached,F-6-16,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-33,DT-22,src/composing/analysis/chord/chordslicedecoder.h:215:fields:1,unreached,F-6-15,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-34,DT-22,src/composing/analysis/chord/chordslicedecoder.h:303:fields:1,unreached,F-6-19,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-35,DT-22,src/composing/analysis/chord/chordslicedecoder.cpp:32:crosslayer:1,unreached,F-6-23,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-36,DT-22,src/composing/analysis/chord/chordslicedecoder.cpp:1347:branches:1,unreached,F-6-20,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-7-37,DT-22,src/composing/analysis/chord/chordanalyzer.cpp:115:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-38,DT-3,src/composing/analysis/chord/chordanalyzer.cpp:119:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-39,DT-12,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-40,DT-12,src/composing/analysis/chord/chordanalyzer.cpp:60:literals:1,legacy-only,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-7-41,DT-26,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-7-42,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-43,DT-27,src/composing/analysis/chord/chordanalyzer.h:262:fields:1,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-7-44,DT-27,src/composing/analysis/chord/chordanalyzer.h:271:fields:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-7-45,DT-27,src/composing/analysis/chord/chordanalyzer.h:834:decls:1,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-7-46,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-47,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-7-48,DT-27,src/composing/analysis/chord/chordslicedecoder.cpp:1264:functions:1,unreached,F-6-21,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-1,DT-2,src/composing/analysis/engravingbridge/regiontonecollector.cpp:151:literals:1,live,F-7-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-2,DT-2,src/composing/analysis/harmony/harmonicsegmenter.h:43:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-3,DT-2,src/composing/analysis/scoreharvest/metricweights.h:57:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-4,DT-2,src/composing/analysis/engravingbridge/regiontonecollector.cpp:206:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-5,DT-6,src/composing/analysis/engravingbridge/regiontonecollector.cpp:32:crosslayer:1,live,F-7-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-6,DT-6,src/composing/analysis/engravingbridge/spellingview.cpp:36:functions:1,live,NEW,1,A,class 1: into the fix plan
+H-8-7,DT-6,src/notation/internal/notationcomposingbridge.cpp:1444:branches:1,live,NEW,1,A,class 1: into the fix plan
+H-8-8,DT-6,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-9,DT-8,src/notation/internal/notationcomposingbridge.h:63:literals:1,unreached,F-4-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-10,DT-9,src/composing/analysis/engravingbridge/regiontonecollector.cpp:311:branches:1,live,F-7-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-11,DT-9,src/composing/analysis/harmony/harmonicsegmenter.cpp:32:crosslayer:1,legacy-only,F-7-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-12,DT-9,-,live,NEW,1,A,class 1: into the fix plan
+H-8-13,DT-9,src/notation/internal/notationcomposingbridge.cpp:1483:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-8-14,DT-9,src/notation/internal/notationcomposingbridge.cpp:1430:branches:1,live,NEW,1,A,class 1: into the fix plan
+H-8-15,DT-9,src/composing/analysis/scoreharvest/metricweights.h:60:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-16,DT-10,src/notation/internal/notationcomposingbridge.cpp:585:unit:1,live,NEW,1,A,class 1: into the fix plan
+H-8-17,DT-17,src/notation/internal/notationcomposingbridge.h:47:unit:1,live,NEW,1,A,class 1: into the fix plan
+H-8-18,DT-19,src/composing/analysis/engravingbridge/regiontonecollector.cpp:32:crosslayer:1,live,F-7-1;F-7-2,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-19,DT-21,src/notation/internal/notationcomposingbridge.cpp:985:unit:1,live,F-7-9,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-20,DT-21,src/notation/internal/notationcomposingbridge.cpp:1386:unit:1,live,F-7-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-21,DT-21,src/notation/internal/notationcomposingbridgehelpers.cpp:100:unit:1,live,F-7-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-22,DT-21,src/notation/internal/notationcomposingbridge.cpp:585:unit:1,live,F-7-8,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-23,DT-22,src/composing/analysis/engravingbridge/regiontonecollector.cpp:45:functions:1,live,F-7-1,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-24,DT-22,src/composing/analysis/harmony/harmonicsegmenter.h:31:crosslayer:1,legacy-only,F-7-11,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-25,DT-22,src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:409:branches:1,legacy-only,F-7-12,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-26,DT-22,src/composing/analysis/engravingbridge/regiontonecollector.cpp:177:branches:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-27,DT-3,src/composing/analysis/scoreharvest/metricweights.h:59:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-28,DT-3,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-29,DT-12,src/composing/analysis/harmony/harmonicsegmenter.h:111:decls:1,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-8-30,DT-26,src/composing/analysis/engravingbridge/spellingview.h:86:decls:1,unreached,F-7-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-31,DT-26,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-32,DT-26,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-33,DT-26,-,unreached,NEW,6,C2,class 6: no fix while unwired; owed before any wiring
+H-8-34,DT-26,-,live,NEW,1,A,class 1: into the fix plan
+H-8-35,DT-27,src/composing/analysis/engravingbridge/regiontonecollector.cpp:202:branches:1,legacy-only,F-7-3,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-8-36,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-37,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-8-38,DT-27,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-8-39,DT-27,src/notation/internal/notationcomposingbridge.cpp:985:unit:1,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-9-1,DT-2,src/composing/analysis/section/sectionrecordadapter.cpp:70:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-9-2,DT-2,src/composing/analysis/section/sectionrecordadapter.cpp:80:literals:1,live,NEW,1,A,class 1: into the fix plan
+H-9-3,DT-2,src/composing/analysis/region/regionanalyzer.cpp:67:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-4,DT-2,src/composing/analysis/section/cadencekeyanchor.cpp:115:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-5,DT-2,src/composing/analysis/section/localmodulationdetector.cpp:47:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-6,DT-2,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-7,DT-2,src/composing/analysis/section/sectionanalyzer.cpp:84:literals:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-8,DT-6,src/composing/analysis/section/sectionrecordadapter.cpp:41:crosslayer:1,live,F-8-4,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-9,DT-6,src/composing/analysis/region/sparsechordrefinement.cpp:92:functions:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-10,DT-8,-,live,NEW,1,A,class 1: into the fix plan
+H-9-11,DT-8,src/composing/analysis/region/harmonicrhythm.h:119:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-12,DT-9,src/composing/analysis/section/sectionrecordadapter.cpp:183:functions:1,live,F-8-1;F-2-17;F-3-12;F-9-35,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-13,DT-9,src/composing/analysis/section/sectionrecordadapter.cpp:248:branches:1,live,NEW,1,A,class 1: into the fix plan
+H-9-14,DT-9,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-15,DT-10,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-16,DT-10,src/composing/analysis/section/cadencekeyanchor.h:156:decls:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-17,DT-19,src/composing/analysis/section/sectionrecordadapter.cpp:40:crosslayer:1,live,NEW,1,A,class 1: into the fix plan
+H-9-18,DT-21,src/composing/analysis/section/sectionrecordadapter.cpp:183:functions:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-9-19,DT-21,src/composing/analysis/section/sectionrecordadapter.cpp:70:literals:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-9-20,DT-21,src/composing/analysis/section/sectionrecordadapter.cpp:40:crosslayer:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-9-21,DT-21,src/composing/analysis/region/sparsechordrefinement.h:36:crosslayer:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-9-22,DT-21,src/composing/analysis/region/sparsechordrefinement.cpp:29:crosslayer:1,legacy-only,F-8-5,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-23,DT-21,src/composing/analysis/section/sectionanalyzer.cpp:31:crosslayer:1,live,F-8-6,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-24,DT-22,src/composing/analysis/section/sectionrecordadapter.cpp:183:functions:1,live,F-8-2;F-9-26,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-25,DT-22,src/composing/analysis/section/sectionanalyzer.h:114:literals:1,live,F-8-12,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-26,DT-22,src/composing/analysis/region/sparsechordrefinement.cpp:182:functions:1,legacy-only,F-8-13,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-27,DT-22,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-28,DT-12,src/composing/analysis/section/sectionanalyzer.h:110:literals:1,legacy-only,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"
+H-9-29,DT-12,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-30,DT-12,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-9-31,DT-26,src/composing/analysis/region/harmonicrhythm.h:118:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-32,DT-26,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-33,DT-27,src/composing/analysis/region/harmonicrhythm.h:86:fields:1,legacy-only,F-8-14,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-34,DT-27,src/composing/analysis/section/sectionrecordadapter.cpp:70:literals:1,live,F-8-7,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-35,DT-27,src/composing/analysis/section/jointkeydecision.cpp:23:crosslayer:1,legacy-only,F-8-9,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-36,DT-27,src/composing/analysis/section/localmodulationdetector.cpp:23:crosslayer:1,legacy-only,F-8-10,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-37,DT-27,-,live,F-9-29,-,covered,as the finding it restates (the 2026-12-17 22:49 sort)
+H-9-38,DT-27,src/composing/analysis/section/jointkeydecision.h:214:decls:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-39,DT-27,src/composing/analysis/section/jointkeydecision.h:214:decls:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-40,DT-27,src/composing/analysis/region/harmonicrhythm.h:118:fields:1,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-41,DT-27,-,live,NEW,1,E,comment rows: the comment is corrected with its code (no behavior change)
+H-9-42,DT-27,-,legacy-only,NEW,6,C1,class 6: no fix; retires with the legacy arm
+H-9-43,DT-27,src/composing/analysis/region/sparsechordrefinement.cpp:109:functions:1,live,NEW,APPARATUS,D,"apparatus: rowed, not surfaced (D-438)"

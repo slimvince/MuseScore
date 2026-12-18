@@ -44,16 +44,16 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   Sort: A 70 and B 24 (class 1, fix plan), C 68 (dormant: 39 legacy, 29 unwired), D 33 apparatus, E 13 comments,
   F 4 (class 4). **RULED 22:49 "As recommended"** (sort and routes; class 4 to phase 3; augmented sixth after the
   audit). Pass 2 is nine runs (ruled 22:52).
-- **Pass 2** (nine runs, ruled 22:52), each re-checked on the clone with 0 problems (history: git): run 1, the
-  sweep (`4ed6fa6a6e`..`de211aee5a`; 44 hits, 4 disagreements); run 2 stopped on this file's size cap (`d6c3813b67`),
-  re-issued; runs 2 to 8 over batches 1 to 7 (last report `951c49d63a`): hits 61, 40, 63, 21, 53, 48, 39; verdict
-  disagreements 0, 2, 11 (the 8 owed zero-weight constants among them), 0, 0, 0, 0. **For pass 2's adjudication** (from the
-  runs' reports): run 1's H-1-1 text and eight hits' arms; settle-table gaps and name-collision chains; run 3's two
-  routes to measurement on reading C, against the adjudication's §1; the inventory generator dropping fields of
-  classes whose brace is on the next line (H-3-40) and multi-line declarations; nine mixed record rows sent to L3 that
-  read `CONFIRMED` under the mixed-row clarification (a ruling owed); run 5's arm of the mode-prior presets' name;
-  units reached only by the diagnostic `--dump-l5` given an arm (run 6); the implode emitter testing minor keys on the natural-minor scale (`notationimplodebridge.cpp`, outside the
-  portion); `keycollectionprobe.h:52`'s "production" comment (run 7, outside the portion); the new types proposed; problems the runs noted but did not file.
+- **Pass 2** (nine runs, ruled 22:52) done: `4ed6fa6a6e`..`af59513131`, each re-checked on the clone with 0
+  problems; 412 hits (206 new), 19 verdict disagreements. **Adjudicated** in
+  `records/cowork/audit_portion2/pass2_adjudication_portion2_2026_12_18.md` and `.csv` (error 15 in 2,643, Wilson
+  0.9%; the new hits routed; DT-28 to DT-31 and three widenings added to `DEFECT_TYPES.md`). **RULED 2026-12-18 12:31
+  "as recommended"** (the rulings log). Points left for routing: the record's §7.
+- **The inventory gap** (ruling of 12:31, question 4): `tools/audit/gen_inventory.py`'s field and declaration scan
+  fixed and reconciled against a compiler (the record's §5); `records/cowork/audit_portion2/scripts/gap_rows.py` lists
+  the rows the first version missed: 21 of the first portion, 65 of the second, 273 of later portions. The gap run
+  audits the 86; its check is `records/cowork/audit_portion2/gap_check.py`. The inventory's outputs and the caller
+  scan are regenerated at portion 3's opening.
 - **Harvest step ruled** (the rulings log, 2026-12-18, 12:04): after each portion's adjudication. Portions 1 and 2
   were harvested by the thread "Find useful code missing from specs" (2026-12-18, 11:48); the second portion's
   sign-off carries its list. Run 8 noted the preferences page's mode priors reach only the legacy path.
@@ -66,10 +66,10 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **P8's second pass over the portion** (the catalogue, the adjudication's corrections, the two placements), then the adjudication, the second pass and P4, as in the first portion.
+1. **The gap run, then P4** over the portion (a build and the default-off counter, as in the first portion), then the
+   user's sign-off with the harvest list (the record's §8).
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands pass 2's run 9 (Opus, high; batch 8, the last) to Claude Code; runs 1 to 8 done. Then the
-   pass's adjudication (its disagreement count, the points listed above), P4's run, and the sign-off.
+1. **Now:** the user hands the gap run (Opus, high) to Claude Code. Then P4's run and the sign-off.

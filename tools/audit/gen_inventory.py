@@ -1001,61 +1001,129 @@ def extract_branches(blanked, orig_lines, funcs):
     return rows
 
 
-# a field declaration inside a struct/class body in a header
+# a field statement inside a struct/class body in a header (several declarators, a brace initializer and an array
+# bound admitted: the fix of 2026-12-18, ruled 12:31, question 4)
 FIELD = re.compile(
     r"^\s*(?:mutable\s+|static\s+|constexpr\s+|inline\s+)*"
     r"(?P<type>[A-Za-z_][\w:<>,\s\*&]*?)\s+"
-    r"(?P<name>[A-Za-z_]\w*)\s*(?:=[^;]+)?;\s*$")
-DECL_FUNC = re.compile(r"\b[A-Za-z_]\w*\s*\([^;{]*\)\s*(?:const|noexcept|override|final|=\s*0|=\s*default|=\s*delete)?\s*;")
+    r"(?P<name>[A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)?(?:=[^,;]+|\{\})?"
+    r"(?P<rest>(?:\s*,\s*[A-Za-z_]\w*\s*(?:\[[^\]]*\]\s*)?(?:=[^,;]+|\{\})?)*)\s*;\s*$")
+# a function declaration; several trailing qualifiers admitted (`const override`; the fix of 2026-12-18)
+DECL_FUNC = re.compile(r"(?:\boperator\s*(?:\(\)|[^\s\w(]+|\w+)|\b[A-Za-z_]\w*)\s*\([^;{]*\)\s*(?:(?:const|noexcept|override|final|&&|&|=\s*0|=\s*default|=\s*delete|->\s*[\w:<>,\s\*&]+?)\s*)*;")
+
+
+def _strip_angles(t):
+    """A statement with each template argument list `<...>` removed (innermost first), so a type such as
+    std::function<bool(int)> carries no parentheses outside its brackets."""
+    prev = None
+    while prev != t:
+        prev = t
+        t = re.sub(r"<[^<>;{}]*>", "", t)
+    return t
+
+
+def _field_names(stmt):
+    """The declarator names of a field statement (`T a;`, `T a = 1, b{2};`, `T a[3];`), or [] if it is not one."""
+    if re.match(r"^\s*(enum|using|typedef|friend|return|public|private|protected|template|namespace|static_assert)\b", stmt):
+        return []
+    t = _strip_angles(stmt)
+    t = re.sub(r"\{[^;{}]*\}", "{}", t)
+    if "(" in t or ")" in t:
+        return []
+    m = FIELD.match(t)
+    if not m:
+        return []
+    return [m.group("name")] + re.findall(r",\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)?(?:=[^,;]+|\{\})?", m.group("rest") or "")
 
 
 def extract_fields_and_decls(blanked, orig_lines, path):
     """Header-only: struct/class fields (visible outside the file) + function declarations.
-    Tracks a simple class/struct stack so a field row carries its enclosing type."""
+    Tracks a simple class/struct stack so a field row carries its enclosing type.
+    Fixed 2026-12-18 (ruled 12:31, question 4) for forms the first version missed: a class or struct whose opening
+    brace is on a later line than its name; a one-line struct (`struct X { int a; int b; };`); a field with a brace
+    initializer or an array bound; a field whose type has parentheses inside template brackets (std::function); a
+    field or a function declaration written over several lines (joined until it ends; a field's row is its first
+    line, a declaration's the line that holds its name). A
+    field statement declaring several names (`int a = 0, b = 0;`) is one row, named by its first name. Enum, using,
+    typedef, friend and return lines are not fields; lines inside an inline function's body give no row; a declaration
+    may carry several trailing qualifiers (`const override`), and an operator is a declared name. Reconciled against a compiler's list of record members
+    (records/cowork/audit_portion2/pass2_adjudication_portion2_2026_12_18.md §5); the rows the first version missed are
+    listed by records/cowork/audit_portion2/scripts/gap_rows.py."""
     fields = []
     decls = []
     if not path.endswith(".h"):
         return fields, decls
     type_stack = []   # (kind_name, brace_depth_at_open)
     depth = 0
+    pending = None    # a type named on a line with no '{' yet
+    # lines inside an inline function's body hold statements, not members or declarations
+    bodies = [(f["start_line"], f["end_line"]) for f in extract_functions(blanked)]
     lines = blanked.split("\n")
-    # precompute struct/class open lines by scanning tokens
-    # simple line walk with brace tracking; detect 'struct X {' / 'class X {'
-    for k, bl in enumerate(lines):
+    k = 0
+    while k < len(lines):
+        bl = lines[k]
         ln = k + 1
         stripped = bl.strip()
-        m = re.match(r"^(struct|class)\s+([A-Za-z_]\w*)", stripped)
-        opens_here = bl.count("{")
-        closes_here = bl.count("}")
+        m = re.match(r"^(?:template\s*<[^>]*>\s*)?(struct|class)\s+([A-Za-z_]\w*)", stripped)
         cur_type = type_stack[-1][0] if type_stack else None
-        # field / decl detection inside a type body
-        if cur_type is not None:
-            fm = FIELD.match(bl)
-            if fm and "(" not in bl and ")" not in bl:
+        text, span = bl, 1
+        if any(s0 < ln <= e0 for s0, e0 in bodies):
+            depth += bl.count("{") - bl.count("}")
+            while type_stack and depth <= type_stack[-1][1]:
+                type_stack.pop()
+            k += 1
+            continue
+        # a statement over several lines: join until it ends with ';' (parentheses and brackets balanced) or opens '{'
+        if stripped and not m and ";" not in bl and "{" not in bl and "}" not in bl and not stripped.startswith("#") \
+                and (bl.count("(") > bl.count(")") or (cur_type is not None and re.search(r"[,<>=]\s*$", bl))):
+            j, acc = k, bl
+            while j + 1 < len(lines) and j - k < 30 and not acc.rstrip().endswith(";") \
+                    and "{" not in acc.replace("{}", "") and "}" not in acc.replace("{}", ""):
+                j += 1
+                acc += " " + lines[j].strip()
+            if acc.count("(") == acc.count(")") and acc.rstrip().endswith(";") and "{" not in acc.replace("{}", ""):
+                text, span = acc, j - k + 1
+        if m and "{" in bl and "}" in bl[bl.index("{"):]:
+            # a one-line struct: its member statements, each a row on this line
+            body = bl[bl.index("{") + 1:bl.rindex("}")]
+            for st in body.split(";"):
+                names = _field_names(st + ";") if st.strip() else []
+                if names:
+                    fields.append({"line": ln, "type_owner": m.group(2), "field_type": "",
+                                   "name": names[0], "context": orig_lines[k].strip()[:160]})
+        elif cur_type is not None:
+            names = _field_names(text)
+            if names:
                 fields.append({"line": ln, "type_owner": cur_type,
-                               "field_type": fm.group("type").strip(),
-                               "name": fm.group("name"),
+                               "field_type": _strip_angles(text).strip().split()[0] if text.strip() else "",
+                               "name": names[0],
                                "context": orig_lines[k].strip()[:160]})
-            if DECL_FUNC.search(bl):
-                dm = re.search(r"([A-Za-z_]\w*)\s*\(", bl)
-                if dm and dm.group(1) not in CTRL_KW:
-                    decls.append({"line": ln, "type_owner": cur_type or "<free>",
-                                  "name": dm.group(1),
-                                  "context": orig_lines[k].strip()[:160]})
-        else:
-            # free function declaration in a header (namespace scope)
-            if DECL_FUNC.search(bl):
-                dm = re.search(r"([A-Za-z_]\w*)\s*\(", bl)
-                if dm and dm.group(1) not in CTRL_KW:
-                    decls.append({"line": ln, "type_owner": "<namespace>",
-                                  "name": dm.group(1),
-                                  "context": orig_lines[k].strip()[:160]})
-        # update stack AFTER processing the line
+        dtext = re.sub(r"\{\s*\}", "", text)   # a default argument `= {}` is not a body
+        # a one-line inline definition (a body after the parameters) or an initialized variable is not a declaration
+        if DECL_FUNC.search(dtext) and "{" not in dtext and not re.match(r"^[^(]*[^=!<>]=[^=]", dtext):
+            dm = re.search(r"(\boperator\s*(?:\(\)|[^\s\w(]+|\w+)|[A-Za-z_]\w*)\s*\(", dtext)
+            if dm and dm.group(1) not in CTRL_KW:
+                # the row is the line that holds the declared name
+                kn = next((kk for kk in range(span) if re.search(re.escape(dm.group(1)) + r"\s*\(", lines[k + kk])), 0)
+                decls.append({"line": ln + kn, "type_owner": cur_type or "<namespace>",
+                              "name": dm.group(1),
+                              "context": orig_lines[k + kn].strip()[:160]})
+        # update the stack after processing the line(s)
         if m and "{" in bl:
             type_stack.append((m.group(2), depth))
-        depth += opens_here - closes_here
+        elif m and ";" not in bl:
+            pending = m.group(2)
+        elif pending and "{" in bl:
+            type_stack.append((pending, depth))
+            pending = None
+        elif pending and ";" in bl:
+            pending = None
+        for kk in range(span):
+            b2 = lines[k + kk]
+            depth += b2.count("{") - b2.count("}")
         while type_stack and depth <= type_stack[-1][1]:
             type_stack.pop()
+        k += span
     return fields, decls
 
 

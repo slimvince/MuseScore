@@ -4268,3 +4268,29 @@ sign-off carries its list. Choice A (the measurement) is not ruled here.
 **Algorithm:** none. The audit's conduct.
 
 *Provenance:* the project chat of 2026-12-18 from 11:48.
+
+## 2026-12-18, 12:31: the second pass over the second portion adjudicated (four questions in the project chat, as recommended)
+
+The Cowork side adjudicated the second pass over the second portion (nine runs, `4ed6fa6a6e`..`af59513131`, each
+re-checked on a clone with 0 problems; record `records/cowork/audit_portion2/pass2_adjudication_portion2_2026_12_18.md`
+and its `.csv`) and put four questions in the project chat (2026-12-18, 12:30): (1) adopt the adjudication as written,
+including the rejection of runs 3 and 4's routes of the identity weights, the disk loader and `FittedAdapter::load` to
+measurement, since its §1 counts the joint diagnostics as production; (2) keep the nine mixed record rows in L2 as
+`CONFIRMED` (the mixed-row clarification applied evenly), not routed to L3; (3) add four problem types to the catalogue
+(DT-28 to DT-31) and widen three signatures (DT-23, DT-26, DT-27 with DT-2); (4) fix the inventory generator's gap
+before P4: one small run fixes the generator and audits the rows it missed.
+
+**The user's words:** *"as recommended"* (12:31:34), to the four.
+
+**What is ruled:** all four as recommended. The error estimate stands at 15 in 2,643 (Wilson upper bound 0.9%): the
+blind pass's verdicts stand, with the 19 disagreements as corrections. The generator fix (question 4), written by the
+Cowork side, was reconciled against a compiler's list of record members and declarations (libclang over the 68
+headers of population A): every field statement the compiler lists (1,218) is a row, and every declaration, two
+defaulted destructors aside; 37 rows the first version gave are statements, not members or declarations (15 of them
+rows of the first two portions; their verdicts are void, no fix). The rows the first version missed outside the exempt
+code: 21 of the first portion, 65 of the second, 273 of later portions (`gap_rows.py`). The first two portions' 86 are
+audited by one run before the second portion's P4; the 273 are listed for their portions.
+
+**Algorithm:** none. The audit's conduct and its apparatus.
+
+*Provenance:* the project chat of 2026-12-18 from 12:30.

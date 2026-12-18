@@ -1,0 +1,3 @@
+gap rows: 359 (first portion, batch 1: 21; second, batch 2: 65; later portions, batch -: 273); dropped as exempt 105; unplaced 0; already listed 0
+  by portion and kind: -/decls 223, -/fields 50, 1/decls 5, 1/fields 16, 2/decls 27, 2/fields 38
+reconciliation of the fixed generator: added 463 (scan 463), lost 37 (expected 37), files differing 0: ok
