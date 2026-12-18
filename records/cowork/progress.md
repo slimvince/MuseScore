@@ -44,28 +44,16 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   Sort: A 70 and B 24 (class 1, fix plan), C 68 (dormant: 39 legacy, 29 unwired), D 33 apparatus, E 13 comments,
   F 4 (class 4). **RULED 22:49 "As recommended"** (sort and routes; class 4 to phase 3; augmented sixth after the
   audit). Pass 2 is nine runs (ruled 22:52).
-- **Pass 2, run 1** (Opus, the catalogue sweep): landing `4ed6fa6a6e` (the ten records), freeze `39ec07dbef`,
-  report `de211aee5a`; check re-run on the clone: `catalogue 27 of 27, rows 2643 of 2643, hits 44 (new 24),
-  patterns 30, remainder 1727, disagreements 4, problems 0`. Types: 7 mechanical, 10 review, 10 not applicable. The 4
-  disagreements: four joint-decoder result fields UNCLEAR to TRAPPED. For pass 2's adjudication: H-1-1's text claims a
-  test that does not exist; eight hits carry `live` by the arm rule's file-scope clause where the code is
-  legacy-only; a new type proposed (one fact in two fields written from different sources). The check script gains
-  batch-run rules (every REVIEW type, every row of the batch; a hit may carry a mechanical type), landed with run 2.
-- **Pass 2, run 2, first try:** stopped at first check 3 (this file over its 10,000-byte cap after the Cowork side's
-  edit); report `d6c3813b67`, nothing else committed. This file was shortened and run 2 re-issued.
-- **Pass 2, run 2** (batch 1): landing `adec410158`, freeze `5b84076814`, report `a06b4d7fd0`; check re-run on the
-  clone: `rows 381 of 381, hits 61 (new 17), disagreements 0, problems 0`. One tag disagreement (H-2-23, 165 rows:
-  the `bounds()` maps to measurement). For pass 2's adjudication: settle-table gaps (H-2-6's arm), H-2-43's search
-  unnamed, two new types proposed.
-- **Pass 2, run 3** (batch 2): landing `be8c7b9421`, freeze `b5548a68ab`, report `1bc731a199`; check re-run on the
-  clone: `rows 376 of 376, hits 40 (new 18), disagreements 2, problems 0`. For pass 2's adjudication: its two routes to
-  measurement (identity weights, the disk loader) rest on reading C, where the adjudication's §1 counts the joint
-  diagnostics as production; the inventory generator drops fields of classes whose brace is on the next line (H-3-40,
-  likely every portion); the settle table's name-collision chains.
-- **Pass 2, run 4** (batch 3, with the owed rows): landing `27a3275d3b`, freeze `82f802671f`, report `821fe51217`;
-  check re-run: `rows 355 of 355, hits 63 (new 30), disagreements 11, problems 0` (the 8 owed zero-weight constants:
-  7 ESTABLISHED, 1 UNFIT; K=6 and ALPHA to UNFIT; one premise to FACT). For pass 2's adjudication: nine mixed record
-  rows the adjudication's §3 sent to L3 read `CONFIRMED` under its own mixed-row clarification (a ruling owed).
+- **Pass 2** (nine runs, ruled 22:52), each re-checked on the clone with 0 problems (history: git): run 1, the
+  sweep (`4ed6fa6a6e`..`de211aee5a`; 44 hits, 4 disagreements); run 2 stopped on this file's size cap (`d6c3813b67`),
+  re-issued; runs 2 to 5 over batches 1 to 4 (last report `92419953e4`): hits 61, 40, 63, 21; verdict
+  disagreements 0, 2, 11 (the 8 owed zero-weight constants among them), 0. **For pass 2's adjudication** (from the
+  runs' reports): run 1's H-1-1 text and eight hits' arms; settle-table gaps and name-collision chains; run 3's two
+  routes to measurement on reading C, against the adjudication's §1; the inventory generator dropping fields of
+  classes whose brace is on the next line (H-3-40) and multi-line declarations; nine mixed record rows sent to L3 that
+  read `CONFIRMED` under the mixed-row clarification (a ruling owed); run 5's arm of the mode-prior presets' name;
+  the implode emitter testing minor keys on the natural-minor scale (`notationimplodebridge.cpp`, outside the
+  portion); the new types proposed; problems the runs noted but did not file.
 - **A slip of this session, recorded:** its first read of this file was by `cat` in the device shell, against the
   rule above (read only; nothing changed).
 - **Carried, unchanged:** `tools/audit/claude_md_finer_archive.json` modified, not touched; eleven files under
@@ -80,5 +68,5 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Who does what
 
-1. **Now:** the user hands pass 2's run 5 (Opus, high; batch 4, the key folder) to Claude Code. Pass 2 is nine runs
-   (ruled 22:52); runs 1 to 4 done.
+1. **Now:** the user hands pass 2's run 6 (Opus, high; batch 5, the function folder) to Claude Code; runs 1 to 5
+   done.
