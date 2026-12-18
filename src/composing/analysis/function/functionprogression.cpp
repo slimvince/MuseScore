@@ -20,7 +20,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "functionprogression.h"
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 
@@ -146,7 +145,7 @@ bool isLicensedProgression(const ProgressionChord& from, const ProgressionChord&
 bool isMetricallyStrong(const Progression& region, int sliceIndex) noexcept
 {
     const int n = static_cast<int>(region.size());
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionprogression.cpp:148:branches:1", sliceIndex < 0 || sliceIndex >= n)) {
+    if (sliceIndex < 0 || sliceIndex >= n) {
         return false;
     }
     const double w = region[static_cast<size_t>(sliceIndex)].metricWeight;
@@ -163,11 +162,11 @@ bool isMetricallyStrong(const Progression& region, int sliceIndex) noexcept
 int prevailingHarmonyIndex(const Progression& region, int sliceIndex) noexcept
 {
     const int n = static_cast<int>(region.size());
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionprogression.cpp:165:branches:1", sliceIndex < 0 || sliceIndex >= n)) {
+    if (sliceIndex < 0 || sliceIndex >= n) {
         return -1;
     }
     for (int j = sliceIndex; j >= 0; --j) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionprogression.cpp:169:branches:1", region[static_cast<size_t>(j)].committed && isMetricallyStrong(region, j))) {
+        if (region[static_cast<size_t>(j)].committed && isMetricallyStrong(region, j)) {
             return j;
         }
     }
@@ -177,11 +176,11 @@ int prevailingHarmonyIndex(const Progression& region, int sliceIndex) noexcept
 int establishedNextFunctionIndex(const Progression& region, int sliceIndex) noexcept
 {
     const int n = static_cast<int>(region.size());
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionprogression.cpp:179:branches:1", sliceIndex < 0)) {
+    if (sliceIndex < 0) {
         return -1;
     }
     for (int j = sliceIndex + 1; j < n; ++j) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionprogression.cpp:183:branches:1", region[static_cast<size_t>(j)].committed)) {
+        if (region[static_cast<size_t>(j)].committed) {
             return j;
         }
     }

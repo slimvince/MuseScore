@@ -32,7 +32,6 @@
 
 #include "serialization/json.h"
 #include "types/bytearray.h"
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 namespace {
@@ -59,17 +58,17 @@ int popcount(PcMask m)
 
 std::string stateEnc(int tonic, bool major, const std::string& ckey)
 {
-    return std::to_string(tonic) + "|" + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:61:branches:1", major) ? "1" : "0") + "|" + ckey;
+    return std::to_string(tonic) + "|" + (major ? "1" : "0") + "|" + ckey;
 }
 
 std::string keyEnc(int tonic, bool major)
 {
-    return std::to_string(tonic) + "|" + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:66:branches:1", major) ? "1" : "0");
+    return std::to_string(tonic) + "|" + (major ? "1" : "0");
 }
 
 std::string keyString(int tonic, bool major)
 {
-    return pcKeyName(tonic) + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:71:branches:1", major) ? "maj" : "min");
+    return pcKeyName(tonic) + (major ? "maj" : "min");
 }
 
 std::optional<int> eventBassPc(const Piece& p, const std::vector<int>& noteIdx)
@@ -134,7 +133,7 @@ void Piece::prepare()
     // the boundary factor's fermata covariate per event — gen_fermata_boundary.event_ferm_ctx_flags.
     std::vector<int> fermOff, fermOn;    // ends/begins of non-anacrusis fermata notes
     for (const NoteRec& n : notes) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:136:branches:1", n.measure == 0 || n.ferm == 0)) {
+        if (n.measure == 0 || n.ferm == 0) {
             continue;
         }
         fermOn.push_back(n.onset);
@@ -147,7 +146,7 @@ void Piece::prepare()
         const bool own = events[e].ferm != 0;
         const bool endsAtStart = std::binary_search(fermOff.begin(), fermOff.end(), events[e].start);
         const bool beginsAtEnd = std::binary_search(fermOn.begin(), fermOn.end(), events[e].end);
-        evFermCtx[e] = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:149:branches:1", (own || endsAtStart || beginsAtEnd)) ? 1 : 0;
+        evFermCtx[e] = (own || endsAtStart || beginsAtEnd) ? 1 : 0;
     }
 }
 
@@ -188,16 +187,16 @@ PcMask Piece::approachWindowPcs(int i) const
 int chromaticRootPc(const LabelClass& cls, int tonic, bool isMajor)
 {
     const Framework fr = frameworkAndRoot(cls, tonic, isMajor);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:190:branches:1", !fr.valid)) {
+    if (!fr.valid) {
         return -1;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:193:branches:1", fr.hasRoot)) {
+    if (fr.hasRoot) {
         return fr.root;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:196:branches:1", cls.quality() == "AugSixth")) {
+    if (cls.quality() == "AugSixth") {
         return fr.fwTonic;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:199:branches:1", cls.quality() == "Neapolitan")) {
+    if (cls.quality() == "Neapolitan") {
         return normalizePc(fr.fwTonic + 1);
     }
     return -1;
@@ -207,17 +206,17 @@ const ChordInfo& ChordCache::get(const LabelClass& cls, int tonic, bool isMajor)
 {
     const std::string key = stateEnc(tonic, isMajor, cls.key());
     const auto it = m_cache.find(key);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:209:branches:1", it != m_cache.end())) {
+    if (it != m_cache.end()) {
         return it->second;
     }
     ChordInfo info;
     info.mem = memberPcs(cls, tonic, isMajor);
     info.fac = chordFactorPcs(cls, tonic, isMajor);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:215:branches:1", info.fac.has_value())) {
+    if (info.fac.has_value()) {
         info.root = (*info.fac)[0].pc;
     } else {
         const int r = chromaticRootPc(cls, tonic, isMajor);
-        info.root = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:219:branches:1", (r >= 0)) ? std::optional<int>(r) : std::nullopt;
+        info.root = (r >= 0) ? std::optional<int>(r) : std::nullopt;
     }
     return m_cache.emplace(key, std::move(info)).first->second;
 }
@@ -233,25 +232,25 @@ Vocabulary::Vocabulary(const JointTables& tables)
         for (const auto& rowPair : t1->rows) {
             keys.insert(rowPair.first);
             for (const auto& outcome : rowPair.second.dist) {
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:235:branches:1", !startsWith(outcome.first, guillemet) && outcome.first != "BASE")) {
+                if (!startsWith(outcome.first, guillemet) && outcome.first != "BASE") {
                     keys.insert(outcome.first);
                 }
             }
         }
     }
     for (const auto& kv : tables.t3) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:242:branches:1", kv.first != "BASE" && !startsWith(kv.first, guillemet))) {
+        if (kv.first != "BASE" && !startsWith(kv.first, guillemet)) {
             keys.insert(kv.first);
         }
     }
     std::set<std::string> seen;
     for (const std::string& k : keys) {                // std::set iterates sorted == Python sorted()
         const LabelClass lc = classFromKey(k).inversionFree();
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:249:branches:1", lc.rawUnnormalized() || lc.quality() == "triad" || lc.quality() == "seventh")) {
+        if (lc.rawUnnormalized() || lc.quality() == "triad" || lc.quality() == "seventh") {
             continue;
         }
         const std::string ck = lc.key();
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:253:branches:1", seen.insert(ck).second)) {
+        if (seen.insert(ck).second) {
             m_index[ck] = m_ordered.size();
             m_ordered.push_back({ ck, lc });
         }
@@ -260,7 +259,7 @@ Vocabulary::Vocabulary(const JointTables& tables)
     for (const char* kkey : { "N | Neapolitan |  | " }) {
         const LabelClass lc = classFromKey(kkey).inversionFree();
         const std::string ck = lc.key();
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:262:branches:1", !lc.rawUnnormalized() && seen.insert(ck).second)) {
+        if (!lc.rawUnnormalized() && seen.insert(ck).second) {
             m_index[ck] = m_ordered.size();
             m_ordered.push_back({ ck, lc });
         }
@@ -270,7 +269,7 @@ Vocabulary::Vocabulary(const JointTables& tables)
 const LabelClass* Vocabulary::find(const std::string& ckey) const
 {
     const auto it = m_index.find(ckey);
-    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:272:branches:1", it != m_index.end()) ? &m_ordered[it->second].second : nullptr;
+    return it != m_index.end() ? &m_ordered[it->second].second : nullptr;
 }
 
 // ── within-segment factor scoring ─────────────────────────────────────────────────────────────
@@ -287,7 +286,7 @@ ContentFeatures segmentFeatures(const Piece& piece, int i, int j, int tonic, boo
 {
     ContentFeatures b;
     const ChordInfo& info = cache.get(cls, tonic, isMajor);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:289:branches:1", !info.mem.has_value())) {
+    if (!info.mem.has_value()) {
         return b;                          // invalid — unmappable class in this key
     }
     b.valid = true;
@@ -305,25 +304,25 @@ ContentFeatures segmentFeatures(const Piece& piece, int i, int j, int tonic, boo
     }
 
     const bool seventh = info.fac.has_value() && info.fac->size() == 4;
-    const std::string family = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:307:branches:1", seventh) ? "seventh" : "triad";
+    const std::string family = seventh ? "seventh" : "triad";
     std::unordered_map<int, std::string> facPc;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:309:branches:1", info.fac.has_value())) {
+    if (info.fac.has_value()) {
         for (const ChordFactor& f : *info.fac) {
             facPc[f.pc] = f.role;
         }
     }
     for (int e = i; e < j; ++e) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:315:branches:1", !piece.evBass[e].has_value())) {
+        if (!piece.evBass[e].has_value()) {
             continue;
         }
         const auto it = facPc.find(*piece.evBass[e]);
-        const std::string* rolePtr = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:319:branches:1", (it != facPc.end())) ? &it->second : nullptr;
+        const std::string* rolePtr = (it != facPc.end()) ? &it->second : nullptr;
         b.bass += adapter.bassLogp(rolePtr, family, cls.degreeBase(), cls.quality(), isMajor);
     }
 
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:323:branches:1", info.fac.has_value())) {
+    if (info.fac.has_value()) {
         for (const ChordFactor& f : *info.fac) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:325:branches:1", !((segPcs >> f.pc) & 1u))) {
+            if (!((segPcs >> f.pc) & 1u)) {
                 b.missing += nEvents * adapter.factorAbsentLogp(f.role, family);
             }
         }
@@ -374,13 +373,13 @@ std::array<bool, 4> cadenceFired(const Piece& piece, int i, int tonic, [[maybe_u
     // fermata cadence context (probe_decoder._fermata_cadence_ctx)
     bool ferm = false;
     const int nEv = static_cast<int>(piece.events.size());
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:376:branches:1", i > 0 && i < nEv)) {
+    if (i > 0 && i < nEv) {
         auto fermAt = [&](int e) { return piece.events[e].ferm != 0; };
         bool at = fermAt(i) || fermAt(i - 1);
         bool displaced = false;
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:380:branches:1", i + 1 < nEv)) {
+        if (i + 1 < nEv) {
             const bool arrStrong = piece.events[i].mc == 0 || piece.events[i].mc == 1;
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:382:branches:1", arrStrong && fermAt(i + 1) && (piece.events[i + 1].mc == 2 || piece.events[i + 1].mc == 3))) {
+            if (arrStrong && fermAt(i + 1) && (piece.events[i + 1].mc == 2 || piece.events[i + 1].mc == 3)) {
                 displaced = true;
             }
         }
@@ -404,7 +403,7 @@ std::vector<std::pair<int, bool> > candidateKeys(PcMask onsetPcs, const std::opt
     for (int t = 0; t < 12; ++t) {
         for (bool m : { true, false }) {
             const int ov = popcount(onsetPcs & keyCollectionMask(t, m));
-            scored.push_back({ -ov, t, mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:406:branches:1", m) ? 0 : 1, t, m });
+            scored.push_back({ -ov, t, m ? 0 : 1, t, m });
         }
     }
     std::sort(scored.begin(), scored.end(), [](const Scored& a, const Scored& b) {
@@ -414,8 +413,8 @@ std::vector<std::pair<int, bool> > candidateKeys(PcMask onsetPcs, const std::opt
     for (int k = 0; k < kKeyPruneTopK && k < static_cast<int>(scored.size()); ++k) {
         keep.push_back({ scored[k].tt, scored[k].mm });
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:416:branches:1", sigKey.has_value()
-        && std::find(keep.begin(), keep.end(), *sigKey) == keep.end())) {
+    if (sigKey.has_value()
+        && std::find(keep.begin(), keep.end(), *sigKey) == keep.end()) {
         keep.push_back(*sigKey);
     }
     return keep;
@@ -436,17 +435,17 @@ std::vector<std::tuple<int, bool, std::string> > candidateStates(
     for (const auto& km : keys) {
         for (const auto& cp : vocab.ordered()) {
             const ChordInfo& info = cache.get(cp.second, km.first, km.second);
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:438:branches:1", !info.root.has_value() || !((onsetPcs >> *info.root) & 1u))) {
+            if (!info.root.has_value() || !((onsetPcs >> *info.root) & 1u)) {
                 continue;                  // (1) ROOT-PRESENT
             }
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:441:branches:1", !info.mem.has_value())) {
+            if (!info.mem.has_value()) {
                 continue;
             }
             const int present = popcount(*info.mem & onsetPcs);
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:445:branches:1", present < std::min(2, popcount(*info.mem)))) {
+            if (present < std::min(2, popcount(*info.mem))) {
                 continue;                  // (2) MEMBER-OVERLAP
             }
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:448:branches:1", (nOnset - present) > maxNcts)) {
+            if ((nOnset - present) > maxNcts) {
                 continue;                  // (3) FIT
             }
             cand.push_back({ km.first, km.second, cp.first });
@@ -461,7 +460,7 @@ double segmentContentScore(const Piece& piece, int i, int j, int tonic, bool isM
 {
     const ContentFeatures feat = segmentFeatures(piece, i, j, tonic, isMajor, cls, adapter, cache,
                                                  piece.overlapPcs(i, j));
-    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:463:branches:1", feat.valid) ? weightedContent(feat, adapter.weights()) : NEG_INF;
+    return feat.valid ? weightedContent(feat, adapter.weights()) : NEG_INF;
 }
 
 std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
@@ -491,18 +490,18 @@ std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
         // KEY axis: the committed chord class re-scored under every scoreable candidate key, in
         // KEYS_24 order (tonic 0..11, major before minor). Filter == probe_decoder._segment_posterior:
         // root defined AND finite content score. The committed key is flagged by its list index.
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:493:branches:1", committedCls)) {
+        if (committedCls) {
             for (int t = 0; t < 12; ++t) {
                 for (bool m : { true, false }) {
                     const ChordInfo& info = cache.get(*committedCls, t, m);
-                    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:497:branches:1", !info.root.has_value())) {
+                    if (!info.root.has_value()) {
                         continue;
                     }
                     const double sc = segmentContentScore(piece, s.i, s.j, t, m, *committedCls, adapter, cache);
-                    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:501:branches:1", sc == NEG_INF)) {
+                    if (sc == NEG_INF) {
                         continue;
                     }
-                    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:504:branches:1", t == s.tonicPc && m == s.isMajor)) {
+                    if (t == s.tonicPc && m == s.isMajor) {
                         slice.keyAxis.committed = static_cast<int>(slice.keyAxis.labels.size());
                     }
                     slice.keyAxis.labels.push_back(keyString(t, m));
@@ -514,15 +513,15 @@ std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
         // CHORD axis: every scoreable vocabulary class re-scored under the committed key, sorted order.
         for (const auto* cp : sortedClasses) {
             const ChordInfo& info = cache.get(cp->second, s.tonicPc, s.isMajor);
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:516:branches:1", !info.root.has_value())) {
+            if (!info.root.has_value()) {
                 continue;
             }
             const double sc = segmentContentScore(piece, s.i, s.j, s.tonicPc, s.isMajor, cp->second,
                                                   adapter, cache);
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:521:branches:1", sc == NEG_INF)) {
+            if (sc == NEG_INF) {
                 continue;
             }
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:524:branches:1", cp->first == s.classKey)) {
+            if (cp->first == s.classKey) {
                 slice.chordAxis.committed = static_cast<int>(slice.chordAxis.labels.size());
             }
             slice.chordAxis.labels.push_back(cp->first);
@@ -550,9 +549,9 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
 
     // the notated-signature major key is always kept (KEYS_24 order: t=0..11, major before minor)
     std::optional<std::pair<int, bool> > sigKey;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:552:branches:1", sigFifths.has_value())) {
+    if (sigFifths.has_value()) {
         for (int t = 0; t < 12 && !sigKey.has_value(); ++t) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:554:branches:1", collectionFifths(t, true) == *sigFifths)) {
+            if (collectionFifths(t, true) == *sigFifths) {
                 sigKey = std::make_pair(t, true);
             }
         }
@@ -579,17 +578,17 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
         std::vector<std::tuple<int, int, std::string> > keys;       // canonical state keys (tonic, major?0:1, ckey)
     };
     auto sigLess = [](const PathSig& a, const PathSig& b) -> bool {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:581:branches:1", a.keys.size() != b.keys.size())) {
+        if (a.keys.size() != b.keys.size()) {
             return a.keys.size() < b.keys.size();                   // fewer segments
         }
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:584:branches:1", a.ticks != b.ticks)) {
+        if (a.ticks != b.ticks) {
             return a.ticks < b.ticks;                              // earliest boundary-tick sequence
         }
         return a.keys < b.keys;                                     // canonical class-key order
     };
     auto prefixSig = [&](int bi, const std::string& bstateEnc) -> PathSig {
         PathSig s;
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:591:branches:1", bstateEnc == kStartEnc)) {
+        if (bstateEnc == kStartEnc) {
             return s;
         }
         int jj = bi;
@@ -599,7 +598,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
             const auto it = B.idx.find(enc);
             const StateEntry& e = B.states[it->second];
             s.ticks.push_back(piece.events[e.backI].start);        // e's segment starts at event backI
-            s.keys.emplace_back(e.tonic, mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:601:branches:1", e.major) ? 0 : 1, e.ckey);
+            s.keys.emplace_back(e.tonic, e.major ? 0 : 1, e.ckey);
             jj = e.backI;
             enc = e.backEnc;
         }
@@ -611,13 +610,13 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
                        const std::string& ckey) -> PathSig {
         PathSig s = prefixSig(bi, bstateEnc);
         s.ticks.push_back(piece.events[bi].start);
-        s.keys.emplace_back(tonic, mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:613:branches:1", major) ? 0 : 1, ckey);
+        s.keys.emplace_back(tonic, major ? 0 : 1, ckey);
         return s;
     };
     // A = (score, bi, bstateEnc, state) strictly §5-preferred over B?
     auto better = [&](double aScore, int aBi, const std::string& aEnc, int aT, bool aM, const std::string& aC,
                       double bScore, int bBi, const std::string& bEnc, int bT, bool bM, const std::string& bC) -> bool {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:619:branches:1", aScore != bScore)) {
+        if (aScore != bScore) {
             return aScore > bScore;
         }
         return sigLess(fullSig(aBi, aEnc, aT, aM, aC), fullSig(bBi, bEnc, bT, bM, bC));
@@ -625,7 +624,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     // A = (val, prefix ending in state aEnc at boundary atI) strictly §5-preferred over B?
     auto betterPrefix = [&](double aVal, const std::string& aEnc, double bVal, const std::string& bEnc,
                             int atI) -> bool {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:627:branches:1", aVal != bVal)) {
+        if (aVal != bVal) {
             return aVal > bVal;
         }
         return sigLess(prefixSig(atI, aEnc), prefixSig(atI, bEnc));
@@ -641,7 +640,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     auto overlap = [&](int i, int j) -> PcMask {
         const long long k = ijKey(i, j);
         const auto it = overlapCache.find(k);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:643:branches:1", it != overlapCache.end())) {
+        if (it != overlapCache.end()) {
             return it->second;
         }
         const PcMask v = piece.overlapPcs(i, j);
@@ -651,7 +650,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     auto candidates = [&](int i, int j) -> const std::vector<std::tuple<int, bool, std::string> >& {
         const std::string k = std::to_string(i) + "," + std::to_string(j);
         const auto it = candCache.find(k);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:653:branches:1", it != candCache.end())) {
+        if (it != candCache.end()) {
             return it->second;
         }
         return candCache.emplace(k, candidateStates(piece, i, j, vocab, cache, sigKey)).first->second;
@@ -659,22 +658,22 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     auto content = [&](int i, int j, int tonic, bool major, const std::string& ckey) -> double {
         const std::string k = std::to_string(i) + "," + std::to_string(j) + "," + stateEnc(tonic, major, ckey);
         const auto it = contentCache.find(k);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:661:branches:1", it != contentCache.end())) {
+        if (it != contentCache.end()) {
             return it->second;
         }
         const ContentFeatures feat = segmentFeatures(piece, i, j, tonic, major, *vocab.find(ckey),
                                                      adapter, cache, overlap(i, j));
-        const double v = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:666:branches:1", feat.valid) ? weightedContent(feat, w) : NEG_INF;
+        const double v = feat.valid ? weightedContent(feat, w) : NEG_INF;
         contentCache.emplace(k, v);
         return v;
     };
     auto cadenceAt = [&](int i, int tonic, bool major) -> double {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:671:branches:1", !cadenceOn || i <= 0)) {
+        if (!cadenceOn || i <= 0) {
             return 0.0;
         }
         const std::string k = stateEnc(tonic, major, "@" + std::to_string(i));
         const auto it = cadCache.find(k);
-        const std::array<bool, 4>& fired = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:677:branches:1", (it != cadCache.end()))
+        const std::array<bool, 4>& fired = (it != cadCache.end())
             ? it->second : cadCache.emplace(k, cadenceFired(piece, i, tonic, major)).first->second;
         static const std::array<const char*, 4> names = { "leading_tone", "tritone_pair",
                                                           "dominant_tonic_bass", "fermata_location" };
@@ -684,7 +683,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
         double terms[4];
         int nt = 0;
         for (int f = 0; f < 4; ++f) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:686:branches:1", fired[f])) {
+            if (fired[f]) {
                 terms[nt++] = adapter.cadenceWeight(names[f]);
             }
         }
@@ -704,7 +703,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     std::vector<Summary> summ(N + 1);
     auto summarize = [&](int i) -> const Summary& {
         Summary& s = summ[i];
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:706:branches:1", s.ready)) {
+        if (s.ready) {
             return s;
         }
         s.ready = true;
@@ -714,14 +713,14 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
             const std::string kk = keyEnc(e.tonic, e.major);
             s.perClass[kk].push_back({ e.ckey, e.score });
             const auto kit = s.keyIdx.find(kk);
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:716:branches:1", kit == s.keyIdx.end())) {
+            if (kit == s.keyIdx.end()) {
                 s.keyIdx[kk] = s.keyBest.size();
                 s.keyBest.push_back({ e.tonic, e.major, e.score, e.ckey });
             } else {
                 KeyBest& kb = s.keyBest[kit->second];
                 // §5: the per-key representative class is best-scoring, exact ties by the §5 prefix order.
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:722:branches:1", betterPrefix(e.score, stateEnc(e.tonic, e.major, e.ckey),
-                                 kb.score, stateEnc(kb.tonic, kb.major, kb.arg), i))) {
+                if (betterPrefix(e.score, stateEnc(e.tonic, e.major, e.ckey),
+                                 kb.score, stateEnc(kb.tonic, kb.major, kb.arg), i)) {
                     kb.score = e.score;
                     kb.arg = e.ckey;
                 }
@@ -733,7 +732,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     for (int j = 1; j <= N; ++j) {
         Boundary& bh = V[j];
         for (int i = std::max(0, j - segCap); i < j; ++i) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:735:branches:1", !V[i].hasStart && V[i].states.empty())) {
+            if (!V[i].hasStart && V[i].states.empty()) {
                 continue;
             }
             const Summary& sm = summarize(i);
@@ -746,18 +745,18 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
                 const int tt = std::get<0>(c);
                 const bool tm = std::get<1>(c);
                 const std::string tkey = keyEnc(tt, tm);
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:748:branches:1", kchg.find(tkey) != kchg.end())) {
+                if (kchg.find(tkey) != kchg.end()) {
                     continue;
                 }
                 Kchg kc{ NEG_INF, false, "" };
                 for (const KeyBest& kb : sm.keyBest) {
-                    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:753:branches:1", kb.tonic == tt && kb.major == tm)) {
+                    if (kb.tonic == tt && kb.major == tm) {
                         continue;
                     }
                     const double val = kb.score + wKey * adapter.keyTransLogp(kb.tonic, kb.major, tt, tm);
                     const std::string candEnc = stateEnc(kb.tonic, kb.major, kb.arg);
                     // §5: on an exact val tie the change-source is the §5-preferred predecessor prefix.
-                    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:759:branches:1", !kc.hasArg || betterPrefix(val, candEnc, kc.best, kc.backEnc, i))) {
+                    if (!kc.hasArg || betterPrefix(val, candEnc, kc.best, kc.backEnc, i)) {
                         kc.best = val;
                         kc.hasArg = true;
                         kc.backEnc = candEnc;
@@ -771,7 +770,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
                 const bool major = std::get<1>(c);
                 const std::string& ckey = std::get<2>(c);
                 const double cscore = content(i, j, tonic, major, ckey);
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:773:branches:1", cscore == NEG_INF)) {
+                if (cscore == NEG_INF) {
                     continue;
                 }
                 const LabelClass* cls = vocab.find(ckey);
@@ -782,51 +781,51 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
                 std::string backEnc;
                 bool haveBack = false;
                 // (a) initial segment
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:784:branches:1", sm.hasStart)) {
+                if (sm.hasStart) {
                     const auto pr = adapter.priorTerms(tonic, major, sigFifths, declaredMode);
                     const double tin = sm.startScore + wPrior * pr.first + wDmode * pr.second + entryLp;
-                    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:787:branches:1", !haveBack || better(tin, i, kStartEnc, tonic, major, ckey,
-                                            bestIn, backI, backEnc, tonic, major, ckey))) {
+                    if (!haveBack || better(tin, i, kStartEnc, tonic, major, ckey,
+                                            bestIn, backI, backEnc, tonic, major, ckey)) {
                         bestIn = tin; backI = i; backEnc = kStartEnc; haveBack = true;
                     }
                 }
                 // (b) same-key chord transition (+ stay key-cell)
                 const std::string kk = keyEnc(tonic, major);
                 const auto pcIt = sm.perClass.find(kk);
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:795:branches:1", pcIt != sm.perClass.end())) {
+                if (pcIt != sm.perClass.end()) {
                     const double stay = wKey * adapter.keyTransLogp(tonic, major, tonic, major);
                     for (const auto& pck : pcIt->second) {
                         const double tin = pck.second
                             + wChord * adapter.chordTransLogp(*vocab.find(pck.first), *cls, major) + stay;
                         const std::string candEnc = stateEnc(tonic, major, pck.first);
-                        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:801:branches:1", !haveBack || better(tin, i, candEnc, tonic, major, ckey,
-                                                bestIn, backI, backEnc, tonic, major, ckey))) {
+                        if (!haveBack || better(tin, i, candEnc, tonic, major, ckey,
+                                                bestIn, backI, backEnc, tonic, major, ckey)) {
                             bestIn = tin; backI = i; backEnc = candEnc; haveBack = true;
                         }
                     }
                 }
                 // (c) key-change transition + entry
                 const auto kcIt = kchg.find(kk);
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:809:branches:1", kcIt != kchg.end() && kcIt->second.hasArg)) {
+                if (kcIt != kchg.end() && kcIt->second.hasArg) {
                     const double tin = kcIt->second.best + entryLp;
-                    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:811:branches:1", !haveBack || better(tin, i, kcIt->second.backEnc, tonic, major, ckey,
-                                            bestIn, backI, backEnc, tonic, major, ckey))) {
+                    if (!haveBack || better(tin, i, kcIt->second.backEnc, tonic, major, ckey,
+                                            bestIn, backI, backEnc, tonic, major, ckey)) {
                         bestIn = tin; backI = i; backEnc = kcIt->second.backEnc; haveBack = true;
                     }
                 }
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:816:branches:1", !haveBack)) {
+                if (!haveBack) {
                     continue;
                 }
                 const double score = bestIn + cscore + cad;
                 const std::string st = stateEnc(tonic, major, ckey);
                 const auto exist = bh.idx.find(st);
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:822:branches:1", exist == bh.idx.end())) {
+                if (exist == bh.idx.end()) {
                     bh.idx[st] = bh.states.size();
                     bh.states.push_back({ tonic, major, ckey, score, backI, backEnc });
                 } else {
                     StateEntry& se = bh.states[exist->second];
-                    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:827:branches:1", better(score, backI, backEnc, tonic, major, ckey,
-                               se.score, se.backI, se.backEnc, tonic, major, ckey))) {
+                    if (better(score, backI, backEnc, tonic, major, ckey,
+                               se.score, se.backI, se.backEnc, tonic, major, ckey)) {
                         se.score = score;
                         se.backI = backI;
                         se.backEnc = backEnc;
@@ -836,7 +835,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
         }
     }
 
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:838:branches:1", V[N].states.empty())) {
+    if (V[N].states.empty()) {
         result.complete = false;
         result.totalScore = NEG_INF;
         return result;
@@ -846,8 +845,8 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     for (size_t s = 1; s < V[N].states.size(); ++s) {
         const StateEntry& a = V[N].states[s];
         const StateEntry& b = V[N].states[bestIdx];
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:848:branches:1", better(a.score, a.backI, a.backEnc, a.tonic, a.major, a.ckey,
-                   b.score, b.backI, b.backEnc, b.tonic, b.major, b.ckey))) {
+        if (better(a.score, a.backI, a.backEnc, a.tonic, a.major, a.ckey,
+                   b.score, b.backI, b.backEnc, b.tonic, b.major, b.ckey)) {
             bestIdx = s;
         }
     }
@@ -861,7 +860,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     int jj = N;
     while (jj > 0 && curEnc != kStartEnc) {
         const auto it = V[jj].idx.find(curEnc);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:863:branches:1", it == V[jj].idx.end())) {
+        if (it == V[jj].idx.end()) {
             break;
         }
         const StateEntry& se = V[jj].states[it->second];

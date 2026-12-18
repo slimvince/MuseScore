@@ -30,7 +30,6 @@
 #include "jointembeddedartifacts.h"
 #include "serialization/json.h"
 #include "types/bytearray.h"
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 namespace {
@@ -41,11 +40,11 @@ bool parseRoot(const std::string& bytes, muse::JsonObject& out, std::string& err
     std::string jerr;
     const muse::ByteArray ba(bytes.data(), bytes.size());
     const muse::JsonDocument doc = muse::JsonDocument::fromJson(ba, &jerr);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:43:branches:1", !jerr.empty())) {
+    if (!jerr.empty()) {
         err = "JSON parse error: " + jerr;
         return false;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:47:branches:1", !doc.isObject())) {
+    if (!doc.isObject()) {
         err = "not a JSON object";
         return false;
     }
@@ -59,13 +58,13 @@ bool parseRoot(const std::string& bytes, muse::JsonObject& out, std::string& err
 bool readRoot(const std::string& path, muse::JsonObject& out, std::string& err)
 {
     std::ifstream f(path, std::ios::binary);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:61:branches:1", !f)) {
+    if (!f) {
         err = "cannot open " + path;
         return false;
     }
     const std::string s((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
     std::string perr;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:67:branches:1", !parseRoot(s, out, perr))) {
+    if (!parseRoot(s, out, perr)) {
         err = perr + " in " + path;
         return false;
     }
@@ -96,7 +95,7 @@ KatzTable parseKatz(const muse::JsonObject& tableObj)
         KatzRow row;
         row.contextUsed = rowObj.value("context_used").toStdString();
         row.dist = parseDist(rowObj.value("dist").toObject());
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:98:branches:1", t.levels.find(row.contextUsed) == t.levels.end())) {
+        if (t.levels.find(row.contextUsed) == t.levels.end()) {
             t.levels.emplace(row.contextUsed, row.dist);
         }
         t.rows.emplace(dk, std::move(row));
@@ -112,12 +111,12 @@ KatzTable parseKatz(const muse::JsonObject& tableObj)
 BoundaryCell parseBoundaryCell(const muse::JsonObject& parent, const std::string& key)
 {
     BoundaryCell c;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:114:branches:1", !parent.contains(key))) {
+    if (!parent.contains(key)) {
         return c;
     }
     const muse::JsonObject o = parent.value(key).toObject();
     const muse::JsonValue pv = o.value("prob");
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:119:branches:1", !pv.isNumber())) {
+    if (!pv.isNumber()) {
         return c;
     }
     c.present = true;
@@ -193,10 +192,10 @@ JointTables JointTables::load(const std::string& artifactDir, const std::string&
     jt.tableSet = tableSet;
     const std::string dir = artifactDir + "/";
     muse::JsonObject tables, ntab, fpres, ferm;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:195:branches:1", !readRoot(dir + "tables_" + tableSet + ".json", tables, jt.error)
+    if (!readRoot(dir + "tables_" + tableSet + ".json", tables, jt.error)
         || !readRoot(dir + "note_tables_" + tableSet + ".json", ntab, jt.error)
         || !readRoot(dir + "factor_presence_" + tableSet + ".json", fpres, jt.error)
-        || !readRoot(dir + "fermata_boundary_addendum.json", ferm, jt.error))) {
+        || !readRoot(dir + "fermata_boundary_addendum.json", ferm, jt.error)) {
         return jt;
     }
     return buildTables(tables, ntab, fpres, ferm, tableSet);
@@ -206,15 +205,15 @@ JointTables JointTables::loadEmbedded(const std::string& tableSet)
 {
     JointTables jt;
     jt.tableSet = tableSet;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:208:branches:1", tableSet != "all")) {
+    if (tableSet != "all") {
         jt.error = "embedded joint artifacts cover only the 'all' table set (got '" + tableSet + "')";
         return jt;
     }
     muse::JsonObject tables, ntab, fpres, ferm;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointtables.cpp:213:branches:1", !parseRoot(embedded::kTablesAll.bytes(), tables, jt.error)
+    if (!parseRoot(embedded::kTablesAll.bytes(), tables, jt.error)
         || !parseRoot(embedded::kNoteTablesAll.bytes(), ntab, jt.error)
         || !parseRoot(embedded::kFactorPresenceAll.bytes(), fpres, jt.error)
-        || !parseRoot(embedded::kFermataBoundaryAddendum.bytes(), ferm, jt.error))) {
+        || !parseRoot(embedded::kFermataBoundaryAddendum.bytes(), ferm, jt.error)) {
         return jt;
     }
     return buildTables(tables, ntab, fpres, ferm, tableSet);

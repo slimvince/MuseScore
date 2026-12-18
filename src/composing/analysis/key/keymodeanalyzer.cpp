@@ -28,7 +28,6 @@
 #include <cmath>
 #include <limits>
 #include <optional>
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 namespace {
@@ -839,7 +838,7 @@ std::vector<KeyModeAnalysisResult> KeyModeAnalyzer::analyzeKeyMode(
 const std::array<int, 7>& keyModeScaleIntervals(KeySigMode mode)
 {
     const size_t modeIdx = keyModeIndex(mode);
-    return MODES[mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.cpp:841:branches:1", modeIdx < MODES.size()) ? modeIdx : 0].intervals;
+    return MODES[modeIdx < MODES.size() ? modeIdx : 0].intervals;
 }
 
 } // namespace mu::composing::analysis

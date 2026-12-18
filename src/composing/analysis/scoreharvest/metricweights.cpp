@@ -33,7 +33,6 @@
 #include "engraving/dom/spanner.h"
 #include "engraving/types/fraction.h"
 #include "engraving/types/types.h"
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::scoreharvest {
 
@@ -74,14 +73,7 @@ mu::engraving::BeatType safeBeatType(const mu::engraving::Measure* measure,
 double regionMetricWeightForBeatType(mu::engraving::BeatType bt)
 {
     using mu::engraving::BeatType;
-    const auto auditSwitchValue = bt;
-    mu::composing::analysis::audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:76:branches:1", true);
-    mu::composing::analysis::audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:77:branches:1", auditSwitchValue == BeatType::DOWNBEAT);
-    mu::composing::analysis::audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:78:branches:1", auditSwitchValue == BeatType::SIMPLE_STRESSED);
-    mu::composing::analysis::audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:79:branches:1", auditSwitchValue == BeatType::COMPOUND_STRESSED);
-    mu::composing::analysis::audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:80:branches:1", auditSwitchValue == BeatType::SIMPLE_UNSTRESSED);
-    mu::composing::analysis::audit::fire("src/composing/analysis/scoreharvest/metricweights.cpp:81:branches:1", auditSwitchValue == BeatType::COMPOUND_UNSTRESSED);
-    switch (auditSwitchValue) {
+    switch (bt) {
     case BeatType::DOWNBEAT:            return 1.0;
     case BeatType::SIMPLE_STRESSED:
     case BeatType::COMPOUND_STRESSED:   return 0.85;

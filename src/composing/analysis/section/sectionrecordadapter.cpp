@@ -45,7 +45,6 @@
 #include "composing/analysis/joint/jointprimitives.h"              // frameworkAndRoot / rootSpellingLof / Framework
 #include "composing/analysis/joint/jointrender.h"                  // jointOursQuality
 #include "composing/analysis/joint/labelclass.h"                   // classFromKey / LabelClass
-#include "composing/analysis/auditfirecounter.h"
 
 namespace ebr = mu::composing::analysis::engravingbridge;
 
@@ -90,14 +89,14 @@ constexpr double kTentativeKeyExposureGap = 0.975911;
 // four-definitions lesson).
 int recordFunctionDegree(const std::string& degreeBase, const std::string& target)
 {
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:92:branches:1", !target.empty())) {
+    if (!target.empty()) {
         return -1;
     }
     static const std::array<std::pair<const char*, int>, 7> kRoman = { {
         { "I", 0 }, { "II", 1 }, { "III", 2 }, { "IV", 3 }, { "V", 4 }, { "VI", 5 }, { "VII", 6 }
     } };
     for (const auto& r : kRoman) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:99:branches:1", degreeBase == r.first)) {
+        if (degreeBase == r.first) {
             return r.second;
         }
     }
@@ -109,19 +108,19 @@ int recordFunctionDegree(const std::string& degreeBase, const std::string& targe
 // Unknown. (Suspended2/Suspended4/Power never arise from the joint coarse quality.)
 ChordQuality qualityFromOursString(const std::string& q)
 {
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:111:branches:1", q == "Major")) {
+    if (q == "Major") {
         return ChordQuality::Major;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:114:branches:1", q == "Minor")) {
+    if (q == "Minor") {
         return ChordQuality::Minor;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:117:branches:1", q == "Diminished")) {
+    if (q == "Diminished") {
         return ChordQuality::Diminished;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:120:branches:1", q == "HalfDiminished")) {
+    if (q == "HalfDiminished") {
         return ChordQuality::HalfDiminished;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:123:branches:1", q == "Augmented")) {
+    if (q == "Augmented") {
         return ChordQuality::Augmented;
     }
     return ChordQuality::Unknown;
@@ -137,11 +136,11 @@ ChordQuality qualityFromOursString(const std::string& q)
 uint32_t seventhExtensionFromJointQuality(const std::string& fineQuality)
 {
     uint32_t ext = 0;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:139:branches:1", fineQuality == "Dom7" || fineQuality == "Min7" || fineQuality == "Aug7")) {
+    if (fineQuality == "Dom7" || fineQuality == "Min7" || fineQuality == "Aug7") {
         setExtension(ext, Extension::MinorSeventh);
-    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:141:branches:1", fineQuality == "Maj7" || fineQuality == "MinMaj7" || fineQuality == "AugMaj7")) {
+    } else if (fineQuality == "Maj7" || fineQuality == "MinMaj7" || fineQuality == "AugMaj7") {
         setExtension(ext, Extension::MajorSeventh);
-    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:143:branches:1", fineQuality == "Dim7")) {
+    } else if (fineQuality == "Dim7") {
         setExtension(ext, Extension::DiminishedSeventh);
     }
     return ext;
@@ -149,7 +148,7 @@ uint32_t seventhExtensionFromJointQuality(const std::string& fineQuality)
 
 KeySigMode twoModeOf(bool isMajor)
 {
-    return mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:151:branches:1", isMajor) ? KeySigMode::Ionian : KeySigMode::Aeolian;   // C1: the published mode axis is {major, minor}
+    return isMajor ? KeySigMode::Ionian : KeySigMode::Aeolian;   // C1: the published mode axis is {major, minor}
 }
 
 // The §3.3 KEY-AXIS content-score gap the record-path exposure gates read:
@@ -159,16 +158,16 @@ KeySigMode twoModeOf(bool isMajor)
 // tools/notation_seams/exposure_constants.json's `record_field`.
 std::optional<double> keyAxisGap(const joint::SegmentSlice* slice)
 {
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:161:branches:1", !slice)) {
+    if (!slice) {
         return std::nullopt;
     }
     const joint::PosteriorAxis& ax = slice->keyAxis;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:165:branches:1", ax.committed < 0 || ax.committed >= static_cast<int>(ax.scores.size()) || ax.scores.size() < 2)) {
+    if (ax.committed < 0 || ax.committed >= static_cast<int>(ax.scores.size()) || ax.scores.size() < 2) {
         return std::nullopt;
     }
     double best = -std::numeric_limits<double>::infinity();
     for (size_t k = 0; k < ax.scores.size(); ++k) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:170:branches:1", static_cast<int>(k) == ax.committed)) {
+        if (static_cast<int>(k) == ax.committed) {
             continue;
         }
         best = std::max(best, ax.scores[k]);
@@ -186,17 +185,17 @@ std::vector<ChordAnalysisResult> recordAlternatives(const joint::RecordSegment& 
                                                     int referenceFifths, joint::ChordCache& cache)
 {
     std::vector<ChordAnalysisResult> alts;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:188:branches:1", !slice)) {
+    if (!slice) {
         return alts;
     }
     const joint::PosteriorAxis& ax = slice->chordAxis;
     // every candidate reads the SAME committed sounding bass (the notes do not change with the reading)
     const std::optional<int> bassPc =
-        mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:194:branches:1", seg.bassPerEvent.empty()) ? std::nullopt : seg.bassPerEvent.front().bassPc;
+        seg.bassPerEvent.empty() ? std::nullopt : seg.bassPerEvent.front().bassPc;
 
     alts.reserve(ax.labels.size());
     for (size_t k = 0; k < ax.labels.size(); ++k) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:198:branches:1", static_cast<int>(k) == ax.committed)) {
+        if (static_cast<int>(k) == ax.committed) {
             continue;                                    // the committed reading is the region's chordResult
         }
         const joint::LabelClass cls = joint::classFromKey(ax.labels[k]);
@@ -206,7 +205,7 @@ std::vector<ChordAnalysisResult> recordAlternatives(const joint::RecordSegment& 
         alt.identity.score = ax.scores[k];
         alt.identity.rootPc = info.root.value_or(-1);    // same root convention as the decoder/slice
         const std::optional<int> lof = joint::rootSpellingLof(cls, seg.tonicPc, seg.isMajor, referenceFifths);
-        alt.identity.rootTpc = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:208:branches:1", lof.has_value()) ? *lof + kTpcC : -1;
+        alt.identity.rootTpc = lof.has_value() ? *lof + kTpcC : -1;
         alt.identity.bassPc = bassPc.value_or(alt.identity.rootPc);
         alt.identity.quality = qualityFromOursString(joint::jointOursQuality(cls.quality()));
         alt.identity.extensions = seventhExtensionFromJointQuality(cls.quality());   // carry seventh-ness (as the committed reading)
@@ -240,18 +239,18 @@ ChordAnalysisResult chordResultFromRecordSegment(const joint::RecordSegment& seg
     ChordIdentity& id = res.identity;
     id.score = committedContentScore;
     id.rootPc = seg.rootPc.value_or(-1);
-    id.rootTpc = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:242:branches:1", seg.rootSpellingLof.has_value()) ? *seg.rootSpellingLof + kTpcC : -1;
+    id.rootTpc = seg.rootSpellingLof.has_value() ? *seg.rootSpellingLof + kTpcC : -1;
 
     // bass: the FIRST event's sounding bass (evBass[i]; the batch-render form), which the record
     // publishes as bassPerEvent.front(). The bass is a property of the sounding notes, not the class.
     std::optional<int> bassPc;
     std::optional<int> bassLof;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:248:branches:1", !seg.bassPerEvent.empty())) {
+    if (!seg.bassPerEvent.empty()) {
         bassPc = seg.bassPerEvent.front().bassPc;
         bassLof = seg.bassPerEvent.front().spellingLof;
     }
     id.bassPc = bassPc.value_or(id.rootPc);              // fall back to the root when the event is empty
-    id.bassTpc = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:253:branches:1", bassLof.has_value()) ? *bassLof + kTpcC : -1;
+    id.bassTpc = bassLof.has_value() ? *bassLof + kTpcC : -1;
     id.quality = qualityFromOursString(joint::jointOursQuality(seg.quality));
     id.extensions = seventhExtensionFromJointQuality(seg.quality);   // the named carriage: seventh-ness
     // id.isPedalPoint stays false — the pedal-point class suspends on the record path (the P1 ruling,
@@ -274,8 +273,8 @@ AnalyzedRegion regionFromRecordSegment(const joint::RecordSegment& seg, const jo
                                        int referenceFifths, joint::ChordCache& cache)
 {
     const double committedContentScore =
-        mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:278:branches:1", (slice && slice->chordAxis.committed >= 0
-         && slice->chordAxis.committed < static_cast<int>(slice->chordAxis.scores.size())))
+        (slice && slice->chordAxis.committed >= 0
+         && slice->chordAxis.committed < static_cast<int>(slice->chordAxis.scores.size()))
             ? slice->chordAxis.scores[static_cast<size_t>(slice->chordAxis.committed)]
             : 0.0;
 
@@ -299,8 +298,8 @@ AnalyzedRegion regionFromRecordSegment(const joint::RecordSegment& seg, const jo
     // the SAME gap — 2 (assertive) iff hasAssertiveExposure, 1 (tentative) iff gap >= the tentative
     // constant, else 0. A null gap -> 0 (no exposure). NEVER compares the nats gap to the legacy
     // 0.5/0.8 literals (amendment 1).
-    r.keyExposureBucket = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:302:branches:1", gap.has_value())
-        ? (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:302:branches:2", *gap >= kAssertiveKeyExposureGap) ? 2 : (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:302:branches:3", *gap >= kTentativeKeyExposureGap) ? 1 : 0))
+    r.keyExposureBucket = gap.has_value()
+        ? (*gap >= kAssertiveKeyExposureGap ? 2 : (*gap >= kTentativeKeyExposureGap ? 1 : 0))
         : 0;
 
     // alternatives: the §3.3 chord-axis slice, content-score ranked, committed dropped.

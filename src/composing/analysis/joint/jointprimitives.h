@@ -31,7 +31,6 @@
 #include <vector>
 
 #include "labelclass.h"
-#include "composing/analysis/auditfirecounter.h"
 
 // The joint estimator's shared pitch/chord/label PRIMITIVES — the C++ port of the fit-layer
 // generators' own functions (TOTAL UNIFICATION #6: the Python decode reuses them, so does
@@ -70,7 +69,7 @@ inline double neumaierSum(const double* xs, std::size_t n)
     for (std::size_t i = 0; i < n; ++i) {
         const double x = xs[i];
         const double t = s + x;
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.h:72:branches:1", std::fabs(s) >= std::fabs(x))) {
+        if (std::fabs(s) >= std::fabs(x)) {
             c += (s - t) + x;
         } else {
             c += (x - t) + s;
@@ -174,7 +173,7 @@ struct Node {
     bool isClass = false;
     LabelClass cls;
     std::string str;
-    std::string keyStr() const { return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.h:176:branches:1", isClass) ? cls.key() : str; }
+    std::string keyStr() const { return isClass ? cls.key() : str; }
     static Node ofClass(const LabelClass& c) { Node n; n.isClass = true; n.cls = c; return n; }
     static Node ofStr(const std::string& s) { Node n; n.isClass = false; n.str = s; return n; }
 };

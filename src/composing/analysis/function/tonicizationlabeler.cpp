@@ -25,7 +25,6 @@
 #include "composing/analysis/chord/analysisutils.h"
 
 #include <array>
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 
@@ -44,13 +43,13 @@ namespace tonicization_detail {
 /// including the tonic (defensive — never expected for a real signature).
 inline bool keyScale(int tonicPc, uint16_t collMask, std::array<int, 7>& out) noexcept
 {
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:46:branches:1", !pcInMask(collMask, tonicPc))) {
+    if (!pcInMask(collMask, tonicPc)) {
         return false;
     }
     int idx = 0;
     for (int step = 0; step < 12 && idx < 7; ++step) {
         const int pc = normalizePc(tonicPc + step);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:52:branches:1", pcInMask(collMask, pc))) {
+        if (pcInMask(collMask, pc)) {
             out[idx++] = pc;
         }
     }
@@ -68,7 +67,7 @@ labelTonicizations(const std::vector<TonicizationRegionInput>& regions)
     using namespace tonicization_detail;
 
     std::vector<TonicizationLabel> labels(regions.size());
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:70:branches:1", regions.size() < 2)) {
+    if (regions.size() < 2) {
         return labels;
     }
 
@@ -77,7 +76,7 @@ labelTonicizations(const std::vector<TonicizationRegionInput>& regions)
         const TonicizationRegionInput& b = regions[i + 1];  // resolution target
 
         // Both members must carry a confident root.
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:79:branches:1", a.rootPc < 0 || b.rootPc < 0)) {
+        if (a.rootPc < 0 || b.rootPc < 0) {
             continue;
         }
 
@@ -90,17 +89,17 @@ labelTonicizations(const std::vector<TonicizationRegionInput>& regions)
         // for Aeolian this is the natural-minor collection rooted at the tonic.
         const uint16_t collMask = diatonicMaskFromFifths(a.keySignatureFifths);
         std::array<int, 7> scale{};
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:92:branches:1", !keyScale(a.keyTonicPc, collMask, scale))) {
+        if (!keyScale(a.keyTonicPc, collMask, scale)) {
             continue;
         }
         int degree = -1;
         for (int s = 0; s < 7; ++s) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:97:branches:1", scale[s] == d)) {
+            if (scale[s] == d) {
                 degree = s;
                 break;
             }
         }
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:102:branches:1", degree <= 0)) {
+        if (degree <= 0) {
             // degree == 0 ⇒ tonic target (excluded); degree < 0 ⇒ d chromatic
             // (not a diatonic degree — a different functional class, out of slice).
             continue;
@@ -111,31 +110,31 @@ labelTonicizations(const std::vector<TonicizationRegionInput>& regions)
         // leading tone means ordinary diatonic motion, not a tonicization (e.g.
         // VII→III in a minor key — DCML agrees this is not applied).
         const int lt = normalizePc(d + 11);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:113:branches:1", pcInMask(collMask, lt))) {
+        if (pcInMask(collMask, lt)) {
             continue;
         }
 
         AppliedKind kind = AppliedKind::None;
         bool hasSeventh = false;
 
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:120:branches:1", a.quality == ChordQuality::Major)) {
+        if (a.quality == ChordQuality::Major) {
             // APPLIED DOMINANT (V/d, V7/d): root a perfect fifth above d, with
             // the leading tone of d (= a's major third) physically present.
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:123:branches:1", a.rootPc == normalizePc(d + 7) && pcInMask(a.pitchClassMask, lt))) {
+            if (a.rootPc == normalizePc(d + 7) && pcInMask(a.pitchClassMask, lt)) {
                 kind = AppliedKind::AppliedDominant;
                 hasSeventh = a.hasMinorSeventh;
             }
-        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:127:branches:1", a.quality == ChordQuality::Diminished
-                   || a.quality == ChordQuality::HalfDiminished)) {
+        } else if (a.quality == ChordQuality::Diminished
+                   || a.quality == ChordQuality::HalfDiminished) {
             // APPLIED LEADING-TONE (viio/d, viio7/d, viiø7/d): root IS the
             // (chromatic) leading tone of d.
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:131:branches:1", a.rootPc == lt)) {
+            if (a.rootPc == lt) {
                 kind = AppliedKind::AppliedLeadingTone;
                 hasSeventh = a.hasDiminishedSeventh || a.hasMinorSeventh;
             }
         }
 
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:137:branches:1", kind == AppliedKind::None)) {
+        if (kind == AppliedKind::None) {
             continue;
         }
 
@@ -146,22 +145,22 @@ labelTonicizations(const std::vector<TonicizationRegionInput>& regions)
         const bool degMajorThird = (normalizePc(thirdPc - d) == 4);
 
         std::string label;
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:148:branches:1", kind == AppliedKind::AppliedDominant)) {
+        if (kind == AppliedKind::AppliedDominant) {
             label = "V";
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:150:branches:1", hasSeventh)) {
+            if (hasSeventh) {
                 label += "7";
             }
         } else {
             label = "vii";
-            label += mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:156:branches:1", (a.quality == ChordQuality::HalfDiminished))
+            label += (a.quality == ChordQuality::HalfDiminished)
                      ? "\xc3\xb8"   // ø (half-diminished)
                      : "o";          // o (fully diminished)
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:158:branches:1", hasSeventh)) {
+            if (hasSeventh) {
                 label += "7";
             }
         }
         label += "/";
-        label += (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:163:branches:1", degMajorThird) ? kUpper[degree] : kLower[degree]);
+        label += (degMajorThird ? kUpper[degree] : kLower[degree]);
 
         TonicizationLabel& tl = labels[i];
         tl.isApplied = true;

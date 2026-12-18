@@ -25,7 +25,6 @@
 #include "jointembeddedartifacts.h"
 #include "serialization/json.h"
 #include "types/bytearray.h"
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 const std::array<std::string, 13> kWeightNames = {
@@ -42,7 +41,7 @@ const std::array<std::string, 9> kGenerativeWeightNames = {
 double WeightVector::get(const std::string& name) const
 {
     const auto it = w.find(name);
-    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointweights.cpp:44:branches:1", it != w.end()) ? it->second : 0.0;
+    return it != w.end() ? it->second : 0.0;
 }
 
 WeightVector identityWeights()
@@ -55,7 +54,7 @@ WeightVector identityWeights()
     // difference between kWeightNames and kGenerativeWeightNames; set them explicitly so
     // the vector carries every name.
     for (const std::string& n : kWeightNames) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointweights.cpp:57:branches:1", wv.w.find(n) == wv.w.end())) {
+        if (wv.w.find(n) == wv.w.end()) {
             wv.w[n] = 0.0;
         }
     }

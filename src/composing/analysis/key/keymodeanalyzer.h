@@ -26,7 +26,6 @@
 #include <vector>
 
 #include "../types/analysistypes.h"
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 
@@ -58,19 +57,8 @@ inline constexpr KeySigMode keyModeFromIndex(size_t idx) { return static_cast<Ke
 /// Diatonic: Ionian, Lydian, Mixolydian.
 /// Melodic minor: LydianAugmented, LydianDominant, MixolydianB6.
 /// Harmonic minor: IonianSharp5, PhrygianDominant, LydianSharp2.
-inline bool keyModeIsMajor(KeySigMode m) {
-    const auto auditSwitchValue = m;
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:61:branches:1", true);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:62:branches:1", auditSwitchValue == KeySigMode::Ionian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:63:branches:1", auditSwitchValue == KeySigMode::Lydian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:64:branches:1", auditSwitchValue == KeySigMode::Mixolydian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:65:branches:1", auditSwitchValue == KeySigMode::LydianAugmented);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:66:branches:1", auditSwitchValue == KeySigMode::LydianDominant);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:67:branches:1", auditSwitchValue == KeySigMode::MixolydianB6);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:68:branches:1", auditSwitchValue == KeySigMode::IonianSharp5);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:69:branches:1", auditSwitchValue == KeySigMode::PhrygianDominant);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeanalyzer.h:70:branches:1", auditSwitchValue == KeySigMode::LydianSharp2);
-    switch (auditSwitchValue) {
+inline constexpr bool keyModeIsMajor(KeySigMode m) {
+    switch (m) {
     case KeySigMode::Ionian:
     case KeySigMode::Lydian:
     case KeySigMode::Mixolydian:

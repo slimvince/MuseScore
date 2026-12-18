@@ -41,7 +41,6 @@
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/engravingbridge/regiontonecollector.h"
 #include "composing/analysis/scoreharvest/metricweights.h"
-#include "composing/analysis/auditfirecounter.h"
 
 namespace ebr = mu::composing::analysis::engravingbridge;
 namespace shv = mu::composing::analysis::scoreharvest;
@@ -196,7 +195,7 @@ template<typename Pred>
 void promoteWinnerInPlace(std::vector<KeyModeAnalysisResult>& results, Pred chosenPredicate)
 {
     auto it = std::find_if(results.begin(), results.end(), chosenPredicate);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/key/keyresolver.cpp:198:branches:1", it != results.end() && it != results.begin())) {
+    if (it != results.end() && it != results.begin()) {
         // Rotate `it` to the front, keeping the original order of the rest.
         std::rotate(results.begin(), it, it + 1);
     }

@@ -59,7 +59,6 @@
 #include "composing/analysis/joint/jointdecoder.h"             // ChordCache (the note-seam record arm resolves alternatives)
 #include "composing/icomposinganalysisconfiguration.h"
 #include "modularity/ioc.h"
-#include "composing/analysis/auditfirecounter.h"
 
 using namespace mu::engraving;
 using mu::notation::internal::isChordTrackStaff;
@@ -591,7 +590,7 @@ mu::notation::NoteHarmonicContext buildNoteContextFromRecord(
     mu::notation::NoteHarmonicContext ctx;
 
     const an::joint::NoteView nv = an::joint::noteView(rec, tick.ticks());
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:593:branches:1", !nv.found || !nv.segment)) {
+    if (!nv.found || !nv.segment) {
         return ctx;                                        // outside the analyzed span — no reading (A2)
     }
 
@@ -708,12 +707,12 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
 {
     using namespace mu::engraving;
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:710:branches:1", !score)) {
+    if (!score) {
         return {};
     }
 
     const Segment* seg = score->tick2segment(tick, true, SegmentType::ChordRest);
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:715:branches:1", !seg)) {
+    if (!seg) {
         return {};
     }
 
@@ -728,12 +727,12 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
     {
         static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
         const auto* prefs = config.get().get();
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:730:branches:1", prefs && prefs->useJointNotationRecord())) {
+        if (prefs && prefs->useJointNotationRecord()) {
             // OI-204: the record's decode excludes the same chord-track staves the legacy note-seam
             // funnel below excludes from analysis input (arm-for-arm input parity).
             const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
                                                                                    excludeStaves);
-            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:735:branches:1", !rec.ok)) {
+            if (!rec.ok) {
                 return {};
             }
             return buildNoteContextFromRecord(rec.record, tick);
@@ -744,7 +743,7 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
 
     NoteHarmonicContext regional = analyzeHarmonicContextRegionallyAtTick(score, tick, seg, excludeStaves,
                                                                           /*useCache=*/true);
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:746:branches:1", !regional.chordResults.empty())) {
+    if (!regional.chordResults.empty()) {
         regional.wasRegional = true;
         return regional;
     }
@@ -1391,16 +1390,16 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
 {
     using namespace mu::engraving;
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1393:branches:1", !score)) {
+    if (!score) {
         return;
     }
 
     const Selection& sel = score->selection();
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1398:branches:1", sel.isNone())) {
+    if (sel.isNone()) {
         return;
     }
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1402:branches:1", !writeChordSymbols && !writeRomanNumerals && !writeNashvilleNumbers)) {
+    if (!writeChordSymbols && !writeRomanNumerals && !writeNashvilleNumbers) {
         return;
     }
 
@@ -1409,7 +1408,7 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     staff_idx_t staffFirst = 0;
     staff_idx_t staffLast  = 0; // exclusive
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1411:branches:1", sel.isRange())) {
+    if (sel.isRange()) {
         startTick  = sel.tickStart();
         endTick    = sel.tickEnd();
         staffFirst = sel.staffStart();
@@ -1417,7 +1416,7 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     } else {
         // List or single-element selection: derive range from selected notes.
         const std::vector<Note*> notes = sel.noteList();
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1419:branches:1", notes.empty())) {
+        if (notes.empty()) {
             return;
         }
         startTick  = notes.front()->tick();
@@ -1427,11 +1426,11 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
         for (const Note* n : notes) {
             const Fraction t    = n->tick();
             const Fraction tend = t + n->chord()->ticks();
-            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1429:branches:1", t < startTick))       startTick  = t;
-            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1430:branches:1", tend > endTick))      endTick    = tend;
+            if (t < startTick)       startTick  = t;
+            if (tend > endTick)      endTick    = tend;
             const staff_idx_t si = n->staffIdx();
-            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1432:branches:1", si < staffFirst))     staffFirst = si;
-            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1433:branches:1", si + 1 > staffLast))  staffLast  = si + 1;
+            if (si < staffFirst)     staffFirst = si;
+            if (si + 1 > staffLast)  staffLast  = si + 1;
         }
     }
 
@@ -1442,7 +1441,7 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     // write only to those; otherwise write to all selected staves.
     bool hasChordTrackInSelection = false;
     for (staff_idx_t si = staffFirst; si < staffLast; ++si) {
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1444:branches:1", isChordTrackStaff(score, si))) {
+        if (isChordTrackStaff(score, si)) {
             hasChordTrackInSelection = true;
             break;
         }
@@ -1454,12 +1453,12 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     options.writeRomanNumerals   = writeRomanNumerals;
     options.writeNashvilleNumbers = writeNashvilleNumbers;
     for (staff_idx_t si = staffFirst; si < staffLast; ++si) {
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1456:branches:1", !hasChordTrackInSelection || isChordTrackStaff(score, si))) {
+        if (!hasChordTrackInSelection || isChordTrackStaff(score, si)) {
             options.writeStaves.push_back(si);
         }
     }
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1461:branches:1", options.writeStaves.empty())) {
+    if (options.writeStaves.empty()) {
         return;
     }
 
@@ -1470,7 +1469,7 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     // tick threshold matches the original double comparison.
     static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
     const auto* prefs = config.get().get();
-    const double prefBeats = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1472:branches:1", prefs) ? prefs->minimumDisplayDurationBeats() : 0.5;
+    const double prefBeats = prefs ? prefs->minimumDisplayDurationBeats() : 0.5;
     constexpr int kFractionDenom = 1024;
     options.minimumDisplayDurationBeats =
         Fraction(static_cast<int>(prefBeats * kFractionDenom + 0.5), kFractionDenom);
@@ -1478,7 +1477,7 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     // Run harmonic analysis over an extended tick range when Roman numerals
     // are requested.  The lookahead regions are read-only: used for cadence
     // and pivot detection but never annotated.
-    const Fraction lookaheadEndTick = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1481:branches:1", writeRomanNumerals)
+    const Fraction lookaheadEndTick = writeRomanNumerals
         ? Fraction::fromTicks(endTick.ticks()
             + mu::composing::analysis::kMaxPivotLookaheadRegions
               * 4 * Constants::DIVISION)  // ~8 measures of lookahead
@@ -1492,17 +1491,17 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     // produce failure writes NOTHING (no legacy fallback — the record is the surface; #13 no silent
     // partial). Flag OFF -> the legacy path below runs byte-identically.
     const bool useRecord = prefs && prefs->useJointNotationRecord();
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1494:branches:1", useRecord)) {
+    if (useRecord) {
         // OI-204: the record's decode excludes the same chord-track staves the legacy
         // analyzeHarmonicRhythm arm below excludes from analysis input (arm-for-arm input parity).
         const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
                                                                                excludeStaves);
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1499:branches:1", !rec.ok)) {
+        if (!rec.ok) {
             return;
         }
         const auto section = mu::composing::analysis::analyzeSectionFromRecord(
             score, startTick, lookaheadEndTick, excludeStaves, rec.record);
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1504:branches:1", section.regions.empty())) {
+        if (section.regions.empty()) {
             return;
         }
         emitHarmonicAnnotations(score, section, options, &rec.record);
@@ -1515,7 +1514,7 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     const auto section = mu::composing::analysis::analyzeSection(
         score, startTick, lookaheadEndTick, excludeStaves, rawRegions);
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1517:branches:1", section.regions.empty())) {
+    if (section.regions.empty()) {
         return;
     }
 
