@@ -1,0 +1,3 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/composing/analysis/joint/jointprimitives.cpp:118:branches:1,ASSUMPTION,FACT,DT-1,H-3-19
+src/composing/analysis/joint/jointtables.cpp:98:branches:1,UNCLEAR,FACT,DT-1,H-3-36
