@@ -53,7 +53,9 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   fixed and reconciled against a compiler (the record's §5); `records/cowork/audit_portion2/scripts/gap_rows.py` lists
   the rows the first version missed: 21 of the first portion, 65 of the second, 273 of later portions. The gap run
   audits the 86; its check is `records/cowork/audit_portion2/gap_check.py`. The inventory's outputs and the caller
-  scan are regenerated at portion 3's opening.
+  scan are regenerated at portion 3's opening. **Gap run done** (`439ef920fa`..`80119c39dd`, re-checked, 0 problems;
+  55 findings: 46 restate earlier ones, 5 new, 4 tags), adjudicated under the ruled routes in
+  `records/cowork/audit_portion2/gap_adjudication_2026_12_18.md`.
 - **Harvest step ruled** (the rulings log, 2026-12-18, 12:04): after each portion's adjudication. Portions 1 and 2
   were harvested by the thread "Find useful code missing from specs" (2026-12-18, 11:48); the second portion's
   sign-off carries its list. Run 8 noted the preferences page's mode priors reach only the legacy path.
@@ -66,10 +68,11 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **The gap run, then P4** over the portion (a build and the default-off counter, as in the first portion), then the
-   user's sign-off with the harvest list (the record's §8).
+1. **P4** over the portion's 560 branches (a build and the default-off counter, as in the first portion; check
+   `records/cowork/audit_p4/p4_check_portion2.py`), then the user's sign-off with the harvest list (the pass-2
+   adjudication's §8).
 2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
 
 ## Who does what
 
-1. **Now:** the user hands the gap run (Opus, high) to Claude Code. Then P4's run and the sign-off.
+1. **Now:** the user hands P4's run (Sonnet, high) to Claude Code. Then the sign-off.
