@@ -4294,3 +4294,39 @@ audited by one run before the second portion's P4; the 273 are listed for their 
 **Algorithm:** none. The audit's conduct and its apparatus.
 
 *Provenance:* the project chat of 2026-12-18 from 12:30.
+
+## 2026-12-18, 22:28: Claude Code instructions are designed for parallel work
+
+**Asked:** nothing; the user's standing rule, given while the second portion's P4 run was working.
+
+**The user's words:** *"While cc is working. THere is a lot of missed opportunity not parallellizing work for CC. Not
+CC does things in sequence on one CPU kernel that could have been parallellized on separate kernels. I gave CC a rule
+to parallellize whenver possible - design the pieces of work for CC to make this possible. You need such a rule too
+because CC will do exactly what you instruct even if that is not the fastest (thanks to parallell processing)."*
+(22:28:57).
+
+**What is ruled:** every instruction the Cowork side writes for Claude Code splits its work into independent pieces
+that run at once (parallel subagents, or processes on separate cores: score sweeps split across processes, sharded
+test runs, per-batch or per-file work), and keeps in sequence only the steps that truly depend on each other. Where
+one judgment must stay with one writer, the instruction says why. It replaces the blanket "use no subagent" line the
+audit's instructions carried. The P4 run then working was left as written. Home: §1 item 28 of the rules in force.
+
+**Algorithm:** none. The conduct of the work.
+
+*Provenance:* the project chat of 2026-12-18, 22:28.
+
+## 2026-12-18, 22:34: the second portion (L2) is certified as audited
+
+**Asked:** certify the second portion (L2) as audited, its findings carried by the fix plan, with the harvest list
+(the pass-2 adjudication's §8)? *Recommended: yes.*
+
+**The user's words:** the option "Certify L2" chosen on the decision card (22:34:04).
+
+**What is ruled:** the second portion is certified: the blind pass (2,643 rows; P6 1 in 120), its adjudication
+(2026-12-17, 22:49), pass 2 (2026-12-18, 12:31; error 15 in 2,643), the 86 gap rows and P4
+(`records/cowork/audit_p4/p4_judgment_portion2_2026_12_18.md`). Its findings are carried by the fix plan; its
+harvest list stands. Portion 3 (L3) opens next.
+
+**Algorithm:** none. The audit's conduct.
+
+*Provenance:* the project's decision card of 2026-12-18, 22:34.

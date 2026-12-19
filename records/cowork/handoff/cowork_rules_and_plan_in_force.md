@@ -131,6 +131,13 @@
     what is adopted or not adopted (the ruling of 2026-12-13, 21:23). For other work, it means a statement that a
     decision, a measurement or the code rests on. Every other upheld finding is corrected and recorded at the objects
     without another reader, and each finding's kind is stated, with its reason, in its answers file.
+28. **Claude Code instructions are designed for parallel work** (the user's rule, the rulings log, 2026-12-18,
+    22:28; replaces the blanket "use no subagent" line of the audit's instructions). Each instruction splits its work
+    into independent pieces that Claude Code runs at once (parallel subagents, or processes on separate cores: score
+    sweeps split across processes, sharded test runs, per-batch or per-file work) and keeps in sequence only the steps
+    that truly depend on each other. Where one judgment must stay with one writer (a blind pass's verdicts within a
+    batch, a freeze), the instruction says why. Claude Code does what the instruction says, so the parallelism is
+    written into it.
 
 Rules of the user's that stand in his saved preferences, in `CLAUDE.md` (with `docs/rules/`, once R1 lands) and in
 `cowork_audit_protocol.md` stand at those homes and are not listed here.

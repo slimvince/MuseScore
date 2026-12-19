@@ -25,7 +25,7 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   (`6d7a7a7c29`; ruled 20:39, DT-27 added) and P4 (`926d45ec23`; ruled 07:13, the chorale fermata finding to the fix
   plan, class 1). Its findings are carried by the fix plan. History of the portion: git, and this file's blob at
   `15693d1622`.
-- **The second portion (L2) is opened** (`records/cowork/audit_portion2/`):
+- **The second portion (L2) is certified as audited** (the rulings log, 2026-12-18, 22:34). It was opened (`records/cowork/audit_portion2/`):
   `scripts/portion2_rows.py` cuts it as the first was cut, plus the 3 rows the first portion's tag check sent to L2:
   **2,643 rows** (A-L2 2,500; mixed units whose earliest charter is L2, 104; 7 outside caller units, 36; from the
   first portion, 3), 72 files, 164 units, in 8 batches by folder (381, 376, 355, 421, 367, 273, 213, 257). Expected
@@ -56,6 +56,9 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   scan are regenerated at portion 3's opening. **Gap run done** (`439ef920fa`..`80119c39dd`, re-checked, 0 problems;
   55 findings: 46 restate earlier ones, 5 new, 4 tags), adjudicated under the ruled routes in
   `records/cowork/audit_portion2/gap_adjudication_2026_12_18.md`.
+- **P4 done** (`dfbad2a6b7`..`541120a17d`, re-checked on the clone, 0 problems, `src/` unchanged): 246 of 560
+  branches dead on both sets, none one-sided; the key-signature prior is flat on every call (F-3-2 confirmed). Record:
+  `records/cowork/audit_p4/p4_judgment_portion2_2026_12_18.md`. Parallel-work rule ruled 22:28 (rules §1 item 28).
 - **Harvest step ruled** (the rulings log, 2026-12-18, 12:04): after each portion's adjudication. Portions 1 and 2
   were harvested by the thread "Find useful code missing from specs" (2026-12-18, 11:48); the second portion's
   sign-off carries its list. Run 8 noted the preferences page's mode priors reach only the legacy path.
@@ -68,11 +71,13 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **P4** over the portion's 560 branches (a build and the default-off counter, as in the first portion; check
-   `records/cowork/audit_p4/p4_check_portion2.py`), then the user's sign-off with the harvest list (the pass-2
-   adjudication's §8).
-2. **After the audit:** the fix plan, which carries every routed finding of the first portion.
+1. **Portion 3 (L3), its blind pass:** one Claude Code run, seven Opus subagents at once (rules §1 item 28): batches 1
+   to 6 give every one of the 1,179 rows a verdict, batch 7 locates L3-S1 to L3-S42; one freeze commit. Row list by
+   `records/cowork/audit_portion3/scripts/portion3_rows.py` (blob `bf6cf068…`; the code is unchanged since the
+   inventory's commit, so the fixed generator's gap rows stand in for a regeneration); form check
+   `records/cowork/audit_portion3/p3_batch_check.py --batch 1..7`. Then P6, adjudication, harvest, pass 2, P4.
+2. **After the audit:** the fix plan, which carries every routed finding of the first two portions.
 
 ## Who does what
 
-1. **Now:** the user hands P4's run (Sonnet, high) to Claude Code. Then the sign-off.
+1. **Now:** the user hands the third portion's blind pass (Opus, high) to Claude Code.
