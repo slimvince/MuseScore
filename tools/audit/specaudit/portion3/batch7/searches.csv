@@ -1,0 +1,37 @@
+search,pattern,purpose,total,in_portion,outside
+Q-7-1,jointChordSymbol,"L3-S1, L3-S2, L3-S5: where the record's chord symbol (root name plus class quality) is computed and read",9,8,1
+Q-7-2,rootSpellingLof,"L3-S2: where the spelled root (line-of-fifths spelling of the root) is computed and read",18,10,8
+Q-7-3,pcKeyName,"L3-S2: the fixed pitch-class name table the record's chord-symbol string takes its root name from",9,8,1
+Q-7-4,jointOursQuality,"L3-S3: where the class quality is mapped into the coarse quality the in-app chord symbol is rendered from",9,7,2
+Q-7-5,bassPerEvent,"L3-S1, L3-S4: where the per-event sounding bass and its factor role are published and read as the chord symbol's bass",15,7,8
+Q-7-6,chromaticRootPc,"L3-S5 (i): where an augmented-sixth or Neapolitan class is given a root",4,4,0
+Q-7-7,"""silent""|SilentSpan|silentSpan","L3-S5 (iii), L3-S30: a named reason 'silent' for a span L2 publishes as silent",2,0,2
+Q-7-8,chordAxis,"L3-S1, L3-S6, L3-S37: where the chord-axis re-scoring of a committed segment is computed and read as the region's alternatives",31,8,23
+Q-7-9,[Mm]arginal,"L3-S6, L3-S19, L3-S31, L3-S34, L3-S35: any per-span marginal mass of L2's readings that L3 could read or sum",36,2,34
+Q-7-10,detectPivotChords,"L3-S7: where the pivot label is computed and written",21,9,12
+Q-7-11,assembleGrouping,"L3-S8, L3-S12, L3-S13, L3-S22: any assembly of a phrase or section grouping and its callers",24,3,21
+Q-7-12,phraseBoundaryTicks,"L3-S8, L3-S9: where a phrase-boundary position set is computed and who reads it",8,2,6
+Q-7-13,localChangeProfile|computePhraseBoundaryProfile,"L3-S9 (i), L3-S37, L3-S42 (i): where the per-voice local-change profiles are computed and who reads them",22,0,22
+Q-7-14,arrivalTick,"L3-S10, L3-S16: where a cadential arrival position is computed and read",25,10,15
+Q-7-15,[Ee]lided,"L3-S11: any elided phrase boundary or elided mark",8,0,8
+Q-7-16,PunctuationSpan,"L3-S12, L3-S13: any tiling of the working span into phrase units",7,6,1
+Q-7-17,detectCadences,"L3-S15, L3-S16, L3-S17, L3-S19: where cadences are detected and written, and who calls the detector",33,11,22
+Q-7-18,"""PAC""","L3-S17: where a cadence type name is written as a string",10,3,7
+Q-7-19,[Nn]oCadence|[Nn]o cadence|NoCadence,"L3-S18: any published 'no cadence' reading at a phrase end",20,2,18
+Q-7-20,[Ss]ixFour,"L3-S20: where the cadential six-four is handled in a cadence reading",10,8,2
+Q-7-21,[Cc]adence ?[Cc]ue|cadenceCue|fallingFifth|leadingToneCue,"L3-S21: any L1 cadence cue published or read",0,0,0
+Q-7-22,[Ff]ormFunction|[Rr]ecapitulation,"L3-S24: any form-function name of a section",0,0,0
+Q-7-23,[Ss]ectionBoundar|[Ss]ectionGroup|nestedSection,"L3-S22, L3-S23: any section boundary or nested section grouping",0,0,0
+Q-7-24,FiguredBass,"L3-S25 to L3-S29: any figured bass computed by the analysis, and any read of the composer's figures (the engraving element type); recorded as it is although it finds hits in more than 40 files outside the portion",801,0,801
+Q-7-25,jointRenderRn,"L3-S25, L3-S27: where the Roman numeral with its inversion figure is rendered",5,5,0
+Q-7-26,[Ss]pelledInterval|intervalsAboveBass|intervalsAbove,"L3-S28: any publication of the spelled intervals above the lowest sounding pitch per slice",0,0,0
+Q-7-27,HarmonicRhythm,"L3-S30, L3-S31: any published harmonic-rhythm record",41,10,31
+Q-7-28,[Uu]naccounted,"L3-S6, L3-S19, L3-S32, L3-S34, L3-S35: any unaccounted mass published beside an L3 mass",0,0,0
+Q-7-29,[Ee]stablishmentStatus|[Pp]rovisionalStatus|isProvisional,"L3-S32, L3-S33: any establishment status carried on an L3 item",0,0,0
+Q-7-30,tieBreak|TieBreak|tieBroken,"L3-S36: any tie-break flag or declared tie-break order of an L3 reading",7,0,7
+Q-7-31,keyAxisGap,"L3-S37: where L3-side code reads the key-axis content-score gap of L2's scoring",4,2,2
+Q-7-32,computePosteriorSlice,"L3-S37: where the re-scored content scores of L2's candidates are computed and published on the record",15,4,11
+Q-7-33,overlapPcs,"L3-S1, L3-S39: where code reads the pitch classes sounding over a segment",6,5,1
+Q-7-34,analyzeSectionFromRecord,"L3-S38: the consumers of the record and how they take it",28,17,11
+Q-7-35,decodePiece\(,"L3-S38, L3-S41: the callers of L2's decode, and what the decode reads",13,2,11
+Q-7-36,kMaxPivotLookaheadRegions,"L3-S40: the fixed lookahead past the selection that cadence and pivot detection read",5,5,0
