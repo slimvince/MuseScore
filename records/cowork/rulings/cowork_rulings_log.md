@@ -4330,3 +4330,20 @@ harvest list stands. Portion 3 (L3) opens next.
 **Algorithm:** none. The audit's conduct.
 
 *Provenance:* the project's decision card of 2026-12-18, 22:34.
+
+## 2026-12-19, 09:22: the third portion's adjudication (L3)
+
+**Asked:** the three choices of `records/cowork/audit_portion3/adjudication_portion3_2026_12_19.md` (P6 0 in 120,
+`p6_sample_check_portion3_2026_12_19.md`): adopt the sort; mark fields that only tests write UNCLEAR; build the
+missing L3 parts after the L2 rebuild as one fix-plan item. *Recommended: yes to all three.*
+
+**The user's words:** "as recommended" (project chat, 09:22:57).
+
+**What is ruled:** (1) the sort is adopted: A 45 (class 1, fix plan), B 49 (class 1 MISSING, the L3 build), C2 51
+(class 6, no fix while unwired; harvest), D 5 (rowed), E 12 (comment rows). (2) Fields that only tests write are
+UNCLEAR (batch 4's reading); pass 2 brings batches 1 and 5 into line. (3) The missing L3 parts are built after the
+L2 rebuild, as one fix-plan item.
+
+**Algorithm:** none. The audit's conduct and the fix plan's order.
+
+*Provenance:* the project chat of 2026-12-19, 09:22.

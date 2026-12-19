@@ -69,6 +69,11 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 - Session-start comparison values (keep this entry on one line: the landing run reads it as one line): `STATUS.md` 12,041; `DECISIONS.md` 122,453; `tools/audit/nongating_apparatus_rows.json` 178,752.
 - Their modification times: 1795856653, 1797373985, 1797374192 [unchanged 2026-12-17 07:55, `stat`].
 
+- **The third portion's blind pass is done** (`f1e0d8f821`..`74106d3ebf`; one Claude Code run, seven Opus subagents at
+  once): 1,179 rows and 42 statements, 162 findings; all seven form checks re-run on the clone, 0 problems. **P6 seed
+  `16180339`, recorded 2026-12-19 before the draw** (120 of the 1,179 row addresses, `random.Random(16180339).sample`
+  over the row list's addresses in its order).
+
 ## Next
 
 1. **Portion 3 (L3), its blind pass:** one Claude Code run, seven Opus subagents at once (rules §1 item 28): batches 1
@@ -80,4 +85,4 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Who does what
 
-1. **Now:** the user hands the third portion's blind pass (Opus, high) to Claude Code.
+1. **Now:** Claude Code runs the second pass over the third portion, one parallel run (`records/cc/instructions/cc_instruction_audit_pass2_portion3_2026_12_19.md`; the harvest is `records/cowork/audit_portion3/harvest_portion3_2026_12_19.md`). Then its adjudication, P4, sign-off.
