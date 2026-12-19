@@ -4347,3 +4347,23 @@ L2 rebuild, as one fix-plan item.
 **Algorithm:** none. The audit's conduct and the fix plan's order.
 
 *Provenance:* the project chat of 2026-12-19, 09:22.
+
+## 2026-12-19, 10:58: the second pass over the third portion (L3), and the inventory's branch scan
+
+**Asked:** the two choices of `records/cowork/audit_portion3/pass2_adjudication_portion3_2026_12_19.md` §3, the first as
+corrected in the project chat before the answer: (1) fix the inventory generator's one real bug (a plain `if` on a line that also
+holds an `else if` got no row: 2 rows, both in the third portion, none in the first two), audit those 2 rows in the P4
+run, which counts them too; loops stay outside the inventory, as its definition of a branch (`if`, `switch`, `?:`)
+says; (2) add a type for comments that name layers by an old numbering, and widen DT-26 to "tests only" claims made
+from a search of `src/` alone. *Recommended: yes to both.*
+
+**The user's words:** "as recommended" (project chat, 10:58:29).
+
+**What is ruled:** (1) `tools/audit/gen_inventory.py`'s `extract_branches` skips only the `if` an `else` precedes; the
+two rows `src/composing/analysis/joint/jointrender.cpp:81:branches:4` and `:83:branches:2` join the third portion and
+are given their verdicts and counts in its P4 run; the later portions' inventories are taken with the fixed generator.
+(2) DT-32 is added to `DEFECT_TYPES.md` and DT-26's signature widened (the note of 2026-12-19 under the table).
+
+**Algorithm:** none. The audit's instrument and catalogue.
+
+*Provenance:* the project chat of 2026-12-19, 10:58.

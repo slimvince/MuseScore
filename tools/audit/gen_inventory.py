@@ -992,9 +992,11 @@ def extract_branches(blanked, orig_lines, funcs):
     for k, bl in enumerate(blanked.split("\n")):
         ln = k + 1
         for kind, pat in BRANCH_PATTERNS:
-            for _ in pat.finditer(bl):
-                # avoid double-counting 'else if' as both else-if and if
-                if kind == "if" and re.search(r"\belse\s+if\s*\(", bl):
+            for m in pat.finditer(bl):
+                # avoid double-counting 'else if' as both else-if and if: skip only the `if` that an `else` precedes,
+                # so a plain `if` on a line that also holds an `else if` keeps its row (the fix of 2026-12-19, ruled
+                # 10:58; before it, every `if` on such a line was skipped)
+                if kind == "if" and re.search(r"\belse\s+$", bl[:m.start()]):
                     continue
                 rows.append({"line": ln, "kind": kind, "func": enclosing(funcs, ln),
                              "context": orig_lines[k].strip()[:160]})

@@ -85,4 +85,4 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Who does what
 
-1. **Now:** Claude Code runs the second pass over the third portion, one parallel run (`records/cc/instructions/cc_instruction_audit_pass2_portion3_2026_12_19.md`; the harvest is `records/cowork/audit_portion3/harvest_portion3_2026_12_19.md`). Then its adjudication, P4, sign-off.
+1. **Now:** Claude Code runs P4 over the third portion as one parallel run (`records/cc/instructions/cc_instruction_audit_p4_portion3_2026_12_19.md`), with the 2 gap rows of the 10:58 ruling. Then the sign-off of L3.
