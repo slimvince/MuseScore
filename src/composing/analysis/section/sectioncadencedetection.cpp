@@ -39,6 +39,7 @@
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/region/sparsechordrefinement.h"
+#include "composing/analysis/auditfirecounter.h"
 
 namespace cra = mu::composing::analysis::region;
 
@@ -65,7 +66,7 @@ std::vector<CadenceMarker> detectCadences(
     std::vector<CadenceMarker> markers;
 
     const size_t total = regions.size();
-    if (total == 0 || selectionCount == 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:68:branches:1", total == 0 || selectionCount == 0)) {
         return markers;
     }
 
@@ -87,8 +88,8 @@ std::vector<CadenceMarker> detectCadences(
     // whole-region copies) from analyzeSection, so hasAssertiveExposure ==
     // hasAssertiveKeyConfidence(keyModeResult) holds by construction.
     for (size_t i = 0; i + 1 < total && i < n; ++i) {
-        if (!regions[i].hasAssertiveExposure
-            || !regions[i + 1].hasAssertiveExposure) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:90:branches:1", !regions[i].hasAssertiveExposure
+            || !regions[i + 1].hasAssertiveExposure)) {
             continue;
         }
 
@@ -96,33 +97,33 @@ std::vector<CadenceMarker> detectCadences(
         const auto& b = regions[i + 1].chordResult;
 
         // Cadence requires same key / mode context.
-        if (regions[i].keyModeResult.keySignatureFifths
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:99:branches:1", regions[i].keyModeResult.keySignatureFifths
             != regions[i + 1].keyModeResult.keySignatureFifths
             || regions[i].keyModeResult.mode
-               != regions[i + 1].keyModeResult.mode) {
+               != regions[i + 1].keyModeResult.mode)) {
             continue;  // key change — not a cadence
         }
         // And different chord roots.
-        if (a.identity.rootPc == b.identity.rootPc) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:106:branches:1", a.identity.rootPc == b.identity.rootPc)) {
             continue;
         }
 
         const char* label = nullptr;
 
         // PAC: V → I (non-minor dominant) or viio → I (leading-tone diminished).
-        if (b.function.degree == 0
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:113:branches:1", b.function.degree == 0
             && ((a.function.degree == 4 && a.identity.quality != ChordQuality::Minor)
-                || (a.function.degree == 6 && a.identity.quality == ChordQuality::Diminished))) {
+                || (a.function.degree == 6 && a.identity.quality == ChordQuality::Diminished)))) {
             label = "PAC";
-        } else if (a.function.degree == 3 && b.function.degree == 0) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:117:branches:1", a.function.degree == 3 && b.function.degree == 0)) {
             label = "PC";   // Plagal: IV → I
-        } else if (a.function.degree == 4 && b.function.degree == 5
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:119:branches:1", a.function.degree == 4 && b.function.degree == 5
                    && a.identity.quality != ChordQuality::Minor
-                   && b.identity.quality == ChordQuality::Minor) {
+                   && b.identity.quality == ChordQuality::Minor)) {
             label = "DC";   // Deceptive: V → vi
         }
 
-        if (!label) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:125:branches:1", !label)) {
             continue;
         }
 
@@ -130,7 +131,7 @@ std::vector<CadenceMarker> detectCadences(
         // If that chord is in the lookahead region (outside the selection)
         // place it at the preparatory chord instead so the annotation stays
         // within the selection boundary.
-        const int writeTick = (i + 1 < n)
+        const int writeTick = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:134:branches:1", (i + 1 < n))
             ? regions[i + 1].startTick
             : regions[i].startTick;
 
@@ -139,13 +140,13 @@ std::vector<CadenceMarker> detectCadences(
 
     // ── Half cadence ────────────────────────────────────────────────────────
     // Last in-selection region is degree 4 (dominant arrival).
-    if (regions[n - 1].hasAssertiveExposure
-        && regions[n - 1].chordResult.function.degree == 4) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:142:branches:1", regions[n - 1].hasAssertiveExposure
+        && regions[n - 1].chordResult.function.degree == 4)) {
         const int hcTick = regions[n - 1].startTick;
         // Do not emit HC if another cadence label already occupies this tick.
         const bool alreadyLabelled = std::any_of(markers.begin(), markers.end(),
             [hcTick](const CadenceMarker& m) { return m.tick == hcTick; });
-        if (!alreadyLabelled) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:148:branches:1", !alreadyLabelled)) {
             markers.push_back({ hcTick, "HC" });
         }
     }
@@ -161,7 +162,7 @@ std::vector<PivotLabel> detectPivotChords(
 
     std::vector<PivotLabel> labels;
 
-    if (regions.empty() || selectionCount == 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:164:branches:1", regions.empty() || selectionCount == 0)) {
         return labels;
     }
 
@@ -184,16 +185,16 @@ std::vector<PivotLabel> detectPivotChords(
 
     for (size_t i = 0; i < total; ++i) {
         const auto& km = regions[i].keyModeResult;
-        if (!regions[i].hasAssertiveExposure) {   // stored per-arm gate (see detectCadences)
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:187:branches:1", !regions[i].hasAssertiveExposure)) {   // stored per-arm gate (see detectCadences)
             continue;
         }
-        if (prevFifths == std::numeric_limits<int>::min()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:190:branches:1", prevFifths == std::numeric_limits<int>::min())) {
             // First assertive region establishes the baseline key.
             prevFifths = km.keySignatureFifths;
             prevMode   = km.mode;
             continue;
         }
-        if (km.keySignatureFifths != prevFifths || km.mode != prevMode) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:196:branches:1", km.keySignatureFifths != prevFifths || km.mode != prevMode)) {
             // Key has changed — record the transition.
             transitions.push_back({ i, prevFifths, prevMode,
                                      km.keySignatureFifths, km.mode });
@@ -212,14 +213,14 @@ std::vector<PivotLabel> detectPivotChords(
                                           total);
         for (size_t k = tr.boundaryIdx + 1; k < searchEnd; ++k) {
             const auto& km = regions[k].keyModeResult;
-            if (regions[k].hasAssertiveExposure   // stored per-arm gate (see detectCadences)
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:215:branches:1", regions[k].hasAssertiveExposure   // stored per-arm gate (see detectCadences)
                 && km.keySignatureFifths == tr.newFifths
-                && km.mode == tr.newMode) {
+                && km.mode == tr.newMode)) {
                 confirmed = true;
                 break;
             }
         }
-        if (!confirmed) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:222:branches:1", !confirmed)) {
             continue;  // new key not confirmed — suppress pivot to avoid false positive
         }
 
@@ -236,10 +237,10 @@ std::vector<PivotLabel> detectPivotChords(
             const size_t idx = j - 1;
             const auto& prev = regions[idx].chordResult;
 
-            if (prev.function.degree < 0) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:239:branches:1", prev.function.degree < 0)) {
                 continue;  // not diatonic to outgoing key
             }
-            if (cra::diatonicDegreeForRootPc(prev.identity.rootPc, tr.newFifths, tr.newMode) < 0) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:242:branches:1", cra::diatonicDegreeForRootPc(prev.identity.rootPc, tr.newFifths, tr.newMode) < 0)) {
                 continue;  // root not in incoming scale
             }
 
@@ -255,7 +256,7 @@ std::vector<PivotLabel> detectPivotChords(
             pivotInNew.function.keyMode    = tr.newMode;
             const std::string newRoman = ChordSymbolFormatter::formatRomanNumeral(pivotInNew);
 
-            if (!oldRoman.empty() && !newRoman.empty()) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectioncadencedetection.cpp:258:branches:1", !oldRoman.empty() && !newRoman.empty())) {
                 // U+2192 RIGHT ARROW — pivot chord separator (same encoding
                 // used in the chord staff path).
                 labels.push_back({ regions[idx].startTick,

@@ -27,6 +27,7 @@
 
 #include "jointembeddedartifacts.h"   // §2 provenance constants (Decision D1 — dormancy discharged)
 #include "jointrender.h"              // the §3.2/§5.6 presentation derivations (single-sourced, Task 1)
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 
@@ -46,15 +47,15 @@ namespace mu::composing::analysis::joint {
 //     the harmonic/melodic-minor leading-tone forms the decoder resolves) -> true.
 bool recordDiatonicToKey(const LabelClass& cls)
 {
-    if (!cls.target().empty()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:49:branches:1", !cls.target().empty())) {
         return false;                                   // applied / secondary
     }
     const std::string& q = cls.quality();
-    if (q == "AugSixth" || q == "Neapolitan") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:53:branches:1", q == "AugSixth" || q == "Neapolitan")) {
         return false;                                   // chromatic predefined family
     }
     const std::string& d = cls.degreeBase();
-    if (!d.empty() && (d[0] == 'b' || d[0] == '#')) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:57:branches:1", !d.empty() && (d[0] == 'b' || d[0] == '#'))) {
         return false;                                   // chromatically-altered degree
     }
     return true;
@@ -72,17 +73,17 @@ bool recordDiatonicToKey(const LabelClass& cls)
 // the standard chord). Empty for a non-AugSixth segment; the caller only invokes it for AugSixth.
 std::string recordAugSixthSubType(const Piece& piece, int i, int j, int tonicPc)
 {
-    if (i < 0 || j <= i || j > static_cast<int>(piece.events.size())) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:75:branches:1", i < 0 || j <= i || j > static_cast<int>(piece.events.size()))) {
         return std::string();
     }
     const PcMask sounding = piece.overlapPcs(i, j);
     const int t = ((tonicPc % 12) + 12) % 12;
     const bool hasFlat3 = (sounding >> (((t + 3) % 12))) & 1u;
     const bool has2 = (sounding >> (((t + 2) % 12))) & 1u;
-    if (hasFlat3) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:82:branches:1", hasFlat3)) {
         return "German";
     }
-    if (has2) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:85:branches:1", has2)) {
         return "French";
     }
     return "Italian";
@@ -124,12 +125,12 @@ std::vector<ModalKeyRun> computeModalReading(const Piece& piece, const DecodeRes
         run.endTick = result.segments[sj - 1].endTick;
 
         const int keyTonicLof = keySignatureFifths(run.tonicPc, run.isMajor, referenceFifths)
-                                + (run.isMajor ? 0 : 3);
+                                + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:127:branches:1", run.isMajor) ? 0 : 3);
         // accumulate degree -> pcOffset -> (duration, onsetCount, notatedLofOffset) over notes ONSETTING
         // in the run span (non-anacrusis).
         std::map<int, std::map<int, ModalInflection> > acc;   // degree -> pcOffset -> cell
         for (const NoteRec& n : piece.notes) {
-            if (n.measure == 0 || n.onset < run.startTick || n.onset >= run.endTick) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:132:branches:1", n.measure == 0 || n.onset < run.startTick || n.onset >= run.endTick)) {
                 continue;
             }
             const int lofDiff = n.lof - keyTonicLof;
@@ -161,11 +162,11 @@ namespace {
 // class carries no standard factors — a chromatic AugSixth/Neapolitan whose chordFactorPcs is null).
 std::string bassFactorRole(const ChordInfo& info, std::optional<int> bassPc)
 {
-    if (!bassPc.has_value() || !info.fac.has_value()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:164:branches:1", !bassPc.has_value() || !info.fac.has_value())) {
         return std::string();
     }
     for (const ChordFactor& f : *info.fac) {
-        if (f.pc == *bassPc) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:168:branches:1", f.pc == *bassPc)) {
             return f.role;
         }
     }
@@ -182,7 +183,7 @@ NotationRecord assembleNotationRecord(const Piece& piece, const DecodeResult& re
     rec.stem = piece.stem;
 
     // §3.1 piece block ────────────────────────────────────────────────────────────────────────────
-    if (!piece.events.empty()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:185:branches:1", !piece.events.empty())) {
         rec.spanStartTick = piece.events.front().start;
         rec.spanEndTick = piece.events.back().end;
     }
@@ -198,7 +199,7 @@ NotationRecord assembleNotationRecord(const Piece& piece, const DecodeResult& re
 
     // the reference for the enharmonic key-signature spelling: the notated initial signature (0 when
     // no signature is notated — C major / A minor).
-    const int sigRef = sigFifths.has_value() ? *sigFifths : 0;
+    const int sigRef = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:201:branches:1", sigFifths.has_value()) ? *sigFifths : 0;
 
     // §3.2 committed segments + derived chord facts ───────────────────────────────────────────────
     rec.segments.reserve(result.segments.size());
@@ -218,14 +219,14 @@ NotationRecord assembleNotationRecord(const Piece& piece, const DecodeResult& re
         rs.rootPc = s.rootPc;
 
         const LabelClass* cls = vocab.find(s.classKey);
-        const LabelClass resolved = cls ? *cls : classFromKey(s.classKey);
+        const LabelClass resolved = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:221:branches:1", cls) ? *cls : classFromKey(s.classKey);
         const ChordInfo& info = cache.get(resolved, s.tonicPc, s.isMajor);
 
         // derived facts
         rs.keySignatureFifths = keySignatureFifths(s.tonicPc, s.isMajor, sigRef);
         rs.rootSpellingLof = rootSpellingLof(resolved, s.tonicPc, s.isMajor, sigRef);
         rs.memberPcs = info.mem;
-        if (info.fac.has_value()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:228:branches:1", info.fac.has_value())) {
             rs.members = *info.fac;
         }
         rs.chordSymbol = jointChordSymbol(info.root, resolved.quality());
@@ -239,18 +240,18 @@ NotationRecord assembleNotationRecord(const Piece& piece, const DecodeResult& re
             bf.eventIndex = e;
             bf.bassPc = piece.evBass[e];
             bf.role = bassFactorRole(info, piece.evBass[e]);
-            if (!bf.role.empty() && rs.rootSpellingLof.has_value() && info.root.has_value()
-                && bf.bassPc.has_value()) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:242:branches:1", !bf.role.empty() && rs.rootSpellingLof.has_value() && info.root.has_value()
+                && bf.bassPc.has_value())) {
                 bf.spellingLof = factorSpellingLof(*rs.rootSpellingLof, *info.root, *bf.bassPc);
             }
             rs.bassPerEvent.push_back(std::move(bf));
         }
         // the Roman numeral uses the FIRST event's bass role (the batch-render form, §5.6 continuity).
         const std::optional<int> firstBass =
-            (s.i >= 0 && s.i < static_cast<int>(piece.evBass.size())) ? piece.evBass[s.i] : std::nullopt;
+            mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:250:branches:1", s.i >= 0 && s.i < static_cast<int>(piece.evBass.size())) ? piece.evBass[s.i] : std::nullopt;
         rs.romanNumeral = jointRenderRn(resolved, bassFactorRole(info, firstBass), hasSeventh);
 
-        if (resolved.quality() == "AugSixth") {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationrecord.cpp:253:branches:1", resolved.quality() == "AugSixth")) {
             rs.augSixthSubType = recordAugSixthSubType(piece, s.i, s.j, s.tonicPc);
         }
 

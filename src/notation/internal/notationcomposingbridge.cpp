@@ -59,6 +59,7 @@
 #include "composing/analysis/joint/jointdecoder.h"             // ChordCache (the note-seam record arm resolves alternatives)
 #include "composing/icomposinganalysisconfiguration.h"
 #include "modularity/ioc.h"
+#include "composing/analysis/auditfirecounter.h"
 
 using namespace mu::engraving;
 using mu::notation::internal::isChordTrackStaff;
@@ -1075,12 +1076,12 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
     using mu::composing::analysis::keyModeSuffix;
     using mu::composing::analysis::PivotLabel;
 
-    if (!score || section.regions.empty() || options.writeStaves.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1078:branches:1", !score || section.regions.empty() || options.writeStaves.empty())) {
         return;
     }
-    if (!options.writeChordSymbols
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1081:branches:1", !options.writeChordSymbols
         && !options.writeRomanNumerals
-        && !options.writeNashvilleNumbers) {
+        && !options.writeNashvilleNumbers)) {
         return;
     }
 
@@ -1107,7 +1108,7 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
     // boundary markers at pivot transitions) and reused for final emission.
     // detectPivotChords is called once here instead of twice.
     std::vector<PivotLabel> allPivots;
-    if (options.writeRomanNumerals && !options.writeStaves.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1110:branches:1", options.writeRomanNumerals && !options.writeStaves.empty())) {
         allPivots = detectPivotChords(allRegions, selectionCount);
     }
 
@@ -1119,13 +1120,13 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
         const bool isMajorLike = (ka.mode == KeySigMode::Ionian
                                   || ka.mode == KeySigMode::Lydian
                                   || ka.mode == KeySigMode::Mixolydian);
-        if (!isMajorLike && !tonic.empty() && tonic[0] >= 'A' && tonic[0] <= 'Z') {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1122:branches:1", !isMajorLike && !tonic.empty() && tonic[0] >= 'A' && tonic[0] <= 'Z')) {
             tonic[0] = static_cast<char>(tonic[0] + ('a' - 'A'));
         }
-        if (ka.mode == KeySigMode::Ionian
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1125:branches:1", ka.mode == KeySigMode::Ionian
             || ka.mode == KeySigMode::Aeolian
             || ka.mode == KeySigMode::HarmonicMinor
-            || ka.mode == KeySigMode::MelodicMinor) {
+            || ka.mode == KeySigMode::MelodicMinor)) {
             return "[" + tonic + ":]";
         }
         return "[" + tonic + " " + keyModeSuffix(ka.mode) + ":]";
@@ -1140,8 +1141,8 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
         const AnalyzedRegion& region = allRegions[i];
 
         // Divergence-C minimum duration gate.
-        if (minDurationTicks > 0
-            && (region.endTick - region.startTick) < minDurationTicks) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1143:branches:1", minDurationTicks > 0
+            && (region.endTick - region.startTick) < minDurationTicks)) {
             continue;
         }
 
@@ -1151,21 +1152,21 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
         // detectPivotChords already placed a pivot label in the outgoing area
         // (the pivot communicates the transition; the bracket would be redundant).
         const int regionKeyAreaId = region.keyAreaId;
-        if (options.writeRomanNumerals
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1154:branches:1", options.writeRomanNumerals
             && regionKeyAreaId >= 0
             && regionKeyAreaId != activeKeyAreaId
             && activeKeyAreaId >= 0
-            && regionKeyAreaId < static_cast<int>(keyAreas.size())) {
+            && regionKeyAreaId < static_cast<int>(keyAreas.size()))) {
             const int prevAreaStart = keyAreas[activeKeyAreaId].startTick;
             const int newAreaStart  = keyAreas[regionKeyAreaId].startTick;
             const bool hasPivot = std::any_of(allPivots.begin(), allPivots.end(),
                 [prevAreaStart, newAreaStart](const PivotLabel& pv) {
                     return pv.tick >= prevAreaStart && pv.tick < newAreaStart;
                 });
-            if (!hasPivot && newAreaStart < options.selectionEndTick) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1165:branches:1", !hasPivot && newAreaStart < options.selectionEndTick)) {
                 const Fraction mTick = Fraction::fromTicks(newAreaStart);
                 Segment* mSeg = score->tick2segment(mTick, true, SegmentType::ChordRest);
-                if (mSeg) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1168:branches:1", mSeg)) {
                     Harmony* bh = Factory::createHarmony(mSeg);
                     bh->setTrack(options.writeStaves.front() * VOICES);
                     bh->setParent(mSeg);
@@ -1176,13 +1177,13 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
                 }
             }
         }
-        if (regionKeyAreaId >= 0) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1179:branches:1", regionKeyAreaId >= 0)) {
             activeKeyAreaId = regionKeyAreaId;
         }
 
         const Fraction rStart = Fraction::fromTicks(region.startTick);
         Segment* seg = score->tick2segment(rStart, true, SegmentType::ChordRest);
-        if (!seg || seg->tick() >= Fraction::fromTicks(region.endTick)) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1185:branches:1", !seg || seg->tick() >= Fraction::fromTicks(region.endTick))) {
             continue;
         }
 
@@ -1197,7 +1198,7 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
         mu::composing::analysis::ChordAnalysisResult annotationResult = region.chordResult;
 
         std::string symText, romanText, nashvilleText;
-        if (record) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1200:branches:1", record)) {
             // ── Record path ──
             // The Roman numeral is the record's PUBLISHED derived fact (jointRender form — §3.2 / §5.6
             // formatter continuity, #6), looked up by the region's start tick: the segment's OWN
@@ -1205,8 +1206,8 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
             // transient-key area re-contextualization does not apply — an expected inference-driven
             // difference, P6). The Roman stays a PUBLISHED FACT, not a presentation derivation.
             if (const mu::composing::analysis::joint::RecordSegment* rs =
-                    mu::composing::analysis::joint::noteView(*record, region.startTick).segment) {
-                romanText = options.writeRomanNumerals ? rs->romanNumeral : std::string();
+                    mu::composing::analysis::joint::noteView(*record, region.startTick).segment; mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1207:branches:1", static_cast<bool>(rs))) {
+                romanText = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1209:branches:1", options.writeRomanNumerals) ? rs->romanNumeral : std::string();
             }
             // The DISPLAY chord symbol is a PRESENTATION derivation (ratified D2 ruling + contract §3.3
             // amendment — display renderings are presentation, facts are published): the idiomatic,
@@ -1218,7 +1219,7 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
             // record, the display is derived here. A rootless chromatic class (rootPc < 0) renders no
             // symbol, matching the batch render's rootless "" (jointChordSymbol).
             const FormattedChordResult fmt = formatChordResultForStatusBar(score, annotationResult, perRegionFifths);
-            symText = (options.writeChordSymbols && annotationResult.identity.rootPc >= 0)
+            symText = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1222:branches:1", (options.writeChordSymbols && annotationResult.identity.rootPc >= 0))
                           ? fmt.symbol : std::string();
             // The Nashville number is a PRESENTATION derivation too (ratified §3.3 amendment — this
             // closes the P3a Nashville GAP): the shared ChordSymbolFormatter::formatNashvilleNumber
@@ -1227,7 +1228,7 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
             // formatter (#6) and NO jointRenderNashville published on the record. The applied/chromatic
             // convention ("?" for a non-diatonic degree) is the legacy formatter's own, so both arms
             // coincide on shared readings (an inference-driven decode difference is not a formatter one).
-            nashvilleText = options.writeNashvilleNumbers ? fmt.nashville : std::string();
+            nashvilleText = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1230:branches:1", options.writeNashvilleNumbers) ? fmt.nashville : std::string();
         } else {
             // ── Legacy path (unchanged behaviour): re-contextualize to the enclosing key area, then
             // format via ChordSymbolFormatter. ──
@@ -1236,15 +1237,15 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
             // area's key, not the transient local key the confidence gate suppressed.
             int romanKeyFifths = perRegionFifths;
             KeySigMode romanKeyMode = perRegionMode;
-            if (options.writeRomanNumerals
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1239:branches:1", options.writeRomanNumerals
                 && activeKeyAreaId >= 0
-                && activeKeyAreaId < static_cast<int>(keyAreas.size())) {
+                && activeKeyAreaId < static_cast<int>(keyAreas.size()))) {
                 romanKeyFifths = keyAreas[activeKeyAreaId].keyFifths;
                 romanKeyMode   = keyAreas[activeKeyAreaId].mode;
             }
 
-            if (options.writeRomanNumerals
-                && (romanKeyFifths != perRegionFifths || romanKeyMode != perRegionMode)) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1246:branches:1", options.writeRomanNumerals
+                && (romanKeyFifths != perRegionFifths || romanKeyMode != perRegionMode))) {
                 const int ionianPc = ionianTonicPcFromFifths(romanKeyFifths);
                 const int tonicPc  = (ionianPc + keyModeTonicOffset(romanKeyMode)) % 12;
                 annotationResult.function.degree
@@ -1256,25 +1257,25 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
             }
 
             const FormattedChordResult fmt = formatChordResultForStatusBar(score, annotationResult, perRegionFifths);
-            symText = options.writeChordSymbols ? fmt.symbol : "";
-            romanText = options.writeRomanNumerals ? fmt.roman : "";
-            if (options.writeRomanNumerals && romanText.empty()
+            symText = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1259:branches:1", options.writeChordSymbols) ? fmt.symbol : "";
+            romanText = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1260:branches:1", options.writeRomanNumerals) ? fmt.roman : "";
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1261:branches:1", options.writeRomanNumerals && romanText.empty()
                     && annotationResult.identity.quality == ChordQuality::Unknown
                     && annotationResult.function.degree >= 0
-                    && annotationResult.function.degree <= 6) {
+                    && annotationResult.function.degree <= 6)) {
                 auto refinedForRoman = annotationResult;
                 mu::notation::internal::forceChordTrackQualityFromKeyContext(refinedForRoman, romanKeyMode);
-                if (refinedForRoman.identity.quality != ChordQuality::Unknown) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1267:branches:1", refinedForRoman.identity.quality != ChordQuality::Unknown)) {
                     romanText = mu::composing::analysis::ChordSymbolFormatter::formatRomanNumeral(refinedForRoman);
                 }
             }
-            nashvilleText = options.writeNashvilleNumbers ? fmt.nashville : "";
+            nashvilleText = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1271:branches:1", options.writeNashvilleNumbers) ? fmt.nashville : "";
         }
 
         for (staff_idx_t si : options.writeStaves) {
             const track_idx_t track = si * VOICES;
 
-            if (!symText.empty()) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1277:branches:1", !symText.empty())) {
                 Harmony* h = Factory::createHarmony(seg);
                 h->setTrack(track);
                 h->setParent(seg);
@@ -1283,7 +1284,7 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
                 score->undoAddElement(h);
             }
 
-            if (!romanText.empty()) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1286:branches:1", !romanText.empty())) {
                 Harmony* h = Factory::createHarmony(seg);
                 h->setTrack(track);
                 h->setParent(seg);
@@ -1292,7 +1293,7 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
                 score->undoAddElement(h);
             }
 
-            if (!nashvilleText.empty()) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1295:branches:1", !nashvilleText.empty())) {
                 Harmony* h = Factory::createHarmony(seg);
                 h->setTrack(track);
                 h->setParent(seg);
@@ -1310,10 +1311,10 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
         // RECORD PATH: this NEVER fires — analyzeSectionFromRecord sets isPedalPoint = false (the
         // pedal fact SUSPENDS on the record path; it re-expresses from the voice-independent
         // ornament-class successor, OI-194, when that increment delivers).
-        if (options.writeRomanNumerals
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1313:branches:1", options.writeRomanNumerals
                 && !options.writeStaves.empty()
                 && annotationResult.identity.isPedalPoint
-                && annotationResult.identity.pedalBassPc >= 0) {
+                && annotationResult.identity.pedalBassPc >= 0)) {
             // Build a bare root-name result for the pedal bass PC.
             mu::composing::analysis::ChordAnalysisResult pedalRoot = annotationResult;
             pedalRoot.identity.rootPc  = annotationResult.identity.pedalBassPc;
@@ -1321,7 +1322,7 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
             pedalRoot.identity.quality = ChordQuality::Major;
             pedalRoot.identity.extensions = 0;
             const std::string baseName = formatChordResultForStatusBar(score, pedalRoot, perRegionFifths).symbol;
-            if (!baseName.empty()) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1324:branches:1", !baseName.empty())) {
                 const std::string pedalText = baseName + " ped.";
                 const track_idx_t pedTrack = options.writeStaves.front() * VOICES;
                 StaffText* pt = Factory::createStaffText(seg);
@@ -1341,14 +1342,14 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
     //
     // Both use the full allRegions vector (selection + lookahead) for
     // detection; writing is restricted to in-selection ticks only.
-    if (options.writeRomanNumerals && !options.writeStaves.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1344:branches:1", options.writeRomanNumerals && !options.writeStaves.empty())) {
         const track_idx_t annotateTrack = options.writeStaves.front() * VOICES;
 
         const auto cadences = detectCadences(allRegions, selectionCount);
         for (const auto& marker : cadences) {
             const Fraction mTick = Fraction::fromTicks(marker.tick);
             Segment* mSeg = score->tick2segment(mTick, true, SegmentType::ChordRest);
-            if (!mSeg) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1351:branches:1", !mSeg)) {
                 continue;
             }
             StaffText* st = Factory::createStaffText(mSeg);
@@ -1362,7 +1363,7 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
         for (const auto& pv : allPivots) {
             const Fraction pTick = Fraction::fromTicks(pv.tick);
             Segment* pSeg = score->tick2segment(pTick, true, SegmentType::ChordRest);
-            if (!pSeg) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1365:branches:1", !pSeg)) {
                 continue;
             }
             StaffText* pt = Factory::createStaffText(pSeg);
@@ -1477,7 +1478,7 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
     // Run harmonic analysis over an extended tick range when Roman numerals
     // are requested.  The lookahead regions are read-only: used for cadence
     // and pivot detection but never annotated.
-    const Fraction lookaheadEndTick = writeRomanNumerals
+    const Fraction lookaheadEndTick = mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:1481:branches:1", writeRomanNumerals)
         ? Fraction::fromTicks(endTick.ticks()
             + mu::composing::analysis::kMaxPivotLookaheadRegions
               * 4 * Constants::DIVISION)  // ~8 measures of lookahead

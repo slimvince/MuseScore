@@ -27,6 +27,7 @@
 
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/chord/keycollectionprobe.h"   // OI-168 counters (default-OFF)
+#include "composing/analysis/auditfirecounter.h"
 
 namespace kcp = mu::composing::analysis::keycollectionprobe;
 
@@ -112,7 +113,8 @@ int diatonicDegreeForRootPc(int rootPc, int keyFifths, KeySigMode keyMode)
                          + keyModeTonicOffset(keyMode)) % 12;
     const auto& scale = keyModeScaleIntervals(keyMode);
     for (size_t i = 0; i < scale.size(); ++i) {
-        if ((tonicPc + scale[i]) % 12 == rootPc) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/region/sparsechordrefinement.cpp:115:branches:1",
+                                                 (tonicPc + scale[i]) % 12 == rootPc)) {
             return static_cast<int>(i);
         }
     }

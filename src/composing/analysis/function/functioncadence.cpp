@@ -22,6 +22,7 @@
 #include "functioncadence.h"
 
 #include "functionprogression.h"   // isLicensedProgression — the §5.0 pre-dominant→dominant reuse
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis {
 
@@ -39,7 +40,7 @@ bool eventHasPc(const CadenceEvent& e, int pc) noexcept
 {
     const int target = norm(pc);
     for (const CadenceVoiceNote& n : e.notes) {
-        if (n.pc() == target) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:42:branches:1", n.pc() == target)) {
             return true;
         }
     }
@@ -55,11 +56,11 @@ bool voiceMovesFromTo(const CadenceEvent& dom, const CadenceEvent& arr,
     const int from = norm(fromPc);
     const int to = norm(toPc);
     for (const CadenceVoiceNote& nd : dom.notes) {
-        if (nd.pc() != from) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:58:branches:1", nd.pc() != from)) {
             continue;
         }
         for (const CadenceVoiceNote& na : arr.notes) {
-            if (na.voice == nd.voice && na.pc() == to) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:62:branches:1", na.voice == nd.voice && na.pc() == to)) {
                 return true;
             }
         }
@@ -81,14 +82,14 @@ bool dominantTritonePresent(const CadenceEvent& dom, int tonicPc) noexcept
 /// reuse), excluding the tonic and the dominant root themselves.
 bool isPredominant(const CadenceEvent& pred, const CadenceEvent& dom, int tonicPc) noexcept
 {
-    if (pred.rootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:84:branches:1", pred.rootPc < 0)) {
         return false;
     }
     const int r = norm(pred.rootPc - tonicPc);
-    if (r == 5 || r == 2 || r == 1 || r == 8) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:88:branches:1", r == 5 || r == 2 || r == 1 || r == 8)) {
         return true;
     }
-    if (pred.rootPc != tonicPc && pred.rootPc != dom.rootPc) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:91:branches:1", pred.rootPc != tonicPc && pred.rootPc != dom.rootPc)) {
         return isLicensedProgression({ pred.rootPc, pred.quality },
                                      { dom.rootPc, dom.quality });
     }
@@ -104,10 +105,10 @@ bool isRootPosition(const CadenceEvent& e) noexcept
 
 bool isSecondInversionTonicTriad(const CadenceEvent& e) noexcept
 {
-    if (e.quality != ChordQuality::Major && e.quality != ChordQuality::Minor) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:107:branches:1", e.quality != ChordQuality::Major && e.quality != ChordQuality::Minor)) {
         return false;
     }
-    if (e.rootPc < 0 || e.bassPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:110:branches:1", e.rootPc < 0 || e.bassPc < 0)) {
         return false;
     }
     // The bass is the chord's own fifth (a 6/4 voicing).
@@ -125,7 +126,7 @@ bool leadingToneResolves(const CadenceEvent& dom, const CadenceEvent& arr, int t
 
 bool dominantSeventhPresent(const CadenceEvent& dom) noexcept
 {
-    if (dom.rootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:128:branches:1", dom.rootPc < 0)) {
         return false;
     }
     // A minor seventh above the dominant's own root — the dominant-seventh signature.
@@ -137,7 +138,7 @@ bool isGenuineDominant(const CadenceEvent& dom, const CadenceEvent& arr, int ton
 {
     // §5.2: "a seventh OR its tritone resolving."
     // (a) a seventh — the V7's minor seventh present.
-    if (dominantSeventhPresent(dom)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:140:branches:1", dominantSeventhPresent(dom))) {
         return true;
     }
     // (b) the tritone resolving — the dominant carries 7̂ and 4̂, and across the
@@ -145,11 +146,11 @@ bool isGenuineDominant(const CadenceEvent& dom, const CadenceEvent& arr, int ton
     // (the third's mode read off the arrival triad). Admits a viio leading-tone chord
     // (its root-to-b5 tritone resolves); a plain V or I triad carries no 4̂, so no
     // tritone, and fails — the I→IV discriminator.
-    if (dominantTritonePresent(dom, tonicPc)) {
-        const int thirdPc = (arr.quality == ChordQuality::Minor) ? norm(tonicPc + 3)
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:148:branches:1", dominantTritonePresent(dom, tonicPc))) {
+        const int thirdPc = mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:149:branches:1", (arr.quality == ChordQuality::Minor)) ? norm(tonicPc + 3)
                                                                  : norm(tonicPc + 4);
-        if (leadingToneResolves(dom, arr, tonicPc)
-            && voiceMovesFromTo(dom, arr, tonicPc + 5, thirdPc)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:151:branches:1", leadingToneResolves(dom, arr, tonicPc)
+            && voiceMovesFromTo(dom, arr, tonicPc + 5, thirdPc))) {
             return true;
         }
     }
@@ -163,23 +164,29 @@ double cadenceTonicVote(const FunctionalCadence& c, const CadenceEvent& arrival,
     // cues, minus the per-type lower-confidence discount. Direction fixed; weights
     // firewall seeds. Clamped at 0.
     double v = params.wBase;
-    if (c.bassFiveToOne) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:166:branches:1", c.bassFiveToOne)) {
         v += params.wBassFiveToOne;
     }
-    if (c.leadingToneResolves) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:169:branches:1", c.leadingToneResolves)) {
         v += params.wLeadingTone;
     }
-    if (c.genuineDominant) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:172:branches:1", c.genuineDominant)) {
         v += params.wSeventh;
     }
     v += params.wMetric * arrival.metricWeight;
-    if (arrival.endsPhrase) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:176:branches:1", arrival.endsPhrase)) {
         v += params.wPhraseBoundary;
     }
-    if (arrival.isFinalBar) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:179:branches:1", arrival.isFinalBar)) {
         v += params.wFinalBar;
     }
-    switch (c.type) {
+    const auto auditSwitchValue = c.type;
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:182:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:183:branches:1", auditSwitchValue == FunctionalCadenceType::Half);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:184:branches:1", auditSwitchValue == FunctionalCadenceType::PhrygianHalf);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:187:branches:1", auditSwitchValue == FunctionalCadenceType::Plagal);
+    mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:190:branches:1", auditSwitchValue == FunctionalCadenceType::Evaded);
+    switch (auditSwitchValue) {
     case FunctionalCadenceType::Half:
     case FunctionalCadenceType::PhrygianHalf:
         v -= params.discountHalf;
@@ -193,7 +200,7 @@ double cadenceTonicVote(const FunctionalCadence& c, const CadenceEvent& arrival,
     default:
         break;
     }
-    return v < 0.0 ? 0.0 : v;
+    return mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:196:branches:1", v < 0.0) ? 0.0 : v;
 }
 
 namespace {
@@ -217,17 +224,17 @@ FunctionalCadence tryAuthentic(const std::vector<CadenceEvent>& events, size_t i
     const CadenceEvent& dom = events[i];
     const CadenceEvent& arr = events[i + 1];
 
-    if (!arr.endsPhrase) {                         // phrase gate — §5.2 candidate admission:
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:220:branches:1", !arr.endsPhrase)) {                         // phrase gate — §5.2 candidate admission:
         return makeNone();                          // the common passing I→IV is mid-phrase, rejected here
     }
-    if (isSecondInversionTonicTriad(arr)) {        // a 6/4 never registers as a tonic arrival
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:223:branches:1", isSecondInversionTonicTriad(arr))) {        // a 6/4 never registers as a tonic arrival
         return makeNone();
     }
-    if (arr.quality != ChordQuality::Major && arr.quality != ChordQuality::Minor) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:226:branches:1", arr.quality != ChordQuality::Major && arr.quality != ChordQuality::Minor)) {
         return makeNone();                          // the tonic is a stable triad
     }
     const int tonicPc = arr.rootPc;
-    if (tonicPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:230:branches:1", tonicPc < 0)) {
         return makeNone();
     }
 
@@ -236,7 +243,7 @@ FunctionalCadence tryAuthentic(const std::vector<CadenceEvent>& events, size_t i
                        && (dom.rootPc == norm(tonicPc + 7));
     const bool formViio = (dom.quality == ChordQuality::Diminished)
                           && (dom.rootPc == norm(tonicPc + 11));
-    if (!formV && !formViio) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:239:branches:1", !formV && !formViio)) {
         return makeNone();
     }
     // The leading tone RESOLVES (event) — the authentic-family gate (§5.2 amendment,
@@ -245,7 +252,7 @@ FunctionalCadence tryAuthentic(const std::vector<CadenceEvent>& events, size_t i
     // chorale phrase-end; the genuine dominant (seventh / resolving tritone) is now a
     // vote STRENGTHENER (the +wSeventh term, below), NOT an admission requirement.
     const bool ltResolves = leadingToneResolves(dom, arr, tonicPc);
-    if (!ltResolves) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:248:branches:1", !ltResolves)) {
         return makeNone();
     }
     const bool genuineDom = isGenuineDominant(dom, arr, tonicPc);
@@ -253,16 +260,16 @@ FunctionalCadence tryAuthentic(const std::vector<CadenceEvent>& events, size_t i
     // Sequence: a pre-dominant before the dominant (collapsing a cadential 6/4).
     bool sixFour = false;
     int predIdx = static_cast<int>(i) - 1;
-    if (predIdx >= 0
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:256:branches:1", predIdx >= 0
         && isSecondInversionTonicTriad(events[static_cast<size_t>(predIdx)])
         && events[static_cast<size_t>(predIdx)].rootPc == tonicPc
         && isRootPosition(dom)
-        && events[static_cast<size_t>(predIdx)].bassPc == dom.bassPc) {
+        && events[static_cast<size_t>(predIdx)].bassPc == dom.bassPc)) {
         sixFour = true;            // the 6/4 is the dominant's accented suspension
         predIdx -= 1;              // the real pre-dominant sits before the 6/4
     }
-    if (predIdx < 0
-        || !isPredominant(events[static_cast<size_t>(predIdx)], dom, tonicPc)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:264:branches:1", predIdx < 0
+        || !isPredominant(events[static_cast<size_t>(predIdx)], dom, tonicPc))) {
         return makeNone();          // §5.2 requires the pre-dominant→dominant→tonic sequence
     }
 
@@ -271,7 +278,7 @@ FunctionalCadence tryAuthentic(const std::vector<CadenceEvent>& events, size_t i
     const bool bassFiveToOne = formV && isRootPosition(dom) && isRootPosition(arr);
 
     FunctionalCadence c = makeNone();
-    c.type = bassFiveToOne ? FunctionalCadenceType::PerfectAuthentic
+    c.type = mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:274:branches:1", bassFiveToOne) ? FunctionalCadenceType::PerfectAuthentic
                            : FunctionalCadenceType::ImperfectAuthentic;
     c.approachTick = dom.startTick;
     c.arrivalTick = arr.startTick;
@@ -292,10 +299,10 @@ FunctionalCadence tryDeceptive(const std::vector<CadenceEvent>& events, size_t i
     const CadenceEvent& dom = events[i];
     const CadenceEvent& arr = events[i + 1];
 
-    if (!arr.endsPhrase) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:295:branches:1", !arr.endsPhrase)) {
         return makeNone();
     }
-    if (dom.quality != ChordQuality::Major || dom.rootPc < 0 || arr.rootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:298:branches:1", dom.quality != ChordQuality::Major || dom.rootPc < 0 || arr.rootPc < 0)) {
         return makeNone();                          // a V dominant set up to cadence
     }
     const int tonicPc = norm(dom.rootPc - 7);
@@ -306,7 +313,7 @@ FunctionalCadence tryDeceptive(const std::vector<CadenceEvent>& events, size_t i
                             && (arr.quality == ChordQuality::Minor);
     const bool bVIminorKey = (arr.rootPc == norm(tonicPc + 8))
                              && (arr.quality == ChordQuality::Major);
-    if (!viMajorKey && !bVIminorKey) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:309:branches:1", !viMajorKey && !bVIminorKey)) {
         return makeNone();
     }
 
@@ -314,17 +321,17 @@ FunctionalCadence tryDeceptive(const std::vector<CadenceEvent>& events, size_t i
     // dominant (a seventh present, or the tritone present — it resolves deceptively,
     // so presence, not resolution-to-tonic, is the test here).
     const int ltPc = norm(tonicPc + 11);
-    if (!eventHasPc(dom, ltPc)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:317:branches:1", !eventHasPc(dom, ltPc))) {
         return makeNone();
     }
-    if (!dominantSeventhPresent(dom) && !dominantTritonePresent(dom, tonicPc)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:320:branches:1", !dominantSeventhPresent(dom) && !dominantTritonePresent(dom, tonicPc))) {
         return makeNone();
     }
 
     // Sequence: a pre-dominant before the dominant.
     const int predIdx = static_cast<int>(i) - 1;
-    if (predIdx < 0
-        || !isPredominant(events[static_cast<size_t>(predIdx)], dom, tonicPc)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:326:branches:1", predIdx < 0
+        || !isPredominant(events[static_cast<size_t>(predIdx)], dom, tonicPc))) {
         return makeNone();
     }
 
@@ -349,36 +356,36 @@ FunctionalCadence tryHalf(const std::vector<CadenceEvent>& events, size_t i,
     const CadenceEvent& pred = events[i];
     const CadenceEvent& arr = events[i + 1];        // the phrase-final dominant
 
-    if (!arr.endsPhrase) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:352:branches:1", !arr.endsPhrase)) {
         return makeNone();
     }
-    if (arr.quality != ChordQuality::Major || arr.rootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:355:branches:1", arr.quality != ChordQuality::Major || arr.rootPc < 0)) {
         return makeNone();                          // the arrival is a dominant
     }
     const int tonicPc = norm(arr.rootPc - 7);
 
-    if (!isPredominant(pred, arr, tonicPc)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:360:branches:1", !isPredominant(pred, arr, tonicPc))) {
         return makeNone();                          // the sequence pre-dominant→dominant
     }
 
     // Phrygian: a first-inversion pre-dominant (iv6) whose bass is b6̂ moving to the
     // root-position dominant whose bass is 5̂, a DESCENDING SEMITONE in the bass.
     bool phrygian = false;
-    if (pred.bassPc >= 0 && arr.bassPc >= 0
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:367:branches:1", pred.bassPc >= 0 && arr.bassPc >= 0
         && pred.bassPc == norm(tonicPc + 8)
         && arr.bassPc == norm(tonicPc + 7)
-        && norm(arr.bassPc - pred.bassPc) == 11) {
+        && norm(arr.bassPc - pred.bassPc) == 11)) {
         phrygian = true;
     }
 
     FunctionalCadence c = makeNone();
-    c.type = phrygian ? FunctionalCadenceType::PhrygianHalf : FunctionalCadenceType::Half;
+    c.type = mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:375:branches:1", phrygian) ? FunctionalCadenceType::PhrygianHalf : FunctionalCadenceType::Half;
     c.approachTick = pred.startTick;
     c.arrivalTick = arr.startTick;
     c.tonicPc = tonicPc;
     // Best-effort mode: Phrygian is minor by construction; otherwise a minor
     // subdominant (iv) or a diminished supertonic (ii°) implies minor.
-    const int predDegree = (pred.rootPc >= 0) ? norm(pred.rootPc - tonicPc) : -1;
+    const int predDegree = mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:381:branches:1", (pred.rootPc >= 0)) ? norm(pred.rootPc - tonicPc) : -1;
     c.minorMode = phrygian
                   || (predDegree == 5 && pred.quality == ChordQuality::Minor)
                   || (predDegree == 2 && pred.quality == ChordQuality::Diminished);
@@ -397,23 +404,23 @@ FunctionalCadence tryPlagal(const std::vector<CadenceEvent>& events, size_t i,
     const CadenceEvent& sd = events[i];
     const CadenceEvent& arr = events[i + 1];
 
-    if (!arr.endsPhrase) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:400:branches:1", !arr.endsPhrase)) {
         return makeNone();
     }
-    if (isSecondInversionTonicTriad(arr)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:403:branches:1", isSecondInversionTonicTriad(arr))) {
         return makeNone();
     }
-    if (arr.quality != ChordQuality::Major && arr.quality != ChordQuality::Minor) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:406:branches:1", arr.quality != ChordQuality::Major && arr.quality != ChordQuality::Minor)) {
         return makeNone();                          // the tonic is a stable triad
     }
     const int tonicPc = arr.rootPc;
-    if (tonicPc < 0 || sd.rootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:410:branches:1", tonicPc < 0 || sd.rootPc < 0)) {
         return makeNone();
     }
     // The approach is a subdominant-family chord (IV/iv +5, ii +2, bVI +8) — NOT a
     // dominant — moving directly to the tonic (the pair carries no intervening chord).
     const int r = norm(sd.rootPc - tonicPc);
-    if (r != 5 && r != 2 && r != 8) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:416:branches:1", r != 5 && r != 2 && r != 8)) {
         return makeNone();
     }
 
@@ -441,25 +448,25 @@ FunctionalCadence tryEvaded(const std::vector<CadenceEvent>& events, size_t i,
     const CadenceEvent& dom = events[i];
     const CadenceEvent& arr = events[i + 1];
 
-    if (!arr.endsPhrase) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:444:branches:1", !arr.endsPhrase)) {
         return makeNone();
     }
-    if (dom.quality != ChordQuality::Major || dom.rootPc < 0 || arr.rootPc < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:447:branches:1", dom.quality != ChordQuality::Major || dom.rootPc < 0 || arr.rootPc < 0)) {
         return makeNone();
     }
     const int tonicPc = norm(dom.rootPc - 7);
 
     // Set up to cadence: the LT sounds and the dominant is genuine (present).
-    if (!eventHasPc(dom, norm(tonicPc + 11))) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:453:branches:1", !eventHasPc(dom, norm(tonicPc + 11)))) {
         return makeNone();
     }
-    if (!dominantSeventhPresent(dom) && !dominantTritonePresent(dom, tonicPc)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:456:branches:1", !dominantSeventhPresent(dom) && !dominantTritonePresent(dom, tonicPc))) {
         return makeNone();
     }
     // Sequence.
     const int predIdx = static_cast<int>(i) - 1;
-    if (predIdx < 0
-        || !isPredominant(events[static_cast<size_t>(predIdx)], dom, tonicPc)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:461:branches:1", predIdx < 0
+        || !isPredominant(events[static_cast<size_t>(predIdx)], dom, tonicPc))) {
         return makeNone();
     }
 
@@ -471,7 +478,7 @@ FunctionalCadence tryEvaded(const std::vector<CadenceEvent>& events, size_t i,
                               || (arr.rootPc == norm(tonicPc + 8));
     const bool isDominant = (arr.quality == ChordQuality::Major)
                             && (arr.rootPc == norm(tonicPc + 7));
-    if (isTonic || isSubmediant || isDominant) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:474:branches:1", isTonic || isSubmediant || isDominant)) {
         return makeNone();
     }
 
@@ -496,7 +503,7 @@ detectFunctionalCadences(const std::vector<CadenceEvent>& events,
                          const FunctionCadenceParams& params)
 {
     std::vector<FunctionalCadence> cadences;
-    if (events.size() < 2) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:499:branches:1", events.size() < 2)) {
         return cadences;
     }
 
@@ -506,19 +513,19 @@ detectFunctionalCadences(const std::vector<CadenceEvent>& events,
         // plagal and is otherwise inert): authentic → deceptive → half → plagal →
         // evaded. The first match wins.
         FunctionalCadence c = tryAuthentic(events, i, params);
-        if (c.type == FunctionalCadenceType::None) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:509:branches:1", c.type == FunctionalCadenceType::None)) {
             c = tryDeceptive(events, i, params);
         }
-        if (c.type == FunctionalCadenceType::None) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:512:branches:1", c.type == FunctionalCadenceType::None)) {
             c = tryHalf(events, i, params);
         }
-        if (c.type == FunctionalCadenceType::None) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:515:branches:1", c.type == FunctionalCadenceType::None)) {
             c = tryPlagal(events, i, params);
         }
-        if (c.type == FunctionalCadenceType::None) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:518:branches:1", c.type == FunctionalCadenceType::None)) {
             c = tryEvaded(events, i, params);
         }
-        if (c.type != FunctionalCadenceType::None) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functioncadence.cpp:521:branches:1", c.type != FunctionalCadenceType::None)) {
             cadences.push_back(c);
         }
     }

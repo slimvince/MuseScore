@@ -62,8 +62,10 @@
 #include <cstdlib>
 #include <fstream>
 #include <limits>
+#include <map>
 #include <numeric>
 #include <optional>
+#include <set>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -114,6 +116,7 @@
 #include "composing/analysis/joint/jointweights.h"            // OI-206 cost profile: selectedWeights (phase 2)
 #include "composing/analysis/joint/jointadapter.h"            // OI-206 cost profile: FittedAdapter::loadEmbedded (phase 2)
 #include "composing/analysis/joint/jointnotationrecord.h"     // OI-206 cost profile: assembleNotationRecord/computePosteriorSlice (phase 4)
+#include "composing/analysis/auditfirecounter.h"              // P4 audit (portion 3): the default-off fire counter
 #include "composing/analyzed_section.h"
 #include "composing/icomposinganalysisconfiguration.h"
 #include "composing/icomposingchordstaffconfiguration.h"
@@ -3522,6 +3525,330 @@ TEST(DualArmClassifiedCapture, DISABLED_EmitCapture)
 
     analysisCfg->setUseJointNotationRecord(false);   // explicit restore (the RAII already did per surface)
     std::cout << "[dual-arm capture] wrote " << outPath.toStdString() << std::endl;
+}
+
+// ── AuditPortion3Fire — P4 fire counts over the audit's third portion (412 branch rows) ─────────────
+// TEMPORARY audit instrument (records/cc/instructions/cc_instruction_audit_p4_portion3_2026_12_19.md):
+// added with the default-off counter composing/analysis/auditfirecounter.h and removed with it, by
+// reverting their one commit, in the same run (the OI-110 disposition). DISABLED: it never runs in the
+// ordinary suite and changes no golden. SHARDED: env AUDIT_P4_SHARD=k/K takes, in each population's list,
+// the scores whose 0-based index is k modulo K; env AUDIT_P4_OUT is the folder that receives
+// fires_<k>.csv and scores_<k>.csv. Population A = the Bach chorales (tools/dcml/bach_chorales/MS3/*.mscx,
+// sorted by name), B = kLargeCorpus. For each score: load it; with the counter OFF compute excludeStaves
+// and the event count of an uncounted buildAdapterFacts; a score over 4,000 events runs on no path
+// (run = skipped); else, with the counter ON, (1) the annotation path (a range selection from the first
+// ChordRest segment to the score's end over all staves, addHarmonicAnnotationsToSelection(score, true, true,
+// false)), (2) the status-bar path (analyzeHarmonicContextAtTick at the first ChordRest tick of the first,
+// the middle and the last measure); counter OFF; close without saving; then, on a FRESH load, (3) the chord
+// track (appendChordTrackStaffPair with the counter OFF, then populateChordTrack(score, 0, endTick,
+// trebleStaffIdx) with the counter ON), close without saving.
+// Run: AUDIT_P4_SHARD=k/K AUDIT_P4_OUT=<folder> ./pipeline_snapshot_tests.exe
+//      --gtest_also_run_disabled_tests --gtest_filter='*AuditPortion3Fire*'
+
+std::string auditCsvQuote(const std::string& s)
+{
+    std::string out = "\"";
+    for (const char c : s) {
+        if (c == '"') {
+            out += "\"\"";
+        } else {
+            out += c;
+        }
+    }
+    out += "\"";
+    return out;
+}
+
+// One CSV record (RFC 4180 quoting) -> its fields. A trailing CR is dropped.
+std::vector<std::string> auditCsvSplit(const std::string& line)
+{
+    std::vector<std::string> fields;
+    std::string cur;
+    bool inQuotes = false;
+    for (size_t i = 0; i < line.size(); ++i) {
+        const char c = line[i];
+        if (inQuotes) {
+            if (c == '"') {
+                if (i + 1 < line.size() && line[i + 1] == '"') {
+                    cur += '"';
+                    ++i;
+                } else {
+                    inQuotes = false;
+                }
+            } else {
+                cur += c;
+            }
+        } else if (c == '"') {
+            inQuotes = true;
+        } else if (c == ',') {
+            fields.push_back(cur);
+            cur.clear();
+        } else if (c != '\r') {
+            cur += c;
+        }
+    }
+    fields.push_back(cur);
+    return fields;
+}
+
+TEST(AuditPortion3Fire, DISABLED_Sweep)
+{
+    namespace audit = mu::composing::analysis::audit;
+    namespace joint = mu::composing::analysis::joint;
+    const QString root = QStringLiteral(PIPELINE_SNAPSHOT_CORPUS_ROOT);
+    constexpr size_t kEventCap = 4000;   // the large-score profile's decode cap (LARGE_PROFILE_MAX_EVENTS)
+
+    // ── the shard and the output folder, from the environment; either missing or malformed fails at once ──
+    const char* shardEnv = std::getenv("AUDIT_P4_SHARD");
+    const char* outEnv = std::getenv("AUDIT_P4_OUT");
+    ASSERT_TRUE(shardEnv != nullptr) << "AUDIT_P4_SHARD (k/K) is not set";
+    ASSERT_TRUE(outEnv != nullptr && outEnv[0] != '\0') << "AUDIT_P4_OUT (a folder) is not set";
+    int shardK = -1;
+    int shardTotal = -1;
+    {
+        const std::string s = shardEnv;
+        const size_t slash = s.find('/');
+        ASSERT_TRUE(slash != std::string::npos && slash > 0 && slash + 1 < s.size())
+            << "AUDIT_P4_SHARD is not k/K: " << s;
+        const std::string a = s.substr(0, slash);
+        const std::string b = s.substr(slash + 1);
+        ASSERT_TRUE(a.find_first_not_of("0123456789") == std::string::npos
+                    && b.find_first_not_of("0123456789") == std::string::npos)
+            << "AUDIT_P4_SHARD is not k/K: " << s;
+        shardK = std::stoi(a);
+        shardTotal = std::stoi(b);
+        ASSERT_TRUE(shardTotal >= 1 && shardK >= 0 && shardK < shardTotal) << "AUDIT_P4_SHARD out of range: " << s;
+    }
+    const QString outDir = QString::fromUtf8(outEnv);
+    std::cout << "[p4] shard " << shardK << "/" << shardTotal << " out " << outDir.toStdString() << std::endl;
+
+    // ── the settings: the defaults composingconfiguration.cpp declares, for every setting the three paths read ──
+    auto cfg = muse::modularity::globalIoc()->resolve<mu::composing::IComposingAnalysisConfiguration>("composing");
+    ASSERT_TRUE(cfg) << "IComposingAnalysisConfiguration not registered";
+    auto chordCfg = muse::modularity::globalIoc()->resolve<mu::composing::IComposingChordStaffConfiguration>("composing");
+    ASSERT_TRUE(chordCfg) << "IComposingChordStaffConfiguration not registered";
+    cfg->setUseJointNotationRecord(true);          // USE_JOINT_NOTATION_RECORD default true
+    cfg->setUseRegionalAccumulation(true);         // USE_REGIONAL_ACCUMULATION default true
+    cfg->setModeNameConfidenceThreshold(0.35);     // MODE_NAME_CONFIDENCE_THRESHOLD default 0.35
+    cfg->setMinimumDisplayDurationBeats(0.5);      // MINIMUM_DISPLAY_DURATION_BEATS default 0.5
+    cfg->setMinKeyStabilityBeats(8.0);             // MIN_KEY_STABILITY_BEATS default 8.0
+    chordCfg->setChordStaffWriteChordSymbols(true);          // CHORD_STAFF_WRITE_CHORD_SYMBOLS default true
+    chordCfg->setChordStaffFunctionNotation("roman");        // CHORD_STAFF_FUNCTION_NOTATION default "roman"
+    chordCfg->setChordStaffWriteKeyAnnotations(true);        // CHORD_STAFF_WRITE_KEY_ANNOTATIONS default true
+    chordCfg->setChordStaffHighlightNonDiatonic(true);       // CHORD_STAFF_HIGHLIGHT_NON_DIATONIC default true
+    chordCfg->setChordStaffWriteCadenceMarkers(true);        // CHORD_STAFF_WRITE_CADENCE_MARKERS default true
+    std::cout << "[p4] setting useJointNotationRecord=" << cfg->useJointNotationRecord()
+              << " useRegionalAccumulation=" << cfg->useRegionalAccumulation()
+              << " modeNameConfidenceThreshold=" << cfg->modeNameConfidenceThreshold()
+              << " minimumDisplayDurationBeats=" << cfg->minimumDisplayDurationBeats()
+              << " minKeyStabilityBeats=" << cfg->minKeyStabilityBeats()
+              << " onsetBoundaryThreshold(unset, read back)=" << cfg->onsetBoundaryThreshold()
+              << " chordStaffWriteChordSymbols=" << chordCfg->chordStaffWriteChordSymbols()
+              << " chordStaffFunctionNotation=" << chordCfg->chordStaffFunctionNotation()
+              << " chordStaffWriteKeyAnnotations=" << chordCfg->chordStaffWriteKeyAnnotations()
+              << " chordStaffHighlightNonDiatonic=" << chordCfg->chordStaffHighlightNonDiatonic()
+              << " chordStaffWriteCadenceMarkers=" << chordCfg->chordStaffWriteCadenceMarkers() << std::endl;
+
+    // ── the 412 addresses: the row list's rows of kind `branches` (read at run time) plus the two missed rows ──
+    std::vector<std::string> addresses;
+    {
+        QFile rowsFile(root + QStringLiteral("/tools/audit/specaudit/portion3_rows.csv"));
+        ASSERT_TRUE(rowsFile.open(QIODevice::ReadOnly)) << "cannot open portion3_rows.csv";
+        const std::string text = rowsFile.readAll().toStdString();
+        std::istringstream in(text);
+        std::string line;
+        ASSERT_TRUE(static_cast<bool>(std::getline(in, line)));
+        const std::vector<std::string> header = auditCsvSplit(line);
+        const auto col = [&](const std::string& name) {
+            for (size_t i = 0; i < header.size(); ++i) {
+                if (header[i] == name) {
+                    return static_cast<int>(i);
+                }
+            }
+            return -1;
+        };
+        const int cFile = col("file");
+        const int cLine = col("line");
+        const int cKind = col("kind");
+        const int cN = col("n");
+        ASSERT_TRUE(cFile >= 0 && cLine >= 0 && cKind >= 0 && cN >= 0) << "portion3_rows.csv header lacks a column";
+        const int need = std::max(std::max(cFile, cLine), std::max(cKind, cN));
+        while (std::getline(in, line)) {
+            if (line.empty() || line == "\r") {
+                continue;
+            }
+            const std::vector<std::string> f = auditCsvSplit(line);
+            ASSERT_GT(static_cast<int>(f.size()), need) << "short row in portion3_rows.csv: " << line;
+            if (f[cKind] != "branches") {
+                continue;
+            }
+            addresses.push_back(f[cFile] + ":" + f[cLine] + ":branches:" + f[cN]);
+        }
+    }
+    const size_t rowListRows = addresses.size();
+    // the two rows the inventory missed (a plain `if` on a line that also holds an `else if`)
+    addresses.push_back("src/composing/analysis/joint/jointrender.cpp:81:branches:4");
+    addresses.push_back("src/composing/analysis/joint/jointrender.cpp:83:branches:2");
+    std::cout << "[p4] branch rows read: " << rowListRows << " + 2 missed = " << addresses.size() << std::endl;
+    ASSERT_FALSE(addresses.empty());
+
+    // ── the two populations, each in its list's order; this shard takes the indices k modulo K ──
+    struct AuditScore {
+        std::string population;
+        QString absPath;
+        std::string name;
+    };
+    std::vector<AuditScore> scores;
+    {
+        int idx = 0;
+        const QDir chorales(root + QStringLiteral("/tools/dcml/bach_chorales/MS3"));
+        const QStringList files = chorales.entryList({ QStringLiteral("*.mscx") }, QDir::Files, QDir::Name);
+        for (const QString& f : files) {
+            if (idx++ % shardTotal == shardK) {
+                scores.push_back({ "A", chorales.absoluteFilePath(f), f.toStdString() });
+            }
+        }
+        idx = 0;
+        for (const LargeScore& ls : kLargeCorpus) {
+            if (idx++ % shardTotal == shardK) {
+                const QString rel = QString::fromUtf8(ls.relPath);
+                scores.push_back({ "B", root + QLatin1Char('/') + rel, QFileInfo(rel).fileName().toStdString() });
+            }
+        }
+    }
+
+    std::ostringstream scoresCsv;
+    scoresCsv << "population,score,events,run,note\n";
+    std::map<std::string, std::map<std::string, audit::FireCount> > perPopulation;
+
+    audit::setEnabled(false);
+    const auto sweepStart = std::chrono::steady_clock::now();
+    for (const std::string pop : { std::string("A"), std::string("B") }) {
+        audit::reset();
+        for (const AuditScore& s : scores) {
+            if (s.population != pop) {
+                continue;
+            }
+            std::cout << "[p4] " << pop << " " << s.name << std::flush;
+            const auto scoreStart = std::chrono::steady_clock::now();
+            MasterScore* score = ScoreRW::readScore(muse::String::fromQString(s.absPath), /*isAbsolutePath=*/true);
+            if (!score) {
+                scoresCsv << auditCsvQuote(pop) << ',' << auditCsvQuote(s.name) << ",," << auditCsvQuote("load-failed")
+                          << ',' << auditCsvQuote("ScoreRW::readScore returned null") << '\n';
+                std::cout << " LOAD-FAILED" << std::endl;
+                continue;
+            }
+
+            // counter OFF: the exclude set and the uncounted event count (decides the cap, fills scores.csv)
+            const std::set<size_t> excludeStaves = mu::notation::chordTrackExcludeStaves(score);
+            const size_t events = joint::buildAdapterFacts(score, std::string(), excludeStaves).piece.events.size();
+
+            std::string run = "full";
+            std::string note;
+            if (events > kEventCap) {
+                run = "skipped";
+                note = "events " + std::to_string(events) + " exceed the 4000-event cap: every path decodes the whole score";
+                delete score;
+            } else {
+                Segment* startSeg = score->firstSegment(SegmentType::ChordRest);
+                if (!startSeg || score->nstaves() == 0) {
+                    note = "no ChordRest segment or no staff: nothing run";
+                    delete score;
+                } else {
+                    // (1) the annotation path: a range selection to the end of the score over all staves
+                    score->selection().setRange(startSeg, nullptr, /*staffStart=*/0, /*staffEnd=*/score->nstaves());
+                    if (!score->selection().isRange()) {
+                        note = "range selection not made: annotation not run";
+                    }
+                    audit::setEnabled(true);
+                    if (score->selection().isRange()) {
+                        mu::notation::addHarmonicAnnotationsToSelection(score, /*writeChordSymbols=*/true,
+                                                                         /*writeRomanNumerals=*/true,
+                                                                         /*writeNashvilleNumbers=*/false);
+                    }
+                    // (2) the status-bar path: the first ChordRest tick of the first, the middle and the last measure
+                    std::vector<Measure*> measures;
+                    for (Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {
+                        measures.push_back(m);
+                    }
+                    if (!measures.empty()) {
+                        const size_t middle = (measures.size() + 1) / 2 - 1;   // the (n+1)/2-th measure, 0-based
+                        for (const size_t mi : { size_t(0), middle, measures.size() - 1 }) {
+                            const Segment* cs = measures[mi]->first(SegmentType::ChordRest);
+                            if (!cs) {
+                                note += (note.empty() ? "" : "; ") + std::string("measure index ")
+                                        + std::to_string(mi) + " has no ChordRest segment: status-bar call skipped";
+                                continue;
+                            }
+                            const mu::notation::NoteHarmonicContext ctx = mu::notation::analyzeHarmonicContextAtTick(score, cs->tick());
+                            (void)ctx;
+                        }
+                    }
+                    audit::setEnabled(false);
+                    delete score;
+
+                    // (3) the chord track, on a fresh load (it adds staves and writes to the score)
+                    MasterScore* fresh = ScoreRW::readScore(muse::String::fromQString(s.absPath), /*isAbsolutePath=*/true);
+                    if (!fresh) {
+                        note += (note.empty() ? "" : "; ") + std::string("fresh load for the chord track returned null");
+                    } else {
+                        const staff_idx_t trebleStaffIdx = appendChordTrackStaffPair(fresh);   // counter OFF
+                        audit::setEnabled(true);
+                        fresh->startCmd(muse::TranslatableString::untranslatable("audit P4 portion 3 chord track"));
+                        mu::notation::populateChordTrack(fresh, Fraction(0, 1), fresh->endTick(), trebleStaffIdx);
+                        fresh->endCmd();
+                        audit::setEnabled(false);
+                        delete fresh;
+                    }
+                }
+            }
+            audit::setEnabled(false);
+
+            const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::steady_clock::now() - scoreStart).count();
+            scoresCsv << auditCsvQuote(pop) << ',' << auditCsvQuote(s.name) << ',' << events << ','
+                      << auditCsvQuote(run) << ',' << auditCsvQuote(note) << '\n';
+            std::cout << " events=" << events << " run=" << run << " ms=" << ms
+                      << (note.empty() ? "" : " note=" + note) << std::endl;
+        }
+        perPopulation[pop] = audit::readCounts();
+    }
+    std::cout << "[p4] sweep seconds: " << std::chrono::duration_cast<std::chrono::seconds>(
+        std::chrono::steady_clock::now() - sweepStart).count() << std::endl;
+
+    // an id counted that is not one of the 412 rows would be a wrap error: report it
+    for (const auto& pp : perPopulation) {
+        for (const auto& kv : pp.second) {
+            EXPECT_NE(std::find(addresses.begin(), addresses.end(), kv.first), addresses.end())
+                << "counted id is not a branch row: " << kv.first;
+        }
+    }
+
+    std::ostringstream firesCsv;
+    firesCsv << "address,population,evaluated,true_count,false_count\n";
+    for (const std::string& ad : addresses) {
+        for (const std::string pop : { std::string("A"), std::string("B") }) {
+            audit::FireCount c;
+            const auto& counts = perPopulation[pop];
+            const auto it = counts.find(ad);
+            if (it != counts.end()) {
+                c = it->second;
+            }
+            firesCsv << auditCsvQuote(ad) << ',' << auditCsvQuote(pop) << ',' << (c.trueCount + c.falseCount) << ','
+                     << c.trueCount << ',' << c.falseCount << '\n';
+        }
+    }
+
+    QDir().mkpath(outDir);
+    const auto writeOut = [&](const QString& name, const std::string& bytes) {
+        QFile out(outDir + QLatin1Char('/') + name);
+        ASSERT_TRUE(out.open(QIODevice::WriteOnly | QIODevice::Truncate)) << out.errorString().toStdString();
+        ASSERT_EQ(out.write(bytes.data(), static_cast<qint64>(bytes.size())), static_cast<qint64>(bytes.size()));
+        out.close();
+        std::cout << "[p4] wrote " << (outDir + QLatin1Char('/') + name).toStdString() << std::endl;
+    };
+    writeOut(QStringLiteral("fires_%1.csv").arg(shardK), firesCsv.str());
+    writeOut(QStringLiteral("scores_%1.csv").arg(shardK), scoresCsv.str());
 }
 
 } // namespace

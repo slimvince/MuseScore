@@ -27,6 +27,7 @@
 #include <set>
 
 #include "jointprimitives.h"   // pcKeyName (the module's one pc->spelling source, #6)
+#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 
@@ -48,7 +49,7 @@ std::string jointOursQuality(const std::string& quality)
 // when the class has no defined root (a chromatic class chordFactorPcs leaves rootless).
 std::string jointChordSymbol(std::optional<int> rootPc, const std::string& quality)
 {
-    if (!rootPc.has_value()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:51:branches:1", !rootPc.has_value())) {
         return std::string();
     }
     return pcKeyName(*rootPc) + quality;
@@ -63,27 +64,27 @@ std::string jointRenderRn(const LabelClass& cls, const std::string& bassRole, bo
     };
     const std::string q = cls.quality();
     std::string d = cls.degreeBase();
-    if (kMajorColor.find(q) == kMajorColor.end()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:66:branches:1", kMajorColor.find(q) == kMajorColor.end())) {
         for (char& c : d) {
             c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
         }
     }
     std::string sig;
-    if (q == "Dim" || q == "Dim7") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:72:branches:1", q == "Dim" || q == "Dim7")) {
         sig = "o";
-    } else if (q == "HalfDim" || q == "HalfDim7") {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:74:branches:1", q == "HalfDim" || q == "HalfDim7")) {
         sig = "\xC3\xB8";                         // U+00F8 LATIN SMALL LETTER O WITH STROKE (ø), UTF-8
-    } else if (q == "Aug" || q == "Aug7" || q == "AugMaj7") {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:76:branches:1", q == "Aug" || q == "Aug7" || q == "AugMaj7")) {
         sig = "+";
     }
     std::string fig;                             // _FIG_SEVENTH / _FIG_TRIAD; "" when bass role unknown
-    if (hasSeventh) {
-        if (bassRole == "root") { fig = "7"; } else if (bassRole == "third") { fig = "6/5"; } else if (bassRole == "fifth") { fig = "4/3"; } else if (bassRole == "seventh") { fig = "4/2"; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:80:branches:1", hasSeventh)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:81:branches:4", bassRole == "root")) { fig = "7"; } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:81:branches:1", bassRole == "third")) { fig = "6/5"; } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:81:branches:2", bassRole == "fifth")) { fig = "4/3"; } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:81:branches:3", bassRole == "seventh")) { fig = "4/2"; }
     } else {
-        if (bassRole == "third") { fig = "6"; } else if (bassRole == "fifth") { fig = "6/4"; }
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:83:branches:2", bassRole == "third")) { fig = "6"; } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:83:branches:1", bassRole == "fifth")) { fig = "6/4"; }
         // "root" -> "" (root-position triad); unknown -> ""
     }
-    const std::string tgt = cls.target().empty() ? std::string() : ("/" + cls.target());
+    const std::string tgt = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:86:branches:1", cls.target().empty()) ? std::string() : ("/" + cls.target());
     return d + sig + fig + tgt;
 }
 
