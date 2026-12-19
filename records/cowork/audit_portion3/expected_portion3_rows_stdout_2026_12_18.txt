@@ -1,0 +1,6 @@
+third portion: rows 1179 (A-L3 918, A-mixed 0, gap 20, outside 155, from-P2 41, also-L3 45); dropped as not members 0
+  files 33, units 59
+  by kind: branches 410, crosslayer 42, decls 44, fields 209, functions 118, literals 352, unit 4
+  by batch: 1: 295, 2: 203, 3: 182, 4: 139, 5: 103, 6: 257
+  outside units 2; second-portion rows kept in L2 by the ruling of 12:31: 9
+reconciliation: ok
