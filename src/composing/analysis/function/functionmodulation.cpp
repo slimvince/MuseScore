@@ -21,8 +21,6 @@
  */
 #include "functionmodulation.h"
 
-#include "composing/analysis/auditfirecounter.h"
-
 namespace mu::composing::analysis {
 
 std::vector<ModulationDecision>
@@ -52,9 +50,8 @@ decideTonicizationVsModulation(const ModulationDetectionResult& detected,
         int confirming = 0;
         double cadentialWeight = 0.0;
         for (const FunctionalCadence& c : cadences) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionmodulation.cpp:53:branches:1",
-                                                     c.tonicPc == span.tonicPc && c.minorMode == span.minorMode
-                                                     && c.arrivalTick >= span.startTick && c.arrivalTick < span.endTick)) {
+            if (c.tonicPc == span.tonicPc && c.minorMode == span.minorMode
+                && c.arrivalTick >= span.startTick && c.arrivalTick < span.endTick) {
                 ++confirming;
                 cadentialWeight += c.tonicVote;
             }
@@ -66,21 +63,18 @@ decideTonicizationVsModulation(const ModulationDetectionResult& detected,
         // §5.3 (b) — the candidate area's DURATION (the spec's persistence quantity),
         // in the fixed whole-note time unit. Duration TRADES OFF against cadential
         // weight against the single change-cost (no standalone duration gate).
-        const int durTicks = mu::composing::analysis::audit::fire("src/composing/analysis/function/functionmodulation.cpp:66:branches:1",
-                                                                  span.endTick > span.startTick) ? (span.endTick - span.startTick) : 0;
+        const int durTicks = (span.endTick > span.startTick) ? (span.endTick - span.startTick) : 0;
         d.durationWholeNotes = static_cast<double>(durTicks) / kTicksPerWholeNote;
 
         // §5.3 — the function-gated notated-spelling key signal (soft; one input to b).
-        d.spellingSupport = mu::composing::analysis::audit::fire("src/composing/analysis/function/functionmodulation.cpp:70:branches:1",
-                                                                 s < spellingSupport.size()) ? spellingSupport[s] : false;
+        d.spellingSupport = (s < spellingSupport.size()) ? spellingSupport[s] : false;
 
         // §5.3 (b) — the persistence evidence vs the change-cost (the hysteresis). The
         // direction is fixed: every term is non-negative (more never lowers the
         // evidence); the magnitudes are firewall seeds.
         d.persistenceEvidence = params.wDuration * d.durationWholeNotes
                                 + params.wCadentialWeight * d.cadentialWeight
-                                + params.wSpelling * (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionmodulation.cpp:77:branches:1",
-                                                                                       d.spellingSupport) ? 1.0 : 0.0);
+                                + params.wSpelling * (d.spellingSupport ? 1.0 : 0.0);
         d.changeCost = params.baseChangeCost;
 
         // The §5.3 verdict: a MODULATION iff it is NOT the home key, a cadence confirms
@@ -122,8 +116,7 @@ modulationRecompute(const ModulationDecision& modulation,
     ModulationRecomputeResult result;
 
     // No modulation ⇒ no override fires (the home key holds — §5.3 default).
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionmodulation.cpp:119:branches:1",
-                                             !modulation.isModulation)) {
+    if (!modulation.isModulation) {
         return result;
     }
 
@@ -142,7 +135,7 @@ modulationRecompute(const ModulationDecision& modulation,
     // (baseBar/confidenceScale) are Stage-5 CALIBRATION items (contract §6 C1/C2), not set here.
     const bool fired = closure.tryOverride(keyDecisionId, homeKeyConfidence,
                                            modulation.cadentialWeight, params.override);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionmodulation.cpp:138:branches:1", !fired)) {
+    if (!fired) {
         return result;   // the contradiction is not decisive — the confident home key holds
     }
 
@@ -157,8 +150,7 @@ modulationRecompute(const ModulationDecision& modulation,
     result.slicesReread = closure.forwardRecompute(
         firstSlice, lastSlice,
         [&](int sliceId) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/functionmodulation.cpp:153:branches:1",
-                                                     static_cast<bool>(reread))) {
+            if (reread) {
                 reread(sliceId, modulation.tonicPc, modulation.minorMode);
             }
         });

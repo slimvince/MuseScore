@@ -45,7 +45,6 @@
 #include "composing/analysis/joint/jointprimitives.h"              // frameworkAndRoot / rootSpellingLof / Framework
 #include "composing/analysis/joint/jointrender.h"                  // jointOursQuality
 #include "composing/analysis/joint/labelclass.h"                   // classFromKey / LabelClass
-#include "composing/analysis/auditfirecounter.h"
 
 namespace ebr = mu::composing::analysis::engravingbridge;
 
@@ -192,7 +191,7 @@ std::vector<ChordAnalysisResult> recordAlternatives(const joint::RecordSegment& 
     const joint::PosteriorAxis& ax = slice->chordAxis;
     // every candidate reads the SAME committed sounding bass (the notes do not change with the reading)
     const std::optional<int> bassPc =
-        mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:194:branches:1", seg.bassPerEvent.empty()) ? std::nullopt : seg.bassPerEvent.front().bassPc;
+        seg.bassPerEvent.empty() ? std::nullopt : seg.bassPerEvent.front().bassPc;
 
     alts.reserve(ax.labels.size());
     for (size_t k = 0; k < ax.labels.size(); ++k) {
@@ -206,7 +205,7 @@ std::vector<ChordAnalysisResult> recordAlternatives(const joint::RecordSegment& 
         alt.identity.score = ax.scores[k];
         alt.identity.rootPc = info.root.value_or(-1);    // same root convention as the decoder/slice
         const std::optional<int> lof = joint::rootSpellingLof(cls, seg.tonicPc, seg.isMajor, referenceFifths);
-        alt.identity.rootTpc = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:208:branches:1", lof.has_value()) ? *lof + kTpcC : -1;
+        alt.identity.rootTpc = lof.has_value() ? *lof + kTpcC : -1;
         alt.identity.bassPc = bassPc.value_or(alt.identity.rootPc);
         alt.identity.quality = qualityFromOursString(joint::jointOursQuality(cls.quality()));
         alt.identity.extensions = seventhExtensionFromJointQuality(cls.quality());   // carry seventh-ness (as the committed reading)
@@ -240,18 +239,18 @@ ChordAnalysisResult chordResultFromRecordSegment(const joint::RecordSegment& seg
     ChordIdentity& id = res.identity;
     id.score = committedContentScore;
     id.rootPc = seg.rootPc.value_or(-1);
-    id.rootTpc = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:242:branches:1", seg.rootSpellingLof.has_value()) ? *seg.rootSpellingLof + kTpcC : -1;
+    id.rootTpc = seg.rootSpellingLof.has_value() ? *seg.rootSpellingLof + kTpcC : -1;
 
     // bass: the FIRST event's sounding bass (evBass[i]; the batch-render form), which the record
     // publishes as bassPerEvent.front(). The bass is a property of the sounding notes, not the class.
     std::optional<int> bassPc;
     std::optional<int> bassLof;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:248:branches:1", !seg.bassPerEvent.empty())) {
+    if (!seg.bassPerEvent.empty()) {
         bassPc = seg.bassPerEvent.front().bassPc;
         bassLof = seg.bassPerEvent.front().spellingLof;
     }
     id.bassPc = bassPc.value_or(id.rootPc);              // fall back to the root when the event is empty
-    id.bassTpc = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:253:branches:1", bassLof.has_value()) ? *bassLof + kTpcC : -1;
+    id.bassTpc = bassLof.has_value() ? *bassLof + kTpcC : -1;
     id.quality = qualityFromOursString(joint::jointOursQuality(seg.quality));
     id.extensions = seventhExtensionFromJointQuality(seg.quality);   // the named carriage: seventh-ness
     // id.isPedalPoint stays false — the pedal-point class suspends on the record path (the P1 ruling,
@@ -299,8 +298,8 @@ AnalyzedRegion regionFromRecordSegment(const joint::RecordSegment& seg, const jo
     // the SAME gap — 2 (assertive) iff hasAssertiveExposure, 1 (tentative) iff gap >= the tentative
     // constant, else 0. A null gap -> 0 (no exposure). NEVER compares the nats gap to the legacy
     // 0.5/0.8 literals (amendment 1).
-    r.keyExposureBucket = mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:302:branches:1", gap.has_value())
-        ? (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:302:branches:2", *gap >= kAssertiveKeyExposureGap) ? 2 : (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionrecordadapter.cpp:302:branches:3", *gap >= kTentativeKeyExposureGap) ? 1 : 0))
+    r.keyExposureBucket = gap.has_value()
+        ? (*gap >= kAssertiveKeyExposureGap ? 2 : (*gap >= kTentativeKeyExposureGap ? 1 : 0))
         : 0;
 
     // alternatives: the §3.3 chord-axis slice, content-score ranked, committed dropped.

@@ -29,7 +29,6 @@
 #include <unordered_map>
 
 #include "composing/analysis/chord/analysisutils.h"   // normalizePc (the sanctioned pitch leaf)
-#include "composing/analysis/auditfirecounter.h"
 
 namespace mu::composing::analysis::joint {
 using mu::composing::analysis::normalizePc;
@@ -310,18 +309,7 @@ const std::array<std::array<int, 2>, 12> kSigOpts = { {
 // 0->0, m3 3->-3, M3 4->+4, d5 6->-6, P5 7->+1, A5 8->+8, d7 9->-9, m7 10->-2, M7 11->+5.
 int intervalLof(int semis, bool& ok)
 {
-    const auto auditSwitchValue = ((semis % 12) + 12) % 12;
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:312:branches:1", true);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:313:branches:1", auditSwitchValue == 0);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:314:branches:1", auditSwitchValue == 3);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:315:branches:1", auditSwitchValue == 4);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:316:branches:1", auditSwitchValue == 6);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:317:branches:1", auditSwitchValue == 7);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:318:branches:1", auditSwitchValue == 8);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:319:branches:1", auditSwitchValue == 9);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:320:branches:1", auditSwitchValue == 10);
-    mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:321:branches:1", auditSwitchValue == 11);
-    switch (auditSwitchValue) {
+    switch (((semis % 12) + 12) % 12) {
     case 0:  ok = true; return 0;
     case 3:  ok = true; return -3;
     case 4:  ok = true; return 4;
@@ -341,11 +329,11 @@ int intervalLof(int semis, bool& ok)
 // jointprimitives.chordRoot's semitone override — so the leading-tone dim spells its raised root.
 int degreeLofOffset(int num, int acc, bool isMajor, const std::string& quality)
 {
-    int base = (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:332:branches:1", isMajor) ? kMajorLof : kMinorLof)[num - 1];
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:333:branches:1", !isMajor && acc == 0 && isDimQuality(quality))) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:334:branches:1", num == 7)) {
+    int base = (isMajor ? kMajorLof : kMinorLof)[num - 1];
+    if (!isMajor && acc == 0 && isDimQuality(quality)) {
+        if (num == 7) {
             base = 5;   // raised leading tone
-        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:336:branches:1", num == 6)) {
+        } else if (num == 6) {
             base = 3;   // raised submediant
         }
     }
@@ -357,9 +345,9 @@ int degreeLofOffset(int num, int acc, bool isMajor, const std::string& quality)
 // fwTonic pc). `cls` must be framework-valid (the caller gates on frameworkAndRoot).
 int frameworkTonicLof(const LabelClass& cls, int tonicPc, bool isMajor, int referenceFifths)
 {
-    const int keyTonicLof = keySignatureFifths(tonicPc, isMajor, referenceFifths) + (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:348:branches:1", isMajor) ? 0 : 3);
+    const int keyTonicLof = keySignatureFifths(tonicPc, isMajor, referenceFifths) + (isMajor ? 0 : 3);
     const std::string& target = cls.target();
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:350:branches:1", target.empty())) {
+    if (target.empty()) {
         return keyTonicLof;
     }
     // Parse the applied target exactly as frameworkAndRoot: strip leading b/#, UPPERCASE the Roman
@@ -374,14 +362,14 @@ int frameworkTonicLof(const LabelClass& cls, int tonicPc, bool isMajor, int refe
         c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
     }
     const int tnum = degreeNum(tbaseUpper);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:365:branches:1", tnum < 0)) {
+    if (tnum < 0) {
         return keyTonicLof;   // unreachable when framework-valid; defensive
     }
     int tacc = 0;
     for (char c : target) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:370:branches:1", c == '#')) {
+        if (c == '#') {
             ++tacc;
-        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:372:branches:1", c == 'b')) {
+        } else if (c == 'b') {
             --tacc;
         }
     }
@@ -391,31 +379,31 @@ int frameworkTonicLof(const LabelClass& cls, int tonicPc, bool isMajor, int refe
 
 int keySignatureFifths(int tonicPc, bool isMajor, int referenceFifths)
 {
-    const int ionianPc = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:382:branches:1", isMajor) ? normalizePc(tonicPc) : normalizePc(tonicPc + 3);   // minor -> relative major
+    const int ionianPc = isMajor ? normalizePc(tonicPc) : normalizePc(tonicPc + 3);   // minor -> relative major
     const std::array<int, 2>& o = kSigOpts[static_cast<size_t>(ionianPc)];
     const int d0 = o[0] - referenceFifths, d1 = o[1] - referenceFifths;
-    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:385:branches:1", std::abs(d0) <= std::abs(d1)) ? o[0] : o[1];
+    return (std::abs(d0) <= std::abs(d1)) ? o[0] : o[1];
 }
 
 std::optional<int> rootSpellingLof(const LabelClass& cls, int tonicPc, bool isMajor, int referenceFifths)
 {
     const Framework fr = frameworkAndRoot(cls, tonicPc, isMajor);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:391:branches:1", !fr.valid)) {
+    if (!fr.valid) {
         return std::nullopt;
     }
     const int fwLof = frameworkTonicLof(cls, tonicPc, isMajor, referenceFifths);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:395:branches:1", !fr.hasRoot)) {                         // a chromatic class (AugSixth / Neapolitan)
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:396:branches:1", cls.quality() == "Neapolitan")) {
+    if (!fr.hasRoot) {                         // a chromatic class (AugSixth / Neapolitan)
+        if (cls.quality() == "Neapolitan") {
             return fwLof - 5;                  // ♭2 spelling (Db in C)
         }
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:399:branches:1", cls.quality() == "AugSixth")) {
+        if (cls.quality() == "AugSixth") {
             return fwLof;                      // the chromatic "root" is the framework tonic (1̂)
         }
         return std::nullopt;
     }
     int num = -1, acc = 0;
     splitDegree(cls.degreeBase(), num, acc);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:406:branches:1", num < 0)) {
+    if (num < 0) {
         return std::nullopt;
     }
     return fwLof + degreeLofOffset(num, acc, fr.fwMajor, cls.quality());
@@ -425,7 +413,7 @@ std::optional<int> factorSpellingLof(int rootLof, int rootPc, int factorPc)
 {
     bool ok = false;
     const int iv = intervalLof(factorPc - rootPc, ok);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointprimitives.cpp:416:branches:1", !ok)) {
+    if (!ok) {
         return std::nullopt;
     }
     return rootLof + iv;

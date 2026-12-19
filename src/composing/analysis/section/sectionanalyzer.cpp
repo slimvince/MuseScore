@@ -55,7 +55,6 @@
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/region/sparsechordrefinement.h"
 #include "composing/analysis/section/jointkeydecision.h"   // J-key-iii wiring flag
-#include "composing/analysis/auditfirecounter.h"
 
 namespace ebr = mu::composing::analysis::engravingbridge;
 namespace cra = mu::composing::analysis::region;
@@ -800,9 +799,8 @@ void groupKeyAreas(std::vector<mu::composing::analysis::AnalyzedRegion>& regions
             && (keyAreas.back().keyFifths != regionFifths
                 || keyAreas.back().mode != regionMode);
 
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionanalyzer.cpp:802:branches:1",
-                                                 keyAreas.empty()
-                                                 || (diverges && region.hasAssertiveExposure))) {
+        if (keyAreas.empty()
+            || (diverges && region.hasAssertiveExposure)) {
             KeyArea area;
             area.startTick  = region.startTick;
             area.endTick    = region.endTick;
@@ -813,8 +811,7 @@ void groupKeyAreas(std::vector<mu::composing::analysis::AnalyzedRegion>& regions
         } else {
             KeyArea& back = keyAreas.back();
             back.endTick = region.endTick;
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/section/sectionanalyzer.cpp:814:branches:1",
-                                                     regionConfidence > back.confidence)) {
+            if (regionConfidence > back.confidence) {
                 back.confidence = regionConfidence;
             }
         }

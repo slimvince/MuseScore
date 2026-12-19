@@ -33,8 +33,6 @@
 #include "serialization/json.h"
 #include "types/bytearray.h"
 
-#include "composing/analysis/auditfirecounter.h"
-
 namespace mu::composing::analysis::joint {
 namespace {
 constexpr double NEG_INF = -std::numeric_limits<double>::infinity();
@@ -189,16 +187,16 @@ PcMask Piece::approachWindowPcs(int i) const
 int chromaticRootPc(const LabelClass& cls, int tonic, bool isMajor)
 {
     const Framework fr = frameworkAndRoot(cls, tonic, isMajor);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:190:branches:1", !fr.valid)) {
+    if (!fr.valid) {
         return -1;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:193:branches:1", fr.hasRoot)) {
+    if (fr.hasRoot) {
         return fr.root;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:196:branches:1", cls.quality() == "AugSixth")) {
+    if (cls.quality() == "AugSixth") {
         return fr.fwTonic;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:199:branches:1", cls.quality() == "Neapolitan")) {
+    if (cls.quality() == "Neapolitan") {
         return normalizePc(fr.fwTonic + 1);
     }
     return -1;
@@ -214,11 +212,11 @@ const ChordInfo& ChordCache::get(const LabelClass& cls, int tonic, bool isMajor)
     ChordInfo info;
     info.mem = memberPcs(cls, tonic, isMajor);
     info.fac = chordFactorPcs(cls, tonic, isMajor);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:215:branches:1", info.fac.has_value())) {
+    if (info.fac.has_value()) {
         info.root = (*info.fac)[0].pc;
     } else {
         const int r = chromaticRootPc(cls, tonic, isMajor);
-        info.root = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:219:branches:1", r >= 0) ? std::optional<int>(r) : std::nullopt;
+        info.root = (r >= 0) ? std::optional<int>(r) : std::nullopt;
     }
     return m_cache.emplace(key, std::move(info)).first->second;
 }

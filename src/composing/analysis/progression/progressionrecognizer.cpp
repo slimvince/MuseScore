@@ -23,8 +23,6 @@
 
 #include <algorithm>
 
-#include "composing/analysis/auditfirecounter.h"
-
 namespace mu::composing::analysis::progression {
 
 // ── §0 idiom indexing + the max-over-IdiomSet rule ─────────────────────────────
@@ -33,7 +31,7 @@ std::size_t idiomIndex(Idiom idiom)
 {
     const uint8_t bit = static_cast<uint8_t>(idiom);
     for (std::size_t i = 0; i < kIdiomCount; ++i) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:34:branches:1", bit == (1u << i))) {
+        if (bit == (1u << i)) {
             return i;
         }
     }
@@ -45,14 +43,14 @@ double maxWeightOverIdioms(const IdiomWeights& w, IdiomSet idioms)
     double best = 0.0;
     bool any = false;
     for (std::size_t i = 0; i < kIdiomCount; ++i) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:46:branches:1", (idioms & static_cast<IdiomSet>(1u << i)) != 0)) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:47:branches:1", !any || w[i] > best)) {
+        if ((idioms & static_cast<IdiomSet>(1u << i)) != 0) {
+            if (!any || w[i] > best) {
                 best = w[i];
                 any = true;
             }
         }
     }
-    return mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:53:branches:1", any) ? best : 0.0;  // §4.5: the MAX over the set, never the sum; empty set → 0
+    return any ? best : 0.0;  // §4.5: the MAX over the set, never the sum; empty set → 0
 }
 
 // ── §4.5 phase 2 — the discovered mixture ──────────────────────────────────────
@@ -66,7 +64,7 @@ IdiomWeights normaliseToUnit(const std::array<double, kIdiomCount>& v)
     for (double x : v) {
         sum += x;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:67:branches:1", sum <= 0.0)) {
+    if (sum <= 0.0) {
         return kEqualSeed;
     }
     IdiomWeights out{};
@@ -88,13 +86,13 @@ IdiomWeights blendIdiomWeights(const IdiomWeights& seed,
     for (double x : histogram) {
         evidence += x;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:89:branches:1", evidence <= 0.0)) {
+    if (evidence <= 0.0) {
         return seedNorm;  // §4.5: no recognised evidence ⇒ w = seed
     }
 
     // α = E / (E + blendRate): 0 at E = 0, → 1 as E → ∞ (the §4.5 direction). blendRate
     // is the declared-default rate; a non-positive rate degenerates to α = 1 (histogram).
-    const double alpha = mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:95:branches:1", blendRate > 0.0) ? evidence / (evidence + blendRate) : 1.0;
+    const double alpha = (blendRate > 0.0) ? evidence / (evidence + blendRate) : 1.0;
     const IdiomWeights histNorm = normaliseToUnit(histogram);
 
     IdiomWeights w{};
@@ -111,10 +109,10 @@ double recognitionPriorStrength(double matchScore, const IdiomWeights& w, IdiomS
                                 const RecognitionParams& params)
 {
     double prior = matchScore * maxWeightOverIdioms(w, idioms);  // §4.5: match × MAX(w over IdiomSet)
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:112:branches:1", modeContradicts)) {
+    if (modeContradicts) {
         prior *= params.modeCueFactor;   // §4.5 mode cue (< 1, never 0)
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:115:branches:1", chordsOnly)) {
+    if (chordsOnly) {
         prior *= params.chordsOnlyFactor;  // §4.5 D7 chords-only (< 1)
     }
     return prior;
@@ -150,7 +148,7 @@ int selectCandidateFillingMember(const std::vector<CandidateReading>& candidates
                                  int memberRootPc, ChordQuality memberQuality)
 {
     for (std::size_t i = 0; i < candidates.size(); ++i) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:151:branches:1", candidates[i].rootPc == memberRootPc && candidates[i].quality == memberQuality)) {
+        if (candidates[i].rootPc == memberRootPc && candidates[i].quality == memberQuality) {
             return static_cast<int>(i);  // the first candidate that fills the member
         }
     }
@@ -170,10 +168,10 @@ int pcMod12(int pc)
 /// (§4.5 mode cue — Mode::Both never contradicts; "modes mix", the factor is < 1.)
 bool modeContradictsLocalKey(Mode entryMode, bool localMinorMode)
 {
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:171:branches:1", entryMode == Mode::Major)) {
+    if (entryMode == Mode::Major) {
         return localMinorMode;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:174:branches:1", entryMode == Mode::Minor)) {
+    if (entryMode == Mode::Minor) {
         return !localMinorMode;
     }
     return false;  // Mode::Both
@@ -189,7 +187,7 @@ struct Admitted {
 /// The §4.6 transposition step is the difference of successive anchors.
 int anchorRootPc(const CommittedProgression& progression, const VocabularyCandidate& c)
 {
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:190:branches:1", c.spanStart < 0 || c.spanStart >= static_cast<int>(progression.size()))) {
+    if (c.spanStart < 0 || c.spanStart >= static_cast<int>(progression.size())) {
         return -1;
     }
     return progression[static_cast<size_t>(c.spanStart)].chord.rootPc;
@@ -206,7 +204,7 @@ recognizeProgressions(const CommittedProgression& progression,
 {
     ProgressionRecognitionOutput out;
     out.weights = seed;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:207:branches:1", progression.empty())) {
+    if (progression.empty()) {
         return out;  // §3: nothing in, nothing out
     }
 
@@ -225,11 +223,11 @@ recognizeProgressions(const CommittedProgression& progression,
     // Phase 2's input is phase-1 output ONLY (never phase-3's) — forward-only.
     IdiomEvidenceHistogram histogram{};
     for (const VocabularyCandidate& c : recognitions) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:226:branches:1", !c.entry)) {
+        if (!c.entry) {
             continue;
         }
         for (std::size_t i = 0; i < kIdiomCount; ++i) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:230:branches:1", (c.entry->idioms & static_cast<IdiomSet>(1u << i)) != 0)) {
+            if ((c.entry->idioms & static_cast<IdiomSet>(1u << i)) != 0) {
                 histogram[i] += c.matchScore;  // contribute the match score to every idiom in the set
             }
         }
@@ -240,7 +238,7 @@ recognizeProgressions(const CommittedProgression& progression,
     std::vector<Admitted> admitted;
     admitted.reserve(recognitions.size());
     for (const VocabularyCandidate& c : recognitions) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:241:branches:1", !c.entry)) {
+        if (!c.entry) {
             continue;
         }
         const int spanStart = c.spanStart;
@@ -249,7 +247,7 @@ recognizeProgressions(const CommittedProgression& progression,
         const bool chordsOnly = c.entry->voiceLeadingDefined;  // D7
         const double prior = recognitionPriorStrength(c.matchScore, out.weights, c.entry->idioms,
                                                       modeContra, chordsOnly, params);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:250:branches:1", prior <= params.admissionThreshold)) {
+        if (prior <= params.admissionThreshold) {
             continue;  // §4.5 admission: STRICTLY above the floor; carry all that pass
         }
         admitted.push_back(Admitted{ &c, prior });
@@ -283,7 +281,7 @@ recognizeProgressions(const CommittedProgression& progression,
         [&](const ProgressionSchemaSpan& x, const ProgressionSchemaSpan& y) {
             const int lx = x.endIndex - x.startIndex;
             const int ly = y.endIndex - y.startIndex;
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:284:branches:1", lx != ly)) {
+            if (lx != ly) {
                 return lx > ly;  // longer first
             }
             // specificity comes from the entry; recover it via the admitted list order is
@@ -296,13 +294,13 @@ recognizeProgressions(const CommittedProgression& progression,
         const VocabularyCandidate& c = *a.cand;
         // Chord-quality members exist only for a chord-degree skeleton; a bass/melody
         // line member is a line degree, not a chord — no §4.3 chord evidence (declared).
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:297:branches:1", c.entry->skeleton.kind != SkeletonKind::ChordDegrees)) {
+        if (c.entry->skeleton.kind != SkeletonKind::ChordDegrees) {
             continue;
         }
         const std::vector<ChordDegreeStep>& steps = c.entry->skeleton.chordSteps;
         for (int p = c.spanStart; p < c.spanEnd; ++p) {
             const std::size_t stepIdx = static_cast<std::size_t>(p - c.spanStart);
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:303:branches:1", stepIdx >= steps.size())) {
+            if (stepIdx >= steps.size()) {
                 break;
             }
             const CommittedChord& pos = progression[static_cast<size_t>(p)];
@@ -311,23 +309,22 @@ recognizeProgressions(const CommittedProgression& progression,
             // NOT overridden — excluded from the F-B override path.)
             bool substituted = false;
             for (const SubstitutedMember& m : c.substitutedMembers) {
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:312:branches:1", m.spanIndex == p)) {
+                if (m.spanIndex == p) {
                     substituted = true;
                     break;
                 }
             }
 
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:318:branches:1", pos.committed)) {
+            if (pos.committed) {
                 // §4.3 committed path — the F-B override contribution. The LITERAL member
                 // demand comes from the entry step; a substituted member is §4.2-excluded.
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:321:branches:1", substituted)) {
+                if (substituted) {
                     continue;
                 }
                 const int memberRootPc = pcMod12(pos.chord.localTonicPc + steps[stepIdx].degreeOffset);
                 const ChordQuality memberQuality = steps[stepIdx].triadQuality;
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:326:branches:1",
-                                                         memberContradictsCommittedReading(memberRootPc, memberQuality,
-                                                                                           pos.chord.rootPc, pos.chord.quality))) {
+                if (memberContradictsCommittedReading(memberRootPc, memberQuality,
+                                                      pos.chord.rootPc, pos.chord.quality)) {
                     out.overrides.push_back(
                         overrideContributionFor(p, pos.chord.rootPc, pos.chord.quality,
                                                 memberRootPc, memberQuality,
@@ -366,7 +363,7 @@ recognizeProgressions(const CommittedProgression& progression,
         }
         std::stable_sort(byEntry.begin(), byEntry.end(),
             [](const Admitted* x, const Admitted* y) {
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:366:branches:1", x->cand->entry != y->cand->entry)) {
+                if (x->cand->entry != y->cand->entry) {
                     return x->cand->entry < y->cand->entry;  // group by entry (stable)
                 }
                 return x->cand->spanStart < y->cand->spanStart;  // then by covered start
@@ -382,21 +379,21 @@ recognizeProgressions(const CommittedProgression& progression,
             while (j < byEntry.size() && byEntry[j]->cand->entry == byEntry[runEnd]->cand->entry) {
                 const VocabularyCandidate& prev = *byEntry[runEnd]->cand;
                 const VocabularyCandidate& next = *byEntry[j]->cand;
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:382:branches:1", next.spanStart < prev.spanEnd)) {
+                if (next.spanStart < prev.spanEnd) {
                     break;  // overlaps the previous member of the run — not successive
                 }
                 const int ap = anchorRootPc(progression, prev);
                 const int an = anchorRootPc(progression, next);
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:387:branches:1", ap < 0 || an < 0)) {
+                if (ap < 0 || an < 0) {
                     break;
                 }
                 const int step = pcMod12(an - ap);
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:391:branches:1", step == 0)) {
+                if (step == 0) {
                     break;  // no transposition — not a sequence
                 }
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:394:branches:1", runEnd == i)) {
+                if (runEnd == i) {
                     runStep = step;  // the run's constant step is set by its first gap
-                } else if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:396:branches:1", step != runStep)) {
+                } else if (step != runStep) {
                     break;  // the step changed — the run ends here
                 }
                 runPrior = std::max(runPrior, byEntry[j]->prior);
@@ -404,7 +401,7 @@ recognizeProgressions(const CommittedProgression& progression,
                 ++j;
             }
 
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/progression/progressionrecognizer.cpp:404:branches:1", runEnd > i)) {  // ≥2 recognitions with a constant nonzero step
+            if (runEnd > i) {  // ≥2 recognitions with a constant nonzero step
                 const VocabularyCandidate& first = *byEntry[i]->cand;
                 const VocabularyCandidate& last = *byEntry[runEnd]->cand;
                 HarmonicSequence hs;

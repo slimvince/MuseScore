@@ -25,8 +25,6 @@
 #include <algorithm>
 #include <map>
 
-#include "composing/analysis/auditfirecounter.h"
-
 namespace mu::composing::analysis::grouping {
 
 namespace {
@@ -52,11 +50,11 @@ std::vector<Cut> buildCuts(const std::vector<BoundaryInput>& boundaries,
     // (a boundary AT span.start/end is an edge marker, not an interior cut).
     std::map<int, Cut> byTick;
     for (const BoundaryInput& b : boundaries) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:53:branches:1", b.tick <= span.startTick || b.tick >= span.endTick)) {
+        if (b.tick <= span.startTick || b.tick >= span.endTick) {
             continue;
         }
         auto it = byTick.find(b.tick);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:57:branches:1", it == byTick.end() || b.strength > it->second.strength)) {
+        if (it == byTick.end() || b.strength > it->second.strength) {
             byTick[b.tick] = Cut{ b.tick, b.strength, b.cue, b.scope, -1 };
         }
     }
@@ -75,10 +73,10 @@ std::vector<Cut> buildCuts(const std::vector<BoundaryInput>& boundaries,
     std::vector<Cut> refined;
     refined.reserve(ordered.size());
     for (size_t i = 0; i < ordered.size();) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:76:branches:1", i + 1 < ordered.size()
+        if (i + 1 < ordered.size()
             && params.codettaWindowTicks > 0
             && (ordered[i + 1].tick - ordered[i].tick) <= params.codettaWindowTicks
-            && ordered[i].strength > ordered[i + 1].strength + params.codettaStrengthMargin)) {
+            && ordered[i].strength > ordered[i + 1].strength + params.codettaStrengthMargin) {
             Cut c = ordered[i];
             c.codettaEndTick = ordered[i + 1].tick;   // the suppressed weak peak = codetta end
             refined.push_back(c);
@@ -104,7 +102,7 @@ double keyAreaConfidence(const std::vector<GroupingUnit>& units, size_t first, s
         num += conf * static_cast<double>(dur);
         den += dur;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:105:branches:1", den <= 0)) {
+    if (den <= 0) {
         return 0.0;
     }
     return std::clamp(num / static_cast<double>(den), 0.0, 1.0);
@@ -120,7 +118,7 @@ assembleGrouping(const std::vector<GroupingUnit>& units,
                  const GroupingParams& params)
 {
     GroupingLayerOutput out;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:121:branches:1", span.endTick <= span.startTick)) {
+    if (span.endTick <= span.startTick) {
         return out;   // degenerate span → empty grouping
     }
 
@@ -129,8 +127,8 @@ assembleGrouping(const std::vector<GroupingUnit>& units,
     // so the edge group is NOT clipped even at a selection edge.
     bool boundaryAtStart = false, boundaryAtEnd = false;
     for (const BoundaryInput& b : boundaries) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:130:branches:1", b.tick == span.startTick)) { boundaryAtStart = true; }
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:131:branches:1", b.tick == span.endTick))   { boundaryAtEnd = true; }
+        if (b.tick == span.startTick) { boundaryAtStart = true; }
+        if (b.tick == span.endTick)   { boundaryAtEnd = true; }
     }
 
     // ── §5.1 punctuation-span partition (+ §5.1-a codetta, default-inert) ──
@@ -152,21 +150,21 @@ assembleGrouping(const std::vector<GroupingUnit>& units,
         // Opening provenance: an interior cut (k>0) supplies it; the first span opens at
         // span.start — a musical boundary iff one sits there, else clipped iff the start
         // is a selection edge (a true score start is neither a cut nor clipped).
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:153:branches:1", k > 0)) {
+        if (k > 0) {
             const Cut& oc = cuts[k - 1];
             ps.openCue = oc.cue; ps.openScope = oc.scope; ps.openStrength = oc.strength;
-        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:156:branches:1", !boundaryAtStart && span.startIsSelectionEdge)) {
+        } else if (!boundaryAtStart && span.startIsSelectionEdge) {
             ps.clippedAtStart = true;
         }
 
         // Closing provenance + the §5.1-a codetta annexe. An interior close (edges[k+1]
         // is cuts[k]) supplies provenance; the last span (k == cuts.size()) closes at
         // span.end — a musical boundary iff one sits there, else clipped iff a selection edge.
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:163:branches:1", k < cuts.size())) {
+        if (k < cuts.size()) {
             const Cut& cc = cuts[k];
             ps.closeCue = cc.cue; ps.closeScope = cc.scope; ps.closeStrength = cc.strength;
             ps.codettaEndTick = cc.codettaEndTick;
-        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:167:branches:1", !boundaryAtEnd && span.endIsSelectionEdge)) {
+        } else if (!boundaryAtEnd && span.endIsSelectionEdge) {
             ps.clippedAtEnd = true;
         }
         out.punctuationSpans.push_back(ps);
@@ -176,10 +174,10 @@ assembleGrouping(const std::vector<GroupingUnit>& units,
     for (size_t ui = 0; ui < units.size(); ++ui) {
         const GroupingUnit& u = units[ui];
         for (PunctuationSpan& ps : out.punctuationSpans) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:177:branches:1", u.startTick >= ps.startTick && u.startTick < ps.endTick)) {
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:178:branches:1", ps.firstUnit < 0)) { ps.firstUnit = static_cast<int>(ui); }
+            if (u.startTick >= ps.startTick && u.startTick < ps.endTick) {
+                if (ps.firstUnit < 0) { ps.firstUnit = static_cast<int>(ui); }
                 ps.lastUnit = static_cast<int>(ui);
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:180:branches:1", u.openMark)) { ps.carriesOpenMark = true; }
+                if (u.openMark) { ps.carriesOpenMark = true; }
                 break;
             }
         }
@@ -197,8 +195,8 @@ assembleGrouping(const std::vector<GroupingUnit>& units,
         for (size_t si = 0; si < out.punctuationSpans.size(); ++si) {
             const int end = out.punctuationSpans[si].endTick;
             const int gap = end - cad.arrivalTick;
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:198:branches:1", gap >= 0 && gap <= params.alignmentWindowTicks)) {
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:199:branches:1", bestSpan < 0 || gap < bestGap)) {
+            if (gap >= 0 && gap <= params.alignmentWindowTicks) {
+                if (bestSpan < 0 || gap < bestGap) {
                     bestSpan = static_cast<int>(si);
                     bestGap = gap;
                 }
@@ -206,19 +204,19 @@ assembleGrouping(const std::vector<GroupingUnit>& units,
         }
         CadenceAlignment al;
         al.cadenceIndex = static_cast<int>(ci);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:207:branches:1", bestSpan >= 0)) {
+        if (bestSpan >= 0) {
             al.kind = CadenceAlignmentKind::ClosesSpan;
             al.punctuationSpanIndex = bestSpan;
             PunctuationSpan& ps = out.punctuationSpans[static_cast<size_t>(bestSpan)];
             // Keep the closing cadence whose arrival is nearest the boundary; tie → the
             // stronger tonic vote. (§5.3 "the closing cadence" is singular.)
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:213:branches:1", ps.closingCadenceIndex < 0)) {
+            if (ps.closingCadenceIndex < 0) {
                 ps.closingCadenceIndex = static_cast<int>(ci);
             } else {
                 const FunctionalCadence& cur = cadences[static_cast<size_t>(ps.closingCadenceIndex)];
                 const int curGap = ps.endTick - cur.arrivalTick;
-                if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:218:branches:1", bestGap < curGap
-                    || (bestGap == curGap && cad.tonicVote > cur.tonicVote))) {
+                if (bestGap < curGap
+                    || (bestGap == curGap && cad.tonicVote > cur.tonicVote)) {
                     ps.closingCadenceIndex = static_cast<int>(ci);
                 }
             }
@@ -230,9 +228,9 @@ assembleGrouping(const std::vector<GroupingUnit>& units,
 
     // §5.1-amendment extension cue: a span reaching a selection END edge with NO closing
     // boundary AND no closing cadence — the signal that widening the selection completes it.
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:231:branches:1", !out.punctuationSpans.empty())) {
+    if (!out.punctuationSpans.empty()) {
         PunctuationSpan& last = out.punctuationSpans.back();
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:233:branches:1", last.clippedAtEnd && last.closingCadenceIndex < 0)) {
+        if (last.clippedAtEnd && last.closingCadenceIndex < 0) {
             last.extensionCue = true;
         }
     }
@@ -256,14 +254,14 @@ assembleGrouping(const std::vector<GroupingUnit>& units,
         ka.firstUnit = static_cast<int>(ui);
         ka.lastUnit = static_cast<int>(uj);
         for (size_t k = ui; k <= uj; ++k) {
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:257:branches:1", units[k].openMark)) { ka.carriesOpenMark = true; break; }
+            if (units[k].openMark) { ka.carriesOpenMark = true; break; }
         }
         // Edge clip (§5.2 "the same mark applies to an edge key-area"): the first/last
         // area at a SELECTION edge with no musical boundary there is clipped.
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:261:branches:1", ka.startTick == span.startTick && !boundaryAtStart && span.startIsSelectionEdge)) {
+        if (ka.startTick == span.startTick && !boundaryAtStart && span.startIsSelectionEdge) {
             ka.clippedAtStart = true;
         }
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/grouping/groupinglayer.cpp:264:branches:1", ka.endTick == span.endTick && !boundaryAtEnd && span.endIsSelectionEdge)) {
+        if (ka.endTick == span.endTick && !boundaryAtEnd && span.endIsSelectionEdge) {
             ka.clippedAtEnd = true;
         }
         out.keyAreas.push_back(ka);
