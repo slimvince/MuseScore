@@ -1,0 +1,9 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/composing/analysis/vocabulary/harmonicvocabulary.cpp:425:branches:1,RULED,ASSUMPTION,DT-1,H-1-2
+src/composing/analysis/vocabulary/harmonicvocabulary.cpp:451:branches:1,RULED,ASSUMPTION,DT-1,H-1-3
+src/composing/analysis/vocabulary/harmonicvocabulary.h:279:fields:1,PUBLISHED,UNCLEAR,DT-5,H-1-8
+src/composing/analysis/vocabulary/harmonicvocabulary.h:280:fields:1,PUBLISHED,UNCLEAR,DT-5,H-1-9
+src/composing/analysis/vocabulary/harmonicvocabulary.h:281:fields:1,PUBLISHED,UNCLEAR,DT-5,H-1-10
+src/composing/analysis/vocabulary/harmonicvocabulary.h:282:fields:1,PUBLISHED,UNCLEAR,DT-5,H-1-11
+src/composing/analysis/vocabulary/harmonicvocabulary.h:283:fields:1,PUBLISHED,UNCLEAR,DT-5,H-1-12
+src/composing/analysis/vocabulary/harmonicvocabulary.h:284:fields:1,PUBLISHED,UNCLEAR,DT-5,H-1-13

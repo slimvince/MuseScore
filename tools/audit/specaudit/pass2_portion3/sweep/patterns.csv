@@ -1,0 +1,32 @@
+pattern,dt,regex,tree_hits,scope_hits,remainder
+P-1,DT-3,"\""C\"",\s*\""(Db|C#)\"",\s*\""D\""",19,1,18
+P-2,DT-3,"\{\s*\""I\"",\s*[01]\s*\}|\""I\"",\s*\""II\"",\s*\""III\""|\""i\"",\s*\""ii\"",\s*\""iii\""",13,2,11
+P-3,DT-3,"\{\s*\{?\s*7,\s*-5\s*\}|\b0,\s*-5,\s*2,\s*-3,\s*4,\s*-1\b",5,2,3
+P-4,DT-3,"\""(PAC|IAC|HC|DC|PC|PHC)\""",19,6,13
+P-5,DT-3,"(=|\*)\s*(480|960|1920)(\.0)?\s*[;,)]|\b(480|960|1920)(\.0)?\s*\*",60,5,55
+P-6,DT-3,"\b(modeNameConfidenceThreshold|minimumDisplayDurationBeats|minKeyStabilityBeats)\(\)\s*:\s*[0-9.]+|^\s*:\s*(0\.35|0\.5|8\.0)\s*;|\bVal\((0\.35|0\.5|8\.0)\)|\bminimumDisplayDurationBeats\s*=\s*[\w:]*Fraction\(1,\s*2\)",9,5,4
+P-7,DT-3,\b(1\.055757|0\.975911)\b,4,2,2
+P-8,DT-3,\b(mi|modeIndex|modeIdx)\s*(==|!=)\s*\d+\b,3,2,1
+P-9,DT-3,\bkIdiomCount\b,14,12,2
+P-10,DT-3,\b(wBase|wPhraseBoundary|wFinalBar|kWeightBase|kWeightStructural|kWeightFinality)\s*=\s*-?\d,6,3,3
+P-11,DT-4,\.\s*(chordSymbol|romanNumeral|augSixthSubType|rootSpellingLof|memberPcs|bassPerEvent|modalReading|keyAreaId|keyAreas)\s*(=(?!=)|\+=|\|=|\.push_back|\.emplace_back|\.clear\b),13,11,2
+P-12,DT-4,\.\s*(keyFifths|confidence|label)\s*(=(?!=)|\+=),43,6,37
+P-13,DT-5,(\.|->)\s*(bassPerEvent|eventIndex|spellingLof|notatedLofOffset|durationTicks|onsetCount|inflections|degrees|pcOffset|keyAreas|keyAreaId)\b,91,26,65
+P-14,DT-5,\b(marker|pv|pivot|m)\.\s*(label|tick)\b,8,8,0
+P-15,DT-5,(\.|->)\s*(punctuationSpans|keyAreaSpans|cadenceAlignments|schemaSpans|extensionCue|carriesOpenMark|structuralEndTick|codettaEndTick|closingCadenceIndex|abstainedFeatures|overrideContributions|harmonicSequences|priorStrength|substitutedMembers|underlyingFunction|voiceLeadingDefined|chromaticism|tonicVote|sixFourCollapsed|slicesReread|newTonicPc|newMinorMode)\b,176,55,121
+P-16,DT-12,[A-Za-z0-9_./-]+\.(cpp|h|py|md|json):\d+,21,5,16
+P-17,DT-12,"(^|[\s(,]):\d{2,5}\b",1,0,1
+P-18,DT-12,\b[A-Za-z0-9_./-]*[A-Za-z0-9_-]\.(md|py|json)\b,572,72,500
+P-19,DT-12,(//|/\*|^\s*\*).*\b[A-Za-z0-9_]+\.(cpp|h)\b(?!:\d),443,63,380
+P-20,DT-12,(//|/\*|^\s*\*).*(\bk[A-Z][A-Za-z0-9_]*\b|\b[a-z][a-z0-9]*[A-Z][A-Za-z0-9_]*\(\)),1030,92,938
+P-21,DT-16,->(ppitch|playTicksFraction|firstTiedNote|graceNotes|tpc1|tpc2|keySigEvent)\(\),222,0,222
+P-22,DT-16,\b(tick2measure|tick2segment|keySigEvent)\s*\(,494,30,464
+P-23,DT-16,toChord\([^)]*\)->notes\(\)|(\.|->)noteList\(\)|\b(isChordTrackStaff|staffIsEligible)\s*\(,158,8,150
+P-24,DT-26,\b(recognizeProgressions|recognise)\s*\(|\bHarmonicVocabulary\b,87,18,69
+P-25,DT-26,\bassembleGrouping\s*\(,25,3,22
+P-26,DT-26,\b(detectFunctionalCadences|cadenceTonicVote|detectAndDecideModulations|decideTonicizationVsModulation|modulationRecompute|assembleFunctionOutput)\s*\(,66,19,47
+P-27,DT-26,\b(groupKeyAreas|detectCadences|detectPivotChords|hasAssertiveKeyConfidence|analyzeSectionFromRecord|regionFromRecordSegment|chordResultFromRecordSegment)\s*\(,68,36,32
+P-28,DT-26,\b(jointChordSymbol|jointRenderRn|jointOursQuality|recordDiatonicToKey|recordAugSixthSubType|computeModalReading|assembleNotationRecord|emitImplodedChordTrack|emitHarmonicAnnotations)\s*\(,61,30,31
+P-29,DT-26,\b(pcKeyName|keySignatureFifths|rootSpellingLof|factorSpellingLof|diatonicDegreeForRootPc|chromaticRootPc)\s*\(,77,34,43
+P-30,DT-26,(//|/\*|^\s*\*).*\b(nothing (in src/ |else )?(calls|reads|consumes)|no (other |second )?(caller|consumer|reader|writer|copy)|only (caller|consumer|reader|writer)|ONE (caller|consumer|assembly|path|site|source|thresholding site|grouping definition)|single(-| )sourced?|SINGLE SOURCE|SINGLE record-segment|exercised only by|tests only|test-only|[Tt]he only caller)\b,41,19,22
+P-31,DT-27,(//|/\*|^\s*\*).*\b(DORMAN(T|CY)|[Dd]orman(t|cy)|LIVE|[Ll]ive (on|in|path|paths|pipeline|bridge|notation|analysis|arm|production|key)|WIRED|[Ww]ired|[Pp]roduction|PRODUCTION|[Ll]egacy[- ](arm|path|only|analysis)|LEGACY|[Uu]nused|UNUSED|no (production )?(caller|consumer)s?|[Cc]anonical (entry point|implementation)|driven directly by)\b,394,95,299
