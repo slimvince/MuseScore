@@ -1,0 +1,11 @@
+portions 4 to 7: rows 7070; dropped as not members 10
+  portion 4: rows 446 (A 439, gap 7); files 11, units 12
+    batches: 4.1: 207, 4.2: 239
+  portion 5: rows 700 (A 579, gap 1, outside 103, moved 17); files 17, units 28
+    batches: 5.1: 324, 5.2: 304, 5.3: 72
+  portion 6: rows 1134 (A 638, gap 245, outside 186, moved 65); files 37, units 45
+    batches: 6.1: 212, 6.2: 160, 6.3: 205, 6.4: 317, 6.5: 240
+  portion 7: rows 4790 (A 58, moved 184, B 4539, B-file 9); files 61, units 657
+    batches: 7.1: 242, 7.2: 320, 7.3: 305, 7.4: 303, 7.5: 192, 7.6: 259, 7.7: 319, 7.8: 264, 7.9: 247, 7.10: 319, 7.11: 272, 7.12: 270, 7.13: 248, 7.14: 316, 7.15: 317, 7.16: 227, 7.17: 266, 7.18: 104
+  measurement tools 46 files, 4539 rows; outside units 34; accepted second-pass routes 3, rows 165, 3, 2
+reconciliation: ok
