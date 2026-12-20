@@ -1,0 +1,54 @@
+search,pattern,purpose,total,in_portion,outside
+Q-7.S-1,three_way_classify,"M-S1: where a count is filtered through music21's algorithmic root (the ours/music21/DCML three-way category) and how it is named",51,28,23
+Q-7.S-2,@none,"M-S3 (b): how the DCML no-harmony symbol is read by the ground-truth readers",6,5,1
+Q-7.S-3,['"]NC['"]|altchord|alt_chord,"M-S3 (b) and (d): a reader of RomanText's NC token and of the DCML altchord column",0,0,0
+Q-7.S-4,annotation_standard,"M-S3 (e): where the standard version a DCML corpus declares is recorded and whether any grading tool reads it",137,89,48
+Q-7.S-5,_dcml_key_tonic,"M-S4 (a): the reader of an annotation's key string, which takes the mode from the letter's case, and its consumers",52,28,24
+Q-7.S-6,_KB_PARENT_COLLECTION_MODES|_KB_MINOR_MODES|_KB_MAJOR_MODES,"M-S7: the grader's mapping of each mode the analysis emits onto the annotation's major or minor key",11,11,0
+Q-7.S-7,\.global_key|"global_key"|'global_key',"M-S5: every read of a ground-truth label's global key, to see whether a RomanText annotation is graded on a global key",11,9,2
+Q-7.S-8,(?i)mode.?limit|limit of the ground truth|unwritable|cannot write|non.?maj.?min,"M-S8: a class of its own for disagreements on passages the analysis reads in a mode the annotation cannot write",1,0,1
+Q-7.S-9,(?i)proofreader|"analyst|native_or_converted|conversion_check|provenance_class,"M-S9 (a) and (d): a per-annotation provenance record (analyst, proofreader, native or converted, conversion check)",3,1,2
+Q-7.S-10,pinned_commit,"M-S9 (b): where each corpus is pinned by commit, and who reads the pin",141,89,52
+Q-7.S-11,remote\.json|wir_transposition_offset,"M-S9 (c): how a When in Rome annotation is paired with the score graded (by remote.json's music21 path) and the transposition correction applied after pairing",10,7,3
+Q-7.S-12,(?i)declared.?bound|inter.?annotator|annotator.?agreement,"M-S10: a declared bound attached to a reported agreement, or a measured agreement between annotators",3,0,3
+Q-7.S-13,def (grid_score_regions|build_piece_grid|_active_index_at)\b,"M-S11: the definitions of the duration-weighted cell grid over the union of both sides' span edges",3,3,0
+Q-7.S-14,(?i)mean over pieces|per.piece mean|macro.?avg|macro.?average|piece_mean|mean_over_pieces|unweighted mean,"M-S12: a mean over pieces published beside the pooled corpus value",0,0,0
+Q-7.S-15,(?i)hamming|over.?segmentation|under.?segmentation,"M-S13: the directional Hamming over- and under-segmentation shares",0,0,0
+Q-7.S-16,(?i)inversion_agree|quality_agree|degree_agree|target_agree|applied_target|whole_label,"M-S14: separate part values (inversion, quality, degree, applied target) and a whole-label value",0,0,0
+Q-7.S-17,(?i)contested|acceptable.?agree|strict.?agree|any recorded reading,"M-S15: contested moments and the pair of strict and acceptable agreement",6,1,5
+Q-7.S-18,unscored_dur,"M-S16 (b) to (d): the duration left out of the graded duration and how it is published",48,17,31
+Q-7.S-19,key_abstain_from_summary|def roots_agree|def _our_key_ident,"M-S17: the root axis's abstain-as-disagreement rule, the key axis's abstain exclusion and the flag on its rise",4,4,0
+Q-7.S-20,(?i)bootstrap|permutation test|resampl,"M-S18: an interval from resampling pieces and a paired comparison of two versions",49,2,47
+Q-7.S-21,stage5_split_registry,"M-S19: the fitting and held-out split of the Stage-5 fit and its readers",19,9,10
+Q-7.S-22,likelihood_cv|identity_cv|direct_cv,"M-S20 (c): the arms of the combination-weight fit (fitted to the measure, likelihood-fitted, all weights one)",67,0,67
+Q-7.S-23,cb_pass|CLASS_A_INVESTIGATE_TICKS,"M-S21: the pass rule by which an increment is judged against the reference",6,5,1
+Q-7.S-24,(?i)behavio[u]?ral statement|B1 to B9|B1-B9|§10\.2,"M-S22: a check of the behavioral statements B1 to B9 on the analysis's own output",0,0,0
+Q-7.S-25,normalise_rn|ours_norm == dcml_norm,"M-S23: where a Roman numeral is compared as normalized text rather than as read values",21,12,9
+Q-7.S-26,"degree_idx in \(5, 6\)","M-S23 (b): the reading of the sixth and seventh degrees in minor (numerals and local keys)",2,2,0
+Q-7.S-27,(?i)spelled_root|root_spell,"M-S25 (a): a spelled-root comparison against the ground truth beside the pitch-class one",4,0,4
+Q-7.S-28,Cad64|V\(64\)|(?i)cadential.?six.?four|cadential.?64,"M-S26: a reader of ground-truth cadential six-fours and their class",5,0,5
+Q-7.S-29,key_verdict_local,"M-S27 (a): the local-key respect, the analysis's key against the ground truth's local key over duration",11,6,5
+Q-7.S-30,(?i)constant.?key|tonic_only|mode_only|mode_agree|tonic_agree,"M-S27 (b) and (d): tonic-alone and mode-alone shares and a constant-key reference value",1,1,0
+Q-7.S-31,"(?i)modulation.?(precision|recall|correctness)|key.?change.?(precision|recall)|right place, wrong key|wrong_key","M-S28: precision and recall of key changes, and the right-place-wrong-key count",0,0,0
+Q-7.S-32,key_disagree_subtag|tonicization_vs_modulation|KEY-TONICIZATION|tonicized.?key,"M-S29: diagnostics of a tonicization written against a modulation (the masking split, the tonicized-key share)",22,20,2
+Q-7.S-33,(?i)tavern|bcmh|\*\*harm|gt_self_agreement_ceiling,"M-S31 to M-S39: a reader or grader of the paired human annotations chapter 4 names (TAVERN's two encoders, BCMH's **harm spines) and any ceiling computed by a tool",33,6,27
+Q-7.S-34,figbass,"M-S40: the reader of the DCML inversion figure and any bass-note share built on it",137,27,110
+Q-7.S-35,(?i)triad.?reduc|reduced.?to.?(its|the).?triad|written.?figure|thoroughbass|figure.?stretch,"M-S41 (b) and M-S43: a triad-reduced quality share, and a reader of written figures and figure stretches",3,0,3
+Q-7.S-36,thoroughbass_|BCFB|FB_source,"M-S42: a reader of the written-figure references (DCML thoroughbass columns, BCFB's MusicXML sources)",7,3,4
+Q-7.S-37,(?i)relation.?duration|marked.?tone|pedal.?(recall|precision)|elaboration.?duration,"M-S44 (e), M-S45 and M-S46: relation durations of the analysis, marked-tone recall and precision, pedal recall and precision",0,0,0
+Q-7.S-39,match_points|gt_key_change_ticks|parse_cadence_phrase_markers,"M-S28, M-S47 and M-S48: the point matcher for key changes, phrase positions and cadence places, and the reader of the DCML phrase and cadence marks",28,6,22
+Q-7.S-40,['"]Form:|\bForm: ,"M-S50: a reader of RomanText Form: lines as section beginnings",0,0,0
+Q-7.S-41,DEV_BEDS,"M-S51 (a): which pieces the phrase and cadence values are graded on (the development beds of the Layer-6 tools)",10,2,8
+Q-7.S-42,(?i)boundary.?ratio|bar.?count.?share|duration.?overlap|metric.?class.?overlap|change.?class,"M-S52 and M-S53: the ground truth's harmonic-rhythm boundaries and change classes, and the boundary ratio, bar-count share and overlaps",4,0,4
+Q-7.S-43,\bECE\b|N_BINS|n_bins|bin_curve,"M-S55 and M-S58: reliability tables over equal-width bins and the calibration gap",18,16,2
+Q-7.S-44,(?i)value.?mass|span.?rival|withheld.?mass|withheldMass,"M-S54 and M-S57 (d): value masses formed from published span-rivals and the withheld mass",0,0,0
+Q-7.S-45,(?i)rival.?recall|agreement.?at.?coverage|retained.?correct,"M-S57: agreement at coverage and rival recall",3,3,0
+Q-7.S-46,(?i)expected.?count.?ratio|expectedBoundaryCount|expected_boundary,"M-S58 (h): the expected-count ratio of the harmonic rhythm",0,0,0
+Q-7.S-47,(?i)greatest.?mass|largest.?marginal|false.?change|missed.?change|ornament.?subset|key.?scope,"M-S60, M-S63 and M-S64: the greatest-mass symbol comparison, the key-scope cases, the false-change and missed-change shares",0,0,0
+Q-7.S-48,(?i)survival.?floor|preregistration|\bP-A0\b|\bP-X0\b|\bP-AF\b|\bP-T0\b|\bP-B0\b,"M-S65, M-S67 and M-S69: any tool running the research comparisons or their arms, or adopting the protocol's thresholds",0,0,0
+Q-7.S-49,(?i)\bBS-[1-5]\b|blind.?spot|bwv ?846|bwv ?903|N-141,"M-S68: the protocol's diagnostic cases carried by a tool or test as cases",0,0,0
+Q-7.S-50,(?i)dahn|fitsioris|listed.?departure|injected.?violation|parallel.?fifth|consecutive.?(fifth|octave),"M-S70: recall of the listed departures of Dahn's and Fitsioris and Conklin's lists, and the injected-violation check",3,0,3
+Q-7.S-51,(?i)with.?and.?without|stream.?infer,"M-S71 and M-S72: a with-and-without comparison of an axis fact or of inferred streams",1,0,1
+Q-7.S-52,(?i)couturier|texture.?annotation,"M-S73: a grading of a texture classifier against the held per-bar texture annotation",4,1,3
+Q-7.S-53,(?i)schema_annotation|melodic.?phrase|stock.?pattern|essen-folksong,"M-S74 (b) and (c): grading of the melodic-phrase boundaries and stock-pattern instances against the held phrase and schema annotations",18,6,12
+Q-7.S-38,\.pedal\b,"M-S46 (a): a reader of the ground truth's pedal points (the DCML pedal column carried on DcmlRegion)",14,5,9

@@ -1,0 +1,26 @@
+search,pattern,purpose,total,in_portion,outside
+Q-4.S-1,"voiceleading","Shape-1, Shape-3, Shape-8: the axis's own code folder and every file that names it (who reaches the axis's objects)",55,35,20
+Q-4.S-2,"computePhraseBoundaryProfile|phraseBoundaryTicks","Shape-4, MP-1 to MP-6: the producer of the per-voice boundary strength and every caller of it (production reach)",20,6,14
+Q-4.S-3,"localChangeProfile|changeRatio|maxNormalizeInPlace|pickPeaks","MP-2, MP-3: the local-change rule, the normalization and the peak picker, and their readers",31,14,17
+Q-4.S-4,"VoiceBoundaryProfile|PhraseBoundaryProfile","MP-3 (e), Shape-4: the per-voice profile type and its readers",20,10,10
+Q-4.S-5,"(?i)perVoiceRelation|silenceBefore|timeSince(Preceding)?Attack|chordalCount|melodicInterval","Shape-2, MP-1, MP-5, PW-1: L1's per-voice relations and chordal count, published anywhere in src/",0,0,0
+Q-4.S-6,"\b(wGap|wInterOnset|wPitch)\b","MP-2: the weights of the three quantities and their readers",7,7,0
+Q-4.S-7,"collectMarkerTicks|spikeCeilingFactor","MP-6: notated flags entering a boundary strength",6,6,0
+Q-4.S-8,"ReductionRule|reducedPitch","MP-5, Shape-3: the reduction of a chordal voice to one pitch",22,19,3
+Q-4.S-9,"\bchordal\b","MP-5, PW-2: the mark of a chordal voice",17,9,8
+Q-4.S-10,"\{ ?n\.staff, n\.voice ?\}","Shape-3: lines keyed by the notated (staff, voice)",2,2,0
+Q-4.S-11,"(?i)streamSeparat|voiceSeparat|separateVoices|stream separation|voice separation","Shape-3: any stream or voice separation stage anywhere in src/",35,0,35
+Q-4.S-12,"MV_NONE|MV_STEP|MV_LEAP","Shape-2, Shape-3, MP-1: the production per-part melodic step or leap class and its readers",6,6,0
+Q-4.S-13,"(?i)highestSounding|lowestSounding","SP-1, VC-1, VC-3: L1's highest and lowest sounding pitch per slice under the specification's names",0,0,0
+Q-4.S-14,"(?i)prinner|romanesca|stockPattern|outerVoicePattern|galant|schemaInstance","Shape-5, SP-4: stock outer-voice patterns, their catalogue and instances",22,0,22
+Q-4.S-15,"(?i)coreTone|structuralTone","SP-2, SP-3: structural tones of an outer line",0,0,0
+Q-4.S-16,"(?i)idyom|informationContent|deltaIoi|grouper|lbdm","MP-4, MP-2: the recorded rival methods, and the baseline under its own name",0,0,0
+Q-4.S-17,"classifyMotion|MotionType|MotionEvent|harmonicIntervalBefore|harmonicIntervalAfter","Shape-6, PW-1, PW-2: relative motion of a voice pair and the two vertical intervals",50,29,21
+Q-4.S-18,"(?i)verticalInterval|vertical interval","PW-2: the vertical interval between two voices under the specification's name",0,0,0
+Q-4.S-19,"(?i)notAnalysed|notAnalyzed|unanalysed|unanalyzed","Shape-6, Shape-7, MP-5: the stand-in that a working span was not analyzed, and the unanalyzed mark",0,0,0
+Q-4.S-20,"(?i)elaboration","PW-4: an elaboration class computed or read by the axis",1,0,1
+Q-4.S-21,"(?i)nonChordTone|non-chord tone|chordToneStatus|isChordTone|\bnct\b","PW-4: where a note is classed as chord tone or non-chord tone, under the code's own names",69,0,69
+Q-4.S-22,"TextureClass|VoiceLeadingSpan|AbstentionReason","Shape-8: a texture fact and its readers",58,30,28
+Q-4.S-23,"closePositionVoicing|chordTonePitchClasses","Shape-7, VC-1: the portion's voicing code and its readers",68,5,63
+Q-4.S-24,"EventBassFact|bassPerEvent","VC-1: L3's chord member of the lowest sounding note as the production record publishes it, and its readers",18,0,18
+Q-4.S-25,"(?i)doubling|doubled member|omitted member","VC-1: doubled and omitted chord members of a slice",67,0,67
