@@ -1,0 +1,2 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+tools/tests/test_oracle_root_metric.py:217:literals:1,ESTABLISHED,DEAD,DT-5,H-7.17-19

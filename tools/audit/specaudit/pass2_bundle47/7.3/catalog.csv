@@ -1,0 +1,19 @@
+dt,kind,rows_checked,hits,script,reason
+DT-1,REVIEW,305,2,-,"The ASSUMPTION verdicts already record the unverified premises; two premises carrying load were found contradicted or unchecked at the code: the 'ends a phrase' flag (958, 1022, 1095) and the notation dump read as the in-app path (768)."
+DT-2,REVIEW,305,2,-,"The UNFIT verdicts already record the unestablished printing precisions and placeholders; the two alternatives caps of 3 (660, 712) were ESTABLISHED on FQ-6, which fixes no value, and move to UNFIT."
+DT-6,REVIEW,305,6,-,"Six repeated derivations: the staff-eligibility verdict (377), the chord-quality names (811), the cadence-input build with its phrase-end flag (936), the inline-numeral context (1310), the two bassIsRoot rules (1544) and the pitch-class naming rule (1606)."
+DT-8,REVIEW,305,0,-,"No row compares two quantities: the writers print each confidence or score beside its own field, and the one threshold (1813) scales a score by a fraction of the same score."
+DT-9,REVIEW,305,0,-,"No row reads a structural proxy for a behavioral quantity beyond what DT-31 records (the keymargin dump's regions taken for the joint corpus, F-7.6-2)."
+DT-10,REVIEW,305,1,-,"One insulation claim lacks its false-negative path: the cadence, modulation and joint-key producers 'never feed the winner', though --joint-key-wiring makes them override the region key (936)."
+DT-17,REVIEW,305,1,-,One behavior the tool's help text specifies is not coded: --joint-key-wiring does not re-emit the chord (1920).
+DT-19,REVIEW,305,0,-,"The batch's rows are measurement-tool code, not an analysis layer; no row adds an include, and the notation-header includes are rows of batch 7.2."
+DT-21,REVIEW,305,0,-,Every row's tag (measurement) was re-read at the code against the blind tag check CONFIRMED and agrees: the file is the batch measurement tool.
+DT-22,REVIEW,305,0,-,"No row implements a fixed-direction rule of a signed design other than the phrase-flag relocation of S-39, which the DT-1 hit names."
+DT-23,REVIEW,305,4,-,"Four silent paths: a region in no measure dropped (679), an unmatched key-candidate tick (875), a repeated measure number (1707) and an empty oracle listing on a negative top score (1813)."
+DT-28,REVIEW,305,1,-,One record with two sources for one fact: the region key from the sequence decoder and the key ranking from a resolver re-run (560).
+DT-29,REVIEW,305,0,-,No named value is read by two consumers in different roles; fmtDouble's default precision is one role (digits printed) for all its callers.
+DT-30,REVIEW,305,0,-,No row adopts a grader's parsing as a rule of the analysis: the quality strings are output vocabulary only.
+DT-31,REVIEW,305,6,-,"Six claimed identities true only in part: key == keyRanked[0] (560), the key-candidate replay (842), the byte-identical fermata primitive (958), the joint-key dump against the wired pass (1076), the keymargin dump against the corpus (1360) and the diagnose replay as the production winner (1689)."
+DT-15,REVIEW,305,0,-,"No row computes a quality metric; the writers emit values, and the one silent coverage loss (679) is recorded as DT-23."
+DT-24,REVIEW,305,0,-,"No row has a default output destination: the standard output goes to stdout unless a path is given, and no writer here opens a committed path."
+DT-25,REVIEW,305,1,-,Every flag main parses is in printHelp; three environment variables that change the tool's computation or output are listed nowhere (1920).

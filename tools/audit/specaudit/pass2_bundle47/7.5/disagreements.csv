@@ -1,0 +1,5 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+tools/batch_analyze.cpp:3998:literals:1,UNFIT,ESTABLISHED,DT-2,H-7.5-13
+tools/batch_analyze.cpp:4172:literals:1,UNFIT,ESTABLISHED,DT-2,H-7.5-20
+tools/batch_analyze.cpp:4315:literals:1,UNFIT,ESTABLISHED,DT-2,H-7.5-23
+tools/batch_analyze.cpp:4581:literals:1,UNFIT,ESTABLISHED,DT-2,H-7.5-26

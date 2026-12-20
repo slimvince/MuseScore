@@ -1,0 +1,37 @@
+pattern,dt,regex,tree_hits,scope_hits,remainder
+P-1,DT-3,"[\""']C[\""'],\s*[\""'](Db|C#|D-|C\+|Des|Cis)[\""'],\s*[\""']D[\""']",43,15,28
+P-2,DT-3,"[\""']I[\""'],\s*[\""']II[\""'],\s*[\""']III[\""']|[\""']i[\""'],\s*[\""']ii[\""'],\s*[\""']iii[\""']|[\""']I[\""']\s*:\s*0\s*,\s*[\""'](II|ii)[\""']\s*:\s*2\b",13,8,5
+P-3,DT-3,"[\""']C[\""']\s*:\s*0\s*,\s*[\""'](C#|Db|D|C-|C\+)[\""']\s*:\s*[12]\b",9,1,8
+P-4,DT-3,"[\""'](Dor|dor)[\""']\s*[,:].{0,60}[\""'](Phryg|phryg|Phr|phr)[\""']",8,1,7
+P-5,DT-3,"(=|\*|/)\s*(480|960|1920)(\.0)?\s*([;,)#]|$)|\b(480|960|1920)(\.0)?\s*(\*|/)",158,49,109
+P-6,DT-3,"^\s*[+-]?\s*(0\.0|11\.7|3\.9|15\.6|13\.7|2\.0|17\.6|9\.8|7\.8|6\.8|5\.9|3\.4|10\.3|5\.4|10\.8|19\.6|21\.5|23\.5|1\.96?|6\.3|8\.2|16\.4|3\.5|17\.1|20\.5)\s*,\s*//",72,72,0
+P-7,DT-3,\b(1\.055757|0\.975911|0\.649691)\b,8,0,8
+P-8,DT-3,\b(kWStepIn|kStepBudget|kWSeq|kWDim|kWStepOut|kGateIMargin|kGateLMargin|kHalfDimFirstInversionBonus|kContradictionPenalty|kForeignPenalty|kDom7FlatFiveTpcPenalty|stepwiseBassInversionBonus|completeTriadInversionBonus|inversionSuspicionMargin|pedalConfidenceThreshold)\b,530,122,408
+P-9,DT-3,(=|<|>|\*)\s*9600\b|\b(64\.98|65\.93|66\.04)\b,66,2,64
+P-10,DT-3,\b(GateGE|GateGB|GateGC|GateGD|BiasCorrection)\b,351,10,341
+P-11,DT-3,"([\""'](Major|Minor|Diminished|Augmented|Dominant7|Major7|Minor7|HalfDiminished|Diminished7|MinorMajor7|Suspended2|Suspended4|Power)[\""'].*){3}",18,8,10
+P-12,DT-4,\.\s*(identity|function|keyModeResult|chordResults|alternatives|hasAssertiveExposure|keyExposureBucket|romanNumeral|chordSymbol|nashvilleNumber)\s*(\.\s*\w+\s*)?(=(?!=)|\+=|\.push_back|\.emplace_back|\.insert|\.erase|\.clear\b),344,126,218
+P-13,DT-4,"\[\s*[\""'](rootPitchClass|chordSymbol|romanNumeral|key|keyConfidence|quality|regions|root_pc|global_key|local_key)[\""']\s*\]\s*=(?!=)|\.(root_pc|global_key|local_key|roman_numeral|chord_symbol|abs_tick)\s*=(?!=)",0,0,0
+P-14,DT-5,(\.|->)\s*(harmonicIntervalBefore|harmonicIntervalAfter|eligibleVoiceCount|voicePairCount|motionSampleCount|evidenceStartTick|evidenceEndTick|clippedBySelectionEdge|cueDenied|intervalCount|staffEligible|chordal|sampleTick|treblePitches|bassPitch|incrementBars|ticksPerBar|enableExtension)\b,168,49,119
+P-15,DT-5,(\.|->)\s*(nextRootPc|diatonicToKey|keyTonicPc|hasAssertiveExposure|keyExposureBucket|segmentIndex|prefsFields|rulesDisabled|aboveThreshold|distinctRootsTotal|distinctRootsAbove|fanout|isManual|ignoreDeclaredMode|ticksPerQuarter)\b,254,112,142
+P-16,DT-5,(\.|->)\s*(sparseRefineEntries|sparseGuardShapeMatched|sparseAeolianGuardFires|analyzeChordCalls\w*|regionCommitCalls\w*|decoderWindowCalls\w*|diatonicFlag\w+|gate[IL]\w+|gateGEFires|tonicPrior\w+)\b,31,31,0
+P-17,DT-5,\b(useRegionalAccumulation|onsetBoundaryThreshold|modeNameConfidenceThreshold|minimumDisplayDurationBeats|minKeyStabilityBeats|annotateTuningOffsets|annotateDriftAtBoundaries|minimizeTuningDeviation|allowSplitSlurOfSustainedEvents|tonicAnchoredTuning|analysisAlternatives|inferKeyMode|analyzeForChordFunction|analyzeForChordSymbols|chordStaffHighlightNonDiatonic|chordStaffWriteCadenceMarkers|chordStaffWriteKeyAnnotations|chordStaffFunctionNotation|chordStaffWriteChordSymbols|showNashvilleNumbersInStatusBar|showRomanNumeralsInStatusBar|showChordSymbolsInStatusBar|showKeyModeInStatusBar|useJointNotationRecord|tuningSystemKey|tuningMode)(Changed)?\(\),371,366,5
+P-18,DT-5,\.(tick_diff|exact_start_match|exact_span_match|tone_set_match|chord_score_margin|bass_is_root|note_count|pitch_class_set|key_runner_up|three_way_cat|key_confidence|diatonic_to_key|qe_quality_pairs|qe_rn_pairs|kd_eq_global|kd_ne_global|kd_keyfail|keyparse_fail|root_aligned|bucket_dur|unscored_dur|figbass|pedal|phraseend)\b,227,146,81
+P-19,DT-12,[A-Za-z0-9_./-]+\.(cpp|h|py|md|json|qml|txt):\d+,405,110,295
+P-20,DT-12,"(^|[\s(,]):\d{2,5}\b",74,50,24
+P-21,DT-12,\b[A-Za-z0-9_./-]*[A-Za-z0-9_-]\.(md|py|json|csv|tsv)\b,3192,770,2422
+P-22,DT-12,"\b[A-Za-z0-9_]+\.(cpp|h)\b(?!:\d|[\""'>])",3423,196,3227
+P-23,DT-12,(//|/\*|^\s*\*).*(\bk[A-Z][A-Za-z0-9_]*\b|\b[a-z][a-z0-9]*[A-Z][A-Za-z0-9_]*\(\)),1080,246,834
+P-24,DT-12,\b_?[a-z][a-z0-9]*(_[a-z0-9]+)+\(\),1818,204,1614
+P-25,DT-16,->(ppitch|tpc1|tpc2|playTicksFraction|firstTiedNote|lastTiedNote|tieFor|tieBack|graceNotes|keySigEvent)\(\),522,19,503
+P-26,DT-16,\b(tick2measure|tick2segment|tick2leftSegment|keySigEvent|nextChordRest)\s*\(,633,72,561
+P-27,DT-16,toChord\([^)]*\)->notes\(\)|(\.|->)noteList\(\)|\b(isChordTrackStaff|staffIsEligible)\s*\(,164,40,124
+P-28,DT-26,\b(buildVoiceLinearView|computeMotionProfile|computeIntervalProfile\w*|classifySelection\w*|classifyTexture\w*|computePhraseBoundaryProfile|phraseBoundaryTicks|closePositionVoicing|chordTonePitchClasses)\s*\(,136,43,93
+P-29,DT-26,\b(formatSymbol|formatRomanNumeral|formatNashvilleNumber|formatChordResultForStatusBar|keyModeSuffix|keyModeTonicName|deriveBaseRomanNumeral|classifyRelationalLabel|labelTonicizations)\s*\(,406,96,310
+P-30,DT-26,\b(applyGlobalOverride|loadAndApply|applyModePriorPreset|currentModePriorPreset|produceNotationRecord|noteView|spanViewSegments|isRegisteredGlobal)\s*\(|\bHarmonicVocabulary\b|\bTuningRegistry::\w+\s*\(,215,67,148
+P-31,DT-26,\b(applyTuningAtNote|applyRegionTuning|computeTieChainOffset|preferredTuningSystem)\s*\(,18,12,6
+P-32,DT-26,\b(decodePiece|loadCorpus|jointOursQuality|diagnoseChord|keyCollectionProbe)\s*\(,40,19,21
+P-33,DT-26,\b(load_wir_regions|parse_rntxt_file|find_wir_file|parse_abc_harmonies_file|classify_pair|_our_key_ident|_our_key_tonic|_dcml_key_tonic|three_way_classify|roots_agree|grid_score_regions|bin_curve|match_points)\s*\(,413,192,221
+P-34,DT-26,(nothing (in src/ |else |in tools/ )?(calls|reads|consumes|uses)\b|\bno (other |second |production |live )?(caller|consumer|reader|writer|copy|user)s?\b|\bonly (caller|consumer|reader|writer|user)s?\b|exercised only by|\btests? only\b|\btest-only\b|\bonly (by|from|in) (the |its )?(unit )?tests\b|[Tt]he only caller|\bONLY (writer|reader|caller)|\bONE (reader|caller|writer|path|source|consumer)\b|[Ss]ingle source|SINGLE SOURCE|\bevery (caller|reader|consumer|call site)\b),133,35,98
+P-35,DT-27,\b(DORMAN(T|CY)|[Dd]orman(t|cy)|LIVE|[Ll]ive (on|in|path|paths|pipeline|bridge|notation|analysis|arm|production|key|code|caller|surface)|WIRED|[Ww]ired|[Pp]roduction|PRODUCTION|[Ll]egacy[- ](arm|path|paths|only|analysis|pipeline|code|branch)|LEGACY|[Uu]nused|UNUSED|no (production )?(caller|consumer)s?|[Uu]nreached|[Dd]ead code)\b,2216,414,1802
+P-36,DT-32,"\b(Layers?[ -]?[0-9](\.[0-9])?([/,-] ?[0-9](\.[0-9])?)*|L[0-9](\.[0-9])?(/L?[0-9](\.[0-9])?)*)\b",2505,297,2208

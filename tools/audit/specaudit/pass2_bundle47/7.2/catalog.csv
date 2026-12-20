@@ -1,0 +1,19 @@
+dt,kind,rows_checked,hits,script,reason
+DT-1,REVIEW,320,1,-,"Every premise row was read at its code; the one load-bearing premise the code contradicts beyond the blind words is line 63's 'begins with 7 means dominant seventh' (H-7.2-12), and the music21-filter premises stay ASSUMPTION with their findings."
+DT-2,REVIEW,320,10,-,"The literal rows were read at their code; ten margin, bin and radius values given ESTABLISHED by an unopened citation are, the citation once opened, report labels nothing fixes (UNFIT), while 0.70 stays pinned by its cross-language test and the definitional values stand."
+DT-6,REVIEW,320,5,-,"Duplicated derivations found: the union-of-boundaries loop, the BIR=false gate, _infer_quality, the base Roman numeral and the staff predicates (one covered by F-7.2-12), four of them stated only by the blind word DUPLICATED."
+DT-8,REVIEW,320,0,-,"No comparison of quantities on different scales was found in the rows; the one candidate, the production margin compared with chord_score_margin, is recorded under DT-29."
+DT-9,REVIEW,320,2,-,"Two proxies read as targets: the onset-union pitch-class set standing for the sonority in cell_class, and the distinct-pitch-class count labeled arpeggio artifact or genuine chord."
+DT-10,REVIEW,320,2,-,Two insulation claims miss a path: the report-label comment of analyze_inversion_errors (the targetable counts) and the decoder-override comment of batch_analyze (two more readers).
+DT-15,REVIEW,320,5,-,"Five abstention-movable spots: the gap cells of the root metric, partial credit for an unreadable numeral, the music21-filtered counts that drop an abstained root (in both Python tools), and the key share's stated convention."
+DT-17,REVIEW,320,0,-,"No specified behavior of these tools was found missing beyond what the blind findings record as ABSENT (F-7.2-2, -3, -6)."
+DT-19,REVIEW,320,1,-,One boundary breach: the tool includes notationanalysisinternal.h against the header's own scope policy; the other includes are a tool's ordinary dependencies.
+DT-21,REVIEW,320,0,-,"Every row's tag (measurement) was read again at its code and stands, as the blind tag checks say."
+DT-22,REVIEW,320,1,-,"One signed rule not honored: L0/L1 S-15 forbids a consumer redefining the eligibility predicate, which the tool's static copies do (covered by F-7.2-12)."
+DT-23,REVIEW,320,5,-,"Five silent failure paths: the joint corpus's missing margin and alternatives folded into 0.0 and Blocker C, a When in Rome parse failure passed over, skip counters never printed, unknown options swallowed, and an unreadable fingerprint source hashed as empty."
+DT-24,REVIEW,320,0,-,No default output path of the two Python tools or of the include block resolves to a committed reference: a8 requires --out-dir and analyze_inversion_errors only prints.
+DT-25,REVIEW,320,0,-,Every option the two Python tools parse is listed in their help or usage or in BUILD_AND_TEST.md (--ours-dir there); no undocumented mode was found in these rows.
+DT-28,REVIEW,320,0,-,No record in these rows carries one fact in two fields written from different sources.
+DT-29,REVIEW,320,1,-,"One value with two roles: INVERSION_SUSPICION_MARGIN, a clean-alternative margin bound in production, read against chord_score_margin by the tool (covered by F-7.2-10)."
+DT-30,REVIEW,320,0,-,These tools grade the model and take no rule into it; no grader convention adopted as a model rule was found in the rows.
+DT-31,REVIEW,320,1,-,One identity claim true in part: a8's byte-for-byte assertion covers bucket_dur and scored_dur and not the loop's other outputs.

@@ -1,0 +1,6 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+tools/batch_analyze.cpp:5306:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.6-13
+tools/batch_analyze.cpp:5307:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.6-15
+tools/batch_analyze.cpp:5331:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.6-20
+tools/batch_analyze.cpp:5332:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.6-21
+tools/c1_reliability.py:216:branches:1,RULED,ASSUMPTION,DT-15,H-7.6-47

@@ -1,0 +1,2 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:8,FACT,ASSUMPTION,DT-1,H-6.1-15

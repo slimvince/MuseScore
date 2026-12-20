@@ -1,0 +1,12 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+tools/analyze_inversion_errors.py:63:branches:1,FACT,ASSUMPTION,DT-1,H-7.2-12
+tools/analyze_inversion_errors.py:231:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.2-23
+tools/analyze_inversion_errors.py:232:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.2-24
+tools/analyze_inversion_errors.py:234:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.2-25
+tools/analyze_inversion_errors.py:235:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.2-26
+tools/analyze_inversion_errors.py:236:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.2-27
+tools/analyze_inversion_errors.py:236:literals:2,ESTABLISHED,UNFIT,DT-2,H-7.2-28
+tools/analyze_inversion_errors.py:298:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.2-29
+tools/analyze_inversion_errors.py:316:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.2-30
+tools/analyze_inversion_errors.py:333:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.2-31
+tools/analyze_inversion_errors.py:333:literals:2,ESTABLISHED,UNFIT,DT-2,H-7.2-32

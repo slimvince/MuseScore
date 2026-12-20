@@ -1,0 +1,4 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/notation/internal/notationtuningbridge.cpp:184:literals:1,ESTABLISHED,UNFIT,DT-2,H-6.5-6
+src/notation/internal/notationtuningbridge.cpp:1147:literals:1,ESTABLISHED,UNFIT,DT-2,H-6.5-27
+src/notation/internal/notationcomposingbridge.cpp:83:literals:1,-,DEAD,DT-21,H-6.5-30

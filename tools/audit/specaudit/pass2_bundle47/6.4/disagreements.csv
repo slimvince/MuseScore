@@ -1,0 +1,6 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/composing/intonation/just_intonation.h:66:literals:1,ESTABLISHED,UNFIT,DT-2,H-6.4-9
+src/composing/intonation/just_intonation.h:74:literals:1,ESTABLISHED,UNFIT,DT-2,H-6.4-10
+src/composing/intonation/just_intonation.h:101:literals:1,ESTABLISHED,UNFIT,DT-2,H-6.4-13
+src/composing/intonation/just_intonation.h:105:literals:1,ESTABLISHED,UNFIT,DT-2,H-6.4-15
+src/composing/intonation/just_intonation.h:109:literals:1,ESTABLISHED,UNFIT,DT-2,H-6.4-16

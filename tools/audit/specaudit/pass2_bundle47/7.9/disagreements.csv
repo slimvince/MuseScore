@@ -1,0 +1,3 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+tools/compare_analyses.py:245:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.9-23
+tools/compare_analyses.py:267:literals:1,ESTABLISHED,UNFIT,DT-2,H-7.9-24
