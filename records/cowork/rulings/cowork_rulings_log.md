@@ -4391,3 +4391,47 @@ card for the pass-2 choices and the sign-off. The blind pass and the rulings sta
 **Algorithm:** none. The audit's sequence.
 
 *Provenance:* the decision card of 2026-12-20, 01:26; the project chat of 2026-12-19, 22:49.
+
+## 2026-12-20, 09:05: the adjudication of portions 4 to 7; the DCML parser's roots; the spelling reading; the Python inventory gap
+
+**Question:** the Cowork side put four choices to the user on one decision card after the blind pass over portions 4
+to 7 (`70e9a54d54`..`f3aeb75130`, frozen at `0e3ad0b416`) and its P6 samples (portion 4, 0 of 120; 5, 0 of 120; 6, 1
+of 120; 7, 1 of 120; every Wilson upper bound under 5 %): (1) adopt the sort of the 370 findings
+(`records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.md`: 166 to the fix plan, portion 7's in its
+measurement group; 95 builds the specifications require; 32 exempt or unreached; 20 tag moves; 44 wrong comments; 13
+specification questions recorded for the fix plan); (2) the DCML parser's roots of minor-key numerals
+(`tools/dcml_parser.py`, `_compute_root_pc`): DCML roots them on the natural minor scale whatever their case and adds a
+semitone for each `#`, where the parser adds one for a lower-case vi or vii and the `#` on top, so `#viio` is rooted
+on the tonic, `#vi` ten semitones above it, and a lower-case vi or vii a semitone high; (3) the six spelling findings
+kept as code-wrong under the reading of L3-S5 that a display layer showing its own respelling does not falsify it;
+(4) the inventory generator's Python reader skipped the literals 0.0 and 1.0 (and -1.0) with the integers 0 and 1.
+
+**The user's words:** the card's option "All four as recommended" (2026-12-20, 09:05).
+
+**What is ruled:** (1) The sort is adopted. (2) The parser fix comes first in the fix plan's measurement group, and
+every DCML-graded root figure is suspect until re-graded after it; the audit does not stop, since no verdict depends
+on those figures; the RomanText path through the same function (`dcml_parser.py:579`) is checked separately before
+the fix. (3) The spelling findings stay code-wrong under that reading of L3-S5. (4) The generator skips only the
+integers 0 and 1; the 175 literals it now gives are audited in paste 2's catch-up batch, with the rows the
+adjudication moves.
+
+**Algorithm:** none. The audit's sequence.
+
+*Provenance:* the decision card of 2026-12-20, 09:05.
+
+## 2026-12-20, 09:58: the AnalysisGNN review's lessons go into the plan
+
+**The question:** Academia's research of 2026-12-20 held nine pieces, one for the inference project: a review of
+AnalysisGNN, a joint model of harmony, cadences and phrases (`C:\s\ms-antigravity\academia research 2026-12-20` (the piece "Joint score analysis in inference architecture")). Where do its lessons go?
+
+**The user's words:** "good, the one for us goes in the intended place in plan." (project chat, 2026-12-20, 09:58).
+
+**What is ruled:** the lessons join the fix plan (the plan, §4 item 4): the modular design stays and a joint model is
+only a later comparison; non-chord tones are kept, not deleted before analysis; cadences are never forced to line up
+with phrase ends; modes and borrowed chords keep their own layer; Roman-numeral accuracy is reported whole and by its
+parts (key, degree, quality, inversion), weighted by duration. Each is measured before adoption (#18 to #20). The other
+eight pieces belong to the extraction tool, not to this project.
+
+**Algorithm:** none now; inputs to the fix plan.
+
+*Provenance:* the project chat of 2026-12-20, 09:58.

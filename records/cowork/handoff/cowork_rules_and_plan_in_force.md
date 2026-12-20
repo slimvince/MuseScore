@@ -343,7 +343,7 @@ comparison, in commits `af575508a4…` to `ba72321172…` of 2026-12-15 [checked
    the rulings log, 2026-12-18, 12:04), P8's second pass, P4's counts, and the user's sign-off. The first portion is
    certified (2026-12-17, 07:13); the second is in its second pass; the state is in `records/cowork/progress.md`. After the audit: the fix plan, carried out in dependency order from the facts taken from the score,
    each block specified, built, tested and proved before the next (§3 of
-   `records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md`). #8's gate is unmoved.
+   `records/cowork/rulings/cowork_rulings_2026_12_03_research_check_and_build_order_sitting.md`). #8's gate is unmoved. The fix plan also carries the lessons of Academia's review of AnalysisGNN, a joint model of harmony, cadences and phrases (`C:\s\ms-antigravity\academia research 2026-12-20` (the piece "Joint score analysis in inference architecture"); the user, 2026-12-20, 09:58): the modular design stays, and a joint model is only a later comparison; the build keeps non-chord tones rather than deleting them before analysis, never forces cadences to line up with phrase ends, and keeps modes and borrowed chords as their own layer; the evaluation reports Roman-numeral accuracy and each of its parts (key, degree, quality, inversion), weighted by duration. Each is still measured before adoption (#18 to #20).
 5. **The route for any later ruling that carries an edit list** is §2: the list written and checked, landed and applied
    by Claude Code at the end of the step, verified at the objects.
 

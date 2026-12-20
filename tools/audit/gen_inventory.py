@@ -1255,7 +1255,7 @@ def extract_python(orig, path):
         # literals (exclude trivial 0/1 and booleans)
         if isinstance(node, _ast.Constant) and isinstance(node.value, (int, float)) \
                 and not isinstance(node.value, bool):
-            if node.value in (0, 1):
+            if type(node.value) is int and node.value in (0, 1):   # int 0/1 only (ruled 2026-12-20 09:05)
                 continue
             ln = getattr(node, "lineno", 0)
             lits.append({"line": ln, "value": repr(node.value),

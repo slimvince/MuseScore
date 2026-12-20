@@ -74,17 +74,22 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   `16180339`, recorded 2026-12-19 before the draw** (120 of the 1,179 row addresses, `random.Random(16180339).sample`
   over the row list's addresses in its order).
 
+- **Portions 4 to 7, blind pass done** (`70e9a54d54`..`f3aeb75130`, frozen at `0e3ad0b416`; 30 form checks re-run,
+  0 problems; 370 findings). P6: 0, 0, 1 and 1 of 120 (the records `records/cowork/audit_bundle47/p6_sample_check_portion<N>_2026_12_20.md`).
+  Adjudication and harvest: `records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.md`, `harvest_bundle47_2026_12_20.md`.
+  P6 seeds, recorded before the draw (2026-12-20, 09:05): portion 4, 14142135; 5, 17320508; 6, 22360679; 7, 26457513.
+  Ruled 2026-12-20, 09:05 (the rulings log): all four choices as recommended.
+
 ## Next
 
-1. **Portions 4 to 7** (voice-leading, write-back, outside, measurement), one bundle
-   (`records/cowork/audit_plan_portions4to7_2026_12_19.md`): paste 1, the four blind passes at once (7,070 rows, 101
-   statements, thirty batches); then the Cowork side's P6, adjudications and harvests and one card; then paste 2,
-   pass 2 and the P4 of all four.
-2. **After the audit:** the fix plan, which carries every routed finding of the first three portions and the two
-   Schulhoff inputs (the rulings log, 2026-12-20, 01:26).
+1. **Portions 4 to 7, paste 2** (`records/cc/instructions/cc_instruction_audit_bundle47_pass2_p4_2026_12_20.md`):
+   the catch-up rows' blind verdicts, pass 2 over all rows, and the P4 of all four portions; then one card for the
+   pass-2 choices and the sign-off of portions 4 to 7.
+2. **After the audit:** the fix plan, which carries every routed finding of the audit's portions and the two
+   Schulhoff inputs (the rulings log, 2026-12-20, 01:26); its measurement group starts with the DCML parser's roots
+   (ruled 2026-12-20, 09:05). It also carries the AnalysisGNN review's lessons (the plan, §4 item 4; the user,
+   2026-12-20, 09:58).
 
 ## Who does what
 
-1. **Now:** Claude Code runs the blind pass over portions 4 to 7
-   (`records/cc/instructions/cc_instruction_audit_bundle47_blind_2026_12_20.md`). The third portion (L3) is certified
-   (2026-12-20, 01:26); its P4 reading is `records/cowork/audit_p4/p4_judgment_portion3_2026_12_20.md`.
+1. **Now:** Claude Code runs paste 2 (the dispatch above, on Opus). Nothing waits on the user until its report.

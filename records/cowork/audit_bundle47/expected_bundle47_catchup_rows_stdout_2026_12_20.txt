@@ -1,0 +1,9 @@
+catch-up rows 682: float 175, moved 425, back 27, unit 55
+  batch 1.C1: rows 11 (back 11); files 1, units 1
+  batch 2.C1: rows 14 (back 14); files 1, units 1
+  batch 3.C1: rows 2 (back 2); files 1, units 1
+  batch 4.C1: rows 55 (unit 55); files 2, units 8
+  batch 5.C1: rows 207 (moved 207); files 3, units 3
+  batch 6.C1: rows 217 (moved 217); files 4, units 4
+  batch 7.C1: rows 176 (float 175, moved 1); files 28, units 87
+reconciliation: ok
