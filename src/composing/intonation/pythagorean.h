@@ -23,6 +23,7 @@
 
 #include "tuning_system.h"
 #include "tuning_keys.h"
+#include "../analysis/auditfirecounter.h"
 #include <array>
 
 namespace mu::composing::intonation {
@@ -78,14 +79,14 @@ public:
              +9.8,  // 11  major 7th      243/128
         };
 
-        if (semitones == 6) {
+        if (mu::composing::analysis::audit::fire("src/composing/intonation/pythagorean.h:81:branches:1", semitones == 6)) {
             // Augmented fourth (729/512 = 611.7 ¢) vs diminished fifth (1024/729 = 588.3 ¢)
             using Q = mu::composing::analysis::ChordQuality;
             const bool isDimFifth = (quality == Q::Diminished || quality == Q::HalfDiminished);
-            return isDimFifth ? -11.7 : +11.7;
+            return mu::composing::analysis::audit::fire("src/composing/intonation/pythagorean.h:85:branches:1", isDimFifth) ? -11.7 : +11.7;
         }
 
-        return dev[semitones < 0 || semitones > 11 ? 0 : semitones];
+        return dev[mu::composing::analysis::audit::fire("src/composing/intonation/pythagorean.h:88:branches:1", semitones < 0 || semitones > 11) ? 0 : semitones];
     }
 };
 

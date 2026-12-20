@@ -23,6 +23,7 @@
 
 #include "tuning_system.h"
 #include "tuning_keys.h"
+#include "../analysis/auditfirecounter.h"
 #include <array>
 
 namespace mu::composing::intonation {
@@ -75,14 +76,14 @@ public:
             -11.7,  // 11  major 7th     15/8
         };
 
-        if (semitones == 6) {
+        if (mu::composing::analysis::audit::fire("src/composing/intonation/just_intonation.h:78:branches:1", semitones == 6)) {
             // Augmented fourth (45/32 = 590.2 ¢) vs diminished fifth (64/45 = 609.8 ¢)
             using Q = mu::composing::analysis::ChordQuality;
             const bool isDimFifth = (quality == Q::Diminished || quality == Q::HalfDiminished);
-            return isDimFifth ? +9.8 : -9.8;
+            return mu::composing::analysis::audit::fire("src/composing/intonation/just_intonation.h:82:branches:1", isDimFifth) ? +9.8 : -9.8;
         }
 
-        return dev[semitones < 0 || semitones > 11 ? 0 : semitones];
+        return dev[mu::composing::analysis::audit::fire("src/composing/intonation/just_intonation.h:85:branches:1", semitones < 0 || semitones > 11) ? 0 : semitones];
     }
 
     double rootOffset(

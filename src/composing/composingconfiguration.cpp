@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/types/analysistypes.h"   // kDefaultOnsetBoundaryThreshold
 #include "settings.h"
 
@@ -858,7 +859,7 @@ muse::async::Notification ComposingConfiguration::modePriorAlteredDomBB7Changed(
 void ComposingConfiguration::applyModePriorPreset(const std::string& name)
 {
     for (const auto& p : modePriorPresets()) {
-        if (p.name != name) continue;
+        if (mu::composing::analysis::audit::fire("src/composing/composingconfiguration.cpp:861:branches:1", p.name != name)) continue;
         setModePriorIonian(p.ionian);
         setModePriorDorian(p.dorian);
         setModePriorPhrygian(p.phrygian);
@@ -891,7 +892,7 @@ std::string ComposingConfiguration::currentModePriorPreset() const
     (void)eps;
 
     for (const auto& p : modePriorPresets()) {
-        if (eq(modePriorIonian(),          p.ionian)
+        if (mu::composing::analysis::audit::fire("src/composing/composingconfiguration.cpp:894:branches:1", eq(modePriorIonian(),          p.ionian)
          && eq(modePriorDorian(),          p.dorian)
          && eq(modePriorPhrygian(),        p.phrygian)
          && eq(modePriorLydian(),          p.lydian)
@@ -911,7 +912,7 @@ std::string ComposingConfiguration::currentModePriorPreset() const
          && eq(modePriorDorianSharp4(),    p.dorianSharp4)
          && eq(modePriorPhrygianDominant(), p.phrygianDominant)
          && eq(modePriorLydianSharp2(),    p.lydianSharp2)
-         && eq(modePriorAlteredDomBB7(),   p.alteredDomBB7)) {
+         && eq(modePriorAlteredDomBB7(),   p.alteredDomBB7))) {
             return p.name;
         }
     }

@@ -35,6 +35,7 @@
 #include "engraving/dom/rest.h"
 
 #include "notation/internal/notationcomposingbridge.h"  // analyzeNoteHarmonicContext (mu::notation)
+#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/chord/chordanalyzer.h"           // ChordSymbolFormatter, ChordAnalysisResult
 #include "composing/intonation/tuning_system.h"         // TuningRegistry, TuningSystem
 
@@ -60,7 +61,7 @@ void NotationContextMenuModel::appendAnalysisItemsForContext(MenuItemList& items
     const bool wantRomanNumerals = m_composingConfig()->analyzeForChordFunction();
     const bool wantNashvilleNumbers = m_composingConfig()->analyzeForChordFunction();
 
-    if (!wantChordSymbols && !wantRomanNumerals && !wantNashvilleNumbers) {
+    if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:63:branches:1", !wantChordSymbols && !wantRomanNumerals && !wantNashvilleNumbers)) {
         return;
     }
 
@@ -90,8 +91,8 @@ void NotationContextMenuModel::appendAnalysisItemsForContext(MenuItemList& items
         char buf[32];
         std::snprintf(buf, sizeof(buf), " (%.2f)", res.identity.score);
 
-        if (wantChordSymbols && chordCount < maxAlternatives && !symbol.empty()
-            && seenChordSymbols.insert(symbol).second) {
+        if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:93:branches:1", wantChordSymbols && chordCount < maxAlternatives && !symbol.empty()
+                                                 && seenChordSymbols.insert(symbol).second)) {
             std::string label = symbol + buf;
             MenuItem* item = new MenuItem(this);
             item->setId(QString("compose:add-chord-symbol:%1").arg(chordCount));
@@ -107,8 +108,8 @@ void NotationContextMenuModel::appendAnalysisItemsForContext(MenuItemList& items
             ++chordCount;
         }
 
-        if (wantRomanNumerals && romanCount < maxAlternatives && !numeral.empty()
-            && seenNumerals.insert(numeral).second) {
+        if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:110:branches:1", wantRomanNumerals && romanCount < maxAlternatives && !numeral.empty()
+                                                 && seenNumerals.insert(numeral).second)) {
             std::string label = numeral + buf;
             MenuItem* item = new MenuItem(this);
             item->setId(QString("compose:add-roman-numeral:%1").arg(romanCount));
@@ -125,8 +126,8 @@ void NotationContextMenuModel::appendAnalysisItemsForContext(MenuItemList& items
             ++romanCount;
         }
 
-        if (wantNashvilleNumbers && nashvilleCount < maxAlternatives && !nashville.empty()
-            && seenNashville.insert(nashville).second) {
+        if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:128:branches:1", wantNashvilleNumbers && nashvilleCount < maxAlternatives && !nashville.empty()
+                                                 && seenNashville.insert(nashville).second)) {
             std::string label = nashville + buf;
             MenuItem* item = new MenuItem(this);
             item->setId(QString("compose:add-nashville-number:%1").arg(nashvilleCount));
@@ -143,25 +144,25 @@ void NotationContextMenuModel::appendAnalysisItemsForContext(MenuItemList& items
         }
     }
 
-    if (!chordMenuItems.isEmpty() || !romanMenuItems.isEmpty() || !nashvilleMenuItems.isEmpty()) {
+    if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:146:branches:1", !chordMenuItems.isEmpty() || !romanMenuItems.isEmpty() || !nashvilleMenuItems.isEmpty())) {
         items << makeSeparator();
     }
-    if (!chordMenuItems.isEmpty()) {
+    if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:149:branches:1", !chordMenuItems.isEmpty())) {
         items << makeMenu(TranslatableString("notation", "Add chord symbol"), chordMenuItems);
     }
-    if (!romanMenuItems.isEmpty()) {
+    if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:152:branches:1", !romanMenuItems.isEmpty())) {
         items << makeMenu(TranslatableString("notation", "Add Roman numeral"), romanMenuItems);
     }
-    if (!nashvilleMenuItems.isEmpty()) {
+    if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:155:branches:1", !nashvilleMenuItems.isEmpty())) {
         items << makeMenu(TranslatableString("notation", "Add Nashville number"), nashvilleMenuItems);
     }
 
     // "Tune as [system name]" nested submenu — one leaf per unique Roman numeral result.
-    if (wantRomanNumerals && !tuneAsEntries.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:160:branches:1", wantRomanNumerals && !tuneAsEntries.empty())) {
         const std::string tuningKey = m_composingConfig()->tuningSystemKey();
         const composing::intonation::TuningSystem* sys
             = composing::intonation::TuningRegistry::byKey(tuningKey);
-        const std::string displayName = sys ? sys->displayName() : tuningKey;
+        const std::string displayName = mu::composing::analysis::audit::fire("src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:164:branches:1", static_cast<bool>(sys)) ? sys->displayName() : tuningKey;
 
         const QString submenuTitle = QString("Tune as %1").arg(QString::fromStdString(displayName));
         MenuItemList tuneAsItems;

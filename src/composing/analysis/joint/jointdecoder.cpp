@@ -30,6 +30,7 @@
 #include <limits>
 #include <tuple>
 
+#include "composing/analysis/auditfirecounter.h"
 #include "serialization/json.h"
 #include "types/bytearray.h"
 
@@ -895,7 +896,7 @@ LoadedCorpus loadPiecesFromNoteEvents(const std::string& noteEventsPath)
 {
     LoadedCorpus lc;
     std::ifstream f(noteEventsPath, std::ios::binary);
-    if (!f) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:898:branches:1", !f)) {
         lc.error = "cannot open " + noteEventsPath;
         return lc;
     }
@@ -903,7 +904,7 @@ LoadedCorpus loadPiecesFromNoteEvents(const std::string& noteEventsPath)
     std::string jerr;
     const muse::ByteArray ba(s.data(), s.size());
     const muse::JsonObject root = muse::JsonDocument::fromJson(ba, &jerr).rootObject();
-    if (!jerr.empty()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:906:branches:1", !jerr.empty())) {
         lc.error = "JSON parse error in " + noteEventsPath + ": " + jerr;
         return lc;
     }
@@ -925,7 +926,7 @@ LoadedCorpus loadPiecesFromNoteEvents(const std::string& noteEventsPath)
             ev.measure = a.at(2).toInt();
             ev.beat = a.at(3).toDouble();
             ev.mc = a.at(4).toInt();
-            ev.ferm = a.size() > 5 ? a.at(5).toInt() : 0;
+            ev.ferm = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:928:branches:1", a.size() > 5) ? a.at(5).toInt() : 0;
             piece.events.push_back(ev);
         }
         const muse::JsonArray ns = p.value("notes").toArray();
@@ -944,7 +945,7 @@ LoadedCorpus loadPiecesFromNoteEvents(const std::string& noteEventsPath)
             n.ap = a.at(9).toInt();
             n.dp = a.at(10).toInt();
             n.tied = a.at(11).toInt();
-            n.ferm = a.size() > 12 ? a.at(12).toInt() : 0;
+            n.ferm = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointdecoder.cpp:947:branches:1", a.size() > 12) ? a.at(12).toInt() : 0;
             piece.notes.push_back(n);
         }
         piece.prepare();

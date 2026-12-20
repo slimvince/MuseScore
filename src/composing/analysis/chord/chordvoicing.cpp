@@ -21,6 +21,7 @@
  */
 
 #include "chordanalyzer.h"
+#include "composing/analysis/auditfirecounter.h"
 
 #include <algorithm>
 #include <cmath>
@@ -38,7 +39,18 @@ std::vector<int> chordTonePitchClasses(const ChordAnalysisResult& result)
     // Start with the triad implied by quality.
     // Third slot:
     int thirdInterval = -1;  // -1 = no third
-    switch (result.identity.quality) {
+    const auto auditSwitchValue = result.identity.quality;
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:41:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:42:branches:1", auditSwitchValue == ChordQuality::Major);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:43:branches:1", auditSwitchValue == ChordQuality::Augmented);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:46:branches:1", auditSwitchValue == ChordQuality::Minor);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:47:branches:1", auditSwitchValue == ChordQuality::Diminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:48:branches:1", auditSwitchValue == ChordQuality::HalfDiminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:51:branches:1", auditSwitchValue == ChordQuality::Suspended2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:54:branches:1", auditSwitchValue == ChordQuality::Suspended4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:57:branches:1", auditSwitchValue == ChordQuality::Power);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:58:branches:1", auditSwitchValue == ChordQuality::Unknown);
+    switch (auditSwitchValue) {
     case ChordQuality::Major:
     case ChordQuality::Augmented:
         thirdInterval = 4;
@@ -62,7 +74,18 @@ std::vector<int> chordTonePitchClasses(const ChordAnalysisResult& result)
 
     // Fifth slot:
     int fifthInterval = -1;
-    switch (result.identity.quality) {
+    const auto auditSwitchValue2 = result.identity.quality;
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:65:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:66:branches:1", auditSwitchValue2 == ChordQuality::Major);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:67:branches:1", auditSwitchValue2 == ChordQuality::Minor);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:68:branches:1", auditSwitchValue2 == ChordQuality::Suspended2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:69:branches:1", auditSwitchValue2 == ChordQuality::Suspended4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:70:branches:1", auditSwitchValue2 == ChordQuality::Power);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:73:branches:1", auditSwitchValue2 == ChordQuality::Diminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:74:branches:1", auditSwitchValue2 == ChordQuality::HalfDiminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:77:branches:1", auditSwitchValue2 == ChordQuality::Augmented);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:80:branches:1", auditSwitchValue2 == ChordQuality::Unknown);
+    switch (auditSwitchValue2) {
     case ChordQuality::Major:
     case ChordQuality::Minor:
     case ChordQuality::Suspended2:
@@ -83,10 +106,10 @@ std::vector<int> chordTonePitchClasses(const ChordAnalysisResult& result)
     }
 
     // Apply fifth alterations (override the quality's default).
-    if (hasExtension(result.identity.extensions, Extension::FlatFifth) && fifthInterval == 7) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:86:branches:1", hasExtension(result.identity.extensions, Extension::FlatFifth) && fifthInterval == 7)) {
         fifthInterval = 6;
     }
-    if (hasExtension(result.identity.extensions, Extension::SharpFifth) && fifthInterval == 7) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:89:branches:1", hasExtension(result.identity.extensions, Extension::SharpFifth) && fifthInterval == 7)) {
         fifthInterval = 8;
     }
 
@@ -95,58 +118,58 @@ std::vector<int> chordTonePitchClasses(const ChordAnalysisResult& result)
     pcs.push_back(r);
 
     // Third (skip if omitted).
-    if (thirdInterval >= 0 && !hasExtension(result.identity.extensions, Extension::OmitsThird)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:98:branches:1", thirdInterval >= 0 && !hasExtension(result.identity.extensions, Extension::OmitsThird))) {
         pcs.push_back(pc(thirdInterval));
     }
 
     // Fifth.
-    if (fifthInterval >= 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:103:branches:1", fifthInterval >= 0)) {
         pcs.push_back(pc(fifthInterval));
     }
 
     // Seventh.
-    if (hasExtension(result.identity.extensions, Extension::MajorSeventh)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:108:branches:1", hasExtension(result.identity.extensions, Extension::MajorSeventh))) {
         pcs.push_back(pc(11));
-    } else if (hasExtension(result.identity.extensions, Extension::MinorSeventh)) {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:110:branches:1", hasExtension(result.identity.extensions, Extension::MinorSeventh))) {
         pcs.push_back(pc(10));
-    } else if (hasExtension(result.identity.extensions, Extension::DiminishedSeventh)) {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:112:branches:1", hasExtension(result.identity.extensions, Extension::DiminishedSeventh))) {
         pcs.push_back(pc(9));
     }
     // HalfDiminished has a structural minor 7th not flagged as hasMinorSeventh.
-    if (result.identity.quality == ChordQuality::HalfDiminished
-        && !hasExtension(result.identity.extensions, Extension::MinorSeventh) && !hasExtension(result.identity.extensions, Extension::MajorSeventh)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:116:branches:1", result.identity.quality == ChordQuality::HalfDiminished
+        && !hasExtension(result.identity.extensions, Extension::MinorSeventh) && !hasExtension(result.identity.extensions, Extension::MajorSeventh))) {
         pcs.push_back(pc(10));
     }
 
     // Added sixth (when no seventh — otherwise it's a 13th).
-    if (hasExtension(result.identity.extensions, Extension::AddedSixth) && !hasExtension(result.identity.extensions, Extension::MinorSeventh)
-        && !hasExtension(result.identity.extensions, Extension::MajorSeventh) && !hasExtension(result.identity.extensions, Extension::DiminishedSeventh)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:122:branches:1", hasExtension(result.identity.extensions, Extension::AddedSixth) && !hasExtension(result.identity.extensions, Extension::MinorSeventh)
+        && !hasExtension(result.identity.extensions, Extension::MajorSeventh) && !hasExtension(result.identity.extensions, Extension::DiminishedSeventh))) {
         pcs.push_back(pc(9));
     }
 
     // Upper extensions.
-    if (hasExtension(result.identity.extensions, Extension::FlatNinth)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:128:branches:1", hasExtension(result.identity.extensions, Extension::FlatNinth))) {
         pcs.push_back(pc(1));
     }
-    if (hasExtension(result.identity.extensions, Extension::NaturalNinth)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:131:branches:1", hasExtension(result.identity.extensions, Extension::NaturalNinth))) {
         pcs.push_back(pc(2));
     }
-    if (hasExtension(result.identity.extensions, Extension::SharpNinth)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:134:branches:1", hasExtension(result.identity.extensions, Extension::SharpNinth))) {
         pcs.push_back(pc(3));
     }
-    if (hasExtension(result.identity.extensions, Extension::NaturalEleventh)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:137:branches:1", hasExtension(result.identity.extensions, Extension::NaturalEleventh))) {
         pcs.push_back(pc(5));
     }
-    if (hasExtension(result.identity.extensions, Extension::SharpEleventh)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:140:branches:1", hasExtension(result.identity.extensions, Extension::SharpEleventh))) {
         pcs.push_back(pc(6));
     }
-    if (hasExtension(result.identity.extensions, Extension::NaturalThirteenth)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:143:branches:1", hasExtension(result.identity.extensions, Extension::NaturalThirteenth))) {
         pcs.push_back(pc(9));
     }
-    if (hasExtension(result.identity.extensions, Extension::FlatThirteenth)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:146:branches:1", hasExtension(result.identity.extensions, Extension::FlatThirteenth))) {
         pcs.push_back(pc(8));
     }
-    if (hasExtension(result.identity.extensions, Extension::SharpThirteenth)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:149:branches:1", hasExtension(result.identity.extensions, Extension::SharpThirteenth))) {
         pcs.push_back(pc(10));
     }
 
@@ -156,15 +179,15 @@ std::vector<int> chordTonePitchClasses(const ChordAnalysisResult& result)
     for (size_t i = 1; i < pcs.size(); ++i) {
         bool dup = false;
         for (int u : unique) {
-            if (u == pcs[i]) { dup = true; break; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:159:branches:1", u == pcs[i])) { dup = true; break; }
         }
-        if (!dup) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:161:branches:1", !dup)) {
             unique.push_back(pcs[i]);
         }
     }
 
     // Sort upper tones (everything after root) ascending from root.
-    if (unique.size() > 1) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:167:branches:1", unique.size() > 1)) {
         std::sort(unique.begin() + 1, unique.end(), [&](int a, int b) {
             int relA = (a - r + 12) % 12;
             int relB = (b - r + 12) % 12;
@@ -179,12 +202,12 @@ std::vector<int> chordTonePitchClasses(const ChordAnalysisResult& result)
 
 ClosePositionVoicing closePositionVoicing(const ChordAnalysisResult& result)
 {
-    if (result.identity.quality == ChordQuality::Unknown) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:182:branches:1", result.identity.quality == ChordQuality::Unknown)) {
         return {};
     }
 
     const std::vector<int> pcs = chordTonePitchClasses(result);
-    if (pcs.empty()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:187:branches:1", pcs.empty())) {
         return {};
     }
 
@@ -197,11 +220,11 @@ ClosePositionVoicing closePositionVoicing(const ChordAnalysisResult& result)
         constexpr int kBassMid = 42;   // F#2
         // Find the octave placement nearest to midpoint.
         int best = kBassLow + rootPc;
-        if (best < kBassLow) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:200:branches:1", best < kBassLow)) {
             best += 12;
         }
         // Check one octave up too, pick closer to midpoint.
-        if (best + 12 <= 48 && std::abs(best + 12 - kBassMid) < std::abs(best - kBassMid)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:204:branches:1", best + 12 <= 48 && std::abs(best + 12 - kBassMid) < std::abs(best - kBassMid))) {
             best += 12;
         }
         v.bassPitch = best;
@@ -209,7 +232,7 @@ ClosePositionVoicing closePositionVoicing(const ChordAnalysisResult& result)
 
     // Treble: upper tones in close position above C4 (MIDI 60).
     // Each successive tone is placed ascending from the previous, within one octave.
-    if (pcs.size() > 1) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordvoicing.cpp:212:branches:1", pcs.size() > 1)) {
         constexpr int kTrebleFloor = 60;  // C4
         int prev = kTrebleFloor;
 

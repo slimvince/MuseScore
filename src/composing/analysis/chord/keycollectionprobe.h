@@ -25,6 +25,8 @@
 
 #include <string>
 
+#include "composing/analysis/auditfirecounter.h"
+
 // ── OI-168 / OI-170 measurement scaffolding — DEFAULT-OFF, read-only ───────────────────
 //
 // Two switches, read once from the environment at static init and both default-OFF, so an
@@ -140,7 +142,7 @@ Counters& counters();
 /// Increment \p c, but only while counting is enabled.
 inline void bump(unsigned long long& c) noexcept
 {
-    if (countingEnabled) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/keycollectionprobe.h:143:branches:1", countingEnabled)) {
         ++c;
     }
 }

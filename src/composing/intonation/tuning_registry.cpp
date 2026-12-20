@@ -27,6 +27,7 @@
 #include "quarter_comma_meantone.h"
 #include "werckmeister.h"
 #include "kirnberger.h"
+#include "../analysis/auditfirecounter.h"
 #include <algorithm>
 
 namespace mu::composing::intonation {
@@ -54,7 +55,7 @@ const std::vector<std::unique_ptr<TuningSystem>>& TuningRegistry::all()
 const TuningSystem* TuningRegistry::byId(TuningSystemId id)
 {
     for (const auto& sys : registry()) {
-        if (sys->id() == id) {
+        if (mu::composing::analysis::audit::fire("src/composing/intonation/tuning_registry.cpp:57:branches:1", sys->id() == id)) {
             return sys.get();
         }
     }
@@ -64,7 +65,7 @@ const TuningSystem* TuningRegistry::byId(TuningSystemId id)
 const TuningSystem* TuningRegistry::byKey(const std::string& key)
 {
     for (const auto& sys : registry()) {
-        if (sys->key() == key) {
+        if (mu::composing::analysis::audit::fire("src/composing/intonation/tuning_registry.cpp:67:branches:1", sys->key() == key)) {
             return sys.get();
         }
     }
@@ -74,7 +75,7 @@ const TuningSystem* TuningRegistry::byKey(const std::string& key)
 const TuningSystem* TuningRegistry::byDisplayName(const std::string& displayName)
 {
     for (const auto& sys : registry()) {
-        if (sys->displayName() == displayName) {
+        if (mu::composing::analysis::audit::fire("src/composing/intonation/tuning_registry.cpp:77:branches:1", sys->displayName() == displayName)) {
             return sys.get();
         }
     }

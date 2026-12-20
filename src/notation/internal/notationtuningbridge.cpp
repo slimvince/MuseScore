@@ -49,6 +49,7 @@
 #include "engraving/dom/stafftext.h"
 #include "engraving/dom/tie.h"
 
+#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/region/harmonicrhythm.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
@@ -84,9 +85,9 @@ static const mu::composing::intonation::TuningSystem& preferredTuningSystem()
     static const JustIntonation jiFallback;
 
     const auto* prefs = analysisConfig();
-    if (prefs) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:87:branches:1", prefs)) {
         const TuningSystem* sys = TuningRegistry::byKey(prefs->tuningSystemKey());
-        if (sys) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:89:branches:1", sys)) {
             return *sys;
         }
     }
@@ -176,19 +177,19 @@ bool computeTieChainOffset(const mu::engraving::Note* authorityNote,
     using namespace mu::composing::analysis;
     using namespace mu::composing::intonation;
 
-    if (!authorityNote || !authorityNote->visible() || !authorityNote->play()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:179:branches:1", !authorityNote || !authorityNote->visible() || !authorityNote->play())) {
         return false;
     }
 
-    if (mu::notation::hasTuningAnchorExpression(authorityNote)) {
-        outOffset = (tuningMode == TuningMode::FreeDrift) ? authorityNote->tuning() : 0.0;
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:183:branches:1", mu::notation::hasTuningAnchorExpression(authorityNote))) {
+        outOffset = mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:184:branches:1", tuningMode == TuningMode::FreeDrift) ? authorityNote->tuning() : 0.0;
         return true;
     }
 
     int keyFifths = 0;
     KeySigMode keyMode = KeySigMode::Ionian;
     const auto results = mu::notation::analyzeNoteHarmonicContext(authorityNote, keyFifths, keyMode);
-    if (results.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:191:branches:1", results.empty())) {
         return false;
     }
 
@@ -206,7 +207,7 @@ bool computeTieChainOffset(const mu::engraving::Note* authorityNote,
                                               chordResult.identity.rootPc);
     outOffset = tuningSystem.tuningOffset(keyModeResult, chordResult.identity.quality,
                                           chordResult.identity.rootPc, semitones);
-    if (tonicAnchored) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:209:branches:1", tonicAnchored)) {
         outOffset += tuningSystem.rootOffset(keyModeResult, chordResult.identity.rootPc);
     }
 
@@ -480,29 +481,29 @@ bool hasTuningAnchorExpression(const mu::engraving::Note* note)
 {
     using namespace mu::composing::intonation;
 
-    if (!note) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:483:branches:1", !note)) {
         return false;
     }
     const Chord* ch = note->chord();
-    if (!ch) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:487:branches:1", !ch)) {
         return false;
     }
     const Segment* seg = ch->segment();
-    if (!seg) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:491:branches:1", !seg)) {
         return false;
     }
 
     for (const EngravingItem* ann : seg->annotations()) {
-        if (!ann->isExpression()) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:496:branches:1", !ann->isExpression())) {
             continue;
         }
         const auto* expr = toExpression(ann);
         // Check that the expression belongs to the same track (voice) as the note.
-        if (expr->track() != ch->track()) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:501:branches:1", expr->track() != ch->track())) {
             continue;
         }
         // Delegate case-insensitive / trimmed comparison to the pure function.
-        if (isTuningAnchorText(expr->plainText().toStdString())) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:505:branches:1", isTuningAnchorText(expr->plainText().toStdString()))) {
             return true;
         }
     }
@@ -513,7 +514,7 @@ mu::composing::intonation::RetuningSusceptibility computeSusceptibility(
     const mu::engraving::Note* note)
 {
     using namespace mu::composing::intonation;
-    if (hasTuningAnchorExpression(note)) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:516:branches:1", hasTuningAnchorExpression(note))) {
         return RetuningSusceptibility::AbsolutelyProtected;
     }
     // Duration-based and context-based classification is a future addition
@@ -538,7 +539,7 @@ bool applyTuningAtNote(const mu::engraving::Note* selectedNote,
     using namespace mu::composing::intonation;
     using mu::composing::analysis::KeySigMode;  // disambiguate from mu::engraving::KeyMode
 
-    if (!selectedNote || !selectedNote->visible()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:541:branches:1", !selectedNote || !selectedNote->visible())) {
         return false;
     }
 
@@ -546,7 +547,7 @@ bool applyTuningAtNote(const mu::engraving::Note* selectedNote,
     KeySigMode keyMode = KeySigMode::Ionian;
     const auto results = analyzeNoteHarmonicContext(selectedNote, keyFifths, keyMode);
 
-    if (results.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:549:branches:1", results.empty())) {
         return false;
     }
 
@@ -572,7 +573,7 @@ bool applyTuningAtNote(const mu::engraving::Note* selectedNote,
         const int semitones = semitoneFromPitches(ppitch % 12, chordResult.identity.rootPc);
         double offset = system.tuningOffset(keyModeResult, chordResult.identity.quality,
                                             chordResult.identity.rootPc, semitones);
-        if (tonicAnchored) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:575:branches:1", tonicAnchored)) {
             offset += system.rootOffset(keyModeResult, chordResult.identity.rootPc);
         }
         return offset;
@@ -589,26 +590,26 @@ bool applyTuningAtNote(const mu::engraving::Note* selectedNote,
     Score*         sc   = selectedNote->score();
     const Fraction tick = selectedNote->tick();
     Segment*       seg  = sc->tick2segment(tick, true, SegmentType::ChordRest);
-    if (!seg) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:592:branches:1", !seg)) {
         return false;
     }
 
     // ── "Minimize retune": subtract mean offset so chord hovers near 0 ¢ ────────
     double meanShift = 0.0;
-    if (minimizeRetune && seg) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:598:branches:1", minimizeRetune && seg)) {
         double sum = 0.0;
         int    cnt = 0;
         for (size_t si = 0; si < sc->nstaves(); ++si) {
-            if (!staffEligible(si)) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:602:branches:1", !staffEligible(si))) {
                 continue;
             }
             for (int v = 0; v < VOICES; ++v) {
                 const ChordRest* cr = seg->cr(static_cast<track_idx_t>(si) * VOICES + v);
-                if (!cr || !cr->isChord() || cr->isGrace()) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:607:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                     continue;
                 }
                 for (const Note* n : toChord(cr)->notes()) {
-                    if (!n->play() || !n->visible()) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:611:branches:1", !n->play() || !n->visible())) {
                         continue;
                     }
                     sum += desiredOffset(n->ppitch());
@@ -616,7 +617,7 @@ bool applyTuningAtNote(const mu::engraving::Note* selectedNote,
                 }
             }
         }
-        if (cnt > 0) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:619:branches:1", cnt > 0)) {
             meanShift = sum / cnt;
         }
     }
@@ -626,32 +627,32 @@ bool applyTuningAtNote(const mu::engraving::Note* selectedNote,
 
     // ── Phase 2: notes that attack at the anchor tick ─────────────────────────
     for (size_t si = 0; si < sc->nstaves(); ++si) {
-        if (!staffEligible(si)) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:629:branches:1", !staffEligible(si))) {
             continue;
         }
         for (int v = 0; v < VOICES; ++v) {
             ChordRest* cr = seg->cr(static_cast<track_idx_t>(si) * VOICES + v);
-            if (!cr || !cr->isChord() || cr->isGrace()) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:634:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                 continue;
             }
             std::string tuningAnnotation;
             for (Note* n : toChord(cr)->notes()) {
-                if (!n->play() || !n->visible()) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:639:branches:1", !n->play() || !n->visible())) {
                     continue;
                 }
                 const double desired = finalOffset(n->ppitch());
-                if (annotateTuning) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:643:branches:1", annotateTuning)) {
                     const int cents = static_cast<int>(std::round(desired));
-                    if (!tuningAnnotation.empty()) tuningAnnotation += ' ';
-                    tuningAnnotation += (cents >= 0 ? "+" : "") + std::to_string(cents);
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:645:branches:1", !tuningAnnotation.empty())) tuningAnnotation += ' ';
+                    tuningAnnotation += (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:646:branches:1", cents >= 0) ? "+" : "") + std::to_string(cents);
                 }
-                if (std::abs(n->tuning() - desired) < kEpsilonCents) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:648:branches:1", std::abs(n->tuning() - desired) < kEpsilonCents)) {
                     continue;
                 }
                 n->undoChangeProperty(Pid::TUNING, desired);
                 anyApplied = true;
             }
-            if (annotateTuning && !tuningAnnotation.empty()) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:654:branches:1", annotateTuning && !tuningAnnotation.empty())) {
                 StaffText* at = Factory::createStaffText(seg);
                 at->setTrack(static_cast<track_idx_t>(si) * VOICES + v);
                 at->setParent(seg);
@@ -671,60 +672,60 @@ bool applyTuningAtNote(const mu::engraving::Note* selectedNote,
          s = s->prev1(SegmentType::ChordRest)) {
 
         for (size_t si = 0; si < sc->nstaves(); ++si) {
-            if (!staffEligible(si)) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:674:branches:1", !staffEligible(si))) {
                 continue;
             }
             for (int v = 0; v < VOICES; ++v) {
                 const track_idx_t origTrack = static_cast<track_idx_t>(si) * VOICES + v;
                 const ChordRest*  cr        = s->cr(origTrack);
-                if (!cr || !cr->isChord() || cr->isGrace()) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:680:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                     continue;
                 }
                 const Chord*   ch          = toChord(cr);
                 const Fraction noteTick    = s->tick();
                 const Fraction noteEndTick = noteTick + ch->actualTicks();
-                if (noteEndTick <= tick) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:686:branches:1", noteEndTick <= tick)) {
                     continue;
                 }
 
                 bool anyNeedsTuning = false;
                 for (const Note* n : ch->notes()) {
-                    if (!n->play() || !n->visible()) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:692:branches:1", !n->play() || !n->visible())) {
                         continue;
                     }
-                    if (std::abs(n->tuning() - finalOffset(n->ppitch())) >= kEpsilonCents) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:695:branches:1", std::abs(n->tuning() - finalOffset(n->ppitch())) >= kEpsilonCents)) {
                         anyNeedsTuning = true;
                         break;
                     }
                 }
-                if (!anyNeedsTuning) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:700:branches:1", !anyNeedsTuning)) {
                     continue;
                 }
 
                 Segment* noteSeg  = sc->tick2segment(noteTick, true, SegmentType::ChordRest);
-                Chord*   chordMut = noteSeg
+                Chord*   chordMut = mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:706:branches:1", noteSeg)
                                     ? toChord(noteSeg->cr(origTrack))
                                     : nullptr;
-                if (!chordMut) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:708:branches:1", !chordMut)) {
                     continue;
                 }
 
-                if (splitAndTuneChord(sc, chordMut, tick,
-                                      [&](Note* n) { n->setTuning(finalOffset(n->ppitch())); })) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:712:branches:1", splitAndTuneChord(sc, chordMut, tick,
+                                      [&](Note* n) { n->setTuning(finalOffset(n->ppitch())); }))) {
                     anyApplied = true;
-                    if (annotateTuning && seg) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:715:branches:1", annotateTuning && seg)) {
                         const ChordRest* splitCr = seg->cr(origTrack);
-                        if (splitCr && splitCr->isChord()) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:717:branches:1", splitCr && splitCr->isChord())) {
                             std::string tuningAnnotation;
                             for (const Note* n : toChord(splitCr)->notes()) {
-                                if (!n->play() || !n->visible()) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:720:branches:1", !n->play() || !n->visible())) {
                                     continue;
                                 }
                                 const int cents = static_cast<int>(std::round(finalOffset(n->ppitch())));
-                                if (!tuningAnnotation.empty()) tuningAnnotation += ' ';
-                                tuningAnnotation += (cents >= 0 ? "+" : "") + std::to_string(cents);
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:724:branches:1", !tuningAnnotation.empty())) tuningAnnotation += ' ';
+                                tuningAnnotation += (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:725:branches:1", cents >= 0) ? "+" : "") + std::to_string(cents);
                             }
-                            if (!tuningAnnotation.empty()) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:727:branches:1", !tuningAnnotation.empty())) {
                                 StaffText* at = Factory::createStaffText(seg);
                                 at->setTrack(origTrack);
                                 at->setParent(seg);
@@ -753,7 +754,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
     using namespace mu::composing::intonation;
     using mu::composing::analysis::KeySigMode;  // disambiguate from mu::engraving::KeyMode
 
-    if (!score || endTick <= startTick) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:756:branches:1", !score || endTick <= startTick)) {
         return false;
     }
 
@@ -772,12 +773,12 @@ bool applyRegionTuning(mu::engraving::Score* score,
     // it) -- no display strings, no consumed fact the record lacks. A produce failure tunes NOTHING (the
     // record IS the surface, A2/#13 -- no legacy fallback). Flag OFF -> byte-identical.
     std::vector<HarmonicRegion> regions;
-    if (cfg && cfg->useJointNotationRecord()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:775:branches:1", cfg && cfg->useJointNotationRecord())) {
         // OI-204: the record's decode excludes the same chord-track staves the legacy
         // analyzeHarmonicRhythm arm excludes from analysis input (arm-for-arm input parity).
         const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
                                                                                excludeStaves);
-        if (!rec.ok) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:780:branches:1", !rec.ok)) {
             return false;
         }
         const auto section = mu::composing::analysis::analyzeSectionFromRecord(
@@ -794,7 +795,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
     } else {
         regions = analyzeHarmonicRhythm(score, startTick, endTick, excludeStaves);
     }
-    if (regions.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:797:branches:1", regions.empty())) {
         return false;
     }
 
@@ -806,7 +807,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
     const bool annotateDriftBounds = cfg && cfg->annotateDriftAtBoundaries();
     const bool allowSplitSlurOfSustainedEvents = !cfg
         || cfg->allowSplitSlurOfSustainedEvents();
-    const auto tuningMode          = cfg
+    const auto tuningMode          = mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:810:branches:1", cfg)
         ? cfg->tuningMode()
         : mu::composing::intonation::TuningMode::TonicAnchored;
 
@@ -824,7 +825,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
             const int semitones = semitoneFromPitches(ppitch % 12, chord.identity.rootPc);
             double offset = tuningSystem.tuningOffset(region.keyModeResult, chord.identity.quality,
                                                       chord.identity.rootPc, semitones);
-            if (tonicAnchored) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:827:branches:1", tonicAnchored)) {
                 offset += tuningSystem.rootOffset(region.keyModeResult, chord.identity.rootPc);
             }
             return offset;
@@ -849,26 +850,26 @@ bool applyRegionTuning(mu::engraving::Score* score,
         bool   foundAnchorRef  = false;
 
         // P0: TonicAnchored only — anchor as intonation reset reference.
-        if (tuningMode == mu::composing::intonation::TuningMode::TonicAnchored) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:852:branches:1", tuningMode == mu::composing::intonation::TuningMode::TonicAnchored)) {
             Segment* rStartSeg = score->tick2segment(rStart, true,
                                                       SegmentType::ChordRest);
-            if (rStartSeg) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:855:branches:1", rStartSeg)) {
                 for (size_t si = 0; si < score->nstaves() && !foundAnchorRef; ++si) {
-                    if (excludeStaves.count(si)
-                        || !staffIsEligible(score, si, rStart)) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:857:branches:1", excludeStaves.count(si)
+                        || !staffIsEligible(score, si, rStart))) {
                         continue;
                     }
                     for (int v = 0; v < VOICES && !foundAnchorRef; ++v) {
                         const ChordRest* cr = rStartSeg->cr(
                             static_cast<track_idx_t>(si) * VOICES + v);
-                        if (!cr || !cr->isChord() || cr->isGrace()) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:864:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                             continue;
                         }
                         for (const Note* n : toChord(cr)->notes()) {
-                            if (!n->play() || !n->visible()) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:868:branches:1", !n->play() || !n->visible())) {
                                 continue;
                             }
-                            if (hasTuningAnchorExpression(n)) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:871:branches:1", hasTuningAnchorExpression(n))) {
                                 driftAdjustment = -desiredOffset(n->ppitch());
                                 foundAnchorRef  = true;
                                 break;
@@ -880,35 +881,35 @@ bool applyRegionTuning(mu::engraving::Score* score,
         }
 
         // ── P1 (FreeDrift only): held-note as drift reference ────────────────
-        if (tuningMode == mu::composing::intonation::TuningMode::FreeDrift) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:883:branches:1", tuningMode == mu::composing::intonation::TuningMode::FreeDrift)) {
             const Fraction backLimit = rStart - Fraction(4, 1);
             Segment* rStartSeg = score->tick2segment(rStart, true,
                                                       SegmentType::ChordRest);
             bool foundHeld = false;
-            if (rStartSeg) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:888:branches:1", rStartSeg)) {
                 for (const Segment* s = rStartSeg->prev1(SegmentType::ChordRest);
                      s && s->tick() >= backLimit && !foundHeld;
                      s = s->prev1(SegmentType::ChordRest)) {
                     for (size_t si = 0; si < score->nstaves() && !foundHeld; ++si) {
-                        if (excludeStaves.count(si)
-                            || !staffIsEligible(score, si, s->tick())) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:893:branches:1", excludeStaves.count(si)
+                            || !staffIsEligible(score, si, s->tick()))) {
                             continue;
                         }
                         for (int v = 0; v < VOICES && !foundHeld; ++v) {
                             const ChordRest* cr = s->cr(
                                 static_cast<track_idx_t>(si) * VOICES + v);
-                            if (!cr || !cr->isChord() || cr->isGrace()) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:900:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                                 continue;
                             }
                             const Chord* ch = toChord(cr);
-                            if (s->tick() + ch->actualTicks() <= rStart) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:904:branches:1", s->tick() + ch->actualTicks() <= rStart)) {
                                 continue;  // ended before this region
                             }
                             for (const Note* n : ch->notes()) {
-                                if (!n->play() || !n->visible()) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:908:branches:1", !n->play() || !n->visible())) {
                                     continue;
                                 }
-                                if (hasTuningAnchorExpression(n)) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:911:branches:1", hasTuningAnchorExpression(n))) {
                                     continue;  // anchor note: not a valid drift ref
                                 }
                                 driftAdjustment = n->tuning() - desiredOffset(n->ppitch());
@@ -928,21 +929,21 @@ bool applyRegionTuning(mu::engraving::Score* score,
         // insert a StaffText at the region start showing the accumulated drift,
         // e.g. "d=+3" or "d=-2", on the first eligible non-chord-staff staff.
         // Only emitted when |driftAdjustment| >= kEpsilonCents (meaningful drift).
-        if (annotateDriftBounds
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:931:branches:1", annotateDriftBounds
             && tuningMode == mu::composing::intonation::TuningMode::FreeDrift
-            && std::abs(driftAdjustment) >= kEpsilonCents) {
+            && std::abs(driftAdjustment) >= kEpsilonCents)) {
 
             Segment* rStartSeg = score->tick2segment(rStart, true,
                                                       SegmentType::ChordRest);
-            if (rStartSeg) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:937:branches:1", rStartSeg)) {
                 for (size_t si = 0; si < score->nstaves(); ++si) {
-                    if (excludeStaves.count(si)
-                        || !staffIsEligible(score, si, rStart)) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:939:branches:1", excludeStaves.count(si)
+                        || !staffIsEligible(score, si, rStart))) {
                         continue;
                     }
                     const int cents = static_cast<int>(std::round(driftAdjustment));
                     std::string label = "d=";
-                    label += (cents >= 0) ? "+" : "";
+                    label += mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:945:branches:1", cents >= 0) ? "+" : "";
                     label += std::to_string(cents);
                     StaffText* dt = Factory::createStaffText(rStartSeg);
                     dt->setTrack(static_cast<track_idx_t>(si) * VOICES);
@@ -960,7 +961,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
         // Anchor notes are excluded — they always contribute 0 ¢, not desiredOffset.
         // Non-partial tie chains count once, using the chain authority note.
         double meanShift = 0.0;
-        if (minimizeRetune) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:963:branches:1", minimizeRetune)) {
             double sum = 0.0;
             int    cnt = 0;
             std::set<const Note*> meanShiftTieRoots;
@@ -968,35 +969,35 @@ bool applyRegionTuning(mu::engraving::Score* score,
                  mseg && mseg->tick() < rEnd;
                  mseg = mseg->next1(SegmentType::ChordRest)) {
                 for (size_t si = 0; si < score->nstaves(); ++si) {
-                    if (excludeStaves.count(si)
-                        || !staffIsEligible(score, si, mseg->tick())) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:971:branches:1", excludeStaves.count(si)
+                        || !staffIsEligible(score, si, mseg->tick()))) {
                         continue;
                     }
                     for (int v = 0; v < VOICES; ++v) {
                         const ChordRest* cr = mseg->cr(
                             static_cast<track_idx_t>(si) * VOICES + v);
-                        if (!cr || !cr->isChord() || cr->isGrace()) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:978:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                             continue;
                         }
                         for (const Note* n : toChord(cr)->notes()) {
-                            if (!n->play() || !n->visible()) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:982:branches:1", !n->play() || !n->visible())) {
                                 continue;
                             }
-                            if (noteHasNonPartialTie(n)) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:985:branches:1", noteHasNonPartialTie(n))) {
                                 const Note* tieRoot = firstNonPartialTiedNote(n);
-                                if (meanShiftTieRoots.count(tieRoot)) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:987:branches:1", meanShiftTieRoots.count(tieRoot))) {
                                     continue;
                                 }
                                 meanShiftTieRoots.insert(tieRoot);
 
                                 const Note* authorityNote = authorityNoteForTieChain(n);
-                                if (hasTuningAnchorExpression(authorityNote)) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:993:branches:1", hasTuningAnchorExpression(authorityNote))) {
                                     continue;
                                 }
 
-                                if (tuningMode == mu::composing::intonation::TuningMode::FreeDrift
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:997:branches:1", tuningMode == mu::composing::intonation::TuningMode::FreeDrift
                                     && tieRoot->chord()
-                                    && tieRoot->chord()->tick() < rStart) {
+                                    && tieRoot->chord()->tick() < rStart)) {
                                     sum += authorityNote->tuning();
                                     ++cnt;
                                     continue;
@@ -1008,7 +1009,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
                                 ++cnt;
                                 continue;
                             }
-                            if (hasTuningAnchorExpression(n)) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1011:branches:1", hasTuningAnchorExpression(n))) {
                                 continue;  // anchor always at 0 ¢; exclude from mean
                             }
                             sum += desiredOffset(n->ppitch()) + driftAdjustment;
@@ -1017,7 +1018,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
                     }
                 }
             }
-            if (cnt > 0) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1020:branches:1", cnt > 0)) {
                 meanShift = sum / cnt;
             }
         }
@@ -1032,22 +1033,22 @@ bool applyRegionTuning(mu::engraving::Score* score,
              seg = seg->next1(SegmentType::ChordRest)) {
 
             for (size_t si = 0; si < score->nstaves(); ++si) {
-                if (excludeStaves.count(si)
-                    || !staffIsEligible(score, si, seg->tick())) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1035:branches:1", excludeStaves.count(si)
+                    || !staffIsEligible(score, si, seg->tick()))) {
                     continue;
                 }
                 for (int v = 0; v < VOICES; ++v) {
                     ChordRest* cr = seg->cr(
                         static_cast<track_idx_t>(si) * VOICES + v);
-                    if (!cr || !cr->isChord() || cr->isGrace()) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1042:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                         continue;
                     }
                     std::string tuningAnnotation;
                     for (Note* n : toChord(cr)->notes()) {
-                        if (!n->play() || !n->visible()) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1047:branches:1", !n->play() || !n->visible())) {
                             continue;
                         }
-                        if (noteHasNonPartialTie(n)) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1050:branches:1", noteHasNonPartialTie(n))) {
                             const Note* fullTieRoot = firstNonPartialTiedNote(n);
                             const Note* fullAuthorityNote = authorityNoteForTieChain(n);
                             const bool tieChainHasAnchor = hasTuningAnchorExpression(fullAuthorityNote);
@@ -1058,56 +1059,56 @@ bool applyRegionTuning(mu::engraving::Score* score,
                                 && regionTieRoot->tieBackNonPartial()->startNote()->chord()->tick() < rStart;
                             const bool allowTieBoundarySegmentation
                                 = boundaryCrossesRegion && allowSplitSlurOfSustainedEvents && !tieChainHasAnchor;
-                            const Note* tieRoot = allowTieBoundarySegmentation ? regionTieRoot : fullTieRoot;
-                            if (processedTieRoots.count(tieRoot)) {
+                            const Note* tieRoot = mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1061:branches:1", allowTieBoundarySegmentation) ? regionTieRoot : fullTieRoot;
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1062:branches:1", processedTieRoots.count(tieRoot))) {
                                 continue;
                             }
                             processedTieRoots.insert(tieRoot);
 
-                            const Note* authorityNote = allowTieBoundarySegmentation
+                            const Note* authorityNote = mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1068:branches:1", allowTieBoundarySegmentation)
                                 ? tieRoot
                                 : fullAuthorityNote;
 
                             double tieOffset = 0.0;
-                            if (tuningMode == mu::composing::intonation::TuningMode::FreeDrift) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1072:branches:1", tuningMode == mu::composing::intonation::TuningMode::FreeDrift)) {
                                 // In FreeDrift, carried tie chains stay whole unless the
                                 // user explicitly allows a boundary rewrite and the
                                 // continuation really needs a different tuning.
-                                if (boundaryCrossesRegion && !allowTieBoundarySegmentation) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1076:branches:1", boundaryCrossesRegion && !allowTieBoundarySegmentation)) {
                                     continue;
                                 }
                                 tieOffset = finalOffset(authorityNote->ppitch());
-                            } else if (!computeTieChainOffset(authorityNote, tuningSystem, tonicAnchored,
-                                                              tuningMode, tieOffset)) {
+                            } else if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1080:branches:1", !computeTieChainOffset(authorityNote, tuningSystem, tonicAnchored,
+                                                              tuningMode, tieOffset))) {
                                 continue;
                             }
 
-                            if (allowTieBoundarySegmentation
-                                && std::abs(regionTieRoot->tuning() - tieOffset) < kEpsilonCents) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1085:branches:1", allowTieBoundarySegmentation
+                                && std::abs(regionTieRoot->tuning() - tieOffset) < kEpsilonCents)) {
                                 continue;
                             }
 
-                            if (allowTieBoundarySegmentation) {
-                                if (retuneAtExistingTieBoundary(score, const_cast<Note*>(regionTieRoot))) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1090:branches:1", allowTieBoundarySegmentation)) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1091:branches:1", retuneAtExistingTieBoundary(score, const_cast<Note*>(regionTieRoot)))) {
                                     anyApplied = true;
                                 }
                             }
 
-                            std::vector<Note*> tiedNotes = allowTieBoundarySegmentation
+                            std::vector<Note*> tiedNotes = mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1097:branches:1", allowTieBoundarySegmentation)
                                 ? collectNonPartialTieChainInRegion(n, rStart, rEnd)
                                 : collectNonPartialTieChain(n);
                             for (Note* tiedNote : tiedNotes) {
-                                if (!tiedNote->play() || !tiedNote->visible()) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1100:branches:1", !tiedNote->play() || !tiedNote->visible())) {
                                     continue;
                                 }
-                                if (std::abs(tiedNote->tuning() - tieOffset) < kEpsilonCents) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1103:branches:1", std::abs(tiedNote->tuning() - tieOffset) < kEpsilonCents)) {
                                     continue;
                                 }
                                 tiedNote->undoChangeProperty(Pid::TUNING, tieOffset);
                                 anyApplied = true;
                             }
 
-                            if (annotateTuning && tieRoot->chord() && tieRoot->chord()->segment()) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1110:branches:1", annotateTuning && tieRoot->chord() && tieRoot->chord()->segment())) {
                                 StaffText* at = Factory::createStaffText(tieRoot->chord()->segment());
                                 at->setTrack(tieRoot->chord()->track());
                                 at->setParent(tieRoot->chord()->segment());
@@ -1120,7 +1121,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
                             }
                             continue;
                         }
-                        if (hasTuningAnchorExpression(n)) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1123:branches:1", hasTuningAnchorExpression(n))) {
                             // Anchor note handling differs by mode:
                             //
                             // TonicAnchored: forced to 0 ¢ (12-TET fixed reference).
@@ -1130,43 +1131,43 @@ bool applyRegionTuning(mu::engraving::Score* score,
                             // FreeDrift: pitched at finalOffset (current drift level).
                             //   The anchor "confirms" where we have drifted to without
                             //   resetting other notes back to 12-TET.
-                            if (tuningMode == mu::composing::intonation::TuningMode::FreeDrift) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1133:branches:1", tuningMode == mu::composing::intonation::TuningMode::FreeDrift)) {
                                 const double desired = finalOffset(n->ppitch());
-                                if (annotateTuning) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1135:branches:1", annotateTuning)) {
                                     const int cents = static_cast<int>(std::round(desired));
-                                    if (!tuningAnnotation.empty()) tuningAnnotation += ' ';
-                                    tuningAnnotation += (cents >= 0 ? "+" : "")
+                                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1137:branches:1", !tuningAnnotation.empty())) tuningAnnotation += ' ';
+                                    tuningAnnotation += (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1138:branches:1", cents >= 0) ? "+" : "")
                                                         + std::to_string(cents) + "*";
                                 }
-                                if (std::abs(n->tuning() - desired) >= kEpsilonCents) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1141:branches:1", std::abs(n->tuning() - desired) >= kEpsilonCents)) {
                                     n->undoChangeProperty(Pid::TUNING, desired);
                                     anyApplied = true;
                                 }
                             } else {
-                                if (std::abs(n->tuning()) >= kEpsilonCents) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1146:branches:1", std::abs(n->tuning()) >= kEpsilonCents)) {
                                     n->undoChangeProperty(Pid::TUNING, 0.0);
                                     anyApplied = true;
                                 }
-                                if (annotateTuning) {
-                                    if (!tuningAnnotation.empty()) tuningAnnotation += ' ';
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1150:branches:1", annotateTuning)) {
+                                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1151:branches:1", !tuningAnnotation.empty())) tuningAnnotation += ' ';
                                     tuningAnnotation += "+0*";
                                 }
                             }
                             continue;
                         }
                         const double desired = finalOffset(n->ppitch());
-                        if (annotateTuning) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1158:branches:1", annotateTuning)) {
                             const int cents = static_cast<int>(std::round(desired));
-                            if (!tuningAnnotation.empty()) tuningAnnotation += ' ';
-                            tuningAnnotation += (cents >= 0 ? "+" : "") + std::to_string(cents);
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1160:branches:1", !tuningAnnotation.empty())) tuningAnnotation += ' ';
+                            tuningAnnotation += (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1161:branches:1", cents >= 0) ? "+" : "") + std::to_string(cents);
                         }
-                        if (std::abs(n->tuning() - desired) < kEpsilonCents) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1163:branches:1", std::abs(n->tuning() - desired) < kEpsilonCents)) {
                             continue;
                         }
                         n->undoChangeProperty(Pid::TUNING, desired);
                         anyApplied = true;
                     }
-                    if (annotateTuning && !tuningAnnotation.empty()) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1169:branches:1", annotateTuning && !tuningAnnotation.empty())) {
                         StaffText* at = Factory::createStaffText(seg);
                         at->setTrack(static_cast<track_idx_t>(si) * VOICES + v);
                         at->setParent(seg);
@@ -1184,7 +1185,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
         // Score mutation for sustained untied notes happens only when the user
         // allows sustained-event rewriting. In both modes, the continuation is
         // rewritten only if its target tuning differs from the carried tuning.
-        if (!allowSplitSlurOfSustainedEvents) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1187:branches:1", !allowSplitSlurOfSustainedEvents)) {
             continue;
         }
 
@@ -1192,7 +1193,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
         const Fraction backLimit = rStart - Fraction(4, 1);
         Segment* rStartSeg = score->tick2segment(rStart, true,
                                                   SegmentType::ChordRest);
-        if (!rStartSeg) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1195:branches:1", !rStartSeg)) {
             continue;
         }
 
@@ -1201,21 +1202,21 @@ bool applyRegionTuning(mu::engraving::Score* score,
              s = s->prev1(SegmentType::ChordRest)) {
 
             for (size_t si = 0; si < score->nstaves(); ++si) {
-                if (excludeStaves.count(si)
-                    || !staffIsEligible(score, si, s->tick())) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1204:branches:1", excludeStaves.count(si)
+                    || !staffIsEligible(score, si, s->tick()))) {
                     continue;
                 }
                 for (int v = 0; v < VOICES; ++v) {
                     const track_idx_t origTrack
                         = static_cast<track_idx_t>(si) * VOICES + v;
                     const ChordRest* cr = s->cr(origTrack);
-                    if (!cr || !cr->isChord() || cr->isGrace()) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1212:branches:1", !cr || !cr->isChord() || cr->isGrace())) {
                         continue;
                     }
                     const Chord*   ch          = toChord(cr);
                     const Fraction noteTick    = s->tick();
                     const Fraction noteEndTick = noteTick + ch->actualTicks();
-                    if (noteEndTick <= rStart) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1218:branches:1", noteEndTick <= rStart)) {
                         continue;   // ended before region
                     }
 
@@ -1228,59 +1229,59 @@ bool applyRegionTuning(mu::engraving::Score* score,
                     bool hasAnchor = false;
                     bool hasNonPartialTie = false;
                     for (const Note* n : ch->notes()) {
-                        if (!n->play() || !n->visible()) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1231:branches:1", !n->play() || !n->visible())) {
                             continue;
                         }
-                        if (noteHasNonPartialTie(n)) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1234:branches:1", noteHasNonPartialTie(n))) {
                             hasNonPartialTie = true;
                             continue;
                         }
-                        if (hasTuningAnchorExpression(n)) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1238:branches:1", hasTuningAnchorExpression(n))) {
                             hasAnchor = true;
                             continue;  // anchor note never retuned or split
                         }
-                        if (std::abs(n->tuning() - finalOffset(n->ppitch()))
-                            >= kEpsilonCents) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1242:branches:1", std::abs(n->tuning() - finalOffset(n->ppitch()))
+                            >= kEpsilonCents)) {
                             anyNeedsTuning = true;
                         }
                     }
                     // If any note in the chord is an anchor, do not split the
                     // chord — splitting would duplicate the anchor note and
                     // corrupt its protection semantics.
-                    if (hasAnchor || hasNonPartialTie || !anyNeedsTuning) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1250:branches:1", hasAnchor || hasNonPartialTie || !anyNeedsTuning)) {
                         continue;
                     }
 
                     Segment* noteSeg = score->tick2segment(
                         noteTick, true, SegmentType::ChordRest);
-                    Chord* chordMut = noteSeg
+                    Chord* chordMut = mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1257:branches:1", noteSeg)
                         ? toChord(noteSeg->cr(origTrack))
                         : nullptr;
-                    if (!chordMut) {
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1259:branches:1", !chordMut)) {
                         continue;
                     }
 
-                    if (splitAndTuneChord(score, chordMut, rStart,
+                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1263:branches:1", splitAndTuneChord(score, chordMut, rStart,
                             [&](Note* n) {
                                 n->setTuning(finalOffset(n->ppitch()));
-                            })) {
+                            }))) {
                         anyApplied = true;
-                        if (annotateTuning) {
+                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1268:branches:1", annotateTuning)) {
                             Segment* splitSeg = score->tick2segment(
                                 rStart, true, SegmentType::ChordRest);
-                            if (splitSeg) {
+                            if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1271:branches:1", splitSeg)) {
                                 const ChordRest* splitCr = splitSeg->cr(origTrack);
-                                if (splitCr && splitCr->isChord()) {
+                                if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1273:branches:1", splitCr && splitCr->isChord())) {
                                     std::string tuningAnnotation;
                                     for (const Note* n : toChord(splitCr)->notes()) {
-                                        if (!n->play() || !n->visible()) {
+                                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1276:branches:1", !n->play() || !n->visible())) {
                                             continue;
                                         }
                                         const int cents = static_cast<int>(std::round(finalOffset(n->ppitch())));
-                                        if (!tuningAnnotation.empty()) tuningAnnotation += ' ';
-                                        tuningAnnotation += (cents >= 0 ? "+" : "") + std::to_string(cents);
+                                        if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1280:branches:1", !tuningAnnotation.empty())) tuningAnnotation += ' ';
+                                        tuningAnnotation += (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1281:branches:1", cents >= 0) ? "+" : "") + std::to_string(cents);
                                     }
-                                    if (!tuningAnnotation.empty()) {
+                                    if (mu::composing::analysis::audit::fire("src/notation/internal/notationtuningbridge.cpp:1283:branches:1", !tuningAnnotation.empty())) {
                                         StaffText* at = Factory::createStaffText(splitSeg);
                                         at->setTrack(origTrack);
                                         at->setParent(splitSeg);

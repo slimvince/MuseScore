@@ -21,6 +21,8 @@
  */
 #include "composingpreferencesmodel.h"
 
+#include "composing/analysis/auditfirecounter.h"
+
 using namespace mu::preferences;
 
 ComposingPreferencesModel::ComposingPreferencesModel(QObject* parent)
@@ -337,7 +339,7 @@ void ComposingPreferencesModel::setTonicAnchoredTuning(bool value)
 void ComposingPreferencesModel::setTuningMode(int mode)
 {
     const auto typedMode = static_cast<mu::composing::intonation::TuningMode>(mode);
-    if (analysisConfig()->tuningMode() == typedMode) {
+    if (mu::composing::analysis::audit::fire("src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.cpp:340:branches:1", analysisConfig()->tuningMode() == typedMode)) {
         return;
     }
     analysisConfig()->setTuningMode(typedMode);

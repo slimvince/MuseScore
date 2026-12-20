@@ -22,6 +22,7 @@
 
 #include "chordanalyzer.h"
 #include "analysisutils.h"
+#include "composing/analysis/auditfirecounter.h"
 
 #include <algorithm>
 #include <array>
@@ -59,10 +60,10 @@ const char* csfPitchClassName(int pc, int keySignatureFifths,
     const size_t idx = static_cast<size_t>(normalizePc(pc));
     const bool isGerman = (spelling == ChordSymbolFormatter::NoteSpelling::German
                         || spelling == ChordSymbolFormatter::NoteSpelling::GermanPure);
-    if (keySignatureFifths < 0) {
-        return isGerman ? FLAT_NAMES_GERMAN[idx] : FLAT_NAMES[idx];
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:62:branches:1", keySignatureFifths < 0)) {
+        return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:63:branches:1", isGerman) ? FLAT_NAMES_GERMAN[idx] : FLAT_NAMES[idx];
     }
-    return isGerman ? SHARP_NAMES_GERMAN[idx] : SHARP_NAMES[idx];
+    return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:65:branches:1", isGerman) ? SHARP_NAMES_GERMAN[idx] : SHARP_NAMES[idx];
 }
 
 /// Name a pitch class using TPC spelling rather than key-signature convention.
@@ -99,14 +100,14 @@ const char* csfPitchClassNameFromTpc(int pc, int tpc, int keySignatureFifths,
     };
     const bool isGerman = (spelling == ChordSymbolFormatter::NoteSpelling::German
                         || spelling == ChordSymbolFormatter::NoteSpelling::GermanPure);
-    if (tpc >= 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:102:branches:1", tpc >= 0)) {
         // Cb (pc=11): TPC_C_B=7 in MuseScore internal, 8 in +1 test encoding.
         // Fb (pc=4):  TPC_F_B=6 in MuseScore internal, 7 in +1 test encoding.
         // Both are not representable in the standard 12-entry name tables (FLAT_NAMES
         // maps pc=11→"B" and pc=4→"E"), so return the explicit flat name here.
         // Use pc to disambiguate TPC=7 (which is Cb in MuseScore internal vs Fb in +1 encoding).
-        if (pc == 11 && (tpc == 7 || tpc == 8)) return isGerman ? "Ces" : "Cb";
-        if (pc == 4  && (tpc == 6 || tpc == 7)) return isGerman ? "Fes" : "Fb";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:108:branches:1", pc == 11 && (tpc == 7 || tpc == 8))) return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:108:branches:2", isGerman) ? "Ces" : "Cb";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:109:branches:1", pc == 4  && (tpc == 6 || tpc == 7))) return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:109:branches:2", isGerman) ? "Fes" : "Fb";
 
         // Sharp-spelled chromatic note in flat or mildly-sharp key contexts: normalise to
         // the conventional flat chord-symbol name used in jazz/pop.  A sharp TPC (≥20,
@@ -128,20 +129,20 @@ const char* csfPitchClassNameFromTpc(int pc, int tpc, int keySignatureFifths,
         // which spells pc=8 sharp or flat per the authored TPC across all
         // key signatures.  D# (pc=3) and A# (pc=10) have no analogous
         // leading-tone status and still normalise to Eb / Bb.
-        if (tpc >= 20) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:131:branches:1", tpc >= 20)) {
             const size_t idx = static_cast<size_t>(normalizePc(pc));
-            if ((pc == 3  && keySignatureFifths < 4)                          // D# → Eb
-             || (pc == 10 && keySignatureFifths < 5))                         // A# → Bb
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:133:branches:1", (pc == 3  && keySignatureFifths < 4)                          // D# → Eb
+             || (pc == 10 && keySignatureFifths < 5)))                         // A# → Bb
             {
-                return isGerman ? FLAT_NAMES_GERMAN[idx] : FLAT_NAMES[idx];
+                return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:136:branches:1", isGerman) ? FLAT_NAMES_GERMAN[idx] : FLAT_NAMES[idx];
             }
         }
 
-        if (keySignatureFifths == 0
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:140:branches:1", keySignatureFifths == 0
             || (keySignatureFifths == 1 && pc == 8)
             || (keySignatureFifths < 0 && pc == 6)
             || (keySignatureFifths < 0 && pc == 8)
-            || (keySignatureFifths == 2 && pc == 8)) {
+            || (keySignatureFifths == 2 && pc == 8))) {
             // Key signature gives no decisive flat/sharp preference, or the
             // composer's TPC is the only reliable signal:
             //   • fifths==0 (C major / A minor): no key preference at all.
@@ -173,10 +174,10 @@ const char* csfPitchClassNameFromTpc(int pc, int tpc, int keySignatureFifths,
             // (FLAT==SHARP).
             const bool preferFlat = (tpc >= 7 && tpc <= 14);
             const size_t idx = static_cast<size_t>(normalizePc(pc));
-            if (preferFlat) {
-                return isGerman ? FLAT_NAMES_GERMAN[idx] : FLAT_NAMES[idx];
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:176:branches:1", preferFlat)) {
+                return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:177:branches:1", isGerman) ? FLAT_NAMES_GERMAN[idx] : FLAT_NAMES[idx];
             }
-            return isGerman ? SHARP_NAMES_GERMAN[idx] : SHARP_NAMES[idx];
+            return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:179:branches:1", isGerman) ? SHARP_NAMES_GERMAN[idx] : SHARP_NAMES[idx];
         }
 
         // Very flat key contexts: natural notes whose enharmonic flat spelling is
@@ -184,10 +185,10 @@ const char* csfPitchClassNameFromTpc(int pc, int tpc, int keySignatureFifths,
         //
         // B natural (pc=11, TPC=19 MuseScore or 20 +1-encoding) in keys with 5+ flats → Cb.
         // E natural (pc=4,  TPC=18 MuseScore or 19 +1-encoding) in keys with 6+ flats → Fb.
-        if (keySignatureFifths <= -5 && pc == 11 && (tpc == 19 || tpc == 20))
-            return isGerman ? "Ces" : "Cb";
-        if (keySignatureFifths <= -6 && pc == 4  && (tpc == 18 || tpc == 19))
-            return isGerman ? "Fes" : "Fb";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:187:branches:1", keySignatureFifths <= -5 && pc == 11 && (tpc == 19 || tpc == 20)))
+            return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:188:branches:1", isGerman) ? "Ces" : "Cb";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:189:branches:1", keySignatureFifths <= -6 && pc == 4  && (tpc == 18 || tpc == 19)))
+            return mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:190:branches:1", isGerman) ? "Fes" : "Fb";
     }
     return csfPitchClassName(pc, keySignatureFifths, spelling);
 }
@@ -200,8 +201,13 @@ std::string csfQualitySuffix(ChordQuality quality, bool hasMin7, bool hasMaj7, b
                            bool hasSharpFifth, bool hasFlatFifth,
                            bool isSixNine)
 {
-    if (isSixNine) {
-        switch (quality) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:203:branches:1", isSixNine)) {
+        const auto auditSwitchValue = quality;
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:204:branches:1", true);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:205:branches:1", auditSwitchValue == ChordQuality::Minor);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:206:branches:1", auditSwitchValue == ChordQuality::Suspended2);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:207:branches:1", auditSwitchValue == ChordQuality::Suspended4);
+        switch (auditSwitchValue) {
         case ChordQuality::Minor:      return "m69";
         case ChordQuality::Suspended2: return "sus269";
         case ChordQuality::Suspended4: return "sus69";
@@ -212,107 +218,117 @@ std::string csfQualitySuffix(ChordQuality quality, bool hasMin7, bool hasMaj7, b
     const bool hasExtended = hasThirteenth || hasEleventh || hasNinth;
     std::string suffix;
 
-    switch (quality) {
+    const auto auditSwitchValue = quality;
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:215:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:216:branches:1", auditSwitchValue == ChordQuality::Major);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:269:branches:1", auditSwitchValue == ChordQuality::Minor);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:304:branches:1", auditSwitchValue == ChordQuality::Diminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:308:branches:1", auditSwitchValue == ChordQuality::HalfDiminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:322:branches:1", auditSwitchValue == ChordQuality::Augmented);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:351:branches:1", auditSwitchValue == ChordQuality::Suspended2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:360:branches:1", auditSwitchValue == ChordQuality::Suspended4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:402:branches:1", auditSwitchValue == ChordQuality::Power);
+    switch (auditSwitchValue) {
     case ChordQuality::Major:
-        if (hasMaj7 && hasThirteenth) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:217:branches:1", hasMaj7 && hasThirteenth)) {
             // "Maj13" implies 9th; use "Maj7add13" when 9th is absent.
-            suffix = hasNinth ? "Maj13" : "Maj7add13";
-            if (hasEleventhSharp) { suffix += "#11"; }
-        } else if (hasMaj7 && hasEleventh) {
-            suffix = hasEleventhSharp ? "Maj#11" : "Maj11";
-        } else if (hasMaj7 && hasNinth) {
-            if (hasNinthNatural) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:219:branches:1", hasNinth) ? "Maj13" : "Maj7add13";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:220:branches:1", hasEleventhSharp)) { suffix += "#11"; }
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:221:branches:1", hasMaj7 && hasEleventh)) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:222:branches:1", hasEleventhSharp) ? "Maj#11" : "Maj11";
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:223:branches:1", hasMaj7 && hasNinth)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:224:branches:1", hasNinthNatural)) {
                 suffix = "Maj9";
             } else {
-                suffix = hasNinthFlat ? "Maj7b9" : "Maj7#9";
+                suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:227:branches:1", hasNinthFlat) ? "Maj7b9" : "Maj7#9";
             }
-            if (hasEleventhSharp) { suffix += "#11"; }
-        } else if (hasMin7 && hasThirteenth) {
-            suffix = hasThirteenthFlat ? "b13" : "13";
-            if (hasEleventhSharp) { suffix += "#11"; }
-            if (hasNinthFlat)  { suffix += "b9"; }
-            if (hasNinthSharp) { suffix += "#9"; }
-        } else if (hasMin7 && hasEleventh) {
-            suffix = hasEleventhSharp ? "#11" : "11";
-        } else if (hasMin7 && hasNinth) {
-            if (hasNinthNatural) {
-                suffix = hasNinthFlat ? "b9" : hasNinthSharp ? "#9" : "9";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:229:branches:1", hasEleventhSharp)) { suffix += "#11"; }
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:230:branches:1", hasMin7 && hasThirteenth)) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:231:branches:1", hasThirteenthFlat) ? "b13" : "13";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:232:branches:1", hasEleventhSharp)) { suffix += "#11"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:233:branches:1", hasNinthFlat))  { suffix += "b9"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:234:branches:1", hasNinthSharp)) { suffix += "#9"; }
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:235:branches:1", hasMin7 && hasEleventh)) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:236:branches:1", hasEleventhSharp) ? "#11" : "11";
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:237:branches:1", hasMin7 && hasNinth)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:238:branches:1", hasNinthNatural)) {
+                suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:239:branches:1", hasNinthFlat) ? "b9" : mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:239:branches:2", hasNinthSharp) ? "#9" : "9";
             } else {
                 suffix = "7";
-                if (hasNinthFlat)  { suffix += "b9"; }
-                if (hasNinthSharp) { suffix += "#9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:242:branches:1", hasNinthFlat))  { suffix += "b9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:243:branches:1", hasNinthSharp)) { suffix += "#9"; }
             }
-            if (hasEleventhSharp) { suffix += "#11"; }
-        } else if (hasMaj7) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:245:branches:1", hasEleventhSharp)) { suffix += "#11"; }
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:246:branches:1", hasMaj7)) {
             suffix = "Maj7";
-            if (hasEleventhSharp) { suffix += "#11"; }
-        } else if (hasMin7) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:248:branches:1", hasEleventhSharp)) { suffix += "#11"; }
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:249:branches:1", hasMin7)) {
             suffix = "7";
-            if (hasNinthFlat)   { suffix += "b9"; }
-            if (hasNinthSharp)  { suffix += "#9"; }
-            if (hasEleventhSharp) { suffix += "#11"; }
-        } else if (hasAdd6) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:251:branches:1", hasNinthFlat))   { suffix += "b9"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:252:branches:1", hasNinthSharp))  { suffix += "#9"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:253:branches:1", hasEleventhSharp)) { suffix += "#11"; }
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:254:branches:1", hasAdd6)) {
             suffix = "6";
-        } else if (hasEleventh) {
-            suffix = hasEleventhSharp ? "add#11" : "add11";
-        } else if (hasNinth) {
-            suffix = hasNinthFlat ? "addb9" : hasNinthSharp ? "add#9" : "add9";
-            if (hasThirteenthSharp) { suffix += "add#13"; }
-        } else if (hasThirteenthSharp) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:256:branches:1", hasEleventh)) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:257:branches:1", hasEleventhSharp) ? "add#11" : "add11";
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:258:branches:1", hasNinth)) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:259:branches:1", hasNinthFlat) ? "addb9" : mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:259:branches:2", hasNinthSharp) ? "add#9" : "add9";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:260:branches:1", hasThirteenthSharp)) { suffix += "add#13"; }
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:261:branches:1", hasThirteenthSharp)) {
             // When a #11 is also present, embed it before #13.
-            suffix = hasEleventhSharp ? "add#11#13" : "add#13";
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:263:branches:1", hasEleventhSharp) ? "add#11#13" : "add#13";
         } else {
             suffix = "";  // plain major triad: "C" not "CMaj"
         }
         break;
 
     case ChordQuality::Minor:
-        if (hasMaj7 && hasExtended) {
-            if (hasThirteenth) {
-                suffix = hasNinth ? "mMaj13" : "mMaj7add13";
-            } else if (hasEleventh) {
-                suffix = hasNinth ? "mMaj11" : "mMaj7add11";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:270:branches:1", hasMaj7 && hasExtended)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:271:branches:1", hasThirteenth)) {
+                suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:272:branches:1", hasNinth) ? "mMaj13" : "mMaj7add13";
+            } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:273:branches:1", hasEleventh)) {
+                suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:274:branches:1", hasNinth) ? "mMaj11" : "mMaj7add11";
             } else {
-                suffix = hasNinthNatural ? "mMaj9" : "mMaj7";
+                suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:276:branches:1", hasNinthNatural) ? "mMaj9" : "mMaj7";
             }
-        } else if (hasMin7 && hasThirteenth) {
-            suffix = hasThirteenthFlat ? "mb13" : "m13";
-        } else if (hasMin7 && hasEleventh) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:278:branches:1", hasMin7 && hasThirteenth)) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:279:branches:1", hasThirteenthFlat) ? "mb13" : "m13";
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:280:branches:1", hasMin7 && hasEleventh)) {
             // "m11" implies 9th; use "m7add11" when 9th is absent.
-            suffix = hasEleventhSharp ? "m#11" : (hasNinth ? "m11" : "m7add11");
-        } else if (hasMin7 && hasNinth) {
-            if (hasNinthNatural) {
-                suffix = hasNinthFlat ? "mb9" : hasNinthSharp ? "m#9" : "m9";
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:282:branches:1", hasEleventhSharp) ? "m#11" : (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:282:branches:2", hasNinth) ? "m11" : "m7add11");
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:283:branches:1", hasMin7 && hasNinth)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:284:branches:1", hasNinthNatural)) {
+                suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:285:branches:1", hasNinthFlat) ? "mb9" : mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:285:branches:2", hasNinthSharp) ? "m#9" : "m9";
             } else {
                 suffix = "m7";
-                if (hasNinthFlat)  { suffix += "b9"; }
-                if (hasNinthSharp) { suffix += "#9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:288:branches:1", hasNinthFlat))  { suffix += "b9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:289:branches:1", hasNinthSharp)) { suffix += "#9"; }
             }
-        } else if (hasMin7) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:291:branches:1", hasMin7)) {
             suffix = "m7";
-        } else if (hasMaj7) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:293:branches:1", hasMaj7)) {
             suffix = "mMaj7";
-        } else if (hasAdd6) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:295:branches:1", hasAdd6)) {
             suffix = "m6";
-        } else if (hasNinth) {
-            suffix = hasNinthFlat ? "maddb9" : hasNinthSharp ? "madd#9" : "madd9";
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:297:branches:1", hasNinth)) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:298:branches:1", hasNinthFlat) ? "maddb9" : mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:298:branches:2", hasNinthSharp) ? "madd#9" : "madd9";
         } else {
             suffix = "m";
         }
         break;
 
     case ChordQuality::Diminished:
-        suffix = hasDim7 ? "dim7" : "dim";
+        suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:305:branches:1", hasDim7) ? "dim7" : "dim";
         break;
 
     case ChordQuality::HalfDiminished:
-        if (hasNinthNatural && hasEleventh) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:309:branches:1", hasNinthNatural && hasEleventh)) {
             suffix = "m11b5";
-        } else if (hasNinthNatural) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:311:branches:1", hasNinthNatural)) {
             suffix = "m9b5";
-        } else if (hasNinthFlat) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:313:branches:1", hasNinthFlat)) {
             suffix = "m7b5b9";
-        } else if (hasEleventh) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:315:branches:1", hasEleventh)) {
             suffix = "m7b5add11";
         } else {
             suffix = "m7b5";
@@ -322,75 +338,75 @@ std::string csfQualitySuffix(ChordQuality quality, bool hasMin7, bool hasMaj7, b
     case ChordQuality::Augmented:
         // Catalog convention: "#5" suffix notation (e.g. "7#5", "9#5", "Maj7#5"),
         // not "aug" prefix.  Order: [7|9|13] [#5] [b9|#9] [#11].
-        if (hasMaj7) {
-            if (hasNinthNatural) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:325:branches:1", hasMaj7)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:326:branches:1", hasNinthNatural)) {
                 suffix = "Maj9#5";
             } else {
                 suffix = "Maj7#5";
-                if (hasNinthFlat)  { suffix += "b9"; }
-                if (hasNinthSharp) { suffix += "#9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:330:branches:1", hasNinthFlat))  { suffix += "b9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:331:branches:1", hasNinthSharp)) { suffix += "#9"; }
             }
-        } else if (hasMin7) {
-            if (hasThirteenth) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:333:branches:1", hasMin7)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:334:branches:1", hasThirteenth)) {
                 suffix = "13#5";
-                if (hasNinthFlat)  { suffix += "b9"; }
-                if (hasNinthSharp) { suffix += "#9"; }
-            } else if (hasNinth && hasNinthNatural) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:336:branches:1", hasNinthFlat))  { suffix += "b9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:337:branches:1", hasNinthSharp)) { suffix += "#9"; }
+            } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:338:branches:1", hasNinth && hasNinthNatural)) {
                 suffix = "9#5";
             } else {
                 suffix = "7#5";
-                if (hasNinthFlat)  { suffix += "b9"; }
-                if (hasNinthSharp) { suffix += "#9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:342:branches:1", hasNinthFlat))  { suffix += "b9"; }
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:343:branches:1", hasNinthSharp)) { suffix += "#9"; }
             }
-            if (hasEleventhSharp) { suffix += "#11"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:345:branches:1", hasEleventhSharp)) { suffix += "#11"; }
         } else {
             suffix = "+";
         }
         break;
 
     case ChordQuality::Suspended2:
-        if (hasMin7) {
-            suffix = hasThirteenth ? "13sus2" : hasEleventh ? "11sus2" : hasNinth ? "9sus2" : "7sus2";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:352:branches:1", hasMin7)) {
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:353:branches:1", hasThirteenth) ? "13sus2" : mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:353:branches:2", hasEleventh) ? "11sus2" : mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:353:branches:3", hasNinth) ? "9sus2" : "7sus2";
         } else {
             // Natural eleventh in a bare sus2 chord = added 4th.
-            suffix = hasEleventh ? "sus2(add4)" : "sus2";
+            suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:356:branches:1", hasEleventh) ? "sus2(add4)" : "sus2";
         }
         break;
 
     case ChordQuality::Suspended4:
-        if (hasMaj7 && hasNinthNatural) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:361:branches:1", hasMaj7 && hasNinthNatural)) {
             suffix = "Maj9sus";
-        } else if (hasMaj7) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:363:branches:1", hasMaj7)) {
             suffix = "Maj7sus";
-            if (hasNinthFlat)  { suffix += "b9"; }
-            if (hasNinthSharp) { suffix += "#9"; }
-        } else if (hasMin7) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:365:branches:1", hasNinthFlat))  { suffix += "b9"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:366:branches:1", hasNinthSharp)) { suffix += "#9"; }
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:367:branches:1", hasMin7)) {
             // Base: highest implied extension.  Natural 9th only → "9sus".  Altered 9th or
             // no 9th → "7sus" (alteration appended below).  13th → "13sus".
-            if (hasThirteenth) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:370:branches:1", hasThirteenth)) {
                 suffix = "13sus";
-            } else if (hasNinthNatural && !hasNinthFlat && !hasNinthSharp) {
+            } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:372:branches:1", hasNinthNatural && !hasNinthFlat && !hasNinthSharp)) {
                 suffix = "sus(add9)";
             } else {
                 suffix = "7sus";
             }
             // Catalog ordering: [b5|#5] [b9|#9] [#11] [b13]
-            if (hasFlatFifth)       { suffix += "b5"; }
-            else if (hasSharpFifth) { suffix += "#5"; }
-            if (hasNinthFlat)       { suffix += "b9"; }
-            else if (hasNinthSharp) { suffix += "#9"; }
-            if (hasEleventhSharp)   { suffix += "#11"; }
-            if (hasThirteenthFlat)  { suffix += "b13"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:378:branches:1", hasFlatFifth))       { suffix += "b5"; }
+            else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:379:branches:1", hasSharpFifth)) { suffix += "#5"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:380:branches:1", hasNinthFlat))       { suffix += "b9"; }
+            else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:381:branches:1", hasNinthSharp)) { suffix += "#9"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:382:branches:1", hasEleventhSharp))   { suffix += "#11"; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:383:branches:1", hasThirteenthFlat))  { suffix += "b13"; }
         } else {
             // MuseScore treats "sus" and "sus4" as synonymous; "sus" is the canonical
             // form that renders without doubling.  Augmented fourth uses "sus#4".
-            if (hasNinthFlat || hasNinthSharp) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:387:branches:1", hasNinthFlat || hasNinthSharp)) {
                 suffix = "sus";
-                if (hasNinthFlat)       { suffix += "b9"; }
-                else if (hasNinthSharp) { suffix += "#9"; }
-            } else if (hasEleventhSharp) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:389:branches:1", hasNinthFlat))       { suffix += "b9"; }
+                else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:390:branches:1", hasNinthSharp)) { suffix += "#9"; }
+            } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:391:branches:1", hasEleventhSharp)) {
                 suffix = "sus#4";
-            } else if (hasNinthNatural) {
+            } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:393:branches:1", hasNinthNatural)) {
                 // Natural 9th in a bare sus4 chord = added 2nd.
                 suffix = "sus(add9)";
             } else {
@@ -412,10 +428,10 @@ std::string csfQualitySuffix(ChordQuality quality, bool hasMin7, bool hasMaj7, b
     // covered by a hasThirteenth branch above (e.g. Maj7b13, bare 7b13 forms).
     // When no seventh is present (e.g. minor triad + b6), use "addb13" to match
     // notation (e.g. "Cmaddb13" = C minor add flat-13; this suffix form is used throughout the catalog).
-    if (hasThirteenthFlat && !hasThirteenth && !endsWith(suffix, "b13")
-            && quality != ChordQuality::Augmented) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:415:branches:1", hasThirteenthFlat && !hasThirteenth && !endsWith(suffix, "b13")
+            && quality != ChordQuality::Augmented)) {
         const bool hasAnySeventh = hasMin7 || hasMaj7;
-        suffix += hasAnySeventh ? "b13" : "addb13";
+        suffix += mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:418:branches:1", hasAnySeventh) ? "b13" : "addb13";
     }
 
     // For Suspended4, #5 is already appended inline above (before #11/b13 to match catalog
@@ -424,18 +440,18 @@ std::string csfQualitySuffix(ChordQuality quality, bool hasMin7, bool hasMaj7, b
     // Diminished/HalfDiminished are excluded: their suffix already asserts a diminished
     // fifth ("dim", "m7b5"), so appending "#5" would yield a self-contradictory symbol
     // (e.g. "m7b5#5") — mirrors the HalfDiminished guard on the b5 block below.
-    if (hasSharpFifth && quality != ChordQuality::Augmented
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:427:branches:1", hasSharpFifth && quality != ChordQuality::Augmented
             && quality != ChordQuality::Diminished
             && quality != ChordQuality::HalfDiminished
-            && suffix.find("#5") == std::string::npos) {
+            && suffix.find("#5") == std::string::npos)) {
         suffix += "#5";
     }
-    if (hasFlatFifth && !hasSharpFifth && quality != ChordQuality::Diminished
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:433:branches:1", hasFlatFifth && !hasSharpFifth && quality != ChordQuality::Diminished
                && quality != ChordQuality::HalfDiminished
-               && suffix.find("b5") == std::string::npos) {
+               && suffix.find("b5") == std::string::npos)) {
         // MuseScore convention: a plain major triad with flat 5 uses "5b" (e.g. "C5b"),
         // but when a seventh is already present the accidental precedes the interval ("C7b5").
-        if (suffix.empty() && quality == ChordQuality::Major) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:438:branches:1", suffix.empty() && quality == ChordQuality::Major)) {
             suffix = "5b";
         } else {
             suffix += "b5";
@@ -470,14 +486,14 @@ static std::string csfChromaticRoman(int semitone, int modeIdx, bool isMinorQual
 
     // Prefer flat notation (one semitone below a scale degree) over sharp.
     for (int i = 0; i < 7; ++i) {
-        if ((scale[i] - 1 + 12) % 12 == semitone) {
-            return std::string("b") + (isMinorQuality ? LOWER[i] : UPPER[i]);
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:473:branches:1", (scale[i] - 1 + 12) % 12 == semitone)) {
+            return std::string("b") + (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:474:branches:1", isMinorQuality) ? LOWER[i] : UPPER[i]);
         }
     }
     // Fall back to sharp (one semitone above a scale degree).
     for (int i = 0; i < 7; ++i) {
-        if ((scale[i] + 1) % 12 == semitone) {
-            return std::string("#") + (isMinorQuality ? LOWER[i] : UPPER[i]);
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:479:branches:1", (scale[i] + 1) % 12 == semitone)) {
+            return std::string("#") + (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:480:branches:1", isMinorQuality) ? LOWER[i] : UPPER[i]);
         }
     }
     return "";
@@ -485,7 +501,7 @@ static std::string csfChromaticRoman(int semitone, int modeIdx, bool isMinorQual
 
 std::string csfDiatonicRoman(const ChordAnalysisResult& r)
 {
-    if (r.function.degree < 0 || r.function.degree > 6) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:488:branches:1", r.function.degree < 0 || r.function.degree > 6)) {
         return "";
     }
 
@@ -496,7 +512,17 @@ std::string csfDiatonicRoman(const ChordAnalysisResult& r)
     std::string rn;
 
     // ── Base numeral (upper = major/aug/power/sus; lower = minor/dim/halfdim) ──
-    switch (quality) {
+    const auto auditSwitchValue = quality;
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:499:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:500:branches:1", auditSwitchValue == ChordQuality::Major);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:501:branches:1", auditSwitchValue == ChordQuality::Augmented);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:502:branches:1", auditSwitchValue == ChordQuality::Power);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:503:branches:1", auditSwitchValue == ChordQuality::Suspended2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:504:branches:1", auditSwitchValue == ChordQuality::Suspended4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:507:branches:1", auditSwitchValue == ChordQuality::Minor);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:508:branches:1", auditSwitchValue == ChordQuality::Diminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:509:branches:1", auditSwitchValue == ChordQuality::HalfDiminished);
+    switch (auditSwitchValue) {
     case ChordQuality::Major:
     case ChordQuality::Augmented:
     case ChordQuality::Power:
@@ -514,15 +540,15 @@ std::string csfDiatonicRoman(const ChordAnalysisResult& r)
     }
 
     // ── Quality decoration ──
-    if (quality == ChordQuality::Augmented) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:517:branches:1", quality == ChordQuality::Augmented)) {
         rn += "+";
-    } else if (quality == ChordQuality::Diminished) {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:519:branches:1", quality == ChordQuality::Diminished)) {
         rn += "o";
     }
 
     // ── Added-sixth / 6/9 (no 7th by definition) ──
-    if (hasExtension(r.identity.extensions, Extension::AddedSixth) && (quality == ChordQuality::Major || quality == ChordQuality::Minor)) {
-        rn += hasExtension(r.identity.extensions, Extension::NaturalNinth) ? "69" : "(add6)";
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:524:branches:1", hasExtension(r.identity.extensions, Extension::AddedSixth) && (quality == ChordQuality::Major || quality == ChordQuality::Minor))) {
+        rn += mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:525:branches:1", hasExtension(r.identity.extensions, Extension::NaturalNinth)) ? "69" : "(add6)";
         return rn;
     }
 
@@ -537,42 +563,42 @@ std::string csfDiatonicRoman(const ChordAnalysisResult& r)
     // Natural 9th/11th/13th elevate the level number; altered forms (b9, #11, etc.)
     // are appended as suffixes without elevating it.
     int level = 0;
-    if (hasAnySeventh) {
-        if (hasExtension(r.identity.extensions, Extension::NaturalThirteenth))        level = 13;
-        else if (hasExtension(r.identity.extensions, Extension::NaturalEleventh))     level = 11;
-        else if (hasExtension(r.identity.extensions, Extension::NaturalNinth)) level = 9;
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:540:branches:1", hasAnySeventh)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:541:branches:1", hasExtension(r.identity.extensions, Extension::NaturalThirteenth)))        level = 13;
+        else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:542:branches:1", hasExtension(r.identity.extensions, Extension::NaturalEleventh)))     level = 11;
+        else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:543:branches:1", hasExtension(r.identity.extensions, Extension::NaturalNinth))) level = 9;
         else                        level = 7;
     }
 
     // ── Half-diminished: "ø" + level + alterations ──
-    if (quality == ChordQuality::HalfDiminished) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:548:branches:1", quality == ChordQuality::HalfDiminished)) {
         rn += "\xc3\xb8";  // ø (U+00F8)
         rn += std::to_string(level);
-        if (hasExtension(r.identity.extensions, Extension::FlatNinth))       rn += "b9";
-        if (hasExtension(r.identity.extensions, Extension::SharpNinth))      rn += "#9";
-        if (hasExtension(r.identity.extensions, Extension::SharpEleventh))   rn += "#11";
-        if (hasExtension(r.identity.extensions, Extension::FlatThirteenth))  rn += "b13";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:551:branches:1", hasExtension(r.identity.extensions, Extension::FlatNinth)))       rn += "b9";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:552:branches:1", hasExtension(r.identity.extensions, Extension::SharpNinth)))      rn += "#9";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:553:branches:1", hasExtension(r.identity.extensions, Extension::SharpEleventh)))   rn += "#11";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:554:branches:1", hasExtension(r.identity.extensions, Extension::FlatThirteenth)))  rn += "b13";
         return rn;
     }
 
     // ── Fully diminished 7th (no higher extensions in standard usage) ──
-    if (quality == ChordQuality::Diminished && hasExtension(r.identity.extensions, Extension::DiminishedSeventh)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:559:branches:1", quality == ChordQuality::Diminished && hasExtension(r.identity.extensions, Extension::DiminishedSeventh))) {
         rn += "7";
         return rn;
     }
 
     // ── Suspended chords: level + alterations + susN ──
-    if (quality == ChordQuality::Suspended2 || quality == ChordQuality::Suspended4) {
-        const char* susTag = (quality == ChordQuality::Suspended2) ? "sus2" : "sus4";
-        if (level > 0) {
-            if (hasExtension(r.identity.extensions, Extension::MajorSeventh)) rn += "M";
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:565:branches:1", quality == ChordQuality::Suspended2 || quality == ChordQuality::Suspended4)) {
+        const char* susTag = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:566:branches:1", (quality == ChordQuality::Suspended2)) ? "sus2" : "sus4";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:567:branches:1", level > 0)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:568:branches:1", hasExtension(r.identity.extensions, Extension::MajorSeventh))) rn += "M";
             rn += std::to_string(level);
-            if (hasExtension(r.identity.extensions, Extension::FlatFifth))       rn += "b5";
-            if (hasExtension(r.identity.extensions, Extension::SharpFifth))      rn += "#5";
-            if (hasExtension(r.identity.extensions, Extension::FlatNinth))       rn += "b9";
-            if (hasExtension(r.identity.extensions, Extension::SharpNinth))      rn += "#9";
-            if (hasExtension(r.identity.extensions, Extension::SharpEleventh))   rn += "#11";
-            if (hasExtension(r.identity.extensions, Extension::FlatThirteenth))  rn += "b13";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:570:branches:1", hasExtension(r.identity.extensions, Extension::FlatFifth)))       rn += "b5";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:571:branches:1", hasExtension(r.identity.extensions, Extension::SharpFifth)))      rn += "#5";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:572:branches:1", hasExtension(r.identity.extensions, Extension::FlatNinth)))       rn += "b9";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:573:branches:1", hasExtension(r.identity.extensions, Extension::SharpNinth)))      rn += "#9";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:574:branches:1", hasExtension(r.identity.extensions, Extension::SharpEleventh)))   rn += "#11";
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:575:branches:1", hasExtension(r.identity.extensions, Extension::FlatThirteenth)))  rn += "b13";
             rn += susTag;
         } else {
             rn += susTag;
@@ -581,35 +607,35 @@ std::string csfDiatonicRoman(const ChordAnalysisResult& r)
     }
 
     // ── Extension level for major/minor/augmented ──
-    if (level > 0) {
-        if (hasExtension(r.identity.extensions, Extension::MajorSeventh)) rn += "M";
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:584:branches:1", level > 0)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:585:branches:1", hasExtension(r.identity.extensions, Extension::MajorSeventh))) rn += "M";
         rn += std::to_string(level);
     }
 
     // ── Altered extensions as suffixes (only with a 7th present) ──
     // Suppress structural alterations: b5 is inherent to Diminished, #5 to Augmented.
-    if (hasAnySeventh) {
-        if (hasExtension(r.identity.extensions, Extension::FlatFifth) && quality != ChordQuality::Diminished)  rn += "b5";
-        if (hasExtension(r.identity.extensions, Extension::SharpFifth) && quality != ChordQuality::Augmented)  rn += "#5";
-        if (hasExtension(r.identity.extensions, Extension::FlatNinth))       rn += "b9";
-        if (hasExtension(r.identity.extensions, Extension::SharpNinth))      rn += "#9";
-        if (hasExtension(r.identity.extensions, Extension::SharpEleventh))   rn += "#11";
-        if (hasExtension(r.identity.extensions, Extension::FlatThirteenth))  rn += "b13";
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:591:branches:1", hasAnySeventh)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:592:branches:1", hasExtension(r.identity.extensions, Extension::FlatFifth) && quality != ChordQuality::Diminished))  rn += "b5";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:593:branches:1", hasExtension(r.identity.extensions, Extension::SharpFifth) && quality != ChordQuality::Augmented))  rn += "#5";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:594:branches:1", hasExtension(r.identity.extensions, Extension::FlatNinth)))       rn += "b9";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:595:branches:1", hasExtension(r.identity.extensions, Extension::SharpNinth)))      rn += "#9";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:596:branches:1", hasExtension(r.identity.extensions, Extension::SharpEleventh)))   rn += "#11";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:597:branches:1", hasExtension(r.identity.extensions, Extension::FlatThirteenth)))  rn += "b13";
     }
 
     // ── "add" notation for extensions without a 7th ──
-    if (!hasAnySeventh && quality != ChordQuality::Diminished) {
-        if (hasExtension(r.identity.extensions, Extension::NaturalThirteenth)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:601:branches:1", !hasAnySeventh && quality != ChordQuality::Diminished)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:602:branches:1", hasExtension(r.identity.extensions, Extension::NaturalThirteenth))) {
             rn += "(add13)";
-        } else if (hasExtension(r.identity.extensions, Extension::SharpEleventh)) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:604:branches:1", hasExtension(r.identity.extensions, Extension::SharpEleventh))) {
             rn += "(add#11)";
-        } else if (hasExtension(r.identity.extensions, Extension::NaturalEleventh)) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:606:branches:1", hasExtension(r.identity.extensions, Extension::NaturalEleventh))) {
             rn += "(add11)";
-        } else if (hasExtension(r.identity.extensions, Extension::FlatNinth)) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:608:branches:1", hasExtension(r.identity.extensions, Extension::FlatNinth))) {
             rn += "(addb9)";
-        } else if (hasExtension(r.identity.extensions, Extension::SharpNinth)) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:610:branches:1", hasExtension(r.identity.extensions, Extension::SharpNinth))) {
             rn += "(add#9)";
-        } else if (hasExtension(r.identity.extensions, Extension::NaturalNinth)) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:612:branches:1", hasExtension(r.identity.extensions, Extension::NaturalNinth))) {
             rn += "(add9)";
         }
     }
@@ -622,7 +648,17 @@ std::vector<int> csfCoreIntervals(ChordQuality quality, bool hasMinorSeventh, bo
 {
     std::vector<int> intervals;
 
-    switch (quality) {
+    const auto auditSwitchValue = quality;
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:625:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:626:branches:1", auditSwitchValue == ChordQuality::Major);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:629:branches:1", auditSwitchValue == ChordQuality::Minor);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:632:branches:1", auditSwitchValue == ChordQuality::HalfDiminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:635:branches:1", auditSwitchValue == ChordQuality::Diminished);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:638:branches:1", auditSwitchValue == ChordQuality::Augmented);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:641:branches:1", auditSwitchValue == ChordQuality::Suspended2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:644:branches:1", auditSwitchValue == ChordQuality::Suspended4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:647:branches:1", auditSwitchValue == ChordQuality::Power);
+    switch (auditSwitchValue) {
     case ChordQuality::Major:
         intervals = { 0, 4, 7 };
         break;
@@ -652,11 +688,11 @@ std::vector<int> csfCoreIntervals(ChordQuality quality, bool hasMinorSeventh, bo
         break;
     }
 
-    if (hasDiminishedSeventh && quality == ChordQuality::Diminished) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:655:branches:1", hasDiminishedSeventh && quality == ChordQuality::Diminished)) {
         intervals.push_back(9);
-    } else if (hasMajorSeventh) {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:657:branches:1", hasMajorSeventh)) {
         intervals.push_back(11);
-    } else if (hasMinorSeventh) {
+    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:659:branches:1", hasMinorSeventh)) {
         intervals.push_back(10);
     }
 
@@ -666,7 +702,7 @@ std::vector<int> csfCoreIntervals(ChordQuality quality, bool hasMinorSeventh, bo
 std::string csfRomanWithInversion(const std::string& roman, ChordQuality quality, int rootPc, int bassPc,
                                bool hasMinorSeventh, bool hasMajorSeventh, bool hasDiminishedSeventh)
 {
-    if (roman.empty() || bassPc == rootPc) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:669:branches:1", roman.empty() || bassPc == rootPc)) {
         return roman;
     }
 
@@ -675,20 +711,20 @@ std::string csfRomanWithInversion(const std::string& roman, ChordQuality quality
                                                      hasDiminishedSeventh);
 
     auto intervalIt = std::find(intervals.begin(), intervals.end(), bassInterval);
-    if (intervalIt == intervals.end()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:678:branches:1", intervalIt == intervals.end())) {
         return roman;
     }
 
     const int inversion = static_cast<int>(std::distance(intervals.begin(), intervalIt));
-    if (inversion <= 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:683:branches:1", inversion <= 0)) {
         return roman;
     }
 
-    if (intervals.size() <= 3) {
-        if (inversion == 1) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:687:branches:1", intervals.size() <= 3)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:688:branches:1", inversion == 1)) {
             return roman + "6";
         }
-        if (inversion == 2) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:691:branches:1", inversion == 2)) {
             return roman + "64";
         }
         return roman;
@@ -696,10 +732,10 @@ std::string csfRomanWithInversion(const std::string& roman, ChordQuality quality
 
     static constexpr std::array<const char*, 4> FIGURED_BASS = { "", "65", "43", "42" };
     const char* suffix = FIGURED_BASS[static_cast<size_t>(std::min(inversion, 3))];
-    if (endsWith(roman, "M7")) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:699:branches:1", endsWith(roman, "M7"))) {
         return roman.substr(0, roman.size() - 2) + suffix;
     }
-    if (endsWith(roman, "7")) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:702:branches:1", endsWith(roman, "7"))) {
         return roman.substr(0, roman.size() - 1) + suffix;
     }
 
@@ -714,12 +750,12 @@ std::string csfRomanWithInversion(const std::string& roman, ChordQuality quality
 /// bass field of slash chords (e.g. "C7b9/Bb" instead of "Bb").
 static bool csfIsValidBassNoteName(const char* bass)
 {
-    if (!bass || bass[0] == '\0') return false;
-    if (!std::isupper(static_cast<unsigned char>(bass[0]))) return false;
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:717:branches:1", !bass || bass[0] == '\0')) return false;
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:718:branches:1", !std::isupper(static_cast<unsigned char>(bass[0])))) return false;
     size_t len = 1;
     for (; bass[len] != '\0'; ++len) {
-        if (bass[len] != '#' && bass[len] != 'b') return false;
-        if (len >= 3) return false;   // max 3 chars
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:721:branches:1", bass[len] != '#' && bass[len] != 'b')) return false;
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:722:branches:1", len >= 3)) return false;   // max 3 chars
     }
     return true;
 }
@@ -730,14 +766,14 @@ std::string ChordSymbolFormatter::formatSymbol(const ChordAnalysisResult& result
 {
     // Sus4+Maj7 chords are requalified to Major+omitsThird internally.
     // Render them as "Maj7sus"/"Maj9sus" — the notation used for this chord type in the catalog.
-    if (hasExtension(result.identity.extensions, Extension::OmitsThird) && hasExtension(result.identity.extensions, Extension::MajorSeventh)
-            && hasExtension(result.identity.extensions, Extension::NaturalEleventh) && !hasExtension(result.identity.extensions, Extension::SharpEleventh)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:733:branches:1", hasExtension(result.identity.extensions, Extension::OmitsThird) && hasExtension(result.identity.extensions, Extension::MajorSeventh)
+            && hasExtension(result.identity.extensions, Extension::NaturalEleventh) && !hasExtension(result.identity.extensions, Extension::SharpEleventh))) {
         std::string symbol = std::string(csfPitchClassNameFromTpc(result.identity.rootPc, result.identity.rootTpc, keySignatureFifths, opts.spelling));
-        symbol += hasExtension(result.identity.extensions, Extension::NaturalNinth) ? "Maj9sus" : "Maj7sus";
-        if (result.identity.bassPc != result.identity.rootPc
-                && result.identity.bassPc >= 0 && result.identity.bassPc < 12) {
+        symbol += mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:736:branches:1", hasExtension(result.identity.extensions, Extension::NaturalNinth)) ? "Maj9sus" : "Maj7sus";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:737:branches:1", result.identity.bassPc != result.identity.rootPc
+                && result.identity.bassPc >= 0 && result.identity.bassPc < 12)) {
             const char* bassName = csfPitchClassNameFromTpc(result.identity.bassPc, result.identity.bassTpc, keySignatureFifths, opts.spelling);
-            if (csfIsValidBassNoteName(bassName)) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:740:branches:1", csfIsValidBassNoteName(bassName))) {
                 symbol += "/";
                 symbol += bassName;
             }
@@ -766,14 +802,14 @@ std::string ChordSymbolFormatter::formatSymbol(const ChordAnalysisResult& result
                                         hasExtension(result.identity.extensions, Extension::FlatFifth),
                                         hasExtension(result.identity.extensions, Extension::SixNine));
 
-    if (hasExtension(result.identity.extensions, Extension::OmitsThird)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:769:branches:1", hasExtension(result.identity.extensions, Extension::OmitsThird))) {
         symbol += "(no 3)";
     }
 
-    if (result.identity.bassPc != result.identity.rootPc
-            && result.identity.bassPc >= 0 && result.identity.bassPc < 12) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:773:branches:1", result.identity.bassPc != result.identity.rootPc
+            && result.identity.bassPc >= 0 && result.identity.bassPc < 12)) {
         const char* bassName = csfPitchClassNameFromTpc(result.identity.bassPc, result.identity.bassTpc, keySignatureFifths, opts.spelling);
-        if (csfIsValidBassNoteName(bassName)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:776:branches:1", csfIsValidBassNoteName(bassName))) {
             symbol += "/";
             symbol += bassName;
         }
@@ -808,7 +844,7 @@ static int csfDiatonicDegreeForPc(int pc, int tonicPc, const std::array<int, 7>&
 {
     const int interval = (pc - tonicPc + 12) % 12;
     for (int d = 0; d < 7; ++d) {
-        if (scale[d] == interval) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:811:branches:1", scale[d] == interval)) {
             return d;
         }
     }
@@ -828,7 +864,7 @@ std::string ChordSymbolFormatter::formatRomanNumeral(const ChordAnalysisResult& 
 {
     std::string romanNumeral;
 
-    if (result.function.degree < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:831:branches:1", result.function.degree < 0)) {
         // Non-diatonic root: generate a chromatic numeral (e.g. bVII, bIII, bVI).
         using Q = ChordQuality;
         const bool isMinorQuality = (result.identity.quality == Q::Minor
@@ -844,7 +880,7 @@ std::string ChordSymbolFormatter::formatRomanNumeral(const ChordAnalysisResult& 
         };
         const int modeIdx = CHR_DIATONIC_PARENT[static_cast<size_t>(keyModeIndex(result.function.keyMode))];
         const std::string chrBase = csfChromaticRoman(semitone, modeIdx, isMinorQuality);
-        if (chrBase.empty()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:847:branches:1", chrBase.empty())) {
             return "";  // Should not occur in standard 12-tone music
         }
         // Reuse csfDiatonicRoman with degree = 0 to get the quality/extension suffix
@@ -853,7 +889,7 @@ std::string ChordSymbolFormatter::formatRomanNumeral(const ChordAnalysisResult& 
         ChordAnalysisResult tmp = result;
         tmp.function.degree = 0;
         const std::string diatonized = csfDiatonicRoman(tmp);
-        const std::string suffix = diatonized.size() > 1 ? diatonized.substr(1) : "";
+        const std::string suffix = mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:856:branches:1", diatonized.size() > 1) ? diatonized.substr(1) : "";
         romanNumeral = chrBase + suffix;
     } else {
         romanNumeral = csfDiatonicRoman(result);
@@ -885,12 +921,12 @@ std::string ChordSymbolFormatter::formatRomanNumeral(const ChordAnalysisResult& 
         using Q = ChordQuality;
         const int rootPc     = result.identity.rootPc;
         const int keyTonicPc = result.function.keyTonicPc;
-        if (result.identity.quality == Q::Major
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:888:branches:1", result.identity.quality == Q::Major
             && rootPc == (keyTonicPc + 8) % 12
-            && hasExtension(result.identity.extensions, Extension::SharpThirteenth)) {
-            if (hasExtension(result.identity.extensions, Extension::SharpEleventh)) {
+            && hasExtension(result.identity.extensions, Extension::SharpThirteenth))) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:891:branches:1", hasExtension(result.identity.extensions, Extension::SharpEleventh))) {
                 romanNumeral = "Fr+6";
-            } else if (result.identity.naturalFifthPresent) {
+            } else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:893:branches:1", result.identity.naturalFifthPresent)) {
                 romanNumeral = "Ger+6";
             } else {
                 romanNumeral = "It+6";
@@ -906,7 +942,7 @@ std::string ChordSymbolFormatter::formatRomanNumeral(const ChordAnalysisResult& 
     //
     // When tonicization is detected the ENTIRE label is replaced, not appended.
     // "V7/ii" is standard notation; "VI7/ii" (degree-in-home-key + /target) is not.
-    if (result.function.nextRootPc >= 0 && !romanNumeral.empty()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:909:branches:1", result.function.nextRootPc >= 0 && !romanNumeral.empty())) {
         using Q = ChordQuality;
         const Q quality  = result.identity.quality;
         const int rootPc = result.identity.rootPc;
@@ -926,36 +962,36 @@ std::string ChordSymbolFormatter::formatRomanNumeral(const ChordAnalysisResult& 
         const bool isCandidateV    = isDom7 && (upAFifth == 7);
         const bool isCandidateViio = isDim  && (upASemitone == 1);
 
-        if (isCandidateV || isCandidateViio) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:929:branches:1", isCandidateV || isCandidateViio)) {
             const size_t modeScaleIdx = csfTonicizationParent[keyModeIndex(result.function.keyMode)];
             const std::array<int, 7>& scale = csfTonicizationScales[modeScaleIdx];
 
             const int nextDegree = csfDiatonicDegreeForPc(nextPc, result.function.keyTonicPc, scale);
 
             // nextDegree > 0: exclude the tonic so plain V→I stays labeled "V7", not "V7/I".
-            if (nextDegree > 0) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:936:branches:1", nextDegree > 0)) {
                 static constexpr const char* UPPER[7] = { "I","II","III","IV","V","VI","VII" };
                 static constexpr const char* LOWER[7] = { "i","ii","iii","iv","v","vi","vii" };
 
                 std::string tonicLabel;
-                if (isCandidateV) {
+                if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:941:branches:1", isCandidateV)) {
                     // Dominant seventh: always "V7" (dom7 quality guaranteed by detection)
                     tonicLabel = "V7";
                 } else {
                     // Diminished leading-tone chord
                     const bool isHalfDim = (quality == Q::HalfDiminished);
                     tonicLabel = "vii";
-                    tonicLabel += isHalfDim ? "\xc3\xb8" : "o"; // ø or °
-                    if (isHalfDim
+                    tonicLabel += mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:948:branches:1", isHalfDim) ? "\xc3\xb8" : "o"; // ø or °
+                    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:949:branches:1", isHalfDim
                             || hasExtension(result.identity.extensions, Extension::DiminishedSeventh)
-                            || hasExtension(result.identity.extensions, Extension::MinorSeventh)) {
+                            || hasExtension(result.identity.extensions, Extension::MinorSeventh))) {
                         tonicLabel += "7";
                     }
                 }
 
                 const bool upper = csfIsDegreeMajorThird(nextDegree, scale);
                 tonicLabel += "/";
-                tonicLabel += (upper ? UPPER[nextDegree] : LOWER[nextDegree]);
+                tonicLabel += (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:958:branches:1", upper) ? UPPER[nextDegree] : LOWER[nextDegree]);
                 romanNumeral = tonicLabel; // replace the diatonic/chromatic label
             }
         }
@@ -970,14 +1006,24 @@ namespace ChordSymbolFormatter {
 namespace {
     std::string nashvilleDegree(int degree) {
         static const char* numbers[] = { "1", "2", "3", "4", "5", "6", "7" };
-        if (degree >= 0 && degree < 7)
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:973:branches:1", degree >= 0 && degree < 7))
             return numbers[degree];
         return "?";
     }
 
     std::string nashvilleQualitySuffix(const ChordAnalysisResult& result) {
         using Q = ChordQuality;
-        switch (result.identity.quality) {
+        const auto auditSwitchValue = result.identity.quality;
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:980:branches:1", true);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:981:branches:1", auditSwitchValue == Q::Major);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:982:branches:1", auditSwitchValue == Q::Minor);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:983:branches:1", auditSwitchValue == Q::Diminished);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:984:branches:1", auditSwitchValue == Q::Augmented);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:985:branches:1", auditSwitchValue == Q::HalfDiminished);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:986:branches:1", auditSwitchValue == Q::Suspended2);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:987:branches:1", auditSwitchValue == Q::Suspended4);
+        mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:988:branches:1", auditSwitchValue == Q::Power);
+        switch (auditSwitchValue) {
             case Q::Major:        return "";
             case Q::Minor:        return "m";
             case Q::Diminished:   return "°";
@@ -992,26 +1038,26 @@ namespace {
 
     std::string nashvilleExtensionSuffix(const ChordAnalysisResult& result) {
         std::string ext;
-        if (hasExtension(result.identity.extensions, Extension::MajorSeventh))      ext += "maj7";
-        else if (hasExtension(result.identity.extensions, Extension::MinorSeventh)) ext += "7";
-        else if (hasExtension(result.identity.extensions, Extension::DiminishedSeventh)) ext += "°7";
-        if (hasExtension(result.identity.extensions, Extension::AddedSixth))        ext += "6";
-        if (hasExtension(result.identity.extensions, Extension::NaturalNinth))             ext += "9";
-        if (hasExtension(result.identity.extensions, Extension::NaturalEleventh))          ext += "11";
-        if (hasExtension(result.identity.extensions, Extension::NaturalThirteenth))        ext += "13";
-        if (hasExtension(result.identity.extensions, Extension::FlatFifth))         ext += "♭5";
-        if (hasExtension(result.identity.extensions, Extension::SharpFifth))        ext += "♯5";
-        if (hasExtension(result.identity.extensions, Extension::FlatNinth))         ext += "♭9";
-        if (hasExtension(result.identity.extensions, Extension::SharpNinth))        ext += "♯9";
-        if (hasExtension(result.identity.extensions, Extension::SharpEleventh))     ext += "#11";
-        if (hasExtension(result.identity.extensions, Extension::FlatThirteenth))    ext += "♭13";
-        if (hasExtension(result.identity.extensions, Extension::SharpThirteenth))   ext += "♯13";
-        if (hasExtension(result.identity.extensions, Extension::SixNine))            ext += "6/9";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:995:branches:1", hasExtension(result.identity.extensions, Extension::MajorSeventh)))      ext += "maj7";
+        else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:996:branches:1", hasExtension(result.identity.extensions, Extension::MinorSeventh))) ext += "7";
+        else if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:997:branches:1", hasExtension(result.identity.extensions, Extension::DiminishedSeventh))) ext += "°7";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:998:branches:1", hasExtension(result.identity.extensions, Extension::AddedSixth)))        ext += "6";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:999:branches:1", hasExtension(result.identity.extensions, Extension::NaturalNinth)))             ext += "9";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1000:branches:1", hasExtension(result.identity.extensions, Extension::NaturalEleventh)))          ext += "11";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1001:branches:1", hasExtension(result.identity.extensions, Extension::NaturalThirteenth)))        ext += "13";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1002:branches:1", hasExtension(result.identity.extensions, Extension::FlatFifth)))         ext += "♭5";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1003:branches:1", hasExtension(result.identity.extensions, Extension::SharpFifth)))        ext += "♯5";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1004:branches:1", hasExtension(result.identity.extensions, Extension::FlatNinth)))         ext += "♭9";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1005:branches:1", hasExtension(result.identity.extensions, Extension::SharpNinth)))        ext += "♯9";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1006:branches:1", hasExtension(result.identity.extensions, Extension::SharpEleventh)))     ext += "#11";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1007:branches:1", hasExtension(result.identity.extensions, Extension::FlatThirteenth)))    ext += "♭13";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1008:branches:1", hasExtension(result.identity.extensions, Extension::SharpThirteenth)))   ext += "♯13";
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1009:branches:1", hasExtension(result.identity.extensions, Extension::SixNine)))            ext += "6/9";
         return ext;
     }
 
     std::string nashvilleBassSuffix(const ChordAnalysisResult& result) {
-        if (result.identity.bassPc != result.identity.rootPc) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1014:branches:1", result.identity.bassPc != result.identity.rootPc)) {
             int bassDegree = (result.identity.bassPc - result.function.keyTonicPc + 12) % 12;
             // For now, just show as "/[bassDegree+1]"; refine as needed
             return "/" + std::to_string((bassDegree % 7) + 1);
@@ -1023,7 +1069,7 @@ namespace {
 std::string formatNashvilleNumber(const ChordAnalysisResult& result, int keySignatureFifths) {
     std::string nashville;
 
-    if (result.function.degree >= 0 && result.function.degree < 7) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/chord/chordsymbolformatter.cpp:1026:branches:1", result.function.degree >= 0 && result.function.degree < 7)) {
         nashville = nashvilleDegree(result.function.degree);
     } else {
         // Chromatic: add accidental prefix (♭ or ♯) based on semitone offset from diatonic degree

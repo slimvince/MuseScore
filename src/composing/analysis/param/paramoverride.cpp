@@ -23,6 +23,7 @@
 #include "paramoverride.h"
 
 #include "../types/analysistypes.h"
+#include "composing/analysis/auditfirecounter.h"
 
 #include <array>
 #include <cmath>
@@ -60,7 +61,7 @@ std::map<std::string, bool*>& boolRegistry()
 std::string trim(const std::string& s)
 {
     const auto b = s.find_first_not_of(" \t\r\n\f\v");
-    if (b == std::string::npos) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:63:branches:1", b == std::string::npos)) {
         return {};
     }
     const auto e = s.find_last_not_of(" \t\r\n\f\v");
@@ -70,16 +71,16 @@ std::string trim(const std::string& s)
 // Parse a numeric token, accepting the literal words true/false.
 double parseValueToken(const std::string& tok, const std::string& lineForError)
 {
-    if (tok == "true") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:73:branches:1", tok == "true")) {
         return 1.0;
     }
-    if (tok == "false") {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:76:branches:1", tok == "false")) {
         return 0.0;
     }
     try {
         size_t consumed = 0;
         const double v = std::stod(tok, &consumed);
-        if (consumed != tok.size()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:82:branches:1", consumed != tok.size())) {
             throw std::invalid_argument("trailing characters");
         }
         return v;
@@ -130,7 +131,7 @@ bool postScoringRuleId(const std::string& name, PostScoringRule& out)
 {
     const auto& names = ruleNameTable();
     for (std::size_t i = 0; i < names.size(); ++i) {
-        if (name == names[i]) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:133:branches:1", name == names[i])) {
             out = static_cast<PostScoringRule>(i);
             return true;
         }
@@ -152,7 +153,7 @@ void setRuleDisabled(PostScoringRule rule, bool disabled)
 bool disableRuleByName(const std::string& name)
 {
     PostScoringRule r{};
-    if (!postScoringRuleId(name, r)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:155:branches:1", !postScoringRuleId(name, r))) {
         return false;
     }
     setRuleDisabled(r, true);
@@ -184,15 +185,15 @@ void registerBool(const char* name, bool* slot)
 
 bool applyGlobalOverride(const std::string& name, double value)
 {
-    if (auto it = doubleRegistry().find(name); it != doubleRegistry().end()) {
+    if (auto it = doubleRegistry().find(name); mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:187:branches:1", it != doubleRegistry().end())) {
         *(it->second) = value;
         return true;
     }
-    if (auto it = intRegistry().find(name); it != intRegistry().end()) {
+    if (auto it = intRegistry().find(name); mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:191:branches:1", it != intRegistry().end())) {
         *(it->second) = static_cast<int>(std::llround(value));
         return true;
     }
-    if (auto it = boolRegistry().find(name); it != boolRegistry().end()) {
+    if (auto it = boolRegistry().find(name); mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:195:branches:1", it != boolRegistry().end())) {
         *(it->second) = (value != 0.0);
         return true;
     }
@@ -203,29 +204,29 @@ bool applyPrefsOverride(analysis::ChordAnalyzerPreferences& prefs,
                         const std::string& name, double value)
 {
     // ── double-valued fields ──────────────────────────────────────────────────
-    if (name == "bassNoteRootBonus")             { prefs.bassNoteRootBonus = value; return true; }
-    if (name == "bassRootThirdOnlyMultiplier")   { prefs.bassRootThirdOnlyMultiplier = value; return true; }
-    if (name == "bassRootAloneMultiplier")       { prefs.bassRootAloneMultiplier = value; return true; }
-    if (name == "diatonicRootBonus")             { prefs.diatonicRootBonus = value; return true; }
-    if (name == "tpcConsistencyBonusPerTone")    { prefs.tpcConsistencyBonusPerTone = value; return true; }
-    if (name == "rootContinuityBonus")           { prefs.rootContinuityBonus = value; return true; }
-    if (name == "resolutionBonus")               { prefs.resolutionBonus = value; return true; }
-    if (name == "stepwiseBassInversionBonus")    { prefs.stepwiseBassInversionBonus = value; return true; }
-    if (name == "stepwiseBassLookaheadBonus")    { prefs.stepwiseBassLookaheadBonus = value; return true; }
-    if (name == "completeTriadInversionBonus")   { prefs.completeTriadInversionBonus = value; return true; }
-    if (name == "sameRootInversionBonus")        { prefs.sameRootInversionBonus = value; return true; }
-    if (name == "maxTotalInversionContextBonus") { prefs.maxTotalInversionContextBonus = value; return true; }
-    if (name == "inversionSuspicionMargin")      { prefs.inversionSuspicionMargin = value; return true; }
-    if (name == "inversionBonusReduction")       { prefs.inversionBonusReduction = value; return true; }
-    if (name == "harmonicBoundaryJaccardThreshold") { prefs.harmonicBoundaryJaccardThreshold = value; return true; }
-    if (name == "pedalTailWeightMultiplier")     { prefs.pedalTailWeightMultiplier = value; return true; }
-    if (name == "bassPassingToneMinWeightFraction") { prefs.bassPassingToneMinWeightFraction = value; return true; }
-    if (name == "pedalConfidenceThreshold")      { prefs.pedalConfidenceThreshold = value; return true; }
-    if (name == "extensionThreshold")            { prefs.extensionThreshold = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:206:branches:1", name == "bassNoteRootBonus"))             { prefs.bassNoteRootBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:207:branches:1", name == "bassRootThirdOnlyMultiplier"))   { prefs.bassRootThirdOnlyMultiplier = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:208:branches:1", name == "bassRootAloneMultiplier"))       { prefs.bassRootAloneMultiplier = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:209:branches:1", name == "diatonicRootBonus"))             { prefs.diatonicRootBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:210:branches:1", name == "tpcConsistencyBonusPerTone"))    { prefs.tpcConsistencyBonusPerTone = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:211:branches:1", name == "rootContinuityBonus"))           { prefs.rootContinuityBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:212:branches:1", name == "resolutionBonus"))               { prefs.resolutionBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:213:branches:1", name == "stepwiseBassInversionBonus"))    { prefs.stepwiseBassInversionBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:214:branches:1", name == "stepwiseBassLookaheadBonus"))    { prefs.stepwiseBassLookaheadBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:215:branches:1", name == "completeTriadInversionBonus"))   { prefs.completeTriadInversionBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:216:branches:1", name == "sameRootInversionBonus"))        { prefs.sameRootInversionBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:217:branches:1", name == "maxTotalInversionContextBonus")) { prefs.maxTotalInversionContextBonus = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:218:branches:1", name == "inversionSuspicionMargin"))      { prefs.inversionSuspicionMargin = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:219:branches:1", name == "inversionBonusReduction"))       { prefs.inversionBonusReduction = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:220:branches:1", name == "harmonicBoundaryJaccardThreshold")) { prefs.harmonicBoundaryJaccardThreshold = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:221:branches:1", name == "pedalTailWeightMultiplier"))     { prefs.pedalTailWeightMultiplier = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:222:branches:1", name == "bassPassingToneMinWeightFraction")) { prefs.bassPassingToneMinWeightFraction = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:223:branches:1", name == "pedalConfidenceThreshold"))      { prefs.pedalConfidenceThreshold = value; return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:224:branches:1", name == "extensionThreshold"))            { prefs.extensionThreshold = value; return true; }
     // ── int-valued field (frozen; read-only rider only) ───────────────────────
-    if (name == "minDistinctPcsForCandidate")    { prefs.minDistinctPcsForCandidate = static_cast<int>(std::llround(value)); return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:226:branches:1", name == "minDistinctPcsForCandidate"))    { prefs.minDistinctPcsForCandidate = static_cast<int>(std::llround(value)); return true; }
     // ── bool-valued field (frozen; read-only rider only) ──────────────────────
-    if (name == "preferMinorOverMajorAdd6")      { prefs.preferMinorOverMajorAdd6 = (value != 0.0); return true; }
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:228:branches:1", name == "preferMinorOverMajorAdd6"))      { prefs.preferMinorOverMajorAdd6 = (value != 0.0); return true; }
     return false;
 }
 
@@ -251,14 +252,14 @@ bool isRegisteredGlobal(const std::string& name)
 
 double getRegisteredGlobal(const std::string& name)
 {
-    if (auto it = doubleRegistry().find(name); it != doubleRegistry().end()) {
+    if (auto it = doubleRegistry().find(name); mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:254:branches:1", it != doubleRegistry().end())) {
         return *(it->second);
     }
-    if (auto it = intRegistry().find(name); it != intRegistry().end()) {
+    if (auto it = intRegistry().find(name); mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:257:branches:1", it != intRegistry().end())) {
         return static_cast<double>(*(it->second));
     }
-    if (auto it = boolRegistry().find(name); it != boolRegistry().end()) {
-        return *(it->second) ? 1.0 : 0.0;
+    if (auto it = boolRegistry().find(name); mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:260:branches:1", it != boolRegistry().end())) {
+        return mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:261:branches:1", *(it->second)) ? 1.0 : 0.0;
     }
     throw std::runtime_error("param-override: getRegisteredGlobal on unknown name: " + name);
 }
@@ -279,11 +280,11 @@ std::vector<std::string> registeredGlobalNames()
 
 bool isKnownName(const std::string& name)
 {
-    if (isRegisteredGlobal(name)) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:282:branches:1", isRegisteredGlobal(name))) {
         return true;
     }
     for (const auto& f : prefsFieldNames()) {
-        if (f == name) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:286:branches:1", f == name)) {
             return true;
         }
     }
@@ -294,7 +295,7 @@ LoadStats loadAndApply(const std::string& path,
                        analysis::ChordAnalyzerPreferences& prefs)
 {
     std::ifstream ifs(path, std::ios::binary);
-    if (!ifs) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:297:branches:1", !ifs)) {
         throw std::runtime_error("param-override: cannot open file: " + path);
     }
 
@@ -306,21 +307,21 @@ LoadStats loadAndApply(const std::string& path,
         ++lineNo;
         // strip comment
         std::string line = rawLine;
-        if (const auto hash = line.find('#'); hash != std::string::npos) {
+        if (const auto hash = line.find('#'); mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:309:branches:1", hash != std::string::npos)) {
             line = line.substr(0, hash);
         }
         line = trim(line);
-        if (line.empty()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:313:branches:1", line.empty())) {
             continue;
         }
         std::istringstream iss(line);
         std::string name, valueTok, extra;
         iss >> name >> valueTok;
-        if (name.empty() || valueTok.empty()) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:319:branches:1", name.empty() || valueTok.empty())) {
             throw std::runtime_error("param-override: malformed line " + std::to_string(lineNo)
                                      + " (expected 'name value'): " + line);
         }
-        if (iss >> extra) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:323:branches:1", static_cast<bool>(iss >> extra))) {
             throw std::runtime_error("param-override: extra token '" + extra + "' on line "
                                      + std::to_string(lineNo) + ": " + line);
         }
@@ -329,8 +330,8 @@ LoadStats loadAndApply(const std::string& path,
         // A reserved keyword line, distinct from the numeric `name value` grammar; its
         // second token is a §6 rule name, not a number, so it is intercepted before
         // parseValueToken(). Does not participate in the kStepBudget derivation (seen).
-        if (name == "disable_rule") {
-            if (!disableRuleByName(valueTok)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:332:branches:1", name == "disable_rule")) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:333:branches:1", !disableRuleByName(valueTok))) {
                 throw std::runtime_error("param-override: unknown §6 rule name '" + valueTok
                                          + "' on line " + std::to_string(lineNo));
             }
@@ -342,14 +343,14 @@ LoadStats loadAndApply(const std::string& path,
         const double value = parseValueToken(valueTok, line);
 
         bool applied = false;
-        if (applyGlobalOverride(name, value)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:345:branches:1", applyGlobalOverride(name, value))) {
             ++stats.globals;
             applied = true;
-        } else if (applyPrefsOverride(prefs, name, value)) {
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:348:branches:1", applyPrefsOverride(prefs, name, value))) {
             ++stats.prefsFields;
             applied = true;
         }
-        if (!applied) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:352:branches:1", !applied)) {
             throw std::runtime_error("param-override: unknown parameter name '" + name
                                      + "' on line " + std::to_string(lineNo));
         }
@@ -362,10 +363,10 @@ LoadStats loadAndApply(const std::string& path,
     // frozen, but DERIVED from two fittable step bonuses). If the file moved kWStepIn or
     // kWStepOut without explicitly pinning kStepBudget, keep the derivation faithful so a
     // step-bonus perturbation is measured as the pre-override code would have seen it.
-    if (!seen.count("kStepBudget")
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/param/paramoverride.cpp:365:branches:1", !seen.count("kStepBudget")
         && (seen.count("kWStepIn") || seen.count("kWStepOut"))
         && isRegisteredGlobal("kWStepIn") && isRegisteredGlobal("kWStepOut")
-        && isRegisteredGlobal("kStepBudget")) {
+        && isRegisteredGlobal("kStepBudget"))) {
         const double derived = getRegisteredGlobal("kWStepIn") + getRegisteredGlobal("kWStepOut") + 0.01;
         applyGlobalOverride("kStepBudget", derived);
     }

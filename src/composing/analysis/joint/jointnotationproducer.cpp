@@ -24,6 +24,7 @@
 
 #include "jointfactadapter.h"   // buildAdapterFacts / AdapterFacts (the score -> facts step)
 #include "jointweights.h"       // selectedWeights / WeightVector (the SELECTED production vector)
+#include "composing/analysis/auditfirecounter.h"
 // JointTables / Vocabulary / ChordCache / FittedAdapter / decodePiece come via jointnotationrecord.h
 // (-> jointdecoder.h / jointadapter.h / jointtables.h). assembleNotationRecord is declared there too.
 
@@ -39,7 +40,7 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
     // filesystem read, no caching: loaded fresh per call (a shared/cached loader is a later, measured
     // concern, not built speculatively — #17's funnel; this increment is dormant).
     JointTables tables = JointTables::loadEmbedded("all");
-    if (!tables.loaded) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationproducer.cpp:42:branches:1", !tables.loaded)) {
         res.error = "embedded tables load failed: " + tables.error;
         return res;
     }
@@ -47,7 +48,7 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
     ChordCache cache;
     const WeightVector selected = selectedWeights();
     FittedAdapter adapter = FittedAdapter::loadEmbedded(selected);
-    if (!adapter.loaded()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationproducer.cpp:50:branches:1", !adapter.loaded())) {
         res.error = "embedded adapter load failed: " + adapter.error();
         return res;
     }
@@ -65,7 +66,7 @@ NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, co
 {
     NotationRecordResult res;
     const AdapterFacts fx = buildAdapterFacts(score, stem, excludeStaves);
-    if (!fx.ok) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationproducer.cpp:68:branches:1", !fx.ok)) {
         // The adapter could not extract the score (e.g. a null score): an unambiguous FAILURE, never a
         // partial record, never a silent fallback to anything (#13). The caller branches on `ok`.
         res.error = "adapter extraction failed: " + fx.error;
@@ -77,12 +78,12 @@ NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, co
 std::vector<int> spanViewSegments(const NotationRecord& rec, int startTick, int endTick)
 {
     std::vector<int> out;
-    if (startTick >= endTick) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationproducer.cpp:80:branches:1", startTick >= endTick)) {
         return out;   // an empty (or inverted) span selects nothing
     }
     for (int i = 0; i < static_cast<int>(rec.segments.size()); ++i) {
         const RecordSegment& s = rec.segments[i];
-        if (s.startTick < endTick && s.endTick > startTick) {   // overlap
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationproducer.cpp:85:branches:1", s.startTick < endTick && s.endTick > startTick)) {   // overlap
             out.push_back(i);
         }
     }
@@ -94,11 +95,11 @@ NoteView noteView(const NotationRecord& rec, int tick)
     NoteView v;
     for (int i = 0; i < static_cast<int>(rec.segments.size()); ++i) {
         const RecordSegment& s = rec.segments[i];
-        if (s.startTick <= tick && tick < s.endTick) {   // containing segment; a boundary tick belongs
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationproducer.cpp:97:branches:1", s.startTick <= tick && tick < s.endTick)) {   // containing segment; a boundary tick belongs
             v.found = true;                              // to the segment it STARTS (half-open [start,end))
             v.segmentIndex = i;
             v.segment = &s;
-            v.slice = (i < static_cast<int>(rec.slices.size())) ? &rec.slices[i] : nullptr;
+            v.slice = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointnotationproducer.cpp:101:branches:1", (i < static_cast<int>(rec.slices.size()))) ? &rec.slices[i] : nullptr;
             return v;
         }
     }

@@ -31,6 +31,7 @@
 #include <utility>
 
 // L1 published fact surface — the ONLY note-fact source (OI-180: no module-private raw-note walk).
+#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/notemodel/note_model.h"
 
 // The score's STRUCTURAL facts (measure layout, initial key signature/mode, meter). No note read.
@@ -287,36 +288,36 @@ int melodic(const std::vector<std::tuple<int, int, int> >& pn, size_t i, int dir
     int adjOnset = 0;
     for (const auto& nd : pn) {
         const int o = std::get<0>(nd);
-        if (dir < 0 ? (o < curOnset) : (o > curOnset)) {
-            if (!have || (dir < 0 ? (o > adjOnset) : (o < adjOnset))) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:290:branches:1", mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:290:branches:2", dir < 0) ? (o < curOnset) : (o > curOnset))) {
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:291:branches:1", !have || (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:291:branches:2", dir < 0) ? (o > adjOnset) : (o < adjOnset)))) {
                 adjOnset = o;
                 have = true;
             }
         }
     }
-    if (!have) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:297:branches:1", !have)) {
         return MV_NONE;
     }
     // among the group at adjOnset, the min-|Δmidi| note
     bool picked = false;
     int otherDur = 0, otherMidi = 0;
     for (const auto& nd : pn) {
-        if (std::get<0>(nd) != adjOnset) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:304:branches:1", std::get<0>(nd) != adjOnset)) {
             continue;
         }
         const int md = std::get<2>(nd);
-        if (!picked || std::abs(md - curMidi) < std::abs(otherMidi - curMidi)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:308:branches:1", !picked || std::abs(md - curMidi) < std::abs(otherMidi - curMidi))) {
             otherDur = std::get<1>(nd);
             otherMidi = md;
             picked = true;
         }
     }
-    const bool contiguous = (dir < 0) ? (adjOnset + otherDur == curOnset)
+    const bool contiguous = mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:314:branches:1", (dir < 0)) ? (adjOnset + otherDur == curOnset)
                                       : (curOnset + curDur == adjOnset);
-    if (!contiguous) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:316:branches:1", !contiguous)) {
         return MV_NONE;
     }
-    return (std::abs(otherMidi - curMidi) <= 2) ? MV_STEP : MV_LEAP;
+    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointfactadapter.cpp:319:branches:1", (std::abs(otherMidi - curMidi) <= 2)) ? MV_STEP : MV_LEAP;
 }
 } // namespace
 

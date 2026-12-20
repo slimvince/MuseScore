@@ -23,6 +23,7 @@
 
 #include <algorithm>
 
+#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/chord/chordanalyzer.h"   // Extension, hasExtension — the seventh bits
 
 namespace mu::composing::analysis {
@@ -187,17 +188,36 @@ bool tritoneSubMatch(const SpanChord& c, const ChordDegreeStep& step)
 // The diatonic scale-degree set (semitone offsets) for a local mode.
 bool isDiatonicDegree(int offset, bool minorMode)
 {
-    if (offset < 0) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:190:branches:1", offset < 0)) {
         return false;
     }
-    if (minorMode) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:193:branches:1", minorMode)) {
         // natural minor + the harmonic-minor raised leading tone (11)
-        switch (offset) {
+        const auto auditSwitchValue = offset;
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:195:branches:1", true);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:1", auditSwitchValue == 0);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:2", auditSwitchValue == 2);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:3", auditSwitchValue == 3);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:4", auditSwitchValue == 5);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:5", auditSwitchValue == 7);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:6", auditSwitchValue == 8);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:7", auditSwitchValue == 10);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:8", auditSwitchValue == 11);
+        switch (auditSwitchValue) {
         case 0: case 2: case 3: case 5: case 7: case 8: case 10: case 11: return true;
         default: return false;
         }
     }
-    switch (offset) {  // major
+    const auto auditSwitchValue2 = offset;
+    mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:200:branches:1", true);
+    mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:201:branches:1", auditSwitchValue2 == 0);
+    mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:201:branches:2", auditSwitchValue2 == 2);
+    mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:201:branches:3", auditSwitchValue2 == 4);
+    mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:201:branches:4", auditSwitchValue2 == 5);
+    mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:201:branches:5", auditSwitchValue2 == 7);
+    mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:201:branches:6", auditSwitchValue2 == 9);
+    mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:201:branches:7", auditSwitchValue2 == 11);
+    switch (auditSwitchValue2) {  // major
     case 0: case 2: case 4: case 5: case 7: case 9: case 11: return true;
     default: return false;
     }
@@ -513,11 +533,11 @@ namespace {
 bool spanIsChordPrefix(const VocabularySpan& span, const FunctionalSkeleton& sk)
 {
     const int spanLen = static_cast<int>(span.size());
-    if (sk.kind != SkeletonKind::ChordDegrees || spanLen >= sk.length()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:516:branches:1", sk.kind != SkeletonKind::ChordDegrees || spanLen >= sk.length())) {
         return false;  // need the entry to be strictly longer (a real continuation)
     }
     for (int i = 0; i < spanLen; ++i) {
-        if (!literalChordMatch(span[static_cast<size_t>(i)], sk.chordSteps[static_cast<size_t>(i)])) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:520:branches:1", !literalChordMatch(span[static_cast<size_t>(i)], sk.chordSteps[static_cast<size_t>(i)]))) {
             return false;
         }
     }
@@ -529,12 +549,12 @@ bool spanIsChordSuffix(const VocabularySpan& span, const FunctionalSkeleton& sk)
 {
     const int spanLen = static_cast<int>(span.size());
     const int len = sk.length();
-    if (sk.kind != SkeletonKind::ChordDegrees || spanLen >= len) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:532:branches:1", sk.kind != SkeletonKind::ChordDegrees || spanLen >= len)) {
         return false;
     }
     const int off = len - spanLen;
     for (int i = 0; i < spanLen; ++i) {
-        if (!literalChordMatch(span[static_cast<size_t>(i)], sk.chordSteps[static_cast<size_t>(off + i)])) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:537:branches:1", !literalChordMatch(span[static_cast<size_t>(i)], sk.chordSteps[static_cast<size_t>(off + i)]))) {
             return false;
         }
     }
@@ -550,22 +570,32 @@ bool substitutionApplies(const Entry& e, const VocabularySpan& span)
         const bool diatonic = isDiatonicDegree(off, c.localMinorMode);
         const bool isMajorTriad = (c.quality == ChordQuality::Major);
         const bool isTriadMajMin = (c.quality == ChordQuality::Major || c.quality == ChordQuality::Minor);
-        switch (e.substitution.type) {
+        const auto auditSwitchValue = e.substitution.type;
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:553:branches:1", true);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:554:branches:1", auditSwitchValue == SubstitutionType::TritoneSub);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:555:branches:1", auditSwitchValue == SubstitutionType::RelatedIiV);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:556:branches:1", auditSwitchValue == SubstitutionType::DeceptiveResolution);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:559:branches:1", auditSwitchValue == SubstitutionType::SecondaryDominant);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:562:branches:1", auditSwitchValue == SubstitutionType::DiatonicFunctional);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:563:branches:1", auditSwitchValue == SubstitutionType::ModalInterchange);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:564:branches:1", auditSwitchValue == SubstitutionType::DiminishedApproach);
+        mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:567:branches:1", auditSwitchValue == SubstitutionType::LineCliche);
+        switch (auditSwitchValue) {
         case SubstitutionType::TritoneSub:
         case SubstitutionType::RelatedIiV:
         case SubstitutionType::DeceptiveResolution:
-            if (isMajorTriad) { return true; }       // a dominant-capable chord
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:557:branches:1", isMajorTriad)) { return true; }       // a dominant-capable chord
             break;
         case SubstitutionType::SecondaryDominant:
-            if (diatonic && off != 0) { return true; } // a tonicizable non-tonic degree
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:560:branches:1", diatonic && off != 0)) { return true; } // a tonicizable non-tonic degree
             break;
         case SubstitutionType::DiatonicFunctional:
         case SubstitutionType::ModalInterchange:
         case SubstitutionType::DiminishedApproach:
-            if (diatonic) { return true; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:565:branches:1", diatonic)) { return true; }
             break;
         case SubstitutionType::LineCliche:
-            if (isTriadMajMin) { return true; }
+            if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:568:branches:1", isTriadMajMin)) { return true; }
             break;
         }
     }
@@ -579,23 +609,23 @@ HarmonicVocabulary::suggest(const VocabularySpan& span, SuggestDirection directi
                             IdiomSet idiomSubset) const
 {
     std::vector<VocabularyCandidate> out;
-    if (span.empty()) {
+    if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:582:branches:1", span.empty())) {
         return out;
     }
 
     for (const Entry& e : m_entries) {
-        if (!inActiveIdioms(e, idiomSubset)) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:587:branches:1", !inActiveIdioms(e, idiomSubset))) {
             continue;
         }
         bool take = false;
-        if (direction == SuggestDirection::Replace) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:591:branches:1", direction == SuggestDirection::Replace)) {
             take = (e.kind == EntryKind::Substitution) && substitutionApplies(e, span);
-        } else if (e.kind == EntryKind::Progression) {
-            take = (direction == SuggestDirection::Follow)
+        } else if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:593:branches:1", e.kind == EntryKind::Progression)) {
+            take = mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:595:branches:1", (direction == SuggestDirection::Follow))
                    ? spanIsChordPrefix(span, e.skeleton)
                    : spanIsChordSuffix(span, e.skeleton);
         }
-        if (!take) {
+        if (mu::composing::analysis::audit::fire("src/composing/analysis/vocabulary/harmonicvocabulary.cpp:598:branches:1", !take)) {
             continue;
         }
         VocabularyCandidate c;

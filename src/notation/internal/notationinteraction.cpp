@@ -109,6 +109,7 @@
 #include "notationselectionfilter.h"
 #include "scorecallbacks.h"
 
+#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/intonation/tuning_system.h"
 #include "notationcomposingbridge.h"
@@ -8258,7 +8259,7 @@ void NotationInteraction::addAnalyzedHarmonyToSelection(mu::engraving::HarmonyTy
     using namespace mu::composing::analysis;
 
     Score* sc = score();
-    if (!sc) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8261:branches:1", !sc)) {
         return;
     }
 
@@ -8266,23 +8267,23 @@ void NotationInteraction::addAnalyzedHarmonyToSelection(mu::engraving::HarmonyTy
     // We use the first note found per (staff, tick) pair as the representative for analysis.
     std::map<std::pair<int, int>, Note*> byStaffTick;
     for (EngravingItem* el : sc->selection().elements()) {
-        if (!el || !el->isNote()) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8269:branches:1", !el || !el->isNote())) {
             continue;
         }
         Note* note = toNote(el);
         ChordRest* cr = note->chord();
-        if (!cr) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8274:branches:1", !cr)) {
             continue;
         }
         int staffIdx = static_cast<int>(track2staff(cr->track()));
         int tick     = cr->tick().ticks();
         auto key = std::make_pair(staffIdx, tick);
-        if (byStaffTick.find(key) == byStaffTick.end()) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8280:branches:1", byStaffTick.find(key) == byStaffTick.end())) {
             byStaffTick[key] = note;
         }
     }
 
-    if (byStaffTick.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8285:branches:1", byStaffTick.empty())) {
         return;
     }
 
@@ -8293,23 +8294,23 @@ void NotationInteraction::addAnalyzedHarmonyToSelection(mu::engraving::HarmonyTy
     const std::set<size_t> chordTrackStaves = mu::notation::chordTrackExcludeStaves(sc);
 
     const TranslatableString undoLabel =
-        type == mu::engraving::HarmonyType::ROMAN
+        mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8297:branches:1", type == mu::engraving::HarmonyType::ROMAN)
             ? TranslatableString("undoableAction", "Add Roman numerals to selection")
-            : type == mu::engraving::HarmonyType::NASHVILLE
+            : mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8299:branches:1", type == mu::engraving::HarmonyType::NASHVILLE)
             ? TranslatableString("undoableAction", "Add Nashville numbers to selection")
             : TranslatableString("undoableAction", "Add chord symbols to selection");
 
     startEdit(undoLabel);
 
     for (auto& [key, note] : byStaffTick) {
-        if (chordTrackStaves.count(static_cast<size_t>(key.first))) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8305:branches:1", chordTrackStaves.count(static_cast<size_t>(key.first)))) {
             continue;
         }
 
         int keyFifths = 0;
         mu::composing::analysis::KeySigMode keyMode = mu::composing::analysis::KeySigMode::Ionian;
         const auto results = mu::notation::analyzeNoteHarmonicContext(note, keyFifths, keyMode);
-        if (results.empty()) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8312:branches:1", results.empty())) {
             continue;
         }
 
@@ -8317,7 +8318,12 @@ void NotationInteraction::addAnalyzedHarmonyToSelection(mu::engraving::HarmonyTy
         const mu::notation::FormattedChordResult fmt
             = mu::notation::formatChordResultForStatusBar(sc, top, keyFifths);
         std::string text;
-        switch (type) {
+        const auto auditSwitchValue = type;
+        mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8320:branches:1", true);
+        mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8321:branches:1", auditSwitchValue == mu::engraving::HarmonyType::STANDARD);
+        mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8324:branches:1", auditSwitchValue == mu::engraving::HarmonyType::ROMAN);
+        mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8327:branches:1", auditSwitchValue == mu::engraving::HarmonyType::NASHVILLE);
+        switch (auditSwitchValue) {
         case mu::engraving::HarmonyType::STANDARD:
             text = fmt.symbol;
             break;
@@ -8331,21 +8337,21 @@ void NotationInteraction::addAnalyzedHarmonyToSelection(mu::engraving::HarmonyTy
             break;
         }
 
-        if (text.empty()) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8334:branches:1", text.empty())) {
             continue;
         }
 
         ChordRest* cr = note->chord();
         Segment* segment = cr->segment();
-        if (!segment) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8340:branches:1", !segment)) {
             continue;
         }
 
         // Remove any existing harmony of the same type at this segment/staff
         for (EngravingItem* ann : segment->annotations()) {
-            if (ann->isHarmony()
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8346:branches:1", ann->isHarmony()
                 && toHarmony(ann)->harmonyType() == type
-                && static_cast<int>(track2staff(ann->track())) == key.first) {
+                && static_cast<int>(track2staff(ann->track())) == key.first)) {
                 sc->undoRemoveElement(ann);
             }
         }
@@ -8826,12 +8832,12 @@ void NotationInteraction::addAnalyzedTuning(int rootPc, int quality, const QStri
     using namespace mu::composing::intonation;
 
     const TuningSystem* sys = TuningRegistry::byKey(tuningKey.toStdString());
-    if (!sys) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8829:branches:1", !sys)) {
         return;
     }
 
     EngravingItem* item = contextItem();
-    if (!item || !item->isNote()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationinteraction.cpp:8834:branches:1", !item || !item->isNote())) {
         return;
     }
 

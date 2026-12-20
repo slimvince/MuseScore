@@ -54,6 +54,7 @@
 #include "engraving/editing/editkeysig.h"
 #include "engraving/types/constants.h"
 
+#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/region/harmonicrhythm.h"
@@ -106,7 +107,7 @@ double ticksToQuarterNoteBeats(int ticks)
 // The published modal reading (§3.4) is the successor fact; this fallback retires with the legacy path.
 const char* fallbackModeSuffix(mu::composing::analysis::KeySigMode mode)
 {
-    return mu::composing::analysis::keyModeIsMajor(mode)
+    return mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:110:branches:1", mu::composing::analysis::keyModeIsMajor(mode))
            ? mu::composing::analysis::keyModeSuffix(mu::composing::analysis::KeySigMode::Ionian)
            : mu::composing::analysis::keyModeSuffix(mu::composing::analysis::KeySigMode::Aeolian);
 }
@@ -116,7 +117,7 @@ std::string keyAnnotationBaseLabel(int keyFifths,
                                    double confidence,
                                    double modeNameConfidenceThreshold)
 {
-    const char* suffix = confidence >= modeNameConfidenceThreshold
+    const char* suffix = mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:120:branches:1", confidence >= modeNameConfidenceThreshold)
                          ? mu::composing::analysis::keyModeSuffix(mode)
                          : fallbackModeSuffix(mode);
 
@@ -172,7 +173,7 @@ std::vector<KeyAnnotationCandidate> collectStableKeyAnnotationCandidates(
     };
 
     std::vector<KeyAnnotationCandidate> candidates;
-    if (regions.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:175:branches:1", regions.empty())) {
         return candidates;
     }
 
@@ -200,18 +201,18 @@ std::vector<KeyAnnotationCandidate> collectStableKeyAnnotationCandidates(
     };
 
     auto finishRun = [&]() {
-        if (!run.active) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:203:branches:1", !run.active)) {
             return;
         }
 
         const double durationBeats = ticksToQuarterNoteBeats(run.endTick - run.startTick);
         const bool isOpeningRun = (run.firstRegionIdx == 0);
-        if (!run.hasTentativeExposure || (!isOpeningRun && durationBeats < minKeyStabilityBeats)) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:209:branches:1", !run.hasTentativeExposure || (!isOpeningRun && durationBeats < minKeyStabilityBeats))) {
             run = PendingRun{};
             return;
         }
 
-        if (run.keySignatureFifths == lastWrittenKeyFifths && run.baseLabel == lastWrittenLabel) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:214:branches:1", run.keySignatureFifths == lastWrittenKeyFifths && run.baseLabel == lastWrittenLabel)) {
             run = PendingRun{};
             return;
         }
@@ -239,14 +240,14 @@ std::vector<KeyAnnotationCandidate> collectStableKeyAnnotationCandidates(
                                                                    region.keyModeResult.normalizedConfidence,
                                                                    modeNameConfidenceThreshold);
 
-        if (!run.active) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:242:branches:1", !run.active)) {
             startRun(regionIdx, region);
             continue;
         }
 
         const bool sameDisplayedKey = run.keySignatureFifths == region.keyModeResult.keySignatureFifths
                                       && run.baseLabel == regionBaseLabel;
-        if (!sameDisplayedKey) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:249:branches:1", !sameDisplayedKey)) {
             finishRun();
             startRun(regionIdx, region);
             continue;
@@ -254,7 +255,7 @@ std::vector<KeyAnnotationCandidate> collectStableKeyAnnotationCandidates(
 
         run.endTick = region.endTick;
         run.hasTentativeExposure = run.hasTentativeExposure || region.keyExposureBucket >= 1;
-        if (!run.hasAssertiveExposure && region.hasAssertiveExposure) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:257:branches:1", !run.hasAssertiveExposure && region.hasAssertiveExposure)) {
             run.hasAssertiveExposure = true;
             run.representativeRegionIdx = regionIdx;
             run.representativeMode = region.keyModeResult.mode;
@@ -338,17 +339,17 @@ mu::engraving::Chord* addChordChainFromPitches(
 {
     using namespace mu::engraving;
 
-    if (endTick <= startTick || midiPitches.empty()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:341:branches:1", endTick <= startTick || midiPitches.empty())) {
         return nullptr;
     }
 
     Measure* startMeasure = sc->tick2measure(startTick);
-    if (!startMeasure) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:346:branches:1", !startMeasure)) {
         return nullptr;
     }
 
     Segment* seg = startMeasure->undoGetSegment(SegmentType::ChordRest, startTick);
-    if (!seg) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:351:branches:1", !seg)) {
         return nullptr;
     }
 
@@ -356,13 +357,13 @@ mu::engraving::Chord* addChordChainFromPitches(
     const Fraction totalDur = endTick - startTick;
 
     Tuplet* srcTuplet = findTupletOnTrack(seg, track);
-    if (srcTuplet) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:359:branches:1", static_cast<bool>(srcTuplet))) {
         const Fraction elemDur = srcTuplet->baseLen().fraction()
                                  * srcTuplet->ratio().denominator()
                                  / srcTuplet->ratio().numerator();
-        if (totalDur == elemDur) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:363:branches:1", totalDur == elemDur)) {
             Measure* m = sc->tick2measure(startTick);
-            if (!m) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:365:branches:1", !m)) {
                 return nullptr;
             }
 
@@ -374,13 +375,13 @@ mu::engraving::Chord* addChordChainFromPitches(
                  clearSeg && clearSeg->tick() < tupTo;
                  clearSeg = clearSeg->next1(SegmentType::ChordRest)) {
                 ChordRest* stale = toChordRest(clearSeg->element(track));
-                if (stale) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:377:branches:1", static_cast<bool>(stale))) {
                     sc->undoRemoveElement(stale);
                 }
             }
             // Now make the gap for the tuplet.
             Segment* tupSeg = sc->tick2segment(srcTuplet->tick(), true, SegmentType::ChordRest);
-            if (tupSeg) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:383:branches:1", static_cast<bool>(tupSeg))) {
                 sc->makeGap(tupSeg, track, srcTuplet->ticks(), nullptr);
             }
 
@@ -407,9 +408,9 @@ mu::engraving::Chord* addChordChainFromPitches(
             seg = m->undoGetSegment(SegmentType::ChordRest, startTick);
 
             // Remove any rest in the tuplet slot where the chord will be added
-            if (seg) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:410:branches:1", static_cast<bool>(seg))) {
                 ChordRest* crInSlot = toChordRest(seg->element(track));
-                if (crInSlot && crInSlot->tuplet() == dstTuplet && crInSlot->isRest()) {
+                if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:412:branches:1", crInSlot && crInSlot->tuplet() == dstTuplet && crInSlot->isRest())) {
                     sc->undoRemoveElement(crInSlot);
                 }
             }
@@ -440,14 +441,14 @@ mu::engraving::Chord* addChordChainFromPitches(
     Note* prevNote0 = nullptr;
 
     while (remaining > Fraction(0, 1)) {
-        if (track % VOICES != 0) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:443:branches:1", track % VOICES != 0)) {
             sc->expandVoice(seg, track);
         }
 
         const Fraction segCapacity = seg->measure()->endTick() - tick;
         const Fraction chunkDur = std::min(remaining, segCapacity);
         const Fraction gapped = sc->makeGap(seg, track, chunkDur, nullptr);
-        if (gapped.isZero()) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:450:branches:1", gapped.isZero())) {
             break;
         }
 
@@ -457,7 +458,7 @@ mu::engraving::Chord* addChordChainFromPitches(
 
         for (const TDuration& d : durations) {
             Measure* measure = sc->tick2measure(chunkTick);
-            if (!measure) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:460:branches:1", !measure)) {
                 break;
             }
 
@@ -477,11 +478,11 @@ mu::engraving::Chord* addChordChainFromPitches(
 
             sc->undoAddCR(chord, measure, chunkTick);
 
-            if (!firstChord) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:480:branches:1", !firstChord)) {
                 firstChord = chord;
             }
 
-            if (prevNoteLocal) {
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:484:branches:1", static_cast<bool>(prevNoteLocal))) {
                 const Chord* prevChord = prevNoteLocal->chord();
                 for (size_t i = 0; i < std::min(prevChord->notes().size(), chord->notes().size()); ++i) {
                     Note* n1 = prevChord->notes()[i];
@@ -498,7 +499,7 @@ mu::engraving::Chord* addChordChainFromPitches(
                 }
             }
 
-            prevNoteLocal = chord->notes().empty() ? nullptr : chord->notes().front();
+            prevNoteLocal = mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:501:branches:1", chord->notes().empty()) ? nullptr : chord->notes().front();
             chunkTick += d.fraction();
         }
 
@@ -506,10 +507,10 @@ mu::engraving::Chord* addChordChainFromPitches(
         remaining -= gapped;
         tick = chunkTick;
 
-        if (remaining > Fraction(0, 1)) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:509:branches:1", remaining > Fraction(0, 1))) {
             Measure* nextMeasure = sc->tick2measure(tick);
-            seg = nextMeasure ? nextMeasure->undoGetSegment(SegmentType::ChordRest, tick) : nullptr;
-            if (!seg) {
+            seg = mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:511:branches:1", static_cast<bool>(nextMeasure)) ? nextMeasure->undoGetSegment(SegmentType::ChordRest, tick) : nullptr;
+            if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:512:branches:1", !seg)) {
                 break;
             }
         }
@@ -1390,11 +1391,11 @@ bool populateChordTrack(
 {
     using namespace mu::engraving;
 
-    if (!score || endTick <= startTick) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:1393:branches:1", !score || endTick <= startTick)) {
         return false;
     }
     const staff_idx_t bassStaffIdx = trebleStaffIdx + 1;
-    if (bassStaffIdx >= score->nstaves()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:1397:branches:1", bassStaffIdx >= score->nstaves())) {
         return false;
     }
 
@@ -1414,18 +1415,18 @@ bool populateChordTrack(
     // path below runs byte-identically.
     static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> analysisConfig;
     const mu::composing::IComposingAnalysisConfiguration* analysisPrefs = analysisConfig.get().get();
-    if (analysisPrefs && analysisPrefs->useJointNotationRecord()) {
+    if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:1417:branches:1", analysisPrefs && analysisPrefs->useJointNotationRecord())) {
         // OI-204: the record's decode excludes the same chord-track (treble+bass target) staves the
         // legacy analyzeHarmonicRhythm arm below excludes — so re-imploding a populated chord track
         // never feeds the previous run's own notes back into the analysis (arm-for-arm input parity).
         const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
                                                                                excludeStaves);
-        if (!rec.ok) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:1423:branches:1", !rec.ok)) {
             return false;
         }
         const auto section = mu::composing::analysis::analyzeSectionFromRecord(
             score, startTick, endTick, excludeStaves, rec.record);
-        if (section.regions.empty()) {
+        if (mu::composing::analysis::audit::fire("src/notation/internal/notationimplodebridge.cpp:1428:branches:1", section.regions.empty())) {
             return false;
         }
         return emitImplodedChordTrack(score, section, startTick, endTick,
