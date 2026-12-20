@@ -76,13 +76,15 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Portion 3 (L3), its blind pass:** one Claude Code run, seven Opus subagents at once (rules §1 item 28): batches 1
-   to 6 give every one of the 1,179 rows a verdict, batch 7 locates L3-S1 to L3-S42; one freeze commit. Row list by
-   `records/cowork/audit_portion3/scripts/portion3_rows.py` (blob `bf6cf068…`; the code is unchanged since the
-   inventory's commit, so the fixed generator's gap rows stand in for a regeneration); form check
-   `records/cowork/audit_portion3/p3_batch_check.py --batch 1..7`. Then P6, adjudication, harvest, pass 2, P4.
-2. **After the audit:** the fix plan, which carries every routed finding of the first two portions.
+1. **Portions 4 to 7** (voice-leading, write-back, outside, measurement), one bundle
+   (`records/cowork/audit_plan_portions4to7_2026_12_19.md`): paste 1, the four blind passes at once (7,070 rows, 101
+   statements, thirty batches); then the Cowork side's P6, adjudications and harvests and one card; then paste 2,
+   pass 2 and the P4 of all four.
+2. **After the audit:** the fix plan, which carries every routed finding of the first three portions and the two
+   Schulhoff inputs (the rulings log, 2026-12-20, 01:26).
 
 ## Who does what
 
-1. **Now:** Claude Code runs P4 over the third portion as one parallel run (`records/cc/instructions/cc_instruction_audit_p4_portion3_2026_12_19.md`), with the 2 gap rows of the 10:58 ruling. Then the sign-off of L3.
+1. **Now:** Claude Code runs the blind pass over portions 4 to 7
+   (`records/cc/instructions/cc_instruction_audit_bundle47_blind_2026_12_20.md`). The third portion (L3) is certified
+   (2026-12-20, 01:26); its P4 reading is `records/cowork/audit_p4/p4_judgment_portion3_2026_12_20.md`.

@@ -89,3 +89,8 @@ path	records/cowork/audit_rewrite1/	the first portion's adjudication names findi
 path	tools/audit/specaudit/pass2_portion1/	the first portion's second-pass hits (P5)
 path	tools/audit/specaudit/rewrite1_portion1/	the first portion's tables (P5)
 token	\b[FHG]-\d+-\d+\b	an identifier of an earlier portion's finding or hit (P5)
+path	records/cowork/audit_portion3/	the third portion's records (P6, adjudication, harvest, settlements) name its findings (P5) (added by the writer of the blind pass over portions 4 to 7, 2026-12-20)
+path	tools/audit/specaudit/portion3/	the third portion's blind-pass tables hold findings and tag reasons, some on rows carried here (P5) (added 2026-12-20)
+path	tools/audit/specaudit/pass2_portion3/	the third portion's second-pass hits (P5, P8) (added 2026-12-20)
+path	tools/audit/specaudit/p4_portion3/	the third portion's fire counts, predictions and gap verdicts (P5) (added 2026-12-20)
+path	records/cowork/audit_plan_portions4to7_2026_12_19.md	the plan of portions 4 to 7 names inputs routed to the fix plan (P5) (added 2026-12-20)

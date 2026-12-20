@@ -138,6 +138,10 @@
     that truly depend on each other. Where one judgment must stay with one writer (a blind pass's verdicts within a
     batch, a freeze), the instruction says why. Claude Code does what the instruction says, so the parallelism is
     written into it.
+29. **More work in each Claude Code paste** (the user's approval, the rulings log, 2026-12-19, 22:49): from the
+    audit's portion 4 on, steps that do not depend on a ruling of the user's go into one dispatch (the blind passes of
+    portions 4 to 7 at once; pass 2 with P4). Kept apart: a blind pass, whose findings-naming records land only after
+    its freeze, and the points where the user rules (`records/cowork/audit_plan_portions4to7_2026_12_19.md`).
 
 Rules of the user's that stand in his saved preferences, in `CLAUDE.md` (with `docs/rules/`, once R1 lands) and in
 `cowork_audit_protocol.md` stand at those homes and are not listed here.

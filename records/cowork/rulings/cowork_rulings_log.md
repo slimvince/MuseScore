@@ -4367,3 +4367,27 @@ are given their verdicts and counts in its P4 run; the later portions' inventori
 **Algorithm:** none. The audit's instrument and catalogue.
 
 *Provenance:* the project chat of 2026-12-19, 10:58.
+
+## 2026-12-20, 01:26: the third portion (L3) certified; more work per Claude Code dispatch from portion 4 on
+
+**Asked:** (1) the decision card "Certify L3 (the audit's third portion) as audited?", after the P4 run
+`55cb7c1c6a`..`c4a3ad6ec3` and the Cowork side's reading `records/cowork/audit_p4/p4_judgment_portion3_2026_12_20.md`.
+(2) Earlier, in the project chat of 2026-12-19, 22:48 to 22:49, whether Claude Code could do more work per dispatch.
+
+**The user's words:** (1) the card's option "Certify L3" (2026-12-20, 01:26). (2) "as soon as it it is possible,
+remember CC is currently working on "Instruction audit P4 portion 3." (2026-12-19, 22:49), answering the proposal
+to bundle the steps that need no ruling between them.
+
+**What is ruled:** (1) The third portion is certified. The fix plan carries its live-code fixes, its missing L3 parts
+(built after the L2 rebuild), the harvest's two yes items, and the two Schulhoff inputs of the ruling of 2026-12-19,
+21:29 (the component targets, to re-grade Schulhoff on its supported components, and the five cadence cases, as test
+cases for the rebuilt cadence detector; reference and test data only, never inference input). G-3-1 is merged into
+F-3-5, and G-3-2 into the missing figured bass. (2) From portion 4 on, the steps that need no ruling between them run
+in one dispatch: the blind passes of portions 4 to 7 at once, with P4 of portions 4 to 6 after their freeze; then
+one card; then pass 2 of portions 4 to 7 at once, with a catch-up batch for rows the adjudications move; then one
+card for the pass-2 choices and the sign-off. The blind pass and the rulings stay separate. The plan:
+`records/cowork/audit_plan_portions4to7_2026_12_19.md`.
+
+**Algorithm:** none. The audit's sequence.
+
+*Provenance:* the decision card of 2026-12-20, 01:26; the project chat of 2026-12-19, 22:49.
