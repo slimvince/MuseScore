@@ -5,7 +5,9 @@ Written 2026-12-21. It runs the instrumented batch_analyze (the default-off coun
 re-applied, with pickPeaks's two branches wrapped) on the two populations of records/cowork/audit_p4/p4_check_closing.py
 and merges the counts of the two branch rows of tools/audit/specaudit/bundle47_closing_rows.csv:
   C  every .mscx file of tools/dcml/bach_chorales/MS3/ (sorted; 361), as
-     `<ba> <score> <scratch>/C/<stem>/out.json --preset Baroque --dump-fullspine`, K processes at once;
+     `<ba> <score> <scratch>/C/<nnn>/out.json --preset Baroque --dump-fullspine`, K processes at once, <nnn> the
+     score's place in sorted order (001 to 361): a folder is never named after the file, since Windows drops a
+     trailing dot from a folder name (two chorales end in '...');
   D  the eight drivers of tools/audit/specaudit/p4_bundle47/drivers.csv named in p4_check_closing.DRIVERS, each its
      `command` with {BA}, {REPO} and {SCRATCH} (= <scratch>/D/<driver>/out) replaced and split as a POSIX
      shell would (as records/cowork/audit_p4/p4_run_drivers.py does; no shell runs it), one after another.
@@ -98,15 +100,15 @@ def main():
     before = tree_state(repo)
     runs = []
 
-    def chorale(s):
-        stem = os.path.splitext(os.path.basename(s))[0]
-        folder = os.path.join(a.scratch, "C", stem)
+    def chorale(item):
+        k, s = item
+        folder = os.path.join(a.scratch, "C", "%03d" % k)
         code, sec = run([a.ba, s, os.path.join(folder, "out.json"), "--preset", "Baroque", "--dump-fullspine"],
                         folder, a.limit)
         return ("C", os.path.basename(s), code, sec, folder)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.k)) as ex:
-        runs += list(ex.map(chorale, scores))
+        runs += list(ex.map(chorale, enumerate(scores, 1)))
     for d in DRIVERS:
         folder = os.path.join(a.scratch, "D", d)
         os.makedirs(os.path.join(folder, "out"), exist_ok=True)
