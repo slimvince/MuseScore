@@ -1,0 +1,8 @@
+portion,part,batch,file,line,kind,n,owner,unit,tag,charters,file_tag,file_status
+4,unit,4.C2,src/composing/analysis/engravingbridge/phraseboundaryview.cpp,257,functions,1,pickPeaks,F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:257:pickPeaks,voice-leading,"voice-leading,L1",mixed,survives
+4,unit,4.C2,src/composing/analysis/engravingbridge/phraseboundaryview.cpp,261,branches,1,pickPeaks,F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:257:pickPeaks,voice-leading,"voice-leading,L1",mixed,survives
+4,unit,4.C2,src/composing/analysis/engravingbridge/phraseboundaryview.cpp,264,literals,1,pickPeaks,F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:257:pickPeaks,voice-leading,"voice-leading,L1",mixed,survives
+4,unit,4.C2,src/composing/analysis/engravingbridge/phraseboundaryview.cpp,264,literals,2,pickPeaks,F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:257:pickPeaks,voice-leading,"voice-leading,L1",mixed,survives
+4,unit,4.C2,src/composing/analysis/engravingbridge/phraseboundaryview.cpp,270,literals,1,pickPeaks,F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:257:pickPeaks,voice-leading,"voice-leading,L1",mixed,survives
+4,unit,4.C2,src/composing/analysis/engravingbridge/phraseboundaryview.cpp,276,branches,1,pickPeaks,F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:257:pickPeaks,voice-leading,"voice-leading,L1",mixed,survives
+4,unit,4.C2,src/composing/analysis/engravingbridge/phraseboundaryview.cpp,461,functions,1,phraseBoundaryTicks,F:src/composing/analysis/engravingbridge/phraseboundaryview.cpp:461:phraseBoundaryTicks,voice-leading,"voice-leading,L1",mixed,survives
