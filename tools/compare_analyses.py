@@ -172,8 +172,13 @@ def _norm_quality(q: str) -> str:
 
 # ── Roman numeral normalisation ────────────────────────────────────────────
 # Strip extensions (7, 9, M7, add6, …) to compare just the diatonic degree.
+# The alternatives are tried in order and the first that matches wins, so the
+# longer degree comes before any degree it begins with (VII before VI before V;
+# IV before I; III before II before I), and the augmented sixths and N, each its
+# own token, come before the degrees (It before I).  With I first, IV, iv and It6
+# all read as I (fix plan run 1, piece M2; finding H-7.9-3).
 import re as _re
-_RN_BASE_PATTERN = _re.compile(r"^(#|b)?(I{1,3}|IV|VI{0,2}|V{1,2}|ii{0,2}|iv|vi{0,2}|vii?|N|It|Fr|Ger)", _re.IGNORECASE)
+_RN_BASE_PATTERN = _re.compile(r"^(#|b)?(It|Fr|Ger|N|VII|VI|IV|V|III|II|I)", _re.IGNORECASE)
 
 
 def _rn_base(rn: str) -> str:
