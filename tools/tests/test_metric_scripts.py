@@ -191,7 +191,7 @@ class TestThreeWayClassify(unittest.TestCase):
         # The metric is purely pitch-class based: a DCML "bII" in C resolves to
         # pc 1 (Db == C#), so an analyzer root_pc of 1 agrees regardless of how
         # either side would *spell* the note.  This is the pc-vs-spelling point.
-        self.assertEqual(dcml._compute_root_pc("bII", "C"), 1)
+        self.assertEqual(dcml._compute_root_pc("bII", "C", convention=dcml.CONVENTION_DCML), 1)
         self.assertEqual(cmp.three_way_classify(1, 1, 1), "all_agree")
 
 

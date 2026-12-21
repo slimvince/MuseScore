@@ -260,13 +260,14 @@ def _key_tonic_minor(resolved: str) -> "tuple[int, bool]":
 
 def gt_local_key_track(tsv_path: Path) -> list:
     """The GT local-key track: (abs_tick, tonicPc, minor) per region, the localkey
-    resolved against globalkey (NOT the per-chord applied root)."""
-    from dcml_parser import parse_abc_harmonies_file, _resolve_dcml_key
+    resolved against globalkey (NOT the per-chord applied root), by the DCML rooting
+    convention (ms3's rule; fix plan run 1, M1), as the TSV regions are."""
+    from dcml_parser import parse_abc_harmonies_file, _resolve_dcml_key, CONVENTION_DCML
     track = []
     for r in parse_abc_harmonies_file(str(tsv_path)):
         if r.abs_tick is None:
             continue
-        resolved = _resolve_dcml_key(r.local_key, r.global_key)
+        resolved = _resolve_dcml_key(r.local_key, r.global_key, convention=CONVENTION_DCML)
         tonic, minor = _key_tonic_minor(resolved)
         track.append((r.abs_tick, tonic, minor))
     track.sort()

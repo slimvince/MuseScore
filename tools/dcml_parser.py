@@ -109,56 +109,92 @@ def _key_to_tonic_pc(key: str) -> int:
     return pc
 
 
-def _compute_root_pc(numeral: str, key: str) -> Optional[int]:
+# The two rooting conventions for a Roman numeral (fix plan run 1, piece M1).  Every caller of
+# _compute_root_pc, _resolve_dcml_key and _resolve_effective_dcml_key names one; there is no default,
+# because the two annotation standards root the same written numeral differently in a minor key.
+#
+# - CONVENTION_DCML: the DCML standard of the TSV corpora, as ms3 implements it (ms3 2.7.1's
+#   `roman_numeral2semitones`, as read for the fix lists' row M1,
+#   records/cowork/fix_plan/fix_lists_groups1_2_2026_12_21.md): the degree's semitones from the
+#   major table or, in a minor key, the natural-minor table, WHATEVER THE NUMERAL'S CASE (case
+#   gives the chord's or the key's mode only), plus one semitone per '#' and minus one per 'b',
+#   any number of them.  In C minor: vi and VI -> 8, vii and VII -> 10, #vii -> 11, #vi -> 9.
+# - CONVENTION_ROMANTEXT: for the When in Rome files; the reading of music21's
+#   `roman.RomanNumeral` at its default minor-sixth/seventh setting (QUALITY, per OI-385; music21's
+#   own RomanText reader defaults to CAUTIONARY, which differs only on a signed lower-case vi / vii
+#   in a minor key): a lower-case vi / vii in a minor key roots a semitone above the natural-minor
+#   degree (vi -> +9, vii -> +11), an upper-case VI / VII on it (+8, +10); then one '#' or 'b'
+#   prefix.  Two accidentals are not read (None for a numeral; the key resolver falls back to its
+#   reference key).  This is the parser's behavior before M1, kept value for value (pinned by
+#   tools/tests/test_dcml_root_conventions.py).
+CONVENTION_DCML = 'DCML'
+CONVENTION_ROMANTEXT = 'RomanText'
+_CONVENTIONS = (CONVENTION_DCML, CONVENTION_ROMANTEXT)
+
+_DEGREE_TOKEN = re.compile(r'^(VII|VI|IV|V|III|II|I)')
+_LEADING_ACCIDENTALS = re.compile(r'^[#b]*')
+
+
+def _check_convention(convention: str) -> None:
+    """Raise on a convention that is not one of the two (outside every fallback `except`, so a
+    caller's mistake is never folded into a None root or a fallback key)."""
+    if convention not in _CONVENTIONS:
+        raise ValueError(f"unknown rooting convention {convention!r}; "
+                         f"expected one of {_CONVENTIONS}")
+
+
+def _numeral_semitones(numeral: str, minor: bool, convention: str) -> Optional[tuple]:
+    """The one degree reading shared by _compute_root_pc and _resolve_dcml_key.
+
+    Returns ``(semitones above the tonic, mod 12; the numeral with its leading accidentals
+    stripped)``, or None when no degree follows the accidentals.  ``minor`` is the mode of the
+    key the numeral is read in.  Figures and quality signs after the degree are ignored.
     """
-    Compute root pitch class from a DCML Roman numeral and key string.
+    semitones = _DEGREE_SEMITONES_MINOR if minor else _DEGREE_SEMITONES_MAJOR
+    n = numeral.lstrip()
+    if convention == CONVENTION_DCML:
+        accidentals = _LEADING_ACCIDENTALS.match(n).group(0)
+        n = n[len(accidentals):]
+        shift = accidentals.count('#') - accidentals.count('b')
+    else:
+        shift = 0
+        if n.startswith('b'):
+            shift = -1; n = n[1:]
+        elif n.startswith('#'):
+            shift = 1; n = n[1:]
+
+    degree_match = _DEGREE_TOKEN.match(n.upper())
+    if not degree_match:
+        return None
+    degree_token = degree_match.group(1)
+    degree_idx = _DEGREE_MAP[degree_token]
+    offset = semitones[degree_idx]
+
+    # RomanText only (music21's case rule): a lower-case vi / vii in a minor key is the raised
+    # submediant / leading tone, a semitone above the natural-minor degree; the explicit prefix
+    # is applied on top (so #vio -> +10, #viio -> +0, as music21).  DCML has no case rule.
+    if (convention == CONVENTION_ROMANTEXT and minor and degree_idx in (5, 6)
+            and n[:len(degree_token)].islower()):
+        offset += 1
+
+    return (offset + shift) % 12, n
+
+
+def _compute_root_pc(numeral: str, key: str, *, convention: str) -> Optional[int]:
+    """
+    Compute root pitch class from a Roman numeral and key string, under ``convention``
+    (CONVENTION_DCML or CONVENTION_ROMANTEXT; see their comment).
     Returns None if the numeral cannot be parsed.
-    DCML key: uppercase = major (e.g. 'G'), lowercase = minor (e.g. 'g').
+    Key: uppercase = major (e.g. 'G'), lowercase = minor (e.g. 'g').
     """
+    _check_convention(convention)
     try:
         tonic_pc  = _key_to_tonic_pc(key)
         is_minor  = key[0].islower() if key else False
-        semitones = (_DEGREE_SEMITONES_MINOR if is_minor
-                     else _DEGREE_SEMITONES_MAJOR)
-
-        # Strip prefix modifier (b or #)
-        n = numeral.lstrip()
-        prefix = ''
-        if n.startswith('b'):
-            prefix = 'b'; n = n[1:]
-        elif n.startswith('#'):
-            prefix = '#'; n = n[1:]
-
-        # Strip quality/inversion suffixes to isolate degree
-        degree_str = re.match(r'^(VII|VI|IV|V|III|II|I)', n.upper())
-        if not degree_str:
+        found = _numeral_semitones(numeral, is_minor, convention)
+        if found is None:
             return None
-
-        degree_token = degree_str.group(1)
-        degree_idx = _DEGREE_MAP[degree_token]
-        root_pc = (tonic_pc + semitones[degree_idx]) % 12
-
-        # Minor-key raised submediant / leading tone (audit P2).  DCML and
-        # music21 root a lowercase vi / vii in a minor key a semitone ABOVE the
-        # natural-minor scale degree: vi -> raised submediant (+9 over tonic),
-        # vii -> leading tone (+11), matching harmonic-minor practice.  An
-        # uppercase VI / VII is the natural submediant (bVI, +8) / subtonic
-        # (bVII, +10).  Case is the disambiguator (verified against music21
-        # roman.RomanNumeral, 0/CC oracle).  Degrees I..V are unaffected by case
-        # (v and V both root at +7).  The explicit b/# prefix is then applied on
-        # top of the cased value (so #vio -> +10, #viio -> +0, matching music21).
-        if is_minor and degree_idx in (5, 6):
-            # n has had its b/# prefix stripped above; check the degree's case
-            # in the original (un-uppercased) token.
-            if n[:len(degree_token)].islower():
-                root_pc = (root_pc + 1) % 12
-
-        if prefix == 'b':
-            root_pc = (root_pc - 1) % 12
-        elif prefix == '#':
-            root_pc = (root_pc + 1) % 12
-
-        return root_pc
+        return (tonic_pc + found[0]) % 12
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
         # OI-123: narrowed from a bare `except Exception` — the expected failure is a malformed
         # numeral/key string (returns None = "no GT root"); a genuinely unexpected exception now
@@ -260,7 +296,10 @@ def parse_abc_harmonies_file(
                 figbass = (row.get('figbass') or '').strip() or None
                 pedal = (row.get('pedal') or '').strip() or None
 
-                effective_key = _resolve_effective_dcml_key(localkey, globalkey, relativeroot)
+                # The DCML rooting convention (ms3's rule) for the key, the applied
+                # target and the numeral alike (fix plan run 1, M1).
+                effective_key = _resolve_effective_dcml_key(
+                    localkey, globalkey, relativeroot, convention=CONVENTION_DCML)
                 regions.append(DcmlRegion(
                     measure_number=mn,
                     beat=beat,
@@ -268,7 +307,8 @@ def parse_abc_harmonies_file(
                     local_key=localkey,
                     chord_symbol=chord,
                     roman_numeral=numeral,
-                    root_pc=_compute_root_pc(numeral, effective_key),
+                    root_pc=_compute_root_pc(numeral, effective_key,
+                                             convention=CONVENTION_DCML),
                     abs_tick=abs_tick,
                     cadence=cadence,
                     phraseend=phraseend,
@@ -364,19 +404,22 @@ def parse_cadence_phrase_markers(
     return cadence_markers, phrase_markers
 
 
-def _resolve_dcml_key(localkey: str, globalkey: str) -> str:
+def _resolve_dcml_key(localkey: str, globalkey: str, *, convention: str) -> str:
     """
-    Resolve a DCML local key string to an absolute key string suitable for
-    _compute_root_pc().
+    Resolve a local key string to an absolute key string suitable for
+    _compute_root_pc(), under ``convention`` (CONVENTION_DCML or
+    CONVENTION_ROMANTEXT; see their comment).
 
-    DCML localkey is either:
+    localkey is either:
     - An absolute key (e.g. 'F', 'g', 'Bb') — used directly.
     - A relative Roman numeral (e.g. 'I', 'IV', 'vi') — the tonic of the local
-      key is computed as the corresponding scale degree of the globalkey.
+      key is the numeral's root in globalkey, by the same rule as
+      _compute_root_pc; the numeral's case gives the local key's mode only.
 
     Returns a key string like 'C', 'g', 'f#' etc.
     If resolution fails, falls back to globalkey.
     """
+    _check_convention(convention)
     if not localkey:
         return globalkey
 
@@ -389,35 +432,12 @@ def _resolve_dcml_key(localkey: str, globalkey: str) -> str:
     try:
         global_tonic = _key_to_tonic_pc(globalkey)
         global_minor = globalkey[0].islower() if globalkey else False
-        semitones = _DEGREE_SEMITONES_MINOR if global_minor else _DEGREE_SEMITONES_MAJOR
-
-        n = localkey.lstrip()
-        prefix = ''
-        if n.startswith('b'):
-            prefix = 'b'; n = n[1:]
-        elif n.startswith('#'):
-            prefix = '#'; n = n[1:]
-
-        local_minor = n[0].islower()
-        degree_match = re.match(r'^(VII|VI|IV|V|III|II|I)', n.upper())
-        if not degree_match:
+        found = _numeral_semitones(localkey, global_minor, convention)
+        if found is None:
             return globalkey
-
-        degree_token = degree_match.group(1)
-        degree_idx = _DEGREE_MAP[degree_token]
-        local_tonic_pc = (global_tonic + semitones[degree_idx]) % 12
-        # Minor-key raised submediant / leading tone (audit P2, tonicized path):
-        # a lowercase vi / vii tonicization target in a minor global key roots a
-        # semitone above the natural-minor degree (vi->+9, vii->+11), matching
-        # _compute_root_pc and music21.  Without this, an applied chord like
-        # 'V7/vi' or 'V/vii' in a minor key tonicizes a key a semitone flat.
-        if global_minor and degree_idx in (5, 6):
-            if n[:len(degree_token)].islower():
-                local_tonic_pc = (local_tonic_pc + 1) % 12
-        if prefix == 'b':
-            local_tonic_pc = (local_tonic_pc - 1) % 12
-        elif prefix == '#':
-            local_tonic_pc = (local_tonic_pc + 1) % 12
+        offset, n = found
+        local_minor = n[0].islower()
+        local_tonic_pc = (global_tonic + offset) % 12
 
         # Convert pitch class back to a note name (single-sourced module constant, #6)
         note = _PC_TO_NOTE.get(local_tonic_pc, 'C')
@@ -428,22 +448,24 @@ def _resolve_dcml_key(localkey: str, globalkey: str) -> str:
         return globalkey
 
 
-def _resolve_effective_dcml_key(localkey: str, globalkey: str, relativeroot: str = '') -> str:
+def _resolve_effective_dcml_key(localkey: str, globalkey: str, relativeroot: str = '',
+                                *, convention: str) -> str:
     """
-    Resolve the effective tonic for a DCML row before applying the row's numeral.
+    Resolve the effective tonic for a DCML row before applying the row's numeral,
+    under ``convention`` (both steps use it).
 
     Resolution order:
       1. Resolve localkey against the global key.
       2. If relativeroot is present (e.g. V/III, ii65/v), resolve that tonicized
-         area against the already-resolved local key.
+         area against the already-resolved local key (one level only).
 
     This preserves plain rows while giving applied/secondary functions their
     correct absolute root pitch classes.
     """
-    effective_key = _resolve_dcml_key(localkey, globalkey)
+    effective_key = _resolve_dcml_key(localkey, globalkey, convention=convention)
 
     if relativeroot and relativeroot not in ('.', '@none'):
-        effective_key = _resolve_dcml_key(relativeroot, effective_key)
+        effective_key = _resolve_dcml_key(relativeroot, effective_key, convention=convention)
 
     return effective_key
 
@@ -574,9 +596,12 @@ def parse_rntxt_file(path: str) -> List[DcmlRegion]:
             # The previous code rooted the primary in the LOCAL key — e.g.
             # 'V/vi' in B-flat was rooted F instead of the true D (877/880
             # applied rntxt rows mis-rooted, 0.3% oracle agreement).
+            # The RomanText rooting convention (music21's case rule), unchanged by
+            # fix plan run 1, M1.
             primary, target = _split_rntxt_applied(numeral)
-            effective_key = _resolve_dcml_key(target, key) if target else key
-            root_pc = _compute_root_pc(primary, effective_key)
+            effective_key = (_resolve_dcml_key(target, key, convention=CONVENTION_ROMANTEXT)
+                             if target else key)
+            root_pc = _compute_root_pc(primary, effective_key, convention=CONVENTION_ROMANTEXT)
             regions.append(DcmlRegion(
                 measure_number=measure_number,
                 beat=beat,
