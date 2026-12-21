@@ -35,6 +35,7 @@
 #include "notationanalysisinternal.h"
 
 #include <cmath>
+#include <optional>
 #include <set>
 
 #include "engraving/dom/chord.h"
@@ -53,7 +54,8 @@
 #include "composing/analysis/region/harmonicrhythm.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord (record path)
-#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord (record path)
+#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView (record path)
+#include "composing/analysis/joint/jointdecoder.h"             // ChordCache (regionFromRecordSegment's alternatives)
 #include "composing/intonation/just_intonation.h"
 #include "composing/intonation/tuning_system.h"
 #include "composing/intonation/tuning_utils.h"
@@ -167,7 +169,52 @@ const mu::engraving::Note* authorityNoteForTieChain(const mu::engraving::Note* n
     return first;
 }
 
+// The note seam's committed chord and key at `note`'s tick, read from a record the caller already holds
+// (OI-386: applyRegionTuning's record, produced once before its loop) instead of producing the
+// whole-score record again. The same lookup as the note seam's record arm
+// (analyzeHarmonicContextAtTick -> buildNoteContextFromRecord, notationcomposingbridge.cpp, an
+// anonymous-namespace function there): the ChordRest-segment guard, noteView on the WHOLE record (not
+// the section of the tuned range: a full chain's authority note can lie before the range's start), then the
+// one shared per-segment mapping regionFromRecordSegment with the record's signature as the spelling
+// reference. Only the committed reading (chordResults[0]) and the key are returned, the two facts
+// computeTieChainOffset reads; regionFromRecordSegment derives both from the segment alone (the cache
+// serves only the alternatives). Returns false where the note seam returns an empty context.
+bool noteContextFromHeldRecord(const mu::composing::analysis::joint::NotationRecord& record,
+                               const mu::engraving::Note* note,
+                               mu::composing::analysis::ChordAnalysisResult& outChord,
+                               int& outKeyFifths,
+                               mu::composing::analysis::KeySigMode& outKeyMode)
+{
+    namespace an = mu::composing::analysis;
+
+    const mu::engraving::Score* sc = note ? note->score() : nullptr;
+    if (!sc) {
+        return false;
+    }
+    const mu::engraving::Fraction tick = note->tick();
+    if (!sc->tick2segment(tick, true, mu::engraving::SegmentType::ChordRest)) {
+        return false;
+    }
+
+    const an::joint::NoteView nv = an::joint::noteView(record, tick.ticks());
+    if (!nv.found || !nv.segment) {
+        return false;                                       // outside the analyzed span (A2)
+    }
+
+    an::joint::ChordCache cache;
+    const int referenceFifths = record.sigFifths.value_or(0);
+    const an::AnalyzedRegion region = an::regionFromRecordSegment(*nv.segment, nv.slice, referenceFifths, cache);
+
+    outChord     = region.chordResult;
+    outKeyFifths = region.keyModeResult.keySignatureFifths;
+    outKeyMode   = region.keyModeResult.mode;
+    return true;
+}
+
+// `heldRecord`: the record applyRegionTuning produced on the record arm, or null on the legacy arm, where
+// the note seam is asked as before (analyzeNoteHarmonicContext).
 bool computeTieChainOffset(const mu::engraving::Note* authorityNote,
+                           const mu::composing::analysis::joint::NotationRecord* heldRecord,
                            const mu::composing::intonation::TuningSystem& tuningSystem,
                            bool tonicAnchored,
                            mu::composing::intonation::TuningMode tuningMode,
@@ -187,12 +234,18 @@ bool computeTieChainOffset(const mu::engraving::Note* authorityNote,
 
     int keyFifths = 0;
     KeySigMode keyMode = KeySigMode::Ionian;
-    const auto results = mu::notation::analyzeNoteHarmonicContext(authorityNote, keyFifths, keyMode);
-    if (results.empty()) {
-        return false;
+    ChordAnalysisResult chordResult;
+    if (heldRecord) {
+        if (!noteContextFromHeldRecord(*heldRecord, authorityNote, chordResult, keyFifths, keyMode)) {
+            return false;
+        }
+    } else {
+        const auto results = mu::notation::analyzeNoteHarmonicContext(authorityNote, keyFifths, keyMode);
+        if (results.empty()) {
+            return false;
+        }
+        chordResult = results.front();
     }
-
-    const auto& chordResult = results.front();
 
     KeyModeAnalysisResult keyModeResult;
     keyModeResult.keySignatureFifths = keyFifths;
@@ -772,16 +825,21 @@ bool applyRegionTuning(mu::engraving::Score* score,
     // it) -- no display strings, no consumed fact the record lacks. A produce failure tunes NOTHING (the
     // record IS the surface, A2/#13 -- no legacy fallback). Flag OFF -> byte-identical.
     std::vector<HarmonicRegion> regions;
+    // The record is kept past the region list (OI-386): the tie-chain loop below reads each chain's
+    // chord and key from it (computeTieChainOffset) instead of producing the whole-score record again
+    // per chain. It is the record produced before any edit of this call, the same one the regions and
+    // the non-tied notes read. Empty on the legacy arm.
+    std::optional<mu::composing::analysis::joint::NotationRecordResult> heldRecord;
     if (cfg && cfg->useJointNotationRecord()) {
         // OI-204: the record's decode excludes the same chord-track staves the legacy
         // analyzeHarmonicRhythm arm excludes from analysis input (arm-for-arm input parity).
-        const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
-                                                                               excludeStaves);
-        if (!rec.ok) {
+        heldRecord = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+                                                                           excludeStaves);
+        if (!heldRecord->ok) {
             return false;
         }
         const auto section = mu::composing::analysis::analyzeSectionFromRecord(
-            score, startTick, endTick, excludeStaves, rec.record);
+            score, startTick, endTick, excludeStaves, heldRecord->record);
         regions.reserve(section.regions.size());
         for (const auto& r : section.regions) {
             HarmonicRegion hr;
@@ -1077,7 +1135,9 @@ bool applyRegionTuning(mu::engraving::Score* score,
                                     continue;
                                 }
                                 tieOffset = finalOffset(authorityNote->ppitch());
-                            } else if (!computeTieChainOffset(authorityNote, tuningSystem, tonicAnchored,
+                            } else if (!computeTieChainOffset(authorityNote,
+                                                              heldRecord ? &heldRecord->record : nullptr,
+                                                              tuningSystem, tonicAnchored,
                                                               tuningMode, tieOffset)) {
                                 continue;
                             }

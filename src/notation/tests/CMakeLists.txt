@@ -29,6 +29,8 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/notationinteraction_harmony_pinning_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_record_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/notationtuning_producecount_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/notationtuning_splitcapture_tests.cpp
 
     ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.cpp
     ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.h
