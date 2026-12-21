@@ -29,7 +29,6 @@
 #include <map>
 #include <utility>
 
-#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/notemodel/note_model.h"
 #include "composing/analysis/slicing/slicer.h"
 
@@ -72,11 +71,11 @@ collectVoiceLines(const NoteModel& model)
 {
     std::map<std::pair<int, int>, std::vector<VoiceEvent>> lines;
     for (const NoteEvent& n : model.notes()) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:74:branches:1", !isEligible(n))) {
+        if (!isEligible(n)) {
             continue;
         }
         std::vector<VoiceEvent>& ev = lines[{ n.staff, n.voice }];
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:78:branches:1", !ev.empty() && ev.back().onset == n.onset)) {
+        if (!ev.empty() && ev.back().onset == n.onset) {
             ev.back().release = std::max(ev.back().release, n.release);
             ev.back().pitch   = std::max(ev.back().pitch, n.pitch);
         } else {
@@ -223,7 +222,7 @@ std::set<int> collectMarkerTicks(const mu::engraving::Score* score,
 double changeRatio(double a, double b)
 {
     const double denom = a + b;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:225:branches:1", denom <= 0.0)) {
+    if (denom <= 0.0) {
         return 0.0;
     }
     return std::abs(a - b) / denom;
@@ -234,8 +233,8 @@ std::vector<double> localChangeProfile(const std::vector<double>& values)
     const size_t n = values.size();
     std::vector<double> out(n, 0.0);
     for (size_t i = 0; i < n; ++i) {
-        const double left  = mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:236:branches:1", (i > 0))     ? changeRatio(values[i - 1], values[i]) : 0.0;
-        const double right = mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:237:branches:1", (i + 1 < n)) ? changeRatio(values[i], values[i + 1]) : 0.0;
+        const double left  = (i > 0)     ? changeRatio(values[i - 1], values[i]) : 0.0;
+        const double right = (i + 1 < n) ? changeRatio(values[i], values[i + 1]) : 0.0;
         out[i] = values[i] * (left + right);
     }
     return out;
@@ -247,7 +246,7 @@ void maxNormalizeInPlace(std::vector<double>& profile)
     for (double v : profile) {
         mx = std::max(mx, v);
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:249:branches:1", mx <= 0.0)) {
+    if (mx <= 0.0) {
         return;
     }
     for (double& v : profile) {
@@ -259,7 +258,7 @@ std::vector<int> pickPeaks(const std::vector<double>& strength, double k)
 {
     std::vector<int> picked;
     const size_t m = strength.size();
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:261:branches:1", m == 0)) {
+    if (m == 0) {
         return picked;
     }
     double sum = 0.0, sumSq = 0.0;
@@ -274,7 +273,7 @@ std::vector<int> pickPeaks(const std::vector<double>& strength, double k)
         const double x = strength[i];
         const bool leftOk  = (i == 0)     || x > strength[i - 1];
         const bool rightOk = (i + 1 == m) || x > strength[i + 1];
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:276:branches:1", leftOk && rightOk && x > threshold)) {
+        if (leftOk && rightOk && x > threshold) {
             picked.push_back(static_cast<int>(i));
         }
     }
@@ -287,13 +286,13 @@ PhraseBoundaryProfile computePhraseBoundaryProfile(const mu::engraving::Score* s
                                                    const PhraseBoundaryParams& params)
 {
     PhraseBoundaryProfile profile;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:289:branches:1", !score)) {
+    if (!score) {
         return profile;
     }
 
     const NoteModel model = NoteModel::build(score);
     const auto lines = collectVoiceLines(model);
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:295:branches:1", lines.empty())) {
+    if (lines.empty()) {
         return profile;
     }
 
@@ -317,7 +316,7 @@ PhraseBoundaryProfile computePhraseBoundaryProfile(const mu::engraving::Score* s
         std::vector<int> onsets(n, 0);
         for (size_t i = 0; i < n; ++i) {
             onsets[i] = ev[i].onset;
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:319:branches:1", i + 1 < n)) {
+            if (i + 1 < n) {
                 gapVal[i]   = std::max(0, ev[i + 1].onset - ev[i].release);   // offset-to-onset silence
                 ioiVal[i]   = ev[i + 1].onset - ev[i].onset;                  // inter-onset interval
                 pitchVal[i] = std::abs(ev[i + 1].pitch - ev[i].pitch);        // pitch-interval (semitones)
@@ -343,7 +342,7 @@ PhraseBoundaryProfile computePhraseBoundaryProfile(const mu::engraving::Score* s
                 mx = std::max(mx, x);
             }
         }
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:345:branches:1", mx <= 0.0)) {
+        if (mx <= 0.0) {
             return;
         }
         for (VoiceStrengths& v : vs) {
@@ -389,14 +388,14 @@ PhraseBoundaryProfile computePhraseBoundaryProfile(const mu::engraving::Score* s
     std::map<int, int>    countByTick;     // rep tick -> number of contributing voice samples
     int rep = std::numeric_limits<int>::min();
     for (const auto& s : samples) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:391:branches:1", rep == std::numeric_limits<int>::min() || s.first - rep > params.tauTicks)) {
+        if (rep == std::numeric_limits<int>::min() || s.first - rep > params.tauTicks) {
             rep = s.first;   // start a new coincidence cluster
         }
         surfaceByTick[rep] += s.second;
         countByTick[rep]   += 1;
     }
     // §4.3 optional explicit coincidence weight (default 0 = plain sum).
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:398:branches:1", params.coincidenceWeight > 0.0)) {
+    if (params.coincidenceWeight > 0.0) {
         for (auto& [tick, strength] : surfaceByTick) {
             strength *= (1.0 + params.coincidenceWeight * (countByTick[tick] - 1));
         }
@@ -430,10 +429,10 @@ PhraseBoundaryProfile computePhraseBoundaryProfile(const mu::engraving::Score* s
     for (int t : gridTicks) {
         double strength = 0.0;
         auto it = surfaceByTick.find(t);
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:432:branches:1", it != surfaceByTick.end())) {
+        if (it != surfaceByTick.end()) {
             strength += it->second;
         }
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/engravingbridge/phraseboundaryview.cpp:435:branches:1", markerTicks.count(t))) {
+        if (markerTicks.count(t)) {
             strength += spike;
         }
         profile.textureTicks.push_back(t);
