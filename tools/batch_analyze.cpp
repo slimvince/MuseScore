@@ -44,6 +44,12 @@ extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess(void);
 extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, unsigned int uExitCode);
 #endif
 
+#ifdef _WIN32
+#include <process.h>   // _getpid: the P4 audit's count dump (TEMPORARY, removed with the counter)
+#else
+#include <unistd.h>    // getpid: the P4 audit's count dump (TEMPORARY, removed with the counter)
+#endif
+
 // ── Muse framework ─────────────────────────────────────────────────────────
 #include "global/globalmodule.h"
 #include "draw/internal/ifontsdatabase.h"
@@ -125,6 +131,7 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, 
 #include "composing/analysis/joint/jointfactadapter.h"      // Task C fact adapter: --joint-adapter-facts / --joint-decode-from-adapter
 #include "composing/analysis/joint/jointweights.h"          // the identity + selected weight vectors
 #include "composing/analysis/joint/jointrender.h"           // §3.2/§5.6 presentation derivations (single-sourced)
+#include "composing/analysis/auditfirecounter.h"   // the audit's P4 fire counter (temporary)
 #include "global/serialization/json.h"                      // --joint-decode-corpus: parse the decode-parity reference
 #include "global/types/bytearray.h"
 #include "notation/internal/notationanalysisinternal.h"
@@ -149,14 +156,21 @@ static std::string jsonEscape(const std::string& s)
     std::string r;
     r.reserve(s.size() + 8);
     for (unsigned char c : s) {
-        switch (c) {
+        const auto auditSwitchValue = c;
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:152:branches:1", true);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:153:branches:1", auditSwitchValue == '"');
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:154:branches:1", auditSwitchValue == '\\');
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:155:branches:1", auditSwitchValue == '\n');
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:156:branches:1", auditSwitchValue == '\r');
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:157:branches:1", auditSwitchValue == '\t');
+        switch (auditSwitchValue) {
         case '"':  r += "\\\""; break;
         case '\\': r += "\\\\"; break;
         case '\n': r += "\\n";  break;
         case '\r': r += "\\r";  break;
         case '\t': r += "\\t";  break;
         default:
-            if (c < 0x20) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:159:branches:1", c < 0x20)) {
                 char buf[8];
                 std::snprintf(buf, sizeof(buf), "\\u%04x", c);
                 r += buf;
@@ -226,12 +240,12 @@ static bool applyPreset(const std::string& name,
     // hand-copied them, kept in sync only by a comment. They are NOT the
     // KeyModeAnalyzerPreferences struct defaults and NOT the "Standard" preset: the app
     // defaults diverge from both on 11 of the 21 modes.
-    if (name == "Default") {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:229:branches:1", name == "Default")) {
         applyModePriors(mu::composing::modePriorAppDefaults(), prefs);
         return true;
     }
     for (const auto& p : mu::composing::modePriorPresets()) {
-        if (p.name != name) continue;
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:234:branches:1", p.name != name)) continue;
         applyModePriors(p, prefs);
         return true;
     }
@@ -328,11 +342,11 @@ static MasterScore* loadScore(const muse::io::path_t& path)
     bool ok = false;
     ScoreLoad sl;
 
-    if (ext == "xml" || ext == "musicxml") {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:331:branches:1", ext == "xml" || ext == "musicxml")) {
         const Err rv = mu::iex::musicxml::importMusicXml(
             score, scorePath, /*forceMode=*/true);
         ok = (rv == Err::NoError);
-    } else if (ext == "mxl") {
+    } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:335:branches:1", ext == "mxl")) {
         const Err rv = mu::iex::musicxml::importCompressedMusicXml(
             score, scorePath, /*forceMode=*/true);
         ok = (rv == Err::NoError);
@@ -343,7 +357,7 @@ static MasterScore* loadScore(const muse::io::path_t& path)
         ok = static_cast<bool>(rv);
     }
 
-    if (!ok) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:346:branches:1", !ok)) {
         delete score;
         return nullptr;
     }
@@ -364,7 +378,7 @@ static MasterScore* loadScore(const muse::io::path_t& path)
 /// indicating this is our synthetic chord staff.
 static bool isChordTrackStaff(const Staff* staff)
 {
-    if (!staff || !staff->part()) return false;
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:367:branches:1", !staff || !staff->part())) return false;
     const std::string name = staff->part()->partName().toStdString();
     std::string lower = name;
     std::transform(lower.begin(), lower.end(), lower.begin(),
@@ -377,13 +391,13 @@ static bool isChordTrackStaff(const Staff* staff)
 static bool staffIsEligible(const Score* score, size_t staffIdx)
 {
     const auto& staves = score->staves();
-    if (staffIdx >= staves.size()) return false;
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:380:branches:1", staffIdx >= staves.size())) return false;
     const Staff* st = staves[staffIdx];
-    if (!st || !st->visible()) return false;
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:382:branches:1", !st || !st->visible())) return false;
     const Part* part = st->part();
-    if (!part) return false;
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:384:branches:1", !part)) return false;
     const Instrument* instr = part->instrument();
-    if (instr && instr->useDrumset()) return false;
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:386:branches:1", instr && instr->useDrumset())) return false;
     return !isChordTrackStaff(st);
 }
 
@@ -399,7 +413,7 @@ static size_t referenceStaffForAnalysis(const Score* score,
                                         const std::set<size_t>& excludeStaves)
 {
     for (size_t staffIndex = 0; staffIndex < score->nstaves(); ++staffIndex) {
-        if (!excludeStaves.count(staffIndex) && staffIsEligible(score, staffIndex)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:402:branches:1", !excludeStaves.count(staffIndex) && staffIsEligible(score, staffIndex))) {
             return staffIndex;
         }
     }
@@ -431,7 +445,7 @@ struct MeasureTickInfo {
 
 static MeasureTickInfo locateMeasureByTick(const Score* score, const Fraction& tick)
 {
-    if (!score) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:434:branches:1", !score)) {
         return {};
     }
 
@@ -442,21 +456,21 @@ static MeasureTickInfo locateMeasureByTick(const Score* score, const Fraction& t
         const int displayedMeasureNumber = nextMeasureNumber + 1;
         lastMeasure = measure;
 
-        if (tick >= measure->tick() && tick < measure->endTick()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:445:branches:1", tick >= measure->tick() && tick < measure->endTick())) {
             return { measure, displayedMeasureNumber };
         }
 
-        if (!measure->excludeFromNumbering()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:449:branches:1", !measure->excludeFromNumbering())) {
             ++nextMeasureNumber;
         }
 
         const LayoutBreak* layoutBreak = measure->sectionBreakElement();
-        if (layoutBreak && layoutBreak->startWithMeasureOne()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:454:branches:1", layoutBreak && layoutBreak->startWithMeasureOne())) {
             nextMeasureNumber = 0;
         }
     }
 
-    if (lastMeasure && tick == score->endTick()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:459:branches:1", lastMeasure && tick == score->endTick())) {
         return locateMeasureByTick(score, lastMeasure->tick());
     }
 
@@ -540,7 +554,12 @@ struct RegionDumpBundle {
 
 static const char* regionDumpModeName(RegionDumpMode mode)
 {
-    switch (mode) {
+    const auto auditSwitchValue = mode;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:543:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:544:branches:1", auditSwitchValue == RegionDumpMode::Batch);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:545:branches:1", auditSwitchValue == RegionDumpMode::Notation);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:546:branches:1", auditSwitchValue == RegionDumpMode::NotationPreMerge);
+    switch (auditSwitchValue) {
     case RegionDumpMode::Batch:               return "batch";
     case RegionDumpMode::Notation:            return "notation";
     case RegionDumpMode::NotationPreMerge:    return "notation-premerge";
@@ -567,7 +586,7 @@ static std::vector<AnalyzedRegion> analyzeScore(
     namespace cra = mu::composing::analysis::region;
 
     const Segment* firstSegment = score->tick2segment(Fraction(0, 1), true, SegmentType::ChordRest);
-    if (!firstSegment) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:570:branches:1", !firstSegment)) {
         return {};
     }
 
@@ -601,7 +620,7 @@ static std::vector<AnalyzedRegion> analyzeScore(
     const auto regions = cra::analyzeRegions(
         score, startTick, endTick, excludeStaves, chordPrefs, keyPrefs, opts);
 
-    if (regions.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:604:branches:1", regions.empty())) {
         return {};
     }
 
@@ -618,7 +637,7 @@ static std::vector<AnalyzedRegion> analyzeScore(
     // into section gap inference (Stage 2.4, D-GAP) — so the diagnostic measures
     // a consistent preset pipeline end-to-end rather than preset Pass-0 + default
     // gap analysis.
-    if (sectionLevel) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:621:branches:1", sectionLevel)) {
         const analysis::AnalyzedSection section = analysis::analyzeSection(
             score, startTick, endTick, excludeStaves, regions, chordPrefs);
 
@@ -632,8 +651,8 @@ static std::vector<AnalyzedRegion> analyzeScore(
             AnalyzedRegion ar;
             ar.startTick        = sr.startTick;
             ar.endTick          = sr.endTick;
-            ar.measureNumber    = measure ? regionMeasure.number : 0;
-            if (measure) {
+            ar.measureNumber    = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:635:branches:1", measure) ? regionMeasure.number : 0;
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:636:branches:1", measure)) {
                 const int tickInMeasure = sr.startTick - measure->tick().ticks();
                 ar.beat = 1.0 + static_cast<double>(tickInMeasure) / Constants::DIVISION;
             } else {
@@ -650,8 +669,8 @@ static std::vector<AnalyzedRegion> analyzeScore(
             ar.keyRanked        = { sr.keyModeResult };
             ar.pcMask           = pitchClassMask(ar.tones);
             ar.bassPc           = sr.chordResult.identity.bassPc;
-            if (ar.bassPc < 0) {
-                if (const auto* bassTone = analysis::bassToneFromTones(ar.tones)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:653:branches:1", ar.bassPc < 0)) {
+                if (const auto* bassTone = analysis::bassToneFromTones(ar.tones); mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:654:branches:1", static_cast<bool>(bassTone))) {
                     ar.bassPc = bassTone->pitch % 12;
                 }
             }
@@ -676,14 +695,14 @@ static std::vector<AnalyzedRegion> analyzeScore(
         const Fraction regionStart = Fraction::fromTicks(hr.startTick);
         const MeasureTickInfo regionMeasure = locateMeasureByTick(score, regionStart);
         const Measure* measure = regionMeasure.measure;
-        if (!measure) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:679:branches:1", !measure)) {
             continue;
         }
 
         const auto keyRanked = analysis::keyresolver::resolveKeyAndModeRanked(
             score, regionStart, static_cast<staff_idx_t>(refStaff),
             excludeStaves, keyPrefs,
-            prevKey.has_value() ? &prevKey.value() : nullptr);
+            mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:686:branches:1", prevKey.has_value()) ? &prevKey.value() : nullptr);
         prevKey = keyRanked.front();
 
         AnalyzedRegion ar;
@@ -701,8 +720,8 @@ static std::vector<AnalyzedRegion> analyzeScore(
         ar.keyRanked        = keyRanked;
         ar.pcMask           = pitchClassMask(ar.tones);
         ar.bassPc           = hr.chordResult.identity.bassPc;
-        if (ar.bassPc < 0) {
-            if (const auto* bassTone = analysis::bassToneFromTones(ar.tones)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:704:branches:1", ar.bassPc < 0)) {
+            if (const auto* bassTone = analysis::bassToneFromTones(ar.tones); mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:705:branches:1", static_cast<bool>(bassTone))) {
                 ar.bassPc = bassTone->pitch % 12;
             }
         }
@@ -731,17 +750,17 @@ static AnalyzedRegion convertNotationRegion(
     converted.pcMask = pitchClassMask(converted.tones);
     converted.bassPc = region.chordResult.identity.bassPc;
 
-    if (converted.bassPc < 0) {
-        if (const auto* bassTone = analysis::bassToneFromTones(converted.tones)) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:734:branches:1", converted.bassPc < 0)) {
+        if (const auto* bassTone = analysis::bassToneFromTones(converted.tones); mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:735:branches:1", static_cast<bool>(bassTone))) {
             converted.bassPc = bassTone->pitch % 12;
         }
     }
 
-    const MeasureTickInfo regionMeasure = score
+    const MeasureTickInfo regionMeasure = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:741:branches:1", score)
         ? locateMeasureByTick(score, Fraction::fromTicks(region.startTick))
         : MeasureTickInfo{};
     const Measure* measure = regionMeasure.measure;
-    if (measure) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:744:branches:1", measure)) {
         converted.measureNumber = regionMeasure.number;
         const int tickInMeasure = region.startTick - measure->tick().ticks();
         converted.beat = 1.0 + static_cast<double>(tickInMeasure) / Constants::DIVISION;
@@ -772,7 +791,7 @@ static RegionDumpBundle analyzeScoreNotation(
     RegionDumpBundle dump;
 
     const Segment* firstSegment = score->tick2segment(Fraction(0, 1), true, SegmentType::ChordRest);
-    if (!firstSegment) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:775:branches:1", !firstSegment)) {
         return dump;
     }
 
@@ -798,7 +817,7 @@ static RegionDumpBundle analyzeScoreNotation(
 
     dump.finalRegions = convertNotationRegions(finalRegions, score);
     dump.preMergeRegions = convertNotationRegions(preMergeRegions, score);
-    dump.postMergeRegions = postMergeRegions.empty()
+    dump.postMergeRegions = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:802:branches:1", postMergeRegions.empty())
         ? dump.finalRegions
         : convertNotationRegions(postMergeRegions, score);
     return dump;
@@ -810,7 +829,17 @@ static RegionDumpBundle analyzeScoreNotation(
 
 static const char* qualityToString(ChordQuality q)
 {
-    switch (q) {
+    const auto auditSwitchValue = q;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:813:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:814:branches:1", auditSwitchValue == ChordQuality::Major);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:815:branches:1", auditSwitchValue == ChordQuality::Minor);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:816:branches:1", auditSwitchValue == ChordQuality::Diminished);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:817:branches:1", auditSwitchValue == ChordQuality::Augmented);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:818:branches:1", auditSwitchValue == ChordQuality::HalfDiminished);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:819:branches:1", auditSwitchValue == ChordQuality::Suspended2);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:820:branches:1", auditSwitchValue == ChordQuality::Suspended4);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:821:branches:1", auditSwitchValue == ChordQuality::Power);
+    switch (auditSwitchValue) {
     case ChordQuality::Major:          return "Major";
     case ChordQuality::Minor:          return "Minor";
     case ChordQuality::Diminished:     return "Diminished";
@@ -863,17 +892,17 @@ static void writeKeyCandidateDump(
         const auto ranked = analysis::keyresolver::resolveKeyAndModeRanked(
             score, regionStart, static_cast<mu::engraving::staff_idx_t>(refStaff),
             excludeStaves, keyPrefs,
-            prevKey.has_value() ? &prevKey.value() : nullptr, &dump);
+            mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:866:branches:1", prevKey.has_value()) ? &prevKey.value() : nullptr, &dump);
 
         bool match = targetTicks.count(r.startTick) > 0;
-        if (!match) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:869:branches:1", !match)) {
             for (int t : targetTicks) {
-                if (t >= r.startTick && t < r.endTick) { match = true; break; }
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:871:branches:1", t >= r.startTick && t < r.endTick)) { match = true; break; }
             }
         }
 
-        if (match) {
-            if (!firstEmitted) { out << ",\n"; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:875:branches:1", match)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:876:branches:1", !firstEmitted)) { out << ",\n"; }
             firstEmitted = false;
             out << "    {\n";
             out << "      \"startTick\": " << r.startTick << ",\n";
@@ -885,8 +914,8 @@ static void writeKeyCandidateDump(
             out << "      \"declaredModeOrdinal\": " << dump.declaredModeOrdinal << ",\n";
             out << "      \"path\": \"" << dump.pathTaken << "\",\n";
             out << "      \"lookaheadBeats\": " << dump.lookaheadBeatsUsed << ",\n";
-            out << "      \"hysteresisPromoted\": " << (dump.hysteresisPromoted ? "true" : "false") << ",\n";
-            out << "      \"strongPriorPromoted\": " << (dump.strongPriorPromoted ? "true" : "false") << ",\n";
+            out << "      \"hysteresisPromoted\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:888:branches:1", dump.hysteresisPromoted) ? "true" : "false") << ",\n";
+            out << "      \"strongPriorPromoted\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:889:branches:1", dump.strongPriorPromoted) ? "true" : "false") << ",\n";
             out << "      \"productionKey\": \"" << keyName(r.key.keySignatureFifths, r.key.mode) << "\",\n";
             out << "      \"resolvedWinner\": \"" << keyName(ranked.front().keySignatureFifths, ranked.front().mode) << "\",\n";
             out << "      \"candidates\": [\n";
@@ -896,7 +925,7 @@ static void writeKeyCandidateDump(
                 out << "        {"
                     << "\"tonicPc\": " << c.tonicPc
                     << ", \"label\": \"" << PCNAME[(c.tonicPc % 12 + 12) % 12] << analysis::keyModeSuffix(m) << "\""
-                    << ", \"isMajor\": " << (analysis::keyModeIsMajor(m) ? "true" : "false")
+                    << ", \"isMajor\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:899:branches:1", analysis::keyModeIsMajor(m)) ? "true" : "false")
                     << ", \"finalScore\": " << fmtDouble(c.finalScore)
                     << ", \"scale\": " << fmtDouble(c.scaleMembership)
                     << ", \"triad\": " << fmtDouble(c.triadEvidence)
@@ -910,9 +939,9 @@ static void writeKeyCandidateDump(
                     << ", \"tonicW\": " << fmtDouble(c.tonicWeight)
                     << ", \"thirdW\": " << fmtDouble(c.thirdWeight)
                     << ", \"fifthW\": " << fmtDouble(c.fifthWeight)
-                    << ", \"completeTriad\": " << (c.hasCompleteTriad ? "true" : "false")
+                    << ", \"completeTriad\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:913:branches:1", c.hasCompleteTriad) ? "true" : "false")
                     << "}";
-                out << (ci + 1 < dump.candidates.size() ? ",\n" : "\n");
+                out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:915:branches:1", ci + 1 < dump.candidates.size()) ? ",\n" : "\n");
             }
             out << "      ]\n";
             out << "    }";
@@ -945,7 +974,7 @@ static void writeCadenceAnchorJson(const std::vector<AnalyzedRegion>& regions,
         analysis::CadenceRegionInput ci;
         ci.startTick = r.startTick;
         ci.endTick = r.endTick;
-        ci.rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
+        ci.rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:948:branches:1", r.hasAnalyzedChord) ? r.chord.identity.rootPc : -1;
         ci.quality = r.chord.identity.quality;
         ci.pitchClassMask = r.pcMask;
         // Stage 4c-iii: a region ENDS A PHRASE when a fermata sounds within
@@ -953,9 +982,9 @@ static void writeCadenceAnchorJson(const std::vector<AnalyzedRegion>& regions,
         // the final region of the piece (the piece-final cadence target).  This
         // is notation (key-agnostic), read from the engraving Score in main().
         bool endsPhrase = (ri + 1 == regions.size());
-        if (!endsPhrase) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:956:branches:1", !endsPhrase)) {
             auto it = phraseBoundaryTicks.lower_bound(r.startTick);
-            if (it != phraseBoundaryTicks.end() && *it < r.endTick) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:958:branches:1", it != phraseBoundaryTicks.end() && *it < r.endTick)) {
                 endsPhrase = true;
             }
         }
@@ -970,23 +999,23 @@ static void writeCadenceAnchorJson(const std::vector<AnalyzedRegion>& regions,
 
     out << "  \"cadenceAnchor\": {\n";
     out << "    \"keySignatureFifths\": " << keySignatureFifths            << ",\n";
-    out << "    \"detected\": "    << (anchor.detected ? "true" : "false") << ",\n";
+    out << "    \"detected\": "    << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:973:branches:1", anchor.detected) ? "true" : "false") << ",\n";
     out << "    \"tonicPc\": "     << anchor.tonicPc                       << ",\n";
-    out << "    \"minorMode\": "   << (anchor.minorMode ? "true" : "false") << ",\n";
+    out << "    \"minorMode\": "   << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:975:branches:1", anchor.minorMode) ? "true" : "false") << ",\n";
     out << "    \"confidence\": "  << fmtDouble(anchor.confidence, 5)      << ",\n";
     out << "    \"cadenceCount\": " << anchor.cadenceCount                 << ",\n";
     out << "    \"cadences\": [";
     for (size_t i = 0; i < cadences.size(); ++i) {
         const auto& c = cadences[i];
-        out << (i == 0 ? "\n" : ",\n");
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:981:branches:1", i == 0) ? "\n" : ",\n");
         out << "      {\"dominantTick\": " << c.dominantTick
             << ", \"tonicTick\": " << c.tonicTick
             << ", \"tonicPc\": " << c.tonicPc
-            << ", \"minorMode\": " << (c.minorMode ? "true" : "false")
-            << ", \"endsPhrase\": " << (c.endsPhrase ? "true" : "false")
-            << ", \"chromaticLeadingTone\": " << (c.chromaticLeadingTone ? "true" : "false") << "}";
+            << ", \"minorMode\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:985:branches:1", c.minorMode) ? "true" : "false")
+            << ", \"endsPhrase\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:986:branches:1", c.endsPhrase) ? "true" : "false")
+            << ", \"chromaticLeadingTone\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:987:branches:1", c.chromaticLeadingTone) ? "true" : "false") << "}";
     }
-    out << (cadences.empty() ? "" : "\n    ") << "]\n";
+    out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:989:branches:1", cadences.empty()) ? "" : "\n    ") << "]\n";
     out << "  }";
 }
 
@@ -1013,13 +1042,13 @@ static void writeModulationJson(const std::vector<AnalyzedRegion>& regions,
         analysis::CadenceRegionInput ci;
         ci.startTick = r.startTick;
         ci.endTick = r.endTick;
-        ci.rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
+        ci.rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1016:branches:1", r.hasAnalyzedChord) ? r.chord.identity.rootPc : -1;
         ci.quality = r.chord.identity.quality;
         ci.pitchClassMask = r.pcMask;
         bool endsPhrase = (ri + 1 == regions.size());
-        if (!endsPhrase) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1020:branches:1", !endsPhrase)) {
             auto it = phraseBoundaryTicks.lower_bound(r.startTick);
-            if (it != phraseBoundaryTicks.end() && *it < r.endTick) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1022:branches:1", it != phraseBoundaryTicks.end() && *it < r.endTick)) {
                 endsPhrase = true;
             }
         }
@@ -1032,24 +1061,24 @@ static void writeModulationJson(const std::vector<AnalyzedRegion>& regions,
 
     out << "  \"modulation\": {\n";
     out << "    \"keySignatureFifths\": " << keySignatureFifths << ",\n";
-    out << "    \"anchorDetected\": " << (mod.anchor.detected ? "true" : "false") << ",\n";
+    out << "    \"anchorDetected\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1035:branches:1", mod.anchor.detected) ? "true" : "false") << ",\n";
     out << "    \"anchorTonicPc\": " << mod.anchor.tonicPc << ",\n";
-    out << "    \"anchorMinorMode\": " << (mod.anchor.minorMode ? "true" : "false") << ",\n";
+    out << "    \"anchorMinorMode\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1037:branches:1", mod.anchor.minorMode) ? "true" : "false") << ",\n";
     out << "    \"spanCount\": " << mod.spans.size() << ",\n";
     out << "    \"spans\": [";
     for (size_t i = 0; i < mod.spans.size(); ++i) {
         const auto& s = mod.spans[i];
-        out << (i == 0 ? "\n" : ",\n");
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1042:branches:1", i == 0) ? "\n" : ",\n");
         out << "      {\"startTick\": " << s.startTick
             << ", \"endTick\": " << s.endTick
             << ", \"tonicPc\": " << s.tonicPc
-            << ", \"minorMode\": " << (s.minorMode ? "true" : "false")
+            << ", \"minorMode\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1046:branches:1", s.minorMode) ? "true" : "false")
             << ", \"establishmentChords\": " << s.establishmentChords
             << ", \"confirmingCadenceCount\": " << s.confirmingCadenceCount
             << ", \"firstCadenceTonicTick\": " << s.firstCadenceTonicTick
-            << ", \"agreesWithAnchor\": " << (s.agreesWithAnchor ? "true" : "false") << "}";
+            << ", \"agreesWithAnchor\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1050:branches:1", s.agreesWithAnchor) ? "true" : "false") << "}";
     }
-    out << (mod.spans.empty() ? "" : "\n    ") << "]\n";
+    out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1052:branches:1", mod.spans.empty()) ? "" : "\n    ") << "]\n";
     out << "  }";
 }
 
@@ -1086,13 +1115,13 @@ static void writeJointKeyJson(const std::vector<AnalyzedRegion>& regions,
         analysis::JointKeyRegionInput ji;
         ji.startTick = r.startTick;
         ji.endTick = r.endTick;
-        ji.rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
+        ji.rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1089:branches:1", r.hasAnalyzedChord) ? r.chord.identity.rootPc : -1;
         ji.quality = r.chord.identity.quality;
         ji.pitchClassMask = r.pcMask;
         bool endsPhrase = (ri + 1 == regions.size());
-        if (!endsPhrase) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1093:branches:1", !endsPhrase)) {
             auto it = phraseBoundaryTicks.lower_bound(r.startTick);
-            if (it != phraseBoundaryTicks.end() && *it < r.endTick) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1095:branches:1", it != phraseBoundaryTicks.end() && *it < r.endTick)) {
                 endsPhrase = true;
             }
         }
@@ -1108,7 +1137,7 @@ static void writeJointKeyJson(const std::vector<AnalyzedRegion>& regions,
             ji.localCandidates.push_back(lc);
         }
         // chord winner + alternatives (scoped-joint coupling)
-        if (r.hasAnalyzedChord) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1111:branches:1", r.hasAnalyzedChord)) {
             ji.chordAlts.push_back({ r.chord.identity.rootPc, r.chord.identity.quality });
         }
         for (const auto& alt : r.alternatives) {
@@ -1129,9 +1158,9 @@ static void writeJointKeyJson(const std::vector<AnalyzedRegion>& regions,
     out << "  \"jointKey\": {\n";
     out << "    \"keySignatureFifths\": " << keySignatureFifths << ",\n";
     out << "    \"declaredModeOrdinal\": " << declaredModeOrdinal << ",\n";
-    out << "    \"anchorDetected\": " << (jk.anchor.detected ? "true" : "false") << ",\n";
+    out << "    \"anchorDetected\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1132:branches:1", jk.anchor.detected) ? "true" : "false") << ",\n";
     out << "    \"anchorTonicPc\": " << jk.anchor.tonicPc << ",\n";
-    out << "    \"anchorMinorMode\": " << (jk.anchor.minorMode ? "true" : "false") << ",\n";
+    out << "    \"anchorMinorMode\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1134:branches:1", jk.anchor.minorMode) ? "true" : "false") << ",\n";
     // J-key-ii-redux Step 1: the anchor's own confidence + cadence count, so the
     // separability instrument can test whether anchor STRENGTH discriminates a true
     // global tonic from an internal tonicization the anchor over-detects (the
@@ -1147,34 +1176,34 @@ static void writeJointKeyJson(const std::vector<AnalyzedRegion>& regions,
     out << "    \"latticeStates\": [";
     for (size_t i = 0; i < jk.latticeStates.size(); ++i) {
         const auto& st = jk.latticeStates[i];
-        out << (i == 0 ? "" : ", ")
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1150:branches:1", i == 0) ? "" : ", ")
             << "{\"tonicPc\": " << st.tonicPc
-            << ", \"isMajor\": " << (st.isMajor ? "true" : "false") << "}";
+            << ", \"isMajor\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1152:branches:1", st.isMajor) ? "true" : "false") << "}";
     }
     out << "],\n";
     out << "    \"decisions\": [";
     for (size_t i = 0; i < jk.decisions.size(); ++i) {
         const auto& d = jk.decisions[i];
-        out << (i == 0 ? "\n" : ",\n");
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1158:branches:1", i == 0) ? "\n" : ",\n");
         out << "      {\"startTick\": " << d.startTick
             << ", \"endTick\": " << d.endTick
             << ", \"softTonicPc\": " << d.softTonicPc
-            << ", \"softIsMajor\": " << (d.softIsMajor ? "true" : "false")
+            << ", \"softIsMajor\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1162:branches:1", d.softIsMajor) ? "true" : "false")
             << ", \"jointTonicPc\": " << d.jointTonicPc
-            << ", \"jointIsMajor\": " << (d.jointIsMajor ? "true" : "false")
+            << ", \"jointIsMajor\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1164:branches:1", d.jointIsMajor) ? "true" : "false")
             << ", \"prodTonicPc\": " << d.prodTonicPc
-            << ", \"prodIsMajor\": " << (d.prodIsMajor ? "true" : "false")
-            << ", \"keyHardPinned\": " << (d.keyHardPinned ? "true" : "false")
-            << ", \"chordPinned\": " << (d.chordPinned ? "true" : "false")
-            << ", \"keyAmbiguous\": " << (d.keyAmbiguous ? "true" : "false")
-            << ", \"coupled\": " << (d.coupled ? "true" : "false")
-            << ", \"jointChanged\": " << (d.jointChanged ? "true" : "false")
-            << ", \"anchorContributed\": " << (d.anchorContributed ? "true" : "false")
-            << ", \"modulationContributed\": " << (d.modulationContributed ? "true" : "false")
+            << ", \"prodIsMajor\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1166:branches:1", d.prodIsMajor) ? "true" : "false")
+            << ", \"keyHardPinned\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1167:branches:1", d.keyHardPinned) ? "true" : "false")
+            << ", \"chordPinned\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1168:branches:1", d.chordPinned) ? "true" : "false")
+            << ", \"keyAmbiguous\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1169:branches:1", d.keyAmbiguous) ? "true" : "false")
+            << ", \"coupled\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1170:branches:1", d.coupled) ? "true" : "false")
+            << ", \"jointChanged\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1171:branches:1", d.jointChanged) ? "true" : "false")
+            << ", \"anchorContributed\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1172:branches:1", d.anchorContributed) ? "true" : "false")
+            << ", \"modulationContributed\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1173:branches:1", d.modulationContributed) ? "true" : "false")
             << ", \"homeMajorTonicPc\": " << d.homeMajorTonicPc
             << ", \"homeMinorTonicPc\": " << d.homeMinorTonicPc << "}";
     }
-    out << (jk.decisions.empty() ? "" : "\n    ") << "]\n";
+    out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1177:branches:1", jk.decisions.empty()) ? "" : "\n    ") << "]\n";
     out << "  }";
 }
 
@@ -1196,7 +1225,7 @@ static void writeTonicizationJson(const std::vector<AnalyzedRegion>& regions,
         analysis::TonicizationRegionInput ti;
         ti.startTick = r.startTick;
         ti.endTick = r.endTick;
-        ti.rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
+        ti.rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1199:branches:1", r.hasAnalyzedChord) ? r.chord.identity.rootPc : -1;
         ti.quality = r.chord.identity.quality;
         const uint32_t ext = r.chord.identity.extensions;
         ti.hasMinorSeventh = analysis::hasExtension(ext, analysis::Extension::MinorSeventh);
@@ -1215,16 +1244,16 @@ static void writeTonicizationJson(const std::vector<AnalyzedRegion>& regions,
     out << "  \"tonicizations\": [";
     for (size_t i = 0; i < labels.size(); ++i) {
         const auto& l = labels[i];
-        out << (i == 0 ? "\n" : ",\n");
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1218:branches:1", i == 0) ? "\n" : ",\n");
         out << "      {\"startTick\": " << regions[i].startTick
-            << ", \"isApplied\": " << (l.isApplied ? "true" : "false")
+            << ", \"isApplied\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1220:branches:1", l.isApplied) ? "true" : "false")
             << ", \"label\": \"" << jsonEscape(l.label) << "\""
             << ", \"targetPc\": " << l.targetPc
             << ", \"targetDegree\": " << l.targetDegree
-            << ", \"hasSeventh\": " << (l.hasSeventh ? "true" : "false")
+            << ", \"hasSeventh\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1224:branches:1", l.hasSeventh) ? "true" : "false")
             << ", \"leadingTonePc\": " << l.leadingTonePc << "}";
     }
-    out << (labels.empty() ? "" : "\n    ") << "]";
+    out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1227:branches:1", labels.empty()) ? "" : "\n    ") << "]";
 }
 
 // ── Phase 5c Step M: the dormant Layer-5 (FUNCTION) would-be labels (read-only) ──
@@ -1241,7 +1270,14 @@ static void writeTonicizationJson(const std::vector<AnalyzedRegion>& regions,
 // §5.6/§7; cc_instruction Phase-5c Step M.
 static const char* relationalRoleName(analysis::RelationalRole role)
 {
-    switch (role) {
+    const auto auditSwitchValue = role;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1244:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1245:branches:1", auditSwitchValue == analysis::RelationalRole::None);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1246:branches:1", auditSwitchValue == analysis::RelationalRole::AugmentedSixth);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1247:branches:1", auditSwitchValue == analysis::RelationalRole::Neapolitan);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1248:branches:1", auditSwitchValue == analysis::RelationalRole::AppliedSecondary);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1249:branches:1", auditSwitchValue == analysis::RelationalRole::ModalMixture);
+    switch (auditSwitchValue) {
     case analysis::RelationalRole::None:             return "None";
     case analysis::RelationalRole::AugmentedSixth:   return "AugmentedSixth";
     case analysis::RelationalRole::Neapolitan:       return "Neapolitan";
@@ -1258,7 +1294,7 @@ static void writeL5Json(const std::vector<AnalyzedRegion>& regions,
     // The next committed root per region (the applied resolution target — §5.6).
     auto nextRootOf = [&](size_t i) -> int {
         for (size_t j = i + 1; j < regions.size(); ++j) {
-            if (regions[j].hasAnalyzedChord && regions[j].chord.identity.rootPc >= 0) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1261:branches:1", regions[j].hasAnalyzedChord && regions[j].chord.identity.rootPc >= 0)) {
                 return regions[j].chord.identity.rootPc;
             }
         }
@@ -1283,9 +1319,9 @@ static void writeL5Json(const std::vector<AnalyzedRegion>& regions,
         in.nextRootPc = nextRoot;
         in.pitchClassMask = r.pcMask;
         for (const auto& t : r.tones) {
-            if (t.tpc >= 0) { in.noteTpcs.push_back(t.tpc); }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1286:branches:1", t.tpc >= 0)) { in.noteTpcs.push_back(t.tpc); }
         }
-        const analysis::RelationalLabel rel = r.hasAnalyzedChord
+        const analysis::RelationalLabel rel = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1289:branches:1", r.hasAnalyzedChord)
             ? analysis::classifyRelationalLabel(in)
             : analysis::RelationalLabel{};
 
@@ -1307,7 +1343,7 @@ static void writeL5Json(const std::vector<AnalyzedRegion>& regions,
         // context (the same fields the L5 module's makeResult sets), so it faithfully mirrors
         // the production inline path; not a re-implementation.
         std::string inl;
-        if (r.hasAnalyzedChord) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1310:branches:1", r.hasAnalyzedChord)) {
             ChordAnalysisResult cr;
             cr.identity = r.chord.identity;
             cr.function.degree = analysis::region::diatonicDegreeForRootPc(
@@ -1331,17 +1367,17 @@ static void writeL5Json(const std::vector<AnalyzedRegion>& regions,
     out << "  \"l5\": [";
     for (size_t i = 0; i < out5.units.size(); ++i) {
         const auto& u = out5.units[i];
-        out << (i == 0 ? "\n" : ",\n");
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1334:branches:1", i == 0) ? "\n" : ",\n");
         out << "      {\"startTick\": " << u.startTick
             << ", \"endTick\": " << u.endTick
             << ", \"rootPitchClass\": " << u.committedIdentity.rootPc
             << ", \"l5RomanNumeral\": \"" << jsonEscape(u.romanNumeral) << "\""
             << ", \"role\": \"" << relationalRoleName(u.relationalRole) << "\""
-            << ", \"openMark\": " << (u.openMark ? "true" : "false")
+            << ", \"openMark\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1340:branches:1", u.openMark) ? "true" : "false")
             << ", \"inlineRomanNumeral\": \"" << jsonEscape(inlineRoman[i]) << "\""
             << ", \"nextRootPc\": " << nextRoots[i] << "}";
     }
-    out << (out5.units.empty() ? "" : "\n    ") << "]";
+    out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1344:branches:1", out5.units.empty()) ? "" : "\n    ") << "]";
 }
 
 // ── C1 reliability (--dump-region-keymargin) — the L3 sequence-margin export ───
@@ -1370,18 +1406,18 @@ static void writeRegionKeyMarginJson(
     out << "  \"regions\": [";
     for (size_t i = 0; i < regions.size(); ++i) {
         const AnalyzedRegion& r = regions[i];
-        const int rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
-        out << (i ? ",\n    " : "\n    ");
+        const int rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1373:branches:1", r.hasAnalyzedChord) ? r.chord.identity.rootPc : -1;
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1374:branches:1", i) ? ",\n    " : "\n    ");
         out << "{ \"startTick\": " << r.startTick
             << ", \"endTick\": " << r.endTick
             << ", \"key\": \"" << jsonEscape(keyName(r.key.keySignatureFifths, r.key.mode)) << "\""
             << ", \"rootPitchClass\": " << rootPc
             << ", \"keySeqMargin\": " << fmtDouble(r.keySeqMargin, 6)
             << ", \"keySigmoid\": " << fmtDouble(r.key.normalizedConfidence, 6)
-            << ", \"uncertain\": " << (r.keySeqMargin < 1.0 ? "true" : "false")
+            << ", \"uncertain\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1381:branches:1", r.keySeqMargin < 1.0) ? "true" : "false")
             << " }";
     }
-    out << (regions.empty() ? "]" : "\n  ]") << "\n}\n";
+    out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1384:branches:1", regions.empty()) ? "]" : "\n  ]") << "\n}\n";
 }
 
 // ── Engage arc #8 (--dump-fanout) — the TRUE untruncated Layer-5 fan-out export ─
@@ -1412,8 +1448,8 @@ static void writeFanoutJson(
     out << "  \"regions\": [";
     for (size_t i = 0; i < regions.size(); ++i) {
         const AnalyzedRegion& r = regions[i];
-        const int rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
-        out << (i ? ",\n    " : "\n    ");
+        const int rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1415:branches:1", r.hasAnalyzedChord) ? r.chord.identity.rootPc : -1;
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1416:branches:1", i) ? ",\n    " : "\n    ");
         out << "{ \"startTick\": " << r.startTick
             << ", \"endTick\": " << r.endTick
             << ", \"rootPitchClass\": " << rootPc
@@ -1423,7 +1459,7 @@ static void writeFanoutJson(
             << ", \"distinctRootsAbove\": " << r.fanout.distinctRootsAbove
             << " }";
     }
-    out << (regions.empty() ? "]" : "\n  ]") << "\n}\n";
+    out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1426:branches:1", regions.empty()) ? "]" : "\n  ]") << "\n}\n";
 }
 
 static void writeJson(
@@ -1454,11 +1490,11 @@ static void writeJson(
         const auto& r = regions[i];
         const bool isLast = (i + 1 == regions.size());
 
-        const int rootPitchClass = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
-        const std::string chordSym = r.hasAnalyzedChord
+        const int rootPitchClass = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1457:branches:1", r.hasAnalyzedChord) ? r.chord.identity.rootPc : -1;
+        const std::string chordSym = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1459:branches:1", r.hasAnalyzedChord)
             ? analysis::ChordSymbolFormatter::formatSymbol(r.chord, r.key.keySignatureFifths)
             : std::string();
-        const std::string romanNum = r.hasAnalyzedChord
+        const std::string romanNum = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1462:branches:1", r.hasAnalyzedChord)
             ? analysis::ChordSymbolFormatter::formatRomanNumeral(r.chord)
             : std::string();
         const std::string regionKeyName = keyName(r.key.keySignatureFifths, r.key.mode);
@@ -1466,14 +1502,14 @@ static void writeJson(
 
         // Chord score and margin (winner score − best alternative score).
         const double chordScore  = r.chord.identity.score;
-        const double chordMargin = r.alternatives.empty()
+        const double chordMargin = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1470:branches:1", r.alternatives.empty())
                                    ? 0.0
                                    : (chordScore - r.alternatives[0].identity.score);
 
         // Distinct pitch-class count from bitmask.
         int noteCount = 0;
         for (int bit = 0; bit < 12; ++bit) {
-            if (r.pcMask & (static_cast<uint16_t>(1u) << bit)) ++noteCount;
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1476:branches:1", r.pcMask & (static_cast<uint16_t>(1u) << bit))) ++noteCount;
         }
 
         const bool bassIsRoot = (r.hasAnalyzedChord && r.bassPc >= 0 && r.bassPc == r.chord.identity.rootPc);
@@ -1494,7 +1530,7 @@ static void writeJson(
         out << "      \"keyConfidence\": "   << fmtDouble(r.key.normalizedConfidence)                << ",\n";
 
         // Key/mode runner-up: second-best candidate from analyzeKeyMode().
-        if (r.keyRanked.size() >= 2) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1497:branches:1", r.keyRanked.size() >= 2)) {
             const auto& ru = r.keyRanked[1];
             out << "      \"keyModeRunnerUp\": {"
                 << "\"key\": \""      << jsonEscape(keyName(ru.keySignatureFifths, ru.mode)) << "\", "
@@ -1506,10 +1542,10 @@ static void writeJson(
 
         out << "      \"pitchClassSet\": "   << r.pcMask                                             << ",\n";
         out << "      \"bassPitchClass\": "  << r.bassPc                                             << ",\n";
-        out << "      \"bassIsRoot\": "      << (bassIsRoot ? "true" : "false")                      << ",\n";
+        out << "      \"bassIsRoot\": "      << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1509:branches:1", bassIsRoot) ? "true" : "false")                      << ",\n";
         out << "      \"noteCount\": "       << noteCount                                            << ",\n";
-        out << "      \"diatonicToKey\": "    << (r.chord.function.diatonicToKey ? "true" : "false") << ",\n";
-        out << "      \"hasAnalyzedChord\": " << (r.hasAnalyzedChord ? "true" : "false")           << ",\n";
+        out << "      \"diatonicToKey\": "    << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1511:branches:1", r.chord.function.diatonicToKey) ? "true" : "false") << ",\n";
+        out << "      \"hasAnalyzedChord\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1512:branches:1", r.hasAnalyzedChord) ? "true" : "false")           << ",\n";
         out << "      \"tones\": [\n";
 
         for (size_t ti = 0; ti < r.tones.size(); ++ti) {
@@ -1519,11 +1555,11 @@ static void writeJson(
                 << "\"pitch\": " << tone.pitch << ", "
                 << "\"tpc\": " << tone.tpc << ", "
                 << "\"weight\": " << fmtDouble(tone.weight, 6) << ", "
-                << "\"isBass\": " << (tone.isBass ? "true" : "false") << ", "
+                << "\"isBass\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1522:branches:1", tone.isBass) ? "true" : "false") << ", "
                 << "\"durationInRegion\": " << tone.durationInRegion << ", "
                 << "\"distinctMetricPositions\": " << tone.distinctMetricPositions << ", "
                 << "\"simultaneousVoiceCount\": " << tone.simultaneousVoiceCount
-                << "}" << (isLastTone ? "" : ",") << "\n";
+                << "}" << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1526:branches:1", isLastTone) ? "" : ",") << "\n";
         }
 
         out << "      ],\n";
@@ -1541,52 +1577,52 @@ static void writeJson(
                 << "\"rootPitchClass\": " << alt.identity.rootPc << ", "
                 << "\"bassPitchClass\": " << alt.identity.bassPc << ", "
                 << "\"quality\": \""      << qualityToString(alt.identity.quality) << "\", "
-                << "\"bassIsRoot\": "     << (altBassIsRoot ? "true" : "false") << ", "
+                << "\"bassIsRoot\": "     << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1544:branches:1", altBassIsRoot) ? "true" : "false") << ", "
                 << "\"chordSymbol\": \""  << jsonEscape(altSym) << "\", "
                 << "\"romanNumeral\": \"" << jsonEscape(altRn)  << "\", "
                 << "\"score\": "          << fmtDouble(alt.identity.score, 5)
                 << "}";
-            if (!isLastAlt) out << ",";
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1549:branches:1", !isLastAlt)) out << ",";
             out << "\n";
         }
 
         out << "      ]\n";
         out << "    }";
-        if (!isLast) out << ",";
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1555:branches:1", !isLast)) out << ",";
         out << "\n";
     }
 
-    if (dumpCadenceAnchor || dumpTonicization || dumpModulation || dumpJointKey || dumpL5) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1559:branches:1", dumpCadenceAnchor || dumpTonicization || dumpModulation || dumpJointKey || dumpL5)) {
         out << "  ],\n";
         bool wroteExtra = false;
-        if (dumpCadenceAnchor) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1562:branches:1", dumpCadenceAnchor)) {
             writeCadenceAnchorJson(regions, phraseBoundaryTicks, notatedSignatureFifths, out);
             wroteExtra = true;
         }
-        if (dumpModulation) {
-            if (wroteExtra) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1566:branches:1", dumpModulation)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1567:branches:1", wroteExtra)) {
                 out << ",\n";
             }
             writeModulationJson(regions, phraseBoundaryTicks, notatedSignatureFifths, out);
             wroteExtra = true;
         }
-        if (dumpJointKey) {
-            if (wroteExtra) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1573:branches:1", dumpJointKey)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1574:branches:1", wroteExtra)) {
                 out << ",\n";
             }
             writeJointKeyJson(regions, phraseBoundaryTicks, notatedSignatureFifths,
                               declaredModeOrdinal, out);
             wroteExtra = true;
         }
-        if (dumpTonicization) {
-            if (wroteExtra) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1581:branches:1", dumpTonicization)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1582:branches:1", wroteExtra)) {
                 out << ",\n";
             }
             writeTonicizationJson(regions, out);
             wroteExtra = true;
         }
-        if (dumpL5) {
-            if (wroteExtra) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1588:branches:1", dumpL5)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1589:branches:1", wroteExtra)) {
                 out << ",\n";
             }
             writeL5Json(regions, globalKey, out);
@@ -1612,12 +1648,22 @@ static const char* diagPcName(int pc, int keyFifths)
         "C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"
     };
     pc = ((pc % 12) + 12) % 12;
-    return keyFifths < 0 ? FLAT[pc] : SHARP[pc];
+    return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1615:branches:1", keyFifths < 0) ? FLAT[pc] : SHARP[pc];
 }
 
 static const char* diagQualityName(ChordQuality q)
 {
-    switch (q) {
+    const auto auditSwitchValue = q;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1620:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1621:branches:1", auditSwitchValue == ChordQuality::Major);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1622:branches:1", auditSwitchValue == ChordQuality::Minor);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1623:branches:1", auditSwitchValue == ChordQuality::Diminished);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1624:branches:1", auditSwitchValue == ChordQuality::Augmented);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1625:branches:1", auditSwitchValue == ChordQuality::HalfDiminished);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1626:branches:1", auditSwitchValue == ChordQuality::Suspended2);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1627:branches:1", auditSwitchValue == ChordQuality::Suspended4);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1628:branches:1", auditSwitchValue == ChordQuality::Power);
+    switch (auditSwitchValue) {
     case ChordQuality::Major:          return "Major";
     case ChordQuality::Minor:          return "Minor";
     case ChordQuality::Diminished:     return "Diminished";
@@ -1655,7 +1701,7 @@ static const char* diagTemplateName(int tplIdx)
     };
     static_assert(sizeof(NAMES) / sizeof(NAMES[0]) == analysis::kTemplateCount,
                   "diagTemplateName must list all analysis::kTemplateCount templates");
-    if (tplIdx < 0 || tplIdx >= static_cast<int>(analysis::kTemplateCount)) { return "Unknown"; }
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1658:branches:1", tplIdx < 0 || tplIdx >= static_cast<int>(analysis::kTemplateCount))) { return "Unknown"; }
     return NAMES[static_cast<size_t>(tplIdx)];
 }
 
@@ -1668,14 +1714,14 @@ static const char* diagTemplateName(int tplIdx)
 // summary instead of a misleading NONE. Never returns empty.
 static std::string diagContextBanner(const analysis::ChordTemporalContext* ctx, int keyFifths)
 {
-    if (!ctx) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1671:branches:1", !ctx)) {
         return "NONE (isolated region — progression signals computed with null temporal "
                "context; inter-region effects such as rootContinuityBonus feed are NOT "
                "represented. For in-context diagnosis see roadmap 2.3b.)";
     }
     std::ostringstream os;
     os << "PRESENT (previousRootPc=" << ctx->previousRootPc;
-    if (ctx->previousRootPc >= 0) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1678:branches:1", ctx->previousRootPc >= 0)) {
         os << " [" << diagPcName(ctx->previousRootPc, keyFifths) << "]";
     }
     os << ", previousBassPc=" << ctx->previousBassPc
@@ -1704,16 +1750,16 @@ static void writeDiagnosticJson(
         // Find the first region at beat ~1 of this measure.
         const AnalyzedRegion* region = nullptr;
         for (const auto& r : regions) {
-            if (r.measureNumber == targetMeasure) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1707:branches:1", r.measureNumber == targetMeasure)) {
                 // Take the first region in this measure (beat 1 or earliest beat).
-                if (!region || r.beat < region->beat) {
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1709:branches:1", !region || r.beat < region->beat)) {
                     region = &r;
                 }
             }
         }
-        if (!region) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1714:branches:1", !region)) {
             // Measure not found — emit a stub.
-            if (!firstBlock) { out << ",\n"; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1716:branches:1", !firstBlock)) { out << ",\n"; }
             firstBlock = false;
             out << "    {\"measure\": " << targetMeasure << ", \"error\": \"measure not found\"}\n";
             continue;
@@ -1737,7 +1783,7 @@ static void writeDiagnosticJson(
 
         const int keyFifths = region->key.keySignatureFifths;
 
-        if (!firstBlock) { out << ",\n"; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1740:branches:1", !firstBlock)) { out << ",\n"; }
         firstBlock = false;
 
         out << "    {\n";
@@ -1748,7 +1794,7 @@ static void writeDiagnosticJson(
         out << "      \"beat\": " << fmtDouble(region->beat, 4) << ",\n";
         out << "      \"key\": \"" << jsonEscape(keyName(region->key.keySignatureFifths, region->key.mode)) << "\",\n";
         out << "      \"output_symbol\": \"" << jsonEscape(
-            region->hasAnalyzedChord
+            mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1752:branches:1", region->hasAnalyzedChord)
                 ? analysis::ChordSymbolFormatter::formatSymbol(region->chord, keyFifths)
                 : std::string("?")) << "\",\n";
 
@@ -1763,9 +1809,9 @@ static void writeDiagnosticJson(
                 << "\"midi\": " << t.pitch << ", "
                 << "\"weight\": " << fmtDouble(t.weight, 6) << ", "
                 << "\"duration_ticks\": " << t.durationInRegion << ", "
-                << "\"is_bass\": " << (t.isBass ? "true" : "false")
+                << "\"is_bass\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1766:branches:1", t.isBass) ? "true" : "false")
                 << "}";
-            if (ti + 1 < region->tones.size()) { out << ","; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1768:branches:1", ti + 1 < region->tones.size())) { out << ","; }
             out << "\n";
         }
         out << "      ],\n";
@@ -1777,8 +1823,8 @@ static void writeDiagnosticJson(
         out << "      \"pc_weights\": {";
         bool firstPc = true;
         for (int pc = 0; pc < 12; ++pc) {
-            if (diag.pcWeights[static_cast<size_t>(pc)] < 0.001) { continue; }
-            if (!firstPc) { out << ", "; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1780:branches:1", diag.pcWeights[static_cast<size_t>(pc)] < 0.001)) { continue; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1781:branches:1", !firstPc)) { out << ", "; }
             firstPc = false;
             out << "\"" << diagPcName(pc, keyFifths) << "(" << pc << ")\": "
                 << fmtDouble(diag.pcWeights[static_cast<size_t>(pc)], 5);
@@ -1789,7 +1835,7 @@ static void writeDiagnosticJson(
         // (diagnoseChord replays analyzeChord + applyIter8691Pedal +
         // applyPostScoringGates; diag.finalWinner == analyzeWithGates().front()).
         out << "      \"final_winner\": ";
-        if (diag.hasWinner) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1792:branches:1", diag.hasWinner)) {
             const auto& w = diag.finalWinner.identity;
             out << "{"
                 << "\"root_pc\": " << w.rootPc << ", "
@@ -1808,14 +1854,14 @@ static void writeDiagnosticJson(
         // ── ORACLE — vertical-only per-cell breakdown (≥ 75 % of top cell) ──
         // No progression signal; the values the scoring oracle handed to the
         // competition pipeline. Labeled ORACLE: these are pre-competition.
-        const double oracleThreshold = diag.oracleCells.empty()
+        const double oracleThreshold = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1812:branches:1", diag.oracleCells.empty())
                                      ? 0.0
                                      : diag.oracleCells.front().verticalScore * 0.75;
         out << "      \"oracle_top\": [\n";
         bool firstOracle = true;
         for (const auto& c : diag.oracleCells) {
-            if (c.verticalScore < oracleThreshold) { break; }
-            if (!firstOracle) { out << ",\n"; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1817:branches:1", c.verticalScore < oracleThreshold)) { break; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1818:branches:1", !firstOracle)) { out << ",\n"; }
             firstOracle = false;
             out << "        {"
                 << "\"bass_pc\": " << c.bassPc << ", "
@@ -1841,7 +1887,7 @@ static void writeDiagnosticJson(
         out << "      \"competition\": [\n";
         bool firstComp = true;
         for (const auto& c : diag.competition) {
-            if (!firstComp) { out << ",\n"; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1844:branches:1", !firstComp)) { out << ",\n"; }
             firstComp = false;
             out << "        {"
                 << "\"bass_pc\": " << c.bassPc << ", "
@@ -1853,7 +1899,7 @@ static void writeDiagnosticJson(
                 << "\"rcb\": " << fmtDouble(c.rootContinuityBonus, 5) << ", "
                 << "\"rcb_raw\": " << fmtDouble(c.rootContinuityBonusRaw, 5) << ", "
                 << "\"rcb_withheld_by_gate_r\": "
-                << (c.rootContinuityWithheldByGateR ? "true" : "false") << ", "
+                << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1856:branches:1", c.rootContinuityWithheldByGateR) ? "true" : "false") << ", "
                 << "\"resolution\": " << fmtDouble(c.resolutionBonus, 5) << ", "
                 << "\"inversion_ctx\": " << fmtDouble(c.inversionContextBonus, 5) << ", "
                 << "\"w_seq\": " << fmtDouble(c.wSeqBonus, 5) << ", "
@@ -1866,7 +1912,7 @@ static void writeDiagnosticJson(
 
         // ── POST-GATES — which stage moved the winner ───────────────────
         out << "      \"post_gates\": {";
-        if (diag.postGates.hasCompetitionWinner) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1869:branches:1", diag.postGates.hasCompetitionWinner)) {
             const auto& pg = diag.postGates;
             out << "\"competition_winner\": {"
                 << "\"root_pc\": " << pg.competitionWinnerRootPc << ", "
@@ -1874,9 +1920,9 @@ static void writeDiagnosticJson(
                 << "\"quality\": \"" << diagQualityName(pg.competitionWinnerQuality) << "\", "
                 << "\"score\": " << fmtDouble(pg.competitionWinnerScore, 5) << "}, "
                 << "\"iter8691_changed_winner\": "
-                << (pg.iter8691ChangedWinner ? "true" : "false") << ", "
+                << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1877:branches:1", pg.iter8691ChangedWinner) ? "true" : "false") << ", "
                 << "\"gates_changed_winner\": "
-                << (pg.gatesChangedWinner ? "true" : "false");
+                << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1879:branches:1", pg.gatesChangedWinner) ? "true" : "false");
         } else {
             out << "\"competition_winner\": null";
         }
@@ -1884,24 +1930,24 @@ static void writeDiagnosticJson(
 
         // ── Extension flags of the winning result ───────────────────────
         out << "      \"extension_flags\": {\n";
-        if (region->hasAnalyzedChord) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1887:branches:1", region->hasAnalyzedChord)) {
             const uint32_t ext = region->chord.identity.extensions;
-            out << "        \"hasMinorSeventh\": "      << (analysis::hasExtension(ext, analysis::Extension::MinorSeventh)      ? "true" : "false") << ",\n";
-            out << "        \"hasMajorSeventh\": "      << (analysis::hasExtension(ext, analysis::Extension::MajorSeventh)      ? "true" : "false") << ",\n";
-            out << "        \"hasDimSeventh\": "        << (analysis::hasExtension(ext, analysis::Extension::DiminishedSeventh) ? "true" : "false") << ",\n";
-            out << "        \"hasAddedSixth\": "        << (analysis::hasExtension(ext, analysis::Extension::AddedSixth)        ? "true" : "false") << ",\n";
-            out << "        \"hasNaturalNinth\": "      << (analysis::hasExtension(ext, analysis::Extension::NaturalNinth)      ? "true" : "false") << ",\n";
-            out << "        \"hasFlatNinth\": "         << (analysis::hasExtension(ext, analysis::Extension::FlatNinth)         ? "true" : "false") << ",\n";
-            out << "        \"hasSharpNinth\": "        << (analysis::hasExtension(ext, analysis::Extension::SharpNinth)        ? "true" : "false") << ",\n";
-            out << "        \"hasNaturalEleventh\": "   << (analysis::hasExtension(ext, analysis::Extension::NaturalEleventh)   ? "true" : "false") << ",\n";
-            out << "        \"hasSharpEleventh\": "     << (analysis::hasExtension(ext, analysis::Extension::SharpEleventh)     ? "true" : "false") << ",\n";
-            out << "        \"hasNaturalThirteenth\": " << (analysis::hasExtension(ext, analysis::Extension::NaturalThirteenth) ? "true" : "false") << ",\n";
-            out << "        \"hasFlatThirteenth\": "    << (analysis::hasExtension(ext, analysis::Extension::FlatThirteenth)    ? "true" : "false") << ",\n";
-            out << "        \"hasSharpThirteenth\": "   << (analysis::hasExtension(ext, analysis::Extension::SharpThirteenth)   ? "true" : "false") << ",\n";
-            out << "        \"hasFlatFifth\": "         << (analysis::hasExtension(ext, analysis::Extension::FlatFifth)         ? "true" : "false") << ",\n";
-            out << "        \"hasSharpFifth\": "        << (analysis::hasExtension(ext, analysis::Extension::SharpFifth)        ? "true" : "false") << ",\n";
-            out << "        \"omitsThird\": "           << (analysis::hasExtension(ext, analysis::Extension::OmitsThird)        ? "true" : "false") << ",\n";
-            out << "        \"isSixNine\": "            << (analysis::hasExtension(ext, analysis::Extension::SixNine)           ? "true" : "false") << "\n";
+            out << "        \"hasMinorSeventh\": "      << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1889:branches:1", analysis::hasExtension(ext, analysis::Extension::MinorSeventh))      ? "true" : "false") << ",\n";
+            out << "        \"hasMajorSeventh\": "      << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1890:branches:1", analysis::hasExtension(ext, analysis::Extension::MajorSeventh))      ? "true" : "false") << ",\n";
+            out << "        \"hasDimSeventh\": "        << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1891:branches:1", analysis::hasExtension(ext, analysis::Extension::DiminishedSeventh)) ? "true" : "false") << ",\n";
+            out << "        \"hasAddedSixth\": "        << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1892:branches:1", analysis::hasExtension(ext, analysis::Extension::AddedSixth))        ? "true" : "false") << ",\n";
+            out << "        \"hasNaturalNinth\": "      << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1893:branches:1", analysis::hasExtension(ext, analysis::Extension::NaturalNinth))      ? "true" : "false") << ",\n";
+            out << "        \"hasFlatNinth\": "         << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1894:branches:1", analysis::hasExtension(ext, analysis::Extension::FlatNinth))         ? "true" : "false") << ",\n";
+            out << "        \"hasSharpNinth\": "        << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1895:branches:1", analysis::hasExtension(ext, analysis::Extension::SharpNinth))        ? "true" : "false") << ",\n";
+            out << "        \"hasNaturalEleventh\": "   << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1896:branches:1", analysis::hasExtension(ext, analysis::Extension::NaturalEleventh))   ? "true" : "false") << ",\n";
+            out << "        \"hasSharpEleventh\": "     << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1897:branches:1", analysis::hasExtension(ext, analysis::Extension::SharpEleventh))     ? "true" : "false") << ",\n";
+            out << "        \"hasNaturalThirteenth\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1898:branches:1", analysis::hasExtension(ext, analysis::Extension::NaturalThirteenth)) ? "true" : "false") << ",\n";
+            out << "        \"hasFlatThirteenth\": "    << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1899:branches:1", analysis::hasExtension(ext, analysis::Extension::FlatThirteenth))    ? "true" : "false") << ",\n";
+            out << "        \"hasSharpThirteenth\": "   << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1900:branches:1", analysis::hasExtension(ext, analysis::Extension::SharpThirteenth))   ? "true" : "false") << ",\n";
+            out << "        \"hasFlatFifth\": "         << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1901:branches:1", analysis::hasExtension(ext, analysis::Extension::FlatFifth))         ? "true" : "false") << ",\n";
+            out << "        \"hasSharpFifth\": "        << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1902:branches:1", analysis::hasExtension(ext, analysis::Extension::SharpFifth))        ? "true" : "false") << ",\n";
+            out << "        \"omitsThird\": "           << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1903:branches:1", analysis::hasExtension(ext, analysis::Extension::OmitsThird))        ? "true" : "false") << ",\n";
+            out << "        \"isSixNine\": "            << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:1904:branches:1", analysis::hasExtension(ext, analysis::Extension::SixNine))           ? "true" : "false") << "\n";
         } else {
             out << "        \"error\": \"no analyzed chord\"\n";
         }
@@ -2238,7 +2284,7 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     std::vector<const NoteEvent*> eligible;   // eligible notes, for the overlap recompute
     eligible.reserve(model.notes().size());
     for (const NoteEvent& e : model.notes()) {
-        if (!(e.plays && e.visible && e.staffEligible)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2241:branches:1", !(e.plays && e.visible && e.staffEligible))) {
             continue;
         }
         eligible.push_back(&e);
@@ -2259,9 +2305,9 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
 
     // #6 — determinism: identical output across two calls. ────────────────────
     bool deterministic = (slices.size() == slices2.size());
-    if (deterministic) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2262:branches:1", deterministic)) {
         for (std::size_t i = 0; i < slices.size(); ++i) {
-            if (slices[i].start != slices2[i].start || slices[i].end != slices2[i].end) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2264:branches:1", slices[i].start != slices2[i].start || slices[i].end != slices2[i].end)) {
                 deterministic = false;
                 violations.push_back({ "determinism",
                     "two changePointSlices calls disagree at index " + std::to_string(i),
@@ -2278,8 +2324,8 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
 
     // ── Empty-domain case: < 2 distinct boundaries ⇒ expect an empty slice
     //    list. (No eligible notes, or a single zero-width boundary.) ───────────
-    if (bexp.size() < 2) {
-        if (!slices.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2281:branches:1", bexp.size() < 2)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2282:branches:1", !slices.empty())) {
             violations.push_back({ "empty-domain",
                 "expected empty slice list (< 2 distinct eligible boundaries) but got "
                 + std::to_string(slices.size()) + " slices",
@@ -2295,17 +2341,17 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
             sliceBoundaries.insert(s.start);
             sliceBoundaries.insert(s.end);
         }
-        if (sliceBoundaries != bexp) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2298:branches:1", sliceBoundaries != bexp)) {
             // Report the first divergence in each direction.
             for (int b : bexp) {
-                if (!sliceBoundaries.count(b)) {
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2301:branches:1", !sliceBoundaries.count(b))) {
                     violations.push_back({ "boundary-set-match",
                         "expected boundary missing from slicer output", b, 0 });
                     break;
                 }
             }
             for (int b : sliceBoundaries) {
-                if (!bexp.count(b)) {
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2308:branches:1", !bexp.count(b))) {
                     violations.push_back({ "boundary-set-match",
                         "spurious boundary in slicer output (not in oracle)", b, 0 });
                     break;
@@ -2314,16 +2360,16 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
         }
 
         // #2 — covering, no gaps/overlaps; endpoints anchored to the domain. ──
-        if (slices.front().start != *bexp.begin()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2317:branches:1", slices.front().start != *bexp.begin())) {
             violations.push_back({ "covering-front",
                 "first slice start != domain start", slices.front().start, *bexp.begin() });
         }
-        if (slices.back().end != *bexp.rbegin()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2321:branches:1", slices.back().end != *bexp.rbegin())) {
             violations.push_back({ "covering-back",
                 "last slice end != domain end", slices.back().end, *bexp.rbegin() });
         }
         for (std::size_t i = 0; i + 1 < slices.size(); ++i) {
-            if (slices[i].end != slices[i + 1].start) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2326:branches:1", slices[i].end != slices[i + 1].start)) {
                 violations.push_back({ "covering-contiguous",
                     "gap/overlap between consecutive slices at index " + std::to_string(i),
                     slices[i].end, slices[i + 1].start });
@@ -2334,7 +2380,7 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
 
     // #3 — positive width: every emitted slice has start < end. ───────────────
     for (std::size_t i = 0; i < slices.size(); ++i) {
-        if (!(slices[i].start < slices[i].end)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2337:branches:1", !(slices[i].start < slices[i].end))) {
             violations.push_back({ "positive-width",
                 "non-positive-width slice at index " + std::to_string(i),
                 slices[i].start, slices[i].end });
@@ -2348,14 +2394,14 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     for (const Slice& sl : slices) {
         bool bad = false;
         for (const NoteEvent* e : eligible) {
-            if (sl.start < e->onset && e->onset < sl.end) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2351:branches:1", sl.start < e->onset && e->onset < sl.end)) {
                 violations.push_back({ "constant-sonority",
                     "eligible onset strictly inside slice [" + std::to_string(sl.start)
                     + "," + std::to_string(sl.end) + ")", sl.start, e->onset });
                 bad = true;
                 break;
             }
-            if (sl.start < e->release && e->release < sl.end) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2358:branches:1", sl.start < e->release && e->release < sl.end)) {
                 violations.push_back({ "constant-sonority",
                     "eligible release strictly inside slice [" + std::to_string(sl.start)
                     + "," + std::to_string(sl.end) + ")", sl.start, e->release });
@@ -2363,7 +2409,7 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
                 break;
             }
         }
-        if (bad) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2366:branches:1", bad)) {
             break;
         }
     }
@@ -2380,7 +2426,7 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
             sliceBoundaries.insert(s.end);
         }
         for (const NoteEvent* e : eligible) {
-            if (e->onset > e->release) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2383:branches:1", e->onset > e->release)) {
                 violations.push_back({ "tie-span",
                     "eligible note onset > release (inverted span)", e->onset, e->release });
                 break;
@@ -2388,10 +2434,10 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
             // A zero-width eligible note contributes a single deduped tick that
             // opens no slice (a fact) — its endpoint need not be a slice boundary
             // when it is the lone boundary; only check when the domain is sliced.
-            if (slices.empty()) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2391:branches:1", slices.empty())) {
                 continue;
             }
-            if (!sliceBoundaries.count(e->onset) || !sliceBoundaries.count(e->release)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2394:branches:1", !sliceBoundaries.count(e->onset) || !sliceBoundaries.count(e->release))) {
                 violations.push_back({ "tie-span",
                     "eligible note endpoint absent from slicer boundaries",
                     e->onset, e->release });
@@ -2414,27 +2460,27 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     // Release-only boundaries: interior ticks that are an eligible release and
     // NOT an eligible onset.
     long long releaseOnlyBoundaries = 0;
-    const int domainStart = bexp.empty() ? 0 : *bexp.begin();
-    const int domainEnd   = bexp.empty() ? 0 : *bexp.rbegin();
+    const int domainStart = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2417:branches:1", bexp.empty()) ? 0 : *bexp.begin();
+    const int domainEnd   = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2418:branches:1", bexp.empty()) ? 0 : *bexp.rbegin();
     for (int t : bexp) {
-        if (t > domainStart && t < domainEnd
-            && eligibleReleases.count(t) && !eligibleOnsets.count(t)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2420:branches:1", t > domainStart && t < domainEnd
+            && eligibleReleases.count(t) && !eligibleOnsets.count(t))) {
             ++releaseOnlyBoundaries;
         }
     }
     for (const Slice& sl : slices) {
         bool hasEligible = false;
         for (const NoteEvent* e : eligible) {
-            if (e->onset < sl.end && e->release > sl.start) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2428:branches:1", e->onset < sl.end && e->release > sl.start)) {
                 hasEligible = true;
                 break;
             }
         }
-        if (hasEligible) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2433:branches:1", hasEligible)) {
             ++nonEmpty;
             const bool releaseOpened = (sl.start > domainStart)
                 && eligibleReleases.count(sl.start) && !eligibleOnsets.count(sl.start);
-            if (releaseOpened) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2437:branches:1", releaseOpened)) {
                 ++releaseOpenedNonEmpty;
             }
         } else {
@@ -2442,7 +2488,7 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
         }
     }
 
-    if (!violations.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2445:branches:1", !violations.empty())) {
         ok = false;
     }
 
@@ -2450,7 +2496,7 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     std::ostringstream os;
     os << "{\n";
     os << "  \"stem\": \"" << jsonEscape(stem) << "\",\n";
-    os << "  \"ok\": " << (ok ? "true" : "false") << ",\n";
+    os << "  \"ok\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2453:branches:1", ok) ? "true" : "false") << ",\n";
     os << "  \"measures\": " << measures << ",\n";
     os << "  \"eligibleNotes\": " << eligible.size() << ",\n";
     os << "  \"boundaries\": " << bexp.size() << ",\n";
@@ -2461,18 +2507,18 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     os << "  \"slicesEmpty\": " << emptySlices << ",\n";
     os << "  \"releaseOnlyBoundaries\": " << releaseOnlyBoundaries << ",\n";
     os << "  \"releaseOpenedNonEmptySlices\": " << releaseOpenedNonEmpty << ",\n";
-    os << "  \"deterministic\": " << (deterministic ? "true" : "false") << ",\n";
+    os << "  \"deterministic\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2464:branches:1", deterministic) ? "true" : "false") << ",\n";
     os << "  \"sliceMs\": " << fmtDouble(sliceMs, 6) << ",\n";
     os << "  \"violations\": [";
     for (std::size_t i = 0; i < violations.size(); ++i) {
         const SliceViolation& v = violations[i];
-        os << (i ? ",\n    " : "\n    ");
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2469:branches:1", i) ? ",\n    " : "\n    ");
         os << "{ \"invariant\": \"" << jsonEscape(v.invariant) << "\""
            << ", \"detail\": \"" << jsonEscape(v.detail) << "\""
            << ", \"tickA\": " << v.tickA
            << ", \"tickB\": " << v.tickB << " }";
     }
-    os << (violations.empty() ? "]\n" : "\n  ]\n");
+    os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2475:branches:1", violations.empty()) ? "]\n" : "\n  ]\n");
     os << "}\n";
     return os.str();
 }
@@ -2506,7 +2552,7 @@ static std::string runKeyModeDecode(const Score* score, const std::string& stem,
 
     long long uncertainCount = 0;
     for (const kms::SliceKeyMode& sk : decoded) {
-        if (sk.uncertain) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2509:branches:1", sk.uncertain)) {
             ++uncertainCount;
         }
     }
@@ -2523,14 +2569,14 @@ static std::string runKeyModeDecode(const Score* score, const std::string& stem,
         const int s = slices[sk.sliceIndex].start;
         const int e = slices[sk.sliceIndex].end;
         const MeasureTickInfo mi = locateMeasureByTick(score, Fraction::fromTicks(s));
-        const int measureNumber = mi.measure ? mi.number : 0;
-        const double beat = mi.measure
+        const int measureNumber = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2526:branches:1", mi.measure) ? mi.number : 0;
+        const double beat = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2528:branches:1", mi.measure)
             ? 1.0 + static_cast<double>(s - mi.measure->tick().ticks()) / Constants::DIVISION
             : 1.0;
         const double duration = static_cast<double>(e - s) / Constants::DIVISION;
         const std::string key = keyName(sk.chosen.keySignatureFifths, sk.chosen.mode);
 
-        os << (i ? ",\n    " : "\n    ");
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2533:branches:1", i) ? ",\n    " : "\n    ");
         os << "{ \"measureNumber\": " << measureNumber
            << ", \"beat\": " << fmtDouble(beat, 4)
            << ", \"startTick\": " << s
@@ -2549,8 +2595,8 @@ static std::string runKeyModeDecode(const Score* score, const std::string& stem,
            // --decode-keymode path returns before analyzeScore, so production
            // analysis output stays byte-identical.
            << ", \"keyEmission\": " << fmtDouble(sk.chosen.score, 6)
-           << ", \"uncertain\": " << (sk.uncertain ? "true" : "false");
-        if (!sk.alternatives.empty()) {
+           << ", \"uncertain\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2552:branches:1", sk.uncertain) ? "true" : "false");
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2553:branches:1", !sk.alternatives.empty())) {
             const std::string ruKey =
                 keyName(sk.alternatives[0].keySignatureFifths, sk.alternatives[0].mode);
             os << ", \"keyModeRunnerUp\": { \"key\": \"" << jsonEscape(ruKey)
@@ -2569,13 +2615,13 @@ static std::string runKeyModeDecode(const Score* score, const std::string& stem,
         for (size_t a = 0; a < sk.alternatives.size(); ++a) {
             const analysis::KeyModeAnalysisResult& alt = sk.alternatives[a];
             const std::string altKey = keyName(alt.keySignatureFifths, alt.mode);
-            os << (a ? ", " : "") << "{ \"key\": \"" << jsonEscape(altKey)
+            os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2572:branches:1", a) ? ", " : "") << "{ \"key\": \"" << jsonEscape(altKey)
                << "\", \"confidence\": " << fmtDouble(alt.score, 6) << " }";
         }
         os << "]";
         os << " }";
     }
-    os << (decoded.empty() ? "]\n" : "\n  ]\n");
+    os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2578:branches:1", decoded.empty()) ? "]\n" : "\n  ]\n");
     os << "}\n";
     return os.str();
 }
@@ -2615,21 +2661,21 @@ static std::string runReachBackAB(Score* score, const std::string& stem,
     int mIdx = 0;
     for (const Measure* m = score->firstMeasure(); m && ranges.size() < 24;
          m = m->nextMeasure(), ++mIdx) {
-        if (mIdx == 0) { continue; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2618:branches:1", mIdx == 0)) { continue; }
         const int a = m->tick().ticks();
         const int b = a + m->ticks().ticks();
-        if (b > a) { ranges.emplace_back(a, b); }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2621:branches:1", b > a)) { ranges.emplace_back(a, b); }
     }
 
     auto sameAnalysis = [](const std::vector<HarmonicRegion>& x,
                            const std::vector<HarmonicRegion>& y) {
-        if (x.size() != y.size()) { return false; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2626:branches:1", x.size() != y.size())) { return false; }
         for (size_t i = 0; i < x.size(); ++i) {
-            if (x[i].startTick != y[i].startTick || x[i].endTick != y[i].endTick) { return false; }
-            if (x[i].keyModeResult.tonicPc != y[i].keyModeResult.tonicPc) { return false; }
-            if (x[i].keyModeResult.isMajor() != y[i].keyModeResult.isMajor()) { return false; }
-            if (x[i].chordResult.identity.rootPc != y[i].chordResult.identity.rootPc) { return false; }
-            if (x[i].chordResult.identity.quality != y[i].chordResult.identity.quality) { return false; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2628:branches:1", x[i].startTick != y[i].startTick || x[i].endTick != y[i].endTick)) { return false; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2629:branches:1", x[i].keyModeResult.tonicPc != y[i].keyModeResult.tonicPc)) { return false; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2630:branches:1", x[i].keyModeResult.isMajor() != y[i].keyModeResult.isMajor())) { return false; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2631:branches:1", x[i].chordResult.identity.rootPc != y[i].chordResult.identity.rootPc)) { return false; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2632:branches:1", x[i].chordResult.identity.quality != y[i].chordResult.identity.quality)) { return false; }
         }
         return true;
     };
@@ -2659,17 +2705,17 @@ static std::string runReachBackAB(Score* score, const std::string& stem,
         offMsTotal += offMs;
         onMsTotal += onMs;
         const bool diff = !sameAnalysis(offR, onR);
-        if (diff) { ++changed; }
-        if (!offR.empty() && !onR.empty()
-            && offR.front().keyModeResult.tonicPc != onR.front().keyModeResult.tonicPc) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2662:branches:1", diff)) { ++changed; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2663:branches:1", !offR.empty() && !onR.empty()
+            && offR.front().keyModeResult.tonicPc != onR.front().keyModeResult.tonicPc)) {
             ++leadKeyChanged;
         }
-        if (r) { os << ","; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2667:branches:1", r)) { os << ","; }
         os << "\n    {\"start\": " << ranges[r].first << ", \"end\": " << ranges[r].second
-           << ", \"changed\": " << (diff ? "true" : "false")
+           << ", \"changed\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2669:branches:1", diff) ? "true" : "false")
            << ", \"offMs\": " << offMs << ", \"onMs\": " << onMs << "}";
     }
-    os << (ranges.empty() ? "]" : "\n  ]") << ",\n";
+    os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2672:branches:1", ranges.empty()) ? "]" : "\n  ]") << ",\n";
     os << "  \"rangeCount\": " << ranges.size() << ",\n";
     os << "  \"changedCount\": " << changed << ",\n";
     os << "  \"leadKeyChangedCount\": " << leadKeyChanged << ",\n";
@@ -2710,8 +2756,8 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
 
     long long namedCount = 0, uncertainCount = 0;
     for (const cs::SliceChord& sc : decoded) {
-        if (sc.hasChord) { ++namedCount; }
-        if (sc.uncertain) { ++uncertainCount; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2713:branches:1", sc.hasChord)) { ++namedCount; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2714:branches:1", sc.uncertain)) { ++uncertainCount; }
     }
 
     const std::string keyStr = keyName(keySigFifths, keyMode);
@@ -2744,8 +2790,8 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
         const int s = slices[sc.sliceIndex].start;
         const int e = slices[sc.sliceIndex].end;
         const MeasureTickInfo mi = locateMeasureByTick(score, Fraction::fromTicks(s));
-        const int measureNumber = mi.measure ? mi.number : 0;
-        const double beat = mi.measure
+        const int measureNumber = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2747:branches:1", mi.measure) ? mi.number : 0;
+        const double beat = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2749:branches:1", mi.measure)
             ? 1.0 + static_cast<double>(s - mi.measure->tick().ticks()) / Constants::DIVISION
             : 1.0;
         const double duration = static_cast<double>(e - s) / Constants::DIVISION;
@@ -2763,13 +2809,13 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
             pcMask |= (1 << pc);
         }
 
-        const int rootPc = sc.hasChord ? sc.chosen.rootPc : -1;
-        const int bassPc = sc.hasChord ? sc.chosen.bassPc : -1;
+        const int rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2766:branches:1", sc.hasChord) ? sc.chosen.rootPc : -1;
+        const int bassPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2767:branches:1", sc.hasChord) ? sc.chosen.bassPc : -1;
         const bool bassIsRoot = sc.hasChord && sc.chosen.bassIsRoot();
-        const char* quality = sc.hasChord ? qualityToString(sc.chosen.quality) : "Unknown";
-        const std::string chordSym = sc.hasChord ? symbolFor(sc.chosen) : std::string();
+        const char* quality = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2769:branches:1", sc.hasChord) ? qualityToString(sc.chosen.quality) : "Unknown";
+        const std::string chordSym = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2770:branches:1", sc.hasChord) ? symbolFor(sc.chosen) : std::string();
 
-        os << (i ? ",\n    " : "\n    ");
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2772:branches:1", i) ? ",\n    " : "\n    ");
         os << "{ \"measureNumber\": " << measureNumber
            << ", \"beat\": " << fmtDouble(beat, 4)
            << ", \"startTick\": " << s
@@ -2777,47 +2823,47 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
            << ", \"duration\": " << fmtDouble(duration, 4)
            << ", \"rootPitchClass\": " << rootPc
            << ", \"bassPitchClass\": " << bassPc
-           << ", \"bassIsRoot\": " << (bassIsRoot ? "true" : "false")
+           << ", \"bassIsRoot\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2780:branches:1", bassIsRoot) ? "true" : "false")
            << ", \"quality\": \"" << quality << "\""
            << ", \"chordSymbol\": \"" << jsonEscape(chordSym) << "\""
            << ", \"romanNumeral\": \"\""
            << ", \"key\": \"" << jsonEscape(keyStr) << "\""
            << ", \"keyConfidence\": 0"
-           << ", \"chordScore\": " << fmtDouble(sc.hasChord ? sc.chosen.score : 0.0, 5)
+           << ", \"chordScore\": " << fmtDouble(mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2786:branches:1", sc.hasChord) ? sc.chosen.score : 0.0, 5)
            << ", \"chordScoreMargin\": " << fmtDouble(sc.confidence, 5)
            << ", \"confidence\": " << fmtDouble(sc.confidence, 5)
-           << ", \"uncertain\": " << (sc.uncertain ? "true" : "false")
-           << ", \"hasChord\": " << (sc.hasChord ? "true" : "false")
+           << ", \"uncertain\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2789:branches:1", sc.uncertain) ? "true" : "false")
+           << ", \"hasChord\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2790:branches:1", sc.hasChord) ? "true" : "false")
            << ", \"pitchClassSet\": " << pcMask
            << ", \"noteCount\": " << soundingPcs.size();
 
         os << ", \"soundingPitchClasses\": [";
-        { bool f = true; for (int pc : soundingPcs) { os << (f ? "" : ", ") << pc; f = false; } }
+        { bool f = true; for (int pc : soundingPcs) { os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2795:branches:1", f) ? "" : ", ") << pc; f = false; } }
         os << "]";
 
         // Membership split (Increment B): the per-note chord-tone / non-chord-tone
         // decision over the focal slice's sounding pitch classes (the §10 metric).
         os << ", \"noteClassifications\": { \"chordTones\": [";
-        { bool f = true; for (int pc : sc.chordTonePcs) { os << (f ? "" : ", ") << pc; f = false; } }
+        { bool f = true; for (int pc : sc.chordTonePcs) { os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2801:branches:1", f) ? "" : ", ") << pc; f = false; } }
         os << "], \"nonChordTones\": [";
-        { bool f = true; for (int pc : sc.nonChordTonePcs) { os << (f ? "" : ", ") << pc; f = false; } }
+        { bool f = true; for (int pc : sc.nonChordTonePcs) { os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2803:branches:1", f) ? "" : ", ") << pc; f = false; } }
         os << "] }";
 
         os << ", \"alternatives\": [";
         for (size_t a = 0; a < sc.alternatives.size(); ++a) {
             const cs::ChordSliceCandidate& alt = sc.alternatives[a];
-            os << (a ? ", " : "")
+            os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2809:branches:1", a) ? ", " : "")
                << "{ \"rootPitchClass\": " << alt.rootPc
                << ", \"bassPitchClass\": " << alt.bassPc
                << ", \"quality\": \"" << qualityToString(alt.quality) << "\""
-               << ", \"bassIsRoot\": " << (alt.bassIsRoot() ? "true" : "false")
+               << ", \"bassIsRoot\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2813:branches:1", alt.bassIsRoot()) ? "true" : "false")
                << ", \"chordSymbol\": \"" << jsonEscape(symbolFor(alt)) << "\""
                << ", \"score\": " << fmtDouble(alt.score, 5) << " }";
         }
         os << "]";
         os << " }";
     }
-    os << (decoded.empty() ? "]\n" : "\n  ]\n");
+    os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2820:branches:1", decoded.empty()) ? "]\n" : "\n  ]\n");
     os << "}\n";
     return os.str();
 }
@@ -2848,7 +2894,13 @@ static std::string runVlDump(const Score* score, const std::string& stem,
         vl::classifyTexture(motion, interval, model.loadedStart(), model.loadedEnd());
 
     auto motionTypeName = [](vl::MotionType t) -> const char* {
-        switch (t) {
+        const auto auditSwitchValue = t;
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2851:branches:1", true);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2852:branches:1", auditSwitchValue == vl::MotionType::Parallel);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2853:branches:1", auditSwitchValue == vl::MotionType::Similar);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2854:branches:1", auditSwitchValue == vl::MotionType::Contrary);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2855:branches:1", auditSwitchValue == vl::MotionType::Oblique);
+        switch (auditSwitchValue) {
         case vl::MotionType::Parallel: return "parallel";
         case vl::MotionType::Similar:  return "similar";
         case vl::MotionType::Contrary: return "contrary";
@@ -2857,7 +2909,13 @@ static std::string runVlDump(const Score* score, const std::string& stem,
         return "?";
     };
     auto classNameOf = [](vl::TextureClass c) -> const char* {
-        switch (c) {
+        const auto auditSwitchValue = c;
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2860:branches:1", true);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2861:branches:1", auditSwitchValue == vl::TextureClass::Contrapuntal);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2862:branches:1", auditSwitchValue == vl::TextureClass::HomophonicClassical);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2863:branches:1", auditSwitchValue == vl::TextureClass::HomophonicPianistic);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2864:branches:1", auditSwitchValue == vl::TextureClass::ModerateMixed);
+        switch (auditSwitchValue) {
         case vl::TextureClass::Contrapuntal:        return "Contrapuntal";
         case vl::TextureClass::HomophonicClassical: return "HomophonicClassical";
         case vl::TextureClass::HomophonicPianistic: return "HomophonicPianistic";
@@ -2866,7 +2924,14 @@ static std::string runVlDump(const Score* score, const std::string& stem,
         return "?";
     };
     auto reasonName = [](vl::AbstentionReason r) -> const char* {
-        switch (r) {
+        const auto auditSwitchValue = r;
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2869:branches:1", true);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2870:branches:1", auditSwitchValue == vl::AbstentionReason::None);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2871:branches:1", auditSwitchValue == vl::AbstentionReason::NoPair);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2872:branches:1", auditSwitchValue == vl::AbstentionReason::TooFewSamples);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2873:branches:1", auditSwitchValue == vl::AbstentionReason::LowMargin);
+        mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2874:branches:1", auditSwitchValue == vl::AbstentionReason::LowFit);
+        switch (auditSwitchValue) {
         case vl::AbstentionReason::None:          return "none";
         case vl::AbstentionReason::NoPair:        return "no-pair";
         case vl::AbstentionReason::TooFewSamples: return "too-few-samples";
@@ -2888,14 +2953,14 @@ static std::string runVlDump(const Score* score, const std::string& stem,
     os << "  \"reducedLines\": [";
     for (size_t i = 0; i < reduced.size(); ++i) {
         const vl::ReducedLine& rl = reduced[i];
-        os << (i == 0 ? "\n" : ",\n");
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2891:branches:1", i == 0) ? "\n" : ",\n");
         os << "    { \"staff\": " << rl.staff << ", \"voice\": " << rl.voice << ", \"onsets\": [";
         for (size_t k = 0; k < rl.onsets.size(); ++k) {
-            os << (k == 0 ? "" : ", ") << "[" << rl.onsets[k].first << ", " << rl.onsets[k].second << "]";
+            os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2894:branches:1", k == 0) ? "" : ", ") << "[" << rl.onsets[k].first << ", " << rl.onsets[k].second << "]";
         }
         os << "] }";
     }
-    os << (reduced.empty() ? "],\n" : "\n  ],\n");
+    os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2898:branches:1", reduced.empty()) ? "],\n" : "\n  ],\n");
 
     os.precision(12);
     os << "  \"motionProfile\": { \"parallel\": " << motion.parallel
@@ -2903,39 +2968,39 @@ static std::string runVlDump(const Score* score, const std::string& stem,
        << ", \"oblique\": " << motion.oblique << ", \"sampleCount\": " << motion.sampleCount
        << ", \"eligibleVoiceCount\": " << motion.eligibleVoiceCount
        << ", \"voicePairCount\": " << motion.voicePairCount
-       << ", \"defined\": " << (motion.defined ? "true" : "false") << " },\n";
+       << ", \"defined\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2906:branches:1", motion.defined) ? "true" : "false") << " },\n";
 
     os << "  \"intervalProfile\": { \"hist\": [";
     for (size_t k = 0; k < interval.hist.size(); ++k) {
-        os << (k == 0 ? "" : ", ") << interval.hist[k];
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2910:branches:1", k == 0) ? "" : ", ") << interval.hist[k];
     }
     os << "], \"repeat\": " << interval.repeat << ", \"step\": " << interval.step
        << ", \"leap\": " << interval.leap << ", \"intervalCount\": " << interval.intervalCount
-       << ", \"defined\": " << (interval.defined ? "true" : "false") << " },\n";
+       << ", \"defined\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2914:branches:1", interval.defined) ? "true" : "false") << " },\n";
 
     os << "  \"motionEvents\": [";
     for (size_t i = 0; i < motionEvents.size(); ++i) {
         const vl::MotionEvent& me = motionEvents[i];
-        os << (i == 0 ? "\n" : ",\n");
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2919:branches:1", i == 0) ? "\n" : ",\n");
         os << "    { \"staffU\": " << me.staffU << ", \"voiceU\": " << me.voiceU
            << ", \"staffV\": " << me.staffV << ", \"voiceV\": " << me.voiceV
            << ", \"sampleTick\": " << me.sampleTick << ", \"type\": \"" << motionTypeName(me.type)
            << "\", \"before\": " << me.harmonicIntervalBefore
            << ", \"after\": " << me.harmonicIntervalAfter << " }";
     }
-    os << (motionEvents.empty() ? "],\n" : "\n  ],\n");
+    os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2926:branches:1", motionEvents.empty()) ? "],\n" : "\n  ],\n");
 
     os << "  \"textureClass\": { \"committed\": \"" << classNameOf(span.committed)
        << "\", \"confidence\": " << span.confidence
-       << ", \"abstained\": " << (span.abstained ? "true" : "false")
+       << ", \"abstained\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2930:branches:1", span.abstained) ? "true" : "false")
        << ", \"reason\": \"" << reasonName(span.reason) << "\""
        << ", \"motionSampleCount\": " << span.motionSampleCount
-       << ", \"clippedBySelectionEdge\": " << (span.clippedBySelectionEdge ? "true" : "false")
-       << ", \"cueDenied\": " << (span.cueDenied ? "true" : "false")
+       << ", \"clippedBySelectionEdge\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2933:branches:1", span.clippedBySelectionEdge) ? "true" : "false")
+       << ", \"cueDenied\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2934:branches:1", span.cueDenied) ? "true" : "false")
        << ", \"ranked\": [";
     for (size_t i = 0; i < span.ranked.size(); ++i) {
         const vl::ClassFit& cf = span.ranked[i];
-        os << (i == 0 ? "" : ", ") << "{ \"cls\": \"" << classNameOf(cf.cls)
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2938:branches:1", i == 0) ? "" : ", ") << "{ \"cls\": \"" << classNameOf(cf.cls)
            << "\", \"distance\": " << cf.distance << ", \"fit\": " << cf.fit
            << ", \"weight\": " << cf.weight << " }";
     }
@@ -2996,7 +3061,17 @@ static std::string runVlDump(const Score* score, const std::string& stem,
 // ══════════════════════════════════════════════════════════════════════════
 static const char* fsCadenceTypeName(analysis::FunctionalCadenceType t)
 {
-    switch (t) {
+    const auto auditSwitchValue = t;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:2999:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3000:branches:1", auditSwitchValue == analysis::FunctionalCadenceType::None);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3001:branches:1", auditSwitchValue == analysis::FunctionalCadenceType::PerfectAuthentic);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3002:branches:1", auditSwitchValue == analysis::FunctionalCadenceType::ImperfectAuthentic);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3003:branches:1", auditSwitchValue == analysis::FunctionalCadenceType::Half);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3004:branches:1", auditSwitchValue == analysis::FunctionalCadenceType::PhrygianHalf);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3005:branches:1", auditSwitchValue == analysis::FunctionalCadenceType::Deceptive);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3006:branches:1", auditSwitchValue == analysis::FunctionalCadenceType::Plagal);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3007:branches:1", auditSwitchValue == analysis::FunctionalCadenceType::Evaded);
+    switch (auditSwitchValue) {
     case analysis::FunctionalCadenceType::None:               return "None";
     case analysis::FunctionalCadenceType::PerfectAuthentic:   return "PerfectAuthentic";
     case analysis::FunctionalCadenceType::ImperfectAuthentic: return "ImperfectAuthentic";
@@ -3011,7 +3086,15 @@ static const char* fsCadenceTypeName(analysis::FunctionalCadenceType t)
 
 static const char* fsResolutionBasisName(analysis::ResolutionBasis b)
 {
-    switch (b) {
+    const auto auditSwitchValue = b;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3014:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3015:branches:1", auditSwitchValue == analysis::ResolutionBasis::None);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3016:branches:1", auditSwitchValue == analysis::ResolutionBasis::Progression);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3017:branches:1", auditSwitchValue == analysis::ResolutionBasis::CadenceVote);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3018:branches:1", auditSwitchValue == analysis::ResolutionBasis::NeighbourHarmony);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3019:branches:1", auditSwitchValue == analysis::ResolutionBasis::BassDegreePrior);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3020:branches:1", auditSwitchValue == analysis::ResolutionBasis::FineGrainOverride);
+    switch (auditSwitchValue) {
     case analysis::ResolutionBasis::None:             return "None";
     case analysis::ResolutionBasis::Progression:      return "Progression";
     case analysis::ResolutionBasis::CadenceVote:      return "CadenceVote";
@@ -3024,7 +3107,12 @@ static const char* fsResolutionBasisName(analysis::ResolutionBasis b)
 
 static const char* fsSliceDecisionName(analysis::chordslice::SliceDecision d)
 {
-    switch (d) {
+    const auto auditSwitchValue = d;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3027:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3028:branches:1", auditSwitchValue == analysis::chordslice::SliceDecision::Commit);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3029:branches:1", auditSwitchValue == analysis::chordslice::SliceDecision::Inherit);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3030:branches:1", auditSwitchValue == analysis::chordslice::SliceDecision::Abstain);
+    switch (auditSwitchValue) {
     case analysis::chordslice::SliceDecision::Commit:  return "Commit";
     case analysis::chordslice::SliceDecision::Inherit: return "Inherit";
     case analysis::chordslice::SliceDecision::Abstain: return "Abstain";
@@ -3034,7 +3122,13 @@ static const char* fsSliceDecisionName(analysis::chordslice::SliceDecision d)
 
 static const char* fsOpenQuestionName(analysis::chordslice::OpenQuestion q)
 {
-    switch (q) {
+    const auto auditSwitchValue = q;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3037:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3038:branches:1", auditSwitchValue == analysis::chordslice::OpenQuestion::None);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3039:branches:1", auditSwitchValue == analysis::chordslice::OpenQuestion::Root);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3040:branches:1", auditSwitchValue == analysis::chordslice::OpenQuestion::Quality);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3041:branches:1", auditSwitchValue == analysis::chordslice::OpenQuestion::NoteMembership);
+    switch (auditSwitchValue) {
     case analysis::chordslice::OpenQuestion::None:           return "None";
     case analysis::chordslice::OpenQuestion::Root:           return "Root";
     case analysis::chordslice::OpenQuestion::Quality:        return "Quality";
@@ -3046,7 +3140,16 @@ static const char* fsOpenQuestionName(analysis::chordslice::OpenQuestion q)
 static const char* fsAmbiguityKindName(analysis::chordslice::AmbiguityKind k)
 {
     using AK = analysis::chordslice::AmbiguityKind;
-    switch (k) {
+    const auto auditSwitchValue = k;
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3049:branches:1", true);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3050:branches:1", auditSwitchValue == AK::None);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3051:branches:1", auditSwitchValue == AK::InsufficientEvidence);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3052:branches:1", auditSwitchValue == AK::TransitionVsContinuation);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3053:branches:1", auditSwitchValue == AK::SymmetricRotation);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3054:branches:1", auditSwitchValue == AK::ShareTone);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3055:branches:1", auditSwitchValue == AK::RelativePair);
+    mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3056:branches:1", auditSwitchValue == AK::CloseReading);
+    switch (auditSwitchValue) {
     case AK::None:                     return "None";
     case AK::InsufficientEvidence:     return "InsufficientEvidence";
     case AK::TransitionVsContinuation: return "TransitionVsContinuation";
@@ -3066,9 +3169,9 @@ static const char* fsAmbiguityKindName(analysis::chordslice::AmbiguityKind k)
 // from the fifths, so a stale fifths would mis-degree a modulated slice).
 static int fsFifthsForTonic(int tonicPc, bool minor)
 {
-    const int t = minor ? (((tonicPc + 3) % 12) + 12) % 12 : (((tonicPc % 12) + 12) % 12);
+    const int t = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3069:branches:1", minor) ? (((tonicPc + 3) % 12) + 12) % 12 : (((tonicPc % 12) + 12) % 12);
     int f = (7 * t) % 12;
-    if (f > 6) { f -= 12; }
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3071:branches:1", f > 6)) { f -= 12; }
     return f;
 }
 
@@ -3082,36 +3185,36 @@ static std::string fsGroupingJson(const mu::composing::analysis::grouping::Group
     os << "    \"punctuationSpans\": [";
     for (size_t i = 0; i < l6.punctuationSpans.size(); ++i) {
         const g6::PunctuationSpan& p = l6.punctuationSpans[i];
-        os << (i ? ", " : "")
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3085:branches:1", i) ? ", " : "")
            << "{ \"startTick\": " << p.startTick
            << ", \"endTick\": " << p.endTick
            << ", \"structuralEndTick\": " << p.structuralEndTick
            << ", \"codettaEndTick\": " << p.codettaEndTick
            << ", \"closingCadenceIndex\": " << p.closingCadenceIndex
-           << ", \"carriesOpenMark\": " << (p.carriesOpenMark ? "true" : "false")
-           << ", \"clippedAtStart\": " << (p.clippedAtStart ? "true" : "false")
-           << ", \"clippedAtEnd\": " << (p.clippedAtEnd ? "true" : "false")
-           << ", \"extensionCue\": " << (p.extensionCue ? "true" : "false") << " }";
+           << ", \"carriesOpenMark\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3091:branches:1", p.carriesOpenMark) ? "true" : "false")
+           << ", \"clippedAtStart\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3092:branches:1", p.clippedAtStart) ? "true" : "false")
+           << ", \"clippedAtEnd\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3093:branches:1", p.clippedAtEnd) ? "true" : "false")
+           << ", \"extensionCue\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3094:branches:1", p.extensionCue) ? "true" : "false") << " }";
     }
     os << "],\n";
     os << "    \"keyAreas\": [";
     for (size_t i = 0; i < l6.keyAreas.size(); ++i) {
         const g6::KeyAreaSpan& k = l6.keyAreas[i];
-        os << (i ? ", " : "")
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3100:branches:1", i) ? ", " : "")
            << "{ \"startTick\": " << k.startTick
            << ", \"endTick\": " << k.endTick
            << ", \"localTonicPc\": " << k.localTonicPc
-           << ", \"localMinorMode\": " << (k.localMinorMode ? "true" : "false")
+           << ", \"localMinorMode\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3104:branches:1", k.localMinorMode) ? "true" : "false")
            << ", \"confidence\": " << fmtDouble(k.confidence, 4)
-           << ", \"carriesOpenMark\": " << (k.carriesOpenMark ? "true" : "false") << " }";
+           << ", \"carriesOpenMark\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3106:branches:1", k.carriesOpenMark) ? "true" : "false") << " }";
     }
     os << "],\n";
     os << "    \"cadenceAlignments\": [";
     for (size_t i = 0; i < l6.cadenceAlignments.size(); ++i) {
         const g6::CadenceAlignment& a = l6.cadenceAlignments[i];
-        os << (i ? ", " : "")
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3112:branches:1", i) ? ", " : "")
            << "{ \"cadenceIndex\": " << a.cadenceIndex
-           << ", \"kind\": \"" << (a.kind == g6::CadenceAlignmentKind::ClosesSpan ? "ClosesSpan" : "Internal") << "\""
+           << ", \"kind\": \"" << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3114:branches:1", a.kind == g6::CadenceAlignmentKind::ClosesSpan) ? "ClosesSpan" : "Internal") << "\""
            << ", \"punctuationSpanIndex\": " << a.punctuationSpanIndex << " }";
     }
     os << "],\n";
@@ -3171,7 +3274,7 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         slices, model, homeFifths, homeMode, chordPrefs, decoderPrefs, excludeStaves);
     const double decodeMs = ms(tDec0, Clock::now());
 
-    const int lastTick = slices.empty() ? 0 : slices.back().end;
+    const int lastTick = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3174:branches:1", slices.empty()) ? 0 : slices.back().end;
 
     // ── Per-slice context gathered ONCE from L1 (per-voice notes, tpcs, mask,
     //    metric weight, phrase flag) — the inputs L5 units need that the L4 carry
@@ -3193,11 +3296,11 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         c.endsPhrase = (pb != phraseTicks.end() && *pb < e);
         c.isFinalBar = (e >= lastTick && lastTick > 0);
         for (const NoteEvent* ne : model.overlapping(s, e)) {
-            if (!ne->plays || !ne->visible || !ne->staffEligible) { continue; }
-            if (excludeStaves.count(static_cast<size_t>(ne->staff))) { continue; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3196:branches:1", !ne->plays || !ne->visible || !ne->staffEligible)) { continue; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3197:branches:1", excludeStaves.count(static_cast<size_t>(ne->staff)))) { continue; }
             analysis::CadenceVoiceNote vn; vn.voice = ne->voice; vn.pitch = ne->pitch;
             c.notes.push_back(vn);
-            if (ne->tpc >= 0) { c.noteTpcs.push_back(ne->tpc); }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3200:branches:1", ne->tpc >= 0)) { c.noteTpcs.push_back(ne->tpc); }
             c.pcMask |= static_cast<uint16_t>(1u << (((ne->pitch % 12) + 12) % 12));
         }
     }
@@ -3218,7 +3321,7 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     std::vector<analysis::CadenceEvent> events;
     events.reserve(slices.size());
     for (size_t i = 0; i < slices.size(); ++i) {
-        if (!isCommitted(i)) { continue; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3221:branches:1", !isCommitted(i))) { continue; }
         analysis::CadenceEvent ev;
         ev.rootPc  = decoded[i].chosen.rootPc;
         ev.quality = decoded[i].chosen.quality;
@@ -3245,7 +3348,7 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     std::vector<analysis::CadenceRegionInput> cadRegions;
     cadRegions.reserve(slices.size());
     for (size_t i = 0; i < slices.size(); ++i) {
-        if (!isCommitted(i)) { continue; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3248:branches:1", !isCommitted(i))) { continue; }
         analysis::CadenceRegionInput cr;
         cr.startTick = slices[i].start;
         cr.endTick = slices[i].end;
@@ -3265,32 +3368,32 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     analysis::OnePassClosure closure;
     int recomputeFired = 0, recomputeSlices = 0, keyDecisionId = 1;
     for (const analysis::ModulationDecision& md : mods) {
-        if (!md.isModulation) { continue; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3268:branches:1", !md.isModulation)) { continue; }
         int first = -1, last = -1;
         for (size_t i = 0; i < slices.size(); ++i) {
-            if (slices[i].start < md.endTick && slices[i].end > md.startTick) {
-                if (first < 0) { first = static_cast<int>(i); }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3271:branches:1", slices[i].start < md.endTick && slices[i].end > md.startTick)) {
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3272:branches:1", first < 0)) { first = static_cast<int>(i); }
                 last = static_cast<int>(i);
             }
         }
-        if (first < 0) { continue; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3276:branches:1", first < 0)) { continue; }
         auto reread = [&](int sliceId, int newTonic, bool newMinor) {
-            if (sliceId >= 0 && sliceId < static_cast<int>(slices.size())) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3278:branches:1", sliceId >= 0 && sliceId < static_cast<int>(slices.size()))) {
                 localTonic[static_cast<size_t>(sliceId)] = newTonic;
                 localMinor[static_cast<size_t>(sliceId)] = newMinor;
             }
         };
         const analysis::ModulationRecomputeResult rr = analysis::modulationRecompute(
             md, homeConf, first, last, reread, closure, keyDecisionId++);
-        if (rr.fired) { ++recomputeFired; recomputeSlices += (rr.slicesReread > 0 ? rr.slicesReread : 0); }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3285:branches:1", rr.fired)) { ++recomputeFired; recomputeSlices += (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3285:branches:2", rr.slicesReread > 0) ? rr.slicesReread : 0); }
     }
 
     // ── L5 Step 3 — the RESOLVER + the §5.5 case-4 fine-grain OVERRIDE (headline) ─
     std::vector<analysis::FunctionSlice> funcSlices(slices.size());
     for (size_t i = 0; i < slices.size(); ++i) {
         analysis::FunctionSlice& fs = funcSlices[i];
-        fs.chord.rootPc = decoded[i].hasChord ? decoded[i].chosen.rootPc : -1;
-        fs.chord.quality = decoded[i].hasChord ? decoded[i].chosen.quality : ChordQuality::Unknown;
+        fs.chord.rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3292:branches:1", decoded[i].hasChord) ? decoded[i].chosen.rootPc : -1;
+        fs.chord.quality = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3293:branches:1", decoded[i].hasChord) ? decoded[i].chosen.quality : ChordQuality::Unknown;
         fs.committed = isCommitted(i);
         fs.metricWeight = ctx[i].metricWeight;
         fs.startTick = slices[i].start;
@@ -3314,7 +3417,7 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     // abstain resolution is untouched. Default (noFineGrainOverride=false) = the as-built
     // override live, byte-identical to the prior E0 dump.
     analysis::FunctionResolverParams resolverParams;   // = kDefaultFunctionResolverParams
-    if (noFineGrainOverride) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3317:branches:1", noFineGrainOverride)) {
         resolverParams.override.baseBar = 1.0e9;       // impassable ⇒ override never fires
     }
     const analysis::ResolverResult res =
@@ -3324,16 +3427,16 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     // the committed chord for an unchanged commit, the corrected reading on an
     // override, or the selected reading on a resolved abstain.
     auto finalReadingOf = [&](size_t i) -> cs::ChordSliceCandidate {
-        if (i < res.readings.size()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3327:branches:1", i < res.readings.size())) {
             const analysis::ResolvedReading& rr = res.readings[i];
-            if (rr.reading.rootPc >= 0) { return rr.reading; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3329:branches:1", rr.reading.rootPc >= 0)) { return rr.reading; }
         }
         return decoded[i].chosen;
     };
     auto unitHasChord = [&](size_t i) -> bool {
         // A committed/inherited slice, or an abstain the resolver resolved.
-        if (isCommitted(i)) { return true; }
-        if (i < res.readings.size() && res.readings[i].resolved && !res.readings[i].openMark) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3335:branches:1", isCommitted(i))) { return true; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3336:branches:1", i < res.readings.size() && res.readings[i].resolved && !res.readings[i].openMark)) {
             return res.readings[i].reading.rootPc >= 0;
         }
         return false;
@@ -3344,19 +3447,19 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     // The internally-consistent local-key triple for slice i (preserving the EXACT
     // home key — incl. a non-Aeolian home mode — where unmodulated).
     auto localKeyFifths = [&](size_t i) -> int {
-        return (localTonic[i] == homeTonicPc && localMinor[i] == homeMinor)
+        return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3348:branches:1", (localTonic[i] == homeTonicPc && localMinor[i] == homeMinor))
              ? homeFifths : fsFifthsForTonic(localTonic[i], localMinor[i]);
     };
     auto localKeyMode = [&](size_t i) -> analysis::KeySigMode {
-        return (localTonic[i] == homeTonicPc && localMinor[i] == homeMinor)
+        return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3352:branches:1", (localTonic[i] == homeTonicPc && localMinor[i] == homeMinor))
              ? homeMode
-             : (localMinor[i] ? analysis::KeySigMode::Aeolian : analysis::KeySigMode::Ionian);
+             : (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3353:branches:1", localMinor[i]) ? analysis::KeySigMode::Aeolian : analysis::KeySigMode::Ionian);
     };
 
     // The next committed/resolved root (the applied-resolution target — §5.6).
     auto nextRootOf = [&](size_t i) -> int {
         for (size_t j = i + 1; j < slices.size(); ++j) {
-            if (unitHasChord(j)) { return finalReadingOf(j).rootPc; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3359:branches:1", unitHasChord(j))) { return finalReadingOf(j).rootPc; }
         }
         return -1;
     };
@@ -3370,9 +3473,9 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         u.endTick = slices[i].end;
         u.committed = unitHasChord(i);
         u.openMark = unitOpenMark(i);
-        u.resolverConfidence = (i < res.readings.size()) ? res.readings[i].functionConfidence : 0.0;
+        u.resolverConfidence = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3373:branches:1", (i < res.readings.size())) ? res.readings[i].functionConfidence : 0.0;
 
-        if (unitHasChord(i)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3375:branches:1", unitHasChord(i))) {
             const cs::ChordSliceCandidate fr = finalReadingOf(i);
             // The FAITHFUL identity — root/quality/bass PLUS the L4→L5 carried extension
             // identity (the carry-fix): real extensions on the committed chord (fr is a
@@ -3416,15 +3519,15 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     long long committedCount = 0, abstainCount = 0, openMarkCount = 0, overrodeCount = 0;
     long long committedExtKnown = 0, committedExtUnknown = 0, altExtKnown = 0, altExtUnknown = 0;
     for (size_t i = 0; i < decoded.size(); ++i) {
-        if (isCommitted(i)) { ++committedCount; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3419:branches:1", isCommitted(i))) { ++committedCount; }
         else { ++abstainCount; }
-        if (unitOpenMark(i)) { ++openMarkCount; }
-        if (i < res.readings.size() && res.readings[i].overrodeCommit) { ++overrodeCount; }
-        if (unitHasChord(i)) {
-            if (finalReadingOf(i).extensionsKnown) { ++committedExtKnown; } else { ++committedExtUnknown; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3421:branches:1", unitOpenMark(i))) { ++openMarkCount; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3422:branches:1", i < res.readings.size() && res.readings[i].overrodeCommit)) { ++overrodeCount; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3423:branches:1", unitHasChord(i))) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3424:branches:1", finalReadingOf(i).extensionsKnown)) { ++committedExtKnown; } else { ++committedExtUnknown; }
         }
         for (const cs::ChordSliceCandidate& alt : decoded[i].alternatives) {
-            if (alt.extensionsKnown) { ++altExtKnown; } else { ++altExtUnknown; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3427:branches:1", alt.extensionsKnown)) { ++altExtKnown; } else { ++altExtUnknown; }
         }
     }
 
@@ -3444,7 +3547,7 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     os << "  \"detectedKey\": \"" << jsonEscape(keyName(homeFifths, homeMode)) << "\",\n";
     os << "  \"keyConfidence\": " << fmtDouble(homeConf) << ",\n";
     os << "  \"homeTonicPc\": " << homeTonicPc << ",\n";
-    os << "  \"homeMinor\": " << (homeMinor ? "true" : "false") << ",\n";
+    os << "  \"homeMinor\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3447:branches:1", homeMinor) ? "true" : "false") << ",\n";
     os << "  \"slicesTotal\": " << slices.size() << ",\n";
     os << "  \"committedUnits\": " << committedCount << ",\n";
     os << "  \"abstainUnits\": " << abstainCount << ",\n";
@@ -3465,7 +3568,7 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     // Diagnostic-only, additive to the --dump-fullspine output; the standard
     // .ours.json (writeJson) path is byte-identical, so the BIR gate is unaffected.
     os << "  \"phraseBoundaryTicks\": [";
-    { bool f = true; for (int t : phraseTicks) { os << (f ? "" : ", ") << t; f = false; } }
+    { bool f = true; for (int t : phraseTicks) { os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3468:branches:1", f) ? "" : ", ") << t; f = false; } }
     os << "],\n";
 
     // C1 L1.5 reliability: the graded texture profile (candidate tick + raw strength),
@@ -3474,12 +3577,12 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     // profile (contract §3 "max-normalised per profile → [0,1]").
     os << "  \"phraseTextureTicks\": [";
     for (size_t i = 0; i < phraseProfile.textureTicks.size(); ++i) {
-        os << (i ? ", " : "") << phraseProfile.textureTicks[i];
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3477:branches:1", i) ? ", " : "") << phraseProfile.textureTicks[i];
     }
     os << "],\n";
     os << "  \"phraseTextureStrength\": [";
     for (size_t i = 0; i < phraseProfile.textureStrength.size(); ++i) {
-        os << (i ? ", " : "") << fmtDouble(phraseProfile.textureStrength[i], 6);
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3482:branches:1", i) ? ", " : "") << fmtDouble(phraseProfile.textureStrength[i], 6);
     }
     os << "],\n";
 
@@ -3494,12 +3597,12 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     os << "  \"cadences\": [";
     for (size_t i = 0; i < cadences.size(); ++i) {
         const analysis::FunctionalCadence& c = cadences[i];
-        os << (i ? ", " : "")
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3497:branches:1", i) ? ", " : "")
            << "{ \"type\": \"" << fsCadenceTypeName(c.type) << "\""
            << ", \"approachTick\": " << c.approachTick
            << ", \"arrivalTick\": " << c.arrivalTick
            << ", \"tonicPc\": " << c.tonicPc
-           << ", \"minorMode\": " << (c.minorMode ? "true" : "false")
+           << ", \"minorMode\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3502:branches:1", c.minorMode) ? "true" : "false")
            << ", \"tonicVote\": " << fmtDouble(c.tonicVote, 4) << " }";
     }
     os << "],\n";
@@ -3507,13 +3610,13 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     os << "  \"modulations\": [";
     for (size_t i = 0; i < mods.size(); ++i) {
         const analysis::ModulationDecision& m = mods[i];
-        os << (i ? ", " : "")
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3510:branches:1", i) ? ", " : "")
            << "{ \"startTick\": " << m.startTick << ", \"endTick\": " << m.endTick
-           << ", \"tonicPc\": " << m.tonicPc << ", \"minorMode\": " << (m.minorMode ? "true" : "false")
-           << ", \"isHomeKey\": " << (m.isHomeKey ? "true" : "false")
-           << ", \"cadenceConfirmed\": " << (m.cadenceConfirmed ? "true" : "false")
+           << ", \"tonicPc\": " << m.tonicPc << ", \"minorMode\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3512:branches:1", m.minorMode) ? "true" : "false")
+           << ", \"isHomeKey\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3513:branches:1", m.isHomeKey) ? "true" : "false")
+           << ", \"cadenceConfirmed\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3514:branches:1", m.cadenceConfirmed) ? "true" : "false")
            << ", \"cadentialWeight\": " << fmtDouble(m.cadentialWeight, 4)   // D-FS §5.4 contradiction quantity
-           << ", \"isModulation\": " << (m.isModulation ? "true" : "false") << " }";
+           << ", \"isModulation\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3516:branches:1", m.isModulation) ? "true" : "false") << " }";
     }
     os << "],\n";
 
@@ -3523,24 +3626,24 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         const int s = slices[i].start, e = slices[i].end;
         const bool hasChord = unitHasChord(i);
         const cs::ChordSliceCandidate fr = finalReadingOf(i);
-        const int rootPc = hasChord ? fr.rootPc : -1;
-        const int bassPc = hasChord ? fr.bassPc : -1;
+        const int rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3526:branches:1", hasChord) ? fr.rootPc : -1;
+        const int bassPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3527:branches:1", hasChord) ? fr.bassPc : -1;
         const bool bassIsRoot = hasChord && fr.bassIsRoot();
-        const std::string rn = (i < out5.units.size()) ? out5.units[i].romanNumeral : std::string();
-        const std::string chordSym = hasChord ? symbolFor(fr) : std::string();
+        const std::string rn = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3529:branches:1", (i < out5.units.size())) ? out5.units[i].romanNumeral : std::string();
+        const std::string chordSym = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3530:branches:1", hasChord) ? symbolFor(fr) : std::string();
 
         const MeasureTickInfo mi = locateMeasureByTick(score, Fraction::fromTicks(s));
-        const int measureNumber = mi.measure ? mi.number : 0;
-        const double beat = mi.measure
+        const int measureNumber = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3533:branches:1", mi.measure) ? mi.number : 0;
+        const double beat = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3535:branches:1", mi.measure)
             ? 1.0 + static_cast<double>(s - mi.measure->tick().ticks()) / Constants::DIVISION : 1.0;
         const double duration = static_cast<double>(e - s) / Constants::DIVISION;
 
         const analysis::ResolvedReading rr =
-            (i < res.readings.size()) ? res.readings[i] : analysis::ResolvedReading{};
+            mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3539:branches:1", (i < res.readings.size())) ? res.readings[i] : analysis::ResolvedReading{};
         const analysis::FunctionConfidence fc =
-            (i < out5.units.size()) ? out5.units[i].confidence : analysis::FunctionConfidence{};
+            mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3541:branches:1", (i < out5.units.size())) ? out5.units[i].confidence : analysis::FunctionConfidence{};
 
-        os << (firstReg ? "\n    " : ",\n    ");
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3543:branches:1", firstReg) ? "\n    " : ",\n    ");
         firstReg = false;
         os << "{ \"measureNumber\": " << measureNumber
            << ", \"beat\": " << fmtDouble(beat, 4)
@@ -3554,35 +3657,35 @@ static std::string runFullSpine(Score* score, const std::string& stem,
            // without it every root-fail would misclassify as class-(b). Deterministic (sounding
            // pcs, no analysis decision). Additive to the default-off fullspine dump.
            << ", \"pitchClassSet\": " << ctx[i].pcMask
-           << ", \"bassIsRoot\": " << (bassIsRoot ? "true" : "false")
-           << ", \"quality\": \"" << (hasChord ? qualityToString(fr.quality) : "Unknown") << "\""
+           << ", \"bassIsRoot\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3557:branches:1", bassIsRoot) ? "true" : "false")
+           << ", \"quality\": \"" << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3558:branches:1", hasChord) ? qualityToString(fr.quality) : "Unknown") << "\""
            << ", \"chordSymbol\": \"" << jsonEscape(chordSym) << "\""
            << ", \"romanNumeral\": \"" << jsonEscape(rn) << "\""
            << ", \"key\": \"" << jsonEscape(keyName(localKeyFifths(i), localKeyMode(i))) << "\""
            << ", \"keyConfidence\": " << fmtDouble(homeConf)
            << ", \"localTonicPc\": " << localTonic[i]
-           << ", \"localMinor\": " << (localMinor[i] ? "true" : "false")
+           << ", \"localMinor\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3564:branches:1", localMinor[i]) ? "true" : "false")
            // ── E0 fields (extra keys the standard loaders ignore) ──
            << ", \"l4Decision\": \"" << fsSliceDecisionName(decoded[i].decision) << "\""
-           << ", \"l4RootPc\": " << (decoded[i].hasChord ? decoded[i].chosen.rootPc : -1)
-           << ", \"l4Uncertain\": " << (decoded[i].uncertain ? "true" : "false")
+           << ", \"l4RootPc\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3567:branches:1", decoded[i].hasChord) ? decoded[i].chosen.rootPc : -1)
+           << ", \"l4Uncertain\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3568:branches:1", decoded[i].uncertain) ? "true" : "false")
            << ", \"l4Composite\": " << fmtDouble(decoded[i].confidenceModel.composite, 4)
            << ", \"l4Margin\": " << fmtDouble(decoded[i].confidenceModel.margin, 4)
            << ", \"l4Sufficiency\": " << fmtDouble(decoded[i].confidenceModel.sufficiency, 4)
            << ", \"l4Cleanliness\": " << fmtDouble(decoded[i].confidenceModel.membershipCleanliness, 4)
            << ", \"openQuestion\": \"" << fsOpenQuestionName(decoded[i].openQuestion.question) << "\""
            << ", \"ambiguityKind\": \"" << fsAmbiguityKindName(decoded[i].openQuestion.ambiguity) << "\""
-           << ", \"l5Resolved\": " << (rr.resolved ? "true" : "false")
-           << ", \"l5OverrodeCommit\": " << (rr.overrodeCommit ? "true" : "false")
-           << ", \"l5OpenMark\": " << (rr.openMark ? "true" : "false")
+           << ", \"l5Resolved\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3575:branches:1", rr.resolved) ? "true" : "false")
+           << ", \"l5OverrodeCommit\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3576:branches:1", rr.overrodeCommit) ? "true" : "false")
+           << ", \"l5OpenMark\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3577:branches:1", rr.openMark) ? "true" : "false")
            // Stage-5 §15-13 population diagnostic (fitter §4.4 family 4): the §5.5
            // licensing arms (Transition/ShareTone) found BOTH readings licensed into the
            // established next function — the both-licensed fall-through the §15-13
            // preference-among-licensed weight would act on. Additive; default-off dump
            // only (production .ours.json byte-identical — this path is --dump-fullspine).
-           << ", \"l5BothLicensed\": " << (rr.bothLicensed ? "true" : "false")
+           << ", \"l5BothLicensed\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3583:branches:1", rr.bothLicensed) ? "true" : "false")
            << ", \"l5Basis\": \"" << fsResolutionBasisName(rr.basis) << "\""
-           << ", \"l5Role\": \"" << ((i < out5.units.size()) ? relationalRoleName(out5.units[i].relationalRole) : "None") << "\""
+           << ", \"l5Role\": \"" << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3585:branches:1", (i < out5.units.size())) ? relationalRoleName(out5.units[i].relationalRole) : "None") << "\""
            << ", \"l5CadenceVoteWeight\": " << fmtDouble(fc.cadenceVoteWeight, 4)
            << ", \"l5LicensedFit\": " << fmtDouble(fc.licensedProgressionFit, 4)
            << ", \"l5NextBestMargin\": " << fmtDouble(fc.nextBestMargin, 4)
@@ -3590,32 +3693,32 @@ static std::string runFullSpine(Score* score, const std::string& stem,
            << ", \"l5CombinedBoundary\": " << fmtDouble(fc.combinedBoundary, 6)   // D-L5a boundary form ∈ [0,1)
            // D-FS frame-scale evidence (Stage-5): the §5.5 contradiction (bestPlaus-committedPlaus),
            // carried on the resolver's functionConfidence when the fine-grain override fired.
-           << ", \"l5OverrideContradiction\": " << fmtDouble((rr.overrodeCommit ? rr.functionConfidence : 0.0), 4)
-           << ", \"l4ChosenExtensions\": " << (hasChord ? static_cast<long long>(fr.extensions) : 0)
-           << ", \"l4ChosenExtKnown\": " << (hasChord && fr.extensionsKnown ? "true" : "false")
-           << ", \"openMark\": " << (unitOpenMark(i) ? "true" : "false");
+           << ", \"l5OverrideContradiction\": " << fmtDouble((mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3593:branches:1", rr.overrodeCommit) ? rr.functionConfidence : 0.0), 4)
+           << ", \"l4ChosenExtensions\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3594:branches:1", hasChord) ? static_cast<long long>(fr.extensions) : 0)
+           << ", \"l4ChosenExtKnown\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3595:branches:1", hasChord && fr.extensionsKnown) ? "true" : "false")
+           << ", \"openMark\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3596:branches:1", unitOpenMark(i)) ? "true" : "false");
 
         os << ", \"alternatives\": [";
         for (size_t a = 0; a < decoded[i].alternatives.size(); ++a) {
             const cs::ChordSliceCandidate& alt = decoded[i].alternatives[a];
-            os << (a ? ", " : "")
+            os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3601:branches:1", a) ? ", " : "")
                << "{ \"rootPitchClass\": " << alt.rootPc
                << ", \"bassPitchClass\": " << alt.bassPc
                << ", \"quality\": \"" << qualityToString(alt.quality) << "\""
-               << ", \"bassIsRoot\": " << (alt.bassIsRoot() ? "true" : "false")
+               << ", \"bassIsRoot\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3605:branches:1", alt.bassIsRoot()) ? "true" : "false")
                << ", \"extensions\": " << static_cast<long long>(alt.extensions)
-               << ", \"extKnown\": " << (alt.extensionsKnown ? "true" : "false")
+               << ", \"extKnown\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3607:branches:1", alt.extensionsKnown) ? "true" : "false")
                << ", \"score\": " << fmtDouble(alt.score, 5) << " }";
         }
         os << "] }";
     }
-    os << (decoded.empty() ? "]" : "\n  ]");
+    os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3612:branches:1", decoded.empty()) ? "]" : "\n  ]");
 
     // ── L6 GROUPING (dormant, --dump-l6) — additive block: the flat grouping
     //    structure assembled from THIS spine's L1.5 boundaries + L5 cadences +
     //    per-slice local-key track. Whole-score analysis → true score edges (no
     //    selection clip). Byte-identical fullspine output when emitL6 == false. ──
-    if (emitL6) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3618:branches:1", emitL6)) {
         namespace g6 = mu::composing::analysis::grouping;
         std::vector<g6::GroupingUnit> gunits;
         gunits.reserve(slices.size());
@@ -3633,7 +3736,7 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         gbounds.reserve(phraseTicks.size());
         for (int t : phraseTicks) { g6::BoundaryInput b; b.tick = t; gbounds.push_back(b); }
         g6::AnalyzedSpan gspan;
-        gspan.startTick = slices.empty() ? 0 : slices.front().start;
+        gspan.startTick = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3636:branches:1", slices.empty()) ? 0 : slices.front().start;
         gspan.endTick = lastTick;
         gspan.startIsSelectionEdge = false;
         gspan.endIsSelectionEdge = false;
@@ -3649,12 +3752,12 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     //    the equal seed (no preset→idiom-weights map is wired) and the default params
     //    (the firewall). Read-only; byte-identical fullspine output when
     //    emitProgressions == false. ──
-    if (emitProgressions) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3652:branches:1", emitProgressions)) {
         namespace pr = mu::composing::analysis::progression;
         pr::CommittedProgression cprog;
         cprog.reserve(slices.size());
         for (size_t i = 0; i < slices.size(); ++i) {
-            if (!unitHasChord(i)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3657:branches:1", !unitHasChord(i))) {
                 continue;  // no committed chord at this slice — not a progression position
             }
             const cs::ChordSliceCandidate fr = finalReadingOf(i);
@@ -3682,27 +3785,27 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         os << "    \"positions\": " << cprog.size() << ",\n";
         os << "    \"weights\": [";
         for (size_t k = 0; k < rec.weights.size(); ++k) {
-            os << (k ? ", " : "") << fmtDouble(rec.weights[k], 4);
+            os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3685:branches:1", k) ? ", " : "") << fmtDouble(rec.weights[k], 4);
         }
         os << "],\n";
         os << "    \"schemaSpans\": [";
         for (size_t s = 0; s < rec.schemaSpans.size(); ++s) {
             const pr::ProgressionSchemaSpan& sp = rec.schemaSpans[s];
-            os << (s ? ", " : "")
+            os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3691:branches:1", s) ? ", " : "")
                << "{ \"name\": \"" << jsonEscape(sp.name) << "\""
                << ", \"idioms\": " << static_cast<int>(sp.idioms)
                << ", \"startTick\": " << sp.startTick << ", \"endTick\": " << sp.endTick
                << ", \"startIndex\": " << sp.startIndex << ", \"endIndex\": " << sp.endIndex
                << ", \"matchScore\": " << fmtDouble(sp.matchScore, 3)
                << ", \"priorStrength\": " << fmtDouble(sp.priorStrength, 4)
-               << ", \"chordsOnly\": " << (sp.chordsOnly ? "true" : "false")
+               << ", \"chordsOnly\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3698:branches:1", sp.chordsOnly) ? "true" : "false")
                << ", \"substitutedMembers\": " << sp.substitutedMembers.size() << " }";
         }
         os << "],\n";
         os << "    \"sequences\": [";
         for (size_t q = 0; q < rec.sequences.size(); ++q) {
             const pr::HarmonicSequence& hs = rec.sequences[q];
-            os << (q ? ", " : "")
+            os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3705:branches:1", q) ? ", " : "")
                << "{ \"name\": \"" << jsonEscape(hs.name) << "\""
                << ", \"transpositionStep\": " << hs.transpositionStep
                << ", \"repetitions\": " << hs.repetitions
@@ -3762,7 +3865,7 @@ static std::string runJointProbe(
     //    carries the L3 argmax key (keyModeResult), the carried key menu (keyAlternatives),
     //    and the D-L3a sequence-margin confidence (keyConfidence). ──
     const Segment* firstSegment = score->tick2segment(Fraction(0, 1), true, SegmentType::ChordRest);
-    const Fraction startTick = firstSegment ? firstSegment->tick() : Fraction(0, 1);
+    const Fraction startTick = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3765:branches:1", firstSegment) ? firstSegment->tick() : Fraction(0, 1);
     const Fraction endTick = score->endTick();
     cra::AnalyzeRegionsOptions opts;
     opts.granularity                  = analysis::HarmonicRegionGranularity::Smoothed;
@@ -3795,29 +3898,29 @@ static std::string runJointProbe(
     // non-null) = the committed slice contributing the majority root (for the carry read).
     auto majorityRoot = [&](int kk, int s, int e, int* repSlice) -> int {
         auto it = decodedByKey.find(kk);
-        if (repSlice) { *repSlice = -1; }
-        if (it == decodedByKey.end()) { return -1; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3798:branches:1", repSlice)) { *repSlice = -1; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3799:branches:1", it == decodedByKey.end())) { return -1; }
         const std::vector<cs::SliceChord>& dec = it->second;
         std::map<int, long long> rootDur;
         for (size_t i = 0; i < slices.size() && i < dec.size(); ++i) {
             const long long ov = std::max(0, std::min(slices[i].end, e) - std::max(slices[i].start, s));
-            if (ov <= 0) { continue; }
-            if (!dec[i].hasChord || dec[i].decision == cs::SliceDecision::Abstain) { continue; }
-            if (dec[i].chosen.rootPc < 0) { continue; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3804:branches:1", ov <= 0)) { continue; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3805:branches:1", !dec[i].hasChord || dec[i].decision == cs::SliceDecision::Abstain)) { continue; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3806:branches:1", dec[i].chosen.rootPc < 0)) { continue; }
             rootDur[dec[i].chosen.rootPc] += ov;
         }
         int bestRoot = -1; long long bestDur = -1;
         for (const auto& rd : rootDur) {
-            if (rd.second > bestDur) { bestDur = rd.second; bestRoot = rd.first; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3811:branches:1", rd.second > bestDur)) { bestDur = rd.second; bestRoot = rd.first; }
         }
-        if (repSlice && bestRoot >= 0) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3813:branches:1", repSlice && bestRoot >= 0)) {
             long long repOv = -1;
             for (size_t i = 0; i < slices.size() && i < dec.size(); ++i) {
                 const long long ov = std::max(0, std::min(slices[i].end, e) - std::max(slices[i].start, s));
-                if (ov <= 0) { continue; }
-                if (!dec[i].hasChord || dec[i].decision == cs::SliceDecision::Abstain) { continue; }
-                if (dec[i].chosen.rootPc != bestRoot) { continue; }
-                if (ov > repOv) { repOv = ov; *repSlice = static_cast<int>(i); }
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3817:branches:1", ov <= 0)) { continue; }
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3818:branches:1", !dec[i].hasChord || dec[i].decision == cs::SliceDecision::Abstain)) { continue; }
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3819:branches:1", dec[i].chosen.rootPc != bestRoot)) { continue; }
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3820:branches:1", ov > repOv)) { repOv = ov; *repSlice = static_cast<int>(i); }
             }
         }
         return bestRoot;
@@ -3835,15 +3938,15 @@ static std::string runJointProbe(
         const Fraction regionStart = Fraction::fromTicks(hr.startTick);
         const MeasureTickInfo regionMeasure = locateMeasureByTick(score, regionStart);
         const int measureNumber = regionMeasure.number;
-        const double beat = regionMeasure.measure
+        const double beat = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3839:branches:1", regionMeasure.measure)
             ? 1.0 + static_cast<double>(hr.startTick - regionMeasure.measure->tick().ticks()) / Constants::DIVISION
             : 1.0;
         const double durationQn = static_cast<double>(hr.endTick - hr.startTick) / Constants::DIVISION;
         const uint16_t pcMask = pitchClassMask(hr.tones);
-        const int prodRoot = hr.hasAnalyzedChord ? hr.chordResult.identity.rootPc : -1;
+        const int prodRoot = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3843:branches:1", hr.hasAnalyzedChord) ? hr.chordResult.identity.rootPc : -1;
         int bassPc = hr.chordResult.identity.bassPc;
-        if (bassPc < 0) {
-            if (const auto* bt = analysis::bassToneFromTones(hr.tones)) { bassPc = bt->pitch % 12; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3845:branches:1", bassPc < 0)) {
+            if (const auto* bt = analysis::bassToneFromTones(hr.tones); mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3846:branches:1", static_cast<bool>(bt))) { bassPc = bt->pitch % 12; }
         }
         const bool bir = (prodRoot >= 0 && bassPc >= 0 && bassPc == prodRoot);
 
@@ -3851,7 +3954,7 @@ static std::string runJointProbe(
         int repSlice = -1;
         const int argmaxRoot = majorityRoot(argmaxKK, hr.startTick, hr.endTick, &repSlice);
 
-        os << (ri ? ",\n    " : "\n    ") << "{\n";
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3854:branches:1", ri) ? ",\n    " : "\n    ") << "{\n";
         os << "      \"measureNumber\": " << measureNumber << ",\n";
         os << "      \"beat\": "          << fmtDouble(beat, 4) << ",\n";
         os << "      \"startTick\": "     << hr.startTick << ",\n";
@@ -3863,7 +3966,7 @@ static std::string runJointProbe(
         os << "      \"keyConfidence\": " << fmtDouble(hr.keyModeResult.normalizedConfidence) << ",\n";
         os << "      \"pitchClassSet\": " << pcMask << ",\n";
         os << "      \"bassPitchClass\": "<< bassPc << ",\n";
-        os << "      \"bassIsRoot\": "    << (bir ? "true" : "false") << ",\n";
+        os << "      \"bassIsRoot\": "    << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3866:branches:1", bir) ? "true" : "false") << ",\n";
         // ── the additive probe object ──
         os << "      \"probe\": {\n";
         os << "        \"keySeqMargin\": " << fmtDouble(hr.keyConfidence, 6) << ",\n";
@@ -3872,13 +3975,13 @@ static std::string runJointProbe(
            << ", \"tonicPc\": " << hr.keyModeResult.tonicPc << " },\n";
         os << "        \"argmaxRoot\": " << argmaxRoot << ",\n";
         os << "        \"prodRoot\": " << prodRoot << ",\n";
-        os << "        \"isPedalPoint\": " << (hr.chordResult.identity.isPedalPoint ? "true" : "false") << ",\n";
+        os << "        \"isPedalPoint\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3875:branches:1", hr.chordResult.identity.isPedalPoint) ? "true" : "false") << ",\n";
         os << "        \"pedalBassPc\": " << hr.chordResult.identity.pedalBassPc << ",\n";
         os << "        \"bassPc\": " << bassPc << ",\n";
         // The decoder carry under the argmax key at the representative committed slice
         // (chosen ∪ distinct-root alternatives) — the pedal owed-P1 reader-over-carry input.
         os << "        \"argmaxCarryRoots\": [";
-        if (repSlice >= 0) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3881:branches:1", repSlice >= 0)) {
             const cs::SliceChord& sc = decodedByKey[argmaxKK][static_cast<size_t>(repSlice)];
             os << sc.chosen.rootPc;
             for (const cs::ChordSliceCandidate& alt : sc.alternatives) { os << ", " << alt.rootPc; }
@@ -3890,7 +3993,7 @@ static std::string runJointProbe(
             const KeyModeAnalysisResult& alt = hr.keyAlternatives[ai];
             const int altKK = keyKey(alt.keySignatureFifths, alt.mode);
             const int altRoot = majorityRoot(altKK, hr.startTick, hr.endTick, nullptr);
-            os << (ai ? ", " : "")
+            os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3893:branches:1", ai) ? ", " : "")
                << "{ \"fifths\": " << alt.keySignatureFifths
                << ", \"mode\": " << static_cast<int>(alt.mode)
                << ", \"tonicPc\": " << alt.tonicPc
@@ -3901,7 +4004,7 @@ static std::string runJointProbe(
         os << "      }\n";
         os << "    }";
     }
-    os << (regions.empty() ? "]" : "\n  ]") << "\n}\n";
+    os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3904:branches:1", regions.empty()) ? "]" : "\n  ]") << "\n}\n";
     return os.str();
 }
 
@@ -3927,29 +4030,29 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
 
     auto readJson = [](const std::string& path, JsonObject& out) -> std::string {
         std::ifstream f(path, std::ios::binary);
-        if (!f) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3930:branches:1", !f)) {
             return "cannot open " + path;
         }
         const std::string s((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
         std::string err;
         const ByteArray ba(s.data(), s.size());
         out = JsonDocument::fromJson(ba, &err).rootObject();
-        return err.empty() ? std::string() : ("parse error in " + path + ": " + err);
+        return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3937:branches:1", err.empty()) ? std::string() : ("parse error in " + path + ": " + err);
     };
 
     joint::LoadedCorpus corpus = joint::loadPiecesFromNoteEvents(artifactDir + "/note_events/note_events.json");
-    if (!corpus.ok) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3941:branches:1", !corpus.ok)) {
         std::cerr << "joint: " << corpus.error << "\n";
         return 1;
     }
     JsonObject ref;
     std::string err = readJson(artifactDir + "/decode_parity_ref.json", ref);
-    if (!err.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3947:branches:1", !err.empty())) {
         std::cerr << "joint: " << err << "\n";
         return 1;
     }
     joint::JointTables tables = joint::JointTables::load(artifactDir, "all");
-    if (!tables.loaded) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3952:branches:1", !tables.loaded)) {
         std::cerr << "joint: " << tables.error << "\n";
         return 1;
     }
@@ -3976,7 +4079,7 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
     for (size_t ai = 0; ai < arms.size(); ++ai) {
         const std::string& armName = arms[ai].first;
         joint::FittedAdapter adapter = joint::FittedAdapter::load(artifactDir, "all", arms[ai].second);
-        if (!adapter.loaded()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3979:branches:1", !adapter.loaded())) {
             std::cerr << "joint: " << adapter.error() << "\n";
             return 1;
         }
@@ -3987,12 +4090,12 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
         const auto tArm0 = std::chrono::steady_clock::now();
         for (auto& kv : corpus.pieces) {
             const std::string& stem = kv.first;
-            if (!expected.contains(stem)) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3990:branches:1", !expected.contains(stem))) {
                 continue;
             }
             const JsonObject exp = expected.value(stem).toObject();
             const JsonValue sv = exp.value("sig_fifths");
-            const std::optional<int> sig = sv.isNumber() ? std::optional<int>(sv.toInt()) : std::nullopt;
+            const std::optional<int> sig = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:3995:branches:1", sv.isNumber()) ? std::optional<int>(sv.toInt()) : std::nullopt;
             const std::string dm = exp.value("declared_mode").toStdString();
             const auto tp0 = std::chrono::steady_clock::now();
             const joint::DecodeResult r = joint::decodePiece(kv.second, adapter, vocab, cache, 4, sig, dm);
@@ -4007,23 +4110,23 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
                 const JsonArray e = es.at(s).toArray();
                 const joint::SegmentSummary& g = r.segments[s];
                 const JsonValue rootV = e.at(5);
-                const bool rootOk = rootV.isNull() ? !g.rootPc.has_value()
+                const bool rootOk = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4010:branches:1", rootV.isNull()) ? !g.rootPc.has_value()
                                     : (g.rootPc.has_value() && *g.rootPc == rootV.toInt());
-                if (g.i != e.at(0).toInt() || g.j != e.at(1).toInt() || g.tonicPc != e.at(2).toInt()
-                    || g.isMajor != e.at(3).toBool() || g.classKey != e.at(4).toStdString() || !rootOk) {
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4012:branches:1", g.i != e.at(0).toInt() || g.j != e.at(1).toInt() || g.tonicPc != e.at(2).toInt()
+                    || g.isMajor != e.at(3).toBool() || g.classKey != e.at(4).toStdString() || !rootOk)) {
                     segOk = false;
                 }
             }
-            if (segOk) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4017:branches:1", segOk)) {
                 ++segExact;
             }
             const double expScore = exp.value("total_score").toDouble();
             const double rel = std::abs(r.totalScore - expScore) / std::max(1.0, std::abs(expScore));
             maxRel = std::max(maxRel, rel);
-            if (rel <= 1e-6) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4023:branches:1", rel <= 1e-6)) {
                 ++scoreWithin;
             }
-            if (!segOk || rel > 1e-6) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4026:branches:1", !segOk || rel > 1e-6)) {
                 divergent.push_back(stem);
             }
         }
@@ -4032,24 +4135,24 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
         overallPass = overallPass && armPass;
         std::cout << "joint-decode-parity [" << armName << "]: " << pieces << " pieces, "
                   << segExact << " segment-exact, " << scoreWithin << " score-within-1e-6, max_rel_score="
-                  << maxRel << ", decode mean " << (pieces ? totSecs / pieces : 0.0) << "s / max " << maxSecs
-                  << "s, wall " << armSecs << "s -> " << (armPass ? "PASS" : "FAIL") << "\n";
+                  << maxRel << ", decode mean " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4035:branches:1", pieces) ? totSecs / pieces : 0.0) << "s / max " << maxSecs
+                  << "s, wall " << armSecs << "s -> " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4036:branches:1", armPass) ? "PASS" : "FAIL") << "\n";
         art << "  \"" << armName << "\": {\"pieces\": " << pieces << ", \"segment_exact\": " << segExact
             << ", \"score_within_1e6\": " << scoreWithin << ", \"max_rel_score\": " << maxRel
-            << ", \"decode_mean_s\": " << (pieces ? totSecs / pieces : 0.0) << ", \"decode_max_s\": " << maxSecs
-            << ", \"pass\": " << (armPass ? "true" : "false") << ", \"divergent\": [";
+            << ", \"decode_mean_s\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4039:branches:1", pieces) ? totSecs / pieces : 0.0) << ", \"decode_max_s\": " << maxSecs
+            << ", \"pass\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4040:branches:1", armPass) ? "true" : "false") << ", \"divergent\": [";
         for (size_t d = 0; d < divergent.size(); ++d) {
-            art << (d ? ", " : "") << "\"" << divergent[d] << "\"";
+            art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4042:branches:1", d) ? ", " : "") << "\"" << divergent[d] << "\"";
         }
-        art << "]}" << (ai + 1 < arms.size() ? "," : "") << "\n";
+        art << "]}" << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4044:branches:1", ai + 1 < arms.size()) ? "," : "") << "\n";
     }
-    art << " },\n \"overall_pass\": " << (overallPass ? "true" : "false") << "\n}\n";
+    art << " },\n \"overall_pass\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4046:branches:1", overallPass) ? "true" : "false") << "\n}\n";
     const std::string outPath = artifactDir + "/joint_decode_parity.json";
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
-    std::cout << "joint-decode-parity: overall " << (overallPass ? "PASS" : "FAIL")
+    std::cout << "joint-decode-parity: overall " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4050:branches:1", overallPass) ? "PASS" : "FAIL")
               << "; artifact -> " << outPath << "\n";
-    return overallPass ? 0 : 1;
+    return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4052:branches:1", overallPass) ? 0 : 1;
 }
 
 // ── --joint-posterior-slice (default OFF; the Task-3 posterior-slice PARITY driver) ───────────────
@@ -4074,24 +4177,24 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
 
     auto readJson = [](const std::string& path, JsonObject& out) -> std::string {
         std::ifstream f(path, std::ios::binary);
-        if (!f) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4077:branches:1", !f)) {
             return "cannot open " + path;
         }
         const std::string s((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
         std::string e;
         const ByteArray ba(s.data(), s.size());
         out = JsonDocument::fromJson(ba, &e).rootObject();
-        return e.empty() ? std::string() : ("parse error in " + path + ": " + e);
+        return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4084:branches:1", e.empty()) ? std::string() : ("parse error in " + path + ": " + e);
     };
 
     joint::LoadedCorpus corpus = joint::loadPiecesFromNoteEvents(artifactDir + "/note_events/note_events.json");
-    if (!corpus.ok) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4088:branches:1", !corpus.ok)) {
         std::cerr << "joint-slice: " << corpus.error << "\n";
         return 1;
     }
     JsonObject ref;
     std::string err = readJson(artifactDir + "/posterior_slice_ref.json", ref);
-    if (!err.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4094:branches:1", !err.empty())) {
         std::cerr << "joint-slice: " << err << "\n";
         return 1;
     }
@@ -4101,7 +4204,7 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
 
     JsonObject parity;
     err = readJson(artifactDir + "/decode_parity_ref.json", parity);
-    if (!err.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4104:branches:1", !err.empty())) {
         std::cerr << "joint-slice: " << err << "\n";
         return 1;
     }
@@ -4112,14 +4215,14 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
     }
 
     joint::JointTables tables = joint::JointTables::load(artifactDir, "all");
-    if (!tables.loaded) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4115:branches:1", !tables.loaded)) {
         std::cerr << "joint-slice: " << tables.error << "\n";
         return 1;
     }
     joint::Vocabulary vocab(tables);
     joint::ChordCache cache;
     joint::FittedAdapter adapter = joint::FittedAdapter::load(artifactDir, "all", selected);
-    if (!adapter.loaded()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4122:branches:1", !adapter.loaded())) {
         std::cerr << "joint-slice: " << adapter.error() << "\n";
         return 1;
     }
@@ -4129,22 +4232,22 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
     auto compareAxis = [](const std::string& axis, const std::string& stem, size_t si,
                           const joint::PosteriorAxis& ax, const JsonArray& sharedLabels,
                           const JsonArray& refScores, int refCommitted, long long& candCount) -> std::string {
-        if (ax.labels.size() != sharedLabels.size() || ax.scores.size() != refScores.size()
-            || ax.labels.size() != ax.scores.size()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4132:branches:1", ax.labels.size() != sharedLabels.size() || ax.scores.size() != refScores.size()
+            || ax.labels.size() != ax.scores.size())) {
             return stem + " seg " + std::to_string(si) + " " + axis + ": candidate count "
                    + std::to_string(ax.labels.size()) + " != ref " + std::to_string(sharedLabels.size());
         }
-        if (ax.committed != refCommitted) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4137:branches:1", ax.committed != refCommitted)) {
             return stem + " seg " + std::to_string(si) + " " + axis + ": committed index "
                    + std::to_string(ax.committed) + " != ref " + std::to_string(refCommitted);
         }
         for (size_t k = 0; k < ax.labels.size(); ++k) {
-            if (ax.labels[k] != sharedLabels.at(k).toStdString()) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4142:branches:1", ax.labels[k] != sharedLabels.at(k).toStdString())) {
                 return stem + " seg " + std::to_string(si) + " " + axis + " cand " + std::to_string(k)
                        + ": label '" + ax.labels[k] + "' != ref '" + sharedLabels.at(k).toStdString() + "'";
             }
             const double refSc = refScores.at(k).toDouble();
-            if (ax.scores[k] != refSc) {                    // BIT-EXACT (finite, no NaN) — no tolerance
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4147:branches:1", ax.scores[k] != refSc)) {                    // BIT-EXACT (finite, no NaN) — no tolerance
                 std::ostringstream d;
                 d.precision(17);
                 d << stem << " seg " << si << " " << axis << " cand " << k << " ('" << ax.labels[k]
@@ -4162,21 +4265,21 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
     const auto t0 = std::chrono::steady_clock::now();
     for (auto& kv : corpus.pieces) {
         const std::string& stem = kv.first;
-        if (!refPieces.contains(stem)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4165:branches:1", !refPieces.contains(stem))) {
             continue;
         }
         const JsonObject rp = refPieces.value(stem).toObject();
         const JsonValue sv = rp.value("sig_fifths");
-        const std::optional<int> sig = sv.isNumber() ? std::optional<int>(sv.toInt()) : std::nullopt;
+        const std::optional<int> sig = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4170:branches:1", sv.isNumber()) ? std::optional<int>(sv.toInt()) : std::nullopt;
         const std::string dm = rp.value("declared_mode").toStdString();
         const joint::DecodeResult r = joint::decodePiece(kv.second, adapter, vocab, cache, 4, sig, dm);
         const std::vector<joint::SegmentSlice> slice =
             joint::computePosteriorSlice(kv.second, r.segments, adapter, vocab, cache);
         const JsonArray refSegs = rp.value("segments").toArray();
         ++pieces;
-        if (slice.size() != refSegs.size()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4177:branches:1", slice.size() != refSegs.size())) {
             ++divergences;
-            if (firstDiv.empty()) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4179:branches:1", firstDiv.empty())) {
                 firstDiv = stem + ": segment count " + std::to_string(slice.size()) + " != ref "
                            + std::to_string(refSegs.size());
             }
@@ -4190,10 +4293,10 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
             const std::string dc = compareAxis("chord_axis", stem, si, slice[si].chordAxis, chordLabels,
                                                rs.value("chord_scores").toArray(),
                                                rs.value("chord_committed").toInt(), candCompared);
-            if (!dk.empty() || !dc.empty()) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4193:branches:1", !dk.empty() || !dc.empty())) {
                 ++divergences;
-                if (firstDiv.empty()) {
-                    firstDiv = dk.empty() ? dc : dk;
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4195:branches:1", firstDiv.empty())) {
+                    firstDiv = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4196:branches:1", dk.empty()) ? dc : dk;
                 }
             }
             ++segsCompared;
@@ -4209,19 +4312,19 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
         << " \"pieces\": " << pieces << ", \"segments_compared\": " << segsCompared
         << ", \"candidates_compared\": " << candCompared << ",\n"
         << " \"divergences\": " << divergences << ", \"first_divergence\": \""
-        << (firstDiv.empty() ? std::string("none") : firstDiv) << "\",\n"
+        << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4212:branches:1", firstDiv.empty()) ? std::string("none") : firstDiv) << "\",\n"
         << " \"wall_seconds\": " << secs << ",\n"
-        << " \"overall_pass\": " << (pass ? "true" : "false") << "\n}\n";
+        << " \"overall_pass\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4214:branches:1", pass) ? "true" : "false") << "\n}\n";
     const std::string outPath = artifactDir + "/joint_posterior_slice_parity.json";
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
     std::cout << "joint-posterior-slice: " << pieces << " pieces, " << segsCompared << " segments, "
               << candCompared << " candidates compared, " << divergences << " divergence(s) -> "
-              << (pass ? "PASS" : "FAIL") << "; artifact -> " << outPath << "\n";
-    if (!pass) {
+              << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4220:branches:1", pass) ? "PASS" : "FAIL") << "; artifact -> " << outPath << "\n";
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4221:branches:1", !pass)) {
         std::cout << "  first divergence: " << firstDiv << "\n";
     }
-    return pass ? 0 : 1;
+    return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4224:branches:1", pass) ? 0 : 1;
 }
 
 // ── --joint-spelling-parity (default OFF; the OI-197 spelling-derivation PARITY dump) ──────────────
@@ -4254,24 +4357,24 @@ static int runJointSpellingParity(const std::string& artifactDir)
 
     auto readJson = [](const std::string& path, JsonObject& out) -> std::string {
         std::ifstream f(path, std::ios::binary);
-        if (!f) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4257:branches:1", !f)) {
             return "cannot open " + path;
         }
         const std::string s((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
         std::string e;
         const ByteArray ba(s.data(), s.size());
         out = JsonDocument::fromJson(ba, &e).rootObject();
-        return e.empty() ? std::string() : ("parse error in " + path + ": " + e);
+        return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4264:branches:1", e.empty()) ? std::string() : ("parse error in " + path + ": " + e);
     };
 
     joint::LoadedCorpus corpus = joint::loadPiecesFromNoteEvents(artifactDir + "/note_events/note_events.json");
-    if (!corpus.ok) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4268:branches:1", !corpus.ok)) {
         std::cerr << "joint-spelling-parity: " << corpus.error << "\n";
         return 1;
     }
     JsonObject parity;
     std::string err = readJson(artifactDir + "/decode_parity_ref.json", parity);
-    if (!err.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4274:branches:1", !err.empty())) {
         std::cerr << "joint-spelling-parity: " << err << "\n";
         return 1;
     }
@@ -4281,7 +4384,7 @@ static int runJointSpellingParity(const std::string& artifactDir)
     // byte-identical to the committed tools/joint_estimator/ artifacts, so this decode reproduces the
     // committed decode_parity_ref `selected` arm (the class_key the comparator cross-checks against).
     joint::JointTables tables = joint::JointTables::loadEmbedded("all");
-    if (!tables.loaded) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4284:branches:1", !tables.loaded)) {
         std::cerr << "joint-spelling-parity: " << tables.error << "\n";
         return 1;
     }
@@ -4289,7 +4392,7 @@ static int runJointSpellingParity(const std::string& artifactDir)
     joint::ChordCache cache;
     const joint::WeightVector selWeights = joint::selectedWeights();
     joint::FittedAdapter adapter = joint::FittedAdapter::loadEmbedded(selWeights);
-    if (!adapter.loaded()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4292:branches:1", !adapter.loaded())) {
         std::cerr << "joint-spelling-parity: " << adapter.error() << "\n";
         return 1;
     }
@@ -4304,45 +4407,45 @@ static int runJointSpellingParity(const std::string& artifactDir)
     bool firstPiece = true;
     for (auto& kv : corpus.pieces) {
         const std::string& stem = kv.first;
-        if (!selected.contains(stem)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4307:branches:1", !selected.contains(stem))) {
             continue;
         }
         const JsonObject sp = selected.value(stem).toObject();
         const JsonValue sv = sp.value("sig_fifths");
-        const std::optional<int> sig = sv.isNumber() ? std::optional<int>(sv.toInt()) : std::nullopt;
+        const std::optional<int> sig = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4312:branches:1", sv.isNumber()) ? std::optional<int>(sv.toInt()) : std::nullopt;
         const std::string dm = sp.value("declared_mode").toStdString();
-        const int sigRef = sig.has_value() ? *sig : 0;
+        const int sigRef = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4314:branches:1", sig.has_value()) ? *sig : 0;
         const joint::DecodeResult r = joint::decodePiece(kv.second, adapter, vocab, cache, 4, sig, dm);
 
-        art << (firstPiece ? "" : ",\n") << "  \"" << jsonEscape(stem) << "\": {\"sig_fifths\": "
-            << (sig.has_value() ? std::to_string(*sig) : std::string("null")) << ", \"segments\": [";
+        art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4317:branches:1", firstPiece) ? "" : ",\n") << "  \"" << jsonEscape(stem) << "\": {\"sig_fifths\": "
+            << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4318:branches:1", sig.has_value()) ? std::to_string(*sig) : std::string("null")) << ", \"segments\": [";
         firstPiece = false;
         bool firstSeg = true;
         for (const joint::SegmentSummary& s : r.segments) {
             // the record's exact class resolution + chord content (jointnotationrecord.cpp:220-247).
             const joint::LabelClass* clsp = vocab.find(s.classKey);
-            const joint::LabelClass resolved = clsp ? *clsp : joint::classFromKey(s.classKey);
+            const joint::LabelClass resolved = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4324:branches:1", clsp) ? *clsp : joint::classFromKey(s.classKey);
             const joint::ChordInfo& info = cache.get(resolved, s.tonicPc, s.isMajor);
             const std::optional<int> rootLof = joint::rootSpellingLof(resolved, s.tonicPc, s.isMajor, sigRef);
 
-            art << (firstSeg ? "\n" : ",\n") << "    {\"tick\": " << s.startTick
+            art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4328:branches:1", firstSeg) ? "\n" : ",\n") << "    {\"tick\": " << s.startTick
                 << ", \"class_key\": \"" << jsonEscape(s.classKey) << "\", \"tonic_pc\": " << s.tonicPc
-                << ", \"is_major\": " << (s.isMajor ? "true" : "false") << ", \"root_lof\": "
-                << (rootLof.has_value() ? std::to_string(*rootLof) : std::string("null")) << ", \"factors\": [";
+                << ", \"is_major\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4330:branches:1", s.isMajor) ? "true" : "false") << ", \"root_lof\": "
+                << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4331:branches:1", rootLof.has_value()) ? std::to_string(*rootLof) : std::string("null")) << ", \"factors\": [";
             firstSeg = false;
             bool firstFac = true;
-            if (rootLof.has_value() && info.root.has_value() && info.fac.has_value()) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4334:branches:1", rootLof.has_value() && info.root.has_value() && info.fac.has_value())) {
                 for (const joint::ChordFactor& f : *info.fac) {
                     const std::optional<int> flof = joint::factorSpellingLof(*rootLof, *info.root, f.pc);
-                    art << (firstFac ? "" : ", ") << "{\"role\": \"" << f.role << "\", \"pc\": " << f.pc
-                        << ", \"lof\": " << (flof.has_value() ? std::to_string(*flof) : std::string("null")) << "}";
+                    art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4337:branches:1", firstFac) ? "" : ", ") << "{\"role\": \"" << f.role << "\", \"pc\": " << f.pc
+                        << ", \"lof\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4338:branches:1", flof.has_value()) ? std::to_string(*flof) : std::string("null")) << "}";
                     firstFac = false;
                 }
             }
             art << "]}";
             ++segs;
         }
-        art << (firstSeg ? "" : "\n  ") << "]}";
+        art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4345:branches:1", firstSeg) ? "" : "\n  ") << "]}";
         ++pieces;
     }
     art << "\n }\n}\n";
@@ -4369,7 +4472,7 @@ namespace {
 std::string jointBeatStr(double v)
 {
     char buf[32];
-    if (v == std::floor(v)) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4372:branches:1", v == std::floor(v))) {
         std::snprintf(buf, sizeof(buf), "%.1f", v);
         return std::string(buf);
     }
@@ -4385,14 +4488,14 @@ std::string jointBeatStr(double v)
 std::string jointReadJson(const std::string& path, muse::JsonObject& out)
 {
     std::ifstream f(path, std::ios::binary);
-    if (!f) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4388:branches:1", !f)) {
         return "cannot open " + path;
     }
     const std::string s((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
     std::string err;
     const muse::ByteArray ba(s.data(), s.size());
     out = muse::JsonDocument::fromJson(ba, &err).rootObject();
-    return err.empty() ? std::string() : ("parse error in " + path + ": " + err);
+    return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4395:branches:1", err.empty()) ? std::string() : ("parse error in " + path + ": " + err);
 }
 
 // serialize one Piece's notes+events (note_events.json array layout) plus the meter/sig/mode scalars.
@@ -4401,15 +4504,15 @@ void jointSerializePiece(std::ostream& os, const mu::composing::analysis::joint:
     namespace joint = mu::composing::analysis::joint;
     os << "{";
     os << "\"meter\":";
-    if (fx.meterBeats && fx.meterBeatType) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4404:branches:1", fx.meterBeats && fx.meterBeatType)) {
         os << "[" << *fx.meterBeats << "," << *fx.meterBeatType << "]";
     } else {
         os << "null";
     }
     os << ",\"n_quarter\":" << fx.piece.nQuarter;
-    os << ",\"multi_meter\":" << (fx.multiMeter ? "true" : "false");
+    os << ",\"multi_meter\":" << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4410:branches:1", fx.multiMeter) ? "true" : "false");
     os << ",\"sig_fifths\":";
-    if (fx.sigFifths) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4412:branches:1", static_cast<bool>(fx.sigFifths))) {
         os << *fx.sigFifths;
     } else {
         os << "null";
@@ -4418,14 +4521,14 @@ void jointSerializePiece(std::ostream& os, const mu::composing::analysis::joint:
     os << ",\"notes\":[";
     for (size_t i = 0; i < fx.piece.notes.size(); ++i) {
         const joint::NoteRec& n = fx.piece.notes[i];
-        os << (i ? "," : "") << "[" << n.onset << "," << n.dur << "," << n.pc << "," << n.midi << ","
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4421:branches:1", i) ? "," : "") << "[" << n.onset << "," << n.dur << "," << n.pc << "," << n.midi << ","
            << n.lof << "," << n.part << "," << n.measure << "," << jointBeatStr(n.beat) << ","
            << n.mc << "," << n.ap << "," << n.dp << "," << n.tied << "," << n.ferm << "]";
     }
     os << "],\"events\":[";
     for (size_t i = 0; i < fx.piece.events.size(); ++i) {
         const joint::EventRec& e = fx.piece.events[i];
-        os << (i ? "," : "") << "[" << e.start << "," << e.end << "," << e.measure << ","
+        os << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4428:branches:1", i) ? "," : "") << "[" << e.start << "," << e.end << "," << e.measure << ","
            << jointBeatStr(e.beat) << "," << e.mc << "," << e.ferm << "]";
     }
     os << "]}";
@@ -4441,7 +4544,7 @@ static int runJointAdapterFacts(const std::string& artifactDir)
     // covered stems + corpus provenance: note_events.json (the reference the facts are graded against)
     muse::JsonObject ne;
     std::string err = jointReadJson(artifactDir + "/note_events/note_events.json", ne);
-    if (!err.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4444:branches:1", !err.empty())) {
         std::cerr << "joint: " << err << "\n";
         return 1;
     }
@@ -4463,21 +4566,21 @@ static int runJointAdapterFacts(const std::string& artifactDir)
     for (const std::string& stem : stems) {
         const std::string path = corpusDir + "/" + stem + ".xml";
         MasterScore* sc = loadScore(muse::io::path_t(QString::fromStdString(path)));
-        if (!sc) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4466:branches:1", !sc)) {
             loadFail.push_back(stem);
             continue;
         }
         const joint::AdapterFacts fx = joint::buildAdapterFacts(sc, stem);
         delete sc;
-        if (!fx.ok) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4472:branches:1", !fx.ok)) {
             loadFail.push_back(stem + " (adapter: " + fx.error + ")");
             continue;
         }
-        art << (firstPiece ? "  " : ",\n  ") << "\"" << stem << "\": ";
+        art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4476:branches:1", firstPiece) ? "  " : ",\n  ") << "\"" << stem << "\": ";
         jointSerializePiece(art, fx);
         firstPiece = false;
         ++done;
-        if (done % 40 == 0) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4480:branches:1", done % 40 == 0)) {
             std::cout << "joint-adapter-facts: " << done << "/" << stems.size() << " " << stem << "\n";
         }
     }
@@ -4487,14 +4590,14 @@ static int runJointAdapterFacts(const std::string& artifactDir)
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
     std::cout << "joint-adapter-facts: " << done << "/" << stems.size() << " pieces extracted";
-    if (!loadFail.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4490:branches:1", !loadFail.empty())) {
         std::cout << ", " << loadFail.size() << " FAILED:";
         for (size_t i = 0; i < loadFail.size() && i < 10; ++i) {
             std::cout << " " << loadFail[i];
         }
     }
     std::cout << "; artifact -> " << outPath << "\n";
-    return loadFail.empty() ? 0 : 1;
+    return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4497:branches:1", loadFail.empty()) ? 0 : 1;
 }
 
 static int runJointDecodeFromAdapter(const std::string& artifactDir)
@@ -4508,12 +4611,12 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
 
     JsonObject ref;
     std::string err = jointReadJson(artifactDir + "/decode_parity_ref.json", ref);
-    if (!err.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4511:branches:1", !err.empty())) {
         std::cerr << "joint: " << err << "\n";
         return 1;
     }
     joint::JointTables tables = joint::JointTables::load(artifactDir, "all");
-    if (!tables.loaded) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4516:branches:1", !tables.loaded)) {
         std::cerr << "joint: " << tables.error << "\n";
         return 1;
     }
@@ -4531,7 +4634,7 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
     arms.push_back({ "selected", selected, joint::FittedAdapter() });
     for (Arm& a : arms) {
         a.adapter = joint::FittedAdapter::load(artifactDir, "all", a.w);
-        if (!a.adapter.loaded()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4534:branches:1", !a.adapter.loaded())) {
             std::cerr << "joint: " << a.adapter.error() << "\n";
             return 1;
         }
@@ -4551,13 +4654,13 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
     for (const std::string& stem : stems) {
         const std::string path = corpusDir + "/" + stem + ".xml";
         MasterScore* sc = loadScore(muse::io::path_t(QString::fromStdString(path)));
-        if (!sc) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4554:branches:1", !sc)) {
             loadFail.push_back(stem);
             continue;
         }
         joint::AdapterFacts fx = joint::buildAdapterFacts(sc, stem);
         delete sc;
-        if (!fx.ok) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4560:branches:1", !fx.ok)) {
             loadFail.push_back(stem + " (adapter: " + fx.error + ")");
             continue;
         }
@@ -4565,15 +4668,15 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
         // sig/mode parity vs the oracle (the reference read them from the xml header)
         const JsonObject refId = ref.value("identity").toObject().value(stem).toObject();
         const JsonValue refSigV = refId.value("sig_fifths");
-        const std::optional<int> refSig = refSigV.isNumber() ? std::optional<int>(refSigV.toInt()) : std::nullopt;
+        const std::optional<int> refSig = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4568:branches:1", refSigV.isNumber()) ? std::optional<int>(refSigV.toInt()) : std::nullopt;
         const std::string refDm = refId.value("declared_mode").toStdString();
-        if (fx.sigFifths != refSig) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4570:branches:1", fx.sigFifths != refSig)) {
             ++sigMismatch;
-            if (sigMismatchStems.size() < 20) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4572:branches:1", sigMismatchStems.size() < 20)) {
                 sigMismatchStems.push_back(stem);
             }
         }
-        if (fx.declaredMode != refDm) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4576:branches:1", fx.declaredMode != refDm)) {
             ++dmMismatch;
         }
 
@@ -4587,15 +4690,15 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
                 const JsonArray e = es.at(s).toArray();
                 const joint::SegmentSummary& g = r.segments[s];
                 const JsonValue rootV = e.at(5);
-                const bool rootOk = rootV.isNull() ? !g.rootPc.has_value()
+                const bool rootOk = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4590:branches:1", rootV.isNull()) ? !g.rootPc.has_value()
                                     : (g.rootPc.has_value() && *g.rootPc == rootV.toInt());
-                if (g.i != e.at(0).toInt() || g.j != e.at(1).toInt() || g.tonicPc != e.at(2).toInt()
-                    || g.isMajor != e.at(3).toBool() || g.classKey != e.at(4).toStdString() || !rootOk) {
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4592:branches:1", g.i != e.at(0).toInt() || g.j != e.at(1).toInt() || g.tonicPc != e.at(2).toInt()
+                    || g.isMajor != e.at(3).toBool() || g.classKey != e.at(4).toStdString() || !rootOk)) {
                     segOk = false;
                 }
             }
             ++pieces[ai];
-            if (segOk) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4598:branches:1", segOk)) {
                 ++segExact[ai];
             } else {
                 divergent[ai].push_back(stem);
@@ -4614,11 +4717,11 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
     art << " \"sig_parity\": {\"mismatch\": " << sigMismatch << ", \"declared_mode_mismatch\": " << dmMismatch
         << ", \"mismatch_stems\": [";
     for (size_t i = 0; i < sigMismatchStems.size(); ++i) {
-        art << (i ? ", " : "") << "\"" << sigMismatchStems[i] << "\"";
+        art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4617:branches:1", i) ? ", " : "") << "\"" << sigMismatchStems[i] << "\"";
     }
     art << "]},\n \"load_fail\": [";
     for (size_t i = 0; i < loadFail.size(); ++i) {
-        art << (i ? ", " : "") << "\"" << loadFail[i] << "\"";
+        art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4621:branches:1", i) ? ", " : "") << "\"" << loadFail[i] << "\"";
     }
     art << "],\n \"arms\": {\n";
     bool overallPass = loadFail.empty();
@@ -4626,23 +4729,23 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
         const bool armPass = (segExact[ai] == pieces[ai]);
         overallPass = overallPass && armPass;
         std::cout << "joint-decode-from-adapter [" << arms[ai].name << "]: " << pieces[ai] << " pieces, "
-                  << segExact[ai] << " segment-exact -> " << (armPass ? "PASS" : "FAIL") << "\n";
+                  << segExact[ai] << " segment-exact -> " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4629:branches:1", armPass) ? "PASS" : "FAIL") << "\n";
         art << "  \"" << arms[ai].name << "\": {\"pieces\": " << pieces[ai] << ", \"segment_exact\": "
-            << segExact[ai] << ", \"pass\": " << (armPass ? "true" : "false") << ", \"divergent\": [";
+            << segExact[ai] << ", \"pass\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4631:branches:1", armPass) ? "true" : "false") << ", \"divergent\": [";
         for (size_t d = 0; d < divergent[ai].size(); ++d) {
-            art << (d ? ", " : "") << "\"" << divergent[ai][d] << "\"";
+            art << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4633:branches:1", d) ? ", " : "") << "\"" << divergent[ai][d] << "\"";
         }
-        art << "]}" << (ai + 1 < arms.size() ? "," : "") << "\n";
+        art << "]}" << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4635:branches:1", ai + 1 < arms.size()) ? "," : "") << "\n";
     }
-    art << " },\n \"overall_pass\": " << (overallPass ? "true" : "false") << "\n}\n";
+    art << " },\n \"overall_pass\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4637:branches:1", overallPass) ? "true" : "false") << "\n}\n";
 
     const std::string outPath = artifactDir + "/joint_endtoend_parity.json";
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
-    std::cout << "joint-decode-from-adapter: overall " << (overallPass ? "PASS" : "FAIL")
+    std::cout << "joint-decode-from-adapter: overall " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4642:branches:1", overallPass) ? "PASS" : "FAIL")
               << " (sig mismatch " << sigMismatch << ", dm mismatch " << dmMismatch
               << ", load fail " << loadFail.size() << "); artifact -> " << outPath << "\n";
-    return overallPass ? 0 : 1;
+    return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4645:branches:1", overallPass) ? 0 : 1;
 }
 
 // ── --joint-inference: THE OI-178 ADOPTION WIRING (user-ratified 2026-07-26, option 1) ─────────────
@@ -4685,7 +4788,7 @@ static std::string jointFmtDouble(double v)
     char buf[64];
     std::snprintf(buf, sizeof(buf), "%.17g", v);
     std::string s(buf);
-    if (s.find_first_of(".eEnN") == std::string::npos) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4688:branches:1", s.find_first_of(".eEnN") == std::string::npos)) {
         s += ".0";
     }
     return s;
@@ -4709,18 +4812,18 @@ static void writeJointInferenceJson(const mu::composing::analysis::joint::Piece&
     bool first = true;
     for (const joint::SegmentSummary& s : r.segments) {
         const joint::LabelClass* cls = vocab.find(s.classKey);
-        if (!cls) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4712:branches:1", !cls)) {
             continue;                            // a decoded class is always in the vocabulary
         }
         const joint::ChordInfo& info = cache.get(*cls, s.tonicPc, s.isMajor);
         const bool hasSeventh = info.fac.has_value() && info.fac->size() == 4;
         // bass role: the factor role of the FIRST event's bass pc, if it is a chord factor
         std::string bassRole;
-        const std::optional<int> bass = (s.i >= 0 && s.i < static_cast<int>(piece.evBass.size()))
+        const std::optional<int> bass = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4720:branches:1", (s.i >= 0 && s.i < static_cast<int>(piece.evBass.size())))
             ? piece.evBass[s.i] : std::nullopt;
-        if (bass.has_value() && info.fac.has_value()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4721:branches:1", bass.has_value() && info.fac.has_value())) {
             for (const joint::ChordFactor& f : *info.fac) {
-                if (f.pc == *bass) { bassRole = f.role; break; }
+                if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4723:branches:1", f.pc == *bass)) { bassRole = f.role; break; }
             }
         }
         // onset pcs = union over events [i, j)
@@ -4730,19 +4833,19 @@ static void writeJointInferenceJson(const mu::composing::analysis::joint::Piece&
         }
         int noteCount = 0;
         for (int b = 0; b < 12; ++b) {
-            if (onsetMask & (1u << b)) { ++noteCount; }
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4733:branches:1", onsetMask & (1u << b))) { ++noteCount; }
         }
-        const int rootPc = info.root.has_value() ? *info.root : -1;
+        const int rootPc = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4735:branches:1", info.root.has_value()) ? *info.root : -1;
         const std::string quality = joint::jointOursQuality(cls->quality());
         const std::string chordSym = joint::jointChordSymbol(info.root, cls->quality());
         const std::string rn = joint::jointRenderRn(*cls, bassRole, hasSeventh);
         const double durationQ = static_cast<double>(s.endTick - s.startTick) / 480.0;
-        const int measureNumber = (s.i >= 0 && s.i < static_cast<int>(piece.events.size()))
+        const int measureNumber = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4741:branches:1", (s.i >= 0 && s.i < static_cast<int>(piece.events.size())))
             ? piece.events[s.i].measure : 0;
-        const double beat = (s.i >= 0 && s.i < static_cast<int>(piece.events.size()))
+        const double beat = mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4743:branches:1", (s.i >= 0 && s.i < static_cast<int>(piece.events.size())))
             ? piece.events[s.i].beat : 1.0;
 
-        out << (first ? "\n" : ",\n");
+        out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4745:branches:1", first) ? "\n" : ",\n");
         first = false;
         out << "    {";
         out << "\"measureNumber\": " << measureNumber;
@@ -4758,17 +4861,17 @@ static void writeJointInferenceJson(const mu::composing::analysis::joint::Piece&
         out << ", \"keyConfidence\": 1.0";
         out << ", \"diatonicToKey\": null";
         out << ", \"alternatives\": []";
-        if (bass.has_value()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4761:branches:1", bass.has_value())) {
             out << ", \"bassPitchClass\": " << *bass;
         } else {
             out << ", \"bassPitchClass\": null";
         }
-        out << ", \"bassIsRoot\": " << (bassRole == "root" ? "true" : "false");
+        out << ", \"bassIsRoot\": " << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4766:branches:1", bassRole == "root") ? "true" : "false");
         out << ", \"noteCount\": " << noteCount;
         out << ", \"pitchClassSet\": " << onsetMask;
         out << "}";
     }
-    out << (first ? "" : "\n  ") << "]\n";
+    out << (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4771:branches:1", first) ? "" : "\n  ") << "]\n";
     out << "}\n";
 }
 
@@ -4785,7 +4888,7 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
     // committed tools/joint_estimator/ artifacts (the joint_embedded_tests drift guard), so this
     // decode reproduces the file-based path exactly.
     joint::JointTables tables = joint::JointTables::loadEmbedded("all");
-    if (!tables.loaded) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4788:branches:1", !tables.loaded)) {
         std::cerr << "joint-inference: " << tables.error << "\n";
         return 1;
     }
@@ -4794,14 +4897,14 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
 
     const joint::WeightVector selected = joint::selectedWeights();
     joint::FittedAdapter adapter = joint::FittedAdapter::loadEmbedded(selected);
-    if (!adapter.loaded()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4797:branches:1", !adapter.loaded())) {
         std::cerr << "joint-inference: " << adapter.error() << "\n";
         return 1;
     }
 
     joint::AdapterFacts fx = joint::buildAdapterFacts(score, stem);
     joint::DecodeResult r;
-    if (fx.ok) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4804:branches:1", fx.ok)) {
         r = joint::decodePiece(fx.piece, adapter, vocab, cache, 4, fx.sigFifths, fx.declaredMode);
     } else {
         // A non-covered stem the adapter cannot extract: emit an empty region list rather than fail
@@ -4812,7 +4915,7 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
     std::ostringstream out;
     writeJointInferenceJson(fx.piece, r, vocab, cache, sourceName, presetName, out);
     const std::string json = out.str();
-    if (outputPath.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4815:branches:1", outputPath.empty())) {
         std::cout << json;
         std::cout.flush();
         std::fflush(stdout);
@@ -4820,7 +4923,7 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
         // Match the committed corpus line-ending convention (QIODevice::Text -> CRLF on Windows;
         // OI-137a): the standard .ours.json writer below uses the same path.
         QFile outFile(outputPath.toQString());
-        if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4823:branches:1", !outFile.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))) {
             std::cerr << "joint-inference: cannot open output file: "
                       << outputPath.toQString().toUtf8().toStdString() << "\n";
             return 1;
@@ -4832,8 +4935,50 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
     return 0;
 }
 
+// ── P4 audit (portions 4 to 7): batch_analyze's count dump ─────────────────────────────────────────
+// TEMPORARY audit instrument (records/cc/instructions/cc_instruction_audit_bundle47_pass2_p4_2026_12_20.md,
+// piece T), removed with the counter by reverting its one commit. Only when AUDIT_P4_FIRE_OUT is set and not
+// empty: the counter is enabled at main's start and its counts are written to
+// <AUDIT_P4_FIRE_OUT>/ba_<process id>.csv (`address,true_count,false_count`) once, by an atexit handler on the
+// paths that return normally and by a hand call before the standard path's hard exit, which skips atexit.
+namespace {
+std::string& auditP4FireOutDir()
+{
+    static std::string dir;
+    return dir;
+}
+
+void auditP4WriteFireCounts()
+{
+    static bool written = false;
+    if (written || auditP4FireOutDir().empty()) {
+        return;
+    }
+    written = true;
+#ifdef _WIN32
+    const int pid = _getpid();
+#else
+    const int pid = static_cast<int>(getpid());
+#endif
+    std::ofstream f(auditP4FireOutDir() + "/ba_" + std::to_string(pid) + ".csv", std::ios::binary | std::ios::trunc);
+    f << "address,true_count,false_count\n";
+    for (const auto& kv : mu::composing::analysis::audit::readCounts()) {
+        f << '"' << kv.first << "\"," << kv.second.trueCount << ',' << kv.second.falseCount << '\n';
+    }
+    f.flush();
+}
+} // namespace
+
 int main(int argc, char* argv[])
 {
+    // P4 audit (TEMPORARY): enable the counter and arrange the count dump, only when AUDIT_P4_FIRE_OUT is set.
+    if (const char* auditOut = std::getenv("AUDIT_P4_FIRE_OUT"); auditOut != nullptr && auditOut[0] != '\0') {
+        auditP4FireOutDir() = auditOut;
+        mu::composing::analysis::audit::setEnabled(true);
+        (void)mu::composing::analysis::audit::readCounts();   // builds the counter's statics before the registration
+        std::atexit(auditP4WriteFireCounts);
+    }
+
     QCoreApplication::setOrganizationName("MuseScore");
     QCoreApplication::setOrganizationDomain("musescore.org");
     QCoreApplication::setApplicationName("batch_analyze");
@@ -4842,13 +4987,13 @@ int main(int argc, char* argv[])
     const QStringList args = QCoreApplication::arguments();
     const std::string programName = QFileInfo(args.value(0)).fileName().toUtf8().toStdString();
 
-    if (args.size() < 2) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4845:branches:1", args.size() < 2)) {
         printHelp(programName);
         return 1;
     }
 
     const QString arg1 = args.at(1);
-    if (arg1 == "--help" || arg1 == "-h") {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4851:branches:1", arg1 == "--help" || arg1 == "-h")) {
         printHelp(programName);
         return 0;
     }
@@ -4943,236 +5088,236 @@ int main(int argc, char* argv[])
 
     for (int i = 1; i < args.size(); ++i) {
         const QString a = args.at(i);
-        if (a == "--preset" || a == "-p") {
-            if (i + 1 < args.size()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4946:branches:1", a == "--preset" || a == "-p")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4947:branches:1", i + 1 < args.size())) {
                 presetName = args.at(++i).toUtf8().toStdString();
             } else {
                 std::cerr << "ERROR: --preset requires a name argument\n";
                 return 1;
             }
-        } else if (a == "--param-override") {
-            if (i + 1 < args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4953:branches:1", a == "--param-override")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4954:branches:1", i + 1 < args.size())) {
                 paramOverridePath = args.at(++i).toUtf8().toStdString();
             } else {
                 std::cerr << "ERROR: --param-override requires a file argument\n";
                 return 1;
             }
-        } else if (a == "--joint-decode-corpus") {
-            if (i + 1 < args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4960:branches:1", a == "--joint-decode-corpus")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4961:branches:1", i + 1 < args.size())) {
                 jointDecodeCorpusDir = args.at(++i).toUtf8().toStdString();
             } else {
                 std::cerr << "ERROR: --joint-decode-corpus requires an artifact-dir argument\n";
                 return 1;
             }
-        } else if (a == "--joint-adapter-facts") {
-            if (i + 1 < args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4967:branches:1", a == "--joint-adapter-facts")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4968:branches:1", i + 1 < args.size())) {
                 jointAdapterFactsDir = args.at(++i).toUtf8().toStdString();
             } else {
                 std::cerr << "ERROR: --joint-adapter-facts requires an artifact-dir argument\n";
                 return 1;
             }
-        } else if (a == "--joint-decode-from-adapter") {
-            if (i + 1 < args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4974:branches:1", a == "--joint-decode-from-adapter")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4975:branches:1", i + 1 < args.size())) {
                 jointDecodeFromAdapterDir = args.at(++i).toUtf8().toStdString();
             } else {
                 std::cerr << "ERROR: --joint-decode-from-adapter requires an artifact-dir argument\n";
                 return 1;
             }
-        } else if (a == "--joint-inference") {
-            if (i + 1 < args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4981:branches:1", a == "--joint-inference")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4982:branches:1", i + 1 < args.size())) {
                 jointInferenceDir = args.at(++i).toUtf8().toStdString();
             } else {
                 std::cerr << "ERROR: --joint-inference requires an artifact-dir argument\n";
                 return 1;
             }
-        } else if (a == "--joint-posterior-slice") {
-            if (i + 1 < args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4988:branches:1", a == "--joint-posterior-slice")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4989:branches:1", i + 1 < args.size())) {
                 jointPosteriorSliceDir = args.at(++i).toUtf8().toStdString();
             } else {
                 std::cerr << "ERROR: --joint-posterior-slice requires an artifact-dir argument\n";
                 return 1;
             }
-        } else if (a == "--joint-spelling-parity") {
-            if (i + 1 < args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4995:branches:1", a == "--joint-spelling-parity")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:4996:branches:1", i + 1 < args.size())) {
                 jointSpellingParityDir = args.at(++i).toUtf8().toStdString();
             } else {
                 std::cerr << "ERROR: --joint-spelling-parity requires an artifact-dir argument\n";
                 return 1;
             }
-        } else if (a == "--dump-regions") {
-            if (i + 1 >= args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5002:branches:1", a == "--dump-regions")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5003:branches:1", i + 1 >= args.size())) {
                 std::cerr << "ERROR: --dump-regions requires a mode argument\n";
                 return 1;
             }
 
             const std::string mode = args.at(++i).toUtf8().toStdString();
-            if (mode == "batch") {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5009:branches:1", mode == "batch")) {
                 dumpMode = RegionDumpMode::Batch;
-            } else if (mode == "notation") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5011:branches:1", mode == "notation")) {
                 dumpMode = RegionDumpMode::Notation;
-            } else if (mode == "notation-premerge") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5013:branches:1", mode == "notation-premerge")) {
                 dumpMode = RegionDumpMode::NotationPreMerge;
             } else {
                 std::cerr << "ERROR: unknown --dump-regions mode '" << mode
                           << "'. Valid values: batch, notation, notation-premerge\n";
                 return 1;
             }
-        } else if (a == "--section-level") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5020:branches:1", a == "--section-level")) {
             sectionLevel = true;
-        } else if (a == "--validate-slices") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5022:branches:1", a == "--validate-slices")) {
             validateSlices = true;
-        } else if (a == "--decode-keymode") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5024:branches:1", a == "--decode-keymode")) {
             decodeKeyMode = true;
-        } else if (a == "--decode-chords") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5026:branches:1", a == "--decode-chords")) {
             decodeChords = true;
-        } else if (a == "--reachback-ab") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5028:branches:1", a == "--reachback-ab")) {
             reachBackAB = true;
-        } else if (a == "--dump-fullspine") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5030:branches:1", a == "--dump-fullspine")) {
             dumpFullSpine = true;
-        } else if (a == "--fullspine-no-override") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5032:branches:1", a == "--fullspine-no-override")) {
             // EG-2 G3: run the full spine with the §5.5 case-4 fine-grain override
             // DISABLED (the probe arm). Only meaningful together with --dump-fullspine.
             fullSpineNoOverride = true;
-        } else if (a == "--dump-region-keymargin") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5036:branches:1", a == "--dump-region-keymargin")) {
             // C1 reliability: run the BATCH region path and emit per-region L3
             // sequence-margin + emission-sigmoid confidences (diagnostic; returns
             // before the standard writeJson, so the corpus is byte-identical).
             dumpRegionKeyMargin = true;
-        } else if (a == "--dump-fanout") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5041:branches:1", a == "--dump-fanout")) {
             // Engage arc #8: run the BATCH region path and emit per-region the TRUE
             // untruncated above-threshold competition fan-out (diagnostic; returns
             // before the standard writeJson, so the corpus is byte-identical).
             dumpFanout = true;
-        } else if (a == "--dump-joint-probe") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5046:branches:1", a == "--dump-joint-probe")) {
             // Engage arc #12: run the BATCH region path AND re-decode the chord under
             // each carried key alternative via the pure ChordSliceDecoder (diagnostic;
             // returns before the standard writeJson, so the corpus is byte-identical).
             dumpJointProbe = true;
-        } else if (a == "--dump-l6") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5051:branches:1", a == "--dump-l6")) {
             // L6 grouping: run the full spine and APPEND the dormant grouping structure.
             dumpFullSpine = true;
             dumpL6 = true;
-        } else if (a == "--dump-progressions") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5055:branches:1", a == "--dump-progressions")) {
             // Recognition consumer: run the full spine and APPEND the dormant
             // progression-recognition output (schema-spans + sequences + counts).
             dumpFullSpine = true;
             dumpProgressions = true;
-        } else if (a == "--dump-vl") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5060:branches:1", a == "--dump-vl")) {
             // Axis 2 (voice leading): the dormant VL-A/B/C dump (additive, own path).
             dumpVl = true;
-        } else if (a == "--chord-no-membership") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5063:branches:1", a == "--chord-no-membership")) {
             // Decode-only: disable the Increment-B membership decision + feedback +
             // two-pass (reproduces the Increment-A behaviour, modulo the adaptive window).
             chordDecoderPrefs.enableMembership = false;
-        } else if (a == "--chord-no-two-pass") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5067:branches:1", a == "--chord-no-two-pass")) {
             // Decode-only: membership from the slice's own notes + key prior alone.
             chordDecoderPrefs.twoPass = false;
-        } else if (a == "--chord-context-slices" || a == "--chord-topk"
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5070:branches:1", a == "--chord-context-slices" || a == "--chord-topk"
                    || a == "--chord-uncertain-margin" || a == "--chord-min-pcs"
                    || a == "--chord-max-context-slices" || a == "--chord-min-harmony-pcs"
                    || a == "--chord-memb-salience" || a == "--chord-memb-penalty"
-                   || a == "--chord-memb-ref-dur" || a == "--chord-stepwise-tol") {
+                   || a == "--chord-memb-ref-dur" || a == "--chord-stepwise-tol")) {
             // Decode-only ChordSliceDecoderPreferences sweep overrides (see decl above).
-            if (i + 1 >= args.size()) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5076:branches:1", i + 1 >= args.size())) {
                 std::cerr << "ERROR: " << a.toStdString() << " requires a numeric argument\n";
                 return 1;
             }
             const QString val = args.at(++i);
             bool ok = false;
-            if (a == "--chord-context-slices") {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5082:branches:1", a == "--chord-context-slices")) {
                 chordDecoderPrefs.contextSlices = val.toInt(&ok);
-            } else if (a == "--chord-topk") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5084:branches:1", a == "--chord-topk")) {
                 chordDecoderPrefs.topK = val.toInt(&ok);
-            } else if (a == "--chord-uncertain-margin") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5086:branches:1", a == "--chord-uncertain-margin")) {
                 chordDecoderPrefs.uncertaintyMargin = val.toDouble(&ok);
-            } else if (a == "--chord-min-pcs") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5088:branches:1", a == "--chord-min-pcs")) {
                 chordDecoderPrefs.minDistinctPcs = val.toInt(&ok);
-            } else if (a == "--chord-max-context-slices") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5090:branches:1", a == "--chord-max-context-slices")) {
                 chordDecoderPrefs.maxContextSlices = val.toInt(&ok);
-            } else if (a == "--chord-min-harmony-pcs") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5092:branches:1", a == "--chord-min-harmony-pcs")) {
                 chordDecoderPrefs.minHarmonyPcs = val.toInt(&ok);
-            } else if (a == "--chord-memb-salience") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5094:branches:1", a == "--chord-memb-salience")) {
                 chordDecoderPrefs.membershipSalienceThreshold = val.toDouble(&ok);
-            } else if (a == "--chord-memb-penalty") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5096:branches:1", a == "--chord-memb-penalty")) {
                 chordDecoderPrefs.membershipPenaltyWeight = val.toDouble(&ok);
-            } else if (a == "--chord-memb-ref-dur") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5098:branches:1", a == "--chord-memb-ref-dur")) {
                 chordDecoderPrefs.membershipReferenceDurationQn = val.toDouble(&ok);
-            } else if (a == "--chord-stepwise-tol") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5100:branches:1", a == "--chord-stepwise-tol")) {
                 chordDecoderPrefs.stepwiseGapToleranceTicks = val.toInt(&ok);
             }
-            if (!ok) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5103:branches:1", !ok)) {
                 std::cerr << "ERROR: invalid numeric argument for " << a.toStdString()
                           << ": '" << val.toStdString() << "'\n";
                 return 1;
             }
-        } else if (a == "--seq-change-base" || a == "--seq-relative-extra"
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5108:branches:1", a == "--seq-change-base" || a == "--seq-relative-extra"
                    || a == "--seq-per-fifth" || a == "--seq-window-beats"
                    || a == "--seq-uncertain" || a == "--seq-topk"
-                   || a == "--seq-max-alts") {
+                   || a == "--seq-max-alts")) {
             // Decode-only KeyModeSequencePreferences sweep overrides (see decl above).
-            if (i + 1 >= args.size()) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5113:branches:1", i + 1 >= args.size())) {
                 std::cerr << "ERROR: " << a.toStdString() << " requires a numeric argument\n";
                 return 1;
             }
             const QString val = args.at(++i);
             bool ok = false;
-            if (a == "--seq-change-base") {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5119:branches:1", a == "--seq-change-base")) {
                 seqPrefs.changeBaseCost = val.toDouble(&ok);
-            } else if (a == "--seq-relative-extra") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5121:branches:1", a == "--seq-relative-extra")) {
                 seqPrefs.relativePairExtraCost = val.toDouble(&ok);
-            } else if (a == "--seq-per-fifth") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5123:branches:1", a == "--seq-per-fifth")) {
                 seqPrefs.changePerFifthStep = val.toDouble(&ok);
-            } else if (a == "--seq-window-beats") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5125:branches:1", a == "--seq-window-beats")) {
                 seqPrefs.windowBeats = val.toDouble(&ok);
-            } else if (a == "--seq-uncertain") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5127:branches:1", a == "--seq-uncertain")) {
                 seqPrefs.uncertainThreshold = val.toDouble(&ok);
-            } else if (a == "--seq-topk") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5129:branches:1", a == "--seq-topk")) {
                 seqPrefs.topK = val.toInt(&ok);
-            } else if (a == "--seq-max-alts") {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5131:branches:1", a == "--seq-max-alts")) {
                 seqPrefs.maxAlternatives = val.toInt(&ok);
             }
-            if (!ok) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5134:branches:1", !ok)) {
                 std::cerr << "ERROR: invalid numeric argument for " << a.toStdString()
                           << ": '" << val.toStdString() << "'\n";
                 return 1;
             }
-        } else if (a == "--key-in-neither" || a == "--key-in-keysig-only"
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5139:branches:1", a == "--key-in-neither" || a == "--key-in-keysig-only"
                    || a == "--key-in-candidate-only" || a == "--key-in-both"
-                   || a == "--key-leading-tone") {
+                   || a == "--key-leading-tone")) {
             // Decode-only emission-weight overrides (§3 reweight measurement; see decl).
-            if (i + 1 >= args.size()) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5143:branches:1", i + 1 >= args.size())) {
                 std::cerr << "ERROR: " << a.toStdString() << " requires a numeric argument\n";
                 return 1;
             }
             const QString val = args.at(++i);
             bool ok = false;
             const double dv = val.toDouble(&ok);
-            if (!ok) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5150:branches:1", !ok)) {
                 std::cerr << "ERROR: invalid numeric argument for " << a.toStdString()
                           << ": '" << val.toStdString() << "'\n";
                 return 1;
             }
-            if (a == "--key-in-neither") { ovInNeither = dv; }
-            else if (a == "--key-in-keysig-only") { ovInKeySigOnly = dv; }
-            else if (a == "--key-in-candidate-only") { ovInCandidateOnly = dv; }
-            else if (a == "--key-in-both") { ovInBoth = dv; }
-            else if (a == "--key-leading-tone") { ovLeadingTone = dv; }
-        } else if (a == "--ignore-declared-mode") {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5155:branches:1", a == "--key-in-neither")) { ovInNeither = dv; }
+            else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5156:branches:1", a == "--key-in-keysig-only")) { ovInKeySigOnly = dv; }
+            else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5157:branches:1", a == "--key-in-candidate-only")) { ovInCandidateOnly = dv; }
+            else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5158:branches:1", a == "--key-in-both")) { ovInBoth = dv; }
+            else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5159:branches:1", a == "--key-leading-tone")) { ovLeadingTone = dv; }
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5160:branches:1", a == "--ignore-declared-mode")) {
             ignoreDeclaredMode = true;
-        } else if (a == "--dump-cadence-anchor") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5162:branches:1", a == "--dump-cadence-anchor")) {
             dumpCadenceAnchor = true;
-        } else if (a == "--dump-modulation") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5164:branches:1", a == "--dump-modulation")) {
             dumpModulation = true;
-        } else if (a == "--dump-joint-key") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5166:branches:1", a == "--dump-joint-key")) {
             dumpJointKey = true;
-        } else if (a == "--joint-key-wiring") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5168:branches:1", a == "--joint-key-wiring")) {
             jointKeyWiring = true;
-        } else if (a == "--dump-tonicization") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5170:branches:1", a == "--dump-tonicization")) {
             dumpTonicization = true;
-        } else if (a == "--dump-l5") {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5172:branches:1", a == "--dump-l5")) {
             dumpL5 = true;
-        } else if (a == "--diagnose-measures") {
-            if (i + 1 >= args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5174:branches:1", a == "--diagnose-measures")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5175:branches:1", i + 1 >= args.size())) {
                 std::cerr << "ERROR: --diagnose-measures requires a comma-separated list of measure numbers\n";
                 return 1;
             }
@@ -5188,8 +5333,8 @@ int main(int argc, char* argv[])
                     return 1;
                 }
             }
-        } else if (a == "--dump-key-candidates") {
-            if (i + 1 >= args.size()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5191:branches:1", a == "--dump-key-candidates")) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5192:branches:1", i + 1 >= args.size())) {
                 std::cerr << "ERROR: --dump-key-candidates requires a comma-separated list of ticks\n";
                 return 1;
             }
@@ -5205,9 +5350,9 @@ int main(int argc, char* argv[])
                     return 1;
                 }
             }
-        } else if (inputPath.empty()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5208:branches:1", inputPath.empty())) {
             inputPath = a;
-        } else if (outputPath.empty()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5210:branches:1", outputPath.empty())) {
             outputPath = a;
         }
     }
@@ -5216,40 +5361,40 @@ int main(int argc, char* argv[])
     // Self-driving: consumes only the committed tools/joint_estimator artifacts, needs no input
     // score, and returns before any production analysis path — so the standard corpus stays
     // byte-identical whether or not this flag is present.
-    if (!jointDecodeCorpusDir.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5219:branches:1", !jointDecodeCorpusDir.empty())) {
         return runJointDecodeCorpus(jointDecodeCorpusDir);
     }
     // ── --joint-posterior-slice (Task-3 posterior-slice parity driver; default OFF) ────
     // Self-driving: consumes only the committed tools/joint_estimator artifacts (posterior_slice_ref.json
     // + tables + selected weights) and returns before any production analysis (standard corpus byte-identical).
-    if (!jointPosteriorSliceDir.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5225:branches:1", !jointPosteriorSliceDir.empty())) {
         return runJointPosteriorSlice(jointPosteriorSliceDir);
     }
     // ── --joint-spelling-parity (OI-197 spelling-derivation parity dump; default OFF) ────
     // Self-driving: consumes only the committed tools/joint_estimator artifacts (note_events +
     // decode_parity_ref) + the embedded tables/weights, and returns before any production analysis
     // (the standard corpus stays byte-identical whether or not the flag is present).
-    if (!jointSpellingParityDir.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5232:branches:1", !jointSpellingParityDir.empty())) {
         return runJointSpellingParity(jointSpellingParityDir);
     }
     // ── --joint-adapter-facts / --joint-decode-from-adapter (Task C; default OFF) ────
     // Both load the corpus scores, build the joint inputs through the fact adapter, and return before
     // any production analysis path (standard corpus byte-identical whether or not the flag is present).
-    if (!jointAdapterFactsDir.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5238:branches:1", !jointAdapterFactsDir.empty())) {
         return runJointAdapterFacts(jointAdapterFactsDir);
     }
-    if (!jointDecodeFromAdapterDir.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5241:branches:1", !jointDecodeFromAdapterDir.empty())) {
         return runJointDecodeFromAdapter(jointDecodeFromAdapterDir);
     }
 
-    if (inputPath.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5245:branches:1", inputPath.empty())) {
         printHelp(programName);
         return 1;
     }
 
     // ── Build key mode preferences from preset ─────────────────────────────
     analysis::KeyModeAnalyzerPreferences keyPrefs;
-    if (!applyPreset(presetName, keyPrefs)) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5252:branches:1", !applyPreset(presetName, keyPrefs))) {
         std::cerr << "ERROR: unknown preset '" << presetName
                   << "'.  Valid names: Standard, Jazz, Modal, Baroque, Contemporary, Default\n";
         return 1;
@@ -5295,7 +5440,7 @@ int main(int argc, char* argv[])
     // cc_stage5_phase2_2e_report.md (adoption) / cc_stage5_phase2_2c_report.md O-9 production note.
     double presetKWStepIn = 0.125;   // Default carrier (== the production/global initializer)
 
-    if (presetName == "Jazz") {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5298:branches:1", presetName == "Jazz")) {
         chordPrefs.extensionThreshold                    = 0.12;
         chordPrefs.preferMinorOverMajorAdd6              = false;
         // Contextual inversion bonuses reduced — bass-root 6th chords are idiomatic
@@ -5306,12 +5451,12 @@ int main(int argc, char* argv[])
         chordPrefs.bassNoteRootBonus                     = 0.70;   // O-9 Jazz carrier (pinned)
         presetKWStepIn                                   = 0.10;   // O-9 Jazz carrier (PINNED 0.10; NOT adopted — 2.2e mandate 4c)
 
-    } else if (presetName == "Baroque") {
+    } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5309:branches:1", presetName == "Baroque")) {
         chordPrefs.preferMinorOverMajorAdd6              = true;
         chordPrefs.bassNoteRootBonus                     = 0.70;   // O-9 Baroque carrier (idiom-#2 fit target)
         presetKWStepIn                                   = 0.125;  // O-9 Baroque carrier (2.2e-ADOPTED idiom-#2 fit)
 
-    } else if (presetName == "Default") {
+    } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5314:branches:1", presetName == "Default")) {
         // Live product out-of-box (Stage 2.4 V4): the app never mutates a single
         // ChordAnalyzerPreferences field (every live chord-scoring site uses
         // kDefaultChordAnalyzerPreferences — see ARCHITECTURE.md D-PASS0 Half A), so
@@ -5356,7 +5501,7 @@ int main(int argc, char* argv[])
     // Reaches the file-level scoring constants (registered globals: G1/G6/G7) AND the
     // preset-configured ChordAnalyzerPreferences fields (G2–G5). Byte-identical when
     // the flag is absent. Strict: an unknown name or malformed line aborts the run.
-    if (paramOverridePath) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5359:branches:1", static_cast<bool>(paramOverridePath))) {
         try {
             const auto st = mu::composing::params::loadAndApply(*paramOverridePath, chordPrefs);
             std::cerr << "param-override: applied " << st.applied << " overrides ("
@@ -5374,7 +5519,7 @@ int main(int argc, char* argv[])
 
     // ── Load score ─────────────────────────────────────────────────────────
     MasterScore* score = loadScore(inputPath);
-    if (!score) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5377:branches:1", !score)) {
         std::cerr << "ERROR: failed to load score: "
                   << inputPath.toQString().toUtf8().toStdString() << "\n";
         return 1;
@@ -5385,25 +5530,25 @@ int main(int argc, char* argv[])
     // pipeline is not invoked and its output cannot change. Emits one per-stem
     // JSON object (to outputPath if given, else stdout); exit 0 if every §2
     // invariant held, 2 if any failed (the §5 stop signal for the driver).
-    if (validateSlices) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5388:branches:1", validateSlices)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         bool ok = false;
         const std::string report = runSliceValidation(score, stem, ok);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5393:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << report;
         } else {
             std::cout << report;
         }
         delete score;
-        return ok ? 0 : 2;
+        return mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5400:branches:1", ok) ? 0 : 2;
     }
 
     // ── Build exclude-staves set ───────────────────────────────────────────
     std::set<size_t> excludeStaves;
     for (size_t si = 0; si < score->nstaves(); ++si) {
-        if (!staffIsEligible(score, si)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5406:branches:1", !staffIsEligible(score, si))) {
             excludeStaves.insert(si);
         }
     }
@@ -5412,32 +5557,32 @@ int main(int argc, char* argv[])
     // Like --validate-slices, this never reaches analyzeScore/analyzeRegions, so
     // the analysis pipeline is not invoked and its output cannot change. The
     // notated key signature (a weak hint to the decoder) is read at tick 0.
-    if (decodeKeyMode) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5415:branches:1", decodeKeyMode)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const size_t refStaff = referenceStaffForAnalysis(score, excludeStaves);
         int keySigFifths = 0;
         std::optional<analysis::KeySigMode> declaredMode;   // the notated <mode>, a weak hint
-        if (refStaff < score->nstaves() && score->staff(refStaff)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5421:branches:1", refStaff < score->nstaves() && score->staff(refStaff))) {
             const auto kse = score->staff(refStaff)->keySigEvent(Fraction(0, 1));
             keySigFifths = static_cast<int>(kse.concertKey());
             const mu::engraving::KeyMode km = kse.mode();
-            if (km == mu::engraving::KeyMode::MAJOR || km == mu::engraving::KeyMode::IONIAN) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5425:branches:1", km == mu::engraving::KeyMode::MAJOR || km == mu::engraving::KeyMode::IONIAN)) {
                 declaredMode = analysis::KeySigMode::Ionian;
-            } else if (km == mu::engraving::KeyMode::MINOR || km == mu::engraving::KeyMode::AEOLIAN) {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5427:branches:1", km == mu::engraving::KeyMode::MINOR || km == mu::engraving::KeyMode::AEOLIAN)) {
                 declaredMode = analysis::KeySigMode::Aeolian;
             }
         }
         // Decode-only emission-weight overrides (§3 reweight measurement). A LOCAL COPY
         // — the production keyPrefs above is untouched, so analyzeScore stays byte-identical.
         analysis::KeyModeAnalyzerPreferences decodeKeyPrefs = keyPrefs;
-        if (ovInNeither) { decodeKeyPrefs.scaleScoreInNeither = *ovInNeither; }
-        if (ovInKeySigOnly) { decodeKeyPrefs.scaleScoreInKeySigOnly = *ovInKeySigOnly; }
-        if (ovInCandidateOnly) { decodeKeyPrefs.scaleScoreInCandidateOnly = *ovInCandidateOnly; }
-        if (ovInBoth) { decodeKeyPrefs.scaleScoreInBoth = *ovInBoth; }
-        if (ovLeadingTone) { decodeKeyPrefs.leadingToneWeight = *ovLeadingTone; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5434:branches:1", static_cast<bool>(ovInNeither))) { decodeKeyPrefs.scaleScoreInNeither = *ovInNeither; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5435:branches:1", static_cast<bool>(ovInKeySigOnly))) { decodeKeyPrefs.scaleScoreInKeySigOnly = *ovInKeySigOnly; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5436:branches:1", static_cast<bool>(ovInCandidateOnly))) { decodeKeyPrefs.scaleScoreInCandidateOnly = *ovInCandidateOnly; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5437:branches:1", static_cast<bool>(ovInBoth))) { decodeKeyPrefs.scaleScoreInBoth = *ovInBoth; }
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5438:branches:1", static_cast<bool>(ovLeadingTone))) { decodeKeyPrefs.leadingToneWeight = *ovLeadingTone; }
         const std::string report = runKeyModeDecode(score, stem, decodeKeyPrefs, keySigFifths, declaredMode, seqPrefs);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5440:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << report;
         } else {
@@ -5452,23 +5597,23 @@ int main(int argc, char* argv[])
     // the analysis pipeline is not invoked and its output cannot change. The
     // notated key signature (the diatonic prior to the chord scorer) is read at
     // tick 0; per-slice Layer-3 key feed-forward is a later (wiring) refinement.
-    if (decodeChords) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5455:branches:1", decodeChords)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const size_t refStaff = referenceStaffForAnalysis(score, excludeStaves);
         int keySigFifths = 0;
         analysis::KeySigMode keyMode = analysis::KeySigMode::Ionian;   // the diatonic prior
-        if (refStaff < score->nstaves() && score->staff(refStaff)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5461:branches:1", refStaff < score->nstaves() && score->staff(refStaff))) {
             const auto kse = score->staff(refStaff)->keySigEvent(Fraction(0, 1));
             keySigFifths = static_cast<int>(kse.concertKey());
             const mu::engraving::KeyMode km = kse.mode();
-            if (km == mu::engraving::KeyMode::MINOR || km == mu::engraving::KeyMode::AEOLIAN) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5465:branches:1", km == mu::engraving::KeyMode::MINOR || km == mu::engraving::KeyMode::AEOLIAN)) {
                 keyMode = analysis::KeySigMode::Aeolian;
             }
         }
         const std::string report = runChordDecode(score, stem, chordPrefs, keySigFifths, keyMode,
                                                    chordDecoderPrefs, excludeStaves);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5471:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << report;
         } else {
@@ -5482,11 +5627,11 @@ int main(int argc, char* argv[])
     // Runs the SHARED region analyzer over interior P3-style ranges with reach-back OFF
     // vs ON and reports per-range deltas + wall-time. HELD for activation ratification;
     // never reaches analyzeScore, so production / the corpus gate are byte-identical.
-    if (reachBackAB) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5485:branches:1", reachBackAB)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string report = runReachBackAB(score, stem, chordPrefs, keyPrefs, excludeStaves);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5489:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << report;
         } else {
@@ -5500,11 +5645,11 @@ int main(int argc, char* argv[])
     // DIAGNOSTIC ONLY, additive: builds the note model + VL-A/B/C and writes a per-stem
     // JSON side file, then returns — analyzeScore is never reached (production
     // byte-identical, default OFF). See runVlDump().
-    if (dumpVl) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5503:branches:1", dumpVl)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string report = runVlDump(score, stem, excludeStaves);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5507:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << report;
         } else {
@@ -5520,13 +5665,13 @@ int main(int argc, char* argv[])
     // reached, so production output is byte-identical (default OFF). See
     // runFullSpine(). The live L3 key is the production key path (inferLocalKey),
     // reused inside runFullSpine, NOT a second decoder.
-    if (dumpFullSpine) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5523:branches:1", dumpFullSpine)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string report = runFullSpine(score, stem, presetName, keyPrefs, chordPrefs,
                                                  chordDecoderPrefs, excludeStaves, sectionLevel, dumpL6,
                                                  dumpProgressions, fullSpineNoOverride);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5529:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << report;
         } else {
@@ -5541,14 +5686,14 @@ int main(int argc, char* argv[])
     // corpus was produced — sectionLevel=false) and emits per-region the L3 sequence
     // margin (keySeqMargin) + emission sigmoid (keySigmoid), then returns before the
     // standard writeJson ⇒ the standard .ours.json corpus is byte-identical.
-    if (dumpRegionKeyMargin) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5544:branches:1", dumpRegionKeyMargin)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::vector<AnalyzedRegion> kmRegions =
             analyzeScore(score, excludeStaves, keyPrefs, chordPrefs, /*sectionLevel=*/false);
         std::ostringstream km;
         writeRegionKeyMarginJson(kmRegions, stem, presetName, km);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5551:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << km.str();
         } else {
@@ -5563,14 +5708,14 @@ int main(int argc, char* argv[])
     // corpus was produced — sectionLevel=false) and emits per-region the TRUE
     // untruncated above-threshold competition fan-out, then returns before the standard
     // writeJson ⇒ the standard .ours.json corpus is byte-identical.
-    if (dumpFanout) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5566:branches:1", dumpFanout)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::vector<AnalyzedRegion> foRegions =
             analyzeScore(score, excludeStaves, keyPrefs, chordPrefs, /*sectionLevel=*/false);
         std::ostringstream fo;
         writeFanoutJson(foRegions, stem, presetName, fo);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5573:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << fo.str();
         } else {
@@ -5585,12 +5730,12 @@ int main(int argc, char* argv[])
     // corpus was produced) AND re-decodes the chord under each carried key alternative via
     // the pure ChordSliceDecoder, then returns before the standard writeJson ⇒ the standard
     // .ours.json corpus is byte-identical.
-    if (dumpJointProbe) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5588:branches:1", dumpJointProbe)) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string report = runJointProbe(score, stem, presetName, keyPrefs,
                                                  chordPrefs, chordDecoderPrefs, excludeStaves);
-        if (!outputPath.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5593:branches:1", !outputPath.empty())) {
             std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
             ofs << report;
         } else {
@@ -5604,7 +5749,7 @@ int main(int argc, char* argv[])
     // The joint estimator IS the production inference layer on the batch/corpus surface. Produce
     // this score's .ours.json from the joint decode and return — the legacy analyzeScore pipeline
     // below is skipped for this output. Default OFF ⇒ the standard path is byte-identical.
-    if (!jointInferenceDir.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5607:branches:1", !jointInferenceDir.empty())) {
         // The <artifact-dir> argument stays on the CLI (the trigger; reserved for reference
         // inputs the joint diagnostics read), but the PRODUCTION tables/weights are now the
         // compiled-in embedded artifacts (Decision D1), so it is not forwarded here.
@@ -5623,13 +5768,13 @@ int main(int argc, char* argv[])
 
     // ── Analyze harmonic regions (key inferred locally per region) ────────
     std::vector<AnalyzedRegion> regions;
-    if (dumpMode == RegionDumpMode::Batch) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5626:branches:1", dumpMode == RegionDumpMode::Batch)) {
         regions = analyzeScore(score, excludeStaves, keyPrefs, chordPrefs, sectionLevel);
     } else {
         RegionDumpBundle notationDump = analyzeScoreNotation(score, excludeStaves);
-        if (dumpMode == RegionDumpMode::NotationPreMerge) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5630:branches:1", dumpMode == RegionDumpMode::NotationPreMerge)) {
             regions = std::move(notationDump.preMergeRegions);
-        } else if (!notationDump.postMergeRegions.empty()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5632:branches:1", !notationDump.postMergeRegions.empty())) {
             regions = std::move(notationDump.postMergeRegions);
         } else {
             regions = std::move(notationDump.finalRegions);
@@ -5652,15 +5797,15 @@ int main(int argc, char* argv[])
     // 1 minor.  A notation fact read from the engraving KeySigEvent — NOT a resolved
     // key.  Only used by --dump-joint-key; off ⇒ unused (byte-identical output).
     int declaredModeOrdinal = -1;
-    if (dumpCadenceAnchor || dumpModulation || dumpJointKey) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5655:branches:1", dumpCadenceAnchor || dumpModulation || dumpJointKey)) {
         phraseBoundaryTicks = analysis::engravingbridge::phraseBoundaryTicks(score);
-        if (refStaff < score->nstaves() && score->staff(refStaff)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5657:branches:1", refStaff < score->nstaves() && score->staff(refStaff))) {
             const auto kse = score->staff(refStaff)->keySigEvent(Fraction(0, 1));
             notatedSignatureFifths = static_cast<int>(kse.concertKey());
             const mu::engraving::KeyMode km = kse.mode();
-            if (km == mu::engraving::KeyMode::MAJOR || km == mu::engraving::KeyMode::IONIAN) {
+            if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5661:branches:1", km == mu::engraving::KeyMode::MAJOR || km == mu::engraving::KeyMode::IONIAN)) {
                 declaredModeOrdinal = 0;
-            } else if (km == mu::engraving::KeyMode::MINOR || km == mu::engraving::KeyMode::AEOLIAN) {
+            } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5663:branches:1", km == mu::engraving::KeyMode::MINOR || km == mu::engraving::KeyMode::AEOLIAN)) {
                 declaredModeOrdinal = 1;
             }
         }
@@ -5670,11 +5815,11 @@ int main(int argc, char* argv[])
     const std::string sourceName = QFileInfo(inputPath.toQString()).fileName().toUtf8().toStdString();
 
     // ── Write JSON ────────────────────────────────────────────────────────
-    if (outputPath.empty()) {
-        if (!dumpKeyTicks.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5673:branches:1", outputPath.empty())) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5674:branches:1", !dumpKeyTicks.empty())) {
             writeKeyCandidateDump(score, regions, refStaff, excludeStaves, keyPrefs,
                                   dumpKeyTicks, sourceName, std::cout);
-        } else if (!diagnoseMeasures.empty()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5677:branches:1", !diagnoseMeasures.empty())) {
             writeDiagnosticJson(regions, diagnoseMeasures, sourceName, chordPrefs, std::cout);
         } else {
             writeJson(regions, sourceName, presetName, openingKey, regionDumpModeName(dumpMode), std::cout, dumpCadenceAnchor, phraseBoundaryTicks, notatedSignatureFifths, dumpTonicization, dumpModulation, dumpJointKey, declaredModeOrdinal, dumpL5);
@@ -5699,17 +5844,17 @@ int main(int argc, char* argv[])
         // rather than let the platform choose) is a corpus-touching change awaiting the
         // user's call.
         QFile outFile(outputPath.toQString());
-        if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5702:branches:1", !outFile.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))) {
             std::cerr << "ERROR: cannot open output file: "
                       << outputPath.toQString().toUtf8().toStdString() << "\n";
             delete score;
             return 1;
         }
         std::ostringstream out;
-        if (!dumpKeyTicks.empty()) {
+        if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5709:branches:1", !dumpKeyTicks.empty())) {
             writeKeyCandidateDump(score, regions, refStaff, excludeStaves, keyPrefs,
                                   dumpKeyTicks, sourceName, out);
-        } else if (!diagnoseMeasures.empty()) {
+        } else if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5712:branches:1", !diagnoseMeasures.empty())) {
             writeDiagnosticJson(regions, diagnoseMeasures, sourceName, chordPrefs, out);
         } else {
             writeJson(regions, sourceName, presetName, openingKey, regionDumpModeName(dumpMode), out, dumpCadenceAnchor, phraseBoundaryTicks, notatedSignatureFifths, dumpTonicization, dumpModulation, dumpJointKey, declaredModeOrdinal, dumpL5);
@@ -5723,7 +5868,7 @@ int main(int argc, char* argv[])
     // OI-168 measurement (default-OFF): flush the key-collection probe counters beside the
     // score's own output, before the hard terminate below (which bypasses atexit). A no-op
     // unless MU_KEY_COLLECTION_PROBE is set, so production writes nothing extra.
-    if (!outputPath.empty()) {
+    if (mu::composing::analysis::audit::fire("tools/batch_analyze.cpp:5726:branches:1", !outputPath.empty())) {
         analysis::keycollectionprobe::writeCounters(
             outputPath.toQString().toStdString() + ".probe.json");
     }
@@ -5752,6 +5897,7 @@ int main(int argc, char* argv[])
     // exposed to the same "some runs" Qt-TLS hang is UNESTABLISHED (never observed); if
     // one is ever seen to hang, the fix is an explicit flush + a force-exit carrying that
     // path's own exit code, never a bare force-exit(0).
+    auditP4WriteFireCounts();   // P4 audit (TEMPORARY): the hard exit below skips atexit; a no-op without AUDIT_P4_FIRE_OUT
 #ifdef _WIN32
     ::TerminateProcess(::GetCurrentProcess(), 0);
 #endif
