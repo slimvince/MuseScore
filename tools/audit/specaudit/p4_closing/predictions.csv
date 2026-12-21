@@ -1,0 +1,5 @@
+address,population,prediction,reason
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:261:branches:1,C,ALWAYS-FALSE,"m is the size of textureStrength, which holds one entry per surface or marker tick and so is never 0 for a scored piece that passed the empty-voice-lines return (a chorale gives hundreds of entries)."
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:276:branches:1,C,MIXED,"the condition is evaluated for every entry of a profile with hundreds of entries, and some entries are local peaks above mean + k*sd while most are not."
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:261:branches:1,D,ALWAYS-FALSE,"m is the size of textureStrength, which holds one entry per surface or marker tick and so is never 0 for a scored piece that passed the empty-voice-lines return (bwv66.6 and K279-1 give hundreds of entries)."
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:276:branches:1,D,MIXED,"the condition is evaluated for every entry of a profile with hundreds of entries, and some entries are local peaks above mean + k*sd while most are not."
