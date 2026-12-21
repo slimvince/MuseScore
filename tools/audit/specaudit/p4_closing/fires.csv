@@ -1,0 +1,5 @@
+address,population,evaluated,true_count,false_count,mixed
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:261:branches:1,C,722,0,722,0
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:276:branches:1,C,59392,4982,54410,1
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:261:branches:1,D,14,0,14,0
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:276:branches:1,D,4910,87,4823,1
