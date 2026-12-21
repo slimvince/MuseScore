@@ -24,6 +24,7 @@
 
 #include "jointfactadapter.h"   // buildAdapterFacts / AdapterFacts (the score -> facts step)
 #include "jointweights.h"       // selectedWeights / WeightVector (the SELECTED production vector)
+#include <atomic>
 // JointTables / Vocabulary / ChordCache / FittedAdapter / decodePiece come via jointnotationrecord.h
 // (-> jointdecoder.h / jointadapter.h / jointtables.h). assembleNotationRecord is declared there too.
 
@@ -60,9 +61,19 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
     return res;
 }
 
+namespace {
+std::atomic<std::uint64_t> s_produceCount { 0 };
+}
+
+std::uint64_t notationRecordProduceCount()
+{
+    return s_produceCount.load(std::memory_order_relaxed);
+}
+
 NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
                                            const std::set<size_t>& excludeStaves)
 {
+    s_produceCount.fetch_add(1, std::memory_order_relaxed);
     NotationRecordResult res;
     const AdapterFacts fx = buildAdapterFacts(score, stem, excludeStaves);
     if (!fx.ok) {

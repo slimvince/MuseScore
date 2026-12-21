@@ -29,6 +29,7 @@
 #include <vector>
 
 #include "jointnotationrecord.h"   // NotationRecord / RecordSegment / SegmentSlice / Piece
+#include <cstdint>
 
 namespace mu::engraving {
 class Score;
@@ -59,6 +60,10 @@ struct NotationRecordResult {
     std::string error;          ///< human-readable cause, set iff !ok
     NotationRecord record;      ///< valid iff ok
 };
+
+/// How many times the score overload of produceNotationRecord below has run in this process: a test-visible count
+/// of whole-score produces (the fix plan's run 1, OI-386 and OI-387). Monotonic; never reset; no effect on a result.
+std::uint64_t notationRecordProduceCount();
 
 /// The seams' one-call PRODUCER: score in -> record out. buildAdapterFacts (the L1 published-fact
 /// surface) -> the compiled-in EMBEDDED tables/adapter + the SELECTED weight vector (ratified Decision
