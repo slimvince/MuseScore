@@ -98,7 +98,9 @@ NoteHarmonicContext analyzeNoteHarmonicContextDetails(const mu::engraving::Note*
 NoteHarmonicContext analyzeRestHarmonicContextDetails(const mu::engraving::Rest* rest);
 
 /// Run the same user-facing harmonic inference used by note context at an
-/// arbitrary score tick. The implementation expands a bounded local window only
+/// arbitrary score tick. On the record arm (useJointNotationRecord) it is a view
+/// into the whole-score joint notation record, produced once per score edit and
+/// cached (OI-387); on the legacy arm it expands a bounded local window only
 /// until the displayed harmonic result stabilizes.
 NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* score,
                                                  const mu::engraving::Fraction& tick,
@@ -123,7 +125,9 @@ NoteHarmonicContext analyzeHarmonicContextLocallyAtTick(
 /// (no per-lifetime id exists in engraving), so a freed-then-reallocated score at the
 /// same address could otherwise false-hit. Every score the cache is queried with is
 /// installed via setScore first, so flushing there drops any stale entry before a
-/// reused-address score can be queried.
+/// reused-address score can be queried. Also drops the note seam's record cache
+/// (the record arm of analyzeHarmonicContextAtTick; OI-387), which in addition keys
+/// on the score's changes channel and is cleared by every edit, undo and redo.
 void clearHarmonicDecodeCache();
 
 // ── Stage 3.1b bounded-window cache byte-identity A/B + instrumentation ───────
@@ -140,7 +144,8 @@ NoteHarmonicContext analyzeHarmonicContextAtTickUncachedForTesting(const mu::eng
                                                                    size_t preferredStaffIdx = 0,
                                                                    const std::set<size_t>& excludeStaves = {});
 
-/// Drop the bounded-window decode cache (MRU of per-window sections).  Test-only.
+/// Drop the bounded-window decode cache (MRU of per-window sections) and the note
+/// seam's record cache.  Test-only.
 void clearHarmonicDecodeCacheForTesting();
 
 /// Number of cold window-section builds in the decode cache this process.

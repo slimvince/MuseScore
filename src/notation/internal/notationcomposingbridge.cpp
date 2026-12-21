@@ -34,10 +34,14 @@
 #include <algorithm>
 #include <array>
 #include <iterator>
+#include <memory>
 #include <optional>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
+
+#include "global/async/asyncable.h"          // the note seam's record cache subscribes to Score::changesChannel()
 
 #include "engraving/dom/factory.h"
 #include "engraving/dom/harmony.h"
@@ -612,6 +616,118 @@ mu::notation::NoteHarmonicContext buildNoteContextFromRecord(
     return ctx;
 }
 
+// ── The note seam's record cache (OI-387; the fix plan's run 1, piece P2) ─────────────────────────────
+//
+// The record arm of analyzeHarmonicContextAtTick is a view into the whole-score joint notation record, and
+// producing that record is a whole-score decode. A note selection (status bar), the context menu and "Tune
+// as" each query the seam, so before this cache every query paid one decode. The cache holds ONE record and
+// serves it to every query on the same score state: one decode per score edit, not one per query. It
+// changes no answer: the record is a function of the score's content and the excluded staves only
+// (produceNotationRecord and buildAdapterFacts read no preference; the stem passed here is always empty),
+// so a served record is the record a fresh produce would return.
+//
+// What a record is served for: the same Score*, the same changes channel (identity below), the same
+// excluded staves, the same Concert Pitch state, and no score change since it was produced.
+//  * EVERY EDIT, UNDO AND REDO drops the record. The cache subscribes to Score::changesChannel(), which is
+//    the master score's channel (an excerpt's Score::changesChannel() forwards to it, score.cpp). That
+//    channel is sent by Score::endCmd() for every committed command that is not empty, and by
+//    Score::undoRedo() after every undo and every redo (cmd.cpp); Score::undoRedo() is the path
+//    NotationUndoStack::undo / redo / undoRedoToIndex take (notationundostack.cpp). A command rolled back or
+//    left empty sends nothing and leaves the score as it was. A sender and a subscriber on one thread are
+//    called synchronously (kors ChannelImpl::sendAuto); edits and queries both run on the UI thread.
+//    UndoStack::currentIndex() is NOT used: it returns to an earlier value after an undo then a new edit.
+//  * BYPASSED while a command is open (UndoStack::hasActiveCommand(); region tuning with split-and-slur
+//    edits inside one): those edits are sent only at endCmd, so a query inside the command produces fresh
+//    and stores nothing. Also bypassed when the score has no undo stack.
+//  * NEVER SERVED ACROSS SCORES: the cache keeps a copy of the channel it subscribed to, which keeps that
+//    channel's shared state alive, so a score made after the cached one is freed has a channel whose key
+//    (kors Channel::key(), the address of that shared state) differs from the held one, even when the
+//    new score reuses the freed Score* address. clearHarmonicDecodeCache() (called by Notation::setScore)
+//    and clearHarmonicDecodeCacheForTesting() also drop the record and the subscription.
+//  * A FAILED PRODUCE IS NEVER CACHED (the caller returns an empty context, as before).
+//  * Concert Pitch is in the key as well, though changing it is itself an undoable command that is sent.
+// Limit, the same as the bounded-window cache's: an edit made with no command open, which
+// UndoStack::pushAndPerform performs directly ("this can happen for layout() outside of a command
+// (load)", undo.cpp), or with the undo stack locked and no command open (MasterNotation::setupNewScore, on
+// a new score), is sent on no channel, and a record held from before it is served until the next
+// notification or flush.
+// Single-threaded (UI thread), like the bounded-window cache. Made once and never destroyed, so no
+// static destructor runs against the async library's own statics at exit.
+struct NoteSeamRecordCache : public muse::async::Asyncable {
+    std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> record;   // null: nothing served
+    const mu::engraving::Score* score = nullptr;
+    std::optional<muse::async::Channel<mu::engraving::ScoreChanges> > channel;      // subscribed, held
+    std::set<size_t> excludeStaves;
+    bool concertPitch = false;
+
+    // Forget the record and the score, and leave the channel.
+    void drop()
+    {
+        record.reset();
+        score = nullptr;
+        excludeStaves.clear();
+        concertPitch = false;
+        if (channel) {
+            channel->disconnect(this);
+            channel.reset();
+        }
+    }
+};
+
+NoteSeamRecordCache& noteSeamRecordCache()
+{
+    static NoteSeamRecordCache* cache = new NoteSeamRecordCache();   // never destroyed (see above)
+    return *cache;
+}
+
+// The record the note seam reads for `score`: served from the cache when its key holds, else produced
+// (and stored unless a command is open). Null when the produce fails.
+std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> noteSeamRecord(
+    const mu::engraving::Score* score,
+    const std::set<size_t>& excludeStaves)
+{
+    namespace joint = mu::composing::analysis::joint;
+
+    auto produceFresh = [&]() -> std::shared_ptr<const joint::NotationRecord> {
+        joint::NotationRecordResult res = joint::produceNotationRecord(score, std::string(), excludeStaves);
+        if (!res.ok) {
+            return nullptr;
+        }
+        return std::make_shared<const joint::NotationRecord>(std::move(res.record));
+    };
+
+    const mu::engraving::UndoStack* stack = score->undoStack();
+    if (!stack || stack->hasActiveCommand()) {
+        return produceFresh();                             // bypass: produce, store nothing
+    }
+
+    NoteSeamRecordCache& cache = noteSeamRecordCache();
+    const muse::async::Channel<mu::engraving::ScoreChanges> scoreChannel = score->changesChannel();
+    const bool concertPitch = score->style().styleB(mu::engraving::Sid::concertPitch);
+    if (cache.record
+        && cache.score == score
+        && cache.channel && cache.channel->key() == scoreChannel.key()
+        && cache.excludeStaves == excludeStaves
+        && cache.concertPitch == concertPitch) {
+        return cache.record;                               // hit
+    }
+
+    cache.drop();
+    std::shared_ptr<const joint::NotationRecord> fresh = produceFresh();
+    if (!fresh) {
+        return nullptr;                                    // a failed produce is never cached
+    }
+    cache.record = fresh;
+    cache.score = score;
+    cache.excludeStaves = excludeStaves;
+    cache.concertPitch = concertPitch;
+    cache.channel = scoreChannel;
+    cache.channel->onReceive(&cache, [&cache](const mu::engraving::ScoreChanges&) {
+        cache.record.reset();                              // any edit, undo or redo: produce again next time
+    });
+    return fresh;
+}
+
 }
 
 // ── Tick-local (P4) path ─────────────────────────────────────────────────────
@@ -718,24 +834,25 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
 
     // Record arm (default ON, useJointNotationRecord — the production notation analysis since the
     // user-ratified notation switch of 2026-07-27): the note seam is a VIEW into the whole-score
-    // joint notation record (contract §1 seam 2), NOT the legacy Pass-0 / expanding-window path. Produce
-    // the record ONCE and look up `tick`. The bounded-window decode cache is BYPASSED — a whole-score
-    // produce per invocation (the P3a/P4 emitter pattern); a record cache is a later, measured concern
-    // (#17's funnel, not built speculatively — the interactive-frequency cost is noted for the report).
-    // A produce failure returns an EMPTY context (no partial, no legacy fallback — the record is the
-    // surface, A2/#13). Flag OFF -> the legacy path below runs byte-identically.
+    // joint notation record (contract §1 seam 2), NOT the legacy Pass-0 / expanding-window path. Take
+    // the record and look up `tick`. The bounded-window decode cache is not used on this arm; the record
+    // comes from the note seam's record cache (noteSeamRecord, OI-387): one whole-score produce per score
+    // edit, served to every later query on the same score state, and a fresh produce on every query while
+    // a command is open. A produce failure returns an EMPTY context and is not cached (no partial, no
+    // legacy fallback — the record is the surface, A2/#13). Flag OFF -> the legacy path below runs
+    // byte-identically.
     {
         static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
         const auto* prefs = config.get().get();
         if (prefs && prefs->useJointNotationRecord()) {
             // OI-204: the record's decode excludes the same chord-track staves the legacy note-seam
             // funnel below excludes from analysis input (arm-for-arm input parity).
-            const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
-                                                                                   excludeStaves);
-            if (!rec.ok) {
+            const std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> rec =
+                noteSeamRecord(score, excludeStaves);
+            if (!rec) {
                 return {};
             }
-            return buildNoteContextFromRecord(rec.record, tick);
+            return buildNoteContextFromRecord(*rec, tick);
         }
     }
 
@@ -795,6 +912,7 @@ NoteHarmonicContext analyzeHarmonicContextAtTickUncachedForTesting(const mu::eng
 // Production lifecycle flush — called by Notation::setScore() on every score install
 // to close the pointer-reuse hazard (see the cache comment above). Drops the whole
 // cache but preserves the diagnostic buildCount (so tests can observe a rebuild).
+// Also drops the note seam's record cache (noteSeamRecord) and its channel subscription.
 void clearHarmonicDecodeCache()
 {
     g_windowCache.score = nullptr;
@@ -803,11 +921,13 @@ void clearHarmonicDecodeCache()
     g_windowCache.entries.clear();
     g_windowCache.valid = false;
     // buildCount intentionally retained (diagnostic / test observability).
+    noteSeamRecordCache().drop();
 }
 
 void clearHarmonicDecodeCacheForTesting()
 {
     g_windowCache = WindowDecodeCache{};
+    noteSeamRecordCache().drop();
 }
 
 size_t harmonicDecodeCacheBuildCountForTesting()
