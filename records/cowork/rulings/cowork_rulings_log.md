@@ -4435,3 +4435,28 @@ eight pieces belong to the extraction tool, not to this project.
 **Algorithm:** none now; inputs to the fix plan.
 
 *Provenance:* the project chat of 2026-12-20, 09:58.
+
+## 2026-12-21, 11:45: the audit's portions 4 to 7 signed off, and paste 2's choices
+
+**The question:** paste 2 (`8d97f3cb5c`..`10f6d91245`) gave the catch-up rows' verdicts, the second pass and P4 of
+portions 4 to 7. Its adjudication (`records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.md`, §4) and
+P4 judgment (`records/cowork/audit_p4/p4_judgment_bundle47_2026_12_21.md`) proposed: adopt the sort and the error
+estimates (1 of 501, 12 of 907, 7 of 1,351, 48 of 4,966, all under 5%); the concert-pitch bug (`note_model.cpp:54`
+and `:97` read `tpc()`, which follows the display, with the sounding pitch) fixed by `tpc1()`, class 1, L1; a
+performance group in the fix plan (the per-tie-chain and per-click whole-score decodes, the record cache, the
+0xC0000409 abort), proved by unchanged snapshot goldens, any moved golden to the user; the 13 proposed open-items rows
+written (row 13 an edit of OI-131); a production crash seen through a driver is an open item and the run goes on (act
+10 over rule 5); five new problem types DT-33 to DT-37; the run's departures accepted; the measurement-procedure
+rules for later counting runs; the harvest's one YES (per-note retuning protection) to the phase-3 list; one closing
+run of five parallel pieces (the two missing functions' rows, the When in Rome pickup run, nine Grep-trap claims, the
+open-items rows and the types).
+
+**The user's words:** the card's option "All as recommended" (2026-12-21, 11:45).
+
+**What is ruled:** all of the above, as proposed. **Portions 4 to 7 (voice-leading, write-back, outside, measurement)
+are certified as audited** (step 7 of 7). A finding of the closing run goes to the fix plan without reopening the
+sign-off.
+
+**Algorithm:** none. The audit's sequence.
+
+*Provenance:* the decision card of 2026-12-21, 11:45.

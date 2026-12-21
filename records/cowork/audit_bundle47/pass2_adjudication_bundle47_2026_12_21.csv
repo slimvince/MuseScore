@@ -1,0 +1,1146 @@
+hit,dt,address,portion,arm,covered_by,proposed_class,group,route
+H-1.C1-1,DT-5,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:33:crosslayer:1,1,unreached,F-1.C1-1,-,covered,as the finding or hit it restates
+H-1.C1-2,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:33:crosslayer:1,1,unreached,F-1.C1-1,-,covered,as the finding or hit it restates
+H-1.C1-3,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:33:crosslayer:1,1,unreached,F-1.C1-2,-,covered,as the finding or hit it restates
+H-1.C1-4,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:36:crosslayer:1,1,unreached,F-1.C1-2,-,covered,as the finding or hit it restates
+H-1.C1-5,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:36:crosslayer:1,1,unreached,F-1.C1-2,-,covered,as the finding or hit it restates
+H-1.C1-6,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:35:crosslayer:1,1,unreached,F-1.C1-1;F-1.C1-2,-,covered,as the finding or hit it restates
+H-1.C1-7,DT-17,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:33:crosslayer:1,1,unreached,F-1.C1-3,-,covered,as the finding or hit it restates
+H-1.C1-8,DT-6,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:36:crosslayer:1,1,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-1.C1-9,DT-10,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:35:crosslayer:1,1,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-1.C1-10,DT-19,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:33:crosslayer:1,1,unreached,F-1.C1-1;F-4.1-4;F-4.1-13,-,covered,as the finding or hit it restates
+H-2.C1-1,DT-1,src/composing/analysis/joint/jointfactadapter.cpp:308:branches:1,2,live,F-2.C1-1;F-4.S-4,-,covered,as the finding or hit it restates
+H-2.C1-2,DT-1,src/composing/analysis/joint/jointfactadapter.cpp:316:branches:1,2,live,F-2.C1-4,-,covered,as the finding or hit it restates
+H-2.C1-3,DT-1,src/composing/analysis/joint/jointfactadapter.cpp:319:branches:1,2,live,F-2.C1-2,-,covered,as the finding or hit it restates
+H-2.C1-4,DT-3,src/composing/analysis/joint/jointfactadapter.cpp:319:literals:1,2,live,NEW,1,A,class 1: into the fix plan
+H-2.C1-5,DT-6,src/composing/analysis/joint/jointfactadapter.cpp:319:branches:1,2,live,NEW,1,A,class 1: into the fix plan
+H-2.C1-6,DT-22,src/composing/analysis/joint/jointfactadapter.cpp:279:functions:1,2,live,F-2.C1-1;F-4.S-4,-,covered,as the finding or hit it restates
+H-2.C1-7,DT-22,src/composing/analysis/joint/jointfactadapter.cpp:314:branches:1,2,live,NEW,1,A,class 1: into the fix plan
+H-2.C1-8,DT-19,src/composing/analysis/joint/jointfactadapter.cpp:279:functions:1,2,live,F-2.C1-1;F-4.S-4,-,covered,as the finding or hit it restates
+H-2.C1-9,DT-30,src/composing/analysis/joint/jointfactadapter.cpp:279:functions:1,2,live,NEW,1,A,class 1: into the fix plan
+H-2.C1-10,DT-31,src/composing/analysis/joint/jointfactadapter.cpp:308:branches:1,2,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-2.C1-11,DT-26,src/composing/analysis/joint/jointfactadapter.cpp:279:functions:1,2,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-2.C1-12,DT-10,src/composing/analysis/joint/jointfactadapter.cpp:283:literals:1,2,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-3.C1-1,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.h:162:decls:1,3,legacy-only,F-3.C1-1;F-4.S-6,-,covered,as the finding or hit it restates
+H-3.C1-2,DT-1,src/composing/analysis/engravingbridge/phraseboundaryview.h:162:decls:1,3,legacy-only,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-3.C1-3,DT-19,src/composing/analysis/engravingbridge/phraseboundaryview.h:162:decls:1,3,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-3.C1-4,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.h:175:decls:1,3,legacy-only,F-3.C1-2;F-4.S-7,-,covered,as the finding or hit it restates
+H-3.C1-5,DT-17,src/composing/analysis/engravingbridge/phraseboundaryview.h:175:decls:1,3,legacy-only,F-3.C1-2,-,covered,as the finding or hit it restates
+H-3.C1-6,DT-17,src/composing/analysis/engravingbridge/phraseboundaryview.h:175:decls:1,3,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-3.C1-7,DT-9,src/composing/analysis/engravingbridge/phraseboundaryview.h:175:decls:1,3,legacy-only,F-7.4-2;F-7.4-3,-,covered,as the finding or hit it restates
+H-3.C1-8,DT-6,src/composing/analysis/engravingbridge/phraseboundaryview.h:175:decls:1,3,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-3.C1-9,DT-16,src/composing/analysis/engravingbridge/phraseboundaryview.h:175:decls:1,3,legacy-only,F-3.C1-2;F-4.1-4,-,covered,as the finding or hit it restates
+H-4.1-1,DT-19,src/composing/analysis/chord/chordvoicing.cpp:23:crosslayer:1,4,live,F-4.1-1,-,covered,as the finding or hit it restates
+H-4.1-2,DT-6,src/composing/analysis/chord/chordvoicing.cpp:33:functions:1,4,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-4.1-3,DT-3,src/composing/analysis/chord/chordvoicing.cpp:41:branches:1,4,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-4.1-4,DT-19,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:23:crosslayer:1,4,unreached,F-4.1-4;F-4.1-5;F-4.1-13,-,covered,as the finding or hit it restates
+H-4.1-5,DT-17,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:23:crosslayer:1,4,unreached,F-4.S-5;F-4.1-5,-,covered,as the finding or hit it restates
+H-4.1-6,DT-10,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:23:crosslayer:1,4,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.1-7,DT-6,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:243:functions:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.1-8,DT-6,-,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.1-9,DT-6,-,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.1-10,DT-16,-,4,unreached,F-4.1-4,-,covered,as the finding or hit it restates
+H-4.1-11,DT-22,-,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.1-12,DT-1,-,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.1-13,DT-32,-,4,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-4.1-14,DT-22,-,4,unreached,F-4.1-6;F-4.S-6,-,covered,as the finding or hit it restates
+H-4.1-15,DT-5,-,4,unreached,F-4.1-8,-,covered,as the finding or hit it restates
+H-4.1-16,DT-10,-,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.1-17,DT-22,-,4,unreached,F-4.S-7;F-4.S-13,-,covered,as the finding or hit it restates
+H-4.1-18,DT-21,-,4,unreached,F-4.1-5,-,covered,as the finding or hit it restates
+H-4.1-19,DT-26,-,4,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-4.1-20,DT-32,-,4,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-4.1-21,DT-26,src/composing/analysis/engravingbridge/phraseboundaryview.h:175:decls:1,4,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.1-22,DT-6,src/composing/analysis/joint/jointfactadapter.cpp:279:functions:1,4,live,F-4.S-3;F-4.S-4,-,covered,as the finding or hit it restates
+H-4.1-23,DT-22,src/composing/analysis/joint/jointfactadapter.cpp:279:functions:1,4,live,F-4.S-4,-,covered,as the finding or hit it restates
+H-4.1-24,DT-26,src/composing/analysis/joint/jointfactadapter.cpp:279:functions:1,4,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.1-25,DT-6,src/composing/analysis/joint/jointfactadapter.cpp:319:branches:1,4,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-4.1-26,DT-3,src/composing/analysis/joint/jointfactadapter.cpp:319:literals:1,4,live,NEW,1,A,class 1: into the fix plan
+H-4.1-27,DT-2,src/composing/analysis/voiceleading/textureclassifier.cpp:37:literals:1,4,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-4.1-28,DT-6,src/composing/analysis/voiceleading/textureclassifier.cpp:52:literals:1,4,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-4.1-29,DT-2,-,4,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-4.1-30,DT-5,src/composing/analysis/voiceleading/textureclassifier.h:118:fields:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.1-31,DT-10,src/composing/analysis/voiceleading/textureclassifier.h:175:decls:1,4,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-4.1-32,DT-32,src/composing/analysis/voiceleading/textureclassifier.h:175:decls:1,4,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-4.2-1,DT-21,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:168:functions:1,4,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.2-2,DT-21,src/composing/analysis/voiceleading/voiceleadingprofiles.h:99:fields:1,4,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.2-3,DT-19,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:84:functions:1,4,unreached,F-4.S-1;F-4.2-1,-,covered,as the finding or hit it restates
+H-4.2-4,DT-22,src/composing/analysis/voiceleading/voicelinearview.h:97:fields:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-5,DT-22,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:39:functions:1,4,unreached,F-4.2-2;F-4.S-10;F-4.S-3,-,covered,as the finding or hit it restates
+H-4.2-6,DT-22,src/composing/analysis/voiceleading/voicelinearview.cpp:40:functions:1,4,unreached,F-4.2-3;F-4.S-10,-,covered,as the finding or hit it restates
+H-4.2-7,DT-22,src/composing/analysis/voiceleading/voiceleadingprofiles.h:91:fields:1,4,unreached,F-4.2-4;F-4.S-10,-,covered,as the finding or hit it restates
+H-4.2-8,DT-22,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:119:branches:1,4,unreached,F-4.2-5;F-4.S-10,-,covered,as the finding or hit it restates
+H-4.2-9,DT-22,src/composing/analysis/voiceleading/voiceleadingprofiles.h:105:fields:1,4,unreached,F-4.2-7,-,covered,as the finding or hit it restates
+H-4.2-10,DT-17,src/composing/analysis/voiceleading/voiceleadingprofiles.h:144:decls:1,4,unreached,F-4.2-8,-,covered,as the finding or hit it restates
+H-4.2-11,DT-10,-,4,unreached,F-4.2-6;F-4.S-12,-,covered,as the finding or hit it restates
+H-4.2-12,DT-31,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:211:functions:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-13,DT-2,src/composing/analysis/voiceleading/textureclassifierreference.h:24:literals:2,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-14,DT-2,src/composing/analysis/voiceleading/textureclassifierreference.h:36:literals:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-15,DT-6,src/composing/analysis/voiceleading/voiceleadingprofiles.h:115:fields:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-16,DT-6,src/composing/analysis/voiceleading/voicelinearview.cpp:33:functions:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-17,DT-6,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:199:functions:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-18,DT-29,src/composing/analysis/voiceleading/voiceleadingprofiles.h:80:literals:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-19,DT-30,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:77:branches:1,4,unreached,F-4.2-5,-,covered,as the finding or hit it restates
+H-4.2-20,DT-30,src/composing/analysis/voiceleading/voicelinearview.cpp:40:functions:1,4,unreached,F-4.2-3,-,covered,as the finding or hit it restates
+H-4.2-21,DT-9,src/composing/analysis/voiceleading/textureclassifierreference.h:29:literals:1,4,unreached,F-4.1-3,-,covered,as the finding or hit it restates
+H-4.2-22,DT-27,-,4,unreached,F-4.2-6;F-4.S-12,-,covered,as the finding or hit it restates
+H-4.2-23,DT-32,-,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-24,DT-3,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:176:literals:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-25,DT-3,src/composing/analysis/voiceleading/voiceleadingprofiles.cpp:182:literals:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.2-26,DT-3,src/composing/analysis/voiceleading/textureclassifierreference.h:24:literals:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.C1-1,DT-6,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:61:functions:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.C1-2,DT-21,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:61:functions:1,4,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.C1-3,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:70:functions:1,4,unreached,F-4.C1-1;F-4.1-6;F-4.S-3,-,covered,as the finding or hit it restates
+H-4.C1-4,DT-6,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:70:functions:1,4,unreached,F-4.2-2,-,covered,as the finding or hit it restates
+H-4.C1-5,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:70:functions:1,4,unreached,F-4.C1-7;F-4.1-7;F-4.S-6,-,covered,as the finding or hit it restates
+H-4.C1-6,DT-1,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:78:branches:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.C1-7,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:285:functions:1,4,unreached,F-4.C1-2;F-4.1-6;F-4.S-6,-,covered,as the finding or hit it restates
+H-4.C1-8,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:285:functions:1,4,unreached,F-4.C1-4;F-4.1-7;F-4.S-6,-,covered,as the finding or hit it restates
+H-4.C1-9,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:285:functions:1,4,unreached,F-4.C1-5;F-4.1-7;F-4.S-6,-,covered,as the finding or hit it restates
+H-4.C1-10,DT-17,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:285:functions:1,4,unreached,F-4.C1-8;F-4.S-5,-,covered,as the finding or hit it restates
+H-4.C1-11,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:285:functions:1,4,unreached,F-4.C1-9;F-4.S-7,-,covered,as the finding or hit it restates
+H-4.C1-12,DT-19,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:285:functions:1,4,unreached,F-4.C1-10;F-4.1-13;F-4.1-4;F-4.1-5,-,covered,as the finding or hit it restates
+H-4.C1-13,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:315:literals:1,4,unreached,F-4.C1-3;F-4.S-6,-,covered,as the finding or hit it restates
+H-4.C1-14,DT-6,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:339:literals:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.C1-15,DT-8,src/composing/analysis/engravingbridge/phraseboundaryview.cpp:435:branches:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.C1-16,DT-22,src/composing/analysis/engravingbridge/phraseboundaryview.h:85:literals:1,4,unreached,F-4.C1-6;F-4.1-7;F-4.S-6,-,covered,as the finding or hit it restates
+H-4.C1-17,DT-3,src/composing/analysis/engravingbridge/phraseboundaryview.h:85:literals:1,4,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.C1-18,DT-26,src/composing/analysis/engravingbridge/phraseboundaryview.h:85:literals:1,4,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.C1-19,DT-3,src/composing/analysis/engravingbridge/phraseboundaryview.h:107:literals:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.C1-20,DT-10,src/composing/analysis/engravingbridge/phraseboundaryview.h:114:fields:1,4,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-4.C1-21,DT-3,src/composing/analysis/engravingbridge/phraseboundaryview.h:114:literals:1,4,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-4.C1-22,DT-5,src/composing/analysis/engravingbridge/phraseboundaryview.h:133:fields:1,4,unreached,F-4.C1-8;F-4.1-8,-,covered,as the finding or hit it restates
+H-4.C1-23,DT-9,src/composing/analysis/engravingbridge/phraseboundaryview.h:136:fields:1,4,unreached,F-7.4-2;F-7.S-52,-,covered,as the finding or hit it restates
+H-5.1-1,DT-17,src/composing/analysis/chord/chordsymbolformatter.cpp:43:functions:1,5,live,F-5.1-4;F-5.2-3,-,covered,as the finding or hit it restates
+H-5.1-2,DT-31,src/composing/analysis/chord/chordsymbolformatter.cpp:43:functions:1,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.1-3,DT-3,src/composing/analysis/chord/chordsymbolformatter.cpp:46:literals:1,5,live,F-5.1-10,-,covered,as the finding or hit it restates
+H-5.1-4,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:62:branches:1,5,live,F-5.1-1,-,covered,as the finding or hit it restates
+H-5.1-5,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:85:functions:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.1-6,DT-23,src/composing/analysis/chord/chordsymbolformatter.cpp:108:branches:2,5,live,F-5.2-9,-,covered,as the finding or hit it restates
+H-5.1-7,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:133:branches:1,5,live,F-5.1-2,-,covered,as the finding or hit it restates
+H-5.1-8,DT-1,src/composing/analysis/chord/chordsymbolformatter.cpp:133:branches:1,5,live,F-5.1-2,-,covered,as the finding or hit it restates
+H-5.1-9,DT-1,src/composing/analysis/chord/chordsymbolformatter.cpp:140:branches:1,5,live,F-5.1-1,-,covered,as the finding or hit it restates
+H-5.1-10,DT-2,src/composing/analysis/chord/chordsymbolformatter.cpp:144:literals:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.1-11,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:176:branches:1,5,live,F-5.1-1,-,covered,as the finding or hit it restates
+H-5.1-12,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:187:branches:1,5,live,F-5.1-3,-,covered,as the finding or hit it restates
+H-5.1-13,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:203:branches:1,5,legacy-only,F-5.1-6,-,covered,as the finding or hit it restates
+H-5.1-14,DT-30,src/composing/analysis/chord/chordsymbolformatter.cpp:216:branches:1,5,live,F-5.1-4,-,covered,as the finding or hit it restates
+H-5.1-15,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:231:branches:1,5,legacy-only,F-5.1-7,-,covered,as the finding or hit it restates
+H-5.1-16,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:308:branches:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.1-17,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:372:branches:1,5,legacy-only,F-5.1-5,-,covered,as the finding or hit it restates
+H-5.1-18,DT-17,src/composing/analysis/chord/chordsymbolformatter.cpp:455:functions:1,5,live,F-5.1-4;F-5.2-3,-,covered,as the finding or hit it restates
+H-5.1-19,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:455:functions:1,5,live,F-5.1-9,-,covered,as the finding or hit it restates
+H-5.1-20,DT-3,src/composing/analysis/chord/chordsymbolformatter.cpp:457:literals:1,5,live,F-5.1-10,-,covered,as the finding or hit it restates
+H-5.1-21,DT-29,src/composing/analysis/chord/chordsymbolformatter.cpp:473:branches:1,5,live,F-5.1-8;F-5.2-1,-,covered,as the finding or hit it restates
+H-5.1-22,DT-6,src/composing/analysis/chord/chordsymbolformatter.cpp:486:functions:1,5,live,F-5.1-11,-,covered,as the finding or hit it restates
+H-5.1-23,DT-6,src/composing/analysis/chord/chordsymbolformatter.cpp:620:functions:1,5,live,F-5.2-2,-,covered,as the finding or hit it restates
+H-5.1-24,DT-3,src/composing/analysis/chord/chordsymbolformatter.cpp:627:literals:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.1-25,DT-22,src/composing/analysis/chord/chordanalyzer.h:821:fields:1,5,live,F-5.1-15,-,covered,as the finding or hit it restates
+H-5.1-26,DT-26,src/composing/analysis/chord/chordanalyzer.h:821:fields:1,5,legacy-only,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-5.1-27,DT-19,src/composing/analysis/chord/chordanalyzer.h:821:fields:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.1-28,DT-22,src/composing/analysis/chord/chordanalyzer.h:829:decls:1,5,live,F-5.1-12,-,covered,as the finding or hit it restates
+H-5.1-29,DT-17,src/composing/analysis/chord/chordanalyzer.h:845:fields:1,5,live,F-5.1-4,-,covered,as the finding or hit it restates
+H-5.1-30,DT-22,src/composing/analysis/chord/chordanalyzer.h:846:fields:1,5,live,F-5.1-13,-,covered,as the finding or hit it restates
+H-5.1-31,DT-22,-,5,live,NEW,1,A,class 1: into the fix plan
+H-5.1-32,DT-31,-,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.1-33,DT-27,-,5,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-5.1-34,DT-32,-,5,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-5.2-1,DT-6,src/composing/analysis/chord/chordsymbolformatter.cpp:827:functions:1,5,live,F-5.2-1;F-5.1-8;F-5.1-11,-,covered,as the finding or hit it restates
+H-5.2-2,DT-6,src/composing/analysis/function/functionromannumeral.cpp:28:functions:1,5,unreached,F-5.2-15,-,covered,as the finding or hit it restates
+H-5.2-3,DT-6,src/composing/analysis/function/functionromannumeral.h:82:fields:1,5,unreached,F-5.2-16,-,covered,as the finding or hit it restates
+H-5.2-4,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:727:functions:1,5,live,F-5.2-3;F-5.1-4,-,covered,as the finding or hit it restates
+H-5.2-5,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:773:branches:1,5,live,F-5.2-2,-,covered,as the finding or hit it restates
+H-5.2-6,DT-22,src/notation/internal/notationcomposingbridge.cpp:884:branches:1,5,live,F-5.2-6,-,covered,as the finding or hit it restates
+H-5.2-7,DT-22,src/composing/analysis/chord/chordsymbolformatter.cpp:929:branches:1,5,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-5.2-8,DT-22,src/composing/analyzed_section.h:128:fields:1,5,live,NEW,4,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-5.2-9,DT-30,src/composing/analysis/chord/chordsymbolformatter.cpp:888:branches:1,5,live,F-5.2-3;F-5.1-4,-,covered,as the finding or hit it restates
+H-5.2-10,DT-27,src/composing/analysis/chord/chordsymbolformatter.cpp:888:branches:1,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.2-11,DT-27,src/composing/analysis/chord/chordsymbolformatter.cpp:909:branches:1,5,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-5.2-12,DT-27,src/composing/analyzed_section.h:115:fields:1,5,live,F-5.2-13,-,covered,as the finding or hit it restates
+H-5.2-13,DT-27,src/notation/internal/notationcomposingbridge.cpp:818:unit:1,5,live,F-5.2-17,-,covered,as the finding or hit it restates
+H-5.2-14,DT-27,-,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.2-15,DT-29,src/notation/internal/notationcomposingbridge.cpp:899:branches:1,5,live,F-5.2-5,-,covered,as the finding or hit it restates
+H-5.2-16,DT-29,src/composing/analyzed_section.h:115:fields:1,5,live,F-5.2-14,-,covered,as the finding or hit it restates
+H-5.2-17,DT-21,src/composing/analyzed_section.h:115:fields:1,5,live,F-5.2-14,-,covered,as the finding or hit it restates
+H-5.2-18,DT-17,src/composing/analysis/chord/chordsymbolformatter.cpp:1017:literals:1,5,live,F-5.2-7,-,covered,as the finding or hit it restates
+H-5.2-19,DT-17,src/composing/analysis/chord/chordsymbolformatter.cpp:1026:branches:1,5,live,F-5.2-8,-,covered,as the finding or hit it restates
+H-5.2-20,DT-17,src/notation/internal/notationcomposingbridge.cpp:922:branches:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.2-21,DT-17,src/notation/internal/notationcomposingbridgehelpers.cpp:90:branches:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.2-22,DT-23,src/composing/analysis/chord/chordsymbolformatter.cpp:721:branches:1,5,live,F-5.2-9,-,covered,as the finding or hit it restates
+H-5.2-23,DT-3,src/composing/analysis/chord/chordsymbolformatter.cpp:788:literals:1,5,legacy-only,F-5.1-10,-,covered,as the finding or hit it restates
+H-5.2-24,DT-3,src/composing/analysis/chord/chordsymbolformatter.cpp:840:literals:1,5,live,F-5.1-10;F-5.2-10,-,covered,as the finding or hit it restates
+H-5.2-25,DT-3,src/composing/analysis/key/keymodeformatting.cpp:37:literals:1,5,live,F-5.2-11,-,covered,as the finding or hit it restates
+H-5.2-26,DT-3,src/composing/analysis/function/tonicizationlabeler.cpp:60:literals:1,5,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-5.2-27,DT-3,-,5,live,NEW,1,A,class 1: into the fix plan
+H-5.2-28,DT-10,-,5,live,F-5.2-4;F-5.2-3,-,covered,as the finding or hit it restates
+H-5.2-29,DT-31,-,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.2-30,DT-31,src/composing/analysis/function/functionromannumeral.h:90:decls:1,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.2-31,DT-31,src/composing/analysis/function/tonicizationlabeler.h:131:fields:1,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.2-32,DT-28,src/composing/analyzed_section.h:128:fields:1,5,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-5.2-33,DT-8,-,5,live,NEW,1,A,class 1: into the fix plan
+H-5.2-34,DT-8,-,5,live,NEW,1,A,class 1: into the fix plan
+H-5.2-35,DT-19,src/composing/analysis/key/keymodeanalyzer.h:216:decls:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.2-36,DT-2,src/notation/internal/notationcomposingbridge.cpp:900:literals:1,5,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-5.2-37,DT-5,src/composing/analysis/function/functionromannumeral.h:67:fields:1,5,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-5.2-38,DT-5,src/composing/analysis/function/functionromannumeral.h:69:fields:1,5,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-5.2-39,DT-5,src/composing/analysis/function/functionromannumeral.h:70:fields:1,5,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-5.2-40,DT-5,src/composing/analysis/function/functionromannumeral.h:71:fields:1,5,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-5.2-41,DT-5,src/composing/analysis/function/functionromannumeral.h:77:fields:1,5,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-5.2-42,DT-5,-,5,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-5.2-43,DT-26,-,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.2-44,DT-12,-,5,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-5.2-45,DT-32,-,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.2-46,DT-32,-,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.2-47,DT-32,-,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.2-48,DT-32,-,5,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-5.3-1,DT-6,src/notation/internal/notationimplodebridge.cpp:76:unit:1,5,live,F-5.3-2,-,covered,as the finding or hit it restates
+H-5.3-2,DT-12,src/notation/internal/notationimplodebridge.cpp:76:unit:1,5,live,F-5.3-3,-,covered,as the finding or hit it restates
+H-5.3-3,DT-16,src/notation/internal/notationimplodebridge.cpp:76:unit:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.3-4,DT-21,src/notation/internal/notationimplodebridge.cpp:76:unit:1,5,live,F-5.3-1,-,covered,as the finding or hit it restates
+H-5.3-5,DT-2,src/notation/internal/notationimplodebridge.cpp:94:literals:1,5,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-5.3-6,DT-31,src/notation/internal/notationimplodebridge.cpp:94:literals:1,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.3-7,DT-3,src/notation/internal/notationimplodebridge.cpp:94:literals:2,5,live,NEW,1,A,class 1: into the fix plan
+H-5.3-8,DT-27,src/notation/internal/notationimplodebridge.cpp:107:unit:1,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.3-9,DT-22,src/notation/internal/notationimplodebridge.cpp:107:unit:1,5,live,F-5.3-5,-,covered,as the finding or hit it restates
+H-5.3-10,DT-1,src/notation/internal/notationimplodebridge.cpp:120:branches:1,5,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-5.3-11,DT-8,src/notation/internal/notationimplodebridge.cpp:120:branches:1,5,live,F-6.2-3,-,covered,as the finding or hit it restates
+H-5.3-12,DT-6,src/notation/internal/notationimplodebridge.cpp:154:unit:1,5,live,F-5.3-7,-,covered,as the finding or hit it restates
+H-5.3-13,DT-6,src/notation/internal/notationimplodebridge.cpp:154:unit:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.3-14,DT-27,src/notation/internal/notationimplodebridge.cpp:154:unit:1,5,live,F-5.3-6,-,covered,as the finding or hit it restates
+H-5.3-15,DT-9,src/notation/internal/notationimplodebridge.cpp:209:branches:1,5,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-5.3-16,DT-31,src/notation/internal/notationimplodebridge.cpp:304:unit:1,5,live,F-5.3-14,-,covered,as the finding or hit it restates
+H-5.3-17,DT-4,src/notation/internal/notationimplodebridge.cpp:304:unit:1,5,live,F-5.3-14,-,covered,as the finding or hit it restates
+H-5.3-18,DT-6,src/notation/internal/notationimplodebridge.cpp:331:unit:1,5,live,F-5.3-8,-,covered,as the finding or hit it restates
+H-5.3-19,DT-23,src/notation/internal/notationimplodebridge.cpp:331:unit:1,5,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-5.3-20,DT-22,src/notation/internal/notationimplodebridge.cpp:359:branches:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.3-21,DT-23,src/notation/internal/notationimplodebridge.cpp:1423:branches:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.3-22,DT-27,src/notation/internal/notationimplodebridge.h:33:unit:1,5,live,F-5.3-4,-,covered,as the finding or hit it restates
+H-5.3-23,DT-6,src/notation/internal/notationinteraction.cpp:8256:unit:1,5,unreached,F-5.3-9,-,covered,as the finding or hit it restates
+H-5.3-24,DT-26,src/notation/internal/notationinteraction.cpp:8256:unit:1,5,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-5.3-25,DT-27,src/notation/internal/notationinteraction.cpp:8256:unit:1,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.3-26,DT-12,src/notation/internal/notationinteraction.cpp:8256:unit:1,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.3-27,DT-22,src/notation/internal/notationinteraction.cpp:8256:unit:1,5,live,F-5.3-12,-,covered,as the finding or hit it restates
+H-5.3-28,DT-22,src/notation/internal/notationinteraction.cpp:8321:branches:1,5,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-5.3-29,DT-6,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:55:unit:1,5,live,F-5.3-9;F-5.1-8;F-5.1-11;F-5.2-1,-,covered,as the finding or hit it restates
+H-5.3-30,DT-22,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:55:unit:1,5,live,F-5.3-10;F-5.1-15,-,covered,as the finding or hit it restates
+H-5.3-31,DT-22,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:55:unit:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.3-32,DT-27,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:55:unit:1,5,live,F-5.3-13,-,covered,as the finding or hit it restates
+H-5.3-33,DT-17,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:55:unit:1,5,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-5.3-34,DT-22,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:93:branches:1,5,live,F-5.1-4;F-5.2-3,-,covered,as the finding or hit it restates
+H-5.3-35,DT-21,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:160:branches:1,5,live,F-5.3-11,-,covered,as the finding or hit it restates
+H-5.3-36,DT-4,-,5,live,F-5.3-8,-,covered,as the finding or hit it restates
+H-5.3-37,DT-6,-,5,live,NEW,1,A,class 1: into the fix plan
+H-5.3-38,DT-19,-,5,live,NEW,1,A,class 1: into the fix plan
+H-5.C1-1,DT-19,src/composing/analysis/chord/chordvoicing.cpp:23:crosslayer:1,5,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-5.C1-2,DT-6,src/composing/analysis/chord/chordvoicing.cpp:33:functions:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.C1-3,DT-30,src/composing/analysis/chord/chordvoicing.cpp:116:branches:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.C1-4,DT-9,src/composing/analysis/chord/chordvoicing.cpp:182:branches:1,5,live,F-5.C1-1,-,covered,as the finding or hit it restates
+H-5.C1-5,DT-22,src/composing/analysis/chord/chordvoicing.cpp:221:literals:1,5,live,F-5.C1-3,-,covered,as the finding or hit it restates
+H-5.C1-6,DT-3,src/notation/internal/notationcomposingbridge.cpp:1040:literals:1,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.C1-7,DT-16,src/notation/internal/notationimplodebridge.cpp:627:branches:1,5,live,F-5.C1-4,-,covered,as the finding or hit it restates
+H-5.C1-8,DT-6,src/notation/internal/notationimplodebridge.cpp:676:branches:1,5,live,F-5.C1-5;F-5.3-14,-,covered,as the finding or hit it restates
+H-5.C1-9,DT-22,src/notation/internal/notationimplodebridge.cpp:715:branches:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.C1-10,DT-4,src/notation/internal/notationimplodebridge.cpp:757:branches:1,5,live,F-5.3-8,-,covered,as the finding or hit it restates
+H-5.C1-11,DT-3,src/notation/internal/notationimplodebridge.cpp:846:literals:1,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.C1-12,DT-3,src/notation/internal/notationimplodebridge.cpp:852:literals:1,5,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-5.C1-13,DT-6,src/notation/internal/notationimplodebridge.cpp:880:branches:1,5,live,F-5.3-7,-,covered,as the finding or hit it restates
+H-5.C1-14,DT-16,src/notation/internal/notationimplodebridge.cpp:895:branches:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.C1-15,DT-6,src/notation/internal/notationimplodebridge.cpp:949:literals:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.C1-16,DT-1,src/notation/internal/notationimplodebridge.cpp:970:branches:1,5,live,F-5.C1-6,-,covered,as the finding or hit it restates
+H-5.C1-17,DT-6,src/notation/internal/notationimplodebridge.cpp:1001:branches:1,5,live,F-5.C1-7,-,covered,as the finding or hit it restates
+H-5.C1-18,DT-9,src/notation/internal/notationimplodebridge.cpp:1169:branches:1,5,live,F-5.1-4;F-5.2-4,-,covered,as the finding or hit it restates
+H-5.C1-19,DT-31,src/notation/internal/notationimplodebridge.cpp:1169:branches:1,5,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-5.C1-20,DT-6,src/notation/internal/notationimplodebridge.cpp:1230:branches:1,5,live,F-5.C1-9,-,covered,as the finding or hit it restates
+H-5.C1-21,DT-23,src/notation/internal/notationimplodebridge.cpp:1245:literals:1,5,live,F-5.C1-2,-,covered,as the finding or hit it restates
+H-5.C1-22,DT-3,src/notation/internal/notationimplodebridge.cpp:1265:literals:1,5,live,NEW,1,A,class 1: into the fix plan
+H-5.C1-23,DT-1,src/notation/internal/notationimplodebridge.cpp:1282:branches:1,5,live,F-5.C1-10,-,covered,as the finding or hit it restates
+H-5.C1-24,DT-6,src/notation/internal/notationimplodebridge.cpp:1317:branches:1,5,live,F-5.C1-8;F-5.3-2,-,covered,as the finding or hit it restates
+H-5.C1-25,DT-30,-,5,live,F-5.1-4,-,covered,as the finding or hit it restates
+H-6.1-1,DT-27,src/composing/analysis/joint/jointnotationproducer.cpp:32:functions:1,6,live,F-6.1-1,-,covered,as the finding or hit it restates
+H-6.1-2,DT-31,src/composing/analysis/joint/jointnotationproducer.cpp:32:functions:1,6,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-6.1-3,DT-23,src/composing/analysis/joint/jointnotationproducer.cpp:32:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.1-4,DT-6,src/composing/analysis/joint/jointnotationproducer.cpp:32:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.1-5,DT-3,src/composing/analysis/joint/jointnotationproducer.cpp:57:literals:1,6,live,F-7.5-3,-,covered,as the finding or hit it restates
+H-6.1-6,DT-27,src/composing/analysis/joint/jointnotationproducer.cpp:77:functions:1,6,unreached,F-6.1-2,-,covered,as the finding or hit it restates
+H-6.1-7,DT-6,src/composing/analysis/joint/jointnotationproducer.cpp:77:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.1-8,DT-26,src/composing/analysis/param/paramoverride.cpp:98:functions:1,6,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-6.1-9,DT-3,src/composing/analysis/param/paramoverride.cpp:107:functions:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.1-10,DT-10,src/composing/analysis/param/paramoverride.cpp:185:functions:1,6,legacy-only,F-6.1-3,-,covered,as the finding or hit it restates
+H-6.1-11,DT-3,src/composing/analysis/param/paramoverride.cpp:232:functions:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.1-12,DT-3,src/composing/analysis/param/paramoverride.cpp:369:literals:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.1-13,DT-27,-,6,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-6.1-14,DT-6,src/composing/analysis/vocabulary/harmonicvocabulary.cpp:188:functions:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.1-15,DT-1,src/composing/analysis/vocabulary/harmonicvocabulary.cpp:196:branches:8,6,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-6.1-16,DT-27,src/composing/analysis/vocabulary/harmonicvocabulary.h:350:decls:1,6,unreached,F-6.1-4,-,covered,as the finding or hit it restates
+H-6.1-17,DT-26,src/composing/analysis/vocabulary/harmonicvocabulary.h:350:decls:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.1-18,DT-32,-,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.1-19,DT-3,-,6,live,NEW,1,A,class 1: into the fix plan
+H-6.1-20,DT-6,src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:487:branches:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-1,DT-22,src/composing/composingconfiguration.cpp:764:functions:1,6,legacy-only,F-6.2-1;F-6.3-2,-,covered,as the finding or hit it restates
+H-6.2-2,DT-17,src/composing/composingconfiguration.cpp:858:functions:1,6,live,F-6.2-1;F-6.3-2,-,covered,as the finding or hit it restates
+H-6.2-3,DT-17,src/composing/composingconfiguration.cpp:363:functions:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.2-4,DT-17,src/composing/composingconfiguration.cpp:515:functions:1,6,unreached,F-6.2-2;F-6.3-1;F-6.4-2,-,covered,as the finding or hit it restates
+H-6.2-5,DT-17,src/composing/composingconfiguration.cpp:537:functions:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.2-6,DT-8,src/composing/composingconfiguration.cpp:158:literals:1,6,live,F-6.2-3,-,covered,as the finding or hit it restates
+H-6.2-7,DT-23,src/composing/composingconfiguration.cpp:431:functions:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.2-8,DT-31,src/composing/composingconfiguration.cpp:894:branches:1,6,live,F-6.2-5,-,covered,as the finding or hit it restates
+H-6.2-9,DT-3,src/composing/composingconfiguration.cpp:158:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-10,DT-3,src/composing/composingconfiguration.cpp:163:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-11,DT-3,src/composing/composingconfiguration.cpp:168:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-12,DT-3,src/composing/composingconfiguration.cpp:87:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-13,DT-3,src/composing/composingconfiguration.cpp:87:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-14,DT-3,src/composing/composingconfiguration.cpp:87:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-15,DT-3,src/composing/composingconfiguration.cpp:594:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-16,DT-3,src/composing/composingconfiguration.cpp:87:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-17,DT-3,src/composing/composingconfiguration.cpp:27:crosslayer:1,6,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-6.2-18,DT-3,src/composing/composingconfiguration.cpp:889:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.2-19,DT-12,-,6,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-6.2-20,DT-26,src/composing/composingconfiguration.cpp:764:functions:1,6,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-6.3-1,DT-26,src/composing/composingconfiguration.h:24:crosslayer:1,6,none,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-6.3-2,DT-5,src/composing/composingconfiguration.h:41:decls:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.3-3,DT-5,src/composing/composingconfiguration.h:77:decls:1,6,unreached,F-6.3-1;F-6.2-2;F-6.4-2,-,covered,as the finding or hit it restates
+H-6.3-4,DT-8,src/composing/composingconfiguration.h:85:decls:1,6,live,F-6.2-3,-,covered,as the finding or hit it restates
+H-6.3-5,DT-22,src/composing/composingconfiguration.h:139:decls:1,6,legacy-only,F-6.3-2;F-6.2-1,-,covered,as the finding or hit it restates
+H-6.3-6,DT-5,src/composing/composingconfiguration.h:139:decls:1,6,live,F-6.3-2;F-6.2-1,-,covered,as the finding or hit it restates
+H-6.3-7,DT-26,src/composing/composingconfiguration.h:139:decls:1,6,legacy-only,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-6.4-1,DT-17,src/composing/icomposinganalysisconfiguration.h:53:decls:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.4-2,DT-17,src/composing/icomposinganalysisconfiguration.h:103:decls:1,6,unreached,F-6.4-2;F-6.2-2;F-6.3-1,-,covered,as the finding or hit it restates
+H-6.4-3,DT-26,src/composing/icomposinganalysisconfiguration.h:110:decls:1,6,legacy-only,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-6.4-4,DT-8,src/composing/icomposinganalysisconfiguration.h:117:decls:1,6,live,F-6.2-3,-,covered,as the finding or hit it restates
+H-6.4-5,DT-19,src/composing/icomposinganalysisconfiguration.h:117:decls:1,6,live,F-6.4-1,-,covered,as the finding or hit it restates
+H-6.4-6,DT-22,src/composing/icomposinganalysisconfiguration.h:170:decls:1,6,legacy-only,F-6.2-1;F-6.3-2,-,covered,as the finding or hit it restates
+H-6.4-7,DT-31,src/composing/icomposinganalysisconfiguration.h:265:decls:1,6,live,F-6.2-5,-,covered,as the finding or hit it restates
+H-6.4-8,DT-3,src/composing/intonation/just_intonation.h:63:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.4-9,DT-2,src/composing/intonation/just_intonation.h:66:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.4-10,DT-2,src/composing/intonation/just_intonation.h:74:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.4-11,DT-9,src/composing/intonation/just_intonation.h:82:branches:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.4-12,DT-6,src/composing/intonation/just_intonation.h:82:branches:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.4-13,DT-2,src/composing/intonation/just_intonation.h:101:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.4-14,DT-1,src/composing/intonation/just_intonation.h:105:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.4-15,DT-2,src/composing/intonation/just_intonation.h:105:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.4-16,DT-2,src/composing/intonation/just_intonation.h:109:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.4-17,DT-2,src/composing/intonation/kirnberger.h:72:literals:1,6,live,NEW,NOT-ADJUDICABLE,H,"not adjudicable from the code: a citation or data check, listed for the fix plan"
+H-6.4-18,DT-9,src/composing/intonation/tuning_system.h:170:decls:1,6,live,F-6.4-4,-,covered,as the finding or hit it restates
+H-6.4-19,DT-10,src/composing/intonation/tuning_system.h:170:decls:1,6,live,F-6.4-3;F-6.5-5,-,covered,as the finding or hit it restates
+H-6.4-20,DT-17,src/composing/intonation/tuning_system.h:189:functions:1,6,live,F-6.4-5;F-6.5-4,-,covered,as the finding or hit it restates
+H-6.4-21,DT-10,-,6,live,F-6.5-3,-,covered,as the finding or hit it restates
+H-6.4-22,DT-17,-,6,live,F-6.5-4,-,covered,as the finding or hit it restates
+H-6.4-23,DT-17,-,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.4-24,DT-12,-,6,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-6.5-1,DT-6,src/composing/intonation/werckmeister.h:57:functions:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-2,DT-17,src/notation/internal/notationinteraction.cpp:8822:unit:1,6,live,F-6.5-1,-,covered,as the finding or hit it restates
+H-6.5-3,DT-3,src/notation/internal/notationtuningbridge.cpp:87:branches:1,6,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-6.5-4,DT-23,src/notation/internal/notationtuningbridge.cpp:89:branches:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.5-5,DT-6,src/notation/internal/notationtuningbridge.cpp:170:unit:1,6,live,F-6.5-6,-,covered,as the finding or hit it restates
+H-6.5-6,DT-2,src/notation/internal/notationtuningbridge.cpp:184:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.5-7,DT-22,src/notation/internal/notationtuningbridge.cpp:209:branches:1,6,live,F-6.5-4,-,covered,as the finding or hit it restates
+H-6.5-8,DT-22,src/notation/internal/notationtuningbridge.cpp:479:unit:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-9,DT-22,src/notation/internal/notationtuningbridge.cpp:496:branches:1,6,live,F-6.5-3,-,covered,as the finding or hit it restates
+H-6.5-10,DT-27,src/notation/internal/notationtuningbridge.cpp:512:unit:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.5-11,DT-12,src/notation/internal/notationtuningbridge.cpp:512:unit:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.5-12,DT-22,src/notation/internal/notationtuningbridge.cpp:533:unit:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-13,DT-3,src/notation/internal/notationtuningbridge.cpp:569:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-14,DT-6,src/notation/internal/notationtuningbridge.cpp:602:branches:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-15,DT-6,src/notation/internal/notationtuningbridge.cpp:646:branches:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-16,DT-3,src/notation/internal/notationtuningbridge.cpp:667:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-17,DT-23,src/notation/internal/notationtuningbridge.cpp:780:branches:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.5-18,DT-29,src/notation/internal/notationtuningbridge.cpp:813:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.5-19,DT-22,src/notation/internal/notationtuningbridge.cpp:852:branches:1,6,live,F-6.5-4,-,covered,as the finding or hit it restates
+H-6.5-20,DT-31,src/notation/internal/notationtuningbridge.cpp:871:branches:1,6,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-6.5-21,DT-17,src/notation/internal/notationtuningbridge.cpp:883:branches:1,6,live,F-6.5-4,-,covered,as the finding or hit it restates
+H-6.5-22,DT-22,src/notation/internal/notationtuningbridge.cpp:993:branches:1,6,live,F-6.5-3,-,covered,as the finding or hit it restates
+H-6.5-23,DT-6,src/notation/internal/notationtuningbridge.cpp:997:branches:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.5-24,DT-6,src/notation/internal/notationtuningbridge.cpp:1080:branches:1,6,live,F-6.5-2,-,covered,as the finding or hit it restates
+H-6.5-25,DT-22,src/notation/internal/notationtuningbridge.cpp:1080:branches:1,6,live,F-6.5-2,-,covered,as the finding or hit it restates
+H-6.5-26,DT-22,src/notation/internal/notationtuningbridge.cpp:1123:branches:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-27,DT-2,src/notation/internal/notationtuningbridge.cpp:1147:literals:1,6,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-6.5-28,DT-22,src/notation/internal/notationtuningbridge.cpp:1187:branches:1,6,live,NEW,1,A,class 1: into the fix plan
+H-6.5-29,DT-26,src/notation/internal/notationanalysisinternal.h:102:unit:1,6,legacy-only,NEW,1,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-6.5-30,DT-21,src/notation/internal/notationcomposingbridge.cpp:83:literals:1,6,legacy-only,F-6.5-7,-,covered,as the finding or hit it restates
+H-6.5-31,DT-21,src/notation/internal/notationcomposingbridge.cpp:1040:literals:1,6,live,F-6.5-8,-,covered,as the finding or hit it restates
+H-6.5-32,DT-26,src/preferences/qml/MuseScore/Preferences/composingpreferencesmodel.h:40:unit:1,6,legacy-only,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-6.5-33,DT-12,-,6,live,F-6.5-9,-,covered,as the finding or hit it restates
+H-6.5-34,DT-12,-,6,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-6.C1-1,DT-2,src/composing/analysis/voiceleading/textureclassifierreference.h:29:literals:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.C1-2,DT-2,src/composing/analysis/voiceleading/textureclassifierreference.h:36:literals:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.C1-3,DT-30,src/composing/analysis/voiceleading/textureclassifier.cpp:46:functions:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.C1-4,DT-22,src/composing/analysis/voiceleading/textureclassifier.cpp:46:functions:1,6,unreached,NEW,NOT-ADJUDICABLE,H,"not adjudicable from the code: a citation or data check, listed for the fix plan"
+H-6.C1-5,DT-6,src/composing/analysis/voiceleading/textureclassifier.cpp:55:literals:1,6,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-6.C1-6,DT-3,src/composing/analysis/voiceleading/textureclassifier.cpp:52:literals:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.C1-7,DT-9,src/composing/analysis/voiceleading/textureclassifier.cpp:65:functions:1,6,unreached,F-7.S-77,-,covered,as the finding or hit it restates
+H-6.C1-8,DT-22,src/composing/analysis/voiceleading/textureclassifier.cpp:172:branches:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.C1-9,DT-22,src/composing/analysis/voiceleading/textureclassifier.cpp:216:branches:1,6,unreached,F-6.C1-2,-,covered,as the finding or hit it restates
+H-6.C1-10,DT-28,src/composing/analysis/voiceleading/textureclassifier.h:111:fields:1,6,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-6.C1-11,DT-17,src/composing/analysis/voiceleading/textureclassifier.h:118:fields:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.C1-12,DT-5,src/composing/analysis/voiceleading/textureclassifier.h:118:fields:1,6,unreached,NEW,NOT-ADJUDICABLE,H,"not adjudicable from the code: a citation or data check, listed for the fix plan"
+H-6.C1-13,DT-29,src/composing/analysis/voiceleading/textureclassifier.h:136:fields:1,6,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-6.C1-14,DT-31,src/composing/analysis/voiceleading/textureclassifierreference.h:24:literals:2,6,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-6.C1-15,DT-3,src/composing/analysis/voiceleading/textureclassifierreference.h:24:literals:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-6.C1-16,DT-17,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:160:branches:1,6,unreached,F-6.5-1,-,covered,as the finding or hit it restates
+H-6.C1-17,DT-17,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:160:branches:1,6,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-6.C1-18,DT-6,src/notationscene/qml/MuseScore/NotationScene/notationcontextmenumodel.cpp:164:branches:1,6,unreached,NEW,1,C2,class 6: no production caller; owed before wiring
+H-7.1-1,DT-26,src/composing/analysis/chord/keycollectionprobe.h:90:fields:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-2,DT-31,src/composing/analysis/chord/keycollectionprobe.h:90:fields:1,7,live,F-7.1-1,-,covered,as the finding or hit it restates
+H-7.1-3,DT-26,src/composing/analysis/chord/keycollectionprobe.h:93:fields:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-4,DT-9,src/composing/analysis/chord/keycollectionprobe.h:112:fields:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-5,DT-6,src/composing/analysis/chord/keycollectionprobe.h:112:fields:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-6,DT-27,src/composing/analysis/chord/keycollectionprobe.h:121:fields:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.1-7,DT-23,src/composing/analysis/chord/keycollectionprobe.h:150:decls:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-8,DT-25,src/composing/analysis/chord/keycollectionprobe.cpp:32:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-9,DT-23,src/composing/analysis/joint/jointdecoder.cpp:894:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-10,DT-3,src/composing/analysis/joint/jointdecoder.cpp:925:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-11,DT-3,src/composing/analysis/joint/jointdecoder.h:172:fields:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-12,DT-22,src/composing/analysis/joint/jointrender.cpp:34:functions:1,7,live,F-7.1-2,-,covered,as the finding or hit it restates
+H-7.1-13,DT-30,src/composing/analysis/joint/jointrender.cpp:34:functions:1,7,live,F-7.1-3,-,covered,as the finding or hit it restates
+H-7.1-14,DT-30,src/composing/analysis/joint/jointrender.cpp:34:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-15,DT-32,src/composing/analysis/chord/chordanalyzer.h:587:fields:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.1-16,DT-31,src/composing/analysis/chord/chorddiagnose.cpp:23:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.1-17,DT-27,src/composing/analysis/chord/chorddiagnose.cpp:23:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.1-18,DT-3,src/composing/analysis/types/analysistypes.h:444:functions:1,7,live,F-7.1-5;F-7.1-4,-,covered,as the finding or hit it restates
+H-7.1-19,DT-2,src/composing/analysis/types/analysistypes.h:448:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.1-20,DT-6,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.1-21,DT-27,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.1-22,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.1-23,DT-4,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-1,DT-22,tools/compare_omnibook.py:54:functions:1,7,live,F-7.10-4,-,covered,as the finding or hit it restates
+H-7.10-2,DT-8,tools/compare_omnibook.py:147:functions:1,7,live,NEW,6,C2,class 6: no production caller; owed before wiring
+H-7.10-3,DT-16,tools/compare_omnibook.py:151:functions:1,7,live,F-7.10-5,-,covered,as the finding or hit it restates
+H-7.10-4,DT-22,tools/compare_omnibook.py:205:branches:1,7,live,F-7.10-5,-,covered,as the finding or hit it restates
+H-7.10-5,DT-9,tools/compare_omnibook.py:222:functions:1,7,live,F-7.10-2,-,covered,as the finding or hit it restates
+H-7.10-6,DT-5,-,7,live,NEW,6,C2,class 6: no production caller; owed before wiring
+H-7.10-7,DT-23,tools/compare_omnibook.py:279:branches:1,7,live,F-7.10-1,-,covered,as the finding or hit it restates
+H-7.10-8,DT-15,tools/compare_omnibook.py:297:branches:1,7,live,F-7.10-6,-,covered,as the finding or hit it restates
+H-7.10-9,DT-22,tools/compare_omnibook.py:303:branches:1,7,live,F-7.10-6,-,covered,as the finding or hit it restates
+H-7.10-10,DT-22,tools/compare_omnibook.py:311:branches:1,7,live,F-7.10-3,-,covered,as the finding or hit it restates
+H-7.10-11,DT-3,tools/compare_omnibook.py:377:literals:1,7,live,NEW,6,C2,class 6: no production caller; owed before wiring
+H-7.10-12,DT-3,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-13,DT-22,tools/compare_rn.py:155:functions:1,7,live,F-7.10-7,-,covered,as the finding or hit it restates
+H-7.10-14,DT-6,tools/compare_rn.py:164:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-15,DT-22,tools/compare_rn.py:196:branches:1,7,live,F-7.10-18,-,covered,as the finding or hit it restates
+H-7.10-16,DT-2,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-17,DT-31,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.10-18,DT-1,tools/compare_rn.py:290:branches:1,7,live,F-7.10-15,-,covered,as the finding or hit it restates
+H-7.10-19,DT-22,tools/compare_rn.py:290:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.10-20,DT-1,-,7,live,F-7.12-8,-,covered,as the finding or hit it restates
+H-7.10-21,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.10-22,DT-3,tools/compare_rn.py:314:literals:1,7,live,F-7.12-7,-,covered,as the finding or hit it restates
+H-7.10-23,DT-31,tools/compare_rn.py:375:branches:1,7,live,F-7.10-16,-,covered,as the finding or hit it restates
+H-7.10-24,DT-6,tools/compare_rn.py:382:functions:1,7,live,F-7.7-7;F-7.12-9;F-7.13-7,-,covered,as the finding or hit it restates
+H-7.10-25,DT-22,tools/compare_rn.py:394:branches:1,7,live,F-7.10-17,-,covered,as the finding or hit it restates
+H-7.10-26,DT-22,tools/compare_rn.py:414:branches:1,7,live,F-7.10-12,-,covered,as the finding or hit it restates
+H-7.10-27,DT-23,tools/compare_rn.py:458:branches:1,7,live,F-7.10-9;F-7.11-5,-,covered,as the finding or hit it restates
+H-7.10-28,DT-22,tools/compare_rn.py:459:branches:1,7,live,F-7.10-9,-,covered,as the finding or hit it restates
+H-7.10-29,DT-22,tools/compare_rn.py:480:branches:1,7,live,F-7.10-8,-,covered,as the finding or hit it restates
+H-7.10-30,DT-9,tools/compare_rn.py:489:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-31,DT-31,tools/compare_rn.py:525:fields:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.10-32,DT-15,tools/compare_rn.py:565:functions:1,7,live,F-7.10-11,-,covered,as the finding or hit it restates
+H-7.10-33,DT-22,tools/compare_rn.py:565:functions:1,7,live,F-7.10-11,-,covered,as the finding or hit it restates
+H-7.10-34,DT-17,tools/compare_rn.py:583:branches:1,7,live,F-7.10-10,-,covered,as the finding or hit it restates
+H-7.10-35,DT-23,tools/compare_rn.py:586:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-36,DT-29,tools/compare_rn.py:617:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-37,DT-23,tools/compare_rn.py:640:branches:1,7,live,F-7.10-22,-,covered,as the finding or hit it restates
+H-7.10-38,DT-6,tools/compare_rn.py:647:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-39,DT-22,tools/compare_rn.py:648:branches:1,7,live,F-7.10-21,-,covered,as the finding or hit it restates
+H-7.10-40,DT-22,tools/compare_rn.py:665:branches:1,7,live,F-7.10-22,-,covered,as the finding or hit it restates
+H-7.10-41,DT-6,tools/compare_rn.py:725:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-42,DT-22,tools/compare_rn.py:725:functions:1,7,live,F-7.10-20,-,covered,as the finding or hit it restates
+H-7.10-43,DT-15,tools/compare_rn.py:758:branches:1,7,live,F-7.10-19,-,covered,as the finding or hit it restates
+H-7.10-44,DT-22,tools/compare_rn.py:762:branches:1,7,live,F-7.10-19,-,covered,as the finding or hit it restates
+H-7.10-45,DT-6,tools/compare_rn.py:815:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-46,DT-23,tools/compare_rn.py:837:branches:1,7,live,F-7.10-22,-,covered,as the finding or hit it restates
+H-7.10-47,DT-17,tools/compare_rn.py:858:functions:1,7,live,F-7.10-23;F-7.10-24,-,covered,as the finding or hit it restates
+H-7.10-48,DT-31,tools/compare_rn.py:858:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.10-49,DT-17,tools/compare_rn.py:920:functions:1,7,live,F-7.10-25,-,covered,as the finding or hit it restates
+H-7.10-50,DT-9,tools/compare_rn.py:939:functions:1,7,live,F-7.10-13,-,covered,as the finding or hit it restates
+H-7.10-51,DT-17,tools/compare_rn.py:1054:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.10-52,DT-22,tools/compare_rn.py:1057:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-1,DT-22,tools/conformal_check.py:27:crosslayer:1,7,live,F-7.7-5,-,covered,as the finding or hit it restates
+H-7.11-2,DT-8,tools/conformal_check.py:32:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-3,DT-22,tools/conformal_check.py:32:literals:1,7,live,F-7.S-64,-,covered,as the finding or hit it restates
+H-7.11-4,DT-6,tools/conformal_check.py:36:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-5,DT-1,tools/conformal_check.py:86:branches:1,7,live,F-7.11-10,-,covered,as the finding or hit it restates
+H-7.11-6,DT-3,tools/conformal_check.py:94:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-7,DT-22,tools/conformal_check.py:101:functions:1,7,live,F-7.11-11,-,covered,as the finding or hit it restates
+H-7.11-8,DT-15,tools/conformal_check.py:101:functions:1,7,live,F-7.11-12,-,covered,as the finding or hit it restates
+H-7.11-9,DT-3,tools/conformal_check.py:112:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-10,DT-22,tools/conformal_check.py:113:branches:1,7,live,F-7.11-10,-,covered,as the finding or hit it restates
+H-7.11-11,DT-2,tools/conformal_check.py:133:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-12,DT-3,tools/conformal_check.py:142:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-13,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.11-14,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.11-15,DT-3,tools/dcml_parser.py:31:literals:1,7,live,F-7.16-8,-,covered,as the finding or hit it restates
+H-7.11-16,DT-29,tools/dcml_parser.py:31:literals:1,7,live,F-7.S-50,-,covered,as the finding or hit it restates
+H-7.11-17,DT-8,tools/dcml_parser.py:37:fields:1,7,live,F-7.11-8,-,covered,as the finding or hit it restates
+H-7.11-18,DT-17,tools/dcml_parser.py:42:fields:1,7,live,F-7.11-6,-,covered,as the finding or hit it restates
+H-7.11-19,DT-32,tools/dcml_parser.py:60:fields:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.11-20,DT-17,tools/dcml_parser.py:74:fields:1,7,live,F-7.S-49,-,covered,as the finding or hit it restates
+H-7.11-21,DT-23,tools/dcml_parser.py:103:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-22,DT-22,tools/dcml_parser.py:112:functions:1,7,live,F-7.11-1;F-7.S-27,-,covered,as the finding or hit it restates
+H-7.11-23,DT-30,tools/dcml_parser.py:134:branches:1,7,live,F-7.11-5,-,covered,as the finding or hit it restates
+H-7.11-24,DT-22,tools/dcml_parser.py:185:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-25,DT-22,tools/dcml_parser.py:238:branches:1,7,live,F-7.11-2;F-7.S-2;F-7.16-7,-,covered,as the finding or hit it restates
+H-7.11-26,DT-3,tools/dcml_parser.py:290:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-27,DT-6,tools/dcml_parser.py:334:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-28,DT-23,tools/dcml_parser.py:343:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-29,DT-6,tools/dcml_parser.py:367:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-30,DT-23,tools/dcml_parser.py:380:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-31,DT-23,tools/dcml_parser.py:389:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-32,DT-22,tools/dcml_parser.py:445:branches:1,7,live,F-7.11-9,-,covered,as the finding or hit it restates
+H-7.11-33,DT-6,tools/dcml_parser.py:502:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-34,DT-1,tools/dcml_parser.py:523:branches:1,7,live,NEW,7,G,class 7: a verdict correction only
+H-7.11-35,DT-1,tools/dcml_parser.py:524:branches:1,7,live,NEW,7,G,class 7: a verdict correction only
+H-7.11-36,DT-1,tools/dcml_parser.py:529:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-37,DT-23,tools/dcml_parser.py:534:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-38,DT-17,tools/dcml_parser.py:536:branches:1,7,live,F-7.11-3;F-7.S-3;F-7.S-32,-,covered,as the finding or hit it restates
+H-7.11-39,DT-22,tools/dcml_parser.py:551:branches:1,7,live,F-7.S-4,-,covered,as the finding or hit it restates
+H-7.11-40,DT-22,tools/dcml_parser.py:562:branches:1,7,live,F-7.11-4;F-7.S-6,-,covered,as the finding or hit it restates
+H-7.11-41,DT-31,tools/dcml_parser.py:562:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.11-42,DT-22,tools/dcml_parser.py:566:branches:1,7,live,F-7.11-5;F-7.11-2;F-7.S-2,-,covered,as the finding or hit it restates
+H-7.11-43,DT-22,tools/dcml_parser.py:566:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-44,DT-23,tools/dcml_parser.py:613:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-45,DT-22,tools/dcml_parser.py:621:branches:1,7,live,F-7.11-7;F-7.S-10;F-7.13-11,-,covered,as the finding or hit it restates
+H-7.11-46,DT-23,tools/dcml_parser.py:623:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-47,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.11-48,DT-23,tools/dcml_parser.py:672:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-49,DT-31,tools/dcml_parser.py:715:functions:1,7,live,F-7.2-9;F-7.7-6;F-7.14-9;F-7.18-1,-,covered,as the finding or hit it restates
+H-7.11-50,DT-3,tools/inject_m21_rn.py:34:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.11-51,DT-12,-,7,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.11-52,DT-9,tools/inject_m21_rn.py:77:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.11-53,DT-1,tools/inject_m21_rn.py:140:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.11-54,DT-23,tools/inject_m21_rn.py:146:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.11-55,DT-12,tools/inject_m21_rn.py:168:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.11-56,DT-2,tools/corpus_registry.json:1:file:1,7,unreached,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.12-1,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.12-2,DT-9,tools/measure_fanout.py:109:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-3,DT-3,tools/measure_fanout.py:110:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-4,DT-6,tools/measure_fanout.py:147:io:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-5,DT-2,tools/measure_fanout.py:161:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-6,DT-10,tools/measure_fanout.py:203:io:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-7,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.12-8,DT-31,tools/measure_joint_probe.py:125:functions:1,7,live,F-7.12-2,-,covered,as the finding or hit it restates
+H-7.12-9,DT-22,tools/measure_joint_probe.py:133:branches:1,7,live,F-7.12-2,-,covered,as the finding or hit it restates
+H-7.12-10,DT-23,tools/measure_joint_probe.py:172:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-11,DT-17,tools/measure_joint_probe.py:177:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-12,DT-22,tools/measure_joint_probe.py:185:branches:1,7,live,F-7.12-1;F-7.11-4;F-7.S-6,-,covered,as the finding or hit it restates
+H-7.12-13,DT-17,tools/measure_joint_probe.py:211:functions:1,7,live,F-7.12-6;F-7.8-2,-,covered,as the finding or hit it restates
+H-7.12-14,DT-9,tools/measure_joint_probe.py:290:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-15,DT-1,tools/measure_joint_probe.py:311:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-16,DT-22,tools/measure_joint_probe.py:322:branches:1,7,live,F-7.12-5,-,covered,as the finding or hit it restates
+H-7.12-17,DT-17,tools/measure_joint_probe.py:376:functions:1,7,live,F-7.12-3,-,covered,as the finding or hit it restates
+H-7.12-18,DT-2,tools/measure_joint_probe.py:466:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-19,DT-2,tools/measure_joint_probe.py:508:branches:1,7,live,F-7.12-4,-,covered,as the finding or hit it restates
+H-7.12-20,DT-2,tools/mode_grading_adjudication_probe.py:69:crosslayer:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-21,DT-3,tools/mode_grading_adjudication_probe.py:93:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-22,DT-6,tools/mode_grading_adjudication_probe.py:103:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-23,DT-31,tools/mode_grading_adjudication_probe.py:114:functions:1,7,live,F-7.12-8,-,covered,as the finding or hit it restates
+H-7.12-24,DT-31,tools/mode_grading_adjudication_probe.py:119:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.12-25,DT-6,tools/mode_grading_adjudication_probe.py:132:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-26,DT-31,tools/mode_grading_adjudication_probe.py:141:functions:1,7,live,F-7.12-9,-,covered,as the finding or hit it restates
+H-7.12-27,DT-6,tools/mode_grading_adjudication_probe.py:154:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-28,DT-15,tools/mode_grading_adjudication_probe.py:181:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-29,DT-22,tools/mode_grading_adjudication_probe.py:186:branches:1,7,live,F-7.12-11,-,covered,as the finding or hit it restates
+H-7.12-30,DT-23,tools/mode_grading_adjudication_probe.py:229:branches:1,7,live,F-7.12-12,-,covered,as the finding or hit it restates
+H-7.12-31,DT-22,tools/mode_grading_adjudication_probe.py:275:functions:1,7,live,F-7.12-10,-,covered,as the finding or hit it restates
+H-7.12-32,DT-22,tools/mode_grading_adjudication_probe.py:275:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-33,DT-17,tools/mode_grading_adjudication_probe.py:279:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.12-34,DT-2,tools/mode_grading_adjudication_probe.py:351:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.13-1,DT-2,tools/music21_batch.py:530:functions:1,7,live,F-7.13-1,-,covered,as the finding or hit it restates
+H-7.13-2,DT-12,tools/music21_batch.py:551:branches:1,7,live,F-7.13-1,-,covered,as the finding or hit it restates
+H-7.13-3,DT-10,tools/music21_batch.py:551:branches:1,7,live,F-7.13-1,-,covered,as the finding or hit it restates
+H-7.13-4,DT-10,tools/music21_batch.py:453:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.13-5,DT-23,tools/music21_batch.py:207:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.13-6,DT-1,tools/music21_batch.py:167:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.13-7,DT-3,tools/music21_batch.py:79:literals:1,7,live,F-7.16-8,-,covered,as the finding or hit it restates
+H-7.13-8,DT-6,tools/music21_batch.py:131:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.13-9,DT-3,tools/music21_batch.py:301:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.13-10,DT-25,tools/music21_batch.py:530:functions:1,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.13-11,DT-12,-,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.13-12,DT-9,tools/oracle_root_metric.py:255:functions:1,7,live,F-7.13-2;F-7.S-1;F-7.17-3,-,covered,as the finding or hit it restates
+H-7.13-13,DT-22,tools/oracle_root_metric.py:290:branches:1,7,live,F-7.13-3;F-7.S-13;F-7.17-1,-,covered,as the finding or hit it restates
+H-7.13-14,DT-17,tools/oracle_root_metric.py:293:branches:1,7,live,F-7.13-4;F-7.17-6,-,covered,as the finding or hit it restates
+H-7.13-15,DT-15,tools/oracle_root_metric.py:318:branches:1,7,live,F-7.13-5;F-7.13-6;F-7.17-8,-,covered,as the finding or hit it restates
+H-7.13-16,DT-23,tools/oracle_root_metric.py:170:branches:1,7,live,F-7.13-6,-,covered,as the finding or hit it restates
+H-7.13-17,DT-6,tools/oracle_root_metric.py:87:crosslayer:1,7,live,F-7.13-7,-,covered,as the finding or hit it restates
+H-7.13-18,DT-22,tools/oracle_root_metric.py:226:branches:1,7,live,F-7.13-8;F-7.17-10,-,covered,as the finding or hit it restates
+H-7.13-19,DT-17,tools/oracle_root_metric.py:369:functions:1,7,live,F-7.13-9,-,covered,as the finding or hit it restates
+H-7.13-20,DT-22,tools/oracle_root_metric.py:88:crosslayer:1,7,live,F-7.13-11,-,covered,as the finding or hit it restates
+H-7.13-21,DT-17,tools/oracle_root_metric.py:88:crosslayer:1,7,live,F-7.11-5;F-7.S-28,-,covered,as the finding or hit it restates
+H-7.13-22,DT-1,tools/oracle_root_metric.py:204:branches:1,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.13-23,DT-23,tools/oracle_root_metric.py:369:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.13-24,DT-4,tools/oracle_root_metric.py:412:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.13-25,DT-32,-,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.13-26,DT-27,tools/param_manifest.json:1:file:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.13-27,DT-2,tools/param_manifest.json:1:file:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.13-28,DT-24,tools/open_items_split_check.py:310:io:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.13-29,DT-10,tools/open_items_split_check.py:147:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.13-30,DT-23,tools/open_items_split_check.py:184:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.13-31,DT-6,tools/open_items_split_check.py:279:io:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.14-1,DT-22,tools/robust_stop_diff.py:96:functions:1,7,live,F-7.14-1;F-7.14-2,-,covered,as the finding or hit it restates
+H-7.14-2,DT-6,tools/robust_stop_diff.py:102:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-3,DT-31,tools/robust_stop_diff.py:295:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.14-4,DT-10,tools/robust_stop_diff.py:218:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-5,DT-23,tools/robust_stop_diff.py:163:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-6,DT-22,tools/robust_stop_diff.py:246:branches:1,7,live,F-7.14-4,-,covered,as the finding or hit it restates
+H-7.14-7,DT-22,tools/robust_stop_diff.py:247:branches:1,7,live,F-7.14-5,-,covered,as the finding or hit it restates
+H-7.14-8,DT-17,tools/robust_stop_diff.py:226:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-9,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.14-10,DT-3,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-11,DT-2,tools/robust_stop_restamp.py:83:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-12,DT-24,tools/robust_stop_restamp.py:114:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-13,DT-4,tools/robust_stop_restamp.py:163:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-14,DT-22,tools/robust_stop_restamp.py:41:functions:1,7,live,F-7.2-6;F-7.S-20,-,covered,as the finding or hit it restates
+H-7.14-15,DT-3,tools/run_bach_preset.py:79:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-16,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.14-17,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.14-18,DT-23,tools/run_bach_preset.py:131:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-19,DT-10,tools/run_bach_preset.py:264:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-20,DT-15,tools/run_bach_preset.py:603:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-21,DT-17,tools/run_bach_preset.py:613:io:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-22,DT-2,tools/run_bach_preset.py:350:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-23,DT-22,tools/run_bach_preset.py:496:io:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-24,DT-17,tools/run_bach_preset.py:534:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-25,DT-6,tools/run_validation.py:60:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-26,DT-3,tools/run_validation.py:121:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-27,DT-22,tools/run_validation.py:60:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-28,DT-6,tools/run_validation.py:274:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-29,DT-9,tools/run_validation.py:274:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-30,DT-9,tools/run_validation.py:274:functions:1,7,live,F-7.14-6,-,covered,as the finding or hit it restates
+H-7.14-31,DT-22,tools/run_validation.py:274:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-32,DT-15,tools/run_validation.py:468:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-33,DT-24,tools/run_validation.py:534:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-34,DT-23,tools/run_validation.py:213:branches:1,7,live,F-7.14-10,-,covered,as the finding or hit it restates
+H-7.14-35,DT-1,tools/run_validation.py:243:branches:1,7,live,F-7.14-11,-,covered,as the finding or hit it restates
+H-7.14-36,DT-10,tools/score_census_registry.json:1:file:1,7,unreached,F-7.14-12,-,covered,as the finding or hit it restates
+H-7.14-37,DT-2,tools/snapshot_sources_manifest.json:1:file:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.14-38,DT-6,tools/snapshot_sources_manifest.json:1:file:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.15-1,DT-1,tools/stage5_fit_driver.py:188:branches:1,7,live,F-7.15-1,-,covered,as the finding or hit it restates
+H-7.15-2,DT-2,tools/stage5_fit_driver.py:278:functions:1,7,live,NEW,6,C2,class 6: no production caller; owed before wiring
+H-7.15-3,DT-2,tools/stage5_fit_driver.py:342:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.15-4,DT-2,tools/stage5_fit_driver.py:620:literals:1,7,live,NEW,6,C2,class 6: no production caller; owed before wiring
+H-7.15-5,DT-3,tools/stage5_fit_driver.py:69:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.15-6,DT-3,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.15-7,DT-6,tools/stage5_fit_driver.py:293:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.15-8,DT-6,tools/stage5_fit_driver.py:621:io:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.15-9,DT-6,tools/status_archive_sweep_check.py:86:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.15-10,DT-9,tools/stage5_fit_driver.py:200:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.15-11,DT-10,tools/stage5_fit_driver.py:69:literals:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.15-12,DT-10,tools/test_batch_analyze_regressions.py:46:functions:1,7,live,NEW,6,C2,class 6: no production caller; owed before wiring
+H-7.15-13,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.15-14,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.15-15,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.15-16,DT-15,tools/stage5_fit_driver.py:278:functions:1,7,live,F-7.2-5;F-7.S-12,-,covered,as the finding or hit it restates
+H-7.15-17,DT-15,tools/stage5_fit_driver.py:293:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.15-18,DT-17,tools/stage5_fit_driver.py:469:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.15-19,DT-17,tools/stage5_fit_driver.py:469:branches:1,7,live,NEW,4,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.15-20,DT-17,tools/stage5_fit_driver.py:278:functions:1,7,live,F-7.15-5;F-7.2-6,-,covered,as the finding or hit it restates
+H-7.15-21,DT-22,tools/stage5_fit_driver.py:208:functions:1,7,live,F-7.15-1;F-7.S-21;F-7.S-25,-,covered,as the finding or hit it restates
+H-7.15-22,DT-22,tools/stage5_fit_driver.py:234:functions:1,7,live,F-7.15-2;F-7.S-21;F-7.S-25,-,covered,as the finding or hit it restates
+H-7.15-23,DT-22,tools/stage5_fit_driver.py:552:branches:1,7,live,F-7.15-2,-,covered,as the finding or hit it restates
+H-7.15-24,DT-22,tools/stage5_fit_driver.py:329:branches:1,7,live,F-7.15-3,-,covered,as the finding or hit it restates
+H-7.15-25,DT-22,tools/stage5_fit_driver.py:654:branches:1,7,live,F-7.15-3,-,covered,as the finding or hit it restates
+H-7.15-26,DT-22,tools/stage5_fit_driver.py:278:functions:1,7,live,F-7.15-4,-,covered,as the finding or hit it restates
+H-7.15-27,DT-22,tools/stage5_fit_driver.py:481:functions:1,7,live,NEW,NOT-ADJUDICABLE,H,"not adjudicable from the code: a citation or data check, listed for the fix plan"
+H-7.15-28,DT-22,tools/status_archive_sweep_check.py:94:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.15-29,DT-23,tools/stage5_fit_driver.py:196:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.15-30,DT-23,tools/stage5_fit_driver.py:562:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.15-31,DT-24,tools/stage5_fit_driver.py:568:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.15-32,DT-24,tools/stage5_fit_driver.py:499:io:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.15-33,DT-26,tools/status_archive_sweep_check.py:51:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.15-34,DT-26,tools/stage5_fit_driver.py:69:literals:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.15-35,DT-27,-,7,live,NEW,6,C2,class 6: no production caller; owed before wiring
+H-7.15-36,DT-28,tools/stage5_fit_driver.py:338:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.15-37,DT-31,tools/stage5_fit_driver.py:541:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.15-38,DT-31,tools/status_archive_sweep_check.py:56:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.15-39,DT-31,tools/test_batch_analyze_regressions.py:69:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.16-1,DT-1,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.16-2,DT-3,tools/tests/test_cross_language_constants.py:40:crosslayer:1,7,live,F-7.16-8,-,covered,as the finding or hit it restates
+H-7.16-3,DT-26,-,7,live,F-7.16-8,-,covered,as the finding or hit it restates
+H-7.16-4,DT-22,tools/tests/test_dcml_parser_figbass_pedal.py:86:functions:1,7,live,F-7.16-7,-,covered,as the finding or hit it restates
+H-7.16-5,DT-17,tools/tests/test_dcml_parser_figbass_pedal.py:123:functions:1,7,live,F-7.S-49,-,covered,as the finding or hit it restates
+H-7.16-6,DT-28,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.16-7,DT-31,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.16-8,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.16-9,DT-22,tools/tests/test_metric_primitives_l0l1.py:140:functions:1,7,live,F-7.16-4,-,covered,as the finding or hit it restates
+H-7.16-10,DT-31,tools/tests/test_metric_primitives_l0l1.py:173:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.16-11,DT-31,tools/tests/test_metric_primitives_l0l1.py:183:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.16-12,DT-31,tools/tests/test_metric_primitives_l0l1.py:193:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.16-13,DT-15,tools/tests/test_metric_primitives_l0l1.py:201:functions:1,7,live,F-7.16-1,-,covered,as the finding or hit it restates
+H-7.16-14,DT-31,tools/tests/test_metric_primitives_l0l1.py:201:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.16-15,DT-28,tools/tests/test_metric_primitives_l0l1.py:187:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.16-16,DT-22,tools/tests/test_metric_primitives_l0l1.py:331:functions:1,7,live,F-7.16-3,-,covered,as the finding or hit it restates
+H-7.16-17,DT-9,tools/tests/test_metric_primitives_l0l1.py:324:functions:1,7,live,F-7.16-4,-,covered,as the finding or hit it restates
+H-7.16-18,DT-15,tools/tests/test_metric_primitives_l0l1.py:375:functions:1,7,live,F-7.16-2;F-7.10-17,-,covered,as the finding or hit it restates
+H-7.16-19,DT-31,tools/tests/test_metric_primitives_l0l1.py:470:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.16-20,DT-1,tools/tests/test_metric_primitives_l0l1.py:483:functions:1,7,live,F-7.16-5;F-7.10-15,-,covered,as the finding or hit it restates
+H-7.16-21,DT-6,tools/tests/test_metric_primitives_l0l1.py:452:io:1,7,live,F-7.16-10,-,covered,as the finding or hit it restates
+H-7.17-1,DT-22,tools/tests/test_metric_scripts.py:93:functions:1,7,live,F-7.17-1;F-7.9-1;F-7.10-11;F-7.13-3,-,covered,as the finding or hit it restates
+H-7.17-2,DT-31,tools/tests/test_metric_scripts.py:146:functions:1,7,live,F-7.9-6,-,covered,as the finding or hit it restates
+H-7.17-3,DT-22,tools/tests/test_metric_scripts.py:142:functions:1,7,live,F-7.17-4;F-7.9-2;F-7.10-7;F-7.10-8;F-7.10-18,-,covered,as the finding or hit it restates
+H-7.17-4,DT-22,tools/tests/test_metric_scripts.py:177:functions:1,7,live,F-7.17-2;F-7.7-10;F-7.9-4;F-7.S-1,-,covered,as the finding or hit it restates
+H-7.17-5,DT-23,tools/tests/test_metric_scripts.py:183:functions:1,7,live,F-7.9-5,-,covered,as the finding or hit it restates
+H-7.17-6,DT-15,tools/tests/test_metric_scripts.py:186:functions:1,7,live,F-7.17-8;F-7.9-8;F-7.13-5,-,covered,as the finding or hit it restates
+H-7.17-7,DT-17,tools/tests/test_metric_scripts.py:190:functions:1,7,live,F-7.17-5;F-7.9-3;F-7.10-10;F-7.13-4,-,covered,as the finding or hit it restates
+H-7.17-8,DT-22,tools/tests/test_metric_scripts.py:308:functions:1,7,live,F-7.17-7;F-7.10-9,-,covered,as the finding or hit it restates
+H-7.17-9,DT-31,tools/tests/test_metric_scripts.py:321:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.17-10,DT-23,tools/tests/test_metric_scripts.py:389:functions:1,7,live,F-7.17-7,-,covered,as the finding or hit it restates
+H-7.17-11,DT-12,tools/tests/test_metric_scripts.py:494:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.17-12,DT-3,tools/tests/test_metric_scripts.py:639:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.17-13,DT-26,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.17-14,DT-9,tools/tests/test_oracle_root_metric.py:75:functions:1,7,live,F-7.17-3;F-7.13-2,-,covered,as the finding or hit it restates
+H-7.17-15,DT-15,tools/tests/test_oracle_root_metric.py:127:functions:1,7,live,F-7.17-10;F-7.13-8,-,covered,as the finding or hit it restates
+H-7.17-16,DT-31,tools/tests/test_oracle_root_metric.py:133:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.17-17,DT-17,tools/tests/test_oracle_root_metric.py:152:functions:1,7,live,F-7.17-6;F-7.13-4,-,covered,as the finding or hit it restates
+H-7.17-18,DT-6,tools/tests/test_oracle_root_metric.py:189:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.17-19,DT-5,tools/tests/test_oracle_root_metric.py:217:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.17-20,DT-3,tools/tests/test_snapshot_sources.py:50:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.17-21,DT-2,tools/tests/test_snapshot_sources.py:70:functions:1,7,live,F-7.17-9,-,covered,as the finding or hit it restates
+H-7.17-22,DT-10,tools/tests/test_snapshot_sources.py:70:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-1,DT-22,tools/theta_fit.py:33:crosslayer:1,7,live,F-7.18-2,-,covered,as the finding or hit it restates
+H-7.18-2,DT-22,tools/theta_fit.py:34:crosslayer:1,7,live,F-7.18-3,-,covered,as the finding or hit it restates
+H-7.18-3,DT-22,tools/theta_fit.py:35:crosslayer:1,7,live,F-7.18-1,-,covered,as the finding or hit it restates
+H-7.18-4,DT-6,tools/theta_fit.py:35:crosslayer:1,7,live,F-7.18-1,-,covered,as the finding or hit it restates
+H-7.18-5,DT-3,tools/theta_fit.py:48:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-6,DT-17,tools/theta_fit.py:55:functions:1,7,live,F-7.18-10,-,covered,as the finding or hit it restates
+H-7.18-7,DT-6,tools/theta_fit.py:69:functions:1,7,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-7.18-8,DT-9,tools/theta_fit.py:85:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-9,DT-2,tools/theta_fit.py:89:io:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-10,DT-23,tools/theta_fit.py:96:branches:1,7,live,F-7.18-5,-,covered,as the finding or hit it restates
+H-7.18-11,DT-23,tools/theta_fit.py:112:branches:1,7,live,F-7.S-2;F-7.11-2;F-7.11-5,-,covered,as the finding or hit it restates
+H-7.18-12,DT-1,tools/theta_fit.py:126:branches:1,7,live,F-7.18-2,-,covered,as the finding or hit it restates
+H-7.18-13,DT-6,tools/theta_fit.py:134:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-14,DT-1,tools/theta_fit.py:163:branches:1,7,live,F-7.18-7,-,covered,as the finding or hit it restates
+H-7.18-15,DT-23,tools/theta_fit.py:178:branches:1,7,live,F-7.18-4,-,covered,as the finding or hit it restates
+H-7.18-16,DT-6,tools/theta_fit.py:190:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-17,DT-31,tools/theta_fit.py:200:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.18-18,DT-10,tools/theta_fit.py:209:functions:1,7,live,F-7.18-11,-,covered,as the finding or hit it restates
+H-7.18-19,DT-10,tools/theta_fit.py:213:branches:1,7,live,F-7.18-11,-,covered,as the finding or hit it restates
+H-7.18-20,DT-22,tools/theta_fit.py:218:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-21,DT-17,tools/theta_fit.py:218:functions:1,7,live,F-7.18-8,-,covered,as the finding or hit it restates
+H-7.18-22,DT-17,tools/theta_fit.py:218:functions:1,7,live,F-7.18-6,-,covered,as the finding or hit it restates
+H-7.18-23,DT-2,tools/theta_fit.py:218:functions:1,7,live,F-7.18-1;F-7.11-5;F-7.S-2,-,covered,as the finding or hit it restates
+H-7.18-24,DT-29,tools/theta_fit.py:247:functions:1,7,live,F-7.18-7,-,covered,as the finding or hit it restates
+H-7.18-25,DT-9,tools/theta_fit.py:257:branches:1,7,live,F-7.18-7,-,covered,as the finding or hit it restates
+H-7.18-26,DT-15,tools/theta_fit.py:259:branches:1,7,live,F-7.18-4,-,covered,as the finding or hit it restates
+H-7.18-27,DT-17,tools/theta_fit.py:288:functions:1,7,live,F-7.18-9,-,covered,as the finding or hit it restates
+H-7.18-28,DT-17,tools/theta_fit.py:288:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-29,DT-25,tools/theta_fit.py:288:functions:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.18-30,DT-2,tools/theta_fit.py:312:literals:1,7,live,NEW,5,W,"withdrawn: self-check 7.18 (1): the override fires only on Commit, where rounding changes nothing; disagreement withdrawn too"
+H-7.18-31,DT-1,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-32,DT-17,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.18-33,DT-15,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-1,DT-6,tools/a8_rebaseline_measure.py:68:crosslayer:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-2,DT-6,tools/a8_rebaseline_measure.py:69:crosslayer:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-3,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-4,DT-31,tools/a8_rebaseline_measure.py:262:branches:1,7,live,NEW,1,W,withdrawn: self-check 7.2 (a): the test checks exactly what the hit says it does not
+H-7.2-5,DT-9,tools/a8_rebaseline_measure.py:132:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-6,DT-15,tools/a8_rebaseline_measure.py:253:branches:1,7,live,F-7.2-5;F-7.S-12,-,covered,as the finding or hit it restates
+H-7.2-7,DT-15,tools/a8_rebaseline_measure.py:430:branches:1,7,live,F-7.2-4,-,covered,as the finding or hit it restates
+H-7.2-8,DT-15,tools/a8_rebaseline_measure.py:455:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-9,DT-15,-,7,live,F-7.14-1;F-7.14-2,-,covered,as the finding or hit it restates
+H-7.2-10,DT-23,tools/a8_rebaseline_measure.py:401:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-11,DT-6,tools/analyze_inversion_errors.py:48:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-12,DT-1,tools/analyze_inversion_errors.py:63:branches:1,7,live,F-7.2-11,-,covered,as the finding or hit it restates
+H-7.2-13,DT-23,tools/analyze_inversion_errors.py:366:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-14,DT-29,tools/analyze_inversion_errors.py:366:branches:1,7,live,F-7.2-10,-,covered,as the finding or hit it restates
+H-7.2-15,DT-23,tools/analyze_inversion_errors.py:164:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-16,DT-23,tools/analyze_inversion_errors.py:145:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-17,DT-23,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-18,DT-15,tools/analyze_inversion_errors.py:193:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-19,DT-9,tools/analyze_inversion_errors.py:280:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-20,DT-10,tools/analyze_inversion_errors.py:316:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-21,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-22,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-23,DT-2,tools/analyze_inversion_errors.py:231:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-24,DT-2,tools/analyze_inversion_errors.py:232:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-25,DT-2,tools/analyze_inversion_errors.py:234:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-26,DT-2,tools/analyze_inversion_errors.py:235:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-27,DT-2,tools/analyze_inversion_errors.py:236:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-28,DT-2,tools/analyze_inversion_errors.py:236:literals:2,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-29,DT-2,tools/analyze_inversion_errors.py:298:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-30,DT-2,tools/analyze_inversion_errors.py:316:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-31,DT-2,tools/analyze_inversion_errors.py:333:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-32,DT-2,tools/analyze_inversion_errors.py:333:literals:2,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-33,DT-32,tools/batch_analyze.cpp:103:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-34,DT-32,tools/batch_analyze.cpp:111:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-35,DT-32,tools/batch_analyze.cpp:117:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-36,DT-32,tools/batch_analyze.cpp:119:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-37,DT-32,tools/batch_analyze.cpp:120:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-38,DT-32,tools/batch_analyze.cpp:121:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-39,DT-6,tools/batch_analyze.cpp:109:crosslayer:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-40,DT-6,tools/batch_analyze.cpp:130:crosslayer:1,7,live,F-7.2-12;F-7.3-1,-,covered,as the finding or hit it restates
+H-7.2-41,DT-22,tools/batch_analyze.cpp:130:crosslayer:1,7,live,F-7.2-12;F-7.3-1,-,covered,as the finding or hit it restates
+H-7.2-42,DT-19,tools/batch_analyze.cpp:130:crosslayer:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.2-43,DT-12,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-44,DT-12,-,7,live,F-7.3-3,-,covered,as the finding or hit it restates
+H-7.2-45,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-46,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-47,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-48,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-49,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-50,DT-27,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-51,DT-27,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-52,DT-27,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.2-53,DT-27,-,7,live,F-7.6-2,-,covered,as the finding or hit it restates
+H-7.2-54,DT-10,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-1,DT-16,tools/batch_analyze.cpp:365:functions:1,7,live,F-7.3-1;F-7.2-12,-,covered,as the finding or hit it restates
+H-7.3-2,DT-6,tools/batch_analyze.cpp:377:functions:1,7,live,F-7.3-1;F-7.2-12,-,covered,as the finding or hit it restates
+H-7.3-3,DT-12,tools/batch_analyze.cpp:377:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-4,DT-12,tools/batch_analyze.cpp:479:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-5,DT-32,tools/batch_analyze.cpp:517:literals:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-6,DT-28,tools/batch_analyze.cpp:560:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-7,DT-31,tools/batch_analyze.cpp:560:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-8,DT-12,tools/batch_analyze.cpp:560:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-9,DT-2,tools/batch_analyze.cpp:660:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-10,DT-3,tools/batch_analyze.cpp:660:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-11,DT-23,tools/batch_analyze.cpp:679:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-12,DT-2,tools/batch_analyze.cpp:712:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-13,DT-1,tools/batch_analyze.cpp:768:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-14,DT-6,tools/batch_analyze.cpp:811:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-15,DT-31,tools/batch_analyze.cpp:842:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-16,DT-3,tools/batch_analyze.cpp:852:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-17,DT-23,tools/batch_analyze.cpp:875:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-18,DT-10,tools/batch_analyze.cpp:936:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-19,DT-6,tools/batch_analyze.cpp:936:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-20,DT-1,tools/batch_analyze.cpp:958:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-21,DT-31,tools/batch_analyze.cpp:958:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-22,DT-32,tools/batch_analyze.cpp:958:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-23,DT-31,tools/batch_analyze.cpp:1076:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-24,DT-32,tools/batch_analyze.cpp:1254:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-25,DT-6,tools/batch_analyze.cpp:1310:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-26,DT-31,tools/batch_analyze.cpp:1360:functions:1,7,live,F-7.6-2,-,covered,as the finding or hit it restates
+H-7.3-27,DT-32,tools/batch_analyze.cpp:1360:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-28,DT-5,tools/batch_analyze.cpp:1381:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-29,DT-3,tools/batch_analyze.cpp:1381:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-30,DT-32,tools/batch_analyze.cpp:1402:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-31,DT-6,tools/batch_analyze.cpp:1544:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-32,DT-6,tools/batch_analyze.cpp:1606:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-33,DT-3,tools/batch_analyze.cpp:1633:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-34,DT-31,tools/batch_analyze.cpp:1689:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-35,DT-27,tools/batch_analyze.cpp:1689:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.3-36,DT-23,tools/batch_analyze.cpp:1707:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-37,DT-23,tools/batch_analyze.cpp:1813:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.3-38,DT-17,tools/batch_analyze.cpp:1920:functions:1,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.3-39,DT-25,tools/batch_analyze.cpp:1920:functions:1,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.3-40,DT-27,tools/batch_analyze.cpp:1920:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-1,DT-22,tools/batch_analyze.cpp:2223:functions:1,7,live,F-7.4-1,-,covered,as the finding or hit it restates
+H-7.4-2,DT-32,tools/batch_analyze.cpp:2223:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-3,DT-23,tools/batch_analyze.cpp:2317:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-4,DT-9,tools/batch_analyze.cpp:2317:branches:1,7,live,NEW,4,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.4-5,DT-27,tools/batch_analyze.cpp:2494:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-6,DT-32,tools/batch_analyze.cpp:2494:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-7,DT-6,tools/batch_analyze.cpp:2526:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-8,DT-8,tools/batch_analyze.cpp:2553:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-9,DT-27,tools/batch_analyze.cpp:2595:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-10,DT-32,tools/batch_analyze.cpp:2595:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-11,DT-3,tools/batch_analyze.cpp:2647:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-12,DT-2,tools/batch_analyze.cpp:2647:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-13,DT-6,tools/batch_analyze.cpp:2697:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-14,DT-32,tools/batch_analyze.cpp:2697:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-15,DT-17,tools/batch_analyze.cpp:2836:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-16,DT-22,tools/batch_analyze.cpp:2997:functions:1,7,live,F-7.4-4,-,covered,as the finding or hit it restates
+H-7.4-17,DT-6,tools/batch_analyze.cpp:3067:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-18,DT-32,tools/batch_analyze.cpp:3077:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-19,DT-32,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-20,DT-27,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-21,DT-8,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-22,DT-28,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-23,DT-9,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-24,DT-6,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-25,DT-9,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-26,DT-6,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-27,DT-10,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-28,DT-31,tools/batch_analyze.cpp:3123:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-29,DT-6,tools/batch_analyze.cpp:3196:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.4-30,DT-31,tools/batch_analyze.cpp:3196:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.4-31,DT-1,tools/batch_analyze.cpp:3221:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.4-32,DT-9,tools/batch_analyze.cpp:3468:branches:1,7,live,F-7.4-2,-,covered,as the finding or hit it restates
+H-7.4-33,DT-9,tools/batch_analyze.cpp:3497:branches:1,7,live,F-7.4-3,-,covered,as the finding or hit it restates
+H-7.5-1,DT-27,tools/batch_analyze.cpp:3744:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-2,DT-32,tools/batch_analyze.cpp:3744:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-3,DT-3,tools/batch_analyze.cpp:3744:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-4,DT-22,tools/batch_analyze.cpp:3811:branches:1,7,live,F-7.5-1,-,covered,as the finding or hit it restates
+H-7.5-5,DT-9,tools/batch_analyze.cpp:3820:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.5-6,DT-2,tools/batch_analyze.cpp:3856:literals:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-7,DT-27,tools/batch_analyze.cpp:3919:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-8,DT-24,tools/batch_analyze.cpp:3919:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-9,DT-6,tools/batch_analyze.cpp:3919:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-10,DT-23,tools/batch_analyze.cpp:3919:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-11,DT-6,tools/batch_analyze.cpp:3930:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-12,DT-23,tools/batch_analyze.cpp:3990:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-13,DT-2,tools/batch_analyze.cpp:3998:literals:1,7,live,NEW,7,G,class 7: a verdict correction only
+H-7.5-14,DT-3,tools/batch_analyze.cpp:3998:literals:1,7,live,F-7.5-3,-,covered,as the finding or hit it restates
+H-7.5-15,DT-6,tools/batch_analyze.cpp:4012:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-16,DT-3,tools/batch_analyze.cpp:4023:literals:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-17,DT-31,tools/batch_analyze.cpp:4023:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-18,DT-24,tools/batch_analyze.cpp:4066:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-19,DT-23,tools/batch_analyze.cpp:4165:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-20,DT-2,tools/batch_analyze.cpp:4172:literals:1,7,live,NEW,7,G,class 7: a verdict correction only
+H-7.5-21,DT-27,tools/batch_analyze.cpp:4247:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-22,DT-24,tools/batch_analyze.cpp:4247:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-23,DT-2,tools/batch_analyze.cpp:4315:literals:1,7,live,NEW,7,G,class 7: a verdict correction only
+H-7.5-24,DT-24,tools/batch_analyze.cpp:4435:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-25,DT-24,tools/batch_analyze.cpp:4500:functions:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-26,DT-2,tools/batch_analyze.cpp:4581:literals:1,7,live,NEW,7,G,class 7: a verdict correction only
+H-7.5-27,DT-31,tools/batch_analyze.cpp:4592:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-28,DT-22,tools/batch_analyze.cpp:4696:functions:1,7,live,F-7.1-2,-,covered,as the finding or hit it restates
+H-7.5-29,DT-22,tools/batch_analyze.cpp:4696:functions:1,7,live,F-7.5-5,-,covered,as the finding or hit it restates
+H-7.5-30,DT-2,tools/batch_analyze.cpp:4696:functions:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.5-31,DT-5,tools/batch_analyze.cpp:4696:functions:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.5-32,DT-22,tools/batch_analyze.cpp:4720:branches:1,7,live,F-7.5-2,-,covered,as the finding or hit it restates
+H-7.5-33,DT-6,tools/batch_analyze.cpp:4723:branches:1,7,live,F-7.5-2,-,covered,as the finding or hit it restates
+H-7.5-34,DT-17,tools/batch_analyze.cpp:4735:branches:1,7,live,F-7.5-4,-,covered,as the finding or hit it restates
+H-7.5-35,DT-3,tools/batch_analyze.cpp:4739:literals:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.5-36,DT-28,tools/batch_analyze.cpp:4766:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.5-37,DT-22,tools/batch_analyze.cpp:4776:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.5-38,DT-23,tools/batch_analyze.cpp:4776:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.5-39,DT-1,tools/batch_analyze.cpp:4804:branches:1,7,live,F-7.5-6,-,covered,as the finding or hit it restates
+H-7.5-40,DT-15,tools/batch_analyze.cpp:4804:branches:1,7,live,F-7.5-6,-,covered,as the finding or hit it restates
+H-7.5-41,DT-22,tools/batch_analyze.cpp:4805:literals:1,7,live,F-7.5-3,-,covered,as the finding or hit it restates
+H-7.6-1,DT-25,tools/batch_analyze.cpp:4946:branches:1,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.6-2,DT-27,tools/batch_analyze.cpp:4960:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-3,DT-12,tools/batch_analyze.cpp:4981:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-4,DT-27,tools/batch_analyze.cpp:5011:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-5,DT-10,tools/batch_analyze.cpp:5020:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-6,DT-32,tools/batch_analyze.cpp:5022:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-7,DT-10,tools/batch_analyze.cpp:5063:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-8,DT-27,tools/batch_analyze.cpp:5155:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-9,DT-27,tools/batch_analyze.cpp:5168:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-10,DT-23,tools/batch_analyze.cpp:5210:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-11,DT-3,tools/batch_analyze.cpp:5252:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-12,DT-3,tools/batch_analyze.cpp:5296:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-13,DT-2,tools/batch_analyze.cpp:5306:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.6-14,DT-3,tools/batch_analyze.cpp:5306:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-15,DT-2,tools/batch_analyze.cpp:5307:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.6-16,DT-31,tools/batch_analyze.cpp:5309:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-17,DT-2,tools/batch_analyze.cpp:5311:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-18,DT-27,tools/batch_analyze.cpp:5314:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-19,DT-31,tools/batch_analyze.cpp:5325:literals:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-20,DT-2,tools/batch_analyze.cpp:5331:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.6-21,DT-2,tools/batch_analyze.cpp:5332:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.6-22,DT-3,tools/batch_analyze.cpp:5353:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-23,DT-23,tools/batch_analyze.cpp:5393:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-24,DT-6,tools/batch_analyze.cpp:5406:branches:1,7,live,F-7.2-12;F-7.3-1,-,covered,as the finding or hit it restates
+H-7.6-25,DT-23,tools/batch_analyze.cpp:5421:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-26,DT-6,tools/batch_analyze.cpp:5425:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-27,DT-27,tools/batch_analyze.cpp:5523:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-28,DT-27,tools/batch_analyze.cpp:5544:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-29,DT-17,tools/batch_analyze.cpp:5607:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-30,DT-27,tools/batch_analyze.cpp:5607:branches:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-31,DT-6,tools/batch_analyze.cpp:5632:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-32,DT-25,tools/batch_analyze.cpp:5726:branches:1,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.6-33,DT-31,tools/c1_reliability.py:51:crosslayer:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-34,DT-10,tools/c1_reliability.py:56:crosslayer:1,7,live,F-7.6-2,-,covered,as the finding or hit it restates
+H-7.6-35,DT-3,tools/c1_reliability.py:65:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-36,DT-10,tools/c1_reliability.py:65:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-37,DT-6,tools/c1_reliability.py:75:functions:1,7,live,F-7.S-62,-,covered,as the finding or hit it restates
+H-7.6-38,DT-17,tools/c1_reliability.py:75:functions:1,7,live,F-7.6-4;F-7.S-61,-,covered,as the finding or hit it restates
+H-7.6-39,DT-8,tools/c1_reliability.py:103:functions:1,7,live,F-7.6-1;F-7.S-61,-,covered,as the finding or hit it restates
+H-7.6-40,DT-22,tools/c1_reliability.py:103:functions:1,7,live,F-7.6-5,-,covered,as the finding or hit it restates
+H-7.6-41,DT-1,tools/c1_reliability.py:112:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.6-42,DT-23,tools/c1_reliability.py:174:branches:1,7,live,F-7.6-4,-,covered,as the finding or hit it restates
+H-7.6-43,DT-32,tools/c1_reliability.py:182:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-44,DT-27,tools/c1_reliability.py:208:io:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.6-45,DT-9,tools/c1_reliability.py:213:branches:1,7,live,F-7.6-2,-,covered,as the finding or hit it restates
+H-7.6-46,DT-15,tools/c1_reliability.py:213:branches:1,7,live,F-7.6-2,-,covered,as the finding or hit it restates
+H-7.6-47,DT-15,tools/c1_reliability.py:216:branches:1,7,live,F-7.10-17;F-7.6-4,-,covered,as the finding or hit it restates
+H-7.6-48,DT-9,tools/c1_reliability.py:219:branches:1,7,live,F-7.6-3,-,covered,as the finding or hit it restates
+H-7.6-49,DT-22,tools/c1_reliability.py:228:functions:1,7,live,F-7.6-1,-,covered,as the finding or hit it restates
+H-7.6-50,DT-9,tools/c1_reliability.py:274:branches:1,7,live,F-7.2-4,-,covered,as the finding or hit it restates
+H-7.6-51,DT-23,tools/c1_reliability.py:307:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-52,DT-22,tools/c1_reliability.py:314:branches:1,7,live,F-7.6-6;F-7.S-50,-,covered,as the finding or hit it restates
+H-7.6-53,DT-9,tools/c1_reliability.py:322:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-54,DT-23,tools/c1_reliability.py:322:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-55,DT-9,tools/c1_reliability.py:330:branches:1,7,live,F-7.6-7,-,covered,as the finding or hit it restates
+H-7.6-56,DT-22,tools/c1_reliability.py:342:functions:1,7,live,F-7.6-8;F-7.S-56,-,covered,as the finding or hit it restates
+H-7.6-57,DT-5,tools/c1_reliability.py:355:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-58,DT-2,tools/bir_false_baseline.json:1:file:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.6-59,DT-9,tools/bir_false_baseline.json:1:file:1,7,live,F-7.6-9,-,covered,as the finding or hit it restates
+H-7.7-1,DT-32,tools/calibration_fit.py:319:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.7-2,DT-31,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.7-3,DT-8,tools/calibration_fit.py:149:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-4,DT-2,tools/calibration_fit.py:175:literals:1,7,live,F-7.7-3,-,covered,as the finding or hit it restates
+H-7.7-5,DT-23,tools/calibration_fit.py:58:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-6,DT-6,tools/calibration_fit.py:66:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-7,DT-23,tools/calibration_fit.py:78:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-8,DT-17,tools/calibration_fit.py:76:branches:1,7,live,F-7.S-19,-,covered,as the finding or hit it restates
+H-7.7-9,DT-1,tools/calibration_fit.py:98:branches:1,7,live,F-7.6-2,-,covered,as the finding or hit it restates
+H-7.7-10,DT-1,tools/calibration_fit.py:109:functions:1,7,live,F-7.11-5;F-7.11-2,-,covered,as the finding or hit it restates
+H-7.7-11,DT-23,tools/calibration_fit.py:136:io:2,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-12,DT-5,tools/calibration_fit.py:149:functions:1,7,live,F-7.7-4,-,covered,as the finding or hit it restates
+H-7.7-13,DT-9,tools/calibration_fit.py:222:functions:1,7,live,F-7.S-61,-,covered,as the finding or hit it restates
+H-7.7-14,DT-22,tools/calibration_fit.py:222:functions:1,7,live,F-7.6-5,-,covered,as the finding or hit it restates
+H-7.7-15,DT-2,tools/calibration_fit.py:222:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-16,DT-10,tools/calibration_fit.py:319:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-17,DT-10,tools/calibration_fit.py:349:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-18,DT-27,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.7-19,DT-31,-,7,live,F-7.7-6,-,covered,as the finding or hit it restates
+H-7.7-20,DT-31,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.7-21,DT-6,tools/cc_eg2_probe.py:52:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-22,DT-17,tools/cc_eg2_probe.py:109:branches:1,7,live,F-7.S-19,-,covered,as the finding or hit it restates
+H-7.7-23,DT-23,tools/cc_eg2_probe.py:172:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-24,DT-1,tools/cc_eg2_probe.py:191:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-25,DT-15,tools/cc_eg2_probe.py:232:branches:1,7,live,F-7.7-8,-,covered,as the finding or hit it restates
+H-7.7-26,DT-6,tools/cc_eg2_probe.py:269:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-27,DT-6,tools/cc_eg2_probe.py:291:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-28,DT-23,tools/cc_eg2_probe.py:339:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-29,DT-22,tools/cc_eg2_probe.py:414:functions:1,7,live,F-7.7-7,-,covered,as the finding or hit it restates
+H-7.7-30,DT-6,tools/cc_oi125_extrapolation_probe.py:48:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-31,DT-2,tools/cc_oi125_extrapolation_probe.py:57:io:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-32,DT-23,tools/cc_oi125_extrapolation_probe.py:59:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-33,DT-3,tools/characterise_bir_false.py:48:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-34,DT-19,tools/characterise_bir_false.py:96:functions:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.7-35,DT-28,tools/characterise_bir_false.py:225:functions:1,7,live,F-7.7-12,-,covered,as the finding or hit it restates
+H-7.7-36,DT-6,tools/characterise_bir_false.py:266:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-37,DT-23,tools/characterise_bir_false.py:283:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.7-38,DT-17,tools/characterise_bir_false.py:385:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-1,DT-1,tools/classify_key_disagreement.py:497:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-2,DT-1,tools/classify_key_disagreement.py:501:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-3,DT-1,tools/classify_key_disagreement.py:149:functions:1,7,live,F-7.8-8,-,covered,as the finding or hit it restates
+H-7.8-4,DT-2,tools/check_parity.py:421:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-5,DT-2,tools/check_parity.py:115:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-6,DT-2,tools/check_parity.py:511:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-7,DT-2,tools/classify_key_disagreement.py:184:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-8,DT-2,tools/classify_key_disagreement.py:146:literals:1,7,live,F-7.8-8,-,covered,as the finding or hit it restates
+H-7.8-9,DT-2,tools/classify_key_disagreement.py:169:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-10,DT-2,tools/classify_key_disagreement.py:640:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-11,DT-2,tools/classify_key_disagreement.py:788:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-12,DT-3,tools/check_parity.py:167:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-13,DT-3,tools/classify_key_disagreement.py:184:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-14,DT-3,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-15,DT-5,tools/classify_key_disagreement.py:233:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-16,DT-6,tools/classify_key_disagreement.py:239:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-17,DT-6,tools/check_parity.py:52:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-18,DT-6,tools/check_parity.py:93:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-19,DT-6,tools/classify_key_disagreement.py:678:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-20,DT-9,tools/classify_key_disagreement.py:391:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-21,DT-9,tools/classify_key_disagreement.py:92:crosslayer:1,7,live,F-7.9-9,-,covered,as the finding or hit it restates
+H-7.8-22,DT-12,-,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.8-23,DT-15,tools/classify_key_disagreement.py:266:branches:1,7,live,F-7.8-6,-,covered,as the finding or hit it restates
+H-7.8-24,DT-17,tools/classify_key_disagreement.py:266:branches:1,7,live,F-7.8-6,-,covered,as the finding or hit it restates
+H-7.8-25,DT-17,tools/classify_key_disagreement.py:688:branches:1,7,live,F-7.8-9,-,covered,as the finding or hit it restates
+H-7.8-26,DT-17,tools/classify_key_disagreement.py:691:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.8-27,DT-17,tools/classify_key_disagreement.py:506:functions:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.8-28,DT-22,tools/classify_key_disagreement.py:94:crosslayer:1,7,live,F-7.8-1,-,covered,as the finding or hit it restates
+H-7.8-29,DT-22,tools/classify_key_disagreement.py:93:crosslayer:1,7,live,F-7.8-2,-,covered,as the finding or hit it restates
+H-7.8-30,DT-22,tools/classify_key_disagreement.py:286:branches:1,7,live,F-7.8-3,-,covered,as the finding or hit it restates
+H-7.8-31,DT-22,tools/classify_key_disagreement.py:284:branches:1,7,live,F-7.8-4,-,covered,as the finding or hit it restates
+H-7.8-32,DT-22,tools/classify_key_disagreement.py:271:branches:1,7,live,F-7.8-5,-,covered,as the finding or hit it restates
+H-7.8-33,DT-22,tools/classify_key_disagreement.py:598:branches:1,7,live,F-7.8-7,-,covered,as the finding or hit it restates
+H-7.8-34,DT-23,tools/classify_key_disagreement.py:519:branches:1,7,live,F-7.8-6,-,covered,as the finding or hit it restates
+H-7.8-35,DT-31,tools/classify_key_disagreement.py:239:functions:1,7,live,NEW,2,B,"class 2: a required part nothing builds; fix plan, built with its layer"
+H-7.8-36,DT-31,tools/classify_key_disagreement.py:324:branches:1,7,live,F-7.8-4,-,covered,as the finding or hit it restates
+H-7.8-37,DT-31,tools/check_parity.py:511:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.9-1,DT-26,-,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-7.9-2,DT-23,tools/compare_analyses.py:64:fields:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-3,DT-31,tools/compare_analyses.py:179:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.9-4,DT-6,tools/compare_analyses.py:185:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-5,DT-22,tools/compare_analyses.py:382:functions:1,7,live,F-7.9-2;F-7.17-4,-,covered,as the finding or hit it restates
+H-7.9-6,DT-23,tools/compare_analyses.py:203:branches:1,7,live,F-7.9-5,-,covered,as the finding or hit it restates
+H-7.9-7,DT-23,tools/compare_analyses.py:774:branches:1,7,live,F-7.9-5,-,covered,as the finding or hit it restates
+H-7.9-8,DT-31,tools/compare_analyses.py:312:functions:1,7,live,F-7.9-7;F-7.9-8;F-7.9-5,-,covered,as the finding or hit it restates
+H-7.9-9,DT-31,tools/compare_analyses.py:373:branches:1,7,live,F-7.16-9,-,covered,as the finding or hit it restates
+H-7.9-10,DT-6,tools/compare_analyses.py:393:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-11,DT-23,tools/compare_analyses.py:396:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-12,DT-1,tools/compare_analyses.py:416:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.9-13,DT-8,tools/compare_analyses.py:386:functions:1,7,live,F-7.9-6,-,covered,as the finding or hit it restates
+H-7.9-14,DT-31,tools/compare_analyses.py:388:functions:1,7,live,F-7.9-6,-,covered,as the finding or hit it restates
+H-7.9-15,DT-6,tools/compare_analyses.py:515:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-16,DT-15,tools/compare_analyses.py:499:branches:1,7,live,F-7.9-8,-,covered,as the finding or hit it restates
+H-7.9-17,DT-23,tools/compare_analyses.py:499:branches:1,7,live,F-7.9-8,-,covered,as the finding or hit it restates
+H-7.9-18,DT-6,tools/compare_analyses.py:485:functions:1,7,live,F-7.9-8,-,covered,as the finding or hit it restates
+H-7.9-19,DT-9,tools/compare_analyses.py:485:functions:1,7,live,F-7.9-4;F-7.S-1;F-7.17-2,-,covered,as the finding or hit it restates
+H-7.9-20,DT-1,tools/compare_analyses.py:1141:branches:1,7,live,F-7.9-12,-,covered,as the finding or hit it restates
+H-7.9-21,DT-29,tools/compare_analyses.py:548:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-22,DT-8,tools/compare_analyses.py:590:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-23,DT-2,tools/compare_analyses.py:245:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-24,DT-2,tools/compare_analyses.py:267:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-25,DT-10,tools/compare_analyses.py:236:literals:1,7,live,F-7.9-1,-,covered,as the finding or hit it restates
+H-7.9-26,DT-10,tools/compare_analyses.py:236:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-27,DT-12,tools/compare_analyses.py:274:functions:1,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-7.9-28,DT-22,tools/compare_analyses.py:274:functions:1,7,live,F-7.9-1;F-7.S-13;F-7.17-1,-,covered,as the finding or hit it restates
+H-7.9-29,DT-6,tools/compare_analyses.py:661:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-30,DT-22,tools/compare_analyses.py:625:functions:1,7,live,F-7.9-9;F-7.S-5,-,covered,as the finding or hit it restates
+H-7.9-31,DT-1,tools/compare_analyses.py:654:branches:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.9-32,DT-23,tools/compare_analyses.py:700:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-33,DT-15,tools/compare_analyses.py:858:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-34,DT-23,tools/compare_analyses.py:827:branches:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-35,DT-17,tools/compare_analyses.py:744:functions:1,7,live,F-7.S-28;F-7.9-5,-,covered,as the finding or hit it restates
+H-7.9-36,DT-17,tools/compare_analyses.py:312:functions:1,7,live,F-7.9-3,-,covered,as the finding or hit it restates
+H-7.9-37,DT-17,tools/compare_analyses.py:919:functions:1,7,live,F-7.9-10,-,covered,as the finding or hit it restates
+H-7.9-38,DT-17,tools/compare_analyses.py:804:functions:1,7,live,F-7.9-11,-,covered,as the finding or hit it restates
+H-7.9-39,DT-15,tools/compare_analyses.py:919:functions:1,7,live,F-7.9-1,-,covered,as the finding or hit it restates
+H-7.9-40,DT-6,tools/compare_analyses.py:919:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-41,DT-9,tools/compare_analyses.py:858:functions:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-42,DT-9,tools/compare_analyses.py:1037:functions:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.9-43,DT-3,tools/compare_analyses.py:1106:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-44,DT-3,tools/compare_analyses.py:1064:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.9-45,DT-3,tools/compare_analyses.py:555:literals:1,7,live,F-7.16-8,-,covered,as the finding or hit it restates
+H-7.C1-1,DT-23,tools/analyze_inversion_errors.py:224:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-2,DT-2,tools/analyze_inversion_errors.py:233:literals:1,7,live,NEW,5,A7,"class 1: fix plan, measurement group"
+H-7.C1-3,DT-3,tools/c1_reliability.py:64:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-4,DT-9,tools/c1_reliability.py:64:literals:1,7,live,F-7.6-1;F-7.S-61,-,covered,as the finding or hit it restates
+H-7.C1-5,DT-23,tools/c1_reliability.py:256:literals:1,7,unreached,F-7.6-1,-,covered,as the finding or hit it restates
+H-7.C1-6,DT-23,tools/calibration_fit.py:137:literals:1,7,unreached,NEW,5,C2,class 6: no production caller; owed before wiring
+H-7.C1-7,DT-6,tools/cc_eg2_probe.py:411:literals:2,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-8,DT-23,tools/characterise_bir_false.py:311:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-9,DT-5,tools/classify_key_disagreement.py:233:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-10,DT-6,tools/classify_key_disagreement.py:689:literals:3,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.C1-11,DT-1,tools/conformal_check.py:70:literals:2,7,live,F-7.11-10,-,covered,as the finding or hit it restates
+H-7.C1-12,DT-8,tools/dcml_parser.py:243:literals:1,7,live,F-7.C1-1;F-7.11-8,-,covered,as the finding or hit it restates
+H-7.C1-13,DT-23,tools/music21_batch.py:209:literals:1,7,unreached,NEW,7,G,class 7: a verdict correction only
+H-7.C1-14,DT-23,tools/music21_batch.py:212:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-15,DT-23,tools/music21_batch.py:256:literals:1,7,unreached,NEW,7,G,class 7: a verdict correction only
+H-7.C1-16,DT-8,tools/music21_batch.py:256:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-17,DT-15,tools/robust_stop_diff.py:163:literals:2,7,live,F-7.14-1,-,covered,as the finding or hit it restates
+H-7.C1-18,DT-3,tools/stage5_fit_driver.py:72:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-19,DT-15,tools/stage5_fit_driver.py:293:literals:2,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-7.C1-20,DT-31,tools/tests/test_metric_primitives_l0l1.py:186:literals:3,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-21,DT-3,tools/theta_fit.py:51:literals:1,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-22,DT-29,tools/theta_fit.py:51:literals:1,7,live,F-7.18-7,-,covered,as the finding or hit it restates
+H-7.C1-23,DT-10,tools/theta_fit.py:228:literals:4,7,live,F-7.18-11,-,covered,as the finding or hit it restates
+H-7.C1-24,DT-1,tools/theta_fit.py:267:literals:3,7,live,NEW,5,F,classes 4 and 5: specification silent or small; phase-3 inventory and fix-plan notes
+H-7.C1-25,DT-19,src/composing/analysis/function/harmonicfunctionlayer.cpp:26:crosslayer:1,7,live,F-7.1-6,-,covered,as the finding or hit it restates
+H-S-1,DT-3,-,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-2,DT-3,tools/stage5_fit_driver.py:104:literals:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-3,DT-3,-,6,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-4,DT-3,src/composing/intonation/just_intonation.h:63:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-S-5,DT-3,tools/batch_analyze.cpp:852:literals:1,7,legacy-only,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-6,DT-3,-,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-7,DT-3,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-S-8,DT-3,-,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-9,DT-3,tools/batch_analyze.cpp:4739:literals:1,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-S-10,DT-3,src/composing/analysis/voiceleading/textureclassifier.h:165:fields:1,6,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-S-11,DT-3,tools/inject_m21_rn.py:34:literals:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-12,DT-3,tools/dcml_parser.py:31:literals:1,7,live,F-7.16-8,-,covered,as the finding or hit it restates
+H-S-13,DT-5,src/composing/icomposinganalysisconfiguration.h:53:decls:1,6,live,NEW,1,A,class 1: into the fix plan
+H-S-14,DT-5,src/composing/composingconfiguration.cpp:542:functions:1,6,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-S-15,DT-12,tools/batch_analyze.cpp:5607:branches:1,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-16,DT-12,-,7,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-17,DT-12,-,6,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-S-18,DT-12,-,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-19,DT-12,-,6,live,F-6.5-9,-,covered,as the finding or hit it restates
+H-S-20,DT-12,-,5,live,F-5.3-3,-,covered,as the finding or hit it restates
+H-S-21,DT-16,src/notation/internal/notationtuningbridge.cpp:205:literals:1,6,live,NEW,1,A,class 1: into the fix plan
+H-S-22,DT-16,-,4,live,NEW,1,W,withdrawn: self-check of the sweep (8): withdrawn
+H-S-23,DT-16,tools/batch_analyze.cpp:365:functions:1,7,legacy-only,F-7.2-12;F-7.3-1,-,covered,as the finding or hit it restates
+H-S-24,DT-26,tools/batch_analyze.cpp:1289:branches:1,7,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-25,DT-26,-,7,live,NEW,1,A7,"class 1: fix plan, measurement group"
+H-S-26,DT-26,-,6,unreached,F-6.1-4,-,covered,as the finding or hit it restates
+H-S-27,DT-26,-,4,unreached,F-4.2-6;F-4.S-12,-,covered,as the finding or hit it restates
+H-S-28,DT-26,tools/tests/test_metric_primitives_l0l1.py:46:crosslayer:1,7,live,F-7.16-10,-,covered,as the finding or hit it restates
+H-S-29,DT-26,-,6,legacy-only,F-6.1-3,-,covered,as the finding or hit it restates
+H-S-30,DT-27,-,7,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-31,DT-27,-,7,legacy-only,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-32,DT-27,-,7,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-33,DT-27,-,5,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-34,DT-27,-,6,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-35,DT-27,-,6,live,F-6.1-1,-,covered,as the finding or hit it restates
+H-S-36,DT-27,-,6,unreached,F-6.1-2,-,covered,as the finding or hit it restates
+H-S-37,DT-32,-,5,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-38,DT-32,-,5,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-39,DT-32,-,5,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-S-40,DT-32,-,7,legacy-only,NEW,6,C1,"class 6: legacy arm only; retires with it, after its harvest"
+H-S-41,DT-32,-,7,live,NEW,1,E,"class 1: a comment, docstring or test claim the code contradicts; corrected with its code"
+H-S-42,DT-32,-,6,unreached,NEW,6,C2,class 6: no production caller; owed before wiring
+H-S-43,DT-32,tools/batch_analyze.cpp:103:crosslayer:1,7,legacy-only,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"
+H-S-44,DT-32,-,7,live,NEW,APPARATUS,D,"the audit's own tools and records: rowed, not surfaced"

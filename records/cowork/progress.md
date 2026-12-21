@@ -80,16 +80,22 @@ A clone of the central repository in the container (`git clone --filter=blob:non
   P6 seeds, recorded before the draw (2026-12-20, 09:05): portion 4, 14142135; 5, 17320508; 6, 22360679; 7, 26457513.
   Ruled 2026-12-20, 09:05 (the rulings log): all four choices as recommended.
 
+- **Paste 2 done** (`8d97f3cb5c`..`10f6d91245`; 43 table checks and the P4 check re-run on the clone, 0 problems;
+  `src/` unchanged). Adjudicated 2026-12-21: `records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.md`
+  and `.csv` (errors 1/501, 12/907, 7/1,351, 48/4,966: all under 5%); P4: `records/cowork/audit_p4/p4_judgment_bundle47_2026_12_21.md`.
+  Concert-pitch bug confirmed at `note_model.cpp:54, :97` (`tpc()` follows the display; use `tpc1()`).
+
 ## Next
 
-1. **Portions 4 to 7, paste 2** (`records/cc/instructions/cc_instruction_audit_bundle47_pass2_p4_2026_12_20.md`):
-   the catch-up rows' blind verdicts, pass 2 over all rows, and the P4 of all four portions; then one card for the
-   pass-2 choices and the sign-off of portions 4 to 7.
+1. **Portions 4 to 7 certified** (the rulings log, 2026-12-21, 11:45, all as recommended). The closing run (the
+   record's §6: the two missing rows' verdicts and P4, the pickup run, 9 Grep-trap claims, 13 open-items rows, DT-33 to DT-37).
 2. **After the audit:** the fix plan, which carries every routed finding of the audit's portions and the two
    Schulhoff inputs (the rulings log, 2026-12-20, 01:26); its measurement group starts with the DCML parser's roots
-   (ruled 2026-12-20, 09:05). It also carries the AnalysisGNN review's lessons (the plan, §4 item 4; the user,
-   2026-12-20, 09:58).
+   (ruled 2026-12-20, 09:05); it also carries the AnalysisGNN review's lessons (the plan, §4 item 4) and a performance
+   group (the tie-chain re-decode and per-click decode, paste 2's report §10).
 
 ## Who does what
 
-1. **Now:** Claude Code runs paste 2 (the dispatch above, on Opus). Nothing waits on the user until its report.
+1. **Now:** the closing run stopped at its act 7 step 5 (report `c5de112d2d`: the count script failed on two chorale
+   names ending in dots). Its resume (`records/cc/instructions/cc_instruction_audit_bundle47_closing_resume_2026_12_21.md`,
+   with the fixed script) waits for the user to paste it to Claude Code; then Cowork checks both reports.
