@@ -160,13 +160,39 @@ def _same_quality(ours_deg: str, dcml_deg: str) -> bool:
 # Inversion figures that indicate a seventh chord (vs. triad).
 _SEVENTH_FIGURES = {"7", "65", "43", "42", "2"}
 
+# The three slash forms a suffix can carry (fix plan run 1, piece M3).  RomanText (When in
+# Rome) spells the half-diminished sign '/o' and may write a figure with slashes ('6/5',
+# '4/3', '4/2'); both RomanText and DCML write an applied target after a slash ('V7/V',
+# 'viio7/ii').  Only the last is a tonicization marker; cutting the suffix at its first
+# slash, as before, also cut the first two and lost their quality.
+_HALF_DIM_SLASH_RE = re.compile(r'/o')                                   # 'vii/o7' -> 'viiø7'
+_APPLIED_TARGET_RE = re.compile(
+    r'/[#b]?(?:VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(?![A-Za-z]).*$')  # '/V', '/bVI', '/V/V'
+# The three slashed seventh-chord inversion figures, read as '65', '43', '42'.  Only these:
+# another slashed figure (a triad's '6/4', the one 'ii7/5/4' in When in Rome) keeps today's
+# reading, the suffix cut at its first slash ('6', '7').
+_FIGURE_SLASH_RE   = re.compile(r'(?<![\d/])(6/5|4/3|4/2)(?!\d)')
+
+
+def _quality_suffix(suffix: str) -> str:
+    """The part of a numeral's suffix that carries its quality: the applied target (a slash
+    followed by an optional accidental and a Roman numeral, and everything after it) dropped,
+    RomanText's '/o' read as 'ø', and the slashed figures '6/5', '4/3', '4/2' read as '65',
+    '43', '42'.  A slash that is none of these keeps today's reading (the suffix cut at it)."""
+    s = _HALF_DIM_SLASH_RE.sub('ø', suffix)
+    s = _APPLIED_TARGET_RE.sub('', s)
+    s = _FIGURE_SLASH_RE.sub(lambda m: m.group(1).replace('/', ''), s)
+    return s.split('/', 1)[0]
+
 
 def extract_quality(rn_norm: str) -> str:
     """Return a coarse chord-quality token for a normalised Roman numeral.
 
     Tokens: Maj, Min, Dom7, Maj7, Min7, MinMaj7, Dim, Dim7, HalfDim, HalfDim7,
     Aug, Aug7, ? (unparseable).  Tonicisation markers (``/V`` etc.) are
-    discarded — only the primary degree's quality is considered.
+    discarded — only the primary degree's quality is considered.  A slash
+    inside a figure (``V6/5``, ``V4/3``, ``V4/2``) is read as the figure, and
+    RomanText's ``/o`` (``vii/o7``) as half-diminished (``_quality_suffix``).
     """
     parts = split_rn(rn_norm)
     if parts is None:
@@ -175,8 +201,9 @@ def extract_quality(rn_norm: str) -> str:
     if not deg:
         return "?"
     is_upper = deg[0].isupper()
-    # Drop secondary-degree marker; quality lives on the primary numeral.
-    s = suffix.split('/', 1)[0]
+    # Drop the applied target and read slashed figures and '/o'; quality lives on the
+    # primary numeral.
+    s = _quality_suffix(suffix)
 
     # Diminished is keyed off BOTH the degree-sign '°' (U+00B0) and the letter
     # 'o' that DCML and our analyzer actually emit (viio6 / iio65).  Before
