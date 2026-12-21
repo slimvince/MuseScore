@@ -23,7 +23,6 @@
 #include "composing/analysis/function/tonicizationlabeler.h"
 
 #include "composing/analysis/chord/analysisutils.h"
-#include "composing/analysis/auditfirecounter.h"
 
 #include <array>
 
@@ -146,22 +145,22 @@ labelTonicizations(const std::vector<TonicizationRegionInput>& regions)
         const bool degMajorThird = (normalizePc(thirdPc - d) == 4);
 
         std::string label;
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:148:branches:1", kind == AppliedKind::AppliedDominant)) {
+        if (kind == AppliedKind::AppliedDominant) {
             label = "V";
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:150:branches:1", hasSeventh)) {
+            if (hasSeventh) {
                 label += "7";
             }
         } else {
             label = "vii";
-            label += mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:156:branches:1", (a.quality == ChordQuality::HalfDiminished))
+            label += (a.quality == ChordQuality::HalfDiminished)
                      ? "\xc3\xb8"   // ø (half-diminished)
                      : "o";          // o (fully diminished)
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:158:branches:1", hasSeventh)) {
+            if (hasSeventh) {
                 label += "7";
             }
         }
         label += "/";
-        label += (mu::composing::analysis::audit::fire("src/composing/analysis/function/tonicizationlabeler.cpp:163:branches:1", degMajorThird) ? kUpper[degree] : kLower[degree]);
+        label += (degMajorThird ? kUpper[degree] : kLower[degree]);
 
         TonicizationLabel& tl = labels[i];
         tl.isApplied = true;

@@ -23,7 +23,6 @@
 
 #include "tuning_system.h"
 #include "tuning_keys.h"
-#include "../analysis/auditfirecounter.h"
 #include <array>
 
 namespace mu::composing::intonation {
@@ -81,14 +80,14 @@ public:
             -17.1,  // 11  major 7th           (1082.9 ¢)
         };
 
-        if (mu::composing::analysis::audit::fire("src/composing/intonation/quarter_comma_meantone.h:83:branches:1", semitones == 6)) {
+        if (semitones == 6) {
             // Aug4 (579.5 ¢) vs dim5 (620.5 ¢) — a ~41 ¢ split unique to meantone.
             using Q = mu::composing::analysis::ChordQuality;
             const bool isDimFifth = (quality == Q::Diminished || quality == Q::HalfDiminished);
-            return mu::composing::analysis::audit::fire("src/composing/intonation/quarter_comma_meantone.h:87:branches:1", isDimFifth) ? +20.5 : -20.5;
+            return isDimFifth ? +20.5 : -20.5;
         }
 
-        return dev[mu::composing::analysis::audit::fire("src/composing/intonation/quarter_comma_meantone.h:90:branches:1", semitones < 0 || semitones > 11) ? 0 : semitones];
+        return dev[semitones < 0 || semitones > 11 ? 0 : semitones];
     }
 };
 

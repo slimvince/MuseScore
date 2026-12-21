@@ -51,7 +51,6 @@
 #include "engraving/editing/undo.h"          // UndoStack::currentIndex (decode-cache invalidation token)
 #include "engraving/types/constants.h"
 
-#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/section/sectionanalyzer.h"
@@ -591,7 +590,7 @@ mu::notation::NoteHarmonicContext buildNoteContextFromRecord(
     mu::notation::NoteHarmonicContext ctx;
 
     const an::joint::NoteView nv = an::joint::noteView(rec, tick.ticks());
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:593:branches:1", !nv.found || !nv.segment)) {
+    if (!nv.found || !nv.segment) {
         return ctx;                                        // outside the analyzed span — no reading (A2)
     }
 
@@ -820,7 +819,7 @@ std::string harmonicAnnotation(const Note* note)
 {
     static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
     const auto* prefs = config.get().get();
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:822:branches:1", !prefs)) {
+    if (!prefs) {
         return "";
     }
 
@@ -831,19 +830,19 @@ std::string harmonicAnnotation(const Note* note)
 
     // Key/mode string (optional)
     std::string keyStr;
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:833:branches:1", prefs->showKeyModeInStatusBar())) {
+    if (prefs->showKeyModeInStatusBar()) {
         using mu::composing::analysis::keyModeTonicName;
         using mu::composing::analysis::keyModeSuffix;
         keyStr = std::string(keyModeTonicName(keyFifths, keyMode)) + " " + keyModeSuffix(keyMode);
     }
 
     // If no chord-level analysis is requested, show only key/mode (no "in" prefix)
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:840:branches:1", !prefs->analyzeForChordSymbols() && !prefs->analyzeForChordFunction())) {
-        return mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:841:branches:1", keyStr.empty()) ? "" : "key: " + keyStr;
+    if (!prefs->analyzeForChordSymbols() && !prefs->analyzeForChordFunction()) {
+        return keyStr.empty() ? "" : "key: " + keyStr;
     }
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:844:branches:1", chordResults.empty())) {
-        return mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:845:branches:1", keyStr.empty()) ? "" : "key: " + keyStr;
+    if (chordResults.empty()) {
+        return keyStr.empty() ? "" : "key: " + keyStr;
     }
 
     // chordResults is sorted by analyzeChord's internal score descending;
@@ -863,46 +862,46 @@ std::string harmonicAnnotation(const Note* note)
     std::set<std::string> seenKeys;
 
     for (const auto& result : chordResults) {
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:865:branches:1", shown >= maxShown)) {
+        if (shown >= maxShown) {
             break;
         }
 
         std::string sym, roman, nashville;
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:870:branches:1", wantSym)) {
+        if (wantSym) {
             sym = mu::composing::analysis::ChordSymbolFormatter::formatSymbol(result, keyFifths, fmtOpts);
         }
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:873:branches:1", wantRoman)) {
+        if (wantRoman) {
             roman = mu::composing::analysis::ChordSymbolFormatter::formatRomanNumeral(result);
         }
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:876:branches:1", wantNashville)) {
+        if (wantNashville) {
             nashville = mu::composing::analysis::ChordSymbolFormatter::formatNashvilleNumber(result, keyFifths);
         }
 
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:880:branches:1", sym.empty() && roman.empty() && nashville.empty())) {
+        if (sym.empty() && roman.empty() && nashville.empty()) {
             continue;
         }
         std::string key = sym + "|" + roman + "|" + nashville;
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:884:branches:1", !seenKeys.insert(key).second)) {
+        if (!seenKeys.insert(key).second) {
             continue;
         }
 
         std::string entry;
         for (const std::string& part : { sym, roman, nashville }) {
-            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:890:branches:1", part.empty())) {
+            if (part.empty()) {
                 continue;
             }
-            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:893:branches:1", !entry.empty())) {
+            if (!entry.empty()) {
                 entry += " / ";
             }
             entry += part;
         }
 
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:899:branches:1", !entry.empty())) {
+        if (!entry.empty()) {
             char scoreBuf[16];
             std::snprintf(scoreBuf, sizeof(scoreBuf), " (%.2f)", result.identity.score);
             entry += scoreBuf;
 
-            if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:904:branches:1", !candidates.empty())) {
+            if (!candidates.empty()) {
                 candidates += " | ";
             }
             candidates += entry;
@@ -910,8 +909,8 @@ std::string harmonicAnnotation(const Note* note)
         }
     }
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:912:branches:1", candidates.empty())) {
-        return mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:913:branches:1", keyStr.empty()) ? "" : "key: " + keyStr;
+    if (candidates.empty()) {
+        return keyStr.empty() ? "" : "key: " + keyStr;
     }
 
     const std::string headed = "Chord: " + candidates;
@@ -920,9 +919,9 @@ std::string harmonicAnnotation(const Note* note)
     // the per-region analysis (what the analyzer saw locally) and the enclosing
     // structural area (what the gate determined for the broader context).
     std::string areaStr;
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:922:branches:1", context.enclosingKeyArea.has_value())) {
+    if (context.enclosingKeyArea.has_value()) {
         const auto& ka = *context.enclosingKeyArea;
-        if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:924:branches:1", ka.keyFifths != keyFifths || ka.mode != keyMode)) {
+        if (ka.keyFifths != keyFifths || ka.mode != keyMode) {
             using mu::composing::analysis::keyModeTonicName;
             using mu::composing::analysis::keyModeSuffix;
             areaStr = std::string(keyModeTonicName(ka.keyFifths, ka.mode))
@@ -930,13 +929,13 @@ std::string harmonicAnnotation(const Note* note)
         }
     }
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:932:branches:1", !keyStr.empty() && !areaStr.empty())) {
+    if (!keyStr.empty() && !areaStr.empty()) {
         return headed + " in key: " + keyStr + " (in area: " + areaStr + ")";
     }
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:935:branches:1", !keyStr.empty())) {
+    if (!keyStr.empty()) {
         return headed + " in key: " + keyStr;
     }
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridge.cpp:938:branches:1", !areaStr.empty())) {
+    if (!areaStr.empty()) {
         return headed + " (in area: " + areaStr + ")";
     }
     return headed;

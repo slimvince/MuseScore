@@ -234,7 +234,6 @@
 #include "stubs/musesounds/musesoundsstubmodule.h"
 #endif
 
-#include "composing/analysis/auditfirecounter.h"
 #include "composing/composingmodule.h"
 
 #ifdef MUE_BUILD_NOTATION_MODULE
@@ -324,13 +323,13 @@ std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const std::shared_ptr<
 #ifdef MUSE_MODULE_MUSESAMPLER
     bool shouldAddMuseSamplerModule = true;
 #ifndef MUSE_MODULE_MUSESAMPLER_LOAD_IN_DEBUG
-    if (mu::composing::analysis::audit::fire("src/app/appfactory.cpp:326:branches:1", runtime::isDebug())) {
+    if (runtime::isDebug()) {
         shouldAddMuseSamplerModule = false;
         LOGI() << "Not adding MuseSampler module in a debug build";
     }
 #endif
 
-    if (mu::composing::analysis::audit::fire("src/app/appfactory.cpp:332:branches:1", shouldAddMuseSamplerModule)) {
+    if (shouldAddMuseSamplerModule) {
         app->addModule(new muse::musesampler::MuseSamplerModule());
     }
 #endif
@@ -460,13 +459,13 @@ static void addConsoleModules(std::shared_ptr<MuseScoreConsoleApp> app)
 #ifdef MUSE_MODULE_MUSESAMPLER
     bool shouldAddMuseSamplerModule = true;
 #ifndef MUSE_MODULE_MUSESAMPLER_LOAD_IN_DEBUG
-    if (mu::composing::analysis::audit::fire("src/app/appfactory.cpp:462:branches:1", runtime::isDebug())) {
+    if (runtime::isDebug()) {
         shouldAddMuseSamplerModule = false;
         LOGI() << "Not adding MuseSampler module in a debug build";
     }
 #endif
 
-    if (mu::composing::analysis::audit::fire("src/app/appfactory.cpp:468:branches:1", shouldAddMuseSamplerModule)) {
+    if (shouldAddMuseSamplerModule) {
         app->addModule(new muse::musesampler::MuseSamplerModule());
     }
 #endif

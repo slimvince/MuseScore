@@ -21,7 +21,6 @@
  */
 
 #include "composing/analysis/voiceleading/voicelinearview.h"
-#include "composing/analysis/auditfirecounter.h"
 
 #include <map>
 #include <utility>
@@ -44,10 +43,10 @@ std::optional<int> reducedPitch(const VoiceEvent& e, ReductionRule rule)
     (void)rule;   // only TopNote exists in v1; the parameter fixes the query provenance.
     std::optional<int> top;
     for (const VoiceNote& n : e.notes) {
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/voicelinearview.cpp:46:branches:1", !isProfileEligible(n))) {
+        if (!isProfileEligible(n)) {
             continue;
         }
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/voicelinearview.cpp:49:branches:1", !top || n.pitch > *top)) {
+        if (!top || n.pitch > *top) {
             top = n.pitch;
         }
     }
@@ -76,7 +75,7 @@ VoiceLinearView buildVoiceLinearView(const std::vector<NoteEvent>& notes)
         vn.plays = n.plays;
         vn.visible = n.visible;
         vn.staffEligible = n.staffEligible;
-        if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/voicelinearview.cpp:78:branches:1", !line.events.empty() && line.events.back().onset == n.onset)) {
+        if (!line.events.empty() && line.events.back().onset == n.onset) {
             line.events.back().notes.push_back(vn);
             line.events.back().chordal = true;
         } else {

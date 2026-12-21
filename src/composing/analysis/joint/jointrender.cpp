@@ -26,7 +26,6 @@
 #include <map>
 #include <set>
 
-#include "composing/analysis/auditfirecounter.h"
 #include "jointprimitives.h"   // pcKeyName (the module's one pc->spelling source, #6)
 
 namespace mu::composing::analysis::joint {
@@ -42,7 +41,7 @@ std::string jointOursQuality(const std::string& quality)
         { "Neapolitan", "Major" }
     };
     const auto it = kMap.find(quality);
-    return mu::composing::analysis::audit::fire("src/composing/analysis/joint/jointrender.cpp:44:branches:1", it != kMap.end()) ? it->second : std::string("Unknown");
+    return it != kMap.end() ? it->second : std::string("Unknown");
 }
 
 // The chord-symbol string: root's canonical pc name + the class's own quality (e.g. "GMaj7"). Empty

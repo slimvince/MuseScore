@@ -21,7 +21,6 @@
  */
 
 #include "keymodeanalyzer.h"
-#include "composing/analysis/auditfirecounter.h"
 
 #include <algorithm>
 
@@ -77,30 +76,7 @@ const char* keyModeTonicName(int fifths, KeySigMode mode)
     };
 
     const int idx = std::clamp(fifths + 7, 0, 14);
-    const auto auditSwitchValue = mode;
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:79:branches:1", true);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:81:branches:1", auditSwitchValue == KeySigMode::Ionian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:82:branches:1", auditSwitchValue == KeySigMode::Dorian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:83:branches:1", auditSwitchValue == KeySigMode::Phrygian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:84:branches:1", auditSwitchValue == KeySigMode::Lydian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:85:branches:1", auditSwitchValue == KeySigMode::Mixolydian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:86:branches:1", auditSwitchValue == KeySigMode::Aeolian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:87:branches:1", auditSwitchValue == KeySigMode::Locrian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:89:branches:1", auditSwitchValue == KeySigMode::MelodicMinor);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:90:branches:1", auditSwitchValue == KeySigMode::DorianB2);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:91:branches:1", auditSwitchValue == KeySigMode::LydianAugmented);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:92:branches:1", auditSwitchValue == KeySigMode::LydianDominant);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:93:branches:1", auditSwitchValue == KeySigMode::MixolydianB6);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:94:branches:1", auditSwitchValue == KeySigMode::AeolianB5);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:95:branches:1", auditSwitchValue == KeySigMode::Altered);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:97:branches:1", auditSwitchValue == KeySigMode::HarmonicMinor);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:98:branches:1", auditSwitchValue == KeySigMode::LocrianSharp6);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:99:branches:1", auditSwitchValue == KeySigMode::IonianSharp5);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:100:branches:1", auditSwitchValue == KeySigMode::DorianSharp4);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:101:branches:1", auditSwitchValue == KeySigMode::PhrygianDominant);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:102:branches:1", auditSwitchValue == KeySigMode::LydianSharp2);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:103:branches:1", auditSwitchValue == KeySigMode::AlteredDomBB7);
-    switch (auditSwitchValue) {
+    switch (mode) {
     // Diatonic
     case KeySigMode::Ionian:           return IONIAN_NAMES[idx];
     case KeySigMode::Dorian:           return DORIAN_NAMES[idx];
@@ -131,30 +107,7 @@ const char* keyModeTonicName(int fifths, KeySigMode mode)
 
 const char* keyModeSuffix(KeySigMode mode)
 {
-    const auto auditSwitchValue = mode;
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:110:branches:1", true);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:112:branches:1", auditSwitchValue == KeySigMode::Ionian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:113:branches:1", auditSwitchValue == KeySigMode::Dorian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:114:branches:1", auditSwitchValue == KeySigMode::Phrygian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:115:branches:1", auditSwitchValue == KeySigMode::Lydian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:116:branches:1", auditSwitchValue == KeySigMode::Mixolydian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:117:branches:1", auditSwitchValue == KeySigMode::Aeolian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:118:branches:1", auditSwitchValue == KeySigMode::Locrian);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:120:branches:1", auditSwitchValue == KeySigMode::MelodicMinor);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:121:branches:1", auditSwitchValue == KeySigMode::DorianB2);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:122:branches:1", auditSwitchValue == KeySigMode::LydianAugmented);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:123:branches:1", auditSwitchValue == KeySigMode::LydianDominant);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:124:branches:1", auditSwitchValue == KeySigMode::MixolydianB6);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:125:branches:1", auditSwitchValue == KeySigMode::AeolianB5);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:126:branches:1", auditSwitchValue == KeySigMode::Altered);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:128:branches:1", auditSwitchValue == KeySigMode::HarmonicMinor);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:129:branches:1", auditSwitchValue == KeySigMode::LocrianSharp6);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:130:branches:1", auditSwitchValue == KeySigMode::IonianSharp5);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:131:branches:1", auditSwitchValue == KeySigMode::DorianSharp4);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:132:branches:1", auditSwitchValue == KeySigMode::PhrygianDominant);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:133:branches:1", auditSwitchValue == KeySigMode::LydianSharp2);
-    mu::composing::analysis::audit::fire("src/composing/analysis/key/keymodeformatting.cpp:134:branches:1", auditSwitchValue == KeySigMode::AlteredDomBB7);
-    switch (auditSwitchValue) {
+    switch (mode) {
     // Diatonic
     case KeySigMode::Ionian:           return "maj";
     case KeySigMode::Dorian:           return "Dor";

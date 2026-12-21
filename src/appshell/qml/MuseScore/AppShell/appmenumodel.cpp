@@ -22,7 +22,6 @@
 #include "appmenumodel.h"
 
 #include "async/notifylist.h"
-#include "composing/analysis/auditfirecounter.h"
 #include "composing/intonation/tuning_system.h"
 #include "engraving/dom/part.h"
 #include "types/translatablestring.h"
@@ -109,7 +108,7 @@ void AppMenuModel::setupConnections()
         MenuItemList recentScoresList = makeRecentScoresItems();
         bool openRecentEnabled = !recentScoresList.empty();
 
-        if (mu::composing::analysis::audit::fire("src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:111:branches:1", !recentScoresList.empty())) {
+        if (!recentScoresList.empty()) {
             recentScoresList = appendClearRecentSection(recentScoresList);
         }
 
@@ -139,7 +138,7 @@ void AppMenuModel::setupConnections()
 
     globalContext()->currentNotationChanged().onNotify(this, [this]() {
         auto stack = undoStack();
-        if (mu::composing::analysis::audit::fire("src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:141:branches:1", static_cast<bool>(stack))) {
+        if (stack) {
             stack->stackChanged().onNotify(this, [this]() {
                 updateUndoRedoItems();
             }, Asyncable::Mode::SetReplace /* FIXME */);
@@ -152,7 +151,7 @@ void AppMenuModel::setupConnections()
         // Re-subscribe to parts changes for the new notation so the submenu
         // stays current when chord tracks are added or removed mid-session.
         auto notation = globalContext()->currentNotation();
-        if (mu::composing::analysis::audit::fire("src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:154:branches:1", notation && notation->parts())) {
+        if (notation && notation->parts()) {
             notation->parts()->partsChanged().onNotify(this, [this]() {
                 rebuildChordTrackMenu();
             }, Asyncable::Mode::SetReplace);
@@ -163,9 +162,9 @@ void AppMenuModel::setupConnections()
         using namespace mu::composing::intonation;
         const std::string key = composingConfiguration()->tuningSystemKey();
         const TuningSystem* sys = TuningRegistry::byKey(key);
-        const std::string displayName = mu::composing::analysis::audit::fire("src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:165:branches:1", sys) ? sys->displayName() : key;
+        const std::string displayName = sys ? sys->displayName() : key;
         MenuItem& item = findItem(ActionCode("tune-selection"));
-        if (mu::composing::analysis::audit::fire("src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:167:branches:1", item.isValid())) {
+        if (item.isValid()) {
             ui::UiAction action = item.action();
             action.title = TranslatableString::untranslatable(
                 QString("Tune as %1").arg(QString::fromStdString(displayName)));
@@ -485,10 +484,10 @@ MenuItem* AppMenuModel::makeTuneSelectionItem()
 
     const std::string tuningKey = composingConfiguration()->tuningSystemKey();
     const TuningSystem* sys = TuningRegistry::byKey(tuningKey);
-    const std::string displayName = mu::composing::analysis::audit::fire("src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:487:branches:1", sys) ? sys->displayName() : tuningKey;
+    const std::string displayName = sys ? sys->displayName() : tuningKey;
 
     MenuItem* item = makeMenuItem("tune-selection");
-    if (mu::composing::analysis::audit::fire("src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp:490:branches:1", item)) {
+    if (item) {
         ui::UiAction action = item->action();
         action.title = TranslatableString::untranslatable(
             QString("Tune as %1").arg(QString::fromStdString(displayName)));

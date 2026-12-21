@@ -57,7 +57,6 @@
 #include "engraving/dom/sig.h"
 #include "engraving/dom/staff.h"
 
-#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/engravingbridge/regiontonecollector.h"
@@ -82,15 +81,11 @@ mu::composing::analysis::ChordSymbolFormatter::NoteSpelling scoreNoteSpelling(
     using mu::engraving::Sid;
     namespace CSF = mu::composing::analysis::ChordSymbolFormatter;
 
-    if (mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridgehelpers.cpp:84:branches:1", !score)) {
+    if (!score) {
         return CSF::NoteSpelling::Standard;
     }
     const auto mStyle = score->style().styleV(Sid::chordSymbolSpelling).value<NoteSpellingType>();
-    const auto auditSwitchValue = mStyle;
-    mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridgehelpers.cpp:88:branches:1", true);
-    mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridgehelpers.cpp:89:branches:1", auditSwitchValue == NoteSpellingType::GERMAN);
-    mu::composing::analysis::audit::fire("src/notation/internal/notationcomposingbridgehelpers.cpp:90:branches:1", auditSwitchValue == NoteSpellingType::GERMAN_PURE);
-    switch (auditSwitchValue) {
+    switch (mStyle) {
     case NoteSpellingType::GERMAN:      return CSF::NoteSpelling::German;
     case NoteSpellingType::GERMAN_PURE: return CSF::NoteSpelling::GermanPure;
     default:                            return CSF::NoteSpelling::Standard;

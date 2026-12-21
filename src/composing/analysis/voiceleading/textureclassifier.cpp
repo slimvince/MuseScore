@@ -25,7 +25,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "composing/analysis/auditfirecounter.h"
 #include "composing/analysis/voiceleading/voicelinearview.h"
 
 namespace mu::composing::analysis::voiceleading {
@@ -39,7 +38,7 @@ constexpr double kConvergenceEps = 1e-3;
 
 double clamp01(double x)
 {
-    return mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:41:branches:1", x < 0.0) ? 0.0 : (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:41:branches:2", x > 1.0) ? 1.0 : x);
+    return x < 0.0 ? 0.0 : (x > 1.0 ? 1.0 : x);
 }
 
 } // namespace
@@ -76,14 +75,14 @@ VoiceLeadingSpan classifyTexture(const MotionProfile& motion, const IntervalProf
 
     // No voice pairs -> the motion profile is undefined by construction: a single-voice
     // selection abstains NO-PAIR (never interval-only classification, v1; spec §5.3).
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:78:branches:1", motion.eligibleVoiceCount < 2)) {
+    if (motion.eligibleVoiceCount < 2) {
         span.abstained = true;
         span.reason = AbstentionReason::NoPair;
         return span;
     }
     // The evidential floor: too few motion samples to support a decision, or the interval
     // half of the feature is undefined (< 8 intervals).
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:85:branches:1", motion.sampleCount < params.evidentialFloor || !interval.defined)) {
+    if (motion.sampleCount < params.evidentialFloor || !interval.defined) {
         span.abstained = true;
         span.reason = AbstentionReason::TooFewSamples;
         return span;
@@ -97,7 +96,7 @@ VoiceLeadingSpan classifyTexture(const MotionProfile& motion, const IntervalProf
         z[d] = (feat[d] - kVlRefMean[d]) / (kVlRefStd[d] + 1e-9);
     }
 
-    const double scale = mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:99:branches:1", (params.fitScale > 0.0)) ? params.fitScale : 1.0;
+    const double scale = (params.fitScale > 0.0) ? params.fitScale : 1.0;
     span.ranked.reserve(static_cast<std::size_t>(kVlTextureClassCount));
     double fitSum = 0.0;
     for (int k = 0; k < kVlTextureClassCount; ++k) {
@@ -114,7 +113,7 @@ VoiceLeadingSpan classifyTexture(const MotionProfile& motion, const IntervalProf
         span.ranked.push_back(cf);
     }
     for (ClassFit& cf : span.ranked) {
-        cf.weight = mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:116:branches:1", (fitSum > 0.0)) ? cf.fit / fitSum : 0.0;
+        cf.weight = (fitSum > 0.0) ? cf.fit / fitSum : 0.0;
     }
     // Rank by fit descending (== distance ascending). Ties broken by enum order (stable).
     std::stable_sort(span.ranked.begin(), span.ranked.end(),
@@ -122,16 +121,16 @@ VoiceLeadingSpan classifyTexture(const MotionProfile& motion, const IntervalProf
 
     span.committed = span.ranked.front().cls;
     const double bestFit = span.ranked.front().fit;
-    const double secondFit = mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:124:branches:1", (span.ranked.size() > 1)) ? span.ranked[1].fit : 0.0;
+    const double secondFit = (span.ranked.size() > 1) ? span.ranked[1].fit : 0.0;
     const double margin = bestFit - secondFit;               // in [0,1)
     span.confidence = clamp01(margin);                       // Class-M, squashed (R5)
 
     // Abstention (contract U5): fit floor first (resembles no reference class), then
     // margin floor (a near-tie). The ranked list is CARRIED either way (zero loss).
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:130:branches:1", bestFit < params.fitFloor)) {
+    if (bestFit < params.fitFloor) {
         span.abstained = true;
         span.reason = AbstentionReason::LowFit;
-    } else if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:133:branches:1", margin < params.marginFloor)) {
+    } else if (margin < params.marginFloor) {
         span.abstained = true;
         span.reason = AbstentionReason::LowMargin;
     }
@@ -164,22 +163,22 @@ VoiceLeadingSpan classifySelectionExtending(notemodel::NoteModel model,
     enum class Stop { CueCleared, Converged, ScoreBoundary, HardBound };
     Stop stop = Stop::CueCleared;
 
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:166:branches:1", ext.enableExtension)) {
+    if (ext.enableExtension) {
         const int incTicks = std::max(1, ext.incrementBars * ext.ticksPerBar);
         int steps = 0;
         for (;;) {
             const bool cueFires = (cur.motionSampleCount < params.evidentialFloor)
                                   && (cur.confidence < params.marginFloor);
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:172:branches:1", !cueFires)) { stop = Stop::CueCleared; break; }
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:173:branches:1", steps >= ext.maxSteps)) { stop = Stop::HardBound; break; }
+            if (!cueFires) { stop = Stop::CueCleared; break; }
+            if (steps >= ext.maxSteps) { stop = Stop::HardBound; break; }
             const bool canLater = model.loadedEnd() < model.scoreEnd();
             const bool canEarlier = model.loadedStart() > model.scoreStart();
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:176:branches:1", !canLater && !canEarlier)) { stop = Stop::ScoreBoundary; break; }
+            if (!canLater && !canEarlier) { stop = Stop::ScoreBoundary; break; }
 
             // Direction: later first, then earlier (spec §8) — grow later until the score
             // end, then switch to earlier. L1 extend() clamps at the score boundary.
             bool grew = false;
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:181:branches:1", canLater)) {
+            if (canLater) {
                 const int before = model.loadedEnd();
                 model.extend(Direction::Later, incTicks);
                 grew = model.loadedEnd() > before;
@@ -188,7 +187,7 @@ VoiceLeadingSpan classifySelectionExtending(notemodel::NoteModel model,
                 model.extend(Direction::Earlier, incTicks);
                 grew = model.loadedStart() < before;
             }
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:190:branches:1", !grew)) { stop = Stop::ScoreBoundary; break; }   // defensive: nothing loaded
+            if (!grew) { stop = Stop::ScoreBoundary; break; }   // defensive: nothing loaded
             ++steps;
 
             const VoiceLeadingSpan prev = cur;
@@ -198,9 +197,9 @@ VoiceLeadingSpan classifySelectionExtending(notemodel::NoteModel model,
             // starved/abstained results are trivially "unchanged", which is not
             // convergence (the profile is still below the evidential floor and must keep
             // extending toward the hard bound / score boundary), so they never count.
-            if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:200:branches:1", !cur.abstained && !prev.abstained
+            if (!cur.abstained && !prev.abstained
                 && cur.committed == prev.committed
-                && std::abs(cur.confidence - prev.confidence) < kConvergenceEps)) {
+                && std::abs(cur.confidence - prev.confidence) < kConvergenceEps) {
                 stop = Stop::Converged;
                 break;
             }
@@ -214,12 +213,12 @@ VoiceLeadingSpan classifySelectionExtending(notemodel::NoteModel model,
     const bool hasUnloadedContext = (model.loadedStart() > model.scoreStart())
                                     || (model.loadedEnd() < model.scoreEnd());
     const bool starved = (cur.motionSampleCount < params.evidentialFloor) || cur.abstained;
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:216:branches:1", starved && hasUnloadedContext)) {
+    if (starved && hasUnloadedContext) {
         // The classification rests on a window truncated at a NON-score loaded edge — a
         // truncated result is never presented as complete (§3 item 10).
         cur.clippedBySelectionEdge = true;
     }
-    if (mu::composing::analysis::audit::fire("src/composing/analysis/voiceleading/textureclassifier.cpp:221:branches:1", ext.enableExtension && stop == Stop::HardBound && hasUnloadedContext)) {
+    if (ext.enableExtension && stop == Stop::HardBound && hasUnloadedContext) {
         // A decision-relevant extension request was refused because the hard bound was
         // spent (a score-boundary stop is not a denial — nothing was requestable there).
         cur.cueDenied = true;

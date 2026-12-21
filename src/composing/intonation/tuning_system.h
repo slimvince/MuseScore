@@ -30,7 +30,6 @@
 #include "tuning_keys.h"
 #include "../analysis/key/keymodeanalyzer.h" // for KeyModeAnalysisResult
 #include "../analysis/chord/chordanalyzer.h"   // for ChordQuality
-#include "../analysis/auditfirecounter.h"
 
 namespace mu::composing::intonation {
 
@@ -62,7 +61,7 @@ inline constexpr std::array<const char*, 4> kTuningAnchorKeywords = {{
 inline std::string trimAndLowercase(std::string_view text)
 {
     const size_t start = text.find_first_not_of(" \t\r\n");
-    if (mu::composing::analysis::audit::fire("src/composing/intonation/tuning_system.h:64:branches:1", start == std::string_view::npos)) { return {}; }
+    if (start == std::string_view::npos) { return {}; }
     const size_t end = text.find_last_not_of(" \t\r\n");
     std::string result(text.substr(start, end - start + 1));
     for (char& c : result) {
@@ -81,7 +80,7 @@ inline bool isTuningAnchorText(std::string_view text)
 {
     const std::string t = trimAndLowercase(text);
     for (const char* kw : kTuningAnchorKeywords) {
-        if (mu::composing::analysis::audit::fire("src/composing/intonation/tuning_system.h:83:branches:1", t == kw)) { return true; }
+        if (t == kw) { return true; }
     }
     return false;
 }

@@ -23,7 +23,6 @@
 
 #include "tuning_system.h"
 #include "../analysis/chord/chordanalyzer.h"
-#include "../analysis/auditfirecounter.h"
 #include <engraving/dom/note.h>
 
 namespace mu::composing::intonation {
@@ -61,25 +60,11 @@ inline int semitoneFromPitches(int notePc, int rootPc)
 inline int semitoneInterval(int scaleDegree, mu::composing::analysis::ChordQuality quality)
 {
     using Q = mu::composing::analysis::ChordQuality;
-    const auto auditSwitchValue = scaleDegree;
-    mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:63:branches:1", true);
-    mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:64:branches:1", auditSwitchValue == 1);
-    mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:65:branches:1", auditSwitchValue == 2);
-    mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:66:branches:1", auditSwitchValue == 3);
-    mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:75:branches:1", auditSwitchValue == 4);
-    mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:76:branches:1", auditSwitchValue == 5);
-    mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:86:branches:1", auditSwitchValue == 6);
-    mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:95:branches:1", auditSwitchValue == 7);
-    switch (auditSwitchValue) {
+    switch (scaleDegree) {
     case 1: return 0;
     case 2: return 2;
-    case 3: {
-        const auto auditSwitchValueDeg3 = quality;
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:67:branches:1", true);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:68:branches:1", auditSwitchValueDeg3 == Q::Minor);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:69:branches:1", auditSwitchValueDeg3 == Q::Diminished);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:70:branches:1", auditSwitchValueDeg3 == Q::HalfDiminished);
-        switch (auditSwitchValueDeg3) {
+    case 3:
+        switch (quality) {
         case Q::Minor:
         case Q::Diminished:
         case Q::HalfDiminished:
@@ -87,15 +72,9 @@ inline int semitoneInterval(int scaleDegree, mu::composing::analysis::ChordQuali
         default:
             return 4;   // major third
         }
-    }
     case 4: return 5;
-    case 5: {
-        const auto auditSwitchValueDeg5 = quality;
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:77:branches:1", true);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:78:branches:1", auditSwitchValueDeg5 == Q::Diminished);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:79:branches:1", auditSwitchValueDeg5 == Q::HalfDiminished);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:81:branches:1", auditSwitchValueDeg5 == Q::Augmented);
-        switch (auditSwitchValueDeg5) {
+    case 5:
+        switch (quality) {
         case Q::Diminished:
         case Q::HalfDiminished:
             return 6;   // diminished fifth
@@ -104,14 +83,8 @@ inline int semitoneInterval(int scaleDegree, mu::composing::analysis::ChordQuali
         default:
             return 7;   // perfect fifth
         }
-    }
-    case 6: {
-        const auto auditSwitchValueDeg6 = quality;
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:87:branches:1", true);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:88:branches:1", auditSwitchValueDeg6 == Q::Minor);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:89:branches:1", auditSwitchValueDeg6 == Q::Diminished);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:90:branches:1", auditSwitchValueDeg6 == Q::HalfDiminished);
-        switch (auditSwitchValueDeg6) {
+    case 6:
+        switch (quality) {
         case Q::Minor:
         case Q::Diminished:
         case Q::HalfDiminished:
@@ -119,13 +92,8 @@ inline int semitoneInterval(int scaleDegree, mu::composing::analysis::ChordQuali
         default:
             return 9;   // major sixth
         }
-    }
-    case 7: {
-        const auto auditSwitchValueDeg7 = quality;
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:96:branches:1", true);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:97:branches:1", auditSwitchValueDeg7 == Q::Diminished);
-        mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:99:branches:1", auditSwitchValueDeg7 == Q::Major);
-        switch (auditSwitchValueDeg7) {
+    case 7:
+        switch (quality) {
         case Q::Diminished:
             return 9;   // diminished seventh
         case Q::Major:
@@ -133,7 +101,6 @@ inline int semitoneInterval(int scaleDegree, mu::composing::analysis::ChordQuali
         default:
             return 10;  // minor seventh
         }
-    }
     default:
         return 0;
     }
@@ -155,7 +122,7 @@ inline void tuneNote(
     int rootPc,
     int semitones
 ) {
-    if (mu::composing::analysis::audit::fire("src/composing/intonation/tuning_utils.h:125:branches:1", !note)) {
+    if (!note) {
         return;
     }
     const double deviation = tuningSystem.tuningOffset(keyMode, quality, rootPc, semitones);
