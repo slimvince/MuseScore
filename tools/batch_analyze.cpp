@@ -5704,7 +5704,17 @@ int main(int argc, char* argv[])
             QFileInfo(inputPath.toQString()).fileName().toUtf8().toStdString();
         const int rc = runJointInference(score, jiStem, jiSource, presetName, outputPath);
         delete score;
-        return rc;
+        // OI-388: force-exit carrying rc, as the standard path below does (see EXIT-PATH
+        // ASYMMETRY there). A normal return runs the static teardown, where the global IoC's
+        // ~ModulesIoCBase -> reset() calls a stale onChanges callback and the process dies
+        // with 0xC0000409 (bad_function_call -> terminate -> abort) or 0xC0000005, after the
+        // output is written. runJointInference has flushed and closed its output by hand
+        // (cout.flush + fflush on the stdout branch; QFile flush + close on the file branch),
+        // and its error messages go to the unbuffered std::cerr, so nothing is lost.
+#ifdef _WIN32
+        ::TerminateProcess(::GetCurrentProcess(), static_cast<unsigned int>(rc));
+#endif
+        std::_Exit(rc);
     }
 
     // J-key-iii: enable the production joint re-key wiring for this process (global,
@@ -5824,7 +5834,9 @@ int main(int argc, char* argv[])
     // JSON is already fully written. TerminateProcess bypasses that teardown.
     //
     // EXIT-PATH ASYMMETRY (OI-137b — established, deliberately unchanged). Only this,
-    // the standard path, force-exits; the ~10 diagnostic paths above return normally.
+    // the standard path, and the --joint-inference path above (OI-388: its normal return
+    // was seen to abort in the static teardown) force-exit; the ~10 diagnostic paths
+    // above return normally.
     // That is load-bearing in BOTH directions, not an oversight:
     //   • This path may force-exit because it has already flushed and closed everything
     //     by hand (std::cout.flush() + fflush(stdout) on the stdout branch;
