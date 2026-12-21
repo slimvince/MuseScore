@@ -1,0 +1,16 @@
+dt,kind,rows_checked,hits,script,reason
+DT-1,REVIEW,11,0,-,"All 11 rows read at the code: each row's premise (that the element read names the sign it is taken for) is a definitional read of the record; the one unmeasured claim about the reading, 'rare and harmless', is recorded under DT-10 (H-1.C1-9)."
+DT-2,REVIEW,11,0,-,"All 11 rows read at the code: the include rows hold no literal; the threshold the silence reading uses is phraseboundaryview.h:107, a row of batch 4.C1, and its absence from tools/param_manifest.json is stated in H-1.C1-3."
+DT-6,REVIEW,11,1,-,All 11 rows read at the code: the fermata is derived here and in L1's note model from the same annotations with different track rules (H-1.C1-8); no other mark the rows read is derived elsewhere in src/ (Grep for the engraving calls).
+DT-8,REVIEW,11,0,-,"All 11 rows read at the code: the rows yield ticks only and compare no confidence-like quantity; the spike against the surface sum is computePhraseBoundaryProfile's, rows of batch 4.C1."
+DT-9,REVIEW,11,0,-,"All 11 rows read at the code: each row reads a notated sign as the sign S-39 names, not a structural proxy for a behavioral quantity; the placement departures are recorded under DT-22."
+DT-10,REVIEW,11,1,-,All 11 rows read at the code: the comment at lines 93 to 97 claims an any-staff mark is harmless with no false-negative path (H-1.C1-9).
+DT-17,REVIEW,11,1,-,"All 11 rows read at the code against S-39, S-41 and S-42: five specified flags or parts and the positioned marks list are never coded and fail quietly (H-1.C1-7)."
+DT-19,REVIEW,11,1,-,"All 11 rows read at the code: each include is used only inside collectMarkerTicks (L1 reading L0, a downward edge), but the file co-locates L1, the axis and L3 (H-1.C1-10)."
+DT-21,REVIEW,11,0,-,"All 11 rows read at the code: every include's symbols are used only inside collectMarkerTicks (lines 98 to 216; score.h's members, measure.h, staff.h, segment.h, spanner.h, keysig.h, gradualtempochange.h and types.h's enums there alone; breath.h's Breath type is not used, isBreath being EngravingObject's), so the tag L1 and the blind CONFIRMED stand on all 11 rows; no tag changes."
+DT-22,REVIEW,11,5,-,"All 11 rows read at the code against S-39, S-40 and S-43: five departures from fixed rules (collapse, silence filter, fermata placement, tempo text, scope); the key-signature reading compares concert keys only to detect a change and carries no value, which S-43's falsifier does not catch."
+DT-23,REVIEW,11,0,-,"All 11 rows read at the code: the guards (null first measure, null spanner, no key-signature element, null score) skip structurally empty input; no error path or exception is swallowed."
+DT-28,REVIEW,11,0,-,All 11 rows read at the code: the reading yields one set of ticks; no record carries one fact in two fields.
+DT-29,REVIEW,11,0,-,"All 11 rows read at the code: the one parameter the reading reads, minSilenceTicks, has one reader (phraseboundaryview.cpp:200; Grep of src/ and tools/)."
+DT-30,REVIEW,11,0,-,"All 11 rows read at the code: no rule of the reading is taken from a grader; compare_l6_oracle.py reads the output, the reading does not read the grader."
+DT-31,REVIEW,11,0,-,All 11 rows read at the code: no comment or test on the rows or in collectMarkerTicks claims that two computations agree; the header's byte-identity claim about Step A is off these rows.

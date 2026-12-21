@@ -1,0 +1,3 @@
+address,pass1_verdict,pass2_verdict,dt,hit
+src/composing/analysis/chord/chordvoicing.cpp:116:branches:1,FACT,ASSUMPTION,DT-30,H-5.C1-3
+src/notation/internal/notationimplodebridge.cpp:1169:branches:1,FACT,ASSUMPTION,DT-9,H-5.C1-18
