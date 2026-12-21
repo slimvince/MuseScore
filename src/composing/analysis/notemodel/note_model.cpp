@@ -51,7 +51,9 @@ NoteEvent makeEvent(const mu::engraving::Note* n, int onsetTick, int staff, int 
     using namespace mu::engraving;
     NoteEvent e;
     e.pitch         = n->ppitch();
-    e.tpc           = n->tpc();
+    // The concert spelling, matching the sounding pitch above. Note::tpc() is the spelling of the
+    // current display (written on a transposing staff unless Concert Pitch is on) — OI-389.
+    e.tpc           = n->tpc1();
     e.staff         = staff;
     e.voice         = voice;
     e.onset         = onsetTick;
@@ -94,7 +96,7 @@ NotatedNote makeNotatedNote(const mu::engraving::Note* n, int onsetTick, int sta
     using namespace mu::engraving;
     NotatedNote nn;
     nn.pitch          = n->ppitch();
-    nn.tpc            = n->tpc();
+    nn.tpc            = n->tpc1();             // the concert spelling, as makeEvent (OI-389)
     nn.staff          = staff;
     nn.voice          = voice;
     nn.onset          = onsetTick;
