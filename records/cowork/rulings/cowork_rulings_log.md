@@ -4460,3 +4460,14 @@ sign-off.
 **Algorithm:** none. The audit's sequence.
 
 *Provenance:* the decision card of 2026-12-21, 11:45.
+
+## 2026-12-21, 13:19: the fix plan (phase 5 of 5) starts with the measurement and performance groups at once
+
+The user chose, on a card, "Yes, both groups at once" (recommended), after the audit (phase 4 of 5) closed
+(`records/cowork/audit_close_2026_12_21.md`). The fix plan opens as `records/cowork/fix_plan/fix_plan_opening_2026_12_21.md`
+proposes: Cowork reviews the fix lists of group 1 (measurement: the DCML parser's roots first, then the numeral patterns
+of `compare_analyses.py:176` and `compare_rn.py:179`, the When in Rome alignment with the joint arm's split measures
+measured before OI-184's pickup repair, OI-391) and group 2 (performance: OI-386, OI-387, OI-388); then one parallel
+Claude Code run carries both, each fix proved on its own (graders by a measured before and after, with one re-baseline
+whose effect on the headline numbers is shown to the user; performance by unchanged snapshot goldens, a moved golden
+going to the user). Live code by layer, the builds and the comment rows follow, in that order.

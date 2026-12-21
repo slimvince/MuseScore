@@ -87,15 +87,15 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 
 ## Next
 
-1. **Portions 4 to 7 certified** (the rulings log, 2026-12-21, 11:45, all as recommended). The closing run (the
-   record's §6: the two missing rows' verdicts and P4, the pickup run, 9 Grep-trap claims, 13 open-items rows, DT-33 to DT-37).
-2. **After the audit:** the fix plan, which carries every routed finding of the audit's portions and the two
-   Schulhoff inputs (the rulings log, 2026-12-20, 01:26); its measurement group starts with the DCML parser's roots
-   (ruled 2026-12-20, 09:05); it also carries the AnalysisGNN review's lessons (the plan, §4 item 4) and a performance
-   group (the tie-chain re-decode and per-click decode, paste 2's report §10).
+1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
+2. **The fix plan (phase 5 of 5)** opened (`records/cowork/fix_plan/fix_plan_opening_2026_12_21.md`). Ruled
+   2026-12-21, 13:19 (the rulings log): the measurement group and the performance group in one parallel run, each
+   proved on its own. Reviewed lists: `records/cowork/fix_plan/fix_lists_groups1_2_2026_12_21.md`. Run 1 of the fix
+   plan: `records/cc/instructions/cc_instruction_fix_plan_run1_2026_12_21.md` (pieces M0 to M5 and P1 to P4; no
+   ratified figure re-baselined).
 
 ## Who does what
 
-1. **Now:** the closing run stopped at its act 7 step 5 (report `c5de112d2d`: the count script failed on two chorale
-   names ending in dots). Its resume (`records/cc/instructions/cc_instruction_audit_bundle47_closing_resume_2026_12_21.md`,
-   with the fixed script) waits for the user to paste it to Claude Code; then Cowork checks both reports.
+1. **Now:** the user pastes run 1 to Claude Code (Opus). Then Cowork checks its report
+   (`records/cc/reports/cc_report_fix_plan_run1_2026_12_21.md`) and puts to the user the grader changes' before and
+   after figures (M0), the When in Rome alignment numbers (M4), any golden that moved, and the re-baseline.
