@@ -9,7 +9,9 @@ substrate for the emission (§3), spelling (§4) and event-boundary (§5) tables
 
 WHAT IT PRODUCES — one compact committed artifact `note_events/note_events.json` (chosen layout: ONE
 file, all 326 WiR-covered stems; per-stem note list + event lattice), provenance-stamped. The fitter
-`gen_note_tables.py` reads this cache (no second music21 parse).
+`gen_note_tables.py` reads this cache (no second music21 parse). Both outputs are tracked: a run is
+REFUSED, before any work, while either exists, unless given --update-reference (OI-391); the provenance
+stamps the run-time HEAD (corpus_git_hash) and whether the tree was clean (instrument_tree_clean).
 
 REUSE (#6): music21 9.9.1 (the established corpus toolchain — `music21_batch.py` uses the same
 `TICKS_PER_QUARTER=480`, `round(offset*TPQ)` tick convention and reads the same corpus xml). This
@@ -40,6 +42,7 @@ where the two readers of the score must agree exactly; a mismatch there is a STO
 """
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
@@ -82,6 +85,33 @@ def _git_head() -> str:
     out = subprocess.run(["git", "-C", str(_ROOT), "rev-parse", "HEAD"],
                          capture_output=True, text=True, check=True)
     return out.stdout.strip()
+
+
+# ── the reference generators' overwrite guard and tree-clean stamp (OI-391) ──────────────────────
+# Shared by the three generators of the references the batch_analyze joint drivers read
+# (this file -> note_events/note_events.json; gen_decode_parity_ref.py -> decode_parity_ref.json;
+# gen_posterior_slice.py -> posterior_slice_ref.json), which import them from here (#6; probe_decoder
+# is pinned and not edited, so this, the root generator, is their one home). Those references are
+# tracked: a rerun committed unnoticed would replace the recorded basis of every parity and of the
+# adoption measurement (#16). So each generator refuses, before any work, to overwrite an existing
+# output unless --update-reference is given, and stamps beside its run-time HEAD whether the tree was
+# clean (a HEAD with uncommitted tracked changes does not name the code that ran).
+
+def git_tree_clean() -> bool:
+    """True when no TRACKED file of the repository carries an uncommitted change (`git status
+    --porcelain --untracked-files=no` is empty). Untracked files are not counted: they are not code a
+    generator imports by a tracked path, and the working tree always holds some."""
+    out = subprocess.run(["git", "-C", str(_ROOT), "status", "--porcelain", "--untracked-files=no"],
+                         capture_output=True, text=True, check=True)
+    return out.stdout.strip() == ""
+
+
+def refuse_overwrite(paths, update_reference: bool) -> None:
+    """Raise SystemExit (REFUSED) when any of `paths` exists and `update_reference` is False."""
+    existing = [str(p) for p in paths if Path(p).exists()]
+    if existing and not update_reference:
+        raise SystemExit("REFUSED: would overwrite the tracked reference file(s) "
+                         + ", ".join(existing) + "; pass --update-reference to overwrite them")
 
 
 def _rel(p) -> str:
@@ -367,7 +397,15 @@ def fermata_census(pieces: dict) -> dict:
 # Main
 # ══════════════════════════════════════════════════════════════════════════
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="the note-event extraction -> note_events/note_events.json")
+    ap.add_argument("--update-reference", action="store_true",
+                    help="overwrite the tracked note_events.json and note_events_summary.txt "
+                         "(refused without it when either exists)")
+    args = ap.parse_args(argv)
+    refuse_overwrite([OUT_JSON, OUT_SUMMARY], args.update_reference)
+    head, tree_clean = _git_head(), git_tree_clean()  # the state the run starts from (stamped below)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     prev = json.loads(OUT_JSON.read_text(encoding="utf-8")) if OUT_JSON.exists() else None
     fa = json.loads(FOLD_ARTIFACT.read_text(encoding="utf-8"))
@@ -410,7 +448,8 @@ def main():
 
     provenance = {
         "generator": _rel(Path(__file__)),
-        "corpus_git_hash": _git_head(),
+        "corpus_git_hash": head,                    # the repository's HEAD at run time
+        "instrument_tree_clean": tree_clean,        # no tracked file modified when the run started
         "extraction_version": EXTRACTION_VERSION,
         "ticks_per_quarter": TICKS_PER_QUARTER,
         "corpus_xml_dir": _rel(CORPUS_XML_DIR),

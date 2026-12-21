@@ -18,12 +18,13 @@ floating-point addition is not associative. So a parity gate comparing total sco
 equality would flake; the abs<1e-6 bar above is safe and must stay a tolerance.
 
 Config is probe_run's exactly: seg_cap 4, leftover option 2a ("freq"), table_set "all",
-signature/declared-mode from the xml header. Output: decode_parity_ref.json.
+signature/declared-mode from the xml header. Output: decode_parity_ref.json (tracked: overwriting it
+needs --update-reference, OI-391; the provenance stamps the run-time HEAD and whether the tree was clean).
 """
 from __future__ import annotations
 
+import argparse
 import json
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -34,14 +35,11 @@ sys.path.insert(0, str(_ROOT / "tools"))
 sys.path.insert(0, str(_HERE))
 
 import probe_decoder as pd     # noqa: E402  the pinned decoder (reused verbatim)
+import gen_note_events as gne  # noqa: E402  HEAD + tree-clean stamp + overwrite guard (OI-391; one home)
 
 SEG_CAP = 4
 LEFTOVER = "freq"
-
-
-def _git_head() -> str:
-    return subprocess.run(["git", "-C", str(_ROOT), "rev-parse", "HEAD"],
-                          capture_output=True, text=True).stdout.strip()
+ART_PATH = _HERE / "decode_parity_ref.json"
 
 
 def _selected_weights():
@@ -77,7 +75,14 @@ def _decode_all(weights, label):
     return out, prov, round(time.perf_counter() - t0, 1)
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="the decode-parity reference -> decode_parity_ref.json")
+    ap.add_argument("--update-reference", action="store_true",
+                    help="overwrite the tracked decode_parity_ref.json (refused without it when it exists)")
+    args = ap.parse_args(argv)
+    gne.refuse_overwrite([ART_PATH], args.update_reference)
+    head, tree_clean = gne._git_head(), gne.git_tree_clean()   # the state the run starts from
+
     ident = pd.identity_weights()
     sel, sel_name, sel_R = _selected_weights()
     print(f"selected all-326 start: {sel_name} R_train={sel_R}")
@@ -86,7 +91,8 @@ def main():
     art = {
         "provenance": {
             "generator": "tools/joint_estimator/gen_decode_parity_ref.py",
-            "instrument_commit": _git_head(),
+            "instrument_commit": head,
+            "instrument_tree_clean": tree_clean,
             "decoder": "tools/joint_estimator/probe_decoder.py (pinned; reused verbatim)",
             "note_events_git_hash": prov["corpus_git_hash"],
             "seg_cap": SEG_CAP, "leftover_rule": f"option 2a ({LEFTOVER})", "table_set": "all",
@@ -107,7 +113,7 @@ def main():
         "identity": id_decode,
         "selected": sel_decode,
     }
-    (_HERE / "decode_parity_ref.json").write_text(json.dumps(art), encoding="utf-8")
+    ART_PATH.write_text(json.dumps(art), encoding="utf-8")
     print(f"wrote decode_parity_ref.json  ({len(id_decode)} pieces, identity {id_secs}s / selected {sel_secs}s)")
 
 

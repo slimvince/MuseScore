@@ -38,6 +38,8 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QIODevice>
+#include <QProcess>       // the joint drivers' run stamp (OI-391): git rev-parse / git status at run time
+#include <QStringList>
 
 #ifdef _WIN32
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess(void);
@@ -2011,6 +2013,14 @@ static void printHelp(const std::string& prog)
         << "            <artifact-dir>/joint_spelling_parity_cpp.json, for the lof-EXACT\n"
         << "            C++<->Python parity check (gen_spelling_establishment.py --cpp-parity).\n"
         << "            Self-driving; returns before any analysis (byte-identical). Default OFF.\n"
+        << "  --update-reference\n"
+        << "            (OI-391) The five joint drivers above (--joint-decode-corpus,\n"
+        << "            --joint-adapter-facts, --joint-decode-from-adapter,\n"
+        << "            --joint-posterior-slice, --joint-spelling-parity) REFUSE, before any\n"
+        << "            work, to overwrite their result file in <artifact-dir> when it exists\n"
+        << "            (those files are tracked); this option lets them overwrite it. What\n"
+        << "            they write carries head_at_run and tree_clean_at_run (the repository\n"
+        << "            state of <artifact-dir> at run time; NOT the build's commit).\n"
         << "  --decode-keymode\n"
         << "            (Layer-3 diagnostic) Build the layer-1 note model, run the REAL\n"
         << "            layer-2 slicer, run the isolated layer-3 key/mode SEQUENCE decoder\n"
@@ -3907,6 +3917,56 @@ static std::string runJointProbe(
 
 } // namespace
 
+// ── the five joint drivers' overwrite guard and run stamp (OI-391; default behavior: refuse) ──────
+// The five joint drivers below (--joint-decode-corpus, --joint-posterior-slice, --joint-spelling-parity,
+// --joint-adapter-facts, --joint-decode-from-adapter) write result files that are TRACKED in
+// tools/joint_estimator/: adapter_facts.json is the input of adoption_measure.py and gen_input_parity.py,
+// and joint_endtoend_parity.json is adoption_measure.py's establishment evidence. A rerun with a newer
+// build, committed unnoticed, would replace that recorded basis (#16). So each driver REFUSES, before any
+// work, to overwrite an existing result file unless --update-reference is given, and stamps what it writes.
+// The stamp is NOT the build's commit: this binary carries no compile-time commit (a configure-time CMake
+// definition would go stale on every commit built without a reconfigure). It is the repository state at
+// run time, named so: head_at_run = `git rev-parse HEAD` in <artifact-dir>, tree_clean_at_run = no tracked
+// file modified there (`git status --porcelain --untracked-files=no` empty); each null when git cannot
+// answer (git absent, or <artifact-dir> outside a repository).
+namespace {
+bool jointRefuseOverwrite(const std::string& outPath, bool updateReference, const char* option)
+{
+    if (updateReference || !QFileInfo::exists(QString::fromStdString(outPath))) {
+        return false;
+    }
+    std::cerr << "REFUSED: " << option << " would overwrite " << outPath
+              << " (a tracked result file); pass --update-reference to overwrite it\n";
+    return true;
+}
+
+// stdout of `git -C <dir> <args>`, or nullopt when git cannot run or exits non-zero.
+std::optional<std::string> jointGitAt(const std::string& dir, const QStringList& args)
+{
+    QProcess p;
+    p.start(QStringLiteral("git"), QStringList { QStringLiteral("-C"), QString::fromStdString(dir) } + args);
+    if (!p.waitForFinished(60000) || p.exitStatus() != QProcess::NormalExit || p.exitCode() != 0) {
+        return std::nullopt;
+    }
+    return QString::fromUtf8(p.readAllStandardOutput()).trimmed().toStdString();
+}
+
+// the run stamp as a JSON fragment: "head_at_run": "<hash>"|null, "tree_clean_at_run": true|false|null
+std::string jointRunStamp(const std::string& artifactDir)
+{
+    const std::optional<std::string> head
+        = jointGitAt(artifactDir, { QStringLiteral("rev-parse"), QStringLiteral("HEAD") });
+    const std::optional<std::string> status
+        = jointGitAt(artifactDir, { QStringLiteral("status"), QStringLiteral("--porcelain"),
+                                    QStringLiteral("--untracked-files=no") });
+    std::string s = "\"head_at_run\": ";
+    s += (head.has_value() && !head->empty()) ? ("\"" + *head + "\"") : std::string("null");
+    s += ", \"tree_clean_at_run\": ";
+    s += status.has_value() ? (status->empty() ? "true" : "false") : "null";
+    return s;
+}
+} // namespace
+
 // ── --joint-decode-corpus (default OFF; OI-180 dual-path driver) ────────────────────────────────
 // Runs the DORMANT joint estimator (src/composing/analysis/joint) over the committed note events at
 // BOTH weight arms (identity + the direct-metric selected vector, both read from the reference), and
@@ -3916,7 +3976,7 @@ static std::string runJointProbe(
 // byte-identical (this returns before any of that). This is the Task-3 measurement hook the later
 // OI-178 adoption will use; it consumes the ESTABLISHED note-event extraction (the fact-layer path,
 // score -> facts, is a separate build step). Reads ONLY the committed tools/joint_estimator artifacts.
-static int runJointDecodeCorpus(const std::string& artifactDir)
+static int runJointDecodeCorpus(const std::string& artifactDir, bool updateReference)
 {
     namespace joint = mu::composing::analysis::joint;
     using muse::ByteArray;
@@ -3924,6 +3984,12 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
     using muse::JsonDocument;
     using muse::JsonObject;
     using muse::JsonValue;
+
+    const std::string outPath = artifactDir + "/joint_decode_parity.json";
+    if (jointRefuseOverwrite(outPath, updateReference, "--joint-decode-corpus")) {
+        return 1;
+    }
+    const std::string runStamp = jointRunStamp(artifactDir);
 
     auto readJson = [](const std::string& path, JsonObject& out) -> std::string {
         std::ifstream f(path, std::ios::binary);
@@ -3964,7 +4030,7 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
 
     std::ostringstream art;
     art << "{\n \"provenance\": {\"tool\": \"tools/batch_analyze.cpp --joint-decode-corpus\", "
-        << "\"tables_git_hash\": \"" << tables.corpusGitHash << "\", "
+        << "\"tables_git_hash\": \"" << tables.corpusGitHash << "\", " << runStamp << ", "
         << "\"reproducibility_coupling\": \"decode bit-identity to the Python reference rests on CPython "
         << "3.12+ sum() staying Neumaier-compensated (mirrored by jointprimitives.neumaierSum); a future "
         << "Python sum() change would surface as a parity break\"},\n \"arms\": {\n";
@@ -4044,7 +4110,6 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
         art << "]}" << (ai + 1 < arms.size() ? "," : "") << "\n";
     }
     art << " },\n \"overall_pass\": " << (overallPass ? "true" : "false") << "\n}\n";
-    const std::string outPath = artifactDir + "/joint_decode_parity.json";
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
     std::cout << "joint-decode-parity: overall " << (overallPass ? "PASS" : "FAIL")
@@ -4063,7 +4128,7 @@ static int runJointDecodeCorpus(const std::string& artifactDir)
 // index. A near-miss is a defect, not a tolerance (the Neumaier lesson). Writes a small pass/fail +
 // first-divergence report. Self-driving: consumes only committed artifacts, needs no input score, and
 // returns before any production analysis path — the standard corpus stays byte-identical.
-static int runJointPosteriorSlice(const std::string& artifactDir)
+static int runJointPosteriorSlice(const std::string& artifactDir, bool updateReference)
 {
     namespace joint = mu::composing::analysis::joint;
     using muse::ByteArray;
@@ -4071,6 +4136,12 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
     using muse::JsonDocument;
     using muse::JsonObject;
     using muse::JsonValue;
+
+    const std::string outPath = artifactDir + "/joint_posterior_slice_parity.json";
+    if (jointRefuseOverwrite(outPath, updateReference, "--joint-posterior-slice")) {
+        return 1;
+    }
+    const std::string runStamp = jointRunStamp(artifactDir);
 
     auto readJson = [](const std::string& path, JsonObject& out) -> std::string {
         std::ifstream f(path, std::ios::binary);
@@ -4204,6 +4275,7 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
 
     std::ostringstream art;
     art << "{\n \"tool\": \"tools/batch_analyze.cpp --joint-posterior-slice\",\n"
+        << " " << runStamp << ",\n"
         << " \"reference\": \"posterior_slice_ref.json\",\n"
         << " \"weight_arm\": \"selected\",\n"
         << " \"pieces\": " << pieces << ", \"segments_compared\": " << segsCompared
@@ -4212,7 +4284,6 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
         << (firstDiv.empty() ? std::string("none") : firstDiv) << "\",\n"
         << " \"wall_seconds\": " << secs << ",\n"
         << " \"overall_pass\": " << (pass ? "true" : "false") << "\n}\n";
-    const std::string outPath = artifactDir + "/joint_posterior_slice_parity.json";
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
     std::cout << "joint-posterior-slice: " << pieces << " pieces, " << segsCompared << " segments, "
@@ -4244,13 +4315,19 @@ static int runJointPosteriorSlice(const std::string& artifactDir)
 // comparator picks the establishment's segment-level bass factor from it. Per-piece sig/mode are the
 // committed decode inputs (decode_parity_ref.json `selected` arm). Self-driving: consumes only committed
 // artifacts, needs no input score, returns before any production analysis (standard corpus byte-identical).
-static int runJointSpellingParity(const std::string& artifactDir)
+static int runJointSpellingParity(const std::string& artifactDir, bool updateReference)
 {
     namespace joint = mu::composing::analysis::joint;
     using muse::ByteArray;
     using muse::JsonDocument;
     using muse::JsonObject;
     using muse::JsonValue;
+
+    const std::string outPath = artifactDir + "/joint_spelling_parity_cpp.json";
+    if (jointRefuseOverwrite(outPath, updateReference, "--joint-spelling-parity")) {
+        return 1;
+    }
+    const std::string runStamp = jointRunStamp(artifactDir);
 
     auto readJson = [](const std::string& path, JsonObject& out) -> std::string {
         std::ifstream f(path, std::ios::binary);
@@ -4296,6 +4373,7 @@ static int runJointSpellingParity(const std::string& artifactDir)
 
     std::ostringstream art;
     art << "{\n \"tool\": \"tools/batch_analyze.cpp --joint-spelling-parity\",\n"
+        << " " << runStamp << ",\n"
         << " \"weight_arm\": \"selected\",\n \"tables\": \"embedded\",\n"
         << " \"derivation\": \"jointprimitives::rootSpellingLof / factorSpellingLof (== assembleNotationRecord)\",\n"
         << " \"pieces\": {\n";
@@ -4346,7 +4424,6 @@ static int runJointSpellingParity(const std::string& artifactDir)
         ++pieces;
     }
     art << "\n }\n}\n";
-    const std::string outPath = artifactDir + "/joint_spelling_parity_cpp.json";
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
     std::cout << "joint-spelling-parity: " << pieces << " pieces, " << segs
@@ -4432,9 +4509,14 @@ void jointSerializePiece(std::ostream& os, const mu::composing::analysis::joint:
 }
 } // namespace
 
-static int runJointAdapterFacts(const std::string& artifactDir)
+static int runJointAdapterFacts(const std::string& artifactDir, bool updateReference)
 {
     namespace joint = mu::composing::analysis::joint;
+    const std::string outPath = artifactDir + "/adapter_facts.json";
+    if (jointRefuseOverwrite(outPath, updateReference, "--joint-adapter-facts")) {
+        return 1;
+    }
+    const std::string runStamp = jointRunStamp(artifactDir);
     initModules();   // engraving + MusicXML importer must be initialized before loadScore
     const std::string corpusDir = artifactDir + "/../corpus";
 
@@ -4452,7 +4534,7 @@ static int runJointAdapterFacts(const std::string& artifactDir)
     std::ostringstream art;
     art << "{\n \"provenance\": {\"tool\": \"tools/batch_analyze.cpp --joint-adapter-facts\", "
         << "\"reader\": \"composing/analysis/joint/jointfactadapter (L1 notatedNotes + structural facts)\", "
-        << "\"corpus_git_hash\": \"" << corpusGitHash << "\", "
+        << "\"corpus_git_hash\": \"" << corpusGitHash << "\", " << runStamp << ", "
         << "\"corpus_xml_dir\": \"tools/corpus\", "
         << "\"note\": \"the C++ fact-adapter extraction, graded field-by-field against note_events.json "
         << "by gen_input_parity.py (two-readers-agree input parity)\"},\n \"pieces\": {\n";
@@ -4483,7 +4565,6 @@ static int runJointAdapterFacts(const std::string& artifactDir)
     }
     art << "\n }\n}\n";
 
-    const std::string outPath = artifactDir + "/adapter_facts.json";
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
     std::cout << "joint-adapter-facts: " << done << "/" << stems.size() << " pieces extracted";
@@ -4497,12 +4578,17 @@ static int runJointAdapterFacts(const std::string& artifactDir)
     return loadFail.empty() ? 0 : 1;
 }
 
-static int runJointDecodeFromAdapter(const std::string& artifactDir)
+static int runJointDecodeFromAdapter(const std::string& artifactDir, bool updateReference)
 {
     namespace joint = mu::composing::analysis::joint;
     using muse::JsonArray;
     using muse::JsonObject;
     using muse::JsonValue;
+    const std::string outPath = artifactDir + "/joint_endtoend_parity.json";
+    if (jointRefuseOverwrite(outPath, updateReference, "--joint-decode-from-adapter")) {
+        return 1;
+    }
+    const std::string runStamp = jointRunStamp(artifactDir);
     initModules();   // engraving + MusicXML importer must be initialized before loadScore
     const std::string corpusDir = artifactDir + "/../corpus";
 
@@ -4605,7 +4691,7 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
 
     std::ostringstream art;
     art << "{\n \"provenance\": {\"tool\": \"tools/batch_analyze.cpp --joint-decode-from-adapter\", "
-        << "\"tables_git_hash\": \"" << tables.corpusGitHash << "\", "
+        << "\"tables_git_hash\": \"" << tables.corpusGitHash << "\", " << runStamp << ", "
         << "\"reader\": \"composing/analysis/joint/jointfactadapter (decodes from the OWN adapter Piece, "
         << "NOT note_events.json)\", \"oracle\": \"decode_parity_ref.json (§5)\", "
         << "\"reproducibility_coupling\": \"decode bit-identity to the §5 oracle rests on CPython 3.12+ "
@@ -4636,7 +4722,6 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir)
     }
     art << " },\n \"overall_pass\": " << (overallPass ? "true" : "false") << "\n}\n";
 
-    const std::string outPath = artifactDir + "/joint_endtoend_parity.json";
     std::ofstream ofs(outPath, std::ios::binary);
     ofs << art.str();
     std::cout << "joint-decode-from-adapter: overall " << (overallPass ? "PASS" : "FAIL")
@@ -4940,6 +5025,9 @@ int main(int argc, char* argv[])
     // Dumps the C++ root/bass tonal-spelling derivation per committed segment for the lof-exact
     // C++<->Python parity; returns before any score/preset/analysis (byte-identical).
     std::string jointSpellingParityDir;
+    // --update-reference: the five joint drivers above refuse to overwrite their existing (tracked)
+    // result file in <artifact-dir> unless this is given (OI-391). Read by those five drivers only.
+    bool updateReference = false;
 
     for (int i = 1; i < args.size(); ++i) {
         const QString a = args.at(i);
@@ -4999,6 +5087,8 @@ int main(int argc, char* argv[])
                 std::cerr << "ERROR: --joint-spelling-parity requires an artifact-dir argument\n";
                 return 1;
             }
+        } else if (a == "--update-reference") {
+            updateReference = true;
         } else if (a == "--dump-regions") {
             if (i + 1 >= args.size()) {
                 std::cerr << "ERROR: --dump-regions requires a mode argument\n";
@@ -5217,29 +5307,29 @@ int main(int argc, char* argv[])
     // score, and returns before any production analysis path — so the standard corpus stays
     // byte-identical whether or not this flag is present.
     if (!jointDecodeCorpusDir.empty()) {
-        return runJointDecodeCorpus(jointDecodeCorpusDir);
+        return runJointDecodeCorpus(jointDecodeCorpusDir, updateReference);
     }
     // ── --joint-posterior-slice (Task-3 posterior-slice parity driver; default OFF) ────
     // Self-driving: consumes only the committed tools/joint_estimator artifacts (posterior_slice_ref.json
     // + tables + selected weights) and returns before any production analysis (standard corpus byte-identical).
     if (!jointPosteriorSliceDir.empty()) {
-        return runJointPosteriorSlice(jointPosteriorSliceDir);
+        return runJointPosteriorSlice(jointPosteriorSliceDir, updateReference);
     }
     // ── --joint-spelling-parity (OI-197 spelling-derivation parity dump; default OFF) ────
     // Self-driving: consumes only the committed tools/joint_estimator artifacts (note_events +
     // decode_parity_ref) + the embedded tables/weights, and returns before any production analysis
     // (the standard corpus stays byte-identical whether or not the flag is present).
     if (!jointSpellingParityDir.empty()) {
-        return runJointSpellingParity(jointSpellingParityDir);
+        return runJointSpellingParity(jointSpellingParityDir, updateReference);
     }
     // ── --joint-adapter-facts / --joint-decode-from-adapter (Task C; default OFF) ────
     // Both load the corpus scores, build the joint inputs through the fact adapter, and return before
     // any production analysis path (standard corpus byte-identical whether or not the flag is present).
     if (!jointAdapterFactsDir.empty()) {
-        return runJointAdapterFacts(jointAdapterFactsDir);
+        return runJointAdapterFacts(jointAdapterFactsDir, updateReference);
     }
     if (!jointDecodeFromAdapterDir.empty()) {
-        return runJointDecodeFromAdapter(jointDecodeFromAdapterDir);
+        return runJointDecodeFromAdapter(jointDecodeFromAdapterDir, updateReference);
     }
 
     if (inputPath.empty()) {

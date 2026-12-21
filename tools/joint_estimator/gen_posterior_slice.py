@@ -41,15 +41,16 @@ Config is probe_run's / gen_decode_parity_ref's exactly: seg_cap 4, leftover opt
 table_set "all", signature/declared-mode from the xml header, NO key prune (KEYS_24 candidate set).
 
 Usage:
-    python tools/joint_estimator/gen_posterior_slice.py            # full corpus: establish + write
+    python tools/joint_estimator/gen_posterior_slice.py --update-reference   # full corpus: establish + write
     python tools/joint_estimator/gen_posterior_slice.py --stems bwv10.7 bwv362   # subset, dry-run
         (subset: measures axis sizes + validates against the oracles; writes NOTHING)
+    Without --stems and without --update-reference the run is REFUSED, before any work, while the tracked
+    posterior_slice_ref.json exists (OI-391); the provenance stamps the run-time HEAD and tree cleanness.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -60,15 +61,11 @@ sys.path.insert(0, str(_ROOT / "tools"))
 sys.path.insert(0, str(_HERE))
 
 import probe_decoder as pd     # noqa: E402  the pinned decoder — IMPORT-ONLY (not edited)
+import gen_note_events as gne  # noqa: E402  HEAD + tree-clean stamp + overwrite guard (OI-391; one home)
 
 SEG_CAP = 4
 LEFTOVER = "freq"
 ART_PATH = _HERE / "posterior_slice_ref.json"
-
-
-def _git_head() -> str:
-    return subprocess.run(["git", "-C", str(_ROOT), "rev-parse", "HEAD"],
-                          capture_output=True, text=True).stdout.strip()
 
 
 def _seg_tuple_from_dict(d):
@@ -285,7 +282,7 @@ def establish_b(sel_arm, verbose=True):
 
 # ── the artifact (SELECTED arm; the two established halves composed) ──────────────────────────────
 
-def render_artifact(sel_arm, prov, est_a, est_b, weight_identity):
+def render_artifact(sel_arm, prov, est_a, est_b, weight_identity, head, tree_clean):
     # The scoreable candidate sets are span-INDEPENDENT on this corpus (verified: exactly one
     # distinct key-label list and one distinct chord-label list across all segments — a class's root
     # is defined and content finite in every key). So the labels are factored to shared TOP-LEVEL
@@ -325,7 +322,8 @@ def render_artifact(sel_arm, prov, est_a, est_b, weight_identity):
         "chord_axis_labels": chord_labels,  # shared sorted class-key strings (candidate chord set)
         "provenance": {
             "generator": "tools/joint_estimator/gen_posterior_slice.py",
-            "instrument_commit": _git_head(),
+            "instrument_commit": head,
+            "instrument_tree_clean": tree_clean,
             "decoder": "tools/joint_estimator/probe_decoder.py (pinned; import-only)",
             "note_events_git_hash": prov["corpus_git_hash"],
             "seg_cap": SEG_CAP, "leftover_rule": f"option 2a ({LEFTOVER})", "table_set": "all",
@@ -362,11 +360,17 @@ def render_artifact(sel_arm, prov, est_a, est_b, weight_identity):
     }
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--stems", nargs="*", default=None,
                     help="subset (dry-run: measure + validate, write nothing)")
-    args = ap.parse_args()
+    ap.add_argument("--update-reference", action="store_true",
+                    help="overwrite the tracked posterior_slice_ref.json (a full run is refused without "
+                         "it while the file exists)")
+    args = ap.parse_args(argv)
+    if args.stems is None:                          # a full run writes: refuse before any work
+        gne.refuse_overwrite([ART_PATH], args.update_reference)
+    head, tree_clean = gne._git_head(), gne.git_tree_clean()   # the state the run starts from
 
     parity = json.loads((_HERE / "decode_parity_ref.json").read_text(encoding="utf-8"))
     sel_weights = parity["selected_weights"]
@@ -406,13 +410,13 @@ def main():
         sys.exit(1)
 
     if dry:
-        art = render_artifact(sel_arm, prov, est_a, est_b, weight_identity)
+        art = render_artifact(sel_arm, prov, est_a, est_b, weight_identity, head, tree_clean)
         blob = json.dumps(art)
         print(f"[dry-run] establishment PASSED; artifact would be {len(blob.encode('utf-8')):,} bytes "
               f"for {len(stems)} piece(s). Nothing written.", flush=True)
         return
 
-    art = render_artifact(sel_arm, prov, est_a, est_b, weight_identity)
+    art = render_artifact(sel_arm, prov, est_a, est_b, weight_identity, head, tree_clean)
     ART_PATH.write_text(json.dumps(art) + "\n", encoding="utf-8", newline="\n")
     size = ART_PATH.stat().st_size
     print(f"wrote {ART_PATH}  ({size:,} bytes, {len(sel_arm)} pieces, {nseg} segments)")
