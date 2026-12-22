@@ -195,6 +195,17 @@ def load_dir(corpus_dir: Path, wir_dir: Path):
     return out
 
 
+def is_charged(three_way_cat) -> bool:
+    """A CHARGED event: music21 and DCML agree on the root and ours differs
+    (compare_analyses.three_way_classify's 'music21_dcml_agree')."""
+    return three_way_cat == "music21_dcml_agree"
+
+
+def is_floor(m21_pc, dcml_pc) -> bool:
+    """A FLOOR event: music21 and DCML both name a root and disagree (independent of ours)."""
+    return m21_pc is not None and dcml_pc is not None and m21_pc != dcml_pc
+
+
 def region_at(regions, tick):
     """The region whose [start,end) contains tick (tick-containment), with a
     boundary fallback to a region starting exactly at tick (end-exclusive edge)."""
@@ -303,7 +314,7 @@ def run_preset(corpus_dir: Path, wir_dir: Path):
             ident = f"{stem}@{ds}"
 
             # FLOOR: m21 and dcml both present and disagree (independent of our root).
-            if scoreable and (m21_pc != dcml_pc):
+            if is_floor(m21_pc, dcml_pc):
                 floor_ids.add(ident)
                 if cat == "dcml_ours_agree":
                     n_dcml_ours += 1
@@ -319,7 +330,7 @@ def run_preset(corpus_dir: Path, wir_dir: Path):
                     and our_pc is None):
                 n_absent_our += 1
 
-            if cat != "music21_dcml_agree":
+            if not is_charged(cat):
                 continue
 
             # ── CHARGED event ──────────────────────────────────────────────
@@ -346,6 +357,7 @@ def run_preset(corpus_dir: Path, wir_dir: Path):
 
     return {
         "preset": manifest.get("preset", "?"),
+        "corpus_dir": str(corpus_dir),
         "git_hash": manifest.get("git_hash", "?"),
         "scores": len(data),
         "wir_coverage": wir_cov,
@@ -383,7 +395,8 @@ def format_report(res: dict) -> str:
     L.append(f"    {'tier':<18} {'records':>8} {'%charged':>9}   {'identities':>10}")
     L.append("    " + "-" * 52)
     key_rec = res["tier_records"]["KEY-HARD"] + res["tier_records"]["KEY-TONICIZATION"]
-    L.append(f"    {'KEY (aggregate)':<18} {key_rec:>8} {100*key_rec/rec:>8.1f}%")
+    # guarded as the tier lines below are: a corpus with no charged record prints 0.0 %
+    L.append(f"    {'KEY (aggregate)':<18} {key_rec:>8} {(100*key_rec/rec if rec else 0.0):>8.1f}%")
     for t in TIERS:
         n = res["tier_records"][t]
         idn = len(res["tier_sets"][t])
@@ -407,9 +420,17 @@ def format_report(res: dict) -> str:
 
 
 def emit_json(results: list[dict]) -> dict:
-    """Serialize case-identity sets for each preset (sets -> sorted lists)."""
+    """Serialize case-identity sets for each preset (sets -> sorted lists). The output is keyed
+    by the manifest's preset, so two measured folders of one preset would overwrite each other:
+    that raises ValueError naming both, rather than losing the first folder's sets (#12)."""
     out = {}
+    seen = {}
     for res in results:
+        if res["preset"] in seen:
+            raise ValueError(f"two corpus folders of preset {res['preset']!r} "
+                             f"({seen[res['preset']]} and {res.get('corpus_dir', '?')}): the JSON "
+                             f"is keyed by preset, so the first folder's sets would be lost")
+        seen[res["preset"]] = res.get("corpus_dir", "?")
         out[res["preset"]] = {
             "git_hash": res["git_hash"],
             "scores": res["scores"],
@@ -459,8 +480,12 @@ def main(argv=None):
         print()
 
     if args.emit_json:
-        Path(args.emit_json).write_text(
-            json.dumps(emit_json(results), indent=1), encoding="utf-8")
+        try:
+            payload = emit_json(results)
+        except ValueError as exc:
+            print(f"ERROR writing {args.emit_json}: {exc}", file=sys.stderr)
+            sys.exit(2)
+        Path(args.emit_json).write_text(json.dumps(payload, indent=1), encoding="utf-8")
         print(f"Wrote case-identity sets -> {args.emit_json}")
 
 

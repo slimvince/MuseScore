@@ -16,7 +16,10 @@ NEW in this tool, and what these tests pin, is:
        CHORD-ID          keys agree, region spans exactly 1 oracle root
        AMBIGUOUS         our key == DCML but m21 disputes it, or a key is unparseable
   2. the three key parsers (parse_our_key / parse_dcml_key / parse_m21_key).
-  3. the structural charged/floor separation invariant (no event is ever both).
+  3. the structural charged/floor separation invariant (no event is ever both), read through
+     the tool's own two rules (is_charged, is_floor);
+  4. region_at; and the report and the JSON on two edge cases (no charged record; two
+     folders of one preset).
 
 Every expected value is hand-derived (derivations inline).
 
@@ -187,14 +190,15 @@ class TestChargedFloorSeparation(unittest.TestCase):
     separation that lets the tool report them as never-summed standing sets."""
 
     def test_no_event_is_both_charged_and_floor(self):
+        # The tool's own two rules (orm.is_charged, orm.is_floor — what run_preset applies),
+        # not a copy of them, so a change to either definition is tested here.
         vals = [None, 0, 4, 7]
         for o in vals:
             for m in vals:
                 for d in vals:
                     cat = cmp.three_way_classify(o, m, d)
-                    charged = (cat == "music21_dcml_agree")
-                    scoreable = (m is not None and d is not None)
-                    floor = scoreable and (m != d)
+                    charged = orm.is_charged(cat)
+                    floor = orm.is_floor(m, d)
                     self.assertFalse(charged and floor, (o, m, d, cat))
                     if charged:
                         # charged => m21 == dcml (and ours present, differing)
@@ -213,14 +217,45 @@ class TestChargedFloorSeparation(unittest.TestCase):
 # ════════════════════════════════════════════════════════════════════════════
 class TestRegionAt(unittest.TestCase):
     def test_containment_and_boundary(self):
-        regs = [OURS("Cmaj", 0, start=0, end=480),
-                OURS("Gmaj", 7, start=480, end=960)]
+        # region_at reads only the ticks; the assertions read .key (no root is read).
+        regs = [OURS("Cmaj", start=0, end=480),
+                OURS("Gmaj", start=480, end=960)]
         self.assertEqual(orm.region_at(regs, 0).key, "Cmaj")
         self.assertEqual(orm.region_at(regs, 479).key, "Cmaj")
         self.assertEqual(orm.region_at(regs, 480).key, "Gmaj")   # end-exclusive edge
         # tick at/after the final end -> boundary fallback to a region starting there,
         # else None
         self.assertIsNone(orm.region_at(regs, 960))
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 5 — the report and the JSON on the edge cases (fix plan run 6, K7)
+# ════════════════════════════════════════════════════════════════════════════
+def _result(preset="Baroque", corpus_dir="d1", charged=0):
+    tiers = {t: 0 for t in orm.TIERS}
+    return {"preset": preset, "corpus_dir": corpus_dir, "git_hash": "h", "scores": 1,
+            "wir_coverage": 0, "n_events": 0, "n_scoreable": 0, "n_correct": 0,
+            "charged_records": charged, "charged_set": set(), "floor_set": set(),
+            "floor_dcml_ours_agree": 0, "floor_all_differ": 0, "tier_records": tiers,
+            "tier_sets": {t: set() for t in orm.TIERS}, "tier_ids": {t: [] for t in orm.TIERS},
+            "absent_our_residual": 0, "examples": {}}
+
+
+class TestReportEdges(unittest.TestCase):
+    def test_a_corpus_with_no_charged_record_is_reported(self):
+        # pass 2's H-7.13-23: the KEY share divided by zero here
+        text = orm.format_report(_result(charged=0))
+        self.assertIn("KEY (aggregate)", text)
+        self.assertIn("0.0%", text)
+
+    def test_two_folders_of_one_preset_are_not_merged_in_the_json(self):
+        # pass 2's H-7.13-24: the second folder's sets silently replaced the first's
+        with self.assertRaises(ValueError) as cm:
+            orm.emit_json([_result(corpus_dir="d1"), _result(corpus_dir="d2")])
+        self.assertIn("d1", str(cm.exception))
+        self.assertIn("d2", str(cm.exception))
+        out = orm.emit_json([_result("Baroque", "d1"), _result("Jazz", "d2")])
+        self.assertEqual(sorted(out), ["Baroque", "Jazz"])
 
 
 if __name__ == "__main__":
