@@ -584,6 +584,11 @@ _NUMERAL_TOKEN = re.compile(
 # inversion; its chord_symbol stays `Cad64`. `Cad` and `Cad.` (cadence marks) are skipped below.
 _CAD64_TOKEN = re.compile(r'^Cad64(?=$|/)')
 
+# The Neapolitan, `N` / `N6` (and `Nmaj7`), as the When in Rome chorales write it: a major triad on
+# the lowered second degree (M-S24 (a) 4), so it is read as `bII` with its figure; its chord_symbol
+# stays as written (H-7.11-43). A word that begins with N (`No`) is not a label.
+_NEAPOLITAN_TOKEN = re.compile(r'^N(?=$|\d|/|maj)')
+
 # Tokens to silently skip
 _SKIP_TOKENS = {'||', ':||', '|', '|:', '||:', 'Cad.', 'Cad'}
 
@@ -622,11 +627,14 @@ def _split_rntxt_applied(numeral: str) -> tuple[str, str]:
 
 def _rntxt_reading(tok: str) -> Optional[str]:
     """The numeral a measure-line token is read as, or None when the token is not a label: a
-    Roman numeral as written; `Cad64` as `I64` (M-S26 (a))."""
+    Roman numeral as written; `Cad64` as `I64` (M-S26 (a)); the Neapolitan `N…` as `bII…`
+    (M-S24 (a) 4)."""
     if _NUMERAL_TOKEN.match(tok):
         return tok
     if _CAD64_TOKEN.match(tok):
         return 'I64' + tok[len('Cad64'):]
+    if _NEAPOLITAN_TOKEN.match(tok):
+        return 'bII' + tok[1:]
     return None
 
 
