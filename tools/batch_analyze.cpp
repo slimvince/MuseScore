@@ -108,14 +108,13 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, 
 #include "composing/analysis/function/functioncadence.h"          // E0 --dump-fullspine (L5 Step-2 cadence)
 #include "composing/analysis/function/functionresolver.h"         // E0 --dump-fullspine (L5 Step-3 resolver + §5.5 override)
 #include "composing/analysis/function/functionmodulation.h"       // E0 --dump-fullspine (L5 Step-4 tonicization/modulation + recompute)
-#include "composing/analysis/function/functionromannumeral.h"     // E0 --dump-fullspine (L5 Step-1 base RN)
+#include "composing/analysis/function/functionromannumeral.h"     // deriveBaseRomanNumeral (--dump-l5's inline-RN baseline)
 #include "composing/analysis/scoreharvest/metricweights.h"        // E0 --dump-fullspine (per-slice metric weight)
 #include "composing/analysis/grouping/groupinglayer.h"            // L6 --dump-l6 (dormant grouping assembly)
 #include "composing/analysis/progression/progressionrecognizer.h" // consumer --dump-progressions (dormant recognition)
 #include "composing/analysis/voiceleading/voicelinearview.h"       // axis 2 VL-A --dump-vl (dormant voice-linear view)
 #include "composing/analysis/voiceleading/voiceleadingprofiles.h"  // axis 2 VL-B --dump-vl (dormant motion/interval profiles)
 #include "composing/analysis/voiceleading/textureclassifier.h"     // axis 2 VL-C --dump-vl (dormant texture classification)
-#include "composing/analysis/region/sparsechordrefinement.h"      // diatonicDegreeForRootPc (the inline-RN baseline)
 #include "composing/analysis/notemodel/note_model.h"        // Layer 2 validation: --validate-slices
 #include "composing/analysis/slicing/slicer.h"              // Layer 2 validation: --validate-slices
 #include "composing/analysis/key/keymodesequence.h"         // Layer 3 decoder: --decode-keymode
@@ -508,7 +507,7 @@ struct AnalyzedRegion {
     double beat;             // 1-indexed beat within measure, in quarter-note units
     ChordAnalysisResult chord;
     bool hasAnalyzedChord = true;
-    std::vector<ChordAnalysisResult> alternatives;  // up to 2 additional candidates
+    std::vector<ChordAnalysisResult> alternatives;  // up to kBatchAlternativesCap ranked alternatives
     KeyModeAnalysisResult key;                      // winning key/mode (== keyRanked[0])
     // C1 reliability (--dump-region-keymargin, read-only diagnostic): the region's
     // Layer-3 SEQUENCE-MARGIN confidence (HarmonicRegion.keyConfidence = rep.confidence,
@@ -558,6 +557,16 @@ static const char* regionDumpModeName(RegionDumpMode mode)
 
 /// Forward declaration — defined later in this file.
 static const char* qualityToString(ChordQuality q);
+
+/// How many ranked chord alternatives the batch output carries per region: the one
+/// decision both batch paths (the section path and the default path in analyzeScore)
+/// pass to appendCappedAlternatives. NOT ESTABLISHED: FQ-6 made the cap an explicit
+/// per-consumer projection and kept the value 3 verbatim (analyzed_section.h,
+/// appendCappedAlternatives); derivation not recorded. Where the carry holds more
+/// than three (the inversion append in harmonicfunctionlayer.cpp, a gate's promotion
+/// append in postscoringgates.cpp) the cap changes the standard output's "alternatives",
+/// so changing it is a change to the standard output.
+static constexpr std::size_t kBatchAlternativesCap = 3;
 
 static std::vector<AnalyzedRegion> analyzeScore(
     Score* score,
@@ -657,9 +666,9 @@ static std::vector<AnalyzedRegion> analyzeScore(
                     ar.bassPc = bassTone->pitch % 12;
                 }
             }
-            // Batch serialization view: cap the ranked alternatives carry at 3
-            // (FQ-6 explicit per-consumer projection; value unchanged).
-            analysis::appendCappedAlternatives(ar.alternatives, sr.alternatives, 3);
+            // Batch serialization view: cap the ranked alternatives carry
+            // (FQ-6 explicit per-consumer projection; see kBatchAlternativesCap).
+            analysis::appendCappedAlternatives(ar.alternatives, sr.alternatives, kBatchAlternativesCap);
             sectionResult.push_back(std::move(ar));
         }
         return sectionResult;
@@ -709,9 +718,9 @@ static std::vector<AnalyzedRegion> analyzeScore(
             }
         }
 
-        // Batch serialization view: cap the ranked alternatives carry at 3
-        // (FQ-6 explicit per-consumer projection; value unchanged).
-        analysis::appendCappedAlternatives(ar.alternatives, hr.alternatives, 3);
+        // Batch serialization view: cap the ranked alternatives carry
+        // (FQ-6 explicit per-consumer projection; see kBatchAlternativesCap).
+        analysis::appendCappedAlternatives(ar.alternatives, hr.alternatives, kBatchAlternativesCap);
 
         result.push_back(std::move(ar));
     }
@@ -825,6 +834,23 @@ static const char* qualityToString(ChordQuality q)
     }
 }
 
+/// The tool's one table of unspelled pitch-class names: flat names when @p keyFifths is
+/// on the flat side (< 0), else sharp names. The key-candidate dump reads the flat names
+/// (keyFifths -1); --diagnose-measures reads both. (The formatter keeps the same rule in
+/// csfPitchClassName, chordsymbolformatter.cpp, in an anonymous namespace the tool cannot
+/// call.)
+static const char* diagPcName(int pc, int keyFifths)
+{
+    static constexpr const char* SHARP[12] = {
+        "C","C#","D","D#","E","F","F#","G","G#","A","A#","B"
+    };
+    static constexpr const char* FLAT[12] = {
+        "C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"
+    };
+    pc = ((pc % 12) + 12) % 12;
+    return keyFifths < 0 ? FLAT[pc] : SHARP[pc];
+}
+
 static std::string keyName(int fifths, analysis::KeySigMode mode)
 {
     return std::string(analysis::keyModeTonicName(fifths, mode))
@@ -851,8 +877,6 @@ static void writeKeyCandidateDump(
     const std::string& sourceName,
     std::ostream& out)
 {
-    static const char* PCNAME[12] = { "C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B" };
-
     out << "{\n";
     out << "  \"source\": \"" << sourceName << "\",\n";
     out << "  \"key_candidate_dump\": [\n";
@@ -897,7 +921,7 @@ static void writeKeyCandidateDump(
                 const analysis::KeySigMode m = analysis::keyModeFromIndex(c.modeIndex);
                 out << "        {"
                     << "\"tonicPc\": " << c.tonicPc
-                    << ", \"label\": \"" << PCNAME[(c.tonicPc % 12 + 12) % 12] << analysis::keyModeSuffix(m) << "\""
+                    << ", \"label\": \"" << diagPcName(c.tonicPc, /*keyFifths=*/-1) << analysis::keyModeSuffix(m) << "\""
                     << ", \"isMajor\": " << (analysis::keyModeIsMajor(m) ? "true" : "false")
                     << ", \"finalScore\": " << fmtDouble(c.finalScore)
                     << ", \"scale\": " << fmtDouble(c.scaleMembership)
@@ -929,6 +953,40 @@ static void writeKeyCandidateDump(
 // JSON output
 // ══════════════════════════════════════════════════════════════════════════
 
+// The key-agnostic region input the cadence, modulation and joint-key dumps read: one
+// CadenceRegionInput per analyzed region (span, committed root or -1, quality, sounding
+// pitch classes) with its "ends a phrase" flag. The flag is true for the final region of
+// the piece, or when a tick of the picked phrase-boundary set (phraseBoundaryTicks, read
+// from the engraving Score in main()) lies in [startTick, endTick). Built here once for
+// the three dumps. (Whether a boundary tick inside a region marks that region as ending
+// the phrase is an unverified premise: audit hit H-7.3-20.)
+static std::vector<analysis::CadenceRegionInput> cadenceRegionInputs(
+    const std::vector<AnalyzedRegion>& regions,
+    const std::set<int>& phraseBoundaryTicks)
+{
+    std::vector<analysis::CadenceRegionInput> input;
+    input.reserve(regions.size());
+    for (size_t ri = 0; ri < regions.size(); ++ri) {
+        const auto& r = regions[ri];
+        analysis::CadenceRegionInput ci;
+        ci.startTick = r.startTick;
+        ci.endTick = r.endTick;
+        ci.rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
+        ci.quality = r.chord.identity.quality;
+        ci.pitchClassMask = r.pcMask;
+        bool endsPhrase = (ri + 1 == regions.size());
+        if (!endsPhrase) {
+            auto it = phraseBoundaryTicks.lower_bound(r.startTick);
+            if (it != phraseBoundaryTicks.end() && *it < r.endTick) {
+                endsPhrase = true;
+            }
+        }
+        ci.endsPhrase = endsPhrase;
+        input.push_back(ci);
+    }
+    return input;
+}
+
 // ── Stage 4c-i: key-agnostic cadence anchor (read-only diagnostic) ───────────
 // Invokes the new authentic-cadence detector (composing/analysis/section/
 // cadencekeyanchor) on the analyzed regions and emits its global tonic anchor +
@@ -943,30 +1001,8 @@ static void writeCadenceAnchorJson(const std::vector<AnalyzedRegion>& regions,
                                    int keySignatureFifths,
                                    std::ostream& out)
 {
-    std::vector<analysis::CadenceRegionInput> input;
-    input.reserve(regions.size());
-    for (size_t ri = 0; ri < regions.size(); ++ri) {
-        const auto& r = regions[ri];
-        analysis::CadenceRegionInput ci;
-        ci.startTick = r.startTick;
-        ci.endTick = r.endTick;
-        ci.rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
-        ci.quality = r.chord.identity.quality;
-        ci.pitchClassMask = r.pcMask;
-        // Stage 4c-iii: a region ENDS A PHRASE when a fermata sounds within
-        // [startTick, endTick) — a structural (phrase-final) boundary — or it is
-        // the final region of the piece (the piece-final cadence target).  This
-        // is notation (key-agnostic), read from the engraving Score in main().
-        bool endsPhrase = (ri + 1 == regions.size());
-        if (!endsPhrase) {
-            auto it = phraseBoundaryTicks.lower_bound(r.startTick);
-            if (it != phraseBoundaryTicks.end() && *it < r.endTick) {
-                endsPhrase = true;
-            }
-        }
-        ci.endsPhrase = endsPhrase;
-        input.push_back(ci);
-    }
+    const std::vector<analysis::CadenceRegionInput> input =
+        cadenceRegionInputs(regions, phraseBoundaryTicks);
 
     const std::vector<analysis::AuthenticCadence> cadences =
         analysis::detectAuthenticCadences(input, keySignatureFifths);
@@ -1004,34 +1040,16 @@ static void writeCadenceAnchorJson(const std::vector<AnalyzedRegion>& regions,
 // the per-cadence list (NEVER the resolved key / KeyArea — the no-circularity rule,
 // design §3). This dump feeds nothing; the detector itself feeds the region key under
 // --joint-key-wiring, through decideJointKey (see writeCadenceAnchorJson).
-// The CadenceRegionInput stream here is constructed IDENTICALLY to
-// writeCadenceAnchorJson (same key-agnostic fields), so the detector and the
-// cadence diagnostic see the same inputs.
+// The CadenceRegionInput stream is the one cadenceRegionInputs builds, the stream
+// writeCadenceAnchorJson reads, so the detector and the cadence diagnostic see the
+// same inputs.
 static void writeModulationJson(const std::vector<AnalyzedRegion>& regions,
                                 const std::set<int>& phraseBoundaryTicks,
                                 int keySignatureFifths,
                                 std::ostream& out)
 {
-    std::vector<analysis::CadenceRegionInput> input;
-    input.reserve(regions.size());
-    for (size_t ri = 0; ri < regions.size(); ++ri) {
-        const auto& r = regions[ri];
-        analysis::CadenceRegionInput ci;
-        ci.startTick = r.startTick;
-        ci.endTick = r.endTick;
-        ci.rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
-        ci.quality = r.chord.identity.quality;
-        ci.pitchClassMask = r.pcMask;
-        bool endsPhrase = (ri + 1 == regions.size());
-        if (!endsPhrase) {
-            auto it = phraseBoundaryTicks.lower_bound(r.startTick);
-            if (it != phraseBoundaryTicks.end() && *it < r.endTick) {
-                endsPhrase = true;
-            }
-        }
-        ci.endsPhrase = endsPhrase;
-        input.push_back(ci);
-    }
+    const std::vector<analysis::CadenceRegionInput> input =
+        cadenceRegionInputs(regions, phraseBoundaryTicks);
 
     const analysis::ModulationDetectionResult mod =
         analysis::detectLocalModulations(input, keySignatureFifths);
@@ -1075,8 +1093,9 @@ static void writeModulationJson(const std::vector<AnalyzedRegion>& regions,
 // producer, decideJointKey, does feed the region key under --joint-key-wiring
 // (J-key-iii: applyJointKeyWiring in regionanalyzer.cpp builds its own input stream,
 // calls decideJointKey and overrides each region's key with the soft decision).
-// The CadenceRegionInput-equivalent fields are built IDENTICALLY to
-// writeCadenceAnchorJson / writeModulationJson (same key-agnostic inputs).
+// The CadenceRegionInput-equivalent fields are copied from the stream
+// cadenceRegionInputs builds, the one writeCadenceAnchorJson / writeModulationJson read
+// (same key-agnostic inputs).
 //
 // @p declaredModeOrdinal is the NOTATED <mode> at tick 0 read from the engraving
 // KeySigEvent in main(): -1 unknown, 0 major, 1 minor (the declared-mode hint, a
@@ -1087,24 +1106,20 @@ static void writeJointKeyJson(const std::vector<AnalyzedRegion>& regions,
                               int declaredModeOrdinal,
                               std::ostream& out)
 {
+    const std::vector<analysis::CadenceRegionInput> cadenceInput =
+        cadenceRegionInputs(regions, phraseBoundaryTicks);
     std::vector<analysis::JointKeyRegionInput> input;
     input.reserve(regions.size());
     for (size_t ri = 0; ri < regions.size(); ++ri) {
         const auto& r = regions[ri];
+        const analysis::CadenceRegionInput& ci = cadenceInput[ri];
         analysis::JointKeyRegionInput ji;
-        ji.startTick = r.startTick;
-        ji.endTick = r.endTick;
-        ji.rootPc = r.hasAnalyzedChord ? r.chord.identity.rootPc : -1;
-        ji.quality = r.chord.identity.quality;
-        ji.pitchClassMask = r.pcMask;
-        bool endsPhrase = (ri + 1 == regions.size());
-        if (!endsPhrase) {
-            auto it = phraseBoundaryTicks.lower_bound(r.startTick);
-            if (it != phraseBoundaryTicks.end() && *it < r.endTick) {
-                endsPhrase = true;
-            }
-        }
-        ji.endsPhrase = endsPhrase;
+        ji.startTick = ci.startTick;
+        ji.endTick = ci.endTick;
+        ji.rootPc = ci.rootPc;
+        ji.quality = ci.quality;
+        ji.pitchClassMask = ci.pitchClassMask;
+        ji.endsPhrase = ci.endsPhrase;
         ji.bassPc = r.bassPc;
 
         // existing analyzeKeyMode local candidates (SOFT prior)
@@ -1311,20 +1326,18 @@ static void writeL5Json(const std::vector<AnalyzedRegion>& regions,
 
         // The UNGUARDED inline path baseline (§5.6): what formatRomanNumeral emits given the
         // next root WITHOUT the foreign-tone guard — the comparator the §5.6 divergence names
-        // (it "would write V7/III"). Built with the PUBLIC formatter on a hand-set function
-        // context (the same fields the L5 module's makeResult sets), so it faithfully mirrors
-        // the production inline path; not a re-implementation.
+        // (it "would write V7/III"). Read from the published deriveBaseRomanNumeral
+        // (functionromannumeral.h), which wraps diatonicDegreeForRootPc + formatRomanNumeral;
+        // with nextRootPc set, the formatter may emit its inline applied label.
         std::string inl;
         if (r.hasAnalyzedChord) {
-            ChordAnalysisResult cr;
-            cr.identity = r.chord.identity;
-            cr.function.degree = analysis::region::diatonicDegreeForRootPc(
-                r.chord.identity.rootPc, r.key.keySignatureFifths, r.key.mode);
-            cr.function.diatonicToKey = (cr.function.degree >= 0);
-            cr.function.keyTonicPc = r.key.tonicPc;
-            cr.function.keyMode = r.key.mode;
-            cr.function.nextRootPc = nextRoot;
-            inl = analysis::ChordSymbolFormatter::formatRomanNumeral(cr);
+            analysis::BaseRomanNumeralInput bin;
+            bin.identity = r.chord.identity;
+            bin.keyFifths = r.key.keySignatureFifths;
+            bin.keyMode = r.key.mode;
+            bin.keyTonicPc = r.key.tonicPc;
+            bin.nextRootPc = nextRoot;
+            inl = analysis::deriveBaseRomanNumeral(bin).label;
         }
         inlineRoman.push_back(inl);
     }
@@ -1365,6 +1378,14 @@ static void writeL5Json(const std::vector<AnalyzedRegion>& regions,
 // startTick join against the frozen gate corpus (same analyzeScore ⇒ same regions).
 // Called from a flag path that returns BEFORE the standard writeJson, so the
 // standard corpus is byte-identical by construction (the whole point).
+//
+// "uncertain" is the key sequence decoder's own flag rule (confidence < its
+// uncertainThreshold) applied to keySeqMargin, with the threshold read from the
+// decoder instance the region analyzer runs (kDefaultKeyModeSequencePreferences,
+// regionanalyzer.cpp), not a copy of its value.
+static constexpr double kRegionKeyUncertainBar =
+    analysis::keymodeseq::kDefaultKeyModeSequencePreferences.uncertainThreshold;
+
 static void writeRegionKeyMarginJson(
     const std::vector<AnalyzedRegion>& regions,
     const std::string& stem,
@@ -1386,7 +1407,8 @@ static void writeRegionKeyMarginJson(
             << ", \"rootPitchClass\": " << rootPc
             << ", \"keySeqMargin\": " << fmtDouble(r.keySeqMargin, 6)
             << ", \"keySigmoid\": " << fmtDouble(r.key.normalizedConfidence, 6)
-            << ", \"uncertain\": " << (r.keySeqMargin < 1.0 ? "true" : "false")
+            << ", \"uncertain\": "
+            << (r.keySeqMargin < kRegionKeyUncertainBar ? "true" : "false")
             << " }";
     }
     out << (regions.empty() ? "]" : "\n  ]") << "\n}\n";
@@ -1611,33 +1633,6 @@ static void writeJson(
 // Diagnostic output (--diagnose-measures)
 // ══════════════════════════════════════════════════════════════════════════
 
-static const char* diagPcName(int pc, int keyFifths)
-{
-    static constexpr const char* SHARP[12] = {
-        "C","C#","D","D#","E","F","F#","G","G#","A","A#","B"
-    };
-    static constexpr const char* FLAT[12] = {
-        "C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"
-    };
-    pc = ((pc % 12) + 12) % 12;
-    return keyFifths < 0 ? FLAT[pc] : SHARP[pc];
-}
-
-static const char* diagQualityName(ChordQuality q)
-{
-    switch (q) {
-    case ChordQuality::Major:          return "Major";
-    case ChordQuality::Minor:          return "Minor";
-    case ChordQuality::Diminished:     return "Diminished";
-    case ChordQuality::Augmented:      return "Augmented";
-    case ChordQuality::HalfDiminished: return "HalfDiminished";
-    case ChordQuality::Suspended2:     return "Suspended2";
-    case ChordQuality::Suspended4:     return "Suspended4";
-    case ChordQuality::Power:          return "Power";
-    default:                           return "Unknown";
-    }
-}
-
 static const char* diagTemplateName(int tplIdx)
 {
     // Must match the `templates` array order in RuleBasedChordAnalyzer::analyzeChord
@@ -1803,7 +1798,7 @@ static void writeDiagnosticJson(
                 << "\"root_pc\": " << w.rootPc << ", "
                 << "\"root_name\": \"" << diagPcName(w.rootPc, keyFifths) << "\", "
                 << "\"bass_pc\": " << w.bassPc << ", "
-                << "\"quality\": \"" << diagQualityName(w.quality) << "\", "
+                << "\"quality\": \"" << qualityToString(w.quality) << "\", "
                 << "\"score\": " << fmtDouble(w.score, 5) << ", "
                 << "\"symbol\": \"" << jsonEscape(
                        analysis::ChordSymbolFormatter::formatSymbol(diag.finalWinner, keyFifths))
@@ -1831,7 +1826,7 @@ static void writeDiagnosticJson(
                 << "\"root_name\": \"" << diagPcName(c.rootPc, keyFifths) << "\", "
                 << "\"template_idx\": " << c.templateIdx << ", "
                 << "\"template_name\": \"" << diagTemplateName(c.templateIdx) << "\", "
-                << "\"quality\": \"" << diagQualityName(c.quality) << "\", "
+                << "\"quality\": \"" << qualityToString(c.quality) << "\", "
                 << "\"vertical_score\": " << fmtDouble(c.verticalScore, 5) << ", "
                 << "\"basis_indep\": " << fmtDouble(c.basisIndep, 5) << ", "
                 << "\"basis_dep\": " << fmtDouble(c.basisDep, 5) << ", "
@@ -1856,7 +1851,7 @@ static void writeDiagnosticJson(
                 << "\"root_pc\": " << c.rootPc << ", "
                 << "\"root_name\": \"" << diagPcName(c.rootPc, keyFifths) << "\", "
                 << "\"template_idx\": " << c.templateIdx << ", "
-                << "\"quality\": \"" << diagQualityName(c.quality) << "\", "
+                << "\"quality\": \"" << qualityToString(c.quality) << "\", "
                 << "\"competition_score\": " << fmtDouble(c.competitionScore, 5) << ", "
                 << "\"rcb\": " << fmtDouble(c.rootContinuityBonus, 5) << ", "
                 << "\"rcb_raw\": " << fmtDouble(c.rootContinuityBonusRaw, 5) << ", "
@@ -1879,7 +1874,7 @@ static void writeDiagnosticJson(
             out << "\"competition_winner\": {"
                 << "\"root_pc\": " << pg.competitionWinnerRootPc << ", "
                 << "\"bass_pc\": " << pg.competitionWinnerBassPc << ", "
-                << "\"quality\": \"" << diagQualityName(pg.competitionWinnerQuality) << "\", "
+                << "\"quality\": \"" << qualityToString(pg.competitionWinnerQuality) << "\", "
                 << "\"score\": " << fmtDouble(pg.competitionWinnerScore, 5) << "}, "
                 << "\"iter8691_changed_winner\": "
                 << (pg.iter8691ChangedWinner ? "true" : "false") << ", "
