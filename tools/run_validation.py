@@ -16,11 +16,12 @@ Usage:
                             (default: tools, relative to the working directory)
     --update-reference      Allow steps 1 and 2 to write into the repository's tools/corpus
                             (see below)
-    --batch-analyze PATH    Path to the batch_analyze executable. Without it, the first
-                            that exists of ninja_build_rel/batch_analyze.exe,
-                            ninja_build/batch_analyze.exe, ninja_build_rel/batch_analyze,
-                            ninja_build/batch_analyze, then the same four under ../ --
-                            all relative to the working directory
+    --batch-analyze PATH    Path to the batch_analyze executable. Without it (or when it
+                            does not exist, which is warned about), the first that exists of
+                            ninja_build_rel/batch_analyze.exe, ninja_build/batch_analyze.exe,
+                            ninja_build_rel/batch_analyze, ninja_build/batch_analyze under
+                            the repository root: run_bach_preset's search, whose launcher
+                            this tool also uses (#6)
     --skip-music21          Skip step 1 (re-use existing .xml and .music21.json files)
     --skip-cpp              Skip step 2 (re-use existing .ours.json files)
     --help
@@ -53,7 +54,6 @@ import datetime
 import html as html_lib
 import json
 import shutil
-import subprocess
 import sys
 import traceback
 from pathlib import Path
@@ -61,6 +61,7 @@ from pathlib import Path
 import compare_analyses as cmp
 import music21_batch as m21
 import producer_key_modes as pkm
+import run_bach_preset as rbp   # the one batch_analyze search and launcher (#6; H-7.14-25)
 try:
     import dcml_parser as dcml
     _DCML_AVAILABLE = True
@@ -110,92 +111,19 @@ def _refuse_reference_corpus(output_root: Path, writes: bool, update_reference: 
 # ══════════════════════════════════════════════════════════════════════════
 
 def _find_batch_analyze(hint: str | None) -> Path | None:
-    if hint:
-        p = Path(hint)
-        if p.exists():
-            return p
+    """run_bach_preset's search (the hint, then the four build folders under the repository
+    root); a hint that does not exist is warned about before the search goes on."""
+    if hint and not Path(hint).exists():
         print(f"WARNING: --batch-analyze path {hint!r} not found", file=sys.stderr)
-
-    candidates = [
-        Path("ninja_build_rel/batch_analyze.exe"),
-        Path("ninja_build/batch_analyze.exe"),
-        Path("ninja_build_rel/batch_analyze"),
-        Path("ninja_build/batch_analyze"),
-        Path("../ninja_build_rel/batch_analyze.exe"),
-        Path("../ninja_build/batch_analyze.exe"),
-        Path("../ninja_build_rel/batch_analyze"),
-        Path("../ninja_build/batch_analyze"),
-    ]
-    for c in candidates:
-        if c.exists():
-            return c
-    return None
+    return rbp._find_batch_analyze(hint)
 
 
-def _to_unix_path(p: Path) -> str:
-    """Convert Windows path to /drive/... form for use as bash executable path."""
-    s = str(p.resolve())
-    if len(s) >= 2 and s[1] == ':':
-        s = '/' + s[0].lower() + s[2:]
-    return s.replace('\\', '/')
-
-
-def _to_win_path(p: Path) -> str:
-    """Convert path to C:/... form for file arguments to native Windows binaries."""
-    return str(p.resolve()).replace('\\', '/')
-
-
-def _find_git_bash() -> Path | None:
-    candidates = [
-        Path("C:/Program Files/Git/usr/bin/bash.exe"),
-        Path("C:/Program Files (x86)/Git/usr/bin/bash.exe"),
-    ]
-    for p in candidates:
-        if p.exists():
-            return p
-    return None
-
-
-def _run_batch_analyze(exe: Path, xml_path: Path, out_path: Path, preset: str = "Standard") -> bool:
-    """Run batch_analyze on xml_path, writing JSON to out_path.  Returns True on success."""
-    preset_arg = f'--preset {preset}'
-    try:
-        # On Windows, launching the Qt binary directly from Python subprocess
-        # triggers an access violation (0xC0000005).  Route through Git Bash.
-        import platform
-        if platform.system() == 'Windows':
-            bash = _find_git_bash()
-            if bash:
-                cmd = f'{_to_unix_path(exe)} "{_to_win_path(xml_path)}" "{_to_win_path(out_path)}" {preset_arg}'
-                result = subprocess.run(
-                    [str(bash), '-c', cmd],
-                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-                    timeout=120,
-                )
-                if result.returncode != 0:
-                    stderr_text = result.stderr.decode('utf-8', errors='replace').strip()
-                    print(f"    batch_analyze failed (rc={result.returncode}): "
-                          f"{stderr_text[:200]}", file=sys.stderr)
-                    return False
-                return True
-
-        result = subprocess.run(
-            [str(exe), str(xml_path), str(out_path), '--preset', preset],
-            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-            timeout=120,
-        )
-        if result.returncode != 0:
-            stderr_text = result.stderr.decode('utf-8', errors='replace').strip()
-            print(f"    batch_analyze failed (rc={result.returncode}): "
-                  f"{stderr_text[:200]}", file=sys.stderr)
-            return False
-        return True
-    except subprocess.TimeoutExpired:
-        print("    batch_analyze timed out (>120 s)", file=sys.stderr)
-        return False
-    except Exception as exc:
-        print(f"    batch_analyze error: {exc}", file=sys.stderr)
-        return False
+# batch_analyze is launched by run_bach_preset._run_batch_analyze, the launcher run_bach_preset,
+# measure_joint_probe, measure_fanout, classify_key_disagreement and check_parity use (Git Bash on
+# Windows, the offscreen Qt platform, its timeout and failure message): one launch, not a copy
+# (#6; pass 2's H-7.14-25, H-7.14-26). That this launch writes the same
+# .ours.json bytes as the copy it replaced was measured on every score this tool launches (fix
+# plan run 7, piece L).
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -479,7 +407,7 @@ def run_single(name: str, output_root: Path, exe: Path | None,
                   file=sys.stderr)
             sys.exit(1)
         print(f"[2/3] batch_analyze {xml_path}")
-        ok = _run_batch_analyze(exe, xml_path, ours_path, preset=preset)
+        ok = rbp._run_batch_analyze(exe, xml_path, ours_path, preset)
         if not ok:
             print("ERROR: batch_analyze failed", file=sys.stderr)
             sys.exit(1)
@@ -538,7 +466,7 @@ def run_full(output_root: Path, exe: Path | None,
             print(f"  [{idx}/{total}] SKIP (no batch_analyze executable)")
             continue
 
-        ok = _run_batch_analyze(exe, xml_path, ours_path, preset=preset)
+        ok = rbp._run_batch_analyze(exe, xml_path, ours_path, preset)
         status = "ok" if ok else "FAILED"
         print(f"  [{idx:>3}/{total}] {stem:<30}  {status}")
         if ok:
