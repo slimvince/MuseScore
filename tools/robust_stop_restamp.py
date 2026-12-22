@@ -1,17 +1,32 @@
 #!/usr/bin/env python3
 """Re-stamp the committed robust-stop reference from a candidate a8 measurement.
 
-Guiding principle #17(f): no hand-transcribed measurement numbers. Every figure in
-`tools/robust_stop/manifest.json` is DERIVED here from the candidate `summary.json` that
+Guiding principle #17(f): no hand-transcribed measurement numbers. Every measured figure in
+`tools/robust_stop/manifest.json` (each preset block, `reproduce_status`'s columns, and the
+provenance block's counts) is DERIVED here from the candidate `summary.json` that
 `tools/a8_rebaseline_measure.py` produced — the same derivation the consuming instrument
 `tools/robust_stop_diff.py` uses (all four agreement columns are duration fractions of
-`scored_dur`; the key columns therefore carry their abstain duration in the denominator,
-the OI-33 convention).
+`scored_dur`, by `robust_stop_diff.pct_of_scored`; the key columns therefore carry their abstain
+duration in the denominator, the OI-33 convention).
+
+NOT derived — DECLARED by the operator's arguments, and recorded as declared (the provenance
+block's `declared_note` names them): `head_at_generation_short` (--head), `adoption_commit`,
+`corpus_git_hash` (--corpus-hash), `outgoing_reference_snapshot` (--snapshot) and
+`user_ratified`. The a8 summary records neither the head it ran at nor the identity of the corpus
+it read, so these cannot be derived from it; this script checks none of them beyond the snapshot
+guard below. The provenance counts (`corpus_scores`, `wir_coverage`, `wir_excluded_no_annotation`)
+are taken over all presets (one number when the presets agree, else each preset's), and
+`corpus_complete` is derived from the summary's own load-failure counts (its basis is recorded
+beside it), never written true unconditionally.
 
 This script does NOT decide whether a re-baseline is allowed. Run `robust_stop_diff.py`
 first and read its verdict: the hard stop is the class-(b) root-disagree duration
 non-increase on every preset, plus an explained run-level set-diff (CLAUDE.md gate block (A)).
-Snapshot the outgoing reference (O-12) before invoking this.
+Snapshot the outgoing reference (O-12) before invoking this. A write is refused when
+--snapshot is missing or is the reference folder itself, and when the outgoing reference's
+columns would be dropped (no --supersedes-key while the outgoing manifest has preset columns),
+kept under a key the next re-stamp would not carry (one not beginning `superseded_`), or written
+over a record already carried (#12).
 
 The input fingerprints in `generated_by` are DERIVED on every run too (#16), never carried
 forward: the offsets file's hash and, when the file exists, the When in Rome leave-out list's
@@ -80,6 +95,39 @@ def self_validation_count(summary: dict) -> str:
     if len(set(counts)) == 1:
         return f"{counts[0]}x{len(PRESETS)}"
     return ", ".join(f"{p} {n}" for p, n in zip(PRESETS, counts))
+
+
+CORPUS_COMPLETE_BASIS = (
+    "derived from the candidate summary: true when every preset read the same number of "
+    ".ours.json files (coverage total_ours_files) and in every preset none failed to load "
+    "(ours_load_fail 0) and none held no region (empty_ours 0); false otherwise; null when the "
+    "summary predates those counts (OI-123). It does not compare the file count with the score "
+    "inventory.")
+DECLARED_NOTE = (
+    "head_at_generation_short, adoption_commit, corpus_git_hash, outgoing_reference_snapshot and "
+    "user_ratified are declared by the operator's arguments to tools/robust_stop_restamp.py, not "
+    "derived (the a8 summary records neither its head nor the corpus's identity); every other "
+    "entry is derived from the candidate summary.")
+
+
+def over_presets(summary: dict, field: str):
+    """One coverage count over the presets: the number when every preset records the same, else
+    each preset's count by name (one preset's count never stands for all)."""
+    counts = {p: summary[p]["coverage"][field] for p in PRESETS}
+    if len(set(counts.values())) == 1:
+        return counts[PRESETS[0]]
+    return counts
+
+
+def corpus_complete(summary: dict):
+    """corpus_complete by CORPUS_COMPLETE_BASIS: True, False, or None (the summary predates the
+    load-failure counts)."""
+    covs = [summary[p]["coverage"] for p in PRESETS]
+    if any(k not in c for c in covs for k in ("total_ours_files", "ours_load_fail", "empty_ours")):
+        return None
+    if len({c["total_ours_files"] for c in covs}) != 1:
+        return False
+    return all(c["ours_load_fail"] == 0 and c["empty_ours"] == 0 for c in covs)
 
 
 def derived_generated_by(old_generated_by: dict, summary: dict, instrument_note: str) -> dict:
@@ -180,10 +228,14 @@ def main() -> int:
     old = json.load(open(REF_DIR / "manifest.json", encoding="utf-8"))
 
     # DT-24 guard (destructive write to a COMMITTED reference). This tool overwrites
-    # tools/robust_stop/ by design — that is what a re-baseline is — so the O-12 discipline is
-    # enforced mechanically here rather than left to convention: refuse to write unless the
-    # named outgoing-reference snapshot actually exists on disk. `--snapshot` is a required
-    # argument, so a no-arg invocation cannot reach this point at all.
+    # tools/robust_stop/ by design — that is what a re-baseline is — so part of the O-12
+    # discipline is checked here rather than left to convention: refuse to write unless the
+    # named outgoing-reference snapshot exists on disk as a folder holding a manifest.json, and is
+    # not the reference folder itself. `--snapshot` is a required argument, so a no-arg invocation
+    # cannot reach this point at all.
+    # What this guard does NOT check (its false-negative path): that the folder holds the
+    # OUTGOING reference. An older snapshot, or any folder with a manifest.json, passes; that it
+    # is this re-baseline's snapshot is the operator's declaration, recorded as declared.
     if not args.dry_run:
         snap = Path(args.snapshot.split(" (")[0].rstrip("/"))
         if not (snap.is_dir() and (snap / "manifest.json").is_file()):
@@ -191,6 +243,35 @@ def main() -> int:
                   f"'{snap}' does not exist (expected a directory containing manifest.json).\n"
                   f"Snapshot the outgoing reference FIRST (guiding principle #16 / O-12), or "
                   f"pass --dry-run to preview.")
+            return 2
+        if snap.resolve() == REF_DIR.resolve():
+            print(f"REFUSING to re-stamp {REF_DIR}/: --snapshot names the reference folder "
+                  f"itself, which this re-stamp overwrites, so it is no snapshot of the outgoing "
+                  f"reference. Snapshot the outgoing reference into its own folder FIRST "
+                  f"(guiding principle #16 / O-12), or pass --dry-run to preview.")
+            return 2
+
+        # DT-4 guard (#12): the outgoing reference's columns are carried into the new manifest
+        # only under --supersedes-key, and the carry-forward loop below keeps only keys that begin
+        # "superseded_". So refuse a write that would drop them (no key while the outgoing manifest
+        # has preset columns), keep them where the next re-stamp drops them (a key not beginning
+        # "superseded_"), or write over a record already carried (a key already present).
+        outgoing = [p for p in PRESETS if p in old.get("presets", {})]
+        key = args.supersedes_key
+        if not key and outgoing:
+            print(f"REFUSING to re-stamp {REF_DIR}/: the outgoing manifest carries columns for "
+                  f"{', '.join(outgoing)}, and without --supersedes-key they would be dropped from "
+                  f"the new manifest (#12). Name the record, e.g. --supersedes-key "
+                  f"superseded_<what this re-baseline replaces>, or pass --dry-run to preview.")
+            return 2
+        if key and not key.startswith("superseded_"):
+            print(f"REFUSING to re-stamp {REF_DIR}/: --supersedes-key '{key}' does not begin "
+                  f"'superseded_', so the next re-stamp would not carry it forward (#12).")
+            return 2
+        if key and key in old.get("reproduce_status", {}):
+            print(f"REFUSING to re-stamp {REF_DIR}/: --supersedes-key '{key}' is already a "
+                  f"record of the outgoing manifest's reproduce_status; writing it again would "
+                  f"replace that record (#12). Choose a new key.")
             return 2
 
     manifest = {
@@ -212,12 +293,14 @@ def main() -> int:
             "adoption_commit": args.adoption_commit
             or "see the adoption report (the revertible commit that lands this reference)",
             "corpus_git_hash": args.corpus_hash,
-            "corpus_complete": True,
-            "corpus_scores": summary["baroque"]["coverage"]["total_ours_files"],
-            "wir_coverage": summary["baroque"]["coverage"]["wir_covered"],
-            "wir_excluded_no_annotation": summary["baroque"]["coverage"]["no_wir"],
+            "corpus_complete": corpus_complete(summary),
+            "corpus_complete_basis": CORPUS_COMPLETE_BASIS,
+            "corpus_scores": over_presets(summary, "total_ours_files"),
+            "wir_coverage": over_presets(summary, "wir_covered"),
+            "wir_excluded_no_annotation": over_presets(summary, "no_wir"),
             "outgoing_reference_snapshot": args.snapshot,
             "user_ratified": args.ratified,
+            "declared_note": DECLARED_NOTE,
         },
         "reproduce_status": {
             "note": args.reproduce_note or old["reproduce_status"]["note"],
@@ -231,7 +314,8 @@ def main() -> int:
 
     # #12 (no information loss): every superseded-column record the outgoing manifest carried is
     # carried forward verbatim, and THIS event's outgoing columns are appended as one more. A
-    # re-baseline must never silently drop the history of the columns it replaces.
+    # re-baseline must never silently drop the history of the columns it replaces (a write without
+    # a usable --supersedes-key is refused by the DT-4 guard above; a --dry-run writes nothing).
     for k, v in old["reproduce_status"].items():
         if k.startswith("superseded_"):
             manifest["reproduce_status"][k] = v
