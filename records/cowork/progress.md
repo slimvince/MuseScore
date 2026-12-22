@@ -88,20 +88,14 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5):** runs 1 and 2 done (reports `records/cc/reports/cc_report_fix_plan_run1_2026_12_21.md`,
-   `..._run2_2026_12_22.md`). The gate protocol for the When in Rome alignment repair is in block (A) of
-   `docs/rules/gate_and_preset_policy.md`; its seven run-2 rulings: the rulings log, 2026-12-22 06:29. Run 3:
-   `records/cc/instructions/cc_instruction_fix_plan_run3_2026_12_22.md` (done, report `..._run3_2026_12_22.md`: the
-   repair stopped on three chorales). Its rulings: the rulings log, 2026-12-22 11:33 (surface
-   `records/cowork/fix_plan/surface_run3_rulings_2026_12_22.md`); bwv190.7 reported upstream (When in Rome issue #106).
-   Run 4 done (report `..._run4_2026_12_22.md`); the re-baseline ruled 2026-12-22 13:18 (W and T, 316 chorales;
-   surface `records/cowork/fix_plan/surface_run4_rebaseline_2026_12_22.md`). Run 5, the commit run:
-   `records/cc/instructions/cc_instruction_fix_plan_run5_2026_12_22.md`; report
-   `records/cc/reports/cc_report_fix_plan_run5_2026_12_22.md`. Then Cowork writes the register lines (OI-390, OI-405,
-   the 06:29 Q3 correction).
+2. **The fix plan (phase 5 of 5):** runs 1 to 5 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`);
+   the When in Rome alignment repair committed and re-baselined (ruled 2026-12-22 13:18; OI-390 resolved; OI-405, the
+   ten left out; OI-408, the analysis-side split bar, group 3). Run 6: `records/cc/instructions/
+   cc_instruction_fix_plan_run6_2026_12_22.md` with `records/cowork/fix_plan/run6_worklist_2026_12_22.csv` (group 1's
+   remaining 402 lines in nine pieces, group 2's remedies 2, 4, 5 and a design of 3; the three gate questions
+   measured, not decided). Then Cowork puts the held patches and the three questions to the user as one surface.
 
 ## Who does what
 
-1. **Now:** the user pastes run 3 to Claude Code (Opus). Then Cowork checks its report
-   (`records/cc/reports/cc_report_fix_plan_run3_2026_12_22.md`) and puts the re-baseline to the user to ratify;
-   run 4 commits the two patches, snapshots the outgoing reference and re-baselines.
+1. **Now:** the user pastes run 6 to Claude Code (Opus). Then Cowork checks its report
+   (`records/cc/reports/cc_report_fix_plan_run6_2026_12_22.md`) and writes one decision surface for the user.

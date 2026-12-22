@@ -1,0 +1,403 @@
+id,place,cluster,defect_type,piece,source
+F-7.1-2,"jointrender.cpp:34-46; jointprimitives.cpp:64-67; sectionrecordadapter.cpp:210,254",M6,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.2-1,a8_rebaseline_measure.py:176-190; dcml_parser.py:505-563,M1,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.2-4,a8_rebaseline_measure.py:175; compare_rn.py:440-490,M4,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.2-5,a8_rebaseline_measure.py:245-258,M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.2-7,"a8_rebaseline_measure.py:204-207,272-296; analyze_inversion_errors.py:205-213",M2,,K8,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.2-8,analyze_inversion_errors.py:211-213,M2,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.2-9,analyze_inversion_errors.py:160-170; dcml_parser.py:715-735,M3,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.2-11,analyze_inversion_errors.py:45-70,M4,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.2-12,"batch_analyze.cpp:358-407,5404-5418; notationanalysisinternal.h:50,71",M9,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.3-1,batch_analyze.cpp:358-407,M9,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.4-1,batch_analyze.cpp:2255-2400; FRAMEWORK.md:1352-1404 (B1-B9 headings); M-S22,standalone,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.4-2,batch_analyze.cpp:3467-3468; compare_l6_oracle.py:138,M7,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.4-3,"batch_analyze.cpp:3218-3235,3497-3502",M7,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.4-4,"compare_l6_oracle.py:46,163-168; M-S49 (e)",M7,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.5-1,batch_analyze.cpp:3811-3820; measure_joint_probe.py (grader),M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.5-2,"batch_analyze.cpp:3846,4720-4766; jointdecoder.h:67-68; jointnotationrecord.cpp:249-251",M6,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.5-3,batch_analyze.cpp:4805; jointnotationproducer.cpp:57; jointdecoder.h:161,M6,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.5-4,"batch_analyze.cpp:4735-4755; jointprimitives.cpp:170-175; jointnotationrecord.cpp:226,244",M6,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.5-5,batch_analyze.cpp:4757; jointdecoder.cpp:71,M6,,K5-run7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.5-6,"batch_analyze.cpp:4795-4815; a8_rebaseline_measure.py:366-368,500-515; probe_run.py:110-118",M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.6-1,"c1_reliability.py:64-68,182-222,256",M8,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.6-2,c1_reliability.py:182-222; batch_analyze.cpp:5540-5552,M8,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.6-3,c1_reliability.py:213-219; a8_rebaseline_measure.py:181-202,M1,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.6-5,"c1_reliability.py:118-128,145",M8,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.6-6,compare_l6_oracle.py:85-116; c1_reliability.py:308-330,M7,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.6-7,c1_reliability.py:319-330,M7,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.6-8,"c1_reliability.py:168-187,365",M8,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.6-9,compare_gatej.py:14-74; bir_*_baseline.json,M2,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-1,stage5_split_registry.json:251-334 (per self-check 7.7); calibration_fit.py:51; stage5_fit_driver.py:208-223,M8,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-2,"calibration_fit.py:240-248,287-290",M8,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-3,calibration_fit.py:214-220,M8,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-5,"cc_eg2_probe.py:125-126,300-301; calibration_fit.py:103; dcml_parser.py:559-563",M1,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-6,"cc_eg2_probe.py:182,217,344; dcml_parser.py:715-735",M3,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-7,"cc_eg2_probe.py:125,300,469-477",M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-10,characterise_bir_false.py:236-335,M2,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-11,characterise_bir_false.py:152-165,M2,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.7-12,characterise_bir_false.py:278-348,M2,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.8-1,"classify_key_disagreement.py:13-38,278-286; dcml_parser.py:559-563",M1,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.8-3,"classify_key_disagreement.py:286,324,328,595-596,647,689",M1,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.8-4,"classify_key_disagreement.py:110,284-324,647",M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.8-5,classify_key_disagreement.py:266-271; compare_rn.py:443-446,M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.8-7,"classify_key_disagreement.py:598-609,689",M3,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.9-1,"compare_analyses.py:236-300,661-689,744-841",M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.9-2,compare_analyses.py:174-203,M4,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.9-4,"compare_analyses.py:493-497,996,1125-1158",M2,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.9-5,"compare_analyses.py:497,774-931",M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.9-6,compare_analyses.py:384-389; batch_analyze.cpp:826; music21_batch.py:177,M4,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.9-8,"compare_analyses.py:95-99,493-502",M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.9-9,compare_analyses.py:548-644,M5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.9-12,compare_analyses.py:1136-1142,standalone,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-7,compare_rn.py:476-490 read,A6,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-8,compare_rn.py:476-490 read,A6,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-9,compare_rn.py:455-475 read; dcml_parser.py:133,A2,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-11,finding text vs M-S11,A5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-12,dcml_parser.py:560-563 read,A3,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-13,"finding text vs M-S29 (a), (c)",A11,,K7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-17,"finding text vs M-S16 (d), M-S17",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-18,compare_rn.py:161-191 read,A2,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-19,"finding text vs M-S16 (c), (d), M-S17",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-20,dcml_parser.py:238; compare_analyses.py:653 per finding,A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-21,"finding text vs M-S9 (c), (d)",A4,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.10-22,compare_rn.py:837-842 per finding; self-check 7.10 pt 11,A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-1,dcml_parser.py:113-165 read,A1,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-2,"dcml_parser.py:238, 466-469 read",A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-4,"dcml_parser.py:512, 560-563 read",A3,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-5,"dcml_parser.py:133, 466-469 read",A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-7,dcml_parser.py:602-632 per finding,A4,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-8,self-check 7.11 pt 6 (held TSV: mn_onset in whole notes),A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-9,"dcml_parser.py:402, 496 per finding; self-check pt 9 (V/vi in data)",A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-10,finding text vs M-S18 (a)-(c),A11,,K7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.11-11,finding text vs M-S19 (b),A9,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.12-1,dcml_parser.py:560-563 read,A3,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.12-2,finding text vs M-S11,A5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.12-5,"finding text vs M-S16 (c), (d), M-S17",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.12-9,finding text; compare_rn.py:362-365,A7,,K7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.12-10,finding text vs M-S16 (d),A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.12-11,"finding text vs M-S14, M-S16 (d)",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.13-1,finding text vs M-S1,A8,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.13-2,finding text vs M-S1,A8,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.13-3,finding text vs M-S11,A5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.13-5,finding text vs M-S17,A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.13-6,"finding text vs M-S16 (c), (d)",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.13-7,"oracle_root_metric.py:110-125, 234 read",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.13-8,finding text vs M-S16 (d),A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.13-11,finding text vs M-S9 (c),A4,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-2,"finding text vs M-S16 (d), M-S17",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-3,finding text vs M-S5,A3,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-4,"finding text vs M-S18, M-S21 (b)",A9,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-5,finding text vs M-S18 (d),A9,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-6,finding text vs M-S1,A8,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-7,finding text vs M-S11,A5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-8,finding text vs M-S1,A8,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-9,finding text; 36 files call parse_rntxt_file without load_wir_regions,A4,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-11,self-check 7.14 pt 4,A11,,K7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.14-12,finding text vs M-S19 (c),A9,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.15-1,finding text vs M-S19 (c),A9,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.15-2,finding text vs M-S19 (b),A9,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.15-3,"finding text vs M-S18 (b), (c)",A9,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.16-1,"finding text vs M-S11, M-S16 (c), M-S17",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.16-2,finding text; self-check 7.16 pt 3,A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.16-3,"finding text vs M-S11, M-S29 (c)",A5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.16-4,finding text vs M-S14,A6,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.16-7,finding text; self-check pt 7,A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.17-1,"finding text vs M-S11, M-S12",A5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.17-2,finding text vs M-S1,A8,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.17-3,"finding text vs M-S1, M-S6, M-S10",A8,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.17-4,"finding text vs M-S23 (a), M-S24",A6,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.17-7,dcml_parser.py:133 read; self-check pt 2,A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.17-8,finding text; self-check pt 1,A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.17-10,finding text vs M-S16 (d),A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.18-1,finding text; self-check pt 17,A4,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.18-2,"finding text vs M-S11, M-S25 (a)",A5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.18-3,finding text vs M-S28,A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.18-4,"finding text vs M-S16 (c), (d)",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.18-7,finding text (functionmodulation.cpp:136 per finding),A11,,K7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.18-8,finding text,A11,,K7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.18-11,theta_fit.py:209-215 read; self-check pt 1,A11,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-1,finding text vs M-S1; self-check 7.S pt 3,A8,,K3,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-2,"dcml_parser.py:238, 466-469 read",A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-5,finding text vs M-S3 (a),A4,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-6,dcml_parser.py:560-563 read,A3,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-10,dcml_parser.py:602-632 per finding; self-check pt 7,A4,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-12,"finding text vs M-S16, M-S17",A7,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-13,finding text; self-check pt 4,A5,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-21,finding text vs M-S19,A9,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-22,finding text vs M-S20 (a),A9,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-23,finding text vs M-S21,A9,,N,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-26,compare_rn.py:476-490 read,A6,,K2,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-27,dcml_parser.py:113-165 read,A1,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-50,"finding text vs M-S28 (b)-(d), M-S47, M-S48",A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-32,dcml_parser.py:567 read,A2,,K1,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-51,"finding text vs M-S28 (b), #6",A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-52,finding text vs M-S47; self-check pt 6,A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-54,"finding text vs M-S48, M-S49 (e)",A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-56,finding text vs M-S51 (a),A9,,K4,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-61,finding text vs M-S55,A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-62,"finding text vs M-S55 (a), #6",A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-64,"finding text vs M-S57 (a), (b)",A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-66,finding text vs M-S58; self-check pt 10,A10,,K6,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+F-7.S-79,finding text vs M-S12 conv. 5; self-check pt 8,A11,,K7,records/cowork/audit_bundle47/adjudication_bundle47_2026_12_20.csv
+H-7.1-1,src/composing/analysis/chord/keycollectionprobe.h:90:fields:1,,DT-26,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-3,src/composing/analysis/chord/keycollectionprobe.h:93:fields:1,,DT-26,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-4,src/composing/analysis/chord/keycollectionprobe.h:112:fields:1,,DT-9,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-5,src/composing/analysis/chord/keycollectionprobe.h:112:fields:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-7,src/composing/analysis/chord/keycollectionprobe.h:150:decls:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-8,src/composing/analysis/chord/keycollectionprobe.cpp:32:functions:1,,DT-25,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-9,src/composing/analysis/joint/jointdecoder.cpp:894:functions:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-10,src/composing/analysis/joint/jointdecoder.cpp:925:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-11,src/composing/analysis/joint/jointdecoder.h:172:fields:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-14,src/composing/analysis/joint/jointrender.cpp:34:functions:1,,DT-30,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-20,src/composing/analysis/chord/postscoringgates.cpp:491,,DT-6,G3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.1-23,src/composing/analysis/region/sparsechordrefinement.cpp:222,,DT-4,G3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-12,tools/compare_rn.py:90,,DT-3,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-14,tools/compare_rn.py:164:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-16,tools/compare_rn.py:215,,DT-2,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-30,tools/compare_rn.py:489:branches:1,,DT-9,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-35,tools/compare_rn.py:586:branches:1,,DT-23,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-36,tools/compare_rn.py:617:branches:1,,DT-29,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-38,tools/compare_rn.py:647:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-41,tools/compare_rn.py:725:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-45,tools/compare_rn.py:815:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-51,tools/compare_rn.py:1054:branches:1,,DT-17,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.10-52,tools/compare_rn.py:1057:branches:1,,DT-22,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-2,tools/conformal_check.py:32:literals:1,,DT-8,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-4,tools/conformal_check.py:36:functions:1,,DT-6,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-6,tools/conformal_check.py:94:literals:1,,DT-3,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-9,tools/conformal_check.py:112:literals:1,,DT-3,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-11,tools/conformal_check.py:133:functions:1,,DT-2,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-12,tools/conformal_check.py:142:literals:1,,DT-3,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-21,tools/dcml_parser.py:103:branches:1,,DT-23,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-24,tools/dcml_parser.py:185:functions:1,,DT-22,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-26,tools/dcml_parser.py:290:literals:1,,DT-3,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-27,tools/dcml_parser.py:334:branches:1,,DT-6,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-28,tools/dcml_parser.py:343:branches:1,,DT-23,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-29,tools/dcml_parser.py:367:functions:1,,DT-6,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-30,tools/dcml_parser.py:380:branches:1,,DT-23,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-31,tools/dcml_parser.py:389:branches:1,,DT-23,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-33,tools/dcml_parser.py:502:functions:1,,DT-6,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-36,tools/dcml_parser.py:529:branches:1,,DT-1,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-37,tools/dcml_parser.py:534:branches:1,,DT-23,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-43,tools/dcml_parser.py:566:branches:1,,DT-22,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-44,tools/dcml_parser.py:613:branches:1,,DT-23,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-46,tools/dcml_parser.py:623:branches:1,,DT-23,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-48,tools/dcml_parser.py:672:branches:1,,DT-23,K1,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.11-50,tools/inject_m21_rn.py:34:literals:1,,DT-3,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-2,tools/measure_fanout.py:109:literals:1,,DT-9,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-3,tools/measure_fanout.py:110:literals:1,,DT-3,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-4,tools/measure_fanout.py:147:io:1,,DT-6,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-5,tools/measure_fanout.py:161:branches:1,,DT-2,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-6,tools/measure_fanout.py:203:io:1,,DT-10,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-10,tools/measure_joint_probe.py:172:branches:1,,DT-23,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-11,tools/measure_joint_probe.py:177:branches:1,,DT-17,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-14,tools/measure_joint_probe.py:290:branches:1,,DT-9,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-15,tools/measure_joint_probe.py:311:branches:1,,DT-1,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-18,tools/measure_joint_probe.py:466:functions:1,,DT-2,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-20,tools/mode_grading_adjudication_probe.py:69:crosslayer:1,,DT-2,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-21,tools/mode_grading_adjudication_probe.py:93:literals:1,,DT-3,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-22,tools/mode_grading_adjudication_probe.py:103:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-25,tools/mode_grading_adjudication_probe.py:132:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-27,tools/mode_grading_adjudication_probe.py:154:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-28,tools/mode_grading_adjudication_probe.py:181:branches:1,,DT-15,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-32,tools/mode_grading_adjudication_probe.py:275:functions:1,,DT-22,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-33,tools/mode_grading_adjudication_probe.py:279:branches:1,,DT-17,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.12-34,tools/mode_grading_adjudication_probe.py:351:functions:1,,DT-2,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.13-4,tools/music21_batch.py:453:branches:1,,DT-10,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.13-5,tools/music21_batch.py:207:branches:1,,DT-23,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.13-6,tools/music21_batch.py:167:functions:1,,DT-1,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.13-8,tools/music21_batch.py:131:functions:1,,DT-6,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.13-9,tools/music21_batch.py:301:branches:1,,DT-3,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.13-23,tools/oracle_root_metric.py:369:functions:1,,DT-23,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.13-24,tools/oracle_root_metric.py:412:branches:1,,DT-4,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-2,tools/robust_stop_diff.py:102:branches:1,,DT-6,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-4,tools/robust_stop_diff.py:218:branches:1,,DT-10,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-5,tools/robust_stop_diff.py:163:branches:1,,DT-23,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-8,tools/robust_stop_diff.py:226:branches:1,,DT-17,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-10,tools/robust_stop_diff.py:40,,DT-3,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-11,tools/robust_stop_restamp.py:83:functions:1,,DT-2,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-12,tools/robust_stop_restamp.py:114:branches:1,,DT-24,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-13,tools/robust_stop_restamp.py:163:branches:1,,DT-4,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-15,tools/run_bach_preset.py:79:literals:1,,DT-3,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-18,tools/run_bach_preset.py:131:branches:1,,DT-23,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-19,tools/run_bach_preset.py:264:functions:1,,DT-10,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-20,tools/run_bach_preset.py:603:branches:1,,DT-15,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-21,tools/run_bach_preset.py:613:io:1,,DT-17,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-22,tools/run_bach_preset.py:350:functions:1,,DT-2,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-23,tools/run_bach_preset.py:496:io:1,,DT-22,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-24,tools/run_bach_preset.py:534:branches:1,,DT-17,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-25,tools/run_validation.py:60:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-26,tools/run_validation.py:121:literals:1,,DT-3,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-27,tools/run_validation.py:60:functions:1,,DT-22,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-28,tools/run_validation.py:274:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-29,tools/run_validation.py:274:functions:1,,DT-9,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-31,tools/run_validation.py:274:functions:1,,DT-22,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-32,tools/run_validation.py:468:branches:1,,DT-15,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-33,tools/run_validation.py:534:functions:1,,DT-24,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-37,tools/snapshot_sources_manifest.json:1:file:1,,DT-2,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.14-38,tools/snapshot_sources_manifest.json:1:file:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.15-3,tools/stage5_fit_driver.py:342:functions:1,,DT-2,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.15-5,tools/stage5_fit_driver.py:69:literals:1,,DT-3,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.15-6,tools/stage5_fit_driver.py:156,,DT-3,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.15-7,tools/stage5_fit_driver.py:293:branches:1,,DT-6,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.15-8,tools/stage5_fit_driver.py:621:io:1,,DT-6,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.15-17,tools/stage5_fit_driver.py:293:branches:1,,DT-15,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.15-18,tools/stage5_fit_driver.py:469:branches:1,,DT-17,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.16-1,tools/tests/test_cross_language_constants.py:13,,DT-1,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.16-6,tools/tests/test_dcml_parser_figbass_pedal.py:48,,DT-28,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.16-15,tools/tests/test_metric_primitives_l0l1.py:187:literals:1,,DT-28,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.17-12,tools/tests/test_metric_scripts.py:639:functions:1,,DT-3,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.17-13,tools/tests/test_metric_scripts.py:6,,DT-26,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.17-18,tools/tests/test_oracle_root_metric.py:189:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.17-19,tools/tests/test_oracle_root_metric.py:217:literals:1,,DT-5,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.17-20,tools/tests/test_snapshot_sources.py:50:literals:1,,DT-3,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.17-22,tools/tests/test_snapshot_sources.py:70:functions:1,,DT-10,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-5,tools/theta_fit.py:48:literals:1,,DT-3,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-8,tools/theta_fit.py:85:functions:1,,DT-9,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-9,tools/theta_fit.py:89:io:1,,DT-2,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-13,tools/theta_fit.py:134:functions:1,,DT-6,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-16,tools/theta_fit.py:190:functions:1,,DT-6,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-20,tools/theta_fit.py:218:functions:1,,DT-22,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-28,tools/theta_fit.py:288:functions:1,,DT-17,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-31,tools/theta_fit.py:21,,DT-1,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-32,tools/theta_fit.py:14,,DT-17,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.18-33,tools/theta_fit.py:14,,DT-15,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-1,tools/a8_rebaseline_measure.py:68:crosslayer:1,,DT-6,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-2,tools/a8_rebaseline_measure.py:69:crosslayer:1,,DT-6,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-5,tools/a8_rebaseline_measure.py:132:functions:1,,DT-9,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-8,tools/a8_rebaseline_measure.py:455:branches:1,,DT-15,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-10,tools/a8_rebaseline_measure.py:401:branches:1,,DT-23,K8,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-11,tools/analyze_inversion_errors.py:48:functions:1,,DT-6,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-13,tools/analyze_inversion_errors.py:366:branches:1,,DT-23,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-15,tools/analyze_inversion_errors.py:164:branches:1,,DT-23,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-16,tools/analyze_inversion_errors.py:145:branches:1,,DT-23,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-17,tools/analyze_inversion_errors.py:78,,DT-23,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-18,tools/analyze_inversion_errors.py:193:branches:1,,DT-15,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-19,tools/analyze_inversion_errors.py:280:literals:1,,DT-9,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-20,tools/analyze_inversion_errors.py:316:literals:1,,DT-10,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-23,tools/analyze_inversion_errors.py:231:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-24,tools/analyze_inversion_errors.py:232:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-25,tools/analyze_inversion_errors.py:234:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-26,tools/analyze_inversion_errors.py:235:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-27,tools/analyze_inversion_errors.py:236:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-28,tools/analyze_inversion_errors.py:236:literals:2,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-29,tools/analyze_inversion_errors.py:298:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-30,tools/analyze_inversion_errors.py:316:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-31,tools/analyze_inversion_errors.py:333:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-32,tools/analyze_inversion_errors.py:333:literals:2,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-39,tools/batch_analyze.cpp:109:crosslayer:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-42,tools/batch_analyze.cpp:130:crosslayer:1,,DT-19,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.2-54,tools/batch_analyze.cpp:4891,,DT-10,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-6,tools/batch_analyze.cpp:560:functions:1,,DT-28,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-9,tools/batch_analyze.cpp:660:literals:1,,DT-2,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-10,tools/batch_analyze.cpp:660:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-11,tools/batch_analyze.cpp:679:branches:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-12,tools/batch_analyze.cpp:712:literals:1,,DT-2,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-13,tools/batch_analyze.cpp:768:functions:1,,DT-1,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-14,tools/batch_analyze.cpp:811:functions:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-16,tools/batch_analyze.cpp:852:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-17,tools/batch_analyze.cpp:875:branches:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-18,tools/batch_analyze.cpp:936:functions:1,,DT-10,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-19,tools/batch_analyze.cpp:936:functions:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-20,tools/batch_analyze.cpp:958:branches:1,,DT-1,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-25,tools/batch_analyze.cpp:1310:branches:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-28,tools/batch_analyze.cpp:1381:branches:1,,DT-5,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-29,tools/batch_analyze.cpp:1381:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-31,tools/batch_analyze.cpp:1544:branches:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-32,tools/batch_analyze.cpp:1606:functions:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-33,tools/batch_analyze.cpp:1633:functions:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-36,tools/batch_analyze.cpp:1707:branches:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.3-37,tools/batch_analyze.cpp:1813:literals:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-3,tools/batch_analyze.cpp:2317:branches:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-7,tools/batch_analyze.cpp:2526:branches:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-8,tools/batch_analyze.cpp:2553:branches:1,,DT-8,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-11,tools/batch_analyze.cpp:2647:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-12,tools/batch_analyze.cpp:2647:literals:1,,DT-2,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-13,tools/batch_analyze.cpp:2697:functions:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-15,tools/batch_analyze.cpp:2836:functions:1,,DT-17,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-17,tools/batch_analyze.cpp:3067:functions:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-21,tools/batch_analyze.cpp:3123:functions:1,,DT-8,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-22,tools/batch_analyze.cpp:3123:functions:1,,DT-28,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-23,tools/batch_analyze.cpp:3123:functions:1,,DT-9,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-24,tools/batch_analyze.cpp:3123:functions:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-25,tools/batch_analyze.cpp:3123:functions:1,,DT-9,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-26,tools/batch_analyze.cpp:3123:functions:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-27,tools/batch_analyze.cpp:3123:functions:1,,DT-10,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.4-29,tools/batch_analyze.cpp:3196:branches:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.5-37,tools/batch_analyze.cpp:4776:functions:1,,DT-22,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.5-38,tools/batch_analyze.cpp:4776:functions:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-5,tools/batch_analyze.cpp:5020:branches:1,,DT-10,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-7,tools/batch_analyze.cpp:5063:branches:1,,DT-10,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-10,tools/batch_analyze.cpp:5210:branches:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-11,tools/batch_analyze.cpp:5252:branches:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-12,tools/batch_analyze.cpp:5296:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-14,tools/batch_analyze.cpp:5306:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-17,tools/batch_analyze.cpp:5311:literals:1,,DT-2,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-22,tools/batch_analyze.cpp:5353:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-23,tools/batch_analyze.cpp:5393:branches:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-25,tools/batch_analyze.cpp:5421:branches:1,,DT-23,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-26,tools/batch_analyze.cpp:5425:branches:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-29,tools/batch_analyze.cpp:5607:branches:1,,DT-17,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-31,tools/batch_analyze.cpp:5632:branches:1,,DT-6,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-35,tools/c1_reliability.py:65:literals:1,,DT-3,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-36,tools/c1_reliability.py:65:literals:1,,DT-10,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-51,tools/c1_reliability.py:307:branches:1,,DT-23,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-53,tools/c1_reliability.py:322:branches:1,,DT-9,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-54,tools/c1_reliability.py:322:branches:1,,DT-23,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-57,tools/c1_reliability.py:355:functions:1,,DT-5,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.6-58,tools/bir_false_baseline.json:1:file:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-3,tools/calibration_fit.py:149:functions:1,,DT-8,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-5,tools/calibration_fit.py:58:branches:1,,DT-23,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-6,tools/calibration_fit.py:66:functions:1,,DT-6,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-7,tools/calibration_fit.py:78:branches:1,,DT-23,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-11,tools/calibration_fit.py:136:io:2,,DT-23,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-15,tools/calibration_fit.py:222:functions:1,,DT-2,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-16,tools/calibration_fit.py:319:functions:1,,DT-10,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-17,tools/calibration_fit.py:349:branches:1,,DT-10,K4,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-21,tools/cc_eg2_probe.py:52:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-23,tools/cc_eg2_probe.py:172:branches:1,,DT-23,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-24,tools/cc_eg2_probe.py:191:functions:1,,DT-1,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-26,tools/cc_eg2_probe.py:269:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-27,tools/cc_eg2_probe.py:291:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-28,tools/cc_eg2_probe.py:339:branches:1,,DT-23,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-30,tools/cc_oi125_extrapolation_probe.py:48:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-31,tools/cc_oi125_extrapolation_probe.py:57:io:1,,DT-2,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-32,tools/cc_oi125_extrapolation_probe.py:59:branches:1,,DT-23,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-33,tools/characterise_bir_false.py:48:literals:1,,DT-3,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-36,tools/characterise_bir_false.py:266:branches:1,,DT-6,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-37,tools/characterise_bir_false.py:283:literals:1,,DT-23,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.7-38,tools/characterise_bir_false.py:385:functions:1,,DT-17,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-11,tools/classify_key_disagreement.py:788:branches:1,,DT-2,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-12,tools/check_parity.py:167:literals:1,,DT-3,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-13,tools/classify_key_disagreement.py:184:literals:1,,DT-3,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-14,tools/classify_key_disagreement.py:99,,DT-3,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-16,tools/classify_key_disagreement.py:239:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-17,tools/check_parity.py:52:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-18,tools/check_parity.py:93:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-19,tools/classify_key_disagreement.py:678:functions:1,,DT-6,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-20,tools/classify_key_disagreement.py:391:branches:1,,DT-9,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.8-26,tools/classify_key_disagreement.py:691:branches:1,,DT-17,K7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-2,tools/compare_analyses.py:64:fields:1,,DT-23,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-4,tools/compare_analyses.py:185:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-10,tools/compare_analyses.py:393:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-11,tools/compare_analyses.py:396:branches:1,,DT-23,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-15,tools/compare_analyses.py:515:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-21,tools/compare_analyses.py:548:functions:1,,DT-29,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-22,tools/compare_analyses.py:590:functions:1,,DT-8,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-23,tools/compare_analyses.py:245:literals:1,,DT-2,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-24,tools/compare_analyses.py:267:literals:1,,DT-2,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-26,tools/compare_analyses.py:236:literals:1,,DT-10,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-29,tools/compare_analyses.py:661:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-32,tools/compare_analyses.py:700:branches:1,,DT-23,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-33,tools/compare_analyses.py:858:functions:1,,DT-15,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-34,tools/compare_analyses.py:827:branches:1,,DT-23,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-40,tools/compare_analyses.py:919:functions:1,,DT-6,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-41,tools/compare_analyses.py:858:functions:1,,DT-9,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-43,tools/compare_analyses.py:1106:literals:1,,DT-3,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.9-44,tools/compare_analyses.py:1064:literals:1,,DT-3,K2,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.C1-2,tools/analyze_inversion_errors.py:233:literals:1,,DT-2,K3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.C1-10,tools/classify_key_disagreement.py:689:literals:3,,DT-6,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-7.C1-19,tools/stage5_fit_driver.py:293:literals:2,,DT-15,N,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-S-7,src/composing/analysis/joint/jointrender.cpp:33,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-S-9,tools/batch_analyze.cpp:4739:literals:1,,DT-3,K5-run7,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv
+H-S-25,src/composing/analysis/types/analysistypes.h:81,,DT-26,G3,records/cowork/audit_bundle47/pass2_adjudication_bundle47_2026_12_21.csv

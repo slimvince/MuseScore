@@ -1,8 +1,8 @@
 {
  "mode": "living",
  "baseline_commit": "cb246a7580",
- "index_item_count": 407,
- "detail_file_count": 407,
+ "index_item_count": 408,
+ "detail_file_count": 408,
  "baseline_item_count": 200,
  "post_baseline_ids": [
   "OI-201",
@@ -211,7 +211,8 @@
   "OI-404",
   "OI-405",
   "OI-406",
-  "OI-407"
+  "OI-407",
+  "OI-408"
  ],
  "bijection_ok": true,
  "index_duplicate_ids": [],
@@ -4283,6 +4284,16 @@
   },
   {
    "id": "OI-407",
+   "post_baseline": true,
+   "index_present": true,
+   "detail_present": true,
+   "status_discipline_ok": true,
+   "status_violations": [],
+   "baseline_verbatim_ok": null,
+   "ok": true
+  },
+  {
+   "id": "OI-408",
    "post_baseline": true,
    "index_present": true,
    "detail_present": true,
