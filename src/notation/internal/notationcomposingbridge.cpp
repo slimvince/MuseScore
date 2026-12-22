@@ -577,6 +577,10 @@ mu::notation::NoteHarmonicContext analyzeHarmonicContextRegionallyAtTick(
     return previousSnapshot.context;
 }
 
+}
+
+namespace mu::notation {
+
 // The record-arm note-seam builder (notation output-surface contract §1 seam 2): the note seam is a
 // VIEW into the whole-score joint notation record (noteView) — NOT a second computation (#6). Fills
 // NoteHarmonicContext from the record's published facts via the SHARED per-segment mapping
@@ -586,12 +590,14 @@ mu::notation::NoteHarmonicContext analyzeHarmonicContextRegionallyAtTick(
 // P4 fallback on this arm). Pedal suspends (chordResultFromRecordSegment leaves isPedalPoint false;
 // OI-194); temporalExtensions stays default (audited: no in-tree reader); enclosingKeyArea stays nullopt
 // (the single-segment note view carries no section key-area grouping — the graceful-degradation default).
-mu::notation::NoteHarmonicContext buildNoteContextFromRecord(
+// Declared in notationcomposingbridge.h so that region tuning (notationtuningbridge.cpp,
+// noteContextFromHeldRecord) reads a record it already holds through this one lookup (OI-400).
+NoteHarmonicContext buildNoteContextFromRecord(
     const mu::composing::analysis::joint::NotationRecord& rec,
     const mu::engraving::Fraction& tick)
 {
     namespace an = mu::composing::analysis;
-    mu::notation::NoteHarmonicContext ctx;
+    NoteHarmonicContext ctx;
 
     const an::joint::NoteView nv = an::joint::noteView(rec, tick.ticks());
     if (!nv.found || !nv.segment) {
@@ -615,6 +621,10 @@ mu::notation::NoteHarmonicContext buildNoteContextFromRecord(
     }
     return ctx;
 }
+
+} // namespace mu::notation
+
+namespace {
 
 // ── The note seam's record cache (OI-387; the fix plan's run 1, piece P2) ─────────────────────────────
 //

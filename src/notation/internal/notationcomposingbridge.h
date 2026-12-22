@@ -49,6 +49,10 @@ class Segment;
 class Fraction;
 }
 
+namespace mu::composing::analysis::joint {
+struct NotationRecord;
+}
+
 namespace mu::notation {
 
 /// Phase 4 (docs/duplication_audit.md §5.4): the canonical definition now
@@ -106,6 +110,15 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
                                                  const mu::engraving::Fraction& tick,
                                                  size_t preferredStaffIdx = 0,
                                                  const std::set<size_t>& excludeStaves = {});
+
+/// The note seam's record lookup: the context at `tick` read from a whole-score joint notation
+/// record the caller holds (noteView, then the shared per-segment mapping regionFromRecordSegment;
+/// chordResults[0] is the committed reading, the alternatives follow). An EMPTY context (no
+/// chordResults) where `tick` lies outside the record's analyzed span. The record arm of
+/// analyzeHarmonicContextAtTick calls it, and so does region tuning on the record it produced once
+/// per call (OI-386, OI-400) — one lookup, not two.
+NoteHarmonicContext buildNoteContextFromRecord(const mu::composing::analysis::joint::NotationRecord& rec,
+                                               const mu::engraving::Fraction& tick);
 
 /// Tick-local (P4) harmonic analysis — the fallback path used by
 /// analyzeHarmonicContextAtTick when regional (P3) analysis produces no

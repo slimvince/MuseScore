@@ -54,15 +54,14 @@
 #include "composing/analysis/region/harmonicrhythm.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord (record path)
-#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView (record path)
-#include "composing/analysis/joint/jointdecoder.h"             // ChordCache (regionFromRecordSegment's alternatives)
+#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord (record path)
 #include "composing/intonation/just_intonation.h"
 #include "composing/intonation/tuning_system.h"
 #include "composing/intonation/tuning_utils.h"
 #include "composing/icomposinganalysisconfiguration.h"
 #include "modularity/ioc.h"
 
-#include "notationcomposingbridge.h"   // analyzeNoteHarmonicContext, analyzeHarmonicRhythm (mu::notation)
+#include "notationcomposingbridge.h"   // analyzeNoteHarmonicContext, analyzeHarmonicRhythm, buildNoteContextFromRecord
 #include "notationtuningbridge.h"
 
 using namespace mu::engraving;
@@ -171,22 +170,19 @@ const mu::engraving::Note* authorityNoteForTieChain(const mu::engraving::Note* n
 
 // The note seam's committed chord and key at `note`'s tick, read from a record the caller already holds
 // (OI-386: applyRegionTuning's record, produced once before its loop) instead of producing the
-// whole-score record again. The same lookup as the note seam's record arm
-// (analyzeHarmonicContextAtTick -> buildNoteContextFromRecord, notationcomposingbridge.cpp, an
-// anonymous-namespace function there): the ChordRest-segment guard, noteView on the WHOLE record (not
-// the section of the tuned range: a full chain's authority note can lie before the range's start), then the
-// one shared per-segment mapping regionFromRecordSegment with the record's signature as the spelling
-// reference. Only the committed reading (chordResults[0]) and the key are returned, the two facts
-// computeTieChainOffset reads; regionFromRecordSegment derives both from the segment alone (the cache
-// serves only the alternatives). Returns false where the note seam returns an empty context.
+// whole-score record again. The lookup itself is the note seam's own record-arm lookup,
+// buildNoteContextFromRecord (notationcomposingbridge.h; OI-400: one lookup, not two), on the WHOLE
+// record (not the section of the tuned range: a full chain's authority note can lie before the range's
+// start). This function keeps only the note seam's guards ahead of that lookup (a note with no score, a
+// tick with no ChordRest segment, as analyzeHarmonicContextAtTick) and returns the two facts
+// computeTieChainOffset reads, the committed reading (chordResults[0]) and the key. Returns false where the
+// note seam returns an empty context.
 bool noteContextFromHeldRecord(const mu::composing::analysis::joint::NotationRecord& record,
                                const mu::engraving::Note* note,
                                mu::composing::analysis::ChordAnalysisResult& outChord,
                                int& outKeyFifths,
                                mu::composing::analysis::KeySigMode& outKeyMode)
 {
-    namespace an = mu::composing::analysis;
-
     const mu::engraving::Score* sc = note ? note->score() : nullptr;
     if (!sc) {
         return false;
@@ -196,18 +192,14 @@ bool noteContextFromHeldRecord(const mu::composing::analysis::joint::NotationRec
         return false;
     }
 
-    const an::joint::NoteView nv = an::joint::noteView(record, tick.ticks());
-    if (!nv.found || !nv.segment) {
+    const mu::notation::NoteHarmonicContext context = mu::notation::buildNoteContextFromRecord(record, tick);
+    if (context.chordResults.empty()) {
         return false;                                       // outside the analyzed span (A2)
     }
 
-    an::joint::ChordCache cache;
-    const int referenceFifths = record.sigFifths.value_or(0);
-    const an::AnalyzedRegion region = an::regionFromRecordSegment(*nv.segment, nv.slice, referenceFifths, cache);
-
-    outChord     = region.chordResult;
-    outKeyFifths = region.keyModeResult.keySignatureFifths;
-    outKeyMode   = region.keyModeResult.mode;
+    outChord     = context.chordResults.front();
+    outKeyFifths = context.keyFifths;
+    outKeyMode   = context.keyMode;
     return true;
 }
 
