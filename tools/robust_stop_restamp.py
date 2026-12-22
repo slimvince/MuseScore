@@ -13,6 +13,15 @@ first and read its verdict: the hard stop is the class-(b) root-disagree duratio
 non-increase on every preset, plus an explained run-level set-diff (CLAUDE.md gate block (A)).
 Snapshot the outgoing reference (O-12) before invoking this.
 
+The input fingerprints in `generated_by` are DERIVED on every run too (#16), never carried
+forward: the offsets file's hash and, when the file exists, the When in Rome leave-out list's
+(`tools/wir_placement_exclusions.json`), each over the file's bytes with CRLF replaced by LF (the
+content git stores, so a checkout's line-ending setting does not change it; fix plan run 4,
+reviewer 2, point 8); the installed music21's version; and the self-validation's piece count,
+from the summary's covered pieces. Each preset's `coverage` also records the candidate summary's
+`wir_score_sha256`, `wir_left_out` and `wir_left_out_stems` when the summary has them (the gate
+protocol of 2026-12-22, 00:22, block (A) of docs/rules/gate_and_preset_policy.md).
+
 Usage:
     python tools/robust_stop_restamp.py --candidate <a8-out-dir> \
         --artifact "<what this reference is>" --dispatch "<the instruction>" \
@@ -21,12 +30,68 @@ Usage:
         [--reproduce-note "..."] [--dry-run]
 """
 import argparse
+import hashlib
+import importlib.metadata
 import json
 import shutil
 from pathlib import Path
 
+# The one CRLF -> LF canonicalization the tools use for git-stored content (OI-195; #6).
+from joint_estimator.gen_embedded_tables import canonicalize_lf
+
 REF_DIR = Path("tools/robust_stop")
 PRESETS = ("baroque", "jazz", "default")
+
+# The input files whose identity the manifest records (#16). Both are read by
+# dcml_parser.load_wir_regions; the leave-out list exists only once the alignment repair lands.
+OFFSETS_FILE = REF_DIR / "corpus_transposition_offsets.json"
+LEAVE_OUT_LIST = Path("tools/wir_placement_exclusions.json")
+HASH_NOTE = ("offsets_file_sha256 and leave_out_list_sha256 (when recorded) are each the sha256 of "
+             "the file's bytes with CRLF replaced by LF, i.e. of the content git stores "
+             "(.gitattributes text=auto), so a checkout's line-ending setting does not change them.")
+SELF_VALIDATION = ("variant-(b) 5-bucket duration decomposition asserted byte-identical to "
+                   "compare_rn.grid_score_regions() on every covered piece ({count}) at generation")
+# Coverage fields the candidate summary carries once the alignment repair (OI-390, OI-405) lands;
+# recorded in the manifest only when present, so an older summary's preset blocks stay as they were.
+OPTIONAL_COVERAGE_KEYS = ("wir_score_sha256", "wir_left_out", "wir_left_out_stems")
+
+
+def sha256_lf(path) -> str:
+    """sha256 of a file's bytes with CRLF replaced by LF (the git-stored content)."""
+    return hashlib.sha256(canonicalize_lf(Path(path).read_bytes())).hexdigest()
+
+
+def installed_music21_version() -> str:
+    """The installed music21 package's version (read from its metadata, without importing it)."""
+    try:
+        return importlib.metadata.version("music21")
+    except importlib.metadata.PackageNotFoundError:
+        return "not installed"
+
+
+def self_validation_count(summary: dict) -> str:
+    """The covered-piece count per preset, from the summary: 'NxP' when every preset covers the
+    same N pieces, else each preset's count named."""
+    counts = [summary[p]["coverage"]["wir_covered"] for p in PRESETS]
+    if len(set(counts)) == 1:
+        return f"{counts[0]}x{len(PRESETS)}"
+    return ", ".join(f"{p} {n}" for p, n in zip(PRESETS, counts))
+
+
+def derived_generated_by(old_generated_by: dict, summary: dict, instrument_note: str) -> dict:
+    """The manifest's generated_by: the outgoing block with every input fingerprint re-derived."""
+    gb = dict(old_generated_by, instrument_note=instrument_note)
+    gb["offsets_file"] = OFFSETS_FILE.as_posix()
+    gb["offsets_file_sha256"] = sha256_lf(OFFSETS_FILE)
+    gb.pop("leave_out_list", None)
+    gb.pop("leave_out_list_sha256", None)
+    if LEAVE_OUT_LIST.is_file():
+        gb["leave_out_list"] = LEAVE_OUT_LIST.as_posix()
+        gb["leave_out_list_sha256"] = sha256_lf(LEAVE_OUT_LIST)
+    gb["hash_note"] = HASH_NOTE
+    gb["music21_version"] = installed_music21_version()
+    gb["self_validation"] = SELF_VALIDATION.format(count=self_validation_count(summary))
+    return gb
 
 # The enumeration/mapping artifacts the reference carries, per preset. The `_cells` files the
 # instrument also emits are diagnostics and are deliberately NOT part of the committed reference
@@ -71,11 +136,11 @@ def preset_block(summary: dict, preset: str) -> dict:
         "variant_a_class_a_dur": a["a_cls_a_dur"],
         "batch_stop_count": s["batch_gate_count"],
         "mapping_summary": s["mapping_summary"],
-        "coverage": {
-            k: s["coverage"][k]
-            for k in ("total_ours_files", "wir_covered", "m21_and_wir", "no_wir",
-                      "wir_no_annotation", "wir_parse_fail", "wir_source_sha256")
-        },
+        "coverage": dict(
+            {k: s["coverage"][k]
+             for k in ("total_ours_files", "wir_covered", "m21_and_wir", "no_wir",
+                       "wir_no_annotation", "wir_parse_fail", "wir_source_sha256")},
+            **{k: s["coverage"][k] for k in OPTIONAL_COVERAGE_KEYS if k in s["coverage"]}),
         "run_enumeration_file": f"{preset}_variant_b_root_fail_runs.txt",
     }
 
@@ -129,9 +194,9 @@ def main() -> int:
         "abstain_convention_note": old["abstain_convention_note"],
         "unit": old["unit"],
         "identity": old["identity"],
-        "generated_by": dict(old["generated_by"],
-                             instrument_note=args.instrument_note
-                             or old["generated_by"]["instrument_note"]),
+        "generated_by": derived_generated_by(old["generated_by"], summary,
+                                             args.instrument_note
+                                             or old["generated_by"]["instrument_note"]),
         "provenance": {
             "head_at_generation_short": args.head,
             "adoption_commit": args.adoption_commit
