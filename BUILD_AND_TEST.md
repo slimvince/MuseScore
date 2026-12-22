@@ -247,20 +247,31 @@ python tools/audit/corpus_arm_stamp.py --scan     # every corpus dir and the arm
 python tools/audit/corpus_arm_stamp.py --check    # the guard: the gate corpora are the joint arm
 ```
 
-**The commands below are UNCHANGED** — they are the procedure of record, and CLAUDE.md gate block
+**The commands below are UNCHANGED in what they run and where they write** (the measuring lines
+now also state the arm their tool demands by default; see the next paragraph) — they are the
+procedure of record, and CLAUDE.md gate block
 (C) carries the same two pairs. **Redirecting them to a scratch dir would fix the hazard, and it
 is deliberately not done here:** that is a change to a procedure a user-ratified surface also
 states, so it is reported for a ruling rather than taken (OI-307), and this note is the warning
 in the meantime.
 
+**`characterise_bir_false.py` demands an arm (since run 6's K3-2).** Its `main` passes
+`--expect-arm` to `validate_corpus_dir`, with the choices `joint`, `legacy` and `any` and the
+default `legacy`, the arm of its case-identity sets. Run as below, right after the legacy regen,
+it is admitted; the measuring lines state that default as `--expect-arm legacy`, which changes
+neither what they run nor where they read. Run on the production corpus without that regen (the
+joint arm, as `tools/corpus/<preset>` holds it), the same command is **refused** (exit 2) unless
+`--expect-arm joint` (or `any`) is given, as in the block after the next one; figures measured that
+way are joint-arm figures, not comparable with the legacy case-identity sets above.
+
 ```
 # Baroque (primary — per-preset dir, regenerated + manifest-stamped)
 cd C:\s\MS && python tools/run_bach_preset.py --preset Baroque --output-dir tools/corpus/baroque
-cd C:\s\MS && python tools/characterise_bir_false.py --corpus-dir tools/corpus/baroque
+cd C:\s\MS && python tools/characterise_bir_false.py --corpus-dir tools/corpus/baroque --expect-arm legacy
 
 # Jazz (independent dir — no shared state, run in any order)
 cd C:\s\MS && python tools/run_bach_preset.py --preset Jazz --output-dir tools/corpus/jazz
-cd C:\s\MS && python tools/characterise_bir_false.py --corpus-dir tools/corpus/jazz
+cd C:\s\MS && python tools/characterise_bir_false.py --corpus-dir tools/corpus/jazz --expect-arm legacy
 ```
 
 **Regenerating the PRODUCTION corpus — the arm gate block (A) is baselined on — takes the flag:**
@@ -269,6 +280,8 @@ cd C:\s\MS && python tools/characterise_bir_false.py --corpus-dir tools/corpus/j
 cd C:\s\MS && python tools/run_bach_preset.py --preset Baroque --output-dir tools/corpus/baroque --joint-inference C:/s/MS/tools/joint_estimator
 cd C:\s\MS && python tools/run_bach_preset.py --preset Jazz    --output-dir tools/corpus/jazz    --joint-inference C:/s/MS/tools/joint_estimator
 cd C:\s\MS && python tools/run_bach_preset.py --preset Default --output-dir tools/corpus/default --joint-inference C:/s/MS/tools/joint_estimator
+# measuring that joint-arm corpus with the per-region diagnostic takes the joint arm:
+cd C:\s\MS && python tools/characterise_bir_false.py --corpus-dir tools/corpus/baroque --expect-arm joint
 ```
 
 **Stage 2.2a (M3 fix):** each preset now has its own dir under `tools/corpus/` and a
@@ -406,7 +419,8 @@ against the per-preset dir and record the new figures.
 `.music21.json` from one per-preset dir and validates that dir's
 `corpus_manifest.json` (via `characterise_bir_false.validate_corpus_dir`) before
 measuring — closing the former hardcoded-flat-`tools/corpus` music21 read. The
-"Three-way music21_dcml_agree genuine errors" split is the headline BIR=true/BIR=false
+"Three-way music21_dcml_agree (a lower bound on disagreement with the annotation, M-S1)" split
+(the line the script prints, `tools/analyze_inversion_errors.py` `main`) is the headline BIR=true/BIR=false
 pair (was Baroque 24/13, Jazz 35/7 under the OLD parser — **stale/pending re-measurement
 under the corrected parser**; the BIR=false half is what `characterise_bir_false.py`
 independently reproduces, now **53/24**, Default 53). `--ours-dir` is kept as a deprecated,
