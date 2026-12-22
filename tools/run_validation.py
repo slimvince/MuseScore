@@ -13,20 +13,33 @@ Usage:
 
     --single bach/bwv66.6   Process only this chorale (diagnostic mode)
     --output DIR            Where to write the corpus/ data and reports/
-                            (default: tools/)
-    --batch-analyze PATH    Path to the batch_analyze executable
-                            (default: ninja_build/batch_analyze.exe on Windows,
-                                      ninja_build/batch_analyze elsewhere)
+                            (default: tools, relative to the working directory)
+    --update-reference      Allow steps 1 and 2 to write into the repository's tools/corpus
+                            (see below)
+    --batch-analyze PATH    Path to the batch_analyze executable. Without it, the first
+                            that exists of ninja_build_rel/batch_analyze.exe,
+                            ninja_build/batch_analyze.exe, ninja_build_rel/batch_analyze,
+                            ninja_build/batch_analyze, then the same four under ../ --
+                            all relative to the working directory
     --skip-music21          Skip step 1 (re-use existing .xml and .music21.json files)
     --skip-cpp              Skip step 2 (re-use existing .ours.json files)
     --help
 
-Examples:
-    # Full corpus (371 chorales)
-    python tools/run_validation.py --output tools/
+The repository's tools/corpus is the source run_bach_preset.py reads by default, its
+.music21.json files are the canonical ground-truth export (tools/REPRODUCIBILITY.md), and it is
+ignored by git, so nothing can restore it. Steps 1 and 2 rewrite it (step 1 every .music21.json,
+step 2 every top-level .ours.json, from the legacy pipeline). So while --output resolves to the
+repository's tools folder, a run that would do either step is REFUSED, before any work, unless
+--update-reference is given (OI-391's rule). --skip-music21 --skip-cpp writes nothing there,
+except that the full-corpus run still analyzes every .xml whose .ours.json is missing, so it is
+refused too while one is missing.
 
-    # Single chorale spot-check
-    python tools/run_validation.py --single bach/bwv66.6
+Examples:
+    # Full corpus (371 chorales) into a scratch folder
+    python tools/run_validation.py --output C:/tmp/validation
+
+    # Single chorale spot-check into a scratch folder
+    python tools/run_validation.py --single bach/bwv66.6 --output C:/tmp/validation
 
     # Re-run comparison only (corpus already generated)
     python tools/run_validation.py --skip-music21 --skip-cpp
@@ -46,11 +59,49 @@ from pathlib import Path
 
 import compare_analyses as cmp
 import music21_batch as m21
+import producer_key_modes as pkm
 try:
     import dcml_parser as dcml
     _DCML_AVAILABLE = True
 except ImportError:
     _DCML_AVAILABLE = False
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+# The source corpus steps 1 and 2 must not overwrite without --update-reference (module docstring).
+_REFERENCE_CORPUS = _REPO_ROOT / "tools" / "corpus"
+
+# The producer's own "Diatonic modes" group (KeySigMode, analysistypes.h): the seven rotations of
+# the diatonic collection. Their suffixes are read from the producer (producer_key_modes), so the
+# mode table below calls a church mode diatonic and every harmonic- or melodic-minor mode not.
+_DIATONIC_KEYSIGMODES = ("Ionian", "Dorian", "Phrygian", "Lydian", "Mixolydian", "Aeolian", "Locrian")
+
+
+def _diatonic_mode_suffixes() -> frozenset:
+    suffixes = pkm.mode_suffixes()
+    return frozenset(suffixes[n] for n in _DIATONIC_KEYSIGMODES)
+
+
+def _would_write_corpus(corpus_dir: Path, skip_music21: bool, skip_cpp: bool,
+                        single: bool) -> bool:
+    """Whether steps 1 and 2 would write into corpus_dir: step 1 unless skipped; step 2 unless
+    skipped, and, in full-corpus mode even with --skip-cpp, for every .xml whose .ours.json is
+    missing (run_full analyzes those)."""
+    if not skip_music21 or not skip_cpp:
+        return True
+    if single:
+        return False
+    return any(not f.with_suffix(".ours.json").exists()
+               for f in Path(corpus_dir).glob("*.xml") if not f.stem.endswith("_m21"))
+
+
+def _refuse_reference_corpus(output_root: Path, writes: bool, update_reference: bool) -> None:
+    """SystemExit (REFUSED) when a run that writes corpus files would write them into the
+    repository's tools/corpus and --update-reference was not given (OI-391's rule)."""
+    corpus_dir = (Path(output_root) / "corpus").resolve()
+    if writes and corpus_dir == _REFERENCE_CORPUS.resolve() and not update_reference:
+        raise SystemExit(f"REFUSED: would rewrite the reference corpus {corpus_dir} (the source "
+                         f"run_bach_preset.py reads; ignored by git, so it cannot be restored); "
+                         f"pass --output <scratch dir>, or --update-reference to overwrite it")
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -237,10 +288,11 @@ def _build_three_way_html(all_results: list[dict]) -> str:
         for c in cmp.THREE_WAY_CATEGORIES
     )
 
+    diatonic = _diatonic_mode_suffixes()
     mode_rows = "".join(
-        f"<tr style='background:{'#ffdddd' if m not in ('maj','min') else '#ffffff'}'>"
+        f"<tr style='background:{'#ffdddd' if m not in diatonic else '#ffffff'}'>"
         f"<td>{m}</td><td>{cnt}</td>"
-        f"<td>{'diatonic' if m in ('maj','min') else '⚠ non-diatonic'}</td>"
+        f"<td>{'diatonic' if m in diatonic else '⚠ non-diatonic'}</td>"
         f"</tr>"
         for m, cnt in sorted(mode_counts.items(), key=lambda x: -x[1])[:20]
     )
@@ -259,8 +311,9 @@ def _build_three_way_html(all_results: list[dict]) -> str:
         f"<th>Category</th><th>Count</th><th>% of DCML-covered</th>"
         f"</tr></thead><tbody>{tw_rows}</tbody></table>\n"
         f"<h3>Mode breakdown of genuine errors (music21_dcml_agree)</h3>\n"
-        f"<p>Non-diatonic modes appearing here may indicate mode inference errors "
-        f"introduced by the 21-mode expansion.</p>\n"
+        f"<p>Non-diatonic modes (outside the seven rotations of the diatonic collection) "
+        f"appearing here may indicate mode inference errors introduced by the 21-mode "
+        f"expansion.</p>\n"
         f"<table class='summary'><thead><tr>"
         f"<th>Our inferred mode</th><th>Error count</th><th>Note</th>"
         f"</tr></thead><tbody>{mode_rows}</tbody></table>\n"
@@ -271,21 +324,42 @@ def _build_three_way_html(all_results: list[dict]) -> str:
     )
 
 
+def _pooled_counts(all_results: list[dict]) -> dict[str, int]:
+    """The per-category region counts summed over every compared chorale."""
+    pooled: dict[str, int] = {}
+    for r in all_results:
+        for k, v in r["counts"].items():
+            pooled[k] = pooled.get(k, 0) + v
+    return pooled
+
+
+def _left_out_line(left_out: dict, total: int, compared_n: int) -> str:
+    """The chorales the comparison left out, by cause, with their names (plain text)."""
+    parts = [f"{cause}: {len(stems)} ({', '.join(stems)})"
+             for cause, stems in left_out.items() if stems]
+    n = sum(len(stems) for stems in left_out.values())
+    return (f"{compared_n} of {total} chorales compared; {n} left out"
+            + (f" -- {'; '.join(parts)}" if parts else ""))
+
+
 def _build_html_report(
     timestamp: str,
     all_results: list[dict],    # list of {source, ours_meta, m21_meta, compared, counts}
+    total_chorales: int,
+    left_out: dict,             # cause -> list of stems the comparison left out
 ) -> str:
-    total_regions   = sum(r["total"]    for r in all_results)
-    total_full      = sum(r["counts"]["full_agree"]             for r in all_results)
-    total_near      = sum(r["counts"]["near_agree"]             for r in all_results)
-    total_disagree  = sum(r["counts"]["chord_disagree"]         for r in all_results)
-    total_rn_diff   = sum(r["counts"]["chord_agree_rn_differs"] for r in all_results)
-    total_key_diff  = sum(r["counts"]["chord_agree_key_differs"]for r in all_results)
-    total_unaligned = sum(r["counts"]["unaligned"]              for r in all_results)
-    total_aligned   = total_regions - total_unaligned
-    global_rate     = (total_full + total_near) / max(total_regions, 1)
-    chord_id_count  = total_full + total_rn_diff + total_key_diff
-    chord_id_rate   = chord_id_count / max(total_aligned, 1)
+    # The pooled figures are compare_analyses' own definitions applied to the pooled counts
+    # (one definition each, #6); the mean over chorales is published beside the pooled share
+    # (M-S12), each under its own name.
+    pooled_counts   = _pooled_counts(all_results)
+    total_regions   = sum(pooled_counts.values())
+    total_full      = pooled_counts.get("full_agree", 0)
+    total_near      = pooled_counts.get("near_agree", 0)
+    total_aligned   = total_regions - pooled_counts.get("unaligned", 0)
+    global_rate     = cmp.agreement_rate(pooled_counts)
+    chord_id_count, chord_id_rate = cmp.chord_identity_agreement(pooled_counts)
+    mean_rate       = (sum(r["agreement"] for r in all_results) / len(all_results)
+                       if all_results else 0.0)
 
     # Most common disagree patterns
     disagree_patterns: dict[str, int] = {}
@@ -329,10 +403,12 @@ def _build_html_report(
         + f"<h1>Harmonic Analysis Validation — {timestamp}</h1>\n"
         + _LEGEND_HTML
         + f"<h2>Summary</h2>\n"
+        + f"<p>{html_lib.escape(_left_out_line(left_out, total_chorales, len(all_results)))}</p>\n"
         + f"<p><strong>{len(all_results)}</strong> chorales &nbsp;|&nbsp; "
         + f"<strong>{total_regions}</strong> regions &nbsp;|&nbsp; "
-        + f"agreement: <strong>{global_rate:.1%}</strong> "
+        + f"agreement pooled over regions: <strong>{global_rate:.1%}</strong> "
         + f"({total_full} full + {total_near} near out of {total_regions})"
+        + f" &nbsp;|&nbsp; agreement, mean over chorales: <strong>{mean_rate:.1%}</strong>"
         + f" &nbsp;|&nbsp; "
         + f"<strong>Chord identity agreement (root+quality, key-independent):"
         + f" {chord_id_rate:.1%}</strong>"
@@ -459,6 +535,9 @@ def run_full(output_root: Path, exe: Path | None,
     all_results = []
     agree_sum   = 0.0
     compared_n  = 0
+    # Every chorale the comparison leaves out, by cause, named in both outputs.
+    left_out: dict[str, list[str]] = {"missing .ours.json or .music21.json": [],
+                                      "comparison raised": []}
 
     for idx, xml_path in enumerate(xml_files, 1):
         stem      = xml_path.stem
@@ -467,6 +546,7 @@ def run_full(output_root: Path, exe: Path | None,
 
         if not ours_path.exists() or not m21_path.exists():
             print(f"  [{idx:>3}/{total}] {stem:<30}  SKIP (missing files)")
+            left_out["missing .ours.json or .music21.json"].append(stem)
             continue
 
         # Load When-in-Rome annotations if available
@@ -485,6 +565,7 @@ def run_full(output_root: Path, exe: Path | None,
         except Exception as exc:
             print(f"  [{idx:>3}/{total}] {stem:<30}  ERROR: {exc}", file=sys.stderr)
             traceback.print_exc(file=sys.stderr)
+            left_out["comparison raised"].append(stem)
             continue
 
         counts   = cmp.summarize(compared)
@@ -516,14 +597,17 @@ def run_full(output_root: Path, exe: Path | None,
 
     if compared_n == 0:
         print("No pairs could be compared.", file=sys.stderr)
+        print(_left_out_line(left_out, total, compared_n), file=sys.stderr)
         return
 
     avg_rate    = agree_sum / compared_n
+    pooled_rate = cmp.agreement_rate(_pooled_counts(all_results))
     report_path = reports_dir / f"validation_{timestamp}.html"
-    html        = _build_html_report(timestamp, all_results)
+    html        = _build_html_report(timestamp, all_results, total, left_out)
     report_path.write_text(html, encoding="utf-8")
 
-    print(f"\nComplete. {compared_n} chorales compared, average agreement: {avg_rate:.1%}")
+    print(f"\nComplete. {_left_out_line(left_out, total, compared_n)}")
+    print(f"Agreement, mean over chorales: {avg_rate:.1%}; pooled over regions: {pooled_rate:.1%}")
     print(f"Report written to {report_path}")
 
 
@@ -541,7 +625,12 @@ def main() -> None:
                         help="Process a single chorale in diagnostic mode")
     parser.add_argument("--output",        default="tools",
                         help="Root directory; corpus/ and reports/ are created beneath it "
-                             "(default: tools — resolves to tools/tools/ when run from tools/)")
+                             "(default: tools — resolves to tools/tools/ when run from tools/). "
+                             "Steps 1 and 2 are refused while it is the repository's tools "
+                             "folder, unless --update-reference is given")
+    parser.add_argument("--update-reference", action="store_true",
+                        help="allow steps 1 and 2 to rewrite the repository's tools/corpus "
+                             "(OI-391; see the module docstring)")
     parser.add_argument("--batch-analyze", metavar="PATH",
                         help="Path to the batch_analyze executable")
     parser.add_argument("--skip-music21",  action="store_true",
@@ -556,6 +645,11 @@ def main() -> None:
     args = parser.parse_args()
 
     output_root = Path(args.output)
+    # OI-391: refused before any work while steps 1 or 2 would write into the reference corpus.
+    _refuse_reference_corpus(output_root,
+                             _would_write_corpus(output_root / "corpus", args.skip_music21,
+                                                 args.skip_cpp, single=bool(args.single)),
+                             args.update_reference)
     exe         = _find_batch_analyze(args.batch_analyze)
     dcml_dir    = Path(args.dcml) if args.dcml else None
 
