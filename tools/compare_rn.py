@@ -12,12 +12,20 @@ For each (our region, DCML annotation) pair matched by tick overlap
 classified as one of:
 
   exact            — full RN string matches (after normalisation)
-  partial          — root_pc + degree case match, but inversion/extension differs
-  key_disagree     — root_pc matches, coarse chord quality matches, but scale
-                     degree case differs (key/mode detection error, e.g. V→I)
-  quality_disagree — root_pc matches but the coarse chord quality genuinely
-                     differs (true chord-quality error, e.g. Maj→Dom7)
+  partial          — root_pc + degree case match, but the normalised strings
+                     differ: the inversion, a quality sign in the suffix (V7 vs V,
+                     viio vs vii), the applied target (V/V in C vs V in G) or the
+                     degree itself (IV vs I on one root) may differ (finding F-7.10-8)
+  key_disagree     — root_pc matches, coarse chord quality matches, but the
+                     degree TEXT differs in case.  Read as a difference of key or
+                     mode; not established as one — a case-only difference of two
+                     labels in one key lands here too (finding H-7.10-30)
+  quality_disagree — root_pc matches, degree case differs, and the coarse chord
+                     quality differs (e.g. Maj→Dom7)
   root_err         — root_pc disagrees (same set as BIR=false fraction)
+
+The buckets compare numerals as text, which M-S23 forbids; reading each label into
+its values first waits on an established label reader (run 6 of the fix plan, K2).
 
 ``rn_agree`` = (exact + partial) / matched.
 
@@ -239,8 +247,9 @@ def extract_quality(rn_norm: str) -> str:
 
 
 # ── Key-context tonic parsing (BUILD 3, --key-breakdown) ──────────────────
-# Ported verbatim from the ratified key_confound.py driver (dossier §1.5).  These
-# resolve a (tonic_pc, is_major) pair for our key string and for a DCML key
+# Ported from a key_confound.py driver (dossier §1.5).  No key_confound.py is in the tree and
+# no ratification of it is recorded in the decisions register; its derivation is not recorded
+# (finding H-7.10-16).  These resolve a (tonic_pc, is_major) pair for our key string and for a DCML key
 # string so key_disagree can be split into the S1 (tonicization label-gap,
 # =global ≠local) and S2 (genuine key error, ≠global) sub-tags.  No metric bucket
 # is redefined — this is a sub-classification *within* the existing key_disagree
@@ -896,11 +905,11 @@ def format_report(label: str, stats: PieceStats, top_n: int = 10) -> str:
                  f"  ({stats.root_agree}/{stats.root_aligned}  — compare_analyses parity)")
     lines.append(f"    exact_match:   {_pct(stats.exact, m):5.1f}%  ({stats.exact}/{m})")
     lines.append(f"    partial_match: {_pct(stats.partial, m):5.1f}%  ({stats.partial}/{m})"
-                 f"   (root + quality agree, inversion/extension differs)")
+                 f"   (root + degree case agree, label text differs)")
     lines.append(f"  key_disagree:    {_pct(stats.key_disagree, m):5.1f}%  ({stats.key_disagree}/{m})"
-                 f"   (root agrees, quality agrees, scale degree wrong — key detection error)")
+                 f"   (root + coarse quality agree, degree case differs)")
     lines.append(f"  quality_disagree:{_pct(stats.quality_disagree, m):5.1f}%  ({stats.quality_disagree}/{m})"
-                 f"   (root agrees, quality differs — true chord-quality error)")
+                 f"   (root agrees, degree case and coarse quality differ)")
     lines.append(f"  root_err:        {_pct(stats.root_err, m):5.1f}%  ({stats.root_err}/{m})"
                  f"   (root disagrees — same set as BIR=false fraction)")
 
@@ -992,6 +1001,16 @@ def format_key_breakdown(label: str, stats: PieceStats) -> str:
 
 # ── CLI ───────────────────────────────────────────────────────────────────
 
+def _append_quality_breakdown(out_lines: list[str], args, label: str,
+                              stats: PieceStats) -> None:
+    """--quality-breakdown for a mode that scores one set (--wir-bach, --corpus, one pair):
+    the same tables --cross-corpus prints, with the one set as its only corpus.  Before
+    finding H-7.10-51 the option was read only in --cross-corpus and did nothing elsewhere."""
+    if args.quality_breakdown and stats.matched > 0:
+        out_lines.append("")
+        out_lines.extend(_format_quality_breakdown(stats, OrderedDict([(label, stats)])))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Roman-numeral comparison of ours vs DCML.")
@@ -1051,6 +1070,7 @@ def main() -> int:
         if args.key_breakdown:
             out_lines.append("")
             out_lines.append(format_key_breakdown(label, stats))
+        _append_quality_breakdown(out_lines, args, label, stats)
 
     elif args.cross_corpus:
         root = Path(args.cross_corpus).resolve()
@@ -1083,6 +1103,11 @@ def main() -> int:
             out_lines.append("")
             out_lines.extend(_format_quality_breakdown(agg, per_corpus))
         if args.key_breakdown and agg.matched > 0:
+            # Each corpus's breakdown beside the aggregate (M-S12, convention 5: a value over
+            # several corpora is published only beside its per-corpus values; H-7.10-52).
+            for label, st in per_corpus.items():
+                out_lines.append("")
+                out_lines.append(format_key_breakdown(label, st))
             out_lines.append("")
             out_lines.append(format_key_breakdown("CROSS-CORPUS AGGREGATE", agg))
         if args.granularity_robust:
@@ -1114,6 +1139,7 @@ def main() -> int:
         if args.key_breakdown:
             out_lines.append("")
             out_lines.append(format_key_breakdown(label, stats))
+        _append_quality_breakdown(out_lines, args, label, stats)
 
     elif args.ours and args.tsv:
         stats = score_piece(Path(args.ours), Path(args.tsv))
@@ -1130,6 +1156,7 @@ def main() -> int:
         if args.key_breakdown:
             out_lines.append("")
             out_lines.append(format_key_breakdown(label, stats))
+        _append_quality_breakdown(out_lines, args, label, stats)
 
     else:
         ap.print_help()

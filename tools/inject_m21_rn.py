@@ -31,7 +31,12 @@ from pathlib import Path
 # blocks of text at arbitrary positions without ElementTree mangling namespaces,
 # encoding declarations, or attribute ordering.
 
-DIVISIONS_PER_QUARTER_MS  = 480   # MuseScore internal ticks per quarter note
+# MuseScore internal ticks per quarter note: the tick grid the .music21.json regions this tool
+# places are written on.  Read from music21_batch, the tool that writes those ticks, whose copy of
+# Constants::DIVISION tools/tests/test_cross_language_constants.py checks — not a further copy
+# (finding H-7.11-50, #6).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from music21_batch import TICKS_PER_QUARTER as DIVISIONS_PER_QUARTER_MS  # noqa: E402
 RATIO = None  # set per-file from <divisions> in the XML
 
 

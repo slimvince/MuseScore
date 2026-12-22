@@ -215,13 +215,14 @@ def _rn_base_cased(rn: str) -> str:
 # They are NOT fittable scorer constants (→ NOT param_manifest.json rows); they are grading
 # conventions of the comparator. NOTE: the robust A-8 grid (compare_rn.grid_score_regions) UNIONS
 # boundaries and needs no overlap threshold, so these govern only the batch-stop / secondary-metric /
-# oracle-root alignment — EXCEPT the extrapolation constant, which sits in the shared tick resolver
-# _dcml_tick_for and therefore reaches the a8 path too (established separately, below).
+# oracle-root alignment and theta_fit's fit objective (tools/theta_fit.py calls align_dcml_regions)
+# — EXCEPT the extrapolation constant, which sits in the shared tick resolver _dcml_tick_for and
+# therefore reaches the a8 path too (established separately, below).
 #
-# ESTABLISHED 2026-07-13 (OI-145 wave-1 instrument-hygiene sweep, #19). The two alignment tolerances
-# are DERIVED below — they are not fitted numbers but the definitions of the words they implement,
-# and no other value is coherent. The third is measured correct on this corpus but its RULE is still
-# an assumption, and that is stated rather than papered over.
+# What each value rests on (OI-145 wave-1 instrument-hygiene sweep, 2026-07-13, #19; restated in run 6
+# of the fix plan, findings H-7.9-23 and H-7.9-24). ALIGN_OVERLAP_FRACTION is the definition of the
+# word "majority" it implements. ALIGN_BEAT_DISTANCE_TOL is a choice, not a derivation. The
+# extrapolation constant's RULE is an assumption, stated rather than papered over.
 
 # ── DERIVED, not fitted: 0.5 is what "the same harmonic event" MEANS here. ──────────────
 # Two spans (ours, ground-truth) name the same event iff ONE OF THEM SPENDS THE MAJORITY OF ITS
@@ -240,13 +241,15 @@ def _rn_base_cased(rn: str) -> str:
 # straddling overlap, which is precisely not the same event.
 ALIGN_OVERLAP_FRACTION = 0.5
 
-# ── DERIVED, not fitted: half the beat grid. ────────────────────────────────────────────
-# Measure-anchored mode matches our region to a ground-truth row by |beat| distance on a grid whose
-# spacing is 1.0 beat. 0.5 is that grid's half-spacing — the nearest-neighbour (Voronoi) radius. It
-# is the unique tolerance for which every on-grid beat matches its NEAREST beat and nothing else:
-# any larger value would let a region match a beat that is not its nearest; any smaller would leave
-# a dead band in which an on-grid region matches nothing. Combined with the argmin on distance at
-# the call site, the rule is exactly "nearest beat, no ties, no gaps".
+# ── A CHOICE, not a derivation: the legacy beat-snap matcher's reach. ───────────────────
+# The beat-snap mode matches our region to the ground-truth row of the same measure at the smallest
+# |beat| distance (the argmin at the call site), and admits the match only within this distance.
+# The tolerance never changes WHICH row a region matches — the argmin already picks the nearest —
+# it only decides whether a nearest row more than half a beat away counts as matched. The rows do
+# not lie on a one-beat grid (they sit at harmonic changes, fractional beats included), so no grid
+# spacing fixes the value: 0.5 is a choice, and its derivation is not recorded (finding H-7.9-23).
+# It reaches only the beat-snap mode, which no graded figure uses (DEFAULT_DCML_MATCH_MODE is
+# "time-overlap"); rerun_dcml_comparison prints a legacy beat-snap column beside it.
 ALIGN_BEAT_DISTANCE_TOL = 0.5
 
 # ── The LAST RESORT when a stem's measure length cannot be derived at all. See OI-125. ──
@@ -270,11 +273,40 @@ ALIGN_BEAT_DISTANCE_TOL = 0.5
 # inside a single measure). Measured over the committed corpus: 0 of 352 stems on any preset, so
 # the branch never fires today; it exists so an underivable stem still resolves its onset rather
 # than silently dropping the ground-truth row from the denominator (#12).
+# NOT ESTABLISHED (finding H-7.9-24): its value is the ASSUMPTION of a 4/4 measure — no fit,
+# definition or measurement fixes it, and on the branch it serves it is used, not checked.
+# tools/tests/test_compare_analyses_guards.py drives that branch so its arithmetic is pinned.
 EXTRAPOLATION_BEATS_PER_MEASURE = 4
 
 
 def _overlap(a_start: int, a_end: int, b_start: int, b_end: int) -> int:
     return max(0, min(a_end, b_end) - max(a_start, b_start))
+
+
+def _largest_overlap(start: int, end: int,
+                     spans: list[tuple[int, int]]) -> tuple[Optional[int], int]:
+    """THE ONE largest-overlap search (finding H-7.9-29, #6): the index of the span in `spans`
+    that overlaps [start, end) longest, and that overlap; (None, 0) when none overlaps at all.
+    The first span reaching the maximum wins (a later span must overlap STRICTLY longer). A span
+    that is empty or unresolved (end <= start, the (-1, -1) of an unplaced ground-truth row)
+    overlaps nothing, so it is never chosen."""
+    best_i: Optional[int] = None
+    best_ov = 0
+    for i, (s, e) in enumerate(spans):
+        if e <= s:
+            continue
+        ov = _overlap(start, end, s, e)
+        if ov > best_ov:
+            best_ov = ov
+            best_i = i
+    return best_i, best_ov
+
+
+def _majority_paired(overlap: int, dur_a: int, dur_b: int) -> bool:
+    """THE ONE pairing test (finding H-7.9-29, #6): two spans name the same event iff their
+    overlap covers at least ALIGN_OVERLAP_FRACTION of EITHER span's duration (lenient OR)."""
+    return ((dur_a > 0 and overlap / dur_a >= ALIGN_OVERLAP_FRACTION)
+            or (dur_b > 0 and overlap / dur_b >= ALIGN_OVERLAP_FRACTION))
 
 
 def align_regions(ours: list[Region], theirs: list[Region]) -> list[tuple[Region, Optional[Region]]]:
@@ -286,25 +318,14 @@ def align_regions(ours: list[Region], theirs: list[Region]) -> list[tuple[Region
     contained in our region also stays aligned).
     """
     aligned: list[tuple[Region, Optional[Region]]] = []
+    their_spans = [(t.start_tick, t.end_tick) for t in theirs]
 
     for our in ours:
         our_dur = our.end_tick - our.start_tick
-        best_overlap = 0
-        best: Optional[Region] = None
-        best_their_dur = 0
-
-        for their in theirs:
-            ov = _overlap(our.start_tick, our.end_tick,
-                          their.start_tick, their.end_tick)
-            if ov > best_overlap:
-                best_overlap = ov
-                best = their
-                best_their_dur = their.end_tick - their.start_tick
-
-        if best is not None and our_dur > 0 and best_overlap > 0 \
-                and ((best_overlap / our_dur) >= ALIGN_OVERLAP_FRACTION
-                     or (best_their_dur > 0 and best_overlap / best_their_dur >= ALIGN_OVERLAP_FRACTION)):
-            aligned.append((our, best))
+        bi, best_overlap = _largest_overlap(our.start_tick, our.end_tick, their_spans)
+        if bi is not None and our_dur > 0 and _majority_paired(
+                best_overlap, our_dur, their_spans[bi][1] - their_spans[bi][0]):
+            aligned.append((our, theirs[bi]))
         else:
             aligned.append((our, None))
 
@@ -397,10 +418,29 @@ def _key_matches(ours: Region, theirs: Region) -> bool:
 
 
 def _matches_alternative(theirs: Region, ours: Region) -> bool:
-    """Returns True if music21's chord matches one of our alternatives (indices 1-2)."""
+    """Returns True if music21's chord matches one of our alternatives (indices 1-2).
+
+    The match is the full-agreement path's own chord identity (_chord_matches: the
+    unresolved-root guard and the Unknown-quality guard included), applied to the
+    alternative, so near_agree can never credit a pair the full-agreement path refuses
+    (finding H-7.9-10).  An alternative entry without `rootPitchClass` or `quality` is
+    below BUILD_AND_TEST.md's output-schema floor for the batch tool: it RAISES instead of
+    reading as root -99 / quality "", which silently turned every near_agree back into
+    chord_disagree (finding H-7.9-11)."""
     for alt in ours.alternatives:
-        if (int(alt.get("rootPitchClass", -99)) == theirs.root_pc
-                and _norm_quality(alt.get("quality", "")) == _norm_quality(theirs.quality)):
+        missing = [f for f in ("rootPitchClass", "quality") if f not in alt]
+        if missing:
+            raise ValueError(
+                f"alternative entry at m{ours.measure_number} beat {ours.beat} lacks "
+                f"{', '.join(missing)}: the .ours.json is below the batch tool's output-schema "
+                f"floor (BUILD_AND_TEST.md), so near_agree cannot be measured on it")
+        alt_region = Region(
+            measure_number=ours.measure_number, beat=ours.beat,
+            start_tick=ours.start_tick, end_tick=ours.end_tick, duration=ours.duration,
+            root_pc=int(alt["rootPitchClass"]), quality=str(alt["quality"]),
+            chord_symbol="", roman_numeral="", key="", key_confidence=0.0,
+            diatonic_to_key=None)
+        if _chord_matches(alt_region, theirs):
             return True
     return False
 
@@ -496,9 +536,14 @@ def three_way_classify(ours_root_pc: Optional[int],
     Returns one of:
       'all_agree'              — all three match
       'dcml_ours_agree'        — DCML + ours match, music21 differs
-      'music21_dcml_agree'     — music21 + DCML match, we differ (genuine error)
+      'music21_dcml_agree'     — music21 + DCML match, ours differs
       'all_differ'             — all three disagree
       'no_dcml'                — DCML data not available for this region
+
+    music21's output is an algorithm's, not ground truth (M-S1).  Ours disagrees with the
+    human annotation in BOTH 'music21_dcml_agree' and 'all_differ'; the first, filtered by
+    music21, is therefore a LOWER BOUND on our disagreement with the annotation, never the
+    count of our errors (finding F-7.9-4).
     """
     if dcml_root_pc is None:
         return 'no_dcml'
@@ -541,6 +586,7 @@ def _extract_mode(key_str: str) -> str:
 # beat-snap silently flagged genuinely-correct regions as unaligned.
 
 DEFAULT_DCML_MATCH_MODE = "time-overlap"
+DCML_MATCH_MODES = ("time-overlap", "beat-snap")
 
 
 def _median(values: list[float]) -> float:
@@ -552,7 +598,22 @@ def _median(values: list[float]) -> float:
 
 
 def _infer_ticks_per_beat(ours_regions: list[Region]) -> float:
-    """Estimate ticks-per-beat from analyzer region durations (median)."""
+    """Estimate ticks per QUARTER NOTE from analyzer region durations (median).
+
+    The region's `duration` is written in quarter notes, so the value is ticks per quarter,
+    whatever the meter.  Each caller reads it as ticks per BEAT (finding H-7.9-21), which holds
+    only where the beat it multiplies is a quarter note:
+      * _build_measure_anchors: our regions' beats are quarter-note beats (batch_analyze.cpp,
+        as finding H-7.9-22 reads it) — holds;
+      * _dcml_tick_for: a RomanText beat is in the meter's beat unit (a half note in 3/2) —
+        does NOT hold.  _dcml_time_spans calls _dcml_tick_for only for a label without
+        abs_tick: load_wir_regions places every When in Rome label it returns from the score
+        (abs_tick, OI-390), so no When in Rome label read through it reaches this role; a TSV
+        row reaches it only when its quarterbeats cell is empty (its `beat` is then read as
+        written by dcml_parser, whose unit this file does not re-derive);
+      * EXTRAPOLATION_BEATS_PER_MEASURE * value: a 4/4 measure in quarter notes — the stated
+        assumption of that last resort.
+    The name is kept because tools outside this file import it."""
     samples = [
         (r.end_tick - r.start_tick) / r.duration
         for r in ours_regions
@@ -674,22 +735,15 @@ def _best_dcml_match_by_overlap(our: Region,
     our_dur = our.end_tick - our.start_tick
     if our_dur <= 0:
         return None
-    best = None
-    best_ov = 0
-    best_their_dur = 0
-    for dr, (ds, de) in zip(dcml_regions, dcml_spans):
-        if ds < 0 or de <= ds:
-            continue
-        ov = _overlap(our.start_tick, our.end_tick, ds, de)
-        if ov > best_ov:
-            best_ov = ov
-            best = dr
-            best_their_dur = de - ds
-    if best is None or best_ov == 0:
+    # A span that starts before tick 0 (an onset extrapolated before the first anchored measure)
+    # or is unresolved ((-1, -1), _dcml_time_spans) is never matched here: it is passed as an
+    # empty span, which _largest_overlap skips — the former `ds < 0 or de <= ds` skip, unchanged.
+    spans = [(ds, de) if ds >= 0 else (0, 0) for (ds, de) in dcml_spans[:len(dcml_regions)]]
+    bi, best_ov = _largest_overlap(our.start_tick, our.end_tick, spans)
+    if bi is None:
         return None
-    if (best_ov / our_dur) >= ALIGN_OVERLAP_FRACTION \
-            or (best_their_dur > 0 and best_ov / best_their_dur >= ALIGN_OVERLAP_FRACTION):
-        return best
+    if _majority_paired(best_ov, our_dur, spans[bi][1] - spans[bi][0]):
+        return dcml_regions[bi]
     return None
 
 
@@ -704,6 +758,9 @@ def align_dcml_regions(ours_regions: list[Region],
     mode = "beat-snap"   (legacy):   smallest |Δbeat| within same measure,
                                      tolerance 0.5 beats.
     """
+    if mode not in DCML_MATCH_MODES:
+        # Finding H-7.9-32: any other string used to fall through to beat-snap silently.
+        raise ValueError(f"unknown DCML match mode {mode!r}; expected one of {DCML_MATCH_MODES}")
     if mode == "time-overlap":
         spans = _dcml_time_spans(ours_regions, dcml_regions)
         if not spans:
@@ -829,20 +886,16 @@ def compare_dcml_anchored(
             for dr in dcml_regions
         ]
     spans = _dcml_time_spans(ours_regions, dcml_regions)
+    ours_spans = [(r.start_tick, r.end_tick) for r in ours_regions]
     out: list[DcmlAnchoredResult] = []
     for dr, (ds, de) in zip(dcml_regions, spans):
         if ds < 0 or de <= ds:
             out.append(DcmlAnchoredResult(dcml=dr, ours=None,
                                            category='no_ours_coverage'))
             continue
-        best = None
-        best_ov = 0
-        for r in ours_regions:
-            ov = _overlap(r.start_tick, r.end_tick, ds, de)
-            if ov > best_ov:
-                best_ov = ov
-                best = r
-        if best is None or best_ov == 0:
+        bi, _ = _largest_overlap(ds, de, ours_spans)
+        best = ours_regions[bi] if bi is not None else None
+        if best is None:
             out.append(DcmlAnchoredResult(dcml=dr, ours=None,
                                            category='no_ours_coverage'))
             continue
@@ -987,7 +1040,9 @@ def three_way_summarize(compared: list[ComparedRegion]) -> dict[str, int]:
 
 def mode_breakdown_of_errors(compared: list[ComparedRegion]) -> dict[str, int]:
     """
-    For music21_dcml_agree cases, count occurrences by our inferred mode.
+    For music21_dcml_agree cases (music21 and the annotation agree on the root, ours differs —
+    a music21-filtered lower bound on our disagreement, see three_way_classify), count
+    occurrences by our inferred mode.
     High counts for non-Ionian/Aeolian modes suggest mode inference errors.
     """
     mode_counts: dict[str, int] = {}
@@ -1000,12 +1055,17 @@ def mode_breakdown_of_errors(compared: list[ComparedRegion]) -> dict[str, int]:
 
 def bass_is_root_breakdown(compared: list[ComparedRegion]) -> Optional[dict[str, int]]:
     """
-    For music21_dcml_agree (genuine error) and all_agree cases, count how many
-    have bassIsRoot=True.  Returns None if no region has bassIsRoot data.
+    For music21_dcml_agree (music21 and the annotation agree, ours differs) and all_agree
+    cases, count how many have bassIsRoot=True.  Returns None if no region has bassIsRoot data.
+
+    batch_analyze writes bassIsRoot false both when the bass differs from the root and when
+    the region has no bass at all (finding H-7.9-2).  A region with no bass — bassPitchClass
+    absent or negative — is counted as `no_bass`, not as `bass_not_root`.  The three counts
+    together are every region with bassIsRoot data, the denominator print_report has always used.
     """
     data: dict[str, dict] = {
-        'music21_dcml_agree': {'bass_is_root': 0, 'bass_not_root': 0},
-        'all_agree':          {'bass_is_root': 0, 'bass_not_root': 0},
+        'music21_dcml_agree': {'bass_is_root': 0, 'bass_not_root': 0, 'no_bass': 0},
+        'all_agree':          {'bass_is_root': 0, 'bass_not_root': 0, 'no_bass': 0},
     }
     has_data = False
     for cr in compared:
@@ -1015,7 +1075,12 @@ def bass_is_root_breakdown(compared: list[ComparedRegion]) -> Optional[dict[str,
         cat = cr.three_way_cat
         if cat not in data:
             continue
-        key = 'bass_is_root' if cr.ours.bass_is_root else 'bass_not_root'
+        if cr.ours.bass_is_root:
+            key = 'bass_is_root'
+        elif cr.ours.bass_pc is None or cr.ours.bass_pc < 0:
+            key = 'no_bass'
+        else:
+            key = 'bass_not_root'
         data[cat][key] += 1
     return data if has_data else None
 
@@ -1041,13 +1106,19 @@ def note_count_breakdown(compared: list[ComparedRegion]) -> Optional[dict[int, d
     return counts if has_data else None
 
 
+# The chordScoreMargin below which a region is reported as low-confidence: one value for the
+# test and for the printed label (finding H-7.9-44).  A report setting; derivation not recorded.
+LOW_CONFIDENCE_MARGIN = 0.5
+
+
 def score_margin_by_category(
         compared: list[ComparedRegion]) -> Optional[dict[str, dict]]:
     """
     For music21_dcml_agree and all_agree cases, compute average chordScoreMargin.
     Narrow margin on errors = ambiguous (fix might help); wide margin = confident wrong.
     Returns {category: {'count': N, 'avg_margin': float, 'low_confidence_pct': float}}
-    or None if no region has chordScoreMargin data.
+    or None if no region has chordScoreMargin data.  low_confidence_pct is the share with a
+    margin below LOW_CONFIDENCE_MARGIN.
     """
     buckets: dict[str, list[float]] = {
         'music21_dcml_agree': [],
@@ -1068,7 +1139,7 @@ def score_margin_by_category(
             result[cat] = {'count': 0, 'avg_margin': 0.0, 'low_confidence_pct': 0.0}
         else:
             avg = sum(margins) / len(margins)
-            low_conf = sum(1 for m in margins if m < 0.5) / len(margins)
+            low_conf = sum(1 for m in margins if m < LOW_CONFIDENCE_MARGIN) / len(margins)
             result[cat] = {
                 'count': len(margins),
                 'avg_margin': avg,
@@ -1080,6 +1151,11 @@ def score_margin_by_category(
 # ══════════════════════════════════════════════════════════════════════════
 # Plain-text report
 # ══════════════════════════════════════════════════════════════════════════
+
+# How many chord_disagree rows print_report lists before "… and N more" (finding H-7.9-43;
+# a report-layout setting).
+DISAGREE_ROWS_SHOWN = 20
+
 
 def print_report(ours_meta: dict, m21_meta: dict,
                  compared: list[ComparedRegion]) -> None:
@@ -1110,17 +1186,19 @@ def print_report(ours_meta: dict, m21_meta: dict,
     disagree = [cr for cr in compared if cr.category == "chord_disagree"]
     if disagree:
         print(f"  chord_disagree details ({len(disagree)} regions):\n")
-        for cr in disagree[:20]:
+        for cr in disagree[:DISAGREE_ROWS_SHOWN]:
             rn_ours  = cr.ours.roman_numeral
             rn_them  = cr.theirs.roman_numeral if cr.theirs else "—"
             print(f"    m{cr.ours.measure_number:<3} beat{cr.ours.beat:.1f}"
                   f"  {cr.ours.chord_symbol:<10} vs {cr.theirs.chord_symbol if cr.theirs else '—':<10}"
                   f"  RN: {rn_ours:<8} vs {rn_them}")
-        if len(disagree) > 20:
-            print(f"    … and {len(disagree) - 20} more")
+        if len(disagree) > DISAGREE_ROWS_SHOWN:
+            print(f"    … and {len(disagree) - DISAGREE_ROWS_SHOWN} more")
         print()
 
-    # Three-way summary (only if DCML data was supplied)
+    # Three-way summary (only if DCML data was supplied).  music21's output is an algorithm's,
+    # not ground truth (M-S1): 'music21_dcml_agree' is the music21-filtered part of our
+    # disagreement with the annotation, a LOWER BOUND on it ('all_differ' disagrees too).
     tw_counts = three_way_summarize(compared)
     has_dcml = any(cr.three_way_cat != 'no_dcml' for cr in compared)
     if has_dcml:
@@ -1128,9 +1206,9 @@ def print_report(ours_meta: dict, m21_meta: dict,
         print(f"  Three-way comparison (ours vs music21 vs DCML):\n")
         labels = {
             'all_agree':           'all_agree',
-            'dcml_ours_agree':     'dcml_ours_agree (m21 wrong)',
-            'music21_dcml_agree':  'music21_dcml_agree (we wrong)',
-            'all_differ':          'all_differ',
+            'dcml_ours_agree':     'dcml_ours_agree (m21 differs)',
+            'music21_dcml_agree':  'music21_dcml_agree (ours differs)',
+            'all_differ':          'all_differ (ours differs too)',
             'no_dcml':             'no_dcml_data',
         }
         for cat in THREE_WAY_CATEGORIES:
@@ -1142,31 +1220,36 @@ def print_report(ours_meta: dict, m21_meta: dict,
 
         mode_bd = mode_breakdown_of_errors(compared)
         if mode_bd:
-            print(f"  Mode breakdown of music21_dcml_agree (genuine errors):\n")
+            print(f"  Mode breakdown of music21_dcml_agree (music21-filtered, a lower bound):\n")
             for mode, cnt in sorted(mode_bd.items(), key=lambda x: -x[1]):
-                diatonic = mode in ('maj', 'min')
-                flag = '' if diatonic else '  <- non-diatonic'
+                # The church modes are rotations of the diatonic collection, so the flag names
+                # what is true of them: not major or minor (finding F-7.9-12).
+                major_or_minor = mode in ('maj', 'min')
+                flag = '' if major_or_minor else '  <- not major or minor'
                 print(f"    {mode:<15} {cnt:>4}{flag}")
             print()
 
         bir = bass_is_root_breakdown(compared)
         if bir:
-            print(f"  bassIsRoot breakdown (genuine errors vs all_agree):\n")
+            print(f"  bassIsRoot breakdown (music21_dcml_agree vs all_agree):\n")
             for cat in ('music21_dcml_agree', 'all_agree'):
                 bd = bir[cat]
-                total = bd['bass_is_root'] + bd['bass_not_root']
+                # The denominator keeps every region with bassIsRoot data; a region with no
+                # bass is counted apart and printed beside (finding H-7.9-2).
+                total = bd['bass_is_root'] + bd['bass_not_root'] + bd['no_bass']
                 pct = bd['bass_is_root'] / max(total, 1)
-                print(f"    {cat:<25}  bassIsRoot={bd['bass_is_root']}/{total} ({pct:.0%})")
+                print(f"    {cat:<25}  bassIsRoot={bd['bass_is_root']}/{total} ({pct:.0%})"
+                      f"  no bass: {bd['no_bass']}")
             print()
 
         nc_bd = note_count_breakdown(compared)
         if nc_bd:
-            print(f"  noteCount breakdown (genuine errors vs all_agree):\n")
-            print(f"    {'NCs':<6} {'errors':>7} {'correct':>8}")
+            print(f"  noteCount breakdown (music21_dcml_agree vs all_agree):\n")
+            print(f"    {'NCs':<6} {'m21+dcml':>8} {'all_agr':>8}")
             for nc in sorted(nc_bd.keys()):
                 e = nc_bd[nc].get('music21_dcml_agree', 0)
                 a = nc_bd[nc].get('all_agree', 0)
-                print(f"    {nc:<6} {e:>7} {a:>8}")
+                print(f"    {nc:<6} {e:>8} {a:>8}")
             print()
 
         sm = score_margin_by_category(compared)
@@ -1177,7 +1260,7 @@ def print_report(ours_meta: dict, m21_meta: dict,
                 if d.get('count', 0) == 0:
                     continue
                 print(f"    {cat:<25}  avg={d['avg_margin']:.3f}"
-                      f"  low-conf(<0.5)={d['low_confidence_pct']:.0%}")
+                      f"  low-conf(<{LOW_CONFIDENCE_MARGIN})={d['low_confidence_pct']:.0%}")
             print()
 
 
