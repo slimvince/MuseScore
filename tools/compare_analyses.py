@@ -27,7 +27,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re as _re2
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
@@ -410,11 +409,41 @@ def _rn_matches(ours: Region, theirs: Region) -> bool:
     return _rn_base(ours.roman_numeral) == _rn_base(theirs.roman_numeral)
 
 
+# music21's key string, as music21_batch writes it (str(Key)): a tonic letter, its accidentals
+# ('#' sharp, '-' flat), a space and the mode — 'E major', 'b minor', 'E- major'.
+_M21_KEY_RE = _re.compile(r'^([A-Ga-g])([#-]*)\s+(major|minor)$')
+
+
+def _key_tonic_pc(key_str: str) -> Optional[int]:
+    """The tonic pitch class a key string names, read under the format its producer writes
+    (findings F-7.9-6 and H-7.9-15; M-S23: a key is read into its values, not compared as text).
+
+      * music21's format ('G major', 'b minor', 'E- major'): read by _M21_KEY_RE.
+      * ours ('Gmaj', 'Amin', 'DDor', 'F♯maj'): compare_rn._our_key_tonic, the ONE key-string
+        reduction every graded surface reads (so the five dominant-family modes give their
+        parent collection's tonic, OI-132, as they do everywhere else).
+    None when the string names no tonic under either format."""
+    if not key_str:
+        return None
+    s = key_str.strip()
+    import compare_rn as crn   # deferred: compare_rn imports this module at load
+    m = _M21_KEY_RE.match(s)
+    if m:
+        acc = m.group(2)
+        return (crn._KB_NOTE_OURS[m.group(1).upper()] + acc.count('#') - acc.count('-')) % 12
+    tonic, _ = crn._our_key_tonic(s)
+    return tonic
+
+
 def _key_matches(ours: Region, theirs: Region) -> bool:
-    # Compare only the tonic name (strip "major" / "minor" variant)
-    def _tonic(k: str) -> str:
-        return k.split()[0].lower() if k else ""
-    return _tonic(ours.key) == _tonic(theirs.key)
+    """Same tonic, the mode left aside (this tool's own intent: chord_agree_key_differs is a
+    chord agreement under a different key context).  Each key string is read into its tonic
+    pitch class by _key_tonic_pc.  Before finding F-7.9-6 the first whitespace token of each
+    string was compared as text: ours 'gmaj' against music21's 'g' never matched, so
+    chord_agree_rn_differs could not occur on the two producers' outputs.  A key that names
+    no tonic matches nothing."""
+    tonic = _key_tonic_pc(ours.key)
+    return tonic is not None and tonic == _key_tonic_pc(theirs.key)
 
 
 def _matches_alternative(theirs: Region, ours: Region) -> bool:
@@ -564,9 +593,14 @@ def three_way_classify(ours_root_pc: Optional[int],
 
 
 def _extract_mode(key_str: str) -> str:
-    """Extract mode abbreviation from key string like 'Gmaj', 'ADor', 'F#Mixolyd'."""
-    m = _re2.match(r'^[A-G][#b]?(.+)$', key_str)
-    return m.group(1) if m else key_str
+    """Extract mode abbreviation from key string like 'Gmaj', 'ADor', 'F#Mixolyd'.
+
+    Split by compare_rn's tonic/suffix reading of our key strings (its _KB_OURS_TONIC_RE after
+    its one accidental normalization), not by a pattern of this file's own (finding H-7.9-15):
+    'AMix♭6' gives 'Mixb6'.  A string it cannot split is returned as it is."""
+    import compare_rn as crn   # deferred: compare_rn imports this module at load
+    m = crn._KB_OURS_TONIC_RE.match(crn._ascii_accidentals(key_str.strip()))
+    return m.group(2) if m and m.group(2) else key_str
 
 
 # ── DCML region matching ──────────────────────────────────────────────────
