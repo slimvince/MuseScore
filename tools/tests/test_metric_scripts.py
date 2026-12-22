@@ -4,8 +4,11 @@ test_metric_scripts.py — pins the de-facto metric definitions implemented by t
 three Python comparison scripts the whole project is judged by:
 
   * tools/compare_analyses.py   — align_regions / align_dcml_regions (the
-                                  lenient-OR time-overlap comparator everything
-                                  reuses), classify(), three_way_classify().
+                                  lenient-OR time-overlap comparator the region-count
+                                  scripts reuse; the duration grid the hard stop
+                                  grades on, compare_rn.grid_score_regions, does not:
+                                  it unions the boundaries and applies no overlap
+                                  threshold), classify(), three_way_classify().
   * tools/characterise_bir_false.py — the BIR=false residual classifier
                                   (chord_disagree ∧ ¬bassIsRoot ∧
                                   music21_dcml_agree) and the delta convention.
@@ -33,6 +36,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -640,7 +644,8 @@ class TestCorpusManifestValidation(unittest.TestCase):
 # ════════════════════════════════════════════════════════════════════════════
 # 11.  Stage 2.4 V4 — --preset Default (live product out-of-box config).
 #      Pins the accepted preset list so the new "Default" contract can't silently
-#      regress; the C++ side (batch_analyze.cpp applyPreset) must stay in sync.
+#      regress, and compares it with the names the C++ side (batch_analyze.cpp
+#      applyPreset, modepriorpresets.cpp) accepts.
 # ════════════════════════════════════════════════════════════════════════════
 
 class TestPresetChoices(unittest.TestCase):
@@ -652,6 +657,26 @@ class TestPresetChoices(unittest.TestCase):
     def test_default_preset_is_accepted(self):
         # Stage 2.4 V4: the live product's out-of-box config is a measurable preset.
         self.assertIn("Default", rbp.PRESET_CHOICES)
+
+    def test_python_list_equals_the_names_the_cpp_accepts(self):
+        # The C++ side: batch_analyze.cpp applyPreset() accepts "Default" and every
+        # ModePriorPreset name modePriorPresets() returns (modepriorpresets.cpp). Both are
+        # read from the source here, so a preset renamed or added on either side fails.
+        repo = _TOOLS_DIR.parent
+        presets_cpp = (repo / "src" / "composing" / "analysis" / "key"
+                       / "modepriorpresets.cpp").read_text(encoding="utf-8")
+        body = presets_cpp.split("std::vector<ModePriorPreset> modePriorPresets()", 1)[1]
+        body = body.split("ModePriorPreset modePriorAppDefaults()", 1)[0]
+        names = set(re.findall(r'\w+\.name\s*=\s*"([^"]+)"\s*;', body))
+        returned = re.search(r"return\s*\{([^}]*)\}\s*;", body)
+        self.assertIsNotNone(returned, "could not parse modePriorPresets()' return list")
+        self.assertEqual(len(names), len([v for v in returned.group(1).split(",") if v.strip()]),
+                         "a preset named in modePriorPresets() is not returned, or the reverse")
+        batch_cpp = (_TOOLS_DIR / "batch_analyze.cpp").read_text(encoding="utf-8")
+        apply_body = batch_cpp.split("static bool applyPreset(", 1)[1].split("\n}\n", 1)[0]
+        names |= set(re.findall(r'name\s*==\s*"([^"]+)"', apply_body))
+        self.assertIn("Default", names)
+        self.assertEqual(sorted(rbp.PRESET_CHOICES), sorted(names))
 
 
 if __name__ == "__main__":

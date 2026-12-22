@@ -36,7 +36,9 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # Stage 2.2a — every corpus output dir carries a manifest stamping the preset and
 # a per-score fingerprint, so a metric script can refuse to measure a contaminated
-# or incomplete corpus. Kept in sync with characterise_bir_false.MANIFEST_NAME.
+# or incomplete corpus. This module, the manifest's writer, is the one home of its name
+# and of the arm values below: a reader imports them from here (characterise_bir_false
+# does), and this module imports nothing of the manifest's from a reader (#6; OI-409).
 MANIFEST_NAME = "corpus_manifest.json"
 
 # Accepted --preset names. The first five are the batch tuning presets
@@ -45,8 +47,9 @@ MANIFEST_NAME = "corpus_manifest.json"
 # the app's registered mode-prior settings defaults (composingconfiguration.cpp,
 # which differ from the "Standard" preset on 11 of 21 modes) plus untouched
 # ChordAnalyzerPreferences struct defaults. It exists so the configuration users
-# actually run can be corpus-measured (informational; no gate). Kept in sync with
-# batch_analyze.cpp applyPreset()/chordPrefs handling.
+# actually run can be corpus-measured (informational; no gate). Equal to the names
+# batch_analyze.cpp applyPreset() accepts (modePriorPresets() + "Default"), which
+# tools/tests/test_metric_scripts.py reads from the C++ and compares with this list.
 PRESET_CHOICES = ["Standard", "Baroque", "Modal", "Jazz", "Contemporary", "Default"]
 
 # ── THE INFERENCE ARM (OPEN_ITEMS.md OI-307) ─────────────────────────────────────────────
@@ -75,7 +78,10 @@ ARM_LEGACY = "legacy"
 ARM_MIXED = "mixed"
 ARM_UNKNOWN = "unknown"
 
-# The manifest schema that carries the arm. A manifest below it cannot be read as if it did.
+# The manifest schema this writer writes today; it carries the arm. It is the writer's own
+# value and not a copy of characterise_bir_false.MANIFEST_SCHEMA_WITH_ARM: that one is the
+# FIRST schema that carries the arm, a fixed fact about the manifest's history, so the two
+# are equal today and differ once this schema is raised (H-7.14-15).
 MANIFEST_SCHEMA = 2
 
 # analysisPath is the 4th line of every .ours.json; 4 KiB is far past it and bounds the scan.
@@ -126,11 +132,17 @@ def _detect_music21_version(corpus_dir: Path) -> str | None:
     music21 exports and embed `<software>music21 v.X.Y.Z</software>`. Read it from
     the first source score so the manifest records which music21 produced the
     ground-truth `.music21.json`. Purely informational — validate_corpus_dir does
-    NOT enforce it; a None just means the version could not be read."""
+    NOT enforce it; a None just means the version could not be read. A score that
+    cannot be read is named on stderr, so a corpus whose files cannot be read is told
+    apart from one whose files carry no tag."""
+    unreadable = 0
     for xml in sorted(corpus_dir.glob("*.xml")):
         try:
             head = xml.read_text(encoding="utf-8", errors="replace")[:4000]
-        except Exception:
+        except Exception as exc:
+            unreadable += 1
+            print(f"WARNING: music21 version: could not read {xml} ({type(exc).__name__}: "
+                  f"{exc}); {unreadable} unreadable so far", file=sys.stderr)
             continue
         m = re.search(r"<software>\s*music21\s*v\.?\s*([0-9][0-9.a-zA-Z]*)\s*</software>", head)
         if m:
@@ -356,6 +368,36 @@ def _get_git_hash():
         return 'unknown'
 
 
+def _write_report(report_dir: Path, preset: str, timestamp: str, git_hash: str,
+                  compared_n: int, total: int, total_chord: int, total_agree: int,
+                  agree_sum: float, out_dir: Path, manifest: dict) -> Path:
+    """Write the aggregate report bach_<preset>_<timestamp>.json into report_dir and return its
+    path. It carries the manifest's inference arm and completeness verdict beside the figures."""
+    report_dir.mkdir(parents=True, exist_ok=True)
+    sp = report_dir / f"bach_{preset.lower()}_{timestamp}.json"
+    sp.write_text(json.dumps({
+        'corpus': 'Bach chorales',
+        'preset': preset,
+        'timestamp': timestamp,
+        'git_hash': git_hash,
+        'chorales_compared': compared_n,
+        'chorales_total': total,
+        'aggregate': {
+            'total_aligned': total_chord,
+            'chord_identity_agree': total_agree,
+            'chord_identity_pct': round(100*total_agree/total_chord, 2) if total_chord else 0,
+            'mean_per_chorale_pct': round(100*agree_sum/compared_n, 2) if compared_n else 0,
+        },
+        'out_dir': str(out_dir),
+        # The verdicts the run's two stops act on (the manifest's own fields).
+        'corpus_complete': manifest['complete'],
+        'inference_arm': manifest['inference_arm'],
+        'inference_arm_requested': manifest['inference_arm_requested'],
+        'inference_arm_observed': manifest['inference_arm_observed'],
+    }, indent=2), encoding='utf-8')
+    return sp
+
+
 def _process_one(args_tuple):
     """Process a single chorale in a worker process.
 
@@ -465,8 +507,14 @@ def main():
                              "pipeline. INTENTIONAL behavior change; not byte-identical. Pass a "
                              "Windows-form path (MSYS path conversion is off). Default off.")
     parser.add_argument("--diag-out", metavar="FILE",
-                        help="Append batch_analyze stderr to this file (for diagnostics)")
+                        help="Write batch_analyze's stderr to this file (for diagnostics): the "
+                             "file is emptied when the run starts, then each score's stderr is "
+                             "appended in turn")
     args = parser.parse_args()
+    if args.fullspine_no_override and not args.dump_fullspine:
+        # batch_analyze reads the flag only under --dump-fullspine (H-7.14-24): alone it would be
+        # accepted and do nothing.
+        parser.error("--fullspine-no-override is used only with --dump-fullspine")
 
     corpus_dir = Path(args.corpus_dir)
     if args.output_dir:
@@ -607,26 +655,7 @@ def main():
         print(f"Mean per-chorale    : {agree_sum/compared_n:.1%}")
 
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    report_dir = _REPO_ROOT / "tools" / "reports"
-    report_dir.mkdir(parents=True, exist_ok=True)
-    sp = report_dir / f"bach_{args.preset.lower()}_{timestamp}.json"
-    sp.write_text(json.dumps({
-        'corpus': 'Bach chorales',
-        'preset': args.preset,
-        'timestamp': timestamp,
-        'git_hash': _get_git_hash(),
-        'chorales_compared': compared_n,
-        'chorales_total': total,
-        'aggregate': {
-            'total_aligned': total_chord,
-            'chord_identity_agree': total_agree,
-            'chord_identity_pct': round(100*total_agree/total_chord, 2) if total_chord else 0,
-            'mean_per_chorale_pct': round(100*agree_sum/compared_n, 2) if compared_n else 0,
-        },
-        'out_dir': str(out_dir),
-    }, indent=2), encoding='utf-8')
-    print(f"\nReport written to {sp}")
-    print(f"ours JSON written to {out_dir}")
+    print(f"\nours JSON written to {out_dir}")
 
     if diag_fh is not None:
         diag_fh.close()
@@ -649,6 +678,13 @@ def main():
     print(f"Manifest written to {out_dir / MANIFEST_NAME}  "
           f"(preset={args.preset}, complete={manifest['complete']}, "
           f"{manifest['ours_count']}/{total}, arm={manifest['inference_arm']})")
+
+    # The aggregate report is written after the manifest and before the two stops below, and it
+    # records the manifest's arm and completeness, so a report from a corpus this run then
+    # declares not safe to measure says so itself (H-7.14-21).
+    sp = _write_report(_REPO_ROOT / "tools" / "reports", args.preset, timestamp, _get_git_hash(),
+                       compared_n, total, total_chord, total_agree, agree_sum, out_dir, manifest)
+    print(f"Report written to {sp}")
 
     # ── OI-307: the arm the invocation asked for and the arm the files report must agree ──
     # This cannot fire on a normal run; it fires when the directory holds output from more

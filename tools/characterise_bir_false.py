@@ -41,8 +41,9 @@ sys.path.insert(0, str(_ROOT / "tools"))
 
 # The manifest's name and THE INFERENCE ARM's values (OPEN_ITEMS.md OI-307) are the writer's:
 # imported from run_bach_preset, whose block of the same name holds the derivation and the two
-# evidence sources, so reader and writer cannot drift apart (#6). Readers of this module keep
-# using cbf.MANIFEST_NAME and cbf.ARM_*.
+# evidence sources, so reader and writer cannot drift apart (#6). run_bach_preset is their one
+# home and imports nothing of the manifest's from this module; a module that needs them imports
+# them from run_bach_preset, not through this module (OI-409).
 from run_bach_preset import (  # noqa: E402
     MANIFEST_NAME, ARM_JOINT, ARM_LEGACY, ARM_MIXED, ARM_UNKNOWN,
 )
