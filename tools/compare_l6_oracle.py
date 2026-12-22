@@ -7,7 +7,7 @@ Two read-only measurements against the DCML `phraseend` / `cadence` GT columns
 
   1. Punctuation-span-boundary precision/recall — OUR L1.5 boundary ticks
      (batch_analyze --dump-fullspine "phraseBoundaryTicks") vs the GT `phraseend`
-     bracket ticks, boundary-tolerant (± one beat).
+     bracket ticks, boundary-tolerant (± one quarter note).
   2. Cadence-location precision/recall — OUR dormant L5 detected cadences
      (--dump-fullspine "cadences[].arrivalTick", with "type") vs the GT `cadence`
      rows, LOCATION-scoped (design §10); cadence TYPE reported as a confusion
@@ -16,10 +16,16 @@ Two read-only measurements against the DCML `phraseend` / `cadence` GT columns
 Design choices (declared, per the CC dispatch):
   * A NEW compare_rn-adjacent module (not overloaded into compare_rn.py, whose
     align_dcml_regions is a *region-overlap* aligner — the wrong primitive for a
-    point/boundary task).  Both metrics share ONE tolerance-based point matcher
-    (match_points) — never a second matcher.
-  * Tolerance = TOLERANCE_TICKS = one quarter-note beat (480 ticks): a DECLARED
-    constant, not tuned.  (DCML onsets are quarter-based; ± one beat = ± 480.)
+    point/boundary task).  Every metric here matches through match_points, an
+    adapter over the one matcher of the measurement design,
+    key_change_matcher.match_changes (M-S28 (b): the most matched pairs, then the
+    most hits, then the smallest distance sum, then a pinned order) — never a
+    second matcher.  The key-area metric gives each change the key it arrives at,
+    so a pair arriving at another key is right place, wrong key, not a hit.
+  * Tolerance = TOLERANCE_TICKS = one quarter note (480 ticks): a DECLARED
+    constant, not tuned.  It is not M-S28 (d)'s three tolerances (exact, the
+    notated beat, the notated bar at the ground truth's change): those need the
+    meter at each DCML position, which dcml_parser does not yet carry.
   * Tick basis is dcml_parser's (round(Fraction(quarterbeats)*480)) — the SAME
     basis OUR ticks use — so no second tick arithmetic is introduced.
 
@@ -39,8 +45,9 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "tools"))
 from dcml_parser import parse_cadence_phrase_markers, TICKS_PER_QUARTER  # noqa: E402
+from key_change_matcher import Change, match_changes  # noqa: E402
 
-# ± one beat, a declared constant (one quarter-note = 480 ticks).  Not tuned.
+# ± one quarter note (480 ticks), a declared constant.  Not tuned; not the notated beat.
 TOLERANCE_TICKS = TICKS_PER_QUARTER
 
 # OUR fullspine cadence-type name (fsCadenceTypeName) -> GT cadence family.
@@ -65,7 +72,7 @@ def _gt_cadence_family(label: str) -> str:
     return base if base in _GT_CAD_FAMILIES else base
 
 
-# ── The single shared point matcher ──────────────────────────────────────────
+# ── The point matcher: an adapter over the one matcher (key_change_matcher) ──
 
 @dataclass
 class MatchResult:
@@ -75,45 +82,36 @@ class MatchResult:
     ours_unmatched: list = field(default_factory=list)  # OUR ticks with no GT
     gt_unmatched: list = field(default_factory=list)     # GT ticks with no OUR
     pairs: list = field(default_factory=list)            # (our_tick, gt_tick, gt_idx)
+    hits: int = 0                      # matched pairs arriving at the same key (all of them when no keys are given)
+    right_place_wrong_key: int = 0     # matched pairs arriving at different keys
 
     @property
     def precision(self) -> float:
-        return self.matched / self.ours_total if self.ours_total else 0.0
+        return self.hits / self.ours_total if self.ours_total else 0.0
 
     @property
     def recall(self) -> float:
-        return self.matched / self.gt_total if self.gt_total else 0.0
+        return self.hits / self.gt_total if self.gt_total else 0.0
 
 
-def match_points(ours: list, gt: list, tol: int = TOLERANCE_TICKS) -> MatchResult:
-    """Greedy 1-1 tolerance matching of two tick sequences.
-
-    Deterministic: candidate pairs (|our-gt| <= tol) are sorted by (distance,
-    our_tick, gt_tick) and consumed greedily, each tick used at most once — the
-    standard boundary-tolerant P/R matcher.  `ours`/`gt` are lists of ints
-    (duplicates de-duplicated first; a `}{` at one tick is one boundary).
+def match_points(ours: list, gt: list, tol: int = TOLERANCE_TICKS,
+                 ours_keys: "dict | None" = None, gt_keys: "dict | None" = None) -> MatchResult:
+    """1-1 tolerance matching of two tick sequences by key_change_matcher.match_changes
+    (M-S28 (b)).  `ours`/`gt` are lists of ints (duplicates de-duplicated first; a `}{`
+    at one tick is one boundary).  `ours_keys` / `gt_keys` map a tick to the key the
+    change there arrives at; without them every matched pair is a hit (a place only).
     """
     ours_u = sorted(set(int(t) for t in ours))
     gt_u = sorted(set(int(t) for t in gt))
-    cands = []
-    for oi, ot in enumerate(ours_u):
-        for gi, gt_t in enumerate(gt_u):
-            d = abs(ot - gt_t)
-            if d <= tol:
-                cands.append((d, ot, gt_t, oi, gi))
-    cands.sort()
-    used_o, used_g = set(), set()
-    pairs = []
-    for d, ot, gt_t, oi, gi in cands:
-        if oi in used_o or gi in used_g:
-            continue
-        used_o.add(oi)
-        used_g.add(gi)
-        pairs.append((ot, gt_t, gi))
-    ours_unmatched = [t for i, t in enumerate(ours_u) if i not in used_o]
-    gt_unmatched = [t for i, t in enumerate(gt_u) if i not in used_g]
-    return MatchResult(matched=len(pairs), ours_total=len(ours_u), gt_total=len(gt_u),
-                       ours_unmatched=ours_unmatched, gt_unmatched=gt_unmatched, pairs=pairs)
+    ok = ours_keys or {}
+    gk = gt_keys or {}
+    m = match_changes([Change.at(t, ok.get(t)) for t in ours_u],
+                      [Change.at(t, gk.get(t)) for t in gt_u], tol)
+    pairs = [(ours_u[p.analysis], gt_u[p.truth], p.truth) for p in m.pairs]
+    return MatchResult(matched=len(m.pairs), ours_total=len(ours_u), gt_total=len(gt_u),
+                       ours_unmatched=[ours_u[i] for i in m.false_changes],
+                       gt_unmatched=[gt_u[j] for j in m.missed_changes], pairs=pairs,
+                       hits=m.hits, right_place_wrong_key=m.right_place_wrong_key)
 
 
 # ── Per-piece scoring ────────────────────────────────────────────────────────
@@ -172,12 +170,13 @@ def score_cadence(stem: str, fullspine: dict, tsv_path: Path) -> PieceCadence:
 # ── Aggregation ──────────────────────────────────────────────────────────────
 
 def _agg_pr(pieces_matches: list) -> tuple:
-    matched = sum(p.matched for p in pieces_matches)
+    """(hits, ours, gt, precision, recall) pooled over the pieces; precision and recall from hits."""
+    hits = sum(p.hits for p in pieces_matches)
     ours = sum(p.ours_total for p in pieces_matches)
     gt = sum(p.gt_total for p in pieces_matches)
-    prec = matched / ours if ours else 0.0
-    rec = matched / gt if gt else 0.0
-    return matched, ours, gt, prec, rec
+    prec = hits / ours if ours else 0.0
+    rec = hits / gt if gt else 0.0
+    return hits, ours, gt, prec, rec
 
 
 def _pct(x: float) -> str:
@@ -321,10 +320,15 @@ def score_l6(stem: str, fs: dict, tsv_path: Path) -> dict:
     added = l6_set - pbt                 # MUST be empty (L6 invented no boundary)
     dropped_edges = pbt - l6_set         # expected: the start/end edge markers
 
-    # 2) key-area boundaries vs GT local-key change ticks + per-area tonic/mode match.
+    # 2) key-area boundaries vs GT local-key change ticks (M-S28 (b): a pair is a hit only
+    # when both arrive at the same (tonic pc, minor) key; else right place, wrong key)
+    # + per-area tonic/mode match.
     track = gt_local_key_track(tsv_path)
     l6_ka_boundaries = [a["startTick"] for a in areas[1:]]
-    km = match_points(l6_ka_boundaries, gt_key_change_ticks(track))
+    ka_keys = {a["startTick"]: (a["localTonicPc"], bool(a["localMinorMode"])) for a in areas[1:]}
+    gt_changes = gt_key_change_ticks(track)
+    gt_change_keys = {t: gt_key_at(track, t) for t in gt_changes}
+    km = match_points(l6_ka_boundaries, gt_changes, ours_keys=ka_keys, gt_keys=gt_change_keys)
     tm_match = tm_total = 0
     for a in areas:
         gt = gt_key_at(track, a["startTick"])
@@ -494,8 +498,10 @@ def measure_l6(corpora: list, timeout: int, limit: int, skip_cpp: bool) -> dict:
 
         report["corpora"][corpus] = {
             "movements_ok": ok, "movements_fail": fail,
-            "boundary": {"matched": bm, "ours": bo, "gt": bg, "precision": bp, "recall": br},
-            "keyarea": {"matched": km, "ours": ko, "gt": kg, "precision": kp, "recall": kr},
+            "boundary": {"hits": bm, "ours": bo, "gt": bg, "precision": bp, "recall": br},
+            "keyarea": {"hits": km, "ours": ko, "gt": kg, "precision": kp, "recall": kr,
+                        "pairs": sum(r["keyarea"].matched for r in rows),
+                        "right_place_wrong_key": sum(r["keyarea"].right_place_wrong_key for r in rows)},
             "l6_added_boundaries": added, "l6_exact_interior_movements": exact,
             "tonicmode_match": tm_m, "tonicmode_total": tm_t,
             "cad_closes": closes, "cad_internal": internal,
@@ -524,14 +530,17 @@ def main() -> None:
         report = measure_l6(corpora, args.timeout, args.limit, args.skip_cpp)
         # aggregate boundary + keyarea; assert boundary within noise of the L1.5 baseline.
         for name in ("boundary", "keyarea"):
-            t = {"matched": 0, "ours": 0, "gt": 0}
+            t = {"hits": 0, "ours": 0, "gt": 0}
+            if name == "keyarea":
+                t.update({"pairs": 0, "right_place_wrong_key": 0})
             for c in report["corpora"].values():
                 for kk in t:
                     t[kk] += c[name][kk]
-            p = t["matched"] / t["ours"] if t["ours"] else 0.0
-            r = t["matched"] / t["gt"] if t["gt"] else 0.0
+            p = t["hits"] / t["ours"] if t["ours"] else 0.0
+            r = t["hits"] / t["gt"] if t["gt"] else 0.0
             report[f"aggregate_{name}"] = {**t, "precision": p, "recall": r}
-            print(f"AGGREGATE {name:9} P={_pct(p)} R={_pct(r)} ({t['matched']}/{t['ours']} | {t['matched']}/{t['gt']})")
+            rpwk = (f" right place, wrong key={t['right_place_wrong_key']}" if name == "keyarea" else "")
+            print(f"AGGREGATE {name:9} P={_pct(p)} R={_pct(r)} ({t['hits']}/{t['ours']} | {t['hits']}/{t['gt']}){rpwk}")
         # THE no-added-detection STOP guard (exact + structural): L6's boundaries are
         # a SUBSET of the L1.5 picked set on every movement — it invents none. (This is
         # the faithful form of "L6 adds no detection"; the fuzzy P/R-vs-baseline band is
