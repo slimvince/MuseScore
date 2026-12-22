@@ -26,7 +26,8 @@ Usage:
     --help
 
 The repository's tools/corpus is the source run_bach_preset.py reads by default, its
-.music21.json files are the canonical ground-truth export (tools/REPRODUCIBILITY.md), and it is
+.music21.json files are the canonical export of music21's analysis (tools/REPRODUCIBILITY.md; an
+algorithmic analysis, never ground truth, M-S1), and it is
 ignored by git, so nothing can restore it. Steps 1 and 2 rewrite it (step 1 every .music21.json,
 step 2 every top-level .ours.json, from the legacy pipeline). So while --output resolves to the
 repository's tools folder, a run that would do either step is REFUSED, before any work, unless
@@ -238,6 +239,14 @@ _LEGEND_HTML = """
 
 _HTML_FOOT = "</body></html>\n"
 
+# What every agreement figure of this tool, outside the three-way section, is measured against
+# (M-S1: an analysis produced by an algorithm, music21's named, is never ground truth).
+_MUSIC21_REFERENCE_NOTE = ("Every agreement and disagreement figure in this report outside the "
+                           "three-way section is measured against music21's analysis "
+                           "(music21_batch.py), an algorithmic analysis, never ground truth "
+                           "(M-S1); only the three-way section compares with the human "
+                           "annotation.")
+
 
 def _build_three_way_html(all_results: list[dict]) -> str:
     """Build the global three-way comparison section for the HTML report."""
@@ -265,11 +274,17 @@ def _build_three_way_html(all_results: list[dict]) -> str:
         return ""
 
     covered = sum(tw_total[c] for c in cmp.THREE_WAY_CATEGORIES if c != 'no_dcml')
+    # The human annotation is the ground truth; music21's analysis is an algorithmic analysis,
+    # never ground truth (M-S1). A class picked out by music21's agreement is named for what it
+    # is: music21_dcml_agree counts only where music21 also agrees with the annotation, so it is a
+    # lower bound on disagreement with the human annotation, not a count of errors.
     labels = {
-        'all_agree':           'all_agree (all three match)',
-        'dcml_ours_agree':     'dcml_ours_agree (music21 wrong)',
-        'music21_dcml_agree':  'music21_dcml_agree (we wrong — genuine errors)',
-        'all_differ':          'all_differ (genuinely ambiguous)',
+        'all_agree':           'all_agree (ours, music21 and the annotation agree)',
+        'dcml_ours_agree':     'dcml_ours_agree (ours agrees with the annotation; music21 differs)',
+        'music21_dcml_agree':  'music21_dcml_agree (ours differs from the annotation, music21 '
+                               'agrees with it: a lower bound on disagreement with the human '
+                               'annotation)',
+        'all_differ':          'all_differ (ours, music21 and the annotation all differ)',
         'no_dcml':             'no_dcml_data',
     }
     colours = {
@@ -310,14 +325,16 @@ def _build_three_way_html(all_results: list[dict]) -> str:
         f"<table class='summary'><thead><tr>"
         f"<th>Category</th><th>Count</th><th>% of DCML-covered</th>"
         f"</tr></thead><tbody>{tw_rows}</tbody></table>\n"
-        f"<h3>Mode breakdown of genuine errors (music21_dcml_agree)</h3>\n"
+        f"<h3>Mode breakdown of the music21_dcml_agree regions (a lower bound on "
+        f"disagreement with the human annotation)</h3>\n"
         f"<p>Non-diatonic modes (outside the seven rotations of the diatonic collection) "
         f"appearing here may indicate mode inference errors introduced by the 21-mode "
         f"expansion.</p>\n"
         f"<table class='summary'><thead><tr>"
-        f"<th>Our inferred mode</th><th>Error count</th><th>Note</th>"
+        f"<th>Our inferred mode</th><th>Regions</th><th>Note</th>"
         f"</tr></thead><tbody>{mode_rows}</tbody></table>\n"
-        f"<h3>Top error patterns (ours → DCML/music21)</h3>\n"
+        f"<h3>Top patterns among the music21_dcml_agree regions (our chord → music21's "
+        f"chord, whose root the annotation shares)</h3>\n"
         f"<table class='summary'><thead><tr>"
         f"<th>Pattern</th><th>Count</th>"
         f"</tr></thead><tbody>{top_errors}</tbody></table>\n"
@@ -403,6 +420,7 @@ def _build_html_report(
         + f"<h1>Harmonic Analysis Validation — {timestamp}</h1>\n"
         + _LEGEND_HTML
         + f"<h2>Summary</h2>\n"
+        + f"<p>{html_lib.escape(_MUSIC21_REFERENCE_NOTE)}</p>\n"
         + f"<p>{html_lib.escape(_left_out_line(left_out, total_chorales, len(all_results)))}</p>\n"
         + f"<p><strong>{len(all_results)}</strong> chorales &nbsp;|&nbsp; "
         + f"<strong>{total_regions}</strong> regions &nbsp;|&nbsp; "
@@ -410,7 +428,7 @@ def _build_html_report(
         + f"({total_full} full + {total_near} near out of {total_regions})"
         + f" &nbsp;|&nbsp; agreement, mean over chorales: <strong>{mean_rate:.1%}</strong>"
         + f" &nbsp;|&nbsp; "
-        + f"<strong>Chord identity agreement (root+quality, key-independent):"
+        + f"<strong>Chord identity agreement with music21 (root+quality, key-independent):"
         + f" {chord_id_rate:.1%}</strong>"
         + f" ({chord_id_count}/{total_aligned} aligned regions)</p>\n"
         + "<table class='summary'>\n"
@@ -577,7 +595,7 @@ def run_full(output_root: Path, exe: Path | None,
             f"  [{idx:>3}/{total}] {stem:<30}"
             f"  music21: {m21_n:>3} regions,"
             f"  ours: {total_r:>3} regions,"
-            f"  agreement: {rate:.0%}"
+            f"  agreement with music21: {rate:.0%}"
         )
 
         fragment = cmp.render_html_fragment(ours_meta, m21_meta, compared)
@@ -607,7 +625,8 @@ def run_full(output_root: Path, exe: Path | None,
     report_path.write_text(html, encoding="utf-8")
 
     print(f"\nComplete. {_left_out_line(left_out, total, compared_n)}")
-    print(f"Agreement, mean over chorales: {avg_rate:.1%}; pooled over regions: {pooled_rate:.1%}")
+    print(f"Agreement with music21's analysis (not ground truth, M-S1), mean over chorales: "
+          f"{avg_rate:.1%}; pooled over regions: {pooled_rate:.1%}")
     print(f"Report written to {report_path}")
 
 
