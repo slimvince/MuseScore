@@ -270,6 +270,14 @@ def _find_batch_analyze(hint):
     return next((p for p in candidates if p.exists()), None)
 
 
+def score_xml_files(corpus_dir) -> list:
+    """The scores of a corpus folder, sorted: every *.xml directly in it except the *_m21.xml
+    files (inject_m21_rn.py's copies of a score with music21's numerals written in). The one
+    rule this tool and the tools that run batch_analyze over its corpus read (#6; pass 2's
+    H-7.12-4)."""
+    return sorted(f for f in Path(corpus_dir).glob("*.xml") if not f.stem.endswith("_m21"))
+
+
 def _to_unix_path(p):
     s = str(p.resolve())
     if len(s) >= 2 and s[1] == ':':
@@ -548,8 +556,7 @@ def main():
         diag_fh = open(args.diag_out, 'w', encoding='utf-8')
         print(f"Diagnostic stderr → {args.diag_out}")
 
-    xml_files = sorted(f for f in corpus_dir.glob("*.xml")
-                       if not f.stem.endswith("_m21"))
+    xml_files = score_xml_files(corpus_dir)
     total = len(xml_files)
     if total == 0:
         print(f"ERROR: no .xml files in {corpus_dir}", file=sys.stderr); sys.exit(1)

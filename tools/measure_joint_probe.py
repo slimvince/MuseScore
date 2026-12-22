@@ -513,7 +513,7 @@ def main():
     print(f"Using batch_analyze: {exe}")
 
     corpus_dir = Path(args.corpus_dir)
-    xml_files = sorted(f for f in corpus_dir.glob("*.xml") if not f.stem.endswith("_m21"))
+    xml_files = rbp.score_xml_files(corpus_dir)   # run_bach_preset's one score rule (#6)
     if not xml_files:
         print(f"ERROR: no .xml in {corpus_dir}", file=sys.stderr)
         sys.exit(1)
