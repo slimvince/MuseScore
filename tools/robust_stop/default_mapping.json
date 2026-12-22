@@ -849,6 +849,17 @@
   },
   {
    "stem": "bwv174.5",
+   "tick": 4800,
+   "our_root": 4,
+   "dcml_root": 7,
+   "our_sym": "EMin",
+   "cls": "b",
+   "n_overlap_cells": 1,
+   "b_root_fail": true,
+   "a_root_fail": true
+  },
+  {
+   "stem": "bwv174.5",
    "tick": 6240,
    "our_root": 1,
    "dcml_root": 8,
@@ -7042,9 +7053,9 @@
   }
  ],
  "summary": {
-  "batch_cases": 640,
-  "still_failing_variant_b": 640,
-  "still_failing_variant_a": 638,
+  "batch_cases": 641,
+  "still_failing_variant_b": 641,
+  "still_failing_variant_a": 639,
   "disappeared_variant_b": 0,
   "disappeared_variant_a": 2
  }

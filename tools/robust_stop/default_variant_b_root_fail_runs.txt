@@ -1,5 +1,5 @@
 === default: VARIANT B — root-failing RUNS (re-slice-stable identity) ===
-(count = 3103; identity = stem@runStartTick)
+(count = 3100; identity = stem@runStartTick)
 bwv10.7@5280  [5280,5760) dur=   480  our=EbMaj(3) -> dcml_root=7  cls=b
 bwv10.7@5760  [5760,6240) dur=   480  our=EbMaj(3) -> dcml_root=0  cls=b
 bwv10.7@6240  [6240,6720) dur=   480  our=FMaj(5) -> dcml_root=0  cls=b
@@ -404,8 +404,8 @@ bwv17.7@45600  [45600,46080) dur=   480  our=EbHalfDim7(3) -> dcml_root=2  cls=b
 bwv17.7@50400  [50400,50880) dur=   480  our=DMaj(2) -> dcml_root=11  cls=b
 bwv174.5@0  [0,480) dur=   480  our=AMaj(9) -> dcml_root=2  cls=b
 bwv174.5@4080  [4080,4320) dur=   240  our=AbDim7(8) -> dcml_root=5  cls=b
-bwv174.5@4800  [4800,5280) dur=   480  our=EMin(4) -> dcml_root=6  cls=b
-bwv174.5@5760  [5760,6240) dur=   480  our=GMaj7(7) -> dcml_root=6  cls=b
+bwv174.5@4800  [4800,5280) dur=   480  our=EMin(4) -> dcml_root=7  cls=b
+bwv174.5@6000  [6000,6240) dur=   240  our=GMaj7(7) -> dcml_root=6  cls=b
 bwv174.5@6240  [6240,6720) dur=   480  our=DbDom7(1) -> dcml_root=8  cls=b
 bwv174.5@7200  [7200,7680) dur=   480  our=DMaj(2) -> dcml_root=6  cls=b
 bwv174.5@8640  [8640,9120) dur=   480  our=F#Min(6) -> dcml_root=9  cls=b
@@ -429,7 +429,6 @@ bwv176.6@12720  [12720,12960) dur=   240  our=FMin(5) -> dcml_root=4  cls=b
 bwv176.6@13440  [13440,13680) dur=   240  our=EDim7(4) -> dcml_root=7  cls=a
 bwv176.6@15600  [15600,15840) dur=   240  our=BbMaj(10) -> dcml_root=5  cls=b
 bwv176.6@16320  [16320,16800) dur=   480  our=EbMaj(3) -> dcml_root=10  cls=b
-bwv176.6@19680  [19680,20160) dur=   480  our=FDom7(5) -> dcml_root=10  cls=b
 bwv176.6@23760  [23760,24000) dur=   240  our=FMin(5) -> dcml_root=0  cls=b
 bwv176.6@24000  [24000,24480) dur=   480  our=FMin(5) -> dcml_root=2  cls=b
 bwv176.6@24480  [24480,24960) dur=   480  our=AbMaj(8) -> dcml_root=2  cls=b
@@ -549,7 +548,6 @@ bwv197.5@18480  [18480,18720) dur=   240  our=DMaj(2) -> dcml_root=8  cls=b
 bwv197.5@18960  [18960,19200) dur=   240  our=AMaj(9) -> dcml_root=8  cls=b
 bwv197.5@19200  [19200,19680) dur=   480  our=AMaj(9) -> dcml_root=6  cls=b
 bwv2.6@0  [0,480) dur=   480  our=GMin(7) -> dcml_root=2  cls=b
-bwv2.6@3840  [3840,4320) dur=   480  our=AbMaj(8) -> dcml_root=2  cls=b
 bwv2.6@4800  [4800,5280) dur=   480  our=DbDim7(1) -> dcml_root=2  cls=b
 bwv2.6@11760  [11760,12000) dur=   240  our=EbMaj(3) -> dcml_root=2  cls=b
 bwv2.6@12240  [12240,12480) dur=   240  our=EbMaj(3) -> dcml_root=9  cls=b
@@ -787,7 +785,6 @@ bwv248.35-3@9120  [9120,9360) dur=   240  our=FDim7(5) -> dcml_root=8  cls=b
 bwv248.35-3@9360  [9360,9600) dur=   240  our=FDim7(5) -> dcml_root=1  cls=b
 bwv248.35-3@9840  [9840,10080) dur=   240  our=AbHalfDim7(8) -> dcml_root=2  cls=a
 bwv248.35-3@12240  [12240,12480) dur=   240  our=CDim7(0) -> dcml_root=1  cls=b
-bwv248.35-3@16800  [16800,17280) dur=   480  our=GMaj(7) -> dcml_root=2  cls=b
 bwv248.35-3@18960  [18960,19200) dur=   240  our=CDim7(0) -> dcml_root=1  cls=b
 bwv248.35-3@19200  [19200,19440) dur=   240  our=CDim7(0) -> dcml_root=8  cls=b
 bwv248.35-3@19440  [19440,19680) dur=   240  our=DbMaj(1) -> dcml_root=8  cls=b
@@ -3004,7 +3001,7 @@ bwv80.8@17040  [17040,17280) dur=   240  our=GMaj(7) -> dcml_root=1  cls=b
 bwv80.8@17520  [17520,17760) dur=   240  our=BMaj(11) -> dcml_root=2  cls=b
 bwv81.7@1440  [1440,1920) dur=   480  our=AMin(9) -> dcml_root=4  cls=b
 bwv81.7@4080  [4080,4320) dur=   240  our=AMaj(9) -> dcml_root=4  cls=b
-bwv81.7@4320  [4320,4560) dur=   240  our=AMaj(9) -> dcml_root=2  cls=b
+bwv81.7@4560  [4560,4800) dur=   240  our=DMaj(2) -> dcml_root=9  cls=b
 bwv81.7@12720  [12720,12960) dur=   240  our=CMaj(0) -> dcml_root=6  cls=b
 bwv81.7@15840  [15840,16320) dur=   480  our=EMin(4) -> dcml_root=1  cls=b
 bwv81.7@16320  [16320,16800) dur=   480  our=BMin(11) -> dcml_root=2  cls=b

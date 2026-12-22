@@ -1,47 +1,49 @@
 {
  "schema": 1,
- "artifact": "the When in Rome alignment re-baseline (OI-390, user-ratified 2026-12-22 13:18) of the OI-178 joint-estimator robust-stop reference (variant-b union-of-boundaries; root governs, RN + key home/local tracked). The grader places each When in Rome label from the score's own bar starts (split bars joined; beat units and the pickup as music21 counts them), unfolds six written-out repeats, leaves out the ten chorales of tools/wir_placement_exclusions.json (OI-405), and grades bwv226.2 as the 13th transposed edition. The analysis is unchanged: every .ours.json hash equals the OI-178 reference's corpus. PRESET-INDEPENDENT.",
+ "artifact": "the label-reading re-baseline (fix plan runs 6 and 7, user-ratified 2026-12-22 17:28) of the When in Rome alignment robust-stop reference (variant-b union-of-boundaries; root governs, RN + key home/local tracked). The parser reads the When in Rome Neapolitan (N, N6) as bII and roots applied chains through the whole chain; the label comparison treats notation the standards make equivalent as equal; the variant-(a) cells files call the music21-filtered count a lower bound on disagreement. The analysis is unchanged: every .ours.json hash equals the OI-178 reference's corpus. PRESET-INDEPENDENT.",
  "date": "2026-12-22",
- "dispatch": "records/cc/instructions/cc_instruction_fix_plan_run5_2026_12_22.md (fix plan run 5; ratified 2026-12-22 13:18)",
+ "dispatch": "records/cc/instructions/cc_instruction_fix_plan_run7_2026_12_22.md (fix plan run 7; ratified 2026-12-22 17:28)",
  "coverage_hardening_note": "OI-140 + OI-124 (2026-07-12, cc_measurement_chain_hardening_report.md): metadata-only re-stamp. OI-140 — per-preset coverage.wir_no_annotation + coverage.wir_parse_fail added (0 parse failures here); robust_stop_diff now RECONCILES the candidate wir_covered against this reference and FAILS loudly on a coverage shrink. OI-124 — per-preset coverage.wir_source_sha256 records the identity of the WiR source graded against (offset-file pattern; paired with generated_by.offsets_file_sha256); robust_stop_diff cross-checks it and cross-checks this manifest's class_b_root_disagree_dur against the sibling summary.json (catches a partial re-baseline). No grading figure changed.",
  "abstain_convention_note": "OI-33 (2026-07-12, ABSTAIN-AWARE convention): every reported agreement-% is published with its abstain/coverage figure so a metric cannot be flattered by opting out of hard slices. ROOT (the hard stop) counts an abstained cell as a DISAGREEMENT — not abstention-reducible. KEY-agree EXCLUDES abstained (key-unparseable) cells from its denominator, so it IS abstention-reducible; the per-preset key_parse_fail_pct below is the abstain coverage, and robust_stop_diff reports it beside key-agree and FLAGS a candidate abstain above this reference. Convention text + mechanical enforcement both. No grading figure changed.",
  "unit": "A-8 union-of-boundaries cell, duration-weighted; variant (b) DCML-only (music21 is NOT GT); root governs, RN+key(home,local) tracked beside",
  "identity": "stem@runStartTick (maximal contiguous same-(stem,our_root,dcml_root) failing run; re-slice-stable)",
  "generated_by": {
   "instrument": "tools/a8_rebaseline_measure.py",
-  "instrument_note": "The instrument changed (the grader-placement change judged by its checks, block (A)): a8 reads the When in Rome labels through dcml_parser.load_wir_regions with the score's bar starts (fix plan run 5, commit W) and the 13-edition offsets file (commit T). The manifest is derived by tools/robust_stop_restamp.py from the candidate summary.json (#17f).",
+  "instrument_note": "The instrument changed (block (A)'s protocol; class (i) for K1-3, class (ii) for K1-4 and the spelling equivalence): a8 reads the When in Rome labels through dcml_parser with the Neapolitan read and applied chains rooted through the chain, and compare_rn's exact test compares labels in the one notation the standards make equivalent. The manifest is derived by tools/robust_stop_restamp.py from the candidate summary.json (#17f).",
   "key_parsers": "tools/compare_rn.py (_our_key_tonic / _dcml_key_tonic)",
   "offsets_file": "tools/robust_stop/corpus_transposition_offsets.json",
   "offsets_file_sha256": "f2284e92de994749bf78054e1dabc19b6f957ad0f438df18430a68f723f2f652",
   "invocation": "python tools/a8_rebaseline_measure.py --out-dir tools/robust_stop",
   "self_validation": "variant-(b) 5-bucket duration decomposition asserted byte-identical to compare_rn.grid_score_regions() on every covered piece (316x3) at generation",
-  "leave_out_list": "tools/wir_placement_exclusions.json",
-  "leave_out_list_sha256": "dac4f092e3c9ba9062958e2836914a95f54b5d29eed0e8321a756087d8f0a3e7",
   "hash_note": "offsets_file_sha256 and leave_out_list_sha256 (when recorded) are each the sha256 of the file's bytes with CRLF replaced by LF, i.e. of the content git stores (.gitattributes text=auto), so a checkout's line-ending setting does not change them.",
-  "music21_version": "9.9.1"
+  "music21_version": "9.9.1",
+  "leave_out_list": "tools/wir_placement_exclusions.json",
+  "leave_out_list_sha256": "dac4f092e3c9ba9062958e2836914a95f54b5d29eed0e8321a756087d8f0a3e7"
  },
  "provenance": {
-  "head_at_generation_short": "9a45483365",
-  "adoption_commit": "the re-baseline commit of fix plan run 5 (records/cc/reports/cc_report_fix_plan_run5_2026_12_22.md)",
-  "corpus_git_hash": "unchanged since the OI-178 adoption (17,644 .ours.json hashes equal to run 4's start, run 5 first check 8)",
+  "head_at_generation_short": "c5bb8b6cbe",
+  "adoption_commit": "the re-baseline commit of fix plan run 7 (records/cc/reports/cc_report_fix_plan_run7_2026_12_22.md)",
+  "corpus_git_hash": "unchanged since the OI-178 adoption (17,644 .ours.json hashes equal to run 5's start, run 7 first check 9)",
   "corpus_complete": true,
+  "corpus_complete_basis": "derived from the candidate summary: true when every preset read the same number of .ours.json files (coverage total_ours_files) and in every preset none failed to load (ours_load_fail 0) and none held no region (empty_ours 0); false otherwise; null when the summary predates those counts (OI-123). It does not compare the file count with the score inventory.",
   "corpus_scores": 352,
   "wir_coverage": 316,
   "wir_excluded_no_annotation": 26,
-  "outgoing_reference_snapshot": "tools/robust_stop/snapshot_2026-12-22_pre_oi390_wir_alignment/",
-  "user_ratified": "2026-12-22 13:18 (the rulings log)"
+  "outgoing_reference_snapshot": "tools/robust_stop/snapshot_2026-12-22_pre_run7_label_reading/",
+  "user_ratified": "2026-12-22 17:28 (the rulings log)",
+  "declared_note": "head_at_generation_short, adoption_commit, corpus_git_hash, outgoing_reference_snapshot and user_ratified are declared by the operator's arguments to tools/robust_stop_restamp.py, not derived (the a8 summary records neither its head nor the corpus's identity); every other entry is derived from the candidate summary."
  },
  "reproduce_status": {
   "note": "reproduce: for p in Baroque Jazz Default: python tools/run_bach_preset.py --preset $p --output-dir tools/corpus/${p,,} --joint-inference C:/s/MS/tools/joint_estimator (the corpus is unchanged since the OI-178 adoption); python tools/a8_rebaseline_measure.py --out-dir <cand>; python tools/robust_stop_diff.py --candidate <cand> -> OVERALL PASS. 316 of 326 When in Rome pieces graded; ten left out (OI-405).",
   "root": {
-   "baroque": 86.5909,
-   "jazz": 86.5909,
-   "default": 86.5909
+   "baroque": 86.6117,
+   "jazz": 86.6117,
+   "default": 86.6117
   },
   "rn": {
-   "baroque": 72.5282,
-   "jazz": 72.5282,
-   "default": 72.5282
+   "baroque": 72.546,
+   "jazz": 72.546,
+   "default": 72.546
   },
   "key_home": {
    "baroque": 56.4364,
@@ -49,9 +51,9 @@
    "default": 56.4364
   },
   "key_local": {
-   "baroque": 82.5743,
-   "jazz": 82.5743,
-   "default": 82.5743
+   "baroque": 82.5594,
+   "jazz": 82.5594,
+   "default": 82.5594
   },
   "superseded_r10b": {
    "root": {
@@ -181,35 +183,68 @@
     "jazz": 4547,
     "default": 4547
    }
+  },
+  "superseded_oi390_wir_alignment": {
+   "note": "the When in Rome alignment reference (2026-12-22, fix plan run 5), graded before the label-reading fixes, 316 chorales; preserved in snapshot_2026-12-22_pre_run7_label_reading/.",
+   "root": {
+    "baroque": 86.5909,
+    "jazz": 86.5909,
+    "default": 86.5909
+   },
+   "rn": {
+    "baroque": 72.5282,
+    "jazz": 72.5282,
+    "default": 72.5282
+   },
+   "key_home": {
+    "baroque": 56.4364,
+    "jazz": 56.4364,
+    "default": 56.4364
+   },
+   "key_local": {
+    "baroque": 82.5743,
+    "jazz": 82.5743,
+    "default": 82.5743
+   },
+   "class_b_root_disagree_dur": {
+    "baroque": 1009320,
+    "jazz": 1009320,
+    "default": 1009320
+   },
+   "variant_b_root_fail_runs": {
+    "baroque": 3103,
+    "jazz": 3103,
+    "default": 3103
+   }
   }
  },
  "presets": {
   "baroque": {
    "scored_dur": 8078400,
    "unscored_dur": 40320,
-   "root_agree_pct": 86.5909,
-   "rn_agree_pct": 72.5282,
+   "root_agree_pct": 86.6117,
+   "rn_agree_pct": 72.546,
    "key_agree_pct": 56.4364,
-   "key_agree_pct_local": 82.5743,
+   "key_agree_pct_local": 82.5594,
    "key_parse_fail_pct": 0.0,
-   "root_disagree_dur": 1083240,
-   "root_disagree_cells": 3285,
-   "class_b_root_disagree_dur": 1009320,
-   "class_b_root_disagree_cells": 3035,
+   "root_disagree_dur": 1081560,
+   "root_disagree_cells": 3281,
+   "class_b_root_disagree_dur": 1007640,
+   "class_b_root_disagree_cells": 3031,
    "class_a_root_disagree_dur": 73920,
    "class_a_root_disagree_cells": 250,
-   "variant_b_root_fail_runs": 3103,
-   "variant_b_root_fail_cells": 3285,
-   "variant_a_root_fail_runs": 1699,
-   "variant_a_root_fail_cells": 1766,
-   "variant_a_root_disagree_dur": 547560,
-   "variant_a_class_b_dur": 521040,
+   "variant_b_root_fail_runs": 3100,
+   "variant_b_root_fail_cells": 3281,
+   "variant_a_root_fail_runs": 1700,
+   "variant_a_root_fail_cells": 1767,
+   "variant_a_root_disagree_dur": 548040,
+   "variant_a_class_b_dur": 521520,
    "variant_a_class_a_dur": 26520,
-   "batch_stop_count": 640,
+   "batch_stop_count": 641,
    "mapping_summary": {
-    "batch_cases": 640,
-    "still_failing_variant_b": 640,
-    "still_failing_variant_a": 638,
+    "batch_cases": 641,
+    "still_failing_variant_b": 641,
+    "still_failing_variant_a": 639,
     "disappeared_variant_b": 0,
     "disappeared_variant_a": 2
    },
@@ -241,29 +276,29 @@
   "jazz": {
    "scored_dur": 8078400,
    "unscored_dur": 40320,
-   "root_agree_pct": 86.5909,
-   "rn_agree_pct": 72.5282,
+   "root_agree_pct": 86.6117,
+   "rn_agree_pct": 72.546,
    "key_agree_pct": 56.4364,
-   "key_agree_pct_local": 82.5743,
+   "key_agree_pct_local": 82.5594,
    "key_parse_fail_pct": 0.0,
-   "root_disagree_dur": 1083240,
-   "root_disagree_cells": 3285,
-   "class_b_root_disagree_dur": 1009320,
-   "class_b_root_disagree_cells": 3035,
+   "root_disagree_dur": 1081560,
+   "root_disagree_cells": 3281,
+   "class_b_root_disagree_dur": 1007640,
+   "class_b_root_disagree_cells": 3031,
    "class_a_root_disagree_dur": 73920,
    "class_a_root_disagree_cells": 250,
-   "variant_b_root_fail_runs": 3103,
-   "variant_b_root_fail_cells": 3285,
-   "variant_a_root_fail_runs": 1699,
-   "variant_a_root_fail_cells": 1766,
-   "variant_a_root_disagree_dur": 547560,
-   "variant_a_class_b_dur": 521040,
+   "variant_b_root_fail_runs": 3100,
+   "variant_b_root_fail_cells": 3281,
+   "variant_a_root_fail_runs": 1700,
+   "variant_a_root_fail_cells": 1767,
+   "variant_a_root_disagree_dur": 548040,
+   "variant_a_class_b_dur": 521520,
    "variant_a_class_a_dur": 26520,
-   "batch_stop_count": 640,
+   "batch_stop_count": 641,
    "mapping_summary": {
-    "batch_cases": 640,
-    "still_failing_variant_b": 640,
-    "still_failing_variant_a": 638,
+    "batch_cases": 641,
+    "still_failing_variant_b": 641,
+    "still_failing_variant_a": 639,
     "disappeared_variant_b": 0,
     "disappeared_variant_a": 2
    },
@@ -295,29 +330,29 @@
   "default": {
    "scored_dur": 8078400,
    "unscored_dur": 40320,
-   "root_agree_pct": 86.5909,
-   "rn_agree_pct": 72.5282,
+   "root_agree_pct": 86.6117,
+   "rn_agree_pct": 72.546,
    "key_agree_pct": 56.4364,
-   "key_agree_pct_local": 82.5743,
+   "key_agree_pct_local": 82.5594,
    "key_parse_fail_pct": 0.0,
-   "root_disagree_dur": 1083240,
-   "root_disagree_cells": 3285,
-   "class_b_root_disagree_dur": 1009320,
-   "class_b_root_disagree_cells": 3035,
+   "root_disagree_dur": 1081560,
+   "root_disagree_cells": 3281,
+   "class_b_root_disagree_dur": 1007640,
+   "class_b_root_disagree_cells": 3031,
    "class_a_root_disagree_dur": 73920,
    "class_a_root_disagree_cells": 250,
-   "variant_b_root_fail_runs": 3103,
-   "variant_b_root_fail_cells": 3285,
-   "variant_a_root_fail_runs": 1699,
-   "variant_a_root_fail_cells": 1766,
-   "variant_a_root_disagree_dur": 547560,
-   "variant_a_class_b_dur": 521040,
+   "variant_b_root_fail_runs": 3100,
+   "variant_b_root_fail_cells": 3281,
+   "variant_a_root_fail_runs": 1700,
+   "variant_a_root_fail_cells": 1767,
+   "variant_a_root_disagree_dur": 548040,
+   "variant_a_class_b_dur": 521520,
    "variant_a_class_a_dur": 26520,
-   "batch_stop_count": 640,
+   "batch_stop_count": 641,
    "mapping_summary": {
-    "batch_cases": 640,
-    "still_failing_variant_b": 640,
-    "still_failing_variant_a": 638,
+    "batch_cases": 641,
+    "still_failing_variant_b": 641,
+    "still_failing_variant_a": 639,
     "disappeared_variant_b": 0,
     "disappeared_variant_a": 2
    },

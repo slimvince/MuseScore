@@ -9,6 +9,17 @@ artifacts, with CLAUDE.md pointing at them.
 
 **This IS the hard regression stop** (since R10-b, 2026-07-06; CLAUDE.md gate block (A)).
 
+**★ RE-BASELINED 2026-12-22 (the label-reading fixes, fix plan run 7, user-ratified 2026-12-22 17:28).** This is
+the label-reading re-baseline (fix plan runs 6 and 7) of the When in Rome alignment robust-stop reference (variant-b
+union-of-boundaries; root governs, RN and key home/local tracked). The parser reads the When in Rome Neapolitan
+(`N`, `N6`) as bII and roots applied chains through the whole chain; the label comparison treats notation the
+standards make equivalent as equal; the variant-(a) cells files call the music21-filtered count a lower bound on
+disagreement. The analysis is unchanged: every `.ours.json` hash equals the OI-178 reference's corpus. Inference is
+preset-independent, so one value per column: **root 86.61 %, RN 72.55 %, key vs HOME 56.44 %, key vs LOCAL
+82.56 %**; the class-(b) root-disagree duration is **1,007,640 ticks per preset**; 316 of 352 scores graded. The
+outgoing When in Rome alignment reference is preserved byte for byte in
+`snapshot_2026-12-22_pre_run7_label_reading/` (O-12).
+
 **★ RE-BASELINED 2026-12-22 (the When in Rome alignment repair, OI-390, user-ratified 13:18).** This is the
 When in Rome alignment re-baseline of the OI-178 joint-estimator robust-stop reference (variant-b
 union-of-boundaries; root governs, RN and key home/local tracked). The grader places each When in Rome label
@@ -53,6 +64,7 @@ DCML **home/global** key (`key_agree_pct`, as before) and vs the DCML **local** 
 | `corpus_transposition_offsets.json` | **The OI-142 offsets** — the 13 transposed stems + their constant root offset (our_root − dcml_root mod 12), each with per-preset independent re-verification. Read by `dcml_parser.load_wir_regions`. |
 | `snapshot_2026-07-12_pre_oi142_oi143/` | **O-12 snapshot** — the outgoing R10-b reference byte-for-byte, before the OI-142/OI-143 re-baseline. |
 | `snapshot_2026-12-22_pre_oi390_wir_alignment/` | **O-12 snapshot** — the outgoing OI-178 joint-estimator adoption reference byte-for-byte, before the When in Rome alignment re-baseline (OI-390). |
+| `snapshot_2026-12-22_pre_run7_label_reading/` | **O-12 snapshot** — the outgoing When in Rome alignment reference byte-for-byte, before the label-reading re-baseline (fix plan run 7). |
 
 The finer per-**cell** enumerations are **regenerable scratch** (the committed instrument is their
 pin) — regenerate with `python tools/a8_rebaseline_measure.py --out-dir <dir>`.

@@ -1,5 +1,5 @@
 === jazz: VARIANT A — root-failing RUNS (re-slice-stable identity) ===
-(count = 1699; identity = stem@runStartTick)
+(count = 1700; identity = stem@runStartTick)
 bwv10.7@5280  [5280,5760) dur=   480  our=EbMaj(3) -> dcml_root=7  cls=b
 bwv10.7@5760  [5760,6240) dur=   480  our=EbMaj(3) -> dcml_root=0  cls=b
 bwv10.7@6240  [6240,6720) dur=   480  our=FMaj(5) -> dcml_root=0  cls=b
@@ -203,6 +203,7 @@ bwv17.7@42240  [42240,42720) dur=   480  our=EbHalfDim7(3) -> dcml_root=6  cls=a
 bwv17.7@44160  [44160,44640) dur=   480  our=DbMin(1) -> dcml_root=11  cls=b
 bwv17.7@45600  [45600,46080) dur=   480  our=EbHalfDim7(3) -> dcml_root=2  cls=b
 bwv174.5@0  [0,480) dur=   480  our=AMaj(9) -> dcml_root=2  cls=b
+bwv174.5@4800  [4800,5280) dur=   480  our=EMin(4) -> dcml_root=7  cls=b
 bwv174.5@6000  [6000,6240) dur=   240  our=GMaj7(7) -> dcml_root=6  cls=b
 bwv174.5@6240  [6240,6720) dur=   480  our=DbDom7(1) -> dcml_root=8  cls=b
 bwv174.5@7200  [7200,7680) dur=   480  our=DMaj(2) -> dcml_root=6  cls=b
