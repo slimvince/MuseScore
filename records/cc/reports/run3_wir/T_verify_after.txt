@@ -1,0 +1,6 @@
+offset 3
+global keys ['Bb']
+local keys ['Bb', 'F', 'c', 'g']
+baroque (False, 0, 0.792, 77)
+jazz (False, 0, 0.792, 77)
+default (False, 0, 0.792, 77)

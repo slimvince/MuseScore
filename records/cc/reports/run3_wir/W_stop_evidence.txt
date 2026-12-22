@@ -1,0 +1,6 @@
+bwv190.7: old placement (run 2): 41 of 59 = 69.5 %
+bwv190.7: unfolded, (c) not applied: 91 of 105 = 86.7 %
+bwv245.40: old placement (run 2): 53 of 88 = 60.2 %
+bwv245.40: unfolded, (c) not applied: 115 of 118 = 97.5 %
+bwv279: old placement (run 2): 31 of 52 = 59.6 %
+bwv279: unfolded, (c) not applied: 70 of 72 = 97.2 %

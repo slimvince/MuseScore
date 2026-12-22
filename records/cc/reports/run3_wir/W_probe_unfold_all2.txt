@@ -1,0 +1,328 @@
+bwv110.7 {
+ "placed": true,
+ "left_out": false,
+ "reason": null,
+ "score": "bwv110.7.xml",
+ "unfold": {
+  "fired": true,
+  "passages": [
+   {
+    "from": "m0 + 3 quarters",
+    "to": "m1 + 3 quarters",
+    "bars": 1,
+    "quarters": "4",
+    "end_read": "the beat after the sign (b4)"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 44 quarters; the file 40 (its last bar as the score writes it) + the passages 4 = 44"
+  },
+  "b": {
+   "held": true,
+   "text": "11 bars after the pickup = the file's 10 + 1 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": true,
+   "text": "passage 1 (m0 + 3 quarters to m1 + 3 quarters, 4 quarters): the second pass equals the first, 19 notes in 4 parts"
+  }
+ }
+}
+bwv112.5 {
+ "placed": true,
+ "left_out": false,
+ "reason": null,
+ "score": "bwv112.5.xml",
+ "unfold": {
+  "fired": true,
+  "passages": [
+   {
+    "from": "m0 + 3 quarters",
+    "to": "m4 + 3 quarters",
+    "bars": 4,
+    "quarters": "16",
+    "end_read": "the beat after the sign (b4)"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 57 quarters; the file 41 (its last bar as the score writes it) + the passages 16 = 57"
+  },
+  "b": {
+   "held": true,
+   "text": "14 bars after the pickup = the file's 10 + 4 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": true,
+   "text": "passage 1 (m0 + 3 quarters to m4 + 3 quarters, 16 quarters): the second pass equals the first, 85 notes in 4 parts"
+  }
+ }
+}
+bwv140.7 {
+ "placed": false,
+ "left_out": true,
+ "reason": "left out (OI-405): the analysis counts about two bars for each of the score's (36 bars with a repeat sign at bar 16 against the score's 17 with one at bar 8)",
+ "score": "bwv140.7.xml",
+ "unfold": null
+}
+bwv190.7 {
+ "placed": false,
+ "left_out": false,
+ "reason": "the file's last measure (18) is not the score's last bar (32): the bar counts differ; the written-out repeat is not unfolded: (c) passage 1 (m0 + 3 quarters to m8 + 3 quarters, 32 quarters): the second pass equals the first, 111 notes in 4 parts; passage 2 (m8 + 3 quarters to m14 + 3 quarters): 150 notes differ between the two passes (first: part 1, 0 quarters into the passage, MIDI 73)",
+ "score": "bwv190.7.xml",
+ "unfold": {
+  "fired": false,
+  "passages": [
+   {
+    "from": "m0 + 3 quarters",
+    "to": "m8 + 3 quarters",
+    "bars": 8,
+    "quarters": "32",
+    "end_read": "the beat after the sign (b4)"
+   },
+   {
+    "from": "m8 + 3 quarters",
+    "to": "m14 + 3 quarters",
+    "bars": 6,
+    "quarters": "24",
+    "end_read": "the beat after the sign (b4)"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 129 quarters; the file 73 (its last bar as the score writes it) + the passages 56 = 129"
+  },
+  "b": {
+   "held": true,
+   "text": "32 bars after the pickup = the file's 18 + 14 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": false,
+   "text": "passage 1 (m0 + 3 quarters to m8 + 3 quarters, 32 quarters): the second pass equals the first, 111 notes in 4 parts; passage 2 (m8 + 3 quarters to m14 + 3 quarters): 150 notes differ between the two passes (first: part 1, 0 quarters into the passage, MIDI 73)"
+  }
+ }
+}
+bwv20.7 {
+ "placed": true,
+ "left_out": false,
+ "reason": null,
+ "score": "bwv20.7.xml",
+ "unfold": {
+  "fired": true,
+  "passages": [
+   {
+    "from": "m0 + 3 quarters",
+    "to": "m6 + 3 quarters",
+    "bars": 6,
+    "quarters": "24",
+    "end_read": "the beat after the sign (b4)"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 65 quarters; the file 41 (its last bar as the score writes it) + the passages 24 = 65"
+  },
+  "b": {
+   "held": true,
+   "text": "16 bars after the pickup = the file's 10 + 6 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": true,
+   "text": "passage 1 (m0 + 3 quarters to m6 + 3 quarters, 24 quarters): the second pass equals the first, 110 notes in 4 parts"
+  }
+ }
+}
+bwv227.1 {
+ "placed": true,
+ "left_out": false,
+ "reason": null,
+ "score": "bwv227.1.xml",
+ "unfold": {
+  "fired": true,
+  "passages": [
+   {
+    "from": "m1 + 0 quarters",
+    "to": "m7 + 0 quarters",
+    "bars": 6,
+    "quarters": "24",
+    "end_read": "the sign ends its line: the second pass begins where the first began in its bar"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 76 quarters; the file 52 (its last bar as the score writes it) + the passages 24 = 76"
+  },
+  "b": {
+   "held": true,
+   "text": "19 bars after the pickup = the file's 13 + 6 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": true,
+   "text": "passage 1 (m1 + 0 quarters to m7 + 0 quarters, 24 quarters): the second pass equals the first, 89 notes in 4 parts"
+  }
+ }
+}
+bwv244.40 {
+ "placed": false,
+ "left_out": true,
+ "reason": "left out (OI-405): a written-out repeat whose first and second endings the analysis gives only in Note lines",
+ "score": "bwv244.40.xml",
+ "unfold": null
+}
+bwv245.40 {
+ "placed": false,
+ "left_out": false,
+ "reason": "the file's last measure (21) is not the score's last bar (28): the bar counts differ; the written-out repeat is not unfolded: (c) passage 1 (m0 + 3 quarters to m7 + 3 quarters): 2 notes differ between the two passes (first: part 2, 0 quarters into the passage, MIDI 67)",
+ "score": "bwv245.40.xml",
+ "unfold": {
+  "fired": false,
+  "passages": [
+   {
+    "from": "m0 + 3 quarters",
+    "to": "m7 + 3 quarters",
+    "bars": 7,
+    "quarters": "28",
+    "end_read": "the beat after the sign (b4)"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 113 quarters; the file 85 (its last bar as the score writes it) + the passages 28 = 113"
+  },
+  "b": {
+   "held": true,
+   "text": "28 bars after the pickup = the file's 21 + 7 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": false,
+   "text": "passage 1 (m0 + 3 quarters to m7 + 3 quarters): 2 notes differ between the two passes (first: part 2, 0 quarters into the passage, MIDI 67)"
+  }
+ }
+}
+bwv277 {
+ "placed": true,
+ "left_out": false,
+ "reason": null,
+ "score": "bwv277.xml",
+ "unfold": {
+  "fired": true,
+  "passages": [
+   {
+    "from": "m0 + 3 quarters",
+    "to": "m4 + 3 quarters",
+    "bars": 4,
+    "quarters": "16",
+    "end_read": "the sign ends its line: the second pass begins where the first began in its bar"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 65 quarters; the file 49 (its last bar as the score writes it) + the passages 16 = 65"
+  },
+  "b": {
+   "held": true,
+   "text": "16 bars after the pickup = the file's 12 + 4 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": true,
+   "text": "passage 1 (m0 + 3 quarters to m4 + 3 quarters, 16 quarters): the second pass equals the first, 84 notes in 4 parts"
+  }
+ }
+}
+bwv279 {
+ "placed": false,
+ "left_out": false,
+ "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ; the written-out repeat is not unfolded: (c) passage 1 (m0 + 3 quarters to m4 + 3 quarters): 4 notes differ between the two passes (first: part 4, 6 quarters into the passage, MIDI 42)",
+ "score": "bwv279.xml",
+ "unfold": {
+  "fired": false,
+  "passages": [
+   {
+    "from": "m0 + 3 quarters",
+    "to": "m4 + 3 quarters",
+    "bars": 4,
+    "quarters": "16",
+    "end_read": "the sign ends its line: the second pass begins where the first began in its bar"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 65 quarters; the file 49 (its last bar as the score writes it) + the passages 16 = 65"
+  },
+  "b": {
+   "held": true,
+   "text": "16 bars after the pickup = the file's 12 + 4 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": false,
+   "text": "passage 1 (m0 + 3 quarters to m4 + 3 quarters): 4 notes differ between the two passes (first: part 4, 6 quarters into the passage, MIDI 42)"
+  }
+ }
+}
+bwv324 {
+ "placed": false,
+ "left_out": true,
+ "reason": "left out (OI-405): the score's ten-beat bar 7 is 18 beats in the analysis (it switches to 16/4 and 2/4)",
+ "score": "bwv324.xml",
+ "unfold": null
+}
+bwv348 {
+ "placed": false,
+ "left_out": true,
+ "reason": "left out (OI-405): a written-out repeat whose first and second endings the analysis gives only in Note lines",
+ "score": "bwv348.xml",
+ "unfold": null
+}
+bwv366 {
+ "placed": true,
+ "left_out": false,
+ "reason": null,
+ "score": "bwv366.xml",
+ "unfold": {
+  "fired": true,
+  "passages": [
+   {
+    "from": "m1 + 0 quarters",
+    "to": "m9 + 0 quarters",
+    "bars": 8,
+    "quarters": "24",
+    "end_read": "the sign ends its line: the second pass begins where the first began in its bar"
+   }
+  ],
+  "a": {
+   "held": true,
+   "text": "the score is 72 quarters; the file 48 (its last bar as the score writes it) + the passages 24 = 72"
+  },
+  "b": {
+   "held": true,
+   "text": "24 bars after the pickup = the file's 16 + 8 repeated; every bar but the pickup and the last a whole bar of its meter"
+  },
+  "c": {
+   "held": true,
+   "text": "passage 1 (m1 + 0 quarters to m9 + 0 quarters, 24 quarters): the second pass equals the first, 88 notes in 4 parts"
+  }
+ }
+}
+bwv374 {
+ "placed": false,
+ "left_out": true,
+ "reason": "left out (OI-405): after its split bars are joined, the score still has one bar more than the analysis near the end (a three-beat bar 19)",
+ "score": "bwv374.xml",
+ "unfold": null
+}
+bwv48.3 {
+ "placed": false,
+ "left_out": true,
+ "reason": "left out (OI-405): a one-beat bar 5 in the score shifts its barlines by a beat against the analysis's",
+ "score": "bwv48.3.xml",
+ "unfold": null
+}
+bwv62.6 {
+ "placed": false,
+ "left_out": true,
+ "reason": "left out (OI-405): the analysis is in A minor, the score in G minor (two flats), and no shift fits the labels (20 of 39 at best)",
+ "score": "bwv62.6.xml",
+ "unfold": null
+}
+FIRED: 6 ['bwv110.7', 'bwv112.5', 'bwv20.7', 'bwv227.1', 'bwv277', 'bwv366']
+STOPS: 3 ['bwv190.7', 'bwv245.40', 'bwv279']

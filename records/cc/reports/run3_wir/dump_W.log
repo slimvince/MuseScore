@@ -1,0 +1,9 @@
+316 stems, 17988 labels (baroque); the three presets give the same ticks: yes
+left out (the leave-out list): 7 — bwv140.7, bwv244.40, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+placed from the score: 316 stems, of them with a written-out repeat unfolded: 6 — bwv110.7, bwv112.5, bwv20.7, bwv227.1, bwv277, bwv366
+STOP — the loader stops on 3 stem(s) (neither placed nor left out):
+    bwv190.7: WirPlacementStop: the file's last measure (18) is not the score's last bar (32): the bar counts differ; the written-out repeat is not unfolded: (c) passage 1 (m0 + 3 quarters to m8 + 3 quarters, 32 quarters): the second pass equals the first, 111 notes in 4 parts; passage 2 (m8 + 3 quarters to m14 + 3 quarters): 150 notes differ between the two passes (first: part 1, 0 quarters into the passage, MIDI 73)
+    bwv245.40: WirPlacementStop: the file's last measure (21) is not the score's last bar (28): the bar counts differ; the written-out repeat is not unfolded: (c) passage 1 (m0 + 3 quarters to m7 + 3 quarters): 2 notes differ between the two passes (first: part 2, 0 quarters into the passage, MIDI 67)
+    bwv279: WirPlacementStop: the file's last measure (12) is not the score's last bar (16): the bar counts differ; the written-out repeat is not unfolded: (c) passage 1 (m0 + 3 quarters to m4 + 3 quarters): 4 notes differ between the two passes (first: part 4, 6 quarters into the passage, MIDI 42)
+wrote C:/Users/vince/AppData/Local/Temp/claude/s/651506836664/scratchpad/S_W/ticks.json
+dcml_parser: When in Rome stems the reader stopped on (neither placed nor on the leave-out list; never graded): bwv190.7, bwv245.40, bwv279

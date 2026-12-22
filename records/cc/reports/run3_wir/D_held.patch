@@ -1,0 +1,391 @@
+diff --git a/tools/cc_layer3_keymode_baseline.py b/tools/cc_layer3_keymode_baseline.py
+index e4bd4368ae..3630644595 100644
+--- a/tools/cc_layer3_keymode_baseline.py
++++ b/tools/cc_layer3_keymode_baseline.py
+@@ -34,9 +34,11 @@ increment, per `cowork_layer3_keymode_impl_design.md` §2, adds:
+      depends on it stays byte-identical).
+ 
+   2. A GENUINE two-source unambiguous split (replaces the local==global proxy where the
+-     data allows).  Source 1 = our hand-rolled `dcml_parser.parse_rntxt_file` local key.
++     data allows).  Source 1 = our hand-rolled `dcml_parser.parse_rntxt_file` local key,
++     read through `dcml_parser.load_wir_regions` (the OI-142 transposition applied).
+      Source 2 = `music21`'s independent romanText parser of the SAME WiR analysis.txt
+-     (per-RN `RomanNumeral.key`, aligned by exact (measure, beat)).  unambiguous =
++     (per-RN `RomanNumeral.key`, aligned by exact (measure, beat)), its tonic moved by the
++     same committed offset (`dcml_parser.wir_transposed_pc`).  unambiguous =
+      the two parsers CONCUR on the local key/mode AND WiR local==global (no modulation).
+      ★ LIMITATION (stated, not hidden): both sources parse the ONE WiR human annotation,
+      so this is a two-IMPLEMENTATION concurrence (catches encoding / applied-chord /
+@@ -73,7 +75,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
+ 
+ import compare_rn as C            # _our_key_tonic, _dcml_key_tonic, WIR_BASE_DEFAULT
+ import compare_analyses as cmp    # load_analysis, align_dcml_regions, DEFAULT_DCML_MATCH_MODE
+-import dcml_parser as dcml        # find_wir_file, load_wir_regions, parse_rntxt_file
++import dcml_parser as dcml        # find_wir_file, load_wir_regions, wir_transposed_pc
+ 
+ # Force UTF-8 stdout so the music-flat sigil '♭' in modal key labels prints on Windows.
+ try:
+@@ -317,12 +319,15 @@ def our_key_tonic_fixed(k):
+ _M21_CACHE: dict = {}
+ 
+ 
+-def m21_local_index(wir_path: str):
++def m21_local_index(wir_path: str, stem: str):
+     """Parse a WiR analysis.txt with music21 (independent of dcml_parser) and return
+     ('ok', {(measureNumber, round(beat,3)): (tonic_pc, is_major)}) or ('fail', msg).
+-    Cached per path (both presets reuse the same 326 files)."""
+-    if wir_path in _M21_CACHE:
+-        return _M21_CACHE[wir_path]
++    The tonic is moved by `stem`'s committed OI-142 transposition offset through
++    dcml.wir_transposed_pc, so this source reads the same edition as load_wir_regions.
++    Cached per (path, stem) (both presets reuse the same 326 files)."""
++    cache_key = (wir_path, stem)
++    if cache_key in _M21_CACHE:
++        return _M21_CACHE[cache_key]
+     try:
+         from music21 import converter, roman
+         score = converter.parse(wir_path, format='romanText')
+@@ -331,14 +336,15 @@ def m21_local_index(wir_path: str):
+             try:
+                 k = rn.key
+                 nm = k.tonic.name              # 'A', 'B-', 'F#'
+-                pc = (_NOTE_OURS[nm[0]] + nm.count('#') - nm.count('-')) % 12
++                pc = dcml.wir_transposed_pc(
++                    stem, (_NOTE_OURS[nm[0]] + nm.count('#') - nm.count('-')) % 12)
+                 idx[(rn.measureNumber, round(float(rn.beat), 3))] = (pc, k.mode == 'major')
+             except Exception:
+                 continue
+         res = ('ok', idx)
+     except Exception as exc:
+         res = ('fail', f"{type(exc).__name__}: {exc}")
+-    _M21_CACHE[wir_path] = res
++    _M21_CACHE[cache_key] = res
+     return res
+ 
+ 
+@@ -525,16 +531,13 @@ def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str =
+             continue
+         try:
+             _, ours_regions = cmp.load_analysis(p)
+-            # Left on the raw parse (run 2, G1a): the music21 second source below reads the
+-            # same file untransposed, so the shared loader's OI-142 correction here alone
+-            # would break the two-parser concurrence on the 12 transposed stems.
+-            wir_regions = dcml.parse_rntxt_file(wir_path)
++            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
+         except Exception:
+             continue
+         if not ours_regions or not wir_regions:
+             continue
+         covered += 1
+-        status, m21_idx = m21_local_index(wir_path)
++        status, m21_idx = m21_local_index(wir_path, stem)
+         if status == 'ok':
+             m21_ok += 1
+         else:
+diff --git a/tools/cc_layer4_chord_baseline.py b/tools/cc_layer4_chord_baseline.py
+index b5e53ba664..7aceccaf8a 100644
+--- a/tools/cc_layer4_chord_baseline.py
++++ b/tools/cc_layer4_chord_baseline.py
+@@ -43,7 +43,7 @@ from pathlib import Path
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ import compare_analyses as cmp     # load_analysis, align_dcml_regions, DEFAULT_DCML_MATCH_MODE
+ import compare_rn as C             # WIR_BASE_DEFAULT
+-import dcml_parser as dcml         # find_wir_file, load_wir_regions
++import dcml_parser as dcml         # find_wir_file, load_wir_regions, wir_transposed_pc
+ 
+ TEST_PCT_DEFAULT = 20
+ 
+@@ -58,29 +58,31 @@ def split_of(stem: str, test_pct: int) -> str:
+ _M21_CT_CACHE: dict = {}
+ 
+ 
+-def m21_chordtone_index(wir_path: str):
++def m21_chordtone_index(wir_path: str, stem: str):
+     """('ok', {(measureNumber, round(beat,3)): (root_pc, frozenset(chord_tone_pcs))})
+     or ('fail', msg). The RomanNumeral is a music21 Chord subclass, so .root() gives the
+     GT root pc and .pitchClasses the GT chord-tone set — the coherent single GT source for
+-    both the root metric and the membership metric. Cached per path (both presets reuse
+-    the same WiR files)."""
+-    if wir_path in _M21_CT_CACHE:
+-        return _M21_CT_CACHE[wir_path]
++    both the root metric and the membership metric. Every pc is moved by `stem`'s committed
++    OI-142 transposition offset through dcml.wir_transposed_pc, so the GT is the edition
++    our score holds. Cached per (path, stem) (both presets reuse the same WiR files)."""
++    cache_key = (wir_path, stem)
++    if cache_key in _M21_CT_CACHE:
++        return _M21_CT_CACHE[cache_key]
+     try:
+         from music21 import converter, roman
+         score = converter.parse(wir_path, format='romanText')
+         idx: dict = {}
+         for rn in score.recurse().getElementsByClass(roman.RomanNumeral):
+             try:
+-                root_pc = int(rn.root().pitchClass)
+-                cts = frozenset(int(p) for p in rn.pitchClasses)
++                root_pc = dcml.wir_transposed_pc(stem, rn.root().pitchClass)
++                cts = frozenset(dcml.wir_transposed_pc(stem, p) for p in rn.pitchClasses)
+                 idx[(rn.measureNumber, round(float(rn.beat), 3))] = (root_pc, cts)
+             except Exception:
+                 continue
+         res = ('ok', idx)
+     except Exception as exc:
+         res = ('fail', f"{type(exc).__name__}: {exc}")
+-    _M21_CT_CACHE[wir_path] = res
++    _M21_CT_CACHE[cache_key] = res
+     return res
+ 
+ 
+@@ -234,7 +236,7 @@ def score_corpus(src_dir: Path, wir_base: Path, test_pct: int, suffix: str,
+             continue
+         if not regions or not wir_regions:
+             continue
+-        status, m21_idx = m21_chordtone_index(wir_path)
++        status, m21_idx = m21_chordtone_index(wir_path, stem)
+         if status != 'ok':
+             m21_idx = None
+         else:
+diff --git a/tools/compare_bach_wir.py b/tools/compare_bach_wir.py
+index 1a5cc44bec..e07d0bf436 100644
+--- a/tools/compare_bach_wir.py
++++ b/tools/compare_bach_wir.py
+@@ -57,7 +57,7 @@ def compare_file(
+ 
+     regions = load_our_regions(json_file)
+     try:
+-        annotations = parse_analysis(analysis_path)
++        annotations = parse_analysis(analysis_path, stem)
+     except Exception as exc:
+         return {
+             "json_path": str(json_file),
+diff --git a/tools/compare_when_in_rome.py b/tools/compare_when_in_rome.py
+index 4424cb07dc..eee6466ca4 100644
+--- a/tools/compare_when_in_rome.py
++++ b/tools/compare_when_in_rome.py
+@@ -16,6 +16,8 @@ from collections import Counter
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
++import dcml_parser as dcml  # wir_transposed_pc
++
+ 
+ MUSIC21_FALLBACK_SITE_PACKAGES = (
+     r"C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages"
+@@ -82,7 +84,13 @@ def resolve_analysis_path(json_path: str | Path, analysis_index: dict[str, Path]
+     return analysis_index.get(Path(json_path).name)
+ 
+ 
+-def parse_analysis(analysis_path: str | Path) -> list[Annotation]:
++def parse_analysis(analysis_path: str | Path, stem: str | None = None) -> list[Annotation]:
++    """The RomanText annotations of `analysis_path`, read by music21. Given the `stem` of a
++    Bach chorale of our corpus (compare_bach_wir.py passes it), every root pitch class is moved
++    by that stem's committed OI-142 transposition offset (dcml_parser.wir_transposed_pc), so
++    the annotation grades against the edition our score holds; `figure` and `key` stay the
++    annotation's own text (display only, never compared). Without a stem (this script's own
++    runs, which read When in Rome's own scores) the roots are as parsed."""
+     converter = import_music21_converter()
+     score = converter.parse(str(analysis_path), format="romanText")
+ 
+@@ -94,12 +102,15 @@ def parse_analysis(analysis_path: str | Path) -> list[Annotation]:
+             continue
+         if root is None:
+             continue
++        root_pc = int(root.pitchClass)
++        if stem is not None:
++            root_pc = dcml.wir_transposed_pc(stem, root_pc)
+         annotations.append(
+             Annotation(
+                 measure=int(rn.measureNumber),
+                 beat=round_beat(rn.beat),
+                 tick=int(round(float(rn.getOffsetInHierarchy(score)) * 480.0)),
+-                root_pc=int(root.pitchClass),
++                root_pc=root_pc,
+                 figure=str(rn.figure),
+                 key=str(rn.key),
+             )
+diff --git a/tools/dcml_parser.py b/tools/dcml_parser.py
+index 06fe04d356..9bce97c0c5 100644
+--- a/tools/dcml_parser.py
++++ b/tools/dcml_parser.py
+@@ -711,6 +711,16 @@ def wir_transposition_offset(stem: str) -> int:
+     return _load_transposition_offsets().get(stem, 0)
+ 
+ 
++def wir_transposed_pc(stem: str, pc: int) -> int:
++    """A pitch class read from `stem`'s When-in-Rome file by a SECOND parser (music21's
++    romanText reader in the diagnostic scripts), moved by the stem's committed OI-142 offset, so
++    that reader sees the same transposed edition as load_wir_regions; unchanged for a stem that
++    is not transposed. The readers that use it take only pitch classes from the parse (a key's
++    tonic, a chord's root, its chord tones) and a transposition keeps every mode, so shifting the
++    pitch classes is the whole correction; the music21 parse itself stays as parsed."""
++    return (int(pc) + wir_transposition_offset(stem)) % 12
++
++
+ def _transpose_key_string(key: str, offset: int) -> str:
+     """Transpose a DCML key string's tonic up by `offset` semitones, preserving mode (case).
+     Empty/None passes through unchanged."""
+diff --git a/tools/tests/test_wir_transposed_pc.py b/tools/tests/test_wir_transposed_pc.py
+new file mode 100644
+index 0000000000..e5d1a385b1
+--- /dev/null
++++ b/tools/tests/test_wir_transposed_pc.py
+@@ -0,0 +1,160 @@
++#!/usr/bin/env python3
++"""
++test_wir_transposed_pc.py — pins the OI-142 transposition correction on the music21
++readers of When in Rome files (fix plan run 3, piece D; ruling 2026-12-22 06:29, Q3 (a)).
++
++`dcml_parser.load_wir_regions` moves the 12 transposed Bach-chorale editions' ground truth
++by each stem's committed offset (`tools/robust_stop/corpus_transposition_offsets.json`).
++Three diagnostic readers parse the same files a second time with music21; they now move
++the pitch classes they read through the one helper `dcml_parser.wir_transposed_pc`:
++  - `cc_layer3_keymode_baseline.m21_local_index` (the local key's tonic),
++  - `cc_layer4_chord_baseline.m21_chordtone_index` (the root and the chord tones),
++  - `compare_when_in_rome.parse_analysis` (the root; given a stem by compare_bach_wir.py).
++
++The fixture is a made-up four-label RomanText file written to a temporary folder (no
++transposed stem's fixture exists, and the When in Rome clone is not tracked). It is read
++under `bwv115.6` (committed offset +4: Eb major in When in Rome, G major in our score) and
++under `bwv66.6` (not transposed). Every expectation is hand-derived from the file below.
++
++Run:
++    cd C:\\s\\MS && python -m unittest tools.tests.test_wir_transposed_pc -v
++"""
++
++from __future__ import annotations
++
++import shutil
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++_THIS_DIR = Path(__file__).resolve().parent
++_TOOLS_DIR = _THIS_DIR.parent
++sys.path.insert(0, str(_TOOLS_DIR))
++
++import dcml_parser as dcml                    # noqa: E402
++import compare_rn as C                         # noqa: E402
++import cc_layer3_keymode_baseline as L3        # noqa: E402
++import cc_layer4_chord_baseline as L4          # noqa: E402
++import compare_when_in_rome as CWR             # noqa: E402
++
++TRANSPOSED = "bwv115.6"      # committed offset 4
++PLAIN = "bwv66.6"            # not in the offsets file
++
++# Eb major: I (Eb G Bb), V (Bb D F), I, then c minor (vi's key): V (G B D).
++_RNTXT = """Composer: test
++Title: made-up fixture for test_wir_transposed_pc
++
++Time Signature: 4/4
++
++m1 Eb: I b3 V
++m2 I b3 c: V
++"""
++
++# (measure, beat) -> (key tonic pc, is_major, root pc, chord-tone pcs), as written (Eb).
++_AS_WRITTEN = {
++    (1, 1.0): (3, True, 3, frozenset({3, 7, 10})),
++    (1, 3.0): (3, True, 10, frozenset({10, 2, 5})),
++    (2, 1.0): (3, True, 3, frozenset({3, 7, 10})),
++    (2, 3.0): (0, False, 7, frozenset({7, 11, 2})),
++}
++
++
++def _up(pc: int, n: int) -> int:
++    return (pc + n) % 12
++
++
++class WirTransposedPcTest(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls._tmp = tempfile.mkdtemp(prefix="wir_transposed_pc_")
++        cls.path = str(Path(cls._tmp) / "analysis.txt")
++        Path(cls.path).write_text(_RNTXT, encoding="utf-8")
++
++    @classmethod
++    def tearDownClass(cls):
++        shutil.rmtree(cls._tmp, ignore_errors=True)
++
++    def setUp(self):
++        L3._M21_CACHE.clear()
++        L4._M21_CT_CACHE.clear()
++
++    # ── the helper itself ──────────────────────────────────────────────────
++    def test_committed_offsets(self):
++        self.assertEqual(dcml.wir_transposition_offset(TRANSPOSED), 4)
++        self.assertEqual(dcml.wir_transposition_offset(PLAIN), 0)
++
++    def test_helper_moves_every_pc_by_the_stem_offset(self):
++        for pc in range(12):
++            self.assertEqual(dcml.wir_transposed_pc(TRANSPOSED, pc), _up(pc, 4))
++            self.assertEqual(dcml.wir_transposed_pc(PLAIN, pc), pc)
++
++    def test_helper_agrees_with_the_shared_loader_on_a_region(self):
++        # The same offset load_wir_regions applies (_transpose_region): Eb -> G, root 3 -> 7.
++        r = dcml.DcmlRegion(measure_number=1, beat=1.0, global_key="Eb", local_key="Eb",
++                            chord_symbol="I", roman_numeral="I", root_pc=3)
++        moved = dcml._transpose_region(r, dcml.wir_transposition_offset(TRANSPOSED))
++        self.assertEqual(moved.root_pc, dcml.wir_transposed_pc(TRANSPOSED, 3))
++        self.assertEqual(C._dcml_key_tonic(moved.local_key)[0],
++                         dcml.wir_transposed_pc(TRANSPOSED, 3))
++
++    # ── cc_layer3_keymode_baseline: the local key's tonic ─────────────────
++    def test_layer3_key_index(self):
++        for stem, n in ((TRANSPOSED, 4), (PLAIN, 0)):
++            status, idx = L3.m21_local_index(self.path, stem)
++            self.assertEqual(status, "ok", idx)
++            self.assertEqual(set(idx), set(_AS_WRITTEN))
++            for loc, (tonic, major, _root, _cts) in _AS_WRITTEN.items():
++                self.assertEqual(idx[loc], (_up(tonic, n), major), (stem, loc))
++
++    def test_layer3_cache_is_per_stem(self):
++        _, a = L3.m21_local_index(self.path, PLAIN)
++        _, b = L3.m21_local_index(self.path, TRANSPOSED)
++        self.assertEqual(a[(1, 1.0)], (3, True))
++        self.assertEqual(b[(1, 1.0)], (7, True))
++
++    def test_layer3_two_parsers_concur_after_the_correction(self):
++        # Source 1 (dcml_parser, moved as load_wir_regions moves it) and source 2 (music21,
++        # moved by the helper) give the same local key at every label.
++        offset = dcml.wir_transposition_offset(TRANSPOSED)
++        regions = [dcml._transpose_region(r, offset) for r in dcml.parse_rntxt_file(self.path)]
++        _, idx = L3.m21_local_index(self.path, TRANSPOSED)
++        self.assertEqual(len(regions), len(_AS_WRITTEN))
++        for r in regions:
++            self.assertEqual(idx[(r.measure_number, round(float(r.beat), 3))],
++                             C._dcml_key_tonic(r.local_key), r)
++
++    # ── cc_layer4_chord_baseline: the root and the chord tones ────────────
++    def test_layer4_chordtone_index(self):
++        for stem, n in ((TRANSPOSED, 4), (PLAIN, 0)):
++            status, idx = L4.m21_chordtone_index(self.path, stem)
++            self.assertEqual(status, "ok", idx)
++            self.assertEqual(set(idx), set(_AS_WRITTEN))
++            for loc, (_t, _m, root, cts) in _AS_WRITTEN.items():
++                self.assertEqual(idx[loc], (_up(root, n), frozenset(_up(p, n) for p in cts)),
++                                 (stem, loc))
++
++    def test_layer4_cache_is_per_stem(self):
++        _, a = L4.m21_chordtone_index(self.path, PLAIN)
++        _, b = L4.m21_chordtone_index(self.path, TRANSPOSED)
++        self.assertEqual(a[(1, 1.0)][0], 3)
++        self.assertEqual(b[(1, 1.0)][0], 7)
++
++    # ── compare_when_in_rome.parse_analysis (compare_bach_wir's reader) ───
++    def test_compare_when_in_rome_roots(self):
++        cases = ((None, 0), (PLAIN, 0), (TRANSPOSED, 4))
++        for stem, n in cases:
++            anns = CWR.parse_analysis(self.path, stem)
++            got = {(a.measure, a.beat): a.root_pc for a in anns}
++            want = {loc: _up(v[2], n) for loc, v in _AS_WRITTEN.items()}
++            self.assertEqual(got, want, stem)
++
++    def test_compare_when_in_rome_keeps_the_other_fields(self):
++        plain = CWR.parse_analysis(self.path)
++        moved = CWR.parse_analysis(self.path, TRANSPOSED)
++        self.assertEqual([(a.measure, a.beat, a.tick, a.figure, a.key) for a in plain],
++                         [(a.measure, a.beat, a.tick, a.figure, a.key) for a in moved])
++
++
++if __name__ == "__main__":
++    unittest.main()

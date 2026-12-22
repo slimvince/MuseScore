@@ -1,0 +1,121 @@
+diff --git a/tools/robust_stop/corpus_transposition_offsets.json b/tools/robust_stop/corpus_transposition_offsets.json
+index db49c5b942..0e235cf666 100644
+--- a/tools/robust_stop/corpus_transposition_offsets.json
++++ b/tools/robust_stop/corpus_transposition_offsets.json
+@@ -1,12 +1,13 @@
+ {
+   "schema": 1,
+-  "artifact": "OI-142 corpus-transposition offsets \u2014 the constant per-piece root offset (our_root - dcml_root mod 12) applied to the When-in-Rome ground truth so the 12 transposed Bach-chorale editions grade against what OUR score actually contains. 12 of 326 WiR-covered pieces.",
++  "artifact": "OI-142 corpus-transposition offsets \u2014 the constant per-piece root offset (our_root - dcml_root mod 12) applied to the When-in-Rome ground truth so the 13 transposed Bach-chorale editions grade against what OUR score actually contains. 13 of 326 WiR-covered pieces.",
+   "date": "2026-07-12",
+   "decision": "user 2026-07-12 (register OI-142): ARITHMETIC CORRECTION (no score/GT file edited)",
+   "applied_at": "dcml_parser.load_wir_regions \u2014 the ONE shared WiR ground-truth loading substrate; every consumer reads the corrected view through it, no consumer-side special-casing",
+   "convention": "offset = (our_root - dcml_root) mod 12; the correction ADDS offset to every WiR root_pc + global_key tonic + local_key tonic. The Roman-numeral / chord_symbol strings are key-relative and stay verbatim (a transposed EDITION plays the same functional progression). Internally consistent: 'V' under the shifted local key roots at the shifted root_pc. corrected_dcml_root == our_root on the aligned chords.",
+   "detection_rule": "classify_key_disagreement._piece_transposition \u2014 modal (our_root - dcml_root) mod 12 over aligned root-defined regions; transposed iff modal offset nonzero AND coverage >= 0.70 (TRANSPOSE_FRAC).",
+-  "independent_reverification": "this session (verify_offsets.py): RAW parse_rntxt_file + _piece_transposition on the frozen corpus c50002fee1, all 3 presets. The modal offset is IDENTICAL across presets for every stem \u2014 a whole-piece score transposition is preset-independent, so ONE offset per stem is applied to all presets. All 12 re-verified (offset matches the recorded value, coverage >= 0.70 on every preset).",
++  "independent_reverification": "this session (verify_offsets.py): RAW parse_rntxt_file + _piece_transposition on the frozen corpus c50002fee1, all 3 presets. The modal offset is IDENTICAL across presets for every stem \u2014 a whole-piece score transposition is preset-independent, so ONE offset per stem is applied to all presets. All 12 re-verified (offset matches the recorded value, coverage >= 0.70 on every preset). The 13th, bwv226.2, verified by the same rule (RAW parse_rntxt_file + _piece_transposition, frozen corpus tools/corpus/{baroque,jazz,default}, at the placement of commit 58412e001f): modal offset 3, coverage 0.792 on 77 aligned regions on every preset.",
++  "amendment_2026_12_22": "bwv226.2 added (offset 3) on the user's ruling of 2026-12-22, 06:29 (Part B item 1 of records/cowork/fix_plan/surface_run2_rulings_2026_12_22.md; OI-142's rule): the When in Rome analysis is in G major, our score in B-flat major (notated 2 flats); built in run 3 of the fix plan, piece T.",
+   "provenance": {
+     "diagnosis_report": "cc_key_mode_inference_diagnosis_report.md \u00a75",
+     "diagnosis_artifact": "tools/reports/key_mode_inference_diagnosis.json (transposition_contamination)",
+@@ -162,6 +163,28 @@
+         }
+       }
+     },
++    "bwv226.2": {
++      "offset": 3,
++      "reverified": true,
++      "verification_by_preset": {
++        "Baroque": {
++          "modal_offset": 3,
++          "coverage_frac": 0.792,
++          "n_aligned_regions": 77
++        },
++        "Jazz": {
++          "modal_offset": 3,
++          "coverage_frac": 0.792,
++          "n_aligned_regions": 77
++        },
++        "Default": {
++          "modal_offset": 3,
++          "coverage_frac": 0.792,
++          "n_aligned_regions": 77
++        }
++      },
++      "notated_signature_evidence": "notated 2 flats, major = B-flat major; WiR global G; offset +3 (Cowork's root test, records/cowork/fix_plan/surface_run2_rulings_2026_12_22.md)"
++    },
+     "bwv244.62": {
+       "offset": 10,
+       "reverified": true,
+diff --git a/tools/tests/test_wir_transposition_bwv226_2.py b/tools/tests/test_wir_transposition_bwv226_2.py
+new file mode 100644
+index 0000000000..c87da5a6ba
+--- /dev/null
++++ b/tools/tests/test_wir_transposition_bwv226_2.py
+@@ -0,0 +1,66 @@
++#!/usr/bin/env python3
++"""
++test_wir_transposition_bwv226_2.py — bwv226.2 is the 13th transposed edition of the
++OI-142 corpus-transposition offsets (tools/robust_stop/corpus_transposition_offsets.json),
++added on the user's ruling of 2026-12-22, 06:29 (Part B item 1 of
++records/cowork/fix_plan/surface_run2_rulings_2026_12_22.md; fix plan run 3, piece T).
++
++The When in Rome analysis of bwv226.2 is in G major; our score is in B-flat major (two
++flats), a minor third higher. The shared reader (dcml_parser.load_wir_regions) therefore
++raises every When in Rome root and key of the piece by 3 semitones.
++
++* dcml_parser.wir_transposition_offset gives 3 for bwv226.2, read from the committed file.
++* dcml_parser._transpose_region at that offset moves a G-major region's root (G, 7) to
++  B-flat (10) and its global and local keys from 'G' to 'Bb'; the Roman numeral and chord
++  symbol stay as written (they are key-relative).
++
++No data files beyond the committed offsets file.
++
++Run (from the repository root):
++    python -m unittest discover -s tools/tests -p "test_wir_transposition_bwv226_2.py" -v
++"""
++
++from __future__ import annotations
++
++import sys
++import unittest
++from pathlib import Path
++
++_TOOLS_DIR = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(_TOOLS_DIR))
++
++import dcml_parser as dp  # noqa: E402
++
++STEM = "bwv226.2"
++
++
++class Bwv226_2TranspositionTest(unittest.TestCase):
++
++    def test_offset_is_three(self):
++        self.assertEqual(dp.wir_transposition_offset(STEM), 3)
++
++    def test_g_major_region_moves_to_b_flat(self):
++        region = dp.DcmlRegion(
++            measure_number=1, beat=1.0, global_key="G", local_key="G",
++            chord_symbol="I", roman_numeral="I", root_pc=7)
++        moved = dp._transpose_region(region, dp.wir_transposition_offset(STEM))
++        self.assertEqual(moved.root_pc, 10)
++        self.assertEqual(moved.global_key, "Bb")
++        self.assertEqual(moved.local_key, "Bb")
++        self.assertEqual(dp._key_to_tonic_pc(moved.global_key), 10)
++        self.assertEqual(moved.chord_symbol, "I")
++        self.assertEqual(moved.roman_numeral, "I")
++
++    def test_g_major_dominant_moves_to_f(self):
++        # A V in G major (root D, 2) under the shifted key B-flat roots at F (5).
++        region = dp.DcmlRegion(
++            measure_number=1, beat=3.0, global_key="G", local_key="G",
++            chord_symbol="V7", roman_numeral="V", root_pc=2)
++        moved = dp._transpose_region(region, dp.wir_transposition_offset(STEM))
++        self.assertEqual(moved.root_pc, 5)
++        self.assertEqual(moved.local_key, "Bb")
++        self.assertEqual(moved.chord_symbol, "V7")
++
++
++if __name__ == "__main__":
++    unittest.main()

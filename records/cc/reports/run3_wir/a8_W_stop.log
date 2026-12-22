@@ -1,0 +1,2 @@
+[baroque] !! STOP: When in Rome stem bwv190.7 (WirPlacementStop): the file's last measure (18) is not the score's last bar (32): the bar counts differ; the written-out repeat is not unfolded: (c) passage 1 (m0 + 3 quarters to m8 + 3 quarters, 32 quarters): the second pass equals the first, 111 notes in 4 parts; passage 2 (m8 + 3 quarters to m14 + 3 quarters): 150 notes differ between the two passes (first: part 1, 0 quarters into the passage, MIDI 73)
+dcml_parser: When in Rome stems the reader stopped on (neither placed nor on the leave-out list; never graded): bwv190.7

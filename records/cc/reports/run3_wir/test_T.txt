@@ -1,0 +1,8 @@
+test_g_major_dominant_moves_to_f (test_wir_transposition_bwv226_2.Bwv226_2TranspositionTest.test_g_major_dominant_moves_to_f) ... ok
+test_g_major_region_moves_to_b_flat (test_wir_transposition_bwv226_2.Bwv226_2TranspositionTest.test_g_major_region_moves_to_b_flat) ... ok
+test_offset_is_three (test_wir_transposition_bwv226_2.Bwv226_2TranspositionTest.test_offset_is_three) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK

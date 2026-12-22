@@ -1,0 +1,14 @@
+Summary
+
+- check 1 (our analysis did not change): **held**
+- check 2 (every moved label accounted for): **held**
+- check 3 (music21's whole-file placement and the root test): **NOT HELD** (reported, not judged in this role)
+- check 4 (every moved run explained): **held**
+- check replica (each side reproduces its own a8 summary, its dump equals its loader, and its loader stops on no stem): **held**
+- the replica per preset: baroque before yes / after yes, jazz before yes / after yes, default before yes / after yes
+- before: dump equals the loader: yes; the loader stops on: no stem; leave-out list: none
+- after: dump equals the loader: yes; the loader stops on: no stem; leave-out list: none
+- every judged check held: **yes**
+
+
+wrote C:\Users\vince\AppData\Local\Temp\claude\s\651506836664\scratchpad\checks_R1\wir_placement_checks.md and wir_placement_checks.json; role same-placement; every judged check held: yes

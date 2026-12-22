@@ -1,0 +1,69 @@
+{
+  "stem": "bwv226.2",
+  "wir_path": "C:/s/MS/tools/dcml/when_in_rome\\Corpus\\Early_Choral\\Bach,_Johann_Sebastian\\Chorales\\069\\analysis.txt",
+  "n_wir_regions": 112,
+  "wir_global_keys": [
+    "G"
+  ],
+  "committed_offset_at_this_tree": 0,
+  "transpose_frac": 0.7,
+  "by_preset": {
+    "Baroque": {
+      "ours_path": "C:\\s\\MS\\tools\\corpus\\baroque\\bwv226.2.ours.json",
+      "n_ours_regions": 78,
+      "is_transposed": true,
+      "modal_offset": 3,
+      "coverage_frac": 0.792,
+      "n_aligned_regions": 77,
+      "offset_histogram": {
+        "0": 2,
+        "3": 61,
+        "4": 2,
+        "5": 1,
+        "7": 1,
+        "8": 6,
+        "9": 1,
+        "10": 2,
+        "11": 1
+      }
+    },
+    "Jazz": {
+      "ours_path": "C:\\s\\MS\\tools\\corpus\\jazz\\bwv226.2.ours.json",
+      "n_ours_regions": 78,
+      "is_transposed": true,
+      "modal_offset": 3,
+      "coverage_frac": 0.792,
+      "n_aligned_regions": 77,
+      "offset_histogram": {
+        "0": 2,
+        "3": 61,
+        "4": 2,
+        "5": 1,
+        "7": 1,
+        "8": 6,
+        "9": 1,
+        "10": 2,
+        "11": 1
+      }
+    },
+    "Default": {
+      "ours_path": "C:\\s\\MS\\tools\\corpus\\default\\bwv226.2.ours.json",
+      "n_ours_regions": 78,
+      "is_transposed": true,
+      "modal_offset": 3,
+      "coverage_frac": 0.792,
+      "n_aligned_regions": 77,
+      "offset_histogram": {
+        "0": 2,
+        "3": 61,
+        "4": 2,
+        "5": 1,
+        "7": 1,
+        "8": 6,
+        "9": 1,
+        "10": 2,
+        "11": 1
+      }
+    }
+  }
+}
