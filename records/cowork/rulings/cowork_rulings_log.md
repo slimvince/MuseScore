@@ -4626,3 +4626,43 @@ judged check held; our analysis unchanged (17,644 `.ours.json` hashes equal).
    the layer 3 key report says when it skips a chorale (#12).
 
 **What follows:** run 5, the commit run. Group 1 of 5's alignment repair is then done.
+
+## 2026-12-22, 17:28: run 6's held fixes and the gate's three measurement questions
+
+**The question.** The surface `records/cowork/fix_plan/surface_run6_rulings_2026_12_22.md` (three fresh readers, then
+two corrections readers), from run 6's report (`ff475d1b45`) and N's measurements D1 to D3.
+
+**The ruling (Vincent, project chat: "All as recommended").**
+1. **Q1 (a):** the re-baseline for K1-3 (When in Rome Neapolitan read), K1-4 (applied chains rooted through the whole
+   chain), K2-5's spelling equivalence and K8-6 (the a8 title line) is ratified on these stacked figures: root
+   agreement +0.0208 points [0.0000, +0.0439], Roman numerals +0.0178 [+0.0029, +0.0382], local key −0.0149, bucket
+   exact +46,080 ticks [+35,040, +57,360], hard-stop duration 1,009,320 → 1,007,640, root-failing runs +3 / −6. The
+   next run commits the four fixes with a snapshot of the outgoing reference and the re-baseline, only if the
+   protocol's checks hold and its figures equal these; otherwise it stops and comes back.
+2. **Q2 (a):** the #23 gap declared at 06:29 (Q4 (b)) is widened to K4's four differences (calibration maps' gap
+   direction sign, fit ledgers' provenance, the audit's default rule list, theta_fit's loader skips) and to the L3
+   calibration label moving from the home key to the local key (Q3 (a)); bounded to the committed fit-time records,
+   retired at group 3's refit.
+3. **Q3 (a):** as M-S5 says, the home-key column reads "not covered" on When in Rome files; the local-key column stays.
+   This withdraws on these files block (A)'s rule that key agreement is reported against both keys (OI-143); block (A)
+   is rewritten before the change.
+4. **Q4 (a′):** the design's five counting conventions (C1 to C5, M-S11, M-S16, M-S17) in the gate and every grading
+   tool, replacing OI-33 and OI-155. Annotated silent time where our analysis publishes nothing (40,320 ticks today) is
+   charged to root and Roman-numeral agreement but classed (a), so the hard stop does not count it; block (B)'s class
+   (a) is extended to silent time and blocks (A) and (B) are rewritten before the change. C2 changes the graded time,
+   so its commit is judged by block (A)'s grader-change protocol.
+5. **Q5 (b):** the R10-b non-increase stop stays, as a regression test on the gate's fixed chorales; M-S18 and M-S21
+   apply in full to every claim and finding (defects and direction declared beforehand, a move counts only where its
+   paired interval excludes zero, a fall in any other figure beyond its uncertainty reported). A named departure from
+   M-S21 (b) and #24 for the stop only.
+6. **Part B, no objection:** K2-5 split, its exact-only part committed after its own proof, compare_rn's figure labeled
+   "whole label (exact)" until the gate's column is re-measured in the design's form; K1-3's checks hold under "any
+   other move explained" and the checking tool gains the causes "a label now read" and "a root changed at an unchanged
+   place"; K7-5 re-made to import from `run_bach_preset`; stale side records regenerated with their completing runs
+   (calibration maps at group 3); `BUILD_AND_TEST.md` corrected; register rows as proposed plus H-7.2-5 (unvalidated
+   class (a)/(b) proxy) and the OI-33 drift; the next run carries the held-back C++ work and the performance group's
+   later remedies.
+
+**What follows.** Two re-baselines, each brought to Vincent: first Q1's four fixes; then, in a later run, Q3 (a),
+Q4 (a′), Q5 (b)'s intervals and the gate's Roman-numeral column in M-S24's form, measured together and ratified
+before anything is committed.

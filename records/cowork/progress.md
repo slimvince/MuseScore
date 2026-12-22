@@ -88,14 +88,18 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5):** runs 1 to 5 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`);
-   the When in Rome alignment repair committed and re-baselined (ruled 2026-12-22 13:18; OI-390 resolved; OI-405, the
-   ten left out; OI-408, the analysis-side split bar, group 3). Run 6: `records/cc/instructions/
-   cc_instruction_fix_plan_run6_2026_12_22.md` with `records/cowork/fix_plan/run6_worklist_2026_12_22.csv` (group 1's
-   remaining 402 lines in nine pieces, group 2's remedies 2, 4, 5 and a design of 3; the three gate questions
-   measured, not decided). Then Cowork puts the held patches and the three questions to the user as one surface.
+2. **The fix plan (phase 5 of 5):** runs 1 to 6 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
+   Run 6's held fixes and the three gate questions were ruled 2026-12-22 17:28 (all as recommended; surface
+   `records/cowork/fix_plan/surface_run6_rulings_2026_12_22.md`): the first re-baseline (K1-3, K1-4, K2-5's spelling,
+   K8-6) on run 6's stacked figures; the #23 gap widened (OI-422); the home key "not covered" on When in Rome files,
+   the design's counting with silence classed (a), and today's stop kept with the design's intervals: these three are
+   the second re-baseline, after Cowork rewrites blocks (A) and (B). Run 7:
+   `records/cc/instructions/cc_instruction_fix_plan_run7_2026_12_22.md` with
+   `records/cowork/fix_plan/run7_worklist_2026_12_22.csv` (the first re-baseline, run 6's follow-ups, 118 held lines,
+   the C++ lines, the performance remedies 2 to 5). Then Cowork checks its report and writes the second re-baseline's
+   block rewrite and run.
 
 ## Who does what
 
-1. **Now:** the user pastes run 6 to Claude Code (Opus). Then Cowork checks its report
-   (`records/cc/reports/cc_report_fix_plan_run6_2026_12_22.md`) and writes one decision surface for the user.
+1. **Now:** the user pastes run 7 to Claude Code (Opus). Then Cowork checks its report
+   (`records/cc/reports/cc_report_fix_plan_run7_2026_12_22.md`).
