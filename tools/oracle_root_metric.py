@@ -5,10 +5,19 @@ READ-ONLY MEASUREMENT TOOL. It only *reads* validated per-preset corpora and *em
 case-identity sets — exactly like ``characterise_bir_false.py``. It touches no
 production / analyzer / scoring / gate code and changes no threshold.
 
-North star (the project rule): best = CORRECT vs the DCML/music21 oracle, not the BIR
-gate. This tool measures that directly, at the oracle's native per-event grid, and reports
-the decomposition **tiers separately** (no premature collapse) so effort is steered onto
-genuine error, not convention boundaries.
+The ground truth is the published human annotation (When in Rome / DCML) and nothing else;
+music21's output is an algorithmic analysis, never ground truth (M-S1). Every set this tool
+publishes is conditioned on music21: an event is CHARGED only where music21 agrees with the
+annotation against ours, so the charged count is a LOWER BOUND on our disagreement with the human
+annotation (the events where music21 also differs from the annotation are left out), never a
+count of "genuine" error. The tool works at the annotation's per-event grid and reports the
+decomposition **tiers separately** (no premature collapse).
+
+What else is conditioned on music21, held for the second re-baseline (the user's rulings of
+2026-12-22, 17:28, Q3 and Q4; fix plan run 7, F-7.13-2, F-7.17-3): `n_correct` counts only events where ours, music21 and the annotation
+all agree; an event is scoreable only where music21 names a root; a stem with no .music21.json is
+left out; and music21's key (one global key per piece, music21_batch.py) arbitrates the KEY-HARD /
+KEY-TONICIZATION / AMBIGUOUS split below.
 
 It is the first committed tooling in the metric arc. It consolidates two throwaway
 diagnostics — ``cc_round3_measure.py`` (the per-event charged/floor separation) and
@@ -32,16 +41,17 @@ PREDICATE (per event, bass-decoupled, pc-typed — reused verbatim)
   flagged residual, never silently charged).
 
 THE TWO TOP-LEVEL BUCKETS (clean by construction — no event is ever both)
-  CHARGED = {three_way_classify == 'music21_dcml_agree'}  (m21 == dcml != ours) — genuine
-            oracle-root error. A charge requires m21 == dcml.
-  FLOOR   = {events where m21 and dcml are both present and m21 != dcml} — the genuine
-            same-event oracle dispute / symmetric-dim7. A floor requires m21 != dcml.
+  CHARGED = {three_way_classify == 'music21_dcml_agree'}  (m21 == dcml != ours) — our root
+            differs from the annotation's where music21 agrees with the annotation: a lower
+            bound on disagreement with the human annotation (M-S1). A charge requires
+            m21 == dcml.
+  FLOOR   = {events where m21 and dcml are both present and m21 != dcml} — music21 and the
+            annotation disagree at the event (whatever ours is). A floor requires m21 != dcml.
   CHARGED and FLOOR are NEVER summed.
 
 THE 5 CHARGED SUB-TIERS (each charged event lands in exactly one)
-  KEY-HARD          our key != DCML-local key, AND music21 corroborates DCML (m21 key ==
-                    DCML key) — our key differs from BOTH oracles → genuine key-detection
-                    error.
+  KEY-HARD          our key != DCML-local key, AND music21's key equals the DCML key — our
+                    key differs from the annotation's and from music21's.
   KEY-TONICIZATION  our key != DCML-local key, but music21 disputes DCML's local key
                     (m21 key != DCML key) — the local-vs-global tonicization-labeling grain;
                     reported SEPARATELY (it is partly convention, never folded into KEY-HARD).
@@ -387,10 +397,12 @@ def format_report(res: dict) -> str:
     L.append(f" {res['preset']}  (git {res['git_hash']})  "
              f"{res['scores']} scores, {res['wir_coverage']} with WiR coverage")
     L.append("=" * 86)
-    L.append(f"  scoreable events : {res['n_scoreable']:>6}   "
-             f"correct: {res['n_correct']:>6}")
+    # music21's analysis is never ground truth (M-S1): each line names what it is conditioned on.
+    L.append(f"  events where music21 and the annotation both name a root : {res['n_scoreable']:>6}   "
+             f"ours = music21 = annotation: {res['n_correct']:>6}")
     L.append("")
-    L.append(f"  CHARGED (genuine oracle-root error)  set-identity={cset}   "
+    L.append(f"  CHARGED (ours != annotation == music21; a lower bound on disagreement with the "
+             f"human annotation)  set-identity={cset}   "
              f"per-record={rec}   (co-tick +{rec - cset})")
     L.append(f"    {'tier':<18} {'records':>8} {'%charged':>9}   {'identities':>10}")
     L.append("    " + "-" * 52)
@@ -409,12 +421,12 @@ def format_report(res: dict) -> str:
     L.append(f"    {'(tier sum)':<18} {tier_sum:>8}   "
              f"{'OK' if tier_sum == rec else 'MISMATCH!'}")
     L.append("")
-    L.append(f"  FLOOR (same-event oracle dispute m21!=dcml)  set-identity={fset}   "
+    L.append(f"  FLOOR (music21 and the annotation disagree, m21!=dcml)  set-identity={fset}   "
              f"per-record={res['floor_dcml_ours_agree'] + res['floor_all_differ']}")
     L.append(f"    dcml_ours_agree (we side with DCML): {res['floor_dcml_ours_agree']}")
     L.append(f"    all_differ (three-way dispute)     : {res['floor_all_differ']}")
     L.append("")
-    L.append(f"  FLAGGED residual (oracle pair concurs, our root ABSENT — NOT charged): "
+    L.append(f"  FLAGGED residual (music21 and the annotation agree, our root ABSENT — NOT charged): "
              f"{res['absent_our_residual']}")
     return "\n".join(L)
 
