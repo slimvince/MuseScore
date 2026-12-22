@@ -183,8 +183,9 @@ class TestGridEdgeCases(unittest.TestCase):
     def test_zero_length_region_contributes_no_boundary(self):
         # A zero-length ours region (start==end) adds no boundary and does not
         # crash or double-count.  Result must match the clean coarse fixture.
+        # tick 480 is beat 2.0 at the fixture's 480 ticks per beat (as _ours_fine writes it)
         ours = _ours_coarse() + [R(0, "I", start=480, end=480, dur=0.0,
-                                   measure=1, beat=1.5)]
+                                   measure=1, beat=2.0)]
         gs = crn.grid_score_regions(ours, _dcml_three())
         self.assertEqual(gs.scored_dur, 1920)
         self.assertEqual(gs.bucket_dur["exact"], 1440)

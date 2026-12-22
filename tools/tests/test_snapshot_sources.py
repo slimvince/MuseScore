@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -49,6 +50,18 @@ class SnapshotSourcesManifest(unittest.TestCase):
         m = _load_manifest()
         self.assertEqual(len(m.get("snapshot_sources", [])), 11,
                          "manifest must pin exactly the 11 kCorpus snapshot sources")
+
+    def test_manifest_pins_exactly_the_kcorpus_entries(self):
+        """The manifest's sources are read against kCorpus[] in pipeline_snapshot_tests.cpp
+        itself (id and path of every entry), not against a hand-copied count, so a source added
+        to or removed from kCorpus without the manifest fails here (pass 2's H-7.17-20)."""
+        cpp = (_ROOT / "src" / "notation" / "tests" / "pipeline_snapshot_tests"
+               / "pipeline_snapshot_tests.cpp").read_text(encoding="utf-8")
+        body = cpp.split("constexpr CorpusEntry kCorpus[] = {", 1)[1].split("\n};", 1)[0]
+        kcorpus = sorted(re.findall(r'\{\s*"([^"]+)",\s*"([^"]+)",', body))
+        self.assertTrue(kcorpus, "could not parse kCorpus[] in pipeline_snapshot_tests.cpp")
+        pinned = sorted((s["id"], s["path"]) for s in _load_manifest()["snapshot_sources"])
+        self.assertEqual(pinned, kcorpus)
 
     def test_eleven_snapshot_sources_match_manifest(self):
         if not _DCML.exists():

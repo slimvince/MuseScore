@@ -3,18 +3,22 @@
 test_cross_language_constants.py — the guard on every Python constant that VALUE-COPIES a C++ one.
 
 OI-132(b) / DT-3. Two measurement instruments hold a number that is really the production C++
-value, restated in Python because a C++ constant cannot be imported:
+value, restated in Python as a value copy:
 
   tools/analyze_inversion_errors.INVERSION_SUSPICION_MARGIN  copies the production default of
       the preference `inversionSuspicionMargin`  (src/composing/analysis/types/analysistypes.h)
   tools/music21_batch.TICKS_PER_QUARTER                      copies MuseScore's
       `Constants::DIVISION`                     (src/engraving/types/constants.h)
 
-Neither can be single-sourced, so the only thing that can keep them honest is a test that reads
-the producer. These tests PARSE the C++ declaration and assert the Python copy equals it — the
-same producer-parsing pattern the OI-155 mode-vocabulary test and the OI-135 sync test use. A
-change to either C++ value now turns this red instead of silently mis-attributing every inversion
-blocker (the margin) or mis-scaling every music21 alignment (the tick grid).
+A C++ constant cannot be imported, but it can be read: this file reads both values from the C++
+source at run time (below), and tools/producer_key_modes.py reads the producer's key-mode
+vocabulary from C++ source for every consumer. So the two copies COULD be single-sourced the same
+way — by their own modules (tools/analyze_inversion_errors.py, tools/music21_batch.py), not here
+(fix plan run 6, pass 2's H-7.16-1). While they remain copies, this test is what keeps them
+honest: it PARSES the C++ declaration and asserts the Python copy equals it — the same
+producer-parsing pattern the OI-155 mode-vocabulary test and the OI-135 sync test use. A change
+to either C++ value turns this red instead of silently mis-attributing every inversion blocker
+(the margin) or mis-scaling every music21 alignment (the tick grid).
 
 The tests assert AGREEMENT, not a particular number: if the production value legitimately moves,
 the fix is to move the Python copy with it in the same commit — which is exactly the sync this
