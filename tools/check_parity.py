@@ -15,8 +15,8 @@ the two paths agree on region boundaries and harmonic identity.
 from __future__ import annotations
 
 import argparse
+import io
 import json
-import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -25,7 +25,11 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import run_bach_preset as rbp  # noqa: E402  (_find_batch_analyze: the one executable search)
+import run_bach_preset as rbp  # noqa: E402  (the one executable search and launcher)
+
+# How long one --dump-regions run may take before it is stopped, in seconds: this tool's own
+# allowance, the value its former direct launch used (derivation not recorded).
+BATCH_ANALYZE_TIMEOUT_S = 180
 
 # The start-tick difference within which two regions count as a tolerant match: the one value
 # both compare_regions' default and the --tick-tolerance default read.
@@ -92,27 +96,17 @@ def _run_batch_analyze(
     preset_name: str,
     dump_mode: str,
 ) -> dict:
-    command = [
-        str(executable),
-        str(score_path),
-        str(output_path),
-        "--preset",
-        preset_name,
-        "--dump-regions",
-        dump_mode,
-    ]
-    result = subprocess.run(
-        command,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-        text=True,
-        cwd=str(REPO_ROOT),
-        timeout=180,
-    )
-    if result.returncode != 0:
-        stderr = result.stderr.strip()
+    """Run batch_analyze --dump-regions <dump_mode> through run_bach_preset's launcher (Git Bash
+    on Windows, the offscreen Qt platform; one launch, not a copy: #6, pass 2's H-7.8-18) and
+    load what it wrote. That this launch writes the same bytes, for all three modes, as the
+    direct launch it replaced was measured in fix plan run 7 (piece L)."""
+    stderr = io.StringIO()
+    ok = rbp._run_batch_analyze(executable, score_path, output_path, preset_name,
+                                diag_fh=stderr, extra_args=f"--dump-regions {dump_mode}",
+                                timeout=BATCH_ANALYZE_TIMEOUT_S)
+    if not ok:
         raise RuntimeError(
-            f"batch_analyze failed for mode '{dump_mode}' with exit code {result.returncode}: {stderr}"
+            f"batch_analyze failed for mode '{dump_mode}': {stderr.getvalue().strip()}"
         )
 
     if not output_path.exists():

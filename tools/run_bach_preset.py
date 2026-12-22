@@ -342,10 +342,13 @@ def _qt_subprocess_env():
     return env
 
 
-def _run_batch_analyze(exe, xml_path, out_path, preset, diag_fh=None, extra_args=""):
+def _run_batch_analyze(exe, xml_path, out_path, preset, diag_fh=None, extra_args="",
+                       timeout=120):
     # extra_args: extra batch_analyze flags appended verbatim (Stage 4b-i:
     # "--ignore-declared-mode" for the mode-absent measurement floor). Empty by
     # default → byte-identical to the historical invocation.
+    # timeout: seconds one run may take before it is stopped; 120 unless the caller passes its
+    # own allowance (check_parity does, H-7.8-18). Derivation of 120 not recorded.
     extra = f" {extra_args}" if extra_args else ""
     run_env = _qt_subprocess_env()
     try:
@@ -357,7 +360,7 @@ def _run_batch_analyze(exe, xml_path, out_path, preset, diag_fh=None, extra_args
                        f' "{_to_win_path(out_path)}" --preset {preset}{extra}')
                 r = subprocess.run([str(bash), '-c', cmd],
                                    stdout=subprocess.DEVNULL,
-                                   stderr=subprocess.PIPE, timeout=120, env=run_env)
+                                   stderr=subprocess.PIPE, timeout=timeout, env=run_env)
                 if diag_fh is not None and r.stderr:
                     diag_fh.write(r.stderr.decode('utf-8', 'replace'))
                     diag_fh.flush()
@@ -371,7 +374,7 @@ def _run_batch_analyze(exe, xml_path, out_path, preset, diag_fh=None, extra_args
             native_cmd += extra_args.split()
         r = subprocess.run(native_cmd,
                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-                           timeout=120, env=run_env)
+                           timeout=timeout, env=run_env)
         if diag_fh is not None and r.stderr:
             diag_fh.write(r.stderr.decode('utf-8', 'replace'))
             diag_fh.flush()
