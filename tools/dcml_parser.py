@@ -613,9 +613,9 @@ def _split_rntxt_applied(numeral: str) -> tuple[str, str]:
     a bare Roman-numeral degree; otherwise the slash belongs to a figured-bass
     inversion ('V6/5' -> ('V6/5', '')) or the half-dim sigil ('vii/o7' ->
     ('vii/o7', '')).  'V/vi' -> ('V', 'vi'); 'V6/5/iv' -> ('V6/5', 'iv');
-    'vii/o7/V' -> ('vii/o7', 'V').  Multi-level tonicization ('V/V/V') resolves
-    only the last level ('V/V', 'V'), matching the TSV single-level relativeroot
-    behavior.
+    'vii/o7/V' -> ('vii/o7', 'V').  It peels ONE level ('V/V/V' -> ('V/V', 'V'));
+    the reader roots a label through the whole chain with
+    _split_rntxt_applied_chain, which peels them all.
     """
     if '/' not in numeral:
         return numeral, ''
@@ -623,6 +623,23 @@ def _split_rntxt_applied(numeral: str) -> tuple[str, str]:
     if _RNTXT_TARGET_RE.match(tail):
         return head, tail
     return numeral, ''
+
+
+def _split_rntxt_applied_chain(numeral: str) -> tuple[str, str]:
+    """Split a WiR rntxt numeral into (base chord, its whole applied chain), peeling every trailing
+    target level with _split_rntxt_applied: 'V6/5/V/III' -> ('V6/5', 'V/III'); 'V/vi' ->
+    ('V', 'vi'); 'V6/5' -> ('V6/5', ''). The chain is in RomanText's reading order and is resolved
+    by _resolve_dcml_key right to left (F-7.11-9). tools/joint_estimator/normalize.py's
+    _peel_applied repeats this loop (#6; outside this run's files)."""
+    targets: list = []
+    cur = numeral
+    while True:
+        prim, tgt = _split_rntxt_applied(cur)
+        if not tgt:
+            break
+        targets.append(tgt)
+        cur = prim
+    return cur, '/'.join(reversed(targets))
 
 
 def _rntxt_reading(tok: str) -> Optional[str]:
@@ -649,8 +666,9 @@ def _rntxt_region(measure_number: int, beat: float, global_key: str, key: str, t
     # 'V/vi' in B-flat was rooted F instead of the true D (877/880
     # applied rntxt rows mis-rooted, 0.3% oracle agreement).
     # The RomanText rooting convention (music21's case rule), unchanged by
-    # fix plan run 1, M1.
-    primary, target = _split_rntxt_applied(reading)
+    # fix plan run 1, M1. A chain ('V/V/III') is resolved through every level
+    # (F-7.11-9; music21's RomanNumeral reads it the same way).
+    primary, target = _split_rntxt_applied_chain(reading)
     effective_key = (_resolve_dcml_key(target, key, convention=CONVENTION_ROMANTEXT)
                      if target else key)
     root_pc = _compute_root_pc(primary, effective_key, convention=CONVENTION_ROMANTEXT)
