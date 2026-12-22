@@ -58,10 +58,14 @@ import compare_analyses as cmp         # noqa: E402
 import compare_rn as crn               # noqa: E402
 import dcml_parser as dcml             # noqa: E402
 import producer_key_modes as pkm       # noqa: E402  (the producer's emitted mode vocabulary)
+import a8_rebaseline_measure as a8     # noqa: E402  (PRESETS: the gate's three presets)
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 WIR_DIR = _REPO_ROOT / "tools" / "dcml" / "when_in_rome"
-PRESETS = ["Baroque", "Jazz", "Default"]
+# The gate's presets (a8_rebaseline_measure.PRESETS, its corpus folder names), under the names
+# batch_analyze's --preset takes (run_bach_preset.PRESET_CHOICES): one list, not a copy (#6).
+PRESETS = [p.capitalize() for p in a8.PRESETS]
+assert set(PRESETS) <= set(rbp.PRESET_CHOICES), PRESETS
 
 # The coupled-minority bar (a): the D-L3a sequence-margin abstention threshold
 # (keymodesequence.h uncertainThreshold, default 1.0). CLAUDE.md-verified at source;
@@ -208,6 +212,13 @@ def _collect_one(args_tuple):
     return (stem, rows, "OK")
 
 
+def _instrument(exe) -> dict:
+    """The batch_analyze file this run executes: its resolved path, size and sha256
+    (run_bach_preset._file_fingerprint, the one file identity the corpus manifests use)."""
+    p = Path(exe).resolve()
+    return {"path": str(p), **rbp._file_fingerprint(p)}
+
+
 def _classify_flip(argmax_root, alt_root, dcml_root):
     """A root-changing flip (argmax != alt, both defined) vs the DCML root:
        corr = alt agrees, argmax did not; harm = argmax agreed, alt does not;
@@ -230,10 +241,15 @@ def _summarize(all_rows):
     n_flip = 0                 # >=1 carried alt with a DIFFERENT committed root
     n_flip_coupled = 0
     n_coupled = 0
-    # benefit — per-region TOP-alternative flip (the key the beam most likely surfaces:
-    # the highest-keyConf carried alt that flips), scored only where the DCML root is known
+    # benefit — per-region TOP-alternative flip: the carried alt that flips with the highest
+    # keyConf, scored only where the DCML root is known. keyConf is zero on almost every carried
+    # alternative (the alt_keyconf_populated block below), and max() then returns the FIRST
+    # flipping alternative in the order batch_analyze lists them; nothing establishes that order
+    # as the key the beam would surface. So the count of regions whose top alternative a
+    # nonzero, unique-highest keyConf decided is published beside it (H-7.12-14).
     top_flip = Counter()       # corr/harm/neutral over regions whose top flipping alt is defined
     top_flip_coupled = Counter()
+    top_by_keyconf = 0         # regions whose top flipping alt a nonzero, unique-highest keyConf chose
     # benefit — per-flip (region,alt) pairs (the raw flip surface)
     pair_flip = Counter()
     # benefit — optimistic ANY-alt bound + harm exposure (over DCML-known regions)
@@ -294,8 +310,11 @@ def _summarize(all_rows):
                     corr_available += 1
                 if am == dcml_root and any_away:
                     harm_exposed += 1
-                # top-keyConf flipping alt
+                # top-keyConf flipping alt (the first in list order among equal keyConf)
                 top = max(flips, key=lambda a: a.get("keyConf", 0.0))
+                top_kc = top.get("keyConf", 0.0)
+                if top_kc > 0.0 and sum(1 for a in flips if a.get("keyConf", 0.0) == top_kc) == 1:
+                    top_by_keyconf += 1
                 v = _classify_flip(am, top["root"], dcml_root)
                 top_flip[v] += 1
                 if coupled:
@@ -392,6 +411,9 @@ def _summarize(all_rows):
             **dict(top_flip),
             "net_corr_minus_harm": _net(top_flip),
             "n": sum(top_flip.values()),
+            # of n, the regions whose top alternative a nonzero, unique-highest keyConf decided;
+            # the rest took the first flipping alternative in list order
+            "n_top_decided_by_keyconf": top_by_keyconf,
         },
         "benefit_top_alt_flip_coupled": {
             **dict(top_flip_coupled),
@@ -499,6 +521,9 @@ def main():
 
     report = {
         "git_hash": rbp._get_git_hash(),
+        # git_hash is the repository's HEAD when this runs, not the build of the executable that
+        # produced the counts; the executable itself is identified here (#16; H-7.12-18).
+        "batch_analyze": _instrument(exe),
         "corpus_git_hash": None,
         "key_uncertain_bar": KEY_UNCERTAIN_BAR,
         "n_scores": len(xml_files),

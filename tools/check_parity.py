@@ -24,6 +24,12 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import run_bach_preset as rbp  # noqa: E402  (_find_batch_analyze: the one executable search)
+
+# The start-tick difference within which two regions count as a tolerant match: the one value
+# both compare_regions' default and the --tick-tolerance default read.
+DEFAULT_TICK_TOLERANCE = 240
 
 
 @dataclass(frozen=True)
@@ -50,21 +56,10 @@ class MatchResult:
 
 
 def _find_batch_analyze(hint: str | None) -> Path | None:
-    candidates: list[Path] = []
-    if hint:
-        candidates.append(Path(hint))
-
-    candidates.extend([
-        REPO_ROOT / "ninja_build_rel" / "batch_analyze.exe",
-        REPO_ROOT / "ninja_build" / "batch_analyze.exe",
-        REPO_ROOT / "ninja_build_rel" / "batch_analyze",
-        REPO_ROOT / "ninja_build" / "batch_analyze",
-    ])
-
-    for candidate in candidates:
-        if candidate.exists():
-            return candidate.resolve()
-    return None
+    """run_bach_preset's search (the hint, then the four repository build folders), resolved
+    because the executable is run with the repository root as its working directory."""
+    found = rbp._find_batch_analyze(hint)
+    return found.resolve() if found is not None else None
 
 
 def _parse_measure_range(spec: str) -> MeasureRange:
@@ -164,7 +159,7 @@ def _best_notation_index(batch_region: dict, notation_regions: list[dict], unuse
 def compare_regions(
     batch_regions: list[dict],
     notation_regions: list[dict],
-    tick_tolerance: int = 240,
+    tick_tolerance: int = DEFAULT_TICK_TOLERANCE,
 ) -> tuple[list[MatchResult], list[int]]:
     results: list[MatchResult] = []
     unused_notation_indices = set(range(len(notation_regions)))
@@ -418,8 +413,9 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--tick-tolerance",
         type=int,
-        default=240,
-        help="Maximum start-tick difference considered a tolerant match (default: 240)",
+        default=DEFAULT_TICK_TOLERANCE,
+        help="Maximum start-tick difference considered a tolerant match "
+             f"(default: {DEFAULT_TICK_TOLERANCE})",
     )
     parser.add_argument(
         "--focus-measures",

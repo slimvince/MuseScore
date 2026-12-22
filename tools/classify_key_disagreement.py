@@ -93,11 +93,15 @@ import compare_analyses as cmp         # noqa: E402
 import compare_rn as crn               # noqa: E402
 import dcml_parser as dcml             # noqa: E402
 import measure_joint_probe as mjp      # noqa: E402  (reuse _key_ident; #6)
+import a8_rebaseline_measure as a8     # noqa: E402  (PRESETS: the gate's presets and corpus folders)
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 WIR_DIR = _REPO_ROOT / "tools" / "dcml" / "when_in_rome"
-PRESETS = ["Baroque", "Jazz", "Default"]
-PRESET_DIR = {"Baroque": "baroque", "Jazz": "jazz", "Default": "default"}
+# The gate's presets: a8_rebaseline_measure.PRESETS holds their corpus folder names (and keys
+# a8's summary.json by them); the --preset name batch_analyze takes is the capitalized form
+# (measure_joint_probe.PRESETS, derived the same way). One list, not a copy (#6).
+PRESET_DIR = {p.capitalize(): p for p in a8.PRESETS}
+PRESETS = list(PRESET_DIR)
 
 CAUSES = [
     "enharmonic",
@@ -170,18 +174,23 @@ def _piece_transposition(ours_regions, wir_regions):
 
 
 # ── per-piece measure length (ticks), for the segmentation-edge rule ──────────
+# The one fallback when a piece's measure length is under-determined: a 4/4 bar (four quarters
+# at dcml_parser.TICKS_PER_QUARTER = 480 ticks) — both cases below return it.
+FALLBACK_MEASURE_TICKS = 4 * dcml.TICKS_PER_QUARTER
+
+
 def _measure_ticks(ours_regions):
     """Median inter-measure tick gap: for each measureNumber take its first region's
     startTick, then the median positive gap between consecutive distinct measures.
     Bach chorales are 480 ticks/quarter -> 1920 (4/4) or 1440 (3/4). Falls back to
-    1920 if under-determined."""
+    FALLBACK_MEASURE_TICKS (1920) if under-determined."""
     first_tick = {}
     for r in ours_regions:
         mn = r.measure_number
         if mn not in first_tick or r.start_tick < first_tick[mn]:
             first_tick[mn] = r.start_tick
     if len(first_tick) < 2:
-        return 1920
+        return FALLBACK_MEASURE_TICKS
     items = sorted(first_tick.items())
     gaps = []
     for (m0, t0), (m1, t1) in zip(items, items[1:]):
@@ -189,7 +198,7 @@ def _measure_ticks(ours_regions):
         if dm > 0 and t1 > t0:
             gaps.append((t1 - t0) / dm)
     if not gaps:
-        return 1920
+        return FALLBACK_MEASURE_TICKS
     return statistics.median(gaps)
 
 
@@ -663,8 +672,12 @@ def _summarize(preset, results, a8_ref):
     recon["classified_eq_failing_global"] = (sum(cause_dur_g.values()) == failing_mass)
     recon["classified_eq_failing_local"] = (sum(cause_dur_l.values()) == failing_mass)
 
+    def cshare(d, denom):
+        return round(100.0 * d / denom, 2) if denom else 0.0
+
     def share(d):
-        return round(100.0 * d / failing_mass, 2) if failing_mass else 0.0
+        # the share of the failing mass: the one percentage rule, cshare (#6)
+        return cshare(d, failing_mass)
 
     def table(cd, cn):
         return {c: {"dur": cd.get(c, 0), "n": cn.get(c, 0),
@@ -675,9 +688,6 @@ def _summarize(preset, results, a8_ref):
                 "dur_total": x["dur_tot"], "dur_lt_present": x["dur_pres"],
                 "lt_present_frac_dur": round(x["dur_pres"] / x["dur_tot"], 4) if x["dur_tot"] else None,
                 "lt_present_frac_n": round(x["n_pres"] / x["n_tot"], 4) if x["n_tot"] else None}
-
-    def cshare(d, denom):
-        return round(100.0 * d / denom, 2) if denom else 0.0
 
     clean_table = {c: {"dur": clean_cause_dur_l.get(c, 0), "n": clean_cause_n_l.get(c, 0),
                        "share_of_clean_failing_pct": cshare(clean_cause_dur_l.get(c, 0), clean_failing_mass)}
