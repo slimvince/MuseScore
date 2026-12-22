@@ -296,8 +296,16 @@ def main():
         # OI-140 — WiR COVERAGE reconcile: a systematic WiR-parse breakage in the candidate
         # would drop pieces -> LOWER the class-(b) duration -> silently PASS the non-increase
         # hard stop. Reconcile the candidate's wir_covered against the committed reference; a
-        # SHRINK fails the diff loudly (the automated gate the mandatory explained run-diff alone
-        # did not enforce).
+        # SHRINK of the COUNT fails the diff loudly (the automated gate the mandatory explained
+        # run-diff alone did not enforce).
+        # What this reconcile does NOT catch (the false-negative paths, #17(e)):
+        #   (i)  it compares counts only: a candidate that loses some covered pieces and gains as
+        #        many others keeps the count, passes, and can still lower the class-(b) total;
+        #   (ii) it is skipped when either side records no count (a reference that predates the
+        #        coverage block, or a candidate summary that predates OI-140).
+        # Path (i) is NAMED below (informational, never a FAIL) when both sides record the per-stem
+        # score map, whose keys are exactly the covered stems (a8 writes one entry per covered
+        # stem); path (ii) is printed as NOT RECONCILED instead of OK. Neither changes the verdict.
         cand_cov, cand_pf, cand_pf_stems = cand_coverage(cand_summary, preset)
         ref_cov = ref_coverage(manifest, preset)
         cov_ok = True
@@ -307,8 +315,24 @@ def main():
         print(f"=== {preset} ===")
         print(f"  runs: reference={len(ref_runs)} candidate={len(cand_runs)}  "
               f"(+{len(added)} / -{len(removed)})")
-        cov_tag = "OK" if cov_ok else "COVERAGE SHRUNK"
+        if ref_cov is None or cand_cov is None:
+            cov_tag = "NOT RECONCILED (a coverage count is missing; a dropped piece cannot be seen)"
+        else:
+            cov_tag = "OK" if cov_ok else "COVERAGE SHRUNK"
         print(f"  WiR COVERAGE: reference={ref_cov} candidate={cand_cov}  -> {cov_tag}")
+        cand_stem_map = score_hashes_from_summary(cand_summary, preset)
+        ref_stem_map = (ref_score_hashes(ref_dir, manifest, preset)
+                        if cand_stem_map is not None else None)
+        if cand_stem_map is not None and ref_stem_map is not None:
+            lost = sorted(set(ref_stem_map) - set(cand_stem_map))
+            gained = sorted(set(cand_stem_map) - set(ref_stem_map))
+            if lost:
+                print(f"  !! WiR COVERAGE: {len(lost)} stem(s) covered by the reference are not "
+                      f"covered by the candidate (informational; the count check above does not "
+                      f"see a swap): {', '.join(lost)}")
+            if gained:
+                print(f"  !! WiR COVERAGE: {len(gained)} stem(s) covered by the candidate are not "
+                      f"covered by the reference (informational): {', '.join(gained)}")
         if cand_pf:
             print(f"  !! WiR PARSE FAILURE on {cand_pf} candidate stem(s): {cand_pf_stems}")
         if not cov_ok:
