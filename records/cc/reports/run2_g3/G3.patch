@@ -1,0 +1,5175 @@
+diff --git a/tools/a8_rebaseline_measure.py b/tools/a8_rebaseline_measure.py
+index 9b277ecbe9..aa32414b85 100644
+--- a/tools/a8_rebaseline_measure.py
++++ b/tools/a8_rebaseline_measure.py
+@@ -19,7 +19,8 @@ metric definition" basis). It imports and reuses verbatim:
+   - compare_analyses.three_way_classify (the legacy music21 root filter)
+   - compare_analyses.load_analysis / align_* (loading + the legacy region gate)
+   - characterise_bir_false.validate_corpus_dir (manifest / no-contamination check)
+-  - dcml_parser.find_wir_file / parse_rntxt_file (WiR reference)
++  - dcml_parser.find_wir_file / load_wir_regions (WiR reference; the loader places each label
++                                        from the stem's score, OI-390)
+ 
+ The driver re-runs the union-of-boundaries cell loop itself (so it can attach the KEY
+ respect and the music21 leg, which grid_score_regions does not compute) and ASSERTS its
+@@ -323,6 +324,12 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
+     # (ours_files sorted); the in-memory OI-142 transposition is separately pinned by the
+     # committed offsets file — this hashes the raw analysis.txt content per covered stem.
+     wir_source_hasher = hashlib.sha256()
++    # OI-390: the When-in-Rome label placement (dcml_parser.load_wir_regions) — stems placed from
++    # their score, stems left on the measure-anchor placement (with the reason), and the scores'
++    # identity.
++    wir_placed_from_score = 0
++    wir_not_placed = []
++    wir_score_hasher = hashlib.sha256()
+     m21_and_wir = 0
+ 
+     # aggregates
+@@ -386,8 +393,10 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
+             continue    # no human GT for this stem — a legitimate exclusion, not a failure
+         wir_regions = []
+         try:
+-            # THE shared WiR loading substrate (applies the OI-142 transposition correction).
+-            wir_regions = dcml.load_wir_regions(str(WIR_DIR), stem)
++            # THE shared WiR loading substrate (applies the OI-142 transposition correction and
++            # places each label from the stem's score, OI-390; the score is looked up in the
++            # corpus root this run reads, then in the loader's default folder).
++            wir_regions = dcml.load_wir_regions(str(WIR_DIR), stem, score_root=str(corpus_root))
+         except Exception as exc:
+             wir_parse_fail_stems.append((stem, f"{type(exc).__name__}: {exc}"))
+             continue
+@@ -403,6 +412,19 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
+         except OSError:
+             wir_bytes = b""
+         wir_source_hasher.update(stem.encode("utf-8") + b"\0" + hashlib.sha256(wir_bytes).digest())
++        # OI-390: how the labels were placed (from the score, or the measure-anchor placement
++        # for a stem with no usable score — named, never silent) and the identity of the score
++        # read (#16).
++        placement = dcml.wir_placement_status(str(WIR_DIR), stem, score_root=str(corpus_root))
++        if placement["placed"]:
++            wir_placed_from_score += 1
++        else:
++            wir_not_placed.append((stem, placement["reason"]))
++        try:
++            score_bytes = Path(placement["score"]).read_bytes() if placement["score"] else b""
++        except OSError:
++            score_bytes = b""
++        wir_score_hasher.update(stem.encode("utf-8") + b"\0" + hashlib.sha256(score_bytes).digest())
+         if m21_regions:
+             m21_and_wir += 1
+ 
+@@ -512,6 +534,10 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
+             # OI-124: identity of the WiR source content graded against (paired with the
+             # separately-pinned offsets file), so a foreign/drifted WiR clone is detectable.
+             "wir_source_sha256": wir_source_hasher.hexdigest(),
++            # OI-390: the label placement and the scores it read.
++            "wir_placed_from_score": wir_placed_from_score,
++            "wir_not_placed_stems": [{"stem": s, "reason": r} for s, r in wir_not_placed],
++            "wir_score_sha256": wir_score_hasher.hexdigest(),
+         },
+         "agg": {k: (dict(v) if isinstance(v, Counter) else v) for k, v in agg.items()},
+         "batch_gate_count": len(batch_cases),
+@@ -551,6 +577,13 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
+             print(f"[{preset}] !! {label} FAILURE on {len(stems)} stem(s):", file=sys.stderr)
+             for stem, reason in stems:
+                 print(f"    {stem}: {reason}", file=sys.stderr)
++    # OI-390: a stem whose labels are not placed from its score is graded on the old
++    # measure-anchor placement — named on every run.
++    if wir_not_placed:
++        print(f"[{preset}] {len(wir_not_placed)} stem(s) on the measure-anchor placement "
++              f"(no usable score):", file=sys.stderr)
++        for stem, reason in wir_not_placed:
++            print(f"    {stem}: {reason}", file=sys.stderr)
+ 
+     return result, a_runs, b_runs, batch_cases
+ 
+diff --git a/tools/compare_analyses.py b/tools/compare_analyses.py
+index fa3bb7b41d..47596d2d28 100644
+--- a/tools/compare_analyses.py
++++ b/tools/compare_analyses.py
+@@ -251,7 +251,8 @@ ALIGN_BEAT_DISTANCE_TOL = 0.5
+ 
+ # ── The LAST RESORT when a stem's measure length cannot be derived at all. See OI-125. ──
+ # _dcml_tick_for EXTRAPOLATES a ground-truth (measure, beat) onset that lies beyond the outermost
+-# measure our regions anchor (the rntxt/WiR path carries no abs_tick) — overwhelmingly the pickup
++# measure our regions anchor (a label with no abs_tick: since OI-390 only a When-in-Rome stem with
++# no usable score, or parse_rntxt_file used directly) — overwhelmingly the pickup
+ # (anacrusis) measure, which DCML numbers 0 while our regions start at measure 1, plus a few
+ # trailing measures our segmentation leaves unanchored. It used to hard-code 4/4 there, which is
+ # simply WRONG for any other meter — a 3/4 pickup at beat 3 would be placed a full beat early.
+@@ -640,10 +641,11 @@ def _dcml_time_spans(ours_regions: list[Region],
+     measure_starts = _build_measure_anchors(ours_regions, tpb)
+     piece_end = max(r.end_tick for r in ours_regions) if ours_regions else 0
+     # Prefer the exact absolute tick the TSV parser derived from the
+-    # `quarterbeats` column (audit P0/L4.1) — it is pickup-aware and needs no
+-    # measure-anchor reconstruction.  Fall back to the measure-anchor rebuild
+-    # for sources without abs_tick (the rntxt / When-in-Rome path, which has no
+-    # absolute-quarter column).
++    # `quarterbeats` column (audit P0/L4.1), or that dcml_parser.load_wir_regions
++    # placed from the stem's score (the When-in-Rome path, OI-390) — it is
++    # pickup-aware and needs no measure-anchor reconstruction.  Fall back to the
++    # measure-anchor rebuild for labels without abs_tick (parse_rntxt_file used
++    # directly, or a When-in-Rome stem with no usable score).
+     starts: list[Optional[int]] = [
+         dr.abs_tick if getattr(dr, 'abs_tick', None) is not None
+         else _dcml_tick_for(dr.measure_number, dr.beat, measure_starts, tpb)
+diff --git a/tools/dcml_parser.py b/tools/dcml_parser.py
+index 06fe04d356..9d2c529ea7 100644
+--- a/tools/dcml_parser.py
++++ b/tools/dcml_parser.py
+@@ -13,6 +13,9 @@ Usage:
+     from dcml_parser import parse_abc_harmonies_file, parse_rntxt_file, find_wir_file
+     regions = parse_abc_harmonies_file("path/to/bwv66.6.harmonies.tsv")  # DCML TSV
+     regions = parse_rntxt_file("path/to/analysis.txt")     # When in Rome rntxt
++    regions = load_wir_regions(wir_base, "bwv66.6")          # the graded When in Rome labels:
++                                                             # transposition-corrected, each placed
++                                                             # at its tick in the score (OI-390)
+ """
+ 
+ import csv
+@@ -42,10 +45,12 @@ class DcmlRegion:
+     root_pc: Optional[int]  # computed from numeral + local key, or None
+     # Absolute tick of the annotation onset, derived from the DCML
+     # `quarterbeats` column (round(Fraction(quarterbeats) * 480)).  Present on
+-    # the TSV path (parse_abc_harmonies_file); None on the rntxt path (When in
+-    # Rome has no absolute-quarter column — it stays on measure-anchored
+-    # reconstruction).  When present, the comparator aligns by this exact tick
+-    # instead of rebuilding ticks from measure_number+beat (audit P0/L4.1).
++    # the TSV path (parse_abc_harmonies_file).  On the rntxt path (When in Rome
++    # has no absolute-quarter column) parse_rntxt_file leaves it None and
++    # load_wir_regions sets it from the stem's score (OI-390; None for a stem
++    # with no usable score, which stays on measure-anchored reconstruction).
++    # When present, the comparator aligns by this exact tick instead of
++    # rebuilding ticks from measure_number+beat (audit P0/L4.1).
+     abs_tick: Optional[int] = None
+     # ── L6 oracle columns (additive; TSV path only) ──────────────────────────
+     # The DCML `cadence` and `phraseend` GT columns, carried verbatim when the
+@@ -737,16 +742,24 @@ def _transpose_region(r: DcmlRegion, offset: int) -> DcmlRegion:
+     )
+ 
+ 
+-def load_wir_regions(wir_base: str, stem: str) -> List[DcmlRegion]:
++def load_wir_regions(wir_base: str, stem: str,
++                     score_root: Optional[str] = None) -> List[DcmlRegion]:
+     """THE shared When-in-Rome ground-truth loading substrate.
+ 
+-    Resolve the analysis.txt for `stem`, parse it (parse_rntxt_file), and apply the committed
++    Resolve the analysis.txt for `stem`, parse it (parse_rntxt_file), apply the committed
+     OI-142 corpus-transposition correction so the 12 transposed editions grade against what OUR
+-    score actually contains — through this one path, no consumer-side special-casing. Every
+-    graded consumer (a8_rebaseline_measure, characterise_bir_false, measure_joint_probe,
+-    classify_key_disagreement) loads WiR through here so a corrected piece grades identically
+-    everywhere. Returns [] when the stem has no WiR reference. For a non-transposed stem the
+-    result is byte-identical to parse_rntxt_file(find_wir_file(...))."""
++    score actually contains, and place every label at its tick in the score (OI-390, OI-184's
++    pickup; the placement section below) — through this one path, no consumer-side
++    special-casing. Every graded consumer (a8_rebaseline_measure, characterise_bir_false,
++    measure_joint_probe, classify_key_disagreement, …) loads WiR through here so a corrected
++    piece grades identically everywhere. Returns [] when the stem has no WiR reference.
++
++    The placement sets each label's `abs_tick` only (never `measure_number` or `beat`, which
++    stay the annotation's own); the comparator already prefers `abs_tick`
++    (compare_analyses._dcml_time_spans). `score_root` is the folder searched first for the
++    stem's score (find_score_file; the default folder is searched after it). A stem with no
++    usable score keeps the measure-anchor placement of the comparator (abs_tick None, the
++    behavior before the repair) and is named by wir_placement_status."""
+     path = find_wir_file(wir_base, stem)
+     if not path:
+         return []
+@@ -754,4 +767,354 @@ def load_wir_regions(wir_base: str, stem: str) -> List[DcmlRegion]:
+     offset = wir_transposition_offset(stem)
+     if offset:
+         regions = [_transpose_region(r, offset) for r in regions]
++    ticks, _reason, _score = _wir_label_ticks_for_stem(stem, path, regions, score_root)
++    if ticks is not None:
++        regions = [replace(r, abs_tick=t) for r, t in zip(regions, ticks)]
+     return regions
++
++
++# ══════════════════════════════════════════════════════════════════════════
++# The When-in-Rome label placement: each label anchored to its own bar's start in the score
++# (OI-390 and OI-184's pickup; the gate protocol of 2026-12-22, 00:22, block (A) of
++# docs/rules/gate_and_preset_policy.md, bullet "A GRADER-PLACEMENT CHANGE IS JUDGED BY ITS
++# CHECKS")
++# ══════════════════════════════════════════════════════════════════════════
++# A When-in-Rome label gives only a measure and a beat. Before this repair the comparator built
++# each measure's start tick from OUR OWN analysis's regions (compare_analyses._build_measure_
++# anchors), so where a human label landed depended on the output being graded; on split bars,
++# beat units other than a quarter and the pickup it landed in the wrong place (run 1 of the fix
++# plan, M4). Here each label's tick is found from the SCORE the analysis was made from:
++#
++#   1. The bar starts are read from the score's MusicXML and counted as When in Rome counts
++#      bars: a first measure shorter than its own time signature's bar is the pickup, bar 0;
++#      every later bar is one written measure, or several consecutive written pieces whose
++#      lengths add up to exactly one bar of the When-in-Rome time signature in force (the two
++#      pieces of a split bar, `4` + `4a`, are one bar); bars are numbered in order. The written
++#      measure-number attribute is not read: in some graded scores it does not give When in
++#      Rome's count (bwv113.8 writes its pickup as measure "1" and a split bar as the numbered
++#      measures "5" + "6"; bwv226.2 numbers a split bar "13" + "14" and then repeats 13 and 14;
++#      bwv276's file joins the written measures 20 (4/4) and 21 (one beat) into its 5/4 bar 20).
++#   2. A label in bar N >= 1 lands at bar N's start plus its beat's offset under music21's
++#      RomanText rule (romanText.rtObjects.RTBeat.getOffset -> meter.TimeSignature.
++#      getOffsetFromBeat; music21 9.9.1): the beat is the meter's own beat (a half note in 3/2,
++#      a dotted quarter in 6/8), .33/.66 are thirds, and a beat beyond the meter's last beat is
++#      offset 0. The time signature is the When-in-Rome file's own, in force at that measure
++#      (music21's default 4/4 when the file has none).
++#   3. A label in bar 0 is offset from the END of the pickup, music21's pickup rule
++#      (romanText.translate.fixPickupMeasure): tick = start of bar 1 − (one bar − its offset).
++#
++# A stem is placed only when every one of its labels lands in a bar of the score AND the
++# file's last measure is the score's last bar; otherwise (no score, a label outside the score's
++# bars, a bar count that differs from the file's) the whole stem keeps the comparator's
++# measure-anchor placement and wir_placement_status names it with the reason, so a stem is never
++# placed half one way and half the other.
++#
++# ★ A DECLARED, LASTING SEPARATION (#23; ruled by the user 2026-12-22, 00:22): this is a second
++# bar grid, beside the analysis program's own (src/composing/analysis/joint/jointfactadapter.cpp,
++# buildGrid). It is kept so that the ground truth's placement depends on nothing in the program it
++# measures (#19, #21, block (A)'s no-self-annotation convention). It has no retirement. It is
++# bounded to BAR STARTS: no beat, metric weight or analysis logic of our program enters here,
++# only the score's written measure lengths and When in Rome's / music21's own counting and beat
++# rules. music21's own whole-file placement is its independent check (#19), run as a test
++# (tools/tests/test_wir_placement.py) so the two cannot drift apart unseen, and over the whole
++# corpus by tools/wir_placement_check.py (check 3 of the protocol).
++
++# The folder of the scores the graded corpus was made from (run_bach_preset.py --corpus-dir's
++# default; every graded .ours.json names its score, `<stem>.xml`, in its "source" field).
++DEFAULT_SCORE_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corpus")
++_SCORE_SUFFIXES = (".xml", ".musicxml", ".mxl")
++
++# Each score is parsed once per process (a8 reads every stem once per preset, three presets):
++# resolved score path -> the written measures, or the parse failure.
++_SCORE_MEASURES_CACHE: dict = {}
++# (stem, analysis path, score path) -> (ticks or None, reason); the ticks do not depend on the
++# OI-142 transposition (it changes keys and roots, never a measure or a beat).
++_PLACEMENT_CACHE: dict = {}
++_RNTXT_TS_CACHE: dict = {}
++
++
++def find_score_file(stem: str, score_root: Optional[str] = None) -> Optional[str]:
++    """The MusicXML score of `stem`: `<root>/<stem>.xml`, `.musicxml` or `.mxl`, searched in
++    `score_root` first (when given) and then in DEFAULT_SCORE_ROOT. None when neither holds one.
++    (A scratch corpus root holds only analyses — `<root>/<preset>/<stem>.ours.json` — made from the
++    scores of the default folder, so the default is always searched.)"""
++    for root in (score_root, DEFAULT_SCORE_ROOT):
++        if not root:
++            continue
++        for suf in _SCORE_SUFFIXES:
++            p = os.path.join(root, stem + suf)
++            if os.path.isfile(p):
++                return p
++    return None
++
++
++def _read_musicxml_root(path: str):
++    import xml.etree.ElementTree as ET
++    if path.lower().endswith(".mxl"):
++        import zipfile
++        with zipfile.ZipFile(path) as z:
++            container = ET.fromstring(z.read("META-INF/container.xml"))
++            rootfile = container.find(".//rootfile")
++            return ET.fromstring(z.read(rootfile.get("full-path")))
++    return ET.parse(path).getroot()
++
++
++def score_written_measures(path: str) -> list:
++    """The score's written measures, in order: [(number_attr, start_q, length_q, (num, den) or
++    None)], quarters as Fractions. A measure's length is the furthest point any part reaches in it
++    (notes advance a part's position, chord notes do not, <backup>/<forward> move it; grace notes
++    have no duration); the time signature is the one in force in the first part. Parsed once per
++    process. Raises on a score that cannot be read."""
++    key = os.path.normcase(os.path.abspath(path))
++    hit = _SCORE_MEASURES_CACHE.get(key)
++    if hit is not None:
++        if isinstance(hit, Exception):
++            raise hit
++        return hit
++    try:
++        root = _read_musicxml_root(path)
++        parts = root.findall("part")
++        if not parts:
++            raise ValueError(f"{path}: no <part>")
++        numbers = None
++        per_part = []
++        ts_at = {}
++        for pi, part in enumerate(parts):
++            div = None
++            lengths = []
++            nums = []
++            for mi, meas in enumerate(part.findall("measure")):
++                nums.append(meas.get("number"))
++                cur = Fraction(0)
++                last = Fraction(0)
++                far = Fraction(0)
++                for el in meas:
++                    if el.tag == "attributes":
++                        d = el.find("divisions")
++                        if d is not None:
++                            div = int(d.text)
++                        t = el.find("time")
++                        if pi == 0 and t is not None and t.find("beats") is not None:
++                            ts_at[mi] = (int(t.find("beats").text), int(t.find("beat-type").text))
++                    elif el.tag == "note":
++                        if el.find("grace") is not None:
++                            continue
++                        de = el.find("duration")
++                        dur = Fraction(int(de.text), div) if de is not None else Fraction(0)
++                        if el.find("chord") is not None:
++                            far = max(far, last + dur)
++                        else:
++                            last = cur
++                            cur += dur
++                            far = max(far, cur)
++                    elif el.tag == "backup":
++                        cur -= Fraction(int(el.find("duration").text), div)
++                    elif el.tag == "forward":
++                        cur += Fraction(int(el.find("duration").text), div)
++                        far = max(far, cur)
++                lengths.append(far)
++            per_part.append(lengths)
++            if numbers is None:
++                numbers = nums
++        out = []
++        pos = Fraction(0)
++        ts = None
++        for i, num in enumerate(numbers):
++            if i in ts_at:
++                ts = ts_at[i]
++            length = max(pl[i] for pl in per_part if i < len(pl))
++            out.append((num, pos, length, ts))
++            pos += length
++    except Exception as exc:  # cached so a bad score is read once and named every time
++        _SCORE_MEASURES_CACHE[key] = exc
++        raise
++    _SCORE_MEASURES_CACHE[key] = out
++    return out
++
++
++_RNTXT_TS_LINE = re.compile(r'^Time\s*Signature\s*:\s*(.*)$', re.IGNORECASE)
++_TS_FRACTION = re.compile(r'(\d+)\s*/\s*(\d+)')
++_MUSIC21_DEFAULT_TS = (4, 4)   # romanText.translate: tsCurrent = meter.TimeSignature('4/4')
++
++
++def _rntxt_time_signatures(path: str) -> list:
++    """The When-in-Rome file's time signatures as change points [(first_measure, (num, den))],
++    the first at measure -1 (music21's default 4/4 until the file names one). A `Time Signature:`
++    line applies from the next measure line on; its first n/d is read (music21 reads '4/4?' as
++    4/4)."""
++    if path in _RNTXT_TS_CACHE:
++        return _RNTXT_TS_CACHE[path]
++    changes = [(-1, _MUSIC21_DEFAULT_TS)]
++    pending = None
++    seen_measure = False
++    with open(path, encoding='utf-8') as f:
++        for raw in f:
++            line = raw.strip()
++            m = _RNTXT_TS_LINE.match(line)
++            if m:
++                fr = _TS_FRACTION.search(m.group(1))
++                if fr:
++                    pending = (int(fr.group(1)), int(fr.group(2)))
++                continue
++            mm = re.match(r'^m(\d+)', line)
++            if not mm:
++                continue
++            if pending is not None:
++                if seen_measure:
++                    changes.append((int(mm.group(1)), pending))
++                else:                      # a header line: in force from the start
++                    changes = [(-1, pending)]
++                pending = None
++            seen_measure = True
++    _RNTXT_TS_CACHE[path] = changes
++    return changes
++
++
++def _ts_for_measure(changes: list, measure: int) -> tuple:
++    ts = changes[0][1]
++    for first, t in changes:
++        if first <= measure:
++            ts = t
++        else:
++            break
++    return ts
++
++
++def _bar_quarters(ts: tuple) -> Fraction:
++    return Fraction(4 * ts[0], ts[1])
++
++
++def _music21_beat_count(ts: tuple) -> int:
++    """The number of beats music21 gives a simple n/d time signature
++    (meter.TimeSignature._setDefaultBeatPartitions, favorCompound unless n == 3 and d < 8)."""
++    n, d = ts
++    if n == 2:
++        return 2
++    if n == 6:
++        return 2
++    if n == 3:
++        return 1 if d >= 8 else 3
++    if n == 9:
++        return 3
++    if n == 4:
++        return 4
++    if n == 12:
++        return 4
++    if n >= 15 and n % 3 == 0:
++        return n // 3
++    return n
++
++
++def _music21_add_float_precision(x: float):
++    """music21 common.addFloatPrecision (grain 1e-2): .33/.66/.17/.83 read as 1/3, 2/3, 1/6, 5/6."""
++    for v in (Fraction(1, 3), Fraction(2, 3), Fraction(1, 6), Fraction(5, 6)):
++        if abs(x - float(v)) <= 1e-2:
++            return v
++    return Fraction(x).limit_denominator(1 << 20)
++
++
++def music21_beat_offset(beat: float, ts: tuple) -> Fraction:
++    """music21's offset (quarters) of RomanText beat `beat` from its bar's start under time
++    signature `ts` (romanText.rtObjects.RTBeat.getOffset -> meter.TimeSignature.
++    getOffsetFromBeat): (whole beats − 1) × the meter's beat + the fraction × the beat; a beat
++    beyond the meter's last beat is music21's TimeSignatureException, read as offset 0."""
++    count = _music21_beat_count(ts)
++    beat_q = _bar_quarters(ts) / count
++    whole = int(beat // 1)
++    frac = _music21_add_float_precision(beat - whole)
++    if whole - 1 > count - 1:
++        return Fraction(0)
++    return (whole - 1) * beat_q + beat_q * frac
++
++
++def wir_bar_starts(score_path: str, wir_path: str) -> tuple:
++    """The score's bars counted as When in Rome counts them (rule 1 above): ({bar: start_q},
++    last_bar). Raises when the score cannot be read."""
++    measures = score_written_measures(score_path)
++    changes = _rntxt_time_signatures(wir_path)
++    bars: dict = {}
++    if not measures:
++        return bars, None
++    i = 0
++    n = 1
++    first_ts = measures[0][3] or _ts_for_measure(changes, 1)
++    if 0 < measures[0][2] < _bar_quarters(first_ts):
++        bars[0] = measures[0][1]
++        i = 1
++    while i < len(measures):
++        target = _bar_quarters(_ts_for_measure(changes, n))
++        start = measures[i][1]
++        total = measures[i][2]
++        j = i + 1
++        while total < target and j < len(measures) and total + measures[j][2] <= target:
++            total += measures[j][2]
++            j += 1
++        if total != target:
++            j = i + 1          # not a split bar: the written measure alone is the bar
++        bars[n] = start
++        i = j
++        n += 1
++    return bars, n - 1
++
++
++def _place_labels(regions: List[DcmlRegion], wir_path: str, score_path: str) -> tuple:
++    """(ticks, None) for every label, or (None, reason) when the stem cannot be placed."""
++    bars, last_bar = wir_bar_starts(score_path, wir_path)
++    if not regions:
++        return [], None
++    changes = _rntxt_time_signatures(wir_path)
++    file_last = max(r.measure_number for r in regions)
++    missing = sorted({r.measure_number for r in regions if r.measure_number not in bars})
++    if missing:
++        return None, f"labels in measures not among the score's bars: {missing}"
++    if file_last != last_bar:
++        return None, (f"the file's last measure ({file_last}) is not the score's last bar "
++                      f"({last_bar}): the bar counts differ")
++    if 0 in bars and 1 not in bars:
++        return None, "the score has no bar after its pickup"
++    ticks = []
++    for r in regions:
++        ts = _ts_for_measure(changes, r.measure_number)
++        off = music21_beat_offset(r.beat, ts)
++        if r.measure_number == 0:
++            # music21's pickup rule: offset from the END of the pickup (the start of bar 1)
++            q = bars[1] - (_bar_quarters(ts) - off)
++        else:
++            q = bars[r.measure_number] + off
++        ticks.append(int(round(q * TICKS_PER_QUARTER)))
++    return ticks, None
++
++
++def place_wir_labels(regions: List[DcmlRegion], wir_path: str, score_path: str) -> tuple:
++    """Place the labels of one When-in-Rome file in one score, given explicit paths (the test
++    fixtures' entry): (ticks, None) or (None, reason)."""
++    try:
++        return _place_labels(regions, wir_path, score_path)
++    except Exception as exc:
++        return None, f"score not readable: {type(exc).__name__}: {exc}"
++
++
++def _wir_label_ticks_for_stem(stem: str, wir_path: str, regions: List[DcmlRegion],
++                              score_root: Optional[str]) -> tuple:
++    score = find_score_file(stem, score_root)
++    if score is None:
++        return None, "no score found", None
++    key = (stem, os.path.normcase(os.path.abspath(wir_path)), os.path.normcase(os.path.abspath(score)))
++    hit = _PLACEMENT_CACHE.get(key)
++    if hit is None:
++        hit = place_wir_labels(regions, wir_path, score)
++        _PLACEMENT_CACHE[key] = hit
++    ticks, reason = hit
++    return (list(ticks) if ticks is not None else None), reason, score
++
++
++def wir_placement_status(wir_base: str, stem: str, score_root: Optional[str] = None) -> dict:
++    """How load_wir_regions places `stem`: {'placed': bool, 'reason': str or None, 'score': path
++    or None}. 'placed' False with a reason is a stem on the measure-anchor placement (listed by
++    a8 and the placement dump); with no When-in-Rome file the reason is 'no When in Rome file'."""
++    path = find_wir_file(wir_base, stem)
++    if not path:
++        return {"placed": False, "reason": "no When in Rome file", "score": None}
++    regions = parse_rntxt_file(path)
++    ticks, reason, score = _wir_label_ticks_for_stem(stem, path, regions, score_root)
++    return {"placed": ticks is not None, "reason": reason, "score": score}
+diff --git a/tools/tests/fixtures/README.md b/tools/tests/fixtures/README.md
+index f37ec0d204..0ec550af19 100644
+--- a/tools/tests/fixtures/README.md
++++ b/tools/tests/fixtures/README.md
+@@ -85,6 +85,35 @@ input contract that all comparators depend on.
+ 
+ ---
+ 
++## `wir_placement/` — `dcml_parser.load_wir_regions`'s label placement (`test_wir_placement.py`)
++
++Six Bach chorales, each a score and its When in Rome analysis, for the placement of When in Rome
++labels from the score (OI-390, OI-184's pickup; fix plan run 2, piece G3):
++
++| chorale | what it pins | source score (`tools/corpus/`) sha256 | When in Rome folder |
++|---|---|---|---|
++| bwv10.7 | no pickup, no split bar | `0c2c9e6366461c762c32aa5a1ab6e07acb9e565f24576528277c781f42fd20bb` | 358 |
++| bwv101.7 | a one-quarter pickup; split bars 4 + 4a, 8 + 8a | `22ac2f367809b57fe4dc8821699af31711139be9152c44d86814c3b9438afbb5` | 292 |
++| bwv113.8 | the pickup written as measure "1"; split bars written as numbered measures "5" + "6", "10" + "11" | `223fe4a6f1b975dd9b0df55dde19afbc36e8d54ff59fb4622ceef119ba4a72f1` | 294 |
++| bwv123.6 | 3/2: a beat is a half note | `9c79f66bac357ebede24e364d28505238b646a1735b3dae2e4f33c8e634b80c2` | 194 |
++| bwv276 | the file's 5/4 bar 20 = written measures 20 + 21 | `28e3e33ce5731cbb2191aa815f6048f888605a0e3650d396fbd81fb4048efd32` | 197 |
++| bwv4.8 | a three-quarter written bar 4 (music21's whole-file placement differs from bar 5 on) | `1c74d60a33fce0711aafc48dbca5a8056c011a5cb54d818d526924b3f9bbf9c9` | 184 |
++
++- `<stem>.xml` is the FIRST PART of `tools/corpus/<stem>.xml` (the score the graded `.ours.json`
++  was made from), reduced to the measure-number attributes, `<divisions>`, `<time>`, repeat
++  barlines and each note's pitch and duration. When it was made, `dcml_parser.score_written_measures`
++  gave the same written measures (number, start, length, time signature) on the reduced file and
++  on the full score, for every chorale; the file's first comment says so and names the source's
++  sha256.
++- `<stem>.analysis.txt` is the When in Rome clone's
++  `Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/<folder>/analysis.txt`, byte for byte.
++
++The pinned ticks in the test are derived by hand from the written measures (its docstring gives
++each score's structure); the music21 tests compare the placement with music21's own reading of the
++same files and skip when music21 is not installed.
++
++---
++
+ ## Alignment / classify / three_way / extract_quality / classify_pair
+ 
+ These are pinned with **inline-constructed** `Region` / `DcmlRegion` objects in
+diff --git a/tools/tests/fixtures/wir_placement/bwv10.7.analysis.txt b/tools/tests/fixtures/wir_placement/bwv10.7.analysis.txt
+new file mode 100644
+index 0000000000..7af94b1f33
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv10.7.analysis.txt
+@@ -0,0 +1,35 @@
++Composer: J. S. Bach
++BWV:
++Title: Meine Seel' erhebt den Herren
++Analyst: Dmitri Tymoczko
++Proofreader:
++Note: please email corrections to dmitri@princeton.edu
++Time Signature: 4/4
++
++Note: 130 is a shorter version of 358 
++Note: half-note harmonic rhythm in much of the following
++m1 g: i b3 V6/III
++m2 III b2 V4/3 b3 i b4 V6
++m3 VI6 Bb: IV6 b2 V6/5 b3 I b4 vi
++m4 ii6/5 b2 ii7 b3 V
++m5 I ||
++m6 I b3 I6
++Note: discursive modulation
++m7 V b2 V6 b3 g: iv b4 iv6
++m8 i6/4 b3 V b4 V7
++m9 i ||
++m10 Bb: vi b3 V
++Note: interesting deceptive progression: D7->Ebmaj2 
++m11 I b3 I6 b4 V/vi
++m12 IVmaj2 b2 viio6 b3 I b4 I6
++m13 ii6/5 b2 ii7 b3 V
++m14 I ||
++m15 I b3 I6
++m16 V
++m17 V6 b3 V/V g: IV b4 viio6/4
++m18 i6 b3 v
++Note: putting a chord on the last beat so that we have a suspension that is prepared
++m19 V2/iv b3 iv6 b4 V4/3/iv
++m20 iv b3 iv6
++m21 iv6/4
++m22 I ||
+diff --git a/tools/tests/fixtures/wir_placement/bwv10.7.xml b/tools/tests/fixtures/wir_placement/bwv10.7.xml
+new file mode 100644
+index 0000000000..620dc606d8
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv10.7.xml
+@@ -0,0 +1,390 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Test fixture of tools/tests/test_wir_placement.py: the first part of tools/corpus/bwv10.7.xml (sha256 0c2c9e6366461c762c32aa5a1ab6e07acb9e565f24576528277c781f42fd20bb), reduced to measure numbers, divisions, time signatures, repeat barlines and each note's pitch and duration. Its written measures (number, start, length, time signature) equal the full score's. -->
++<score-partwise version="4.0">
++ <part-list>
++  <score-part id="P1">
++   <part-name>Soprano</part-name>
++  </score-part>
++ </part-list>
++ <part id="P1">
++  <measure number="1">
++   <attributes>
++    <divisions>10080</divisions>
++    <time>
++     <beats>4</beats>
++     <beat-type>4</beat-type>
++    </time>
++   </attributes>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="2">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="3">
++   <note>
++    <pitch>
++     <step>E</step>
++     <alter>-1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="4">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="5">
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>-1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="6">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="7">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="8">
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>-1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="9">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="10">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="11">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="12">
++   <note>
++    <pitch>
++     <step>E</step>
++     <alter>-1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="13">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="14">
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>-1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="15">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="16">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="17">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="18">
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>-1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="19">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="20">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="21">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="22">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++ </part>
++</score-partwise>
+diff --git a/tools/tests/fixtures/wir_placement/bwv101.7.analysis.txt b/tools/tests/fixtures/wir_placement/bwv101.7.analysis.txt
+new file mode 100644
+index 0000000000..ae8618dbb2
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv101.7.analysis.txt
+@@ -0,0 +1,22 @@
++Composer: J. S. Bach
++BWV:
++Title: Nimm von uns, Herr, du treuer Gott
++Analyst: Dmitri Tymoczko
++Proofreader:
++Note: please email corrections to dmitri@princeton.edu
++Time Signature: 4/4
++ 
++m0 b4 d: i
++m1 V6 b2 i b3 iv6 b4 i6
++Note: lots of flirtation with the relative major in the next few phrases, but cadences turn to D.
++m2 iv7 b2 V b3 i || b4 i
++m3 F: I b2 V6 b3 iii b4 I
++m4 IV b2 ii6 d: iv6 b3 V || b4 i
++m5 v b2 iv F: ii6 b2.5 viio6 b3 I b4 viio6 d: iio6
++m6 VI b2 V b3 i || b4 C: V
++m7 I b2 a: IV b3 IV6/5 b4 V6/5
++m8 i b2 V7 b3 i || b4 C: V6
++m9 I b2 viio6 b3 I6 b4 IV 
++m10 F: IVmaj7 b2 V b3 I || b4 d: V6/iv
++m11 iv b2 V b2.5 V7 b3 VI b4 iio6
++m12 i6/4 b2 V7 b3 I ||
+diff --git a/tools/tests/fixtures/wir_placement/bwv101.7.xml b/tools/tests/fixtures/wir_placement/bwv101.7.xml
+new file mode 100644
+index 0000000000..f60496ef72
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv101.7.xml
+@@ -0,0 +1,403 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Test fixture of tools/tests/test_wir_placement.py: the first part of tools/corpus/bwv101.7.xml (sha256 22ac2f367809b57fe4dc8821699af31711139be9152c44d86814c3b9438afbb5), reduced to measure numbers, divisions, time signatures, repeat barlines and each note's pitch and duration. Its written measures (number, start, length, time signature) equal the full score's. -->
++<score-partwise version="4.0">
++ <part-list>
++  <score-part id="P1">
++   <part-name>Soprano</part-name>
++  </score-part>
++ </part-list>
++ <part id="P1">
++  <measure number="0">
++   <attributes>
++    <divisions>10080</divisions>
++    <time>
++     <beats>4</beats>
++     <beat-type>4</beat-type>
++    </time>
++   </attributes>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="1">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="2">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="3">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="4">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="4a">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="5">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="6">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="7">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>0</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="8">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>0</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="8a">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="9">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>0</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="10">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="11">
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>-1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="12">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++ </part>
++</score-partwise>
+diff --git a/tools/tests/fixtures/wir_placement/bwv113.8.analysis.txt b/tools/tests/fixtures/wir_placement/bwv113.8.analysis.txt
+new file mode 100644
+index 0000000000..b971a924c7
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv113.8.analysis.txt
+@@ -0,0 +1,27 @@
++Composer: J. S. Bach
++BWV:
++Title: Herr Jesu Christ, du höchstes Gut
++Analyst: Dmitri Tymoczko
++Proofreader:
++Note: please email corrections to dmitri@princeton.edu
++Time Signature: 4/4
++ 
++m0 b4 b: i
++Note: the tenor on beat 1 is an interesting figure; can be either ii/o4/3 or iv6.  Look for it throughout the chorales?
++m1 iv6 b2 V b2.5 V2 b3 i6 b4 ii b4.5 viio6
++m2 i b2 V b2.5 V7 b3 i || b4 i b4.5 D: viio6/V
++m3 V b1.5 V2 b2 V4/3 b3 I b4 b: IV2 b4.5 viio6
++m4 i b2 i6 b3 V :|| b4 D: I
++Note: rare V-ii-[VI-iv]-V progression; to me the iio6 chord sounds a little like viio4/3 with a missing leading tone, going to a deceptive VI on beat 1 of the next measure.  The important point is the missing resolution of the leading tone to ^1, which would sound more like a V-iv progression.
++m5 V b1.5 V7 b2 vi b: i b3 V b4 iio6
++m5var1 V b1.5 V7 b2 vi b: i b3 V b4 viio4/3
++m6 VI b1.5 iv7 b2 V b2.5 V7 b3 i || b4 A: ii b4.5 viio6
++m7 I b2 f#: IV6/5 b2.5 viio b3 i
++m8 i b2 iv6 A: ii6 b2.5 V b3 I || b4 b: V6
++Note: interesting case of V6/III between i and i6
++Note: clear parallel fifths, tenor-bass, b4-b4.5; possible to read ii6 with a retardation (B-C#) but this is a bit of a stretch.  Other editions have a tenor D (dotted quarter) on beat 3, which makes a lot more sense, but I am following Riemenschneider here.
++Note: modal v7
++m9 i b2 V6/III b2.5 V6/5/III b3 i6 b4 IV b4.5 v7
++m9var1 i b2.5 iio b3 i6 b4 ii6 b4.5 v7
++m10 VI b2 iio6 b3 V b4 V7
++m11 I ||
+diff --git a/tools/tests/fixtures/wir_placement/bwv113.8.xml b/tools/tests/fixtures/wir_placement/bwv113.8.xml
+new file mode 100644
+index 0000000000..b9935875c4
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv113.8.xml
+@@ -0,0 +1,375 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Test fixture of tools/tests/test_wir_placement.py: the first part of tools/corpus/bwv113.8.xml (sha256 223fe4a6f1b975dd9b0df55dde19afbc36e8d54ff59fb4622ceef119ba4a72f1), reduced to measure numbers, divisions, time signatures, repeat barlines and each note's pitch and duration. Its written measures (number, start, length, time signature) equal the full score's. -->
++<score-partwise version="4.0">
++ <part-list>
++  <score-part id="P1">
++   <part-name>Soprano</part-name>
++  </score-part>
++ </part-list>
++ <part id="P1">
++  <measure number="1">
++   <attributes>
++    <divisions>10080</divisions>
++    <time>
++     <beats>4</beats>
++     <beat-type>4</beat-type>
++    </time>
++   </attributes>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="2">
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="3">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="4">
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="5">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <barline location="right">
++    <repeat direction="backward" />
++   </barline>
++  </measure>
++  <measure number="6">
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="7">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="8">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="9">
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="10">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="11">
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="12">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>15120</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="13">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="14">
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>30240</duration>
++   </note>
++  </measure>
++ </part>
++</score-partwise>
+diff --git a/tools/tests/fixtures/wir_placement/bwv123.6.analysis.txt b/tools/tests/fixtures/wir_placement/bwv123.6.analysis.txt
+new file mode 100644
+index 0000000000..4294e6b985
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv123.6.analysis.txt
+@@ -0,0 +1,27 @@
++Composer: J. S. Bach
++BWV:
++Title: Liebster Immanuel, Herzog der Frommen
++Analyst: Dmitri Tymoczko
++Proofreader:
++Note: please email corrections to dmitri@princeton.edu
++Time Signature: 3/2
++ 
++m1 b: i b3 f#: viio6/5
++m2 V6 b2 V b2.5 V7 b3 i
++m3 N6 D: IV6 b2 V6/5 b3 I
++m4 V b2.5 V7 b3 I ||
++m5 I6 b2 V6 b3 I
++Note: discursive modulation?
++m6 IV b: VI b2 iv b3 i
++m7 i2 b2 iv6
++m8 V :||
++m9 i b2 i6 b3 D: ii7
++m10 V6 b2 I ||
++m11 b: i6 b2 viio6 b3 i
++m12 V ||
++Note: the iv6 on beat 3 is arguably passing
++m13 i b2 viio4/3 b3 iv6
++m13var1 i b2 viio4/3
++m14 V b2 V2 b3 i6
++m15 iio6 b2 V
++m16 I ||
+\ No newline at end of file
+diff --git a/tools/tests/fixtures/wir_placement/bwv123.6.xml b/tools/tests/fixtures/wir_placement/bwv123.6.xml
+new file mode 100644
+index 0000000000..f9540309f6
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv123.6.xml
+@@ -0,0 +1,378 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Test fixture of tools/tests/test_wir_placement.py: the first part of tools/corpus/bwv123.6.xml (sha256 9c79f66bac357ebede24e364d28505238b646a1735b3dae2e4f33c8e634b80c2), reduced to measure numbers, divisions, time signatures, repeat barlines and each note's pitch and duration. Its written measures (number, start, length, time signature) equal the full score's. -->
++<score-partwise version="4.0">
++ <part-list>
++  <score-part id="P1">
++   <part-name>Soprano</part-name>
++  </score-part>
++ </part-list>
++ <part id="P1">
++  <measure number="1">
++   <attributes>
++    <divisions>10080</divisions>
++    <time>
++     <beats>3</beats>
++     <beat-type>2</beat-type>
++    </time>
++   </attributes>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="2">
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>30240</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="3">
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="4">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="5">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="6">
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>30240</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="7">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>30240</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="8">
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>60480</duration>
++   </note>
++   <barline location="right">
++    <repeat direction="backward" />
++   </barline>
++  </measure>
++  <measure number="9">
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="10">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="11">
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="12">
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="13">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="14">
++   <note>
++    <pitch>
++     <step>A</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>30240</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="15">
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>30240</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="16">
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>60480</duration>
++   </note>
++  </measure>
++ </part>
++</score-partwise>
+diff --git a/tools/tests/fixtures/wir_placement/bwv276.analysis.txt b/tools/tests/fixtures/wir_placement/bwv276.analysis.txt
+new file mode 100644
+index 0000000000..d03d16f98f
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv276.analysis.txt
+@@ -0,0 +1,52 @@
++Composer: J. S. Bach
++BWV:
++Title: Christ ist erstanden/Wär er nicht erstanden/Alleluja
++Analyst: Dmitri Tymoczko
++Proofreader:
++Note: please email corrections to dmitri@princeton.edu
++Time Signature: 4/4
++
++Note: modal chorale; each subchorale ends with extended plagal phrases, using the same melody, which I have analyzed in D.
++m0 b4 d: i
++m1 ii b1.75 ii2 b2 v6 b2.5 viio6/V b3 v b4 iv6
++m2 i || b3 V6 b4 i
++m3 III b1.5 III+ b2 i6 b3 viio4/3 b3.5 VI b4 V b4.75 V7
++m4 i || b4 i
++Note: microtonicization of C on beat 1.5
++m5 C: I6 b3 V b3.5 V6/5/vi b4 vi
++m6 F: I6 b1.5 IV b2 viio6 b3 I || b4 d: V6
++m7 i b2 viio6/5 b3 i6 b4 i
++m8 ii/o2 b1.5 V6/5 b2 i b3 V ||
++m9 d: V6/iv b2 V6/5/iv b2.5 V7/iv b3 iv b4 iv6 b4.5 iv
++m10 iv6/4 b3 I ||
++Note: next chorale is "Wär er nicht erstanden"
++m11 d: i b2 F: vii/o4/3/V b3 V6 b3.5 V6/5 b4 I b4.5 V4/3
++m12 I6 b1.5 I b2 IV b3 I || b4 I
++m13 d: V6 b1.75 V6/5 b2 i b3.5 viio6 b4 i6
++m14 V b2.5 V7 b3 VI || b4 F: I6
++Note: strange modal passage here: V6-ii-iii
++m15 V6 b1.5 V4/3/V b2 V6 b3 ii b4 iii
++m16 I6 b2 V6 b3 I || b4 I b4.5 d: V4/3
++m17 i b4 i6
++m18 v b2 viio6/VII b3 VII ||
++m19 d: V6/5/iv b1.5 iv b2 V2/iv b3 iv6 b4.5 iv
++Note: m20 notated as a full 4/4 measure.  There's an added pickup beat to m21, making 5 beats in all.
++Time Signature: 5/4
++m20 I || b5 d: V6
++Time Signature: 4/4
++Note: final section is "Alleluja"
++m21 i F: vi b2 V6 b3 I || b4 I6 b4.5 IV
++Note: nice major-key instance of I6/4-V with accented lower neighbor to the tonic
++m22 I6/4 b2 V b2.5 V7 b3 I || b4 d: V6 b4.5 V6/5
++Note: chain of iv-[V or vii]-i progressions in g, C, a
++m23 i b2 IV6/iv b2.5 vii/o7/iv b3 iv || b4 C: IV6
++m24 V6 b1.5 V6/5 b2 I b3 a: IV2 b3.5 viio6 b4 i 
++m25 F: I6 b1.5 vi b2 ii6/5 b2.5 V b3 I || b4 I
++Note: very strange chord on b2 of this next measure; one possibility is Nmaj7 with the seventh transferred to the bass; C minor is also a possibility (hinting at iv6-i6/4-V6/5/V in g), though here the suspended D resolves after the bass change, and hence the resolution is dissonant.
++Note: interesting passage to discuss
++m26 IV b2 g: VImaj7 b2.5 i6/4 b3 V6/5/V d: V6/5 b3.5 V7 b4 i b4.5 VI6 a: N6
++m26var1 IV b2 g: iv6 b2.5 i6/4 b3 V6/5/V d: V6/5 b3.5 V7 b4 i b4.5 VI6 a: N6
++m26var2 IV b2 d: Nmaj7 b3 V6/5 b3.5 V7 b4 i b4.5 VI6 a: N6
++m27 V2 b1.5 i6 b2 viio6 b3 I ||
++m28 d: VI b2 V6/5/iv b3 iv b4 iv6 b4.5 iv
++m29 iv6/4 b3 I ||
+\ No newline at end of file
+diff --git a/tools/tests/fixtures/wir_placement/bwv276.xml b/tools/tests/fixtures/wir_placement/bwv276.xml
+new file mode 100644
+index 0000000000..9c353cfaa7
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv276.xml
+@@ -0,0 +1,900 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Test fixture of tools/tests/test_wir_placement.py: the first part of tools/corpus/bwv276.xml (sha256 28e3e33ce5731cbb2191aa815f6048f888605a0e3650d396fbd81fb4048efd32), reduced to measure numbers, divisions, time signatures, repeat barlines and each note's pitch and duration. Its written measures (number, start, length, time signature) equal the full score's. -->
++<score-partwise version="4.0">
++ <part-list>
++  <score-part id="P1">
++   <part-name>Soprano</part-name>
++  </score-part>
++ </part-list>
++ <part id="P1">
++  <measure number="0">
++   <attributes>
++    <divisions>10080</divisions>
++    <time>
++     <beats>4</beats>
++     <beat-type>4</beat-type>
++    </time>
++   </attributes>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="1">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="2">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="3">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="4">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <rest />
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="5">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="6">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="7">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="8">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="9">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="10">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="11">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>-1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="12">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="13">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>7560</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>2520</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="14">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="15">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="16">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="17">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>7560</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>2520</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="18">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="19">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="20">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++  <measure number="21">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="22">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>-1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="23">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="24">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="25">
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="26">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="26a">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="27">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="28">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="29">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="30">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>40320</duration>
++   </note>
++  </measure>
++ </part>
++</score-partwise>
+diff --git a/tools/tests/fixtures/wir_placement/bwv4.8.analysis.txt b/tools/tests/fixtures/wir_placement/bwv4.8.analysis.txt
+new file mode 100644
+index 0000000000..51b551b9bc
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv4.8.analysis.txt
+@@ -0,0 +1,21 @@
++Composer: J. S. Bach
++BWV:
++Title: Christ lag in Todesbanden
++Analyst: Dmitri Tymoczko
++Proofreader:
++Note: please email corrections to dmitri@princeton.edu
++Time Signature: 4/4
++ 
++m0 b4 d: i a: iv
++m1 V b1.5 V2 b2 i6 b2.5 V6/4 b3 i b4 V6/5
++m2 i b2 V b2.5 V7 b3 I || b4 d: V6
++m3 i b2 V6/III b3 III b3.5 V4/3 b4 i
++m4 ii/o6/5 b1.5 ii/o4/3 b2 V b2.5 V7 b3 i :||
++m5 i b3 iv6 b4 iv b4.5 viio4/3
++m6 i F: vi b2 V6 b3 I || b4 I
++m7 vi d: i b2 viio6 b3 I6 a: IV6 b3.5 IV6/5 b4 V6 b4.5 V6/5
++m8 i b2 V b2.5 V7 b3 i || b4 C: viio6
++m9 I b2 IV b3 IV6 F: I6 b4 V b4.5 V7
++m10 vi d: i b2 V7 b3 VI ||
++m11 III b2 V6/5 b3 i b4 VI
++m12 ii/o6/5 b2 V7 b3 I ||
+diff --git a/tools/tests/fixtures/wir_placement/bwv4.8.xml b/tools/tests/fixtures/wir_placement/bwv4.8.xml
+new file mode 100644
+index 0000000000..3114868f24
+--- /dev/null
++++ b/tools/tests/fixtures/wir_placement/bwv4.8.xml
+@@ -0,0 +1,410 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Test fixture of tools/tests/test_wir_placement.py: the first part of tools/corpus/bwv4.8.xml (sha256 1c74d60a33fce0711aafc48dbca5a8056c011a5cb54d818d526924b3f9bbf9c9), reduced to measure numbers, divisions, time signatures, repeat barlines and each note's pitch and duration. Its written measures (number, start, length, time signature) equal the full score's. -->
++<score-partwise version="4.0">
++ <part-list>
++  <score-part id="P1">
++   <part-name>Soprano</part-name>
++  </score-part>
++ </part-list>
++ <part id="P1">
++  <measure number="0">
++   <attributes>
++    <divisions>10080</divisions>
++    <time>
++     <beats>4</beats>
++     <beat-type>4</beat-type>
++    </time>
++   </attributes>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="1">
++   <note>
++    <pitch>
++     <step>G</step>
++     <alter>1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="2">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="3">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="4">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <barline location="right">
++    <repeat direction="backward" />
++   </barline>
++  </measure>
++  <measure number="5">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="6">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="7">
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>1</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++  </measure>
++  <measure number="8">
++   <note>
++    <pitch>
++     <step>C</step>
++     <alter>0</alter>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="8a">
++   <note>
++    <pitch>
++     <step>B</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="9">
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>B</step>
++     <alter>-1</alter>
++     <octave>4</octave>
++    </pitch>
++    <duration>5040</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>C</step>
++     <octave>5</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++  </measure>
++  <measure number="10">
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="11">
++   <note>
++    <pitch>
++     <step>A</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>G</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>10080</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>F</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++  <measure number="12">
++   <note>
++    <pitch>
++     <step>E</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++   <note>
++    <pitch>
++     <step>D</step>
++     <octave>4</octave>
++    </pitch>
++    <duration>20160</duration>
++   </note>
++  </measure>
++ </part>
++</score-partwise>
+diff --git a/tools/tests/test_wir_placement.py b/tools/tests/test_wir_placement.py
+new file mode 100644
+index 0000000000..02cb84b814
+--- /dev/null
++++ b/tools/tests/test_wir_placement.py
+@@ -0,0 +1,224 @@
++"""The When-in-Rome label placement (dcml_parser.load_wir_regions; OI-390, OI-184's pickup).
++
++Pins the placement of six chorales from small fixtures (tools/tests/fixtures/wir_placement/; how
++they were made is in tools/tests/fixtures/README.md), so a later change to the placement shows
++(#11), and runs the protocol's check 3 as a test: the placement against music21's own whole-file
++placement of the same When in Rome files, so the two cannot drift apart unseen (block (A) of
++docs/rules/gate_and_preset_policy.md, the bullet "A GRADER-PLACEMENT CHANGE IS JUDGED BY ITS
++CHECKS"). The music21 tests skip, with a message, when music21 is not installed.
++
++Every pinned tick below is derived by hand from the fixture score's written measures (480 ticks a
++quarter), never read back from the code:
++  bwv101.7  pickup of 1 quarter; bar 4 written as 4 (3 quarters) + 4a (1 quarter)
++  bwv113.8  the pickup written as measure "1"; bar 4 written as two numbered measures "5" (3) + "6" (1)
++  bwv123.6  3/2: a beat is a half note (960 ticks)
++  bwv276    the file's 5/4 bar 20 = written measures 20 (4 quarters) + 21 (1 quarter)
++  bwv4.8    bar 4 written with 3 quarters (before a repeat sign), not paired
++  bwv10.7   no pickup, no split bar
++"""
++from __future__ import annotations
++
++import json
++import shutil
++import sys
++import tempfile
++import unittest
++from fractions import Fraction
++from pathlib import Path
++
++_TOOLS = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(_TOOLS))
++
++import dcml_parser as dcml  # noqa: E402
++
++FIX = Path(__file__).resolve().parent / "fixtures" / "wir_placement"
++STEMS = ("bwv10.7", "bwv101.7", "bwv113.8", "bwv123.6", "bwv276", "bwv4.8")
++
++try:
++    import music21  # noqa: F401
++    HAVE_MUSIC21 = True
++except ImportError:
++    HAVE_MUSIC21 = False
++
++
++def _placed(stem):
++    wir = str(FIX / f"{stem}.analysis.txt")
++    regs = dcml.parse_rntxt_file(wir)
++    ticks, reason = dcml.place_wir_labels(regs, wir, str(FIX / f"{stem}.xml"))
++    return regs, ticks, reason
++
++
++def _tick(stem, measure, beat):
++    regs, ticks, reason = _placed(stem)
++    assert ticks is not None, reason
++    hits = [t for r, t in zip(regs, ticks) if r.measure_number == measure and r.beat == beat]
++    assert len(hits) == 1, (stem, measure, beat, hits)
++    return hits[0]
++
++
++class TestPinnedPlacement(unittest.TestCase):
++    """Hand-derived ticks (the module docstring gives each score's structure)."""
++
++    def test_every_fixture_is_placed(self):
++        for stem in STEMS:
++            with self.subTest(stem=stem):
++                regs, ticks, reason = _placed(stem)
++                self.assertIsNone(reason)
++                self.assertEqual(len(ticks), len(regs))
++
++    def test_pickup_label_is_offset_from_the_end_of_the_pickup(self):
++        # m0 b4 in 4/4 before a one-quarter pickup: bar 1 starts at 480; 480 - (4 - 3) * 480 = 0
++        self.assertEqual(_tick("bwv101.7", 0, 4.0), 0)
++        self.assertEqual(_tick("bwv4.8", 0, 4.0), 0)
++
++    def test_split_bar_is_one_bar_from_its_first_piece(self):
++        # bwv101.7 m4 = written 4 + 4a; bar 4 starts after the pickup and bars 1-3: (1 + 12) * 480
++        self.assertEqual(_tick("bwv101.7", 4, 1.0), 6240)
++        self.assertEqual(_tick("bwv101.7", 4, 4.0), 6240 + 3 * 480)   # in the written piece 4a
++        self.assertEqual(_tick("bwv101.7", 5, 1.0), 8160)
++
++    def test_bars_are_counted_not_read_from_the_number_attribute(self):
++        # bwv113.8: the pickup is written as measure "1" and bar 4 as measures "5" + "6"
++        self.assertEqual(_tick("bwv113.8", 0, 4.0), 0)
++        self.assertEqual(_tick("bwv113.8", 1, 1.0), 480)
++        self.assertEqual(_tick("bwv113.8", 4, 4.0), 6240 + 3 * 480)
++        self.assertEqual(_tick("bwv113.8", 5, 1.0), 8160)
++
++    def test_beat_unit_is_the_meters_own_beat(self):
++        # bwv123.6 in 3/2: beat 3 is two half notes into the bar; beat 2.5 one and a half
++        self.assertEqual(_tick("bwv123.6", 1, 3.0), 1920)
++        self.assertEqual(_tick("bwv123.6", 2, 2.5), 6 * 480 + 3 * 480)
++
++    def test_the_files_meter_joins_written_measures_into_one_bar(self):
++        # bwv276 m20 is 5/4 in the file: written 20 (4 quarters) + 21 (1 quarter)
++        self.assertEqual(_tick("bwv276", 20, 1.0), (1 + 19 * 4) * 480)
++        self.assertEqual(_tick("bwv276", 20, 5.0), (1 + 19 * 4 + 4) * 480)
++        self.assertEqual(_tick("bwv276", 21, 1.0), (1 + 19 * 4 + 5) * 480)
++
++    def test_an_irregular_written_bar_is_its_own_bar(self):
++        # bwv4.8 bar 4 is written with three quarters; bar 5 follows it
++        self.assertEqual(_tick("bwv4.8", 4, 1.0), (1 + 3 * 4) * 480)
++        self.assertEqual(_tick("bwv4.8", 5, 1.0), (1 + 3 * 4 + 3) * 480)
++
++    def test_plain_chorale(self):
++        self.assertEqual(_tick("bwv10.7", 1, 1.0), 0)
++        self.assertEqual(_tick("bwv10.7", 3, 3.0), 2 * 1920 + 960)
++
++
++class TestBeatRule(unittest.TestCase):
++    """music21's RomanText beat rule, value for value (romanText.rtObjects.RTBeat.getOffset)."""
++
++    def test_offsets(self):
++        cases = [((4, 4), 1.0, 0), ((4, 4), 2.5, Fraction(3, 2)), ((4, 4), 1.33, Fraction(1, 3)),
++                 ((4, 4), 2.66, Fraction(5, 3)), ((3, 2), 2.0, 2), ((3, 2), 1.5, 1),
++                 ((6, 8), 2.0, Fraction(3, 2)), ((3, 8), 1.5, Fraction(3, 4)),
++                 ((4, 4), 5.0, 0)]      # a beat beyond the meter's last: music21's offset 0
++        for ts, beat, off in cases:
++            with self.subTest(ts=ts, beat=beat):
++                self.assertEqual(dcml.music21_beat_offset(beat, ts), off)
++
++    @unittest.skipUnless(HAVE_MUSIC21, "music21 is not installed: the beat rule is not compared")
++    def test_against_music21(self):
++        from music21 import meter
++        from music21.romanText import rtObjects
++        for ts in ("2/4", "3/4", "4/4", "5/4", "16/4", "2/2", "3/2", "4/2", "6/8", "9/8",
++                   "12/8", "3/8", "6/4", "5/8"):
++            num, den = (int(x) for x in ts.split("/"))
++            m21ts = meter.TimeSignature(ts)
++            for tok in ("b1", "b1.5", "b2", "b2.25", "b2.33", "b2.66", "b3", "b3.75", "b4",
++                        "b4.5", "b6"):
++                with self.subTest(ts=ts, beat=tok):
++                    want = Fraction(rtObjects.RTBeat(tok).getOffset(m21ts)).limit_denominator(1000)
++                    got = dcml.music21_beat_offset(float(tok[1:]), (num, den))
++                    self.assertEqual(got, want)
++
++
++@unittest.skipUnless(HAVE_MUSIC21, "music21 is not installed: check 3 (the placement against "
++                                   "music21's whole-file placement) is not run")
++class TestAgainstMusic21WholeFile(unittest.TestCase):
++    """Check 3 as a test: every label's tick equals music21's own placement of the whole file,
++    except bwv4.8 from bar 5 on, where music21 sizes the written three-quarter bar 4 by the file's
++    4/4 (the difference named in advance by the protocol)."""
++
++    @staticmethod
++    def _music21_ticks(stem):
++        from music21 import converter, roman, stream
++        s = converter.parse(str(FIX / f"{stem}.analysis.txt"), format="romantext")
++        p = s.parts[0] if s.parts else s
++        out = {}
++        for M in p.getElementsByClass(stream.Measure):
++            pad = Fraction(M.paddingLeft).limit_denominator(10000)
++            for rn in M.getElementsByClass(roman.RomanNumeral):
++                o = Fraction(rn.offset).limit_denominator(10000)
++                out.setdefault((M.number, o + pad),
++                               int(round((Fraction(M.offset).limit_denominator(10000) + o) * 480)))
++        return out
++
++    def test_fixtures(self):
++        for stem in STEMS:
++            regs, ticks, reason = _placed(stem)
++            m21 = self._music21_ticks(stem)
++            changes = dcml._rntxt_time_signatures(str(FIX / f"{stem}.analysis.txt"))
++            for r, t in zip(regs, ticks):
++                key = (r.measure_number,
++                       dcml.music21_beat_offset(r.beat, dcml._ts_for_measure(changes, r.measure_number)))
++                with self.subTest(stem=stem, measure=r.measure_number, beat=r.beat):
++                    self.assertIn(key, m21)
++                    expected = m21[key]
++                    if stem == "bwv4.8" and r.measure_number >= 5:
++                        expected -= 480       # the written bar 4 has 3 quarters, the file's 4
++                    self.assertEqual(t, expected)
++
++
++class TestLoader(unittest.TestCase):
++    """load_wir_regions end to end: it sets abs_tick only, and a stem with no usable score keeps
++    the measure-anchor placement (abs_tick None) and is named by wir_placement_status."""
++
++    def setUp(self):
++        self.tmp = Path(tempfile.mkdtemp())
++        self.addCleanup(shutil.rmtree, self.tmp, True)
++        chor = self.tmp / "wir" / "Corpus" / "Early_Choral" / "Bach,_Johann_Sebastian" / "Chorales"
++        for i, (stem, src) in enumerate((("probe_g3_placed", "bwv101.7"),
++                                         ("probe_g3_noscore", "bwv101.7"),
++                                         ("probe_g3_mismatch", "bwv10.7"))):
++            d = chor / f"{i:03d}"
++            d.mkdir(parents=True)
++            shutil.copyfile(FIX / f"{src}.analysis.txt", d / "analysis.txt")
++            (d / "remote.json").write_text(json.dumps({"music21": [f"{stem}.mxl"]}), encoding="utf-8")
++        self.scores = self.tmp / "scores"
++        self.scores.mkdir()
++        shutil.copyfile(FIX / "bwv101.7.xml", self.scores / "probe_g3_placed.xml")
++        shutil.copyfile(FIX / "bwv101.7.xml", self.scores / "probe_g3_mismatch.xml")  # wrong score
++        self.wir = str(self.tmp / "wir")
++
++    def test_placed_stem_gets_abs_tick_only(self):
++        plain = dcml.parse_rntxt_file(dcml.find_wir_file(self.wir, "probe_g3_placed"))
++        regs = dcml.load_wir_regions(self.wir, "probe_g3_placed", score_root=str(self.scores))
++        self.assertEqual(len(regs), len(plain))
++        for a, b in zip(regs, plain):
++            self.assertIsNotNone(a.abs_tick)
++            self.assertEqual((a.measure_number, a.beat, a.chord_symbol, a.root_pc, a.local_key),
++                             (b.measure_number, b.beat, b.chord_symbol, b.root_pc, b.local_key))
++        self.assertEqual([r.abs_tick for r in regs], _placed("bwv101.7")[1])
++        st = dcml.wir_placement_status(self.wir, "probe_g3_placed", score_root=str(self.scores))
++        self.assertTrue(st["placed"])
++
++    def test_no_score_keeps_the_old_placement(self):
++        regs = dcml.load_wir_regions(self.wir, "probe_g3_noscore", score_root=str(self.scores))
++        self.assertTrue(regs)
++        self.assertTrue(all(r.abs_tick is None for r in regs))
++        st = dcml.wir_placement_status(self.wir, "probe_g3_noscore", score_root=str(self.scores))
++        self.assertFalse(st["placed"])
++        self.assertEqual(st["reason"], "no score found")
++
++    def test_bar_count_mismatch_keeps_the_old_placement(self):
++        # bwv10.7's file (21 measures) against bwv101.7's score (12 bars)
++        regs = dcml.load_wir_regions(self.wir, "probe_g3_mismatch", score_root=str(self.scores))
++        self.assertTrue(all(r.abs_tick is None for r in regs))
++        st = dcml.wir_placement_status(self.wir, "probe_g3_mismatch", score_root=str(self.scores))
++        self.assertFalse(st["placed"])
++        self.assertIn("measures not among the score's bars", st["reason"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/wir_placement_check.py b/tools/wir_placement_check.py
+new file mode 100644
+index 0000000000..bfa2c32fd5
+--- /dev/null
++++ b/tools/wir_placement_check.py
+@@ -0,0 +1,1082 @@
++#!/usr/bin/env python3
++"""wir_placement_check.py — the five checks of the gate protocol for a grader-placement change.
++
++READ-ONLY / MEASUREMENT-ONLY. The protocol is the bullet of block (A) of
++docs/rules/gate_and_preset_policy.md that begins "A GRADER-PLACEMENT CHANGE IS JUDGED BY ITS
++CHECKS" (user-ratified 2026-12-22, 00:22); this tool runs its checks for the When in Rome
++alignment repair (OI-390, OI-184's pickup; dcml_parser.load_wir_regions's placement section) and
++writes them, with the before-and-after table, as Markdown (and every detail as JSON):
++
++  (1) our analysis did not change: the two hash maps of every `.ours.json` are equal;
++  (2) every moved label is accounted for: its tick before and after (the two placement dumps of
++      tools/wir_placement_dump.py), each move classed by cause from the score's bar structure
++      (split bar, beat unit, pickup, other), the counts and figures compared with run 1's M4
++      (records/cc/reports/cc_report_fix_plan_run1_2026_12_21.md, Appendix B, read from the file);
++  (3) every label's tick compared with music21's own whole-file placement of the When in Rome
++      file (converter.parse(..., format='romantext')), each difference explained by the score's
++      written bar lengths against the file's meter, the expected ones named in advance; the
++      root-sounding count before and after beside it (support, not proof);
++  (4) both lists of root-failing runs and the mapping of the older case-by-case stop's cases,
++      before and after, every moved run listed with the cause of the label moves in its stem;
++  (5) every a8 figure before and after with a 95 % interval (resampling the chorales), the scored
++      and unscored durations, the music21 version, and a hash of every score file, every When in
++      Rome analysis.txt and tools/robust_stop/corpus_transposition_offsets.json the grader reads.
++
++The per-chorale figures are recomputed with the grader's own primitives
++(a8_rebaseline_measure.build_piece_grid, batch_gate_cases, build_mapping), handing each label the
++tick of the dump as its abs_tick, and their sums are asserted equal to the two a8 runs'
++summary.json before anything is reported (the replica is established, #19, not assumed).
++
++Usage (the session, after the repair is applied; every path given):
++    python tools/wir_placement_check.py --ticks-before B.json --ticks-after A.json \
++        --hashes-before HB.json --hashes-after HA.json --a8-before DIR --a8-after DIR \
++        --out-dir DIR
++Exit 0 iff checks 1, 2 and 4 hold with every move explained and check 3 finds no difference
++outside the expected ones; 1 otherwise (the Markdown says which).
++"""
++from __future__ import annotations
++
++import argparse
++import dataclasses
++import datetime
++import hashlib
++import json
++import random
++import re
++import sys
++from collections import Counter, defaultdict
++from fractions import Fraction
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++
++_TOOLS = Path(__file__).resolve().parent
++_ROOT = _TOOLS.parent
++sys.path.insert(0, str(_TOOLS))
++
++import a8_rebaseline_measure as a8   # noqa: E402
++import compare_analyses as cmp       # noqa: E402
++import dcml_parser as dcml           # noqa: E402
++import robust_stop_diff as rsd       # noqa: E402
++import wir_placement_dump as wpd     # noqa: E402
++
++PRESETS = ["baroque", "jazz", "default"]
++TPQ = dcml.TICKS_PER_QUARTER
++RUN1_REPORT = _ROOT / "records" / "cc" / "reports" / "cc_report_fix_plan_run1_2026_12_21.md"
++
++# The differences check 3 expects in advance (the protocol's surface,
++# records/cowork/fix_plan/surface_split_measure_gate_protocol_2026_12_21.md, Question 2 check 3,
++# and Question 1 (a)): a pickup with no measure-0 line; the four files whose meter differs from
++# the score; repeats and skipped measures; bwv4.8's three-beat bar.
++EXPECTED_CHECK3 = {"bwv62.6", "bwv261", "bwv276", "bwv304", "bwv324", "bwv4.8"}
++EXPECTED_CHECK3_CLASSES = ("repeats", "skipped measures")
++
++
++# ── small helpers ─────────────────────────────────────────────────────────────────────────
++
++def sha256_file(p: Path) -> str:
++    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++
++
++def load_json(p):
++    return json.loads(Path(p).read_text(encoding="utf-8"))
++
++
++def fmt_int(x):
++    return f"{x:,}"
++
++
++def pct(n, d):
++    return 100.0 * n / d if d else 0.0
++
++
++# ── the score: written measures (from the grader), notes (for the root-sounding support) ──
++
++_STEP_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
++
++
++def score_notes(path: str):
++    """[(on_tick, off_tick, pc)] of every pitched, non-grace note of the score (written pitch;
++    the corpus scores are concert-pitch vocal scores). The support count only."""
++    root = dcml._read_musicxml_root(path)
++    measures = dcml.score_written_measures(path)
++    notes = []
++    for part in root.findall("part"):
++        div = None
++        for mi, meas in enumerate(part.findall("measure")):
++            base = measures[mi][1] if mi < len(measures) else None
++            if base is None:
++                break
++            cur = Fraction(0)
++            last = Fraction(0)
++            for el in meas:
++                if el.tag == "attributes":
++                    d = el.find("divisions")
++                    if d is not None:
++                        div = int(d.text)
++                elif el.tag == "note":
++                    if el.find("grace") is not None:
++                        continue
++                    de = el.find("duration")
++                    dur = Fraction(int(de.text), div) if de is not None else Fraction(0)
++                    if el.find("chord") is not None:
++                        on = last
++                    else:
++                        on = cur
++                        last = cur
++                        cur += dur
++                    p = el.find("pitch")
++                    if p is not None:
++                        alt = p.find("alter")
++                        pc = (_STEP_PC[p.find("step").text]
++                              + (int(float(alt.text)) if alt is not None else 0)) % 12
++                        notes.append(((base + on) * TPQ, (base + on + dur) * TPQ, pc))
++                elif el.tag == "backup":
++                    cur -= Fraction(int(el.find("duration").text), div)
++                elif el.tag == "forward":
++                    cur += Fraction(int(el.find("duration").text), div)
++    return notes
++
++
++def sounding(notes, tick):
++    return {pc for (on, off, pc) in notes if on <= tick < off}
++
++
++def bar_structure(score_path, wir_path):
++    """The bars as the grader counts them, with each bar's written pieces and lengths."""
++    bars, last = dcml.wir_bar_starts(score_path, wir_path)
++    measures = dcml.score_written_measures(score_path)
++    end = measures[-1][1] + measures[-1][2] if measures else Fraction(0)
++    order = sorted(bars)
++    info = {}
++    for k, n in enumerate(order):
++        s = bars[n]
++        e = bars[order[k + 1]] if k + 1 < len(order) else end
++        pieces = [m for m in measures if s <= m[1] < e]
++        info[n] = {"start": s, "len": e - s, "pieces": [(m[0], m[2]) for m in pieces],
++                   "score_ts": pieces[0][3] if pieces else None}
++    return info, last
++
++
++# ── per-chorale figures with the grader's own primitives ─────────────────────────────────
++
++SUM_KEYS = ("scored_dur", "unscored_dur",
++            "b_root_agree", "b_root_dis", "b_rn_agree", "b_rn_dis",
++            "b_key_agree", "b_key_dis", "b_key_fail", "b_dcml_keyfail",
++            "b_key_agree_local", "b_key_dis_local", "b_key_fail_local", "b_dcml_keyfail_local",
++            "a_root_dis_dur", "a_root_dis_cells", "a_rn_dis_dur", "a_key_dis_dur",
++            "b_root_dis_cells", "b_cls_a_dur", "b_cls_b_dur", "b_cls_a_cells", "b_cls_b_cells",
++            "a_cls_a_dur", "a_cls_b_dur", "a_cls_a_cells", "a_cls_b_cells")
++BUCKETS = tuple(a8.RN_CATEGORIES)
++EXTRA_KEYS = ("grid_b_root_fail_runs", "grid_a_root_fail_runs", "batch_gate_count",
++              "still_failing_variant_b", "still_failing_variant_a",
++              "disappeared_variant_b", "disappeared_variant_a")
++
++
++def _merge_runs(stem, cells):
++    """The run merge of a8_rebaseline_measure.measure_preset (merge_runs), per chorale: adjacent
++    same-(stem, our_root, dcml_root) failing cells whose spans touch."""
++    runs = []
++    cur = None
++    for c in sorted(cells, key=lambda c: c["t0"]):
++        key = (stem, c["our_root"], c["dcml_root"])
++        if cur and cur["key"] == key and cur["end"] == c["t0"]:
++            cur["end"] = c["t1"]
++            cur["dur"] += c["w"]
++        else:
++            if cur:
++                runs.append(cur)
++            cur = {"key": key, "start": c["t0"], "end": c["t1"], "dur": c["w"]}
++    if cur:
++        runs.append(cur)
++    return runs
++
++
++def piece_sums(stem, ours, wir, m21):
++    pg = a8.build_piece_grid(stem, ours, wir, m21)
++    s = Counter()
++    s["scored_dur"] = pg.scored_dur
++    s["unscored_dur"] = pg.unscored_dur
++    for b, v in pg.bucket_dur.items():
++        s["bucket_" + b] += v
++    bfail, afail = [], []
++    for c in pg.cells:
++        w = c["w"]
++        if c["root_agree"]:
++            s["b_root_agree"] += w
++        else:
++            s["b_root_dis"] += w
++            s["b_root_dis_cells"] += 1
++            bfail.append(c)
++            if c["cls"] == "a":
++                s["b_cls_a_dur"] += w; s["b_cls_a_cells"] += 1
++            else:
++                s["b_cls_b_dur"] += w; s["b_cls_b_cells"] += 1
++        s["b_rn_agree" if c["rn_agree"] else "b_rn_dis"] += w
++        s[{"agree": "b_key_agree", "disagree": "b_key_dis", "keyfail": "b_key_fail"}
++          .get(c["key_verdict"], "b_dcml_keyfail")] += w
++        s[{"agree": "b_key_agree_local", "disagree": "b_key_dis_local",
++           "keyfail": "b_key_fail_local"}.get(c["key_verdict_local"], "b_dcml_keyfail_local")] += w
++        if c["m21_genuine"]:
++            s["a_root_dis_dur"] += w
++            s["a_root_dis_cells"] += 1
++            afail.append(c)
++            if c["cls"] == "a":
++                s["a_cls_a_dur"] += w; s["a_cls_a_cells"] += 1
++            else:
++                s["a_cls_b_dur"] += w; s["a_cls_b_cells"] += 1
++            if not c["rn_agree"]:
++                s["a_rn_dis_dur"] += w
++            if c["key_verdict"] == "disagree":
++                s["a_key_dis_dur"] += w
++    s["grid_b_root_fail_runs"] = len(_merge_runs(stem, bfail))
++    s["grid_a_root_fail_runs"] = len(_merge_runs(stem, afail))
++    cases = [(stem, c) for c in a8.batch_gate_cases(ours, m21, wir)]
++    s["batch_gate_count"] = len(cases)
++    mp = a8.build_mapping(cases, {stem: pg})["summary"]
++    for k in ("still_failing_variant_b", "still_failing_variant_a",
++              "disappeared_variant_b", "disappeared_variant_a"):
++        s[k] = mp[k]
++    return s
++
++
++def preset_piece_sums(preset, corpus_root, wir_dir, ticks):
++    """{stem: Counter} for one preset, every label given the dump's tick as abs_tick."""
++    out = {}
++    for stem in sorted(ticks):
++        ours_path = corpus_root / preset / f"{stem}.ours.json"
++        _, ours = cmp.load_analysis(ours_path)
++        m21_path = corpus_root / preset / f"{stem}.music21.json"
++        m21 = cmp.load_analysis(m21_path)[1] if m21_path.exists() else []
++        wir = dcml.load_wir_regions(wir_dir, stem, score_root=str(corpus_root))
++        tl = ticks[stem]
++        if len(tl) != len(wir):
++            raise SystemExit(f"{stem}: the dump has {len(tl)} labels, the loader {len(wir)}")
++        wir = [dataclasses.replace(r, abs_tick=t) for r, t in zip(wir, tl)]
++        out[stem] = piece_sums(stem, ours, wir, m21)
++    return out
++
++
++def totals(per):
++    t = Counter()
++    for s in per.values():
++        t.update(s)
++    return t
++
++
++def summary_totals(summary, preset):
++    S = summary[preset]
++    t = Counter()
++    for k in SUM_KEYS:
++        t[k] = S["agg"][k]
++    for b, v in S["agg"]["bucket_dur"].items():
++        t["bucket_" + b] = v
++    t["grid_b_root_fail_runs"] = S["grid_b_root_fail_runs"]
++    t["grid_a_root_fail_runs"] = S["grid_a_root_fail_runs"]
++    t["batch_gate_count"] = S["batch_gate_count"]
++    for k in ("still_failing_variant_b", "still_failing_variant_a",
++              "disappeared_variant_b", "disappeared_variant_a"):
++        t[k] = S["mapping_summary"][k]
++    return t
++
++
++# ── the figures and their intervals ──────────────────────────────────────────────────────
++
++def figure_defs():
++    """(name, function of a totals Counter). The four published columns are shares of the
++    scored duration (the manifest's definition)."""
++    defs = [
++        ("root agreement %", lambda t: pct(t["b_root_agree"], t["scored_dur"])),
++        ("Roman-numeral agreement %", lambda t: pct(t["b_rn_agree"], t["scored_dur"])),
++        ("key agreement, home %", lambda t: pct(t["b_key_agree"], t["scored_dur"])),
++        ("key agreement, local %", lambda t: pct(t["b_key_agree_local"], t["scored_dur"])),
++        ("hard-stop duration (class (b) root disagree)", lambda t: t["b_cls_b_dur"]),
++        ("class (a) root-disagree duration", lambda t: t["b_cls_a_dur"]),
++        ("scored duration", lambda t: t["scored_dur"]),
++        ("unscored duration", lambda t: t["unscored_dur"]),
++        ("variant (b) root-failing runs", lambda t: t["grid_b_root_fail_runs"]),
++        ("variant (a) root-failing runs", lambda t: t["grid_a_root_fail_runs"]),
++    ]
++    for k in SUM_KEYS:
++        if k in ("scored_dur", "unscored_dur", "b_cls_b_dur", "b_cls_a_dur"):
++            continue
++        defs.append((k, (lambda kk: (lambda t: t[kk]))(k)))
++    for b in BUCKETS:
++        defs.append(("bucket " + b, (lambda kk: (lambda t: t[kk]))("bucket_" + b)))
++    for k in EXTRA_KEYS[2:]:
++        defs.append((k, (lambda kk: (lambda t: t[kk]))(k)))
++    return defs
++
++
++def bootstrap(per_before, per_after, stems, defs, seed, draws):
++    """Per figure: the 95 % percentile interval of before, after and after − before, resampling
++    the chorales (paired: one draw picks a chorale's before and after together)."""
++    rng = random.Random(seed)
++    keys = sorted(set().union(*[set(s) for s in per_before.values()],
++                              *[set(s) for s in per_after.values()]))
++    vb = [[per_before[st].get(k, 0) for k in keys] for st in stems]
++    va = [[per_after[st].get(k, 0) for k in keys] for st in stems]
++    samples = defaultdict(lambda: ([], [], []))
++    n = len(stems)
++    for _ in range(draws):
++        mult = [0] * n
++        for _k in range(n):
++            mult[rng.randrange(n)] += 1
++        tb = [0] * len(keys)
++        ta = [0] * len(keys)
++        for si, m in enumerate(mult):
++            if not m:
++                continue
++            b, a = vb[si], va[si]
++            for i in range(len(keys)):
++                tb[i] += m * b[i]
++                ta[i] += m * a[i]
++        cb = Counter(dict(zip(keys, tb)))
++        ca = Counter(dict(zip(keys, ta)))
++        for name, f in defs:
++            x, y = f(cb), f(ca)
++            s = samples[name]
++            s[0].append(x); s[1].append(y); s[2].append(y - x)
++    out = {}
++    for name, _f in defs:
++        lists = samples[name]
++        res = []
++        for L in lists:
++            L = sorted(L)
++            lo = L[int(0.025 * (len(L) - 1))]
++            hi = L[int(round(0.975 * (len(L) - 1)))]
++            res.append((lo, hi))
++        out[name] = res
++    return out
++
++
++# ── check 2's classification ─────────────────────────────────────────────────────────────
++
++def structural_notes(bars, changes, upto=None):
++    """The bars (1 .. upto, the last bar excluded) whose written length is not one bar of the
++    score's own meter — an irregular written bar, or written measures the file's meter joins into
++    one bar (a 5/4 bar of the file made of a 4/4 measure and a one-beat measure). A bar count on
++    the score's metrical grid differs from When in Rome's from such a bar on."""
++    last = max(bars)
++    out = []
++    for n in sorted(bars):
++        if n <= 0 or n >= last or (upto is not None and n > upto):
++            continue
++        sts = bars[n]["score_ts"]
++        if not sts:
++            continue
++        nominal = dcml._bar_quarters(sts)
++        if bars[n]["len"] != nominal:
++            fts = dcml._ts_for_measure(changes, n)
++            out.append(f"bar {n} written {bars[n]['len']} quarters "
++                       f"({' + '.join(p[0] for p in bars[n]['pieces'])}), the score's meter "
++                       f"{sts[0]}/{sts[1]} gives {nominal}, the file's {fts[0]}/{fts[1]}")
++    return out
++
++
++def classify_moves(before, after, corpus_root, wir_dir):
++    """Every moved label with its cause, from the score's bar structure."""
++    B = defaultdict(list)
++    A = defaultdict(list)
++    for L in before["labels"]:
++        B[L["stem"]].append(L)
++    for L in after["labels"]:
++        A[L["stem"]].append(L)
++    problems = []
++    if set(B) != set(A):
++        problems.append(f"the dumps grade different stems: only before {sorted(set(B) - set(A))}, "
++                        f"only after {sorted(set(A) - set(B))}")
++    moved = []
++    for stem in sorted(set(B) & set(A)):
++        lb, la = B[stem], A[stem]
++        ident = [(x["i"], x["measure"], x["beat"], x["label"]) for x in lb]
++        if ident != [(x["i"], x["measure"], x["beat"], x["label"]) for x in la]:
++            problems.append(f"{stem}: the two dumps list different labels")
++            continue
++        wir_path = dcml.find_wir_file(wir_dir, stem)
++        score = dcml.find_score_file(stem, str(corpus_root))
++        status = (after.get("placement_status") or {}).get(stem, {})
++        bars = None
++        if score and status.get("placed"):
++            bars, _last = bar_structure(score, wir_path)
++        changes = dcml._rntxt_time_signatures(wir_path)
++        for x, y in zip(lb, la):
++            if x["tick"] == y["tick"]:
++                continue
++            m, beat = x["measure"], x["beat"]
++            rec = {"stem": stem, "i": x["i"], "measure": m, "beat": beat, "label": x["label"],
++                   "before": x["tick"], "after": y["tick"], "shift": y["tick"] - x["tick"]}
++            if not status.get("placed") or bars is None:
++                rec["cause"] = "UNEXPLAINED (a label moved in a stem left on the old placement)"
++            elif m == 0:
++                rec["cause"] = "pickup"
++            else:
++                ts = dcml._ts_for_measure(changes, m)
++                off = dcml.music21_beat_offset(beat, ts)
++                # the old placement put beat b at (b − 1) quarters into its bar (480 ticks a beat)
++                d_beat = int(round(off * TPQ)) - int(round((beat - 1) * TPQ))
++                d_bar = y["tick"] - x["tick"] - d_beat
++                split = len(bars[m]["pieces"]) > 1
++                if d_bar != 0 and split:
++                    rec["cause"] = "split bar" + (" (and beat unit)" if d_beat else "")
++                elif d_bar != 0:
++                    notes = structural_notes(bars, changes, upto=m)
++                    if notes:
++                        rec["cause"] = "other"
++                        rec["explanation"] = ("the score writes a bar at or before this one with "
++                                              "another length than its own meter, so the old "
++                                              "anchors (the analysis's numbering, a count on the "
++                                              "score's metrical grid) are off from there on: "
++                                              + "; ".join(notes))
++                    else:
++                        rec["cause"] = "UNEXPLAINED (the bar start moved, no structural cause found)"
++                elif d_beat != 0:
++                    rec["cause"] = "beat unit"
++                    rec["explanation"] = (f"the file's meter {ts[0]}/{ts[1]} beats in "
++                                          f"{dcml._bar_quarters(ts) / dcml._music21_beat_count(ts)} "
++                                          f"quarters; music21 reads .33/.66 as thirds")
++                else:
++                    rec["cause"] = "UNEXPLAINED (moved without a bar or beat change)"
++            moved.append(rec)
++    return moved, problems
++
++
++def read_m4_tables(path: Path):
++    """M4's per-piece moved-label counts per cause, from Appendix B §4a/4b/4c of the run 1 report
++    (rows `| piece | moved / labels | ...`)."""
++    text = path.read_text(encoding="utf-8")
++    out = {}
++    for cause, head in (("split bar", "##### 4a. Split measures"),
++                        ("beat unit", "##### 4b. RomanText beat units"),
++                        ("pickup", "##### 4c. The pickup bar")):
++        i = text.find(head)
++        if i < 0:
++            raise SystemExit(f"{path}: section {head!r} not found")
++        j = text.find("\n#####", i + 1)
++        j2 = text.find("\n####", i + 1)
++        end = min(x for x in (j, j2, len(text)) if x > 0)
++        rows = {}
++        for ln in text[i:end].splitlines():
++            m = re.match(r"^\| (bwv[\w.\-]+) \| (\d+) / (\d+) \|", ln)
++            if m:
++                rows[m.group(1)] = int(m.group(2))
++        out[cause] = rows
++    return out
++
++
++# M4's "all three corrected" column (records/cc/reports/cc_report_fix_plan_run1_2026_12_21.md,
++# Appendix B §3), read from that file by read_m4_column, never typed here.
++def read_m4_column(path: Path):
++    text = path.read_text(encoding="utf-8")
++    i = text.find("#### 3. The a8 columns")
++    seg = text[i:text.find("\n####", i + 1)]
++    col = {}
++    for ln in seg.splitlines():
++        if not ln.startswith("| ") or ln.startswith("| Column") or ln.startswith("|---"):
++            continue
++        cells = [c.strip() for c in ln.strip("|").split("|")]
++        name, last = cells[0], cells[-1]
++        m = re.match(r"^([\d,.\-]+)", last)
++        if m:
++            col[name] = float(m.group(1).replace(",", ""))
++    return col
++
++
++# ── check 3: music21's whole-file placement ──────────────────────────────────────────────
++
++def music21_placement(wir_path):
++    """{(measure, offset in the nominal bar): flat tick} from music21's own reading of the file."""
++    from music21 import converter, roman, stream
++    s = converter.parse(wir_path, format="romantext")
++    p = s.parts[0] if s.parts else s
++    out = {}
++    dup = 0
++    for M in p.getElementsByClass(stream.Measure):
++        pad = Fraction(M.paddingLeft).limit_denominator(10000)
++        mo = Fraction(M.offset).limit_denominator(10000)
++        for rn in M.getElementsByClass(roman.RomanNumeral):
++            o = Fraction(rn.offset).limit_denominator(10000)
++            key = (M.number, o + pad)
++            if key in out:
++                dup += 1
++                continue
++            out[key] = int(round((mo + o) * TPQ))
++    return out, dup
++
++
++def check3(after, corpus_root, wir_dir):
++    import music21
++    rows = []
++    per_stem = {}
++    A = defaultdict(list)
++    for L in after["labels"]:
++        A[L["stem"]].append(L)
++    status = after.get("placement_status") or {}
++    for stem in sorted(A):
++        wir_path = dcml.find_wir_file(wir_dir, stem)
++        m21, dup = music21_placement(wir_path)
++        changes = dcml._rntxt_time_signatures(wir_path)
++        diffs = []
++        missing = []
++        for L in A[stem]:
++            ts = dcml._ts_for_measure(changes, L["measure"])
++            key = (L["measure"], dcml.music21_beat_offset(L["beat"], ts))
++            t = m21.get(key)
++            if t is None:
++                missing.append(L)
++                continue
++            if t != L["tick"]:
++                diffs.append((L, t))
++        if not diffs and not missing:
++            continue
++        st = status.get(stem, {})
++        expl = explain_check3(stem, A[stem], diffs, wir_path, corpus_root, changes, st)
++        sp = dcml.find_score_file(stem, str(corpus_root))
++        notes = score_notes(sp) if sp else []
++
++        def sounds(L, t):
++            return (L["root_pc"] is not None and t is not None and t >= 0
++                    and L["root_pc"] in sounding(notes, t))
++        rows = [{"measure": L["measure"], "beat": L["beat"], "label": L["label"],
++                 "grader": L["tick"], "music21": t, "root_sounds_grader": sounds(L, L["tick"]),
++                 "root_sounds_music21": sounds(L, t)} for L, t in diffs]
++        per_stem[stem] = {"labels_differ": len(diffs), "labels_not_in_music21": len(missing),
++                          "of": len(A[stem]), "explanation": expl["text"],
++                          "explained": expl["ok"], "expected": expl["expected"],
++                          "placed": bool(st.get("placed")),
++                          "root_sounds_grader": sum(r["root_sounds_grader"] for r in rows),
++                          "root_sounds_music21": sum(r["root_sounds_music21"] for r in rows),
++                          "labels": rows,
++                          "not_in_music21": [{"measure": L["measure"], "beat": L["beat"],
++                                              "label": L["label"]} for L in missing]}
++    return per_stem, music21.__version__
++
++
++def explain_check3(stem, labels, diffs, wir_path, corpus_root, changes, status):
++    """Predict music21's tick for every label from the score's bars and the file's meter
++    (music21 sizes each bar by the file's meter and infers the pickup from the first measure-0
++    label) and say which written bars make the two differ."""
++    expected = stem in EXPECTED_CHECK3
++    if not status.get("placed"):
++        return {"ok": False, "expected": expected,
++                "text": f"the stem is on the old measure-anchor placement ({status.get('reason')})"
++                        " — the grader does not place it from the score; both placements are for "
++                        "the user to rule"}
++    score = dcml.find_score_file(stem, str(corpus_root))
++    bars, last = bar_structure(score, wir_path)
++    m0 = [L for L in labels if L["measure"] == 0]
++    ts0 = dcml._ts_for_measure(changes, 0)
++    first_off = Fraction(0)
++    if m0:
++        # romanText.translate.fixPickupMeasure: measure 0 is shortened by its first label's
++        # offset (a first label on the downbeat leaves it a whole bar)
++        first_off = min(dcml.music21_beat_offset(L["beat"], ts0) for L in m0)
++        m21_pickup = dcml._bar_quarters(ts0) - first_off
++    else:
++        m21_pickup = Fraction(0)   # no measure-0 line: music21 starts measure 1 at 0
++    score_pickup = bars[0]["len"] if 0 in bars else Fraction(0)
++    # music21's bar starts: the pickup it infers, then each bar as long as the file's meter
++    m21_start = {}
++    pos = m21_pickup
++    for n in sorted(x for x in bars if x >= 1):
++        m21_start[n] = pos
++        pos += dcml._bar_quarters(dcml._ts_for_measure(changes, n))
++    ok = True
++    reasons = set()
++    for L, t in diffs:
++        n = L["measure"]
++        if n == 0:
++            pred = int(round((dcml.music21_beat_offset(L["beat"], ts0) - first_off) * TPQ))
++        else:
++            pred = int(round((m21_start[n] + dcml.music21_beat_offset(
++                L["beat"], dcml._ts_for_measure(changes, n))) * TPQ))
++        if pred != t:
++            ok = False
++    if 0 in bars and not m0:
++        reasons.add(f"the score has a pickup of {score_pickup} quarters and the file no "
++                    f"measure-0 line, so music21 starts measure 1 at 0")
++    elif m0 and m21_pickup != score_pickup:
++        reasons.add(f"music21 infers a pickup of {m21_pickup} quarters from the first "
++                    f"measure-0 label; the score's pickup is {score_pickup}")
++    for n in sorted(x for x in bars if x >= 1 and x < last):
++        file_len = dcml._bar_quarters(dcml._ts_for_measure(changes, n))
++        if bars[n]["len"] != file_len:
++            reasons.add(f"bar {n} is written {bars[n]['len']} quarters "
++                        f"({', '.join(p[0] for p in bars[n]['pieces'])}); the file's meter gives "
++                        f"{file_len}")
++    text = "; ".join(sorted(reasons)) if reasons else "no structural difference found"
++    if not ok:
++        text = "UNEXPLAINED: the bar-length prediction does not reproduce music21's ticks; " + text
++    return {"ok": ok and bool(reasons), "expected": expected, "text": text}
++
++
++def root_sounding(dump, corpus_root):
++    """How many graded labels have their root pitch class among the notes sounding in the score
++    at the label's tick (support only; the label's root after the OI-142 correction)."""
++    cache = {}
++    n = 0
++    total = 0
++    for L in dump["labels"]:
++        total += 1
++        if L["root_pc"] is None or L["tick"] is None or L["tick"] < 0:
++            continue
++        stem = L["stem"]
++        if stem not in cache:
++            sp = dcml.find_score_file(stem, str(corpus_root))
++            cache[stem] = score_notes(sp) if sp else []
++        if L["root_pc"] in sounding(cache[stem], L["tick"]):
++            n += 1
++    return n, total
++
++
++# ── check 4: the run lists and the mapping ───────────────────────────────────────────────
++
++def check4(a8_before, a8_after, moved):
++    causes_by_stem = defaultdict(list)
++    for r in moved:
++        causes_by_stem[r["stem"]].append(r)
++    out = {}
++    unexplained = 0
++    for preset in PRESETS:
++        pr = {}
++        for var in ("a", "b"):
++            fn = f"{preset}_variant_{var}_root_fail_runs.txt"
++            rb = rsd.parse_runs(Path(a8_before) / fn)
++            ra = rsd.parse_runs(Path(a8_after) / fn)
++            added = sorted(set(ra) - set(rb))
++            removed = sorted(set(rb) - set(ra))
++            changed = sorted(k for k in set(ra) & set(rb) if ra[k] != rb[k])
++            rows = []
++            for kind, keys, src in (("added", added, ra), ("removed", removed, rb),
++                                    ("duration changed", changed, ra)):
++                for k in keys:
++                    stem = k[0]
++                    cs = causes_by_stem.get(stem, [])
++                    cause = (", ".join(sorted({c["cause"] for c in cs})) if cs
++                             else "UNEXPLAINED (no label of this chorale moved)")
++                    if not cs:
++                        unexplained += 1
++                    rows.append({"kind": kind, "stem": stem, "start": k[1], "our_root": k[2],
++                                 "dcml_root": k[3], "dur": src[k][0], "cls": src[k][1],
++                                 "causes_in_stem": cause})
++            pr[var] = {"before": len(rb), "after": len(ra), "added": len(added),
++                       "removed": len(removed), "duration_changed": len(changed), "rows": rows}
++        mb = load_json(Path(a8_before) / f"{preset}_mapping.json")
++        ma = load_json(Path(a8_after) / f"{preset}_mapping.json")
++
++        def idx(m):
++            return {(r["stem"], r["tick"], r["our_root"], r["dcml_root"]): r for r in m["rows"]}
++        ib, ia = idx(mb), idx(ma)
++        mrows = []
++        for k in sorted(set(ib) | set(ia)):
++            b, a = ib.get(k), ia.get(k)
++            if b is not None and a is not None and all(b[f] == a[f] for f in
++                                                       ("b_root_fail", "a_root_fail",
++                                                        "n_overlap_cells")):
++                continue
++            cs = causes_by_stem.get(k[0], [])
++            if not cs:
++                unexplained += 1
++            mrows.append({"stem": k[0], "tick": k[1],
++                          "before": (None if b is None else {f: b[f] for f in ("b_root_fail", "a_root_fail", "n_overlap_cells")}),
++                          "after": (None if a is None else {f: a[f] for f in ("b_root_fail", "a_root_fail", "n_overlap_cells")}),
++                          "causes_in_stem": (", ".join(sorted({c["cause"] for c in cs}))
++                                             if cs else "UNEXPLAINED")})
++        pr["mapping"] = {"summary_before": mb["summary"], "summary_after": ma["summary"],
++                         "rows_changed": mrows}
++        out[preset] = pr
++    return out, unexplained
++
++
++# ── main ─────────────────────────────────────────────────────────────────────────────────
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
++    ap.add_argument("--ticks-before", required=True)
++    ap.add_argument("--ticks-after", required=True)
++    ap.add_argument("--hashes-before", required=True)
++    ap.add_argument("--hashes-after", required=True)
++    ap.add_argument("--a8-before", required=True)
++    ap.add_argument("--a8-after", required=True)
++    ap.add_argument("--out-dir", required=True)
++    ap.add_argument("--corpus-root", default=str(_ROOT / "tools" / "corpus"))
++    ap.add_argument("--wir-dir", default=str(_ROOT / "tools" / "dcml" / "when_in_rome"))
++    ap.add_argument("--run1-report", default=str(RUN1_REPORT))
++    ap.add_argument("--m4-per-piece", default=None,
++                    help="run 1's M4 per_piece.json (its scratch folder), to compare the figures "
++                         "with M4's 'all three corrected' ones chorale by chorale (optional)")
++    ap.add_argument("--seed", type=int, default=20261222)
++    ap.add_argument("--draws", type=int, default=2000)
++    args = ap.parse_args(argv)
++
++    out_dir = Path(args.out_dir)
++    out_dir.mkdir(parents=True, exist_ok=True)
++    corpus_root = Path(args.corpus_root)
++    wir_dir = args.wir_dir
++    before = wpd.read_dump(args.ticks_before)
++    after = wpd.read_dump(args.ticks_after)
++    sb = load_json(Path(args.a8_before) / "summary.json")
++    sa = load_json(Path(args.a8_after) / "summary.json")
++    result = {"written_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
++              "inputs": {k: str(v) for k, v in vars(args).items()}}
++    held = {}
++
++    # (1) the analysis did not change
++    hb, ha = load_json(args.hashes_before), load_json(args.hashes_after)
++    c1_diff = sorted(k for k in set(hb) | set(ha) if hb.get(k) != ha.get(k))
++    held[1] = (not c1_diff) and len(hb) > 0
++    result["check1"] = {"files": len(hb), "differing": c1_diff}
++
++    # (2) every moved label accounted for
++    moved, problems = classify_moves(before, after, corpus_root, wir_dir)
++    by_cause = Counter(r["cause"].split(" (")[0] if not r["cause"].startswith("UNEXPLAINED")
++                       else "UNEXPLAINED" for r in moved)
++    pieces_by_cause = defaultdict(set)
++    for r in moved:
++        pieces_by_cause[r["cause"].split(" (")[0]].add(r["stem"])
++    m4 = read_m4_tables(Path(args.run1_report))
++    m4col = read_m4_column(Path(args.run1_report))
++    mine = defaultdict(Counter)
++    for r in moved:
++        mine[r["cause"].split(" (")[0]][r["stem"]] += 1
++    status = after.get("placement_status") or {}
++    per_stem_vs_m4 = []
++    for cause in ("split bar", "beat unit", "pickup"):
++        for stem in sorted(set(m4[cause]) | set(mine[cause])):
++            a_, b_ = m4[cause].get(stem, 0), mine[cause].get(stem, 0)
++            if a_ == b_:
++                continue
++            st = status.get(stem, {})
++            notes = []
++            if st.get("placed"):
++                wp = dcml.find_wir_file(wir_dir, stem)
++                sp = dcml.find_score_file(stem, str(corpus_root))
++                notes = structural_notes(bar_structure(sp, wp)[0], dcml._rntxt_time_signatures(wp))
++            if not st.get("placed", True):
++                why = f"not placed from the score here ({st.get('reason')}); M4 corrected it"
++            elif notes:
++                why = ("M4 renumbered the analysis's own bar grid (a count on the score's metrical "
++                       "grid); this placement counts the bars as When in Rome does, and the two "
++                       "differ from: " + "; ".join(notes)
++                       + (f" (here {mine['other'][stem]} labels of this chorale are classed "
++                          f"'other')" if mine["other"].get(stem) else ""))
++            else:
++                why = "UNEXPLAINED"
++            per_stem_vs_m4.append({"cause": cause, "stem": stem, "m4": a_, "here": b_,
++                                   "why": why})
++    unexplained2 = [r for r in moved if r["cause"].startswith("UNEXPLAINED")] + \
++        [x for x in per_stem_vs_m4 if x["why"] == "UNEXPLAINED"]
++    held[2] = not problems and not unexplained2
++    result["check2"] = {"moved": len(moved), "by_cause": dict(by_cause),
++                        "pieces_by_cause": {k: len(v) for k, v in pieces_by_cause.items()},
++                        "m4_by_cause": {k: sum(v.values()) for k, v in m4.items()},
++                        "m4_pieces_by_cause": {k: len(v) for k, v in m4.items()},
++                        "differences_from_m4": per_stem_vs_m4, "problems": problems,
++                        "moved_labels": moved,
++                        "not_placed": {s: v["reason"] for s, v in status.items()
++                                       if not v["placed"]}}
++
++    # the per-chorale replica, established against both a8 runs
++    def dump_ticks(d):
++        out = defaultdict(list)
++        for L in d["labels"]:
++            # a span the grader could not resolve is (-1, -1): the label had no tick
++            out[L["stem"]].append(None if (L["tick"] == -1 and L["span_end"] == -1) else L["tick"])
++        return dict(out)
++    tb = dump_ticks(before)
++    ta = dump_ticks(after)
++    per = {}
++    replica = {}
++    for preset in PRESETS:
++        pb = preset_piece_sums(preset, corpus_root, wir_dir, tb)
++        pa = preset_piece_sums(preset, corpus_root, wir_dir, ta)
++        okb = all(totals(pb)[k] == v for k, v in summary_totals(sb, preset).items())
++        oka = all(totals(pa)[k] == v for k, v in summary_totals(sa, preset).items())
++        replica[preset] = {"before_reproduces_a8": okb, "after_reproduces_a8": oka}
++        per[preset] = (pb, pa)
++    result["replica"] = replica
++    if not all(v["before_reproduces_a8"] and v["after_reproduces_a8"] for v in replica.values()):
++        held["replica"] = False
++
++    # (2, continued) the figures against M4's "all three corrected" ones, chorale by chorale, when
++    # M4's per-chorale file is given (run 1's scratch per_piece.json: {stem: {"abc": {...}}})
++    if args.m4_per_piece:
++        m4pp = load_json(args.m4_per_piece)
++        pa = per["baroque"][1]
++        fig_rows = []
++        for stem in sorted(pa):
++            c, m = pa[stem], (m4pp.get(stem) or {}).get("abc")
++            if m is None:
++                continue
++            d = {"scored": c["scored_dur"] - m["scored"], "root_agree": c["b_root_agree"] - m["root"],
++                 "rn_agree": c["b_rn_agree"] - m["rn"], "key_home": c["b_key_agree"] - m["key"],
++                 "key_local": c["b_key_agree_local"] - m["keyl"],
++                 "hard_stop": c["b_cls_b_dur"] - m["clsb"]}
++            if not any(d.values()):
++                continue
++            st = status.get(stem, {})
++            if not st.get("placed", True):
++                why = f"not placed from the score here ({st.get('reason')}); M4 corrected it"
++            else:
++                wp = dcml.find_wir_file(wir_dir, stem)
++                sp = dcml.find_score_file(stem, str(corpus_root))
++                notes = structural_notes(bar_structure(sp, wp)[0], dcml._rntxt_time_signatures(wp))
++                why = ("counted as When in Rome counts the bars, where M4 renumbered the analysis's "
++                       "grid: " + "; ".join(notes)) if notes else "UNEXPLAINED"
++            fig_rows.append({"stem": stem, **d, "why": why})
++        result["check2"]["figures_vs_m4"] = fig_rows
++        if any(r["why"] == "UNEXPLAINED" for r in fig_rows):
++            held[2] = False
++
++    # (4) the run lists and the mapping
++    c4, unexplained4 = check4(args.a8_before, args.a8_after, moved)
++    held[4] = unexplained4 == 0
++    result["check4"] = c4
++
++    # (3) music21's whole-file placement
++    try:
++        c3, m21v = check3(after, corpus_root, wir_dir)
++        outside = sorted(s for s, v in c3.items() if not (v["expected"] and v["explained"]))
++        held[3] = not outside
++        result["check3"] = {"music21": m21v, "stems_differing": c3, "outside_expected": outside}
++    except ImportError:
++        m21v = None
++        held[3] = False
++        result["check3"] = {"music21": None, "error": "music21 is not installed"}
++    rs_b = root_sounding(before, corpus_root)
++    rs_a = root_sounding(after, corpus_root)
++    result["root_sounding"] = {"before": rs_b, "after": rs_a}
++
++    # (5) the table, intervals and fingerprints
++    defs = figure_defs()
++    table = {}
++    for preset in PRESETS:
++        pb, pa = per[preset]
++        stems = sorted(pb)
++        ci = bootstrap(pb, pa, stems, defs, args.seed, args.draws)
++        Tb, Ta = totals(pb), totals(pa)
++        table[preset] = [{"figure": name, "before": f(Tb), "after": f(Ta), "delta": f(Ta) - f(Tb),
++                          "ci_before": ci[name][0], "ci_after": ci[name][1],
++                          "ci_delta": ci[name][2]} for name, f in defs]
++    result["table"] = table
++    stems = sorted(tb)
++    fp = {"scores": {}, "analyses": {}, "offsets": None}
++    for s in stems:
++        sp = dcml.find_score_file(s, str(corpus_root))
++        fp["scores"][s] = {"file": (Path(sp).name if sp else None),
++                           "sha256": (sha256_file(sp) if sp else None)}
++        wp = dcml.find_wir_file(wir_dir, s)
++        fp["analyses"][s] = {"file": str(Path(wp).relative_to(Path(wir_dir))).replace("\\", "/"),
++                             "sha256": sha256_file(wp)}
++    off = Path(dcml._TRANSPOSE_OFFSETS_PATH)
++    fp["offsets"] = {"file": "tools/robust_stop/corpus_transposition_offsets.json",
++                     "sha256": sha256_file(off)}
++
++    def agg(d):
++        h = hashlib.sha256()
++        for s in sorted(d):
++            h.update(s.encode() + b"\0" + (d[s]["sha256"] or "").encode())
++        return h.hexdigest()
++    fp["scores_fingerprint"] = agg(fp["scores"])
++    fp["analyses_fingerprint"] = agg(fp["analyses"])
++    result["fingerprints"] = fp
++    result["held"] = {str(k): v for k, v in held.items()}
++
++    (out_dir / "wir_placement_checks.json").write_text(
++        json.dumps(result, separators=(",", ":"), default=str, ensure_ascii=False) + "\n",
++        encoding="utf-8")
++    md = render_md(result, held, m4col, args, m21v)
++    (out_dir / "wir_placement_checks.md").write_text(md, encoding="utf-8")
++    ok = all(held.values())
++    print(md.split("\n## ")[1] if "\n## " in md else md[:2000])
++    print(f"\nwrote {out_dir / 'wir_placement_checks.md'} and wir_placement_checks.json; "
++          f"every check held: {'yes' if ok else 'NO'}")
++    return 0 if ok else 1
++
++
++def render_md(R, held, m4col, args, m21v):
++    L = []
++    L.append("# The five checks of the When in Rome alignment repair (OI-390)")
++    L.append("")
++    L.append(f"Generated {R['written_at']} by `tools/wir_placement_check.py` (no number typed by "
++             f"hand). The protocol: block (A) of `docs/rules/gate_and_preset_policy.md`, the bullet "
++             f"that begins \"A GRADER-PLACEMENT CHANGE IS JUDGED BY ITS CHECKS\".")
++    L.append("")
++    L.append("## Summary")
++    L.append("")
++    names = {"1": "our analysis did not change", "2": "every moved label accounted for",
++             "3": "music21's whole-file placement", "4": "every moved run explained",
++             "replica": "the per-chorale replica reproduces both a8 runs"}
++    for k, v in R["held"].items():
++        L.append(f"- check {k} ({names.get(k, k)}): **{'held' if v else 'NOT HELD'}**")
++    L.append(f"- the replica (per-chorale figures recomputed with a8's own primitives) reproduces "
++             f"the a8 summaries: " + ", ".join(
++                 f"{p} before {'yes' if r['before_reproduces_a8'] else 'NO'} / after "
++                 f"{'yes' if r['after_reproduces_a8'] else 'NO'}" for p, r in R["replica"].items()))
++    L.append("")
++    # check 1
++    c1 = R["check1"]
++    L.append("## Check 1 — our analysis did not change")
++    L.append("")
++    L.append(f"{c1['files']} `.ours.json` hashes compared; differing: "
++             f"{len(c1['differing'])}" + (f" ({', '.join(c1['differing'][:20])})" if c1['differing'] else "") + ".")
++    L.append("")
++    # check 2
++    c2 = R["check2"]
++    L.append("## Check 2 — every moved label accounted for")
++    L.append("")
++    L.append("| cause | labels moved here | chorales here | M4 labels | M4 chorales |")
++    L.append("|---|---|---|---|---|")
++    for cause in ("split bar", "beat unit", "pickup", "other", "UNEXPLAINED"):
++        L.append(f"| {cause} | {c2['by_cause'].get(cause, 0)} | {c2['pieces_by_cause'].get(cause, 0)} "
++                 f"| {c2['m4_by_cause'].get(cause, '—')} | {c2['m4_pieces_by_cause'].get(cause, '—')} |")
++    L.append(f"| all | {c2['moved']} | {len({r['stem'] for r in c2['moved_labels']})} | "
++             f"{sum(c2['m4_by_cause'].values())} | — |")
++    L.append("")
++    L.append(f"Chorales left on the old measure-anchor placement (no usable score; listed, not "
++             f"moved): {len(c2['not_placed'])}.")
++    L.append("")
++    for s, r in sorted(c2["not_placed"].items()):
++        L.append(f"- {s}: {r}")
++    L.append("")
++    L.append("Per-chorale differences from M4's counts, each with its reason:")
++    L.append("")
++    L.append("| cause | chorale | M4 | here | why |")
++    L.append("|---|---|---|---|---|")
++    for x in c2["differences_from_m4"]:
++        L.append(f"| {x['cause']} | {x['stem']} | {x['m4']} | {x['here']} | {x['why']} |")
++    L.append("")
++    if "figures_vs_m4" in c2:
++        L.append("The figures against M4's \"all three corrected\" ones, chorale by chorale (baroque; "
++                 "ticks of duration, this placement minus M4; chorales not listed are equal on every "
++                 "figure):")
++        L.append("")
++        L.append("| chorale | scored | root agree | RN agree | key home | key local | hard stop | why |")
++        L.append("|---|---|---|---|---|---|---|---|")
++        sums = Counter()
++        for r in c2["figures_vs_m4"]:
++            for k in ("scored", "root_agree", "rn_agree", "key_home", "key_local", "hard_stop"):
++                sums[k] += r[k]
++            L.append(f"| {r['stem']} | {r['scored']:+,} | {r['root_agree']:+,} | {r['rn_agree']:+,} | "
++                     f"{r['key_home']:+,} | {r['key_local']:+,} | {r['hard_stop']:+,} | {r['why']} |")
++        L.append(f"| all | {sums['scored']:+,} | {sums['root_agree']:+,} | {sums['rn_agree']:+,} | "
++                 f"{sums['key_home']:+,} | {sums['key_local']:+,} | {sums['hard_stop']:+,} | |")
++        L.append("")
++    others = [r for r in c2["moved_labels"] if r["cause"] == "other"]
++    if others:
++        L.append("Labels classed 'other', by chorale:")
++        L.append("")
++        seen = {}
++        for r in others:
++            seen.setdefault(r["stem"], []).append(r)
++        for s, rs in seen.items():
++            shifts = Counter(r["shift"] for r in rs)
++            L.append(f"- {s}: {len(rs)} labels (shifts " + ", ".join(
++                f"{k:+d}×{v}" for k, v in sorted(shifts.items())) + f"); {rs[0]['explanation']}")
++        L.append("")
++    if c2["problems"]:
++        L.append("Problems: " + "; ".join(c2["problems"]))
++        L.append("")
++    # check 3
++    c3 = R.get("check3", {})
++    L.append("## Check 3 — music21's whole-file placement")
++    L.append("")
++    L.append(f"music21 {c3.get('music21')} (run 1's M4 used 9.9.1). Expected in advance: "
++             f"{', '.join(sorted(EXPECTED_CHECK3))}, and {', '.join(EXPECTED_CHECK3_CLASSES)}.")
++    L.append("")
++    rs = R["root_sounding"]
++    L.append(f"Root sounding at the label's tick (support, not proof): before {fmt_int(rs['before'][0])} "
++             f"of {fmt_int(rs['before'][1])}, after {fmt_int(rs['after'][0])} of {fmt_int(rs['after'][1])} "
++             f"(M4: 16,864 before, 17,388 with its three corrections).")
++    L.append("")
++    if "stems_differing" in c3:
++        L.append("| chorale | labels differing / not in music21 / of | root sounds on the differing labels: grader / music21 | expected | explanation |")
++        L.append("|---|---|---|---|---|")
++        for s, v in c3["stems_differing"].items():
++            L.append(f"| {s} | {v['labels_differ']} / {v['labels_not_in_music21']} / {v['of']} | "
++                     f"{v['root_sounds_grader']} / {v['root_sounds_music21']} | "
++                     f"{'yes' if v['expected'] else 'no'} | {v['explanation']} |")
++        L.append("")
++        sd = c3["stems_differing"]
++        notp = [s for s in c3["outside_expected"] if not sd[s]["placed"]]
++        unex = [s for s in c3["outside_expected"] if sd[s]["placed"] and not sd[s]["explained"]]
++        rest = [s for s in c3["outside_expected"] if s not in notp and s not in unex]
++        L.append(f"Outside the expected ones: {len(c3['outside_expected'])}. Of them, on the old "
++                 f"measure-anchor placement (not placed from the score; for the user to rule with "
++                 f"both placements, which `wir_placement_checks.json` gives label by label under "
++                 f"`check3`): {len(notp)}" + (f" — {', '.join(notp)}" if notp else "")
++                 + f"; placed and explained but not named in advance: {len(rest)}"
++                 + (f" — {', '.join(rest)}" if rest else "")
++                 + f"; placed and UNEXPLAINED: {len(unex)}" + (f" — {', '.join(unex)}" if unex else "")
++                 + ".")
++    else:
++        L.append(f"Not run: {c3.get('error')}")
++    L.append("")
++    # check 4
++    L.append("## Check 4 — the root-failing runs and the mapping")
++    L.append("")
++    L.append("| preset | variant | runs before | runs after | added | removed | duration changed | mapping rows changed |")
++    L.append("|---|---|---|---|---|---|---|---|")
++    for p, v in R["check4"].items():
++        for var in ("a", "b"):
++            x = v[var]
++            L.append(f"| {p} | {var} | {fmt_int(x['before'])} | {fmt_int(x['after'])} | {x['added']} | "
++                     f"{x['removed']} | {x['duration_changed']} | "
++                     f"{len(v['mapping']['rows_changed']) if var == 'b' else ''} |")
++    L.append("")
++    for p, v in R["check4"].items():
++        causes = Counter()
++        for var in ("a", "b"):
++            for r in v[var]["rows"]:
++                causes[r["causes_in_stem"]] += 1
++        L.append(f"- {p}: moved runs by the causes of the label moves in their chorale: "
++                 + ", ".join(f"{k}: {n}" for k, n in causes.most_common()))
++    L.append("")
++    L.append("Every moved run, with its chorale's causes, is in `wir_placement_checks.json` "
++             "(`check4`).")
++    L.append("")
++    # check 5
++    L.append("## Check 5 — the table (every a8 figure, before and after, 95 % intervals)")
++    L.append("")
++    L.append(f"Intervals: percentile, {args.draws} draws resampling the chorales (paired), seed "
++             f"{args.seed}. The before is the a8 run given as `--a8-before` (a fresh run at the "
++             f"repair's parent). M4's \"all three corrected\" column is beside it.")
++    L.append("")
++    m4map = {"root agreement %": "root-agree %", "Roman-numeral agreement %": "RN-agree %",
++             "key agreement, home %": "key-agree vs home %",
++             "key agreement, local %": "key-agree vs local %",
++             "hard-stop duration (class (b) root disagree)": "class-(b) root-disagree duration (the hard stop)",
++             "class (a) root-disagree duration": "class-(a) root-disagree duration",
++             "variant (b) root-failing runs": "variant-(b) root-failing runs",
++             "scored duration": "scored duration", "unscored duration": "unscored duration"}
++    for p, rows in R["table"].items():
++        L.append(f"### {p}")
++        L.append("")
++        L.append("| figure | before [95 %] | after [95 %] | change [95 %] | M4, all three corrected |")
++        L.append("|---|---|---|---|---|")
++        for r in rows:
++            isp = r["figure"].endswith("%")
++            f = (lambda x: f"{x:.4f}") if isp else (lambda x: fmt_int(int(x)))
++            fd = (lambda x: f"{x:+.4f}") if isp else (lambda x: f"{int(x):+,}")
++            m4v = m4col.get(m4map.get(r["figure"], ""), None)
++            L.append(f"| {r['figure']} | {f(r['before'])} [{f(r['ci_before'][0])}, {f(r['ci_before'][1])}] "
++                     f"| {f(r['after'])} [{f(r['ci_after'][0])}, {f(r['ci_after'][1])}] "
++                     f"| {fd(r['delta'])} [{fd(r['ci_delta'][0])}, {fd(r['ci_delta'][1])}] "
++                     f"| {'' if m4v is None else (f(m4v) if isp else fmt_int(int(m4v)))} |")
++        L.append("")
++    fp = R["fingerprints"]
++    L.append("Inputs (#16): music21 " + str(m21v) + "; "
++             f"{len(fp['scores'])} score files, combined sha256 `{fp['scores_fingerprint']}`; "
++             f"{len(fp['analyses'])} When in Rome analysis.txt files, combined sha256 "
++             f"`{fp['analyses_fingerprint']}`; `{fp['offsets']['file']}` sha256 "
++             f"`{fp['offsets']['sha256']}`. Every file's own hash is in `wir_placement_checks.json` "
++             f"(`fingerprints`).")
++    L.append("")
++    L.append("Not done here (the protocol's check 5, for the commit run): the outgoing reference "
++             "snapshot, the generated manifest and the user's ratification of the re-baseline.")
++    L.append("")
++    return "\n".join(L)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/wir_placement_dump.py b/tools/wir_placement_dump.py
+new file mode 100644
+index 0000000000..a407b636f8
+--- /dev/null
++++ b/tools/wir_placement_dump.py
+@@ -0,0 +1,164 @@
++#!/usr/bin/env python3
++"""wir_placement_dump.py — every graded When-in-Rome label's tick, as the grader places it.
++
++READ-ONLY / MEASUREMENT-ONLY. For each stem a8 grades (a `.ours.json` of the preset with a When in
++Rome analysis), it loads the labels through the grader's own loader (dcml_parser.load_wir_regions)
++and resolves each label's tick through the grader's own span function
++(compare_analyses._dcml_time_spans, against the preset's `.ours.json` regions) — whatever the
++grader does at the commit it runs at. It therefore runs unchanged at the commit before the When in
++Rome alignment repair (OI-390) and after it, and the two dumps are check 2's input
++(tools/wir_placement_check.py; block (A) of docs/rules/gate_and_preset_policy.md, bullet "A
++GRADER-PLACEMENT CHANGE IS JUDGED BY ITS CHECKS").
++
++The ticks come from the preset `baroque` (the first a8 measures); the tool also resolves them on
++`jazz` and `default` and states whether the three presets give the same tick for every label
++(run 1's M4 found that they do before the repair: the measure anchors it used came from regions
++whose (measure, beat) are the same on every preset).
++
++Usage:
++    python tools/wir_placement_dump.py --out <file.json>
++    python -I <copy>/wir_placement_dump.py --tools-dir tools --out <file.json>   # another commit's grader
++
++--tools-dir is the folder the grader modules are imported from (default: this file's folder); the
++data folders default to that folder's tools/corpus and tools/dcml/when_in_rome.
++"""
++from __future__ import annotations
++
++import argparse
++import datetime
++import hashlib
++import inspect
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++PRESETS = ["baroque", "jazz", "default"]
++TICK_PRESET = "baroque"
++LABEL_FIELDS = ["stem", "i", "measure", "beat", "label", "root_pc", "tick", "span_end"]
++
++
++def read_dump(path):
++    """A dump as written by this tool, its labels as dicts (tools/wir_placement_check.py reads it
++    through here)."""
++    d = json.loads(Path(path).read_text(encoding="utf-8"))
++    d["labels"] = [dict(zip(d["label_fields"], row)) for row in d["labels"]]
++    return d
++
++
++def _git_head(repo: Path):
++    try:
++        r = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True,
++                           text=True, timeout=30)
++        return r.stdout.strip() or None
++    except Exception:
++        return None
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
++    ap.add_argument("--out", required=True, help="the JSON file to write")
++    ap.add_argument("--tools-dir", default=str(Path(__file__).resolve().parent),
++                    help="folder to import the grader modules from (default: this file's folder)")
++    ap.add_argument("--corpus-root", default=None,
++                    help="folder holding <preset>/<stem>.ours.json and the scores "
++                         "(default: <tools-dir>/corpus)")
++    ap.add_argument("--wir-dir", default=None,
++                    help="the When in Rome clone (default: <tools-dir>/dcml/when_in_rome)")
++    args = ap.parse_args(argv)
++
++    tools = Path(args.tools_dir).resolve()
++    sys.path.insert(0, str(tools))
++    import compare_analyses as cmp   # noqa: E402
++    import dcml_parser as dcml       # noqa: E402
++    for mod in (cmp, dcml):
++        if Path(mod.__file__).resolve().parent != tools:
++            raise SystemExit(f"grader module {mod.__name__} imported from {mod.__file__}, not {tools}")
++
++    corpus_root = Path(args.corpus_root).resolve() if args.corpus_root else tools / "corpus"
++    wir_dir = str(Path(args.wir_dir).resolve() if args.wir_dir else tools / "dcml" / "when_in_rome")
++    takes_score_root = "score_root" in inspect.signature(dcml.load_wir_regions).parameters
++
++    def load(stem):
++        if takes_score_root:
++            return dcml.load_wir_regions(wir_dir, stem, score_root=str(corpus_root))
++        return dcml.load_wir_regions(wir_dir, stem)
++
++    ticks_by_preset = {}
++    labels = []
++    status = {}
++    for preset in PRESETS:
++        pdir = corpus_root / preset
++        per = {}
++        for ours_path in sorted(pdir.glob("*.ours.json")):
++            stem = ours_path.name[:-len(".ours.json")]
++            if dcml.find_wir_file(wir_dir, stem) is None:
++                continue
++            _, ours = cmp.load_analysis(ours_path)
++            if not ours:
++                continue
++            wir = load(stem)
++            if not wir:
++                continue
++            spans = cmp._dcml_time_spans(ours, wir)
++            per[stem] = [s for (s, _e) in spans]
++            if preset == TICK_PRESET:
++                for i, (r, (s, e)) in enumerate(zip(wir, spans)):
++                    labels.append([stem, i, r.measure_number, r.beat, r.chord_symbol, r.root_pc,
++                                   s, e])
++                if hasattr(dcml, "wir_placement_status"):
++                    st = dcml.wir_placement_status(wir_dir, stem, score_root=str(corpus_root))
++                    status[stem] = {"placed": st["placed"], "reason": st["reason"],
++                                    "score": (Path(st["score"]).name if st["score"] else None)}
++        ticks_by_preset[preset] = per
++
++    base = ticks_by_preset[TICK_PRESET]
++    preset_diff = {}
++    for preset in PRESETS:
++        if preset == TICK_PRESET:
++            continue
++        other = ticks_by_preset[preset]
++        diff = sorted(s for s in set(base) | set(other) if base.get(s) != other.get(s))
++        preset_diff[preset] = diff
++    same = all(not d for d in preset_diff.values())
++
++    out = {
++        "tool": "tools/wir_placement_dump.py",
++        "written_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
++        "grader_dir": str(tools),
++        "grader_head": _git_head(tools.parent),
++        "grader_module_sha256": {
++            m: hashlib.sha256((tools / m).read_bytes()).hexdigest()
++            for m in ("dcml_parser.py", "compare_analyses.py")},
++        "corpus_root": str(corpus_root),
++        "wir_dir": wir_dir,
++        "tick_preset": TICK_PRESET,
++        "loader_takes_score_root": takes_score_root,
++        "presets_give_same_ticks": same,
++        "stems_whose_ticks_differ_from_baroque": preset_diff,
++        "stems": len(base),
++        "labels_count": len(labels),
++        "placement_status": status or None,
++        # one row per graded label, one line each; a span the grader could not resolve is
++        # (-1, -1) (compare_analyses._dcml_time_spans)
++        "label_fields": LABEL_FIELDS,
++        "labels": "@LABELS@",
++    }
++    rows = ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in labels)
++    text = json.dumps(out, indent=1, ensure_ascii=False).replace('"@LABELS@"', "[\n" + rows + "\n]")
++    Path(args.out).write_text(text + "\n", encoding="utf-8")
++    print(f"{len(base)} stems, {len(labels)} labels ({TICK_PRESET}); "
++          f"the three presets give the same ticks: {'yes' if same else 'NO'}"
++          + ("" if same else f" (differing stems: {preset_diff})"))
++    if status:
++        unplaced = {s: v["reason"] for s, v in status.items() if not v["placed"]}
++        print(f"placed from the score: {len(status) - len(unplaced)} stems; "
++              f"on the measure-anchor placement: {len(unplaced)}")
++        for s, r in unplaced.items():
++            print(f"    {s}: {r}")
++    print(f"wrote {args.out}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())

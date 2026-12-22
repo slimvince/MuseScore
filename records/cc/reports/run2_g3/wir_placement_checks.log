@@ -1,0 +1,10 @@
+Summary
+
+- check 1 (our analysis did not change): **held**
+- check 2 (every moved label accounted for): **held**
+- check 4 (every moved run explained): **held**
+- check 3 (music21's whole-file placement): **NOT HELD**
+- the replica (per-chorale figures recomputed with a8's own primitives) reproduces the a8 summaries: baroque before yes / after yes, jazz before yes / after yes, default before yes / after yes
+
+
+wrote C:\Users\vince\AppData\Local\Temp\claude\s\593551756096\scratchpad\G3\checks\wir_placement_checks.md and wir_placement_checks.json; every check held: NO

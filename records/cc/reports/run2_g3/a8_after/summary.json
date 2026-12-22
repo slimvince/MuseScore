@@ -1,0 +1,389 @@
+{
+ "baroque": {
+  "preset": "baroque",
+  "coverage": {
+   "total_ours_files": 352,
+   "wir_covered": 326,
+   "m21_and_wir": 326,
+   "no_wir": 26,
+   "wir_no_annotation": 26,
+   "wir_parse_fail": 0,
+   "wir_parse_fail_stems": [],
+   "ours_load_fail": 0,
+   "ours_load_fail_stems": [],
+   "m21_load_fail": 0,
+   "empty_ours": 0,
+   "wir_source_sha256": "e54764662445724912c8340d092fe5736777f8fead08031d858738d4ce46f1a5",
+   "wir_placed_from_score": 311,
+   "wir_not_placed_stems": [
+    {
+     "stem": "bwv110.7",
+     "reason": "the file's last measure (10) is not the score's last bar (11): the bar counts differ"
+    },
+    {
+     "stem": "bwv112.5",
+     "reason": "the file's last measure (10) is not the score's last bar (14): the bar counts differ"
+    },
+    {
+     "stem": "bwv140.7",
+     "reason": "labels in measures not among the score's bars: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]"
+    },
+    {
+     "stem": "bwv190.7",
+     "reason": "the file's last measure (18) is not the score's last bar (32): the bar counts differ"
+    },
+    {
+     "stem": "bwv20.7",
+     "reason": "the file's last measure (10) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv227.1",
+     "reason": "the file's last measure (13) is not the score's last bar (19): the bar counts differ"
+    },
+    {
+     "stem": "bwv244.40",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv245.40",
+     "reason": "the file's last measure (21) is not the score's last bar (28): the bar counts differ"
+    },
+    {
+     "stem": "bwv277",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv279",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv324",
+     "reason": "labels in measures not among the score's bars: [10]"
+    },
+    {
+     "stem": "bwv348",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv366",
+     "reason": "the file's last measure (16) is not the score's last bar (24): the bar counts differ"
+    },
+    {
+     "stem": "bwv374",
+     "reason": "the file's last measure (19) is not the score's last bar (20): the bar counts differ"
+    },
+    {
+     "stem": "bwv48.3",
+     "reason": "the file's last measure (10) is not the score's last bar (11): the bar counts differ"
+    }
+   ],
+   "wir_score_sha256": "883ee8904a504aaa44e7a6728de04ada210ba8df4d86b8b6014265f2b2a8077e"
+  },
+  "agg": {
+   "scored_dur": 8402880,
+   "unscored_dur": 82560,
+   "bucket_dur": {
+    "key_disagree": 1063560,
+    "partial": 1584600,
+    "exact": 4263600,
+    "root_err": 1391040,
+    "quality_disagree": 100080
+   },
+   "b_root_agree": 7011840,
+   "b_root_dis": 1391040,
+   "b_rn_agree": 5848200,
+   "b_rn_dis": 2554680,
+   "b_key_agree": 4739880,
+   "b_key_dis": 3663000,
+   "b_key_fail": 0,
+   "b_dcml_keyfail": 0,
+   "b_key_agree_local": 6774840,
+   "b_key_dis_local": 1628040,
+   "b_key_fail_local": 0,
+   "b_dcml_keyfail_local": 0,
+   "a_root_dis_dur": 552480,
+   "a_root_dis_cells": 1782,
+   "a_rn_dis_dur": 552480,
+   "a_key_dis_dur": 240360,
+   "b_root_dis_cells": 3960,
+   "b_cls_a_dur": 81360,
+   "b_cls_b_dur": 1309680,
+   "b_cls_a_cells": 266,
+   "b_cls_b_cells": 3694,
+   "a_cls_a_dur": 25800,
+   "a_cls_b_dur": 526680,
+   "a_cls_a_cells": 80,
+   "a_cls_b_cells": 1702
+  },
+  "batch_gate_count": 650,
+  "grid_b_root_fail_cells": 3960,
+  "grid_a_root_fail_cells": 1782,
+  "grid_b_root_fail_runs": 3696,
+  "grid_a_root_fail_runs": 1714,
+  "mapping_summary": {
+   "batch_cases": 650,
+   "still_failing_variant_b": 650,
+   "still_failing_variant_a": 647,
+   "disappeared_variant_b": 0,
+   "disappeared_variant_a": 3
+  }
+ },
+ "jazz": {
+  "preset": "jazz",
+  "coverage": {
+   "total_ours_files": 352,
+   "wir_covered": 326,
+   "m21_and_wir": 326,
+   "no_wir": 26,
+   "wir_no_annotation": 26,
+   "wir_parse_fail": 0,
+   "wir_parse_fail_stems": [],
+   "ours_load_fail": 0,
+   "ours_load_fail_stems": [],
+   "m21_load_fail": 0,
+   "empty_ours": 0,
+   "wir_source_sha256": "e54764662445724912c8340d092fe5736777f8fead08031d858738d4ce46f1a5",
+   "wir_placed_from_score": 311,
+   "wir_not_placed_stems": [
+    {
+     "stem": "bwv110.7",
+     "reason": "the file's last measure (10) is not the score's last bar (11): the bar counts differ"
+    },
+    {
+     "stem": "bwv112.5",
+     "reason": "the file's last measure (10) is not the score's last bar (14): the bar counts differ"
+    },
+    {
+     "stem": "bwv140.7",
+     "reason": "labels in measures not among the score's bars: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]"
+    },
+    {
+     "stem": "bwv190.7",
+     "reason": "the file's last measure (18) is not the score's last bar (32): the bar counts differ"
+    },
+    {
+     "stem": "bwv20.7",
+     "reason": "the file's last measure (10) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv227.1",
+     "reason": "the file's last measure (13) is not the score's last bar (19): the bar counts differ"
+    },
+    {
+     "stem": "bwv244.40",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv245.40",
+     "reason": "the file's last measure (21) is not the score's last bar (28): the bar counts differ"
+    },
+    {
+     "stem": "bwv277",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv279",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv324",
+     "reason": "labels in measures not among the score's bars: [10]"
+    },
+    {
+     "stem": "bwv348",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv366",
+     "reason": "the file's last measure (16) is not the score's last bar (24): the bar counts differ"
+    },
+    {
+     "stem": "bwv374",
+     "reason": "the file's last measure (19) is not the score's last bar (20): the bar counts differ"
+    },
+    {
+     "stem": "bwv48.3",
+     "reason": "the file's last measure (10) is not the score's last bar (11): the bar counts differ"
+    }
+   ],
+   "wir_score_sha256": "883ee8904a504aaa44e7a6728de04ada210ba8df4d86b8b6014265f2b2a8077e"
+  },
+  "agg": {
+   "scored_dur": 8402880,
+   "unscored_dur": 82560,
+   "bucket_dur": {
+    "key_disagree": 1063560,
+    "partial": 1584600,
+    "exact": 4263600,
+    "root_err": 1391040,
+    "quality_disagree": 100080
+   },
+   "b_root_agree": 7011840,
+   "b_root_dis": 1391040,
+   "b_rn_agree": 5848200,
+   "b_rn_dis": 2554680,
+   "b_key_agree": 4739880,
+   "b_key_dis": 3663000,
+   "b_key_fail": 0,
+   "b_dcml_keyfail": 0,
+   "b_key_agree_local": 6774840,
+   "b_key_dis_local": 1628040,
+   "b_key_fail_local": 0,
+   "b_dcml_keyfail_local": 0,
+   "a_root_dis_dur": 552480,
+   "a_root_dis_cells": 1782,
+   "a_rn_dis_dur": 552480,
+   "a_key_dis_dur": 240360,
+   "b_root_dis_cells": 3960,
+   "b_cls_a_dur": 81360,
+   "b_cls_b_dur": 1309680,
+   "b_cls_a_cells": 266,
+   "b_cls_b_cells": 3694,
+   "a_cls_a_dur": 25800,
+   "a_cls_b_dur": 526680,
+   "a_cls_a_cells": 80,
+   "a_cls_b_cells": 1702
+  },
+  "batch_gate_count": 650,
+  "grid_b_root_fail_cells": 3960,
+  "grid_a_root_fail_cells": 1782,
+  "grid_b_root_fail_runs": 3696,
+  "grid_a_root_fail_runs": 1714,
+  "mapping_summary": {
+   "batch_cases": 650,
+   "still_failing_variant_b": 650,
+   "still_failing_variant_a": 647,
+   "disappeared_variant_b": 0,
+   "disappeared_variant_a": 3
+  }
+ },
+ "default": {
+  "preset": "default",
+  "coverage": {
+   "total_ours_files": 352,
+   "wir_covered": 326,
+   "m21_and_wir": 326,
+   "no_wir": 26,
+   "wir_no_annotation": 26,
+   "wir_parse_fail": 0,
+   "wir_parse_fail_stems": [],
+   "ours_load_fail": 0,
+   "ours_load_fail_stems": [],
+   "m21_load_fail": 0,
+   "empty_ours": 0,
+   "wir_source_sha256": "e54764662445724912c8340d092fe5736777f8fead08031d858738d4ce46f1a5",
+   "wir_placed_from_score": 311,
+   "wir_not_placed_stems": [
+    {
+     "stem": "bwv110.7",
+     "reason": "the file's last measure (10) is not the score's last bar (11): the bar counts differ"
+    },
+    {
+     "stem": "bwv112.5",
+     "reason": "the file's last measure (10) is not the score's last bar (14): the bar counts differ"
+    },
+    {
+     "stem": "bwv140.7",
+     "reason": "labels in measures not among the score's bars: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]"
+    },
+    {
+     "stem": "bwv190.7",
+     "reason": "the file's last measure (18) is not the score's last bar (32): the bar counts differ"
+    },
+    {
+     "stem": "bwv20.7",
+     "reason": "the file's last measure (10) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv227.1",
+     "reason": "the file's last measure (13) is not the score's last bar (19): the bar counts differ"
+    },
+    {
+     "stem": "bwv244.40",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv245.40",
+     "reason": "the file's last measure (21) is not the score's last bar (28): the bar counts differ"
+    },
+    {
+     "stem": "bwv277",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv279",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv324",
+     "reason": "labels in measures not among the score's bars: [10]"
+    },
+    {
+     "stem": "bwv348",
+     "reason": "the file's last measure (12) is not the score's last bar (16): the bar counts differ"
+    },
+    {
+     "stem": "bwv366",
+     "reason": "the file's last measure (16) is not the score's last bar (24): the bar counts differ"
+    },
+    {
+     "stem": "bwv374",
+     "reason": "the file's last measure (19) is not the score's last bar (20): the bar counts differ"
+    },
+    {
+     "stem": "bwv48.3",
+     "reason": "the file's last measure (10) is not the score's last bar (11): the bar counts differ"
+    }
+   ],
+   "wir_score_sha256": "883ee8904a504aaa44e7a6728de04ada210ba8df4d86b8b6014265f2b2a8077e"
+  },
+  "agg": {
+   "scored_dur": 8402880,
+   "unscored_dur": 82560,
+   "bucket_dur": {
+    "key_disagree": 1063560,
+    "partial": 1584600,
+    "exact": 4263600,
+    "root_err": 1391040,
+    "quality_disagree": 100080
+   },
+   "b_root_agree": 7011840,
+   "b_root_dis": 1391040,
+   "b_rn_agree": 5848200,
+   "b_rn_dis": 2554680,
+   "b_key_agree": 4739880,
+   "b_key_dis": 3663000,
+   "b_key_fail": 0,
+   "b_dcml_keyfail": 0,
+   "b_key_agree_local": 6774840,
+   "b_key_dis_local": 1628040,
+   "b_key_fail_local": 0,
+   "b_dcml_keyfail_local": 0,
+   "a_root_dis_dur": 552480,
+   "a_root_dis_cells": 1782,
+   "a_rn_dis_dur": 552480,
+   "a_key_dis_dur": 240360,
+   "b_root_dis_cells": 3960,
+   "b_cls_a_dur": 81360,
+   "b_cls_b_dur": 1309680,
+   "b_cls_a_cells": 266,
+   "b_cls_b_cells": 3694,
+   "a_cls_a_dur": 25800,
+   "a_cls_b_dur": 526680,
+   "a_cls_a_cells": 80,
+   "a_cls_b_cells": 1702
+  },
+  "batch_gate_count": 650,
+  "grid_b_root_fail_cells": 3960,
+  "grid_a_root_fail_cells": 1782,
+  "grid_b_root_fail_runs": 3696,
+  "grid_a_root_fail_runs": 1714,
+  "mapping_summary": {
+   "batch_cases": 650,
+   "still_failing_variant_b": 650,
+   "still_failing_variant_a": 647,
+   "disappeared_variant_b": 0,
+   "disappeared_variant_a": 3
+  }
+ }
+}

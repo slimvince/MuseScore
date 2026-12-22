@@ -1,0 +1,18 @@
+326 stems, 18418 labels (baroque); the three presets give the same ticks: yes
+placed from the score: 311 stems; on the measure-anchor placement: 15
+    bwv110.7: the file's last measure (10) is not the score's last bar (11): the bar counts differ
+    bwv112.5: the file's last measure (10) is not the score's last bar (14): the bar counts differ
+    bwv140.7: labels in measures not among the score's bars: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+    bwv190.7: the file's last measure (18) is not the score's last bar (32): the bar counts differ
+    bwv20.7: the file's last measure (10) is not the score's last bar (16): the bar counts differ
+    bwv227.1: the file's last measure (13) is not the score's last bar (19): the bar counts differ
+    bwv244.40: the file's last measure (12) is not the score's last bar (16): the bar counts differ
+    bwv245.40: the file's last measure (21) is not the score's last bar (28): the bar counts differ
+    bwv277: the file's last measure (12) is not the score's last bar (16): the bar counts differ
+    bwv279: the file's last measure (12) is not the score's last bar (16): the bar counts differ
+    bwv324: labels in measures not among the score's bars: [10]
+    bwv348: the file's last measure (12) is not the score's last bar (16): the bar counts differ
+    bwv366: the file's last measure (16) is not the score's last bar (24): the bar counts differ
+    bwv374: the file's last measure (19) is not the score's last bar (20): the bar counts differ
+    bwv48.3: the file's last measure (10) is not the score's last bar (11): the bar counts differ
+wrote C:/Users/vince/AppData/Local/Temp/claude/s/593551756096/scratchpad/G3/ticks_after.json

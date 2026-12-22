@@ -1,0 +1,111 @@
+GRADER-CHANGE MODE: the duration rule (class-(b) root-disagree duration non-increase) was NOT applied, by the protocol "A GRADER-PLACEMENT CHANGE IS JUDGED BY ITS CHECKS, NOT BY THE DURATION RULE" (block (A) of docs/rules/gate_and_preset_policy.md): when the grading changes, the time graded changes with it, so the durations below are reported, not judged; the commit passes only on the protocol's five checks.
+=== baroque ===
+  runs: reference=4547 candidate=3696  (+388 / -1239)
+  WiR COVERAGE: reference=326 candidate=326  -> OK
+  (—) SCORED DURATION: ref=8300640 cand=8402880 delta=+102240    unscored: ref=186720 cand=82560 delta=-104160
+  (a) REPORTED class-(b) root-disagree dur: ref=1817280 cand=1309680 delta=-507600  -> NOT JUDGED (grader change)
+  (c) TRACKED  class-(a) root-disagree dur: ref=89040 cand=81360 delta=-7680
+  (—) KEY-AGREE home:  ref=56.1427% cand=56.4078%    local: ref=78.4161% cand=80.6252%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 388 runs (class-b 366 / class-a 22)
+        bwv101.7@0  our_root=9 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@8880  our_root=7 -> dcml_root=4  dur=240 cls=a
+        bwv101.7@14400  our_root=9 -> dcml_root=4  dur=480 cls=b
+        bwv102.7@0  our_root=7 -> dcml_root=0  dur=480 cls=b
+        bwv102.7@6480  our_root=5 -> dcml_root=8  dur=240 cls=b
+        bwv102.7@6960  our_root=7 -> dcml_root=5  dur=240 cls=b
+        bwv102.7@8640  our_root=0 -> dcml_root=2  dur=480 cls=b
+        bwv102.7@9120  our_root=0 -> dcml_root=3  dur=480 cls=b
+        bwv102.7@17040  our_root=0 -> dcml_root=10  dur=240 cls=b
+        bwv103.6@0  our_root=2 -> dcml_root=11  dur=480 cls=b
+        bwv103.6@14400  our_root=1 -> dcml_root=4  dur=240 cls=b
+        bwv103.6@14640  our_root=6 -> dcml_root=4  dur=240 cls=b
+        ... (+376 more; --show-runs 0 for all)
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 1239 runs (class-b 1207 / class-a 32)
+        bwv101.7@1440  our_root=7 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@6240  our_root=10 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@6720  our_root=7 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@7200  our_root=9 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@7680  our_root=2 -> dcml_root=10  dur=480 cls=b
+        bwv101.7@8160  our_root=9 -> dcml_root=7  dur=480 cls=b
+        bwv101.7@8640  our_root=7 -> dcml_root=9  dur=480 cls=a
+        bwv101.7@9120  our_root=5 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@13920  our_root=9 -> dcml_root=4  dur=1440 cls=b
+        bwv101.7@15360  our_root=7 -> dcml_root=9  dur=480 cls=b
+        bwv101.7@15840  our_root=0 -> dcml_root=4  dur=480 cls=b
+        bwv101.7@16320  our_root=11 -> dcml_root=9  dur=480 cls=b
+        ... (+1227 more; --show-runs 0 for all)
+=== jazz ===
+  runs: reference=4547 candidate=3696  (+388 / -1239)
+  WiR COVERAGE: reference=326 candidate=326  -> OK
+  (—) SCORED DURATION: ref=8300640 cand=8402880 delta=+102240    unscored: ref=186720 cand=82560 delta=-104160
+  (a) REPORTED class-(b) root-disagree dur: ref=1817280 cand=1309680 delta=-507600  -> NOT JUDGED (grader change)
+  (c) TRACKED  class-(a) root-disagree dur: ref=89040 cand=81360 delta=-7680
+  (—) KEY-AGREE home:  ref=56.1427% cand=56.4078%    local: ref=78.4161% cand=80.6252%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 388 runs (class-b 366 / class-a 22)
+        bwv101.7@0  our_root=9 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@8880  our_root=7 -> dcml_root=4  dur=240 cls=a
+        bwv101.7@14400  our_root=9 -> dcml_root=4  dur=480 cls=b
+        bwv102.7@0  our_root=7 -> dcml_root=0  dur=480 cls=b
+        bwv102.7@6480  our_root=5 -> dcml_root=8  dur=240 cls=b
+        bwv102.7@6960  our_root=7 -> dcml_root=5  dur=240 cls=b
+        bwv102.7@8640  our_root=0 -> dcml_root=2  dur=480 cls=b
+        bwv102.7@9120  our_root=0 -> dcml_root=3  dur=480 cls=b
+        bwv102.7@17040  our_root=0 -> dcml_root=10  dur=240 cls=b
+        bwv103.6@0  our_root=2 -> dcml_root=11  dur=480 cls=b
+        bwv103.6@14400  our_root=1 -> dcml_root=4  dur=240 cls=b
+        bwv103.6@14640  our_root=6 -> dcml_root=4  dur=240 cls=b
+        ... (+376 more; --show-runs 0 for all)
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 1239 runs (class-b 1207 / class-a 32)
+        bwv101.7@1440  our_root=7 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@6240  our_root=10 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@6720  our_root=7 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@7200  our_root=9 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@7680  our_root=2 -> dcml_root=10  dur=480 cls=b
+        bwv101.7@8160  our_root=9 -> dcml_root=7  dur=480 cls=b
+        bwv101.7@8640  our_root=7 -> dcml_root=9  dur=480 cls=a
+        bwv101.7@9120  our_root=5 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@13920  our_root=9 -> dcml_root=4  dur=1440 cls=b
+        bwv101.7@15360  our_root=7 -> dcml_root=9  dur=480 cls=b
+        bwv101.7@15840  our_root=0 -> dcml_root=4  dur=480 cls=b
+        bwv101.7@16320  our_root=11 -> dcml_root=9  dur=480 cls=b
+        ... (+1227 more; --show-runs 0 for all)
+=== default ===
+  runs: reference=4547 candidate=3696  (+388 / -1239)
+  WiR COVERAGE: reference=326 candidate=326  -> OK
+  (—) SCORED DURATION: ref=8300640 cand=8402880 delta=+102240    unscored: ref=186720 cand=82560 delta=-104160
+  (a) REPORTED class-(b) root-disagree dur: ref=1817280 cand=1309680 delta=-507600  -> NOT JUDGED (grader change)
+  (c) TRACKED  class-(a) root-disagree dur: ref=89040 cand=81360 delta=-7680
+  (—) KEY-AGREE home:  ref=56.1427% cand=56.4078%    local: ref=78.4161% cand=80.6252%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 388 runs (class-b 366 / class-a 22)
+        bwv101.7@0  our_root=9 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@8880  our_root=7 -> dcml_root=4  dur=240 cls=a
+        bwv101.7@14400  our_root=9 -> dcml_root=4  dur=480 cls=b
+        bwv102.7@0  our_root=7 -> dcml_root=0  dur=480 cls=b
+        bwv102.7@6480  our_root=5 -> dcml_root=8  dur=240 cls=b
+        bwv102.7@6960  our_root=7 -> dcml_root=5  dur=240 cls=b
+        bwv102.7@8640  our_root=0 -> dcml_root=2  dur=480 cls=b
+        bwv102.7@9120  our_root=0 -> dcml_root=3  dur=480 cls=b
+        bwv102.7@17040  our_root=0 -> dcml_root=10  dur=240 cls=b
+        bwv103.6@0  our_root=2 -> dcml_root=11  dur=480 cls=b
+        bwv103.6@14400  our_root=1 -> dcml_root=4  dur=240 cls=b
+        bwv103.6@14640  our_root=6 -> dcml_root=4  dur=240 cls=b
+        ... (+376 more; --show-runs 0 for all)
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 1239 runs (class-b 1207 / class-a 32)
+        bwv101.7@1440  our_root=7 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@6240  our_root=10 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@6720  our_root=7 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@7200  our_root=9 -> dcml_root=5  dur=480 cls=b
+        bwv101.7@7680  our_root=2 -> dcml_root=10  dur=480 cls=b
+        bwv101.7@8160  our_root=9 -> dcml_root=7  dur=480 cls=b
+        bwv101.7@8640  our_root=7 -> dcml_root=9  dur=480 cls=a
+        bwv101.7@9120  our_root=5 -> dcml_root=2  dur=480 cls=b
+        bwv101.7@13920  our_root=9 -> dcml_root=4  dur=1440 cls=b
+        bwv101.7@15360  our_root=7 -> dcml_root=9  dur=480 cls=b
+        bwv101.7@15840  our_root=0 -> dcml_root=4  dur=480 cls=b
+        bwv101.7@16320  our_root=11 -> dcml_root=9  dur=480 cls=b
+        ... (+1227 more; --show-runs 0 for all)
+
+OVERALL: PASS (grader-change mode: judged = WiR coverage non-shrink + reference consistency, all presets; the class-(b) duration was reported, not judged; the commit passes only on the protocol's five checks)
