@@ -933,8 +933,11 @@ static void writeKeyCandidateDump(
 // Invokes the new authentic-cadence detector (composing/analysis/section/
 // cadencekeyanchor) on the analyzed regions and emits its global tonic anchor +
 // the detected cadences as an extra top-level "cadenceAnchor" key. Default OFF
-// (dumpCadenceAnchor=false) so the standard .ours.json is byte-identical; the
-// detector NEVER feeds the resolver/winner — it is measured, not wired (4c-ii).
+// (dumpCadenceAnchor=false) so the standard .ours.json is byte-identical. This dump
+// feeds nothing. The detector itself does feed the region key on one path: under
+// --joint-key-wiring, analyzeRegions calls applyJointKeyWiring (regionanalyzer.cpp),
+// whose decideJointKey runs detectLocalModulations, which runs this detector, and
+// overrides each region's key with the decision.
 static void writeCadenceAnchorJson(const std::vector<AnalyzedRegion>& regions,
                                    const std::set<int>& phraseBoundaryTicks,
                                    int keySignatureFifths,
@@ -999,7 +1002,8 @@ static void writeCadenceAnchorJson(const std::vector<AnalyzedRegion>& regions,
 // "modulation" key.  Default OFF (dumpModulation=false) so the standard .ours.json
 // is byte-identical.  The detector reads ONLY chord root/quality + pitch content +
 // the per-cadence list (NEVER the resolved key / KeyArea — the no-circularity rule,
-// design §3) and NEVER feeds the resolver/winner — it is measured, not wired (4d-ii).
+// design §3). This dump feeds nothing; the detector itself feeds the region key under
+// --joint-key-wiring, through decideJointKey (see writeCadenceAnchorJson).
 // The CadenceRegionInput stream here is constructed IDENTICALLY to
 // writeCadenceAnchorJson (same key-agnostic fields), so the detector and the
 // cadence diagnostic see the same inputs.
@@ -1067,8 +1071,10 @@ static void writeModulationJson(const std::vector<AnalyzedRegion>& regions,
 // candidates, the notated signature, the declared-mode notation fact) and the
 // chord alternatives for the scoped-joint coupling.  The PRODUCTION resolved key
 // is carried through as an ECHOED reference ONLY (prodTonicPc/prodIsMajor) — the
-// decision never reads it (no-circularity; design §10).  It NEVER feeds the
-// production resolver/winner/RN — it is measured, not wired (wiring is J-key-iii).
+// decision never reads it (no-circularity; design §10).  This dump feeds nothing; the
+// producer, decideJointKey, does feed the region key under --joint-key-wiring
+// (J-key-iii: applyJointKeyWiring in regionanalyzer.cpp builds its own input stream,
+// calls decideJointKey and overrides each region's key with the soft decision).
 // The CadenceRegionInput-equivalent fields are built IDENTICALLY to
 // writeCadenceAnchorJson / writeModulationJson (same key-agnostic inputs).
 //
@@ -1956,9 +1962,14 @@ static void printHelp(const std::string& prog)
         << "            when absent; strict (an unknown name or malformed line aborts).\n"
         << "  --dump-regions <mode>\n"
         << "            Select which analysis path to serialize. 'batch' writes the\n"
-        << "            tool's current batch path, 'notation' writes the live notation\n"
+        << "            tool's current batch path, 'notation' writes the notation\n"
         << "            bridge result, 'notation-premerge' writes the notation\n"
-        << "            bridge regions before same-chord merge/absorption.\n"
+        << "            bridge regions before same-chord merge/absorption. The tool\n"
+        << "            registers no composing configuration, so the bridge runs on its\n"
+        << "            fallbacks (the KeyModeAnalyzerPreferences default mode priors,\n"
+        << "            which differ from the app's registered defaults, and its own\n"
+        << "            onset threshold), not the app's settings; --preset does not\n"
+        << "            reach the notation modes.\n"
         << "  --section-level\n"
         << "            (Stage 2.2 prototype) Run the user-facing section pipeline\n"
         << "            (analyzeSection: measure layout, gap-tone insertion, key/mode\n"
@@ -2098,8 +2109,10 @@ static void printHelp(const std::string& prog)
         << "            to the standard regions JSON: the key-agnostic authentic-cadence\n"
         << "            detector's global (tonicPc, mode, confidence) anchor plus the\n"
         << "            detected cadences. The detector reads only chord root/quality +\n"
-        << "            pitch content (never the resolved key) and NEVER feeds scoring;\n"
-        << "            production analysis is byte-identical. Default OFF.\n"
+        << "            pitch content (never the resolved key). The dump feeds nothing;\n"
+        << "            the detector itself feeds the region key under --joint-key-wiring\n"
+        << "            (through decideJointKey). Production analysis is byte-identical.\n"
+        << "            Default OFF.\n"
         << "  --dump-tonicization\n"
         << "            (Stage 6-tonic-i, read-only) Append a top-level \"tonicizations\"\n"
         << "            array to the standard regions JSON: per region, the candidate\n"
@@ -2186,16 +2199,18 @@ static void printHelp(const std::string& prog)
         << "            by a sustained consistent run AND confirmed by a V->I cadence) plus\n"
         << "            the key-agnostic global anchor. The detector reads only chord\n"
         << "            root/quality + pitch content + the per-cadence list (NEVER the\n"
-        << "            resolved key/KeyArea) and NEVER feeds scoring; production analysis\n"
-        << "            is byte-identical. Default OFF.\n"
+        << "            resolved key/KeyArea). The dump feeds nothing; the detector itself\n"
+        << "            feeds the region key under --joint-key-wiring (through\n"
+        << "            decideJointKey). Production analysis is byte-identical. Default OFF.\n"
         << "  --dump-joint-key\n"
         << "            (J-key-i, read-only) Append a top-level \"jointKey\" object to the\n"
         << "            standard regions JSON: the scoped constrained-joint KEY decision\n"
         << "            per region, in BOTH configs (soft-only and soft+scoped-joint), plus\n"
         << "            the structural flags (hard-pinned / chord-pinned / coupled). The\n"
         << "            producer integrates only key-agnostic + local-candidate evidence\n"
-        << "            (the production resolved key is an ECHOED reference, never read) and\n"
-        << "            NEVER feeds the resolver/winner/RN; production analysis is\n"
+        << "            (the production resolved key is an ECHOED reference, never read).\n"
+        << "            The dump feeds nothing; the decision itself feeds the region key\n"
+        << "            under --joint-key-wiring (below). Production analysis is\n"
         << "            byte-identical. Default OFF.\n"
         << "  --joint-key-wiring\n"
         << "            (J-key-iii, INTENTIONAL behavior change) WIRE the scoped\n"
