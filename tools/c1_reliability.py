@@ -26,7 +26,7 @@ The measured (layer × decision) rows (contract §3):
   L4 chord-of-slice : composite (l4Composite); root respect (+ RN beside); gate corpus fullspine
   L5 fn-of-unit     : combinedBoundary (D-L5a); RN respect;               gate corpus fullspine
   L5 cadence        : vote weight (tonicVote, squashed); DCML cadence ±480; 16 dev beds
-  L1.5 boundary     : graded texture strength (max-normalised); DCML phraseend ±480; 16 dev beds
+  L1.5 boundary     : graded texture strength (max-normalised); DCML phrase end ±480; 16 dev beds
 
 Substrate inputs (generated read-only, standard corpus byte-identical by construction):
   - frozen gate corpus       tools/corpus/{preset}/{stem}.ours.json     (L3 key respect + sigmoid)
@@ -73,6 +73,11 @@ PRESETS = ["baroque", "jazz", "default"]
 # job this dispatch does NOT do).
 SQUASH_K_L3_MARGIN = 1.0    # = KeyModeSequencePreferences.uncertainThreshold (the layer's own bar)
 SQUASH_K_CADENCE   = 3.5    # ~ the single-authentic-cadence tonicVote unit (declared; observed below)
+
+# The DCML phrase labels that mark a phrase END (M-S47 (b), from the DCML reference): `}` the
+# structural phrase ending, `}{` an end and a beginning at one position, and the older backslash
+# mark `\\`, which "designated a phrase ending". `{` alone is a phrase BEGINNING and is not an end.
+DCML_PHRASE_END_LABELS = frozenset({"}", "}{", "\\\\"})
 
 # The analysisPath each dump kind carries (batch_analyze --dump-region-keymargin / --dump-fullspine).
 KM_ANALYSIS_PATH = "region-keymargin"
@@ -378,7 +383,7 @@ def measure_l4_l5(preset, fs_dir, counts=None):
 
 
 # ── ROW 4 — L5 cadence detection (dev beds): tonicVote vs DCML cadence ±480 ────────
-# ── ROW 5 — L1.5 boundary-at-tick (dev beds): texture strength vs DCML phraseend ─
+# ── ROW 5 — L1.5 boundary-at-tick (dev beds): texture strength vs DCML phrase end ─
 
 def measure_devbeds(l6_root):
     cad_pairs, l15_pairs = [], []
@@ -414,10 +419,13 @@ def measure_devbeds(l6_root):
                     cad_pairs.append((squash(vote, SQUASH_K_CADENCE), correct, 1.0))
                 cad_movements += 1
             # ROW 5 — L1.5: every texture tick, strength max-normalised per profile,
-            # correct iff within ±480 of a GT phraseend marker.
+            # correct iff within ±480 of a GT phrase-end marker.
             tt = fs.get("phraseTextureTicks", [])
             ts = fs.get("phraseTextureStrength", [])
-            gt_phr = sorted(set(m.abs_tick for m in phr_mk if m.abs_tick is not None))
+            # the targets are the annotation's phrase ENDS only (the phraseend column also holds
+            # phrase beginnings, `{`; M-S47 (b), M-S58 (b) match ends to ends)
+            gt_phr = sorted(set(m.abs_tick for m in phr_mk
+                                if m.abs_tick is not None and m.label in DCML_PHRASE_END_LABELS))
             if tt and ts and len(tt) != len(ts):
                 # A malformed dump: the two lists are parallel by construction. Left out of the
                 # row, and named (never silently): printed and listed in the report.
@@ -515,7 +523,7 @@ def main():
     emit(f"    cadence movements={db['cad_movements']}  tonicVote {_range(db['votes'])}  (squash k={SQUASH_K_CADENCE})")
     for name, pairs, wl in (
             ("L5 CADENCE — tonicVote (squashed)  [correctness = matched DCML cadence ±480]", db["cadence"], "count"),
-            ("L1.5 BOUNDARY — texture strength (max-norm)  [correct = within ±480 of DCML phraseend]", db["l15"], "count")):
+            ("L1.5 BOUNDARY — texture strength (max-norm)  [correct = within ±480 of a DCML phrase end]", db["l15"], "count")):
         rows, tw = bin_curve(pairs)
         diag = curve_diagnostics(rows, tw)
         emit(fmt_curve(name, rows, diag, tw, wl))
