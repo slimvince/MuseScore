@@ -10,23 +10,45 @@ frames are dormant-chain sites; adoption rides the engage arc (design §4.5.2 / 
 Deliverables (design §4.5.2 / contract §7 D-FS):
   1. Re-confirm the F-A (cadentialWeight) and F-B (bestPlaus-committedPlaus) contradiction
      ranges on the CURRENT corpus; declare a monotone [0,1] squash per R5.
-  2. Fit θ candidates that maximize corrections-minus-harm on the fitting split; validate
-     on held-out. Acceptance reference: not worse than the current constants' corrections/
-     fires ratio (the E0 968-fires/45-corrections net-harm measure).
+  2. Fit θ candidates that maximize corrections-minus-harm on the fitting split, and report
+     the chosen candidate's counts on the held-out split beside them.
+
+No acceptance test is computed here. The corrections-per-fire ratio of the current constants
+(the E0 968-fires/45-corrections measure), named here before as an acceptance reference, is
+withdrawn: a stricter bar raises that ratio by firing on fewer sites whatever its net effect
+(one correct fire gives 1.0), so it can be met by declining rather than by being right. What
+a candidate is accepted on is decided at the engage arc, not by this tool.
+
+Every count is published pooled over a carrier's pieces and, beside it, per piece (the pooled
+count divided by the number of pieces graded in that split; M-S12's form for a count).
 
 The one-sided limitation (RECORDED): the dump emits S_contra ONLY at sites that fired at
 the CURRENT bar (S > 1.0 + 1.0*C). So candidates can be explored only in the STRICTER-bar
 direction (raising the bar drops current fires — measurable); a LOOSER bar would create
 unseen fires (not measurable without exposing θ to --param-override + a re-run, an additive
-engage-arc step, deferred). Since the current override is net-harmful, the useful direction
-IS the measurable one.
+engage-arc step, deferred). This is a limit of what the dump can measure, not a finding
+about the other direction: that the current override is net-harmful does not show that no
+lower bar, or a bar lower at some C and higher at others, does better. That premise is
+unchecked (#18), and those bars are unexplored.
+
+The proxy of the F-B outcome (RECORDED): each fire is graded on the region where it fired
+(l5OverrodeCommit). A fire also rewrites the progression and re-resolves the abstained
+slices after it (functionresolver.cpp), and those changed readings carry l5OverrodeCommit
+false, so they are counted nowhere here: the fired region's outcome stands for the
+override's whole effect. The dump does not mark the re-resolved slices, so this tool cannot
+check that proxy.
+
+Inputs: every fullspine dump is checked to be of the carrier's preset and of the fullspine
+analysis path (c1_reliability.check_dump); the F-B and F-A populations are drawn from ONE
+per-piece loader (one rule, one piece set); files that fail to load are counted and printed,
+and the registry's pieces with no dump are counted and printed.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -34,6 +56,8 @@ import compare_analyses as cmp
 import compare_rn as C
 import dcml_parser as dcml
 import a8_rebaseline_measure as a8
+import c1_reliability as c1      # the dump check and the declared cadence squash constant
+import calibration_fit as cf     # the one evaluator of a committed isotonic map (#6)
 
 _ROOT = Path(__file__).resolve().parent.parent
 WIR_BASE = a8.WIR_DIR   # tools/dcml/when_in_rome (the WiR corpus root find_wir_file expects)
@@ -45,7 +69,9 @@ _SYM_AMBIG = {"SymmetricRotation", "ShareTone", "RelativePair"}
 
 # Declared squash constants (R5; precision-phase). s(x)=x/(x+k), monotone [0,inf)->[0,1).
 SQUASH_K_FB = 2.0   # F-B bestPlaus-committedPlaus: median 2.0 (the minimal contradiction unit)
-SQUASH_K_FA = 3.5   # F-A cadentialWeight: ~ single-authentic-cadence unit (matches C1 cadence k)
+# F-A cadentialWeight: ~ the single-authentic-cadence unit, the one declared value C1 holds
+# (c1_reliability.SQUASH_K_CADENCE), read by reference so the two cannot part.
+SQUASH_K_FA = c1.SQUASH_K_CADENCE
 
 # Current override bar (forwardoverride.h defaults): S > baseBar + confidenceScale*C
 CUR_BASE = 1.0
@@ -64,28 +90,19 @@ def _load_l4_map(carrier):
     art = json.loads(p.read_text(encoding="utf-8"))
     if art.get("map_type") != "isotonic":
         return None
-    xs = art["map"]["x_thresholds"]; ys = art["map"]["y_thresholds"]
-
-    def m(c):
-        # piecewise-linear interpolation with clip (matches sklearn isotonic predict)
-        if c <= xs[0]:
-            return ys[0]
-        if c >= xs[-1]:
-            return ys[-1]
-        for i in range(1, len(xs)):
-            if c <= xs[i]:
-                x0, x1, y0, y1 = xs[i - 1], xs[i], ys[i - 1], ys[i]
-                if x1 == x0:
-                    return y1
-                return y0 + (y1 - y0) * (c - x0) / (x1 - x0)
-        return ys[-1]
-    return m
+    return cf.isotonic_map_fn(art)
 
 
-def collect_fb_fires(carrier, fs_dir, splits):
-    """Per FIRED F-B site: dict(split, C, S, outcome). outcome in
-    {correction, harm, neutral}."""
-    out = []
+def load_pieces(carrier, fs_dir, splits, counts=None):
+    """THE per-piece loader of both collectors (one rule, one piece set for F-B and F-A; #6).
+    A piece is kept when it is in the split registry, its fullspine dump loads (and is of the
+    carrier's preset and the fullspine path: c1_reliability.check_dump), it has a When in Rome
+    file that loads, both region lists are non-empty, and both the region alignment (F-B's) and
+    the When in Rome time spans (F-A's) can be formed. Returns a list of dicts (stem, split,
+    data, ours_regions, wir_regions, matches, spans); every file that fails to load and every
+    piece whose alignment fails is counted in `counts`, never dropped silently."""
+    counts = counts if counts is not None else Counter()
+    pieces = []
     for p in sorted(Path(fs_dir).glob("*.ours.json")):
         stem = p.name.replace(".ours.json", "")
         if stem == "corpus_manifest":
@@ -94,9 +111,11 @@ def collect_fb_fires(carrier, fs_dir, splits):
         if split is None:
             continue
         try:
-            data, chain_regions = cmp.load_analysis(p)
+            data, ours_regions = cmp.load_analysis(p)
         except Exception:
+            counts["dump_unreadable"] += 1
             continue
+        c1.check_dump(data, p, carrier, c1.FS_ANALYSIS_PATH)
         wir_path = dcml.find_wir_file(str(WIR_BASE), stem)
         if not wir_path:
             continue
@@ -104,10 +123,33 @@ def collect_fb_fires(carrier, fs_dir, splits):
             # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
             wir_regions = dcml.load_wir_regions(str(WIR_BASE), stem)
         except Exception:
+            counts["wir_unreadable"] += 1
             continue
-        if not chain_regions or not wir_regions:
+        if not ours_regions or not wir_regions:
             continue
-        matches = cmp.align_dcml_regions(chain_regions, wir_regions, mode=cmp.DEFAULT_DCML_MATCH_MODE)
+        try:
+            matches = cmp.align_dcml_regions(ours_regions, wir_regions, mode=cmp.DEFAULT_DCML_MATCH_MODE)
+            spans = cmp._dcml_time_spans(ours_regions, wir_regions)   # (start,end) per WiR region
+        except Exception:
+            counts["alignment_failed"] += 1
+            continue
+        pieces.append({"stem": stem, "split": split, "data": data, "ours_regions": ours_regions,
+                       "wir_regions": wir_regions, "matches": matches, "spans": spans})
+    return pieces
+
+
+def pieces_per_split(pieces):
+    """{split: number of pieces graded in it}."""
+    return dict(Counter(pc["split"] for pc in pieces))
+
+
+def collect_fb_fires(pieces):
+    """Per FIRED F-B site: dict(stem, split, C, S, outcome). outcome in
+    {correction, harm, neutral}."""
+    out = []
+    for pc in pieces:
+        stem, split, data = pc["stem"], pc["split"], pc["data"]
+        chain_regions, matches = pc["ours_regions"], pc["matches"]
         raw_by_tick = {int(r.get("startTick", -1)): r for r in data.get("regions", [])}
         for cr, dr in zip(chain_regions, matches):
             if dr is None or dr.root_pc is None:
@@ -128,39 +170,17 @@ def collect_fb_fires(carrier, fs_dir, splits):
                 outcome = "correction" if final == dr.root_pc else "neutral"
             elif l4dec in ("Commit", "Inherit") and l4root >= 0 and l4root == dr.root_pc:
                 outcome = "harm" if final != dr.root_pc else "neutral"
-            out.append({"split": split, "C": Cc, "S": S, "outcome": outcome})
+            out.append({"stem": stem, "split": split, "C": Cc, "S": S, "outcome": outcome})
     return out
 
 
-def collect_fa_mods(carrier, fs_dir, splits):
-    """Per confirmed modulation (F-A fire): dict(split, S=cadentialWeight, correct).
+def collect_fa_mods(pieces):
+    """Per confirmed modulation (F-A fire): dict(stem, split, S=cadentialWeight, correct).
     'correct' = our modulation tonic agrees with the DCML key tonic over the span."""
     out = []
-    for p in sorted(Path(fs_dir).glob("*.ours.json")):
-        stem = p.name.replace(".ours.json", "")
-        if stem == "corpus_manifest":
-            continue
-        split = splits.get(stem)
-        if split is None:
-            continue
-        try:
-            data, ours_regions = cmp.load_analysis(p)
-        except Exception:
-            continue
-        wir_path = dcml.find_wir_file(str(WIR_BASE), stem)
-        if not wir_path:
-            continue
-        try:
-            # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
-            wir_regions = dcml.load_wir_regions(str(WIR_BASE), stem)
-        except Exception:
-            continue
-        if not wir_regions:
-            continue
-        try:
-            spans = cmp._dcml_time_spans(ours_regions, wir_regions)   # (start,end) per WiR region
-        except Exception:
-            continue
+    for pc in pieces:
+        stem, split, data = pc["stem"], pc["split"], pc["data"]
+        wir_regions, spans = pc["wir_regions"], pc["spans"]
         for m in data.get("modulations", []):
             if not (m.get("isModulation") and m.get("cadenceConfirmed")):
                 continue
@@ -170,7 +190,7 @@ def collect_fa_mods(carrier, fs_dir, splits):
             mid = (st + et) // 2
             dcml_tonic = _dcml_key_tonic_at(spans, wir_regions, mid)
             correct = (dcml_tonic is not None and our_tonic == dcml_tonic)
-            out.append({"split": split, "S": S, "correct": bool(correct),
+            out.append({"stem": stem, "split": split, "S": S, "correct": bool(correct),
                         "our_tonic": our_tonic, "dcml_tonic": dcml_tonic})
     return out
 
@@ -217,13 +237,28 @@ def dominates_current(bb, cs, fires):
     return True
 
 
-def fit_fb(fires, l4map):
+def per_piece(counts3, n_pieces):
+    """A pooled (fires, corrections, harm) count beside its value per piece: each count divided
+    by the number of pieces graded in the split (M-S12's mean over pieces, for a count). None
+    when the split graded no piece."""
+    return [round(x / n_pieces, 4) for x in counts3] if n_pieces else None
+
+
+def _add_per_piece(rec, n_pieces):
+    for key, split in (("fit", "fitting"), ("hel", "held_out")):
+        if key in rec:
+            rec[f"{key}_per_piece"] = per_piece(rec[key], (n_pieces or {}).get(split, 0))
+    return rec
+
+
+def fit_fb(fires, l4map, n_pieces=None):
     fit = [s for s in fires if s["split"] == "fitting"]
     hel = [s for s in fires if s["split"] == "held_out"]
     # current
     cur = {"bb": CUR_BASE, "cs": CUR_CONF}
     cur["fit"] = score_fb(fit, CUR_BASE, CUR_CONF)
     cur["hel"] = score_fb(hel, CUR_BASE, CUR_CONF)
+    _add_per_piece(cur, n_pieces)
     # grid search over measurable (stricter-or-equal) bars
     best = None
     bbs = [round(1.0 + 0.25 * i, 3) for i in range(0, 13)]   # 1.0 .. 4.0
@@ -242,11 +277,13 @@ def fit_fb(fires, l4map):
         # odds-ratio re-expression at the chosen bar: theta s.t. squash(S) = theta*map(C)
         # report the implied theta band on kept corrections vs dropped harms
         best["squash_note"] = f"squash_FB s(x)=x/(x+{SQUASH_K_FB}); map_L4 applied to C"
+        _add_per_piece(best, n_pieces)
     return {"current": cur, "best": best,
-            "n_fit": len(fit), "n_hel": len(hel), "n_total": len(fires)}
+            "n_fit": len(fit), "n_hel": len(hel), "n_total": len(fires),
+            "n_pieces": dict(n_pieces or {})}
 
 
-def fit_fa(mods):
+def fit_fa(mods, n_pieces=None):
     """Reduced F-A candidate: threshold tau on cadentialWeight (confidenceScale term
     unavailable — the per-modulation L3 incumbent confidence is not in the modulations[]
     dump; the full form is deferred to the engage arc). Maximize corr-harm on fitting."""
@@ -263,7 +300,8 @@ def fit_fa(mods):
                 else:
                     h += 1
         return f, c, h
-    cur = {"tau": CUR_BASE, "fit": score(fit, CUR_BASE), "hel": score(hel, CUR_BASE)}
+    cur = _add_per_piece({"tau": CUR_BASE, "fit": score(fit, CUR_BASE), "hel": score(hel, CUR_BASE)},
+                         n_pieces)
     best = None
     for i in range(0, 41):
         tau = round(1.0 + 0.25 * i, 3)   # 1.0 .. 11.0 (covers [3.25,9.35])
@@ -274,8 +312,9 @@ def fit_fa(mods):
             best = {"tau": tau, "key": key, "fit": (f, c, h)}
     if best:
         best["hel"] = score(hel, best["tau"])
+        _add_per_piece(best, n_pieces)
     return {"current": cur, "best": best, "n_fit": len(fit), "n_hel": len(hel),
-            "n_total": len(mods)}
+            "n_total": len(mods), "n_pieces": dict(n_pieces or {})}
 
 
 def _range(xs):
@@ -304,11 +343,24 @@ def main():
         carrier = carrier.strip()
         fs_dir = Path(args.fs_root) / f"fs_{carrier}"
         l4map = _load_l4_map(carrier)
-        fb = collect_fb_fires(carrier, fs_dir, splits)
-        fa = collect_fa_mods(carrier, fs_dir, splits)
-        fb_fit = fit_fb(fb, l4map)
-        fa_fit = fit_fa(fa)
+        counts = Counter()
+        pieces = load_pieces(carrier, fs_dir, splits, counts)
+        n_pieces = pieces_per_split(pieces)
+        # A partial dump folder is named, never silent: the registry's pieces with no dump here.
+        have = {p.name.replace(".ours.json", "") for p in fs_dir.glob("*.ours.json")} \
+            if fs_dir.is_dir() else set()
+        no_dump = sorted(set(splits) - have)
+        if no_dump:
+            print(f"  !! {carrier}: {len(no_dump)} of the split registry's {len(splits)} pieces have "
+                  f"no fullspine dump in {fs_dir}", file=sys.stderr)
+        c1.print_load_counts(f"{carrier} F-B/F-A pieces", counts)
+        fb = collect_fb_fires(pieces)
+        fa = collect_fa_mods(pieces)
+        fb_fit = fit_fb(fb, l4map, n_pieces)
+        fa_fit = fit_fa(fa, n_pieces)
         rep = {
+            "inputs": {"pieces_graded": n_pieces, "registry_pieces_without_dump": len(no_dump),
+                       "files_failed_to_load": dict(counts)},
             "F_B": {
                 "range_S_bestPlaus_minus_committedPlaus": _range([s["S"] for s in fb]),
                 "range_C_l4Composite": _range([round(s["C"], 4) for s in fb]),
@@ -344,6 +396,8 @@ def main():
         print(f"    current(τ=1.0): fit={fac['fit']} hel={fac['hel']}")
         if faa:
             print(f"    best reduced τ={faa['tau']}: fit(f/c/h)={faa['fit']} hel={faa['hel']} corr-harm(fit)={faa['key'][0]}")
+        print(f"  pieces graded (one set for F-B and F-A): {n_pieces}; every count per piece is in "
+              f"the report (*_per_piece)")
 
     if args.out:
         Path(args.out).write_text(json.dumps(report, indent=1), encoding="utf-8")

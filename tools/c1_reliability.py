@@ -200,15 +200,19 @@ class DumpError(Exception):
     rather than read another run's dump or supply a value the analysis did not give (M-S17)."""
 
 
-def load_dump(path, preset, analysis_path):
-    """Read a key-margin or fullspine dump; refuse one whose `preset` is not `preset` (case
-    ignored) or whose `analysisPath` is not `analysis_path`."""
-    d = json.loads(Path(path).read_text(encoding="utf-8"))
+def check_dump(d, path, preset, analysis_path):
+    """Refuse a parsed dump `d` (read from `path`) whose `preset` is not `preset` (case
+    ignored) or whose `analysisPath` is not `analysis_path`; return `d`."""
     if str(d.get("preset", "")).lower() != str(preset).lower():
         raise DumpError(f"{path}: a dump of preset {d.get('preset')!r}, read as {preset!r}")
     if d.get("analysisPath") != analysis_path:
         raise DumpError(f"{path}: analysisPath {d.get('analysisPath')!r}, expected {analysis_path!r}")
     return d
+
+
+def load_dump(path, preset, analysis_path):
+    """Read a key-margin or fullspine dump and check it (check_dump)."""
+    return check_dump(json.loads(Path(path).read_text(encoding="utf-8")), path, preset, analysis_path)
 
 
 def require(rec, field, where):
