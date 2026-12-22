@@ -202,7 +202,12 @@ class PieceGrid:
         else:
             key_verdict_local = "disagree"
 
-        # variant-(a) legacy music21 genuine filter (root-defined) + BIR=false
+        # variant-(a) legacy music21 filter (root-defined) + BIR=false. A cell it keeps is a root
+        # failure on which music21 also disagrees with us: a count over such cells is a LOWER
+        # BOUND on disagreement with the human annotation, never "genuine" agreement or
+        # disagreement with the ground truth (M-S1; convention 1 of gate_and_preset_policy.md).
+        # The cell key keeps its historical name `m21_genuine` (tools/wir_placement_check.py
+        # reads it); it means "kept by the music21 filter".
         three_way = cmp.three_way_classify(our_r.root_pc, m21_root, dcml_r.root_pc)
         bir_false = not bool(our_r.bass_is_root)   # matches gate: `if bass_is_root: continue`
         m21_genuine = (three_way == "music21_dcml_agree") and bir_false
@@ -272,7 +277,10 @@ def build_piece_grid(stem, ours_regions, wir_regions, m21_regions):
 
 def batch_gate_cases(ours_regions, m21_regions, wir_regions):
     """Reproduce characterise_bir_false's per-region BIR=false gate.  Returns the
-    set of (stem-less) region cases as dicts {tick, our_root, dcml_root, start, end}."""
+    set of (stem-less) region cases as dicts {tick, our_root, dcml_root, start, end}.
+    A case is kept only where music21 agrees with the human annotation against us, so the
+    count (batch_gate_count) is a lower bound on disagreement with the human annotation
+    (M-S1), not a count of "genuine" failures."""
     aligned = cmp.align_regions(ours_regions, m21_regions)
     wir_aligned = (cmp.align_dcml_regions(ours_regions, wir_regions)
                    if wir_regions else [None] * len(ours_regions))
@@ -349,10 +357,10 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
         "b_key_agree": 0, "b_key_dis": 0, "b_key_fail": 0, "b_dcml_keyfail": 0,
         # key vs the DCML LOCAL key (OI-143) — the same four buckets, graded vs local_key
         "b_key_agree_local": 0, "b_key_dis_local": 0, "b_key_fail_local": 0, "b_dcml_keyfail_local": 0,
-        # variant a = music21-filtered (root-defined genuine filter)
-        "a_root_dis_dur": 0,   # duration of genuine (music21-filtered) root failures
+        # variant a = music21-filtered (root-defined filter; a lower bound on disagreement, M-S1)
+        "a_root_dis_dur": 0,   # duration of music21-filtered root failures (a lower bound, M-S1)
         "a_root_dis_cells": 0,
-        "a_rn_dis_dur": 0,     # rn-fail AND genuine filter (⊆ root failures structurally)
+        "a_rn_dis_dur": 0,     # rn-fail AND kept by the music21 filter (⊆ root failures structurally)
         "a_key_dis_dur": 0,
         # class split of root-failing cells
         "b_root_dis_cells": 0,
@@ -419,10 +427,16 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
             continue
         wir_covered += 1
         # OI-124: fold this covered stem's WiR SOURCE identity into the running fingerprint.
+        # A file that was graded but cannot be read back for its fingerprint ends the run (#16):
+        # hashing empty bytes in its place would let wir_source_sha256 stand for a source other
+        # than the one graded, with no counter and no message.
         try:
             wir_bytes = Path(wir_path).read_bytes()
-        except OSError:
-            wir_bytes = b""
+        except OSError as exc:
+            raise SystemExit(
+                f"[{preset}] !! STOP: the When in Rome file of {stem} ({wir_path}) was graded but "
+                f"cannot be read for the source fingerprint ({type(exc).__name__}: {exc}); "
+                f"wir_source_sha256 would not stand for the source graded.")
         wir_source_hasher.update(stem.encode("utf-8") + b"\0" + hashlib.sha256(wir_bytes).digest())
         # OI-390: how the labels were placed (every loaded stem is placed from its score; those
         # whose written-out repeat is unfolded are named) and the identity of the score read (#16).
@@ -486,7 +500,7 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
                 agg["b_key_fail_local"] += w
             else:
                 agg["b_dcml_keyfail_local"] += w
-            # variant a (music21-filtered genuine failures)
+            # variant a (music21-filtered failures: a lower bound on disagreement, M-S1)
             if c["m21_genuine"]:
                 agg["a_root_dis_dur"] += w
                 agg["a_root_dis_cells"] += 1
