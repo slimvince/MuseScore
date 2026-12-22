@@ -513,6 +513,73 @@ def key_disagree_subtag(ours_region, dcml_region) -> str:
     return 'ne_global'
 
 
+# ── The values M-S27 (b) and (d) put beside the local-key share ────────────────
+# Their one home (findings H-7.12-33, H-7.8-26; run 7 of the fix plan, piece X1); a tool that
+# publishes the local-key share reads them from here.  Each reads a key through the graded identity
+# the key columns use today: our key through _our_key_ident (the one abstain decision, OI-155), the
+# annotation's through _dcml_key_tonic.  A tonic is therefore compared as a pitch class: two
+# enharmonically equivalent tonics count as one.  The spelled tonic-alone value M-S27 (b) also asks
+# for needs a spelled key reading, which is how a key is graded, and waits on the second
+# re-baseline (the user's rulings of 2026-12-22, 17:28, Q3 and Q4).  These values are read against
+# the annotation's LOCAL key (M-S27 (b), (d)); reading them against the home key waits on Q3 of the
+# same rulings.  The verdicts are the four key buckets a8_rebaseline_measure.PieceGrid.add_cell uses:
+# 'agree', 'disagree', 'keyfail' (our key abstained), 'dcml_keyfail' (the annotation's did not parse).
+
+def _key_component_verdict(our_key: Optional[str], annotation_key: Optional[str],
+                           component: int) -> str:
+    """The verdict on one component of the key identity (0 = tonic pitch class, 1 = mode)."""
+    ours = _our_key_ident(our_key)
+    if ours is None:
+        return "keyfail"
+    theirs = _dcml_key_tonic(annotation_key)
+    if theirs[0] is None:
+        return "dcml_keyfail"
+    return "agree" if ours[component] == theirs[component] else "disagree"
+
+
+def key_tonic_verdict(our_key: Optional[str], annotation_key: Optional[str]) -> str:
+    """M-S27 (b): the tonic alone, the mode ignored.  Tonics compared as pitch classes (see the
+    block comment above)."""
+    return _key_component_verdict(our_key, annotation_key, 0)
+
+
+def key_mode_verdict(our_key: Optional[str], annotation_key: Optional[str]) -> str:
+    """M-S27 (b): the mode alone (major or minor), the tonic ignored."""
+    return _key_component_verdict(our_key, annotation_key, 1)
+
+
+@dataclass
+class ConstantKeyReference:
+    """M-S27 (d) for one piece: the annotation's own local key that covers the most graded
+    duration, and the duration it would agree on if held over the whole piece.  A reference; it
+    grades nothing.  The share is agree_dur / graded_dur; a corpus value pools both sums (M-S12)."""
+    key:        Optional[tuple[int, bool]]   # (tonic_pc, is_major); None if no key parsed
+    agree_dur:  int                          # the graded duration that key covers
+    graded_dur: int                          # the duration of every cell given
+
+
+def constant_local_key_reference(cells) -> ConstantKeyReference:
+    """M-S27 (d): the constant-key reference value of one piece.
+
+    `cells` is an iterable of (duration, annotation local key string) over the piece's graded
+    duration, as the caller grades it.  Keys are compared as the local-key share compares them
+    (_dcml_key_tonic: tonic pitch class and mode).  A cell whose annotation key does not parse
+    covers no key and stays in graded_dur.  Where two keys cover equal durations, the one first in
+    (tonic_pc, is_major) order is named, so the result is reproducible (#16); the share does not
+    depend on which is named."""
+    dur_by_key: Counter = Counter()
+    graded = 0
+    for w, annotation_key in cells:
+        graded += w
+        tonic, is_major = _dcml_key_tonic(annotation_key)
+        if tonic is not None:
+            dur_by_key[(tonic, is_major)] += w
+    if not dur_by_key:
+        return ConstantKeyReference(key=None, agree_dur=0, graded_dur=graded)
+    best = min(dur_by_key, key=lambda k: (-dur_by_key[k], k))
+    return ConstantKeyReference(key=best, agree_dur=dur_by_key[best], graded_dur=graded)
+
+
 # ── Per-pair classification ───────────────────────────────────────────────
 
 # Reported in this fixed order.
