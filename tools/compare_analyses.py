@@ -688,19 +688,44 @@ def _derive_ticks_per_measure(measure_starts: dict[int, int]) -> Optional[float]
     return _median(spans) if spans else None
 
 
+DCML_TICK_BRANCHES = ("unresolved", "anchor", "interpolate", "extrapolate")
+
+
+def _dcml_tick_branch(measure: int, measure_starts: dict[int, int],
+                      ) -> tuple[str, Optional[int], Optional[int]]:
+    """Which branch _dcml_tick_for takes for a label in `measure`, with the nearest anchored
+    measures before and after it: (branch, prev_m, next_m), the branch one of
+    DCML_TICK_BRANCHES.  The one statement of the resolver's branch order (finding H-7.7-30):
+    _dcml_tick_for dispatches on it, and a tool that counts the branches calls it instead of
+    typing the order again.
+      'unresolved'  — no measure is anchored;
+      'anchor'      — the label's own measure is anchored (prev_m, next_m None);
+      'interpolate' — anchored measures lie on both sides;
+      'extrapolate' — anchored measures lie on one side only (beyond the outermost anchor)."""
+    if not measure_starts:
+        return "unresolved", None, None
+    if measure in measure_starts:
+        return "anchor", None, None
+    prev_m = max((m for m in measure_starts if m < measure), default=None)
+    next_m = min((m for m in measure_starts if m > measure), default=None)
+    if prev_m is not None and next_m is not None and next_m > prev_m:
+        return "interpolate", prev_m, next_m
+    return "extrapolate", prev_m, next_m
+
+
 def _dcml_tick_for(measure: int, beat: float,
                    measure_starts: dict[int, int],
                    tpb: float) -> Optional[int]:
     """Convert a DCML (measure, beat) onset to a tick.  Linearly interpolates
     across measures with no analyzer-region anchor, and extrapolates beyond the
-    outermost anchor using the measure length derived from the stem's anchors."""
-    if not measure_starts:
+    outermost anchor using the measure length derived from the stem's anchors.
+    The branch is _dcml_tick_branch's."""
+    branch, prev_m, next_m = _dcml_tick_branch(measure, measure_starts)
+    if branch == "unresolved":
         return None
-    if measure in measure_starts:
+    if branch == "anchor":
         return int(round(measure_starts[measure] + (beat - 1) * tpb))
-    prev_m = max((m for m in measure_starts if m < measure), default=None)
-    next_m = min((m for m in measure_starts if m > measure), default=None)
-    if prev_m is not None and next_m is not None and next_m > prev_m:
+    if branch == "interpolate":
         prev_t = measure_starts[prev_m]
         next_t = measure_starts[next_m]
         tick_per_measure = (next_t - prev_t) / (next_m - prev_m)
