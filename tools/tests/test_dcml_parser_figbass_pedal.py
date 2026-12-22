@@ -40,14 +40,17 @@ import dcml_parser as dcml            # noqa: E402
 # A DLC-shaped harmonies TSV carrying the columns parse_abc_harmonies_file reads,
 # incl. figbass + pedal.  Rows: a V6 with figbass but no pedal; a I with a pedal
 # but no figbass; a V65 with both; and a deliberate rest (numeral '.') that the
-# region stream skips.
+# region stream skips.  As in the DLC tables, mn_onset is a fraction of a WHOLE note
+# and quarterbeats counts quarter notes from the start (4/4: bar 2 starts at 4), so
+# the two onset columns of each row agree (pass 2's H-7.16-6; the unit F-7.11-8 / K1-1
+# settled, OI-416).
 _TSV_WITH_COLS = (
     "mn\tmn_onset\tquarterbeats\tquarterbeats_all_endings\tglobalkey\tlocalkey\t"
     "relativeroot\tchord\tnumeral\tfigbass\tpedal\tcadence\tphraseend\n"
     "1\t0\t0\t0\tC\tC\t\tV6\tV\t6\t\t\t\n"
-    "1\t1\t1\t1\tC\tC\t\tI\tI\t\t1\t\t\n"
+    "1\t1/4\t1\t1\tC\tC\t\tI\tI\t\t1\t\t\n"
     "2\t0\t4\t4\tC\tC\t\tV65\tV\t65\t5\tPAC\t}\n"
-    "2\t2\t6\t6\tC\tC\t\t.\t.\t\t\t\t\n"
+    "2\t1/2\t6\t6\tC\tC\t\t.\t.\t\t\t\t\n"
 )
 
 # The same rows WITHOUT the figbass/pedal columns (an older/other TSV shape) —
@@ -56,7 +59,7 @@ _TSV_NO_COLS = (
     "mn\tmn_onset\tquarterbeats\tquarterbeats_all_endings\tglobalkey\tlocalkey\t"
     "relativeroot\tchord\tnumeral\n"
     "1\t0\t0\t0\tC\tC\t\tV6\tV\n"
-    "1\t1\t1\t1\tC\tC\t\tI\tI\n"
+    "1\t1/4\t1\t1\tC\tC\t\tI\tI\n"
 )
 
 
@@ -119,6 +122,15 @@ class TestFigbassPedalExposure(unittest.TestCase):
         self.assertEqual(v65.phraseend, "}")
         self.assertEqual(v65.figbass, "65")
         self.assertEqual(v65.pedal, "5")
+
+    def test_fixture_onset_columns_agree_in_the_parser_unit(self):
+        # The fixture is DLC-shaped in its onset unit too: the I a quarter note into bar 1 is
+        # mn_onset 1/4 (beat 1 + 1/4 of a whole note) and quarterbeats 1 (tick 480).
+        regs = self._parse(_TSV_WITH_COLS)
+        i_row = next(r for r in regs if r.chord_symbol == "I")
+        self.assertEqual(i_row.measure_number, 1)
+        self.assertEqual(i_row.beat, 1.25)
+        self.assertEqual(i_row.abs_tick, dcml.TICKS_PER_QUARTER)
 
     def test_rntxt_path_leaves_fields_none(self):
         # When-in-Rome rntxt has neither column; DcmlRegions from it default None.
