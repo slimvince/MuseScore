@@ -11,8 +11,12 @@ them, with the before-and-after table, as Markdown (and every detail as JSON):
   (1) our analysis did not change: the two hash maps of every `.ours.json` are equal;
   (2) every moved label is accounted for: its tick before and after (the two placement dumps of
       wir_placement_dump.py), each move classed by cause — split bar, beat unit, pickup, repeat
-      unfolded, left out (OI-405), other — and, in the role `placement`, every label whose tick
-      differs from run 2's committed ticks_after.json explained;
+      unfolded, left out (OI-405), other, label newly read — every label whose root changed classed
+      (transposition (T), root changed at an unchanged place), and, in the role `placement`, every
+      label whose tick differs from run 2's committed ticks_after.json explained. The two classes
+      of OI-410 are assigned only from evidence the checker computes, never by stem: "label newly
+      read" from both sides' own parsers (read_tokens, newly_read), "root changed at an unchanged
+      place" from the two dumps (same label, same tick, another root, the same offset);
   (3) every label's tick compared with music21's own whole-file placement of the When in Rome
       file, each difference explained (an unfolded chorale's by music21's file-numbered position,
       label by label), and the root test (ruled 2026-12-22, 06:29, Q5): per graded chorale the
@@ -21,9 +25,9 @@ them, with the before-and-after table, as Markdown (and every detail as JSON):
       not sound (no cause is assigned: each such chorale is examined before the re-baseline, ruled
       2026-12-22, 11:33, Q6; the root test lists and never judges);
   (4) both lists of root-failing runs and the mapping, before and after, every moved run listed
-      with its cause (the classes of check 2, and "transposition (T)" for a stem whose committed
-      transposition offset differs between the sides), and every other graded figure that moves
-      named;
+      with its cause (the classes of check 2, its root classes included, and "transposition (T)"
+      for a stem whose committed transposition offset differs between the sides), and every other
+      graded figure that moves named;
   (5) every a8 figure before and after with a 95 % interval (resampling the chorales: the union of
       the two sides' stems, a stem graded on one side only entering with zero on the other), the
       scored and unscored durations, the left-out stems' durations, the music21 version, and a
@@ -87,6 +91,10 @@ ROOT_TEST_THRESHOLD = 0.85    # ruled 2026-12-22, 06:29 (Q5), on run 2's root_so
 LEFT_OUT = "left out (OI-405)"
 UNFOLDED = "repeat unfolded"
 TRANSPOSED = "transposition (T)"
+# OI-410 (Part B item 2 of the surface ruled 2026-12-22, 17:28): the two cause classes of a grader
+# change that reads a label differently without placing it differently.
+NEWLY_READ = "label newly read"
+ROOT_CHANGED = "root changed at an unchanged place"
 
 # The differences check 3 expects in advance (the protocol's surface,
 # records/cowork/fix_plan/surface_split_measure_gate_protocol_2026_12_21.md, Question 2 check 3,
@@ -197,10 +205,46 @@ def _summary_totals(summary, preset):
     return t
 
 
+_MEASURE_LINE = re.compile(r'^m(\d+)(var\d+)?\s')
+
+
+def measure_line_tokens(path):
+    """Every token after the measure number on a When in Rome file's measure lines (a variant
+    line, which the readers skip, excluded): the tokens a side's parser reads as labels or skips."""
+    toks = set()
+    with open(path, encoding="utf-8") as f:
+        for raw in f:
+            line = raw.strip()
+            m = _MEASURE_LINE.match(line)
+            if m and not m.group(2):
+                toks.update(line.split()[1:])
+    return toks
+
+
+def read_tokens(parse_file, tokens):
+    """{token: True | False | None}: whether a side's own RomanText parser (its
+    dcml_parser.parse_rntxt_file) reads the token as a label when it stands alone on a measure line
+    after a key (`m1 C: <token>`): True when that parse gives a label, False when it gives none (the
+    parser skips the token), None when the parse raises (no evidence either way). The evidence of
+    OI-410's "label newly read" (newly_read)."""
+    import tempfile
+    out = {}
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "analysis.txt"
+        for tok in sorted(tokens):
+            p.write_text(f"m1 C: {tok}\n", encoding="utf-8")
+            try:
+                out[tok] = bool(parse_file(str(p)))
+            except Exception:
+                out[tok] = None
+    return out
+
+
 def side_worker(args):
     """One side: import its grader from --tools-dir (and nothing from this file's folder), grade
     every stem as a8 does, and write the per-chorale sums, the run lists, the loader's view of
-    every stem and the dump's agreement with the loader to --worker-out."""
+    every stem, its own parse of every graded When in Rome file and its own reading of every token
+    of those files (OI-410), and the dump's agreement with the loader to --worker-out."""
     own = str(Path(__file__).resolve().parent)
     sys.path[:] = [p for p in sys.path if p and str(Path(p).resolve()) != own]
     tools = Path(args.tools_dir).resolve()
@@ -219,6 +263,8 @@ def side_worker(args):
     left_out_list = dcml.wir_left_out_stems() if hasattr(dcml, "wir_left_out_stems") else {}
     has_status = hasattr(dcml, "wir_placement_status")
     offset_of = getattr(dcml, "wir_transposition_offset", lambda s: 0)
+    parse_file = getattr(dcml, "parse_rntxt_file", None)
+    tokens = set()
 
     def load(stem):
         if takes_score_root:
@@ -237,7 +283,8 @@ def side_worker(args):
            "exclusions_file": getattr(dcml, "WIR_EXCLUSIONS_PATH", None),
            "left_out_list": left_out_list,
            "per": {}, "replica": {}, "runs": {}, "stops": {}, "status": {}, "transposition": {},
-           "wir_files": {}, "score_files": {}, "left_out_lengths": {}, "loader_ticks": {}}
+           "wir_files": {}, "score_files": {}, "left_out_lengths": {}, "loader_ticks": {},
+           "parsed": {}, "token_read": {}}
     summary = json.loads((Path(args.a8_dir) / "summary.json").read_text(encoding="utf-8"))
     for preset in PRESETS:
         per = {}
@@ -278,6 +325,13 @@ def side_worker(args):
                 out["loader_ticks"][stem] = [[r.measure_number, r.beat, r.chord_symbol, r.root_pc,
                                               s, e] for r, (s, e) in zip(wir, spans)]
                 out["transposition"][stem] = offset_of(stem)
+                if parse_file is not None:
+                    try:
+                        out["parsed"][stem] = [[r.measure_number, r.beat, r.chord_symbol]
+                                               for r in parse_file(wp)]
+                    except Exception:
+                        out["parsed"][stem] = None
+                    tokens |= measure_line_tokens(wp)
                 if has_status:
                     st = dcml.wir_placement_status(wir_dir, stem, score_root=str(corpus_root))
                     out["status"][stem] = {"placed": st["placed"], "reason": st["reason"],
@@ -297,6 +351,8 @@ def side_worker(args):
             r = rsd.parse_runs(Path(args.a8_dir) / f"{preset}_variant_{var}_root_fail_runs.txt")
             runs[var] = [[k[0], k[1], k[2], k[3], v[0], v[1]] for k, v in r.items()]
         out["runs"][preset] = runs
+    if parse_file is not None:
+        out["token_read"] = read_tokens(parse_file, tokens)
     # the dump against the loader (baroque ticks, label by label)
     dump = json.loads(Path(args.dump).read_text(encoding="utf-8"))
     rows = defaultdict(list)
@@ -693,6 +749,69 @@ def structural_notes(bars, changes, upto=None):
     return out
 
 
+def _places(rows):
+    """A side's parse of one file ([measure, beat, label] rows) as {(measure, beat): [labels]}."""
+    out = defaultdict(list)
+    for m, b, lab in rows:
+        out[(m, b)].append(lab)
+    return out
+
+
+def newly_read(stem, before_labels, after_labels, sb, sa):
+    """OI-410's "label newly read", from the evidence both sides' own parsers give (the side
+    workers' `parsed` and `token_read`; never the stem): {(side, label key): explanation}, side
+    "after" for a label the after side reads and the before side did not, "before" for the label
+    such a label replaces.
+
+    A label added after (no label with its key before) is newly read when the before side's parser
+    does not read its token (read_tokens: False), the after side's does (True), the after side's
+    parse of the file has the token at that measure and beat, and the before side has no label at
+    its tick (its dump) and its parse none at that measure and beat. It replaces a label X when the
+    before side has instead exactly one label at that tick, X, at the same measure and beat, X has
+    no label with its key after, the before side's parse has X alone there and the after side's
+    parse has no X there: X is then classed with it. Nothing else is classed here."""
+    pb_rows = (sb.get("parsed") or {}).get(stem)
+    pa_rows = (sa.get("parsed") or {}).get(stem)
+    if pb_rows is None or pa_rows is None:
+        return {}
+    pb, pa = _places(pb_rows), _places(pa_rows)
+    rb, ra = sb.get("token_read") or {}, sa.get("token_read") or {}
+    keys_b = {label_key(L) for L in before_labels}
+    keys_a = {label_key(L) for L in after_labels}
+    out = {}
+    for y in after_labels:
+        ky = label_key(y)
+        if ky in keys_b:
+            continue
+        tok = y["label"]
+        place = (y["measure"], y["beat"])
+        if rb.get(tok) is not False or ra.get(tok) is not True or tok not in pa.get(place, []):
+            continue
+        reading = (f"the before side's parser does not read {tok!r} as a label and the after "
+                   f"side's does (each alone on a measure line, through its own tools dir); the "
+                   f"after side's parse of the file has it at m{place[0]} b{place[1]}")
+        at_tick = [x for x in before_labels if x["tick"] == y["tick"]]
+        if not at_tick:
+            if pb.get(place):
+                continue
+            out[("after", ky)] = (reading + f"; the before side has no label at tick {y['tick']} "
+                                  f"and its parse none at that measure and beat")
+            continue
+        if len(at_tick) != 1:
+            continue
+        x = at_tick[0]
+        kx = label_key(x)
+        if ((x["measure"], x["beat"]) != place or kx in keys_a
+                or pb.get(place) != [x["label"]] or x["label"] in pa.get(place, [])):
+            continue
+        out[("after", ky)] = (reading + f"; it replaces {x['label']!r}, the before side's label "
+                              f"at the same tick {y['tick']}")
+        out[("before", kx)] = (f"replaced at the same tick {x['tick']} by {tok!r} (m{place[0]} "
+                               f"b{place[1]}), a label the before side's parser does not read and "
+                               f"the after side's reads")
+    return out
+
+
 def check2(before, after, sb, sa, corpus_root, role):
     """Every moved, added or removed label with its cause; labels whose root changed."""
     B, A = by_stem(before), by_stem(after)
@@ -721,15 +840,26 @@ def check2(before, after, sb, sa, corpus_root, role):
         if stem in unf_after:
             m21_pred = dict(zip([label_key(L) for L in A[stem]],
                                 music21_file_numbered(A[stem], changes)[0]))
+        newly = newly_read(stem, B[stem], A[stem], sb, sa)
         for k in sorted(set(lb) | set(la), key=lambda k: (k[0], k[1], k[3])):
             x, y = lb.get(k), la.get(k)
             if x is not None and y is not None and x["root_pc"] != y["root_pc"]:
                 off_b = sb["transposition"].get(stem, 0)
                 off_a = sa["transposition"].get(stem, 0)
-                roots.append({"stem": stem, "measure": k[0], "beat": k[1], "label": k[2],
-                              "before": x["root_pc"], "after": y["root_pc"],
-                              "cause": (TRANSPOSED if off_b != off_a
-                                        else "UNEXPLAINED (the root changed, the offset did not)")})
+                rr = {"stem": stem, "measure": k[0], "beat": k[1], "label": k[2], "pass": k[3],
+                      "before": x["root_pc"], "after": y["root_pc"],
+                      "tick_before": x["tick"], "tick_after": y["tick"]}
+                if off_b != off_a:
+                    rr["cause"] = TRANSPOSED
+                elif x["tick"] == y["tick"]:
+                    rr["cause"] = ROOT_CHANGED
+                    rr["explanation"] = (f"the label {k[2]!r} at the same tick {y['tick']} on both "
+                                         f"sides, root pitch class {x['root_pc']} before and "
+                                         f"{y['root_pc']} after, the transposition offset "
+                                         f"{off_a} on both")
+                else:
+                    rr["cause"] = "UNEXPLAINED (the root changed, the offset did not)"
+                roots.append(rr)
             if x is not None and y is not None and x["tick"] == y["tick"]:
                 continue
             rec = {"stem": stem, "measure": k[0], "beat": k[1], "label": k[2], "pass": k[3],
@@ -738,7 +868,14 @@ def check2(before, after, sb, sa, corpus_root, role):
             if role == "same-placement":
                 rec["cause"] = "UNEXPLAINED (no label may move in this run)"
             elif y is None:
-                rec["cause"] = "UNEXPLAINED (a label graded before is missing after)"
+                if ("before", k) in newly:
+                    rec["cause"] = NEWLY_READ
+                    rec["explanation"] = newly[("before", k)]
+                else:
+                    rec["cause"] = "UNEXPLAINED (a label graded before is missing after)"
+            elif ("after", k) in newly and stem not in unf_after:
+                rec["cause"] = NEWLY_READ
+                rec["explanation"] = newly[("after", k)]
             elif stem in unf_after:
                 ts = ts_at(changes, k[0])
                 pos = (k[0], beat_offset(k[1], ts))
@@ -748,6 +885,10 @@ def check2(before, after, sb, sa, corpus_root, role):
                     rec["cause"] = (f"UNEXPLAINED (unfolded chorale: the tick is not music21's "
                                     f"file-numbered position {m21_pred[k]} + the passages before "
                                     f"it, {shift} quarters)")
+                elif ("after", k) in newly:
+                    rec["cause"] = NEWLY_READ
+                    rec["explanation"] = (newly[("after", k)] + f"; its tick is music21's "
+                                          f"file-numbered position + {shift} quarters")
                 elif x is None:
                     rec["cause"] = UNFOLDED + " (second pass added)"
                     rec["explanation"] = (f"a copy of the label at the second pass: music21's "
@@ -795,11 +936,18 @@ def _classify_g3(rec, k, changes, bars):
     return "UNEXPLAINED (moved without a bar or beat change)"
 
 
-def against_run2(after, sa, run2_path):
+def against_run2(after, sa, run2_path, before=None, moved=None):
     """Every label whose tick differs from run 2's committed ticks_after.json, explained: only the
-    chorales the after side unfolds or leaves out may differ."""
+    chorales the after side unfolds or leaves out may differ, and a chorale whose every differing
+    label is one check 2 classed "label newly read" (`moved`) where run 2's entry equals the before
+    dump's (`before`) (OI-410). The comparison is by tick, so a root changed at an unchanged place
+    gives no row here."""
     r2 = by_stem(read_dump(run2_path))
     A = by_stem(after)
+    Bt = {s: {label_key(L): L["tick"] for L in Ls} for s, Ls in by_stem(before).items()} \
+        if before is not None else {}
+    newly = {(r["stem"], (r["measure"], r["beat"], r["label"], r["pass"]))
+             for r in (moved or []) if r["cause"] == NEWLY_READ}
     unf, left = unfolded_stems(sa), set(sa["left_out_list"])
     rows = []
     for stem in sorted(set(r2) | set(A)):
@@ -807,11 +955,16 @@ def against_run2(after, sa, run2_path):
         b = {label_key(L): L["tick"] for L in r2.get(stem, [])}
         if a == b:
             continue
-        diff = sum(1 for k in set(a) | set(b) if a.get(k) != b.get(k))
+        differing = [k for k in set(a) | set(b) if a.get(k) != b.get(k)]
+        diff = len(differing)
         if stem in left and stem not in A:
             cause = LEFT_OUT + ": its labels are gone"
         elif stem in unf:
             cause = UNFOLDED + ": re-placed (run 2 graded it on the old placement), its second-pass labels added"
+        elif stem in Bt and all((stem, k) in newly and b.get(k) == Bt[stem].get(k)
+                                for k in differing):
+            cause = (NEWLY_READ + ": every differing label is one check 2 classes so, and run 2's "
+                     "tick for it equals the before side's")
         else:
             cause = "UNEXPLAINED"
         rows.append({"stem": stem, "labels_differing": diff, "run2_labels": len(b),
@@ -971,7 +1124,7 @@ def cause_class(cause):
     """The class a cause is counted under (check 2's table, check 4's causes)."""
     if cause.startswith("UNEXPLAINED"):
         return "UNEXPLAINED"
-    for c in (LEFT_OUT, UNFOLDED, TRANSPOSED):
+    for c in (LEFT_OUT, UNFOLDED, TRANSPOSED, NEWLY_READ, ROOT_CHANGED):
         if cause.startswith(c):
             return c
     return cause.split(" (")[0]
@@ -1195,7 +1348,8 @@ def main(argv=None):
         pieces_by_cause[cause_class(r["cause"])].add(r["stem"])
     unexplained2 = ([r for r in moved if r["cause"].startswith("UNEXPLAINED")]
                     + [r for r in roots if r["cause"].startswith("UNEXPLAINED")])
-    run2_rows = against_run2(after, sa, args.run2_ticks_after) if role == "placement" else None
+    run2_rows = (against_run2(after, sa, args.run2_ticks_after, before, moved)
+                 if role == "placement" else None)
     held["2"] = (not problems and not unexplained2
                  and not any(r["cause"] == "UNEXPLAINED" for r in (run2_rows or [])))
     result["check2"] = {"moved": len(moved), "by_cause": dict(by_cause),
@@ -1318,15 +1472,29 @@ def render_md(R, args, m21v):
     L.append("")
     L.append("| cause | labels | chorales |")
     L.append("|---|---|---|")
-    for cause in ("split bar", "beat unit", "pickup", "other", UNFOLDED, LEFT_OUT, "UNEXPLAINED"):
+    for cause in ("split bar", "beat unit", "pickup", "other", UNFOLDED, LEFT_OUT, NEWLY_READ,
+                  "UNEXPLAINED"):
         L.append(f"| {cause} | {c2['by_cause'].get(cause, 0)} | "
                  f"{len(c2['pieces_by_cause'].get(cause, []))} |")
     L.append(f"| all | {c2['moved']} | {len({r['stem'] for r in c2['moved_labels']})} |")
     L.append("")
     L.append("(`repeat unfolded` counts the labels after a written-out repeat that moved by the "
              "passages' length and the second-pass copies added; `left out (OI-405)` the labels of "
-             "the chorales graded before and left out after.)")
+             "the chorales graded before and left out after; `label newly read` the labels the "
+             "after side's parser reads and the before side's skipped, with the labels they "
+             "replace at the same tick.)")
     L.append("")
+    newly = [r for r in c2["moved_labels"] if r["cause"] == NEWLY_READ]
+    if newly:
+        L.append("Labels newly read (each side's reading through its own parser):")
+        L.append("")
+        L.append("| chorale | measure | beat | pass | label | tick before | tick after | reading |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for r in newly:
+            L.append(f"| {r['stem']} | {r['measure']} | {r['beat']} | {r['pass']} | {r['label']} | "
+                     f"{'—' if r['before'] is None else r['before']} | "
+                     f"{'—' if r['after'] is None else r['after']} | {r['explanation']} |")
+        L.append("")
     if c2["unfolded_after"]:
         L.append("Chorales whose written-out repeat the after side unfolds, with the rule's three "
                  "conditions as the loader reported them:")
@@ -1346,8 +1514,16 @@ def render_md(R, args, m21v):
         L.append("")
     if c2["roots_changed"]:
         rc = Counter((r["stem"], r["cause"]) for r in c2["roots_changed"])
-        L.append("Labels whose root changed at an unchanged place: " + "; ".join(
+        L.append("Labels whose root changed: " + "; ".join(
             f"{s}: {n} ({c})" for (s, c), n in sorted(rc.items())) + ".")
+        L.append("")
+        L.append("| chorale | measure | beat | label | tick before / after | root pitch class "
+                 "before / after | cause |")
+        L.append("|---|---|---|---|---|---|---|")
+        for r in c2["roots_changed"]:
+            L.append(f"| {r['stem']} | {r['measure']} | {r['beat']} | {r['label']} | "
+                     f"{r.get('tick_before')} / {r.get('tick_after')} | {r['before']} / "
+                     f"{r['after']} | {r['cause']} |")
         L.append("")
     others = [r for r in c2["moved_labels"] if r["cause"] == "other"]
     if others:
