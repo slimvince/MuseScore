@@ -17,8 +17,9 @@ metric definition" basis). It imports and reuses verbatim:
                                         used ONLY as a self-validation oracle)
   - compare_analyses._dcml_time_spans  (DCML tick spans; same as grid_score_regions)
   - compare_analyses.three_way_classify (the legacy music21 root filter)
-  - compare_analyses.load_analysis / align_* (loading + the legacy region gate)
+  - compare_analyses.load_analysis      (loading)
   - characterise_bir_false.validate_corpus_dir (manifest / no-contamination check)
+  - characterise_bir_false.bir_false_gate (the legacy per-region BIR=false gate, for the mapping)
   - dcml_parser.find_wir_file / load_wir_regions (WiR reference; the loader places each label
                                         from the stem's score, OI-390)
 
@@ -276,33 +277,17 @@ def build_piece_grid(stem, ours_regions, wir_regions, m21_regions):
 # ── the legacy batch gate on the same corpus (the anchor, for the mapping) ──
 
 def batch_gate_cases(ours_regions, m21_regions, wir_regions):
-    """Reproduce characterise_bir_false's per-region BIR=false gate.  Returns the
-    set of (stem-less) region cases as dicts {tick, our_root, dcml_root, start, end}.
+    """characterise_bir_false's per-region BIR=false gate (characterise_bir_false.bir_false_gate,
+    its one home; finding H-7.7-36), as the set of (stem-less) region cases, dicts
+    {tick, our_root, dcml_root, start, end, our_sym, cls}; dcml_root is the annotation's root.
     A case is kept only where music21 agrees with the human annotation against us, so the
     count (batch_gate_count) is a lower bound on disagreement with the human annotation
     (M-S1), not a count of "genuine" failures."""
-    aligned = cmp.align_regions(ours_regions, m21_regions)
-    wir_aligned = (cmp.align_dcml_regions(ours_regions, wir_regions)
-                   if wir_regions else [None] * len(ours_regions))
-    cases = []
-    for i, (our_r, their_r) in enumerate(aligned):
-        if cmp.classify(our_r, their_r).category != "chord_disagree":
-            continue
-        if our_r.bass_is_root:
-            continue
-        if not wir_regions or i >= len(wir_aligned):
-            continue
-        wir_r = wir_aligned[i]
-        wir_pc = wir_r.root_pc if wir_r is not None else None
-        cat = cmp.three_way_classify(our_r.root_pc, their_r.root_pc if their_r else None, wir_pc)
-        if cat != "music21_dcml_agree":
-            continue
-        cases.append({
-            "tick": our_r.start_tick, "start": our_r.start_tick, "end": our_r.end_tick,
-            "our_root": our_r.root_pc, "dcml_root": wir_pc,
-            "our_sym": our_r.chord_symbol, "cls": cell_class(our_r),
-        })
-    return cases
+    return [{
+        "tick": our_r.start_tick, "start": our_r.start_tick, "end": our_r.end_tick,
+        "our_root": our_r.root_pc, "dcml_root": wir_r.root_pc,
+        "our_sym": our_r.chord_symbol, "cls": cell_class(our_r),
+    } for our_r, _m21_r, wir_r in cbf.bir_false_gate(ours_regions, m21_regions, wir_regions)]
 
 
 def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EXPECT_ARM_DEFAULT):
