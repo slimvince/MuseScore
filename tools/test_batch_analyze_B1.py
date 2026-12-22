@@ -7,6 +7,11 @@ and reads the JSON it writes. Nothing is written outside the temporary folder.
 1. Staff eligibility (F-7.2-12, F-7.3-1): the tool reads the analysis' own predicate
    (engravingbridge::staffIsEligible), so a part whose name merely contains "chord"
    ("Harpsichord") is analyzed, and a "Chord Track" part is still left out.
+2. --diagnose-measures and a repeated measure number (H-7.3-36): every measure bearing
+   the number gets its own block, in score order, with "occurrence" / "occurrences"; a
+   number one measure bears gives one block without those fields, as before.
+3. --dump-key-candidates and a tick no region contains (H-7.3-17): the tick gets a stub
+   entry ("tick", "error") instead of being left out silently.
 
 Usage (the same arguments as test_batch_analyze_regressions.py):
     python tools/test_batch_analyze_B1.py --batch-analyze <batch_analyze.exe> --repo-root <repo>
@@ -116,6 +121,61 @@ def check_chord_track_is_excluded(batch_analyze: Path, tmp: Path) -> None:
         )
 
 
+def write_repeated_number_score(tmp: Path) -> Path:
+    """Measures numbered 1, 2, 1 (MusicXML number attributes): C, G, F major. The importer
+    gives the third measure a numbering offset, so the tool numbers it 1 again."""
+    score = tmp / "repeated_number.musicxml"
+    score.write_text(score_xml([
+        ("P1", "Piano", [("1", C_MAJOR), ("2", G_MAJOR), ("1", F_MAJOR)]),
+    ]), encoding="utf-8")
+    return score
+
+
+def check_repeated_measure_number(batch_analyze: Path, tmp: Path) -> None:
+    """H-7.3-36: measure number 1 names two measures; both are diagnosed."""
+    score = write_repeated_number_score(tmp)
+    data = run_batch_analyze(batch_analyze, score, tmp / "repeated_diag.json",
+                             "--diagnose-measures", "1")
+    blocks = data.get("diagnose_measures", [])
+    got = [(b.get("measure"), b.get("occurrence"), b.get("occurrences"), b.get("output_symbol"))
+           for b in blocks]
+    want = [(1, 1, 2, "C"), (1, 2, 2, "F")]
+    if got != want:
+        raise AssertionError(
+            "--diagnose-measures 1 on measures numbered 1, 2, 1 must give one block per "
+            f"measure (measure, occurrence, occurrences, symbol) {want}; got {got}"
+        )
+
+
+def check_single_measure_number(batch_analyze: Path, tmp: Path) -> None:
+    """H-7.3-36: a number only one measure bears gives one block, with no occurrence fields."""
+    score = write_repeated_number_score(tmp)
+    data = run_batch_analyze(batch_analyze, score, tmp / "single_diag.json",
+                             "--diagnose-measures", "2")
+    blocks = data.get("diagnose_measures", [])
+    if len(blocks) != 1 or blocks[0].get("output_symbol") != "G" \
+            or "occurrence" in blocks[0] or "occurrences" in blocks[0]:
+        raise AssertionError(
+            "--diagnose-measures 2 must give one block (G) without occurrence fields; "
+            f"got {[(b.get('measure'), b.get('output_symbol'), b.get('occurrence')) for b in blocks]}"
+        )
+
+
+def check_key_candidates_missing_tick(batch_analyze: Path, tmp: Path) -> None:
+    """H-7.3-17: a requested tick beyond the score gets a stub, after the matched entries."""
+    score = write_repeated_number_score(tmp)
+    data = run_batch_analyze(batch_analyze, score, tmp / "keycand.json",
+                             "--dump-key-candidates", "0,99999")
+    entries = data.get("key_candidate_dump", [])
+    if len(entries) != 2 or entries[0].get("startTick") != 0 \
+            or entries[1] != {"tick": 99999, "error": "no region contains this tick"}:
+        raise AssertionError(
+            "--dump-key-candidates 0,99999 must give the region at tick 0 and a stub "
+            "{'tick': 99999, 'error': 'no region contains this tick'}; got "
+            f"{[e.get('startTick', e) for e in entries]}"
+        )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch-analyze", required=True)
@@ -126,6 +186,9 @@ def main() -> int:
     checks = [
         check_harpsichord_is_analyzed,
         check_chord_track_is_excluded,
+        check_repeated_measure_number,
+        check_single_measure_number,
+        check_key_candidates_missing_tick,
     ]
     failures = []
     with tempfile.TemporaryDirectory() as tmp_dir:

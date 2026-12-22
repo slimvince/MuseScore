@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cctype>
@@ -668,11 +669,18 @@ static std::vector<AnalyzedRegion> analyzeScore(
     // top-2 results; the shared orchestrator only stores the winner. The
     // resolver is windowed and cheap enough to call once per merged region.
     std::optional<analysis::KeyModeAnalysisResult> prevKey;
+    // A region that starts in no measure is left out of the output; each one is counted
+    // and the count written to stderr, never dropped silently. (No such region is known:
+    // the measures tile the score's timeline, analyzeRegions works between the first
+    // ChordRest and the score's end tick, and locateMeasureByTick maps the end tick to the
+    // last measure.)
+    std::size_t regionsInNoMeasure = 0;
     for (const auto& hr : regions) {
         const Fraction regionStart = Fraction::fromTicks(hr.startTick);
         const MeasureTickInfo regionMeasure = locateMeasureByTick(score, regionStart);
         const Measure* measure = regionMeasure.measure;
         if (!measure) {
+            ++regionsInNoMeasure;
             continue;
         }
 
@@ -708,6 +716,11 @@ static std::vector<AnalyzedRegion> analyzeScore(
         analysis::appendCappedAlternatives(ar.alternatives, hr.alternatives, kBatchAlternativesCap);
 
         result.push_back(std::move(ar));
+    }
+
+    if (regionsInNoMeasure > 0) {
+        std::cerr << "batch_analyze: " << regionsInNoMeasure << " of " << regions.size()
+                  << " regions start in no measure and are left out of the output\n";
     }
 
     return result;
@@ -848,7 +861,8 @@ static std::string keyName(int fifths, analysis::KeySigMode mode)
 // regionanalyzer's loop does, but over the produced regions), with the resolver
 // diagnostic dump enabled, and emits the per-candidate emission breakdown for
 // any region whose [startTick,endTick) contains a requested tick (or whose
-// startTick is requested). This is read-only: it does not touch the production
+// startTick is requested), then a stub ("tick", "error") for each requested tick
+// that no region contains. This is read-only: it does not touch the production
 // regions vector or the standard JSON. analyzeKeyMode's emission scores are
 // prevResult-independent, so the six-term breakdown is exact regardless of the
 // prev chain; the resolver context records which path/promotions fired.
@@ -868,6 +882,7 @@ static void writeKeyCandidateDump(
 
     std::optional<analysis::KeyModeAnalysisResult> prevKey;
     bool firstEmitted = true;
+    std::set<int> matchedTicks;   // the requested ticks some region contains
     for (const AnalyzedRegion& r : regions) {
         analysis::keyresolver::KeyResolveDump dump;
         const Fraction regionStart = Fraction::fromTicks(r.startTick);
@@ -876,10 +891,11 @@ static void writeKeyCandidateDump(
             excludeStaves, keyPrefs,
             prevKey.has_value() ? &prevKey.value() : nullptr, &dump);
 
-        bool match = targetTicks.count(r.startTick) > 0;
-        if (!match) {
-            for (int t : targetTicks) {
-                if (t >= r.startTick && t < r.endTick) { match = true; break; }
+        bool match = false;
+        for (int t : targetTicks) {
+            if (t == r.startTick || (t >= r.startTick && t < r.endTick)) {
+                match = true;
+                matchedTicks.insert(t);
             }
         }
 
@@ -930,6 +946,14 @@ static void writeKeyCandidateDump(
         }
 
         prevKey = ranked.front();
+    }
+    // A requested tick that no region contains gets a stub, as --diagnose-measures does
+    // for a measure it cannot find, so it is never left out silently.
+    for (int t : targetTicks) {
+        if (matchedTicks.count(t)) { continue; }
+        if (!firstEmitted) { out << ",\n"; }
+        firstEmitted = false;
+        out << "    {\"tick\": " << t << ", \"error\": \"no region contains this tick\"}";
     }
     out << "\n  ]\n}\n";
 }
@@ -1742,23 +1766,56 @@ static void writeDiagnosticJson(
     out << "  \"source\": \"" << jsonEscape(sourceName) << "\",\n";
     out << "  \"diagnose_measures\": [\n";
 
-    bool firstBlock = true;
+    // Displayed measure numbers can repeat: a numbering offset, a section break that
+    // restarts at one, or a pickup measure left out of the count, which bears the number
+    // of the first full measure (locateMeasureByTick). Every measure bearing a requested
+    // number is diagnosed, in score order, at its earliest-beat region; when the number
+    // names more than one measure, each block says which occurrence it is.
+    struct DiagTarget {
+        int measure = 0;
+        const AnalyzedRegion* region = nullptr;   // null: no measure bears the number
+        std::size_t occurrence = 0;               // 1-based, in score order
+        std::size_t occurrences = 0;
+    };
+    std::vector<DiagTarget> targets;
     for (int targetMeasure : diagnoseMeasures) {
-        // Find the first region at beat ~1 of this measure.
-        const AnalyzedRegion* region = nullptr;
+        // (measure start tick, earliest-beat region) for each measure bearing the number
+        std::vector<std::pair<int, const AnalyzedRegion*>> found;
         for (const auto& r : regions) {
-            if (r.measureNumber == targetMeasure) {
-                // Take the first region in this measure (beat 1 or earliest beat).
-                if (!region || r.beat < region->beat) {
-                    region = &r;
-                }
+            if (r.measureNumber != targetMeasure) {
+                continue;
+            }
+            const int measureStart = r.startTick
+                - static_cast<int>(std::lround((r.beat - 1.0) * Constants::DIVISION));
+            auto it = std::find_if(found.begin(), found.end(),
+                                   [measureStart](const std::pair<int, const AnalyzedRegion*>& f) {
+                                       return f.first == measureStart;
+                                   });
+            if (it == found.end()) {
+                found.emplace_back(measureStart, &r);
+            } else if (r.beat < it->second->beat) {
+                it->second = &r;
             }
         }
+        std::sort(found.begin(), found.end(),
+                  [](const std::pair<int, const AnalyzedRegion*>& a,
+                     const std::pair<int, const AnalyzedRegion*>& b) { return a.first < b.first; });
+        if (found.empty()) {
+            targets.push_back({ targetMeasure, nullptr, 0, 0 });
+        }
+        for (std::size_t i = 0; i < found.size(); ++i) {
+            targets.push_back({ targetMeasure, found[i].second, i + 1, found.size() });
+        }
+    }
+
+    bool firstBlock = true;
+    for (const DiagTarget& target : targets) {
+        const AnalyzedRegion* region = target.region;
         if (!region) {
             // Measure not found — emit a stub.
             if (!firstBlock) { out << ",\n"; }
             firstBlock = false;
-            out << "    {\"measure\": " << targetMeasure << ", \"error\": \"measure not found\"}\n";
+            out << "    {\"measure\": " << target.measure << ", \"error\": \"measure not found\"}\n";
             continue;
         }
 
@@ -1788,6 +1845,10 @@ static void writeDiagnosticJson(
         // an isolated dump can never be mistaken for an in-context verdict (Stage 2.3).
         out << "      \"context\": \"" << jsonEscape(diagContextBanner(diagContext, keyFifths)) << "\",\n";
         out << "      \"measure\": " << region->measureNumber << ",\n";
+        if (target.occurrences > 1) {
+            out << "      \"occurrence\": " << target.occurrence << ",\n";
+            out << "      \"occurrences\": " << target.occurrences << ",\n";
+        }
         out << "      \"beat\": " << fmtDouble(region->beat, 4) << ",\n";
         out << "      \"key\": \"" << jsonEscape(keyName(region->key.keySignatureFifths, region->key.mode)) << "\",\n";
         out << "      \"output_symbol\": \"" << jsonEscape(
@@ -2129,16 +2190,22 @@ static void printHelp(const std::string& prog)
         << "  --diagnose-measures N[,N,...]\n"
         << "            Per-measure diagnostic mode. For each listed measure number,\n"
         << "            emits a JSON block with collected notes, per-PC weights, and\n"
-        << "            the full root × template scoring breakdown. Output replaces the\n"
-        << "            standard regions JSON. Example: --diagnose-measures 1,2,3,5,7\n"
+        << "            the full root × template scoring breakdown. A number that more\n"
+        << "            than one measure bears (a pickup and the first full measure, a\n"
+        << "            numbering offset, a section restarting at 1) gives one block per\n"
+        << "            measure, in score order, each with \"occurrence\" and\n"
+        << "            \"occurrences\". Output replaces the standard regions JSON.\n"
+        << "            Example: --diagnose-measures 1,2,3,5,7\n"
         << "  --dump-key-candidates TICK[,TICK,...]\n"
         << "            (Stage-4 emission instrument, read-only) For each region whose\n"
         << "            [startTick,endTick) contains a listed tick, emits the per-region\n"
         << "            key-resolution trace and the full per-candidate emission score\n"
         << "            breakdown (the six KeyModeAnalyzer terms + declared penalty +\n"
         << "            disambiguation). Production analysis is byte-identical; the dump\n"
-        << "            only serializes scores already computed. Output replaces the\n"
-        << "            standard regions JSON. Example: --dump-key-candidates 0,4800,9600\n"
+        << "            only serializes scores already computed. A listed tick that no\n"
+        << "            region contains gets a stub entry (\"tick\", \"error\"). Output\n"
+        << "            replaces the standard regions JSON.\n"
+        << "            Example: --dump-key-candidates 0,4800,9600\n"
         << "  --dump-cadence-anchor\n"
         << "            (Stage 4c-i, read-only) Append a top-level \"cadenceAnchor\" key\n"
         << "            to the standard regions JSON: the key-agnostic authentic-cadence\n"
