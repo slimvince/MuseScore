@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
 music21_batch.py — Export music21 corpus scores to MusicXML and produce a
-JSON harmonic analysis for each score.
+JSON harmonic analysis for each score: music21's own analysis (chordify, then
+romanNumeralFromChord against a Krumhansl-Schmuckler global key).
+
+The written .music21.json is music21's analysis, an algorithmic analysis: it is
+never ground truth (M-S1). The human annotation (When in Rome / DCML) is.
 
 The JSON format matches the output of batch_analyze (our C++ tool) so that
 compare_analyses.py can align and compare the two without format translation.
@@ -71,19 +75,39 @@ M21_CORPUS_BACH_DIR = M21_CORPUS_ROOT / "bach"
 
 # A CROSS-LANGUAGE VALUE COPY (OI-132(b), DT-3): MuseScore's Constants::DIVISION
 # (src/engraving/types/constants.h), the tick grid every .ours.json region is expressed on.
-# music21 reports offsets in quarter notes, so this factor is what puts the music21 ground
-# truth onto the SAME tick grid our regions use — if it ever disagreed with the engraving
+# music21 reports offsets in quarter notes, so this factor is what puts music21's analysis
+# onto the SAME tick grid our regions use — if it ever disagreed with the engraving
 # constant, every music21-vs-ours alignment would be silently mis-scaled.
 # A C++ constant cannot be single-sourced into Python, so tools/tests/test_cross_language_
 # constants.py PARSES the C++ declaration and asserts this value equals it (red on drift).
 TICKS_PER_QUARTER = 480
 
-# OI-130: the committed .music21.json GROUND TRUTH was produced by music21 v9.9.1
-# (REPRODUCIBILITY.md C2). Regenerating with a different music21 is a DELIBERATE re-baseline of the
-# BIR denominators, not a refresh — so a GT-producing run checks the version at start and REFUSES
-# unless --allow-version-mismatch is given (an accidental wrong-version regen can no longer silently
-# poison the GT that OI-124 showed is fingerprinted but was version-unenforced at produce time).
+# OI-130: the .music21.json files in tools/corpus (gitignored data, not committed; music21's
+# analysis, never ground truth, M-S1) were produced by music21 v9.9.1 (REPRODUCIBILITY.md C2).
+# Regenerating them with a different music21 changes music21's analysis, and with it every count
+# filtered by music21 — a deliberate re-baseline, not a refresh. So every entry point that writes a
+# .music21.json checks the version and REFUSES unless the mismatch is allowed: `main` (flag
+# --allow-version-mismatch), and `process_chorale` / `run_batch` themselves (argument
+# allow_version_mismatch), because run_validation.py calls those two directly and never passes
+# through `main`. `run_single` writes nothing and is not checked.
 MUSIC21_PIN = "9.9.1"
+
+
+def enforce_music21_pin(allow_version_mismatch: bool = False) -> None:
+    """Exit 2 unless the installed music21 is MUSIC21_PIN or the mismatch is allowed (OI-130)."""
+    if music21.__version__ != MUSIC21_PIN and not allow_version_mismatch:
+        print(f"ERROR: music21 {music21.__version__} != the pinned {MUSIC21_PIN}. Writing "
+              f".music21.json files (music21's analysis) with a different music21 changes every "
+              f"count filtered by music21 (REPRODUCIBILITY.md C2): a deliberate re-baseline, not a "
+              f"refresh. Re-run with --allow-version-mismatch to proceed intentionally.",
+              file=sys.stderr)
+        sys.exit(2)
+
+
+# The music-file extensions a score path may carry: the three MusicXML forms music21's corpus
+# holds, and MuseScore's two.
+_MUSICXML_EXTENSIONS = (".mxl", ".xml", ".musicxml")
+_SCORE_FILE_EXTENSIONS = _MUSICXML_EXTENSIONS + (".mscz", ".mscx")
 
 
 # ── Chorale filter ─────────────────────────────────────────────────────────
@@ -96,71 +120,57 @@ _VARIANT_SUFFIXES = {"-sc", "-lpz", "-lz", "-w", "-inst",
 _NON_CHORALE_BWV = {"846", "846a"}
 
 
-def _is_bach_chorale(path: str, score) -> bool:
-    """
-    Returns True only for SATB Bach chorales.
-    Excludes: keyboard works, motets, variant/duplicate editions.
-    """
+def _chorale_reject_reason(path: str, score) -> str | None:
+    """The chorale filter, in one place (#6): None for an SATB Bach chorale, otherwise a short
+    reason for the log. Excludes keyboard works, motets and variant/duplicate editions."""
     p = str(path).lower()
 
     # Must have BWV number
     if "bwv" not in p:
-        return False
+        return "no_bwv"
 
     # Exclude variant suffixes — keep only canonical editions
     basename = os.path.splitext(os.path.basename(p))[0]
     for suffix in _VARIANT_SUFFIXES:
         if basename.endswith(suffix):
-            return False
+            return "variant_suffix"
 
     # Exclude known non-chorale BWV numbers
     bwv_match = re.search(r'bwv(\d+)', p)
     if bwv_match and bwv_match.group(1) in _NON_CHORALE_BWV:
-        return False
+        return "non_chorale_bwv"
 
     # Verify exactly 4 parts (SATB) — excludes keyboard and motet movements
     try:
-        if len(score.parts) != 4:
-            return False
-    except Exception:
-        return False
-
-    return True
-
-
-def _chorale_reject_reason(path: str, score) -> str:
-    """Return a short rejection-reason string for logging purposes."""
-    p = str(path).lower()
-    if "bwv" not in p:
-        return "no_bwv"
-    basename = os.path.splitext(os.path.basename(p))[0]
-    for suffix in _VARIANT_SUFFIXES:
-        if basename.endswith(suffix):
-            return "variant_suffix"
-    bwv_match = re.search(r'bwv(\d+)', p)
-    if bwv_match and bwv_match.group(1) in _NON_CHORALE_BWV:
-        return "non_chorale_bwv"
-    try:
         n = len(score.parts)
-        return f"wrong_part_count_{n}"
     except Exception:
         return "part_count_error"
+    if n != 4:
+        return f"wrong_part_count_{n}"
+
+    return None
+
+
+def _is_bach_chorale(path: str, score) -> bool:
+    """True only for SATB Bach chorales (the filter is `_chorale_reject_reason`)."""
+    return _chorale_reject_reason(path, score) is None
 
 
 # ── Quality mapping ────────────────────────────────────────────────────────
 
+# music21's Chord.quality, in the pinned music21 9.9.1 (music21/chord/__init__.py, the `quality`
+# property), returns only the quality of the underlying TRIAD: 'major', 'minor', 'diminished',
+# 'augmented', or 'other' (no third, a repeated chord step, more than one triad, an empty chord).
+# It names no seventh, suspended or power chord. So what this map writes is music21's triad
+# reading, and two of its consequences are music21's, not ours: a half-diminished seventh is
+# written "Diminished" (its triad is diminished), and every slice music21 calls 'other' is
+# written "Unknown". Writing those otherwise would change music21's analysis files when they are
+# regenerated, a re-baseline under OI-130 that is the user's to decide, so it is not done here.
 _QUALITY_MAP: dict[str, str] = {
     "major":             "Major",
     "minor":             "Minor",
     "diminished":        "Diminished",
     "augmented":         "Augmented",
-    "half-diminished":   "HalfDiminished",
-    "dominant-seventh":  "Major",   # dominant 7th has a major triad
-    "major-seventh":     "Major",
-    "minor-seventh":     "Minor",
-    "suspended-second":  "Suspended2",
-    "suspended-fourth":  "Suspended4",
-    "power":             "Power",
 }
 
 
@@ -197,33 +207,49 @@ def analyze_chorale(score, source_name: str) -> dict:
     # OI-158: the emitted "key" is the global key, and so is the key the Roman numeral below is
     # measured against. A local sliding-window key was intended here and never once ran (the
     # `FloatingKey` name does not exist in music21 9.9.1); the dead machinery is removed, and
-    # removing it was proven byte-identical at the artifact — every committed .music21.json
+    # removing it was proven byte-identical at the artifact — every .music21.json in tools/corpus
     # regenerates with the same sha256. Activating music21's real `KeyAnalyzer` would give the
-    # corroborator genuinely local keys and CHANGE it: a ground-truth-corroborator re-baseline
+    # corroborator genuinely local keys and CHANGE it: a re-baseline of music21's analysis
     # under the user's ratification (#16), not a hygiene edit. It is deliberately not done here;
     # the open question — whether the key layer should consume a KeyAnalyzer local key as an
     # explicitly-unvalidated cross-check (#19: never under load until established) — is carried
     # on OI-158 and catalogued in cowork_evidence_inventory.md.
+    # A failure here is never silent (H-7.13-5): with no key every region is written with key
+    # 'unknown' and Roman numeral '?', which takes music21's key out of every reader's key
+    # comparison for the whole piece. It is printed, and recorded as "keyError" in the analysis
+    # (the field is present only on failure, so a successful run writes the same bytes as before).
+    key_error = None
     try:
         global_key = score.analyze("key")
         key_confidence = float(getattr(global_key, "correlationCoefficient", 0.0))
-    except Exception:
+    except Exception as exc:
         global_key = None
         key_confidence = 0.0
+        key_error = f"{type(exc).__name__}: {exc}"
+        print(f"  WARNING: {source_name}: music21's key analysis failed ({key_error}); every "
+              f"region is written with key 'unknown' and Roman numeral '?'", file=sys.stderr)
+
+    def _with_failures(analysis: dict, rn_errors: int) -> dict:
+        if key_error is not None:
+            analysis["keyError"] = key_error
+        if rn_errors:
+            analysis["romanNumeralErrors"] = rn_errors
+        return analysis
 
     # ── Chordify ───────────────────────────────────────────────────────────
     try:
         chordified = score.chordify()
     except Exception as exc:
-        return {
+        return _with_failures({
             "source":         source_name,
             "detectedKey":    _key_to_str(global_key),
             "keyConfidence":  key_confidence,
             "regions":        [],
             "error":          str(exc),
-        }
+        }, 0)
 
     regions = []
+    rn_errors = 0
 
     for elem in chordified.flatten().getElementsByClass("Chord"):
         root = elem.root()
@@ -243,6 +269,7 @@ def analyze_chorale(score, source_name: str) -> dict:
                 rn_str = rn.figure
             except Exception:
                 rn_str = "?"
+                rn_errors += 1   # counted and reported below (H-7.13-5)
 
         # ── Chord symbol ───────────────────────────────────────────────────
         chord_sym = elem.commonName or root.name
@@ -271,12 +298,16 @@ def analyze_chorale(score, source_name: str) -> dict:
         }
         regions.append(region)
 
-    return {
+    if rn_errors:
+        print(f"  WARNING: {source_name}: music21's Roman numeral failed on {rn_errors} of "
+              f"{len(regions)} regions (written '?')", file=sys.stderr)
+
+    return _with_failures({
         "source":        source_name,
         "detectedKey":   _key_to_str(global_key),
         "keyConfidence": round(key_confidence, 4),
         "regions":       regions,
-    }
+    }, rn_errors)
 
 
 # ── Name helpers ──────────────────────────────────────────────────────────
@@ -298,7 +329,7 @@ def stem_from_corpus_path(corpus_path: str) -> str:
     """
     p = Path(corpus_path)
     # Strip known music-file extensions
-    if p.suffix.lower() in (".mxl", ".xml", ".musicxml", ".mscz", ".mscx"):
+    if p.suffix.lower() in _SCORE_FILE_EXTENSIONS:
         p = p.with_suffix("")
 
     # Try to make path relative to the known music21 corpus root
@@ -315,7 +346,7 @@ def stem_from_corpus_path(corpus_path: str) -> str:
     parts = corpus_path.replace("\\", "/").rstrip("/").split("/")
     # Strip any remaining extension from the last component
     last = parts[-1]
-    for ext in (".mxl", ".xml", ".musicxml", ".mscz", ".mscx"):
+    for ext in _SCORE_FILE_EXTENSIONS:
         if last.lower().endswith(ext):
             last = last[: -len(ext)]
             break
@@ -344,7 +375,7 @@ def get_composer_paths(composer: str) -> list[str]:
     result = []
     for p in paths:
         s = str(p).lower()
-        if not any(s.endswith(ext) for ext in (".mxl", ".xml", ".musicxml")):
+        if not any(s.endswith(ext) for ext in _MUSICXML_EXTENSIONS):
             continue
         if composer.lower() == "bach" and "bwv" not in s:
             continue
@@ -391,7 +422,8 @@ def run_single(name: str) -> None:
 
 # ── Batch mode ─────────────────────────────────────────────────────────────
 
-def process_chorale(corpus_path: str, output_dir: Path, score=None) -> dict | None:
+def process_chorale(corpus_path: str, output_dir: Path, score=None,
+                    allow_version_mismatch: bool = False) -> dict | None:
     """
     Process one chorale: export MusicXML and write a .music21.json analysis.
     Returns the analysis dict on success, None on failure.
@@ -399,7 +431,11 @@ def process_chorale(corpus_path: str, output_dir: Path, score=None) -> dict | No
     If ``score`` is passed (a pre-loaded music21 Score), it is used directly
     and the corpus.parse() call is skipped — avoids double-loading when the
     caller already parsed the score for filter checks.
+
+    Exits 2 if the installed music21 is not MUSIC21_PIN, unless
+    ``allow_version_mismatch`` (OI-130; see enforce_music21_pin).
     """
+    enforce_music21_pin(allow_version_mismatch)
     stem = stem_from_corpus_path(corpus_path)
 
     xml_path  = output_dir / f"{stem}.xml"
@@ -445,17 +481,29 @@ def process_chorale(corpus_path: str, output_dir: Path, score=None) -> dict | No
     analysis["corpusName"] = corpus_path
 
     # OI-128: a chordify() failure returns {"regions": [], "error": ...}. Writing THAT to
-    # {stem}.music21.json creates a FAKE ground truth — an empty GT that every downstream grader
-    # reads as a valid 0-region analysis, silently removing the score from the denominator with no
-    # failure signal (the OI-123/OI-128 silent-shrink shape). A failed GT production must write a
-    # FAILURE RECORD, never a fake GT file: write {stem}.music21.FAILED.json and return None (a
-    # failure status), so no .music21.json is produced and consumers skip the stem loudly.
+    # {stem}.music21.json creates a FAKE music21 analysis — an empty file that every downstream
+    # reader takes as a valid 0-region analysis, silently removing the score from every count
+    # filtered by music21 with no failure signal (the OI-123/OI-128 silent-shrink shape). A failed
+    # analysis writes a FAILURE RECORD, never a fake analysis file: {stem}.music21.FAILED.json, and
+    # returns None (a failure status).
+    # The two ways a reader could still take a stale or missing file as valid (H-7.13-4):
+    #   (1) a .music21.json an EARLIER successful run left at json_path. It is removed here, and
+    #       the removal printed, so after a failure no .music21.json exists for the stem.
+    #   (2) the reader's own handling of a stem with no .music21.json. A reader that validates the
+    #       corpus manifest (characterise_bir_false.validate_corpus_dir) refuses a stem whose
+    #       manifest fingerprints a .music21.json that is missing; a reader that globs the folder
+    #       without the manifest skips the stem, and oracle_root_metric.load_dir does so with no
+    #       message or count (its own file, not this one).
     if analysis.get("error"):
         fail_path = output_dir / f"{stem}.music21.FAILED.json"
         with open(fail_path, "w", encoding="utf-8") as fh:
             json.dump(analysis, fh, indent=2)
-        print(f"  GT PRODUCTION FAILED for {stem}: {analysis['error']} "
-              f"-> wrote {fail_path.name}, NO .music21.json GT written", file=sys.stderr)
+        stale_note = ""
+        if json_path.exists():
+            json_path.unlink()
+            stale_note = f"; removed the stale {json_path.name} an earlier run left"
+        print(f"  music21 ANALYSIS FAILED for {stem}: {analysis['error']} "
+              f"-> wrote {fail_path.name}, no .music21.json written{stale_note}", file=sys.stderr)
         return None
 
     with open(json_path, "w", encoding="utf-8") as fh:
@@ -464,7 +512,10 @@ def process_chorale(corpus_path: str, output_dir: Path, score=None) -> dict | No
     return analysis
 
 
-def run_batch(output_dir: Path, composer: str = "bach") -> None:
+def run_batch(output_dir: Path, composer: str = "bach",
+              allow_version_mismatch: bool = False) -> None:
+    # OI-130: checked before anything is written (run_validation.py calls this directly).
+    enforce_music21_pin(allow_version_mismatch)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     paths = get_composer_paths(composer)
@@ -482,6 +533,8 @@ def run_batch(output_dir: Path, composer: str = "bach") -> None:
     ok               = 0
     accepted         = 0
     rejected         = 0
+    key_failed       = 0
+    rn_failed        = 0
     reject_reasons: dict[str, int] = {}
 
     for idx, path in enumerate(paths, 1):
@@ -504,13 +557,17 @@ def run_batch(output_dir: Path, composer: str = "bach") -> None:
             continue
 
         accepted += 1
-        result  = process_chorale(path, output_dir, score=score)
+        result  = process_chorale(path, output_dir, score=score,
+                                  allow_version_mismatch=allow_version_mismatch)
         status  = "ok" if result is not None else "FAILED"
         regions = len(result["regions"]) if result else 0
         key     = result.get("detectedKey", "?") if result else "?"
         print(f"  [{idx:>3}/{total}] {stem:<40}  {status}  {regions:>4} regions  key={key}")
         if result is not None:
             ok += 1
+            if "keyError" in result:
+                key_failed += 1
+            rn_failed += result.get("romanNumeralErrors", 0)
 
     print()
     print(f"{'-'*60}")
@@ -521,6 +578,8 @@ def run_batch(output_dir: Path, composer: str = "bach") -> None:
         for reason, count in sorted(reject_reasons.items(), key=lambda x: -x[1]):
             print(f"    {reason:<30} {count}")
     print(f"  Succeeded       : {ok} / {accepted if apply_filter else total}")
+    print(f"  Key analysis failed (key 'unknown') : {key_failed}")
+    print(f"  Roman numerals failed (written '?') : {rn_failed}")
     print(f"  Output dir      : {output_dir}/")
     print(f"{'-'*60}")
 
@@ -534,31 +593,28 @@ def main() -> None:
     )
     parser.add_argument("--composer", default="bach",
                         help="Composer name as in music21 corpus (default: bach)")
-    # OI-130 (DT-24): default output is SCRATCH, never the committed tools/corpus. Regenerating the
-    # canonical GT is a deliberate re-baseline that must name tools/corpus EXPLICITLY (as
-    # REPRODUCIBILITY.md documents), so a bare run can never overwrite the committed ground truth.
+    # OI-130 (DT-24): default output is SCRATCH, never tools/corpus. Regenerating the music21
+    # analysis files the corpus readers use is a deliberate re-baseline that must name tools/corpus
+    # EXPLICITLY (as REPRODUCIBILITY.md documents), so a bare run can never overwrite them.
     parser.add_argument("--output", default="C:/tmp/music21_batch_out",
                         help="Directory for output files (default: a scratch dir; pass tools/corpus "
-                             "EXPLICITLY to re-baseline the committed ground truth)")
+                             "EXPLICITLY to re-baseline the music21 analysis files there)")
     parser.add_argument("--single", metavar="NAME",
                         help="Process one score and print diagnostic to stdout")
     parser.add_argument("--allow-version-mismatch", action="store_true",
-                        help="OI-130: proceed even if music21 != the pinned %s (a deliberate GT "
-                             "re-baseline)" % MUSIC21_PIN)
+                        help="OI-130: proceed even if music21 != the pinned %s (a deliberate "
+                             "re-baseline of music21's analysis)" % MUSIC21_PIN)
     args = parser.parse_args()
 
-    # OI-130: enforce the music21 pin at run start, where GT is produced.
-    if music21.__version__ != MUSIC21_PIN and not args.allow_version_mismatch:
-        print(f"ERROR: music21 {music21.__version__} != the pinned {MUSIC21_PIN}. Regenerating the "
-              f".music21.json ground truth with a different music21 is a DELIBERATE re-baseline of the "
-              f"BIR denominators (REPRODUCIBILITY.md C2), not a refresh. Re-run with "
-              f"--allow-version-mismatch to proceed intentionally.", file=sys.stderr)
-        sys.exit(2)
+    # OI-130: enforce the music21 pin at run start (run_batch / process_chorale check it again for
+    # callers that do not pass through here).
+    enforce_music21_pin(args.allow_version_mismatch)
 
     if args.single:
         run_single(args.single)
     else:
-        run_batch(Path(args.output), composer=args.composer)
+        run_batch(Path(args.output), composer=args.composer,
+                  allow_version_mismatch=args.allow_version_mismatch)
 
 
 if __name__ == "__main__":
