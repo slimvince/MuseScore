@@ -40,7 +40,9 @@ from pathlib import Path
 from joint_estimator.gen_embedded_tables import canonicalize_lf
 
 REF_DIR = Path("tools/robust_stop")
-PRESETS = ("baroque", "jazz", "default")
+# The graded presets are the ones the A-8 instrument measures: its one list, read here, never
+# typed again (#6; a preset added to a8 reaches the re-stamp with it).
+from a8_rebaseline_measure import PRESETS  # noqa: E402
 
 # The input files whose identity the manifest records (#16). Both are read by
 # dcml_parser.load_wir_regions; the leave-out list exists only once the alignment repair lands.

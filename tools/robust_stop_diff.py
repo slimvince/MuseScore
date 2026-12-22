@@ -54,7 +54,9 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 _ROOT = Path(__file__).resolve().parent.parent
-PRESETS = ["baroque", "jazz", "default"]
+# The graded presets are the ones the A-8 instrument measures: its one list, read here, never
+# typed again (#6; a preset added to a8 reaches the diff with it).
+from a8_rebaseline_measure import PRESETS  # noqa: E402
 
 # a LARGE class-(a) net increase (ticks) that trips mandatory investigation. Advisory
 # threshold only (never an automatic stop) — the CLAUDE.md guardrail-(3) carry-over. A
