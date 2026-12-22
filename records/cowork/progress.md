@@ -88,14 +88,15 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5)** opened (`records/cowork/fix_plan/fix_plan_opening_2026_12_21.md`). Ruled
-   2026-12-21, 13:19 (the rulings log): the measurement group and the performance group in one parallel run, each
-   proved on its own. Reviewed lists: `records/cowork/fix_plan/fix_lists_groups1_2_2026_12_21.md`. Run 1 of the fix
-   plan: `records/cc/instructions/cc_instruction_fix_plan_run1_2026_12_21.md` (pieces M0 to M5 and P1 to P4; no
-   ratified figure re-baselined).
+2. **The fix plan (phase 5 of 5):** run 1 done (`19065b83ea`..`5a3209a31a`, report
+   `records/cc/reports/cc_report_fix_plan_run1_2026_12_21.md`). Ruled (the rulings log): 2026-12-21 23:37 run 1's five
+   points; 2026-12-22 00:22 the gate protocol for the When in Rome alignment repair (now in block (A) of
+   `docs/rules/gate_and_preset_policy.md`); 00:33 the reader unification goes in group 3, right after L1's check.
+   Run 2: `records/cc/instructions/cc_instruction_fix_plan_run2_2026_12_22.md` (the register's new rows, the run-1
+   follow-ups, the alignment repair measured but not re-baselined).
 
 ## Who does what
 
-1. **Now:** the user pastes run 1 to Claude Code (Opus). Then Cowork checks its report
-   (`records/cc/reports/cc_report_fix_plan_run1_2026_12_21.md`) and puts to the user the grader changes' before and
-   after figures (M0), the When in Rome alignment numbers (M4), any golden that moved, and the re-baseline.
+1. **Now:** the user pastes run 2 to Claude Code (Opus). Then Cowork checks its report
+   (`records/cc/reports/cc_report_fix_plan_run2_2026_12_22.md`) and puts to the user the repair's before and after
+   table, any misplaced piece check 3 found, and the re-baseline.

@@ -1186,6 +1186,17 @@ V = {
                "re-grade must run through `gen_arm_comment_sweep.py` rather than around it, and "
                "the correcting act needs its own authorization, exactly as [[OI-368]]'s act (a) "
                "records for the neighbouring site."),
+    # OI-403 rowed 2026-12-21 (Cowork) on the user's ruling of 23:37, from run 1 of the fix plan's report.
+    "OI-403": (GATES, "a statement about the analysis's build state",
+               "The comments, the record and the specification text it lists now say false things "
+               "about the code at HEAD: how the grader reads a chord's quality, which spelling the "
+               "note model reads, and whether the note seam has a record cache. WHAT IS OWED decides "
+               "it, and what is owed is the CORRECTION OF STATEMENTS ABOUT THE ANALYSIS AND ITS "
+               "INSTRUMENTS, not a pointer, an anchor, a label, a banner, a filing decision or a "
+               "section boundary -- D-438's line names that on the gating side. The stale "
+               "`count_inventory.json` is a recorded value an instrument produced, so the row also "
+               "bears on an instrument a measurement depends on. Recorded against the row's SUBJECT, "
+               "never its remedy."),
 }
 
 # The dispatch's assumption A3, recorded so the difference is reported rather than reconciled.

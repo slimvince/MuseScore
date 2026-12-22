@@ -4471,3 +4471,75 @@ measured before OI-184's pickup repair, OI-391) and group 2 (performance: OI-386
 Claude Code run carries both, each fix proved on its own (graders by a measured before and after, with one re-baseline
 whose effect on the headline numbers is shown to the user; performance by unchanged snapshot goldens, a moved golden
 going to the user). Live code by layer, the builds and the comment rows follow, in that order.
+
+## 2026-12-21, 23:37: run 1 of the fix plan, the five rulings
+
+**The question:** run 1 of the fix plan (`19065b83ea`..`5a3209a31a`, report
+`records/cc/reports/cc_report_fix_plan_run1_2026_12_21.md`) left five points. The checked surface
+(`ms_fix_plan_2026_12_21/run1/surface_run1_rulings_2026_12_21.md` in the project files, two fresh readers) put them:
+(1) P1's tuning difference on the bwv806 prelude, bars 5 and 6, split-and-slur on (two notes move 2 cents, the ties
+change): ratify and remove the duplicated lookup in run 2, revert `3077235ff7`, or re-analyze after each split or slur
+edit; (2) P4's force-exit on the joint path: keep it, row the framework's teardown defect and make an empty or
+incomplete analysis exit with an error and a message in run 2 (H-7.5-38 moved forward), keep it and leave that for
+later, or revert; (3) the two records the fixes made stale (`tools/joint_estimator/count_inventory.json`, the a8 bucket
+split in `tools/robust_stop/summary.json` and `manifest.json`): regenerate both in run 2, each with the fix that
+completes it, or the gate's split now and the inventory later; (4) the gate protocol for the split-measure repair
+(#22): drafted now for the user to rule, or later; (5) settled by standing rules, open to objection: OI-391's build
+stamp stays open for the five C++ writers and run 2 adds a re-runnable test of their refusal; run 2 writes the
+report's 7 new open-items rows and its notes on 11 rows.
+
+**The user's words:** "Agree with all your recommendations" (project chat, 2026-12-21, 23:37, answering the surface).
+
+**What is ruled:** (1) (a): P1's behavior is ratified (#14), and run 2 removes the duplicated lookup (#6). (2) (a): P4
+stays; the framework defect gets a row; run 2 makes an empty or incomplete joint analysis exit non-zero with a message.
+(3) (b): `count_inventory.json` is regenerated with the fix of OI-186's remaining part, and the gate's bucket split
+with the split-measure repair's re-baseline; until then both are known to be out of step with the code. (4) (a):
+Cowork drafts the protocol now and puts it to the user as a surface. (5) No objection: OI-391 stays open for the build
+stamp; run 2 adds the C++ writers' test and writes the 7 rows and the 11 notes.
+
+**Algorithm:** P1 (region tuning reads one analysis per call) is ratified. No other algorithm changes.
+
+*Provenance:* the project chat of 2026-12-21, 23:37.
+
+## 2026-12-22, 00:22: the gate's protocol for the When in Rome alignment repair
+
+**The question:** the surface `ms_fix_plan_2026_12_21/run2/surface_split_measure_gate_protocol_2026_12_21.md` (project
+files; four fresh readers under rule 27), drafted on the ruling of 2026-12-21, 23:37 (question 4): (1) how a When in
+Rome label's tick is found: (a) music21 places the labels from the file alone, (b) the grader anchors each label to
+its bar's start read from the score's MusicXML (pickup bar 0, the two pieces of a split bar one bar), with music21's
+rules for the beat and the pickup, or (c) the analysis program publishes its bar grid; (2) how the gate judges a
+grader change that moves label placement or the scored duration: (a) the duration rule is not applied to that commit,
+which passes by fixed checks (analysis hashes unchanged, every moved label accounted for against M4, music21's own
+placement as the independent check with the expected differences named in advance and a misplaced piece put to the
+user before the re-baseline, every moved run explained, snapshot, intervals) and a ratified re-baseline, with a
+declared grader-change mode in `tools/robust_stop_diff.py`, (b) the rule on time graded both before and after, (c) a
+rate for good, or (d) today's rule with the checks; (3) Part B, open to objection: the repair goes ahead now (reading
+the 13:19 fix-plan ruling as taking the gate's part out of the 2026-07-20 bundle with the reader unification); the 35
+tools that call `parse_rntxt_file` directly are routed through `load_wir_regions` first; the repair commit changes
+nothing else, its "before" a fresh a8 run at its parent; inputs fingerprinted; the outgoing reference snapshotted;
+intervals; the re-baseline ratified by the user, with the key/quality split refreshed in it; the analysis side of the
+split-bar lookup recorded as a dated note on OI-390.
+
+**The user's words:** "agree with your recommendations" (project chat, 2026-12-22, 00:22, answering the coordinator's
+restatement: Q1 (b) with (a) as its independent check, Q2 (a), no objection on Q3).
+
+**What is ruled:** (1) (b), with music21's whole-file placement as the independent check; the second bar grid in the
+grader is declared (#23) as a lasting separation of the instrument from the program it measures, kept to bar starts
+and tested. (2) (a). (3) Part B as written. The protocol is written into block (A) of
+`docs/rules/gate_and_preset_policy.md` before the repair is made (#22).
+
+**Algorithm:** the gate's grader (When in Rome label placement) and the gate's rule for grader changes of this kind.
+
+*Provenance:* the project chat of 2026-12-22, 00:22.
+
+## 2026-12-22, 00:33: where the reader unification (with the split-bar fix in the analysis) goes in the fix plan
+
+**The question** (surface `surface_split_bar_analysis_fix_timing_2026_12_21.md`, four fresh readers, rule 27; its
+Objective ground re-weighed against inference precision at the user's request of 00:32): where the reader unification
+ruled on 2026-07-20 (OI-184) goes in the fix plan. It reads split bars as one bar in the analysis's own fact layer,
+recounts the note-side tables and refits the weights: (a) right after the gate repair (group 1); (b) in group 3, right
+after the L1 layer has been checked against its specification; (c) after the builds (group 4).
+
+**Ruled (b)** (Vincent, project chat, 00:33: "b"). The unification is placed in group 3 of 5, immediately after L1's
+check against its specification. Its change, its measured effect on precision and its re-baseline come to the user
+to ratify before adoption. OI-184's interim leave-out rule for the fitted tables stays in force until then.

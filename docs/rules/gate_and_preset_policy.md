@@ -163,6 +163,32 @@ preserved in `tools/robust_stop/snapshot_2026-07-12_pre_oi142_oi143/`.*
   commit — the run-level set-diff (removals/additions, each with class) **explained per case and
   ratified**, the class-(b) duration non-increase **proven per preset**, the manifest re-stamped with
   the new corpus `git_hash`, and the **outgoing reference snapshotted first (O-12)**.
+- **A GRADER-PLACEMENT CHANGE IS JUDGED BY ITS CHECKS, NOT BY THE DURATION RULE** (user-ratified 2026-12-22,
+  00:22, the gate protocol for the When in Rome alignment repair, OI-390, written before the repair as #22 asks;
+  `records/cowork/rulings/cowork_rulings_log.md`). **Which changes:** a commit that changes the grader (a8 and the
+  modules it reads annotations and analyses through) so that a human label lands at another tick or the scored
+  duration changes. A grader change that moves neither stays under the hard stop above. **Its rule:** the clause
+  "Any preset increasing ⟹ FAIL" is not applied to such a commit; `robust_stop_diff.py --grader-change` reports
+  the scored-duration difference, the duration difference and the run-level set-diff without judging the duration,
+  and without that flag nothing changes. The commit passes only if all five checks hold, any failure being a stop
+  for the user (#13): **(1)** our analysis did not change: the hash of every `.ours.json` equals the one taken
+  before; **(2)** every moved label is accounted for: its tick before and after, each move classed by cause from
+  the score's bar structure, any other move explained; **(3)** an independent check of the placement (#19): each
+  label's tick compared with music21's own whole-file placement, each difference explained, a misplaced piece
+  reported with both placements for the user to rule (corrected, or left out and listed) before the re-baseline,
+  and a few pieces pinned in a regression test (#11); **(4)** every moved root-failing run is explained, and any
+  other graded figure that moves is named; **(5)** the "before" is a fresh a8 run at the commit's parent, inputs
+  are fingerprinted (#16), every figure carries its interval (#24), the scored and unscored durations are shown
+  before and after, the outgoing reference is snapshotted first, the manifest is generated, and the user ratifies
+  the re-baseline (#14). After the re-baseline the hard stop resumes, unchanged. **How a When in Rome label's tick
+  is found** (ruled the same day): the grader anchors each label to its own bar's start, read from the score's
+  MusicXML and counted as When in Rome counts bars (the pickup is bar 0; the two pieces of a split bar are one
+  bar), and places it in the bar by music21's beat and pickup rules; music21's whole-file placement is check (3).
+  This second bar grid, beside the analysis program's, is a declared lasting separation of the instrument from the
+  program it measures (#23), kept to bar starts, with check (3) run as a test so the two cannot drift apart unseen.
+  *Why:* the duration rule is sound when the analysis changes and the grading stays; when the grading changes,
+  the time graded changes with it, and the rule would let the measured analysis decide whether its instrument's
+  correction is accepted (#19), forcing an amendment under a live diff (#22).
 - **A NEWLY ACQUIRED CORPUS ENTERS AS RESEARCH MATERIAL; the frozen corpus above stays the gate until a
   deliberate re-baseline** (user-ratified 2026-07-02; homed here 2026-08-02 from `STATUS_ARCHIVE.md`,
   `OPEN_ITEMS.md` OI-272). Music brought into the project for study does not become part of the pass/fail
