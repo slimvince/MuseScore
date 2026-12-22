@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 analyze_bir_true_iter19.py — Diagnostic categorization of the 98 remaining
 BIR=true mismatches (Iteration 19).
 
@@ -90,31 +90,11 @@ def _smoke_test():
     print()
 
 
-# ── §3a helper: reuse _infer_quality from analyze_inversion_errors ─────────────
+# ── §3a helper: _infer_quality, imported from analyze_inversion_errors (its one home) ──
+# Pass 2's H-7.2-11 (#6): this file used to hold a copy, which K3-3 (fix plan run 6) left reading
+# the old way (sus, aug, power, no-third, mMaj7 and ninth chords as Major, among others).
 
-def _infer_quality(sym: str) -> str:
-    """Infer a quality category name from a chord symbol string."""
-    s = sym.split('/')[0]
-    m = re.match(r'^[A-G][#b]?', s)
-    if not m:
-        return ""
-    body = s[m.end():]
-    if 'dim7' in body or '°7' in body:
-        return "Diminished7"
-    if body.startswith('ø') or 'm7b5' in body.lower():
-        return "HalfDiminished"
-    if 'maj7' in body.lower() or body.startswith('M7'):
-        return "Major7"
-    if body.startswith('m7') or body.startswith('min7'):
-        return "Minor7"
-    if body.startswith('7'):
-        return "Dominant7"
-    if 'dim' in body.lower() or '°' in body:
-        return "Diminished"
-    if body.startswith('m') or body.startswith('min'):
-        return "Minor"
-    # Handle add/sus/aug after root without minor prefix → Major family
-    return "Major"
+from analyze_inversion_errors import _infer_quality   # noqa: E402
 
 
 # ── §3c key-info parser ────────────────────────────────────────────────────────
