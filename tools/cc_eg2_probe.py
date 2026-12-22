@@ -13,6 +13,7 @@ ORCHESTRATION ONLY over already-pinned primitives (the a8 discipline):
   - compare_analyses.load_analysis / _dcml_time_spans
   - characterise_bir_false.validate_corpus_dir      (manifest / no-contamination gate)
   - a8_rebaseline_measure.cell_class                (the two-tier class-(a)/(b) test)
+  - a8_rebaseline_measure.merge_runs                (the run merge: the re-slice-stable identity)
   - dcml_parser.find_wir_file / load_wir_regions   (the shared When in Rome loader, OI-142 correction)
 
 The ONE thing this adds over a8_rebaseline_measure is ABSTAIN-AWARENESS: the rebuilt
@@ -52,30 +53,9 @@ import compare_analyses as cmp        # noqa: E402
 import compare_rn as crn              # noqa: E402
 import characterise_bir_false as cbf  # noqa: E402
 import dcml_parser as dcml            # noqa: E402
-import a8_rebaseline_measure as a8    # noqa: E402  (cell_class + the symmetric tests)
+import a8_rebaseline_measure as a8    # noqa: E402  (cell_class + the symmetric tests; merge_runs)
 
 WIR_DIR = _ROOT / "tools" / "dcml" / "when_in_rome"
-
-
-def merge_runs(cells):
-    """Merge adjacent same-(stem,our_root,dcml_root) cells whose spans touch into runs
-    (the re-slice-stable stem@runStartTick identity). Verbatim copy of the a8 nested
-    merge_runs (which is not importable)."""
-    runs = []
-    cur = None
-    for stem, c in sorted(cells, key=lambda x: (x[0], x[1]["t0"])):
-        key = (stem, c["our_root"], c["dcml_root"])
-        if cur and cur["key"] == key and cur["end"] == c["t0"]:
-            cur["end"] = c["t1"]; cur["dur"] += c["w"]
-        else:
-            if cur:
-                runs.append(cur)
-            cur = {"key": key, "stem": stem, "start": c["t0"], "end": c["t1"],
-                   "dur": c["w"], "our_root": c["our_root"], "dcml_root": c["dcml_root"],
-                   "our_sym": c["our_sym"], "cls": c["cls"]}
-    if cur:
-        runs.append(cur)
-    return runs
 
 
 def grade_piece(stem, ours_regions, wir_regions, ref_spans=None):
@@ -263,8 +243,8 @@ def grade_arm(corpus_dir: Path, label: str, ref_spans_by_stem=None, expect_arm=N
             "dcml_covered_dur": dcml_covered_dur,
             "n_cells": len(cells),
         }
-    b_runs = merge_runs(b_wrong_cells)
-    a_runs = merge_runs(a_wrong_cells)
+    b_runs = a8.merge_runs(b_wrong_cells)
+    a_runs = a8.merge_runs(a_wrong_cells)
     return {
         "label": label, "corpus_dir": str(corpus_dir), "wir_covered": wir_covered,
         "inference_arm": manifest.get("inference_arm"),
@@ -402,7 +382,7 @@ def grade_both_intersect(reb_dir: Path, leg_dir: Path, ref_spans_by_stem,
     def pack(label, agg, bcells, acells, cells, pp, manifest, only_here):
         return {"label": label, "wir_covered": wir_covered,
                 "inference_arm": manifest.get("inference_arm"), "agg": dict(agg), "per_piece": pp,
-                "b_runs": merge_runs(bcells), "a_runs": merge_runs(acells),
+                "b_runs": a8.merge_runs(bcells), "a_runs": a8.merge_runs(acells),
                 "b_wrong_cells": bcells, "all_cells": cells,
                 # the intersection drops these before any grading: named, not lost (#12)
                 "stems_only_in_this_arm": sorted(only_here),

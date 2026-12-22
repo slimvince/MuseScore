@@ -290,6 +290,27 @@ def batch_gate_cases(ours_regions, m21_regions, wir_regions):
     } for our_r, _m21_r, wir_r in cbf.bir_false_gate(ours_regions, m21_regions, wir_regions)]
 
 
+def merge_runs(cells):
+    """cells: list of (stem, celldict). Merge adjacent same-(stem,our_root,dcml_root)
+    cells whose spans touch (c.t1 == next.t0) into runs → the re-slice-stable id.
+    The one run merge (finding H-7.7-21): measure_preset and cc_eg2_probe call it."""
+    runs = []
+    cur = None
+    for stem, c in sorted(cells, key=lambda x: (x[0], x[1]["t0"])):
+        key = (stem, c["our_root"], c["dcml_root"])
+        if cur and cur["key"] == key and cur["end"] == c["t0"]:
+            cur["end"] = c["t1"]; cur["dur"] += c["w"]
+        else:
+            if cur:
+                runs.append(cur)
+            cur = {"key": key, "stem": stem, "start": c["t0"], "end": c["t1"],
+                   "dur": c["w"], "our_root": c["our_root"], "dcml_root": c["dcml_root"],
+                   "our_sym": c["our_sym"], "cls": c["cls"]}
+    if cur:
+        runs.append(cur)
+    return runs
+
+
 def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EXPECT_ARM_DEFAULT):
     # corpus_root: the dir holding the per-preset corpus subdirs (<root>/<preset>).
     # Default = tools/corpus (the frozen corpus). The Stage-5 fitter passes a scratch
@@ -503,26 +524,7 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
         for case in batch_gate_cases(ours_regions, m21_regions, wir_regions):
             batch_cases.append((stem, case))
 
-    # ── run-merge the root-failing cells into segmentation-stable failing runs ──
-    def merge_runs(cells):
-        """cells: list of (stem, celldict). Merge adjacent same-(stem,our_root,dcml_root)
-        cells whose spans touch (c.t1 == next.t0) into runs → the re-slice-stable id."""
-        runs = []
-        cur = None
-        for stem, c in sorted(cells, key=lambda x: (x[0], x[1]["t0"])):
-            key = (stem, c["our_root"], c["dcml_root"])
-            if cur and cur["key"] == key and cur["end"] == c["t0"]:
-                cur["end"] = c["t1"]; cur["dur"] += c["w"]
-            else:
-                if cur:
-                    runs.append(cur)
-                cur = {"key": key, "stem": stem, "start": c["t0"], "end": c["t1"],
-                       "dur": c["w"], "our_root": c["our_root"], "dcml_root": c["dcml_root"],
-                       "our_sym": c["our_sym"], "cls": c["cls"]}
-        if cur:
-            runs.append(cur)
-        return runs
-
+    # ── run-merge the root-failing cells into segmentation-stable failing runs (merge_runs) ──
     b_runs = merge_runs(b_root_fail_cells)
     a_runs = merge_runs(a_root_fail_cells)
 
