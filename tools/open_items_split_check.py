@@ -37,6 +37,15 @@ and added nothing (#12 / the ratified doc-split discipline, #17f):
       verbatim, table pipes included, no row-to-prose unwrapping);
   (c) no item is lost, none added (pre-split ID set == index ID set == detail-file ID set).
 
+  Its report is a committed record (the split's reconciliation as it stood). OI-391's rule: while
+  it exists, a --split-baseline run is REFUSED, before any work, unless --update-reference is given
+  (on today's register the reconciliation no longer passes, so a bare rerun would replace the
+  record of the split with a failure of a different question). The guard is written here rather
+  than imported from its home, tools/joint_estimator/gen_note_events.refuse_overwrite, because
+  importing that fit-side module would load music21 and the joint-estimator path into this
+  register check (a declared #6 duplication of a three-line guard; the light shared home it needs
+  is outside this file).
+
 Line-ending note: comparison strips only trailing CR/LF from each single-line row, so it is
 robust to a CRLF-vs-LF checkout (`.gitattributes` `text=auto`); it is content-preserving —
 each register row is a single line, so no internal byte is affected.
@@ -342,8 +351,15 @@ def main():
                          "(writes open_items/split_reconciliation.json) instead of the "
                          "default living register-health check "
                          "(writes open_items/register_check.json)")
+    ap.add_argument("--update-reference", action="store_true",
+                    help="with --split-baseline: overwrite the committed report "
+                         "open_items/split_reconciliation.json (OI-391)")
     args = ap.parse_args()
     if args.split_baseline:
+        # OI-391: refused before any work while the committed report exists.
+        if os.path.exists(REPORT_PATH) and not args.update_reference:
+            raise SystemExit("REFUSED: would overwrite the tracked reference file "
+                             f"{REPORT_PATH}; pass --update-reference to overwrite it")
         return run_split_baseline(args)
     return run_living(args)
 
