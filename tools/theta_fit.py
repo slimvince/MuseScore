@@ -261,6 +261,11 @@ def _add_per_piece(rec, n_pieces):
 
 
 def fit_fb(fires, l4map, n_pieces=None):
+    """The F-B grid search. Every bar compares the dumped S (bestPlaus - committedPlaus) as it is
+    with baseBar + confidenceScale * C, C the dumped l4Composite clamped to [0, 1] (bar()): no
+    value is squashed and the L4 map is not applied. `l4map` is not read (the callers pass it, and
+    the tests pass None); the declared squash constants are recorded in the report's "squash"
+    block for the engage arc, not used here (F-7.18-8)."""
     fit = [s for s in fires if s["split"] == "fitting"]
     hel = [s for s in fires if s["split"] == "held_out"]
     # current
@@ -283,9 +288,12 @@ def fit_fb(fires, l4map, n_pieces=None):
                 best = {"bb": bb, "cs": cs, "key": key, "fit": (f, c, h)}
     if best:
         best["hel"] = score_fb(hel, best["bb"], best["cs"])
-        # odds-ratio re-expression at the chosen bar: theta s.t. squash(S) = theta*map(C)
-        # report the implied theta band on kept corrections vs dropped harms
-        best["squash_note"] = f"squash_FB s(x)=x/(x+{SQUASH_K_FB}); map_L4 applied to C"
+        # What the bar above was computed on (F-7.18-8): the raw S and C; the declared squash and
+        # the L4 map are not applied to any value, and no theta band is computed.
+        best["squash_note"] = (f"not applied: the bar compares raw S with baseBar + "
+                               f"confidenceScale*clamp(C, 0, 1), C the raw l4Composite (the L4 map "
+                               f"is not applied); squash_FB s(x)=x/(x+{SQUASH_K_FB}) is declared "
+                               f"for the engage arc only")
         _add_per_piece(best, n_pieces)
     return {"current": cur, "best": best,
             "n_fit": len(fit), "n_hel": len(hel), "n_total": len(fires),
