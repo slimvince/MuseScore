@@ -8,8 +8,13 @@ music21 and to DCML/WiR). A case enters the BIR=false residual set iff:
   - the winner had bassIsRoot == False
   - music21 AND WiR/DCML agree (three_way_classify == 'music21_dcml_agree')
 
+music21's output is an algorithmic analysis, never ground truth (M-S1); the When in Rome
+annotation is. So the set is the cases where we disagree with the annotation AND music21
+happens to agree with it: a LOWER BOUND on our bassIsRoot=false disagreement with the
+annotation, not the whole of it (the cases where music21 also differs are left out).
+
 For each such case, compute delta = (our_root - dcml_root + 12) % 12 in the
-prompt's convention (our root MINUS dcml root). Then group by delta and dump
+prompt's convention (our root MINUS the annotation's root). Then group by delta and dump
 the full case list for the β (delta=5, P4 above DCML) and γ (delta=2, M2 above)
 subgroups.
 
@@ -32,19 +37,20 @@ _ROOT       = Path(__file__).resolve().parent.parent
 _CORPUS_DIR = _ROOT / "tools" / "corpus" / "baroque"
 _WIR_DIR    = _ROOT / "tools" / "dcml" / "when_in_rome"
 
-# Kept in sync with run_bach_preset.MANIFEST_NAME.
-MANIFEST_NAME = "corpus_manifest.json"
+sys.path.insert(0, str(_ROOT / "tools"))
 
-# ── THE INFERENCE ARM (OPEN_ITEMS.md OI-307) ─────────────────────────────────────────────
-# Kept in sync with run_bach_preset's block of the same name, which is where the derivation
-# and the two evidence sources are written down.
-ARM_JOINT = "joint"
-ARM_LEGACY = "legacy"
-ARM_MIXED = "mixed"
-ARM_UNKNOWN = "unknown"
+# The manifest's name and THE INFERENCE ARM's values (OPEN_ITEMS.md OI-307) are the writer's:
+# imported from run_bach_preset, whose block of the same name holds the derivation and the two
+# evidence sources, so reader and writer cannot drift apart (#6). Readers of this module keep
+# using cbf.MANIFEST_NAME and cbf.ARM_*.
+from run_bach_preset import (  # noqa: E402
+    MANIFEST_NAME, ARM_JOINT, ARM_LEGACY, ARM_MIXED, ARM_UNKNOWN,
+)
 
-# The first manifest schema that carries `inference_arm`. Kept in sync with
-# run_bach_preset.MANIFEST_SCHEMA.
+# The FIRST manifest schema that carries `inference_arm`: a fact about the manifest's history,
+# fixed at 2. It is NOT run_bach_preset.MANIFEST_SCHEMA (the schema the writer writes today),
+# and must not follow it: were the writer's schema raised, every schema-2 manifest would still
+# carry the arm, and tying this value to the writer's would read them all as ARM-UNKNOWN.
 MANIFEST_SCHEMA_WITH_ARM = 2
 
 # ── THE DECLARED, BOUNDED TRANSITION (#23) ───────────────────────────────────────────────
@@ -61,9 +67,8 @@ MANIFEST_SCHEMA_WITH_ARM = 2
 # with it. This is a migration state, not a permanent tolerance.
 ARM_UNKNOWN_IS_FATAL = False
 
-sys.path.insert(0, str(_ROOT / "tools"))
-import compare_analyses as cmp
-import dcml_parser as dcml
+import compare_analyses as cmp  # noqa: E402
+import dcml_parser as dcml  # noqa: E402
 
 
 class CorpusValidationError(Exception):
@@ -149,21 +154,23 @@ def validate_corpus_dir(corpus_dir: Path, expect_arm: str | None = None) -> dict
             raise CorpusValidationError(
                 f"CONTAMINATION: {stem}.ours.json fingerprint differs from the "
                 f"{preset} manifest (foreign-preset / stale file)")
-        # OI-124: the paired .music21.json GROUND TRUTH is fingerprinted too when the manifest
-        # carries it (a manifest predating the OI-124 stamp skips this check, backward-compatible).
-        # A stale/foreign/version-mismatched GT export — read by the a8 variant-(a) genuine filter
-        # and the BIR gate — otherwise passed this guard undetected.
+        # OI-124: the paired .music21.json (music21's analysis — an algorithmic analysis, never
+        # ground truth, M-S1) is fingerprinted too when the manifest carries it (a manifest
+        # predating the OI-124 stamp skips this check, backward-compatible). A stale / foreign /
+        # version-mismatched music21 export — read by a8's music21-filtered variant (a) and the
+        # BIR gate — otherwise passed this guard undetected.
         m21_expected = scores[stem].get("music21_sha256")
         if m21_expected is not None:
             m21_path = corpus_dir / f"{stem}.music21.json"
             if not m21_path.exists():
                 raise CorpusValidationError(
-                    f"{stem}.music21.json GROUND TRUTH missing though the {preset} manifest "
-                    f"fingerprints it — regenerate the corpus")
+                    f"{stem}.music21.json (music21's analysis) missing though the {preset} "
+                    f"manifest fingerprints it — regenerate the corpus")
             if hashlib.sha256(m21_path.read_bytes()).hexdigest() != m21_expected:
                 raise CorpusValidationError(
-                    f"CONTAMINATION: {stem}.music21.json GROUND TRUTH fingerprint differs from "
-                    f"the {preset} manifest (stale / foreign / music21-version-mismatched export)")
+                    f"CONTAMINATION: {stem}.music21.json (music21's analysis) fingerprint differs "
+                    f"from the {preset} manifest (stale / foreign / music21-version-mismatched "
+                    f"export)")
 
     # ── OI-307: the inference arm ────────────────────────────────────────────────────────
     arm, state = corpus_arm(manifest)
@@ -275,7 +282,9 @@ def run(corpus_dir: Path, wir_dir: Path):
             if cat != "music21_dcml_agree":
                 continue
 
-            dcml_root = their_r.root_pc        # equals wir_pc (both agree)
+            # The annotation's root, read from the annotation (When in Rome), not from music21:
+            # the filter above makes the two equal, but the reference is the annotation (M-S1).
+            dcml_root = wir_pc
             our_root  = our_r.root_pc
             our_bass  = our_r.bass_pc if our_r.bass_pc is not None else our_root
 
@@ -298,7 +307,7 @@ def run(corpus_dir: Path, wir_dir: Path):
                 "our_quality":   our_r.quality,
                 "our_sym":       our_r.chord_symbol,
                 "dcml_root":     dcml_root,
-                "dcml_label":    their_r.chord_symbol,
+                "m21_label":     their_r.chord_symbol,   # music21's label, printed as music21's
                 "wir_label":     wir_r.chord_symbol if wir_r else "",
                 "delta":         delta,
                 "distinct_pcs": len(pcs_present),
@@ -317,7 +326,11 @@ def run(corpus_dir: Path, wir_dir: Path):
             })
 
     n = len(cases)
-    print(f"Processed {processed} scores ({wir_coverage} with WiR coverage) -> {n} genuine BIR=false cases")
+    print(f"Processed {processed} scores ({wir_coverage} with WiR coverage) -> {n} BIR=false cases "
+          f"where music21 and the When in Rome annotation agree against ours")
+    print("  (a LOWER BOUND on our bassIsRoot=false disagreement with the annotation, M-S1: music21 is "
+          "an algorithmic analysis, never ground truth, and the cases where it also differs from the "
+          "annotation are not counted)")
 
     # ── Delta-group summary ──────────────────────────────────────────────────
     delta_counts = Counter(c["delta"] for c in cases)
@@ -332,7 +345,12 @@ def run(corpus_dir: Path, wir_dir: Path):
         bar = "█" * c
         print(f"  +{d:3d}  {c:5d}   {bar} {INTERVAL_NAMES[d]}")
 
+    # The word "genuine" below is pinned by tools/tests/test_metric_scripts.py
+    # (TestCharacteriseBirFalse.test_total_bir_false_is_one and .test_main_validates_manifest_then_runs)
+    # and stays until that pin is changed; what the count is, is printed on the next line.
     print(f"\nTOTAL genuine BIR=false: {n}")
+    print("  (music21-filtered: a lower bound on disagreement with the annotation, not a count of "
+          "errors)")
 
     # ── Per-group full case dump ────────────────────────────────────────────
     def dump_group(d, label):
@@ -345,7 +363,7 @@ def run(corpus_dir: Path, wir_dir: Path):
             alts = " | ".join(c["alternatives"])
             print(f"\n  [{k}] {c['stem']}  m{c['measure']}.b{c['beat']}  tick={c['tick']}")
             print(f"      our  = {c['our_sym']:<14} root={pc_name(c['our_root'])} bass={pc_name(c['our_bass'])} q={c['our_quality']}")
-            print(f"      DCML = {c['dcml_label']:<14} root={pc_name(c['dcml_root'])}    WiR={c['wir_label']}")
+            print(f"      WiR  = {c['wir_label']:<14} root={pc_name(c['dcml_root'])}    music21={c['m21_label']}")
             print(f"      key  = {c['key_tonic']} (kConf={c['key_conf']:.2f})   noteCount={c['note_count']}  distinctPcs={c['distinct_pcs']}")
             print(f"      pcs  = {{{pcs_str}}}   DCML_root_present={c['dcml_in_pcs']}   DCML_root_in_alts={c['dcml_in_alts']}")
             print(f"      score={c['score']:.2f} margin={c['margin']:.3f}")
@@ -367,7 +385,7 @@ def run(corpus_dir: Path, wir_dir: Path):
     print(f" Mozart cases (k279/k280) in BIR=false set: {len(moz)}")
     print("══════════════════════════════════════════════════════════════════════")
     for c in moz:
-        print(f"  {c['stem']}  m{c['measure']}.b{c['beat']}  delta=+{c['delta']}  our={c['our_sym']} -> DCML={c['dcml_label']}")
+        print(f"  {c['stem']}  m{c['measure']}.b{c['beat']}  delta=+{c['delta']}  our={c['our_sym']} -> WiR={c['wir_label']}")
     if not moz:
         print("  (none — Mozart sonatas are not in the Bach Baroque BIR corpus)")
 
@@ -375,26 +393,37 @@ def run(corpus_dir: Path, wir_dir: Path):
     print(f"\n══════════════════════════════════════════════════════════════════════")
     print(f" Full BIR=false enumeration (all {n} cases) sorted by stem,tick")
     print("══════════════════════════════════════════════════════════════════════")
-    print(f"  {'#':>3} {'stem':<14} {'m':>3} {'b':>5} {'tick':>6}  {'our':<14} {'DCML':<14} {'Δ':>2}  {'kConf':>5} {'mar':>6}")
+    print(f"  {'#':>3} {'stem':<14} {'m':>3} {'b':>5} {'tick':>6}  {'our':<14} {'WiR':<14} {'music21':<14} {'Δ':>2}  {'kConf':>5} {'mar':>6}")
     for k, c in enumerate(sorted(cases, key=lambda c: (c["stem"], c["tick"])), 1):
         print(f"  {k:3d} {c['stem']:<14} {c['measure']:3d} {c['beat']:5.2f} {c['tick']:6d}  "
-              f"{c['our_sym']:<14} {c['dcml_label']:<14} +{c['delta']:>1}  "
+              f"{c['our_sym']:<14} {c['wir_label']:<14} {c['m21_label']:<14} +{c['delta']:>1}  "
               f"{c['key_conf']:5.2f} {c['margin']:6.3f}")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Characterise the genuine BIR=false residuals of a single-preset "
-                    "corpus dir (validates the corpus manifest before measuring).")
+        description="Characterize the BIR=false cases of a single-preset corpus dir where "
+                    "music21 and the When in Rome annotation agree against ours (a lower bound "
+                    "on disagreement with the annotation, M-S1). Validates the corpus manifest, "
+                    "including its recorded inference arm, before measuring.")
     parser.add_argument("--corpus-dir", metavar="DIR", default=str(_CORPUS_DIR),
                         help=f"Per-preset corpus dir to measure (default: {_CORPUS_DIR}).")
     parser.add_argument("--wir-dir", metavar="DIR", default=str(_WIR_DIR),
                         help="When-in-Rome (DCML) annotation dir.")
+    # H-7.7-38: the arm this measurement is about. Default legacy: this tool's case-identity
+    # sets are legacy-pipeline figures (BUILD_AND_TEST.md, "Corpus Regression Check"), so a
+    # corpus recorded as another arm is refused, as that section says, rather than measured
+    # against them. 'any' makes no demand.
+    parser.add_argument("--expect-arm", choices=[ARM_JOINT, ARM_LEGACY, "any"],
+                        default=ARM_LEGACY,
+                        help="The inference arm the measured corpus must record (default: "
+                             "legacy, the arm of this tool's case-identity sets; 'any' makes "
+                             "no demand).")
     args = parser.parse_args(argv)
 
     corpus_dir = Path(args.corpus_dir)
     try:
-        manifest = validate_corpus_dir(corpus_dir)
+        manifest = validate_corpus_dir(corpus_dir, expect_arm=args.expect_arm)
     except CorpusValidationError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(2)
