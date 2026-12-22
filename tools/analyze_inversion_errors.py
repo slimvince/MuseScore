@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """
-analyze_inversion_errors.py — Section 6.1 analysis of bassIsRoot genuine errors.
+analyze_inversion_errors.py — Section 6.1 analysis of the bassIsRoot cases where music21 and
+the When in Rome annotation agree against us.
 
-Identifies music21_dcml_agree regions (confirmed genuine errors where both
-music21 and WiR DCML agree against us) and analyzes:
-  - chordScoreMargin distribution
+music21's output is an algorithmic analysis, never ground truth (M-S1); the When in Rome
+annotation is. The analyzed set is the music21_dcml_agree regions (ours differs from the
+annotation, and music21 agrees with the annotation): a LOWER BOUND on our disagreement with the
+annotation, since the regions where music21 also differs are left out. Disagreement with
+music21 alone (the two-way set) is counted and printed, never analyzed as errors. For the
+analyzed set it prints:
+  - chordScoreMargin distribution (where the corpus's writer emits the margin)
   - best non-bass alternative quality
   - noteCount distribution
   - beat position distribution
@@ -44,29 +49,85 @@ _WIR_DIR    = _ROOT / "tools" / "dcml" / "when_in_rome"
 # could see it. Same value, same single use below — no measurement changed.
 INVERSION_SUSPICION_MARGIN = 0.70
 
+# ── REPORT BUCKET EDGES (presentation choices; derivation not recorded) ─────────────────
+# The values below only label and bucket the counts this script prints. No figure is graded,
+# gated or recorded through them, so they are not instruments and carry no establishment
+# (#19); the reader may change them. They DO decide which printed line a case is counted on:
+# the cumulative margin lines, the "margin < x and noteCount >= 3" lines of the summary, the
+# histogram, and the beat buckets. (The earlier stamp "ESTABLISHED 2026-07-13 (OI-133(c), #19)"
+# is withdrawn: OI-133's record of that date says these values owe no derivation, which is a
+# reason they need none, not an establishment.)
+#   MARGIN_EDGES          the cumulative "margin < x" lines.
+#   MARGIN_MODERATE       the "lo <= margin < hi" line.
+#   MARGIN_CONVINCING     the "margin >= x" line (also printed in the summary).
+#   SUMMARY_MARGIN_EDGES  the "margin < x and noteCount >= 3" summary lines.
+#   SUMMARY_MIN_PCS       the noteCount floor of those summary lines.
+#   HIST_BIN_WIDTH, HIST_BINS  the margin histogram (0.25-wide bins from 0; the tail >= 3.0).
+#   BEAT_BUCKET_RADIUS    a float beat is counted on the integer beat within this radius. Just
+#                         over a sixteenth (0.25) so the sixteenth-note offsets immediately next
+#                         to a beat fall into its bucket; a 0.25 radius would drop exactly those.
+MARGIN_EDGES = (0.25, 0.5, 1.0, 1.5)
+MARGIN_MODERATE = (0.5, 2.0)
+MARGIN_CONVINCING = 2.0
+SUMMARY_MARGIN_EDGES = (0.5, 1.0)
+SUMMARY_MIN_PCS = 3
+HIST_BIN_WIDTH = 0.25
+HIST_BINS = 12
+BEAT_BUCKET_RADIUS = 0.26
+_MARGIN_EDGE_NOTES = {0.25: "(barely wins)", 0.5: "(low confidence)"}
+
 
 def _infer_quality(sym: str) -> str:
-    """Infer a quality category name from a chord symbol string."""
+    """The quality family of a chord symbol, read in the vocabulary ChordSymbolFormatter writes
+    (src/composing/analysis/chord/chordsymbolformatter.cpp: csfQualitySuffix, formatSymbol).
+
+    A slash bass is ignored. Added-tone chords (6, 69, add9, addb13, ...) keep their triad
+    (Major / Minor). A ninth, eleventh or thirteenth chord is read as its seventh family
+    (Dominant7 / Minor7 / Major7 / HalfDiminished). The other families are named for what they
+    are, so none of them falls to Major: MinorMajor7 (mMaj7, mMaj9, ...), Augmented (+),
+    Augmented7 (7#5, 9#5, 13#5), AugmentedMajor7 (Maj7#5, Maj9#5), Suspended2 / Suspended4
+    (any sus symbol, with or without a seventh), Power (5). A chord with no third ('(no 3)') has
+    no triad quality and returns ''; so does a symbol with no root letter.
+    """
     s = sym.split('/')[0]
     m = re.match(r'^[A-G][#b]?', s)
     if not m:
         return ""
     body = s[m.end():]
-    if 'dim7' in body or '°7' in body:
-        return "Diminished7"
-    if body.startswith('ø') or 'm7b5' in body.lower():
+    low = body.lower()
+    if '(no 3)' in body:
+        return ""
+    if 'sus' in low:
+        return "Suspended2" if 'sus2' in low else "Suspended4"
+    if body.startswith('ø'):
         return "HalfDiminished"
-    if 'maj7' in body.lower() or body.startswith('M7'):
-        return "Major7"
-    if body.startswith('m7') or body.startswith('min7'):
-        return "Minor7"
-    if body.startswith('7'):
-        return "Dominant7"
-    if 'dim' in body.lower() or '°' in body:
+    if 'dim7' in low or body.startswith('°7'):
+        return "Diminished7"
+    if 'dim' in low or body.startswith('°'):
         return "Diminished"
-    if body.startswith('m') or body.startswith('min'):
-        return "Minor"
-    return "Major"
+    if body == '5':
+        return "Power"
+    # Minor family: "m", "min", "mMaj..", "m7b5"-type half-diminished, "m6", "madd..", "m7", "m9"..
+    if body.startswith('m') and not low.startswith('maj'):
+        rest = body[3:] if body.startswith('min') else body[1:]
+        if rest.lower().startswith('maj'):
+            return "MinorMajor7"
+        if 'b5' in rest:
+            return "HalfDiminished"
+        if rest == '' or rest.startswith('add') or rest.startswith('6'):
+            return "Minor"
+        return "Minor7"
+    if body.startswith('+') or low.startswith('aug'):
+        return "Augmented"
+    is_major_seventh = low.startswith('maj') or body.startswith('M7')
+    if '#5' in body:
+        return "AugmentedMajor7" if is_major_seventh else "Augmented7"
+    if is_major_seventh:
+        return "Major7"
+    if body == '' or body.startswith('add') or body.startswith('6'):
+        return "Major"
+    # A minor seventh over a major triad: 7, 9, 11, 13 and their altered forms (7b9, b13, #11 ...).
+    return "Dominant7"
 
 sys.path.insert(0, str(_ROOT / "tools"))
 import compare_analyses as cmp
@@ -74,15 +135,23 @@ import dcml_parser as dcml
 import characterise_bir_false as cbf
 
 
-def main():
-    parser = argparse.ArgumentParser(add_help=False)
+def _pct(k: int, n: int) -> str:
+    return f"{100*k/n:.1f}%"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Analyze the bassIsRoot cases where music21 and the When in Rome annotation "
+                    "agree against ours (a lower bound on disagreement with the annotation, M-S1).")
     parser.add_argument("--corpus-dir", default=None,
                         help="Per-preset corpus dir holding BOTH *.ours.json and "
                              "*.music21.json; its corpus_manifest.json is validated "
                              "before measuring (Stage 2.2-ii Rider 1).")
     parser.add_argument("--ours-dir", default=None,
                         help="DEPRECATED alias for --corpus-dir (no manifest validation).")
-    args, _ = parser.parse_known_args()
+    # H-7.2-17: parse_args, not parse_known_args — a mistyped option (--corpus_dir) is refused
+    # instead of being dropped while the default corpus is measured.
+    args = parser.parse_args(argv)
 
     if args.corpus_dir and args.ours_dir:
         print("ERROR: pass only one of --corpus-dir / --ours-dir.", file=sys.stderr)
@@ -103,9 +172,10 @@ def main():
         except cbf.CorpusValidationError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             sys.exit(2)
+        arm, arm_state = cbf.corpus_arm(manifest)
         print(f"Corpus OK: preset={manifest['preset']}  "
               f"{manifest['ours_count']}/{manifest['expected_count']} scores  "
-              f"(git {manifest.get('git_hash', '?')})")
+              f"(git {manifest.get('git_hash', '?')})  inference arm: {arm} ({arm_state})")
 
     ours_dir = corpus_dir
     music21_dir = corpus_dir
@@ -127,13 +197,16 @@ def main():
     print(f"Found {len(ours_files)} enriched .ours.json files")
 
     # ── Accumulate all chord_disagree regions (two-way) and WiR three-way ─
-    all_bir_errors_2way   = []   # chord_disagree bassIsRoot=true (two-way vs music21)
+    all_bir_errors_2way   = []   # chord_disagree bassIsRoot=true vs music21 (disagreement with music21 only)
     all_nonbir_errors_2way= []
-    genuine_bir_errors    = []   # music21_dcml_agree bassIsRoot=true (three-way confirmed)
-    genuine_nonbir_errors = []
+    m21_filtered_bir      = []   # music21_dcml_agree bassIsRoot=true (a lower bound, M-S1)
+    m21_filtered_nonbir   = []
 
-    processed = skipped_no_m21 = skipped_no_regions = 0
+    processed = 0
+    # H-7.2-16: every piece left out is counted by cause and printed.
+    skipped_no_m21 = skipped_load_failed = skipped_no_regions = 0
     wir_coverage = 0
+    wir_load_failed = 0          # H-7.2-15
 
     for ours_path in ours_files:
         stem = ours_path.stem.replace(".ours", "")
@@ -145,9 +218,11 @@ def main():
         try:
             _, ours_regions  = cmp.load_analysis(ours_path)
             _, m21_regions   = cmp.load_analysis(music21_path)
-        except (OSError, ValueError, KeyError, TypeError):
-            # OI-123: narrowed from bare Exception; already counted in skipped_no_regions.
-            skipped_no_regions += 1
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            # OI-123: narrowed from bare Exception; counted apart from the empty pieces.
+            skipped_load_failed += 1
+            print(f"[analyze_inversion_errors] {stem}: load failed "
+                  f"({type(exc).__name__}: {exc})", file=sys.stderr)
             continue
 
         if not ours_regions:
@@ -164,8 +239,12 @@ def main():
             try:
                 wir_regions = dcml.load_wir_regions(str(_WIR_DIR), stem)
                 wir_coverage += 1
-            except (OSError, ValueError, KeyError, TypeError):
-                pass  # OI-123: narrowed from bare Exception (WiR optional here)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                # OI-123: narrowed from bare Exception. H-7.2-15: named and counted, never
+                # passed over (the piece then has no three-way regions).
+                wir_load_failed += 1
+                print(f"[analyze_inversion_errors] {stem}: When in Rome load failed "
+                      f"({type(exc).__name__}: {exc})", file=sys.stderr)
 
         # Build our-region index for fast WiR lookup
         wir_aligned = cmp.align_dcml_regions(ours_regions, wir_regions) if wir_regions else [None] * len(ours_regions)
@@ -192,56 +271,67 @@ def main():
                 category = cmp.three_way_classify(our_r.root_pc, their_r.root_pc if their_r else None, wir_pc)
                 if category == "music21_dcml_agree":
                     if bir:
-                        genuine_bir_errors.append(our_r)
+                        m21_filtered_bir.append(our_r)
                     else:
-                        genuine_nonbir_errors.append(our_r)
+                        m21_filtered_nonbir.append(our_r)
 
     total_2way = len(all_bir_errors_2way) + len(all_nonbir_errors_2way)
-    total_genuine = len(genuine_bir_errors) + len(genuine_nonbir_errors)
+    total_m21_filtered = len(m21_filtered_bir) + len(m21_filtered_nonbir)
 
     print(f"Processed {processed} chorales  ({wir_coverage} with WiR three-way coverage)")
-    print(f"\nTwo-way chord_disagree:  {total_2way}")
+    print(f"Left out: no .music21.json {skipped_no_m21}, failed to load {skipped_load_failed}, "
+          f"no regions {skipped_no_regions};  When in Rome load failed {wir_load_failed} "
+          f"(processed without three-way regions)")
+    print(f"\nTwo-way chord_disagree (disagreement with music21 only; music21 is not ground truth):  {total_2way}")
     print(f"  bassIsRoot=true:  {len(all_bir_errors_2way)} ({100*len(all_bir_errors_2way)/max(1,total_2way):.1f}%)")
     print(f"  bassIsRoot=false: {len(all_nonbir_errors_2way)} ({100*len(all_nonbir_errors_2way)/max(1,total_2way):.1f}%)")
-    print(f"\nThree-way music21_dcml_agree genuine errors: {total_genuine}")
-    if total_genuine > 0:
-        print(f"  bassIsRoot=true:  {len(genuine_bir_errors)} ({100*len(genuine_bir_errors)/max(1,total_genuine):.1f}%)")
-        print(f"  bassIsRoot=false: {len(genuine_nonbir_errors)} ({100*len(genuine_nonbir_errors)/max(1,total_genuine):.1f}%)")
+    print(f"\nThree-way music21_dcml_agree (a lower bound on disagreement with the annotation, "
+          f"M-S1): {total_m21_filtered}")
+    if total_m21_filtered > 0:
+        print(f"  bassIsRoot=true:  {len(m21_filtered_bir)} ({100*len(m21_filtered_bir)/max(1,total_m21_filtered):.1f}%)")
+        print(f"  bassIsRoot=false: {len(m21_filtered_nonbir)} ({100*len(m21_filtered_nonbir)/max(1,total_m21_filtered):.1f}%)")
 
-    # Use three-way genuine errors if we have them; fall back to two-way
-    errors = genuine_bir_errors if genuine_bir_errors else all_bir_errors_2way
-    source = "three-way genuine errors" if genuine_bir_errors else "two-way chord_disagree"
+    # F-7.2-8: only the three-way set is analyzed. The two-way set is disagreement with music21
+    # alone, which says nothing about the annotation (M-S1), so it is never analyzed as errors.
+    errors = m21_filtered_bir
     n = len(errors)
     if n == 0:
-        print("\nNo bassIsRoot=true errors to analyze.")
+        print("\nNo three-way bassIsRoot=true case to analyze (no When in Rome coverage, or none "
+              "where music21 agrees with the annotation against ours). The two-way set is "
+              "disagreement with music21 only and is not analyzed as errors.")
         return
 
     print(f"\n{'='*70}")
-    print(f"DETAILED ANALYSIS: bassIsRoot=true errors ({source}, n={n})")
+    print(f"DETAILED ANALYSIS: bassIsRoot=true, music21 and the annotation agree against ours (n={n})")
     print(f"{'='*70}")
 
     # ── Q1: chordScoreMargin distribution ─────────────────────────────────
-    margins = [r.chord_score_margin or 0.0 for r in errors]
-    # ESTABLISHED 2026-07-13 (OI-133(c), #19): the margin cut-points below (0.25 / 0.5 / 1.0 / 1.5 /
-    # 2.0) and the noteCount>=3 grouping further down are HISTOGRAM BUCKET EDGES and REPORT LABELS
-    # in this printed diagnostic — they classify nothing and no figure is graded through them. The
-    # audit filed them with the grading tolerances (OI-133(c)); they are not grading tolerances, and
-    # they owe no derivation. The one number in this file that IS load-bearing is
-    # INVERSION_SUSPICION_MARGIN (a cross-language copy of the production pref, pinned by a test).
-    lt_025 = sum(1 for m in margins if m < 0.25)
-    lt_05  = sum(1 for m in margins if m < 0.5)
-    lt_1   = sum(1 for m in margins if m < 1.0)
-    lt_15  = sum(1 for m in margins if m < 1.5)
-    gt_2   = sum(1 for m in margins if m >= 2.0)
-    bt_05_2 = sum(1 for m in margins if 0.5 <= m < 2.0)
+    # H-7.2-13: a region with no chordScoreMargin (the joint writer emits none, and an empty
+    # alternatives list) is counted as absent, never read as margin 0.0.
+    with_margin = [r for r in errors if r.chord_score_margin is not None]
+    n_absent = n - len(with_margin)
+    margins = [r.chord_score_margin for r in with_margin]
+    nm = len(margins)
 
-    print(f"\n── chordScoreMargin distribution ──")
-    print(f"  margin < 0.25  (barely wins):           {lt_025:4d}  ({100*lt_025/n:.1f}%)")
-    print(f"  margin < 0.50  (low confidence):        {lt_05:4d}  ({100*lt_05/n:.1f}%)")
-    print(f"  margin < 1.00:                          {lt_1:4d}  ({100*lt_1/n:.1f}%)")
-    print(f"  margin < 1.50:                          {lt_15:4d}  ({100*lt_15/n:.1f}%)")
-    print(f"  0.5 ≤ margin < 2.0  (moderate):        {bt_05_2:4d}  ({100*bt_05_2/n:.1f}%)")
-    print(f"  margin >= 2.0  (wins convincingly):     {gt_2:4d}  ({100*gt_2/n:.1f}%)")
+    if nm == 0:
+        print(f"\n── chordScoreMargin absent on all {n} regions (this corpus's writer emits none): "
+              f"the margin distribution, the margin lines of the summary and the blocker "
+              f"analysis are not computed ──")
+    else:
+        print(f"\n── chordScoreMargin distribution (over the {nm} regions that carry it) ──")
+        if n_absent:
+            print(f"  chordScoreMargin absent:                {n_absent:4d}  (left out of every margin line)")
+        for edge in MARGIN_EDGES:
+            k = sum(1 for m in margins if m < edge)
+            label = f"margin < {edge:.2f}  {_MARGIN_EDGE_NOTES.get(edge, '')}".rstrip() + ":"
+            print(f"  {label:<40} {k:4d}  ({_pct(k, nm)})")
+        lo, hi = MARGIN_MODERATE
+        k = sum(1 for m in margins if lo <= m < hi)
+        label = f"{lo} ≤ margin < {hi}  (moderate):"
+        print(f"  {label:<39} {k:4d}  ({_pct(k, nm)})")
+        gt_2 = sum(1 for m in margins if m >= MARGIN_CONVINCING)
+        label = f"margin >= {MARGIN_CONVINCING:.1f}  (wins convincingly):"
+        print(f"  {label:<40} {gt_2:4d}  ({_pct(gt_2, nm)})")
 
     # ── Q2: best alternative quality ──────────────────────────────────────
     CLEAN = {"Major", "Minor", "Diminished", "HalfDiminished",
@@ -274,30 +364,25 @@ def main():
         print(f"    {q:<22} {cnt:4d}")
 
     # ── Q3: noteCount distribution ─────────────────────────────────────────
+    # H-7.2-19: noteCount is a count of pitch classes (the joint writer: distinct pitch classes
+    # attacked in the region; the standard writer: the popcount of the region's pitch-class
+    # mask). The groups are labeled by that count; whether a one-pitch-class region is an
+    # arpeggio, or a three-pitch-class one a chord, is a judgment nothing here validates.
     note_counts: Counter = Counter(r.note_count or 0 for r in errors)
     nc1  = note_counts.get(1, 0)
     nc2  = note_counts.get(2, 0)
-    nc3p = sum(v for k, v in note_counts.items() if k >= 3)
+    nc3p = sum(v for k, v in note_counts.items() if k >= SUMMARY_MIN_PCS)
 
     print(f"\n── noteCount distribution ──")
     for nc in sorted(note_counts.keys()):
         print(f"  noteCount={nc}: {note_counts[nc]:4d}  ({100*note_counts[nc]/n:.1f}%)")
     print(f"  -- grouped --")
-    print(f"  noteCount=1 (arpeggio artifact):  {nc1:4d}  ({100*nc1/n:.1f}%)")
-    print(f"  noteCount=2 (ambiguous):          {nc2:4d}  ({100*nc2/n:.1f}%)")
-    print(f"  noteCount>=3 (genuine chord):     {nc3p:4d}  ({100*nc3p/n:.1f}%)")
+    print(f"  noteCount=1 (one pitch class):    {nc1:4d}  ({100*nc1/n:.1f}%)")
+    print(f"  noteCount=2 (two pitch classes):  {nc2:4d}  ({100*nc2/n:.1f}%)")
+    print(f"  noteCount>={SUMMARY_MIN_PCS} (three or more):     {nc3p:4d}  ({100*nc3p/n:.1f}%)")
 
     # ── Q4: beat position distribution ────────────────────────────────────
-    # ESTABLISHED 2026-07-13 (OI-133(c), #19): the ±0.26 below is a HISTOGRAM BUCKET RADIUS, not a
-    # grading tolerance — nothing is graded through it. It buckets a float beat onto the integer
-    # beat it belongs to, for a printed distribution. The radius is just over 0.25 (a sixteenth) on
-    # purpose: it pulls the sixteenth-note offsets IMMEDIATELY ADJACENT to a beat into that beat's
-    # bucket, which is the question the diagnostic asks ("do these errors cluster on the beat?").
-    # A 0.25 radius would drop exactly the on-the-edge sixteenths that make the cluster visible.
-    # It is a reporting choice, and it is the reader's to change; no measurement depends on it.
-    BEAT_BUCKET_RADIUS = 0.26
     beats = [r.beat for r in errors]
-    beat_counts: Counter = Counter(round(b) for b in beats)
     beat1 = sum(1 for b in beats if abs(b - 1.0) < BEAT_BUCKET_RADIUS)
     beat2 = sum(1 for b in beats if abs(b - 2.0) < BEAT_BUCKET_RADIUS)
     beat3 = sum(1 for b in beats if abs(b - 3.0) < BEAT_BUCKET_RADIUS)
@@ -311,33 +396,39 @@ def main():
     print(f"  Beat 4:            {beat4:4d}  ({100*beat4/n:.1f}%)")
     print(f"  Other (offbeats):  {other:4d}  ({100*other/n:.1f}%)")
 
-    # ── Summary for fix design ─────────────────────────────────────────────
-    targetable_margin = sum(1 for r in errors
-                            if (r.chord_score_margin or 0) < 0.5
-                            and (r.note_count or 0) >= 3)
-    targetable_margin1 = sum(1 for r in errors
-                             if (r.chord_score_margin or 0) < 1.0
-                             and (r.note_count or 0) >= 3)
-
+    # ── Summary ────────────────────────────────────────────────────────────
+    # H-7.2-20: these lines count cases by the report edges above (a printed tally; no figure is
+    # graded or recorded through them). They say what they count, not that the cases are
+    # "targetable" or "likely correct": that would be a judgment nothing here validates.
     print(f"\n{'='*70}")
-    print("FIX DESIGN SUMMARY")
+    print("SUMMARY")
     print(f"{'='*70}")
-    print(f"Total bassIsRoot=true errors analyzed:         {n}")
-    print(f"Targetable at margin<0.5, noteCount>=3:        {targetable_margin}  ({100*targetable_margin/n:.1f}%)")
-    print(f"Targetable at margin<1.0, noteCount>=3:        {targetable_margin1}  ({100*targetable_margin1/n:.1f}%)")
-    print(f"Arpeggio artifacts (noteCount=1):              {nc1}  ({100*nc1/n:.1f}%)  -- need separate fix")
-    print(f"High-confidence bass-root (margin>=2.0):       {gt_2}  ({100*gt_2/n:.1f}%)  -- fix won't help, likely correct")
+    print(f"Total bassIsRoot=true cases analyzed:          {n}")
+    if nm:
+        for edge in SUMMARY_MARGIN_EDGES:
+            k = sum(1 for r in with_margin
+                    if r.chord_score_margin < edge and (r.note_count or 0) >= SUMMARY_MIN_PCS)
+            label = f"margin < {edge}, noteCount >= {SUMMARY_MIN_PCS}:"
+            print(f"{label:<47}{k}  ({_pct(k, nm)} of {nm} with a margin)")
+    print(f"{'noteCount = 1 (one pitch class):':<47}{nc1}  ({100*nc1/n:.1f}%)")
+    if nm:
+        label = f"margin >= {MARGIN_CONVINCING}:"
+        print(f"{label:<47}{gt_2}  ({_pct(gt_2, nm)} of {nm} with a margin)")
 
-    # Margin histogram for threshold selection
-    print(f"\nMargin histogram (0.25 bins):")
-    bins = [(i*0.25, (i+1)*0.25) for i in range(12)]
-    for lo, hi in bins:
-        cnt = sum(1 for m in margins if lo <= m < hi)
-        bar = '█' * (cnt * 40 // max(1, n))
-        print(f"  [{lo:.2f}, {hi:.2f}): {cnt:4d}  {bar}")
-    hi_cnt = sum(1 for m in margins if m >= 3.0)
-    if hi_cnt:
-        print(f"  [3.00, ∞   ): {hi_cnt:4d}")
+        # Margin histogram
+        print(f"\nMargin histogram ({HIST_BIN_WIDTH} bins, over the {nm} regions with a margin):")
+        bins = [(i*HIST_BIN_WIDTH, (i+1)*HIST_BIN_WIDTH) for i in range(HIST_BINS)]
+        for lo, hi in bins:
+            cnt = sum(1 for m in margins if lo <= m < hi)
+            bar = '█' * (cnt * 40 // max(1, nm))
+            print(f"  [{lo:.2f}, {hi:.2f}): {cnt:4d}  {bar}")
+        tail = HIST_BINS * HIST_BIN_WIDTH
+        hi_cnt = sum(1 for m in margins if m >= tail)
+        if hi_cnt:
+            print(f"  [{tail:.2f}, ∞   ): {hi_cnt:4d}")
+
+    if nm == 0:
+        return
 
     # ── Blocker analysis ──────────────────────────────────────────────────
     # Post-ranking inversion correction fires only when:
@@ -350,6 +441,7 @@ def main():
     #              correction — OI-133: the former "~1916-1923" line anchor was stale, the file
     #              is 1610 lines; cited symbol-led to avoid re-drift)
     # INVERSION_SUSPICION_MARGIN is the module-level cross-language copy (see its declaration).
+    # Only the regions that carry a margin are attributed (H-7.2-13).
     SEVENTH_QUALITIES = {"Dominant7", "Major7", "Minor7", "HalfDiminished", "Diminished7"}
 
     blocker_b = blocker_c = blocker_a = other = 0
@@ -361,8 +453,8 @@ def main():
                 return True, alt
         return False, None
 
-    for r in errors:
-        margin = r.chord_score_margin or 0.0
+    for r in with_margin:
+        margin = r.chord_score_margin
         if margin >= INVERSION_SUSPICION_MARGIN:
             blocker_b += 1
             continue
@@ -380,14 +472,14 @@ def main():
 
     should_have_fired = blocker_a + other
     print(f"\n{'='*70}")
-    print("BLOCKER ANALYSIS")
+    print(f"BLOCKER ANALYSIS (over the {nm} regions with a margin)")
     print(f"{'='*70}")
     print(f"  Margin >= {INVERSION_SUSPICION_MARGIN} (Blocker B, correct suppression): "
-          f"  {blocker_b:4d}  ({100*blocker_b/n:.1f}%)")
+          f"  {blocker_b:4d}  ({100*blocker_b/nm:.1f}%)")
     print(f"  No clean alt in results (Blocker C):              "
-          f"  {blocker_c:4d}  ({100*blocker_c/n:.1f}%)")
+          f"  {blocker_c:4d}  ({100*blocker_c/nm:.1f}%)")
     print(f"  Should-have-fired total:                          "
-          f"  {should_have_fired:4d}  ({100*should_have_fired/n:.1f}%)")
+          f"  {should_have_fired:4d}  ({100*should_have_fired/nm:.1f}%)")
     if should_have_fired:
         print(f"    of which Blocker A (seventh exemption):       "
               f"  {blocker_a:4d}  ({100*blocker_a/should_have_fired:.1f}%)")
