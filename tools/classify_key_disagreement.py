@@ -446,8 +446,9 @@ def _classify_one(stem, cells, wir_regions, ours_regions, menus, measure_ticks):
 
 def _has_gt_boundary_near(run, cells, wir_regions, ours_regions, measure_ticks):
     """True iff a DCML LOCAL key change falls within +/- one measure of the run's tick
-    span. WiR regions have no abs_tick, so we map each WiR region to its ours-tick via
-    the same DCML span mapping used to build the grid, then test for a local-key change
+    span. Each WiR region is mapped to its tick through the same DCML span mapping used
+    to build the grid (compare_analyses._dcml_time_spans, which takes the abs_tick that
+    load_wir_regions sets from the score, OI-390), then we test for a local-key change
     among WiR regions whose mapped tick lies within [start-measure, end+measure]."""
     if not wir_regions or not ours_regions:
         return False

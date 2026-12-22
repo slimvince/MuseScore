@@ -172,6 +172,7 @@ def _load_wir(stem):
     # to read the RAW parse_rntxt_file, which graded the 12 transposed editions against the wrong pitch
     # level; the routing re-fit all four maps (cc_key_grading_and_calibration_rebaseline_report.md).
     try:
+        # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
         return dcml.load_wir_regions(str(a8.WIR_DIR), stem)
     except (OSError, ValueError, KeyError, TypeError):
         return []

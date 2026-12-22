@@ -250,6 +250,7 @@ def main():
 
     # A's regions from the candidate corpus (identical across presets; use default) + WiR GT
     A_regions = {s: cmp.load_analysis(am.CAND_CORPUS / "default" / f"{s}.ours.json")[1] for s in stems}
+    # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
     wir_of = {s: dcml.load_wir_regions(pr.WIR_DIR, s) for s in stems}
 
     # ── the pinned a8 + robust_stop_diff sandwich ──

@@ -26,6 +26,11 @@ Pass/fail rule (per preset, root respect, variant (b) DCML-only):
 
 Exit code 0 iff every preset passes (a). Non-zero on any class-(b) duration increase.
 
+A changed score (the user's ruling of 2026-12-22, 06:29, Q6 (b)): when the candidate's a8 summary
+records a per-stem score sha256 map, each stem whose score hash differs from the reference's is
+named in a warning (informational, like the WiR source drift); a reference that records no such
+map says so once. A missing score never reaches this tool: it ends the a8 run.
+
 The declared grader-change mode (`--grader-change`; the protocol bullet "A GRADER-PLACEMENT
 CHANGE IS JUDGED BY ITS CHECKS, NOT BY THE DURATION RULE" of block (A) of
 docs/rules/gate_and_preset_policy.md, user-ratified 2026-12-22):
@@ -189,6 +194,27 @@ def ref_wir_source(manifest_path: Path, preset: str):
     return M["presets"][preset].get("coverage", {}).get("wir_source_sha256")
 
 
+def score_hashes_from_summary(summary_path: Path, preset: str):
+    """Candidate per-stem score sha256 map (OI-390, Q6 (b)) from the a8 summary coverage; None if
+    the candidate predates it."""
+    S = json.load(open(summary_path, encoding="utf-8"))
+    return S[preset].get("coverage", {}).get("wir_score_sha256_by_stem")
+
+
+def ref_score_hashes(ref_dir: Path, manifest_path: Path, preset: str):
+    """Reference per-stem score sha256 map: the sibling summary.json's coverage (a8's direct
+    output), else the manifest's coverage; None when the reference records none (it predates the
+    map; the re-baseline adds it)."""
+    sp = ref_dir / "summary.json"
+    if sp.exists():
+        S = json.load(open(sp, encoding="utf-8"))
+        m = S.get(preset, {}).get("coverage", {}).get("wir_score_sha256_by_stem")
+        if m is not None:
+            return m
+    M = json.load(open(manifest_path, encoding="utf-8"))
+    return M["presets"][preset].get("coverage", {}).get("wir_score_sha256_by_stem")
+
+
 def key_abstain_from_summary(summary_path: Path, preset: str):
     """Candidate key-ABSTAIN % (OI-33): the fraction of scored duration where OUR key is
     unparseable/absent (b_key_fail) and is therefore EXCLUDED from the key-agree denominator
@@ -231,6 +257,7 @@ def main():
         print(GRADER_CHANGE_HEADER)
 
     overall_pass = True
+    score_hash_note_printed = False
     for preset in PRESETS:
         ref_runs = parse_runs(ref_dir / f"{preset}_variant_b_root_fail_runs.txt")
         cand_runs = parse_runs(cand_dir / f"{preset}_variant_b_root_fail_runs.txt")
@@ -288,6 +315,24 @@ def main():
             print(f"  !! WiR SOURCE DRIFT: candidate graded against a different WiR clone than the "
                   f"reference (cand {cand_ws[:12]}… vs ref {ref_ws[:12]}…) — gradings may not be "
                   f"comparable; verify the WiR checkout (REPRODUCIBILITY.md).")
+        # OI-390 / Q6 (b) (the user's ruling of 2026-12-22, 06:29): a changed SCORE warns, naming
+        # each stem, as the WiR source drift above does (informational; a MISSING score already
+        # stopped the a8 run). A reference that records no per-stem score hashes says so once.
+        cand_sh = score_hashes_from_summary(cand_summary, preset)
+        if cand_sh is not None:
+            ref_sh = ref_score_hashes(ref_dir, manifest, preset)
+            if ref_sh is None:
+                if not score_hash_note_printed:
+                    print("  (—) SCORES: the reference records no per-stem score hashes (it "
+                          "predates them; the re-baseline adds them), so changed scores are not "
+                          "compared.")
+                    score_hash_note_printed = True
+            else:
+                changed = sorted(s for s in set(cand_sh) & set(ref_sh) if cand_sh[s] != ref_sh[s])
+                for s in changed:
+                    print(f"  !! SCORE CHANGED: {s} — the score graded against differs from the "
+                          f"reference's (cand {cand_sh[s][:12]}… vs ref {ref_sh[s][:12]}…); its "
+                          f"labels are placed from the score: verify it (tools/corpus/{s}.xml).")
         if grader_change:
             # The declared grader-change mode: the scored duration itself may move, so it is
             # shown beside the class-(b) duration, and neither is judged.

@@ -19,7 +19,8 @@ metric definition" basis). It imports and reuses verbatim:
   - compare_analyses.three_way_classify (the legacy music21 root filter)
   - compare_analyses.load_analysis / align_* (loading + the legacy region gate)
   - characterise_bir_false.validate_corpus_dir (manifest / no-contamination check)
-  - dcml_parser.find_wir_file / parse_rntxt_file (WiR reference)
+  - dcml_parser.find_wir_file / load_wir_regions (WiR reference; the loader places each label
+                                        from the stem's score, OI-390)
 
 The driver re-runs the union-of-boundaries cell loop itself (so it can attach the KEY
 respect and the music21 leg, which grid_score_regions does not compute) and ASSERTS its
@@ -323,6 +324,19 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
     # (ours_files sorted); the in-memory OI-142 transposition is separately pinned by the
     # committed offsets file — this hashes the raw analysis.txt content per covered stem.
     wir_source_hasher = hashlib.sha256()
+    # OI-390: the When-in-Rome label placement (dcml_parser.load_wir_regions) — stems placed from
+    # their score (those whose written-out repeat is unfolded named), and the scores' identity, as
+    # one fingerprint and per stem (a changed score is named by robust_stop_diff, Q6 (b)). A stem
+    # the loader can neither place nor find on the leave-out list ends the run
+    # (dcml_parser.WirPlacementStop; the user's rulings of 2026-12-22, 06:29: no third choice).
+    wir_placed_from_score = 0
+    wir_unfolded = []
+    wir_score_hasher = hashlib.sha256()
+    wir_score_by_stem = {}
+    # OI-405: the stems left out of the graded set (tools/wir_placement_exclusions.json), read
+    # before loading; a listed stem is LEFT OUT — not covered, not a parse failure.
+    left_out_list = dcml.wir_left_out_stems()
+    wir_left_out_stems = []
     m21_and_wir = 0
 
     # aggregates
@@ -384,10 +398,17 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
         if wir_path is None:
             wir_no_annotation += 1
             continue    # no human GT for this stem — a legitimate exclusion, not a failure
+        if stem in left_out_list:
+            wir_left_out_stems.append(stem)
+            continue    # OI-405: left out of the graded set by the user's ruling, listed
         wir_regions = []
         try:
-            # THE shared WiR loading substrate (applies the OI-142 transposition correction).
-            wir_regions = dcml.load_wir_regions(str(WIR_DIR), stem)
+            # THE shared WiR loading substrate (applies the OI-142 transposition correction and
+            # places each label from the stem's score, OI-390; the score is looked up in the
+            # corpus root this run reads, then in the loader's default folder).
+            wir_regions = dcml.load_wir_regions(str(WIR_DIR), stem, score_root=str(corpus_root))
+        except dcml.WirPlacementStop:
+            raise       # a missing score, or a stem that cannot be placed: the run ends (main)
         except Exception as exc:
             wir_parse_fail_stems.append((stem, f"{type(exc).__name__}: {exc}"))
             continue
@@ -403,6 +424,20 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
         except OSError:
             wir_bytes = b""
         wir_source_hasher.update(stem.encode("utf-8") + b"\0" + hashlib.sha256(wir_bytes).digest())
+        # OI-390: how the labels were placed (every loaded stem is placed from its score; those
+        # whose written-out repeat is unfolded are named) and the identity of the score read (#16).
+        placement = dcml.wir_placement_status(str(WIR_DIR), stem, score_root=str(corpus_root))
+        if placement["placed"]:
+            wir_placed_from_score += 1
+        if (placement.get("unfold") or {}).get("fired"):
+            wir_unfolded.append((stem, len(placement["unfold"]["passages"])))
+        try:
+            score_bytes = Path(placement["score"]).read_bytes() if placement["score"] else b""
+        except OSError:
+            score_bytes = b""
+        score_sha = hashlib.sha256(score_bytes).digest()
+        wir_score_hasher.update(stem.encode("utf-8") + b"\0" + score_sha)
+        wir_score_by_stem[stem] = score_sha.hex()
         if m21_regions:
             m21_and_wir += 1
 
@@ -498,7 +533,11 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
             "total_ours_files": total_files,
             "wir_covered": wir_covered,           # variant (b) denominator (scores)
             "m21_and_wir": m21_and_wir,           # variant (a) denominator (scores)
-            "no_wir": total_files - wir_covered,
+            # no_wir excludes the stems left out by the user's ruling (OI-405): they have a WiR
+            # reference but are not graded, and are counted in wir_left_out instead.
+            "no_wir": total_files - wir_covered - len(wir_left_out_stems),
+            "wir_left_out": len(wir_left_out_stems),
+            "wir_left_out_stems": wir_left_out_stems,
             # OI-140: the no_wir total split into its WiR causes so a systematic WiR-parse
             # breakage surfaces as a NAMED failure rather than a silent coverage shrink.
             "wir_no_annotation": wir_no_annotation,
@@ -512,6 +551,11 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
             # OI-124: identity of the WiR source content graded against (paired with the
             # separately-pinned offsets file), so a foreign/drifted WiR clone is detectable.
             "wir_source_sha256": wir_source_hasher.hexdigest(),
+            # OI-390: the label placement and the scores it read.
+            "wir_placed_from_score": wir_placed_from_score,
+            "wir_unfolded_stems": [{"stem": s, "passages": n} for s, n in wir_unfolded],
+            "wir_score_sha256": wir_score_hasher.hexdigest(),
+            "wir_score_sha256_by_stem": wir_score_by_stem,
         },
         "agg": {k: (dict(v) if isinstance(v, Counter) else v) for k, v in agg.items()},
         "batch_gate_count": len(batch_cases),
@@ -551,6 +595,16 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
             print(f"[{preset}] !! {label} FAILURE on {len(stems)} stem(s):", file=sys.stderr)
             for stem, reason in stems:
                 print(f"    {stem}: {reason}", file=sys.stderr)
+    # OI-405: the stems left out of the graded set — named on every run.
+    if wir_left_out_stems:
+        print(f"[{preset}] {len(wir_left_out_stems)} When in Rome stem(s) left out of the graded "
+              f"set (tools/wir_placement_exclusions.json, OI-405): "
+              f"{', '.join(wir_left_out_stems)}", file=sys.stderr)
+    # OI-390: the stems whose written-out repeat was unfolded — named on every run.
+    if wir_unfolded:
+        print(f"[{preset}] {len(wir_unfolded)} stem(s) placed with their written-out repeat "
+              f"unfolded: " + ", ".join(f"{s} ({n} passage{'s' if n > 1 else ''})"
+                                        for s, n in wir_unfolded), file=sys.stderr)
 
     return result, a_runs, b_runs, batch_cases
 
@@ -648,10 +702,18 @@ def main():
     presets = [args.preset] if args.preset else PRESETS
     summary = {}
     for preset in presets:
-        res, a_runs, b_runs, batch_cases = measure_preset(preset, out_dir,
-                                                          corpus_root=args.corpus_root,
-                                                          scores=scores,
-                                                          expect_arm=args.expect_arm)
+        try:
+            res, a_runs, b_runs, batch_cases = measure_preset(preset, out_dir,
+                                                              corpus_root=args.corpus_root,
+                                                              scores=scores,
+                                                              expect_arm=args.expect_arm)
+        except dcml.WirPlacementStop as stop:
+            # a missing score (dcml.WirScoreMissing) or a stem that cannot be placed and is not on
+            # the leave-out list: never graded another way, never counted as a parse failure —
+            # the run ends here, naming the stem (the user's rulings of 2026-12-22, 06:29, Q6 (b)).
+            print(f"[{preset}] !! STOP: When in Rome stem {stop.stem} "
+                  f"({type(stop).__name__}): {stop.reason}", file=sys.stderr)
+            sys.exit(3)
         summary[preset] = res
         print(f"[{preset}] validated grid==oracle OK; "
               f"batch_gate={res['batch_gate_count']} "

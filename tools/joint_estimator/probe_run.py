@@ -111,6 +111,7 @@ def decode_to_regions(piece: pd.Piece, result: pd.DecodeResult, vocab, cache):
 def grade_regions(stem, ours_regions):
     """Grade one decoded piece on the robust unit via the pinned a8 build_piece_grid (root / RN / key
     home+local, duration-weighted). Returns per-respect (agree, disagree) durations + the RN buckets."""
+    # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
     wir_regions = dcml.load_wir_regions(WIR_DIR, stem)     # the OI-142-corrected substrate (shared)
     if not wir_regions or not ours_regions:
         return None
@@ -327,6 +328,7 @@ def measure_prune_loss(write=True, verbose=True):
             sig, dm = pd.piece_header(stem)
             r = pd.decode_piece(p, adapter, vocab, cache, seg_cap=seg_cap, sig_fifths=sig, declared_mode=dm)
             reg = decode_to_regions(p, r, vocab, cache)
+            # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
             wir = dcml.load_wir_regions(WIR_DIR, stem)
             pg = a8.build_piece_grid(stem, reg, wir, [])
             for c in pg.cells:
@@ -449,6 +451,7 @@ def add_vs_default(write=True, verbose=True):
         dp = def_dir / f"{stem}.ours.json"
         if not dp.exists():
             continue
+        # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
         wir = dcml.load_wir_regions(WIR_DIR, stem)
         myreg = decode_to_regions(pieces[stem], _StubResult(rec["segments"]), vocab, cache)
         _, defreg = cmp.load_analysis(dp)

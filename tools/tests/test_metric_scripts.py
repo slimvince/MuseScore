@@ -489,6 +489,13 @@ class TestLoadAnalysisContract(unittest.TestCase):
 #     => TOTAL genuine BIR=false = 1, delta histogram {7: 1}.
 # ════════════════════════════════════════════════════════════════════════════
 
+def _probe01_score(stem, score_root=None):
+    """The synthetic stem's score: since OI-390 load_wir_regions places the labels from the
+    stem's score and stops on a stem with none (the user's ruling of 2026-12-22, 06:29, Q6 (b)).
+    One 4/4 bar from tick 0, so the hand derivation above (measure 1 at tick 0) is unchanged."""
+    return str(_FIX / "wir_placement" / "probe_one_bar_4_4.xml") if stem == "probe01" else None
+
+
 class TestCharacteriseBirFalse(unittest.TestCase):
 
     def _run_main(self):
@@ -502,6 +509,7 @@ class TestCharacteriseBirFalse(unittest.TestCase):
         # is covered separately in TestCorpusManifestValidation.
         buf = io.StringIO()
         with mock.patch("dcml_parser.find_wir_file", side_effect=fake_find_wir), \
+             mock.patch("dcml_parser.find_score_file", side_effect=_probe01_score), \
              redirect_stdout(buf):
             cbf.run(corpus, corpus)
         return buf.getvalue()
@@ -529,6 +537,7 @@ class TestCharacteriseBirFalse(unittest.TestCase):
         buf = io.StringIO()
         with mock.patch("dcml_parser.find_wir_file",
                         side_effect=lambda b, s: wir_txt if s == "probe01" else None), \
+             mock.patch("dcml_parser.find_score_file", side_effect=_probe01_score), \
              redirect_stdout(buf):
             cbf.main(["--corpus-dir", str(corpus), "--wir-dir", str(corpus)])
         out = buf.getvalue()

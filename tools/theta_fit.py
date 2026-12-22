@@ -101,6 +101,7 @@ def collect_fb_fires(carrier, fs_dir, splits):
         if not wir_path:
             continue
         try:
+            # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
             wir_regions = dcml.load_wir_regions(str(WIR_BASE), stem)
         except Exception:
             continue
@@ -150,6 +151,7 @@ def collect_fa_mods(carrier, fs_dir, splits):
         if not wir_path:
             continue
         try:
+            # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
             wir_regions = dcml.load_wir_regions(str(WIR_BASE), stem)
         except Exception:
             continue

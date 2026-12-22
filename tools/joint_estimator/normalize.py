@@ -201,6 +201,7 @@ def _self_test():
 
     raw_hist: Counter = Counter()
     for stem in covered:
+        # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
         for r in dcml.load_wir_regions(WIR_DIR, stem):
             raw_hist[r.chord_symbol or ""] += 1
 

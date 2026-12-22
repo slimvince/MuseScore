@@ -257,6 +257,15 @@ class TestWirBachCoverage(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.dir = Path(self._tmp.name)
+        # Since OI-390 load_wir_regions places the labels from the stem's score and stops on a
+        # stem with none (the user's ruling of 2026-12-22, 06:29, Q6 (b)): probeA's score is one
+        # 4/4 bar from tick 0, so the derivation below (b1 at 0, b3 at 960) is unchanged.
+        score = (Path(__file__).resolve().parent / "fixtures" / "wir_placement"
+                 / "probe_one_bar_4_4.xml")
+        p = mock.patch("dcml_parser.find_score_file",
+                       side_effect=lambda stem, root=None: str(score) if stem == "probeA" else None)
+        p.start()
+        self.addCleanup(p.stop)
         (self.dir / "probeA.ours.json").write_text(_OURS_JSON, encoding="utf-8")
         (self.dir / "probeB.ours.json").write_text(_OURS_JSON, encoding="utf-8")
         self.wir = self.dir / "probeA.analysis.txt"

@@ -417,6 +417,7 @@ def measure_piece(stem, piece, adapter, vocab, cache, parity_sel):
     dcml_spans = None
     try:
         if dcml.find_wir_file(str(WIR_DIR), stem):
+            # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
             wir_regions = dcml.load_wir_regions(str(WIR_DIR), stem)
             if wir_regions:
                 anchors = _anchor_regions(piece, whole)

@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "artifact": "The When in Rome chorales left out of the graded set until they are placed: dcml_parser.load_wir_regions returns no regions for a listed stem and names the listed stems it was asked for on stderr at exit; a8_rebaseline_measure counts a listed stem as left out (not covered, not a parse failure). Read by dcml_parser.wir_left_out_stems.",
+ "ruled": "The user's rulings of 2026-12-22, 06:29 (records/cowork/rulings/cowork_rulings_log.md, on records/cowork/fix_plan/surface_run2_rulings_2026_12_22.md): Question 1 (b) for bwv244.40 and bwv348, Question 2 (b) for bwv140.7, bwv324, bwv374, bwv48.3 and bwv62.6; and of 2026-12-22, 11:33 (the same log, on records/cowork/fix_plan/surface_run3_rulings_2026_12_22.md): Question 1 (a) for bwv245.40 and bwv279, Question 2 (d) for bwv190.7. Each stem is an open item to place later: OI-405.",
+ "stems": {
+  "bwv140.7": {"reason": "the analysis counts about two bars for each of the score's (36 bars with a repeat sign at bar 16 against the score's 17 with one at bar 8)", "open_item": "OI-405"},
+  "bwv190.7": {"reason": "the When in Rome file marks no repeat at m10, where the score repeats (A A B B C C D); reported upstream: When in Rome issue #106", "open_item": "OI-405"},
+  "bwv244.40": {"reason": "a written-out repeat whose first and second endings the analysis gives only in Note lines", "open_item": "OI-405"},
+  "bwv245.40": {"reason": "the written-out repeat's alto pickup differs (B♭4, then G4)", "open_item": "OI-405"},
+  "bwv279": {"reason": "two bass notes of the written-out repeat are an octave lower", "open_item": "OI-405"},
+  "bwv324": {"reason": "the score's ten-beat bar 7 is 18 beats in the analysis (it switches to 16/4 and 2/4)", "open_item": "OI-405"},
+  "bwv348": {"reason": "a written-out repeat whose first and second endings the analysis gives only in Note lines", "open_item": "OI-405"},
+  "bwv374": {"reason": "after its split bars are joined, the score still has one bar more than the analysis near the end (a three-beat bar 19)", "open_item": "OI-405"},
+  "bwv48.3": {"reason": "a one-beat bar 5 in the score shifts its barlines by a beat against the analysis's", "open_item": "OI-405"},
+  "bwv62.6": {"reason": "the analysis is in A minor, the score in G minor (two flats), and no shift fits the labels (20 of 39 at best)", "open_item": "OI-405"}
+ }
+}

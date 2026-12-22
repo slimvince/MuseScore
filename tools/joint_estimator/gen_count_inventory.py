@@ -195,6 +195,7 @@ def run(check_stems):
 
     for stem in covered:
         f = stem_fold[stem]
+        # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
         regs = dcml.load_wir_regions(WIR_DIR, stem)
         comps = []           # per-region: components dict OR None (unparseable)
         keys = []            # per-region: (tonic_pc, is_major) or (None, None)
@@ -254,6 +255,7 @@ def run(check_stems):
                    for j, c in enumerate(comps)]
             region_reconcile[stem] = {
                 "my_region_count": len(regs),
+                # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
                 "load_wir_regions_count": len(dcml.load_wir_regions(WIR_DIR, stem)),
                 "fold": f,
                 "first_labels": seq[:14],

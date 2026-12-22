@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test fixture: a made-up score of one 4/4 bar of four quarter notes, the score of the synthetic one-bar stems of tools/tests/test_metric_scripts.py (bir_corpus/probe01) and tools/tests/test_metric_primitives_l0l1.py (probeA), whose labels load_wir_regions places from a score since OI-390 (a stem with no score stops the reader: the user's ruling of 2026-12-22, 06:29, Q6 (b)). Bar 1 starts at tick 0, as those fixtures' measure-anchored derivations assume. -->
+<score-partwise version="4.0">
+ <part-list>
+  <score-part id="P1">
+   <part-name>Probe</part-name>
+  </score-part>
+ </part-list>
+ <part id="P1">
+  <measure number="1">
+   <attributes>
+    <divisions>1</divisions>
+    <time>
+     <beats>4</beats>
+     <beat-type>4</beat-type>
+    </time>
+   </attributes>
+   <note>
+    <pitch>
+     <step>C</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>1</duration>
+   </note>
+   <note>
+    <pitch>
+     <step>G</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>1</duration>
+   </note>
+   <note>
+    <pitch>
+     <step>F</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>1</duration>
+   </note>
+   <note>
+    <pitch>
+     <step>D</step>
+     <alter>-1</alter>
+     <octave>4</octave>
+    </pitch>
+    <duration>1</duration>
+   </note>
+  </measure>
+ </part>
+</score-partwise>

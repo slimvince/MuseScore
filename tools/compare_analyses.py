@@ -251,7 +251,8 @@ ALIGN_BEAT_DISTANCE_TOL = 0.5
 
 # ── The LAST RESORT when a stem's measure length cannot be derived at all. See OI-125. ──
 # _dcml_tick_for EXTRAPOLATES a ground-truth (measure, beat) onset that lies beyond the outermost
-# measure our regions anchor (the rntxt/WiR path carries no abs_tick) — overwhelmingly the pickup
+# measure our regions anchor (a label with no abs_tick: since OI-390 only parse_rntxt_file used
+# directly — load_wir_regions places every label it returns) — overwhelmingly the pickup
 # (anacrusis) measure, which DCML numbers 0 while our regions start at measure 1, plus a few
 # trailing measures our segmentation leaves unanchored. It used to hard-code 4/4 there, which is
 # simply WRONG for any other meter — a 3/4 pickup at beat 3 would be placed a full beat early.
@@ -640,10 +641,11 @@ def _dcml_time_spans(ours_regions: list[Region],
     measure_starts = _build_measure_anchors(ours_regions, tpb)
     piece_end = max(r.end_tick for r in ours_regions) if ours_regions else 0
     # Prefer the exact absolute tick the TSV parser derived from the
-    # `quarterbeats` column (audit P0/L4.1) — it is pickup-aware and needs no
-    # measure-anchor reconstruction.  Fall back to the measure-anchor rebuild
-    # for sources without abs_tick (the rntxt / When-in-Rome path, which has no
-    # absolute-quarter column).
+    # `quarterbeats` column (audit P0/L4.1), or that dcml_parser.load_wir_regions
+    # placed from the stem's score (the When-in-Rome path, OI-390) — it is
+    # pickup-aware and needs no measure-anchor reconstruction.  Fall back to the
+    # measure-anchor rebuild for labels without abs_tick (parse_rntxt_file used
+    # directly; load_wir_regions never returns one, OI-390).
     starts: list[Optional[int]] = [
         dr.abs_tick if getattr(dr, 'abs_tick', None) is not None
         else _dcml_tick_for(dr.measure_number, dr.beat, measure_starts, tpb)

@@ -77,6 +77,10 @@ def main() -> int:
                 thin_anchor_stems.append((preset, stem, len(anchors)))
             derived = cmp._derive_ticks_per_measure(anchors)
 
+            # Since OI-390 (fix plan run 3, W) load_wir_regions sets abs_tick on every label it
+            # returns (placed from the score; a stem it cannot place is left out or stops the
+            # reader), so on the When-in-Rome path nothing below fires and this probe's figures
+            # above (measured before OI-390) are no longer what it prints.
             for dr in wir_regions:
                 if getattr(dr, "abs_tick", None) is not None:
                     continue                  # the TSV path carries an absolute tick; no resolver

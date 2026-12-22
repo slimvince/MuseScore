@@ -258,6 +258,7 @@ def gt_segments(stem: str):
     if not ours_path.exists():
         return []
     _, ours = ca.load_analysis(ours_path)
+    # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
     dregs = dcml.load_wir_regions(WIR_DIR, stem)
     spans = ca._dcml_time_spans(ours, dregs)
     segs = []
@@ -559,6 +560,7 @@ def validate_template(covered):
     distinct (raw label, local key) GT combos, weighted by token count. Report agreement + residual."""
     combo_tokens = Counter()
     for stem in covered:
+        # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
         for r in dcml.load_wir_regions(WIR_DIR, stem):
             combo_tokens[(r.chord_symbol or "", getattr(r, "local_key", None))] += 1
     tot = agree = unmap = skip = 0
@@ -801,6 +803,7 @@ def main():
     # anacrusis pieces among the counted set (a WiR m0 segment was dropped) — reported for §2.
     anacrusis_counted = sorted(
         s for s in counted_stems
+        # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
         if any(d.measure_number == 0 for d in dcml.load_wir_regions(WIR_DIR, s)))
 
     def stem_set(name):
