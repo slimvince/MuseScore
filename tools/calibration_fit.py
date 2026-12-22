@@ -20,13 +20,20 @@ Shape rule (design §4.5.1): isotonic regression is the default; a Platt sigmoid
 the isotonic fit is near-logistic (smooth) AND the sigmoid does not generalize worse. The
 choice is recorded per row.
 
-Reuses c1_reliability.py primitives verbatim (which reuse the ratified A-8 cell loop).
+Reuses c1_reliability.py primitives verbatim (which reuse the ratified A-8 cell loop), its
+per-piece loops included (iter_l3_pieces / iter_fs_pieces: one copy, #6).
+
+Provenance (#16, #19): each map records the corpus manifest's commit (a map is not written when
+that cannot be read), the run's HEAD and whether the tree was clean, the split registry's sha256,
+the fingerprints of the key-margin and fullspine dumps it was fitted on, and the number of fit and
+held-out pieces beside the number of cells.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -37,8 +44,8 @@ _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "tools"))
 
 import c1_reliability as c1        # noqa: E402  (reuse cell-join primitives + squash + PRESETS)
-import compare_analyses as cmp     # noqa: E402
 import characterise_bir_false as cbf  # noqa: E402  (validate_corpus_dir — OI-129 anti-contamination guard)
+import stage5_fit_driver as drv    # noqa: E402  (the Stage-5 run stamp and file fingerprints, #16)
 
 CARRIERS = ["baroque", "default"]  # idiom-#2 carriers; Jazz excluded (A-7)
 SPLIT_REGISTRY = _ROOT / "tools" / "stage5_split_registry.json"
@@ -53,47 +60,44 @@ def _load_splits():
     return {stem: v["split"] for stem, v in reg["scores"].items()}
 
 
+class ProvenanceError(Exception):
+    """A map would be written without its provenance stamp (#16): it is not written."""
+
+
 def _corpus_git_hash(preset):
+    """The corpus manifest's git_hash. A manifest that cannot be read, or carries no git_hash, is
+    an error: a map is never written with an unknown corpus stamp (principle 16)."""
     mani = _ROOT / "tools" / "corpus" / preset / "corpus_manifest.json"
     try:
-        return json.loads(mani.read_text(encoding="utf-8")).get("git_hash", "?")
-    except (OSError, ValueError, KeyError, TypeError):
-        return "?"
+        h = json.loads(mani.read_text(encoding="utf-8")).get("git_hash")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ProvenanceError(f"{mani}: the corpus manifest cannot be read ({exc}); no map is "
+                              f"written without its corpus stamp")
+    if not h:
+        raise ProvenanceError(f"{mani}: the corpus manifest carries no git_hash; no map is written "
+                              f"without its corpus stamp")
+    return h
 
 
-# ── per-cell collectors (mirror c1_reliability's measure_l3 / measure_l4_l5, split-tagged) ──
+def fit_provenance(carrier, km_dir, fs_dir):
+    """What a map was fitted from and by (#16, #19), beside the corpus commit: the run's HEAD and
+    whether the tree was clean, the split registry's sha256, and the fingerprints of the two dump
+    folders (stage5_fit_driver.files_fingerprint; the dumps carry no manifest, OI-129)."""
+    return dict(drv.run_stamp(),
+                corpus_git_hash=_corpus_git_hash(carrier),
+                split_registry_sha256=drv.sha256_file(SPLIT_REGISTRY),
+                keymargin_dumps_sha256=drv.files_fingerprint(km_dir, "*.keymargin.json"),
+                fullspine_dumps_sha256=drv.files_fingerprint(fs_dir, "*.ours.json"))
 
-def collect_l3(preset, km_dir, splits):
-    """-> list of (squashed_margin, key_correct, w, split)."""
-    corpus_dir = _ROOT / "tools" / "corpus" / preset
+
+# ── per-cell collectors (c1_reliability's per-piece loops, split-tagged) ──────────────
+
+def collect_l3(preset, km_dir, splits, counts=None):
+    """-> list of (squashed_margin, key_correct, w, split, stem)."""
     out = []
-    for ours_path in sorted(corpus_dir.glob("*.ours.json")):
-        stem = ours_path.stem.replace(".ours", "")
-        split = splits.get(stem)
-        if split is None:
-            continue
-        wir = c1._load_wir(stem)
-        if not wir:
-            continue
-        try:
-            _, ours = cmp.load_analysis(ours_path)
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-        if not ours:
-            continue
-        m21_path = corpus_dir / f"{stem}.music21.json"
-        m21 = []
-        if m21_path.exists():
-            try:
-                _, m21 = cmp.load_analysis(m21_path)
-            except (OSError, ValueError, KeyError, TypeError):
-                m21 = []
-        km_path = Path(km_dir) / f"{stem}.keymargin.json"
-        if not km_path.exists():
-            continue
-        km = json.loads(km_path.read_text(encoding="utf-8"))
-        conf_by_start = {r["startTick"]: (r["keySeqMargin"], r["keySigmoid"]) for r in km["regions"]}
-        pg, region_start = c1.cells_with_region_conf(stem, ours, wir, m21, conf_by_start)
+    for stem, pg, region_start, conf_by_start in c1.iter_l3_pieces(preset, km_dir, stems=splits,
+                                                                   counts=counts):
+        split = splits[stem]
         for cell, rs in zip(pg.cells, region_start):
             if rs is None or rs not in conf_by_start:
                 continue
@@ -102,45 +106,23 @@ def collect_l3(preset, km_dir, splits):
                 continue
             correct = 1.0 if kv == "agree" else 0.0
             margin, _sig = conf_by_start[rs]
-            out.append((c1.squash(margin, c1.SQUASH_K_L3_MARGIN), correct, cell["w"], split))
+            out.append((c1.squash(margin, c1.SQUASH_K_L3_MARGIN), correct, cell["w"], split, stem))
     return out
 
 
-def collect_l4(preset, fs_dir, splits):
-    """-> list of (composite, root_correct, w, split)."""
-    corpus_dir = _ROOT / "tools" / "corpus" / preset
+def collect_l4(preset, fs_dir, splits, counts=None):
+    """-> list of (composite, root_correct, w, split, stem)."""
     out = []
-    for fs_path in sorted(Path(fs_dir).glob("*.ours.json")):
-        stem = fs_path.stem.replace(".ours", "")
-        if stem == "corpus_manifest":
-            continue
-        split = splits.get(stem)
-        if split is None:
-            continue
-        wir = c1._load_wir(stem)
-        if not wir:
-            continue
-        try:
-            _, ours = cmp.load_analysis(fs_path)
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-        if not ours:
-            continue
-        m21_path = corpus_dir / f"{stem}.music21.json"
-        m21 = []
-        if m21_path.exists():
-            try:
-                _, m21 = cmp.load_analysis(m21_path)
-            except (OSError, ValueError, KeyError, TypeError):
-                m21 = []
-        raw = json.loads(fs_path.read_text(encoding="utf-8"))
-        conf_by_start = {r["startTick"]: r.get("l4Composite", 0.0) for r in raw.get("regions", [])}
-        pg, region_start = c1.cells_with_region_conf(stem, ours, wir, m21, conf_by_start)
+    for stem, pg, region_start, raw in c1.iter_fs_pieces(preset, fs_dir, stems=splits, counts=counts):
+        split = splits[stem]
+        where = f"{fs_dir}/{stem}.ours.json"
+        conf_by_start = {c1.require(r, "startTick", where): c1.require(r, "l4Composite", where)
+                         for r in c1.require(raw, "regions", where)}
         for cell, rs in zip(pg.cells, region_start):
             if rs is None or rs not in conf_by_start:
                 continue
             comp = min(max(conf_by_start[rs], 0.0), 1.0)
-            out.append((comp, 1.0 if cell["root_agree"] else 0.0, cell["w"], split))
+            out.append((comp, 1.0 if cell["root_agree"] else 0.0, cell["w"], split, stem))
     return out
 
 
@@ -153,7 +135,37 @@ def diag_of(pairs3):
 
 
 def split_pairs(cells, split):
-    return [(c, y, w) for (c, y, w, s) in cells if s == split]
+    return [(c, y, w) for (c, y, w, s, _stem) in cells if s == split]
+
+
+def split_pieces(cells, split):
+    """The number of pieces whose cells are in `split` (the unit a capacity budget is counted
+    against, M-S19 (e); cells are moments)."""
+    return len({stem for (_c, _y, _w, s, stem) in cells if s == split})
+
+
+# ── The one evaluator of a committed isotonic map (read by conformal_check and theta_fit; #6) ──
+
+def isotonic_map_fn(art):
+    """The function a committed map artifact (this file's schema) applies: piecewise-linear
+    interpolation through (x_thresholds, y_thresholds), clipped at both ends, as sklearn's
+    IsotonicRegression(out_of_bounds="clip").predict does. Only an isotonic map is evaluated here;
+    any other map_type raises ValueError."""
+    if art.get("map_type") != "isotonic":
+        raise ValueError(f"not an isotonic map (map_type={art.get('map_type')!r})")
+    xs = art["map"]["x_thresholds"]; ys = art["map"]["y_thresholds"]
+
+    def m(c):
+        if c <= xs[0]:
+            return ys[0]
+        if c >= xs[-1]:
+            return ys[-1]
+        for i in range(1, len(xs)):
+            if c <= xs[i]:
+                x0, x1, y0, y1 = xs[i - 1], xs[i], ys[i - 1], ys[i]
+                return y1 if x1 == x0 else y0 + (y1 - y0) * (c - x0) / (x1 - x0)
+        return ys[-1]
+    return m
 
 
 # ── fitters ────────────────────────────────────────────────────────────────────────
@@ -219,13 +231,16 @@ MIN_HELD_OUT_CELLS = 20     # [hand-set; NOT established — see above]
 NEAR_LOGISTIC_TOL = 0.05    # [hand-set; NOT established — see above]
 
 
-def fit_row(name, layer, decision, conf_name, carrier, cells, squash_note):
+def fit_row(name, layer, decision, conf_name, carrier, cells, squash_note, provenance=None):
     fit_pairs = split_pairs(cells, "fitting")
     hel_pairs = split_pairs(cells, "held_out")
     if len(fit_pairs) < MIN_FITTING_CELLS or len(hel_pairs) < MIN_HELD_OUT_CELLS:
         return None, f"  [{name} / {carrier}] INSUFFICIENT cells (fit={len(fit_pairs)} hel={len(hel_pairs)})"
 
-    # pre-map diagnostics
+    # pre-map diagnostics. The pre-map ECE compares a bin's mean PUBLISHED confidence with its
+    # share of correct cells; for the L3 row that confidence is the squashed margin x/(x+k), whose
+    # scale is set by the declared, unfitted k (c1_reliability.SQUASH_K_L3_MARGIN), so the L3
+    # pre-map ECE is a gap on an arbitrary scale that moves with k (recorded in the artifact).
     pre_fit_d, _, _ = diag_of(fit_pairs)
     pre_hel_d, _, _ = diag_of(hel_pairs)
 
@@ -283,10 +298,17 @@ def fit_row(name, layer, decision, conf_name, carrier, cells, squash_note):
             "split_registry": "tools/stage5_split_registry.json",
             "fit_split": "fitting", "validation_split": "held_out",
             "n_cells_fit": len(fit_pairs), "n_cells_held_out": len(hel_pairs),
+            "n_pieces_fit": split_pieces(cells, "fitting"),
+            "n_pieces_held_out": split_pieces(cells, "held_out"),
+            "provenance": provenance,
         },
         "ece": {
             "pre_map_fitting": pre_fit_d["ece"], "pre_map_held_out": pre_hel_d["ece"],
             "post_map_fitting": post_fit_ece, "post_map_held_out": post_hel_ece,
+            "pre_map_scale_note": ("the pre-map ECE sets the bin's mean published confidence against "
+                                   "its correct share, on that confidence's own scale; for a "
+                                   "squashed confidence the scale is the declared, unfitted squash "
+                                   "constant's, so the pre-map ECE moves with that constant"),
         },
         "signed_gap_pre": {"fitting": pre_fit_d["signed_gap"], "held_out": pre_hel_d["signed_gap"]},
         "overall_correct": {"fitting": pre_fit_d["overall_correct"], "held_out": pre_hel_d["overall_correct"]},
@@ -364,27 +386,35 @@ def main():
         # read through the anti-contamination guard (manifest present, complete, .ours.json AND
         # .music21.json fingerprints match — OI-124) so a stale/foreign/preset-crossed corpus
         # cannot silently poison a map. (The km/fs dump substrate itself is a bare scratch dir with
-        # no manifest — OI-129's second half; tracked, not closed here.)
-        cbf.validate_corpus_dir(_ROOT / "tools" / "corpus" / carrier)
+        # no manifest — OI-129's second half; tracked, not closed here; each dump's own preset and
+        # analysisPath are checked by c1_reliability.load_dump.) The corpus is the analysis's, the
+        # joint arm's: a corpus of the other arm is refused (OI-307). The key-margin dump is the
+        # legacy arm's by construction (F-7.6-2, held for its producer).
+        cbf.validate_corpus_dir(_ROOT / "tools" / "corpus" / carrier, expect_arm=cbf.ARM_JOINT)
         km_dir = Path(args.km_root) / f"km_{carrier}"
         fs_dir = Path(args.fs_root) / f"fs_{carrier}"
+        prov = fit_provenance(carrier, km_dir, fs_dir)
+        counts = Counter()
 
-        l3_cells = collect_l3(carrier, km_dir, splits)
+        l3_cells = collect_l3(carrier, km_dir, splits, counts=counts)
         art, summ = fit_row("L3 key margin", "L3", "key-of-slice",
                             "sequence margin (squashed x/(x+1); D-L3a boundary confidence)",
                             carrier, l3_cells,
-                            "squash s(x)=x/(x+1), k=uncertainThreshold; monotone, ranking-invariant")
+                            "squash s(x)=x/(x+1), k=uncertainThreshold; monotone, ranking-invariant",
+                            provenance=prov)
         print(summ)
         if art:
             p = out_dir / f"stage5_classP_l3_key_margin_{carrier}.json"
             p.write_text(json.dumps(art, indent=1), encoding="utf-8")
             written.append(p)
 
-        l4_cells = collect_l4(carrier, fs_dir, splits)
+        l4_cells = collect_l4(carrier, fs_dir, splits, counts=counts)
         art, summ = fit_row("L4 chord composite", "L4", "chord-of-slice",
                             "composite (min(margin,sufficiency,cleanliness); native [0,1])",
-                            carrier, l4_cells, "native [0,1] composite; no squash")
+                            carrier, l4_cells, "native [0,1] composite; no squash",
+                            provenance=prov)
         print(summ)
+        c1.print_load_counts(f"{carrier} L3/L4 fit pool", counts)
         if art:
             p = out_dir / f"stage5_classP_l4_chord_composite_{carrier}.json"
             p.write_text(json.dumps(art, indent=1), encoding="utf-8")

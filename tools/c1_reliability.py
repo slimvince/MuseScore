@@ -33,6 +33,12 @@ Substrate inputs (generated read-only, standard corpus byte-identical by constru
   - region-keymargin dumps   {km_dir}/{stem}.keymargin.json             (L3 sequence margin)
   - gate-corpus fullspine     {fs_dir}/{stem}.ours.json                 (L4/L5 + D-FS re-confirm)
   - dev-bed fullspine         tools/corpus_l6_oracle/{corpus}/{stem}.fullspine.json (cadence + L1.5)
+
+The key-margin and fullspine dumps are read through ONE reader (load_dump), which refuses a dump
+of another preset or another analysis path, and a confidence field a dump lacks is an error, never
+a 0.0 (M-S17: the measurement supplies no value the analysis did not give). The per-piece loops
+(iter_l3_pieces, iter_fs_pieces) are the ONE copy shared with calibration_fit (#6); a piece whose
+analysis or music21 file fails to load is counted and the count printed, never dropped silently.
 """
 from __future__ import annotations
 
@@ -40,7 +46,7 @@ import argparse
 import json
 import statistics
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -58,11 +64,19 @@ import characterise_bir_false as cbf     # noqa: E402  (validate_corpus_dir — 
 PRESETS = ["baroque", "jazz", "default"]
 
 # ── Declared measurement-time squash maps (contract R5; constants precision-phase) ──
-# s(x) = x/(x+k), monotone, [0,inf)->[0,1). RANKING is squash-invariant, so the
-# monotonicity finding does NOT depend on k; only the [0,1] bin placement does. These
-# are DECLARED here, NOT fitted (fitting is the Stage-5 job this dispatch does NOT do).
+# s(x) = x/(x+k), monotone, [0,inf)->[0,1). The squash keeps the ORDER of the values, but the
+# tables bin the squashed value into fixed equal-width bins on [0,1], so k decides which values
+# share a bin: the per-bin correctness, the monotonicity violations (counted BETWEEN bins), the
+# ECE and the signed gap all move with k (and so does the pre-map ECE calibration_fit records for
+# the L3 row, a gap measured on this squash's arbitrary scale). Only a per-value ranking would be
+# k-free, and no figure here is one. These are DECLARED here, NOT fitted (fitting is the Stage-5
+# job this dispatch does NOT do).
 SQUASH_K_L3_MARGIN = 1.0    # = KeyModeSequencePreferences.uncertainThreshold (the layer's own bar)
 SQUASH_K_CADENCE   = 3.5    # ~ the single-authentic-cadence tonicVote unit (declared; observed below)
+
+# The analysisPath each dump kind carries (batch_analyze --dump-region-keymargin / --dump-fullspine).
+KM_ANALYSIS_PATH = "region-keymargin"
+FS_ANALYSIS_PATH = "fullspine"
 
 
 def squash(x, k):
@@ -178,37 +192,121 @@ def _load_wir(stem):
         return []
 
 
-# ── ROW 1 — L3 key-of-slice (gate corpus): margin AND sigmoid vs A-8 key respect ──
+# ── The dump reader and the per-piece loops (one copy, shared with calibration_fit; #6) ──
 
-def measure_l3(preset, km_dir):
+class DumpError(Exception):
+    """A dump that is not the one the measurement reads (another preset, another analysis
+    path), or that lacks a field the analysis writes on every record. The measurement stops
+    rather than read another run's dump or supply a value the analysis did not give (M-S17)."""
+
+
+def load_dump(path, preset, analysis_path):
+    """Read a key-margin or fullspine dump; refuse one whose `preset` is not `preset` (case
+    ignored) or whose `analysisPath` is not `analysis_path`."""
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+    if str(d.get("preset", "")).lower() != str(preset).lower():
+        raise DumpError(f"{path}: a dump of preset {d.get('preset')!r}, read as {preset!r}")
+    if d.get("analysisPath") != analysis_path:
+        raise DumpError(f"{path}: analysisPath {d.get('analysisPath')!r}, expected {analysis_path!r}")
+    return d
+
+
+def require(rec, field, where):
+    """rec[field]; a DumpError when the field is absent (never a default: M-S17)."""
+    if field not in rec:
+        raise DumpError(f"{where}: the field {field!r} is absent; the measurement supplies no "
+                        f"value the analysis did not give (M-S17)")
+    return rec[field]
+
+
+def _load_regions_counted(path, counts, kind):
+    """cmp.load_analysis(path)'s regions, or None when the file fails to load (counted under
+    `<kind>_unreadable`, never silent)."""
+    try:
+        _, regions = cmp.load_analysis(path)
+    except (OSError, ValueError, KeyError, TypeError):
+        counts[f"{kind}_unreadable"] += 1
+        return None
+    return regions
+
+
+def _load_m21(m21_path, counts):
+    """The music21 regions, [] when the file is absent or fails to load (the latter counted)."""
+    if not m21_path.exists():
+        return []
+    return _load_regions_counted(m21_path, counts, "music21") or []
+
+
+def iter_l3_pieces(preset, km_dir, stems=None, counts=None):
+    """THE L3 per-piece loop (ROW 1 here; calibration_fit's L3 fit). For each corpus piece
+    (tools/corpus/{preset}/*.ours.json, sorted; only `stems` when given) with a When in Rome
+    analysis, a readable non-empty analysis and a key-margin dump: yield (stem, pg,
+    region_start, conf_by_start), conf_by_start = {startTick: (keySeqMargin, keySigmoid)} from
+    the dump. Load failures are added to `counts`."""
+    counts = counts if counts is not None else Counter()
     corpus_dir = _ROOT / "tools" / "corpus" / preset
-    margin_pairs, sigmoid_pairs = [], []
-    keyfail_w = 0.0
-    stems = 0
     for ours_path in sorted(corpus_dir.glob("*.ours.json")):
         stem = ours_path.stem.replace(".ours", "")
+        if stems is not None and stem not in stems:
+            continue
         wir = _load_wir(stem)
         if not wir:
             continue
-        try:
-            _, ours = cmp.load_analysis(ours_path)
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
+        ours = _load_regions_counted(ours_path, counts, "analysis")
         if not ours:
             continue
-        m21_path = corpus_dir / f"{stem}.music21.json"
-        m21 = []
-        if m21_path.exists():
-            try:
-                _, m21 = cmp.load_analysis(m21_path)
-            except (OSError, ValueError, KeyError, TypeError):
-                m21 = []
+        m21 = _load_m21(corpus_dir / f"{stem}.music21.json", counts)
         km_path = Path(km_dir) / f"{stem}.keymargin.json"
         if not km_path.exists():
             continue
-        km = json.loads(km_path.read_text(encoding="utf-8"))
-        conf_by_start = {r["startTick"]: (r["keySeqMargin"], r["keySigmoid"]) for r in km["regions"]}
+        km = load_dump(km_path, preset, KM_ANALYSIS_PATH)
+        where = str(km_path)
+        conf_by_start = {require(r, "startTick", where):
+                         (require(r, "keySeqMargin", where), require(r, "keySigmoid", where))
+                         for r in require(km, "regions", where)}
         pg, region_start = cells_with_region_conf(stem, ours, wir, m21, conf_by_start)
+        yield stem, pg, region_start, conf_by_start
+
+
+def iter_fs_pieces(preset, fs_dir, stems=None, counts=None):
+    """THE fullspine per-piece loop (ROWS 2/3 here; calibration_fit's L4 fit). For each dump
+    {fs_dir}/*.ours.json (sorted; only `stems` when given) with a When in Rome analysis and a
+    readable non-empty region list: yield (stem, pg, region_start, raw), raw the checked dump.
+    Load failures are added to `counts`."""
+    counts = counts if counts is not None else Counter()
+    corpus_dir = _ROOT / "tools" / "corpus" / preset
+    for fs_path in sorted(Path(fs_dir).glob("*.ours.json")):
+        stem = fs_path.stem.replace(".ours", "")
+        if stem == "corpus_manifest":
+            continue
+        if stems is not None and stem not in stems:
+            continue
+        wir = _load_wir(stem)
+        if not wir:
+            continue
+        ours = _load_regions_counted(fs_path, counts, "analysis")
+        if not ours:
+            continue
+        m21 = _load_m21(corpus_dir / f"{stem}.music21.json", counts)
+        raw = load_dump(fs_path, preset, FS_ANALYSIS_PATH)
+        pg, region_start = cells_with_region_conf(stem, ours, wir, m21, None)
+        yield stem, pg, region_start, raw
+
+
+def print_load_counts(label, counts):
+    """Print the load-failure counts of a loop to stderr (nothing when there were none)."""
+    if counts:
+        print(f"  !! {label}: files that failed to load and were left out: "
+              + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())), file=sys.stderr)
+
+
+# ── ROW 1 — L3 key-of-slice (gate corpus): margin AND sigmoid vs A-8 key respect ──
+
+def measure_l3(preset, km_dir, counts=None):
+    margin_pairs, sigmoid_pairs = [], []
+    keyfail_w = 0.0
+    stems = 0
+    for stem, pg, region_start, conf_by_start in iter_l3_pieces(preset, km_dir, counts=counts):
         stems += 1
         for c, rs in zip(pg.cells, region_start):
             if rs is None or rs not in conf_by_start:
@@ -226,46 +324,27 @@ def measure_l3(preset, km_dir):
 
 # ── ROWS 2/3 — L4 composite / L5 combinedBoundary (gate fullspine) ────────────────
 
-def measure_l4_l5(preset, fs_dir):
+def measure_l4_l5(preset, fs_dir, counts=None):
     l4_pairs, l5_pairs = [], []
     stems = 0
     l5_zero_w = 0.0
     total_w = 0.0
     # D-FS re-confirm accumulators
     dfs = {"combinedBoundary": [], "overrideContradiction": [], "cadentialWeight": []}
-    for fs_path in sorted(Path(fs_dir).glob("*.ours.json")):
-        stem = fs_path.stem.replace(".ours", "")
-        if stem == "corpus_manifest":
-            continue
-        wir = _load_wir(stem)
-        if not wir:
-            continue
-        try:
-            _, ours = cmp.load_analysis(fs_path)
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-        if not ours:
-            continue
-        m21_path = (_ROOT / "tools" / "corpus" / preset / f"{stem}.music21.json")
-        m21 = []
-        if m21_path.exists():
-            try:
-                _, m21 = cmp.load_analysis(m21_path)
-            except (OSError, ValueError, KeyError, TypeError):
-                m21 = []
-        raw = json.loads(fs_path.read_text(encoding="utf-8"))
-        conf_by_start = {r["startTick"]: (r.get("l4Composite", 0.0), r.get("l5CombinedBoundary", 0.0))
-                         for r in raw.get("regions", [])}
+    for stem, pg, region_start, raw in iter_fs_pieces(preset, fs_dir, counts=counts):
+        where = f"{fs_dir}/{stem}.ours.json"
+        regions = require(raw, "regions", where)
+        conf_by_start = {require(r, "startTick", where):
+                         (require(r, "l4Composite", where), require(r, "l5CombinedBoundary", where))
+                         for r in regions}
         # D-FS ranges (F-A/F-B contradiction quantities) — re-confirmed this run
-        for r in raw.get("regions", []):
-            dfs["combinedBoundary"].append(r.get("l5CombinedBoundary", 0.0))
-            oc = r.get("l5OverrideContradiction", 0.0)
+        for r in regions:
+            dfs["combinedBoundary"].append(require(r, "l5CombinedBoundary", where))
             if r.get("l5OverrodeCommit"):
-                dfs["overrideContradiction"].append(oc)
+                dfs["overrideContradiction"].append(require(r, "l5OverrideContradiction", where))
         for m in raw.get("modulations", []):
             if m.get("isModulation") and m.get("cadenceConfirmed"):
-                dfs["cadentialWeight"].append(m.get("cadentialWeight", 0.0))
-        pg, region_start = cells_with_region_conf(stem, ours, wir, m21, conf_by_start)
+                dfs["cadentialWeight"].append(require(m, "cadentialWeight", where))
         stems += 1
         for c, rs in zip(pg.cells, region_start):
             if rs is None or rs not in conf_by_start:
@@ -287,6 +366,7 @@ def measure_devbeds(l6_root):
     cad_pairs, l15_pairs = [], []
     all_votes = []
     cad_movements = l15_movements = 0
+    l15_unequal = []   # dumps whose texture tick and strength lists differ in length (left out, named)
     for corpus in l6.DEV_BEDS:
         cdir = Path(l6_root) / corpus
         if not cdir.is_dir():
@@ -310,7 +390,7 @@ def measure_devbeds(l6_root):
                 matched_our = set(p[0] for p in m.pairs)
                 for c in our_cads:
                     t = int(c["arrivalTick"])
-                    vote = float(c.get("tonicVote", 0.0))
+                    vote = float(require(c, "tonicVote", str(fj)))
                     all_votes.append(vote)
                     correct = 1.0 if t in matched_our else 0.0
                     cad_pairs.append((squash(vote, SQUASH_K_CADENCE), correct, 1.0))
@@ -320,6 +400,12 @@ def measure_devbeds(l6_root):
             tt = fs.get("phraseTextureTicks", [])
             ts = fs.get("phraseTextureStrength", [])
             gt_phr = sorted(set(m.abs_tick for m in phr_mk if m.abs_tick is not None))
+            if tt and ts and len(tt) != len(ts):
+                # A malformed dump: the two lists are parallel by construction. Left out of the
+                # row, and named (never silently): printed and listed in the report.
+                l15_unequal.append(f"{corpus}/{stem}")
+                print(f"  !! {fj}: phraseTextureTicks ({len(tt)}) and phraseTextureStrength "
+                      f"({len(ts)}) differ in length; left out of the L1.5 row", file=sys.stderr)
             if tt and ts and len(tt) == len(ts) and gt_phr:
                 mx = max(ts)
                 if mx > 0:
@@ -331,7 +417,8 @@ def measure_devbeds(l6_root):
                         l15_pairs.append((min(max(norm, 0.0), 1.0), 1.0 if near else 0.0, 1.0))
                     l15_movements += 1
     return {"cadence": cad_pairs, "l15": l15_pairs, "votes": all_votes,
-            "cad_movements": cad_movements, "l15_movements": l15_movements}
+            "cad_movements": cad_movements, "l15_movements": l15_movements,
+            "l15_unequal_lists": l15_unequal}
 
 
 def _range(xs):
@@ -351,11 +438,7 @@ def main():
 
     report = {"presets": {}, "squash": {"l3_margin_k": SQUASH_K_L3_MARGIN, "cadence_k": SQUASH_K_CADENCE},
               "dev_beds": {}}
-    out_lines = []
-
-    def emit(s=""):
-        print(s)
-        out_lines.append(s)
+    emit = print
 
     emit("=" * 78)
     emit("C1 RELIABILITY — curves per (layer × decision × preset) on the ratified A-8 unit")
@@ -368,11 +451,15 @@ def main():
         # OI-129: the harmonic reliability curves are measured off tools/corpus/{preset}; route the
         # read through the anti-contamination guard (manifest present, complete, .ours.json AND
         # .music21.json fingerprints match — OI-124) before measuring. (The km/fs scratch substrate
-        # has no manifest — OI-129's second half; tracked, not closed here.)
-        cbf.validate_corpus_dir(_ROOT / "tools" / "corpus" / preset)
+        # has no manifest — OI-129's second half; tracked, not closed here.) The corpus is the
+        # analysis's, the joint arm's: a corpus of the other arm is refused (OI-307). The key-margin
+        # dump is the legacy arm's by construction (batch_analyze --dump-region-keymargin runs
+        # analyzeScore), so ROW 1 still joins two arms by start tick (F-7.6-2, held for its producer).
+        cbf.validate_corpus_dir(_ROOT / "tools" / "corpus" / preset, expect_arm=cbf.ARM_JOINT)
         pr = {}
+        counts = Counter()
         # L3
-        l3 = measure_l3(preset, Path(args.km_root) / f"km_{preset}")
+        l3 = measure_l3(preset, Path(args.km_root) / f"km_{preset}", counts=counts)
         for name, pairs in (("L3 key — SEQUENCE MARGIN (squashed x/(x+%.1f))" % SQUASH_K_L3_MARGIN, l3["margin"]),
                             ("L3 key — EMISSION SIGMOID (native [0,1])", l3["sigmoid"])):
             rows, tw = bin_curve(pairs)
@@ -381,7 +468,8 @@ def main():
             pr[name] = {"rows": rows, "diag": diag, "tot_w": tw}
         emit(f"    (L3 stems={l3['stems']}, key-parse-fail duration excluded={l3['keyfail_w']:.0f} ticks)")
         # L4 / L5
-        ll = measure_l4_l5(preset, Path(args.fs_root) / f"fs_{preset}")
+        ll = measure_l4_l5(preset, Path(args.fs_root) / f"fs_{preset}", counts=counts)
+        print_load_counts(f"{preset} L3/L4/L5 rows", counts)
         for name, pairs, corr in (
                 ("L4 chord — COMPOSITE (native [0,1])  [correctness = A-8 root respect]", ll["l4"], "root"),
                 ("L5 fn — combinedBoundary (D-L5a [0,1))  [correctness = A-8 RN respect]", ll["l5"], "rn")):
@@ -401,6 +489,7 @@ def main():
             for k, v in pr.items() if isinstance(v, dict) and "rows" in v}
         report["presets"][preset]["dfs_ranges"] = pr["dfs_ranges"]
         report["presets"][preset]["l5_zero_frac"] = ll["l5_zero_frac"]
+        report["presets"][preset]["files_failed_to_load"] = dict(counts)
 
     # ── Dev-bed rows (preset-independent; the dormant chain runs one preset per dump) ──
     emit(f"\n########## DEV BEDS (16; L5 cadence + L1.5 boundary) ##########")
@@ -415,6 +504,7 @@ def main():
         report["dev_beds"][name] = {"rows": rows, "diag": diag, "tot_w": tw}
     report["dev_beds"]["cad_movements"] = db["cad_movements"]
     report["dev_beds"]["l15_movements"] = db["l15_movements"]
+    report["dev_beds"]["l15_left_out_unequal_lists"] = db["l15_unequal_lists"]
 
     if args.out:
         Path(args.out).write_text(json.dumps(report, indent=1), encoding="utf-8")

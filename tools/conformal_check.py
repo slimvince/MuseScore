@@ -3,7 +3,9 @@
 
 MEASUREMENT / VERDICT MATERIAL ONLY. Nothing adopted. On the SAME substrate as Task A's
 L3/L4 rows, compares two ways of choosing the ABSTENTION bar (contract U5) at declared
-target-correctness (coverage) levels:
+target levels of retained correctness (the share of retained duration that is correct; not a
+coverage, which in the measurement design is the share of duration answered, M-S57 (a), M-S17,
+and which this tool reports separately as test_retained_frac):
 
   (a) SPLIT-CONFORMAL: fitting split = calibration set, held-out = test set. Choose the
       smallest confidence threshold whose calibration retained-correctness LOWER bound
@@ -14,6 +16,9 @@ target-correctness (coverage) levels:
 Both are confidence thresholds (the map is monotone); the comparison is METHOD-of-choosing.
 Deliverable: does conformal add value for the abstention bars (design: "a complement, not
 a replacement")? — recorded for the Cowork disposition.
+
+Provenance (#16): the result JSON records the run's HEAD and whether the tree was clean, each
+carrier's corpus commit, the dump roots read and their fingerprints, and each map's sha256.
 """
 from __future__ import annotations
 
@@ -21,33 +26,25 @@ import argparse
 import json
 import math
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import calibration_fit as cf   # reuse the Task-A collectors + splits + map loader
+import calibration_fit as cf   # reuse the Task-A collectors + splits + the one map evaluator
+import stage5_fit_driver as drv   # the Stage-5 run stamp and file fingerprints (#16)
 
 _ROOT = Path(__file__).resolve().parent.parent
 CALIB_DIR = _ROOT / "tools" / "calibration_maps"
 
-TARGETS = [0.70, 0.75, 0.80]   # declared coverage (target retained-correctness) levels
+TARGETS = [0.70, 0.75, 0.80]   # declared target levels of retained correctness (not coverages)
 DELTA = 0.10                    # Hoeffding confidence for the conformal lower bound
+MAP_TAU_GRID_STEPS = 1000       # map_tau scans c = i / MAP_TAU_GRID_STEPS, i = 0 .. MAP_TAU_GRID_STEPS
+REPORT_DECIMALS = 4             # the precision the result rows are rounded to
+BANNER_WIDTH = 78               # the width of the printed banner rules
 
 
 def _map_fn(path):
-    art = json.loads(Path(path).read_text(encoding="utf-8"))
-    xs = art["map"]["x_thresholds"]; ys = art["map"]["y_thresholds"]
-
-    def m(c):
-        if c <= xs[0]:
-            return ys[0]
-        if c >= xs[-1]:
-            return ys[-1]
-        for i in range(1, len(xs)):
-            if c <= xs[i]:
-                x0, x1, y0, y1 = xs[i - 1], xs[i], ys[i - 1], ys[i]
-                return y1 if x1 == x0 else y0 + (y1 - y0) * (c - x0) / (x1 - x0)
-        return ys[-1]
-    return m
+    return cf.isotonic_map_fn(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
 def _retained_stats(pairs, tau):
@@ -91,8 +88,8 @@ def conformal_tau(cal_pairs, target, delta):
 
 def map_tau(mapper, target):
     """Smallest conf where map(conf) >= target (map monotone). Scan a fine grid."""
-    for i in range(0, 1001):
-        c = i / 1000.0
+    for i in range(0, MAP_TAU_GRID_STEPS + 1):
+        c = i / float(MAP_TAU_GRID_STEPS)
         if mapper(c) >= target:
             return c
     return None
@@ -109,15 +106,15 @@ def run_row(name, carrier, cells, map_path, out):
         r = {"target": tgt}
         if ct is not None:
             f, c, _ = _retained_stats(hel, ct)
-            r["conformal"] = {"tau": ct, "test_retained_frac": round(f, 4),
-                              "test_correct_among_retained": (round(c, 4) if c is not None else None),
+            r["conformal"] = {"tau": ct, "test_retained_frac": round(f, REPORT_DECIMALS),
+                              "test_correct_among_retained": (round(c, REPORT_DECIMALS) if c is not None else None),
                               "meets_target_on_test": (c is not None and c >= tgt)}
         else:
             r["conformal"] = {"tau": None, "note": "no calibration threshold meets the Hoeffding bound (target unreachable)"}
         if mt is not None:
             f, c, _ = _retained_stats(hel, mt)
-            r["map_implied"] = {"tau": mt, "test_retained_frac": round(f, 4),
-                                "test_correct_among_retained": (round(c, 4) if c is not None else None),
+            r["map_implied"] = {"tau": mt, "test_retained_frac": round(f, REPORT_DECIMALS),
+                                "test_correct_among_retained": (round(c, REPORT_DECIMALS) if c is not None else None),
                                 "meets_target_on_test": (c is not None and c >= tgt)}
         else:
             r["map_implied"] = {"tau": None, "note": "map never reaches target (ceiling below target)"}
@@ -138,22 +135,33 @@ def main():
     args = ap.parse_args()
 
     splits = cf._load_splits()
-    out = {"targets": TARGETS, "hoeffding_delta": DELTA, "rows": {}}
-    print("=" * 78)
+    out = {"targets": TARGETS, "hoeffding_delta": DELTA, "rows": {},
+           "provenance": dict(drv.run_stamp(), km_root=str(args.km_root), fs_root=str(args.fs_root),
+                              split_registry_sha256=drv.sha256_file(cf.SPLIT_REGISTRY), carriers={})}
+    print("=" * BANNER_WIDTH)
     print("conformal_check — Task D: split-conformal vs map-implied abstention (verdict material)")
-    print("=" * 78)
+    print("=" * BANNER_WIDTH)
     for carrier in cf.CARRIERS:
         print(f"\n########## CARRIER = {carrier} ##########")
         km_dir = Path(args.km_root) / f"km_{carrier}"
         fs_dir = Path(args.fs_root) / f"fs_{carrier}"
+        l3_map = CALIB_DIR / f"stage5_classP_l3_key_margin_{carrier}.json"
+        l4_map = CALIB_DIR / f"stage5_classP_l4_chord_composite_{carrier}.json"
+        out["provenance"]["carriers"][carrier] = {
+            "corpus_git_hash": cf._corpus_git_hash(carrier),
+            "keymargin_dumps_sha256": drv.files_fingerprint(km_dir, "*.keymargin.json"),
+            "fullspine_dumps_sha256": drv.files_fingerprint(fs_dir, "*.ours.json"),
+            "l3_map_sha256": drv.sha256_file(l3_map),
+            "l4_map_sha256": drv.sha256_file(l4_map),
+        }
+        counts = Counter()
         print("  L3 key margin:")
-        l3 = cf.collect_l3(carrier, km_dir, splits)
-        run_row("l3_key_margin", carrier, l3,
-                CALIB_DIR / f"stage5_classP_l3_key_margin_{carrier}.json", out["rows"])
+        l3 = cf.collect_l3(carrier, km_dir, splits, counts=counts)
+        run_row("l3_key_margin", carrier, l3, l3_map, out["rows"])
         print("  L4 chord composite:")
-        l4 = cf.collect_l4(carrier, fs_dir, splits)
-        run_row("l4_chord_composite", carrier, l4,
-                CALIB_DIR / f"stage5_classP_l4_chord_composite_{carrier}.json", out["rows"])
+        l4 = cf.collect_l4(carrier, fs_dir, splits, counts=counts)
+        run_row("l4_chord_composite", carrier, l4, l4_map, out["rows"])
+        cf.c1.print_load_counts(f"{carrier} L3/L4 rows", counts)
 
     if args.out:
         Path(args.out).write_text(json.dumps(out, indent=1), encoding="utf-8")
