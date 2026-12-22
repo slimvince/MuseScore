@@ -31,6 +31,16 @@ Design choices (declared, per the CC dispatch):
 
 This is a BASELINE measurement of the EXISTING dormant detectors; nothing here
 moves a constant.  Descriptive only — a validation bed, not a gate.
+
+WHAT IS GRADED IS A PROXY (audit F-7.4-2, F-7.4-3).  The measurement standard,
+M-S47 (phrase positions) and M-S48 (cadence places), grades L3's principal phrase
+reading and its principal cadences, and that reading is not built (L3-S8 to
+L3-S14).  Until it is, metric 1 grades the L1.5 boundary detector's picked set,
+which pools phrase ends and phrase beginnings (M-S47 (c) grades them apart) and
+can hold the piece's end tick (M-S47 (a) counts neither edge instant), against
+the GT `phraseend` markers, `{` and `}` pooled likewise; and metric 2 grades L5's
+cadences, which the cadence detector admits only at those proxy phrase ends.  The
+figures are the proxy's, not M-S47's or M-S48's; main() prints this before them.
 """
 from __future__ import annotations
 
@@ -49,6 +59,12 @@ from key_change_matcher import Change, match_changes  # noqa: E402
 
 # ± one quarter note (480 ticks), a declared constant.  Not tuned; not the notated beat.
 TOLERANCE_TICKS = TICKS_PER_QUARTER
+
+# What the figures grade (the module docstring's "WHAT IS GRADED IS A PROXY"); printed first.
+GRADES_A_PROXY = ("NOTE: these figures grade a proxy, not M-S47 / M-S48: the L1.5 picked "
+                  "boundaries (phrase ends and beginnings pooled; the piece's end tick can be "
+                  "among them) and the cadences admitted at them, because L3's principal "
+                  "phrase reading (L3-S8 to L3-S14) is not built.")
 
 # OUR fullspine cadence-type name (fsCadenceTypeName) -> GT cadence family.
 _OUR_CAD_TO_GT = {
@@ -526,6 +542,7 @@ def main() -> None:
     args = ap.parse_args()
     corpora = [c.strip() for c in args.corpora.split(",") if c.strip()] or DEV_BEDS
 
+    print(GRADES_A_PROXY)
     if args.l6:
         report = measure_l6(corpora, args.timeout, args.limit, args.skip_cpp)
         # aggregate boundary + keyarea; assert boundary within noise of the L1.5 baseline.

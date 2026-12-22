@@ -2609,6 +2609,44 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     return os.str();
 }
 
+// ── Shared by the per-slice diagnostic dumps below (--decode-keymode, --decode-chords,
+//    --dump-fullspine): one derivation each, read by every dump (#6). ─────────────────
+
+// Where a slice starts, as the dumps' region records write it: the number of the measure
+// that holds the tick (locateMeasureByTick) and the beat, counted in quarter notes
+// (Constants::DIVISION ticks) from 1 at the measure's start. A tick no measure holds gives
+// measure 0, beat 1.
+struct SliceStartPosition {
+    int measureNumber = 0;
+    double beat = 1.0;
+};
+
+static SliceStartPosition sliceStartPosition(const Score* score, int tick)
+{
+    const MeasureTickInfo mi = locateMeasureByTick(score, Fraction::fromTicks(tick));
+    SliceStartPosition p;
+    if (mi.measure) {
+        p.measureNumber = mi.number;
+        p.beat = 1.0 + static_cast<double>(tick - mi.measure->tick().ticks()) / Constants::DIVISION;
+    }
+    return p;
+}
+
+// The display chord symbol of a chord-slice decoder candidate: the production formatter on
+// a minimal identity (root, bass, quality, tie priority; no function or extension state),
+// spelled against @p keyFifths.
+static std::string candidateChordSymbol(const analysis::chordslice::ChordSliceCandidate& c, int keyFifths)
+{
+    ChordAnalysisResult res;
+    res.identity.rootPc      = c.rootPc;
+    res.identity.rootTpc     = c.rootTpc;
+    res.identity.bassPc      = c.bassPc;
+    res.identity.bassTpc     = c.bassTpc;
+    res.identity.quality     = c.quality;
+    res.identity.tiePriority = c.tiePriority;
+    return analysis::ChordSymbolFormatter::formatSymbol(res, keyFifths);
+}
+
 // ══════════════════════════════════════════════════════════════════════════
 // Layer 3 — the KEY/MODE SEQUENCE DECODER diagnostic (--decode-keymode)
 //
@@ -2654,11 +2692,9 @@ static std::string runKeyModeDecode(const Score* score, const std::string& stem,
         const kms::SliceKeyMode& sk = decoded[i];
         const int s = slices[sk.sliceIndex].start;
         const int e = slices[sk.sliceIndex].end;
-        const MeasureTickInfo mi = locateMeasureByTick(score, Fraction::fromTicks(s));
-        const int measureNumber = mi.measure ? mi.number : 0;
-        const double beat = mi.measure
-            ? 1.0 + static_cast<double>(s - mi.measure->tick().ticks()) / Constants::DIVISION
-            : 1.0;
+        const SliceStartPosition pos = sliceStartPosition(score, s);
+        const int measureNumber = pos.measureNumber;
+        const double beat = pos.beat;
         const double duration = static_cast<double>(e - s) / Constants::DIVISION;
         const std::string key = keyName(sk.chosen.keySignatureFifths, sk.chosen.mode);
 
@@ -2776,9 +2812,10 @@ static std::string runReachBackAB(Score* score, const std::string& stem,
         cra::AnalyzeRegionsOptions off = baseOpts();
         cra::AnalyzeRegionsOptions on = baseOpts();
         on.reachBack.enabled = true;
-        on.reachBack.maxReachSteps = 8;             // hard bound
-        on.reachBack.incrementTicks = 0;            // one measure (L3's natural unit)
-        on.reachBack.minOpeningConfidence = 0.0;    // the primary "uncertain" trigger only
+        // The other reach-back settings are ReachBackOptions' own defaults
+        // (regionanalyzer.h), read there and not re-typed here: maxReachSteps (the
+        // hard bound), incrementTicks (0 = one measure, L3's natural unit) and
+        // minOpeningConfidence (0 = the primary "uncertain" trigger only).
 
         const auto t0 = std::chrono::steady_clock::now();
         const auto offR = cra::analyzeRegions(score, a, b, excludeStaves, chordPrefs, keyPrefs, off);
@@ -2848,20 +2885,6 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
 
     const std::string keyStr = keyName(keySigFifths, keyMode);
 
-    // Build a display chord symbol from a candidate (reuses the production formatter
-    // on a minimal identity — no function/extension state; this increment names the
-    // basic chord only).
-    auto symbolFor = [&](const cs::ChordSliceCandidate& c) -> std::string {
-        analysis::ChordAnalysisResult res;
-        res.identity.rootPc     = c.rootPc;
-        res.identity.rootTpc    = c.rootTpc;
-        res.identity.bassPc     = c.bassPc;
-        res.identity.bassTpc    = c.bassTpc;
-        res.identity.quality    = c.quality;
-        res.identity.tiePriority = c.tiePriority;
-        return analysis::ChordSymbolFormatter::formatSymbol(res, keySigFifths);
-    };
-
     std::ostringstream os;
     os << "{\n";
     os << "  \"stem\": \"" << jsonEscape(stem) << "\",\n";
@@ -2875,11 +2898,9 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
         const cs::SliceChord& sc = decoded[i];
         const int s = slices[sc.sliceIndex].start;
         const int e = slices[sc.sliceIndex].end;
-        const MeasureTickInfo mi = locateMeasureByTick(score, Fraction::fromTicks(s));
-        const int measureNumber = mi.measure ? mi.number : 0;
-        const double beat = mi.measure
-            ? 1.0 + static_cast<double>(s - mi.measure->tick().ticks()) / Constants::DIVISION
-            : 1.0;
+        const SliceStartPosition pos = sliceStartPosition(score, s);
+        const int measureNumber = pos.measureNumber;
+        const double beat = pos.beat;
         const double duration = static_cast<double>(e - s) / Constants::DIVISION;
 
         // Focal-slice sounding pitch classes (NOT the windowed context): the notes
@@ -2899,7 +2920,7 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
         const int bassPc = sc.hasChord ? sc.chosen.bassPc : -1;
         const bool bassIsRoot = sc.hasChord && sc.chosen.bassIsRoot();
         const char* quality = sc.hasChord ? qualityToString(sc.chosen.quality) : "Unknown";
-        const std::string chordSym = sc.hasChord ? symbolFor(sc.chosen) : std::string();
+        const std::string chordSym = sc.hasChord ? candidateChordSymbol(sc.chosen, keySigFifths) : std::string();
 
         os << (i ? ",\n    " : "\n    ");
         os << "{ \"measureNumber\": " << measureNumber
@@ -2943,7 +2964,7 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
                << ", \"bassPitchClass\": " << alt.bassPc
                << ", \"quality\": \"" << qualityToString(alt.quality) << "\""
                << ", \"bassIsRoot\": " << (alt.bassIsRoot() ? "true" : "false")
-               << ", \"chordSymbol\": \"" << jsonEscape(symbolFor(alt)) << "\""
+               << ", \"chordSymbol\": \"" << jsonEscape(candidateChordSymbol(alt, keySigFifths)) << "\""
                << ", \"score\": " << fmtDouble(alt.score, 5) << " }";
         }
         os << "]";
@@ -3081,8 +3102,11 @@ static std::string runVlDump(const Score* score, const std::string& stem,
 //
 // DIAGNOSTIC ONLY (mirrors --decode-chords / --dump-l5). This path chains the
 // complete dormant analysis spine END-TO-END and writes a per-stem JSON side
-// file; main() returns immediately after it, so analyzeScore / analyzeRegions
-// are NEVER reached (default OFF ⇒ production output byte-identical). The new
+// file; main() returns immediately after it, so the standard writeJson corpus
+// path is never run (default OFF ⇒ production output byte-identical). Inside,
+// analyzeScore IS called once, after every analysis step and every score read of
+// the dump, for the legacy wall time only (wallTimeLegacyMs; its regions are
+// discarded): see "Wall-time B" in runFullSpine for what follows it. The new
 // code has NO production consumer.
 //
 //   L1  NoteModel::build              — the lossless note model
@@ -3289,14 +3313,18 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     const bool  homeMinor  = !homeKey.isMajor();
     const double homeConf  = homeKey.normalizedConfidence;
 
-    const std::set<int> phraseTicks = eb::phraseBoundaryTicks(score);
+    // The L1.5 phrase-boundary profile, computed ONCE (#6). Its picked set is the
+    // "phraseBoundaryTicks" this dump publishes and the phrase flag below reads:
+    // eb::phraseBoundaryTicks(score) is computePhraseBoundaryProfile(score).pickedTicks
+    // by its definition (phraseboundaryview.cpp), so it is read off this profile rather
+    // than computed a second time.
     // C1 reliability (L1.5 boundary-at-tick row): the FULL graded texture profile —
     // the strength published at EVERY candidate (texture) tick, not just the picked
     // subset the "phraseBoundaryTicks" field carries. Exported raw (marker spikes may
     // exceed 1.0); the C1 harness max-normalizes per profile → [0,1] (contract §3).
-    // A pure export of PhraseBoundaryProfile.textureTicks/textureStrength, already
-    // computed by the primitive; pickedTicks == phraseBoundaryTicks(score) by the API.
+    // A pure export of PhraseBoundaryProfile.textureTicks/textureStrength.
     const eb::PhraseBoundaryProfile phraseProfile = eb::computePhraseBoundaryProfile(score);
+    const std::set<int>& phraseTicks = phraseProfile.pickedTicks;
 
     // L4: the dormant per-slice decoder over the LIVE home key.
     const std::vector<cs::SliceChord> decoded = cs::ChordSliceDecoder::decode(
@@ -3321,6 +3349,11 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         const int s = slices[i].start, e = slices[i].end;
         SliceCtx& c = ctx[i];
         c.metricWeight = sh::regionMetricWeightForOnsetTick(score, s);
+        // The phrase flag reads the L1.5 picked set, a PROXY for L3's principal phrase
+        // ends (L3-S10), which are not built (L3-S8 to S14). The cadence detector admits
+        // a cadence only where this flag is set (its phrase gate, functioncadence.cpp), so
+        // the cadences this dump publishes are placed by the proxy too, not by L3's
+        // principal cadence reading (L3-S19) (audit F-7.4-2, F-7.4-3).
         auto pb = phraseTicks.lower_bound(s);
         c.endsPhrase = (pb != phraseTicks.end() && *pb < e);
         c.isFinalBar = (e >= lastTick && lastTick > 0);
@@ -3533,8 +3566,22 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     const analysis::FunctionLayerOutput out5 = analysis::assembleFunctionOutput(
         units, cadences, mods, homeTonicPc, homeMinor);
 
+    // ── The emission's score reads, taken BEFORE the legacy call below: where each slice
+    //    starts (measure number and beat). After that call nothing reads the score. ──
+    std::vector<SliceStartPosition> slicePos(slices.size());
+    for (size_t i = 0; i < slices.size(); ++i) {
+        slicePos[i] = sliceStartPosition(score, slices[i].start);
+    }
+
     // ── Wall-time B: the LEGACY production spine (the G3 envelope baseline) ──
-    // Timed LAST so it cannot perturb the decode measured above.
+    // Timed LAST, for its wall time only; its regions are discarded. Whether analyzeScore
+    // changes the score it is given is not established, so the dump is insulated from it
+    // by order, and the false-negative paths are these: every analysis value the dump
+    // writes is computed above; the score reads the emission needs (slicePos) are taken
+    // above; what runs after it (the JSON formatting with its name helpers, keyName,
+    // candidateChordSymbol, the L6 grouping and the progression recognition) takes as
+    // input only values computed above. The two wall times themselves differ from run to
+    // run.
     const auto tLeg0 = Clock::now();
     const std::vector<AnalyzedRegion> legacyRegions =
         analyzeScore(score, excludeStaves, keyPrefs, chordPrefs, sectionLevel);
@@ -3560,14 +3607,6 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         }
     }
 
-    auto symbolFor = [&](const cs::ChordSliceCandidate& c) -> std::string {
-        ChordAnalysisResult r;
-        r.identity.rootPc = c.rootPc; r.identity.rootTpc = c.rootTpc;
-        r.identity.bassPc = c.bassPc; r.identity.bassTpc = c.bassTpc;
-        r.identity.quality = c.quality; r.identity.tiePriority = c.tiePriority;
-        return analysis::ChordSymbolFormatter::formatSymbol(r, homeFifths);
-    };
-
     std::ostringstream os;
     os << "{\n";
     os << "  \"source\": \"" << jsonEscape(stem) << "\",\n";
@@ -3592,8 +3631,13 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     os << "  \"wallTimeDecodeMs\": " << fmtDouble(decodeMs, 3) << ",\n";
 
     // L6 punctuation-span oracle (metric 1): the L1.5 boundary-detector picked set
-    // (eb::phraseBoundaryTicks, computed above as `phraseTicks`) exposed verbatim
+    // (phraseProfile.pickedTicks, read above as `phraseTicks`) exposed verbatim
     // as ticks — OUR boundary ticks for the punctuation-span-boundary P/R metric.
+    // A PROXY (audit F-7.4-2): M-S47 grades L3's principal phrase reading — its phrase
+    // ends and phrase beginnings apart, a position at the piece's start or end instant
+    // counted on neither side (M-S47 (a), (c)) — and that reading is not built (L3-S8 to
+    // S14). This set pools ends and beginnings, and can hold the piece's end tick (it
+    // does on bwv227.7). compare_l6_oracle grades it as the proxy.
     // Diagnostic-only, additive to the --dump-fullspine output; the standard
     // .ours.json (writeJson) path is byte-identical, so the BIR gate is unaffected.
     os << "  \"phraseBoundaryTicks\": [";
@@ -3623,6 +3667,9 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     // production byte-identical.
     os << "  \"phraseNumVoices\": " << phraseProfile.perVoice.size() << ",\n";
 
+    // The detected cadences: admitted only at the proxy phrase ends above (the per-slice
+    // phrase flag), so their places are the proxy's, not L3's principal cadence
+    // reading (L3-S19), which is not built (audit F-7.4-3).
     os << "  \"cadences\": [";
     for (size_t i = 0; i < cadences.size(); ++i) {
         const analysis::FunctionalCadence& c = cadences[i];
@@ -3659,12 +3706,10 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         const int bassPc = hasChord ? fr.bassPc : -1;
         const bool bassIsRoot = hasChord && fr.bassIsRoot();
         const std::string rn = (i < out5.units.size()) ? out5.units[i].romanNumeral : std::string();
-        const std::string chordSym = hasChord ? symbolFor(fr) : std::string();
+        const std::string chordSym = hasChord ? candidateChordSymbol(fr, homeFifths) : std::string();
 
-        const MeasureTickInfo mi = locateMeasureByTick(score, Fraction::fromTicks(s));
-        const int measureNumber = mi.measure ? mi.number : 0;
-        const double beat = mi.measure
-            ? 1.0 + static_cast<double>(s - mi.measure->tick().ticks()) / Constants::DIVISION : 1.0;
+        const int measureNumber = slicePos[i].measureNumber;   // read before the legacy call
+        const double beat = slicePos[i].beat;
         const double duration = static_cast<double>(e - s) / Constants::DIVISION;
 
         const analysis::ResolvedReading rr =
