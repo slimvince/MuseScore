@@ -9,13 +9,25 @@ and which this tool reports separately as test_retained_frac):
 
   (a) SPLIT-CONFORMAL: fitting split = calibration set, held-out = test set. Choose the
       smallest confidence threshold whose calibration retained-correctness LOWER bound
-      (Hoeffding, delta=0.1 — a finite-sample-valid selective-risk threshold) >= target.
+      (Hoeffding, delta=0.1) >= target. The threshold is NOT finite-sample-valid (F-7.11-10):
+      the bound takes n = the count of retained cells, while the mean it bounds is weighted by
+      duration, and it treats the cells of one piece as independent, which M-S18 (a) forbids;
+      and the threshold is the first of a scan over every distinct calibration confidence, with
+      no allowance for the scan.
   (b) MAP-IMPLIED: abstain when the fitted Class-P map(conf) < target (confidence-below-bar,
       the map's own implied abstention).
 
 Both are confidence thresholds (the map is monotone); the comparison is METHOD-of-choosing.
 Deliverable: does conformal add value for the abstention bars (design: "a complement, not
 a replacement")? — recorded for the Cowork disposition.
+
+What the values are, and are not (F-7.11-10; M-S18, #24): every test value (retained fraction,
+correctness among retained) is a point value with no interval from resampling pieces; the two
+methods are compared unpaired and with no interval; meets_target_on_test is a point value compared
+with the target. A difference between the two methods is therefore not shown to exceed its
+uncertainty. The intervals, the paired comparison and a bound valid for dependent cells are held:
+they change what this check produces, which waits for group 3's refit of the maps it reads
+(OI-422), and the method is not yet chosen.
 
 Provenance (#16): the result JSON records the run's HEAD and whether the tree was clean, each
 carrier's corpus commit, the dump roots read and their fingerprints, and each map's sha256.
@@ -69,7 +81,11 @@ def _hoeffding_lb(emp, n_eff, delta):
 
 def conformal_tau(cal_pairs, target, delta):
     """Smallest confidence tau s.t. the calibration retained-correctness Hoeffding lower
-    bound >= target. n_eff = retained COUNT (unweighted, for the finite-sample bound)."""
+    bound >= target. n_eff = retained COUNT (unweighted), although the mean is weighted by w, and
+    the cells of one piece are counted as independent (M-S18 (a) forbids it); the scan over every
+    distinct confidence
+    makes no allowance for picking the first that passes: the bound is not finite-sample-valid
+    (F-7.11-10; the module docstring)."""
     confs = sorted(set(round(c, 4) for c, _, _ in cal_pairs))
     best = None
     for tau in confs:
@@ -82,7 +98,7 @@ def conformal_tau(cal_pairs, target, delta):
         lb = _hoeffding_lb(emp, n, delta)
         if lb >= target:
             best = tau
-            break   # confs ascending; first tau meeting the bound retains the most
+            break   # confs ascending; first tau meeting the bound retains the most (no scan allowance)
     return best
 
 
