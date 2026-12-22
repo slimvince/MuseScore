@@ -40,9 +40,11 @@ sys.path.insert(0, str(_ROOT / "tools"))
 
 import compare_analyses as cmp          # noqa: E402
 import dcml_parser as dcml              # noqa: E402
+import characterise_bir_false as cbf    # noqa: E402  (validate_corpus_dir: the corpus gate)
 import a8_rebaseline_measure as a8      # noqa: E402  (the corpus + WiR locations the a8 path uses)
 
-PRESETS = ["baroque", "jazz", "default"]
+# The presets a8 grades (a8_rebaseline_measure.PRESETS; one list, #6).
+PRESETS = a8.PRESETS
 
 
 def main() -> int:
@@ -51,14 +53,19 @@ def main() -> int:
     tick_changes = []            # firings where derived != the superseded 4/4 constant
     thin_anchor_stems = []       # stems with < 2 anchors (no measure length derivable)
     derived_beats: dict[str, float] = {}
+    skipped = []                 # (preset, stem, cause): every stem a load failure drops, named
 
     for preset in PRESETS:
         corpus_dir = _ROOT / "tools" / "corpus" / preset
+        # Each corpus is checked at the read as the a8 path checks it: manifest, completeness,
+        # fingerprints and the inference arm a8 measures (#19; raises on fail).
+        cbf.validate_corpus_dir(corpus_dir, expect_arm=a8.EXPECT_ARM_DEFAULT)
         for ours_path in sorted(corpus_dir.glob("*.ours.json")):
             stem = ours_path.stem.replace(".ours", "")
             try:
                 _, ours_regions = cmp.load_analysis(ours_path)
-            except (OSError, ValueError, KeyError, TypeError):
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                skipped.append((preset, stem, f"analysis load failed: {type(exc).__name__}: {exc}"))
                 continue
             if not ours_regions:
                 continue
@@ -66,7 +73,9 @@ def main() -> int:
                 continue                      # no human ground truth for this stem
             try:
                 wir_regions = dcml.load_wir_regions(str(a8.WIR_DIR), stem)
-            except Exception:
+            except Exception as exc:
+                skipped.append((preset, stem,
+                                f"When in Rome load failed: {type(exc).__name__}: {exc}"))
                 continue
             if not wir_regions:
                 continue
@@ -116,6 +125,9 @@ def main() -> int:
     print(f"stems with < 2 anchors (underivable)  : {len(thin_anchor_stems)}  {thin_anchor_stems}")
     print(f"resolved ticks CHANGED by the fix     : {len(tick_changes)}")
     for row in tick_changes[:20]:
+        print("    ", row)
+    print(f"stems skipped by a load failure       : {len(skipped)}")
+    for row in skipped:
         print("    ", row)
     return 0
 

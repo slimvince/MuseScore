@@ -27,6 +27,14 @@ b_cls_b_dur — cross-checked against the committed tools/robust_stop reference.
 
 Per-piece self-validation: the variant-(b) 5-bucket duration decomposition is asserted
 byte-identical to compare_rn.grid_score_regions() (the a8 faithfulness proof).
+
+THE TWO ARMS ARE CHECKED, NOT ASSUMED (fix plan run 6, K7). Each directory is validated with the
+inference arm it is meant to hold: --legacy-expect-arm (default legacy; the default legacy root,
+tools/corpus, has held the joint arm since the OI-178 adoption, so a default run now says so and
+stops) and --rebuilt-expect-arm (default any). The arm each manifest records is in the summary.
+Every piece a load failure drops, and in --intersect mode every stem present in one arm only, is
+counted and named in the summary, so a systematic failure cannot shrink the compared population
+in silence.
 """
 from __future__ import annotations
 
@@ -163,15 +171,24 @@ def grade_piece(stem, ours_regions, wir_regions, ref_spans=None):
     return cells, dcml_spans, scored_dur, unscored_dur
 
 
-def compute_ref_spans(corpus_dir: Path):
+def _dropped(stem, what, exc):
+    """One dropped piece, named with its cause (the exception that dropped it)."""
+    return {"stem": stem, "cause": f"{what} failed: {type(exc).__name__}: {exc}"}
+
+
+def compute_ref_spans(corpus_dir: Path, dropped=None):
     """Per-stem DCML tick spans derived from THIS arm's regions — the common anchoring
-    used to grade both arms coverage-equal (Task 1.5 / P4(c))."""
+    used to grade both arms coverage-equal (Task 1.5 / P4(c)). A piece a load failure
+    drops is appended to `dropped` (when given) with its cause."""
     out = {}
+    if dropped is None:
+        dropped = []
     for ours_path in sorted(corpus_dir.glob("*.ours.json")):
         stem = ours_path.stem.replace(".ours", "")
         try:
             _, ours = cmp.load_analysis(ours_path)
-        except Exception:
+        except Exception as exc:
+            dropped.append(_dropped(stem, "analysis load", exc))
             continue
         if not ours:
             continue
@@ -180,7 +197,8 @@ def compute_ref_spans(corpus_dir: Path):
             continue
         try:
             wir = dcml.load_wir_regions(str(WIR_DIR), stem)
-        except Exception:
+        except Exception as exc:
+            dropped.append(_dropped(stem, "When in Rome load", exc))
             continue
         if not wir:
             continue
@@ -188,14 +206,18 @@ def compute_ref_spans(corpus_dir: Path):
     return out
 
 
-def grade_arm(corpus_dir: Path, label: str, ref_spans_by_stem=None):
+def grade_arm(corpus_dir: Path, label: str, ref_spans_by_stem=None, expect_arm=None):
     """Grade one arm (a manifest-stamped corpus dir). Returns a dict of aggregates +
-    per-piece coverage + the class-(b)/(a) wrong-commit runs + all cells.
+    per-piece coverage + the class-(b)/(a) wrong-commit runs + all cells, the arm its
+    manifest records, and every piece a load failure dropped, with its cause.
 
     ref_spans_by_stem: None => own-anchor (a8-native, self-validated). A dict => the
-    common-anchoring mode (identical DCML tick spans for both arms)."""
-    cbf.validate_corpus_dir(corpus_dir)   # manifest / no-contamination gate (raises on fail)
+    common-anchoring mode (identical DCML tick spans for both arms).
+    expect_arm: the inference arm the directory must record (None / 'any': no demand)."""
+    # manifest / no-contamination / inference-arm gate (raises on fail)
+    manifest = cbf.validate_corpus_dir(corpus_dir, expect_arm=expect_arm)
     ours_files = sorted(corpus_dir.glob("*.ours.json"))
+    dropped = []
     agg = Counter()
     per_piece = {}     # stem -> {scored_dur, unscored_dur, dcml_spans, covered_dcml_idx}
     b_wrong_cells = []  # (stem, cell) committed-wrong class-(b)
@@ -206,7 +228,8 @@ def grade_arm(corpus_dir: Path, label: str, ref_spans_by_stem=None):
         stem = ours_path.stem.replace(".ours", "")
         try:
             _, ours_regions = cmp.load_analysis(ours_path)
-        except Exception:
+        except Exception as exc:
+            dropped.append(_dropped(stem, "analysis load", exc))
             continue
         if not ours_regions:
             continue
@@ -215,39 +238,23 @@ def grade_arm(corpus_dir: Path, label: str, ref_spans_by_stem=None):
             continue
         try:
             wir_regions = dcml.load_wir_regions(str(WIR_DIR), stem)
-        except Exception:
+        except Exception as exc:
+            dropped.append(_dropped(stem, "When in Rome load", exc))
             continue
         if not wir_regions:
             continue
         wir_covered += 1
         ref = ref_spans_by_stem.get(stem) if ref_spans_by_stem is not None else None
         if ref_spans_by_stem is not None and ref is None:
+            dropped.append({"stem": stem, "cause": "no common anchor (absent from the anchor arm's spans)"})
             continue   # no common anchor for this stem (should not happen; skip safely)
         cells, dcml_spans, scored, unscored = grade_piece(stem, ours_regions, wir_regions, ref_spans=ref)
         agg["scored_dur"] += scored
         agg["unscored_dur"] += unscored
-        # committed duration + root/rn/key agreement over COMMITTED cells (E0 §2.1 convention)
+        # committed duration + root/rn/key agreement over COMMITTED cells (E0 §2.1 convention),
+        # through the one accumulation rule --intersect also uses (#6)
         for c in cells:
-            all_cells.append(c)
-            if c["committed"]:
-                agg["committed_dur"] += c["w"]
-                if c["root_agree"]:
-                    agg["c_root_agree_dur"] += c["w"]
-                if c["rn_agree"]:
-                    agg["c_rn_agree_dur"] += c["w"]
-                if c["key_verdict"] == "agree":
-                    agg["c_key_agree_dur"] += c["w"]
-                elif c["key_verdict"] == "keyfail":
-                    agg["c_key_fail_dur"] += c["w"]
-                if c["rbucket"] == "wrong_b":
-                    agg["b_cls_b_dur"] += c["w"]; agg["b_cls_b_cells"] += 1
-                    b_wrong_cells.append((stem, c))
-                elif c["rbucket"] == "wrong_a":
-                    agg["b_cls_a_dur"] += c["w"]; agg["b_cls_a_cells"] += 1
-                    a_wrong_cells.append((stem, c))
-            else:
-                if c["rbucket"] == "coverage_loss":
-                    agg["coverage_loss_dur"] += c["w"]; agg["coverage_loss_cells"] += 1
+            _accumulate(c, agg, b_wrong_cells, a_wrong_cells, all_cells)
         # per-piece coverage: the DCML span list + total DCML-covered scored duration
         dcml_covered_dur = sum(c["w"] for c in cells)   # every scored cell overlaps a DCML span by construction
         per_piece[stem] = {
@@ -260,9 +267,11 @@ def grade_arm(corpus_dir: Path, label: str, ref_spans_by_stem=None):
     a_runs = merge_runs(a_wrong_cells)
     return {
         "label": label, "corpus_dir": str(corpus_dir), "wir_covered": wir_covered,
+        "inference_arm": manifest.get("inference_arm"),
         "agg": dict(agg), "per_piece": per_piece,
         "b_runs": b_runs, "a_runs": a_runs,
         "b_wrong_cells": b_wrong_cells, "all_cells": all_cells,
+        "dropped": dropped,
     }
 
 
@@ -322,20 +331,26 @@ def _classify_cell(stem, t0, t1, our_r, dcml_r):
             "key_verdict": key_verdict, "rbucket": rbucket, "cls": cls}
 
 
-def grade_both_intersect(reb_dir: Path, leg_dir: Path, ref_spans_by_stem):
+def grade_both_intersect(reb_dir: Path, leg_dir: Path, ref_spans_by_stem,
+                         reb_expect_arm=None, leg_expect_arm=None):
     """Grade BOTH arms on EXACTLY the same scored cells: a tick is scored iff BOTH arms
     have a region there AND the common DCML span covers it (the intersection of ours
     coverage ∩ DCML coverage). This makes scored coverage byte-exactly equal between the
     arms (Task 1.5 / P4(c)), so the class-(b) delta is confound-free. ref_spans_by_stem
-    supplies the common DCML anchoring (rebuilt/fine by default)."""
-    cbf.validate_corpus_dir(reb_dir); cbf.validate_corpus_dir(leg_dir)
+    supplies the common DCML anchoring (rebuilt/fine by default). Each directory is
+    validated with its expected arm; the stems present in one arm only and every piece a
+    load failure drops are named in the returned packs."""
+    reb_manifest = cbf.validate_corpus_dir(reb_dir, expect_arm=reb_expect_arm)
+    leg_manifest = cbf.validate_corpus_dir(leg_dir, expect_arm=leg_expect_arm)
     reb_agg, leg_agg = Counter(), Counter()
     reb_b, reb_a, leg_b, leg_a = [], [], [], []
     reb_cells, leg_cells = [], []
     reb_pp, leg_pp = {}, {}
     wir_covered = 0
-    stems = sorted({p.stem.replace(".ours", "") for p in reb_dir.glob("*.ours.json")} &
-                   {p.stem.replace(".ours", "") for p in leg_dir.glob("*.ours.json")})
+    dropped = []
+    reb_stems = {p.stem.replace(".ours", "") for p in reb_dir.glob("*.ours.json")}
+    leg_stems = {p.stem.replace(".ours", "") for p in leg_dir.glob("*.ours.json")}
+    stems = sorted(reb_stems & leg_stems)
     for stem in stems:
         wir_path = dcml.find_wir_file(str(WIR_DIR), stem)
         if not wir_path:
@@ -344,12 +359,14 @@ def grade_both_intersect(reb_dir: Path, leg_dir: Path, ref_spans_by_stem):
             wir = dcml.load_wir_regions(str(WIR_DIR), stem)
             _, reb_reg = cmp.load_analysis(reb_dir / f"{stem}.ours.json")
             _, leg_reg = cmp.load_analysis(leg_dir / f"{stem}.ours.json")
-        except Exception:
+        except Exception as exc:
+            dropped.append(_dropped(stem, "When in Rome or analysis load", exc))
             continue
         if not wir or not reb_reg or not leg_reg:
             continue
         ref = ref_spans_by_stem.get(stem)
         if ref is None:
+            dropped.append({"stem": stem, "cause": "no common anchor (absent from the anchor arm's spans)"})
             continue
         wir_covered += 1
         reb_os = [(r.start_tick, r.end_tick) for r in reb_reg]
@@ -382,16 +399,23 @@ def grade_both_intersect(reb_dir: Path, leg_dir: Path, ref_spans_by_stem):
         leg_pp[stem] = {"scored_dur": pscored, "dcml_spans": ref, "n_cells": 0}
         reb_agg["scored_dur"] += pscored
         leg_agg["scored_dur"] += pscored
-    def pack(label, agg, bcells, acells, cells, pp):
-        return {"label": label, "wir_covered": wir_covered, "agg": dict(agg), "per_piece": pp,
+    def pack(label, agg, bcells, acells, cells, pp, manifest, only_here):
+        return {"label": label, "wir_covered": wir_covered,
+                "inference_arm": manifest.get("inference_arm"), "agg": dict(agg), "per_piece": pp,
                 "b_runs": merge_runs(bcells), "a_runs": merge_runs(acells),
-                "b_wrong_cells": bcells, "all_cells": cells}
-    return (pack("rebuilt", reb_agg, reb_b, reb_a, reb_cells, reb_pp),
-            pack("legacy", leg_agg, leg_b, leg_a, leg_cells, leg_pp))
+                "b_wrong_cells": bcells, "all_cells": cells,
+                # the intersection drops these before any grading: named, not lost (#12)
+                "stems_only_in_this_arm": sorted(only_here),
+                "dropped": dropped}
+    return (pack("rebuilt", reb_agg, reb_b, reb_a, reb_cells, reb_pp, reb_manifest,
+                 reb_stems - leg_stems),
+            pack("legacy", leg_agg, leg_b, leg_a, leg_cells, leg_pp, leg_manifest,
+                 leg_stems - reb_stems))
 
 
 def coverage_equality(reb, leg):
-    """Per-piece DCML covered-span equality between arms (Task 1.5 / P4(c))."""
+    """Per-piece DCML covered-span equality between arms (Task 1.5 / P4(c)). The stems of one
+    arm only include those the --intersect mode drops before grading (stems_only_in_this_arm)."""
     stems = sorted(set(reb["per_piece"]) & set(leg["per_piece"]))
     mism = []
     for stem in stems:
@@ -401,8 +425,10 @@ def coverage_equality(reb, leg):
             mism.append((stem, "dcml_spans", len(rs), len(ls)))
         elif r["scored_dur"] != l["scored_dur"]:
             mism.append((stem, "scored_dur", r["scored_dur"], l["scored_dur"]))
-    only_reb = sorted(set(reb["per_piece"]) - set(leg["per_piece"]))
-    only_leg = sorted(set(leg["per_piece"]) - set(reb["per_piece"]))
+    only_reb = sorted((set(reb["per_piece"]) - set(leg["per_piece"]))
+                      | set(reb.get("stems_only_in_this_arm", ())))
+    only_leg = sorted((set(leg["per_piece"]) - set(reb["per_piece"]))
+                      | set(leg.get("stems_only_in_this_arm", ())))
     return {"n_common": len(stems), "mismatches": mism,
             "only_rebuilt": only_reb, "only_legacy": only_leg}
 
@@ -427,24 +453,36 @@ def main():
                     help="Grade both arms on EXACTLY the ours∩ours∩DCML intersection so "
                          "scored coverage is byte-exactly equal (the airtight Task-1.5 mode). "
                          "Uses the --anchor arm's DCML spans as the common anchoring.")
+    arm_choices = [cbf.ARM_JOINT, cbf.ARM_LEGACY, "any"]
+    ap.add_argument("--legacy-expect-arm", default=cbf.ARM_LEGACY, choices=arm_choices,
+                    help="the inference arm the legacy directory's manifest must record "
+                         "(default: %(default)s; OI-307)")
+    ap.add_argument("--rebuilt-expect-arm", default="any", choices=arm_choices,
+                    help="the inference arm the rebuilt directory's manifest must record "
+                         "(default: %(default)s)")
     args = ap.parse_args()
     out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
     reb_dir = Path(args.rebuilt_root) / args.preset
     leg_dir = Path(args.legacy_root) / args.preset
 
     ref_spans = None
+    ref_dropped = []
     if args.anchor == "legacy":
-        ref_spans = compute_ref_spans(leg_dir)
+        ref_spans = compute_ref_spans(leg_dir, ref_dropped)
     elif args.anchor == "rebuilt":
-        ref_spans = compute_ref_spans(reb_dir)
+        ref_spans = compute_ref_spans(reb_dir, ref_dropped)
 
     if args.intersect:
         if ref_spans is None:
-            ref_spans = compute_ref_spans(reb_dir)   # intersect needs a common anchoring
-        reb, leg = grade_both_intersect(reb_dir, leg_dir, ref_spans)
+            ref_spans = compute_ref_spans(reb_dir, ref_dropped)   # intersect needs a common anchoring
+        reb, leg = grade_both_intersect(reb_dir, leg_dir, ref_spans,
+                                        reb_expect_arm=args.rebuilt_expect_arm,
+                                        leg_expect_arm=args.legacy_expect_arm)
     else:
-        reb = grade_arm(reb_dir, "rebuilt", ref_spans_by_stem=ref_spans)
-        leg = grade_arm(leg_dir, "legacy", ref_spans_by_stem=ref_spans)
+        reb = grade_arm(reb_dir, "rebuilt", ref_spans_by_stem=ref_spans,
+                        expect_arm=args.rebuilt_expect_arm)
+        leg = grade_arm(leg_dir, "legacy", ref_spans_by_stem=ref_spans,
+                        expect_arm=args.legacy_expect_arm)
 
     cov = coverage_equality(reb, leg)
 
@@ -482,6 +520,13 @@ def main():
         "coverage_equality": {"n_common": cov["n_common"], "n_mismatch": len(cov["mismatches"]),
                               "only_rebuilt": cov["only_rebuilt"], "only_legacy": cov["only_legacy"]},
         "set_diff": {"n_fixed_by_rebuilt": len(fixed), "n_new_broken_by_rebuilt": len(newbroke)},
+        # the arm each directory's manifest records, and the arm it was required to record
+        "inference_arms": {"rebuilt": reb.get("inference_arm"), "legacy": leg.get("inference_arm"),
+                           "rebuilt_expected": args.rebuilt_expect_arm,
+                           "legacy_expected": args.legacy_expect_arm},
+        # every piece a load failure (or a missing common anchor) dropped, with its cause
+        "dropped": {"anchor_spans": ref_dropped,
+                    "rebuilt": reb.get("dropped", []), "legacy": leg.get("dropped", [])},
     }
     (out / f"{args.preset}_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     # full enumerations
