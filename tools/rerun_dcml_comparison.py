@@ -30,6 +30,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compare_analyses as cmp
 import dcml_parser as dcml
+# The cross-corpus table, the output-to-table pairing rule and the percentage are compare_rn's,
+# taken from there and not copied (#6; pass 2's H-7.10-12, H-7.10-38). Importing compare_rn sets
+# stdout and stderr to UTF-8.
+from compare_rn import CROSS_CORPORA, _find_tsv, _pct
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -94,32 +98,6 @@ def _check_corpus_freshness(root: Path, strict: bool) -> None:
             raise SystemExit("  [freshness] --strict-hash: corpus git_hash != HEAD; aborting.")
     else:
         print(f"  [freshness] OK: corpus git_hash == HEAD ({head}).")
-
-
-# Per-corpus configuration for the 10-corpus cross-corpus run.
-# Keys are corpus short names; values describe how to locate the matching
-# .ours.json directory and the DCML annotation files.
-CROSS_CORPORA = OrderedDict([
-    ("dvorak",       {"ours_glob": "dvorak_*",       "tsv_dir": "tools/dcml/dvorak_silhouettes/harmonies"}),
-    ("chopin",       {"ours_glob": "chopin_*",       "tsv_dir": "tools/dcml/chopin_mazurkas/harmonies"}),
-    ("corelli",      {"ours_glob": "corelli_*",      "tsv_dir": "tools/dcml/corelli/harmonies"}),
-    ("mozart",       {"ours_glob": "mozart_*",       "tsv_dir": "tools/dcml/mozart_piano_sonatas/harmonies"}),
-    ("schumann",     {"ours_glob": "schumann_*",     "tsv_dir": "tools/dcml/schumann_kinderszenen/harmonies"}),
-    ("tchaikovsky",  {"ours_glob": "tchaikovsky_*",  "tsv_dir": "tools/dcml/tchaikovsky_seasons/harmonies"}),
-    ("grieg",        {"ours_glob": "grieg_*",        "tsv_dir": "tools/dcml/grieg_lyric_pieces/harmonies"}),
-    ("beethoven",    {"ours_glob": "beethoven",      "tsv_dir": "tools/dcml/ABC/harmonies"}),
-    ("cpe_bach",     {"ours_glob": "cpe_bach_*",     "tsv_dir": "tools/dcml/cpe_bach_keyboard/harmonies"}),
-    ("bach_suites",  {"ours_glob": "bach_suites_*",  "tsv_dir": "tools/dcml/bach_en_fr_suites/harmonies"}),
-])
-
-
-def _find_tsv(tsv_dir: Path, stem: str) -> Path | None:
-    """Look up a DCML TSV file by stem.  Handles a few common naming variants."""
-    for cand in (f"{stem}.harmonies.tsv", f"{stem}.tsv"):
-        p = tsv_dir / cand
-        if p.exists():
-            return p
-    return None
 
 
 def _aggregate_corpus(ours_dir: Path, tsv_dir: Path, label: str
@@ -195,10 +173,6 @@ def _aggregate_corpus(ours_dir: Path, tsv_dir: Path, label: str
     if agg["beat-snap"]["total"] == 0:
         return None
     return {"label": label, "anchored": anchored, **agg}
-
-
-def _pct(num: int, denom: int) -> float:
-    return 100.0 * num / denom if denom else 0.0
 
 
 def _print_corpus_row(label: str, stats: dict) -> None:
