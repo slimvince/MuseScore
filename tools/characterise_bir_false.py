@@ -230,6 +230,35 @@ def parse_pc_set(bitmap):
         return set()
     return {i for i in range(12) if bitmap & (1 << i)}
 
+def bir_false_gate(ours_regions, m21_regions, wir_regions) -> list:
+    """The per-region BIR=false gate, in one place (finding H-7.2-2): each of our regions that
+      - is chord_disagree against music21 (compare_analyses.classify on the aligned pair),
+      - has bassIsRoot == False, and
+      - is music21_dcml_agree in the three-way comparison of roots (music21 and the When in Rome
+        annotation agree, ours differs),
+    returned in region order as (our region, its music21 region, its annotation region).  The
+    annotation region is never None in a kept case (three_way_classify gives 'no_dcml' without
+    one).  A count of the cases is a lower bound on our bassIsRoot=false disagreement with the
+    annotation (M-S1; the module docstring)."""
+    aligned     = cmp.align_regions(ours_regions, m21_regions)
+    wir_aligned = cmp.align_dcml_regions(ours_regions, wir_regions) if wir_regions else [None]*len(ours_regions)
+    kept = []
+    for i, (our_r, their_r) in enumerate(aligned):
+        if cmp.classify(our_r, their_r).category != "chord_disagree":
+            continue
+        if our_r.bass_is_root:               # only BIR=false residuals
+            continue
+        if not wir_regions or i >= len(wir_aligned):
+            continue
+        wir_r  = wir_aligned[i]
+        wir_pc = wir_r.root_pc if wir_r is not None else None
+        cat    = cmp.three_way_classify(our_r.root_pc, their_r.root_pc if their_r else None, wir_pc)
+        if cat != "music21_dcml_agree":
+            continue
+        kept.append((our_r, their_r, wir_r))
+    return kept
+
+
 def run(corpus_dir: Path, wir_dir: Path):
     ours_files = sorted(corpus_dir.glob("*.ours.json"))
     print(f"Loaded {len(ours_files)} corpus files")
@@ -266,26 +295,12 @@ def run(corpus_dir: Path, wir_dir: Path):
         if wir_regions:
             wir_coverage += 1
 
-        aligned     = cmp.align_regions(ours_regions, m21_regions)
-        wir_aligned = cmp.align_dcml_regions(ours_regions, wir_regions) if wir_regions else [None]*len(ours_regions)
         processed  += 1
 
-        for i, (our_r, their_r) in enumerate(aligned):
-            if cmp.classify(our_r, their_r).category != "chord_disagree":
-                continue
-            if our_r.bass_is_root:               # only BIR=false residuals
-                continue
-            if not wir_regions or i >= len(wir_aligned):
-                continue
-            wir_r  = wir_aligned[i]
-            wir_pc = wir_r.root_pc if wir_r is not None else None
-            cat    = cmp.three_way_classify(our_r.root_pc, their_r.root_pc if their_r else None, wir_pc)
-            if cat != "music21_dcml_agree":
-                continue
-
+        for our_r, their_r, wir_r in bir_false_gate(ours_regions, m21_regions, wir_regions):
             # The annotation's root, read from the annotation (When in Rome), not from music21:
-            # the filter above makes the two equal, but the reference is the annotation (M-S1).
-            dcml_root = wir_pc
+            # the gate makes the two equal, but the reference is the annotation (M-S1).
+            dcml_root = wir_r.root_pc
             our_root  = our_r.root_pc
             our_bass  = our_r.bass_pc if our_r.bass_pc is not None else our_root
 
