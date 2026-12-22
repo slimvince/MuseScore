@@ -30,7 +30,9 @@
 // Two switches, read once from the environment at static init and both default-OFF, so an
 // unset environment leaves the production path untouched:
 //
-//   MU_KEY_COLLECTION_PROBE            counting on; batch_analyze writes <output>.probe.json
+//   MU_KEY_COLLECTION_PROBE            counting on; batch_analyze writes <output>.probe.json on
+//                                      its standard single-score path only (--joint-inference
+//                                      and the five joint corpus drivers return before it)
 //   MU_KEY_COLLECTION_SIGMASK_VARIANT  the A/B: the THREE remaining collection-membership sites
 //                                      (OI-170) test the key SIGNATURE's collection instead of
 //                                      the mode-tonic-anchored set
@@ -43,7 +45,8 @@
 //
 //   OI-168 (the adopted fix — `cc_oi168_fix_report.md`; the two key-consuming SCORING terms now
 //   take the signature collection and no tonic):
-//   * the population the chord scorer runs under (calls per key mode, split by call site) —
+//   * the population the chord scorer runs under (calls per key mode: the total over every
+//     caller, and the counts kept at two callers — see Task B in the struct) —
 //     the counters that established that `Altered` is Jazz-only, `AlteredDomBB7` is 0-firing,
 //     and the `ChordSliceDecoder` is NOT on the production path;
 //   * the `sparsechordrefinement` Aeolian lone-tonic/dominant guard's fire count — the
@@ -57,9 +60,10 @@
 //     winner when they fire — decision-bearing, not cosmetic).
 //   Each site evaluates BOTH predicates whenever counting is on and reports how often they
 //   differ; the SIGMASK_VARIANT switch decides which one the code actually uses. The two
-//   decision-bearing gates additionally count the cases where the differing predicate would
-//   change the gate's swap decision (every other conjunct of the gate passing) — that is the
-//   per-gate attribution of any committed-chord flip.
+//   decision-bearing gates additionally count, once per CANDIDATE in the gate's loop, the
+//   candidates at which the two predicates differ and every other condition of the gate
+//   passes. That is a per-candidate count, not a count of changed decisions: see the
+//   `…SwapDiffers` fields for how the two relate.
 //
 //   The two LIVE class-(b) (genuine-tonic) sites' magnitude, which the fix design must account
 //   for because the signature mask cannot replace them: Gate G-E's degree test, and
@@ -86,11 +90,23 @@ struct Counters {
     unsigned long long sparseAeolianGuardFires = 0;
 
     // ── Task B: the population the two key-consuming terms are scored under ──
-    // Split per call site, because the chord scorer is entered from three places.
-    unsigned long long analyzeChordCalls = 0;                ///< every analyzeChord entry
+    // Not a partition by call site. analyzeChordCalls is the TOTAL: it is bumped inside
+    // RuleBasedChordAnalyzer::analyzeChord (the only IChordAnalyzer implementation), after the
+    // empty-tones return, so it counts every call with at least one tone, from any caller.
+    // regionCommitCalls and decoderWindowCalls are each bumped at one caller only, before that
+    // caller's call: the region one is a subset of the total (its caller skips an empty tone
+    // list first), the decoder one is not quite (it also counts a slice window with no tone,
+    // which the total does not). Every other caller of analyzeChord (`git grep
+    // "analyzeChord("` over src/ and tools/ lists them) is in the total and in neither.
+    unsigned long long analyzeChordCalls = 0;                ///< every analyzeChord call with a tone
     unsigned long long analyzeChordCallsAltered = 0;
     unsigned long long analyzeChordCallsAlteredDomBB7 = 0;
-    unsigned long long regionCommitCalls = 0;                ///< regionanalyzer's committing call
+    /// The region analyzer's PASS-1 chord call only (regionanalyzer.cpp, runPass1), bumped
+    /// before the call — so also when it returns no candidate, and again for each region when
+    /// the sparse-admission rerun of Pass 1 fires. The Pass-2 and Pass-2b calls, whose winners
+    /// also reach the .ours.json surface, are NOT counted: a population read from these three
+    /// fields covers Pass 1 only.
+    unsigned long long regionCommitCalls = 0;
     unsigned long long regionCommitCallsAltered = 0;
     unsigned long long regionCommitCallsAlteredDomBB7 = 0;
     unsigned long long decoderWindowCalls = 0;               ///< ChordSliceDecoder's slice window
@@ -108,12 +124,23 @@ struct Counters {
     unsigned long long gateIDiatonicTests = 0;
     /// The two predicates disagree on this candidate.
     unsigned long long gateIDiatonicDiffers = 0;
-    /// They disagree AND every remaining conjunct passes — i.e. the SWAP decision itself differs.
+    /// Bumped once per CANDIDATE in Gate I's loop at which the two predicates disagree AND the
+    /// gate's remaining conditions (the counter re-tests them) pass — a per-candidate count,
+    /// not the swap decision itself. How it relates to decisions, within one gate evaluation
+    /// on one candidate list: the first such candidate is where the two predicates' swap
+    /// choices part, so an evaluation whose swap decision differs adds at least one count and
+    /// one whose decision is the same adds none. When the predicate in use says "not diatonic"
+    /// at that first candidate the loop goes on and later candidates can add further counts,
+    /// so the counter is at least the number of evaluations with a changed swap decision and
+    /// may exceed it. Whether the committed chord changes also depends on the passes after
+    /// this gate; this counter does not measure that.
     unsigned long long gateISwapDiffers = 0;
 
     // ── OI-170 site 3: Gate L's invRootIsDiatonic ──
     unsigned long long gateLDiatonicTests = 0;
     unsigned long long gateLDiatonicDiffers = 0;
+    /// Gate L's twin of gateISwapDiffers (its one remaining condition is the margin test): the
+    /// same per-candidate count, with the same relation to changed swap decisions.
     unsigned long long gateLSwapDiffers = 0;
 
     // ── The live class-(b) (genuine-tonic) sites, for magnitude ──
