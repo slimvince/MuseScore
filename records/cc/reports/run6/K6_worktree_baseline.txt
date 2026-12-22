@@ -1,0 +1,16 @@
+K6 worktree baseline, at the landing f2a87b67e19bff8a4795b5654c365bb6e9a02bae (worktree HEAD verified), PYTHONDONTWRITEBYTECODE=1.
+
+1) python -m unittest discover -s tools/tests -p "test_*.py"
+   Ran 256 tests; FAILED (errors=1, skipped=2)   [full output: base_tests.txt in this folder]
+   - ERROR test_metric_scripts.TestCharacteriseBirFalse.test_main_validates_manifest_then_runs
+     "CONTAMINATION: probe01.ours.json fingerprint differs from the Baroque manifest".
+     Cause: not ignored data. The worktree checks the fixture out with CRLF (core.autocrlf=true; git ls-files --eol:
+     worktree "i/lf w/crlf", main tree "i/lf w/lf"), so its sha256 differs from the manifest's. A worktree
+     checkout artifact; proved by the session in the main tree.
+   - 2 skipped (the "ss" in the dot line): skipped by their own guards in this worktree (no ignored data / executable).
+
+2) python -m unittest discover -s tools -p "test_dcml_parser.py"
+   Ran 4 tests; FAILED (errors=1)   [full output: base_dcml.txt]
+   - ERROR test_dcml_parser.DcmlParserTests.test_parse_abc_harmonies_resolves_relativeroot_applied_chords
+     FileNotFoundError tools/dcml/corelli/harmonies/op01n08d.harmonies.tsv: ignored data (tools/dcml/ exists only in the
+     main tree). Proved by the session in the main tree.

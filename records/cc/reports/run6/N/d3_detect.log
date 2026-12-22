@@ -1,0 +1,14 @@
+{
+ "A|chorale|n=10": 5,
+ "A|chorale|n=40": 4,
+ "A|chorale|n=160": 4,
+ "B|chorale|n=10": 288000,
+ "B|chorale|n=40": 192000,
+ "B|chorale|n=160": 192000,
+ "A|work|n=10": 5,
+ "A|work|n=40": 4,
+ "A|work|n=160": 4,
+ "B|work|n=10": 288000,
+ "B|work|n=40": 192000,
+ "B|work|n=160": 192000
+}

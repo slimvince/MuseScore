@@ -1,0 +1,29 @@
+=== baroque ===
+  runs: reference=3103 candidate=3103  (+0 / -0)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1009320 delta=+0  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5743%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 0 runs (class-b 0 / class-a 0)
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 0 runs (class-b 0 / class-a 0)
+=== jazz ===
+  runs: reference=3103 candidate=3103  (+0 / -0)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1009320 delta=+0  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5743%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 0 runs (class-b 0 / class-a 0)
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 0 runs (class-b 0 / class-a 0)
+=== default ===
+  runs: reference=3103 candidate=3103  (+0 / -0)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1009320 delta=+0  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5743%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 0 runs (class-b 0 / class-a 0)
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 0 runs (class-b 0 / class-a 0)
+
+OVERALL: PASS (hard stop = class-(b) duration non-increase + WiR coverage non-shrink, all presets)

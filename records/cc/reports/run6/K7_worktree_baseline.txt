@@ -1,0 +1,26 @@
+K7 worktree baseline at the landing f2a87b67e19bff8a4795b5654c365bb6e9a02bae
+Worktree: C:\Users\vince\AppData\Local\Temp\claude\s\080889888503\scratchpad\wt-K7
+PYTHONDONTWRITEBYTECODE=1
+
+1) python -m unittest discover -s tools/tests -p "test_*.py"
+   Ran 256 tests; FAILED (errors=1, skipped=2); exit 1
+   Skipped (for want of ignored data, tools/dcml absent in the worktree):
+     - test_snapshot_sources.SnapshotSourcesManifest.test_eleven_snapshot_sources_match_manifest
+       ('tools/dcml absent (fresh checkout) - nothing to verify')
+     - the BIR-gate When in Rome pin test ('tools/dcml/when_in_rome absent - nothing to verify')
+   Error (NOT for want of ignored data; a checkout line-ending artifact of the worktree):
+     - test_metric_scripts.TestCharacteriseBirFalse.test_main_validates_manifest_then_runs
+       CONTAMINATION: probe01.ours.json fingerprint differs from the Baroque manifest.
+       Cause, measured (scratch script K7/scripts/sha.py): core.autocrlf=true, so the worktree's
+       tools/tests/fixtures/bir_corpus/probe01.ours.json was checked out with 50 CRLF
+       (1892 bytes, sha256 bb9f92bd...) while the main tree's copy has 0 CRLF (1842 bytes,
+       sha256 4be9d358...), and the manifest's fingerprint is of the LF bytes.
+       The session proves this test in the main tree.
+
+2) python -m unittest discover -s tools -p "test_dcml_parser.py"
+   Ran 4 tests; FAILED (errors=1); exit 1
+   Error (for want of ignored data):
+     - test_dcml_parser.DcmlParserTests.test_parse_abc_harmonies_resolves_relativeroot_applied_chords
+       FileNotFoundError: tools/dcml/corelli/harmonies/op01n08d.harmonies.tsv (tools/dcml absent)
+
+Raw outputs: K7/base_tests.txt, K7/base_tests_v.txt, K7/base_dcml.txt

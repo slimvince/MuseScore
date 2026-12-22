@@ -1,0 +1,327 @@
+diff --git a/tools/run_bach_preset.py b/tools/run_bach_preset.py
+index 2d6cf8a26d..289e119960 100644
+--- a/tools/run_bach_preset.py
++++ b/tools/run_bach_preset.py
+@@ -31,13 +31,14 @@ from pathlib import Path
+ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ import compare_analyses as cmp
++import characterise_bir_false as cbf   # the manifest's reader: the one home of its name, schema, arms
+ 
+ _REPO_ROOT = Path(__file__).resolve().parent.parent
+ 
+ # Stage 2.2a — every corpus output dir carries a manifest stamping the preset and
+ # a per-score fingerprint, so a metric script can refuse to measure a contaminated
+-# or incomplete corpus. Kept in sync with characterise_bir_false.MANIFEST_NAME.
+-MANIFEST_NAME = "corpus_manifest.json"
++# or incomplete corpus. The name is the reader's (characterise_bir_false.MANIFEST_NAME), not a copy.
++MANIFEST_NAME = cbf.MANIFEST_NAME
+ 
+ # Accepted --preset names. The first five are the batch tuning presets
+ # (mode priors + ChordAnalyzerPreferences). "Default" (Stage 2.4 V4) is NOT a
+@@ -45,8 +46,9 @@ MANIFEST_NAME = "corpus_manifest.json"
+ # the app's registered mode-prior settings defaults (composingconfiguration.cpp,
+ # which differ from the "Standard" preset on 11 of 21 modes) plus untouched
+ # ChordAnalyzerPreferences struct defaults. It exists so the configuration users
+-# actually run can be corpus-measured (informational; no gate). Kept in sync with
+-# batch_analyze.cpp applyPreset()/chordPrefs handling.
++# actually run can be corpus-measured (informational; no gate). Equal to the names
++# batch_analyze.cpp applyPreset() accepts (modePriorPresets() + "Default"), which
++# tools/tests/test_metric_scripts.py reads from the C++ and compares with this list.
+ PRESET_CHOICES = ["Standard", "Baroque", "Modal", "Jazz", "Contemporary", "Default"]
+ 
+ # ── THE INFERENCE ARM (OPEN_ITEMS.md OI-307) ─────────────────────────────────────────────
+@@ -70,13 +72,15 @@ PRESET_CHOICES = ["Standard", "Baroque", "Modal", "Jazz", "Contemporary", "Defau
+ #               "batch". Verifying at the object rather than at the assertion is #15, and it
+ #               is what lets a disagreement between the two be DETECTED rather than assumed
+ #               impossible.
+-ARM_JOINT = "joint"
+-ARM_LEGACY = "legacy"
+-ARM_MIXED = "mixed"
+-ARM_UNKNOWN = "unknown"
++# The four arm values and the schema are the manifest reader's (characterise_bir_false), so the
++# writer and the reader cannot drift apart (#6).
++ARM_JOINT = cbf.ARM_JOINT
++ARM_LEGACY = cbf.ARM_LEGACY
++ARM_MIXED = cbf.ARM_MIXED
++ARM_UNKNOWN = cbf.ARM_UNKNOWN
+ 
+ # The manifest schema that carries the arm. A manifest below it cannot be read as if it did.
+-MANIFEST_SCHEMA = 2
++MANIFEST_SCHEMA = cbf.MANIFEST_SCHEMA_WITH_ARM
+ 
+ # analysisPath is the 4th line of every .ours.json; 4 KiB is far past it and bounds the scan.
+ _ANALYSIS_PATH_RE = re.compile(rb'"analysisPath"\s*:\s*"([^"]*)"')
+@@ -126,11 +130,17 @@ def _detect_music21_version(corpus_dir: Path) -> str | None:
+     music21 exports and embed `<software>music21 v.X.Y.Z</software>`. Read it from
+     the first source score so the manifest records which music21 produced the
+     ground-truth `.music21.json`. Purely informational — validate_corpus_dir does
+-    NOT enforce it; a None just means the version could not be read."""
++    NOT enforce it; a None just means the version could not be read. A score that
++    cannot be read is named on stderr, so a corpus whose files cannot be read is told
++    apart from one whose files carry no tag."""
++    unreadable = 0
+     for xml in sorted(corpus_dir.glob("*.xml")):
+         try:
+             head = xml.read_text(encoding="utf-8", errors="replace")[:4000]
+-        except Exception:
++        except Exception as exc:
++            unreadable += 1
++            print(f"WARNING: music21 version: could not read {xml} ({type(exc).__name__}: "
++                  f"{exc}); {unreadable} unreadable so far", file=sys.stderr)
+             continue
+         m = re.search(r"<software>\s*music21\s*v\.?\s*([0-9][0-9.a-zA-Z]*)\s*</software>", head)
+         if m:
+@@ -356,6 +366,36 @@ def _get_git_hash():
+         return 'unknown'
+ 
+ 
++def _write_report(report_dir: Path, preset: str, timestamp: str, git_hash: str,
++                  compared_n: int, total: int, total_chord: int, total_agree: int,
++                  agree_sum: float, out_dir: Path, manifest: dict) -> Path:
++    """Write the aggregate report bach_<preset>_<timestamp>.json into report_dir and return its
++    path. It carries the manifest's inference arm and completeness verdict beside the figures."""
++    report_dir.mkdir(parents=True, exist_ok=True)
++    sp = report_dir / f"bach_{preset.lower()}_{timestamp}.json"
++    sp.write_text(json.dumps({
++        'corpus': 'Bach chorales',
++        'preset': preset,
++        'timestamp': timestamp,
++        'git_hash': git_hash,
++        'chorales_compared': compared_n,
++        'chorales_total': total,
++        'aggregate': {
++            'total_aligned': total_chord,
++            'chord_identity_agree': total_agree,
++            'chord_identity_pct': round(100*total_agree/total_chord, 2) if total_chord else 0,
++            'mean_per_chorale_pct': round(100*agree_sum/compared_n, 2) if compared_n else 0,
++        },
++        'out_dir': str(out_dir),
++        # The verdicts the run's two stops act on (the manifest's own fields).
++        'corpus_complete': manifest['complete'],
++        'inference_arm': manifest['inference_arm'],
++        'inference_arm_requested': manifest['inference_arm_requested'],
++        'inference_arm_observed': manifest['inference_arm_observed'],
++    }, indent=2), encoding='utf-8')
++    return sp
++
++
+ def _process_one(args_tuple):
+     """Process a single chorale in a worker process.
+ 
+@@ -465,8 +505,14 @@ def main():
+                              "pipeline. INTENTIONAL behavior change; not byte-identical. Pass a "
+                              "Windows-form path (MSYS path conversion is off). Default off.")
+     parser.add_argument("--diag-out", metavar="FILE",
+-                        help="Append batch_analyze stderr to this file (for diagnostics)")
++                        help="Write batch_analyze's stderr to this file (for diagnostics): the "
++                             "file is emptied when the run starts, then each score's stderr is "
++                             "appended in turn")
+     args = parser.parse_args()
++    if args.fullspine_no_override and not args.dump_fullspine:
++        # batch_analyze reads the flag only under --dump-fullspine (H-7.14-24): alone it would be
++        # accepted and do nothing.
++        parser.error("--fullspine-no-override is used only with --dump-fullspine")
+ 
+     corpus_dir = Path(args.corpus_dir)
+     if args.output_dir:
+@@ -607,26 +653,7 @@ def main():
+         print(f"Mean per-chorale    : {agree_sum/compared_n:.1%}")
+ 
+     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+-    report_dir = _REPO_ROOT / "tools" / "reports"
+-    report_dir.mkdir(parents=True, exist_ok=True)
+-    sp = report_dir / f"bach_{args.preset.lower()}_{timestamp}.json"
+-    sp.write_text(json.dumps({
+-        'corpus': 'Bach chorales',
+-        'preset': args.preset,
+-        'timestamp': timestamp,
+-        'git_hash': _get_git_hash(),
+-        'chorales_compared': compared_n,
+-        'chorales_total': total,
+-        'aggregate': {
+-            'total_aligned': total_chord,
+-            'chord_identity_agree': total_agree,
+-            'chord_identity_pct': round(100*total_agree/total_chord, 2) if total_chord else 0,
+-            'mean_per_chorale_pct': round(100*agree_sum/compared_n, 2) if compared_n else 0,
+-        },
+-        'out_dir': str(out_dir),
+-    }, indent=2), encoding='utf-8')
+-    print(f"\nReport written to {sp}")
+-    print(f"ours JSON written to {out_dir}")
++    print(f"\nours JSON written to {out_dir}")
+ 
+     if diag_fh is not None:
+         diag_fh.close()
+@@ -650,6 +677,13 @@ def main():
+           f"(preset={args.preset}, complete={manifest['complete']}, "
+           f"{manifest['ours_count']}/{total}, arm={manifest['inference_arm']})")
+ 
++    # The aggregate report is written after the manifest and before the two stops below, and it
++    # records the manifest's arm and completeness, so a report from a corpus this run then
++    # declares not safe to measure says so itself (H-7.14-21).
++    sp = _write_report(_REPO_ROOT / "tools" / "reports", args.preset, timestamp, _get_git_hash(),
++                       compared_n, total, total_chord, total_agree, agree_sum, out_dir, manifest)
++    print(f"Report written to {sp}")
++
+     # ── OI-307: the arm the invocation asked for and the arm the files report must agree ──
+     # This cannot fire on a normal run; it fires when the directory holds output from more
+     # than one pipeline, or when the flag and the output disagree. Both are states in which
+diff --git a/tools/tests/test_metric_scripts.py b/tools/tests/test_metric_scripts.py
+index 6fe813fca9..fb05aad2b6 100644
+--- a/tools/tests/test_metric_scripts.py
++++ b/tools/tests/test_metric_scripts.py
+@@ -4,8 +4,11 @@ test_metric_scripts.py — pins the de-facto metric definitions implemented by t
+ three Python comparison scripts the whole project is judged by:
+ 
+   * tools/compare_analyses.py   — align_regions / align_dcml_regions (the
+-                                  lenient-OR time-overlap comparator everything
+-                                  reuses), classify(), three_way_classify().
++                                  lenient-OR time-overlap comparator the region-count
++                                  scripts reuse; the duration grid the hard stop
++                                  grades on, compare_rn.grid_score_regions, does not:
++                                  it unions the boundaries and applies no overlap
++                                  threshold), classify(), three_way_classify().
+   * tools/characterise_bir_false.py — the BIR=false residual classifier
+                                   (chord_disagree ∧ ¬bassIsRoot ∧
+                                   music21_dcml_agree) and the delta convention.
+@@ -33,6 +36,7 @@ from __future__ import annotations
+ 
+ import io
+ import json
++import re
+ import shutil
+ import tempfile
+ import unittest
+@@ -640,7 +644,8 @@ class TestCorpusManifestValidation(unittest.TestCase):
+ # ════════════════════════════════════════════════════════════════════════════
+ # 11.  Stage 2.4 V4 — --preset Default (live product out-of-box config).
+ #      Pins the accepted preset list so the new "Default" contract can't silently
+-#      regress; the C++ side (batch_analyze.cpp applyPreset) must stay in sync.
++#      regress, and compares it with the names the C++ side (batch_analyze.cpp
++#      applyPreset, modepriorpresets.cpp) accepts.
+ # ════════════════════════════════════════════════════════════════════════════
+ 
+ class TestPresetChoices(unittest.TestCase):
+@@ -653,6 +658,26 @@ class TestPresetChoices(unittest.TestCase):
+         # Stage 2.4 V4: the live product's out-of-box config is a measurable preset.
+         self.assertIn("Default", rbp.PRESET_CHOICES)
+ 
++    def test_python_list_equals_the_names_the_cpp_accepts(self):
++        # The C++ side: batch_analyze.cpp applyPreset() accepts "Default" and every
++        # ModePriorPreset name modePriorPresets() returns (modepriorpresets.cpp). Both are
++        # read from the source here, so a preset renamed or added on either side fails.
++        repo = _TOOLS_DIR.parent
++        presets_cpp = (repo / "src" / "composing" / "analysis" / "key"
++                       / "modepriorpresets.cpp").read_text(encoding="utf-8")
++        body = presets_cpp.split("std::vector<ModePriorPreset> modePriorPresets()", 1)[1]
++        body = body.split("ModePriorPreset modePriorAppDefaults()", 1)[0]
++        names = set(re.findall(r'\w+\.name\s*=\s*"([^"]+)"\s*;', body))
++        returned = re.search(r"return\s*\{([^}]*)\}\s*;", body)
++        self.assertIsNotNone(returned, "could not parse modePriorPresets()' return list")
++        self.assertEqual(len(names), len([v for v in returned.group(1).split(",") if v.strip()]),
++                         "a preset named in modePriorPresets() is not returned, or the reverse")
++        batch_cpp = (_TOOLS_DIR / "batch_analyze.cpp").read_text(encoding="utf-8")
++        apply_body = batch_cpp.split("static bool applyPreset(", 1)[1].split("\n}\n", 1)[0]
++        names |= set(re.findall(r'name\s*==\s*"([^"]+)"', apply_body))
++        self.assertIn("Default", names)
++        self.assertEqual(sorted(rbp.PRESET_CHOICES), sorted(names))
++
+ 
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)
+diff --git a/tools/tests/test_run_bach_preset_report.py b/tools/tests/test_run_bach_preset_report.py
+new file mode 100644
+index 0000000000..e302ad8d10
+--- /dev/null
++++ b/tools/tests/test_run_bach_preset_report.py
+@@ -0,0 +1,89 @@
++#!/usr/bin/env python3
++"""
++test_run_bach_preset_report.py — tools/run_bach_preset.py (fix plan run 6, piece K7):
++
++  1. the aggregate report records the manifest's inference arm and completeness verdict, the
++     verdicts the run's two stops act on (pass 2's H-7.14-21);
++  2. a score whose head cannot be read for the music21 version is named on stderr, not passed over
++     in silence (H-7.14-18);
++  3. --fullspine-no-override without --dump-fullspine is a usage error (H-7.14-24), raised while
++     parsing, before any work.
++
++No executable is run and no corpus is read: the report is written into a temporary folder from
++made-up figures, and the usage error comes from argument parsing.
++
++Run:
++    cd C:\\s\\MS && python -m unittest tools.tests.test_run_bach_preset_report -v
++"""
++from __future__ import annotations
++
++import contextlib
++import io
++import json
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++from unittest import mock
++
++_TOOLS_DIR = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(_TOOLS_DIR))
++
++import run_bach_preset as rbp                 # noqa: E402
++
++
++class TheReportCarriesTheStopsVerdicts(unittest.TestCase):
++    def test_arm_and_completeness_are_in_the_report(self):
++        manifest = {"complete": False, "inference_arm": "mixed",
++                    "inference_arm_requested": "joint", "inference_arm_observed": "mixed"}
++        with tempfile.TemporaryDirectory() as td:
++            sp = rbp._write_report(Path(td), "Baroque", "20261222_000000", "abc1234",
++                                   3, 4, 100, 80, 2.4, Path(td) / "out", manifest)
++            rep = json.loads(Path(sp).read_text(encoding="utf-8"))
++        self.assertEqual(Path(sp).name, "bach_baroque_20261222_000000.json")
++        self.assertIs(rep["corpus_complete"], False)
++        self.assertEqual(rep["inference_arm"], "mixed")
++        self.assertEqual(rep["inference_arm_requested"], "joint")
++        self.assertEqual(rep["inference_arm_observed"], "mixed")
++        self.assertEqual(rep["aggregate"]["chord_identity_pct"], 80.0)
++        self.assertEqual(rep["aggregate"]["mean_per_chorale_pct"], 80.0)
++        self.assertEqual((rep["chorales_compared"], rep["chorales_total"]), (3, 4))
++
++
++class AnUnreadableScoreIsNamed(unittest.TestCase):
++    def test_unreadable_head_is_reported(self):
++        with tempfile.TemporaryDirectory() as td:
++            d = Path(td)
++            (d / "a.xml").write_text("x", encoding="utf-8")
++            (d / "b.xml").write_text("<software>music21 v.9.9.1</software>", encoding="utf-8")
++            real = Path.read_text
++
++            def flaky(self, *a, **k):
++                if self.name == "a.xml":
++                    raise OSError("made-up read failure")
++                return real(self, *a, **k)
++
++            err = io.StringIO()
++            with mock.patch.object(Path, "read_text", flaky), contextlib.redirect_stderr(err):
++                version = rbp._detect_music21_version(d)
++        self.assertEqual(version, "9.9.1")
++        self.assertIn("a.xml", err.getvalue())
++        self.assertIn("made-up read failure", err.getvalue())
++
++
++class FullspineNoOverrideNeedsTheDump(unittest.TestCase):
++    def test_alone_is_a_usage_error(self):
++        with tempfile.TemporaryDirectory() as td:
++            argv = ["run_bach_preset.py", "--corpus-dir", td, "--output-dir", td,
++                    "--skip-cpp", "--fullspine-no-override"]
++            err = io.StringIO()
++            with mock.patch.object(sys, "argv", argv), contextlib.redirect_stderr(err), \
++                    contextlib.redirect_stdout(io.StringIO()), \
++                    self.assertRaises(SystemExit) as cm:
++                rbp.main()
++        self.assertEqual(cm.exception.code, 2)
++        self.assertIn("--fullspine-no-override is used only with --dump-fullspine", err.getvalue())
++
++
++if __name__ == "__main__":
++    unittest.main()

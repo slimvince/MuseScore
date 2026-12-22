@@ -1,0 +1,98 @@
+tools/a8_rebaseline_measure.py:183:        gtc, gmaj = crn._dcml_key_tonic(getattr(dcml_r, "global_key", None))
+tools/a8_rebaseline_measure.py:185:            key_verdict = "keyfail"          # our key abstained (unparseable / unknown mode)
+tools/a8_rebaseline_measure.py:187:            key_verdict = "dcml_keyfail"     # dcml global_key unparseable (rare)
+tools/a8_rebaseline_measure.py:189:            key_verdict = "agree"
+tools/a8_rebaseline_measure.py:191:            key_verdict = "disagree"
+tools/a8_rebaseline_measure.py:218:            "key_verdict": key_verdict,
+tools/a8_rebaseline_measure.py:349:        "b_key_agree": 0, "b_key_dis": 0, "b_key_fail": 0, "b_dcml_keyfail": 0,
+tools/a8_rebaseline_measure.py:470:            kv = c["key_verdict"]
+tools/a8_rebaseline_measure.py:472:                agg["b_key_agree"] += w
+tools/a8_rebaseline_measure.py:500:                if c["key_verdict"] == "disagree":
+tools/a8_rebaseline_measure.py:619:            f"bucket={c['bucket']} key={c['key_verdict']} cls={c['cls']} 3way={c['three_way']}")
+tools/c1_reliability.py:216:            kv = c["key_verdict"]
+tools/calibration_fit.py:100:            kv = cell["key_verdict"]
+tools/cc_e0_fullspine_measure.py:372:        L.append(f"    {tag:7s} key_disagree {s.key_disagree}  (S1 eq-global {s.kd_eq_global} / "
+tools/cc_eg2_probe.py:126:        gtc, gmaj = crn._dcml_key_tonic(getattr(dcml_r, "global_key", None))
+tools/cc_eg2_probe.py:128:            key_verdict = "keyfail"
+tools/cc_eg2_probe.py:130:            key_verdict = "dcml_keyfail"
+tools/cc_eg2_probe.py:132:            key_verdict = "agree"
+tools/cc_eg2_probe.py:134:            key_verdict = "disagree"
+tools/cc_eg2_probe.py:152:            "key_verdict": key_verdict, "rbucket": rbucket, "cls": cls,
+tools/cc_eg2_probe.py:238:                if c["key_verdict"] == "agree":
+tools/cc_eg2_probe.py:240:                elif c["key_verdict"] == "keyfail":
+tools/cc_eg2_probe.py:277:        if cell["key_verdict"] == "agree":
+tools/cc_eg2_probe.py:279:        elif cell["key_verdict"] == "keyfail":
+tools/cc_eg2_probe.py:301:    gtc, gmaj = crn._dcml_key_tonic(getattr(dcml_r, "global_key", None))
+tools/cc_eg2_probe.py:303:        key_verdict = "keyfail"
+tools/cc_eg2_probe.py:305:        key_verdict = "dcml_keyfail"
+tools/cc_eg2_probe.py:307:        key_verdict = "agree"
+tools/cc_eg2_probe.py:309:        key_verdict = "disagree"
+tools/cc_eg2_probe.py:322:            "key_verdict": key_verdict, "rbucket": rbucket, "cls": cls}
+tools/cc_layer3_keymode_baseline.py:145:        gtc, gmaj = C._dcml_key_tonic(getattr(dr, 'global_key', None))
+tools/cc_layer3_keymode_baseline.py:426:        gtc, gmaj = C._dcml_key_tonic(getattr(dr, 'global_key', None))
+tools/cc_layer3_keymode_baseline.py:502:        gtc, gmaj = C._dcml_key_tonic(getattr(dr, 'global_key', None))
+tools/cc_layer3_keymode_baseline.py:808:            gtc, gmaj = C._dcml_key_tonic(getattr(dr, 'global_key', None))
+tools/cc_layer3_keymode_baseline.py:1357:            gtc, gmaj = C._dcml_key_tonic(getattr(dr, 'global_key', None))
+tools/cc_layer3_sweep_grade.py:63:            gtc, gmaj = C._dcml_key_tonic(getattr(dr, 'global_key', None))
+tools/classify_key_disagreement.py:22:  * dcml_parser.find_wir_file / parse_rntxt_file         (WiR reference; carries global_key + local_key)
+tools/classify_key_disagreement.py:40:A run is failing iff K != G at pitch-class identity (== a8 key_verdict 'disagree'),
+tools/classify_key_disagreement.py:241:    local key, the pcs, and the a8 key_verdict per SCORED cell. Reuses the exact a8
+tools/classify_key_disagreement.py:243:    crn._our_key_tonic/_dcml_key_tonic) so the scored set and key_verdict reconcile
+tools/classify_key_disagreement.py:276:        # scored set and key_verdict reconciled with a8 (the contract stated in the header).
+tools/classify_key_disagreement.py:278:        g = crn._dcml_key_tonic(getattr(dcml_r, "global_key", None))
+tools/classify_key_disagreement.py:303:            "g_key": getattr(dcml_r, "global_key", None),
+tools/classify_key_disagreement.py:433:            "local_eq_global": (l_ident == g_ident),
+tools/classify_key_disagreement.py:650:        "my_agree": verd.get("agree", 0), "a8_agree": a8_ref["b_key_agree"],
+tools/classify_key_disagreement.py:655:        "agree_ok": verd.get("agree", 0) == a8_ref["b_key_agree"],
+tools/classify_key_disagreement.py:723:        "our_key_relationship_to_global_key": {k: {"dur": v, "share_of_failing_pct": share(v)}
+tools/classify_key_disagreement.py:750:        ref[p] = {"b_key_agree": a["b_key_agree"], "b_key_dis": a["b_key_dis"],
+tools/compare_l6_oracle.py:270:        resolved = _resolve_dcml_key(r.local_key, r.global_key, convention=CONVENTION_DCML)
+tools/compare_rn.py:426:def key_disagree_subtag(ours_region, dcml_region) -> str:
+tools/compare_rn.py:428:      'eq_global' — our tonic+mode == DCML *global* key (S1: tonicization
+tools/compare_rn.py:440:    gtc, gmaj = _dcml_key_tonic(getattr(dcml_region, 'global_key', None))
+tools/compare_rn.py:442:        return 'eq_global'
+tools/compare_rn.py:556:    # split is *within* key_disagree (kd_eq_global + kd_ne_global == key_disagree);
+tools/compare_rn.py:558:    kd_eq_global:     int = 0           # S1: our key == DCML global (≠local)
+tools/compare_rn.py:583:        self.kd_eq_global  += other.kd_eq_global
+tools/compare_rn.py:626:            tag = key_disagree_subtag(ours_r, dr)
+tools/compare_rn.py:627:            if tag == "eq_global":
+tools/compare_rn.py:628:                stats.kd_eq_global += 1
+tools/compare_rn.py:974:    s1 = stats.kd_eq_global
+tools/dcml_parser.py:45:    global_key: str
+tools/dcml_parser.py:316:                    global_key=globalkey,
+tools/dcml_parser.py:544:    global_key = 'C'
+tools/dcml_parser.py:545:    current_key = global_key
+tools/dcml_parser.py:593:                # Update global_key from first key seen (approximate)
+tools/dcml_parser.py:594:                if global_key == 'C' and not regions:
+tools/dcml_parser.py:595:                    global_key = current_key
+tools/dcml_parser.py:618:                global_key=global_key,
+tools/dcml_parser.py:746:    """Return a copy of DcmlRegion transposed up by `offset` semitones: root_pc + global_key
+tools/dcml_parser.py:755:        global_key=_transpose_key_string(r.global_key, offset),
+tools/joint_estimator/adoption_measure_b.py:200:            gt, gmaj = crn._dcml_key_tonic(getattr(wir[di], "global_key", None))
+tools/joint_estimator/probe_run.py:124:        agg["key_" + c["key_verdict"]] += w
+tools/measure_joint_probe.py:184:    # grades our region key vs dcml_r.global_key). Parsed once with the ratified substrate.
+tools/measure_joint_probe.py:185:    gt_key = crn._dcml_key_tonic(wir_regions[0].global_key) if wir_regions else (None, None)
+tools/mode_grading_adjudication_probe.py:195:            "dcml_global": dcml_r.global_key,
+tools/mode_grading_adjudication_probe.py:318:            ("home.agree", f["home"]["baseline"]["agree_dur"], cagg["b_key_agree"]),
+tools/music21_batch.py:208:        global_key = score.analyze("key")
+tools/music21_batch.py:209:        key_confidence = float(getattr(global_key, "correlationCoefficient", 0.0))
+tools/music21_batch.py:211:        global_key = None
+tools/music21_batch.py:220:            "detectedKey":    _key_to_str(global_key),
+tools/music21_batch.py:240:        if global_key is not None:
+tools/music21_batch.py:242:                rn = roman.romanNumeralFromChord(elem, global_key)
+tools/music21_batch.py:264:            "key":            _key_to_str(global_key),
+tools/music21_batch.py:265:            "keyGlobal":      _key_to_str(global_key),
+tools/music21_batch.py:276:        "detectedKey":   _key_to_str(global_key),
+tools/robust_stop_diff.py:130:    home = (100.0 * a["b_key_agree"] / scored) if scored else 0.0
+tools/robust_stop_diff.py:155:    return p.get("key_agree_pct"), p.get("key_agree_pct_local")
+tools/robust_stop_restamp.py:121:        "key_agree_pct": pct(a["b_key_agree"]),
+tools/robust_stop_restamp.py:216:            "key_home": {p: preset_block(summary, p)["key_agree_pct"] for p in PRESETS},
+tools/robust_stop_restamp.py:233:            "key_home": {p: old["presets"][p]["key_agree_pct"] for p in PRESETS},
+tools/robust_stop_restamp.py:257:              f"key(home) {b['key_agree_pct']:.4f}  key(local) {b['key_agree_pct_local']:.4f}  "
+tools/stage5_fit_driver.py:292:    kd = agg["b_key_agree"] + agg["b_key_dis"]
+tools/stage5_fit_driver.py:293:    key = 100 * agg["b_key_agree"] / kd if kd else 0.0
+tools/wir_placement_check.py:98:            "b_key_agree", "b_key_dis", "b_key_fail", "b_dcml_keyfail",
+tools/wir_placement_check.py:149:        s[{"agree": "b_key_agree", "disagree": "b_key_dis", "keyfail": "b_key_fail"}
+tools/wir_placement_check.py:150:          .get(c["key_verdict"], "b_dcml_keyfail")] += w
+tools/wir_placement_check.py:163:            if c["key_verdict"] == "disagree":
+tools/wir_placement_check.py:1037:        ("key agreement, home %", lambda t: pct(t["b_key_agree"], t["scored_dur"])),

@@ -1,0 +1,17 @@
+C:/s/MS/records/cc/reports/run4_wir/checks_R2/wir_placement_checks.json dict ['written_at', 'role', 'inputs', 'sides', 'replica', 'check1', 'check2', 'check4', 'check3', 'table', 'left_out_durations', 'figures_moving', 'fingerprints', 'held', 'judged', 'every_judged_check_held']
+    written_at 2026-12-22T12:22:59+01:00
+    role placement
+    inputs ['role', 'before_tools_dir', 'after_tools_dir', 'corpus_root', 'wir_dir', 'before_a8', 'after_a8', 'before_dump', 'after_dump', 'before_hashes', 'after_hashes', 'run2_ticks_after', 'out_dir', 'seed', 'draws']
+    sides ['before', 'after']
+    replica ['baroque', 'jazz', 'default']
+    check1 ['files', 'differing']
+    check2 ['moved', 'by_cause', 'pieces_by_cause', 'problems', 'moved_labels', 'roots_changed', 'against_run2', 'left_out_after', 'unfolded_after']
+    check4 ['baroque', 'jazz', 'default']
+    check3 ['music21', 'stems_differing', 'outside_expected', 'root_test']
+    table ['baroque', 'jazz', 'default']
+    left_out_durations ['baroque', 'jazz', 'default']
+    figures_moving ['baroque', 'jazz', 'default']
+    fingerprints ['scores', 'analyses', 'sides', 'scores_fingerprint', 'analyses_fingerprint']
+    held ['replica', '1', '2', '4', '3']
+    judged list 5 1
+    every_judged_check_held True

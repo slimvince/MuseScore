@@ -1,0 +1,730 @@
+ABC/  (1021 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  LICENSE
+  MS3/  (72 files)
+  README.md
+  chords/  (140 files)
+  harmonies/  (140 files)
+  measures/  (140 files)
+  metadata.tsv
+  notes/  (140 files)
+  pdf/  (2 files)
+  renaming_v2.txt
+  reviewed/  (206 files)
+  unfolded_harmonies/  (140 files)
+bach_chorales/  (2202 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .zenodo.json
+  MS3/  (361 files)
+  README.md
+  measures/  (722 files)
+  metadata.tsv
+  notes/  (722 files)
+  reviewed/  (361 files)
+bach_en_fr_suites/  (1034 files)
+  .git/  (28 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (89 files)
+  README.md
+  chords/  (178 files)
+  harmonies/  (178 files)
+  measures/  (178 files)
+  metadata.tsv
+  notes/  (178 files)
+  pdf/  (18 files)
+  reviewed/  (178 files)
+bach_solo/  (791 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (68 files)
+  PDF/  (3 files)
+  README.md
+  chords/  (136 files)
+  harmonies/  (136 files)
+  measures/  (136 files)
+  metadata.tsv
+  notes/  (136 files)
+  reviewed/  (136 files)
+  utils/  (1 files)
+bartok_bagatelles/  (207 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (14 files)
+  README.md
+  chords/  (28 files)
+  harmonies/  (28 files)
+  measures/  (28 files)
+  metadata.tsv
+  notes/  (28 files)
+  pdf/  (14 files)
+  reviewed/  (28 files)
+beethoven_piano_sonatas/  (1041 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  Korrekturen Beethoven.txt
+  LICENSE
+  MS3/  (91 files)
+  README.md
+  chords/  (182 files)
+  harmonies/  (129 files)
+  measures/  (183 files)
+  metadata.tsv
+  metadata.tsv.bak
+  notes/  (183 files)
+  pdf/  (23 files)
+  reviewed/  (208 files)
+bwv103.6_dcml.xml
+bwv283_dcml.xml
+bwv293_dcml.xml
+bwv310_dcml.xml
+bwv319_dcml.xml
+c_schumann_lieder/  (174 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (12 files)
+  README.md
+  chords/  (24 files)
+  harmonies/  (24 files)
+  measures/  (24 files)
+  metadata.tsv
+  notes/  (24 files)
+  pdf/  (2 files)
+  reviewed/  (25 files)
+chopin_mazurkas/  (756 files)
+  .git/  (28 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  LICENSE
+  MS3/  (56 files)
+  README.md
+  chords/  (112 files)
+  harmonies/  (110 files)
+  measures/  (112 files)
+  metadata.tsv
+  notes/  (112 files)
+  original_annotations/  (58 files)
+  pdf/  (18 files)
+  reviewed/  (141 files)
+corelli/  (1782 files)
+  .git/  (29 files)
+  .github/  (3 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  LICENSE
+  MS3/  (149 files)
+  README.md
+  chords/  (298 files)
+  harmonies/  (298 files)
+  measures/  (298 files)
+  metadata.tsv
+  notes/  (298 files)
+  pdf/  (3 files)
+  reviewed/  (398 files)
+couperin_clavecin/  (139 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  MS3/  (9 files)
+  README.md
+  chords/  (18 files)
+  harmonies/  (18 files)
+  measures/  (18 files)
+  metadata.tsv
+  notes/  (18 files)
+  pdf/  (2 files)
+  reviewed/  (18 files)
+couperin_concerts/  (1022 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (91 files)
+  README.md
+  chords/  (182 files)
+  harmonies/  (168 files)
+  measures/  (182 files)
+  metadata.tsv
+  notes/  (182 files)
+  pdf/  (2 files)
+  renaming_annotated_files.txt
+  reviewed/  (175 files)
+cpe_bach_keyboard/  (821 files)
+  .git/  (28 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (66 files)
+  README.md
+  chords/  (132 files)
+  harmonies/  (132 files)
+  measures/  (132 files)
+  metadata.tsv
+  mxl/  (22 files)
+  notes/  (132 files)
+  pdf/  (35 files)
+  reviewed/  (133 files)
+debussy_suite_bergamasque/  (95 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  LICENSE
+  MS3/  (4 files)
+  README.md
+  chords/  (8 files)
+  harmonies/  (8 files)
+  measures/  (8 files)
+  metadata.tsv
+  notes/  (8 files)
+  pdf/  (2 files)
+  reviewed/  (10 files)
+  unfolded_harmonies/  (8 files)
+dvorak_silhouettes/  (183 files)
+  .git/  (28 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  LICENSE
+  MS3/  (12 files)
+  README.md
+  chords/  (24 files)
+  corrections.md
+  harmonies/  (24 files)
+  measures/  (24 files)
+  metadata.tsv
+  notes/  (24 files)
+  pdf/  (1 files)
+  reviewed/  (36 files)
+frescobaldi_fiori_musicali/  (562 files)
+  .git/  (29 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (47 files)
+  README.md
+  chords/  (94 files)
+  harmonies/  (95 files)
+  measures/  (94 files)
+  metadata.tsv
+  notes/  (94 files)
+  pdf/  (4 files)
+  reviewed/  (96 files)
+grieg_lyric_pieces/  (892 files)
+  .git/  (28 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  LICENSE
+  MS3/  (67 files)
+  README.md
+  chords/  (132 files)
+  corrected_annotation_textfiles/  (71 files)
+  harmonies/  (132 files)
+  measures/  (132 files)
+  metadata.tsv
+  notes/  (132 files)
+  pdf/  (11 files)
+  reviewed/  (178 files)
+handel_keyboard/  (105 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  MS3/  (6 files)
+  README.md
+  chords/  (12 files)
+  harmonies/  (12 files)
+  measures/  (12 files)
+  metadata.tsv
+  notes/  (12 files)
+  pdf/  (1 files)
+  reviewed/  (12 files)
+jc_bach_sonatas/  (360 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (29 files)
+  README.md
+  chords/  (58 files)
+  harmonies/  (58 files)
+  measures/  (58 files)
+  metadata.tsv
+  notes/  (58 files)
+  pdf/  (2 files)
+  reviewed/  (58 files)
+kleine_geistliche_konzerte/  (717 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (56 files)
+  README.md
+  chords/  (112 files)
+  form_labels/  (4 files)
+  harmonies/  (110 files)
+  measures/  (112 files)
+  metadata.tsv
+  notes/  (112 files)
+  pdf/  (56 files)
+  reviewed/  (116 files)
+kozeluh_sonatas/  (592 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (49 files)
+  README.md
+  chords/  (98 files)
+  harmonies/  (98 files)
+  measures/  (98 files)
+  metadata.tsv
+  notes/  (98 files)
+  pdf/  (13 files)
+  reviewed/  (99 files)
+liszt_pelerinage/  (268 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  LICENSE
+  MS3/  (19 files)
+  README.md
+  chords/  (38 files)
+  harmonies/  (38 files)
+  measures/  (38 files)
+  metadata.tsv
+  notes/  (38 files)
+  pdf/  (3 files)
+  reviewed/  (55 files)
+mahler_kindertotenlieder/  (96 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (5 files)
+  README.md
+  chords/  (11 files)
+  harmonies/  (10 files)
+  measures/  (10 files)
+  metadata.tsv
+  notes/  (10 files)
+  pdf/  (1 files)
+  reviewed/  (10 files)
+medtner_tales/  (315 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  LICENSE
+  MS3/  (19 files)
+  README.md
+  annotation_textfiles/  (41 files)
+  chords/  (38 files)
+  git
+  harmonies/  (38 files)
+  measures/  (38 files)
+  metadata.tsv
+  notes/  (38 files)
+  pdf/  (8 files)
+  reviewed/  (55 files)
+mendelssohn_quartets/  (309 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (24 files)
+  README.md
+  chords/  (48 files)
+  harmonies/  (48 files)
+  measures/  (48 files)
+  metadata.tsv
+  notes/  (48 files)
+  pdf/  (6 files)
+  reviewed/  (48 files)
+monteverdi_madrigals/  (264 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  MS3/  (19 files)
+  README.md
+  chords/  (38 files)
+  coppini_titles.md
+  harmonies/  (38 files)
+  measures/  (38 files)
+  metadata.tsv
+  notes/  (38 files)
+  pdf/  (7 files)
+  renaming.md
+  reviewed/  (46 files)
+mozart_piano_sonatas/  (782 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  LICENSE
+  MS3/  (59 files)
+  README.md
+  chords/  (108 files)
+  docs/  (10 files)
+  harmonies/  (108 files)
+  measures/  (108 files)
+  metadata.tsv
+  notes/  (108 files)
+  pdf/  (2 files)
+  reviewed/  (131 files)
+  unfolded_harmonies/  (108 files)
+pergolesi_stabat_mater/  (152 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (12 files)
+  README.md
+  chords/  (24 files)
+  harmonies/  (14 files)
+  measures/  (24 files)
+  metadata.tsv
+  notes/  (24 files)
+  pdf/  (1 files)
+  reviewed/  (14 files)
+peri_euridice/  (107 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (6 files)
+  README.md
+  chords/  (12 files)
+  harmonies/  (12 files)
+  measures/  (12 files)
+  metadata.tsv
+  notes/  (12 files)
+  pdf/  (2 files)
+  reviewed/  (12 files)
+pleyel_quartets/  (109 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (6 files)
+  README.md
+  chords/  (12 files)
+  harmonies/  (12 files)
+  measures/  (12 files)
+  metadata.tsv
+  notes/  (12 files)
+  pdf/  (4 files)
+  reviewed/  (12 files)
+poulenc_mouvements_perpetuels/  (75 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (3 files)
+  README.md
+  chords/  (6 files)
+  harmonies/  (6 files)
+  measures/  (6 files)
+  metadata.tsv
+  notes/  (6 files)
+  pdf/  (3 files)
+  reviewed/  (6 files)
+rachmaninoff_piano/  (283 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (22 files)
+  PDF/  (1 files)
+  README.md
+  chords/  (45 files)
+  harmonies/  (44 files)
+  measures/  (44 files)
+  metadata.tsv
+  notes/  (44 files)
+  reviewed/  (44 files)
+ravel_piano/  (88 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (5 files)
+  PDF/  (2 files)
+  README.md
+  chords/  (10 files)
+  harmonies/  (6 files)
+  measures/  (10 files)
+  metadata.tsv
+  notes/  (10 files)
+  reviewed/  (6 files)
+scarlatti_sonatas/  (913 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (69 files)
+  README.md
+  chords/  (138 files)
+  harmonies/  (138 files)
+  measures/  (138 files)
+  metadata.tsv
+  notes/  (138 files)
+  original_annotations/  (70 files)
+  reviewed/  (183 files)
+schubert_winterreise/  (478 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (24 files)
+  README.md
+  chords/  (48 files)
+  harmonies/  (73 files)
+  labels/  (99 files)
+  measures/  (73 files)
+  metadata.tsv
+  notes/  (73 files)
+  pdf/  (1 files)
+  reviewed/  (48 files)
+schulhoff_suite_dansante_en_jazz/  (106 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (6 files)
+  README.md
+  chords/  (12 files)
+  harmonies/  (12 files)
+  measures/  (12 files)
+  metadata.tsv
+  notes/  (12 files)
+  pdf/  (1 files)
+  reviewed/  (12 files)
+schumann_kinderszenen/  (190 files)
+  .git/  (28 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  Korrektur Schumann Kinderszenen Notizen.txt
+  LICENSE
+  MS3/  (13 files)
+  README.md
+  chords/  (26 files)
+  harmonies/  (26 files)
+  measures/  (26 files)
+  metadata.tsv
+  notes/  (26 files)
+  pdf/  (1 files)
+  reviewed/  (34 files)
+schumann_liederkreis/  (172 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (12 files)
+  README.md
+  chords/  (24 files)
+  harmonies/  (24 files)
+  measures/  (24 files)
+  metadata.tsv
+  notes/  (24 files)
+  pdf/  (1 files)
+  reviewed/  (24 files)
+sweelinck_keyboard/  (51 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (1 files)
+  README.md
+  chords/  (2 files)
+  harmonies/  (2 files)
+  measures/  (2 files)
+  metadata.tsv
+  notes/  (2 files)
+  pdf/  (1 files)
+  reviewed/  (2 files)
+tchaikovsky_seasons/  (204 files)
+  .git/  (28 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  LICENSE
+  MS3/  (13 files)
+  README.md
+  chords/  (24 files)
+  harmonies/  (24 files)
+  measures/  (24 files)
+  metadata.tsv
+  notes/  (24 files)
+  pdf/  (1 files)
+  reviewed/  (33 files)
+  unfolded_harmonies/  (24 files)
+wagner_overtures/  (64 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (2 files)
+  README.md
+  chords/  (4 files)
+  harmonies/  (4 files)
+  measures/  (4 files)
+  metadata.tsv
+  notes/  (4 files)
+  pdf/  (3 files)
+  reviewed/  (4 files)
+wf_bach_sonatas/  (141 files)
+  .git/  (30 files)
+  .github/  (2 files)
+  .gitignore
+  .pre-commit-config.yaml
+  .zenodo.json
+  CITATION.cff
+  IGNORED_WARNINGS
+  MS3/  (9 files)
+  README.md
+  chords/  (18 files)
+  harmonies/  (18 files)
+  measures/  (18 files)
+  metadata.tsv
+  notes/  (18 files)
+  pdf/  (3 files)
+  reviewed/  (18 files)
+when_in_rome/  (5751 files)
+  .git/  (29 files)
+  .github/  (2 files)
+  .gitignore
+  Anthology/  (93 files)
+  Code/  (75 files)
+  Corpus/  (5243 files)
+  Lists/  (255 files)
+  README.md
+  Tests/  (50 files)
+  environment.yml
+  syntax.md

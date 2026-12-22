@@ -1,0 +1,58 @@
+id,verdict,patch,note
+F-7.6-1,waits,,"Waits on L3 publishing principal value masses (portion 3 group B, S32-S36): the tables bin squashed margins/sigmoids/composites because no mass is published. The 0.0-fill half (M-S17) is fixed in K4-2 (an absent field is a DumpError; no figure moved: every dump region carries the fields)."
+F-7.6-2,held,,Fix lies outside K4's files: the key-margin dump is made by tools/batch_analyze.cpp --dump-region-keymargin on the legacy analyzeScore path (never changed in this run; K5-run7) and the joint arm publishes no key margin (L3 masses). K4-2 makes the corpus guard demand the joint arm; counting the cells the start-tick join drops is D2's C5 (N).
+F-7.6-5,fixed,K4-4,"c1 publishes M-S55 (d)'s direction (mean confidence less agreement share), zero labeled neither; calibration_fit's signed_gap_pre becomes direction_pre. Moves the sign of 12 c1 table figures and 8 map values (K4-4_figures.md); labels unchanged."
+F-7.6-7,waits,,"Waits on L3's phrase reading (portion 3 group B, M-S47 to M-S49; K6's brief: the third matcher is reported, not edited). K4-7 fixes only the target set (H-7.6-53)."
+F-7.6-8,waits,,"Waits on group 3: test pieces declared before the fit (M-S19 (b), M-S59 (a)) need the split registry re-made, a committed output."
+F-7.7-1,waits,,Waits on group 3: the split registry re-made by work after same-music identification by content is established (M-S19 (c)); stage5_split_registry.json is committed (06:29 Q4 (b)).
+F-7.7-2,waits,,"Waits on group 3: the Platt/isotonic choice needs development pieces (M-S19 (b)), which the committed registry lacks."
+F-7.7-3,waits,,"Waits on group 3: the capacity budget is declared against fit pieces and works before the re-fit (#20, M-S19 (e)), and the floors' establishment is a re-fit event. K4-2 records n_pieces_fit / n_pieces_held_out beside the cell counts in each map."
+F-7.11-11,waits,,Waits on group 3: the conformal-vs-map choice needs development pieces (M-S19 (b)).
+F-7.14-12,waits,,Waits on group 3: tools/score_census_registry.json is a committed record and the cross-source same-music identification is group 3's (M-S19 (c)).
+F-7.15-1,waits,,Waits on group 3: the split by work with content identification re-makes the committed registry (compute_split's output).
+F-7.15-2,waits,,Waits on group 3: development pieces for fit and audit choices (M-S19 (b)) need the re-made registry.
+F-7.15-3,held,,"The fit driver's feasibility test is the gate's hard stop applied per evaluation; giving it intervals or a paired comparison is the hard stop's form, N's D3 (M-S18, M-S21), measured in this run and decided by the user."
+F-7.18-11,fixed,K4-5,"dominates_current is exact over C in [0,1] (baseBar>=1 and baseBar+confidenceScale>=2) and reads no piece; the cascade path (later fires depend on earlier ones) is enumerated in its docstring as the remaining false-negative path. theta_fit's report on the current substrate is identical (the chosen candidates did not move)."
+F-7.S-21,waits,,Waits on group 3: the held-out split by work with content identification (overlaps F-7.S-25).
+F-7.S-22,waits,,"Waits on B-alt alternatives (the acceptable whole-label share, M-S20 (a)) and group 3's development pieces; the anchor search_direct.py:382-384 is outside the run's files."
+F-7.S-56,waits,,Waits on group 3: test pieces declared (M-S51 (a)); the dev beds are the only graded pieces today.
+H-7.11-2,fixed,K4-2,"conformal_check's docstring and TARGETS comment call the levels retained-correctness targets, not coverages (coverage = test_retained_frac, M-S57 (a), M-S17)."
+H-7.11-4,fixed,"K4-2, K4-3","One isotonic evaluator, calibration_fit.isotonic_map_fn (refuses another map_type); conformal_check (K4-2) and theta_fit (K4-3) call it. Figures identical before/after."
+H-7.11-6,fixed,K4-2,MAP_TAU_GRID_STEPS = 1000 drives both the range and the step.
+H-7.11-9,fixed,K4-2,REPORT_DECIMALS = 4 for the four result roundings.
+H-7.11-11,fixed,K4-2,"The result JSON carries provenance: head and tree-clean at run, km/fs roots, registry sha256, per carrier the corpus commit, both dump fingerprints and both map sha256s. The default roots stay C:/tmp/c1 (the substrate's location), now recorded."
+H-7.11-12,fixed,K4-2,BANNER_WIDTH = 78 for both banner rules.
+H-7.12-2,fixed,K4-6,The printed truncation share is frac_gt_cap (above-threshold fan-out > the cap of 3); >2 is printed only beside it as a distribution point.
+H-7.12-3,fixed,K4-6,"HARMONIC_FUNCTION_RESULT_CAP = 3, held equal to harmonicfunctionlayer.cpp's `results.size() >= 3` by tools/tests/test_measure_fanout_cap.py (reads the C++)."
+H-7.12-4,held,,"The fix lies in tools/run_bach_preset.py (K7's file): the score-selection rule is typed inline in its main and in measure_joint_probe (K7's), so the one helper both should call belongs there. K4-6 removes measure_fanout's copy of the corpus-stamp read."
+H-7.12-5,fixed,K4-6,"The report stamps head_at_run (named so) and tree_clean_at_run, the batch_analyze path and sha256, and the scores' sha256; the misleading corpus_git_hash is dropped. The binary's build commit stays unknown (OI-391's open half)."
+H-7.12-6,fixed,K4-6,"The docstring names the report write (default tools/reports/fanout_measure.json, git-ignored)."
+H-7.15-3,fixed,K4-1,"Scratch ledger rows carry the real UTC start time and run_provenance (head, tree clean, batch_analyze sha256, scores sha256); the compact fit/audit/screen records carry _provenance."
+H-7.15-5,held,,"A by-reference fix needs the production values from their one source, the C++ registration (paramoverride/the constants' sites); batch_analyze publishes no registered defaults (C++, never changed in this run), and tools/param_manifest.json is another hand copy."
+H-7.15-6,fixed,K4-1,POST_SCORING_RULES = the loader's nine names in table order; tools/tests/test_stage5_fit_driver_guards.py reads ruleNameTable() and compares. stage5_2_2b_evidence.py (reads the list) no longer gets the four names the loader throws on.
+H-7.15-8,fixed,K4-1,"fixture mode writes its stem list through split_scores_file('fitting', scratch) (same file, same bytes)."
+H-7.15-18,waits,,"Waits on group 3: the capacity budget is justified against fit pieces and works (M-S19 (e)), which needs the work-level split."
+H-7.18-5,fixed,K4-3,SQUASH_K_FA = c1_reliability.SQUASH_K_CADENCE (by reference).
+H-7.18-8,held,,"The fix lies in the producer: the fullspine dump does not mark the slices a fire re-resolves (functionresolver.cpp / batch_analyze.cpp, never changed in this run). K4-3 declares the proxy and its uncounted path in theta_fit's docstring."
+H-7.18-9,held,,"Partly fixed in K4-3 (each dump's preset and analysisPath checked, refusing another preset's dump; files that fail to load counted; registry pieces without a dump counted and printed). The rest lies with the producer: a dump manifest (OI-129) and a stamp of --no-fine-grain-override (batch_analyze.cpp)."
+H-7.18-13,fixed,K4-3,"One loader (load_pieces) for F-B and F-A: one rule, one piece set, failures counted. Report identical before/after on the substrate (316 pieces, 253/63)."
+H-7.18-16,held,,"The one rule lives in forwardoverride.cpp (overrideBar); θ is not exposed to --param-override, so evaluating it by reference needs the C++ (the engage arc; never changed in this run)."
+H-7.18-20,fixed,K4-5,"Admissibility reads no piece (exact over C in [0,1]), so the held-out C values no longer decide the choice; test pins it."
+H-7.18-28,fixed,K4-3,"Each pooled (fires, corrections, harm) count carries a per-piece value beside it (count / pieces graded in the split) and n_pieces per split."
+H-7.18-31,fixed,K4-3,"Docstring: the stricter-only search is a limit of the dump, not a finding; the premise that no lower or mixed bar does better is stated unchecked (#18)."
+H-7.18-32,fixed,K4-3,"Docstring: no acceptance test is computed; the corrections-per-fire reference is withdrawn, so no stated check fails quietly."
+H-7.18-33,fixed,K4-3,Docstring: the ratio criterion is withdrawn because a stricter bar meets it by declining; acceptance is the engage arc's.
+H-7.6-35,fixed,K4-3,"theta_fit reads c1_reliability.SQUASH_K_CADENCE (one declared value, one place)."
+H-7.6-36,fixed,K4-2,"The squash comment now says k moves every binned figure (bin placement, violations between bins, ECE, direction; the L3 pre-map ECE too)."
+H-7.6-51,held,,Counting the annotation's cadence/phrase marks that have no time value (M-S48 (b)) is how an unplaceable label is counted: N's D2.
+H-7.6-53,fixed,K4-7,"The L1.5 targets are phrase ends only (}, }{, the backslash mark; M-S47 (b)). Moves c1's L1.5 table (direction: correctness can only fall); not measurable now: no dev-bed fullspine dumps exist under tools/corpus_l6_oracle/."
+H-7.6-54,fixed,K4-2,A dev-bed dump with unequal texture lists is named on stderr and listed in the report (l15_left_out_unequal_lists).
+H-7.6-57,fixed,K4-2,out_lines removed; emit is print.
+H-7.7-3,fixed,K4-2,"The L3 pre-map ECE's scale dependence on the declared k is stated in fit_row's comment and in each map (ece.pre_map_scale_note), and c1's comment no longer says only bin placement depends on k."
+H-7.7-5,fixed,K4-2,_corpus_git_hash raises ProvenanceError (no map is written) instead of returning '?'.
+H-7.7-6,fixed,K4-2,"collect_l3/collect_l4 run c1_reliability.iter_l3_pieces/iter_fs_pieces, the one per-piece loop; maps identical before/after."
+H-7.7-7,fixed,K4-2,Analysis and music21 load failures are counted and printed (stderr; c1's report records them per preset); the pieces stay left out as before.
+H-7.7-11,fixed,K4-2,"An absent l4Composite is a DumpError, never 0.0 (latent: every dump region carries it)."
+H-7.7-15,fixed,K4-2,"Each map's fit_substrate.provenance: head and tree clean at run, corpus commit, split registry sha256, km and fs dump fingerprints; plus fit/held-out piece counts."
+H-7.7-16,fixed,K4-2,"validate_corpus_dir(..., expect_arm=ARM_JOINT) in calibration_fit (and c1_reliability): a corpus of the other arm is refused (today's corpora are joint, so nothing moves)."
+H-7.7-17,held,,"Two halves outside K4: counting the cells the start-tick join drops is D2's C5 (left-out duration by cause, N); detecting a stale same-stem dump needs a dump manifest from the producer (OI-129, batch_analyze.cpp). K4-2 checks each dump's preset and analysisPath."

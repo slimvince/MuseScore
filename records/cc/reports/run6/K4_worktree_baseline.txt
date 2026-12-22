@@ -1,0 +1,20 @@
+K4 worktree baseline, at the landing f2a87b67e19bff8a4795b5654c365bb6e9a02bae (detached worktree
+C:\Users\vince\AppData\Local\Temp\claude\s\080889888503\scratchpad\wt-K4), PYTHONDONTWRITEBYTECODE=1, run from the worktree root.
+
+1. python -m unittest discover -s tools/tests -p "test_*.py"
+   Ran 256 tests; FAILED (errors=1, skipped=2)
+   - ERROR test_metric_scripts.TestCharacteriseBirFalse.test_main_validates_manifest_then_runs:
+     "CONTAMINATION: probe01.ours.json fingerprint differs from the Baroque manifest". Cause: the worktree
+     checkout (core.autocrlf=true) writes the fixture files of tools/tests/fixtures/bir_corpus/ with CRLF
+     (`git ls-files --eol`: i/lf w/crlf in the worktree; i/lf w/lf in the main tree), so the fingerprint of
+     the checked-out probe01.ours.json differs from the manifest's. A checkout artifact of the worktree, not
+     ignored data; to be proved by the session in the main tree.
+   - 2 skipped (the same two skips as the main tree's start line; not examined further).
+   Full output: C:\Users\vince\AppData\Local\Temp\claude\s\080889888503\scratchpad\K4\wt_base_tests.txt
+
+2. python -m unittest discover -s tools -p "test_dcml_parser.py"
+   Ran 4 tests; FAILED (errors=1)
+   - ERROR test_dcml_parser.DcmlParserTests.test_parse_abc_harmonies_resolves_relativeroot_applied_chords:
+     FileNotFoundError tools\dcml\corelli\harmonies\op01n08d.harmonies.tsv (tools/dcml/ is ignored data, absent
+     from the worktree). Proved by the session in the main tree.
+   Full output: C:\Users\vince\AppData\Local\Temp\claude\s\080889888503\scratchpad\K4\wt_base_dcml.txt

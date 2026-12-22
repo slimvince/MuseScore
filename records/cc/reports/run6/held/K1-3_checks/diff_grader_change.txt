@@ -1,0 +1,51 @@
+GRADER-CHANGE MODE: the duration rule (class-(b) root-disagree duration non-increase) was NOT applied, by the protocol "A GRADER-PLACEMENT CHANGE IS JUDGED BY ITS CHECKS, NOT BY THE DURATION RULE" (block (A) of docs/rules/gate_and_preset_policy.md): when the grading changes, the time graded changes with it, so the durations below are reported, not judged; the commit passes only on the protocol's five checks.
+=== baroque ===
+  runs: reference=3103 candidate=3101  (+2 / -4)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (—) SCORED DURATION: ref=8078400 cand=8078400 delta=+0    unscored: ref=40320 cand=40320 delta=+0
+  (a) REPORTED class-(b) root-disagree dur: ref=1009320 cand=1008120 delta=-1200  -> NOT JUDGED (grader change)
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5594%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 2 runs (class-b 2 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=7  dur=480 cls=b
+        bwv174.5@6000  our_root=7 -> dcml_root=6  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 4 runs (class-b 4 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=6  dur=480 cls=b
+        bwv174.5@5760  our_root=7 -> dcml_root=6  dur=480 cls=b
+        bwv2.6@3840  our_root=8 -> dcml_root=2  dur=480 cls=b
+        bwv248.35-3@16800  our_root=7 -> dcml_root=2  dur=480 cls=b
+=== jazz ===
+  runs: reference=3103 candidate=3101  (+2 / -4)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (—) SCORED DURATION: ref=8078400 cand=8078400 delta=+0    unscored: ref=40320 cand=40320 delta=+0
+  (a) REPORTED class-(b) root-disagree dur: ref=1009320 cand=1008120 delta=-1200  -> NOT JUDGED (grader change)
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5594%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 2 runs (class-b 2 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=7  dur=480 cls=b
+        bwv174.5@6000  our_root=7 -> dcml_root=6  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 4 runs (class-b 4 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=6  dur=480 cls=b
+        bwv174.5@5760  our_root=7 -> dcml_root=6  dur=480 cls=b
+        bwv2.6@3840  our_root=8 -> dcml_root=2  dur=480 cls=b
+        bwv248.35-3@16800  our_root=7 -> dcml_root=2  dur=480 cls=b
+=== default ===
+  runs: reference=3103 candidate=3101  (+2 / -4)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (—) SCORED DURATION: ref=8078400 cand=8078400 delta=+0    unscored: ref=40320 cand=40320 delta=+0
+  (a) REPORTED class-(b) root-disagree dur: ref=1009320 cand=1008120 delta=-1200  -> NOT JUDGED (grader change)
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5594%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 2 runs (class-b 2 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=7  dur=480 cls=b
+        bwv174.5@6000  our_root=7 -> dcml_root=6  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 4 runs (class-b 4 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=6  dur=480 cls=b
+        bwv174.5@5760  our_root=7 -> dcml_root=6  dur=480 cls=b
+        bwv2.6@3840  our_root=8 -> dcml_root=2  dur=480 cls=b
+        bwv248.35-3@16800  our_root=7 -> dcml_root=2  dur=480 cls=b
+
+OVERALL: PASS (grader-change mode: judged = WiR coverage non-shrink + reference consistency, all presets; the class-(b) duration was reported, not judged; the commit passes only on the protocol's five checks)

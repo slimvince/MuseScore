@@ -1,0 +1,125 @@
+diff --git a/tools/dcml_parser.py b/tools/dcml_parser.py
+index d1768cceb0..a880591ecd 100644
+--- a/tools/dcml_parser.py
++++ b/tools/dcml_parser.py
+@@ -608,9 +608,9 @@ def _split_rntxt_applied(numeral: str) -> tuple[str, str]:
+     a bare Roman-numeral degree; otherwise the slash belongs to a figured-bass
+     inversion ('V6/5' -> ('V6/5', '')) or the half-dim sigil ('vii/o7' ->
+     ('vii/o7', '')).  'V/vi' -> ('V', 'vi'); 'V6/5/iv' -> ('V6/5', 'iv');
+-    'vii/o7/V' -> ('vii/o7', 'V').  Multi-level tonicization ('V/V/V') resolves
+-    only the last level ('V/V', 'V'), matching the TSV single-level relativeroot
+-    behavior.
++    'vii/o7/V' -> ('vii/o7', 'V').  It peels ONE level ('V/V/V' -> ('V/V', 'V'));
++    the reader roots a label through the whole chain with
++    _split_rntxt_applied_chain, which peels them all.
+     """
+     if '/' not in numeral:
+         return numeral, ''
+@@ -620,6 +620,23 @@ def _split_rntxt_applied(numeral: str) -> tuple[str, str]:
+     return numeral, ''
+ 
+ 
++def _split_rntxt_applied_chain(numeral: str) -> tuple[str, str]:
++    """Split a WiR rntxt numeral into (base chord, its whole applied chain), peeling every trailing
++    target level with _split_rntxt_applied: 'V6/5/V/III' -> ('V6/5', 'V/III'); 'V/vi' ->
++    ('V', 'vi'); 'V6/5' -> ('V6/5', ''). The chain is in RomanText's reading order and is resolved
++    by _resolve_dcml_key right to left (F-7.11-9). tools/joint_estimator/normalize.py's
++    _peel_applied repeats this loop (#6; outside this run's files)."""
++    targets: list = []
++    cur = numeral
++    while True:
++        prim, tgt = _split_rntxt_applied(cur)
++        if not tgt:
++            break
++        targets.append(tgt)
++        cur = prim
++    return cur, '/'.join(reversed(targets))
++
++
+ def _rntxt_reading(tok: str) -> Optional[str]:
+     """The numeral a measure-line token is read as, or None when the token is not a label: a
+     Roman numeral as written; `Cad64` as `I64` (M-S26 (a))."""
+@@ -641,8 +658,9 @@ def _rntxt_region(measure_number: int, beat: float, global_key: str, key: str, t
+     # 'V/vi' in B-flat was rooted F instead of the true D (877/880
+     # applied rntxt rows mis-rooted, 0.3% oracle agreement).
+     # The RomanText rooting convention (music21's case rule), unchanged by
+-    # fix plan run 1, M1.
+-    primary, target = _split_rntxt_applied(reading)
++    # fix plan run 1, M1. A chain ('V/V/III') is resolved through every level
++    # (F-7.11-9; music21's RomanNumeral reads it the same way).
++    primary, target = _split_rntxt_applied_chain(reading)
+     effective_key = (_resolve_dcml_key(target, key, convention=CONVENTION_ROMANTEXT)
+                      if target else key)
+     root_pc = _compute_root_pc(primary, effective_key, convention=CONVENTION_ROMANTEXT)
+diff --git a/tools/tests/test_rntxt_applied_chains.py b/tools/tests/test_rntxt_applied_chains.py
+new file mode 100644
+index 0000000000..78b5f8b82f
+--- /dev/null
++++ b/tools/tests/test_rntxt_applied_chains.py
+@@ -0,0 +1,66 @@
++"""Run 6 of the fix plan, piece K1, patch K1-4: a RomanText applied chord applied through more than
++one key (`V/V/III`, `V2/V/III`, `V6/5/V/III`) is rooted through the whole chain (F-7.11-9, the
++RomanText half), not in the last key alone with the inner `/V` left inside the primary.
++
++The When in Rome chorales hold three such labels: `V6/5/V/III` (chorale 119 = bwv176.6), `V/V/III`
++and `V2/V/III` (chorale 324 = bwv81.7). The independent check is music21's own RomanNumeral (9.9.1),
++which resolves a chain the same way; the expected roots below are its values (where music21 is not
++importable, that comparison is skipped and the written-out values still hold).
++"""
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++
++import dcml_parser as dcml  # noqa: E402
++
++# (key, label, music21 9.9.1's root pitch class)
++_CASES = [
++    ("c", "V/V/III", 5), ("c", "V2/V/III", 5), ("c", "V6/5/V/III", 5),
++    ("C", "V/V/III", 6), ("e", "V/V/III", 9), ("G", "V/V/V", 4), ("c", "V/ii/IV", 2),
++    ("e", "viio7/V/vi", 7), ("Bb", "vii/o7/V/V", 11), ("f#", "V/ii/IV", 8),
++]
++
++
++def _parse(text):
++    with tempfile.TemporaryDirectory() as d:
++        p = Path(d) / "analysis.txt"
++        p.write_text(text, encoding="utf-8")
++        return dcml.parse_rntxt_file(str(p))
++
++
++class AppliedChains(unittest.TestCase):
++
++    def test_chain_split(self):
++        self.assertEqual(dcml._split_rntxt_applied_chain("V6/5/V/III"), ("V6/5", "V/III"))
++        self.assertEqual(dcml._split_rntxt_applied_chain("vii/o7/V/V"), ("vii/o7", "V/V"))
++        self.assertEqual(dcml._split_rntxt_applied_chain("V6/5/iv"), ("V6/5", "iv"))
++        self.assertEqual(dcml._split_rntxt_applied_chain("V6/5"), ("V6/5", ""))
++        # the one-level splitter keeps its contract (tools/joint_estimator/normalize.py peels with it)
++        self.assertEqual(dcml._split_rntxt_applied("V6/5/V/III"), ("V6/5/V", "III"))
++
++    def test_chained_labels_rooted_through_the_chain(self):
++        for key, label, root in _CASES:
++            with self.subTest(key=key, label=label):
++                regs = _parse(f"m1 {key}: {label}\n")
++                self.assertEqual((regs[0].chord_symbol, regs[0].root_pc), (label, root))
++
++    def test_roman_numeral_is_the_base_chord(self):
++        regs = _parse("m1 c: i b2 V/V/III b2.5 V2/V/III b3 V6/III b4 III\n")
++        self.assertEqual([r.roman_numeral for r in regs], ["i", "V", "V2", "V6", "III"])
++        self.assertEqual([r.root_pc for r in regs], [0, 5, 5, 10, 3])
++
++    def test_expected_roots_are_music21s(self):
++        try:
++            from music21 import roman
++        except ImportError:
++            self.skipTest("music21 not importable")
++        for key, label, root in _CASES:
++            with self.subTest(key=key, label=label):
++                self.assertEqual(roman.RomanNumeral(label, key).root().pitchClass, root)
++
++
++if __name__ == "__main__":
++    unittest.main()

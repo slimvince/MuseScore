@@ -1,0 +1,9 @@
+{
+ "chorales": 316,
+ "matched": 12563,
+ "key_disagree": 1718,
+ "kd_eq_global": 619,
+ "kd_ne_global": 1099,
+ "kd_keyfail": 0,
+ "keyparse_fail": 0
+}

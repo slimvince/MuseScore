@@ -1,0 +1,56 @@
+=== baroque ===
+  runs: reference=3103 candidate=3100  (+3 / -6)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1007640 delta=-1680  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5594%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 3 runs (class-b 3 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=7  dur=480 cls=b
+        bwv174.5@6000  our_root=7 -> dcml_root=6  dur=240 cls=b
+        bwv81.7@4560  our_root=2 -> dcml_root=9  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 6 runs (class-b 6 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=6  dur=480 cls=b
+        bwv174.5@5760  our_root=7 -> dcml_root=6  dur=480 cls=b
+        bwv176.6@19680  our_root=5 -> dcml_root=10  dur=480 cls=b
+        bwv2.6@3840  our_root=8 -> dcml_root=2  dur=480 cls=b
+        bwv248.35-3@16800  our_root=7 -> dcml_root=2  dur=480 cls=b
+        bwv81.7@4320  our_root=9 -> dcml_root=2  dur=240 cls=b
+=== jazz ===
+  runs: reference=3103 candidate=3100  (+3 / -6)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1007640 delta=-1680  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5594%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 3 runs (class-b 3 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=7  dur=480 cls=b
+        bwv174.5@6000  our_root=7 -> dcml_root=6  dur=240 cls=b
+        bwv81.7@4560  our_root=2 -> dcml_root=9  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 6 runs (class-b 6 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=6  dur=480 cls=b
+        bwv174.5@5760  our_root=7 -> dcml_root=6  dur=480 cls=b
+        bwv176.6@19680  our_root=5 -> dcml_root=10  dur=480 cls=b
+        bwv2.6@3840  our_root=8 -> dcml_root=2  dur=480 cls=b
+        bwv248.35-3@16800  our_root=7 -> dcml_root=2  dur=480 cls=b
+        bwv81.7@4320  our_root=9 -> dcml_root=2  dur=240 cls=b
+=== default ===
+  runs: reference=3103 candidate=3100  (+3 / -6)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1007640 delta=-1680  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5594%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 3 runs (class-b 3 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=7  dur=480 cls=b
+        bwv174.5@6000  our_root=7 -> dcml_root=6  dur=240 cls=b
+        bwv81.7@4560  our_root=2 -> dcml_root=9  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 6 runs (class-b 6 / class-a 0)
+        bwv174.5@4800  our_root=4 -> dcml_root=6  dur=480 cls=b
+        bwv174.5@5760  our_root=7 -> dcml_root=6  dur=480 cls=b
+        bwv176.6@19680  our_root=5 -> dcml_root=10  dur=480 cls=b
+        bwv2.6@3840  our_root=8 -> dcml_root=2  dur=480 cls=b
+        bwv248.35-3@16800  our_root=7 -> dcml_root=2  dur=480 cls=b
+        bwv81.7@4320  our_root=9 -> dcml_root=2  dur=240 cls=b
+
+OVERALL: PASS (hard stop = class-(b) duration non-increase + WiR coverage non-shrink, all presets)

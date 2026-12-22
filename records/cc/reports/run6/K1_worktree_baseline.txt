@@ -1,0 +1,17 @@
+K1 worktree baseline, at the landing f2a87b67e19bff8a4795b5654c365bb6e9a02bae
+(worktree C:\Users\vince\AppData\Local\Temp\claude\s\080889888503\scratchpad\wt-K1, PYTHONDONTWRITEBYTECODE=1)
+
+1. python -m unittest discover -s tools/tests -p "test_*.py"
+   Ran 256 tests; FAILED (errors=1, skipped=2); exit 1.
+   - ERROR test_metric_scripts.TestCharacteriseBirFalse.test_main_validates_manifest_then_runs:
+     "CONTAMINATION: probe01.ours.json fingerprint differs from the Baroque manifest".
+     Cause: not ignored data but the worktree checkout's line endings. core.autocrlf=true and the
+     fixture tools/tests/fixtures/bir_corpus/probe01.ours.json is "text: auto"; the worktree copy is
+     1892 bytes with 50 CRLF, the main tree's copy 1842 bytes with 0 CRLF, so its hash differs from
+     the manifest's. A worktree-only failure; proved by the session in the main tree.
+   - 2 skipped (the same skips as the main tree's start count; not examined further).
+
+2. python -m unittest discover -s tools -p "test_dcml_parser.py"
+   Ran 4 tests; FAILED (errors=1); exit 1.
+   - ERROR test_dcml_parser.DcmlParserTests.test_parse_abc_harmonies_resolves_relativeroot_applied_chords:
+     FileNotFoundError tools\dcml\corelli\harmonies\op01n08d.harmonies.tsv (ignored data, main tree only).

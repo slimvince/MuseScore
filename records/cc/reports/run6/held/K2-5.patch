@@ -1,0 +1,206 @@
+diff --git a/tools/compare_rn.py b/tools/compare_rn.py
+index 0c8a2cc411..4194cdc470 100644
+--- a/tools/compare_rn.py
++++ b/tools/compare_rn.py
+@@ -11,7 +11,9 @@ For each (our region, DCML annotation) pair matched by tick overlap
+ (reusing the lenient-OR 50% logic from compare_analyses), the pair is
+ classified as one of:
+ 
+-  exact            — full RN string matches (after normalisation)
++  exact            — full RN string matches (after normalisation, both written in
++                     the one notation the standards make equivalent:
++                     _comparable_notation — '/o' = 'ø', '6/5' = '65', '42' = '2', ...)
+   partial          — root_pc + degree case match, but the normalised strings
+                      differ: the inversion, a quality sign in the suffix (V7 vs V,
+                      viio vs vii), the applied target (V/V in C vs V in G) or the
+@@ -27,7 +29,9 @@ classified as one of:
+ The buckets compare numerals as text, which M-S23 forbids; reading each label into
+ its values first waits on an established label reader (run 6 of the fix plan, K2).
+ 
+-``rn_agree`` = (exact + partial) / matched.
++``rn_agree`` = exact / matched: the whole label agrees only where it is exact, and a
++``partial`` pair is a disagreement (M-S24 (b), (d); run 6 of the fix plan, K2).  The
++a8 driver forms its own RN respect (a8_rebaseline_measure.py) and is not changed here.
+ 
+ Comparison surface
+ ------------------
+@@ -196,6 +200,38 @@ _APPLIED_TARGET_RE = re.compile(
+ _FIGURE_SLASH_RE   = re.compile(r'(?<![\d/])(6/5|4/3|4/2)(?!\d)')
+ 
+ 
++# ── One notation for the label comparison (run 6 of the fix plan, K2; M-S23 (a)) ──
++# Two labels that write one chord in different notation must not differ as text.  These are the
++# spellings the standards themselves make equivalent, read here and nowhere else (normalise_rn,
++# which the joint-estimator tools share, is unchanged):
++#   * '/o' is 'ø' (the When in Rome guide, lines 54 and 90: "'/o' also works");
++#   * slashes between figures are optional (the guide, line 113: 'viio43' is fine, as is
++#     'viio4/3'): '6/5' '4/3' '4/2' '6/4' are '65' '43' '42' '64';
++#   * '42' is '2', the third inversion of a seventh chord (music21 9.9.1, the reader the guide
++#     names, reads 'V2' and 'V4/2' alike — checked, run 6, K2);
++#   * '°' is 'o' (extract_quality already reads both as the diminished sign);
++#   * bracketed notes ('[no3]', '[b9]') and a ninth are not components of the label (M-S24 (e),
++#     M-S41 (c), (d)): brackets are dropped and a ninth reads as the seventh it is built on.
++# Not made equivalent: 'M7' / 'maj7' against a plain '7' — music21 reads the RomanText '7' as the
++# diatonic seventh and 'maj7' likewise (checked: 'IVmaj7' in C minor is F A C E-flat), while the
++# DCML standard reads 'M7' as the major seventh (M-S41 (c)); which reading holds is not settled,
++# so the two stay different.
++_JOINABLE_FIGURE_RE = re.compile(r'(?<![\d/])(6/5|4/3|4/2|6/4)(?!\d)')
++_FIGURE_42_RE       = re.compile(r'(?<!\d)42(?!\d)')
++_FIGURE_9_RE        = re.compile(r'(?<!\d)9(?!\d)')
++
++
++def _comparable_notation(rn_norm: str) -> str:
++    """A normalised numeral in the one notation the exact comparison uses (see above)."""
++    s = _BRACKETED_NOTES_RE.sub('', rn_norm)
++    s = s.replace('°', 'o')
++    s = _HALF_DIM_SLASH_RE.sub('ø', s)
++    s = _JOINABLE_FIGURE_RE.sub(lambda m: m.group(1).replace('/', ''), s)
++    s = _FIGURE_42_RE.sub('2', s)
++    s = _FIGURE_9_RE.sub('7', s)
++    return s
++
++
+ def _quality_suffix(suffix: str) -> str:
+     """The part of a numeral's suffix that carries its quality: the applied target (a slash
+     followed by an optional accidental and a Roman numeral, and everything after it) dropped,
+@@ -537,8 +573,9 @@ def classify_pair(ours_region, dcml_region) -> Optional[RnPair]:
+     quality_match = _same_quality(ours_parts[1], dcml_parts[1])
+ 
+     if root_match and quality_match:
+-        # Same root + same case = same broad quality; check the full string.
+-        if ours_norm == dcml_norm:
++        # Same root + same case = same broad quality; check the full label, both written in
++        # the one notation the standards make equivalent (_comparable_notation).
++        if _comparable_notation(ours_norm) == _comparable_notation(dcml_norm):
+             cat = "exact"
+         else:
+             cat = "partial"
+@@ -922,8 +959,11 @@ def format_report(label: str, stats: PieceStats, top_n: int = 10) -> str:
+     lines.append(f"=== {label} ===")
+     lines.append(f"  movements:       {stats.movements}")
+     lines.append(f"  matched regions: {m}")
+-    rn_agree = stats.exact + stats.partial
+-    lines.append(f"  rn_agree:        {_pct(rn_agree, m):5.1f}%  ({rn_agree}/{m})")
++    # The whole label agrees only where it is exact; 'partial' is a disagreement (M-S24 (b),
++    # (d); findings F-7.10-8, H-7.10-36 — the pattern list below already read it so).
++    rn_agree = stats.exact
++    lines.append(f"  rn_agree:        {_pct(rn_agree, m):5.1f}%  ({rn_agree}/{m})"
++                 f"   (exact only)")
+     lines.append(f"  root_agree:      {_pct(stats.root_agree, stats.root_aligned):5.1f}%"
+                  f"  ({stats.root_agree}/{stats.root_aligned}  — compare_analyses parity)")
+     lines.append(f"    exact_match:   {_pct(stats.exact, m):5.1f}%  ({stats.exact}/{m})")
+@@ -987,9 +1027,9 @@ def format_grid_report(label: str, gs: GridStats) -> str:
+     lines.append(f"  scored duration:   {tot} ticks")
+     lines.append(f"  unscored duration: {gs.unscored_dur} ticks"
+                  f"   (cells with no scoreable pair)")
+-    rn_agree = gs.bucket_dur['exact'] + gs.bucket_dur['partial']
++    rn_agree = gs.bucket_dur['exact']   # the whole label only (M-S24 (b)); see format_report
+     lines.append(f"  rn_agree:          {_pct(rn_agree, tot):5.1f}%"
+-                 f"  ({rn_agree}/{tot} ticks)")
++                 f"  ({rn_agree}/{tot} ticks, exact only)")
+     for k in RN_CATEGORIES:
+         lines.append(f"    {k:<16}: {_pct(gs.bucket_dur[k], tot):5.1f}%"
+                      f"  ({gs.bucket_dur[k]}/{tot})")
+diff --git a/tools/tests/test_compare_rn_notation_equivalence.py b/tools/tests/test_compare_rn_notation_equivalence.py
+new file mode 100644
+index 0000000000..e8974593ce
+--- /dev/null
++++ b/tools/tests/test_compare_rn_notation_equivalence.py
+@@ -0,0 +1,97 @@
++#!/usr/bin/env python3
++"""
++test_compare_rn_notation_equivalence.py — run 6 of the fix plan, piece K2, patch K2-4.
++
++  * classify_pair's exact test compares two labels in the one notation the standards make
++    equivalent (M-S23 (a)): '/o' = 'ø' and slashes between figures optional (the When in Rome
++    guide, lines 54, 90, 113), '42' = '2' (music21's reading), '°' = 'o', bracketed notes and
++    a ninth not components (M-S24 (e), M-S41 (c), (d)).  Before, ours 'iiø6/5' against When in
++    Rome 'ii/o6/5' was 'partial'.
++  * compare_rn's own rn_agree counts the whole label only: exact, not exact + partial
++    (M-S24 (b), (d); findings F-7.10-8, H-7.10-36).
++The "now exact" pairs and the report test fail on the code before the patch.
++
++Run (from the repository root):
++    python -m unittest discover -s tools/tests -p "test_compare_rn_notation_equivalence.py" -v
++"""
++
++from __future__ import annotations
++
++import sys
++import unittest
++from pathlib import Path
++
++_THIS_DIR = Path(__file__).resolve().parent
++sys.path.insert(0, str(_THIS_DIR.parent))
++
++import compare_analyses as cmp        # noqa: E402
++import compare_rn as crn              # noqa: E402
++import dcml_parser as dcml            # noqa: E402
++
++
++def _R(root_pc, rn):
++    return cmp.Region(
++        measure_number=1, beat=1.0, start_tick=0, end_tick=480, duration=1.0,
++        root_pc=root_pc, quality="Major", chord_symbol="x", roman_numeral=rn,
++        key="Cmaj", key_confidence=0.9, diatonic_to_key=True, alternatives=[],
++    )
++
++
++def _D(root_pc, chord):
++    return dcml.DcmlRegion(measure_number=1, beat=1.0, global_key="C", local_key="C",
++                           chord_symbol=chord, roman_numeral=chord, root_pc=root_pc)
++
++
++class NowExact(unittest.TestCase):
++
++    def test_equivalent_notation_is_exact(self):
++        pairs = [
++            (2, "iiø6/5", "ii/o6/5"),     # '/o' = 'ø'
++            (2, "iiø6/5", "ii%65"),       # DCML '%' (already 'ø') and joined figure
++            (7, "V6/5", "V65"),           # slash between figures optional
++            (7, "V4/2", "V2"),            # '42' = '2'
++            (7, "V4/2/IV", "V2/IV"),      # with an applied target
++            (11, "viio6/4", "viio64"),
++            (11, "vii°7", "viio7"),       # '°' = 'o'
++            (7, "V7", "V9"),              # a ninth is not a component (M-S41 (d))
++            (7, "V7", "V7[b9]"),          # nor a bracketed note (M-S41 (c))
++        ]
++        for root, ours, gt in pairs:
++            with self.subTest(ours=ours, gt=gt):
++                self.assertEqual(crn.classify_pair(_R(root, ours), _D(root, gt)).category,
++                                 "exact")
++
++
++class StillPartial(unittest.TestCase):
++
++    def test_real_differences_stay_partial(self):
++        pairs = [
++            (0, "I", "I6"),               # inversion
++            (7, "V7", "V"),               # seventh against triad (M-S41 (a))
++            (7, "V6/5", "V4/3"),          # inversion of the seventh chord
++            (2, "V/V", "V"),              # applied target against none (M-S24 (d))
++            (5, "IV7", "IVmaj7"),         # '7' against 'maj7': not made equivalent (see code)
++        ]
++        for root, ours, gt in pairs:
++            with self.subTest(ours=ours, gt=gt):
++                self.assertEqual(crn.classify_pair(_R(root, ours), _D(root, gt)).category,
++                                 "partial")
++
++
++class ReportCountsTheWholeLabel(unittest.TestCase):
++
++    def test_rn_agree_is_exact_only(self):
++        st = crn.PieceStats(movements=1, matched=10, exact=4, partial=3,
++                            key_disagree=1, quality_disagree=1, root_err=1)
++        text = crn.format_report("probe", st)
++        self.assertIn("rn_agree:         40.0%  (4/10)", text)
++
++    def test_grid_rn_agree_is_exact_only(self):
++        gs = crn.GridStats(pieces=1, scored_dur=1000)
++        gs.bucket_dur.update({"exact": 400, "partial": 300, "root_err": 300})
++        text = crn.format_grid_report("probe", gs)
++        self.assertIn("rn_agree:           40.0%  (400/1000 ticks", text)
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,1391 @@
+63 ids
+### F-7.2-1  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.2-1
+  batch: 7.2
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M1 RomanText global key
+  harvest: -
+  checked: a8_rebaseline_measure.py:176-190; dcml_parser.py:505-563
+  text: Confirmed: global_key of a When in Rome file is the first key token (or C), commented approximate, and the "home key" respect is graded against it. M-S5 and M-S27 (c) give RomanText no global key. The local column (key_verdict_local, :192-202) exists and is the fix's headline.
+### F-7.2-5  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.2-5
+  batch: 7.2
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: a8_rebaseline_measure.py:245-258
+  text: Confirmed: a cell with no region of ours goes to unscored_dur together with uncovered and unreadable time; neither counted as a root disagreement (M-S17 convention 4) nor published with its cause (M-S16 (d)).
+### F-7.5-1  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.5-1
+  batch: 7.5
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: batch_analyze.cpp:3811-3820; measure_joint_probe.py (grader)
+  text: Stands; remove :3820 from the where (self-check 7.5: that row picks the carry root). The production regions act as a grid for the decoder's slice roots (M-S11). runJointProbe serves closed work; retire rather than repair if no current reader.
+### F-7.5-6  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.5-6
+  batch: 7.5
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: batch_analyze.cpp:4795-4815; a8_rebaseline_measure.py:366-368,500-515; probe_run.py:110-118
+  text: Stands, narrowed: a8 counts the empty piece as empty_ours (a count, published), so the piece is not silently lost there; but its duration and cause are not published and an extraction failure is indistinguishable from an empty analysis (M-S16 (c)). Self-check 7.5 adds a second silent path (decodePiece complete=false, never read) tied to segCap 4.
+### F-7.6-3  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.6-3
+  batch: 7.6
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M1 RomanText global key
+  harvest: -
+  checked: c1_reliability.py:213-219; a8_rebaseline_measure.py:181-202
+  text: Confirmed: correctness is key_verdict (global) although the binned confidence is per-region; key_verdict_local is in the same cell. Self-check 7.6: keyfail has three causes, not two.
+### F-7.7-5  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.7-5
+  batch: 7.7
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M1 RomanText global key
+  harvest: -
+  checked: cc_eg2_probe.py:125-126,300-301; calibration_fit.py:103; dcml_parser.py:559-563
+  text: Confirmed: key correctness against the first-key-token global_key. The local verdict exists in a8 and is the fix.
+### F-7.7-7  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.7-7
+  batch: 7.7
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: cc_eg2_probe.py:125,300,469-477
+  text: Confirmed and wider (self-check 7.7): key_agree_committed_pct divides by committed duration, so keyfail and dcml_keyfail cells sit in the denominator as disagreements and the declined key duration is not published (M-S17 falsifier).
+### F-7.8-1  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.8-1
+  batch: 7.8
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M1 RomanText global key
+  harvest: -
+  checked: classify_key_disagreement.py:13-38,278-286; dcml_parser.py:559-563
+  text: Confirmed; self-check 7.8: the rule is looser than stated (global key set only while it is C and no region exists yet).
+### F-7.8-3  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.8-3
+  batch: 7.8
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M1 RomanText global key
+  harvest: -
+  checked: classify_key_disagreement.py:286,324,328,595-596,647,689
+  text: Confirmed; where should cite :324, :328 (failing set) instead of :480 (self-check 7.8).
+### F-7.8-4  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.8-4
+  batch: 7.8
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: classify_key_disagreement.py:110,284-324,647
+  text: Stands, latent: on today's loader no When in Rome key fails to parse, so the branch is not reached. Low priority; fix with the cause names.
+### F-7.8-5  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.8-5
+  batch: 7.8
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: classify_key_disagreement.py:266-271; compare_rn.py:443-446
+  text: Stands, example corrected by self-check 7.8: unmatched tokens (NC, Ger65, Fr43, N6) are merged into the previous span by the parser, so the dropped cells are matched numerals with no root (e.g. augmented sixths); the key axis still loses their duration silently.
+### F-7.9-1  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.9-1
+  batch: 7.9
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: compare_analyses.py:236-300,661-689,744-841
+  text: Stands, corrected by self-check 7.9: compare_dcml_anchored uses no 0.5 threshold; its fault is one count per row with the largest region standing for the span. The others count one per region after a 0.5 overlap test. M-S11 falsifier met. Self-check 7.9 A2 adds a case where a fully contained partner is never tested.
+### F-7.9-5  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.9-5
+  batch: 7.9
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: compare_analyses.py:497,774-931
+  text: Confirmed; self-check 7.9 A5 widens it: an unparseable numeral is returned as text by _rn_base_cased and counted in rn_scoreable.
+### F-7.9-8  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.9-8
+  batch: 7.9
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: compare_analyses.py:95-99,493-502
+  text: Stands, narrowed (self-check 7.9 A3): through compare_files an abstain arrives as -1, the None guard does not fire and it is graded as a disagreement (as M-S17 wants); the guard fires only for callers that map negatives to None (oracle_root_metric). Convention is caller-dependent; the no_dcml label is also wrong when music21 has no region.
+### F-7.9-9  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.9-9
+  batch: 7.9
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1; measurement fix plan
+  cluster: M5 denominators and grid
+  harvest: -
+  checked: compare_analyses.py:548-644
+  text: Confirmed: on the RomanText path the annotation's timeline is rebuilt from the analysis's own regions. Self-check 7.9 A6 (RomanText beat units in 2/2, 3/2, 6/8) rests on memory and is not established.
+### F-7.10-9  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.10-9
+  batch: 7.10
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A2
+  harvest: -
+  checked: compare_rn.py:455-475 read; dcml_parser.py:133
+  text: Confirmed: unparseable side falls back to root-only and an equal root is 'partial' = agreement. Narrower than written: on the annotation side only It reaches it, rooted on the tonic (It6 matches I); Ger, Fr, N, Cad64 get no root and drop. Breaks M-S16 (d) and M-S25 (c).
+### F-7.10-11  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.10-11
+  batch: 7.10
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A5
+  harvest: -
+  checked: finding text vs M-S11
+  text: Default report counts aligned region pairs (50% overlap); the duration grid exists only under --granularity-robust. M-S11 requires notated duration at exact edges.
+### F-7.10-12  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.10-12
+  batch: 7.10
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A3
+  harvest: -
+  checked: dcml_parser.py:560-563 read
+  text: Confirmed: --wir-bach key breakdown grades a global key the parser invents from the first RomanText key token (M-S5, M-S27 falsifier).
+### F-7.10-17  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.10-17
+  batch: 7.10
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (d), M-S17
+  text: Unmappable key of ours treated as abstain and excluded. M-S16 (d) counts it a disagreement. The enforced OI-33/OI-155 convention differs: the ratified design supersedes it for measurement; moving the gate convention is a gate change (#22).
+### F-7.10-19  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.10-19
+  batch: 7.10
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (c), (d), M-S17
+  text: Cells with no analysis span left unscored (should be root disagreement); all left-out duration printed as one total, not by cause.
+### F-7.10-22  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.10-22
+  batch: 7.10
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: compare_rn.py:837-842 per finding; self-check 7.10 pt 11
+  text: Skipped DCML-path pieces uncounted; every WiR load exception (broad except at 840) printed as 'have no WiR annotation', a cause not checked (M-S16 (c), DT-23).
+### F-7.11-4  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.11-4
+  batch: 7.11
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A3
+  harvest: -
+  checked: dcml_parser.py:512, 560-563 read
+  text: Confirmed; plus the 'C' sentinel: a file opening in C then moving within its first line takes the later key (chorale 175). Readers are wider than listed (a8_rebaseline_measure.py:182, classify_key_disagreement.py, compare_rn.py:413).
+### F-7.12-1  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.12-1
+  batch: 7.12
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A3
+  harvest: -
+  checked: dcml_parser.py:560-563 read
+  text: Both probes grade home key against the invented RomanText global key (M-S5).
+### F-7.12-2  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.12-2
+  batch: 7.12
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A5
+  harvest: -
+  checked: finding text vs M-S11
+  text: Graded per analysis region at the label active at region start; docstring claim 'same way as robust stop' contradicted by its own note.
+### F-7.12-5  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.12-5
+  batch: 7.12
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (c), (d), M-S17
+  text: Three causes in one 'unparseable' count. Self-check pt 1 adds a bare except folding WiR load failures into NO_WIR (line 172).
+### F-7.12-10  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.12-10
+  batch: 7.12
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (d)
+  text: Unreadable GT key kept in denominator.
+### F-7.12-11  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.12-11
+  batch: 7.12
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S14, M-S16 (d)
+  text: Cells with no GT root dropped from the key axis too.
+### F-7.13-3  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.13-3
+  batch: 7.13
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A5
+  harvest: -
+  checked: finding text vs M-S11
+  text: One event per label onset.
+### F-7.13-5  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.13-5
+  batch: 7.13
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S17
+  text: Analysis's absent root not charged.
+### F-7.13-6  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.13-6
+  batch: 7.13
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (c), (d)
+  text: Dropped labels and stems not published by cause.
+### F-7.13-7  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.13-7
+  batch: 7.13
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: oracle_root_metric.py:110-125, 234 read
+  text: Confirmed: mode None makes mode_match True, so tonic alone routes the event into key-agreed tiers; 'never fabricates a mode agreement' is false. Also M-S16 (d) (unmappable output).
+### F-7.13-8  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.13-8
+  batch: 7.13
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (d)
+  text: Our unparseable key sent to AMBIGUOUS.
+### F-7.14-2  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.14-2
+  batch: 7.14
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (d), M-S17
+  text: Key shares divide by all scored time incl. our declines and unreadable GT keys. Self-check 7.14 pt 1: also contradicts the gate's OI-33 convention; live effect today is the unreadable-GT-key part.
+### F-7.14-3  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.14-3
+  batch: 7.14
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A3
+  harvest: -
+  checked: finding text vs M-S5
+  text: Home-key share graded vs invented RomanText global key; it is a gate figure, so the fix is a gate change (#22).
+### F-7.14-4  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.14-4
+  batch: 7.14
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A9
+  harvest: -
+  checked: finding text vs M-S18, M-S21 (b)
+  text: Hard stop on raw pooled difference. Self-check pt 2: the gate policy (lines 145-158) ratified this stop; the later ratified design governs measurement, so moving it is a gate change under #22, for the user.
+### F-7.14-5  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.14-5
+  batch: 7.14
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A9
+  harvest: -
+  checked: finding text vs M-S18 (d)
+  text: Fixed 9600-tick tripwire; same gate-change note.
+### F-7.14-7  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.14-7
+  batch: 7.14
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A5
+  harvest: -
+  checked: finding text vs M-S11
+  text: Region counts.
+### F-7.16-1  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.16-1
+  batch: 7.16
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S11, M-S16 (c), M-S17
+  text: Test pins unanalyzed annotated time as unscored (should be charged on root). Fix grid_score_regions and the test together.
+### F-7.16-2  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.16-2
+  batch: 7.16
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text; self-check 7.16 pt 3
+  text: Stands on compare_rn.py:375, 389 (unmappable key -> abstain); score_regions itself counts keyfail as disagreement. Same matter as F-7.10-17.
+### F-7.16-3  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.16-3
+  batch: 7.16
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A5
+  harvest: -
+  checked: finding text vs M-S11, M-S29 (c)
+  text: Region-pair counts pinned; the S1 '!= local' half is never computed (self-check pt 6).
+### F-7.17-1  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.17-1
+  batch: 7.17
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A5
+  harvest: -
+  checked: finding text vs M-S11, M-S12
+  text: Unit counts pinned. Part of the rows are music21 comparisons (self-check pt 8): M-S11 governs only GT grading; the align_regions part matters because it filters characterise_bir_false.
+### F-7.17-8  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.17-8
+  batch: 7.17
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text; self-check pt 1
+  text: Stands and widens: load_analysis writes -1, so only oracle_root_metric maps to None; characterise_bir_false charges or differs from -1. Two tools, two treatments.
+### F-7.17-10  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.17-10
+  batch: 7.17
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (d)
+  text: Stands but small (self-check pt 7: tiers sort already-charged events); the sibling mode-None route is F-7.13-7.
+### F-7.18-2  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.18-2
+  batch: 7.18
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A5
+  harvest: -
+  checked: finding text vs M-S11, M-S25 (a)
+  text: Region counts by max overlap, pc roots. The pc part is the MISSING spelled share (B-spell).
+### F-7.18-4  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.18-4
+  batch: 7.18
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16 (c), (d)
+  text: Unreadable/uncovered GT key counted as harm.
+### F-7.S-6  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.S-6
+  batch: 7.S
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A3
+  harvest: -
+  checked: dcml_parser.py:560-563 read
+  text: Same as F-7.11-4.
+### F-7.S-12  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.S-12
+  batch: 7.S
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A7
+  harvest: -
+  checked: finding text vs M-S16, M-S17
+  text: Grid omits our silent spans and unanalyzed time from grading; left-out duration not by cause.
+### F-7.S-13  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.S-13
+  batch: 7.S
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A5
+  harvest: -
+  checked: finding text; self-check pt 4
+  text: Region/label counts beside the grid. Anchor correction: DCML counts are compare_ours_vs_dcml_direct (744) and compare_dcml_anchored (804), not align_regions (274).
+### F-7.S-23  [adjudication_bundle47_2026_12_20.csv]
+  finding: F-7.S-23
+  batch: 7.S
+  group: A
+  kind: DISAGREEMENT
+  five_way: CODE-WRONG
+  route: class 1, fix plan (measurement group)
+  cluster: A9
+  harvest: -
+  checked: finding text vs M-S21
+  text: Same as F-7.14-4 (gate change under #22).
+### F-7.10-17  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-25
+  dt: DT-22
+  address: tools/compare_rn.py:394:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-17
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-12  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-26
+  dt: DT-22
+  address: tools/compare_rn.py:414:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-12
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-9  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-28
+  dt: DT-22
+  address: tools/compare_rn.py:459:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-9
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-11  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-32
+  dt: DT-15
+  address: tools/compare_rn.py:565:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-11
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-11  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-33
+  dt: DT-22
+  address: tools/compare_rn.py:565:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-11
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-22  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-37
+  dt: DT-23
+  address: tools/compare_rn.py:640:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-22
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-22  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-40
+  dt: DT-22
+  address: tools/compare_rn.py:665:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-22
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-19  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-43
+  dt: DT-15
+  address: tools/compare_rn.py:758:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-19
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-19  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-44
+  dt: DT-22
+  address: tools/compare_rn.py:762:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-19
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.10-22  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.10-46
+  dt: DT-23
+  address: tools/compare_rn.py:837:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.10-22
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.7-5  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.11-1
+  dt: DT-22
+  address: tools/conformal_check.py:27:crosslayer:1
+  portion: 7
+  arm: live
+  covered_by: F-7.7-5
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.12-2  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.12-8
+  dt: DT-31
+  address: tools/measure_joint_probe.py:125:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.12-2
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.12-2  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.12-9
+  dt: DT-22
+  address: tools/measure_joint_probe.py:133:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.12-2
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### H-7.12-11  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.12-11
+  dt: DT-17
+  address: tools/measure_joint_probe.py:177:branches:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### F-7.12-5  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.12-16
+  dt: DT-22
+  address: tools/measure_joint_probe.py:322:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.12-5
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### H-7.12-28  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.12-28
+  dt: DT-15
+  address: tools/mode_grading_adjudication_probe.py:181:branches:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### F-7.12-11  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.12-29
+  dt: DT-22
+  address: tools/mode_grading_adjudication_probe.py:186:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.12-11
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.12-10  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.12-31
+  dt: DT-22
+  address: tools/mode_grading_adjudication_probe.py:275:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.12-10
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### H-7.12-32  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.12-32
+  dt: DT-22
+  address: tools/mode_grading_adjudication_probe.py:275:functions:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### F-7.13-6  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.13-16
+  dt: DT-23
+  address: tools/oracle_root_metric.py:170:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.13-6
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.13-7  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.13-17
+  dt: DT-6
+  address: tools/oracle_root_metric.py:87:crosslayer:1
+  portion: 7
+  arm: live
+  covered_by: F-7.13-7
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.14-4  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.14-6
+  dt: DT-22
+  address: tools/robust_stop_diff.py:246:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.14-4
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.14-5  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.14-7
+  dt: DT-22
+  address: tools/robust_stop_diff.py:247:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.14-5
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### H-7.14-8  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.14-8
+  dt: DT-17
+  address: tools/robust_stop_diff.py:226:branches:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### H-7.14-20  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.14-20
+  dt: DT-15
+  address: tools/run_bach_preset.py:603:branches:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### H-7.15-7  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.15-7
+  dt: DT-6
+  address: tools/stage5_fit_driver.py:293:branches:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### H-7.15-17  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.15-17
+  dt: DT-15
+  address: tools/stage5_fit_driver.py:293:branches:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### F-7.16-1  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.16-13
+  dt: DT-15
+  address: tools/tests/test_metric_primitives_l0l1.py:201:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.16-1
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.16-3  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.16-16
+  dt: DT-22
+  address: tools/tests/test_metric_primitives_l0l1.py:331:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.16-3
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.9-5  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.17-5
+  dt: DT-23
+  address: tools/tests/test_metric_scripts.py:183:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-5
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.18-2  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.18-1
+  dt: DT-22
+  address: tools/theta_fit.py:33:crosslayer:1
+  portion: 7
+  arm: live
+  covered_by: F-7.18-2
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.18-2  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.18-12
+  dt: DT-1
+  address: tools/theta_fit.py:126:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.18-2
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.18-4  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.18-15
+  dt: DT-23
+  address: tools/theta_fit.py:178:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.18-4
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.18-4  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.18-26
+  dt: DT-15
+  address: tools/theta_fit.py:259:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.18-4
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### H-7.2-5  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.2-5
+  dt: DT-9
+  address: tools/a8_rebaseline_measure.py:132:functions:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### H-7.2-8  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.2-8
+  dt: DT-15
+  address: tools/a8_rebaseline_measure.py:455:branches:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### H-7.2-18  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.2-18
+  dt: DT-15
+  address: tools/analyze_inversion_errors.py:193:branches:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### F-7.5-1  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.5-4
+  dt: DT-22
+  address: tools/batch_analyze.cpp:3811:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.5-1
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.5-6  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.5-39
+  dt: DT-1
+  address: tools/batch_analyze.cpp:4804:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.5-6
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.5-6  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.5-40
+  dt: DT-15
+  address: tools/batch_analyze.cpp:4804:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.5-6
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.6-3  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.6-48
+  dt: DT-9
+  address: tools/c1_reliability.py:219:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.6-3
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.7-7  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.7-29
+  dt: DT-22
+  address: tools/cc_eg2_probe.py:414:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.7-7
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### H-7.7-37  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.7-37
+  dt: DT-23
+  address: tools/characterise_bir_false.py:283:literals:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### F-7.9-9  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.8-21
+  dt: DT-9
+  address: tools/classify_key_disagreement.py:92:crosslayer:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-9
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.8-1  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.8-28
+  dt: DT-22
+  address: tools/classify_key_disagreement.py:94:crosslayer:1
+  portion: 7
+  arm: live
+  covered_by: F-7.8-1
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.8-3  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.8-30
+  dt: DT-22
+  address: tools/classify_key_disagreement.py:286:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.8-3
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.8-4  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.8-31
+  dt: DT-22
+  address: tools/classify_key_disagreement.py:284:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.8-4
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.8-5  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.8-32
+  dt: DT-22
+  address: tools/classify_key_disagreement.py:271:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.8-5
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.8-4  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.8-36
+  dt: DT-31
+  address: tools/classify_key_disagreement.py:324:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.8-4
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.9-5  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.9-6
+  dt: DT-23
+  address: tools/compare_analyses.py:203:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-5
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.9-5  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.9-7
+  dt: DT-23
+  address: tools/compare_analyses.py:774:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-5
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.9-8  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.9-16
+  dt: DT-15
+  address: tools/compare_analyses.py:499:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-8
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.9-8  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.9-17
+  dt: DT-23
+  address: tools/compare_analyses.py:499:branches:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-8
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.9-8  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.9-18
+  dt: DT-6
+  address: tools/compare_analyses.py:485:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-8
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### F-7.9-1  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.9-25
+  dt: DT-10
+  address: tools/compare_analyses.py:236:literals:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-1
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### H-7.9-33  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.9-33
+  dt: DT-15
+  address: tools/compare_analyses.py:858:functions:1
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### F-7.9-1  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.9-39
+  dt: DT-15
+  address: tools/compare_analyses.py:919:functions:1
+  portion: 7
+  arm: live
+  covered_by: F-7.9-1
+  proposed_class: -
+  group: covered
+  route: as the finding or hit it restates
+### H-7.C1-10  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.C1-10
+  dt: DT-6
+  address: tools/classify_key_disagreement.py:689:literals:3
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### H-7.C1-19  [pass2_adjudication_bundle47_2026_12_21.csv]
+  hit: H-7.C1-19
+  dt: DT-15
+  address: tools/stage5_fit_driver.py:293:literals:2
+  portion: 7
+  arm: live
+  covered_by: NEW
+  proposed_class: 1
+  group: A7
+  route: class 1: fix plan, measurement group
+### F-7.12-2  [7.12]
+  hit: H-7.12-8
+  dt: DT-31
+  address: tools/measure_joint_probe.py:125:functions:1
+  where: tools/measure_joint_probe.py:15;tools/measure_joint_probe.py:126;tools/measure_joint_probe.py:315
+  text: The docstring says the benefit is measured 'the SAME way the robust stop is' with 'no new tick matcher', and _dcml_root_by_region's docstring calls its alignment the a8 driver's, but the function samples the ground truth once at each region's start tick where the robust stop compares union-of-boundaries cells weighted by duration (the file's own note at line 315 says so), so the claimed identity holds for the shared span builder only. Arm: live (the tool's own entry point; the settle table has no unit for this file).
+  covered_by: F-7.12-2
+  arm: live
+  proposed_class: -
+### F-7.12-2  [7.12]
+  hit: H-7.12-9
+  dt: DT-22
+  address: tools/measure_joint_probe.py:133:branches:1
+  where: tools/measure_joint_probe.py:134;tools/measure_joint_probe.py:148
+  text: The root and local-key readings are graded once per analysis region against the label active at the region's start, each region weighing one, where M-S11 grades every stretch between edges of either segmentation by its notated duration. Arm: live (the tool's own entry point; the settle table has no unit for this file).
+  covered_by: F-7.12-2
+  arm: live
+  proposed_class: -
+### H-7.12-11  [7.12]
+  hit: H-7.12-11
+  dt: DT-17
+  address: tools/measure_joint_probe.py:177:branches:1
+  where: tools/measure_joint_probe.py:177;tools/measure_joint_probe.py:284;tools/measure_joint_probe.py:527;tools/measure_joint_probe.py:534
+  text: M-S16 (c) publishes the duration the annotation does not cover, per piece and per corpus, beside the count of pieces, but the tool publishes only scores_no_wir, a count of pieces, and drops regions with no active ground-truth label from the benefit counts with no duration, so the blind reasons at this row and at :527 overstate what is published (F-7.12-12 states the absence for the mode probe only). Arm: live (the tool's own entry point; the settle table has no unit for this file).
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### F-7.12-5  [7.12]
+  hit: H-7.12-16
+  dt: DT-22
+  address: tools/measure_joint_probe.py:322:branches:1
+  where: tools/measure_joint_probe.py:322;tools/measure_joint_probe.py:345
+  text: Both 'unparseable' counts pool the analysis's abstained key, a region no ground-truth label covers and an unreadable ground-truth key, where M-S16 (c) and (d) and M-S17 publish each apart. Arm: live (the tool's own entry point; the settle table has no unit for this file).
+  covered_by: F-7.12-5
+  arm: live
+  proposed_class: -
+### H-7.12-28  [7.12]
+  hit: H-7.12-28
+  dt: DT-15
+  address: tools/mode_grading_adjudication_probe.py:181:branches:1
+  where: tools/mode_grading_adjudication_probe.py:179;tools/mode_grading_adjudication_probe.py:181;tools/mode_grading_adjudication_probe.py:276
+  text: Every stretch where the analysis publishes no span (oi None) is skipped with no count or duration, so an analysis that leaves stretches unanalyzed raises agree_pct by declining, and the declined duration M-S17 publishes beside a key value, like the uncovered duration of M-S16 (c), appears nowhere in the payload. Arm: live (the tool's own entry point; the settle table has no unit for this file).
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### F-7.12-11  [7.12]
+  hit: H-7.12-29
+  dt: DT-22
+  address: tools/mode_grading_adjudication_probe.py:186:branches:1
+  where: tools/mode_grading_adjudication_probe.py:185;tools/mode_grading_adjudication_probe.py:186
+  text: A stretch whose ground-truth numeral yields no root is dropped from every figure, so a label whose key is readable leaves the key axis too, where M-S14 grades each part with its own denominator and M-S16 (d) removes an unreadable label from that axis only. Arm: live (the tool's own entry point; the settle table has no unit for this file).
+  covered_by: F-7.12-11
+  arm: live
+  proposed_class: -
+### F-7.12-10  [7.12]
+  hit: H-7.12-31
+  dt: DT-22
+  address: tools/mode_grading_adjudication_probe.py:275:functions:1
+  where: tools/mode_grading_adjudication_probe.py:276;tools/mode_grading_adjudication_probe.py:284
+  text: agree_pct divides by scored_dur, which keeps the duration of stretches whose ground-truth key does not parse, where M-S16 (d) leaves them out of the key axis with their duration published by cause. Arm: live (the tool's own entry point; the settle table has no unit for this file).
+  covered_by: F-7.12-10
+  arm: live
+  proposed_class: -
+### H-7.12-32  [7.12]
+  hit: H-7.12-32
+  dt: DT-22
+  address: tools/mode_grading_adjudication_probe.py:275:functions:1
+  where: tools/mode_grading_adjudication_probe.py:146;tools/mode_grading_adjudication_probe.py:147;tools/mode_grading_adjudication_probe.py:276
+  text: agree_pct also keeps in its denominator every stretch whose reduction has no tonic (keyfail), pooling a key the analysis left empty, which M-S17 leaves out of the key denominator with its duration published beside, with an unreadable key string, which M-S16 (d) counts as a disagreement; F-7.12-10 states only the ground-truth half (the blind pass's self-check 7.12, point 7). Arm: live (the tool's own entry point; the settle table has no unit for this file).
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### F-7.14-4  [7.14]
+  hit: H-7.14-6
+  dt: DT-22
+  address: tools/robust_stop_diff.py:246:branches:1
+  where: tools/robust_stop_diff.py:246
+  text: The premise is ruled, not assumed: docs/rules/gate_and_preset_policy.md lines 145 to 147 state the hard stop as the class-(b) duration non-increasing against the reference and line 150 gives its exit rule, so the row is RULED; the ruled gate departs from the signed design's M-S18 (c) and M-S21 (b), and moving it is a gate change under #22 (self-check 7.14 point 2; the adjudication's note on F-7.14-4).
+  covered_by: F-7.14-4
+  arm: live
+  proposed_class: -
+### F-7.14-5  [7.14]
+  hit: H-7.14-7
+  dt: DT-22
+  address: tools/robust_stop_diff.py:247:branches:1
+  where: tools/robust_stop_diff.py:47;tools/robust_stop_diff.py:247
+  text: The premise is ruled, not assumed: docs/rules/gate_and_preset_policy.md lines 156 to 158 record the advisory tripwire CLASS_A_INVESTIGATE_TICKS = 9600 as the class-(a) rule in force, so the row is RULED, while the constant at line 47 stays UNFIT because the policy records the value without a derivation; the rule departs from M-S18 (d) (self-check 7.14 point 2).
+  covered_by: F-7.14-5
+  arm: live
+  proposed_class: -
+### H-7.14-8  [7.14]
+  hit: H-7.14-8
+  dt: DT-17
+  address: tools/robust_stop_diff.py:226:branches:1
+  where: tools/robust_stop_diff.py:121;tools/robust_stop_diff.py:227;tools/a8_rebaseline_measure.py:506;tools/a8_rebaseline_measure.py:546
+  text: M-S16 (d) publishes the duration of a ground-truth label the measurement cannot read, with its cause, but the diff prints only the count and the stems of the When in Rome files that failed to parse, because a8's summary keeps the stems only and sends the reasons to stderr, so no duration and no cause reach the comparison, though the pass-1 reasons of rows :116 and :226 say the cause is published (self-check 7.14 point 13).
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### H-7.14-20  [7.14]
+  hit: H-7.14-20
+  dt: DT-15
+  address: tools/run_bach_preset.py:603:branches:1
+  where: tools/run_bach_preset.py:597;tools/run_bach_preset.py:621;tools/compare_analyses.py:464;tools/run_validation.py:288
+  text: Chord identity is divided by the aligned regions only, so an output region with no music21 partner leaves both the count and the denominator, where M-S16 (d) counts an output the measurement cannot map as a disagreement; the JSON report publishes the aligned total without the unaligned count beside it, and run_validation's chord identity line divides the same way.
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### H-7.15-7  [7.15]
+  hit: H-7.15-7
+  dt: DT-6
+  address: tools/stage5_fit_driver.py:293:branches:1
+  where: tools/stage5_fit_driver.py:292;tools/robust_stop_restamp.py:46;tools/robust_stop_restamp.py:56
+  text: measure() derives its own key share from a8's aggregates as b_key_agree over b_key_agree plus b_key_dis (lines 292-293), while the committed reference's key_agree_pct is b_key_agree over all graded duration (robust_stop_restamp.py:46-56); both are called key agreement, but the driver's leaves out the duration where our key or the annotation's key did not parse, so the two differ whenever that duration is not zero (the root and Roman-numeral shares agree today by arithmetic, every graded cell being agreeing or disagreeing on those respects).
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### H-7.15-17  [7.15]
+  hit: H-7.15-17
+  dt: DT-15
+  address: tools/stage5_fit_driver.py:293:branches:1
+  where: tools/stage5_fit_driver.py:293;tools/stage5_fit_driver.py:324;tools/a8_rebaseline_measure.py:440
+  text: The tracked key share leaves out the duration where our key does not parse (b_key_fail, a8:440-441) and where the annotation's does not, so declining a key raises it, and the ledger rows publish key_pct (line 324) with no declined duration beside it, which is M-S17's falsifier for a key-axis value.
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### H-7.2-5  [7.2]
+  hit: H-7.2-5
+  dt: DT-9
+  address: tools/a8_rebaseline_measure.py:132:functions:1
+  where: tools/a8_rebaseline_measure.py:134;tools/batch_analyze.cpp:4727;tools/batch_analyze.cpp:4768
+  text: cell_class decides that a root is undecidable from pitch classes on the region's pitchClassSet, which the joint writer fills with the union of the pitch classes attacked over the region's events (batch_analyze.cpp:4726-4730, written at 4768), not the chord's sounding set, so a passing tone attacked inside the region or a held note not attacked again can move a cell between class (a) and class (b), the split the hard stop's class-(b) duration rests on, and nothing validates this proxy for the sonority.
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### H-7.2-8  [7.2]
+  hit: H-7.2-8
+  dt: DT-15
+  address: tools/a8_rebaseline_measure.py:455:branches:1
+  where: tools/a8_rebaseline_measure.py:205;tools/a8_rebaseline_measure.py:288;tools/compare_analyses.py:499
+  text: Variant (a) counts a cell as a genuine root failure only where three_way_classify returns music21_dcml_agree, and three_way_classify returns no_dcml when our root is None, so a cell where the analysis gives no root is never a variant-(a) failure (nor a batch-gate case, line 288) and the variant-(a) counts fall when the analysis abstains, against M-S17's rule that a moment with no root from the analysis is a root disagreement.
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### H-7.2-18  [7.2]
+  hit: H-7.2-18
+  dt: DT-15
+  address: tools/analyze_inversion_errors.py:193:branches:1
+  where: tools/analyze_inversion_errors.py:192;tools/compare_analyses.py:499
+  text: A region whose root the analysis leaves as None is classed no_dcml by three_way_classify and so never counts as a three-way genuine error, so the report's error count falls when the analysis abstains.
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### F-7.7-7  [7.7]
+  hit: H-7.7-29
+  dt: DT-22
+  address: tools/cc_eg2_probe.py:414:functions:1
+  where: tools/cc_eg2_probe.py:240;tools/cc_eg2_probe.py:469;tools/cc_eg2_probe.py:477
+  text: key_agree_committed_pct divides key agreement by all committed duration, so keyfail and dcml_keyfail cells stay in the denominator as disagreements, and c_key_fail_dur, though accumulated, is not written to the summary; M-S17 leaves a key decline out of the denominator with its duration published beside the value (self-check 7.7 point 7, which the adjudication adds to F-7.7-7).
+  covered_by: F-7.7-7
+  arm: live
+  proposed_class: -
+### H-7.7-37  [7.7]
+  hit: H-7.7-37
+  dt: DT-23
+  address: tools/characterise_bir_false.py:283:literals:1
+  where: tools/characterise_bir_false.py:274;tools/characterise_bir_false.py:283;tools/compare_analyses.py:99
+  text: load_analysis writes a declined root as -1 (compare_analyses.py:99) and three_way_classify treats it as a root, so a declined region can enter the case set as music21_dcml_agree, and line 283 then computes an interval from -1 and files the decline under an interval group (+11 when the annotation's root is C), giving the decline a root value the analysis did not publish (M-S17; F-7.17-8 as the adjudication widens it covers the classification at line 274, not this interval).
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### F-7.9-5  [7.9]
+  hit: H-7.9-6
+  dt: DT-23
+  address: tools/compare_analyses.py:203:branches:1
+  where: tools/compare_analyses.py:203;tools/compare_analyses.py:735;tools/compare_analyses.py:797;tools/compare_analyses.py:815;tools/compare_analyses.py:865;tools/compare_analyses.py:888
+  text: _rn_base_cased returns an unparseable numeral as its stripped text rather than an empty string, so the DCML comparisons grade it and count it in rn_scoreable, while the docstrings at lines 735-740, 797-800, 815-817 and 865-866 say rn_agree is None for an unparseable numeral; an unreadable label is neither left out nor published with its cause (M-S16 (d); self-check 7.9 A5).
+  covered_by: F-7.9-5
+  arm: live
+  proposed_class: -
+### F-7.9-5  [7.9]
+  hit: H-7.9-7
+  dt: DT-23
+  address: tools/compare_analyses.py:774:branches:1
+  where: tools/compare_analyses.py:774;tools/compare_analyses.py:755;tools/compare_analyses.py:847;tools/compare_analyses.py:931
+  text: compare_ours_vs_dcml_direct and compare_dcml_anchored put a DCML row with no root (a no-harmony or unreadable label, or an augmented sixth the parser gives no root) into dcml_disagree, which the docstring at line 755 defines as 'root pitch class differs', so a failure on the ground-truth side is counted as an error of the analysis (7.S self-check point 4).
+  covered_by: F-7.9-5
+  arm: live
+  proposed_class: -
+### F-7.9-8  [7.9]
+  hit: H-7.9-16
+  dt: DT-15
+  address: tools/compare_analyses.py:499:branches:1
+  where: tools/compare_analyses.py:499;tools/compare_analyses.py:497
+  text: three_way_classify returns no_dcml when our root is None, so for a caller that passes an abstain as None (oracle_root_metric) the abstain leaves the three-way denominator instead of being charged, and the shares can be improved by declining.
+  covered_by: F-7.9-8
+  arm: live
+  proposed_class: -
+### F-7.9-8  [7.9]
+  hit: H-7.9-17
+  dt: DT-23
+  address: tools/compare_analyses.py:499:branches:1
+  where: tools/compare_analyses.py:1305;tools/compare_analyses.py:495;tools/compare_analyses.py:1127
+  text: When music21 has no aligned region, compare_files passes None as music21's root and three_way_classify files a DCML-labeled region under no_dcml, which the docstring (line 495) and the printed label 'no_dcml_data' (line 1127) describe as DCML data not available, so a music21 alignment failure is reported as missing ground truth (self-check 7.9 A3).
+  covered_by: F-7.9-8
+  arm: live
+  proposed_class: -
+### F-7.9-8  [7.9]
+  hit: H-7.9-18
+  dt: DT-6
+  address: tools/compare_analyses.py:485:functions:1
+  where: tools/compare_analyses.py:499;tools/compare_analyses.py:344
+  text: three_way_classify tests an unresolved root with 'is None' instead of calling _unresolved_root, which also treats the schema's -1 as unresolved, so whether an abstain of ours is charged depends on whether the caller converts -1 to None (compare_files does not; oracle_root_metric does).
+  covered_by: F-7.9-8
+  arm: live
+  proposed_class: -
+### F-7.9-1  [7.9]
+  hit: H-7.9-25
+  dt: DT-10
+  address: tools/compare_analyses.py:236:literals:1
+  where: tools/compare_analyses.py:229;tools/compare_analyses.py:298;tools/compare_analyses.py:683
+  text: The comment claims the OR test keeps an over-grabbing region of ours aligned and graded instead of escaping as unaligned, but the test is applied only to the largest-overlap partner, so ours [0,100) against A [-200,45), B [45,55) and C [55,300) keeps A (the first of two equal overlaps), fails both halves, and is left unaligned though B lies wholly inside it (self-check 7.9 A2).
+  covered_by: F-7.9-1
+  arm: live
+  proposed_class: -
+### H-7.9-33  [7.9]
+  hit: H-7.9-33
+  dt: DT-15
+  address: tools/compare_analyses.py:858:functions:1
+  where: tools/compare_analyses.py:879;tools/compare_analyses.py:907;tools/compare_analyses.py:838
+  text: dcml_anchored_summarize leaves out of agree_pct's denominator every DCML row over which the analysis publishes no region (no_ours_coverage), so declining to cover an annotated span cannot lower agree_pct, while M-S17 counts a moment where the analysis gives no root as a disagreement on the root axis; coverage_pct is printed beside it but not combined with it.
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### F-7.9-1  [7.9]
+  hit: H-7.9-39
+  dt: DT-15
+  address: tools/compare_analyses.py:919:functions:1
+  where: tools/compare_analyses.py:960
+  text: dcml_direct_summarize divides agree_pct by aligned regions only, so a region the pairing test refuses leaves the denominator, and a segmentation that straddles the annotation's edges moves the published share without being graded.
+  covered_by: F-7.9-1
+  arm: live
+  proposed_class: -
+### H-7.C1-10  [7.C1]
+  hit: H-7.C1-10
+  dt: DT-6
+  address: tools/classify_key_disagreement.py:689:literals:3
+  where: tools/classify_key_disagreement.py:689;tools/mode_grading_adjudication_probe.py:276;tools/robust_stop_diff.py:102;tools/robust_stop_restamp.py:49;tools/stage5_fit_driver.py:292;tools/stage5_fit_driver.py:293
+  text: The key-agreement share is derived two ways from the same a8 counts: classify_key_disagreement (line 689), mode_grading_adjudication_probe (276), robust_stop_diff (102) and robust_stop_restamp (49) divide agreeing duration by scored_dur, which holds the analysis's key abstains and the unreadable ground-truth keys, while stage5_fit_driver.measure (292-293) divides by agree plus disagree only, so the fitter's tracked key_pct and the reference manifest's key_agree_pct are different quantities under one name (self-checks 7.14 point 1 and 7.15 point 7).
+  covered_by: NEW
+  arm: live
+  proposed_class: 1
+### H-7.C1-19  [7.C1]
+  hit: H-7.C1-19
+  dt: DT-15
+  address: tools/stage5_fit_driver.py:293:literals:2
+  where: tools/stage5_fit_driver.py:292;tools/stage5_fit_driver.py:293
+  text: measure() takes the tracked key share as agree / (agree + disagree) (lines 292-293), leaving out the analysis's key abstains with no abstain duration beside it, so a perturbation that makes the key layer abstain more raises key_pct, which M-S17 allows only with the declined duration published beside the share (self-check 7.15 point 7).
+  covered_by: NEW
+  arm: live
+  proposed_class: 1

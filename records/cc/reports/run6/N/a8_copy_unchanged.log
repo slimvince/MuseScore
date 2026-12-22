@@ -1,0 +1,12 @@
+modules: {'a8_rebaseline_measure': 'C:\\Users\\vince\\AppData\\Local\\Temp\\claude\\s\\080889888503\\scratchpad\\N\\grader\\a8_rebaseline_measure.py', 'compare_rn': 'C:\\Users\\vince\\AppData\\Local\\Temp\\claude\\s\\080889888503\\scratchpad\\N\\grader\\compare_rn.py', 'compare_analyses': 'C:\\Users\\vince\\AppData\\Local\\Temp\\claude\\s\\080889888503\\scratchpad\\N\\grader\\compare_analyses.py', 'characterise_bir_false': 'C:\\Users\\vince\\AppData\\Local\\Temp\\claude\\s\\080889888503\\scratchpad\\N\\grader\\characterise_bir_false.py', 'dcml_parser': 'C:\\Users\\vince\\AppData\\Local\\Temp\\claude\\s\\080889888503\\scratchpad\\N\\grader\\dcml_parser.py'}
+[baroque] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[baroque] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[jazz] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[jazz] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[default] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[default] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[baroque] validated grid==oracle OK; batch_gate=640 grid_a_cells=1766 grid_a_runs=1699 grid_b_cells=3285
+[jazz] validated grid==oracle OK; batch_gate=640 grid_a_cells=1766 grid_a_runs=1699 grid_b_cells=3285
+[default] validated grid==oracle OK; batch_gate=640 grid_a_cells=1766 grid_a_runs=1699 grid_b_cells=3285
+
+Wrote summary.json + per-preset enumerations to C:\Users\vince\AppData\Local\Temp\claude\s\080889888503\scratchpad\N\a8_copy_unchanged

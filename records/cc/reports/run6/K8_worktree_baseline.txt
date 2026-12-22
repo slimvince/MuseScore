@@ -1,0 +1,21 @@
+K8 worktree baseline, at the landing f2a87b67e19bff8a4795b5654c365bb6e9a02bae, in
+C:\Users\vince\AppData\Local\Temp\claude\s\080889888503\scratchpad\wt-K8 (PYTHONDONTWRITEBYTECODE=1).
+Full outputs: base_tests.txt and base_dcml.txt in this folder.
+
+1. python -m unittest discover -s tools/tests -p "test_*.py"
+   Ran 256 tests; FAILED (errors=1, skipped=2); exit 1.
+   - ERROR test_metric_scripts.TestCharacteriseBirFalse.test_main_validates_manifest_then_runs:
+     "CONTAMINATION: probe01.ours.json fingerprint differs from the Baroque manifest".
+     Cause (checked): the worktree's checkout wrote tools/tests/fixtures/bir_corpus/probe01.ours.json
+     with CRLF; its raw bytes hash to blob 3c2c79d2cd32... (git hash-object --no-filters) while the
+     index blob, and the main tree's raw bytes, are 722889b49f64... So it is a checkout line-ending
+     artifact of the worktree, not ignored data and not K8's code; the session proves it in the main tree.
+   - 2 skipped, both for want of ignored data (from the verbose run, base_tests_v.txt lines 226-227):
+     the When in Rome BIR-gate pin test ("tools/dcml/when_in_rome absent — nothing to verify") and
+     test_snapshot_sources.SnapshotSourcesManifest.test_eleven_snapshot_sources_match_manifest
+     ("tools/dcml absent (fresh checkout) — nothing to verify").
+2. python -m unittest discover -s tools -p "test_dcml_parser.py"
+   Ran 4 tests; FAILED (errors=1); exit 1.
+   - ERROR test_dcml_parser.DcmlParserTests.test_parse_abc_harmonies_resolves_relativeroot_applied_chords:
+     FileNotFoundError tools/dcml/corelli/harmonies/op01n08d.harmonies.tsv: ignored data
+     (tools/dcml/ exists only in the main tree); proved by the session in the main tree.

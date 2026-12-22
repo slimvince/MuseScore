@@ -1,0 +1,4693 @@
+{
+ "method": "boot.paired: percentile, 2,000 draws, chorales resampled, seed 20261222, paired",
+ "presets": {
+  "baroque": {
+   "chorales": 316,
+   "figures": {
+    "C2 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.16087264987584,
+     "delta": -0.430036441033252,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.5604071482274,
+      86.79861069525121
+     ],
+     "ci_delta": [
+      -0.5681355017364922,
+      -0.29649364170630577
+     ]
+    },
+    "C2 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.1680264869339,
+     "delta": -0.36019692364244804,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.06668678334339,
+      73.22120624924307
+     ],
+     "ci_delta": [
+      -0.4772009641513222,
+      -0.249105335255976
+     ]
+    },
+    "C2 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C2 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C2 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1049640,
+     "delta": 40320,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      980280,
+      1120920
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C2 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C2 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8118720,
+     "delta": 40320,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7804320,
+      8468160
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C2 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 0,
+     "delta": -40320,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      -53760,
+      -27840
+     ]
+    },
+    "C2 | declined key dur": {
+     "before": 0,
+     "after": 40320,
+     "delta": 40320,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C3 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "ALL | root %": {
+     "before": 86.5909090909091,
+     "after": 86.16087264987584,
+     "delta": -0.430036441033252,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.5604071482274,
+      86.79861069525121
+     ],
+     "ci_delta": [
+      -0.5681355017364922,
+      -0.29649364170630577
+     ]
+    },
+    "ALL | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.1680264869339,
+     "delta": -0.36019692364244804,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.06668678334339,
+      73.22120624924307
+     ],
+     "ci_delta": [
+      -0.4772009641513222,
+      -0.249105335255976
+     ]
+    },
+    "ALL | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "ALL | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "ALL | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1049640,
+     "delta": 40320,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      980280,
+      1120920
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "ALL | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "ALL | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8118720,
+     "delta": 40320,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7804320,
+      8468160
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "ALL | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 0,
+     "delta": -40320,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      -53760,
+      -27840
+     ]
+    },
+    "ALL | declined key dur": {
+     "before": 0,
+     "after": 40320,
+     "delta": 40320,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "today_OI33_prose | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_ours": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_ours_gt_unreadable": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_gt_span": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_neither": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_gt_root_unreadable": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | key home % (vs the first key token)": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | variant (a) key-disagree dur (vs home)": {
+     "before": 240360,
+     "after": 240360,
+     "delta": 0,
+     "ci_before": [
+      213120,
+      267960
+     ],
+     "ci_after": [
+      213120,
+      267960
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | sensitivity: key vs the longest local key %": {
+     "before": 59.5068330362448,
+     "after": 59.5068330362448,
+     "delta": 0.0,
+     "ci_before": [
+      57.4678738317757,
+      61.564314084937365
+     ],
+     "ci_after": [
+      57.4678738317757,
+      61.564314084937365
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | M-S27 (d) constant-key reference % (longest local key held)": {
+     "before": 61.62210338680927,
+     "after": 61.62210338680927,
+     "delta": 0.0,
+     "ci_before": [
+      59.7649346058678,
+      63.42482464165904
+     ],
+     "ci_after": [
+      59.7649346058678,
+      63.42482464165904
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | dur where home GT key != local GT key": {
+     "before": 3301680,
+     "after": 3301680,
+     "delta": 0,
+     "ci_before": [
+      3045600,
+      3570240
+     ],
+     "ci_after": [
+      3045600,
+      3570240
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | dur where the home and local verdicts differ": {
+     "before": 2998080,
+     "after": 2998080,
+     "delta": 0,
+     "ci_before": [
+      2772600,
+      3230160
+     ],
+     "ci_after": [
+      2772600,
+      3230160
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | of which home agrees, local disagrees": {
+     "before": 443280,
+     "after": 443280,
+     "delta": 0,
+     "ci_before": [
+      377760,
+      515880
+     ],
+     "ci_after": [
+      377760,
+      515880
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | of which home disagrees, local agrees": {
+     "before": 2554800,
+     "after": 2554800,
+     "delta": 0,
+     "ci_before": [
+      2346480,
+      2785080
+     ],
+     "ci_after": [
+      2346480,
+      2785080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    }
+   },
+   "chorales_with_cause": {
+    "u_no_ours": 42,
+    "u_no_ours_gt_unreadable": 0,
+    "u_no_gt_span": 0,
+    "u_neither": 0,
+    "u_gt_root_unreadable": 0
+   },
+   "left_out_stems": {
+    "count": 10,
+    "dur": 332160,
+    "stems": {
+     "bwv140.7": 32640,
+     "bwv190.7": 61440,
+     "bwv244.40": 30720,
+     "bwv245.40": 53760,
+     "bwv279": 30720,
+     "bwv324": 20160,
+     "bwv348": 30720,
+     "bwv374": 36960,
+     "bwv48.3": 19680,
+     "bwv62.6": 15360
+    }
+   },
+   "no_annotation_stems": {
+    "count": 26,
+    "dur": 751680,
+    "stems": {
+     "bwv111.6": 38400,
+     "bwv116.6": 24960,
+     "bwv119.9": 41280,
+     "bwv120.6": 30720,
+     "bwv125.6": 23040,
+     "bwv135.6": 30720,
+     "bwv139.6": 23040,
+     "bwv146.8": 30720,
+     "bwv157.5": 24960,
+     "bwv158.4": 30720,
+     "bwv165.6": 15360,
+     "bwv177.4": 19200,
+     "bwv178.7": 26880,
+     "bwv188.6": 23040,
+     "bwv229.2": 40320,
+     "bwv244.17": 30720,
+     "bwv245.5": 23040,
+     "bwv248.28": 19200,
+     "bwv66.6": 17280,
+     "bwv67.4": 25920,
+     "bwv7.7": 34560,
+     "bwv70.7": 48960,
+     "bwv72.6": 36480,
+     "bwv92.9": 36480,
+     "bwv93.7": 28800,
+     "bwv99.6": 26880
+    }
+   },
+   "totals": {
+    "scored": 8078400,
+    "root_agree": 6995160,
+    "key_home_dis": 3519240,
+    "key_local_dis": 1407720,
+    "rn_agree": 5859120,
+    "key_home_agree": 4559160,
+    "key_local_agree": 6670680,
+    "gt_home_ne_local": 3301680,
+    "home_local_verdict_differ": 2998080,
+    "home_dis_local_agree": 2554800,
+    "root_dis": 1083240,
+    "cls_b": 1009320,
+    "home_agree_local_dis": 443280,
+    "a_root_dis": 547560,
+    "a_key_dis": 240360,
+    "key_longestlocal_agree": 4807200,
+    "longestlocal_const_agree": 4978080,
+    "cls_a": 73920,
+    "u_no_ours": 40320,
+    "unscored": 40320
+   }
+  },
+  "jazz": {
+   "chorales": 316,
+   "figures": {
+    "C2 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.16087264987584,
+     "delta": -0.430036441033252,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.5604071482274,
+      86.79861069525121
+     ],
+     "ci_delta": [
+      -0.5681355017364922,
+      -0.29649364170630577
+     ]
+    },
+    "C2 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.1680264869339,
+     "delta": -0.36019692364244804,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.06668678334339,
+      73.22120624924307
+     ],
+     "ci_delta": [
+      -0.4772009641513222,
+      -0.249105335255976
+     ]
+    },
+    "C2 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C2 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C2 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1049640,
+     "delta": 40320,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      980280,
+      1120920
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C2 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C2 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8118720,
+     "delta": 40320,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7804320,
+      8468160
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C2 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 0,
+     "delta": -40320,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      -53760,
+      -27840
+     ]
+    },
+    "C2 | declined key dur": {
+     "before": 0,
+     "after": 40320,
+     "delta": 40320,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C3 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "ALL | root %": {
+     "before": 86.5909090909091,
+     "after": 86.16087264987584,
+     "delta": -0.430036441033252,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.5604071482274,
+      86.79861069525121
+     ],
+     "ci_delta": [
+      -0.5681355017364922,
+      -0.29649364170630577
+     ]
+    },
+    "ALL | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.1680264869339,
+     "delta": -0.36019692364244804,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.06668678334339,
+      73.22120624924307
+     ],
+     "ci_delta": [
+      -0.4772009641513222,
+      -0.249105335255976
+     ]
+    },
+    "ALL | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "ALL | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "ALL | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1049640,
+     "delta": 40320,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      980280,
+      1120920
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "ALL | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "ALL | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8118720,
+     "delta": 40320,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7804320,
+      8468160
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "ALL | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 0,
+     "delta": -40320,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      -53760,
+      -27840
+     ]
+    },
+    "ALL | declined key dur": {
+     "before": 0,
+     "after": 40320,
+     "delta": 40320,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "today_OI33_prose | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_ours": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_ours_gt_unreadable": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_gt_span": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_neither": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_gt_root_unreadable": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | key home % (vs the first key token)": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | variant (a) key-disagree dur (vs home)": {
+     "before": 240360,
+     "after": 240360,
+     "delta": 0,
+     "ci_before": [
+      213120,
+      267960
+     ],
+     "ci_after": [
+      213120,
+      267960
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | sensitivity: key vs the longest local key %": {
+     "before": 59.5068330362448,
+     "after": 59.5068330362448,
+     "delta": 0.0,
+     "ci_before": [
+      57.4678738317757,
+      61.564314084937365
+     ],
+     "ci_after": [
+      57.4678738317757,
+      61.564314084937365
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | M-S27 (d) constant-key reference % (longest local key held)": {
+     "before": 61.62210338680927,
+     "after": 61.62210338680927,
+     "delta": 0.0,
+     "ci_before": [
+      59.7649346058678,
+      63.42482464165904
+     ],
+     "ci_after": [
+      59.7649346058678,
+      63.42482464165904
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | dur where home GT key != local GT key": {
+     "before": 3301680,
+     "after": 3301680,
+     "delta": 0,
+     "ci_before": [
+      3045600,
+      3570240
+     ],
+     "ci_after": [
+      3045600,
+      3570240
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | dur where the home and local verdicts differ": {
+     "before": 2998080,
+     "after": 2998080,
+     "delta": 0,
+     "ci_before": [
+      2772600,
+      3230160
+     ],
+     "ci_after": [
+      2772600,
+      3230160
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | of which home agrees, local disagrees": {
+     "before": 443280,
+     "after": 443280,
+     "delta": 0,
+     "ci_before": [
+      377760,
+      515880
+     ],
+     "ci_after": [
+      377760,
+      515880
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | of which home disagrees, local agrees": {
+     "before": 2554800,
+     "after": 2554800,
+     "delta": 0,
+     "ci_before": [
+      2346480,
+      2785080
+     ],
+     "ci_after": [
+      2346480,
+      2785080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    }
+   },
+   "chorales_with_cause": {
+    "u_no_ours": 42,
+    "u_no_ours_gt_unreadable": 0,
+    "u_no_gt_span": 0,
+    "u_neither": 0,
+    "u_gt_root_unreadable": 0
+   },
+   "left_out_stems": {
+    "count": 10,
+    "dur": 332160,
+    "stems": {
+     "bwv140.7": 32640,
+     "bwv190.7": 61440,
+     "bwv244.40": 30720,
+     "bwv245.40": 53760,
+     "bwv279": 30720,
+     "bwv324": 20160,
+     "bwv348": 30720,
+     "bwv374": 36960,
+     "bwv48.3": 19680,
+     "bwv62.6": 15360
+    }
+   },
+   "no_annotation_stems": {
+    "count": 26,
+    "dur": 751680,
+    "stems": {
+     "bwv111.6": 38400,
+     "bwv116.6": 24960,
+     "bwv119.9": 41280,
+     "bwv120.6": 30720,
+     "bwv125.6": 23040,
+     "bwv135.6": 30720,
+     "bwv139.6": 23040,
+     "bwv146.8": 30720,
+     "bwv157.5": 24960,
+     "bwv158.4": 30720,
+     "bwv165.6": 15360,
+     "bwv177.4": 19200,
+     "bwv178.7": 26880,
+     "bwv188.6": 23040,
+     "bwv229.2": 40320,
+     "bwv244.17": 30720,
+     "bwv245.5": 23040,
+     "bwv248.28": 19200,
+     "bwv66.6": 17280,
+     "bwv67.4": 25920,
+     "bwv7.7": 34560,
+     "bwv70.7": 48960,
+     "bwv72.6": 36480,
+     "bwv92.9": 36480,
+     "bwv93.7": 28800,
+     "bwv99.6": 26880
+    }
+   },
+   "totals": {
+    "scored": 8078400,
+    "root_agree": 6995160,
+    "key_home_dis": 3519240,
+    "key_local_dis": 1407720,
+    "rn_agree": 5859120,
+    "key_home_agree": 4559160,
+    "key_local_agree": 6670680,
+    "gt_home_ne_local": 3301680,
+    "home_local_verdict_differ": 2998080,
+    "home_dis_local_agree": 2554800,
+    "root_dis": 1083240,
+    "cls_b": 1009320,
+    "home_agree_local_dis": 443280,
+    "a_root_dis": 547560,
+    "a_key_dis": 240360,
+    "key_longestlocal_agree": 4807200,
+    "longestlocal_const_agree": 4978080,
+    "cls_a": 73920,
+    "u_no_ours": 40320,
+    "unscored": 40320
+   }
+  },
+  "default": {
+   "chorales": 316,
+   "figures": {
+    "C2 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.16087264987584,
+     "delta": -0.430036441033252,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.5604071482274,
+      86.79861069525121
+     ],
+     "ci_delta": [
+      -0.5681355017364922,
+      -0.29649364170630577
+     ]
+    },
+    "C2 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.1680264869339,
+     "delta": -0.36019692364244804,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.06668678334339,
+      73.22120624924307
+     ],
+     "ci_delta": [
+      -0.4772009641513222,
+      -0.249105335255976
+     ]
+    },
+    "C2 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C2 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C2 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1049640,
+     "delta": 40320,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      980280,
+      1120920
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C2 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C2 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8118720,
+     "delta": 40320,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7804320,
+      8468160
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C2 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 0,
+     "delta": -40320,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      -53760,
+      -27840
+     ]
+    },
+    "C2 | declined key dur": {
+     "before": 0,
+     "after": 40320,
+     "delta": 40320,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "C3 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C3 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C3 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C4prime | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C4prime | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "C5 | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "ALL | root %": {
+     "before": 86.5909090909091,
+     "after": 86.16087264987584,
+     "delta": -0.430036441033252,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.5604071482274,
+      86.79861069525121
+     ],
+     "ci_delta": [
+      -0.5681355017364922,
+      -0.29649364170630577
+     ]
+    },
+    "ALL | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.1680264869339,
+     "delta": -0.36019692364244804,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.06668678334339,
+      73.22120624924307
+     ],
+     "ci_delta": [
+      -0.4772009641513222,
+      -0.249105335255976
+     ]
+    },
+    "ALL | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "ALL | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "ALL | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1049640,
+     "delta": 40320,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      980280,
+      1120920
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "ALL | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "ALL | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8118720,
+     "delta": 40320,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7804320,
+      8468160
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "ALL | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 0,
+     "delta": -40320,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      -53760,
+      -27840
+     ]
+    },
+    "ALL | declined key dur": {
+     "before": 0,
+     "after": 40320,
+     "delta": 40320,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      27840,
+      53760
+     ]
+    },
+    "today_OI33_prose | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_OI33_prose | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_OI33_prose | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | root %": {
+     "before": 86.5909090909091,
+     "after": 86.5909090909091,
+     "delta": 0.0,
+     "ci_before": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_after": [
+      85.97631762247504,
+      87.21718787017295
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | RN %": {
+     "before": 72.52822341057635,
+     "after": 72.52822341057635,
+     "delta": 0.0,
+     "ci_before": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_after": [
+      71.4509995967045,
+      73.56421488106102
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | key home %": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "today_stage5_formula | class-(b) root-disagree dur": {
+     "before": 1009320,
+     "after": 1009320,
+     "delta": 0,
+     "ci_before": [
+      942240,
+      1078080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | class-(a) root-disagree dur": {
+     "before": 73920,
+     "after": 73920,
+     "delta": 0,
+     "ci_before": [
+      63360,
+      84720
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | scored dur (root axis)": {
+     "before": 8078400,
+     "after": 8078400,
+     "delta": 0,
+     "ci_before": [
+      7764480,
+      8425440
+     ],
+     "ci_after": [
+      7764480,
+      8425440
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | left-out dur (in graded chorales)": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "today_stage5_formula | declined key dur": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_ours": {
+     "before": 40320,
+     "after": 40320,
+     "delta": 0,
+     "ci_before": [
+      27840,
+      53760
+     ],
+     "ci_after": [
+      27840,
+      53760
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_ours_gt_unreadable": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_no_gt_span": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_neither": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "C5 | left out by cause: u_gt_root_unreadable": {
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "ci_before": [
+      0,
+      0
+     ],
+     "ci_after": [
+      0,
+      0
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | key home % (vs the first key token)": {
+     "before": 56.43642305407011,
+     "after": 56.43642305407011,
+     "delta": 0.0,
+     "ci_before": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_after": [
+      53.71675414283187,
+      58.96242824839103
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | key local %": {
+     "before": 82.57427213309566,
+     "after": 82.57427213309566,
+     "delta": 0.0,
+     "ci_before": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_after": [
+      81.25765797304393,
+      83.84368880185153
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | variant (a) key-disagree dur (vs home)": {
+     "before": 240360,
+     "after": 240360,
+     "delta": 0,
+     "ci_before": [
+      213120,
+      267960
+     ],
+     "ci_after": [
+      213120,
+      267960
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | sensitivity: key vs the longest local key %": {
+     "before": 59.5068330362448,
+     "after": 59.5068330362448,
+     "delta": 0.0,
+     "ci_before": [
+      57.4678738317757,
+      61.564314084937365
+     ],
+     "ci_after": [
+      57.4678738317757,
+      61.564314084937365
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | M-S27 (d) constant-key reference % (longest local key held)": {
+     "before": 61.62210338680927,
+     "after": 61.62210338680927,
+     "delta": 0.0,
+     "ci_before": [
+      59.7649346058678,
+      63.42482464165904
+     ],
+     "ci_after": [
+      59.7649346058678,
+      63.42482464165904
+     ],
+     "ci_delta": [
+      0.0,
+      0.0
+     ]
+    },
+    "D1 | dur where home GT key != local GT key": {
+     "before": 3301680,
+     "after": 3301680,
+     "delta": 0,
+     "ci_before": [
+      3045600,
+      3570240
+     ],
+     "ci_after": [
+      3045600,
+      3570240
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | dur where the home and local verdicts differ": {
+     "before": 2998080,
+     "after": 2998080,
+     "delta": 0,
+     "ci_before": [
+      2772600,
+      3230160
+     ],
+     "ci_after": [
+      2772600,
+      3230160
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | of which home agrees, local disagrees": {
+     "before": 443280,
+     "after": 443280,
+     "delta": 0,
+     "ci_before": [
+      377760,
+      515880
+     ],
+     "ci_after": [
+      377760,
+      515880
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    },
+    "D1 | of which home disagrees, local agrees": {
+     "before": 2554800,
+     "after": 2554800,
+     "delta": 0,
+     "ci_before": [
+      2346480,
+      2785080
+     ],
+     "ci_after": [
+      2346480,
+      2785080
+     ],
+     "ci_delta": [
+      0,
+      0
+     ]
+    }
+   },
+   "chorales_with_cause": {
+    "u_no_ours": 42,
+    "u_no_ours_gt_unreadable": 0,
+    "u_no_gt_span": 0,
+    "u_neither": 0,
+    "u_gt_root_unreadable": 0
+   },
+   "left_out_stems": {
+    "count": 10,
+    "dur": 332160,
+    "stems": {
+     "bwv140.7": 32640,
+     "bwv190.7": 61440,
+     "bwv244.40": 30720,
+     "bwv245.40": 53760,
+     "bwv279": 30720,
+     "bwv324": 20160,
+     "bwv348": 30720,
+     "bwv374": 36960,
+     "bwv48.3": 19680,
+     "bwv62.6": 15360
+    }
+   },
+   "no_annotation_stems": {
+    "count": 26,
+    "dur": 751680,
+    "stems": {
+     "bwv111.6": 38400,
+     "bwv116.6": 24960,
+     "bwv119.9": 41280,
+     "bwv120.6": 30720,
+     "bwv125.6": 23040,
+     "bwv135.6": 30720,
+     "bwv139.6": 23040,
+     "bwv146.8": 30720,
+     "bwv157.5": 24960,
+     "bwv158.4": 30720,
+     "bwv165.6": 15360,
+     "bwv177.4": 19200,
+     "bwv178.7": 26880,
+     "bwv188.6": 23040,
+     "bwv229.2": 40320,
+     "bwv244.17": 30720,
+     "bwv245.5": 23040,
+     "bwv248.28": 19200,
+     "bwv66.6": 17280,
+     "bwv67.4": 25920,
+     "bwv7.7": 34560,
+     "bwv70.7": 48960,
+     "bwv72.6": 36480,
+     "bwv92.9": 36480,
+     "bwv93.7": 28800,
+     "bwv99.6": 26880
+    }
+   },
+   "totals": {
+    "scored": 8078400,
+    "root_agree": 6995160,
+    "key_home_dis": 3519240,
+    "key_local_dis": 1407720,
+    "rn_agree": 5859120,
+    "key_home_agree": 4559160,
+    "key_local_agree": 6670680,
+    "gt_home_ne_local": 3301680,
+    "home_local_verdict_differ": 2998080,
+    "home_dis_local_agree": 2554800,
+    "root_dis": 1083240,
+    "cls_b": 1009320,
+    "home_agree_local_dis": 443280,
+    "a_root_dis": 547560,
+    "a_key_dis": 240360,
+    "key_longestlocal_agree": 4807200,
+    "longestlocal_const_agree": 4978080,
+    "cls_a": 73920,
+    "u_no_ours": 40320,
+    "unscored": 40320
+   }
+  }
+ },
+ "d1_facts": {
+  "graded_chorales": 316,
+  "c_sentinel_fired": [
+   "bwv365"
+  ],
+  "c_sentinel_detail": {
+   "bwv365": {
+    "first_key_token": "C",
+    "parser_global_key": "a"
+   }
+  },
+  "first_key_eq_longest_local": 275,
+  "first_key_ne_longest_local_stems": [
+   "bwv10.7",
+   "bwv121.6",
+   "bwv126.6",
+   "bwv14.5",
+   "bwv148.6",
+   "bwv176.6",
+   "bwv24.6",
+   "bwv245.14",
+   "bwv254",
+   "bwv259",
+   "bwv261",
+   "bwv272",
+   "bwv273",
+   "bwv275",
+   "bwv283",
+   "bwv288",
+   "bwv289",
+   "bwv291",
+   "bwv300",
+   "bwv301",
+   "bwv305",
+   "bwv314",
+   "bwv322",
+   "bwv323",
+   "bwv328",
+   "bwv365",
+   "bwv366",
+   "bwv381",
+   "bwv383",
+   "bwv393",
+   "bwv399",
+   "bwv406",
+   "bwv410",
+   "bwv413",
+   "bwv42.7",
+   "bwv422",
+   "bwv426",
+   "bwv56.5",
+   "bwv64.2",
+   "bwv65.2",
+   "bwv73.5"
+  ]
+ }
+}

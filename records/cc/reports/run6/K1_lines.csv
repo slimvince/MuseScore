@@ -1,0 +1,36 @@
+id,verdict,ref,note
+F-7.7-6,already-fixed,3746d648e7,"cc_eg2_probe.py reads load_wir_regions at 182/217/344 (run 2, G1a), so its docstring's 'reduces exactly to a8's b_cls_b_dur' holds again for the transposed editions."
+F-7.8-7,already-fixed,3746d648e7,"classify_key_disagreement.py reads load_wir_regions (run 2, G1a): the transposed editions are corrected in the headline values, not only beside them."
+F-7.10-20,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted),"@none as a graded no-harmony span (M-S16 (a)) changes the graded duration and needs compare_analyses.py (K2's) to grade it; 222 @none rows in 1,424 TSVs."
+F-7.10-21,held,"M-S9 (c),(d): no provenance record; graded set (D2 / #22)","Pairing by content and a provenance class need a per-annotation provenance record that no file of this run holds, and a content rule decides which pieces enter the graded set."
+F-7.11-1,already-fixed,b009bb8d78,Run 1 M1: DCML roots in minor on ms3's natural-minor rule; key resolvers take the convention. The RomanText per-source pin (M-S3 (e)) is music21's QUALITY rule (OI-385); no grader reads a non-chorale When in Rome file.
+F-7.11-2,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted),@none and NC as no-harmony spans: as F-7.10-20 (NC: 0 in the chorales).
+F-7.11-5,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted); parts fixed in K1-1 (Cad64) and K1-3 (N),"It/Ger/Fr: M-S25 (c) leaves an augmented sixth out of the root share (a denominator change; It, It6, It6/ii rooted on the tonic in 6 chorales today; 1,818 DCML rows via 'special'); NC as F-7.11-2. Cad64 read as I64 (K1-1); N, N6 read as bII (K1-3)."
+F-7.11-7,held,"M-S9 (c),(d): no provenance record; graded set (D2 / #22)",As F-7.10-21.
+F-7.11-8,fixed,K1-1,Beat-unit comments corrected (TSV beat = 1 + mn_onset in whole notes; RomanText beat in the meter's own beat; DcmlRegion.beat has no single unit). The RomanText beat units were established by run 5's music21_beat_offset (b47dee4afd).
+F-7.11-9,fixed,"K1-2 (TSV), K1-4 (RomanText)","Chains resolved through every link, ms3 2.7.1's rule; K1-2 moves 1,789 DCML TSV roots (a8 unchanged; DLC and cross-corpus figures move); K1-4 moves 3 chorale labels (a8 moves, class (ii)); K1-4 needs K1-2."
+F-7.13-11,held,M-S9 (c): content rule; graded set (D2 / #22),The offset table is right where applied; the content-pairing rule is as F-7.10-21.
+F-7.14-9,already-fixed,"3746d648e7, 027422db06",Run 2 G1a/G1b: no tool outside dcml_parser.py and its tests calls parse_rntxt_file (git grep at the landing); load_wir_regions stops loudly (WirPlacementStop) instead of dropping.
+F-7.16-7,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted),The @none part belongs to F-7.11-2 (held D2); a test pinning @none waits for D2's rule.
+F-7.17-7,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted); N part fixed in K1-3,Ger/Fr/It: as F-7.11-5. The Neapolitan is read as bII (M-S24 (a) 4) in K1-3.
+F-7.18-1,already-fixed,027422db06,"theta_fit.py reads load_wir_regions (run 2, G1b), so the 12 (now 13) transposed editions in the split are corrected."
+F-7.S-2,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted),Same as F-7.11-2.
+F-7.S-5,held,compare_analyses.py (K2's file); scored duration,The When in Rome onsets are placed from the score since b47dee4afd (OI-390); the last span closed at the analysis's end is compare_analyses._dcml_time_spans (piece_end from our regions) and moves the scored duration.
+F-7.S-10,held,pairing half: as F-7.10-21; offsets half fixed in K1-1,"A missing or malformed offsets file now raises (K1-1, with H-7.11-48); pairing by catalogue path stays (M-S9 (c))."
+F-7.S-27,already-fixed,b009bb8d78,Same as F-7.11-1.
+F-7.S-32,fixed,K1-1,"A pivot's first numeral is kept as pivot_first (prevailing key); the region keeps the second, new-key reading M-S28 (f) names; 642 pivots in the chorales; no grader reads the field yet."
+H-7.11-21,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted),"An empty or unreadable key read as C: publishing such a label with its cause (M-S16 (d)) changes how an unreadable label is counted; 0 such rows in the 1,424 TSVs and none possible on the RomanText path."
+H-7.11-24,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted),"Reading 'special' serves M-S25 (c)'s leave-out of the augmented sixths from the root share (Ger 988, It 501, Fr 329 TSV rows)."
+H-7.11-26,fixed,K1-1,"One constant, _SKIP_EXAMPLES_SHOWN, in the shared _report_skips."
+H-7.11-27,fixed,K1-1,"_row_abs_tick, _row_measure_number, _row_beat shared by both TSV readers; 304,239 regions and 41,143 markers identical."
+H-7.11-28,fixed,K1-1,"An unreadable marker mn is recorded (new skipped collector, else stderr), never measure 0; 0 such rows in the data."
+H-7.11-29,fixed,K1-1 (the degree reading itself: b009bb8d78),"The degree alternation is one constant for _DEGREE_TOKEN, _NUMERAL_TOKEN, _RNTXT_TARGET_RE; the two degree readers were made one (_numeral_semitones) by run 1 M1."
+H-7.11-30,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted),Empty DCML localkey folded into the global key: as H-7.11-21; 0 such rows.
+H-7.11-31,held,D2 (rule 7: changes the graded duration / how an unreadable label is counted),"Unreadable localkey/relativeroot falling back silently: as H-7.11-21; 0 such rows apart from the chains, which K1-2 now reads."
+H-7.11-33,held,tools/compare_when_in_rome.py: outside the run's files,The second RomanText reader (music21) is in a file no piece of run 6 owns.
+H-7.11-36,already-fixed,b47dee4afd,Run 5 W: _rntxt_time_signatures reads body Time Signature lines and the placement uses the meter in force at each measure.
+H-7.11-37,fixed,K1-1,"A measure-range repetition line raises ValueError naming file and line (0 in the chorales; 325 other When in Rome files now refuse, none graded)."
+H-7.11-43,fixed,K1-3,"N, N6 read as bII: 8 tokens in 6 chorales (6 become labels, 2 a pivot's first reading); a8 moves (root, RN, key local, class-(b) duration; class (ii) by my reading); figure-moving."
+H-7.11-44,held,pinned test: tools/tests/test_wir_placement_stops.py:62,"Raising on a missing Chorales folder fails the existing test that pins load_wir_regions('no-such-wir-folder', 'probe_not_listed') == [] (rule 1: a pinned expected value is never changed)."
+H-7.11-46,fixed,K1-1,The broad except is gone: an unreadable remote.json raises naming the file; 0 failures over the 348 folders.
+H-7.11-48,fixed,K1-1,A missing or malformed offsets file raises (OSError/ValueError/KeyError/TypeError) instead of an empty map.

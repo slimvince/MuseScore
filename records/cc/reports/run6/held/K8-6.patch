@@ -1,0 +1,14 @@
+diff --git a/tools/a8_rebaseline_measure.py b/tools/a8_rebaseline_measure.py
+index ebbf35c88f..baac2e6141 100644
+--- a/tools/a8_rebaseline_measure.py
++++ b/tools/a8_rebaseline_measure.py
+@@ -583,7 +583,8 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
+     _write_cells(out_dir / f"{preset}_variant_b_root_fail_cells.txt",
+                  preset, "VARIANT B (DCML-only) — root-respect failing cells", b_root_fail_cells)
+     _write_cells(out_dir / f"{preset}_variant_a_root_fail_cells.txt",
+-                 preset, "VARIANT A (music21-filtered) — root-respect failing cells (genuine)",
++                 preset, "VARIANT A (music21-filtered) — root-respect failing cells "
++                         "(a lower bound on disagreement with the human annotation)",
+                  a_root_fail_cells)
+     _write_runs(out_dir / f"{preset}_variant_a_root_fail_runs.txt",
+                 preset, "VARIANT A — root-failing RUNS (re-slice-stable identity)", a_runs)

@@ -1,0 +1,18 @@
+K3 worktree baseline, at the landing f2a87b67e19bff8a4795b5654c365bb6e9a02bae (worktree wt-K3, detached), PYTHONDONTWRITEBYTECODE=1.
+
+1. python -m unittest discover -s tools/tests -p "test_*.py"
+   Ran 256 tests; FAILED (errors=1, skipped=2)   [full output: K3/wt_base_tests.txt]
+   - ERROR test_metric_scripts.TestCharacteriseBirFalse.test_main_validates_manifest_then_runs:
+     CorpusValidationError "CONTAMINATION: probe01.ours.json fingerprint differs from the Baroque manifest".
+     Cause (checked with K3/hashcmp.py): not ignored data but the worktree checkout's line endings. core.autocrlf=true
+     and the file's attribute is text=auto, so the fresh worktree checkout wrote
+     tools/tests/fixtures/bir_corpus/probe01.ours.json with CRLF (1892 bytes, 50 CR, sha256 bb9f92bd...), while the
+     main tree's copy is LF (1842 bytes, 0 CR, sha256 4be9d358..., the value corpus_manifest.json pins). The test
+     passes in the main tree (run 5's end: 256 tests OK); it is proved by the session there.
+   - 2 skipped (the skips that need ignored data; present in the main tree's run as well).
+
+2. python -m unittest discover -s tools -p "test_dcml_parser.py"
+   Ran 4 tests; FAILED (errors=1)   [full output: K3/wt_base_dcml.txt]
+   - ERROR test_dcml_parser.DcmlParserTests.test_parse_abc_harmonies_resolves_relativeroot_applied_chords:
+     FileNotFoundError tools/dcml/corelli/harmonies/op01n08d.harmonies.tsv -- ignored data (tools/dcml/), absent from
+     the worktree. Proved by the session in the main tree.

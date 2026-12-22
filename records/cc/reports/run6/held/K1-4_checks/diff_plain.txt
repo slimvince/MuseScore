@@ -1,0 +1,38 @@
+=== baroque ===
+  runs: reference=3103 candidate=3102  (+1 / -2)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1008840 delta=-480  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5743%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 1 runs (class-b 1 / class-a 0)
+        bwv81.7@4560  our_root=2 -> dcml_root=9  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 2 runs (class-b 2 / class-a 0)
+        bwv176.6@19680  our_root=5 -> dcml_root=10  dur=480 cls=b
+        bwv81.7@4320  our_root=9 -> dcml_root=2  dur=240 cls=b
+=== jazz ===
+  runs: reference=3103 candidate=3102  (+1 / -2)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1008840 delta=-480  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5743%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 1 runs (class-b 1 / class-a 0)
+        bwv81.7@4560  our_root=2 -> dcml_root=9  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 2 runs (class-b 2 / class-a 0)
+        bwv176.6@19680  our_root=5 -> dcml_root=10  dur=480 cls=b
+        bwv81.7@4320  our_root=9 -> dcml_root=2  dur=240 cls=b
+=== default ===
+  runs: reference=3103 candidate=3102  (+1 / -2)
+  WiR COVERAGE: reference=316 candidate=316  -> OK
+  (a) HARD STOP class-(b) root-disagree dur: ref=1009320 cand=1008840 delta=-480  -> PASS
+  (c) TRACKED  class-(a) root-disagree dur: ref=73920 cand=73920 delta=+0
+  (—) KEY-AGREE home:  ref=56.4364% cand=56.4364%    local: ref=82.5743% cand=82.5743%
+  (—) KEY-ABSTAIN (OI-33; excluded from the key-agree denominator): ref=0.0000% cand=0.0000%
+  (b) DIAGNOSTIC ADDED (candidate not in reference): 1 runs (class-b 1 / class-a 0)
+        bwv81.7@4560  our_root=2 -> dcml_root=9  dur=240 cls=b
+  (b) DIAGNOSTIC REMOVED (reference not in candidate): 2 runs (class-b 2 / class-a 0)
+        bwv176.6@19680  our_root=5 -> dcml_root=10  dur=480 cls=b
+        bwv81.7@4320  our_root=9 -> dcml_root=2  dur=240 cls=b
+
+OVERALL: PASS (hard stop = class-(b) duration non-increase + WiR coverage non-shrink, all presets)

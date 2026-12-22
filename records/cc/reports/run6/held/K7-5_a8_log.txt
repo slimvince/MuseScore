@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\s\MS\tools\a8_rebaseline_measure.py", line 70, in <module>
+    import characterise_bir_false as cbf  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\s\MS\tools\characterise_bir_false.py", line 46, in <module>
+    from run_bach_preset import (  # noqa: E402
+        MANIFEST_NAME, ARM_JOINT, ARM_LEGACY, ARM_MIXED, ARM_UNKNOWN,
+    )
+  File "C:\s\MS\tools\run_bach_preset.py", line 41, in <module>
+    MANIFEST_NAME = cbf.MANIFEST_NAME
+                    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'characterise_bir_false' has no attribute 'MANIFEST_NAME' (consider renaming 'C:\s\MS\tools\characterise_bir_false.py' if it has the same name as a library you intended to import)

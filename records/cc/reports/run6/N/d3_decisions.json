@@ -1,0 +1,1773 @@
+{
+ "dirs": {
+  "run4_P": "C:\\s\\MS\\records\\cc\\reports\\run4_wir\\a8_P",
+  "run4_W": "C:\\s\\MS\\records\\cc\\reports\\run4_wir\\a8_W",
+  "run4_WT": "C:\\s\\MS\\records\\cc\\reports\\run4_wir\\a8_WT",
+  "pre_OI178": "C:\\s\\MS\\tools\\robust_stop\\snapshot_2026-07-26_pre_oi178_adoption",
+  "OI178_ref": "C:\\s\\MS\\tools\\robust_stop\\snapshot_2026-12-22_pre_oi390_wir_alignment"
+ },
+ "checks": {
+  "run4_P/baroque": {
+   "class_b_from_runs": 1816320,
+   "summary_b_cls_b_dur": 1817280,
+   "class_a_from_runs": 90000,
+   "summary_b_cls_a_dur": 89040,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "run4_P/jazz": {
+   "class_b_from_runs": 1816320,
+   "summary_b_cls_b_dur": 1817280,
+   "class_a_from_runs": 90000,
+   "summary_b_cls_a_dur": 89040,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "run4_P/default": {
+   "class_b_from_runs": 1816320,
+   "summary_b_cls_b_dur": 1817280,
+   "class_a_from_runs": 90000,
+   "summary_b_cls_a_dur": 89040,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "run4_W/baroque": {
+   "class_b_from_runs": 1049640,
+   "summary_b_cls_b_dur": 1049640,
+   "class_a_from_runs": 74400,
+   "summary_b_cls_a_dur": 74400,
+   "runs_sum_equals_summary": true,
+   "units": 316,
+   "units_from": "summary wir_score_sha256_by_stem",
+   "summary_wir_covered": 316,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "run4_W/jazz": {
+   "class_b_from_runs": 1049640,
+   "summary_b_cls_b_dur": 1049640,
+   "class_a_from_runs": 74400,
+   "summary_b_cls_a_dur": 74400,
+   "runs_sum_equals_summary": true,
+   "units": 316,
+   "units_from": "summary wir_score_sha256_by_stem",
+   "summary_wir_covered": 316,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "run4_W/default": {
+   "class_b_from_runs": 1049640,
+   "summary_b_cls_b_dur": 1049640,
+   "class_a_from_runs": 74400,
+   "summary_b_cls_a_dur": 74400,
+   "runs_sum_equals_summary": true,
+   "units": 316,
+   "units_from": "summary wir_score_sha256_by_stem",
+   "summary_wir_covered": 316,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "run4_WT/baroque": {
+   "class_b_from_runs": 1009320,
+   "summary_b_cls_b_dur": 1009320,
+   "class_a_from_runs": 73920,
+   "summary_b_cls_a_dur": 73920,
+   "runs_sum_equals_summary": true,
+   "units": 316,
+   "units_from": "summary wir_score_sha256_by_stem",
+   "summary_wir_covered": 316,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "run4_WT/jazz": {
+   "class_b_from_runs": 1009320,
+   "summary_b_cls_b_dur": 1009320,
+   "class_a_from_runs": 73920,
+   "summary_b_cls_a_dur": 73920,
+   "runs_sum_equals_summary": true,
+   "units": 316,
+   "units_from": "summary wir_score_sha256_by_stem",
+   "summary_wir_covered": 316,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "run4_WT/default": {
+   "class_b_from_runs": 1009320,
+   "summary_b_cls_b_dur": 1009320,
+   "class_a_from_runs": 73920,
+   "summary_b_cls_a_dur": 73920,
+   "runs_sum_equals_summary": true,
+   "units": 316,
+   "units_from": "summary wir_score_sha256_by_stem",
+   "summary_wir_covered": 316,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "pre_OI178/baroque": {
+   "class_b_from_runs": 2714960,
+   "summary_b_cls_b_dur": 2714000,
+   "class_a_from_runs": 101520,
+   "summary_b_cls_a_dur": 102480,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "pre_OI178/jazz": {
+   "class_b_from_runs": 2784160,
+   "summary_b_cls_b_dur": 2783680,
+   "class_a_from_runs": 119280,
+   "summary_b_cls_a_dur": 119760,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "pre_OI178/default": {
+   "class_b_from_runs": 2719040,
+   "summary_b_cls_b_dur": 2718080,
+   "class_a_from_runs": 106560,
+   "summary_b_cls_a_dur": 107520,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "OI178_ref/baroque": {
+   "class_b_from_runs": 1816320,
+   "summary_b_cls_b_dur": 1817280,
+   "class_a_from_runs": 90000,
+   "summary_b_cls_a_dur": 89040,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "OI178_ref/jazz": {
+   "class_b_from_runs": 1816320,
+   "summary_b_cls_b_dur": 1817280,
+   "class_a_from_runs": 90000,
+   "summary_b_cls_a_dur": 89040,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "OI178_ref/default": {
+   "class_b_from_runs": 1816320,
+   "summary_b_cls_b_dur": 1817280,
+   "class_a_from_runs": 90000,
+   "summary_b_cls_a_dur": 89040,
+   "runs_sum_equals_summary": false,
+   "units": 326,
+   "units_from": "corpus stems with a When in Rome file (no stem list in this summary)",
+   "summary_wir_covered": 326,
+   "units_equal_wir_covered": true,
+   "failing_stems_outside_units": []
+  },
+  "start_a8_cells_vs_runs_per_chorale": {
+   "baroque": {
+    "chorales_differing": 0,
+    "examples": [],
+    "moved_b_to_a_or_back_ticks": 0
+   },
+   "jazz": {
+    "chorales_differing": 0,
+    "examples": [],
+    "moved_b_to_a_or_back_ticks": 0
+   },
+   "default": {
+    "chorales_differing": 0,
+    "examples": [],
+    "moved_b_to_a_or_back_ticks": 0
+   }
+  }
+ },
+ "pairs": {
+  "run4 W (placement repair) | baroque": {
+   "before": "run4_P",
+   "after": "run4_W",
+   "declared_direction": "decrease",
+   "declared_source": "prediction_W.md: hard-stop 1,817,280 -> 1,049,640",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 200,
+   "moved_examples": [
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv110.7",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv117.4",
+    "bwv121.6",
+    "bwv123.6"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1049640,
+     "delta": -766680,
+     "ci_before": [
+      1648680,
+      2003880
+     ],
+     "ci_after": [
+      951840,
+      1152960
+     ],
+     "ci_delta": [
+      -937560,
+      -622440
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 74400,
+     "delta": -15600,
+     "ci_before": [
+      77040,
+      103200
+     ],
+     "ci_after": [
+      63360,
+      85440
+     ],
+     "ci_delta": [
+      -23760,
+      -8640
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3178,
+     "delta": -1369,
+     "ci_before": [
+      4178,
+      4939
+     ],
+     "ci_after": [
+      2913,
+      3446
+     ],
+     "ci_delta": [
+      -1706,
+      -1087
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1049640,
+     "delta": -766680,
+     "ci_before": [
+      1594920,
+      2070600
+     ],
+     "ci_after": [
+      936120,
+      1185840
+     ],
+     "ci_delta": [
+      -951360,
+      -608760
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 74400,
+     "delta": -15600,
+     "ci_before": [
+      75600,
+      107280
+     ],
+     "ci_after": [
+      62880,
+      87120
+     ],
+     "ci_delta": [
+      -24960,
+      -7680
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3178,
+     "delta": -1369,
+     "ci_before": [
+      4060,
+      5122
+     ],
+     "ci_after": [
+      2880,
+      3525
+     ],
+     "ci_delta": [
+      -1726,
+      -1055
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -766,680 [-937,560, -622,440] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): decrease (interval excludes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): decrease (interval excludes zero)"
+  },
+  "run4 W (placement repair) | jazz": {
+   "before": "run4_P",
+   "after": "run4_W",
+   "declared_direction": "decrease",
+   "declared_source": "prediction_W.md: hard-stop 1,817,280 -> 1,049,640",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 200,
+   "moved_examples": [
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv110.7",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv117.4",
+    "bwv121.6",
+    "bwv123.6"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1049640,
+     "delta": -766680,
+     "ci_before": [
+      1648680,
+      2003880
+     ],
+     "ci_after": [
+      951840,
+      1152960
+     ],
+     "ci_delta": [
+      -937560,
+      -622440
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 74400,
+     "delta": -15600,
+     "ci_before": [
+      77040,
+      103200
+     ],
+     "ci_after": [
+      63360,
+      85440
+     ],
+     "ci_delta": [
+      -23760,
+      -8640
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3178,
+     "delta": -1369,
+     "ci_before": [
+      4178,
+      4939
+     ],
+     "ci_after": [
+      2913,
+      3446
+     ],
+     "ci_delta": [
+      -1706,
+      -1087
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1049640,
+     "delta": -766680,
+     "ci_before": [
+      1594920,
+      2070600
+     ],
+     "ci_after": [
+      936120,
+      1185840
+     ],
+     "ci_delta": [
+      -951360,
+      -608760
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 74400,
+     "delta": -15600,
+     "ci_before": [
+      75600,
+      107280
+     ],
+     "ci_after": [
+      62880,
+      87120
+     ],
+     "ci_delta": [
+      -24960,
+      -7680
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3178,
+     "delta": -1369,
+     "ci_before": [
+      4060,
+      5122
+     ],
+     "ci_after": [
+      2880,
+      3525
+     ],
+     "ci_delta": [
+      -1726,
+      -1055
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -766,680 [-937,560, -622,440] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): decrease (interval excludes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): decrease (interval excludes zero)"
+  },
+  "run4 W (placement repair) | default": {
+   "before": "run4_P",
+   "after": "run4_W",
+   "declared_direction": "decrease",
+   "declared_source": "prediction_W.md: hard-stop 1,817,280 -> 1,049,640",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 200,
+   "moved_examples": [
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv110.7",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv117.4",
+    "bwv121.6",
+    "bwv123.6"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1049640,
+     "delta": -766680,
+     "ci_before": [
+      1648680,
+      2003880
+     ],
+     "ci_after": [
+      951840,
+      1152960
+     ],
+     "ci_delta": [
+      -937560,
+      -622440
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 74400,
+     "delta": -15600,
+     "ci_before": [
+      77040,
+      103200
+     ],
+     "ci_after": [
+      63360,
+      85440
+     ],
+     "ci_delta": [
+      -23760,
+      -8640
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3178,
+     "delta": -1369,
+     "ci_before": [
+      4178,
+      4939
+     ],
+     "ci_after": [
+      2913,
+      3446
+     ],
+     "ci_delta": [
+      -1706,
+      -1087
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1049640,
+     "delta": -766680,
+     "ci_before": [
+      1594920,
+      2070600
+     ],
+     "ci_after": [
+      936120,
+      1185840
+     ],
+     "ci_delta": [
+      -951360,
+      -608760
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 74400,
+     "delta": -15600,
+     "ci_before": [
+      75600,
+      107280
+     ],
+     "ci_after": [
+      62880,
+      87120
+     ],
+     "ci_delta": [
+      -24960,
+      -7680
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3178,
+     "delta": -1369,
+     "ci_before": [
+      4060,
+      5122
+     ],
+     "ci_after": [
+      2880,
+      3525
+     ],
+     "ci_delta": [
+      -1726,
+      -1055
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -766,680 [-937,560, -622,440] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): decrease (interval excludes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): decrease (interval excludes zero)"
+  },
+  "run4 T on top of W (bwv226.2 transposition) | baroque": {
+   "before": "run4_W",
+   "after": "run4_WT",
+   "declared_direction": "decrease",
+   "declared_source": "prediction_W.md: root +0.4 to +0.5 points with T on top, bwv226.2 alone moving",
+   "units_chorales": 316,
+   "units_works": 281,
+   "chorales_whose_class_b_moved": 1,
+   "moved_examples": [
+    "bwv226.2"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1049640,
+     "after": 1009320,
+     "delta": -40320,
+     "ci_before": [
+      957960,
+      1165080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      -161280,
+      0
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 74400,
+     "after": 73920,
+     "delta": -480,
+     "ci_before": [
+      63840,
+      85200
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      -1920,
+      0
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 3178,
+     "after": 3103,
+     "delta": -75,
+     "ci_before": [
+      2940,
+      3466
+     ],
+     "ci_after": [
+      2904,
+      3312
+     ],
+     "ci_delta": [
+      -300,
+      0
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1049640,
+     "after": 1009320,
+     "delta": -40320,
+     "ci_before": [
+      932880,
+      1191240
+     ],
+     "ci_after": [
+      917880,
+      1115520
+     ],
+     "ci_delta": [
+      -120960,
+      0
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 74400,
+     "after": 73920,
+     "delta": -480,
+     "ci_before": [
+      62640,
+      87120
+     ],
+     "ci_after": [
+      62160,
+      86640
+     ],
+     "ci_delta": [
+      -1440,
+      0
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 3178,
+     "after": 3103,
+     "delta": -75,
+     "ci_before": [
+      2870,
+      3539
+     ],
+     "ci_after": [
+      2822,
+      3411
+     ],
+     "ci_delta": [
+      -225,
+      0
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -40,320 [-161,280, +0] (chorales)",
+   "decision_a_chorale": "class-(b): no finding (interval includes zero); declared decrease -> does not count; class-(a): no finding (interval includes zero)",
+   "decision_a_work": "class-(b): no finding (interval includes zero); class-(a): no finding (interval includes zero)"
+  },
+  "run4 T on top of W (bwv226.2 transposition) | jazz": {
+   "before": "run4_W",
+   "after": "run4_WT",
+   "declared_direction": "decrease",
+   "declared_source": "prediction_W.md: root +0.4 to +0.5 points with T on top, bwv226.2 alone moving",
+   "units_chorales": 316,
+   "units_works": 281,
+   "chorales_whose_class_b_moved": 1,
+   "moved_examples": [
+    "bwv226.2"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1049640,
+     "after": 1009320,
+     "delta": -40320,
+     "ci_before": [
+      957960,
+      1165080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      -161280,
+      0
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 74400,
+     "after": 73920,
+     "delta": -480,
+     "ci_before": [
+      63840,
+      85200
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      -1920,
+      0
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 3178,
+     "after": 3103,
+     "delta": -75,
+     "ci_before": [
+      2940,
+      3466
+     ],
+     "ci_after": [
+      2904,
+      3312
+     ],
+     "ci_delta": [
+      -300,
+      0
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1049640,
+     "after": 1009320,
+     "delta": -40320,
+     "ci_before": [
+      932880,
+      1191240
+     ],
+     "ci_after": [
+      917880,
+      1115520
+     ],
+     "ci_delta": [
+      -120960,
+      0
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 74400,
+     "after": 73920,
+     "delta": -480,
+     "ci_before": [
+      62640,
+      87120
+     ],
+     "ci_after": [
+      62160,
+      86640
+     ],
+     "ci_delta": [
+      -1440,
+      0
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 3178,
+     "after": 3103,
+     "delta": -75,
+     "ci_before": [
+      2870,
+      3539
+     ],
+     "ci_after": [
+      2822,
+      3411
+     ],
+     "ci_delta": [
+      -225,
+      0
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -40,320 [-161,280, +0] (chorales)",
+   "decision_a_chorale": "class-(b): no finding (interval includes zero); declared decrease -> does not count; class-(a): no finding (interval includes zero)",
+   "decision_a_work": "class-(b): no finding (interval includes zero); class-(a): no finding (interval includes zero)"
+  },
+  "run4 T on top of W (bwv226.2 transposition) | default": {
+   "before": "run4_W",
+   "after": "run4_WT",
+   "declared_direction": "decrease",
+   "declared_source": "prediction_W.md: root +0.4 to +0.5 points with T on top, bwv226.2 alone moving",
+   "units_chorales": 316,
+   "units_works": 281,
+   "chorales_whose_class_b_moved": 1,
+   "moved_examples": [
+    "bwv226.2"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1049640,
+     "after": 1009320,
+     "delta": -40320,
+     "ci_before": [
+      957960,
+      1165080
+     ],
+     "ci_after": [
+      942240,
+      1078080
+     ],
+     "ci_delta": [
+      -161280,
+      0
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 74400,
+     "after": 73920,
+     "delta": -480,
+     "ci_before": [
+      63840,
+      85200
+     ],
+     "ci_after": [
+      63360,
+      84720
+     ],
+     "ci_delta": [
+      -1920,
+      0
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 3178,
+     "after": 3103,
+     "delta": -75,
+     "ci_before": [
+      2940,
+      3466
+     ],
+     "ci_after": [
+      2904,
+      3312
+     ],
+     "ci_delta": [
+      -300,
+      0
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1049640,
+     "after": 1009320,
+     "delta": -40320,
+     "ci_before": [
+      932880,
+      1191240
+     ],
+     "ci_after": [
+      917880,
+      1115520
+     ],
+     "ci_delta": [
+      -120960,
+      0
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 74400,
+     "after": 73920,
+     "delta": -480,
+     "ci_before": [
+      62640,
+      87120
+     ],
+     "ci_after": [
+      62160,
+      86640
+     ],
+     "ci_delta": [
+      -1440,
+      0
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 3178,
+     "after": 3103,
+     "delta": -75,
+     "ci_before": [
+      2870,
+      3539
+     ],
+     "ci_after": [
+      2822,
+      3411
+     ],
+     "ci_delta": [
+      -225,
+      0
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -40,320 [-161,280, +0] (chorales)",
+   "decision_a_chorale": "class-(b): no finding (interval includes zero); declared decrease -> does not count; class-(a): no finding (interval includes zero)",
+   "decision_a_work": "class-(b): no finding (interval includes zero); class-(a): no finding (interval includes zero)"
+  },
+  "run4 W and T together | baroque": {
+   "before": "run4_P",
+   "after": "run4_WT",
+   "declared_direction": "decrease",
+   "declared_source": "the two above",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 200,
+   "moved_examples": [
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv110.7",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv117.4",
+    "bwv121.6",
+    "bwv123.6"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1009320,
+     "delta": -807000,
+     "ci_before": [
+      1648680,
+      2003880
+     ],
+     "ci_after": [
+      940200,
+      1078800
+     ],
+     "ci_delta": [
+      -990240,
+      -652080
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 73920,
+     "delta": -16080,
+     "ci_before": [
+      77040,
+      103200
+     ],
+     "ci_after": [
+      63120,
+      84720
+     ],
+     "ci_delta": [
+      -24240,
+      -8880
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3103,
+     "delta": -1444,
+     "ci_before": [
+      4178,
+      4939
+     ],
+     "ci_after": [
+      2887,
+      3330
+     ],
+     "ci_delta": [
+      -1797,
+      -1136
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1009320,
+     "delta": -807000,
+     "ci_before": [
+      1594920,
+      2070600
+     ],
+     "ci_after": [
+      916920,
+      1109640
+     ],
+     "ci_delta": [
+      -1010640,
+      -634680
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 73920,
+     "delta": -16080,
+     "ci_before": [
+      75600,
+      107280
+     ],
+     "ci_after": [
+      62400,
+      86400
+     ],
+     "ci_delta": [
+      -25680,
+      -8160
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3103,
+     "delta": -1444,
+     "ci_before": [
+      4060,
+      5122
+     ],
+     "ci_after": [
+      2830,
+      3408
+     ],
+     "ci_delta": [
+      -1833,
+      -1110
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -807,000 [-990,240, -652,080] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): decrease (interval excludes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): decrease (interval excludes zero)"
+  },
+  "run4 W and T together | jazz": {
+   "before": "run4_P",
+   "after": "run4_WT",
+   "declared_direction": "decrease",
+   "declared_source": "the two above",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 200,
+   "moved_examples": [
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv110.7",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv117.4",
+    "bwv121.6",
+    "bwv123.6"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1009320,
+     "delta": -807000,
+     "ci_before": [
+      1648680,
+      2003880
+     ],
+     "ci_after": [
+      940200,
+      1078800
+     ],
+     "ci_delta": [
+      -990240,
+      -652080
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 73920,
+     "delta": -16080,
+     "ci_before": [
+      77040,
+      103200
+     ],
+     "ci_after": [
+      63120,
+      84720
+     ],
+     "ci_delta": [
+      -24240,
+      -8880
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3103,
+     "delta": -1444,
+     "ci_before": [
+      4178,
+      4939
+     ],
+     "ci_after": [
+      2887,
+      3330
+     ],
+     "ci_delta": [
+      -1797,
+      -1136
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1009320,
+     "delta": -807000,
+     "ci_before": [
+      1594920,
+      2070600
+     ],
+     "ci_after": [
+      916920,
+      1109640
+     ],
+     "ci_delta": [
+      -1010640,
+      -634680
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 73920,
+     "delta": -16080,
+     "ci_before": [
+      75600,
+      107280
+     ],
+     "ci_after": [
+      62400,
+      86400
+     ],
+     "ci_delta": [
+      -25680,
+      -8160
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3103,
+     "delta": -1444,
+     "ci_before": [
+      4060,
+      5122
+     ],
+     "ci_after": [
+      2830,
+      3408
+     ],
+     "ci_delta": [
+      -1833,
+      -1110
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -807,000 [-990,240, -652,080] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): decrease (interval excludes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): decrease (interval excludes zero)"
+  },
+  "run4 W and T together | default": {
+   "before": "run4_P",
+   "after": "run4_WT",
+   "declared_direction": "decrease",
+   "declared_source": "the two above",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 200,
+   "moved_examples": [
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv110.7",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv117.4",
+    "bwv121.6",
+    "bwv123.6"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1009320,
+     "delta": -807000,
+     "ci_before": [
+      1648680,
+      2003880
+     ],
+     "ci_after": [
+      940200,
+      1078800
+     ],
+     "ci_delta": [
+      -990240,
+      -652080
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 73920,
+     "delta": -16080,
+     "ci_before": [
+      77040,
+      103200
+     ],
+     "ci_after": [
+      63120,
+      84720
+     ],
+     "ci_delta": [
+      -24240,
+      -8880
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3103,
+     "delta": -1444,
+     "ci_before": [
+      4178,
+      4939
+     ],
+     "ci_after": [
+      2887,
+      3330
+     ],
+     "ci_delta": [
+      -1797,
+      -1136
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 1816320,
+     "after": 1009320,
+     "delta": -807000,
+     "ci_before": [
+      1594920,
+      2070600
+     ],
+     "ci_after": [
+      916920,
+      1109640
+     ],
+     "ci_delta": [
+      -1010640,
+      -634680
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 90000,
+     "after": 73920,
+     "delta": -16080,
+     "ci_before": [
+      75600,
+      107280
+     ],
+     "ci_after": [
+      62400,
+      86400
+     ],
+     "ci_delta": [
+      -25680,
+      -8160
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 4547,
+     "after": 3103,
+     "delta": -1444,
+     "ci_before": [
+      4060,
+      5122
+     ],
+     "ci_after": [
+      2830,
+      3408
+     ],
+     "ci_delta": [
+      -1833,
+      -1110
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -807,000 [-990,240, -652,080] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): decrease (interval excludes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): decrease (interval excludes zero)"
+  },
+  "OI-178 adoption | baroque": {
+   "before": "pre_OI178",
+   "after": "OI178_ref",
+   "declared_direction": "decrease",
+   "declared_source": "adoption_record.json predictions_vs_measured.class_b_duration: NET DECREASE every preset, 10-30% smaller",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 321,
+   "moved_examples": [
+    "bwv10.7",
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv11.6",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv115.6",
+    "bwv117.4"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 2714960,
+     "after": 1816320,
+     "delta": -898640,
+     "ci_before": [
+      2485560,
+      2960720
+     ],
+     "ci_after": [
+      1648680,
+      2003880
+     ],
+     "ci_delta": [
+      -1056760,
+      -753400
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 101520,
+     "after": 90000,
+     "delta": -11520,
+     "ci_before": [
+      84000,
+      120720
+     ],
+     "ci_after": [
+      77040,
+      103200
+     ],
+     "ci_delta": [
+      -31680,
+      8400
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 6506,
+     "after": 4547,
+     "delta": -1959,
+     "ci_before": [
+      6014,
+      7019
+     ],
+     "ci_after": [
+      4178,
+      4939
+     ],
+     "ci_delta": [
+      -2265,
+      -1667
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 2714960,
+     "after": 1816320,
+     "delta": -898640,
+     "ci_before": [
+      2446720,
+      3042040
+     ],
+     "ci_after": [
+      1594920,
+      2070600
+     ],
+     "ci_delta": [
+      -1057320,
+      -742480
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 101520,
+     "after": 90000,
+     "delta": -11520,
+     "ci_before": [
+      80400,
+      123600
+     ],
+     "ci_after": [
+      75600,
+      107280
+     ],
+     "ci_delta": [
+      -29520,
+      6720
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 6506,
+     "after": 4547,
+     "delta": -1959,
+     "ci_before": [
+      5884,
+      7250
+     ],
+     "ci_after": [
+      4060,
+      5122
+     ],
+     "ci_delta": [
+      -2263,
+      -1658
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -898,640 [-1,056,760, -753,400] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): no finding (interval includes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): no finding (interval includes zero)"
+  },
+  "OI-178 adoption | jazz": {
+   "before": "pre_OI178",
+   "after": "OI178_ref",
+   "declared_direction": "decrease",
+   "declared_source": "adoption_record.json predictions_vs_measured.class_b_duration: NET DECREASE every preset, 10-30% smaller",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 321,
+   "moved_examples": [
+    "bwv10.7",
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv11.6",
+    "bwv110.7",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv115.6"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 2784160,
+     "after": 1816320,
+     "delta": -967840,
+     "ci_before": [
+      2561920,
+      3021360
+     ],
+     "ci_after": [
+      1648680,
+      2003880
+     ],
+     "ci_delta": [
+      -1117880,
+      -824360
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 119280,
+     "after": 90000,
+     "delta": -29280,
+     "ci_before": [
+      100800,
+      138240
+     ],
+     "ci_after": [
+      77040,
+      103200
+     ],
+     "ci_delta": [
+      -49920,
+      -8880
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 6688,
+     "after": 4547,
+     "delta": -2141,
+     "ci_before": [
+      6200,
+      7191
+     ],
+     "ci_after": [
+      4178,
+      4939
+     ],
+     "ci_delta": [
+      -2443,
+      -1844
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 2784160,
+     "after": 1816320,
+     "delta": -967840,
+     "ci_before": [
+      2516360,
+      3100760
+     ],
+     "ci_after": [
+      1594920,
+      2070600
+     ],
+     "ci_delta": [
+      -1120680,
+      -818840
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 119280,
+     "after": 90000,
+     "delta": -29280,
+     "ci_before": [
+      97920,
+      141120
+     ],
+     "ci_after": [
+      75600,
+      107280
+     ],
+     "ci_delta": [
+      -48480,
+      -9600
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 6688,
+     "after": 4547,
+     "delta": -2141,
+     "ci_before": [
+      6071,
+      7407
+     ],
+     "ci_after": [
+      4060,
+      5122
+     ],
+     "ci_delta": [
+      -2439,
+      -1854
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -967,840 [-1,117,880, -824,360] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): decrease (interval excludes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): decrease (interval excludes zero)"
+  },
+  "OI-178 adoption | default": {
+   "before": "pre_OI178",
+   "after": "OI178_ref",
+   "declared_direction": "decrease",
+   "declared_source": "adoption_record.json predictions_vs_measured.class_b_duration: NET DECREASE every preset, 10-30% smaller",
+   "units_chorales": 326,
+   "units_works": 288,
+   "chorales_whose_class_b_moved": 321,
+   "moved_examples": [
+    "bwv10.7",
+    "bwv101.7",
+    "bwv102.7",
+    "bwv103.6",
+    "bwv104.6",
+    "bwv108.6",
+    "bwv11.6",
+    "bwv112.5",
+    "bwv113.8",
+    "bwv114.7",
+    "bwv115.6",
+    "bwv117.4"
+   ],
+   "by_chorale": {
+    "class-(b) root-disagree dur": {
+     "before": 2719040,
+     "after": 1816320,
+     "delta": -902720,
+     "ci_before": [
+      2490920,
+      2964560
+     ],
+     "ci_after": [
+      1648680,
+      2003880
+     ],
+     "ci_delta": [
+      -1059960,
+      -757160
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 106560,
+     "after": 90000,
+     "delta": -16560,
+     "ci_before": [
+      88560,
+      126720
+     ],
+     "ci_after": [
+      77040,
+      103200
+     ],
+     "ci_delta": [
+      -37440,
+      3360
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 6522,
+     "after": 4547,
+     "delta": -1975,
+     "ci_before": [
+      6031,
+      7036
+     ],
+     "ci_after": [
+      4178,
+      4939
+     ],
+     "ci_delta": [
+      -2285,
+      -1681
+     ]
+    }
+   },
+   "by_work": {
+    "class-(b) root-disagree dur": {
+     "before": 2719040,
+     "after": 1816320,
+     "delta": -902720,
+     "ci_before": [
+      2450600,
+      3043640
+     ],
+     "ci_after": [
+      1594920,
+      2070600
+     ],
+     "ci_delta": [
+      -1062960,
+      -748760
+     ]
+    },
+    "class-(a) root-disagree dur": {
+     "before": 106560,
+     "after": 90000,
+     "delta": -16560,
+     "ci_before": [
+      84720,
+      129360
+     ],
+     "ci_after": [
+      75600,
+      107280
+     ],
+     "ci_delta": [
+      -35760,
+      2880
+     ]
+    },
+    "root-failing runs (variant b)": {
+     "before": 6522,
+     "after": 4547,
+     "delta": -1975,
+     "ci_before": [
+      5900,
+      7271
+     ],
+     "ci_after": [
+      4060,
+      5122
+     ],
+     "ci_delta": [
+      -2282,
+      -1675
+     ]
+    }
+   },
+   "decision_c_today": "PASS; no class-(a) flag",
+   "decision_b": "PASS; no class-(a) flag; published beside: class-(b) change -902,720 [-1,059,960, -757,160] (chorales)",
+   "decision_a_chorale": "class-(b): decrease (interval excludes zero); declared decrease -> counts, in the declared direction; class-(a): no finding (interval includes zero)",
+   "decision_a_work": "class-(b): decrease (interval excludes zero); class-(a): no finding (interval includes zero)"
+  }
+ }
+}
