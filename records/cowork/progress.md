@@ -94,9 +94,11 @@ A clone of the central repository in the container (`git clone --filter=blob:non
    `records/cc/instructions/cc_instruction_fix_plan_run3_2026_12_22.md` (done, report `..._run3_2026_12_22.md`: the
    repair stopped on three chorales). Its rulings: the rulings log, 2026-12-22 11:33 (surface
    `records/cowork/fix_plan/surface_run3_rulings_2026_12_22.md`); bwv190.7 reported upstream (When in Rome issue #106).
-   Run 4: `records/cc/instructions/cc_instruction_fix_plan_run4_2026_12_22.md` (the repair with ten left out and
-   bwv226.2's offset re-measured as patches, not committed; the diagnostic readers committed); report
-   `records/cc/reports/cc_report_fix_plan_run4_2026_12_22.md`. Then the user rules the re-baseline.
+   Run 4 done (report `..._run4_2026_12_22.md`); the re-baseline ruled 2026-12-22 13:18 (W and T, 316 chorales;
+   surface `records/cowork/fix_plan/surface_run4_rebaseline_2026_12_22.md`). Run 5, the commit run:
+   `records/cc/instructions/cc_instruction_fix_plan_run5_2026_12_22.md`; report
+   `records/cc/reports/cc_report_fix_plan_run5_2026_12_22.md`. Then Cowork writes the register lines (OI-390, OI-405,
+   the 06:29 Q3 correction).
 
 ## Who does what
 

@@ -4602,3 +4602,27 @@ held for one line outside its brief; bwv364 placed correctly.
 **What follows:** the leave-out list becomes ten (the seven of 06:29, bwv245.40, bwv279, bwv190.7). Run 4 applies D
 (with its line and a call test, committed after a8 is proved unchanged) and re-measures W and T. Not ratified by this:
 the new baseline.
+
+## 2026-12-22, 13:18: the new grading baseline (the When in Rome alignment repair W and bwv226.2's correction T)
+
+**The question:** `records/cowork/fix_plan/surface_run4_rebaseline_2026_12_22.md` (three fresh readers and a
+corrections reader), on run 4's report (`e812a20dc0`): W and W with T measured under the protocol of block (A), every
+judged check held; our analysis unchanged (17,644 `.ours.json` hashes equal).
+
+**The user's answer** (project chat, 13:18): "1: yes, a / 2: no objections". That is:
+
+1. **The re-baseline is ratified (#14), from the "with W and T" figures, every preset:** root agreement 86.59 %,
+   Roman-numeral agreement 72.53 %, key agreement 56.44 % (home) and 82.57 % (local), hard-stop duration 1,009,320,
+   scored duration 8,078,400, 316 chorales graded. The graded set falling from 326 to 316 (the ten of OI-405) is
+   accepted; `robust_stop_diff.py --grader-change` reporting `COVERAGE SHRUNK` and `WiR SOURCE DRIFT` for it is expected.
+2. **Part B, no objection:** the commit run commits W and T as separate commits, snapshots the outgoing reference and
+   re-baselines with the key/quality split refreshed (00:22 Part B), its record hashing each file independently of line
+   endings; T's figures on the new placement (offset 3, coverage 0.923 on 78 aligned regions) go into the offsets file;
+   texts and hashes T makes stale are corrected in T's commit; the missing tests are added (W's `h3` line in W's commit;
+   the layer 3 and layer 4 side-report calls in a commit of their own); the check-3 summary wording and
+   `gen_fold_assignment`'s count of a left-out chorale are fixed; bwv364 stays graded; the register records the commit
+   (OI-390, OI-405) and gets a line for the 06:29 Q3 correction of the music21 side readers; the table-rebuilding
+   programs read the new placement from W on, the committed tables staying the fit-time record until group 3 (#23);
+   the layer 3 key report says when it skips a chorale (#12).
+
+**What follows:** run 5, the commit run. Group 1 of 5's alignment repair is then done.
