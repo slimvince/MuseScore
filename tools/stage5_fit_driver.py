@@ -231,17 +231,23 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def files_fingerprint(folder, pattern):
-    """sha256 over the files of `folder` matching `pattern`, sorted by name: each file's name and
-    its own sha256, one line each. None when the folder is absent or holds none."""
-    folder = Path(folder)
-    files = sorted(folder.glob(pattern)) if folder.is_dir() else []
+def paths_fingerprint(paths):
+    """sha256 over the given files, sorted by path: each file's name and its own sha256, one
+    line each. None when there are none."""
+    files = sorted(Path(p) for p in paths)
     if not files:
         return None
     h = hashlib.sha256()
     for p in files:
         h.update(f"{p.name}\t{sha256_file(p)}\n".encode("utf-8"))
     return h.hexdigest()
+
+
+def files_fingerprint(folder, pattern):
+    """paths_fingerprint of the files of `folder` matching `pattern`. None when the folder is
+    absent or holds none."""
+    folder = Path(folder)
+    return paths_fingerprint(folder.glob(pattern) if folder.is_dir() else [])
 
 
 def scores_fingerprint(corpus_dir=None):

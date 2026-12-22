@@ -7,8 +7,15 @@ competition fan-out distribution — the ranked-set size Layer 5 will select ove
 BEFORE applyHarmonicFunction()'s cap-of-3.
 
 --dump-fanout returns before the standard writeJson, so the standard .ours.json
-corpus is untouched; this script writes only throwaway *.fanout.json side files
-into a scratch dir. Read-only, no behavior change, no re-baseline.
+corpus is untouched. What this script writes: the batch runs write throwaway
+*.fanout.json side files into a temporary folder (each deleted once read), and main
+writes its JSON report to --out, by default tools/reports/fanout_measure.json (a
+git-ignored folder of the working tree). No behavior change, no re-baseline.
+
+The report's stamp (#16) names the instrument and the corpus by content: the HEAD
+at run time and whether the tree was clean, the path and sha256 of the batch_analyze
+binary that ran, and the sha256 over the score files analyzed. The commit the binary
+was built at is not known to this script (the build does not stamp it; OI-391).
 
 Reuses run_bach_preset's Git-Bash invocation helpers (no duplication).
 """
@@ -27,9 +34,16 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_bach_preset as rbp
+import stage5_fit_driver as drv   # the run stamp and file fingerprints (#16; one home)
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 PRESETS = ["Baroque", "Jazz", "Default"]
+
+# The number of results applyHarmonicFunction() keeps (src/composing/analysis/function/
+# harmonicfunctionlayer.cpp: `if (results.size() >= 3) break;`). A slice whose above-threshold
+# fan-out exceeds it is the one the cap truncates. This copy is held equal to the C++ literal by a
+# check, not by history: tools/tests/test_measure_fanout_cap.py reads the source and compares.
+HARMONIC_FUNCTION_RESULT_CAP = 3
 
 
 def _collect_one(args_tuple):
@@ -106,6 +120,11 @@ def _summarize(rows):
             "histogram": hist(total),
         },
         "truncation_impact_above_threshold": {
+            # the share the cap truncates: above-threshold fan-out greater than the cap
+            "cap": HARMONIC_FUNCTION_RESULT_CAP,
+            "frac_gt_cap": round(frac(above, HARMONIC_FUNCTION_RESULT_CAP), 4),
+            "count_gt_cap": sum(1 for v in above if v > HARMONIC_FUNCTION_RESULT_CAP),
+            # the distribution at fixed thresholds, beside it
             "frac_gt_2": round(frac(above, 2), 4),
             "frac_gt_3": round(frac(above, 3), 4),
             "frac_gt_5": round(frac(above, 5), 4),
@@ -130,6 +149,15 @@ def _summarize(rows):
     }
 
 
+def report_stamp(exe, xml_files):
+    """The report's stamp (#16): the HEAD at run time and whether the tree was clean, the path and
+    sha256 of the batch_analyze binary that runs, and the sha256 over the score files analyzed."""
+    return dict(drv.run_stamp(),
+                batch_analyze_path=str(exe),
+                batch_analyze_sha256=drv.sha256_file(exe),
+                scores_sha256=drv.paths_fingerprint(xml_files))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch-analyze", metavar="PATH")
@@ -151,17 +179,7 @@ def main():
         sys.exit(1)
     print(f"Corpus: {len(xml_files)} scores × {len(PRESETS)} presets")
 
-    report = {
-        "git_hash": rbp._get_git_hash(),
-        "corpus_git_hash": None,
-        "n_scores": len(xml_files),
-        "presets": {},
-    }
-    # copy through the pinned corpus hash if a manifest is present
-    for d in ("baroque",):
-        mp = corpus_dir / d / "corpus_manifest.json"
-        if mp.exists():
-            report["corpus_git_hash"] = json.loads(mp.read_text())["git_hash"]
+    report = dict(report_stamp(exe, xml_files), n_scores=len(xml_files), presets={})
 
     workers = min(multiprocessing.cpu_count(), len(xml_files))
     with tempfile.TemporaryDirectory() as scratch:
@@ -190,9 +208,9 @@ def main():
             print(f"  competition slices: {summ['n_competition_slices']}")
             print(f"  above-threshold: min={at['min']} median={at['median']} "
                   f"mean={at['mean']} p90={at['p90']} p99={at['p99']} max={at['max']}")
-            print(f"  truncation (>2 cap bites): {ti['frac_gt_2']:.1%}  "
-                  f">3: {ti['frac_gt_3']:.1%}  >5: {ti['frac_gt_5']:.1%}  "
-                  f">10: {ti['frac_gt_10']:.1%}")
+            print(f"  truncation (>{ti['cap']}, the cap of {ti['cap']} bites): {ti['frac_gt_cap']:.1%}  "
+                  f"[>2: {ti['frac_gt_2']:.1%}  >3: {ti['frac_gt_3']:.1%}  "
+                  f">5: {ti['frac_gt_5']:.1%}  >10: {ti['frac_gt_10']:.1%}]")
             print(f"  distinct-roots-above mean={summ['distinct_roots_above']['mean']} "
                   f"multi-root slices={summ['distinct_roots_above']['frac_multiroot']:.1%}")
             if failed:
