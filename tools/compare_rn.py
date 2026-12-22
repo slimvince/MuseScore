@@ -167,6 +167,20 @@ def _same_quality(ours_deg: str, dcml_deg: str) -> bool:
 
 # Inversion figures that indicate a seventh chord (vs. triad).
 _SEVENTH_FIGURES = {"7", "65", "43", "42", "2"}
+# Figures of a chord built on a seventh chord: a ninth is read as the seventh chord it contains
+# (M-S41 (d): the ninth is not a component of the quality); an eleventh and a thirteenth by the
+# same reading (music21 9.9.1, the reader the When in Rome guide names, builds V11 and V13 on the
+# dominant seventh — checked, run 6 of the fix plan, K2).  Finding F-7.10-18: 'V9' read as a triad.
+_EXTENDED_FIGURES = {"9", "11", "13"}
+# RomanText's added, altered or removed notes in square brackets ('[add6]', '[no3]', '[b9]'):
+# they change no component, so the quality is the numeral's (M-S41 (c); the When in Rome guide,
+# line 55).  Finding F-7.10-18: the 'o' of '[no3]' was read as the diminished sign.
+_BRACKETED_NOTES_RE = re.compile(r'\[[^\]]*\]')
+# The major-seventh sign: 'M' or 'maj' before a seventh-chord figure, in any position ('M7',
+# 'maj7', 'M65', 'maj6/5' once its slash is read, 'maj2'), or before a ninth / eleventh /
+# thirteenth.  Before run 6 only 'M7', 'maj7', 'M9', 'maj9' were read, so 'IVmaj6/5' — the same
+# chord as 'IVmaj7' inverted — read as a dominant seventh.
+_MAJOR_SEVENTH_RE = re.compile(r'(?:M|maj)(?:7|65|43|42|2|9|11|13)(?!\d)')
 
 # The three slash forms a suffix can carry (fix plan run 1, piece M3).  RomanText (When in
 # Rome) spells the half-diminished sign '/o' and may write a figure with slashes ('6/5',
@@ -197,10 +211,14 @@ def extract_quality(rn_norm: str) -> str:
     """Return a coarse chord-quality token for a normalised Roman numeral.
 
     Tokens: Maj, Min, Dom7, Maj7, Min7, MinMaj7, Dim, Dim7, HalfDim, HalfDim7,
-    Aug, Aug7, ? (unparseable).  Tonicisation markers (``/V`` etc.) are
+    Aug, Aug7, AugMaj7, ? (unparseable).  Tonicisation markers (``/V`` etc.) are
     discarded — only the primary degree's quality is considered.  A slash
     inside a figure (``V6/5``, ``V4/3``, ``V4/2``) is read as the figure, and
     RomanText's ``/o`` (``vii/o7``) as half-diminished (``_quality_suffix``).
+    RomanText's bracketed notes (``[no3]``, ``[add6]``) change no quality; a ninth,
+    eleventh or thirteenth is read as the seventh chord it contains; ``M`` / ``maj``
+    before any seventh figure is the major seventh; ``+`` with it is ``AugMaj7``
+    (run 6 of the fix plan, K2; finding F-7.10-18).
     """
     parts = split_rn(rn_norm)
     if parts is None:
@@ -209,21 +227,24 @@ def extract_quality(rn_norm: str) -> str:
     if not deg:
         return "?"
     is_upper = deg[0].isupper()
-    # Drop the applied target and read slashed figures and '/o'; quality lives on the
-    # primary numeral.
-    s = _quality_suffix(suffix)
+    # Bracketed notes first (they may sit before an applied target: 'V[no3]/V'); then drop the
+    # applied target and read slashed figures and '/o'; quality lives on the primary numeral.
+    s = _quality_suffix(_BRACKETED_NOTES_RE.sub('', suffix))
 
     # Diminished is keyed off BOTH the degree-sign '°' (U+00B0) and the letter
     # 'o' that DCML and our analyzer actually emit (viio6 / iio65).  Before
     # Stage 2.2-ii only '°' was recognized, so 'o'-diminished chords were
     # mis-coarse-classified as Min / Min7 (F-1; dossier §4).  The 'ø' half-dim
     # check runs first below, so a half-dim 'ø' token is not swallowed here.
-    has_dim    = ('°' in s) or ('o' in s)
+    # The sign stands where the quality sign stands, right after the degree (the When in Rome
+    # guide's order: numeral, quality, figure, additions; DCML's form likewise) — not anywhere
+    # in the suffix (finding F-7.10-18).
+    has_dim    = s.startswith('°') or s.startswith('o')
     has_hdim   = 'ø' in s
     has_aug    = '+' in s
-    has_majm7  = bool(re.search(r'(M7|maj7|M9|maj9)', s))
+    has_majm7  = bool(_MAJOR_SEVENTH_RE.search(s))
     digits     = re.findall(r'\d+', s)
-    has_7thfig = any(d in _SEVENTH_FIGURES for d in digits)
+    has_7thfig = any(d in _SEVENTH_FIGURES or d in _EXTENDED_FIGURES for d in digits)
     has_seventh = has_majm7 or has_7thfig
 
     if has_hdim:
@@ -231,6 +252,8 @@ def extract_quality(rn_norm: str) -> str:
     if has_dim:
         return "Dim7" if has_seventh else "Dim"
     if has_aug:
+        if has_majm7:
+            return "AugMaj7"
         return "Aug7" if has_seventh else "Aug"
     if is_upper:
         if has_majm7:
