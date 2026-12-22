@@ -35,25 +35,37 @@ The two rules DIFFER only on these five modes (Rule A: emitted-tonic + major; Ru
 + minor). On EVERY other emitted mode both rules fall back to the current committed reduction
 (compare_rn._our_key_tonic) verbatim — so, with the disagreeing population excluded, both rules
 reproduce the committed key-agreement columns EXACTLY (proved by the establishment check below).
+Since the user's ruling (OI-132, 2026-07-13) Rule B IS the committed reduction: the five modes and
+their parent offsets are read from compare_rn (_KB_PARENT_COLLECTION_MODES), and reduce_rule_b is
+compare_rn._our_key_tonic itself (#6).
 
 The grading harness (union-of-boundaries cells over ours ∪ DCML boundaries, duration-weighted,
 DCML ground truth through the OI-142-corrected dcml.load_wir_regions) is REPLICATED from
-a8_rebaseline_measure.build_piece_grid; the per-cell baseline key verdict reproduces
-a8's committed tools/robust_stop/summary.json agg counters byte-for-byte (establishment (a)).
+a8_rebaseline_measure.build_piece_grid. The per-cell baseline key verdict reproduces a8's
+committed tools/robust_stop/summary.json agg counters (establishment (a)) only while no graded
+key of ours carries a mode suffix outside the producer's vocabulary: verdict() grades such a key,
+which compare_rn._our_key_tonic reduces to (tonic, None), as 'disagree', where a8 (through
+compare_rn._our_key_ident) buckets it 'keyfail' (F-7.12-9). On a corpus holding one, establishment
+(a) fails and says so. How such a key is counted is the measurement's open counting question (fix
+plan run 6, D2); this probe's bucketing is left as it is.
 
 READ-ONLY: writes ONLY to --out — which defaults to a SCRATCH path (OI-151). It does NOT default
 to tools/reports/mode_grading_adjudication_probe.json: that file is COMMITTED evidence, the record
 the user's OI-132 ruling was made on, and a bare re-run silently overwriting it destroys the
 pre-ruling evidence and breaks the figures cited in cc_mode_grading_adjudication_probe_report.md
 (#12 information loss + #10 doc-sync). Writing that path is an explicit --out. The probe also
-validates the committed corpus manifest before reading (characterise_bir_false.validate_corpus_dir)
-and touches NOTHING under tools/robust_stop/ or tools/corpus/.
+validates each preset's corpus manifest before reading (characterise_bir_false.validate_corpus_dir,
+with the inference arm a8 measures, a8_rebaseline_measure.EXPECT_ARM_DEFAULT, or --expect-arm).
+tools/corpus/ is ignored by git, so no commit pins those outputs: the payload records, per preset,
+the manifest's git_hash, the manifest's own sha256 (which covers every output's fingerprint), its
+arm and the batch_analyze it names, beside the instrument commit. It touches NOTHING under
+tools/robust_stop/ or tools/corpus/.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
-import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -66,7 +78,10 @@ sys.path.insert(0, str(_ROOT / "tools"))
 import compare_rn as crn                 # noqa: E402  (the shared graded substrate — reused verbatim)
 import compare_analyses as cmp           # noqa: E402
 import dcml_parser as dcml               # noqa: E402
+import characterise_bir_false as cbf     # noqa: E402
 from characterise_bir_false import validate_corpus_dir  # noqa: E402
+import a8_rebaseline_measure as a8       # noqa: E402  (EXPECT_ARM_DEFAULT: the arm a8 measures)
+import run_bach_preset as rbp            # noqa: E402  (_get_git_hash: the reports' instrument commit)
 
 WIR_DIR = _ROOT / "tools" / "dcml" / "when_in_rome"
 CORPUS_ROOT = _ROOT / "tools" / "corpus"
@@ -87,25 +102,19 @@ def keystr(reduction):
 
 
 # ── the five dominant-family conflict modes (major tonic triad, minor parent) ──
-# suffix (ASCII-normalized) -> (parent_offset_semitones, parent_is_major)
+# suffix (ASCII-normalized) -> (parent_offset_semitones, parent_is_major): compare_rn's table, the
+# one the OI-132 ruling adopted (#6; not a copy).
 # Rule A on these = (emitted_tonic, True). Rule B = ((emitted_tonic + off) % 12, parent_is_major).
-CONFLICT_MODES = {
-    "PhrygDom": (-7, False),   # 5th mode of harmonic minor
-    "Mixb6":    (-7, False),   # 5th mode of melodic minor (Aeolian dominant)
-    "Lydb7":    (-5, False),   # 4th mode of melodic minor (Lydian dominant)
-    "Lyd+":     (-3, False),   # 3rd mode of melodic minor (Lydian augmented)
-    "alt":      (+1, False),   # 7th mode of melodic minor (altered / super-Locrian)
-}
-
-_TONIC_RE = re.compile(r"^([A-G][#b]?)(.*)$")
+CONFLICT_MODES = crn._KB_PARENT_COLLECTION_MODES
 
 
 def _split_key(k: str):
-    """Emitted key string -> (tonic_pc | None, ascii_mode_suffix). ASCII-normalizes ♭/♯."""
+    """Emitted key string -> (tonic_pc | None, ascii_mode_suffix). The accidental normalization
+    and the tonic pattern are compare_rn's (_ascii_accidentals, _KB_OURS_TONIC_RE)."""
     if not k:
         return None, ""
-    k2 = k.replace("♯", "#").replace("♭", "b")
-    m = _TONIC_RE.match(k2)
+    k2 = crn._ascii_accidentals(k)
+    m = crn._KB_OURS_TONIC_RE.match(k2)
     if not m:
         return None, k2
     return dcml._key_to_tonic_pc(m.group(1)), m.group(2)
@@ -130,17 +139,19 @@ def reduce_rule_a(k: str):
 
 
 def reduce_rule_b(k: str):
-    """Rule B — parent collection. Conflict modes -> (parent tonic, parent mode); else baseline."""
-    tonic, suf = _split_key(k)
-    if suf in CONFLICT_MODES:
-        off, parent_is_major = CONFLICT_MODES[suf]
-        return (None if tonic is None else (tonic + off) % 12, parent_is_major)
+    """Rule B — parent collection. Conflict modes -> (parent tonic, parent mode); else baseline.
+    Since the OI-132 ruling this is the committed reduction itself, compare_rn._our_key_tonic,
+    whose first rule is the parent-collection reduction (compare_rn._parent_collection_reduction)."""
     return crn._our_key_tonic(k)
 
 
 def verdict(our_reduction, dcml_key_str):
-    """Replicate a8's key verdict: keyfail if our reduction unparseable, dcml_keyfail if DCML
-    unparseable, else agree/disagree on (tonic, is_major) equality. Same buckets as a8.add_cell."""
+    """a8's key verdict on the four buckets a8.add_cell uses: keyfail if our tonic is missing,
+    dcml_keyfail if DCML is unparseable, else agree/disagree on (tonic, is_major) equality.
+    NOT a8's bucketing on one input: a reduction (tonic, None) — a mode suffix outside the
+    producer's vocabulary, compare_rn._our_key_tonic rule 3 — is graded here 'disagree' (its
+    is_major None never equals DCML's), where a8, through compare_rn._our_key_ident, buckets the
+    same cell 'keyfail' (F-7.12-9; establishment (a) then fails on such a corpus)."""
     otc, omaj = our_reduction
     dtc, dmaj = crn._dcml_key_tonic(dcml_key_str)
     if otc is None:
@@ -206,9 +217,22 @@ def build_cells(stem, ours_regions, wir_regions):
     return cells
 
 
-def measure_preset(preset):
+def corpus_stamp(corpus_dir: Path, manifest: dict) -> dict:
+    """What pins one preset's graded outputs (#16): the corpus is ignored by git, so its manifest
+    is the record — its git_hash, its own sha256 (over the per-output fingerprints it lists), the
+    arm it records and the batch_analyze it names."""
+    mpath = Path(corpus_dir) / cbf.MANIFEST_NAME
+    return {"corpus_dir": str(corpus_dir),
+            "manifest_sha256": hashlib.sha256(mpath.read_bytes()).hexdigest(),
+            "manifest_git_hash": manifest.get("git_hash"),
+            "inference_arm": manifest.get("inference_arm"),
+            "batch_analyze": manifest.get("batch_analyze")}
+
+
+def measure_preset(preset, expect_arm=a8.EXPECT_ARM_DEFAULT):
     corpus_dir = CORPUS_ROOT / preset
-    validate_corpus_dir(corpus_dir)   # OI-129/OI-35 discipline: manifest-gate the read
+    # OI-129/OI-35 discipline: manifest-gate the read, demanding the arm a8 measures (OI-307).
+    manifest = validate_corpus_dir(corpus_dir, expect_arm=expect_arm)
 
     # three reductions × two GT columns, duration-weighted; plus the population.
     RULES = {"baseline": reduce_baseline, "ruleA": reduce_rule_a, "ruleB": reduce_rule_b}
@@ -287,6 +311,7 @@ def measure_preset(preset):
 
     return {
         "preset": preset,
+        "corpus_stamp": corpus_stamp(corpus_dir, manifest),
         "scored_dur": scored_dur,
         "figures": figures,
         "agg_excl": {r: {c: dict(agg_excl[r][c]) for c in COLS} for r in RULES},
@@ -356,9 +381,13 @@ def main():
                     help="write the JSON report here (default: a scratch path; pass "
                          "tools/reports/mode_grading_adjudication_probe.json explicitly to "
                          "overwrite the committed OI-132 ruling evidence)")
+    ap.add_argument("--expect-arm", default=a8.EXPECT_ARM_DEFAULT,
+                    choices=[cbf.ARM_JOINT, cbf.ARM_LEGACY, "any"],
+                    help="the inference arm each corpus must record (default: the arm a8 "
+                         "measures, %(default)s; OI-307)")
     args = ap.parse_args()
 
-    results = [measure_preset(p) for p in PRESETS]
+    results = [measure_preset(p, expect_arm=args.expect_arm) for p in PRESETS]
     ok, est_lines = establishment(results)
 
     # ── printed report ──
@@ -393,6 +422,8 @@ def main():
     payload = {
         "probe": "mode_grading_adjudication_probe",
         "read_only": True,
+        "instrument_commit": rbp._get_git_hash(),
+        "expect_arm": args.expect_arm,
         "corpus_root": str(CORPUS_ROOT),
         "committed_summary": str(COMMITTED_SUMMARY),
         "conflict_modes": {k: {"parent_offset": v[0], "parent_is_major": v[1]}
