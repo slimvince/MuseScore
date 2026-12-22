@@ -2000,6 +2000,11 @@ static void printHelp(const std::string& prog)
         << "            tools/joint_estimator) INSTEAD of the legacy analyzeScore pipeline.\n"
         << "            INTENTIONAL behavior change; batch/corpus surface only (notation\n"
         << "            stays legacy). Default OFF (default output byte-identical).\n"
+        << "            Exit 0 on a non-empty analysis; 1 on an error (nothing written);\n"
+        << "            3 on an EMPTY analysis (the fact adapter failed, the decode is not\n"
+        << "            complete, or no region was written): the output is still written,\n"
+        << "            with an empty region list, and stderr carries one line\n"
+        << "            'joint-inference: EMPTY ANALYSIS for <stem>: <reason>'.\n"
         << "  --joint-posterior-slice <artifact-dir>\n"
         << "            (Task 3) Compute the posterior slice (notation output-surface\n"
         << "            contract §3.3 group (i)) per committed segment via\n"
@@ -4778,12 +4783,13 @@ static std::string jointFmtDouble(double v)
 
 // Render one DecodeResult to the .ours.json region schema compare_analyses._load_region reads —
 // byte-for-grading-identical to probe_run.decode_to_regions + adoption_measure.region_to_dict.
-static void writeJointInferenceJson(const mu::composing::analysis::joint::Piece& piece,
-                                    const mu::composing::analysis::joint::DecodeResult& r,
-                                    mu::composing::analysis::joint::Vocabulary& vocab,
-                                    mu::composing::analysis::joint::ChordCache& cache,
-                                    const std::string& sourceName, const std::string& presetName,
-                                    std::ostream& out)
+// Returns the number of regions written (the caller's empty-analysis check reads it).
+static int writeJointInferenceJson(const mu::composing::analysis::joint::Piece& piece,
+                                   const mu::composing::analysis::joint::DecodeResult& r,
+                                   mu::composing::analysis::joint::Vocabulary& vocab,
+                                   mu::composing::analysis::joint::ChordCache& cache,
+                                   const std::string& sourceName, const std::string& presetName,
+                                   std::ostream& out)
 {
     namespace joint = mu::composing::analysis::joint;
     out << "{\n";
@@ -4792,6 +4798,7 @@ static void writeJointInferenceJson(const mu::composing::analysis::joint::Piece&
     out << "  \"analysisPath\": \"joint\",\n";
     out << "  \"regions\": [";
     bool first = true;
+    int written = 0;
     for (const joint::SegmentSummary& s : r.segments) {
         const joint::LabelClass* cls = vocab.find(s.classKey);
         if (!cls) {
@@ -4852,12 +4859,27 @@ static void writeJointInferenceJson(const mu::composing::analysis::joint::Piece&
         out << ", \"noteCount\": " << noteCount;
         out << ", \"pitchClassSet\": " << onsetMask;
         out << "}";
+        ++written;
     }
     out << (first ? "" : "\n  ") << "]\n";
     out << "}\n";
+    return written;
 }
 
+// The exit code of an EMPTY joint analysis (H-7.5-38, OI-388): the adapter failed, the decode is
+// not complete, or no region was written. The output is still written, as before; the code is
+// what tells a caller the analysis is empty. Distinct from 1 (every other error of this program)
+// and 2 (--validate-slices: an invariant failed).
+static constexpr int kExitJointEmptyAnalysis = 3;
+
 // Drive the joint estimator over ONE loaded score and write the .ours.json (the adoption wiring).
+// Returns 0 on a non-empty analysis; 1 when the embedded artifacts do not load or the output file
+// cannot be opened (nothing written); kExitJointEmptyAnalysis (3) when the analysis is EMPTY — the
+// fact adapter failed, the decode is not complete (DecodeResult::complete false: no state reaches
+// the last event, OI-215), or no region was written. An empty analysis still writes its output
+// (the empty region list, as before) and adds one std::cerr line
+// `joint-inference: EMPTY ANALYSIS for <stem>: <reason>`, so a corpus run counts it as a failure
+// instead of a success (H-7.5-38, OI-388; it returned 0 until run 2 of the fix plan).
 static int runJointInference(mu::engraving::MasterScore* score, const std::string& stem,
                              const std::string& sourceName, const std::string& presetName,
                              const muse::io::path_t& outputPath)
@@ -4888,14 +4910,14 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
     joint::DecodeResult r;
     if (fx.ok) {
         r = joint::decodePiece(fx.piece, adapter, vocab, cache, 4, fx.sigFifths, fx.declaredMode);
-    } else {
-        // A non-covered stem the adapter cannot extract: emit an empty region list rather than fail
-        // the corpus regen. The 326 WiR-covered pieces (the establishment set) always extract.
-        std::cerr << "joint-inference: adapter failed for " << stem << ": " << fx.error << "\n";
     }
+    // A stem the adapter cannot extract, or one whose decode is empty, still gets its output (an
+    // empty region list) so the corpus file set stays whole; the exit code and the EMPTY ANALYSIS
+    // line below report it. The 326 WiR-covered pieces (the establishment set) always extract.
 
     std::ostringstream out;
-    writeJointInferenceJson(fx.piece, r, vocab, cache, sourceName, presetName, out);
+    const int regionsWritten =
+        writeJointInferenceJson(fx.piece, r, vocab, cache, sourceName, presetName, out);
     const std::string json = out.str();
     if (outputPath.empty()) {
         std::cout << json;
@@ -4913,6 +4935,22 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
         outFile.write(json.data(), static_cast<qint64>(json.size()));
         outFile.flush();
         outFile.close();
+    }
+
+    // The empty-analysis check (H-7.5-38, OI-388): the first reason that holds is reported.
+    std::string emptyReason;
+    if (!fx.ok) {
+        emptyReason = "the fact adapter failed: " + fx.error;
+    } else if (!r.complete) {
+        emptyReason = "the decode is not complete (" + std::to_string(r.nEvents)
+                      + " events; no state reaches the end of the piece)";
+    } else if (regionsWritten == 0) {
+        emptyReason = "no region written (" + std::to_string(r.segments.size())
+                      + " decoded segments)";
+    }
+    if (!emptyReason.empty()) {
+        std::cerr << "joint-inference: EMPTY ANALYSIS for " << stem << ": " << emptyReason << "\n";
+        return kExitJointEmptyAnalysis;
     }
     return 0;
 }
