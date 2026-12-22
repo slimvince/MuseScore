@@ -40,8 +40,9 @@ their parent offsets are read from compare_rn (_KB_PARENT_COLLECTION_MODES), and
 compare_rn._our_key_tonic itself (#6).
 
 The grading harness (union-of-boundaries cells over ours ∪ DCML boundaries, duration-weighted,
-DCML ground truth through the OI-142-corrected dcml.load_wir_regions) is REPLICATED from
-a8_rebaseline_measure.build_piece_grid. The per-cell baseline key verdict reproduces a8's
+DCML ground truth through the OI-142-corrected dcml.load_wir_regions) grades the cells of
+compare_rn.union_of_boundaries_cells, the grid a8_rebaseline_measure.build_piece_grid grades on.
+The per-cell baseline key verdict reproduces a8's
 committed tools/robust_stop/summary.json agg counters (establishment (a)) only while no graded
 key of ours carries a mode suffix outside the producer's vocabulary: verdict() grades such a key,
 which compare_rn._our_key_tonic reduces to (tonic, None), as 'disagree', where a8 (through
@@ -161,34 +162,16 @@ def verdict(our_reduction, dcml_key_str):
     return "agree" if (otc, omaj) == (dtc, dmaj) else "disagree"
 
 
-# ── the cell harness — replicated from a8_rebaseline_measure.build_piece_grid ──
+# ── the cell harness — over compare_rn.union_of_boundaries_cells, the grid a8 grades on ──
 def build_cells(stem, ours_regions, wir_regions):
     """Union-of-boundaries cells (ours ∪ DCML boundaries), each carrying the RAW key strings so the
-    verdict can be recomputed under every candidate reduction. Construction identical to
-    a8.build_piece_grid; self-validated against crn.grid_score_regions per piece."""
+    verdict can be recomputed under every candidate reduction. The cells are
+    crn.union_of_boundaries_cells' (the one construction of the grid, finding H-7.10-41), the grid
+    a8.build_piece_grid grades on; self-validated against crn.grid_score_regions per piece."""
     cells = []
-    if not ours_regions or not wir_regions:
-        return cells
-    ours_spans = [(r.start_tick, r.end_tick) for r in ours_regions]
-    dcml_spans = cmp._dcml_time_spans(ours_regions, wir_regions)
-    bounds = set()
-    for (s, e) in ours_spans:
-        if e > s:
-            bounds.add(s); bounds.add(e)
-    for (s, e) in dcml_spans:
-        if s >= 0 and e > s:
-            bounds.add(s); bounds.add(e)
-    if len(bounds) < 2:
-        return cells
-    grid = sorted(bounds)
     scored_dur = 0
     bucket_dur = Counter()
-    for i in range(len(grid) - 1):
-        t0, t1 = grid[i], grid[i + 1]
-        if t1 - t0 <= 0:
-            continue
-        oi = crn._active_index_at(ours_spans, t0)
-        di = crn._active_index_at(dcml_spans, t0)
+    for t0, t1, oi, di in crn.union_of_boundaries_cells(ours_regions, wir_regions):
         if oi is None or di is None:
             continue
         our_r = ours_regions[oi]
