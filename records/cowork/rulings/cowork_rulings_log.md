@@ -4572,3 +4572,33 @@ repair (G3) was built and checked, not committed: check 3 did not hold, 15 chora
    on OI-388.
 
 The re-baseline is not ratified by this; it comes to the user with the measured figures.
+
+## 2026-12-22, 11:33: run 3 of the fix plan's seven questions (all as recommended)
+
+**The question:** `records/cowork/fix_plan/surface_run3_rulings_2026_12_22.md` (three fresh readers and a corrections
+reader), on run 3's report (`def1008c09`): the alignment repair W stopped on three chorales whose written-out repeat is
+not note for note; bwv226.2's correction T measured alone (root agreement 77.03 → 77.46 %); the side reports' piece D
+held for one line outside its brief; bwv364 placed correctly.
+
+**The user's answer** (project chat, 11:33): "all as recommended". That is:
+
+1. **bwv245.40 and bwv279** (one alto pickup note differs; two bass notes an octave lower): (a) left out and listed
+   (OI-405). The note-for-note rule stays as ruled; no rule is loosened after seeing the failures and no difference is
+   allowed by name.
+2. **bwv190.7** (the When in Rome file marks repeats at m8 and m14 but not at m10; the score is A A B B C C D): (d)
+   left out and listed, and the missing sign reported to the When in Rome maintainers; the user sees the text before it
+   is sent. If a corrected file is published, the ruled rule places it (the changed-file warning fires first).
+3. **The tie rule** (a note written as two tied notes counts as the same note): (a) kept (#15). It decides bwv277.
+4. **A repeat sign at the end of a line:** (a) W's reading kept (the second pass begins at the point of the bar where
+   the passage began). It decides bwv277; the note-for-note check guards it.
+5. **D's extra line** in `tools/compare_bach_wir.py`: (a) allowed, with a test of the call.
+6. **The check script's automatic cause** for a chorale under 85 %: (a) dropped; every chorale under 85 % is listed and
+   examined before the re-baseline, and no run stops on the script's guess.
+7. **Part B, no objection:** run 4 measures W, W with T and T on top of W; the user ratifies the new baseline from
+   those figures; the run after commits W and T as separate commits with the snapshot and the re-baseline; the two test
+   files W edited because of the missing-score stop stay edited; check 2 compares with run 2's committed placement; the
+   register is updated.
+
+**What follows:** the leave-out list becomes ten (the seven of 06:29, bwv245.40, bwv279, bwv190.7). Run 4 applies D
+(with its line and a call test, committed after a8 is proved unchanged) and re-measures W and T. Not ratified by this:
+the new baseline.

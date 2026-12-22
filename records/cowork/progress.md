@@ -91,8 +91,12 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 2. **The fix plan (phase 5 of 5):** runs 1 and 2 done (reports `records/cc/reports/cc_report_fix_plan_run1_2026_12_21.md`,
    `..._run2_2026_12_22.md`). The gate protocol for the When in Rome alignment repair is in block (A) of
    `docs/rules/gate_and_preset_policy.md`; its seven run-2 rulings: the rulings log, 2026-12-22 06:29. Run 3:
-   `records/cc/instructions/cc_instruction_fix_plan_run3_2026_12_22.md` (the repair and bwv226.2's offset built,
-   checked and measured as patches; the diagnostic readers corrected; the candidate reference for the user).
+   `records/cc/instructions/cc_instruction_fix_plan_run3_2026_12_22.md` (done, report `..._run3_2026_12_22.md`: the
+   repair stopped on three chorales). Its rulings: the rulings log, 2026-12-22 11:33 (surface
+   `records/cowork/fix_plan/surface_run3_rulings_2026_12_22.md`); bwv190.7 reported upstream (When in Rome issue #106).
+   Run 4: `records/cc/instructions/cc_instruction_fix_plan_run4_2026_12_22.md` (the repair with ten left out and
+   bwv226.2's offset re-measured as patches, not committed; the diagnostic readers committed); report
+   `records/cc/reports/cc_report_fix_plan_run4_2026_12_22.md`. Then the user rules the re-baseline.
 
 ## Who does what
 
