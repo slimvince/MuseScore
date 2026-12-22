@@ -1,0 +1,22 @@
+baroque table EQUAL, 43 rows
+default table EQUAL, 43 rows
+jazz table EQUAL, 43 rows
+root_test keys: ['threshold', 'after', 'after_total', 'before_total', 'before_shares', 'under_threshold']
+{
+ "threshold": 0.85,
+ "after_total": [
+  17397,
+  17988
+ ],
+ "before_total": [
+  16864,
+  18418
+ ],
+ "under_threshold": [
+  "bwv364"
+ ]
+}
+figures_moving EQUAL
+left_out_durations EQUAL
+check3 outside_expected [] | run4 []
+held {'replica': True, '1': True, '2': True, '4': True, '3': True} | run4 {'replica': True, '1': True, '2': True, '4': True, '3': True}

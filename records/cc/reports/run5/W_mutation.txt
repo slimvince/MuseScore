@@ -1,0 +1,5 @@
+none: exit 0; Ran 7 tests in 0.037s | OK
+verdict_in_decide_depends_on_root_test: exit 1; Ran 7 tests in 0.037s | FAILED (failures=2)
+verdict_in_main_depends_on_root_test: exit 1; Ran 7 tests in 0.038s | FAILED (failures=1)
+raw_bytes_hash: exit 1; Ran 7 tests in 0.034s | FAILED (failures=3)
+old_summary_wording: exit 1; Ran 7 tests in 0.033s | FAILED (failures=1)

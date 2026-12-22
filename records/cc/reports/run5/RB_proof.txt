@@ -1,0 +1,8 @@
+baroque runs 3103 unscored 40320 left_out 10 score_sha 4fb8782b88f5
+baroque agg.bucket_dur {"key_disagree": 1045320, "partial": 1586400, "exact": 4272720, "root_err": 1083240, "quality_disagree": 90720}
+jazz runs 3103 unscored 40320 left_out 10 score_sha 4fb8782b88f5
+jazz agg.bucket_dur {"key_disagree": 1045320, "partial": 1586400, "exact": 4272720, "root_err": 1083240, "quality_disagree": 90720}
+default runs 3103 unscored 40320 left_out 10 score_sha 4fb8782b88f5
+default agg.bucket_dur {"key_disagree": 1045320, "partial": 1586400, "exact": 4272720, "root_err": 1083240, "quality_disagree": 90720}
+superseded_oi178_adoption: {"note": "the OI-178 joint-estimator adoption reference (2026-07-26), graded on the old placement (labels anchored by the analysis's bar numbering on our metrical grid), 326 chorales; preserved in snapshot_2026-12-22_pre_oi390_wir_alignment/.", "root": {"baroque": 77.0341, "jazz": 77.0341, "default": 77.0341}, "rn": {"baroque": 64.1184, "jazz": 64.1184, "default": 64.1184}, "key_home": {"baroque": 56.1427, "jazz": 56.1427, "default": 56.1427}, "key_local": {"baroque": 78.4161, "jazz": 78.4161, "default": 78.4161}, "class_b_root_disagree_dur": {"baroque": 1817280, "jazz": 1817280, "default": 1817280}, "variant_b_root_fail_runs": {"baroque": 4547, "jazz": 4547, "default": 4547}}
+PROOF FIGURES: hold

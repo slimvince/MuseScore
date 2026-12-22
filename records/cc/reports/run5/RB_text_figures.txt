@@ -1,0 +1,3 @@
+expected: {'root': '86.59 %', 'rn': '72.53 %', 'key_home': '56.44 %', 'key_local': '82.57 %', 'class_b': '1,009,320', 'scored': '8,078,400', 'covered_of': '316 of 352', 'covered_slash': '316/352', 'covered_x3': '316×3', 'runs': '**3103 runs on every preset**', 'old_runs': '(4547 under the OI-178'}
+gate paragraphs found: 2
+TEXT FIGURES: equal

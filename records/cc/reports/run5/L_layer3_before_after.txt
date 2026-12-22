@@ -1,0 +1,7 @@
+stdout identical (apart from the [wrote] path): True
+json identical: True
+stderr lines before 1, after 2
+stderr lines added by the after run (1):
+  cc_layer3_keymode_baseline: chorales skipped because load_analysis or load_wir_regions raised: 0 (0 skip(s) over the folders read; each named above)
+stderr lines dropped by the after run (0):
+per-chorale skip lines in the after run: 0

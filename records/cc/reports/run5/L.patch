@@ -1,0 +1,523 @@
+diff --git a/tools/cc_layer3_keymode_baseline.py b/tools/cc_layer3_keymode_baseline.py
+index 3630644595..afcce21185 100644
+--- a/tools/cc_layer3_keymode_baseline.py
++++ b/tools/cc_layer3_keymode_baseline.py
+@@ -509,14 +509,20 @@ def b_legacy_stable_full(ours_regions, wir_regions):
+     return stable, stable_full
+ 
+ 
+-def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str = ".ours.json"):
++def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str = ".ours.json",
++                   skipped: list = None):
+     """Returns dict: split -> BTally ('train','test','all'); plus coverage + m21 status.
+ 
+     `suffix` selects the source files: ".ours.json" (the per-region resolver
+     baseline, default) or ".decode.json" (the Layer-3 decoder, via
+     decode_keymode_corpus.py). Both are loaded by the SAME cmp.load_analysis +
+     aligned by the SAME align_dcml_regions, so the only difference is whose
+-    key/mode is graded — the direct metric is identical."""
++    key/mode is graded — the direct metric is identical.
++
++    A chorale whose load_analysis or load_wir_regions raises is skipped and NAMED (#12;
++    fix plan run 5, piece L): one stderr line with the stem, the folder and the
++    exception's type and message, and (folder, stem) appended to `skipped` when given
++    (increment_b_main counts them at the end of the run)."""
+     splits = {'train': BTally(), 'test': BTally(), 'all': BTally()}
+     legacy = {'stable': 0, 'stable_full': 0}      # audit-config sanity (full corpus)
+     total = 0
+@@ -532,7 +538,11 @@ def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str =
+         try:
+             _, ours_regions = cmp.load_analysis(p)
+             wir_regions = dcml.load_wir_regions(str(wir_base), stem)
+-        except Exception:
++        except Exception as exc:
++            print(f"cc_layer3_keymode_baseline: skipped {stem} ({ours_dir.name}): "
++                  f"{type(exc).__name__}: {exc}", file=sys.stderr)
++            if skipped is not None:
++                skipped.append((ours_dir.name, stem))
+             continue
+         if not ours_regions or not wir_regions:
+             continue
+@@ -639,18 +649,20 @@ def increment_b_main(args):
+     test_pct = args.test_pct
+     decode_root = Path(args.decode_dir) if args.decode_dir else None
+     out = {}
++    skipped = []          # (folder, stem) of every chorale a loader raised on (#12)
+     for preset in args.presets:
+         d = root / preset
+         if not d.is_dir():
+             print(f"[skip] {d} not found")
+             continue
+-        splits, meta = b_score_corpus(d, wir, test_pct)
++        splits, meta = b_score_corpus(d, wir, test_pct, skipped=skipped)
+         print(b_report(preset, splits, meta, test_pct))
+         print()
+         if decode_root is not None:
+             dd = decode_root / preset
+             if dd.is_dir():
+-                dsplits, dmeta = b_score_corpus(dd, wir, test_pct, suffix=".decode.json")
++                dsplits, dmeta = b_score_corpus(dd, wir, test_pct, suffix=".decode.json",
++                                                skipped=skipped)
+                 print(b_report(preset + " [DECODER]", dsplits, dmeta, test_pct))
+                 print()
+                 print(_directional(preset, splits, dsplits))
+@@ -674,6 +686,9 @@ def increment_b_main(args):
+     if args.json:
+         Path(args.json).write_text(json.dumps(out, indent=2))
+         print(f"[wrote] {args.json}")
++    print(f"cc_layer3_keymode_baseline: chorales skipped because load_analysis or "
++          f"load_wir_regions raised: {len({stem for _, stem in skipped})} "
++          f"({len(skipped)} skip(s) over the folders read; each named above)", file=sys.stderr)
+ 
+ 
+ # ════════════════════════════════════════════════════════════════════════════
+diff --git a/tools/joint_estimator/gen_fold_assignment.py b/tools/joint_estimator/gen_fold_assignment.py
+index fb611d5f36..858334ef0a 100644
+--- a/tools/joint_estimator/gen_fold_assignment.py
++++ b/tools/joint_estimator/gen_fold_assignment.py
+@@ -10,8 +10,10 @@ amendment (a re-split is a protocol amendment, #22).
+ WHAT IT DOES (the ratified protocol, executed):
+   1. Enumerate the WiR-covered stems through the EXISTING coverage resolution — the same
+      find_wir_file / load_wir_regions / load_analysis chain a8_rebaseline_measure.measure_preset
+-     uses (imported, not re-derived). Establishment check: the covered-stem count MUST equal
+-     326 (CLAUDE.md gate block (A) coverage); otherwise STOP (exit nonzero).
++     uses (imported, not re-derived). Establishment check: the covered-stem count plus the
++     count of stems left out of the graded set (tools/wir_placement_exclusions.json, OI-405;
++     counted and named on their own, never as parse failures) MUST equal 326 (CLAUDE.md gate
++     block (A) coverage); otherwise STOP (exit nonzero).
+   2. Group by WiR analysis file — stems resolving to the same analysis.txt share a group
+      (the ratified leakage guard). 326 stems -> 324 files (a small number of multi-stem groups).
+   3. Balance weight = per-stem graded duration (PieceGrid.scored_dur), computed by IMPORTING
+@@ -84,7 +86,7 @@ def enumerate_coverage():
+       stem_wir  : {stem -> analysis.txt path}
+       stem_dur  : {stem -> PieceGrid.scored_dur (Default corpus)}
+       diag      : dict of coverage diagnostics
+-    STOPs (SystemExit) if the covered count != EXPECTED_COVERAGE.
++    STOPs (SystemExit) if the covered count plus the left-out count (OI-405) != EXPECTED_COVERAGE.
+     """
+     if not DEFAULT_CORPUS_DIR.is_dir():
+         sys.exit(f"STOP: Default corpus dir not found: {DEFAULT_CORPUS_DIR}")
+@@ -92,6 +94,11 @@ def enumerate_coverage():
+     ours_files = sorted(DEFAULT_CORPUS_DIR.glob("*.ours.json"))
+     covered, stem_wir, stem_dur = [], {}, {}
+     empty_ours = no_wir = wir_parse_fail = 0
++    # OI-405: the stems left out of the graded set (tools/wir_placement_exclusions.json), read
++    # before loading, as a8_rebaseline_measure.measure_preset reads them (run 3's reviewer 2, B6;
++    # ruled 2026-12-22, 13:18): a listed stem is LEFT OUT, counted and named, not a parse failure.
++    left_out_list = dcml.wir_left_out_stems()
++    left_out_stems = []
+     for p in ours_files:
+         stem = p.name.replace(".ours.json", "")
+         try:
+@@ -105,6 +112,9 @@ def enumerate_coverage():
+         if wir_path is None:
+             no_wir += 1                      # legitimate exclusion (no human GT)
+             continue
++        if stem in left_out_list:
++            left_out_stems.append(stem)      # OI-405: left out by the user's ruling, listed
++            continue                         # (not a parse failure; as a8 counts it)
+         # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
+         wir_regions = dcml.load_wir_regions(WIR_DIR, stem)
+         if not wir_regions:
+@@ -128,10 +138,15 @@ def enumerate_coverage():
+         "empty_ours": empty_ours,
+         "no_wir": no_wir,
+         "wir_parse_fail": wir_parse_fail,
++        "wir_left_out": len(left_out_stems),
++        "wir_left_out_stems": left_out_stems,
+         "covered": len(covered),
+     }
+-    if len(covered) != EXPECTED_COVERAGE:
+-        sys.exit(f"STOP: covered-stem count {len(covered)} != expected {EXPECTED_COVERAGE} "
++    # The When in Rome population is the covered stems plus the ones left out by the ruling
++    # (OI-405); a left-out stem is not covered, so it is added back for the comparison.
++    if len(covered) + len(left_out_stems) != EXPECTED_COVERAGE:
++        sys.exit(f"STOP: covered-stem count {len(covered)} + left-out count "
++                 f"{len(left_out_stems)} != expected {EXPECTED_COVERAGE} "
+                  f"(coverage diagnostics: {diag}). Not proceeding on a different population.")
+     return sorted(covered), stem_wir, stem_dur, diag
+ 
+@@ -240,6 +255,8 @@ def main():
+     print(f"Wrote {out_path}")
+     print(f"  coverage: {len(covered)} stems -> {len(groups)} analysis files; "
+           f"multi-stem groups: {multi}")
++    print(f"  left out (tools/wir_placement_exclusions.json, OI-405): {diag['wir_left_out']}: "
++          f"{', '.join(diag['wir_left_out_stems'])}")
+     for f in folds:
+         print(f"  fold {f['fold']}: {f['piece_count']} pieces, {f['group_count']} groups, "
+               f"scored_dur={f['total_scored_dur']}")
+diff --git a/tools/tests/test_gen_fold_assignment_left_out.py b/tools/tests/test_gen_fold_assignment_left_out.py
+new file mode 100644
+index 0000000000..c94eb4074e
+--- /dev/null
++++ b/tools/tests/test_gen_fold_assignment_left_out.py
+@@ -0,0 +1,118 @@
++#!/usr/bin/env python3
++"""
++test_gen_fold_assignment_left_out.py — `gen_fold_assignment.enumerate_coverage` counts a stem
++on the leave-out list (`dcml_parser.wir_left_out_stems()`, tools/wir_placement_exclusions.json,
++OI-405) as LEFT OUT — its own named count, the stems listed — and not as a parse failure, and its
++coverage stop compares the covered count plus the left-out count with `EXPECTED_COVERAGE` (fix plan
++run 5, piece L; run 3's reviewer 2, B6; ruled 2026-12-22, 13:18).
++
++The generator's committed output (tools/joint_estimator/fold_assignment.json) is not regenerated
++and is not read here. Every input is made up or stubbed: a temporary corpus folder of one-region
++`*.ours.json` files; `find_wir_file`, `wir_left_out_stems`, `load_wir_regions` and
++`a8_rebaseline_measure.build_piece_grid` replaced by stand-ins, so no When in Rome file, score or
++corpus is read.
++
++Run:
++    cd C:\\s\\MS && python -m unittest tools.tests.test_gen_fold_assignment_left_out -v
++"""
++
++from __future__ import annotations
++
++import json
++import shutil
++import sys
++import tempfile
++import types
++import unittest
++from pathlib import Path
++from unittest import mock
++
++_TOOLS_DIR = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(_TOOLS_DIR))
++sys.path.insert(0, str(_TOOLS_DIR / "joint_estimator"))
++
++import gen_fold_assignment as GFA             # noqa: E402
++
++COVERED = ("probe_a", "probe_b")
++LEFT_OUT = "probe_left"
++NO_WIR = "probe_nowir"
++EMPTY_WIR = "probe_empty"      # a When in Rome file that yields no region, not on the list
++
++
++def _write_ours(folder: Path, stem: str) -> None:
++    region = {"measureNumber": 1, "beat": 1.0, "startTick": 0, "endTick": 1920,
++              "rootPitchClass": 0, "quality": "Major", "key": "Cmaj"}
++    (folder / f"{stem}.ours.json").write_text(json.dumps({"regions": [region]}), encoding="utf-8")
++
++
++class EnumerateCoverageLeftOutTest(unittest.TestCase):
++    def setUp(self):
++        self._tmp = Path(tempfile.mkdtemp(prefix="gen_fold_left_out_"))
++        self.addCleanup(shutil.rmtree, self._tmp, True)
++        self.corpus = self._tmp / "default"
++        self.corpus.mkdir()
++        self.loaded = []
++
++    def _patches(self, stems, expected):
++        for stem in stems:
++            _write_ours(self.corpus, stem)
++
++        def find_wir(_base, stem):
++            return None if stem == NO_WIR else f"/made-up/{stem}/analysis.txt"
++
++        def load_wir(_base, stem, score_root=None):
++            self.loaded.append(stem)
++            # the real loader returns [] for a listed stem; so does this one
++            return [] if stem in (LEFT_OUT, EMPTY_WIR) else ["a made-up region"]
++
++        def grid(stem, ours_regions, wir_regions, m21_regions):
++            return types.SimpleNamespace(scored_dur=1920)
++
++        return [
++            mock.patch.object(GFA, "DEFAULT_CORPUS_DIR", self.corpus),
++            mock.patch.object(GFA, "EXPECTED_COVERAGE", expected),
++            mock.patch.object(GFA.dcml, "find_wir_file", side_effect=find_wir),
++            mock.patch.object(GFA.dcml, "wir_left_out_stems",
++                              return_value={LEFT_OUT: "made-up reason (OI-405)"}),
++            mock.patch.object(GFA.dcml, "load_wir_regions", side_effect=load_wir),
++            mock.patch.object(GFA.a8, "build_piece_grid", side_effect=grid),
++        ]
++
++    def _enumerate(self, stems, expected):
++        patches = self._patches(stems, expected)
++        for p in patches:
++            p.start()
++            self.addCleanup(p.stop)
++        return GFA.enumerate_coverage()
++
++    def test_a_listed_stem_is_left_out_not_a_parse_failure(self):
++        covered, _stem_wir, stem_dur, diag = self._enumerate(
++            COVERED + (LEFT_OUT, NO_WIR), expected=3)
++        self.assertEqual(covered, sorted(COVERED))
++        self.assertEqual(diag["covered"], 2)
++        self.assertEqual(diag["wir_left_out"], 1)
++        self.assertEqual(diag["wir_left_out_stems"], [LEFT_OUT])
++        self.assertEqual(diag["wir_parse_fail"], 0)
++        self.assertEqual(diag["no_wir"], 1)
++        self.assertEqual(diag["total_ours_files"], 4)
++        self.assertNotIn(LEFT_OUT, stem_dur)
++        # the listed stem is left out before loading, as a8_rebaseline_measure does
++        self.assertNotIn(LEFT_OUT, self.loaded)
++
++    def test_the_coverage_stop_adds_the_left_out_count(self):
++        # covered 2 + left out 1 = 3: no stop at 3 (above); a stop at 2, naming both counts.
++        with self.assertRaises(SystemExit) as cm:
++            self._enumerate(COVERED + (LEFT_OUT,), expected=2)
++        msg = str(cm.exception)
++        self.assertIn("covered-stem count 2 + left-out count 1 != expected 2", msg)
++        self.assertIn("'wir_left_out_stems': ['probe_left']", msg)
++
++    def test_an_unlisted_empty_file_is_still_a_parse_failure(self):
++        covered, _w, _d, diag = self._enumerate(COVERED + (EMPTY_WIR,), expected=2)
++        self.assertEqual(covered, sorted(COVERED))
++        self.assertEqual((diag["wir_parse_fail"], diag["wir_left_out"]), (1, 0))
++        self.assertEqual(diag["wir_left_out_stems"], [])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/tests/test_layer3_layer4_wir_calls.py b/tools/tests/test_layer3_layer4_wir_calls.py
+new file mode 100644
+index 0000000000..13cba1c95c
+--- /dev/null
++++ b/tools/tests/test_layer3_layer4_wir_calls.py
+@@ -0,0 +1,245 @@
++#!/usr/bin/env python3
++"""
++test_layer3_layer4_wir_calls.py — pins the three When in Rome calls of the layer 3 and
++layer 4 side reports at the call itself, and the layer 3 report's named skip (fix plan run 5,
++piece L; ruling 2026-12-22 13:18; run 4's reviewer 1, B3).
++
++`test_wir_transposed_pc.py` calls the music21 readers directly, so a call site that went back
++to reading the When in Rome file without the OI-142 transposition correction would still pass
++it. These tests go through the corpus loops that make the calls:
++  - `cc_layer3_keymode_baseline.b_score_corpus`: `dcml.load_wir_regions(...)` (the first
++    source, transposed) and `m21_local_index(wir_path, stem)` (the second source, moved by the
++    same offset);
++  - `cc_layer4_chord_baseline.score_corpus`: `m21_chordtone_index(wir_path, stem)`.
++A transposed stem is graded against our edition only when every one of these reads the file
++through the correction; the two layer 3 sources must also concur, which they do only when both
++are moved.
++
++And the layer 3 report's skip (#12): a chorale whose `load_analysis` or `load_wir_regions`
++raises is named on stderr (stem, folder, the exception's type and message), and the end of
++`increment_b_main`'s run says how many chorales were skipped this way.
++
++The fixture is made up in a temporary folder: a When in Rome tree
++(`Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/<folder>/{remote.json, analysis.txt}`,
++the layout `dcml_parser.find_wir_file` indexes) holding one one-label analysis, "m1 Eb: I", for
++`bwv115.6` (committed offset +4: Eb major in When in Rome, G major in our score) and for
++`bwv66.6` (not transposed); one `*.ours.json` region per stem covering bar 1. W's loader places
++each label from the stem's score: `dcml_parser.find_score_file` is given the committed one-bar
++4/4 fixture (`fixtures/wir_placement/probe_one_bar_4_4.xml`), as `test_metric_scripts.py` does,
++so the label lands at tick 0 and no corpus score is read.
++
++Run:
++    cd C:\\s\\MS && python -m unittest tools.tests.test_layer3_layer4_wir_calls -v
++"""
++
++from __future__ import annotations
++
++import argparse
++import io
++import json
++import shutil
++import sys
++import tempfile
++import unittest
++from contextlib import redirect_stderr, redirect_stdout
++from pathlib import Path
++from unittest import mock
++
++_THIS_DIR = Path(__file__).resolve().parent
++_TOOLS_DIR = _THIS_DIR.parent
++sys.path.insert(0, str(_TOOLS_DIR))
++
++import dcml_parser as dcml                    # noqa: E402
++import cc_layer3_keymode_baseline as L3        # noqa: E402
++import cc_layer4_chord_baseline as L4          # noqa: E402
++
++TRANSPOSED = "bwv115.6"      # committed offset 4
++PLAIN = "bwv66.6"            # not in the offsets file
++
++_RNTXT = """Composer: test
++Title: made-up fixture for test_layer3_layer4_wir_calls
++
++Time Signature: 4/4
++
++m1 Eb: I
++"""
++
++_WRITTEN_TONIC = 3                       # Eb, the key and the root as When in Rome writes them
++_WRITTEN_CHORD = (3, 7, 10)              # Eb G Bb
++_PCN = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B']
++_ONE_BAR = _THIS_DIR / "fixtures" / "wir_placement" / "probe_one_bar_4_4.xml"
++
++
++def _score_of(stem, score_root=None):
++    """The one-bar 4/4 score for the two fixture stems (W's loader places from a score)."""
++    return str(_ONE_BAR) if stem in (TRANSPOSED, PLAIN) else None
++
++
++def _edition_pc(stem: str, pc: int) -> int:
++    """`pc` as our score holds it: moved by the stem's committed offset."""
++    return (pc + dcml.wir_transposition_offset(stem)) % 12
++
++
++def _write_wir_tree(base: Path) -> None:
++    chorales = base / "Corpus" / "Early_Choral" / "Bach,_Johann_Sebastian" / "Chorales"
++    for folder, stem in (("901", TRANSPOSED), ("902", PLAIN)):
++        d = chorales / folder
++        d.mkdir(parents=True)
++        (d / "remote.json").write_text(json.dumps({"music21": [f"{stem}.mxl"]}), encoding="utf-8")
++        (d / "analysis.txt").write_text(_RNTXT, encoding="utf-8")
++
++
++def _write_ours(folder: Path, stem: str, suffix: str = ".ours.json") -> Path:
++    """One region over bar 1, in our edition: the key, root and sounding pitch classes of the
++    When in Rome chord moved by the stem's offset."""
++    folder.mkdir(parents=True, exist_ok=True)
++    tonic = _edition_pc(stem, _WRITTEN_TONIC)
++    region = {"measureNumber": 1, "beat": 1.0, "startTick": 0, "endTick": 1920,
++              "rootPitchClass": tonic, "quality": "Major", "key": f"{_PCN[tonic]}maj",
++              "keyConfidence": 0.9,
++              "soundingPitchClasses": [_edition_pc(stem, p) for p in _WRITTEN_CHORD]}
++    p = folder / f"{stem}{suffix}"
++    p.write_text(json.dumps({"regions": [region]}), encoding="utf-8")
++    return p
++
++
++class _Fixture(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls._tmp = Path(tempfile.mkdtemp(prefix="layer3_layer4_wir_calls_"))
++        cls.wir = cls._tmp / "wir"
++        _write_wir_tree(cls.wir)
++
++    @classmethod
++    def tearDownClass(cls):
++        shutil.rmtree(cls._tmp, ignore_errors=True)
++
++    def setUp(self):
++        L3._M21_CACHE.clear()
++        L4._M21_CT_CACHE.clear()
++        patcher = mock.patch("dcml_parser.find_score_file", side_effect=_score_of)
++        patcher.start()
++        self.addCleanup(patcher.stop)
++
++    def _folder(self, name: str, *stems: str) -> Path:
++        d = self._tmp / name
++        for stem in stems:
++            _write_ours(d, stem)
++        return d
++
++
++class TheFixtureTest(_Fixture):
++    def test_the_fixture_offsets_and_placement(self):
++        self.assertEqual(dcml.wir_transposition_offset(TRANSPOSED), 4)
++        self.assertEqual(dcml.wir_transposition_offset(PLAIN), 0)
++        # W's loader places the one label at the score's bar 1 (tick 0) and moves it.
++        regions = dcml.load_wir_regions(str(self.wir), TRANSPOSED)
++        self.assertEqual([(r.abs_tick, r.root_pc, r.local_key) for r in regions], [(0, 7, "G")])
++
++
++class Layer3CallsTest(_Fixture):
++    """cc_layer3_keymode_baseline.b_score_corpus: its call to load_wir_regions and its call to
++    m21_local_index."""
++
++    def _grade(self, stem: str):
++        d = self._folder(f"l3_{stem}", stem)
++        splits, meta = L3.b_score_corpus(d, self.wir, 20)
++        return splits["all"], meta
++
++    def test_transposed_stem_is_graded_against_our_edition_by_both_sources(self):
++        t, meta = self._grade(TRANSPOSED)
++        self.assertEqual((meta["covered"], meta["m21_ok"], meta["m21_fail"]), (1, 1, 0), meta)
++        # source 1 (load_wir_regions) reads G major, so the region is stable and matches ours;
++        # source 2 (music21, moved by the same offset) concurs; so the region is unambiguous.
++        self.assertEqual((t.scorable, t.stable, t.concur_known, t.concur), (1, 1, 1, 1))
++        self.assertEqual((t.unamb, t.unamb_full, t.amb), (1, 1, 0))
++
++    def test_untransposed_stem_is_unchanged(self):
++        t, meta = self._grade(PLAIN)
++        self.assertEqual(meta["covered"], 1, meta)
++        self.assertEqual((t.scorable, t.concur, t.unamb, t.unamb_full), (1, 1, 1, 1))
++
++
++class Layer4CallTest(_Fixture):
++    """cc_layer4_chord_baseline.score_corpus: its call to m21_chordtone_index."""
++
++    def _grade(self, stem: str):
++        d = self._folder(f"l4_{stem}", stem)
++        root, memb, meta = L4.score_corpus(d, self.wir, 20, ".ours.json", True)
++        return root["all"], memb["all"], meta
++
++    def test_transposed_stem_root_and_chord_tones_are_our_edition(self):
++        rt, mt, meta = self._grade(TRANSPOSED)
++        self.assertEqual((meta["covered"], meta["m21_ok"]), (1, 1), meta)
++        self.assertEqual((rt.gt_present, rt.scorable, rt.root_match), (1, 1, 1))
++        # the three sounding notes (G B D) are the moved chord's tones, all three
++        self.assertEqual((mt.notes, mt.gt_ct, mt.gt_nct), (3, 3, 0))
++
++    def test_untransposed_stem_is_unchanged(self):
++        rt, mt, meta = self._grade(PLAIN)
++        self.assertEqual(meta["covered"], 1, meta)
++        self.assertEqual((rt.scorable, rt.root_match), (1, 1))
++        self.assertEqual((mt.notes, mt.gt_ct), (3, 3))
++
++
++class Layer3SkipIsNamedTest(_Fixture):
++    """Item 1: the skip of a chorale whose loader raises is said aloud."""
++
++    def test_a_raising_wir_loader_names_the_stem(self):
++        d = self._folder("l3_skip_wir", PLAIN)
++        skipped = []
++        err = io.StringIO()
++        stop = dcml.WirPlacementStop(PLAIN, "made-up reason for the test")
++        with mock.patch("dcml_parser.load_wir_regions", side_effect=stop), redirect_stderr(err):
++            _splits, meta = L3.b_score_corpus(d, self.wir, 20, skipped=skipped)
++        self.assertEqual(meta["covered"], 0, meta)
++        self.assertEqual(skipped, [(d.name, PLAIN)])
++        lines = [ln for ln in err.getvalue().splitlines() if ln.strip()]
++        self.assertEqual(lines, [f"cc_layer3_keymode_baseline: skipped {PLAIN} ({d.name}): "
++                                 f"WirPlacementStop: {PLAIN}: made-up reason for the test"])
++
++    def test_a_raising_ours_loader_names_the_stem(self):
++        d = self._folder("l3_skip_ours")
++        d.mkdir(parents=True, exist_ok=True)
++        (d / f"{PLAIN}.ours.json").write_text("{ not json", encoding="utf-8")
++        skipped = []
++        err = io.StringIO()
++        with redirect_stderr(err):
++            _splits, meta = L3.b_score_corpus(d, self.wir, 20, skipped=skipped)
++        self.assertEqual(meta["covered"], 0, meta)
++        self.assertEqual(skipped, [(d.name, PLAIN)])
++        self.assertIn(f"skipped {PLAIN} ({d.name}): JSONDecodeError: ", err.getvalue())
++
++    def _run_main(self, root: Path):
++        args = argparse.Namespace(corpus_root=str(root), wir_base=str(self.wir),
++                                  presets=["baroque"], test_pct=20, decode_dir=None, json=None)
++        out, err = io.StringIO(), io.StringIO()
++        with redirect_stdout(out), redirect_stderr(err):
++            L3.increment_b_main(args)
++        return out.getvalue(), [ln for ln in err.getvalue().splitlines() if ln.strip()]
++
++    def test_the_end_of_the_run_counts_the_skipped_chorales(self):
++        root = self._tmp / "l3_main_skip"
++        _write_ours(root / "baroque", TRANSPOSED)
++        (root / "baroque" / f"{PLAIN}.ours.json").write_text("{ not json", encoding="utf-8")
++        out, err = self._run_main(root)
++        self.assertIn("WiR-covered: 1", out)
++        self.assertEqual(len(err), 2, err)
++        self.assertTrue(err[0].startswith(f"cc_layer3_keymode_baseline: skipped {PLAIN} (baroque)"),
++                        err)
++        self.assertEqual(err[1], "cc_layer3_keymode_baseline: chorales skipped because "
++                                 "load_analysis or load_wir_regions raised: 1 (1 skip(s) over the "
++                                 "folders read; each named above)")
++
++    def test_a_run_with_no_skip_says_zero(self):
++        root = self._tmp / "l3_main_clean"
++        _write_ours(root / "baroque", TRANSPOSED)
++        out, err = self._run_main(root)
++        self.assertIn("WiR-covered: 1", out)
++        self.assertEqual(err, ["cc_layer3_keymode_baseline: chorales skipped because "
++                               "load_analysis or load_wir_regions raised: 0 (0 skip(s) over the "
++                               "folders read; each named above)"])
++
++
++if __name__ == "__main__":
++    unittest.main()
