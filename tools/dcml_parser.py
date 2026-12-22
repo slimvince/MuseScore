@@ -491,9 +491,15 @@ def _resolve_dcml_key(localkey: str, globalkey: str, *, convention: str) -> str:
     - A relative Roman numeral (e.g. 'I', 'IV', 'vi') — the tonic of the local
       key is the numeral's root in globalkey, by the same rule as
       _compute_root_pc; the numeral's case gives the local key's mode only.
+    - A chain of them ('vi/V', 'V/vi', 'bIII/bIII/V') — read right to left: the
+      last link is resolved in globalkey, and each link to its left in the key
+      the link to its right names (F-7.11-9). This is ms3 2.7.1's rule for a
+      chained local key or relativeroot (resolve_relative_keys / rel2abs_key,
+      read in its wheel; tools/tests/test_dcml_key_chains.py holds its examples).
 
     Returns a key string like 'C', 'g', 'f#' etc.
-    If resolution fails, falls back to globalkey.
+    If resolution fails, falls back to globalkey (for a chain: to the key the
+    links to its right name).
     """
     _check_convention(convention)
     if not localkey:
@@ -503,6 +509,12 @@ def _resolve_dcml_key(localkey: str, globalkey: str, *, convention: str) -> str:
     # by optional #/b), use it directly.
     if re.match(r'^[A-Ga-g][#b]?$', localkey):
         return localkey
+
+    if '/' in localkey:
+        head, _, last = localkey.rpartition('/')
+        return _resolve_dcml_key(
+            head, _resolve_dcml_key(last, globalkey, convention=convention),
+            convention=convention)
 
     # Otherwise treat it as a Roman numeral relative to globalkey.
     try:
@@ -532,8 +544,9 @@ def _resolve_effective_dcml_key(localkey: str, globalkey: str, relativeroot: str
 
     Resolution order:
       1. Resolve localkey against the global key.
-      2. If relativeroot is present (e.g. V/III, ii65/v), resolve that tonicized
-         area against the already-resolved local key (one level only).
+      2. If relativeroot is present (e.g. III, v, or a chain such as V/vi),
+         resolve that tonicized area against the already-resolved local key,
+         through every link of a chain (_resolve_dcml_key; F-7.11-9).
 
     This preserves plain rows while giving applied/secondary functions their
     correct absolute root pitch classes.
