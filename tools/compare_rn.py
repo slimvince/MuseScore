@@ -11,7 +11,9 @@ For each (our region, DCML annotation) pair matched by tick overlap
 (reusing the lenient-OR 50% logic from compare_analyses), the pair is
 classified as one of:
 
-  exact            — full RN string matches (after normalisation)
+  exact            — full RN string matches (after normalisation, both written in
+                     the one notation the standards make equivalent:
+                     _comparable_notation — '/o' = 'ø', '6/5' = '65', '42' = '2', ...)
   partial          — root_pc + degree case match, but the normalised strings
                      differ: the inversion, a quality sign in the suffix (V7 vs V,
                      viio vs vii), the applied target (V/V in C vs V in G) or the
@@ -196,6 +198,38 @@ _APPLIED_TARGET_RE = re.compile(
 # another slashed figure (a triad's '6/4', the one 'ii7/5/4' in When in Rome) keeps today's
 # reading, the suffix cut at its first slash ('6', '7').
 _FIGURE_SLASH_RE   = re.compile(r'(?<![\d/])(6/5|4/3|4/2)(?!\d)')
+
+
+# ── One notation for the label comparison (run 6 of the fix plan, K2; M-S23 (a)) ──
+# Two labels that write one chord in different notation must not differ as text.  These are the
+# spellings the standards themselves make equivalent, read here and nowhere else (normalise_rn,
+# which the joint-estimator tools share, is unchanged):
+#   * '/o' is 'ø' (the When in Rome guide, lines 54 and 90: "'/o' also works");
+#   * slashes between figures are optional (the guide, line 113: 'viio43' is fine, as is
+#     'viio4/3'): '6/5' '4/3' '4/2' '6/4' are '65' '43' '42' '64';
+#   * '42' is '2', the third inversion of a seventh chord (music21 9.9.1, the reader the guide
+#     names, reads 'V2' and 'V4/2' alike — checked, run 6, K2);
+#   * '°' is 'o' (extract_quality already reads both as the diminished sign);
+#   * bracketed notes ('[no3]', '[b9]') and a ninth are not components of the label (M-S24 (e),
+#     M-S41 (c), (d)): brackets are dropped and a ninth reads as the seventh it is built on.
+# Not made equivalent: 'M7' / 'maj7' against a plain '7' — music21 reads the RomanText '7' as the
+# diatonic seventh and 'maj7' likewise (checked: 'IVmaj7' in C minor is F A C E-flat), while the
+# DCML standard reads 'M7' as the major seventh (M-S41 (c)); which reading holds is not settled,
+# so the two stay different.
+_JOINABLE_FIGURE_RE = re.compile(r'(?<![\d/])(6/5|4/3|4/2|6/4)(?!\d)')
+_FIGURE_42_RE       = re.compile(r'(?<!\d)42(?!\d)')
+_FIGURE_9_RE        = re.compile(r'(?<!\d)9(?!\d)')
+
+
+def _comparable_notation(rn_norm: str) -> str:
+    """A normalised numeral in the one notation the exact comparison uses (see above)."""
+    s = _BRACKETED_NOTES_RE.sub('', rn_norm)
+    s = s.replace('°', 'o')
+    s = _HALF_DIM_SLASH_RE.sub('ø', s)
+    s = _JOINABLE_FIGURE_RE.sub(lambda m: m.group(1).replace('/', ''), s)
+    s = _FIGURE_42_RE.sub('2', s)
+    s = _FIGURE_9_RE.sub('7', s)
+    return s
 
 
 def _quality_suffix(suffix: str) -> str:
@@ -539,8 +573,9 @@ def classify_pair(ours_region, dcml_region) -> Optional[RnPair]:
     quality_match = _same_quality(ours_parts[1], dcml_parts[1])
 
     if root_match and quality_match:
-        # Same root + same case = same broad quality; check the full string.
-        if ours_norm == dcml_norm:
+        # Same root + same case = same broad quality; check the full label, both written in
+        # the one notation the standards make equivalent (_comparable_notation).
+        if _comparable_notation(ours_norm) == _comparable_notation(dcml_norm):
             cat = "exact"
         else:
             cat = "partial"
