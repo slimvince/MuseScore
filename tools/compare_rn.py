@@ -1177,11 +1177,16 @@ def main() -> int:
             out_lines.append("")
             out_lines.append(format_key_breakdown("CROSS-CORPUS AGGREGATE", agg))
         if args.granularity_robust:
+            # Each corpus's duration-weighted block before the aggregate (M-S12, convention 5:
+            # a value over several corpora is published only beside its per-corpus values;
+            # finding F-7.S-79).
             grid_agg = GridStats()
             for label, ours_dir in corpora.items():
                 tsv_dir = REPO_ROOT / CROSS_CORPORA[label]["tsv_dir"]
                 g = grid_score_corpus_tsv(ours_dir, tsv_dir)
                 if g is not None:
+                    out_lines.append("")
+                    out_lines.append(format_grid_report(label, g))
                     grid_agg.add(g)
             if grid_agg.pieces > 0:
                 out_lines.append("")
