@@ -25,6 +25,18 @@ Pass/fail rule (per preset, root respect, variant (b) DCML-only):
                    (the CLAUDE.md guardrail (3) carry-over), but it is not an automatic stop.
 
 Exit code 0 iff every preset passes (a). Non-zero on any class-(b) duration increase.
+
+The declared grader-change mode (`--grader-change`; the protocol bullet "A GRADER-PLACEMENT
+CHANGE IS JUDGED BY ITS CHECKS, NOT BY THE DURATION RULE" of block (A) of
+docs/rules/gate_and_preset_policy.md, user-ratified 2026-12-22):
+  For a commit that changes the grader so that a human label lands at another tick or the
+  scored duration changes, rule (a) is NOT applied: the scored-duration difference (with the
+  unscored duration beside it), the class-(b) duration difference and the run-level set-diff are
+  reported per preset WITHOUT judging the duration. The WiR coverage non-shrink and the
+  reference-consistency check still fail as without the flag; the parse-failure and source-drift
+  lines print as without the flag. The output's first line says that the duration rule was not
+  applied and why. The commit itself passes only on the protocol's five checks, which this tool
+  does not run. Without the flag nothing changes (same output, same exit).
 """
 from __future__ import annotations
 
@@ -45,6 +57,17 @@ PRESETS = ["baroque", "jazz", "default"]
 # symmetric-rotation churn moving at once is the "many symmetric sonorities destabilized"
 # signal. Tune at R10-b if the user prefers a different tripwire.
 CLASS_A_INVESTIGATE_TICKS = 9600
+
+# The protocol bullet that --grader-change applies, by its name in block (A) of
+# docs/rules/gate_and_preset_policy.md (user-ratified 2026-12-22, 00:22).
+GRADER_CHANGE_PROTOCOL = ("A GRADER-PLACEMENT CHANGE IS JUDGED BY ITS CHECKS, "
+                          "NOT BY THE DURATION RULE")
+GRADER_CHANGE_HEADER = (
+    f"GRADER-CHANGE MODE: the duration rule (class-(b) root-disagree duration non-increase) "
+    f"was NOT applied, by the protocol \"{GRADER_CHANGE_PROTOCOL}\" (block (A) of "
+    f"docs/rules/gate_and_preset_policy.md): when the grading changes, the time graded "
+    f"changes with it, so the durations below are reported, not judged; the commit passes "
+    f"only on the protocol's five checks.")
 
 
 # stem may carry a hyphen (multi-movement stems, e.g. bwv248.33-3), so [\w.\-]+ not [\w.]+
@@ -103,6 +126,20 @@ def key_pcts_from_summary(summary_path: Path, preset: str):
     local = ((100.0 * a["b_key_agree_local"] / scored)
              if (scored and "b_key_agree_local" in a) else None)
     return home, local
+
+
+def scored_durs_from_summary(summary_path: Path, preset: str):
+    """Candidate (scored_dur, unscored_dur) from an a8 summary.json; either is None if absent."""
+    S = json.load(open(summary_path, encoding="utf-8"))
+    a = S[preset]["agg"]
+    return a.get("scored_dur"), a.get("unscored_dur")
+
+
+def ref_scored_durs(manifest_path: Path, preset: str):
+    """Reference (scored_dur, unscored_dur) from the committed manifest; either is None if absent."""
+    M = json.load(open(manifest_path, encoding="utf-8"))
+    p = M["presets"][preset]
+    return p.get("scored_dur"), p.get("unscored_dur")
 
 
 def ref_key_pcts(manifest_path: Path, preset: str):
@@ -177,12 +214,21 @@ def main():
                     help="a8 --out-dir for the candidate (summary.json + *_variant_b_root_fail_runs.txt)")
     ap.add_argument("--show-runs", type=int, default=12,
                     help="max added/removed runs to list per preset per direction (0 = all)")
+    ap.add_argument("--grader-change", action="store_true",
+                    help=f"declared grader-change mode (\"{GRADER_CHANGE_PROTOCOL}\", block (A) "
+                         f"of docs/rules/gate_and_preset_policy.md): report the scored-duration, "
+                         f"class-(b) duration and run-level differences without judging the "
+                         f"duration; coverage non-shrink and reference consistency still fail")
     args = ap.parse_args()
 
     ref_dir = Path(args.reference)
     cand_dir = Path(args.candidate)
     manifest = ref_dir / "manifest.json"
     cand_summary = cand_dir / "summary.json"
+    grader_change = args.grader_change
+
+    if grader_change:
+        print(GRADER_CHANGE_HEADER)
 
     overall_pass = True
     for preset in PRESETS:
@@ -242,8 +288,21 @@ def main():
             print(f"  !! WiR SOURCE DRIFT: candidate graded against a different WiR clone than the "
                   f"reference (cand {cand_ws[:12]}… vs ref {ref_ws[:12]}…) — gradings may not be "
                   f"comparable; verify the WiR checkout (REPRODUCIBILITY.md).")
-        print(f"  (a) HARD STOP class-(b) root-disagree dur: ref={ref_cb} cand={cand_cb} "
-              f"delta={d_cb:+d}  -> {'PASS' if cb_pass else 'FAIL'}")
+        if grader_change:
+            # The declared grader-change mode: the scored duration itself may move, so it is
+            # shown beside the class-(b) duration, and neither is judged.
+            cand_sd, cand_ud = scored_durs_from_summary(cand_summary, preset)
+            ref_sd, ref_ud = ref_scored_durs(manifest, preset)
+
+            def _dd(r, c):
+                return f"{c - r:+d}" if (r is not None and c is not None) else "n/a"
+            print(f"  (—) SCORED DURATION: ref={ref_sd} cand={cand_sd} delta={_dd(ref_sd, cand_sd)}"
+                  f"    unscored: ref={ref_ud} cand={cand_ud} delta={_dd(ref_ud, cand_ud)}")
+            print(f"  (a) REPORTED class-(b) root-disagree dur: ref={ref_cb} cand={cand_cb} "
+                  f"delta={d_cb:+d}  -> NOT JUDGED (grader change)")
+        else:
+            print(f"  (a) HARD STOP class-(b) root-disagree dur: ref={ref_cb} cand={cand_cb} "
+                  f"delta={d_cb:+d}  -> {'PASS' if cb_pass else 'FAIL'}")
         ca_flag = "  ** INVESTIGATE (large net increase)" if d_ca > CLASS_A_INVESTIGATE_TICKS else ""
         print(f"  (c) TRACKED  class-(a) root-disagree dur: ref={ref_ca} cand={cand_ca} "
               f"delta={d_ca:+d}{ca_flag}")
@@ -288,10 +347,19 @@ def main():
 
         _dump("ADDED (candidate not in reference)", added)
         _dump("REMOVED (reference not in candidate)", removed)
-        overall_pass = overall_pass and cb_pass and cov_ok and ref_consistent
+        if grader_change:
+            overall_pass = overall_pass and cov_ok and ref_consistent
+        else:
+            overall_pass = overall_pass and cb_pass and cov_ok and ref_consistent
 
-    print(f"\nOVERALL: {'PASS' if overall_pass else 'FAIL'} "
-          f"(hard stop = class-(b) duration non-increase + WiR coverage non-shrink, all presets)")
+    if grader_change:
+        print(f"\nOVERALL: {'PASS' if overall_pass else 'FAIL'} "
+              f"(grader-change mode: judged = WiR coverage non-shrink + reference consistency, "
+              f"all presets; the class-(b) duration was reported, not judged; the commit passes "
+              f"only on the protocol's five checks)")
+    else:
+        print(f"\nOVERALL: {'PASS' if overall_pass else 'FAIL'} "
+              f"(hard stop = class-(b) duration non-increase + WiR coverage non-shrink, all presets)")
     sys.exit(0 if overall_pass else 1)
 
 
