@@ -359,34 +359,18 @@ static MasterScore* loadScore(const muse::io::path_t& path)
 
 // ══════════════════════════════════════════════════════════════════════════
 // Staff eligibility
-// Matches staffIsEligible() in src/notation/internal/notationcomposingbridge.cpp
+// The analysis' own predicate, engravingbridge::staffIsEligible
+// (composing/analysis/engravingbridge/regiontonecollector.h; it matches
+// notation::internal::staffIsEligible in src/notation/internal/notationanalysisinternal.h):
+// the staff is shown (Staff::show), its instrument is not a drumset, and it is not a
+// chord-track staff ("Chord Track" in the part name or the instrument's track name).
+// The tool builds its exclusion set once per score, so it reads the predicate at tick 0.
 // ══════════════════════════════════════════════════════════════════════════
 
-/// Returns true if the part name contains "chord" (case-insensitive),
-/// indicating this is our synthetic chord staff.
-static bool isChordTrackStaff(const Staff* staff)
-{
-    if (!staff || !staff->part()) return false;
-    const std::string name = staff->part()->partName().toStdString();
-    std::string lower = name;
-    std::transform(lower.begin(), lower.end(), lower.begin(),
-                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-    return lower.find("chord") != std::string::npos;
-}
-
-/// Returns true if the staff should be included in harmonic analysis:
-/// visible, not percussion, not a chord track.
 static bool staffIsEligible(const Score* score, size_t staffIdx)
 {
-    const auto& staves = score->staves();
-    if (staffIdx >= staves.size()) return false;
-    const Staff* st = staves[staffIdx];
-    if (!st || !st->visible()) return false;
-    const Part* part = st->part();
-    if (!part) return false;
-    const Instrument* instr = part->instrument();
-    if (instr && instr->useDrumset()) return false;
-    return !isChordTrackStaff(st);
+    if (staffIdx >= score->nstaves()) return false;
+    return analysis::engravingbridge::staffIsEligible(score, staffIdx, Fraction(0, 1));
 }
 
 // ── Stage 4c-iii: phrase boundaries from fermatas (key-agnostic notation) ─────
