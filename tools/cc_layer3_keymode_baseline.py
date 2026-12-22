@@ -73,7 +73,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 import compare_rn as C            # _our_key_tonic, _dcml_key_tonic, WIR_BASE_DEFAULT
 import compare_analyses as cmp    # load_analysis, align_dcml_regions, DEFAULT_DCML_MATCH_MODE
-import dcml_parser as dcml        # find_wir_file, parse_rntxt_file
+import dcml_parser as dcml        # find_wir_file, load_wir_regions, parse_rntxt_file
 
 # Force UTF-8 stdout so the music-flat sigil '♭' in modal key labels prints on Windows.
 try:
@@ -205,7 +205,7 @@ def score_corpus(ours_dir: Path, wir_base: Path) -> Tally:
             continue
         try:
             _, ours_regions = cmp.load_analysis(p)
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             uncovered.append(stem)
             continue
@@ -525,6 +525,9 @@ def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str = 
             continue
         try:
             _, ours_regions = cmp.load_analysis(p)
+            # Left on the raw parse (run 2, G1a): the music21 second source below reads the
+            # same file untransposed, so the shared loader's OI-142 correction here alone
+            # would break the two-parser concurrence on the 12 transposed stems.
             wir_regions = dcml.parse_rntxt_file(wir_path)
         except Exception:
             continue
@@ -771,7 +774,7 @@ def _region_records(decode_dir: Path, wir_base: Path, preset: str, test_pct: int
             continue
         try:
             data, ours_regions = cmp.load_analysis(p)
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             continue
         if not ours_regions or not wir_regions:
@@ -967,7 +970,7 @@ def per_beat_grade(decode_dir: Path, wir_base: Path, preset: str, test_pct: int)
             continue
         try:
             _, ours_regions = cmp.load_analysis(p)
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             continue
         if not ours_regions or not wir_regions:
@@ -1307,7 +1310,7 @@ def _decompose_signals(decode_dir, wir_base, corpus_xml_dir, preset, test_pct,
             continue
         try:
             data, ours_regions = cmp.load_analysis(p)
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             continue
         if not ours_regions or not wir_regions:

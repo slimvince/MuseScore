@@ -154,7 +154,7 @@ def measure_preset(preset, fs_dir: Path, legacy_dir: Path, wir_base: Path):
             no_wir += 1
             continue
         try:
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             continue
         if not chain_regions or not wir_regions:

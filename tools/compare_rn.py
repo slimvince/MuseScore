@@ -827,8 +827,9 @@ def grid_score_corpus_tsv(ours_dir: Path, tsv_dir: Path) -> Optional[GridStats]:
 # ── Bach When-in-Rome corpus mode (BUILD 1) ────────────────────────────────
 # Promote the headroom dossier's Bach-WiR wiring to a committed mode, parallel to
 # --corpus / --cross-corpus.  ORCHESTRATION ONLY over already-pinned functions:
-# dcml_parser.find_wir_file (resolve the analysis.txt for a stem), parse_rntxt_file
-# (parse to DcmlRegions), align_dcml_regions (align), classify_pair (classify).
+# dcml_parser.find_wir_file (resolve the analysis.txt for a stem), load_wir_regions
+# (parse to DcmlRegions through the shared When in Rome loader, which applies the OI-142
+# transposition correction), align_dcml_regions (align), classify_pair (classify).
 # Zero change to any metric definition.  Bach chorales have no harmonies.tsv —
 # their human annotation is When-in-Rome rntxt — so --cross-corpus structurally
 # excludes them; this mode closes that 326-chorale coverage hole.
@@ -863,7 +864,7 @@ def score_corpus_wir(ours_dir: Path, wir_base: Path,
             continue
         try:
             _, ours_regions = cmp.load_analysis(p)
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             continue
         if not ours_regions or not wir_regions:

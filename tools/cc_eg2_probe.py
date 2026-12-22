@@ -13,7 +13,7 @@ ORCHESTRATION ONLY over already-pinned primitives (the a8 discipline):
   - compare_analyses.load_analysis / _dcml_time_spans
   - characterise_bir_false.validate_corpus_dir      (manifest / no-contamination gate)
   - a8_rebaseline_measure.cell_class                (the two-tier class-(a)/(b) test)
-  - dcml_parser.find_wir_file / parse_rntxt_file
+  - dcml_parser.find_wir_file / load_wir_regions   (the shared When in Rome loader, OI-142 correction)
 
 The ONE thing this adds over a8_rebaseline_measure is ABSTAIN-AWARENESS: the rebuilt
 per-slice arm ABSTAINS (rootPitchClass = -1) on ~63% of slices, and classify_pair scores
@@ -179,7 +179,7 @@ def compute_ref_spans(corpus_dir: Path):
         if not wir_path:
             continue
         try:
-            wir = dcml.parse_rntxt_file(wir_path)
+            wir = dcml.load_wir_regions(str(WIR_DIR), stem)
         except Exception:
             continue
         if not wir:
@@ -214,7 +214,7 @@ def grade_arm(corpus_dir: Path, label: str, ref_spans_by_stem=None):
         if not wir_path:
             continue
         try:
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(WIR_DIR), stem)
         except Exception:
             continue
         if not wir_regions:
@@ -341,7 +341,7 @@ def grade_both_intersect(reb_dir: Path, leg_dir: Path, ref_spans_by_stem):
         if not wir_path:
             continue
         try:
-            wir = dcml.parse_rntxt_file(wir_path)
+            wir = dcml.load_wir_regions(str(WIR_DIR), stem)
             _, reb_reg = cmp.load_analysis(reb_dir / f"{stem}.ours.json")
             _, leg_reg = cmp.load_analysis(leg_dir / f"{stem}.ours.json")
         except Exception:

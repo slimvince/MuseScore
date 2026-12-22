@@ -87,7 +87,7 @@ def _load_genuine_nonbir_errors(ours_dir: Path) -> list[dict]:
         wir_regions = []
         if wir_path:
             try:
-                wir_regions = dcml.parse_rntxt_file(wir_path)
+                wir_regions = dcml.load_wir_regions(str(_WIR_DIR), stem)
             except Exception:
                 pass
 

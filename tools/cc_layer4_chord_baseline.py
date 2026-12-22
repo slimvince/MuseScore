@@ -43,7 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compare_analyses as cmp     # load_analysis, align_dcml_regions, DEFAULT_DCML_MATCH_MODE
 import compare_rn as C             # WIR_BASE_DEFAULT
-import dcml_parser as dcml         # find_wir_file, parse_rntxt_file
+import dcml_parser as dcml         # find_wir_file, load_wir_regions
 
 TEST_PCT_DEFAULT = 20
 
@@ -229,7 +229,7 @@ def score_corpus(src_dir: Path, wir_base: Path, test_pct: int, suffix: str,
             continue
         try:
             data, regions = cmp.load_analysis(p)
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             continue
         if not regions or not wir_regions:

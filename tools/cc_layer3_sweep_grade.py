@@ -48,7 +48,7 @@ def grade_dir(decode_dir: Path, wir_base, preset: str, test_pct: int):
             continue
         try:
             data, ours_regions = cmp.load_analysis(p)
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             continue
         if not ours_regions or not wir_regions:

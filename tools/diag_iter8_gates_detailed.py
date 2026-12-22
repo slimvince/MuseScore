@@ -141,7 +141,7 @@ def analyze_file(ours_path: Path) -> list[dict]:
     try:
         _, ours_r  = cmp.load_analysis(ours_path)
         _, m21_r   = cmp.load_analysis(music21_path)
-        wir_regs   = dcml.parse_rntxt_file(wir_path)
+        wir_regs   = dcml.load_wir_regions(str(WIR_DIR), stem)
     except Exception:
         return []
     if not ours_r:

@@ -162,7 +162,7 @@ def main():
         wir_regions = []
         if wir_path:
             try:
-                wir_regions = dcml.parse_rntxt_file(wir_path)
+                wir_regions = dcml.load_wir_regions(str(_WIR_DIR), stem)
                 wir_coverage += 1
             except (OSError, ValueError, KeyError, TypeError):
                 pass  # OI-123: narrowed from bare Exception (WiR optional here)
