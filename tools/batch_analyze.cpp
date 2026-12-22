@@ -17,6 +17,7 @@
 //   batch_analyze --help
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
@@ -1633,33 +1634,88 @@ static void writeJson(
 // Diagnostic output (--diagnose-measures)
 // ══════════════════════════════════════════════════════════════════════════
 
-static const char* diagTemplateName(int tplIdx)
+// The dump's word for each chord template, keyed by the template's interval set, not by
+// its index: a label follows analysis::kTemplateIntervals (chordanalyzer.h), the one
+// source of the template table, so a reordering there cannot mislabel a template, and a
+// template added or changed there without a word here fails the build (the static_assert
+// below). The interval part of each label is read from that table.
+struct DiagTemplateWord {
+    std::array<int, analysis::kMaxTemplateTones> intervals;
+    const char* word;
+};
+static constexpr DiagTemplateWord kDiagTemplateWords[] = {
+    { { { 0, 4, 7, -1 } },  "Major triad" },
+    { { { 0, 4, 7, 11 } },  "Maj7" },
+    { { { 0, 4, 7, 10 } },  "Dom7" },
+    { { { 0, 4, 6, 10 } },  "Dom7b5" },
+    { { { 0, 3, 7, -1 } },  "Minor triad" },
+    { { { 0, 3, 7, 10 } },  "Min7" },
+    { { { 0, 3, 6, -1 } },  "Diminished" },
+    { { { 0, 5, 6, 10 } },  "Sus4b5" },
+    { { { 0, 3, 6, 10 } },  "HalfDim" },
+    { { { 0, 4, 8, -1 } },  "Augmented" },
+    { { { 0, 4, 8, 10 } },  "Aug dom7" },
+    { { { 0, 2, 7, -1 } },  "Sus2" },
+    { { { 0, 5, 7, 10 } },  "Sus4" },
+    { { { 0, 5, 7, 11 } },  "Sus4+Maj7" },
+    { { { 0, 5, 8, 10 } },  "Sus4#5" },
+    { { { 0, 6, 7, -1 } },  "Sus#4" },
+    { { { 0, 7, -1, -1 } }, "Power" },
+};
+static constexpr std::size_t kDiagTemplateWordCount =
+    sizeof(kDiagTemplateWords) / sizeof(kDiagTemplateWords[0]);
+
+/// Index into kDiagTemplateWords of the word whose interval set equals template
+/// @p tplIdx's in analysis::kTemplateIntervals, or -1 when none does.
+static constexpr int diagTemplateWordIndex(std::size_t tplIdx)
 {
-    // Must match the `templates` array order in RuleBasedChordAnalyzer::analyzeChord
-    // (and the kMasks table in harmonicfunctionlayer.cpp) — all 17 of analysis::kTemplateCount.
-    static constexpr const char* NAMES[] = {
-        "Major triad {0,4,7}",
-        "Maj7 {0,4,7,11}",
-        "Dom7 {0,4,7,10}",
-        "Dom7b5 {0,4,6,10}",
-        "Minor triad {0,3,7}",
-        "Min7 {0,3,7,10}",
-        "Diminished {0,3,6}",
-        "Sus4b5 {0,5,6,10}",
-        "HalfDim {0,3,6,10}",
-        "Augmented {0,4,8}",
-        "Aug dom7 {0,4,8,10}",
-        "Sus2 {0,2,7}",
-        "Sus4 {0,5,7,10}",
-        "Sus4+Maj7 {0,5,7,11}",
-        "Sus4#5 {0,5,8,10}",
-        "Sus#4 {0,6,7}",
-        "Power {0,7}",
-    };
-    static_assert(sizeof(NAMES) / sizeof(NAMES[0]) == analysis::kTemplateCount,
-                  "diagTemplateName must list all analysis::kTemplateCount templates");
+    for (std::size_t w = 0; w < kDiagTemplateWordCount; ++w) {
+        bool same = true;
+        for (std::size_t k = 0; k < analysis::kMaxTemplateTones; ++k) {
+            if (kDiagTemplateWords[w].intervals[k] != analysis::kTemplateIntervals[tplIdx][k]) {
+                same = false;
+            }
+        }
+        if (same) {
+            return static_cast<int>(w);
+        }
+    }
+    return -1;
+}
+
+static constexpr bool diagEveryTemplateHasWord()
+{
+    for (std::size_t t = 0; t < analysis::kTemplateCount; ++t) {
+        if (diagTemplateWordIndex(t) < 0) {
+            return false;
+        }
+    }
+    return true;
+}
+static_assert(diagEveryTemplateHasWord(),
+              "every template in analysis::kTemplateIntervals needs a word in kDiagTemplateWords");
+
+/// "<word> {<intervals>}" for template @p tplIdx, e.g. "Major triad {0,4,7}"; "Unknown"
+/// outside [0, kTemplateCount).
+static std::string diagTemplateName(int tplIdx)
+{
     if (tplIdx < 0 || tplIdx >= static_cast<int>(analysis::kTemplateCount)) { return "Unknown"; }
-    return NAMES[static_cast<size_t>(tplIdx)];
+    const std::size_t t = static_cast<std::size_t>(tplIdx);
+    std::string name = kDiagTemplateWords[static_cast<std::size_t>(diagTemplateWordIndex(t))].word;
+    name += " {";
+    bool first = true;
+    for (const int interval : analysis::kTemplateIntervals[t]) {
+        if (interval < 0) {
+            continue;
+        }
+        if (!first) {
+            name += ",";
+        }
+        first = false;
+        name += std::to_string(interval);
+    }
+    name += "}";
+    return name;
 }
 
 // Context banner for each diagnosed region (Stage 2.3 addendum). diagnoseChord() replays
