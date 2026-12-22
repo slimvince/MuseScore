@@ -21,6 +21,14 @@ as such in the ledger.
 Determinism: two identical evaluations produce byte-identical ledger rows (the run_id +
 timestamp live in separate columns and are excluded from the comparison).
 
+Provenance (#16): every ledger row, scratch and compact alike, carries the run's stamp (run_provenance:
+the HEAD at run time and whether the tree was clean, the UTC time the run started, the sha256 of the
+batch_analyze binary the regen runs and of the score files it analyzes).
+
+Committed outputs (OI-391's rule, the user's ruling of 2026-12-21, 23:37): a run refuses, before any
+work, to truncate, overwrite or append to an output file that exists and is tracked by git (the compact
+ledgers under tools/fit_ledgers, the split registry) unless it is given --update-reference.
+
 Modes:
   split        Compute + write the proposed fitting/held-out split (stratified by mode).
   fixture      Known-vector fixture: current constants -> reproduce the ratified baselines.
@@ -34,6 +42,8 @@ Modes:
 from __future__ import annotations
 
 import argparse
+import datetime
+import hashlib
 import json
 import subprocess
 import sys
@@ -150,15 +160,18 @@ PARAMS = {
 
 
 # ── The §6-block post-scoring rules (design D-7; the dissolution-audit subject) ────────
-# Canonical names must match paramoverride.h PostScoringRule / postScoringRuleNames().
-# Execution order (docs/scoring_model.md §6): bias correction, FM2, then the lettered
-# gates. Each disables via a `disable_rule <Name>` override line (measurement-only).
+# The loader's own table, in its order: ruleNameTable() in
+# src/composing/analysis/param/paramoverride.cpp (postScoringRuleNames() returns it). Each rule
+# disables via a `disable_rule <Name>` override line (measurement-only); the loader throws on a
+# name outside that table, so a name here that it does not hold stops an audit. This list is a
+# copy of that table and is held equal to it by a check, not by history:
+# tools/tests/test_stage5_fit_driver_guards.py reads ruleNameTable() and compares.
+# (GateK was retired in Stage 5, 2026-07-05; GateA, GateF, GateGB and GateGC are no longer in
+# the loader's table either, and were dropped here on that check, run 6 of the fix plan.)
 POST_SCORING_RULES = [
-    "BiasCorrection", "FM2", "GateA", "GateE", "GateF",
-    "GateGE", "GateGB", "GateGC", "GateGD",
+    "BiasCorrection", "FM2", "GateE",
+    "GateGE", "GateGD",
     "GateH", "GateI", "GateL", "GateJ",
-    # GateK removed: retired Stage 5 (2026-07-05); isKnownRuleName("GateK") == false, so a
-    # `disable_rule GateK` line is rejected by the loader (must match postScoringRuleNames()).
 ]
 
 
@@ -179,6 +192,80 @@ def git_head():
     r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
                        text=True, cwd=str(_ROOT))
     return r.stdout.strip() if r.returncode == 0 else "unknown"
+
+
+def _gne():
+    """The home of the reference writers' overwrite guard and tree-clean stamp (OI-391):
+    tools/joint_estimator/gen_note_events.py. Imported on use, not at module load (it loads
+    music21), so the stage5_2_2* tools that import this module pay nothing for it."""
+    sys.path.insert(0, str(_ROOT / "tools" / "joint_estimator"))
+    import gen_note_events as gne  # noqa: E402
+    return gne
+
+
+def _is_tracked(path):
+    """True when `path` is a file git tracks in this repository (a path outside it is not)."""
+    r = subprocess.run(["git", "-C", str(_ROOT), "ls-files", "--error-unmatch", "--",
+                        str(Path(path).resolve())], capture_output=True, text=True)
+    return r.returncode == 0
+
+
+def refuse_tracked_overwrite(paths, update_reference):
+    """OI-391's rule: refuse, before any work, a run that would truncate, overwrite or append to
+    an output that exists and is tracked (a committed ledger or registry), unless
+    --update-reference is given. An untracked or new output (scratch) is not refused."""
+    tracked = [p for p in paths if Path(p).exists() and _is_tracked(p)]
+    if tracked:
+        _gne().refuse_overwrite(tracked, update_reference)
+
+
+# ── Provenance (#16): the one home of the Stage-5 tools' run stamps ───────────────────────
+# Used here and by the Stage-5 Phase-3 measurement tools (calibration_fit, conformal_check,
+# theta_fit, through c1_reliability), so the stamp has one form (#6).
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def files_fingerprint(folder, pattern):
+    """sha256 over the files of `folder` matching `pattern`, sorted by name: each file's name and
+    its own sha256, one line each. None when the folder is absent or holds none."""
+    folder = Path(folder)
+    files = sorted(folder.glob(pattern)) if folder.is_dir() else []
+    if not files:
+        return None
+    h = hashlib.sha256()
+    for p in files:
+        h.update(f"{p.name}\t{sha256_file(p)}\n".encode("utf-8"))
+    return h.hexdigest()
+
+
+def scores_fingerprint(corpus_dir=None):
+    """files_fingerprint of every *.xml of the corpus folder the regen reads its scores from
+    (run_bach_preset picks its scores among them)."""
+    return files_fingerprint(Path(corpus_dir) if corpus_dir else _ROOT / "tools" / "corpus", "*.xml")
+
+
+def run_stamp():
+    """The HEAD at run time, whether the tree was clean (a HEAD with uncommitted tracked changes
+    does not name the code that ran), and the UTC time the run started."""
+    return {
+        "head_at_run": git_head(),
+        "tree_clean_at_run": _gne().git_tree_clean(),
+        "utc_at_run": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
+def run_provenance():
+    """The stamp of one driver run (#16): run_stamp(), and the sha256 of the batch_analyze binary
+    the regen runs and of the score files it analyzes (the instrument and the corpus, by content)."""
+    return dict(run_stamp(),
+                batch_analyze_sha256=sha256_file(BATCH_ANALYZE) if BATCH_ANALYZE.exists() else None,
+                scores_sha256=scores_fingerprint())
 
 
 def wir_covered_stems():
@@ -377,15 +464,16 @@ def perturbations_for(name, preset):
     return out
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="mode", required=True)
     sp = sub.add_parser("split")
     # OI-130 (DT-24): default output is SCRATCH, never the committed registry. Updating the committed
-    # tools/stage5_split_registry.json must name it EXPLICITLY (a bare run cannot overwrite it).
+    # tools/stage5_split_registry.json must name it EXPLICITLY (a bare run cannot overwrite it), and
+    # with --update-reference (OI-391's rule).
     sp.add_argument("--out", default="C:/tmp/stage5_split_registry.json",
                     help="Output path (default: a scratch file; pass tools/stage5_split_registry.json "
-                         "EXPLICITLY to update the committed registry)")
+                         "EXPLICITLY, with --update-reference, to update the committed registry)")
     fx = sub.add_parser("fixture"); fx.add_argument("--scratch", default="C:/tmp/s5_scratch/driver")
     dt = sub.add_parser("determinism"); dt.add_argument("--scratch", default="C:/tmp/s5_scratch/driver")
     sc = sub.add_parser("screen")
@@ -425,13 +513,17 @@ def main():
     au.add_argument("--only", default=None, help="comma-separated subset of rule names")
     au.add_argument("--resume", action="store_true")
     au.add_argument("--out", default=str(FIT_LEDGER_DIR / "stage5_rule_dissolution_audit.jsonl"))
-    args = ap.parse_args()
+    for p in (sp, sc, ft, au):
+        p.add_argument("--update-reference", action="store_true",
+                       help="allow this run to truncate, overwrite or append to an --out file that "
+                            "exists and is tracked by git (a committed ledger or registry; OI-391)")
+    args = ap.parse_args(argv)
 
-    ledger = SCRATCH_LEDGER_DIR / "stage5_fit_ledger.jsonl"   # shared full-row append-log (scratch)
-    ledger.parent.mkdir(parents=True, exist_ok=True)
-    instruments = {"head": git_head(),
-                   "objective": "a8_rebaseline_measure.py variant-(b) root-agree"}
-    STAMP = "unstamped"   # constant so the double-run ledger check is byte-identical
+    # OI-391's rule, before any work: the modes that write a named output refuse to touch a
+    # committed one (audit truncates it unless resuming; fit, screen and a resumed audit append).
+    if args.mode in ("split", "fit", "audit", "screen"):
+        out_named = args.out.replace("<param>", args.param) if args.mode == "fit" else args.out
+        refuse_tracked_overwrite([out_named], args.update_reference)
 
     if args.mode == "split":
         registry, strata = compute_split()
@@ -447,6 +539,15 @@ def main():
         print(f"  TOTAL: fitting={tf} held_out={th} "
               f"({100*tf/(tf+th):.1f}% / {100*th/(tf+th):.1f}%)")
         return
+
+    ledger = SCRATCH_LEDGER_DIR / "stage5_fit_ledger.jsonl"   # shared full-row append-log (scratch)
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    # #16: every row is stamped with the run's provenance. The stamps live in their own columns
+    # (_run_id, _timestamp, _instruments; "_provenance" on the compact records), which the
+    # determinism check leaves out (it compares the evaluation row itself, stable_row).
+    prov = run_provenance()
+    instruments = dict(prov, objective="a8_rebaseline_measure.py variant-(b) root-agree")
+    STAMP = prov["utc_at_run"]
 
     if args.mode == "evaluate":
         scratch = Path(args.scratch); scratch.mkdir(parents=True, exist_ok=True)
@@ -495,6 +596,7 @@ def main():
                    "new_class_b_batch_cases": c["new_class_b_batch_cases"],
                    "class_b_dur_delta": c["class_b_dur_delta"], "feasible": feasible}
             results[v] = rec
+            rec = dict(rec, _provenance=prov)   # the ledger line's stamp (#16); results[] stays bare
             ledger_append(ledger, row, f"fit_{name}_{v}", STAMP, instruments)
             with open(outp, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, sort_keys=True) + "\n")
@@ -578,7 +680,8 @@ def main():
                                     "split": args.split, "root_pct": base_root,
                                     "batch_gate": base_m["batch_gate"],
                                     "cls_b_dur": base_m["cls_b_dur"],
-                                    "cls_a_dur": base_m["cls_a_dur"]}, sort_keys=True) + "\n")
+                                    "cls_a_dur": base_m["cls_a_dur"],
+                                    "_provenance": prov}, sort_keys=True) + "\n")
         for rule in rules:
             if rule in done:
                 continue
@@ -597,7 +700,8 @@ def main():
                    "batch_class_changed": changed,
                    "class_b_dur_delta": m["cls_b_dur"] - base_m["cls_b_dur"],
                    "class_a_dur_delta": m["cls_a_dur"] - base_m["cls_a_dur"],
-                   "new_class_b_batch_cases": row["constraints"]["new_class_b_batch_cases"]}
+                   "new_class_b_batch_cases": row["constraints"]["new_class_b_batch_cases"],
+                   "_provenance": prov}
             ledger_append(ledger, row, f"audit_{rule}", STAMP, instruments)
             with open(outp, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, sort_keys=True) + "\n")
@@ -618,10 +722,7 @@ def main():
         # pre-OI-142 63.36/62.37/63.25. Corrected here to the user-ratified reference (the a8
         # measurement itself never changed; this is a stale-figure sync, no grading digit moved).
         RATIFIED = {"Baroque": 66.04, "Jazz": 64.98, "Default": 65.93}
-        split = json.loads((_ROOT / "tools" / "stage5_split_registry.json").read_text())
-        fit_stems = sorted(s for s, r in split["scores"].items() if r["split"] == "fitting")
-        scores_file = scratch / "fitting_split.txt"
-        scores_file.write_text("\n".join(fit_stems) + "\n")
+        scores_file = split_scores_file("fitting", scratch)   # the one stem-list derivation (#6)
         print("KNOWN-VECTOR FIXTURE (identity override; full coverage) — reproduce baselines:")
         ok = True
         for preset in ("Baroque", "Jazz", "Default"):
@@ -671,7 +772,8 @@ def main():
             with open(outp, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"param": "__baseline__", "dir": "-", "preset": carrier,
                                     "root_pct": base_root, "batch_gate": base_m["batch_gate"],
-                                    "cls_b_dur": base_m["cls_b_dur"]}, sort_keys=True) + "\n")
+                                    "cls_b_dur": base_m["cls_b_dur"],
+                                    "_provenance": prov}, sort_keys=True) + "\n")
         for name in names:
             p = PARAMS[name]
             for dirn, value, steplab in perturbations_for(name, carrier):
@@ -698,6 +800,7 @@ def main():
                            "new_class_b_batch_cases": c["new_class_b_batch_cases"],
                            "class_b_dur_delta": c["class_b_dur_delta"]}
                     ledger_append(ledger, row, f"screen_{name}_{dirn}", STAMP, instruments)
+                rec["_provenance"] = prov
                 with open(outp, "a", encoding="utf-8") as f:
                     f.write(json.dumps(rec, sort_keys=True) + "\n")
                 print(f"  {name:<34} {dirn:<4} {steplab:<16} d_root={rec['objective_delta']:+.4f} "
