@@ -35,9 +35,15 @@ REUSE (TOTAL UNIFICATION, #6): imports and reuses verbatim —
                                                its variant-(b) buckets == grid_score_regions)
 Nothing new is defined that any of these already provides.
 
+THE COMMITTED OUTPUT IS NOT OVERWRITTEN BY A BARE RUN (OI-391's rule, as for the other joint
+reference generators): while tools/joint_estimator/fold_assignment.json exists, a run that would write
+it is REFUSED, before any work, unless --update-reference is given (a re-split is a protocol amendment,
+#22). The guard is gen_note_events.refuse_overwrite, the one home of that rule. A path given with --out
+is written as before.
+
 Usage:
-    python tools/joint_estimator/gen_fold_assignment.py                # writes the committed artifact
-    python tools/joint_estimator/gen_fold_assignment.py --out <path>   # writes elsewhere (reproducibility check)
+    python tools/joint_estimator/gen_fold_assignment.py --update-reference   # rewrites the committed artifact
+    python tools/joint_estimator/gen_fold_assignment.py --out <path>         # writes elsewhere (reproducibility check)
 """
 from __future__ import annotations
 
@@ -56,9 +62,11 @@ sys.path.insert(0, str(_ROOT / "tools"))
 import compare_analyses as cmp          # noqa: E402
 import dcml_parser as dcml              # noqa: E402
 import a8_rebaseline_measure as a8      # noqa: E402
+import gen_note_events as gne           # noqa: E402  (the OI-391 overwrite guard's one home)
 
 WIR_DIR = str(_ROOT / "tools" / "dcml" / "when_in_rome")
 DEFAULT_CORPUS_DIR = _ROOT / "tools" / "corpus" / "default"
+ART_PATH = Path(__file__).resolve().parent / "fold_assignment.json"   # the committed artifact (OI-176)
 
 # ── Ratified protocol constants (`cowork_prefit_gates.md`, [prov-ratify]) ──
 # Changing either is a protocol amendment (#22), not a tuning act.
@@ -195,10 +203,19 @@ def assign_folds(groups):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "fold_assignment.json"),
-                    help="Output path (default: the committed artifact). Use a scratch path "
-                         "for the run-twice reproducibility check.")
+    ap.add_argument("--out", default=None,
+                    help="Output path (default: the committed artifact, written only with "
+                         "--update-reference while it exists). Use a scratch path for the "
+                         "run-twice reproducibility check.")
+    ap.add_argument("--update-reference", action="store_true",
+                    help="overwrite the committed artifact tools/joint_estimator/fold_assignment.json "
+                         "(a re-split is a protocol amendment, #22; OI-391)")
     args = ap.parse_args()
+
+    out_path = Path(args.out) if args.out is not None else ART_PATH
+    if out_path.resolve() == Path(ART_PATH).resolve():
+        # OI-391: refused before any work while the committed artifact exists (the one guard).
+        gne.refuse_overwrite([out_path], args.update_reference)
 
     covered, stem_wir, stem_dur, diag = enumerate_coverage()
     groups = build_groups(covered, stem_wir, stem_dur)
@@ -247,7 +264,6 @@ def main():
         "stem_index": stem_index,
     }
 
-    out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(artifact, indent=1, ensure_ascii=False) + "\n",
                         encoding="utf-8")
