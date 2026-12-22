@@ -2,8 +2,10 @@
 """
 dcml_parser.py — Parses harmonic annotation files in two formats:
 
-1. DCML TSV format (ABC Beethoven corpus):
-   TSV with columns mc, beat, globalkey, localkey, chord, numeral.
+1. DCML TSV format (the ABC Beethoven corpus and the other DCML corpora):
+   TSV with columns mn, mn_onset, quarterbeats(_all_endings), globalkey, localkey,
+   relativeroot, chord, numeral, … (mn_onset and quarterbeats as whole-note- and
+   quarter-fraction strings; see parse_abc_harmonies_file).
 
 2. rntxt format (When in Rome corpus):
    Plain-text Roman numeral annotations with inline key changes.
@@ -41,6 +43,13 @@ TICKS_PER_QUARTER = 480
 @dataclass
 class DcmlRegion:
     measure_number: int
+    # 1 + the label's onset within its measure, in the annotation's OWN unit, so the field has no
+    # single unit (F-7.11-8): on the TSV path the DCML `mn_onset`, a fraction of a WHOLE note
+    # (beat 1.5 = a half note into the bar); on the RomanText path the file's beat token, counted
+    # in the meter's own beat (a half note in 3/2, a dotted quarter in 6/8; music21_beat_offset).
+    # Never compare beats across the two paths or read them as quarters: a label is placed by
+    # abs_tick (set from `quarterbeats` on the TSV path, and by load_wir_regions on every label
+    # it returns).
     beat: float
     global_key: str
     local_key: str
@@ -82,6 +91,15 @@ class DcmlRegion:
     # (cc_wave3_addendum_report.md); no consumer reads them yet.
     figbass: Optional[str] = None
     pedal: Optional[str] = None
+    # ── A pivot's first reading (additive; RomanText path only; F-7.S-32) ─────
+    # A pivot is one chord written in two keys at once: two numerals at one beat, the second
+    # preceded by the new key's token (`b4 vi C: ii`, `I || f: III`; M-S28 (f) as amended). This
+    # region carries the SECOND numeral in the new key (the measurement names the new key in
+    # advance, M-S28 (f)); `pivot_first` carries the FIRST numeral, read in the prevailing key, as
+    # a DcmlRegion of its own at the same measure and beat with no tick of its own (the two
+    # numerals hold one span). None for every region that is not a pivot. No grader reads it
+    # yet: the acceptable share that credits either reading (M-S28 (f), M-S15) is not built.
+    pivot_first: Optional["DcmlRegion"] = None
 
 
 # OI-126: parse_dcml_file (superseded DCML-TSV parser) was DELETED here — it had no live
@@ -96,6 +114,11 @@ _DEGREE_SEMITONES_MINOR = [0, 2, 3, 5, 7, 8, 10]  # i ii bIII iv v bVI bVII
 _DEGREE_MAP = {
     'I': 0, 'II': 1, 'III': 2, 'IV': 3, 'V': 4, 'VI': 5, 'VII': 6,
 }
+
+# The seven degree tokens as one regex alternation, longest first where one is a prefix of another
+# (VII before VI before V, IV before I, III before II before I). The one spelling of the degrees for
+# every reader of a numeral: _DEGREE_TOKEN, _NUMERAL_TOKEN, _RNTXT_TARGET_RE (H-7.11-29, #6).
+_DEGREE_ALTERNATION = 'VII|VI|IV|V|III|II|I'
 
 _NOTE_TO_PC = {
     'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11,
@@ -141,7 +164,7 @@ CONVENTION_DCML = 'DCML'
 CONVENTION_ROMANTEXT = 'RomanText'
 _CONVENTIONS = (CONVENTION_DCML, CONVENTION_ROMANTEXT)
 
-_DEGREE_TOKEN = re.compile(r'^(VII|VI|IV|V|III|II|I)')
+_DEGREE_TOKEN = re.compile(rf'^({_DEGREE_ALTERNATION})')
 _LEADING_ACCIDENTALS = re.compile(r'^[#b]*')
 
 
@@ -216,7 +239,8 @@ def _parse_fraction(value: str, default: Fraction = Fraction(0)) -> Fraction:
     """Parse a DCML numeric cell as an exact Fraction.
 
     DCML TSV numeric columns (mn_onset, quarterbeats, duration_qb, …) hold
-    *whole-note-fraction strings* like "1/2", "3/8", "7/16", "9/2", "0".
+    *fraction strings* like "1/2", "3/8", "7/16", "9/2", "0": mn_onset counts
+    whole notes, quarterbeats and duration_qb count quarter notes (F-7.11-8).
     ``float("1/2")`` raises ValueError — the bug (audit P0) that silently
     dropped 58.9% of all annotations via a bare ``except: continue``.
     ``Fraction("1/2")`` parses them exactly; ``Fraction("0")`` and integer
@@ -226,6 +250,53 @@ def _parse_fraction(value: str, default: Fraction = Fraction(0)) -> Fraction:
     if not s:
         return default
     return Fraction(s)
+
+
+# The row readers shared by the two TSV readers (parse_abc_harmonies_file and
+# parse_cadence_phrase_markers), so that a region's tick and a marker's tick come from one
+# arithmetic and one fallback rule, and a measure number is read one way (H-7.11-27, #6).
+
+def _other_onset_col(abs_onset_col: str) -> str:
+    """The quarterbeats column used when ``abs_onset_col`` is empty for a row."""
+    return 'quarterbeats_all_endings' if abs_onset_col == 'quarterbeats' else 'quarterbeats'
+
+
+def _row_measure_number(row: dict) -> int:
+    """The row's measure number (`mn`, else `mc`). Raises ValueError or TypeError when the cell
+    cannot be read: an unreadable measure number is never read as 0, which is itself a measure
+    (the anacrusis; H-7.11-28)."""
+    return int(row.get('mn', row.get('mc', 0)))
+
+
+def _row_beat(row: dict) -> float:
+    """1 + the row's `mn_onset`, a fraction of a WHOLE note (not quarter beats; F-7.11-8)."""
+    return float(_parse_fraction(row.get('mn_onset', '0'))) + 1.0
+
+
+def _row_abs_tick(row: dict, abs_onset_col: str) -> Optional[int]:
+    """round(Fraction(<abs_onset_col>) * 480), the other quarterbeats column standing in when the
+    chosen one is empty for the row; None when both are empty."""
+    qb_raw = row.get(abs_onset_col, '') or row.get(_other_onset_col(abs_onset_col), '')
+    if (qb_raw or '').strip():
+        return round(_parse_fraction(qb_raw) * TICKS_PER_QUARTER)
+    return None
+
+
+# How many skipped rows a reader's stderr line names by example (H-7.11-26: one constant).
+_SKIP_EXAMPLES_SHOWN = 3
+
+
+def _report_skips(path: str, local_skips: list, skipped: Optional[list], what: str) -> None:
+    """Hand a reader's skipped rows to the caller's collector, or name them on stderr when the
+    caller gave none, so a skipped row never vanishes silently."""
+    if skipped is not None:
+        skipped.extend(local_skips)
+    elif local_skips:
+        print(f"[dcml_parser] {os.path.basename(path)}: skipped "
+              f"{len(local_skips)} {what}: "
+              f"{local_skips[:_SKIP_EXAMPLES_SHOWN]}"
+              f"{' …' if len(local_skips) > _SKIP_EXAMPLES_SHOWN else ''}",
+              file=sys.stderr)
 
 
 def parse_abc_harmonies_file(
@@ -238,10 +309,12 @@ def parse_abc_harmonies_file(
     mozart, chopin, beethoven, grieg, schumann, dvorak, tchaikovsky, cpe_bach,
     bach_suites).
 
-    The TSV uses column 'mn' (measure number) and 'mn_onset' (quarter-beat
-    offset within the measure, 0-indexed) — both stored as *whole-note-fraction
-    strings* (e.g. "1/4").  ``beat = float(mn_onset) + 1.0`` (1-indexed quarter
-    beats).  Per audit P0, these are parsed with :class:`fractions.Fraction`,
+    The TSV uses column 'mn' (measure number) and 'mn_onset' (the onset within
+    the measure, 0-indexed, as a FRACTION OF A WHOLE NOTE, e.g. "1/4" = one
+    quarter note in; F-7.11-8).  ``beat = float(mn_onset) + 1.0``: 1 + a
+    whole-note fraction, NOT a quarter beat (DcmlRegion.beat has no single unit;
+    the comparators place a label by abs_tick).  Per audit P0, numeric cells are
+    parsed with :class:`fractions.Fraction`,
     NOT ``float`` — ``float("1/4")`` raised ``ValueError`` and a bare
     ``except: continue`` discarded every off-downbeat annotation (58.9% of GT).
 
@@ -275,8 +348,6 @@ def parse_abc_harmonies_file(
     """
     regions = []
     local_skips: list = []
-    other_col = ('quarterbeats_all_endings'
-                 if abs_onset_col == 'quarterbeats' else 'quarterbeats')
     with open(path, newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f, delimiter='\t')
         for idx, row in enumerate(reader):
@@ -284,18 +355,14 @@ def parse_abc_harmonies_file(
             if not numeral or numeral in ('.', '~', '@none'):
                 continue  # deliberate rest / unannotated — not a drop
             try:
-                mn = int(row.get('mn', row.get('mc', 0)))
-                mn_onset = _parse_fraction(row.get('mn_onset', '0'))
-                beat = float(mn_onset) + 1.0  # 1-indexed quarter beat
+                mn = _row_measure_number(row)
+                beat = _row_beat(row)  # 1 + a whole-note fraction (F-7.11-8)
                 globalkey = row.get('globalkey', '')
                 localkey = row.get('localkey', '')
                 relativeroot = row.get('relativeroot', '')
                 chord = row.get('chord', '')
 
-                qb_raw = row.get(abs_onset_col, '') or row.get(other_col, '')
-                abs_tick: Optional[int] = None
-                if (qb_raw or '').strip():
-                    abs_tick = round(_parse_fraction(qb_raw) * TICKS_PER_QUARTER)
+                abs_tick = _row_abs_tick(row, abs_onset_col)
 
                 # L6 oracle columns (additive) — carried verbatim, None when empty.
                 cadence = (row.get('cadence') or '').strip() or None
@@ -331,14 +398,8 @@ def parse_abc_harmonies_file(
                 local_skips.append((idx, f"{type(exc).__name__}: {exc}"))
                 continue
 
-    if skipped is not None:
-        skipped.extend(local_skips)
-    elif local_skips:
-        # No collector supplied — surface the count so a silent drop can't recur.
-        print(f"[dcml_parser] {os.path.basename(path)}: skipped "
-              f"{len(local_skips)} malformed harmony row(s): "
-              f"{local_skips[:3]}{' …' if len(local_skips) > 3 else ''}",
-              file=sys.stderr)
+    # No collector supplied — the count is surfaced so a silent drop can't recur.
+    _report_skips(path, local_skips, skipped, "malformed harmony row(s)")
 
     regions.sort(key=lambda r: (r.measure_number, r.beat))
     return regions
@@ -360,11 +421,17 @@ class DcmlMarker:
 def parse_cadence_phrase_markers(
         path: str,
         abs_onset_col: str = 'quarterbeats_all_endings',
+        skipped: Optional[list] = None,
 ) -> "tuple[List[DcmlMarker], List[DcmlMarker]]":
     """Extract the DCML `cadence` and `phraseend` GT markers from a
     .harmonies.tsv, INDEPENDENT of the `numeral` column.
 
     Returns ``(cadence_markers, phraseend_markers)``, each sorted by abs_tick.
+
+    ``skipped``: a marker row whose measure number cannot be read is not placed
+    in measure 0 (which is itself the anacrusis; H-7.11-28): it is left out and
+    appended as ``(row_index, reason)`` to ``skipped`` when a list is supplied,
+    else named on stderr — the region reader's rule.
 
     Why a dedicated reader (not just the DcmlRegion fields): a marker may sit on a
     REST row (deliberate rest / unannotated harmony — empty numeral) that
@@ -373,39 +440,38 @@ def parse_cadence_phrase_markers(
     them would corrupt the punctuation-span-boundary GT set.  This reader visits
     every row and keeps every non-empty cell, so the oracle tick set is complete.
 
-    Tick derivation reuses the EXACT arithmetic of the RN read surface
-    (``round(Fraction(<abs_onset_col>) * TICKS_PER_QUARTER)`` with the same
-    all-endings / plain-quarterbeats fallback), so marker ticks and region ticks
-    live on one tick basis.  ``abs_tick`` is None only when both quarterbeats
-    columns are empty for the row.
+    Tick derivation is the RN read surface's own (_row_abs_tick: the same
+    ``round(Fraction(<abs_onset_col>) * TICKS_PER_QUARTER)`` and the same
+    all-endings / plain-quarterbeats fallback, one function for both readers), so
+    marker ticks and region ticks live on one tick basis.  ``abs_tick`` is None
+    only when both quarterbeats columns are empty for the row.
     """
     cadence_markers: List[DcmlMarker] = []
     phrase_markers: List[DcmlMarker] = []
-    other_col = ('quarterbeats_all_endings'
-                 if abs_onset_col == 'quarterbeats' else 'quarterbeats')
+    local_skips: list = []
     with open(path, newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f, delimiter='\t')
-        for row in reader:
+        for idx, row in enumerate(reader):
             cad = (row.get('cadence') or '').strip()
             phr = (row.get('phraseend') or '').strip()
             if not cad and not phr:
                 continue
             try:
-                mn = int(row.get('mn', row.get('mc', 0)))
-            except (ValueError, TypeError):
-                mn = 0
-            mn_onset = _parse_fraction(row.get('mn_onset', '0'))
-            beat = float(mn_onset) + 1.0
-            qb_raw = row.get(abs_onset_col, '') or row.get(other_col, '')
-            abs_tick: Optional[int] = None
-            if (qb_raw or '').strip():
-                abs_tick = round(_parse_fraction(qb_raw) * TICKS_PER_QUARTER)
+                mn = _row_measure_number(row)
+            except (ValueError, TypeError) as exc:
+                local_skips.append((idx, f"{type(exc).__name__}: {exc}"))
+                continue
+            beat = _row_beat(row)
+            abs_tick = _row_abs_tick(row, abs_onset_col)
             if cad:
                 cadence_markers.append(
                     DcmlMarker(abs_tick, cad, mn, beat, 'cadence'))
             if phr:
                 phrase_markers.append(
                     DcmlMarker(abs_tick, phr, mn, beat, 'phraseend'))
+
+    _report_skips(path, local_skips, skipped,
+                  "marker row(s) with an unreadable measure number")
 
     _tick_key = lambda m: (m.abs_tick if m.abs_tick is not None else -1,
                            m.measure_number, m.beat)
@@ -496,12 +562,22 @@ _BEAT_TOKEN = re.compile(r'^b(\d+(?:\.\d+)?)$')
 
 # Matches the start of a Roman numeral (optionally preceded by b or # alteration)
 _NUMERAL_TOKEN = re.compile(
-    r'^[b#]?(?:VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)',
+    rf'^[b#]?(?:{_DEGREE_ALTERNATION})',
     re.IGNORECASE
 )
 
+# The When in Rome guide's cadential six-four, `Cad64` ("Both 'I64' and 'Cad64' are supported";
+# M-S26 (a)): pinned to the reading of `I64` under M-S3 (e), so it is read as the tonic in second
+# inversion; its chord_symbol stays `Cad64`. `Cad` and `Cad.` (cadence marks) are skipped below.
+_CAD64_TOKEN = re.compile(r'^Cad64(?=$|/)')
+
 # Tokens to silently skip
 _SKIP_TOKENS = {'||', ':||', '|', '|:', '||:', 'Cad.', 'Cad'}
+
+# A RomanText measure-range repetition line (`m32-33 = m26-27`: measures 32-33 repeat 26-27). The
+# reader does not copy measures (the copy rule is music21's and is not implemented here), so such
+# a line is refused, never dropped (H-7.11-37).
+_RNTXT_MEASURE_RANGE_LINE = re.compile(r'^m\d+(?:-\d+)?\s*=')
 
 # A tonicization target is a bare Roman-numeral degree (optionally accidental).
 # Used to disambiguate the OVERLOADED slash in WiR rntxt: a '/' precedes a
@@ -509,7 +585,7 @@ _SKIP_TOKENS = {'||', ':||', '|', '|:', '||:', 'Cad.', 'Cad'}
 # ('V6/5', '4/3') and the half-diminished sigil ('vii/o7').  Only a trailing
 # slash-segment that is a pure degree token is a tonicization.
 _RNTXT_TARGET_RE = re.compile(
-    r'^[#b]?(?:VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)$')
+    rf'^[#b]?(?:{_DEGREE_ALTERNATION}|{_DEGREE_ALTERNATION.lower()})$')
 
 
 def _split_rntxt_applied(numeral: str) -> tuple[str, str]:
@@ -531,6 +607,43 @@ def _split_rntxt_applied(numeral: str) -> tuple[str, str]:
     return numeral, ''
 
 
+def _rntxt_reading(tok: str) -> Optional[str]:
+    """The numeral a measure-line token is read as, or None when the token is not a label: a
+    Roman numeral as written; `Cad64` as `I64` (M-S26 (a))."""
+    if _NUMERAL_TOKEN.match(tok):
+        return tok
+    if _CAD64_TOKEN.match(tok):
+        return 'I64' + tok[len('Cad64'):]
+    return None
+
+
+def _rntxt_region(measure_number: int, beat: float, global_key: str, key: str, token: str,
+                  reading: str) -> DcmlRegion:
+    """One RomanText label as a DcmlRegion: `token` as written (chord_symbol), read as `reading`
+    in `key`."""
+    # Applied / secondary chords (V/V, viio7/V, V65/IV): resolve the
+    # tonicized target to its absolute key BEFORE rooting the primary
+    # numeral, exactly as the TSV path does via relativeroot (audit P1).
+    # The previous code rooted the primary in the LOCAL key — e.g.
+    # 'V/vi' in B-flat was rooted F instead of the true D (877/880
+    # applied rntxt rows mis-rooted, 0.3% oracle agreement).
+    # The RomanText rooting convention (music21's case rule), unchanged by
+    # fix plan run 1, M1.
+    primary, target = _split_rntxt_applied(reading)
+    effective_key = (_resolve_dcml_key(target, key, convention=CONVENTION_ROMANTEXT)
+                     if target else key)
+    root_pc = _compute_root_pc(primary, effective_key, convention=CONVENTION_ROMANTEXT)
+    return DcmlRegion(
+        measure_number=measure_number,
+        beat=beat,
+        global_key=global_key,
+        local_key=key,
+        chord_symbol=token,
+        roman_numeral=primary,
+        root_pc=root_pc,
+    )
+
+
 def parse_rntxt_file(path: str) -> List[DcmlRegion]:
     """
     Parse a When-in-Rome rntxt annotation file.
@@ -538,8 +651,13 @@ def parse_rntxt_file(path: str) -> List[DcmlRegion]:
 
     rntxt format (per measure line):
         m{N} [b{beat}] [Key:] Numeral [b{beat}] [Key:] Numeral ...
-    Variant lines (m{N}var{K}) and Note: lines are skipped.
+    Variant lines (m{N}var{K}) and Note: lines are skipped; a measure-range
+    repetition line (`m32-33 = m26-27`) raises ValueError (H-7.11-37).
     Key changes are tracked; the current key applies to all subsequent chords.
+    A beat is the file's beat token, in the meter's own beat (F-7.11-8).
+    A pivot (two numerals at one beat, the second after the new key's token)
+    gives one region: the second numeral in the new key, with the first, in the
+    prevailing key, as its `pivot_first` (M-S28 (f) as amended; F-7.S-32).
     """
     global_key = 'C'
     current_key = global_key
@@ -561,6 +679,10 @@ def parse_rntxt_file(path: str) -> List[DcmlRegion]:
         if not line.startswith('m'):
             continue
 
+        if _RNTXT_MEASURE_RANGE_LINE.match(line):
+            raise ValueError(f"{path}: a measure-range repetition line, which this reader does "
+                             f"not copy (H-7.11-37): {line!r}")
+
         # Skip variant lines (mNvarK)
         measure_match = re.match(r'^m(\d+)(var\d+)?\s', line)
         if not measure_match:
@@ -572,8 +694,12 @@ def parse_rntxt_file(path: str) -> List[DcmlRegion]:
         tokens = line.split()[1:]
 
         current_beat = 1.0
-        # Accumulate the last chord at each (measure, beat) — handles key changes mid-beat.
-        beat_chords: dict[float, tuple[str, str]] = {}
+        # The last label at each (measure, beat): (key, token, reading, the pivot's first
+        # (key, token, reading) or None). A label at a beat that already holds one replaces it;
+        # when the new key's token came between the two, the earlier is kept as the pivot's
+        # first reading (M-S28 (f); F-7.S-32).
+        beat_chords: dict = {}
+        key_since_label = False
 
         i = 0
         while i < len(tokens):
@@ -586,41 +712,31 @@ def parse_rntxt_file(path: str) -> List[DcmlRegion]:
             beat_m = _BEAT_TOKEN.match(tok)
             if beat_m:
                 current_beat = float(beat_m.group(1))
+                key_since_label = False
                 continue
 
             if _KEY_TOKEN.match(tok):
                 current_key = tok[:-1]
+                key_since_label = True
                 # Update global_key from first key seen (approximate)
                 if global_key == 'C' and not regions:
                     global_key = current_key
                 continue
 
-            if _NUMERAL_TOKEN.match(tok):
-                beat_chords[current_beat] = (current_key, tok)
+            reading = _rntxt_reading(tok)
+            if reading is not None:
+                earlier = beat_chords.get(current_beat)
+                first = earlier[:3] if (earlier is not None and key_since_label) else None
+                beat_chords[current_beat] = (current_key, tok, reading, first)
+                key_since_label = False
                 continue
 
-        for beat, (key, numeral) in sorted(beat_chords.items()):
-            # Applied / secondary chords (V/V, viio7/V, V65/IV): resolve the
-            # tonicized target to its absolute key BEFORE rooting the primary
-            # numeral, exactly as the TSV path does via relativeroot (audit P1).
-            # The previous code rooted the primary in the LOCAL key — e.g.
-            # 'V/vi' in B-flat was rooted F instead of the true D (877/880
-            # applied rntxt rows mis-rooted, 0.3% oracle agreement).
-            # The RomanText rooting convention (music21's case rule), unchanged by
-            # fix plan run 1, M1.
-            primary, target = _split_rntxt_applied(numeral)
-            effective_key = (_resolve_dcml_key(target, key, convention=CONVENTION_ROMANTEXT)
-                             if target else key)
-            root_pc = _compute_root_pc(primary, effective_key, convention=CONVENTION_ROMANTEXT)
-            regions.append(DcmlRegion(
-                measure_number=measure_number,
-                beat=beat,
-                global_key=global_key,
-                local_key=key,
-                chord_symbol=numeral,
-                roman_numeral=primary,
-                root_pc=root_pc,
-            ))
+        for beat, (key, token, reading, first) in sorted(beat_chords.items()):
+            region = _rntxt_region(measure_number, beat, global_key, key, token, reading)
+            if first is not None:
+                region = replace(region, pivot_first=_rntxt_region(
+                    measure_number, beat, global_key, *first))
+            regions.append(region)
 
     regions.sort(key=lambda r: (r.measure_number, r.beat))
     return regions
@@ -638,9 +754,12 @@ def _build_wir_index(wir_base: str) -> dict[str, str]:
     """
     Scan the When-in-Rome Chorales directory and build a bwv_stem → analysis.txt
     path mapping by reading each remote.json for its music21 corpus path.
-    """
-    import json as _json
 
+    A remote.json that cannot be read raises (OSError, or ValueError naming the
+    file; H-7.11-46): one unreadable folder never shrinks the index silently.
+    A root without the Chorales folder still gives an empty index (H-7.11-44,
+    held: tools/tests/test_wir_placement_stops.py pins that behavior).
+    """
     chorales_dir = os.path.join(wir_base, "Corpus", "Early_Choral",
                                 "Bach,_Johann_Sebastian", "Chorales")
     index: dict[str, str] = {}
@@ -655,14 +774,16 @@ def _build_wir_index(wir_base: str) -> dict[str, str]:
         txt_path   = os.path.join(chorales_dir, folder, "analysis.txt")
         if not os.path.exists(rjson_path) or not os.path.exists(txt_path):
             continue
-        try:
-            with open(rjson_path, encoding='utf-8') as f:
-                data = _json.load(f)
-            for m21path in data.get("music21", []):
-                stem = re.sub(r'\.mxl$', '', m21path.split('/')[-1])
-                index[stem] = txt_path
-        except Exception:
-            continue
+        with open(rjson_path, encoding='utf-8') as f:
+            try:
+                data = json.load(f)
+                m21paths = list(data.get("music21", []))
+                stems = [re.sub(r'\.mxl$', '', m21path.split('/')[-1]) for m21path in m21paths]
+            except (ValueError, AttributeError, TypeError) as exc:
+                raise ValueError(f"{rjson_path}: unreadable remote.json "
+                                 f"({type(exc).__name__}: {exc})") from exc
+        for stem in stems:
+            index[stem] = txt_path
 
     return index
 
@@ -700,19 +821,17 @@ _TRANSPOSE_OFFSETS_CACHE: Optional[dict] = None
 
 def _load_transposition_offsets() -> dict:
     """Load the committed OI-142 offsets file once ({stem: int offset}). A missing or
-    malformed file yields {} (no correction) — the 313 untouched pieces are unaffected
-    either way, and the substrate degrades to the plain parse."""
+    malformed file is an error (OSError, ValueError, KeyError or TypeError), never an
+    empty map: with no offsets the transposed editions would be graded, silently,
+    against an annotation in another key (H-7.11-48; the leave-out list's rule)."""
     global _TRANSPOSE_OFFSETS_CACHE
     if _TRANSPOSE_OFFSETS_CACHE is None:
-        try:
-            with open(_TRANSPOSE_OFFSETS_PATH, encoding='utf-8') as f:
-                data = json.load(f)
-            _TRANSPOSE_OFFSETS_CACHE = {
-                stem: int(entry["offset"]) % 12
-                for stem, entry in data.get("offsets", {}).items()
-            }
-        except (OSError, ValueError, KeyError, TypeError):
-            _TRANSPOSE_OFFSETS_CACHE = {}
+        with open(_TRANSPOSE_OFFSETS_PATH, encoding='utf-8') as f:
+            data = json.load(f)
+        _TRANSPOSE_OFFSETS_CACHE = {
+            stem: int(entry["offset"]) % 12
+            for stem, entry in data["offsets"].items()
+        }
     return _TRANSPOSE_OFFSETS_CACHE
 
 
@@ -746,7 +865,8 @@ def _transpose_region(r: DcmlRegion, offset: int) -> DcmlRegion:
     """Return a copy of DcmlRegion transposed up by `offset` semitones: root_pc + global_key
     + local_key shift by offset; the Roman-numeral / chord_symbol strings are key-relative and
     stay verbatim (a transposed edition plays the same functional progression). Internally
-    consistent: 'V' under the shifted local key roots at the shifted root_pc."""
+    consistent: 'V' under the shifted local key roots at the shifted root_pc. A pivot's first
+    reading (pivot_first) is transposed the same way."""
     if offset % 12 == 0:
         return r
     return replace(
@@ -754,6 +874,8 @@ def _transpose_region(r: DcmlRegion, offset: int) -> DcmlRegion:
         root_pc=(None if r.root_pc is None else (r.root_pc + offset) % 12),
         global_key=_transpose_key_string(r.global_key, offset),
         local_key=_transpose_key_string(r.local_key, offset),
+        pivot_first=(None if r.pivot_first is None
+                     else _transpose_region(r.pivot_first, offset)),
     )
 
 
@@ -1258,8 +1380,8 @@ def _rntxt_repeat_signs(path: str) -> list:
                 beat = float(bm.group(1))
             elif tok == _REPEAT_END or tok in _REPEAT_STARTS:
                 signs.append(k)
-            elif _NUMERAL_TOKEN.match(tok) and not _KEY_TOKEN.match(tok):
-                label_beats.append((k, beat))
+            elif _rntxt_reading(tok) is not None and not _KEY_TOKEN.match(tok):
+                label_beats.append((k, beat))   # a label as parse_rntxt_file reads one (#6)
         for k in signs:
             nxt = tokens[k + 1] if k + 1 < len(tokens) else None
             bm = _BEAT_TOKEN.match(nxt) if nxt else None
