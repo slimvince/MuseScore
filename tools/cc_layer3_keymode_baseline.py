@@ -509,14 +509,20 @@ def b_legacy_stable_full(ours_regions, wir_regions):
     return stable, stable_full
 
 
-def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str = ".ours.json"):
+def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str = ".ours.json",
+                   skipped: list = None):
     """Returns dict: split -> BTally ('train','test','all'); plus coverage + m21 status.
 
     `suffix` selects the source files: ".ours.json" (the per-region resolver
     baseline, default) or ".decode.json" (the Layer-3 decoder, via
     decode_keymode_corpus.py). Both are loaded by the SAME cmp.load_analysis +
     aligned by the SAME align_dcml_regions, so the only difference is whose
-    key/mode is graded — the direct metric is identical."""
+    key/mode is graded — the direct metric is identical.
+
+    A chorale whose load_analysis or load_wir_regions raises is skipped and NAMED (#12;
+    fix plan run 5, piece L): one stderr line with the stem, the folder and the
+    exception's type and message, and (folder, stem) appended to `skipped` when given
+    (increment_b_main counts them at the end of the run)."""
     splits = {'train': BTally(), 'test': BTally(), 'all': BTally()}
     legacy = {'stable': 0, 'stable_full': 0}      # audit-config sanity (full corpus)
     total = 0
@@ -532,7 +538,11 @@ def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str = 
         try:
             _, ours_regions = cmp.load_analysis(p)
             wir_regions = dcml.load_wir_regions(str(wir_base), stem)
-        except Exception:
+        except Exception as exc:
+            print(f"cc_layer3_keymode_baseline: skipped {stem} ({ours_dir.name}): "
+                  f"{type(exc).__name__}: {exc}", file=sys.stderr)
+            if skipped is not None:
+                skipped.append((ours_dir.name, stem))
             continue
         if not ours_regions or not wir_regions:
             continue
@@ -639,18 +649,20 @@ def increment_b_main(args):
     test_pct = args.test_pct
     decode_root = Path(args.decode_dir) if args.decode_dir else None
     out = {}
+    skipped = []          # (folder, stem) of every chorale a loader raised on (#12)
     for preset in args.presets:
         d = root / preset
         if not d.is_dir():
             print(f"[skip] {d} not found")
             continue
-        splits, meta = b_score_corpus(d, wir, test_pct)
+        splits, meta = b_score_corpus(d, wir, test_pct, skipped=skipped)
         print(b_report(preset, splits, meta, test_pct))
         print()
         if decode_root is not None:
             dd = decode_root / preset
             if dd.is_dir():
-                dsplits, dmeta = b_score_corpus(dd, wir, test_pct, suffix=".decode.json")
+                dsplits, dmeta = b_score_corpus(dd, wir, test_pct, suffix=".decode.json",
+                                                skipped=skipped)
                 print(b_report(preset + " [DECODER]", dsplits, dmeta, test_pct))
                 print()
                 print(_directional(preset, splits, dsplits))
@@ -674,6 +686,9 @@ def increment_b_main(args):
     if args.json:
         Path(args.json).write_text(json.dumps(out, indent=2))
         print(f"[wrote] {args.json}")
+    print(f"cc_layer3_keymode_baseline: chorales skipped because load_analysis or "
+          f"load_wir_regions raised: {len({stem for _, stem in skipped})} "
+          f"({len(skipped)} skip(s) over the folders read; each named above)", file=sys.stderr)
 
 
 # ════════════════════════════════════════════════════════════════════════════

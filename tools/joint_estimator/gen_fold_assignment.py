@@ -10,8 +10,10 @@ amendment (a re-split is a protocol amendment, #22).
 WHAT IT DOES (the ratified protocol, executed):
   1. Enumerate the WiR-covered stems through the EXISTING coverage resolution — the same
      find_wir_file / load_wir_regions / load_analysis chain a8_rebaseline_measure.measure_preset
-     uses (imported, not re-derived). Establishment check: the covered-stem count MUST equal
-     326 (CLAUDE.md gate block (A) coverage); otherwise STOP (exit nonzero).
+     uses (imported, not re-derived). Establishment check: the covered-stem count plus the
+     count of stems left out of the graded set (tools/wir_placement_exclusions.json, OI-405;
+     counted and named on their own, never as parse failures) MUST equal 326 (CLAUDE.md gate
+     block (A) coverage); otherwise STOP (exit nonzero).
   2. Group by WiR analysis file — stems resolving to the same analysis.txt share a group
      (the ratified leakage guard). 326 stems -> 324 files (a small number of multi-stem groups).
   3. Balance weight = per-stem graded duration (PieceGrid.scored_dur), computed by IMPORTING
@@ -84,7 +86,7 @@ def enumerate_coverage():
       stem_wir  : {stem -> analysis.txt path}
       stem_dur  : {stem -> PieceGrid.scored_dur (Default corpus)}
       diag      : dict of coverage diagnostics
-    STOPs (SystemExit) if the covered count != EXPECTED_COVERAGE.
+    STOPs (SystemExit) if the covered count plus the left-out count (OI-405) != EXPECTED_COVERAGE.
     """
     if not DEFAULT_CORPUS_DIR.is_dir():
         sys.exit(f"STOP: Default corpus dir not found: {DEFAULT_CORPUS_DIR}")
@@ -92,6 +94,11 @@ def enumerate_coverage():
     ours_files = sorted(DEFAULT_CORPUS_DIR.glob("*.ours.json"))
     covered, stem_wir, stem_dur = [], {}, {}
     empty_ours = no_wir = wir_parse_fail = 0
+    # OI-405: the stems left out of the graded set (tools/wir_placement_exclusions.json), read
+    # before loading, as a8_rebaseline_measure.measure_preset reads them (run 3's reviewer 2, B6;
+    # ruled 2026-12-22, 13:18): a listed stem is LEFT OUT, counted and named, not a parse failure.
+    left_out_list = dcml.wir_left_out_stems()
+    left_out_stems = []
     for p in ours_files:
         stem = p.name.replace(".ours.json", "")
         try:
@@ -105,6 +112,9 @@ def enumerate_coverage():
         if wir_path is None:
             no_wir += 1                      # legitimate exclusion (no human GT)
             continue
+        if stem in left_out_list:
+            left_out_stems.append(stem)      # OI-405: left out by the user's ruling, listed
+            continue                         # (not a parse failure; as a8 counts it)
         # #23 declared temporary break (ruled 2026-12-22, 06:29, Q4 (b)): this file's committed outputs were made with the old When in Rome placement; do not re-derive them from this code; they are re-derived at the reader unification (group 3, ruled 2026-12-22, 00:33).
         wir_regions = dcml.load_wir_regions(WIR_DIR, stem)
         if not wir_regions:
@@ -128,10 +138,15 @@ def enumerate_coverage():
         "empty_ours": empty_ours,
         "no_wir": no_wir,
         "wir_parse_fail": wir_parse_fail,
+        "wir_left_out": len(left_out_stems),
+        "wir_left_out_stems": left_out_stems,
         "covered": len(covered),
     }
-    if len(covered) != EXPECTED_COVERAGE:
-        sys.exit(f"STOP: covered-stem count {len(covered)} != expected {EXPECTED_COVERAGE} "
+    # The When in Rome population is the covered stems plus the ones left out by the ruling
+    # (OI-405); a left-out stem is not covered, so it is added back for the comparison.
+    if len(covered) + len(left_out_stems) != EXPECTED_COVERAGE:
+        sys.exit(f"STOP: covered-stem count {len(covered)} + left-out count "
+                 f"{len(left_out_stems)} != expected {EXPECTED_COVERAGE} "
                  f"(coverage diagnostics: {diag}). Not proceeding on a different population.")
     return sorted(covered), stem_wir, stem_dur, diag
 
@@ -240,6 +255,8 @@ def main():
     print(f"Wrote {out_path}")
     print(f"  coverage: {len(covered)} stems -> {len(groups)} analysis files; "
           f"multi-stem groups: {multi}")
+    print(f"  left out (tools/wir_placement_exclusions.json, OI-405): {diag['wir_left_out']}: "
+          f"{', '.join(diag['wir_left_out_stems'])}")
     for f in folds:
         print(f"  fold {f['fold']}: {f['piece_count']} pieces, {f['group_count']} groups, "
               f"scored_dur={f['total_scored_dur']}")
