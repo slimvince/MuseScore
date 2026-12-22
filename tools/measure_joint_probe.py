@@ -201,7 +201,10 @@ def _collect_one(args_tuple):
             "alts": p.get("alternatives", []),        # [{fifths,mode,tonicPc,keyConf,root}]
             "isPedalPoint": bool(p.get("isPedalPoint", False)),
             "prodRoot": p.get("prodRoot", -1),
-            "bassPc": p.get("bassPc", -1),
+            # The pedal note itself (batch_analyze writes chordResult.identity.pedalBassPc). Not
+            # the probe's bassPc: after a confirmed pedal that is the bass of the upper-voice
+            # reading, the pedal pitch class removed (chordpostpasses.cpp) (H-7.12-15).
+            "pedalBassPc": p.get("pedalBassPc", -1),
             "carryRoots": p.get("argmaxCarryRoots", []),
             # ── KEY-axis desk-sim fields (OI-43) ──
             "argmaxKeyIdent": _key_ident(ak.get("tonicPc"), ak.get("mode")),
@@ -320,14 +323,15 @@ def _summarize(all_rows):
                 if coupled:
                     top_flip_coupled[v] += 1
 
-        # pedal owed-P1: production flagged a pedal (upper-voice chord is prodRoot != bass);
-        # does the decoder carry under the argmax key already hold that upper-voice root?
+        # pedal owed-P1: production flagged a pedal (its upper-voice chord root prodRoot differs
+        # from the pedal note pedalBassPc); does the decoder carry under the argmax key already
+        # hold that upper-voice root?
         if r["isPedalPoint"]:
             n_pedal += 1
             pr = r["prodRoot"]
-            bass = r["bassPc"]
+            pedal = r["pedalBassPc"]
             carry = set(x for x in r["carryRoots"] if x is not None and x >= 0)
-            if pr is not None and pr >= 0 and pr != bass and pr in carry:
+            if pr is not None and pr >= 0 and pr != pedal and pr in carry:
                 n_pedal_carry_agree += 1
 
         # ── KEY-axis desk-sim (OI-43): region-level menu-containment + chord-flip-under-GT ──
