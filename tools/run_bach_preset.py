@@ -297,9 +297,16 @@ def _to_win_path(p):
     "failed to load score: /c/s/MS/...". A drive-letter forward-slash path is a
     valid Windows path the exe opens directly, is left untouched by MSYS whether
     or not conversion is on, and needs no backslash escaping inside a bash -c
-    string — so it loads regardless of the shell's path-conversion state. The exe
-    records only the score basename in its output, so the arg form is
-    analysis-neutral (byte-identical JSON)."""
+    string — so it loads regardless of the shell's path-conversion state.
+
+    The way the path form could reach the output: the exe writing the path it was given. It
+    writes only the input's file name and stem (QFileInfo fileName / completeBaseName in
+    batch_analyze.cpp), and resolves a relative path against its working folder. Measured
+    (fix plan run 7, piece L; batch_analyze built at 002bda6af7): the .ours.json bytes
+    are the same (CRLF->LF) for forward and back slashes, absolute and relative paths, three
+    working folders and a direct launch without Git Bash, on 20 chorales, both arms (legacy
+    on four presets, joint on Baroque); and every score run_validation launches wrote the same
+    bytes under its former launch and under this one."""
     return str(Path(p).resolve()).replace('\\', '/')
 
 
@@ -319,10 +326,14 @@ def _qt_subprocess_env():
     fails ("could not load the Qt platform plugin 'windows'") and the entire
     corpus gate goes dark, even though batch_analyze is a headless CLI that needs
     no window. We select the 'offscreen' platform so no windowing display is ever
-    required. This is analysis-neutral: batch_analyze reads the score model, not
-    any display, so chord/key output is byte-identical to the 'windows' platform
-    (verified). A caller that has explicitly set QT_QPA_PLATFORM is respected
-    (no override), so this is a strict no-op-or-improvement.
+    required. The way the platform could reach the output: anything the analysis
+    reads from the platform plugin (fonts, metrics, screen resolution) rather than
+    from the score model. Measured (fix plan run 7, piece L; batch_analyze built at
+    002bda6af7): the output bytes are the same (CRLF->LF) with the variable
+    set to offscreen and with it removed (the windows platform), on 20 chorales,
+    both arms (legacy on four presets, joint on Baroque), and for the three
+    --dump-regions modes check_parity reads. A caller that has explicitly set
+    QT_QPA_PLATFORM is respected (no override).
 
     Returns a full env dict (os.environ + the override) for subprocess.run.
     """
@@ -471,18 +482,29 @@ def main():
     parser.add_argument("--resume", action="store_true",
                         help="Keep existing .ours.json (skip the clean-slate); "
                              "regenerate only missing files.")
+    # The five appending dump flags below (cadence anchor, tonicization, L5, modulation, joint
+    # key) act on the legacy arm only: batch_analyze's main writes the joint analysis and exits
+    # before its appending writers run, so under --joint-inference they append nothing and each
+    # .ours.json is the same as without them. On the legacy arm the analysis text before the
+    # appended keys is unchanged (the writers run after the regions are written). --dump-fullspine
+    # returns before both arms and writes its report IN PLACE of each .ours.json. Measured in fix
+    # plan run 7, piece L, on 20 chorales (legacy arm: four presets; joint arm: Baroque).
     parser.add_argument("--dump-cadence-anchor", action="store_true",
                         help="Stage 4c-i: pass --dump-cadence-anchor to batch_analyze "
-                             "(appends the read-only cadence anchor to each .ours.json; "
-                             "scoring byte-identical). Default off.")
+                             "(appends the read-only cadence anchor to each .ours.json, the "
+                             "analysis before it unchanged; legacy arm only: under "
+                             "--joint-inference nothing is appended). Default off.")
     parser.add_argument("--dump-tonicization", action="store_true",
                         help="Stage 6-tonic-i: pass --dump-tonicization to batch_analyze "
                              "(appends the read-only tonicization labels to each "
-                             ".ours.json; scoring byte-identical). Default off.")
+                             ".ours.json, the analysis before them unchanged; legacy arm "
+                             "only: under --joint-inference nothing is appended). Default off.")
     parser.add_argument("--dump-fullspine", action="store_true",
-                        help="E0: pass --dump-fullspine to batch_analyze (write the "
-                             "full-spine L1->L5 per-stem side file; diagnostic, returns "
-                             "before analyzeScore, byte-identical). Default off.")
+                        help="E0: pass --dump-fullspine to batch_analyze (it writes the "
+                             "full-spine L1->L5 per-stem report IN PLACE of each .ours.json, "
+                             "on either arm, and returns before the analysis: the output "
+                             "folder holds no analysis; the report's two wall-time keys "
+                             "differ from run to run). Default off.")
     parser.add_argument("--fullspine-no-override", action="store_true",
                         help="EG-2 G3: pass --fullspine-no-override to batch_analyze "
                              "(only with --dump-fullspine; disables the §5.5 fine-grain "
@@ -490,16 +512,19 @@ def main():
     parser.add_argument("--dump-l5", action="store_true",
                         help="Phase 5c Step M: pass --dump-l5 to batch_analyze "
                              "(appends the read-only dormant Layer-5 would-be Roman "
-                             "numerals to each .ours.json; scoring byte-identical). "
-                             "Default off.")
+                             "numerals to each .ours.json, the analysis before them "
+                             "unchanged; legacy arm only: under --joint-inference nothing is "
+                             "appended). Default off.")
     parser.add_argument("--dump-modulation", action="store_true",
                         help="Stage 4d-i: pass --dump-modulation to batch_analyze "
                              "(appends the read-only local-modulation spans to each "
-                             ".ours.json; scoring byte-identical). Default off.")
+                             ".ours.json, the analysis before them unchanged; legacy arm "
+                             "only: under --joint-inference nothing is appended). Default off.")
     parser.add_argument("--dump-joint-key", action="store_true",
                         help="J-key-i: pass --dump-joint-key to batch_analyze "
                              "(appends the read-only scoped-joint key decision to each "
-                             ".ours.json; scoring byte-identical). Default off.")
+                             ".ours.json, the analysis before it unchanged; legacy arm only: "
+                             "under --joint-inference nothing is appended). Default off.")
     parser.add_argument("--joint-key-wiring", action="store_true",
                         help="J-key-iii: pass --joint-key-wiring to batch_analyze "
                              "(WIRES the scoped-joint key decision into production: "
