@@ -1,0 +1,231 @@
+====================================================================================
+INCREMENT B — baroque — held-out direct key/mode vs WiR local GT
+====================================================================================
+  corpus stems:      352   WiR-covered: 326  (uncovered 26 — never scored)
+  music21 2nd source: 326/326 files parsed (0 failed)
+  held-out split:    md5(stem)%100 < 20 = test  (deterministic)
+
+  ── split: TEST  ◀ HEADLINE (out-of-sample)
+     scorable regions: 3056   (our-keyfail FIXED 0, LEGACY 0, gt-keyfail 0)
+     stable (local==global): 1761  | parser-concur (m21==dcml): 2928/3056  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 1717  (56.2% of scorable)
+        → full (tonic+mode) match :  84.0%  (1443/1717)   [dur-wt 83.7%]
+     AMBIGUOUS (complement): 1339  (43.8% of scorable)
+        → top-1 match    :  68.1%  (912/1339)
+        → in-top-2 (not 1):   0.0%  (0/1339)
+        → neither        :  31.9%  (427/1339)   (of which conf<0.2 flagged: 0)
+
+  ── split: TRAIN  
+     scorable regions: 9996   (our-keyfail FIXED 0, LEGACY 0, gt-keyfail 0)
+     stable (local==global): 5903  | parser-concur (m21==dcml): 9622/9996  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 5769  (57.7% of scorable)
+        → full (tonic+mode) match :  83.3%  (4805/5769)   [dur-wt 83.6%]
+     AMBIGUOUS (complement): 4227  (42.3% of scorable)
+        → top-1 match    :  71.7%  (3029/4227)
+        → in-top-2 (not 1):   0.0%  (0/4227)
+        → neither        :  28.3%  (1198/4227)   (of which conf<0.2 flagged: 0)
+
+  ── split: ALL  
+     scorable regions: 13052   (our-keyfail FIXED 0, LEGACY 0, gt-keyfail 0)
+     stable (local==global): 7664  | parser-concur (m21==dcml): 12550/13052  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 7486  (57.4% of scorable)
+        → full (tonic+mode) match :  83.5%  (6248/7486)   [dur-wt 83.6%]
+     AMBIGUOUS (complement): 5566  (42.6% of scorable)
+        → top-1 match    :  70.8%  (3941/5566)
+        → in-top-2 (not 1):   0.0%  (0/5566)
+        → neither        :  29.2%  (1625/5566)   (of which conf<0.2 flagged: 0)
+
+  ── SANITY: audit-config reproduction (OLD extractor, stable==local==global proxy, FULL corpus)
+     stable full-match: 82.9%  (6357/7664)   [audit §3.3: Baroque 85.5%, Jazz 91.5%]
+
+  ── top UNAMBIGUOUS-bucket misses (test split; ours -> WiR-local, the real defects):
+       Cmaj     -> Amin     37
+       Fmaj     -> Dmin     35
+       Emin     -> Dmaj     15
+       Dmin     -> Amin     15
+       Emin     -> Amin     12
+       Amin     -> Dmin     11
+       Cmin     -> Gmin     9
+       Gmaj     -> Dmaj     9
+       Cmaj     -> Dmin     9
+       Amaj     -> Dmaj     8
+
+====================================================================================
+INCREMENT B — baroque [DECODER] — held-out direct key/mode vs WiR local GT
+====================================================================================
+  corpus stems:      353   WiR-covered: 326  (uncovered 27 — never scored)
+  music21 2nd source: 326/326 files parsed (0 failed)
+  held-out split:    md5(stem)%100 < 20 = test  (deterministic)
+
+  ── split: TEST  ◀ HEADLINE (out-of-sample)
+     scorable regions: 6240   (our-keyfail FIXED 0, LEGACY 0, gt-keyfail 0)
+     stable (local==global): 3595  | parser-concur (m21==dcml): 5983/6240  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 3478  (55.7% of scorable)
+        → full (tonic+mode) match :  87.6%  (3048/3478)   [dur-wt 87.2%]
+     AMBIGUOUS (complement): 2762  (44.3% of scorable)
+        → top-1 match    :  32.0%  (883/2762)
+        → in-top-2 (not 1):  32.0%  (884/2762)
+        → neither        :  36.0%  (995/2762)   (of which conf<0.2 flagged: 25)
+
+  ── split: TRAIN  
+     scorable regions: 20305   (our-keyfail FIXED 0, LEGACY 2, gt-keyfail 0)
+     stable (local==global): 11920  | parser-concur (m21==dcml): 19597/20305  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 11689  (57.6% of scorable)
+        → full (tonic+mode) match :  87.4%  (10221/11689)   [dur-wt 87.5%]
+     AMBIGUOUS (complement): 8616  (42.4% of scorable)
+        → top-1 match    :  37.6%  (3237/8616)
+        → in-top-2 (not 1):  31.2%  (2684/8616)
+        → neither        :  31.3%  (2695/8616)   (of which conf<0.2 flagged: 106)
+
+  ── split: ALL  
+     scorable regions: 26545   (our-keyfail FIXED 0, LEGACY 2, gt-keyfail 0)
+     stable (local==global): 15515  | parser-concur (m21==dcml): 25580/26545  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 15167  (57.1% of scorable)
+        → full (tonic+mode) match :  87.5%  (13269/15167)   [dur-wt 87.4%]
+     AMBIGUOUS (complement): 11378  (42.9% of scorable)
+        → top-1 match    :  36.2%  (4120/11378)
+        → in-top-2 (not 1):  31.4%  (3568/11378)
+        → neither        :  32.4%  (3690/11378)   (of which conf<0.2 flagged: 131)
+
+  ── SANITY: audit-config reproduction (OLD extractor, stable==local==global proxy, FULL corpus)
+     stable full-match: 87.3%  (13546/15515)   [audit §3.3: Baroque 85.5%, Jazz 91.5%]
+
+  ── top UNAMBIGUOUS-bucket misses (test split; ours -> WiR-local, the real defects):
+       Gmaj     -> Dmaj     101
+       Amin     -> Dmin     96
+       Dmin     -> Gmin     30
+       Emin     -> Amin     27
+       Fmaj     -> Dmin     26
+       Gmaj     -> Cmaj     20
+       Cmaj     -> Amin     18
+       Bmin     -> Amaj     15
+       F#min    -> Amaj     12
+       Fmaj     -> Cmaj     11
+
+====================================================================================
+DIRECTIONAL — baroque — decoder vs per-region baseline (TEST split, out-of-sample)
+====================================================================================
+  unambiguous full (tonic+mode) match:
+     per-region baseline :  84.0%  (1443/1717)   [dur-wt 83.7%]
+     decoder (Layer 3)   :  87.6%  (3048/3478)   [dur-wt 87.2%]
+  Δ full-match (decoder − baseline) : +3.6 pts  (dur-wt +3.5)
+  tonic-only / mode-only on unambiguous misses (the rotation/relative defects):
+     baseline top misses : Cmaj->Amin:37, Fmaj->Dmin:35, Emin->Dmaj:15, Dmin->Amin:15, Emin->Amin:12
+     decoder  top misses : Gmaj->Dmaj:101, Amin->Dmin:96, Dmin->Gmin:30, Emin->Amin:27, Fmaj->Dmin:26
+
+====================================================================================
+INCREMENT B — jazz — held-out direct key/mode vs WiR local GT
+====================================================================================
+  corpus stems:      352   WiR-covered: 326  (uncovered 26 — never scored)
+  music21 2nd source: 326/326 files parsed (0 failed)
+  held-out split:    md5(stem)%100 < 20 = test  (deterministic)
+
+  ── split: TEST  ◀ HEADLINE (out-of-sample)
+     scorable regions: 3056   (our-keyfail FIXED 0, LEGACY 0, gt-keyfail 0)
+     stable (local==global): 1761  | parser-concur (m21==dcml): 2928/3056  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 1717  (56.2% of scorable)
+        → full (tonic+mode) match :  84.0%  (1443/1717)   [dur-wt 83.7%]
+     AMBIGUOUS (complement): 1339  (43.8% of scorable)
+        → top-1 match    :  68.1%  (912/1339)
+        → in-top-2 (not 1):   0.0%  (0/1339)
+        → neither        :  31.9%  (427/1339)   (of which conf<0.2 flagged: 0)
+
+  ── split: TRAIN  
+     scorable regions: 9996   (our-keyfail FIXED 0, LEGACY 0, gt-keyfail 0)
+     stable (local==global): 5903  | parser-concur (m21==dcml): 9622/9996  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 5769  (57.7% of scorable)
+        → full (tonic+mode) match :  83.3%  (4805/5769)   [dur-wt 83.6%]
+     AMBIGUOUS (complement): 4227  (42.3% of scorable)
+        → top-1 match    :  71.7%  (3029/4227)
+        → in-top-2 (not 1):   0.0%  (0/4227)
+        → neither        :  28.3%  (1198/4227)   (of which conf<0.2 flagged: 0)
+
+  ── split: ALL  
+     scorable regions: 13052   (our-keyfail FIXED 0, LEGACY 0, gt-keyfail 0)
+     stable (local==global): 7664  | parser-concur (m21==dcml): 12550/13052  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 7486  (57.4% of scorable)
+        → full (tonic+mode) match :  83.5%  (6248/7486)   [dur-wt 83.6%]
+     AMBIGUOUS (complement): 5566  (42.6% of scorable)
+        → top-1 match    :  70.8%  (3941/5566)
+        → in-top-2 (not 1):   0.0%  (0/5566)
+        → neither        :  29.2%  (1625/5566)   (of which conf<0.2 flagged: 0)
+
+  ── SANITY: audit-config reproduction (OLD extractor, stable==local==global proxy, FULL corpus)
+     stable full-match: 82.9%  (6357/7664)   [audit §3.3: Baroque 85.5%, Jazz 91.5%]
+
+  ── top UNAMBIGUOUS-bucket misses (test split; ours -> WiR-local, the real defects):
+       Cmaj     -> Amin     37
+       Fmaj     -> Dmin     35
+       Emin     -> Dmaj     15
+       Dmin     -> Amin     15
+       Emin     -> Amin     12
+       Amin     -> Dmin     11
+       Cmin     -> Gmin     9
+       Gmaj     -> Dmaj     9
+       Cmaj     -> Dmin     9
+       Amaj     -> Dmaj     8
+
+====================================================================================
+INCREMENT B — jazz [DECODER] — held-out direct key/mode vs WiR local GT
+====================================================================================
+  corpus stems:      353   WiR-covered: 326  (uncovered 27 — never scored)
+  music21 2nd source: 326/326 files parsed (0 failed)
+  held-out split:    md5(stem)%100 < 20 = test  (deterministic)
+
+  ── split: TEST  ◀ HEADLINE (out-of-sample)
+     scorable regions: 6240   (our-keyfail FIXED 0, LEGACY 4, gt-keyfail 0)
+     stable (local==global): 3595  | parser-concur (m21==dcml): 5983/6240  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 3478  (55.7% of scorable)
+        → full (tonic+mode) match :  81.8%  (2844/3478)   [dur-wt 81.0%]
+     AMBIGUOUS (complement): 2762  (44.3% of scorable)
+        → top-1 match    :  31.7%  (876/2762)
+        → in-top-2 (not 1):  23.4%  (645/2762)
+        → neither        :  44.9%  (1241/2762)   (of which conf<0.2 flagged: 40)
+
+  ── split: TRAIN  
+     scorable regions: 20305   (our-keyfail FIXED 0, LEGACY 10, gt-keyfail 0)
+     stable (local==global): 11920  | parser-concur (m21==dcml): 19597/20305  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 11689  (57.6% of scorable)
+        → full (tonic+mode) match :  83.7%  (9779/11689)   [dur-wt 83.6%]
+     AMBIGUOUS (complement): 8616  (42.4% of scorable)
+        → top-1 match    :  37.0%  (3188/8616)
+        → in-top-2 (not 1):  24.1%  (2077/8616)
+        → neither        :  38.9%  (3351/8616)   (of which conf<0.2 flagged: 153)
+
+  ── split: ALL  
+     scorable regions: 26545   (our-keyfail FIXED 0, LEGACY 14, gt-keyfail 0)
+     stable (local==global): 15515  | parser-concur (m21==dcml): 25580/26545  | m21-missing: 0
+     UNAMBIGUOUS (stable ∧ concur): 15167  (57.1% of scorable)
+        → full (tonic+mode) match :  83.2%  (12623/15167)   [dur-wt 83.0%]
+     AMBIGUOUS (complement): 11378  (42.9% of scorable)
+        → top-1 match    :  35.7%  (4064/11378)
+        → in-top-2 (not 1):  23.9%  (2722/11378)
+        → neither        :  40.4%  (4592/11378)   (of which conf<0.2 flagged: 193)
+
+  ── SANITY: audit-config reproduction (OLD extractor, stable==local==global proxy, FULL corpus)
+     stable full-match: 83.0%  (12883/15515)   [audit §3.3: Baroque 85.5%, Jazz 91.5%]
+
+  ── top UNAMBIGUOUS-bucket misses (test split; ours -> WiR-local, the real defects):
+       Gmaj     -> Dmaj     75
+       Cmin     -> Gmin     48
+       Dmin     -> Amin     46
+       Amin     -> Dmin     46
+       Gmaj     -> Cmaj     45
+       Bbmaj    -> Ebmaj    41
+       Emin     -> Dmaj     31
+       Emaj     -> Amaj     26
+       Fmaj     -> Dmin     26
+       Amaj     -> Dmaj     25
+
+====================================================================================
+DIRECTIONAL — jazz — decoder vs per-region baseline (TEST split, out-of-sample)
+====================================================================================
+  unambiguous full (tonic+mode) match:
+     per-region baseline :  84.0%  (1443/1717)   [dur-wt 83.7%]
+     decoder (Layer 3)   :  81.8%  (2844/3478)   [dur-wt 81.0%]
+  Δ full-match (decoder − baseline) : -2.3 pts  (dur-wt -2.7)
+  tonic-only / mode-only on unambiguous misses (the rotation/relative defects):
+     baseline top misses : Cmaj->Amin:37, Fmaj->Dmin:35, Emin->Dmaj:15, Dmin->Amin:15, Emin->Amin:12
+     decoder  top misses : Gmaj->Dmaj:75, Cmin->Gmin:48, Dmin->Amin:46, Amin->Dmin:46, Gmaj->Cmaj:45
+
+[wrote] C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/session/l3_after.json

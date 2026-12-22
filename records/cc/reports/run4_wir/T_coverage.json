@@ -1,0 +1,35 @@
+{
+ "stem": "bwv226.2",
+ "offset_applied_by_loader": 0,
+ "t_patch_recorded_old_placement": {
+  "modal_offset": 3,
+  "coverage_frac": 0.792,
+  "n_aligned_regions": 77
+ },
+ "by_preset": {
+  "baroque": {
+   "is_transposed": true,
+   "modal_offset": 3,
+   "coverage_frac": 0.923,
+   "n_aligned_regions": 78,
+   "wir_regions": 112,
+   "ours_regions": 78
+  },
+  "jazz": {
+   "is_transposed": true,
+   "modal_offset": 3,
+   "coverage_frac": 0.923,
+   "n_aligned_regions": 78,
+   "wir_regions": 112,
+   "ours_regions": 78
+  },
+  "default": {
+   "is_transposed": true,
+   "modal_offset": 3,
+   "coverage_frac": 0.923,
+   "n_aligned_regions": 78,
+   "wir_regions": 112,
+   "ours_regions": 78
+  }
+ }
+}

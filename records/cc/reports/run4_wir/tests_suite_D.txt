@@ -1,0 +1,7 @@
+.............................................................................................................  !! ARM-UNKNOWN: C:\s\MS\tools\tests\fixtures\bir_corpus carries no established inference arm (manifest schema 1). It cannot be told apart from a corpus produced by the other pipeline. See OPEN_ITEMS.md OI-307; tools/audit/corpus_arm_stamp.py --apply establishes it where the files themselves say.
+......................  !! ARM-UNKNOWN: C:\Users\vince\AppData\Local\Temp\tmpu0kfla95 carries no established inference arm (manifest schema 2). It cannot be told apart from a corpus produced by the other pipeline. See OPEN_ITEMS.md OI-307; tools/audit/corpus_arm_stamp.py --apply establishes it where the files themselves say.
+...................................................................
+----------------------------------------------------------------------
+Ran 198 tests in 4.234s
+
+OK

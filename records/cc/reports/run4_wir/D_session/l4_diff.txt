@@ -1,0 +1,57 @@
+DIFFERENT before sha256=8f46c48dceaad1f4db675992e6a54c2f55e336e8634fec8b9587853bd39f4609 after sha256=532f0dea5b8ba1aaa71a7836d916f0ebc6475eef4f3cce0f4a996ab49e2fc8c3
+--- C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/session/l4_before.txt
++++ C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/session/l4_after.txt
+@@ -7,2 +7,2 @@
+-     per-region baseline :  75.4%  (2305/3056)
+-     per-slice  decoder  :  54.9%  (3425/6240)
++     per-region baseline :  77.7%  (2373/3056)
++     per-slice  decoder  :  57.1%  (3561/6240)
+@@ -10,4 +10,4 @@
+-     per-region baseline :  75.0%
+-     per-slice  decoder  :  58.4%
+-  Δ dur-weighted (decoder − baseline): -16.6 pts (Increment B: does per-slice + membership now MEET/BEAT the per-region baseline?)
+-  decoder top root misses (our->gt): 2->9:120, 9->4:118, 9->2:97, 7->2:93, 5->2:80, 11->2:76
++     per-region baseline :  77.1%
++     per-slice  decoder  :  60.3%
++  Δ dur-weighted (decoder − baseline): -16.8 pts (Increment B: does per-slice + membership now MEET/BEAT the per-region baseline?)
++  decoder top root misses (our->gt): 2->9:121, 9->4:118, 9->2:102, 7->2:101, 11->2:76, 5->2:73
+@@ -18,6 +18,6 @@
+-  scored: 20427 sounding (slice,pc) over 6221 slices (GT chord-tones 15896, GT non-chord-tones 4531)
+-     NCT  precision :  50.4%  (tp 1565, fp 1538)   ◀ of the notes we CALL non-chord, how many are
+-     NCT  recall    :  34.5%  (tp 1565, fn 2966)   ◀ of the true non-chord tones, how many we catch
+-     CT   precision :  82.9%  (tp 14358, fp 2966)   ◀ 1 − (residual over-read)
+-     CT   recall    :  90.3%  (tp 14358, fn 1538)   ◀ true chord tones we did NOT wrongly drop
+-  over-read rate (sounding notes that are GT non-chord-tones): 22.2%  (4531/20427)
++  scored: 20427 sounding (slice,pc) over 6221 slices (GT chord-tones 16354, GT non-chord-tones 4073)
++     NCT  precision :  49.7%  (tp 1542, fp 1561)   ◀ of the notes we CALL non-chord, how many are
++     NCT  recall    :  37.9%  (tp 1542, fn 2531)   ◀ of the true non-chord tones, how many we catch
++     CT   precision :  85.4%  (tp 14793, fp 2531)   ◀ 1 − (residual over-read)
++     CT   recall    :  90.5%  (tp 14793, fn 1561)   ◀ true chord tones we did NOT wrongly drop
++  over-read rate (sounding notes that are GT non-chord-tones): 19.9%  (4073/20427)
+@@ -31,2 +31,2 @@
+-     per-region baseline :  75.4%  (2305/3056)
+-     per-slice  decoder  :  54.8%  (3420/6240)
++     per-region baseline :  77.7%  (2373/3056)
++     per-slice  decoder  :  57.0%  (3556/6240)
+@@ -34,4 +34,4 @@
+-     per-region baseline :  75.0%
+-     per-slice  decoder  :  58.3%
+-  Δ dur-weighted (decoder − baseline): -16.6 pts (Increment B: does per-slice + membership now MEET/BEAT the per-region baseline?)
+-  decoder top root misses (our->gt): 2->9:120, 9->4:118, 9->2:96, 7->2:93, 5->2:81, 11->2:76
++     per-region baseline :  77.1%
++     per-slice  decoder  :  60.2%
++  Δ dur-weighted (decoder − baseline): -16.8 pts (Increment B: does per-slice + membership now MEET/BEAT the per-region baseline?)
++  decoder top root misses (our->gt): 2->9:121, 9->4:118, 7->2:101, 9->2:101, 11->2:76, 5->2:74
+@@ -42,6 +42,6 @@
+-  scored: 20427 sounding (slice,pc) over 6221 slices (GT chord-tones 15896, GT non-chord-tones 4531)
+-     NCT  precision :  50.4%  (tp 1564, fp 1542)   ◀ of the notes we CALL non-chord, how many are
+-     NCT  recall    :  34.5%  (tp 1564, fn 2967)   ◀ of the true non-chord tones, how many we catch
+-     CT   precision :  82.9%  (tp 14354, fp 2967)   ◀ 1 − (residual over-read)
+-     CT   recall    :  90.3%  (tp 14354, fn 1542)   ◀ true chord tones we did NOT wrongly drop
+-  over-read rate (sounding notes that are GT non-chord-tones): 22.2%  (4531/20427)
++  scored: 20427 sounding (slice,pc) over 6221 slices (GT chord-tones 16354, GT non-chord-tones 4073)
++     NCT  precision :  49.6%  (tp 1541, fp 1565)   ◀ of the notes we CALL non-chord, how many are
++     NCT  recall    :  37.8%  (tp 1541, fn 2532)   ◀ of the true non-chord tones, how many we catch
++     CT   precision :  85.4%  (tp 14789, fp 2532)   ◀ 1 − (residual over-read)
++     CT   recall    :  90.4%  (tp 14789, fn 1565)   ◀ true chord tones we did NOT wrongly drop
++  over-read rate (sounding notes that are GT non-chord-tones): 19.9%  (4073/20427)

@@ -1,0 +1,19 @@
+test_the_fixture_offset (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_the_fixture_offset) ... ok
+test_transposed_stem_agrees_with_our_edition (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_transposed_stem_agrees_with_our_edition) ... ok
+test_transposed_stem_disagrees_with_the_written_root (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_transposed_stem_disagrees_with_the_written_root) ... ok
+test_untransposed_stem_is_unchanged (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_untransposed_stem_is_unchanged) ... ok
+test_committed_offsets (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_committed_offsets) ... ok
+test_compare_when_in_rome_keeps_the_other_fields (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_compare_when_in_rome_keeps_the_other_fields) ... ok
+test_compare_when_in_rome_roots (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_compare_when_in_rome_roots) ... ok
+test_helper_agrees_with_the_shared_loader_on_a_region (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_helper_agrees_with_the_shared_loader_on_a_region) ... ok
+test_helper_moves_every_pc_by_the_stem_offset (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_helper_moves_every_pc_by_the_stem_offset) ... ok
+test_layer3_cache_is_per_stem (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer3_cache_is_per_stem) ... ok
+test_layer3_key_index (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer3_key_index) ... ok
+test_layer3_two_parsers_concur_after_the_correction (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer3_two_parsers_concur_after_the_correction) ... ok
+test_layer4_cache_is_per_stem (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer4_cache_is_per_stem) ... ok
+test_layer4_chordtone_index (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer4_chordtone_index) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.919s
+
+OK

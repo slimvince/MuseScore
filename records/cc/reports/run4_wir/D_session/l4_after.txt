@@ -1,0 +1,48 @@
+====================================================================================
+CHORD-ROOT (held-out, TEST split, out-of-sample) — baroque
+====================================================================================
+  WiR-covered stems: baseline 326/352, decoder 326/353   (held-out split: md5(stem)%100 < 20 = test)
+
+  root-pc match (region-count):
+     per-region baseline :  77.7%  (2373/3056)
+     per-slice  decoder  :  57.1%  (3561/6240)
+  root-pc match (DURATION-weighted — the comparable line across granularity):
+     per-region baseline :  77.1%
+     per-slice  decoder  :  60.3%
+  Δ dur-weighted (decoder − baseline): -16.8 pts (Increment B: does per-slice + membership now MEET/BEAT the per-region baseline?)
+  decoder top root misses (our->gt): 2->9:121, 9->4:118, 9->2:102, 7->2:101, 11->2:76, 5->2:73
+
+====================================================================================
+NCT MEMBERSHIP (held-out, TEST split) — baroque   [Increment B: per-note CT/NCT]
+====================================================================================
+  scored: 20427 sounding (slice,pc) over 6221 slices (GT chord-tones 16354, GT non-chord-tones 4073)
+     NCT  precision :  49.7%  (tp 1542, fp 1561)   ◀ of the notes we CALL non-chord, how many are
+     NCT  recall    :  37.9%  (tp 1542, fn 2531)   ◀ of the true non-chord tones, how many we catch
+     CT   precision :  85.4%  (tp 14793, fp 2531)   ◀ 1 − (residual over-read)
+     CT   recall    :  90.5%  (tp 14793, fn 1561)   ◀ true chord tones we did NOT wrongly drop
+  over-read rate (sounding notes that are GT non-chord-tones): 19.9%  (4073/20427)
+
+====================================================================================
+CHORD-ROOT (held-out, TEST split, out-of-sample) — jazz
+====================================================================================
+  WiR-covered stems: baseline 326/352, decoder 326/353   (held-out split: md5(stem)%100 < 20 = test)
+
+  root-pc match (region-count):
+     per-region baseline :  77.7%  (2373/3056)
+     per-slice  decoder  :  57.0%  (3556/6240)
+  root-pc match (DURATION-weighted — the comparable line across granularity):
+     per-region baseline :  77.1%
+     per-slice  decoder  :  60.2%
+  Δ dur-weighted (decoder − baseline): -16.8 pts (Increment B: does per-slice + membership now MEET/BEAT the per-region baseline?)
+  decoder top root misses (our->gt): 2->9:121, 9->4:118, 7->2:101, 9->2:101, 11->2:76, 5->2:74
+
+====================================================================================
+NCT MEMBERSHIP (held-out, TEST split) — jazz   [Increment B: per-note CT/NCT]
+====================================================================================
+  scored: 20427 sounding (slice,pc) over 6221 slices (GT chord-tones 16354, GT non-chord-tones 4073)
+     NCT  precision :  49.6%  (tp 1541, fp 1565)   ◀ of the notes we CALL non-chord, how many are
+     NCT  recall    :  37.8%  (tp 1541, fn 2532)   ◀ of the true non-chord tones, how many we catch
+     CT   precision :  85.4%  (tp 14789, fp 2532)   ◀ 1 − (residual over-read)
+     CT   recall    :  90.4%  (tp 14789, fn 1565)   ◀ true chord tones we did NOT wrongly drop
+  over-read rate (sounding notes that are GT non-chord-tones): 19.9%  (4073/20427)
+

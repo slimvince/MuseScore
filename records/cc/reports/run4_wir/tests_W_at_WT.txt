@@ -1,0 +1,6 @@
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 1.264s
+
+OK
+dcml_parser: When in Rome stems the reader stopped on (neither placed nor on the leave-out list; never graded): probe_g3_mismatch, probe_g3_noscore, probe_w_noscore

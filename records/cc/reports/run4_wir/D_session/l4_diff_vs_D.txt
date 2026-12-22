@@ -1,0 +1,8 @@
+DIFFERENT before sha256=6e04487136a110cd62ee3f0b3943431aedbbed703e3068086ae5f7cdd734bec7 after sha256=5a509892e79acbe8b80bb91b05c6b8610e3a5f84245ee5c005d2e1d62610f438
+--- session/l4_diff.txt
++++ runs/l4_diff.txt
+@@ -2,2 +2,2 @@
+---- C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/session/l4_before.txt
+-+++ C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/session/l4_after.txt
++--- C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/runs/l4_before.txt
+++++ C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/runs/l4_after.txt

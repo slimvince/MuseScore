@@ -1,0 +1,45 @@
+Files considered: 352
+Bach chorales with WIR analysis.txt: 326
+Files with missing analysis.txt: 26
+Files with parse failures: 0
+Total WIR annotations: 18466
+Annotations matched to our regions: 18356
+No matching region: 110  No-match rate: 0.6%
+Root agree: 9596/18356 = 52.3%
+Root disagree: 8760/18356
+Agreement over all annotations: 52.0%
+
+bwv10.7.ours.json
+  m3 b3.0: I in B- major ann_pc=10 vs ours_pc=5 (Major)
+  m3 b4.0: vi in B- major ann_pc=7 vs ours_pc=3 (Major)
+  m4 b1.0: ii6/5 in B- major ann_pc=0 vs ours_pc=3 (Major)
+  m11 b3.0: I6 in B- major ann_pc=10 vs ours_pc=2 (Minor)
+  m12 b2.0: viio6 in B- major ann_pc=9 vs ours_pc=3 (Major)
+
+bwv101.7.ours.json
+  m1 b3.0: iv6 in d minor ann_pc=7 vs ours_pc=10 (Major)
+  m1 b4.0: i6 in d minor ann_pc=2 vs ours_pc=10 (Major)
+  m2 b1.0: iv7 in d minor ann_pc=7 vs ours_pc=10 (Major)
+  m2 b2.0: V in d minor ann_pc=9 vs ours_pc=4 (Suspended4)
+  m3 b2.0: V6 in F major ann_pc=0 vs ours_pc=5 (Major)
+
+bwv102.7.ours.json
+  m1 b3.0: iv6 in c minor ann_pc=5 vs ours_pc=0 (Minor)
+  m1 b4.5: iio6 in c minor ann_pc=2 vs ours_pc=0 (Minor)
+  m2 b2.0: V in c minor ann_pc=7 vs ours_pc=0 (Minor)
+  m2 b2.5: V7 in c minor ann_pc=7 vs ours_pc=0 (Minor)
+  m3 b1.0: I6 in E- major ann_pc=3 vs ours_pc=0 (Minor)
+
+bwv103.6.ours.json
+  m1 b4.5: ii6/5 in D major ann_pc=4 vs ours_pc=2 (Major)
+  m2 b3.0: I in D major ann_pc=2 vs ours_pc=11 (Minor)
+  m3 b2.0: VI in b minor ann_pc=7 vs ours_pc=11 (Minor)
+  m3 b3.0: iv in b minor ann_pc=4 vs ours_pc=11 (Minor)
+  m4 b1.0: V in b minor ann_pc=6 vs ours_pc=11 (Major)
+
+bwv104.6.ours.json
+  m1 b2.0: IV6 in A major ann_pc=2 vs ours_pc=6 (Minor)
+  m1 b4.5: viio6 in A major ann_pc=8 vs ours_pc=11 (Minor)
+  m2 b3.0: I in A major ann_pc=9 vs ours_pc=4 (Major)
+  m2 b4.0: I in A major ann_pc=9 vs ours_pc=4 (Major)
+  m3 b1.0: vi in A major ann_pc=6 vs ours_pc=4 (Major)

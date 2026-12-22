@@ -1,0 +1,51 @@
+test_the_fixture_offset (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_the_fixture_offset) ... ok
+test_transposed_stem_agrees_with_our_edition (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_transposed_stem_agrees_with_our_edition) ... FAIL
+test_transposed_stem_disagrees_with_the_written_root (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_transposed_stem_disagrees_with_the_written_root) ... FAIL
+test_untransposed_stem_is_unchanged (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_untransposed_stem_is_unchanged) ... ok
+test_committed_offsets (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_committed_offsets) ... ok
+test_compare_when_in_rome_keeps_the_other_fields (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_compare_when_in_rome_keeps_the_other_fields) ... ok
+test_compare_when_in_rome_roots (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_compare_when_in_rome_roots) ... ok
+test_helper_agrees_with_the_shared_loader_on_a_region (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_helper_agrees_with_the_shared_loader_on_a_region) ... ok
+test_helper_moves_every_pc_by_the_stem_offset (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_helper_moves_every_pc_by_the_stem_offset) ... ok
+test_layer3_cache_is_per_stem (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer3_cache_is_per_stem) ... ok
+test_layer3_key_index (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer3_key_index) ... ok
+test_layer3_two_parsers_concur_after_the_correction (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer3_two_parsers_concur_after_the_correction) ... ok
+test_layer4_cache_is_per_stem (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer4_cache_is_per_stem) ... ok
+test_layer4_chordtone_index (tools.tests.test_wir_transposed_pc.WirTransposedPcTest.test_layer4_chordtone_index) ... ok
+
+======================================================================
+FAIL: test_transposed_stem_agrees_with_our_edition (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_transposed_stem_agrees_with_our_edition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vince\AppData\Local\Temp\claude\s\315449111004\scratchpad\wt-D\tools\tests\test_compare_bach_wir_stem.py", line 102, in test_transposed_stem_agrees_with_our_edition
+    self.assertEqual((r["agree"], r["disagree"]), (1, 0), r)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 1) != (1, 0)
+
+First differing element 0:
+0
+1
+
+- (0, 1)
++ (1, 0) : {'json_path': 'C:\\Users\\vince\\AppData\\Local\\Temp\\compare_bach_wir_stem_2vvdg7yv\\ours_edition\\bwv115.6.ours.json', 'analysis_path': 'C:\\Users\\vince\\AppData\\Local\\Temp\\compare_bach_wir_stem_2vvdg7yv\\wir\\Corpus\\Early_Choral\\Bach,_Johann_Sebastian\\Chorales\\901\\analysis.txt', 'annotations': 1, 'matched': 1, 'agree': 0, 'disagree': 1, 'no_match': 0, 'missing_analysis': False, 'parse_error': False, 'disagreements': [(Annotation(measure=1, beat=1.0, tick=0, root_pc=3, figure='I', key='E- major'), Region(measure=1, beat=1.0, start_tick=0, end_tick=1920, root_pc=7, quality='Major'))]}
+
+======================================================================
+FAIL: test_transposed_stem_disagrees_with_the_written_root (tools.tests.test_compare_bach_wir_stem.CompareBachWirPassesTheStemTest.test_transposed_stem_disagrees_with_the_written_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vince\AppData\Local\Temp\claude\s\315449111004\scratchpad\wt-D\tools\tests\test_compare_bach_wir_stem.py", line 106, in test_transposed_stem_disagrees_with_the_written_root
+    self.assertEqual((r["agree"], r["disagree"]), (0, 1), r)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 0) != (0, 1)
+
+First differing element 0:
+1
+0
+
+- (1, 0)
++ (0, 1) : {'json_path': 'C:\\Users\\vince\\AppData\\Local\\Temp\\compare_bach_wir_stem_2vvdg7yv\\ours_written\\bwv115.6.ours.json', 'analysis_path': 'C:\\Users\\vince\\AppData\\Local\\Temp\\compare_bach_wir_stem_2vvdg7yv\\wir\\Corpus\\Early_Choral\\Bach,_Johann_Sebastian\\Chorales\\901\\analysis.txt', 'annotations': 1, 'matched': 1, 'agree': 1, 'disagree': 0, 'no_match': 0, 'missing_analysis': False, 'parse_error': False, 'disagreements': []}
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.880s
+
+FAILED (failures=2)

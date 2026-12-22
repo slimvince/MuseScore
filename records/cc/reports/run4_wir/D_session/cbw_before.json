@@ -1,0 +1,14 @@
+{
+  "files_considered": 352,
+  "files_compared": 326,
+  "files_with_missing_analysis": 26,
+  "files_with_parse_failures": 0,
+  "total_annotations": 18466,
+  "matched_annotations": 18356,
+  "no_match": 110,
+  "alignment_rate": 0.9940431062493231,
+  "agree": 9596,
+  "disagree": 8760,
+  "root_agreement_rate": 0.5227718457180214,
+  "root_agreement_over_total_annotations": 0.5196577493772339
+}

@@ -1,0 +1,18 @@
+piece: bwv323 (102 notes); scratch folder C:\Users\vince\AppData\Local\Temp\ba_reference_writers_eggv3k4j
+PASS --joint-decode-corpus without --update-reference: refused (exit 1), joint_decode_parity.json byte-identical
+PASS --joint-posterior-slice without --update-reference: refused (exit 1), joint_posterior_slice_parity.json byte-identical
+PASS --joint-spelling-parity without --update-reference: refused (exit 1), joint_spelling_parity_cpp.json byte-identical
+PASS --joint-adapter-facts without --update-reference: refused (exit 1), adapter_facts.json byte-identical
+PASS --joint-decode-from-adapter without --update-reference: refused (exit 1), joint_endtoend_parity.json byte-identical
+PASS --joint-decode-corpus with --update-reference in a one-commit repository (exit 0): joint_decode_parity.json rewritten, head_at_run == a8894fe9c257, tree_clean_at_run true [head_at_run=a8894fe9c25744b332175195615b2608fd64f625, tree_clean_at_run=True]
+PASS --joint-posterior-slice with --update-reference in a one-commit repository (exit 0): joint_posterior_slice_parity.json rewritten, head_at_run == a8894fe9c257, tree_clean_at_run true [head_at_run=a8894fe9c25744b332175195615b2608fd64f625, tree_clean_at_run=True]
+PASS --joint-spelling-parity with --update-reference in a one-commit repository (exit 0): joint_spelling_parity_cpp.json rewritten, head_at_run == a8894fe9c257, tree_clean_at_run true [head_at_run=a8894fe9c25744b332175195615b2608fd64f625, tree_clean_at_run=True]
+PASS --joint-adapter-facts with --update-reference in a one-commit repository (exit 0): adapter_facts.json rewritten, head_at_run == a8894fe9c257, tree_clean_at_run true [head_at_run=a8894fe9c25744b332175195615b2608fd64f625, tree_clean_at_run=True]
+PASS --joint-decode-from-adapter with --update-reference in a one-commit repository (exit 0): joint_endtoend_parity.json rewritten, head_at_run == a8894fe9c257, tree_clean_at_run true [head_at_run=a8894fe9c25744b332175195615b2608fd64f625, tree_clean_at_run=True]
+PASS --joint-spelling-parity with a tracked file modified (exit 0): head_at_run == a8894fe9c257, tree_clean_at_run false [head_at_run=a8894fe9c25744b332175195615b2608fd64f625, tree_clean_at_run=False]
+PASS --joint-decode-corpus with --update-reference outside a repository (exit 0): joint_decode_parity.json rewritten, head_at_run and tree_clean_at_run null [head_at_run=None, tree_clean_at_run=None]
+PASS --joint-posterior-slice with --update-reference outside a repository (exit 0): joint_posterior_slice_parity.json rewritten, head_at_run and tree_clean_at_run null [head_at_run=None, tree_clean_at_run=None]
+PASS --joint-spelling-parity with --update-reference outside a repository (exit 0): joint_spelling_parity_cpp.json rewritten, head_at_run and tree_clean_at_run null [head_at_run=None, tree_clean_at_run=None]
+PASS --joint-adapter-facts with --update-reference outside a repository (exit 0): adapter_facts.json rewritten, head_at_run and tree_clean_at_run null [head_at_run=None, tree_clean_at_run=None]
+PASS --joint-decode-from-adapter with --update-reference outside a repository (exit 0): joint_endtoend_parity.json rewritten, head_at_run and tree_clean_at_run null [head_at_run=None, tree_clean_at_run=None]
+batch_analyze reference writers: PASS

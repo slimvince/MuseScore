@@ -1,0 +1,59 @@
+Files considered: 760
+Files compared: 334
+Files with missing analysis.txt: 425
+Files with parse failures: 1
+Total annotations: 66149
+Annotations matched to regions: 29019
+Agree: 11246  Agreement: 38.8%
+No match: 37130  Unmatched rate: 56.1%
+
+By genre:
+  Keyboard_Other                   27 files  agree   172/469   = 36.7%  unmatched  1926/2395  = 80.4%
+  OpenScore-LiederCorpus          179 files  agree  3405/8044  = 42.3%  unmatched  7227/15271 = 47.3%
+  Orchestral                        1 files  agree   119/215   = 55.3%  unmatched   234/449   = 52.1%
+  Piano_Sonatas                    53 files  agree  1292/4585  = 28.2%  unmatched 11083/15668 = 70.7%
+  Quartets                         70 files  agree  6000/15156 = 39.6%  unmatched 15922/31078 = 51.2%
+  Variations_and_Grounds            4 files  agree   258/550   = 46.9%  unmatched   738/1288  = 57.3%
+
+Keyboard_Other__Bach,_Johann_Sebastian__The_Well-Tempered_Clavier_I__03__score.ours.json
+  m103 b1.666667: V7 in c# minor ann_pc=8 vs ours_pc=1 (Major)
+Keyboard_Other__Bach,_Johann_Sebastian__The_Well-Tempered_Clavier_I__04__score.ours.json
+  m4 b1.0: V7 in c# minor ann_pc=8 vs ours_pc=1 (Minor)
+  m5 b1.0: bVI42 in c# minor ann_pc=9 vs ours_pc=8 (Major)
+  m14 b1.0: i in g# minor ann_pc=8 vs ours_pc=3 (Major)
+  m14 b2.0: i in g# minor ann_pc=8 vs ours_pc=3 (Major)
+  m14 b2.666667: I6 in B major ann_pc=11 vs ours_pc=3 (Major)
+Keyboard_Other__Bach,_Johann_Sebastian__The_Well-Tempered_Clavier_I__05__score.ours.json
+  m34 b2.0: viio43/v in d minor ann_pc=8 vs ours_pc=11 (Diminished)
+Keyboard_Other__Bach,_Johann_Sebastian__The_Well-Tempered_Clavier_I__06__score.ours.json
+  m25 b4.0: viio65/v in d minor ann_pc=8 vs ours_pc=11 (Diminished)
+  m26 b2.0: V7 in d minor ann_pc=9 vs ours_pc=4 (Diminished)
+Keyboard_Other__Bach,_Johann_Sebastian__The_Well-Tempered_Clavier_I__07__score.ours.json
+  m16 b4.0: vi7 in E- major ann_pc=0 vs ours_pc=7 (Major)
+  m17 b1.0: viiø42 in E- major ann_pc=2 vs ours_pc=7 (Major)
+  m19 b4.0: V6 in E- major ann_pc=10 vs ours_pc=5 (Major)
+  m20 b1.0: I6 in E- major ann_pc=3 vs ours_pc=5 (Major)
+  m20 b4.0: V64 in E- major ann_pc=10 vs ours_pc=5 (Major)
+
+Parse failures:
+  Piano_Sonatas__Mozart,_Wolfgang_Amadeus__K311__2__score.ours.json: At line 7 for token <music21.romanText.rtObjects.RTMeasure 1>, an exception was raised: 
+Traceback (most recent call last):
+  File "C:\s\MS\.venv\Lib\site-packages\music21\romanText\translate.py", line 384, in translateTokens
+    self.translateOneLineToken(token)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\s\MS\.venv\Lib\site-packages\music21\romanText\translate.py", line 415, in translateOneLineToken
+    self.translateMeasureLineToken(lineToken)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\s\MS\.venv\Lib\site-packages\music21\romanText\translate.py", line 586, in translateMeasureLineToken
+    m = self.translateSingleMeasure(measureLineToken)
+  File "C:\s\MS\.venv\Lib\site-packages\music21\romanText\translate.py", line 698, in translateSingleMeasure
+    self.translateSingleMeasureAtom(a, m, isLastAtomInMeasure=isLastAtomInMeasure)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\s\MS\.venv\Lib\site-packages\music21\romanText\translate.py", line 806, in translateSingleMeasureAtom
+    self.processRTChord(a, m, self.currentOffsetInMeasure)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\s\MS\.venv\Lib\site-packages\music21\romanText\translate.py", line 912, in processRTChord
+    raise RomanTextTranslateException(
+        f'too many notes in this measure: {self.currentMeasureToken.src}')
+music21.romanText.translate.RomanTextTranslateException: too many notes in this measure: m1 G: I I b2 V6 b2 V6 b2.5 I b2.5 I
+

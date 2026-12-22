@@ -1,0 +1,6 @@
+wt-W bytes 2360 LF dac4f092e3c9ba90
+main bytes 2377 CRLF d7f750575ce98e13
+equal after CRLF->LF: True
+json equal: True
+a58ba72b40c9556bfe01ba2578bfd64656b19a58
+a58ba72b40c9556bfe01ba2578bfd64656b19a58

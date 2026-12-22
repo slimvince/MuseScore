@@ -1,0 +1,8 @@
+.............................................................................................................  !! ARM-UNKNOWN: C:\s\MS\tools\tests\fixtures\bir_corpus carries no established inference arm (manifest schema 1). It cannot be told apart from a corpus produced by the other pipeline. See OPEN_ITEMS.md OI-307; tools/audit/corpus_arm_stamp.py --apply establishes it where the files themselves say.
+......................  !! ARM-UNKNOWN: C:\Users\vince\AppData\Local\Temp\tmp5cmml_vz carries no established inference arm (manifest schema 2). It cannot be told apart from a corpus produced by the other pipeline. See OPEN_ITEMS.md OI-307; tools/audit/corpus_arm_stamp.py --apply establishes it where the files themselves say.
+................................................................................................
+----------------------------------------------------------------------
+Ran 227 tests in 6.929s
+
+OK
+dcml_parser: When in Rome stems the reader stopped on (neither placed nor on the leave-out list; never graded): probe_g3_mismatch, probe_g3_noscore, probe_w_noscore

@@ -1,0 +1,8 @@
+DIFFERENT before sha256=2268e036bf037dd43531ef07e8edf0b1caa8fb7c9e2986969d50f66f948df3d4 after sha256=480daa0e4e38ec7fa5a95e20ce3f308c6473a6981a2310cf4280388c3e50af43
+--- session/cbw_diff.txt
++++ runs/cbw_diff.txt
+@@ -2,2 +2,2 @@
+---- C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/session/cbw_before.txt
+-+++ C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/session/cbw_after.txt
++--- C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/runs/cbw_before.txt
+++++ C:/Users/vince/AppData/Local/Temp/claude/s/315449111004/scratchpad/D/runs/cbw_after.txt

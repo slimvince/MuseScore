@@ -1,0 +1,72 @@
+== l3: before 652 keys, after 652 keys; only-before []; only-after []
+   moved keys 24; stems ['bwv115.6', 'bwv126.6', 'bwv145.5', 'bwv148.6', 'bwv177.5', 'bwv180.7', 'bwv184.5', 'bwv244.62', 'bwv267', 'bwv30.6', 'bwv39.7', 'bwv73.5']
+   moved stems outside the offsets file: []
+   offset stems not moved: []
+   baroque/bwv115.6: {'amb_neither': (7, 1), 'amb_top1': (0, 6), 'dur_unamb_full': (0, 13440), 'unamb_full': (0, 20)}
+   baroque/bwv126.6: {'amb_neither': (53, 12), 'amb_top1': (0, 41), 'dur_unamb_full': (0, 11040), 'unamb_full': (0, 16)}
+   baroque/bwv145.5: {'amb_neither': (20, 8), 'amb_top1': (0, 12), 'dur_unamb_full': (0, 7680), 'unamb_full': (0, 11)}
+   baroque/bwv148.6: {'amb_neither': (20, 3), 'amb_top1': (0, 17), 'dur_unamb_full': (0, 10560), 'unamb_full': (0, 14)}
+   baroque/bwv177.5: {'amb_neither': (24, 7), 'amb_top1': (0, 17), 'dur_unamb_full': (0, 11280), 'unamb_full': (0, 16)}
+   baroque/bwv180.7: {'amb_neither': (11, 2), 'amb_top1': (0, 9), 'dur_unamb_full': (0, 20160), 'unamb_full': (0, 30)}
+   baroque/bwv184.5: {'amb_neither': (11, 2), 'amb_top1': (1, 10), 'dur_unamb_full': (0, 19680), 'unamb_full': (0, 31)}
+   baroque/bwv244.62: {'amb_neither': (25, 11), 'amb_top1': (0, 14), 'dur_unamb_full': (0, 4320), 'unamb_full': (0, 4)}
+   baroque/bwv267: {'amb_neither': (23, 6), 'amb_top1': (0, 17), 'dur_unamb_full': (0, 17280), 'unamb_full': (0, 30)}
+   baroque/bwv30.6: {'amb_neither': (24, 9), 'amb_top1': (0, 15), 'dur_unamb_full': (0, 12480), 'unamb_full': (0, 18)}
+   baroque/bwv39.7: {'amb_neither': (13, 7), 'amb_top1': (0, 6), 'dur_unamb_full': (0, 16560), 'unamb_full': (0, 29)}
+   baroque/bwv73.5: {'amb_neither': (23, 7), 'amb_top1': (0, 16), 'dur_unamb_full': (0, 5760), 'unamb_full': (0, 7)}
+   jazz/bwv115.6: {'amb_neither': (7, 1), 'amb_top1': (0, 6), 'dur_unamb_full': (0, 13440), 'unamb_full': (0, 20)}
+   jazz/bwv126.6: {'amb_neither': (53, 12), 'amb_top1': (0, 41), 'dur_unamb_full': (0, 11040), 'unamb_full': (0, 16)}
+   jazz/bwv145.5: {'amb_neither': (20, 8), 'amb_top1': (0, 12), 'dur_unamb_full': (0, 7680), 'unamb_full': (0, 11)}
+   jazz/bwv148.6: {'amb_neither': (20, 3), 'amb_top1': (0, 17), 'dur_unamb_full': (0, 10560), 'unamb_full': (0, 14)}
+   jazz/bwv177.5: {'amb_neither': (24, 7), 'amb_top1': (0, 17), 'dur_unamb_full': (0, 11280), 'unamb_full': (0, 16)}
+   jazz/bwv180.7: {'amb_neither': (11, 2), 'amb_top1': (0, 9), 'dur_unamb_full': (0, 20160), 'unamb_full': (0, 30)}
+   jazz/bwv184.5: {'amb_neither': (11, 2), 'amb_top1': (1, 10), 'dur_unamb_full': (0, 19680), 'unamb_full': (0, 31)}
+   jazz/bwv244.62: {'amb_neither': (25, 11), 'amb_top1': (0, 14), 'dur_unamb_full': (0, 4320), 'unamb_full': (0, 4)}
+   jazz/bwv267: {'amb_neither': (23, 6), 'amb_top1': (0, 17), 'dur_unamb_full': (0, 17280), 'unamb_full': (0, 30)}
+   jazz/bwv30.6: {'amb_neither': (24, 9), 'amb_top1': (0, 15), 'dur_unamb_full': (0, 12480), 'unamb_full': (0, 18)}
+   jazz/bwv39.7: {'amb_neither': (13, 7), 'amb_top1': (0, 6), 'dur_unamb_full': (0, 16560), 'unamb_full': (0, 29)}
+   jazz/bwv73.5: {'amb_neither': (23, 7), 'amb_top1': (0, 16), 'dur_unamb_full': (0, 5760), 'unamb_full': (0, 7)}
+== l4: before 652 keys, after 652 keys; only-before []; only-after []
+   moved keys 24; stems ['bwv115.6', 'bwv126.6', 'bwv145.5', 'bwv148.6', 'bwv177.5', 'bwv180.7', 'bwv184.5', 'bwv244.62', 'bwv267', 'bwv30.6', 'bwv39.7', 'bwv73.5']
+   moved stems outside the offsets file: []
+   offset stems not moved: []
+   baroque/bwv115.6: {'dur_root_match': (0, 18960), 'root_match': (0, 26)}
+   baroque/bwv126.6: {'dur_root_match': (960, 44040), 'root_match': (1, 68)}
+   baroque/bwv145.5: {'dur_root_match': (960, 20160), 'root_match': (1, 29)}
+   baroque/bwv148.6: {'dur_root_match': (0, 20640), 'root_match': (0, 32)}
+   baroque/bwv177.5: {'dur_root_match': (0, 17040), 'root_match': (0, 29)}
+   baroque/bwv180.7: {'dur_root_match': (0, 28320), 'root_match': (0, 40)}
+   baroque/bwv184.5: {'dur_root_match': (480, 23520), 'root_match': (1, 36)}
+   baroque/bwv244.62: {'dur_root_match': (480, 15120), 'root_match': (1, 28)}
+   baroque/bwv267: {'dur_root_match': (0, 23760), 'root_match': (0, 39)}
+   baroque/bwv30.6: {'dur_root_match': (0, 23520), 'root_match': (0, 39)}
+   baroque/bwv39.7: {'dur_root_match': (0, 22320), 'root_match': (0, 38)}
+   baroque/bwv73.5: {'dur_root_match': (0, 22560), 'root_match': (0, 33)}
+   jazz/bwv115.6: {'dur_root_match': (0, 18960), 'root_match': (0, 26)}
+   jazz/bwv126.6: {'dur_root_match': (960, 44040), 'root_match': (1, 68)}
+   jazz/bwv145.5: {'dur_root_match': (960, 20160), 'root_match': (1, 29)}
+   jazz/bwv148.6: {'dur_root_match': (0, 20640), 'root_match': (0, 32)}
+   jazz/bwv177.5: {'dur_root_match': (0, 17040), 'root_match': (0, 29)}
+   jazz/bwv180.7: {'dur_root_match': (0, 28320), 'root_match': (0, 40)}
+   jazz/bwv184.5: {'dur_root_match': (480, 23520), 'root_match': (1, 36)}
+   jazz/bwv244.62: {'dur_root_match': (480, 15120), 'root_match': (1, 28)}
+   jazz/bwv267: {'dur_root_match': (0, 23760), 'root_match': (0, 39)}
+   jazz/bwv30.6: {'dur_root_match': (0, 23520), 'root_match': (0, 39)}
+   jazz/bwv39.7: {'dur_root_match': (0, 22320), 'root_match': (0, 38)}
+   jazz/bwv73.5: {'dur_root_match': (0, 22560), 'root_match': (0, 33)}
+== cbw: before 352 keys, after 352 keys; only-before []; only-after []
+   moved keys 12; stems ['bwv115.6', 'bwv126.6', 'bwv145.5', 'bwv148.6', 'bwv177.5', 'bwv180.7', 'bwv184.5', 'bwv244.62', 'bwv267', 'bwv30.6', 'bwv39.7', 'bwv73.5']
+   moved stems outside the offsets file: []
+   offset stems not moved: []
+   bwv115.6.ours.json: {'agree': (0, 22), 'disagree': (50, 28)}
+   bwv126.6.ours.json: {'agree': (5, 54), 'disagree': (110, 61)}
+   bwv145.5.ours.json: {'agree': (1, 37), 'disagree': (45, 9)}
+   bwv148.6.ours.json: {'agree': (0, 27), 'disagree': (51, 24)}
+   bwv177.5.ours.json: {'agree': (2, 33), 'disagree': (70, 39)}
+   bwv180.7.ours.json: {'agree': (2, 29), 'disagree': (53, 26)}
+   bwv184.5.ours.json: {'agree': (6, 33), 'disagree': (53, 26)}
+   bwv244.62.ours.json: {'agree': (1, 31), 'disagree': (51, 21)}
+   bwv267.ours.json: {'agree': (0, 35), 'disagree': (75, 40)}
+   bwv30.6.ours.json: {'agree': (6, 32), 'disagree': (56, 30)}
+   bwv39.7.ours.json: {'agree': (1, 41), 'disagree': (52, 12)}
+   bwv73.5.ours.json: {'agree': (4, 23), 'disagree': (36, 17)}
