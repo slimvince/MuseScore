@@ -40,7 +40,9 @@ summary.json. Either side may be the grader before run 2's repair (no score_root
 find_score_file, no wir_placement_status): every newer loader feature is guarded by signature or
 attribute. The score, bar, beat, root and note helpers this process uses are its own (below), never
 a side's. Every repository file and every grader module is reached through an argument or a side's
-tools directory, never through this file's own location (it is run from a scratch copy).
+tools directory, never through this file's own location (it is run from a scratch copy). The one
+import that is not a side's is canonicalize_lf (joint_estimator.gen_embedded_tables, by package
+path; #6): a scratch copy is run with the repository's tools/ folder on PYTHONPATH.
 
 Roles: `--role placement` (the repair's runs: all five checks judge; check 2 also compares the
 after side with run 2's committed ticks_after.json, given by --run2-ticks-after) and `--role
@@ -72,6 +74,12 @@ from fractions import Fraction
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+# The one CRLF -> LF canonicalization the tools use for git-stored content (OI-195; #6), imported by
+# its package path from the tools folder this file runs from. It is not a grader module: neither
+# side's grader is reached through it. A scratch copy of this file is run with the repository's
+# tools/ folder on PYTHONPATH so that this import resolves.
+from joint_estimator.gen_embedded_tables import canonicalize_lf  # noqa: E402
 
 PRESETS = ["baroque", "jazz", "default"]
 TPQ = 480                     # ticks per quarter (dcml_parser.TICKS_PER_QUARTER, batch_analyze)
@@ -546,8 +554,9 @@ LF_HASH_NOTE = ("sha256 of the file's bytes with CRLF replaced by LF (the git ob
 
 def sha256_file_lf(p):
     """sha256 of the file's bytes with every CRLF replaced by LF: the same for a CRLF and an LF
-    checkout of one content (reviewer 2 of run 4, point 8)."""
-    return hashlib.sha256(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    checkout of one content (reviewer 2 of run 4, point 8). The replacement is the tools' one
+    CRLF -> LF canonicalization, canonicalize_lf (OI-195; #6), not a second copy of it."""
+    return hashlib.sha256(canonicalize_lf(Path(p).read_bytes())).hexdigest()
 
 
 def input_file_record(path):
