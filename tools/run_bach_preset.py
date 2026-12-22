@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
 run_bach_preset.py — Run Bach chorale corpus with a specific preset and compare
-against existing music21.json files (which serve as ground truth).
+against the existing .music21.json files: music21's analysis, an algorithmic analysis,
+never ground truth (M-S1). The chord-identity figures it prints and reports are agreement
+with music21, not with the human annotation.
 
 Usage:
     python tools/run_bach_preset.py [OPTIONS]
@@ -131,7 +133,7 @@ def _detect_music21_version(corpus_dir: Path) -> str | None:
     """Best-effort provenance copy-through (corpus audit C2): the *.xml inputs are
     music21 exports and embed `<software>music21 v.X.Y.Z</software>`. Read it from
     the first source score so the manifest records which music21 produced the
-    ground-truth `.music21.json`. Purely informational — validate_corpus_dir does
+    `.music21.json` (never ground truth, M-S1). Purely informational — validate_corpus_dir does
     NOT enforce it; a None just means the version could not be read. A score that
     cannot be read is named on stderr, so a corpus whose files cannot be read is told
     apart from one whose files carry no tag."""
@@ -184,10 +186,11 @@ def _write_manifest(out_dir: Path, preset: str, score_status: dict,
                 analysis_path_values[ap] = analysis_path_values.get(ap, 0) + 1
                 analysis_path_stems.setdefault(ap, []).append(stem)
                 ok_count += 1
-                # OI-124: fingerprint the paired .music21.json GROUND TRUTH too. An OK score
+                # OI-124: fingerprint the paired .music21.json too (music21's analysis, the
+                # reference this tool compares with; never ground truth, M-S1). An OK score
                 # went through compare_files, so its .music21.json exists and is parseable; record
                 # its identity so validate_corpus_dir can detect a stale/foreign/version-mismatched
-                # GT export (REPRODUCIBILITY C2's "canonical as-committed" was enforced by nothing).
+                # music21 export (REPRODUCIBILITY C2's "canonical as-committed" was enforced by nothing).
                 m21 = out_dir / f"{stem}.music21.json"
                 if m21.exists():
                     fp = _file_fingerprint(m21)
@@ -240,7 +243,8 @@ def _write_manifest(out_dir: Path, preset: str, score_status: dict,
                                  for k, v in sorted(analysis_path_values.items(),
                                                     key=lambda kv: (kv[0] is None, kv[0]))},
         # Informational provenance copy-through (audit C2): which music21 produced
-        # the ground-truth .music21.json. NOT enforced by validate_corpus_dir.
+        # the .music21.json (music21's analysis, never ground truth, M-S1). NOT enforced
+        # by validate_corpus_dir.
         "music21_version": music21_version,
         "batch_analyze": exe_id,
         "scores": scores,
@@ -554,7 +558,8 @@ def main():
 
     # Make the per-preset dir self-contained: characterise_bir_false reads
     # {stem}.music21.json alongside {stem}.ours.json from a single --corpus-dir.
-    # The ground-truth music21 files are preset-independent, so copy (not regen).
+    # The music21 files (music21's analysis, never ground truth, M-S1) are
+    # preset-independent, so copy (not regen).
     if out_is_separate:
         for xml_path in xml_files:
             m21_src = corpus_dir / f"{xml_path.stem}.music21.json"
@@ -647,6 +652,8 @@ def main():
     print(f"\n{'='*65}")
     print(f"Bach chorales — preset={args.preset} — aggregate results")
     print(f"{'='*65}")
+    # Every figure below is agreement with music21's analysis, never ground truth (M-S1).
+    print("Compared with music21's analysis (an algorithmic analysis, not ground truth; M-S1)")
     print(f"Chorales compared   : {compared_n}/{total}")
     if total_chord:
         print(f"Total aligned regions: {total_chord}")
