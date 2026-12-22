@@ -711,6 +711,16 @@ def wir_transposition_offset(stem: str) -> int:
     return _load_transposition_offsets().get(stem, 0)
 
 
+def wir_transposed_pc(stem: str, pc: int) -> int:
+    """A pitch class read from `stem`'s When-in-Rome file by a SECOND parser (music21's
+    romanText reader in the diagnostic scripts), moved by the stem's committed OI-142 offset, so
+    that reader sees the same transposed edition as load_wir_regions; unchanged for a stem that
+    is not transposed. The readers that use it take only pitch classes from the parse (a key's
+    tonic, a chord's root, its chord tones) and a transposition keeps every mode, so shifting the
+    pitch classes is the whole correction; the music21 parse itself stays as parsed."""
+    return (int(pc) + wir_transposition_offset(stem)) % 12
+
+
 def _transpose_key_string(key: str, offset: int) -> str:
     """Transpose a DCML key string's tonic up by `offset` semitones, preserving mode (case).
     Empty/None passes through unchanged."""

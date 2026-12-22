@@ -34,9 +34,11 @@ increment, per `cowork_layer3_keymode_impl_design.md` §2, adds:
      depends on it stays byte-identical).
 
   2. A GENUINE two-source unambiguous split (replaces the local==global proxy where the
-     data allows).  Source 1 = our hand-rolled `dcml_parser.parse_rntxt_file` local key.
+     data allows).  Source 1 = our hand-rolled `dcml_parser.parse_rntxt_file` local key,
+     read through `dcml_parser.load_wir_regions` (the OI-142 transposition applied).
      Source 2 = `music21`'s independent romanText parser of the SAME WiR analysis.txt
-     (per-RN `RomanNumeral.key`, aligned by exact (measure, beat)).  unambiguous =
+     (per-RN `RomanNumeral.key`, aligned by exact (measure, beat)), its tonic moved by the
+     same committed offset (`dcml_parser.wir_transposed_pc`).  unambiguous =
      the two parsers CONCUR on the local key/mode AND WiR local==global (no modulation).
      ★ LIMITATION (stated, not hidden): both sources parse the ONE WiR human annotation,
      so this is a two-IMPLEMENTATION concurrence (catches encoding / applied-chord /
@@ -73,7 +75,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 import compare_rn as C            # _our_key_tonic, _dcml_key_tonic, WIR_BASE_DEFAULT
 import compare_analyses as cmp    # load_analysis, align_dcml_regions, DEFAULT_DCML_MATCH_MODE
-import dcml_parser as dcml        # find_wir_file, load_wir_regions, parse_rntxt_file
+import dcml_parser as dcml        # find_wir_file, load_wir_regions, wir_transposed_pc
 
 # Force UTF-8 stdout so the music-flat sigil '♭' in modal key labels prints on Windows.
 try:
@@ -317,12 +319,15 @@ def our_key_tonic_fixed(k):
 _M21_CACHE: dict = {}
 
 
-def m21_local_index(wir_path: str):
+def m21_local_index(wir_path: str, stem: str):
     """Parse a WiR analysis.txt with music21 (independent of dcml_parser) and return
     ('ok', {(measureNumber, round(beat,3)): (tonic_pc, is_major)}) or ('fail', msg).
-    Cached per path (both presets reuse the same 326 files)."""
-    if wir_path in _M21_CACHE:
-        return _M21_CACHE[wir_path]
+    The tonic is moved by `stem`'s committed OI-142 transposition offset through
+    dcml.wir_transposed_pc, so this source reads the same edition as load_wir_regions.
+    Cached per (path, stem) (both presets reuse the same 326 files)."""
+    cache_key = (wir_path, stem)
+    if cache_key in _M21_CACHE:
+        return _M21_CACHE[cache_key]
     try:
         from music21 import converter, roman
         score = converter.parse(wir_path, format='romanText')
@@ -331,14 +336,15 @@ def m21_local_index(wir_path: str):
             try:
                 k = rn.key
                 nm = k.tonic.name              # 'A', 'B-', 'F#'
-                pc = (_NOTE_OURS[nm[0]] + nm.count('#') - nm.count('-')) % 12
+                pc = dcml.wir_transposed_pc(
+                    stem, (_NOTE_OURS[nm[0]] + nm.count('#') - nm.count('-')) % 12)
                 idx[(rn.measureNumber, round(float(rn.beat), 3))] = (pc, k.mode == 'major')
             except Exception:
                 continue
         res = ('ok', idx)
     except Exception as exc:
         res = ('fail', f"{type(exc).__name__}: {exc}")
-    _M21_CACHE[wir_path] = res
+    _M21_CACHE[cache_key] = res
     return res
 
 
@@ -525,16 +531,13 @@ def b_score_corpus(ours_dir: Path, wir_base: Path, test_pct: int, suffix: str = 
             continue
         try:
             _, ours_regions = cmp.load_analysis(p)
-            # Left on the raw parse (run 2, G1a): the music21 second source below reads the
-            # same file untransposed, so the shared loader's OI-142 correction here alone
-            # would break the two-parser concurrence on the 12 transposed stems.
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(wir_base), stem)
         except Exception:
             continue
         if not ours_regions or not wir_regions:
             continue
         covered += 1
-        status, m21_idx = m21_local_index(wir_path)
+        status, m21_idx = m21_local_index(wir_path, stem)
         if status == 'ok':
             m21_ok += 1
         else:

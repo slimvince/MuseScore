@@ -16,6 +16,8 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
+import dcml_parser as dcml  # wir_transposed_pc
+
 
 MUSIC21_FALLBACK_SITE_PACKAGES = (
     r"C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages"
@@ -82,7 +84,13 @@ def resolve_analysis_path(json_path: str | Path, analysis_index: dict[str, Path]
     return analysis_index.get(Path(json_path).name)
 
 
-def parse_analysis(analysis_path: str | Path) -> list[Annotation]:
+def parse_analysis(analysis_path: str | Path, stem: str | None = None) -> list[Annotation]:
+    """The RomanText annotations of `analysis_path`, read by music21. Given the `stem` of a
+    Bach chorale of our corpus (compare_bach_wir.py passes it), every root pitch class is moved
+    by that stem's committed OI-142 transposition offset (dcml_parser.wir_transposed_pc), so
+    the annotation grades against the edition our score holds; `figure` and `key` stay the
+    annotation's own text (display only, never compared). Without a stem (this script's own
+    runs, which read When in Rome's own scores) the roots are as parsed."""
     converter = import_music21_converter()
     score = converter.parse(str(analysis_path), format="romanText")
 
@@ -94,12 +102,15 @@ def parse_analysis(analysis_path: str | Path) -> list[Annotation]:
             continue
         if root is None:
             continue
+        root_pc = int(root.pitchClass)
+        if stem is not None:
+            root_pc = dcml.wir_transposed_pc(stem, root_pc)
         annotations.append(
             Annotation(
                 measure=int(rn.measureNumber),
                 beat=round_beat(rn.beat),
                 tick=int(round(float(rn.getOffsetInHierarchy(score)) * 480.0)),
-                root_pc=int(root.pitchClass),
+                root_pc=root_pc,
                 figure=str(rn.figure),
                 key=str(rn.key),
             )

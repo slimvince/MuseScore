@@ -57,7 +57,7 @@ def compare_file(
 
     regions = load_our_regions(json_file)
     try:
-        annotations = parse_analysis(analysis_path)
+        annotations = parse_analysis(analysis_path, stem)
     except Exception as exc:
         return {
             "json_path": str(json_file),

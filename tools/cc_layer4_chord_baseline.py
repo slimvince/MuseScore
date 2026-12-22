@@ -43,7 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compare_analyses as cmp     # load_analysis, align_dcml_regions, DEFAULT_DCML_MATCH_MODE
 import compare_rn as C             # WIR_BASE_DEFAULT
-import dcml_parser as dcml         # find_wir_file, load_wir_regions
+import dcml_parser as dcml         # find_wir_file, load_wir_regions, wir_transposed_pc
 
 TEST_PCT_DEFAULT = 20
 
@@ -58,29 +58,31 @@ def split_of(stem: str, test_pct: int) -> str:
 _M21_CT_CACHE: dict = {}
 
 
-def m21_chordtone_index(wir_path: str):
+def m21_chordtone_index(wir_path: str, stem: str):
     """('ok', {(measureNumber, round(beat,3)): (root_pc, frozenset(chord_tone_pcs))})
     or ('fail', msg). The RomanNumeral is a music21 Chord subclass, so .root() gives the
     GT root pc and .pitchClasses the GT chord-tone set — the coherent single GT source for
-    both the root metric and the membership metric. Cached per path (both presets reuse
-    the same WiR files)."""
-    if wir_path in _M21_CT_CACHE:
-        return _M21_CT_CACHE[wir_path]
+    both the root metric and the membership metric. Every pc is moved by `stem`'s committed
+    OI-142 transposition offset through dcml.wir_transposed_pc, so the GT is the edition
+    our score holds. Cached per (path, stem) (both presets reuse the same WiR files)."""
+    cache_key = (wir_path, stem)
+    if cache_key in _M21_CT_CACHE:
+        return _M21_CT_CACHE[cache_key]
     try:
         from music21 import converter, roman
         score = converter.parse(wir_path, format='romanText')
         idx: dict = {}
         for rn in score.recurse().getElementsByClass(roman.RomanNumeral):
             try:
-                root_pc = int(rn.root().pitchClass)
-                cts = frozenset(int(p) for p in rn.pitchClasses)
+                root_pc = dcml.wir_transposed_pc(stem, rn.root().pitchClass)
+                cts = frozenset(dcml.wir_transposed_pc(stem, p) for p in rn.pitchClasses)
                 idx[(rn.measureNumber, round(float(rn.beat), 3))] = (root_pc, cts)
             except Exception:
                 continue
         res = ('ok', idx)
     except Exception as exc:
         res = ('fail', f"{type(exc).__name__}: {exc}")
-    _M21_CT_CACHE[wir_path] = res
+    _M21_CT_CACHE[cache_key] = res
     return res
 
 
@@ -234,7 +236,7 @@ def score_corpus(src_dir: Path, wir_base: Path, test_pct: int, suffix: str,
             continue
         if not regions or not wir_regions:
             continue
-        status, m21_idx = m21_chordtone_index(wir_path)
+        status, m21_idx = m21_chordtone_index(wir_path, stem)
         if status != 'ok':
             m21_idx = None
         else:
