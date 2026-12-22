@@ -309,9 +309,11 @@ def extract_quality(rn_norm: str) -> str:
 # Ported from a key_confound.py driver (dossier §1.5).  No key_confound.py is in the tree and
 # no ratification of it is recorded in the decisions register; its derivation is not recorded
 # (finding H-7.10-16).  These resolve a (tonic_pc, is_major) pair for our key string and for a DCML key
-# string so key_disagree can be split into the S1 (tonicization label-gap,
-# =global ≠local) and S2 (genuine key error, ≠global) sub-tags.  No metric bucket
-# is redefined — this is a sub-classification *within* the existing key_disagree
+# string so key_disagree can be split into the S1 (our key = the annotation's global key) and
+# S2 (our key ≠ the annotation's global key) sub-tags.  The split reads no cause: it compares our
+# key with the global key only, never with the local key, so it does not tell a tonicization
+# from a key error (finding F-7.10-13; M-S29 (c) defines the diagnostic values that would).  No
+# metric bucket is redefined — this is a sub-classification *within* the existing key_disagree
 # bucket (cc_stage1d "orchestration is not a metric definition" basis).
 
 # OI-126: single-sourced from dcml_parser._NOTE_TO_PC (were verbatim copies — one concern, three
@@ -493,11 +495,11 @@ def _our_key_ident(k: Optional[str]) -> Optional[tuple[int, bool]]:
 
 def key_disagree_subtag(ours_region, dcml_region) -> str:
     """Sub-classify a key_disagree pair (BUILD 3).  Returns:
-      'eq_global' — our tonic+mode == DCML *global* key (S1: tonicization
-                    label-gap; the degree differs only because DCML reads a
-                    local tonic).  Unblocked by Stage 6.
-      'ne_global' — our tonic+mode != DCML global key (S2: genuine key error).
-                    Unblocked by Stage 4.
+      'eq_global' — our tonic+mode == DCML *global* key (S1).
+      'ne_global' — our tonic+mode != DCML global key (S2).
+                    Neither tag reads a cause: the local key is not consulted, so S1 is not
+                    shown to be a tonicization and S2 is not shown to be a key error
+                    (finding F-7.10-13).
       'keyfail'   — our key ABSTAINED (_our_key_ident: unparseable string, or a mode outside
                     the producer's vocabulary — OI-33/OI-155).  Counts as ne_global for the
                     S1/S2 split (the dossier "lumps into the tonic✗ column"), but is reported
@@ -624,7 +626,7 @@ class PieceStats:
     # unconditionally; only consumed when --key-breakdown is requested. The
     # split is *within* key_disagree (kd_eq_global + kd_ne_global == key_disagree);
     # kd_keyfail is a sub-count of kd_ne_global, reported separately as the caveat.
-    kd_eq_global:     int = 0           # S1: our key == DCML global (≠local)
+    kd_eq_global:     int = 0           # S1: our key == DCML global (the local key is not read)
     kd_ne_global:     int = 0           # S2: our key  != DCML global
     kd_keyfail:       int = 0           # subset of S2: our key did not parse
     # Corpus-wide our-key parse-failure count over ALL matched pairs (the
@@ -1039,9 +1041,10 @@ def format_grid_report(label: str, gs: GridStats) -> str:
 def format_key_breakdown(label: str, stats: PieceStats) -> str:
     """Render the key-context sub-tag of key_disagree (BUILD 3, L1 instrument).
 
-    Splits key_disagree into S1 (=global ≠local, tonicization label-gap — the
-    Stage-6 axis) and S2 (≠global, genuine key error — the Stage-4 axis).  The
-    our-key parse-failure caveat is reported, never hidden in a bucket."""
+    Splits key_disagree into S1 (our key = the annotation's global key) and S2 (our key ≠
+    the annotation's global key).  The split compares with the global key only and names no
+    cause (finding F-7.10-13).  The our-key parse-failure caveat is reported, never hidden in
+    a bucket."""
     kd = stats.key_disagree
     s1 = stats.kd_eq_global
     s2 = stats.kd_ne_global
@@ -1050,9 +1053,9 @@ def format_key_breakdown(label: str, stats: PieceStats) -> str:
     lines.append(f"=== {label} — KEY-CONTEXT BREAKDOWN of key_disagree "
                  f"(Stage-4 L1 instrument) ===")
     lines.append(f"  key_disagree total: {kd}")
-    lines.append(f"  S1  =global ≠local  (tonicization label-gap — Stage 6): "
+    lines.append(f"  S1  our key = annotation's global key:                 "
                  f"{s1:>6}  ({_pct(s1, kd):5.1f}% of key_disagree)")
-    lines.append(f"  S2  ≠global         (genuine key error      — Stage 4): "
+    lines.append(f"  S2  our key ≠ annotation's global key:                 "
                  f"{s2:>6}  ({_pct(s2, kd):5.1f}% of key_disagree)")
     lines.append(f"  [caveat] our-key parse failures: "
                  f"{stats.keyparse_fail}/{stats.matched} "
@@ -1103,9 +1106,9 @@ def main() -> int:
                          "union-of-boundaries unit (segmentation-invariant; design §2).  "
                          "Added alongside — the region-count buckets are unchanged.")
     ap.add_argument("--key-breakdown", action="store_true",
-                    help="After the summary, split key_disagree into S1 (=global "
-                         "≠local, tonicization label-gap — Stage 6) and S2 (≠global, "
-                         "genuine key error — Stage 4); reports the our-key parse-fail caveat.")
+                    help="After the summary, split key_disagree into S1 (our key = the "
+                         "annotation's global key) and S2 (our key ≠ the annotation's global "
+                         "key); names no cause; reports the our-key parse-fail caveat.")
     ap.add_argument("--output",
                     help="Also write the full report text to this file")
     args = ap.parse_args()
