@@ -346,12 +346,11 @@ def run(corpus_dir: Path, wir_dir: Path):
         bar = "█" * c
         print(f"  +{d:3d}  {c:5d}   {bar} {INTERVAL_NAMES[d]}")
 
-    # The word "genuine" below is pinned by tools/tests/test_metric_scripts.py
-    # (TestCharacteriseBirFalse.test_total_bir_false_is_one and .test_main_validates_manifest_then_runs)
-    # and stays until that pin is changed; what the count is, is printed on the next line.
-    print(f"\nTOTAL genuine BIR=false: {n}")
-    print("  (music21-filtered: a lower bound on disagreement with the annotation, not a count of "
-          "errors)")
+    # The total is named for what it is: music21-filtered, so a lower bound on our disagreement with
+    # the annotation, never a count of "genuine" errors (M-S1; findings F-7.7-10, F-7.17-2).
+    print(f"\nTOTAL BIR=false, music21-filtered (a lower bound on disagreement with the annotation): {n}")
+    print("  (music21 is an algorithmic analysis, not ground truth: the cases where it also differs "
+          "from the annotation are not counted)")
 
     # ── Per-group full case dump ────────────────────────────────────────────
     def dump_group(d, label):

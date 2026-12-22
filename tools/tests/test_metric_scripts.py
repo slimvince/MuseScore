@@ -490,7 +490,8 @@ class TestLoadAnalysisContract(unittest.TestCase):
 #       R1 (beat2): music21_dcml_agree BUT bassIsRoot=True -> EXCLUDED
 #       R2 (beat3): chord_disagree but dcml_ours_agree (we're right) -> EXCLUDED
 #       R3 (beat4): full_agree (pc1=Db, all three agree) -> EXCLUDED
-#     => TOTAL genuine BIR=false = 1, delta histogram {7: 1}.
+#     => TOTAL BIR=false, music21-filtered (a lower bound on disagreement) = 1,
+#        delta histogram {7: 1}.
 # ════════════════════════════════════════════════════════════════════════════
 
 def _probe01_score(stem, score_root=None):
@@ -520,7 +521,8 @@ class TestCharacteriseBirFalse(unittest.TestCase):
 
     def test_total_bir_false_is_one(self):
         out = self._run_main()
-        self.assertIn("TOTAL genuine BIR=false: 1", out)
+        self.assertIn("TOTAL BIR=false, music21-filtered (a lower bound on disagreement with the "
+                      "annotation): 1", out)
 
     def test_delta_histogram_has_only_delta_7(self):
         out = self._run_main()
@@ -546,7 +548,8 @@ class TestCharacteriseBirFalse(unittest.TestCase):
             cbf.main(["--corpus-dir", str(corpus), "--wir-dir", str(corpus)])
         out = buf.getvalue()
         self.assertIn("Corpus OK: preset=Baroque", out)
-        self.assertIn("TOTAL genuine BIR=false: 1", out)
+        self.assertIn("TOTAL BIR=false, music21-filtered (a lower bound on disagreement with the "
+                      "annotation): 1", out)
 
 
 # ════════════════════════════════════════════════════════════════════════════
