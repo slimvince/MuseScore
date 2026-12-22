@@ -228,13 +228,22 @@ def score_fb(fires, bb, cs, split=None):
     return f, c, h
 
 
-def dominates_current(bb, cs, fires):
-    """A candidate is MEASURABLE iff its bar >= current bar over the observed C range
-    (so it can only remove current fires; it introduces no unseen fires)."""
-    for s in fires:
-        if bar(bb, cs, s["C"]) < bar(CUR_BASE, CUR_CONF, s["C"]) - 1e-9:
-            return False
-    return True
+def dominates_current(bb, cs):
+    """A candidate is MEASURABLE iff its bar is at or above the current bar at EVERY C in [0, 1]
+    (the range bar() clamps C to), not only at the C values of the sites that fired: a bar
+    below the current one at a C no fired site shows would fire unseen at an unfired site there.
+    Both bars are linear in C, so the condition holds over [0, 1] iff it holds at C = 0 and at
+    C = 1: baseBar >= CUR_BASE and baseBar + confidenceScale >= CUR_BASE + CUR_CONF. It reads no
+    piece, so no split's C values decide which candidates may be chosen (M-S19 (b), #20).
+
+    What it does NOT insure (the second false-negative path, #17 (e)): the dump's S and outcome
+    at each site are taken as fixed, but overrides are tried in forward order and each fire
+    rewrites the progression chord a later site reads as its previous committed harmony
+    (functionresolver.cpp), so a candidate that drops an earlier fire can change a later site's
+    committedPlaus, bestPlaus and S, and can make a site that did not fire at the current bar
+    fire. A candidate's counts here are exact only where no earlier dropped fire changed a
+    site's evidence; measuring the rest needs a re-run with θ exposed (the engage arc)."""
+    return bb >= CUR_BASE - 1e-9 and bb + cs >= CUR_BASE + CUR_CONF - 1e-9
 
 
 def per_piece(counts3, n_pieces):
@@ -265,7 +274,7 @@ def fit_fb(fires, l4map, n_pieces=None):
     css = [round(0.0 + 0.25 * i, 3) for i in range(0, 17)]   # 0.0 .. 4.0
     for bb in bbs:
         for cs in css:
-            if not dominates_current(bb, cs, fires):
+            if not dominates_current(bb, cs):
                 continue
             f, c, h = score_fb(fit, bb, cs)
             obj = c - h
