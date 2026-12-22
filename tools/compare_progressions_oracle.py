@@ -43,6 +43,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "tools"))
 from dcml_parser import parse_cadence_phrase_markers, TICKS_PER_QUARTER  # noqa: E402
+from key_change_matcher import Change, match_changes  # noqa: E402  (the one matcher, M-S28 (b))
 
 _DCML = _REPO_ROOT / "tools" / "dcml"
 _OUT_ROOT = _REPO_ROOT / "tools" / "corpus_progressions_oracle"
@@ -127,23 +128,14 @@ def _corpus_pieces(corpus: str):
 
 
 def _match_points(ours: list, gt: list) -> int:
-    """Greedy nearest 1-1 match within TOLERANCE_TICKS. Returns #matched."""
-    ours = sorted(ours)
-    gt = sorted(gt)
-    used = [False] * len(gt)
-    matched = 0
-    for t in ours:
-        best, bestd = -1, TOLERANCE_TICKS + 1
-        for j, g in enumerate(gt):
-            if used[j]:
-                continue
-            d = abs(t - g)
-            if d <= TOLERANCE_TICKS and d < bestd:
-                best, bestd = j, d
-        if best >= 0:
-            used[best] = True
-            matched += 1
-    return matched
+    """The number of pairs of the one-to-one matching within TOLERANCE_TICKS that
+    key_change_matcher.match_changes takes (M-S28 (b), the one matching procedure, M-S47 and
+    M-S48 for cadence places; #6). A place only: no key on either side. Every tick is one change,
+    as before (no de-duplication), so the two totals the precision and recall divide by are
+    unchanged. It replaced a greedy matcher in the order of our ticks, which could take fewer
+    pairs (F-7.S-51)."""
+    m = match_changes([Change.at(t) for t in ours], [Change.at(g) for g in gt], TOLERANCE_TICKS)
+    return len(m.pairs)
 
 
 def _grade_corpus(corpus, exe, bash, limit):
