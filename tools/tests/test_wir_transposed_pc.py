@@ -3,7 +3,7 @@
 test_wir_transposed_pc.py — pins the OI-142 transposition correction on the music21
 readers of When in Rome files (fix plan run 3, piece D; ruling 2026-12-22 06:29, Q3 (a)).
 
-`dcml_parser.load_wir_regions` moves the 12 transposed Bach-chorale editions' ground truth
+`dcml_parser.load_wir_regions` moves the 13 transposed Bach-chorale editions' ground truth
 by each stem's committed offset (`tools/robust_stop/corpus_transposition_offsets.json`).
 Three diagnostic readers parse the same files a second time with music21; they now move
 the pitch classes they read through the one helper `dcml_parser.wir_transposed_pc`:

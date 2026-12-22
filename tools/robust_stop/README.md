@@ -39,7 +39,7 @@ DCML **home/global** key (`key_agree_pct`, as before) and vs the DCML **local** 
 | `{preset}_mapping.json` | Old→new mapping: each batch-stop case → its grid disposition (`b_root_fail`, `a_root_fail`). |
 | `summary.json` | All A-8 aggregates (scored duration, 5-bucket decomposition, root/RN/key-home/key-local durations, class-(a)/(b) splits, run/cell counts, coverage). Raw instrument output. |
 | `manifest.json` | Corpus git_hash + instrument provenance + the offsets-file hash + the reproduce-status (root/RN/key-home/key-local) + per-preset summary block. |
-| `corpus_transposition_offsets.json` | **The OI-142 offsets** — the 12 transposed stems + their constant root offset (our_root − dcml_root mod 12), each with per-preset independent re-verification. Read by `dcml_parser.load_wir_regions`. |
+| `corpus_transposition_offsets.json` | **The OI-142 offsets** — the 13 transposed stems + their constant root offset (our_root − dcml_root mod 12), each with per-preset independent re-verification. Read by `dcml_parser.load_wir_regions`. |
 | `snapshot_2026-07-12_pre_oi142_oi143/` | **O-12 snapshot** — the outgoing R10-b reference byte-for-byte, before the OI-142/OI-143 re-baseline. |
 
 The finer per-**cell** enumerations are **regenerable scratch** (the committed instrument is their

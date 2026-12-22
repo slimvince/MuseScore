@@ -681,7 +681,7 @@ def find_wir_file(wir_base: str, bwv_stem: str) -> Optional[str]:
 # ══════════════════════════════════════════════════════════════════════════
 # OI-142 corpus-transposition correction — the ONE shared WiR loading substrate
 # ══════════════════════════════════════════════════════════════════════════
-# 12 of 326 WiR-covered Bach-chorale editions are TRANSPOSED relative to their
+# 13 of 326 WiR-covered Bach-chorale editions are TRANSPOSED relative to their
 # When-in-Rome reference (a constant whole-piece root offset; our reading follows
 # the notated signature, the WiR edition is in another key — NOT a key-inference
 # error). Per the user's 2026-07-12 decision (register OI-142, ARITHMETIC
@@ -700,7 +700,7 @@ _TRANSPOSE_OFFSETS_CACHE: Optional[dict] = None
 
 def _load_transposition_offsets() -> dict:
     """Load the committed OI-142 offsets file once ({stem: int offset}). A missing or
-    malformed file yields {} (no correction) — the 314 untouched pieces are unaffected
+    malformed file yields {} (no correction) — the 313 untouched pieces are unaffected
     either way, and the substrate degrades to the plain parse."""
     global _TRANSPOSE_OFFSETS_CACHE
     if _TRANSPOSE_OFFSETS_CACHE is None:
@@ -762,7 +762,7 @@ def load_wir_regions(wir_base: str, stem: str,
     """THE shared When-in-Rome ground-truth loading substrate.
 
     Resolve the analysis.txt for `stem`, parse it (parse_rntxt_file), apply the committed
-    OI-142 corpus-transposition correction so the 12 transposed editions grade against what OUR
+    OI-142 corpus-transposition correction so the 13 transposed editions grade against what OUR
     score actually contains, and place every label at its tick in the score (OI-390, OI-184's
     pickup; the placement section below) — through this one path, no consumer-side
     special-casing. Every graded consumer (a8_rebaseline_measure, characterise_bir_false,

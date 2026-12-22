@@ -12,7 +12,7 @@
   "instrument_note": "Unchanged instrument. The reference is re-baselined because the SOURCE changed (the OI-168 fix), not the measurement: a8_rebaseline_measure.py, compare_rn.py and the offsets file are byte-identical to the OI-132/OI-144 reference. The OI-142 transposition correction, the OI-143 dual home/local key columns and the OI-132 parent-collection mode reduction are all carried forward unchanged. The manifest itself is now DERIVED, not hand-assembled: tools/robust_stop_restamp.py regenerates every recorded figure from the candidate summary.json (#17f).",
   "key_parsers": "tools/compare_rn.py (_our_key_tonic / _dcml_key_tonic)",
   "offsets_file": "tools/robust_stop/corpus_transposition_offsets.json",
-  "offsets_file_sha256": "f1bc3e3765fe266735d6808e32202ccbc54915dd500a21800feaccf751dce10d",
+  "offsets_file_sha256": "f2284e92de994749bf78054e1dabc19b6f957ad0f438df18430a68f723f2f652",
   "invocation": "python tools/a8_rebaseline_measure.py --out-dir tools/robust_stop",
   "self_validation": "variant-(b) 5-bucket duration decomposition asserted byte-identical to compare_rn.grid_score_regions() on every covered piece (326x3) at generation"
  },

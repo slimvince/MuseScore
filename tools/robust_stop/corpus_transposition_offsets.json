@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "artifact": "OI-142 corpus-transposition offsets \u2014 the constant per-piece root offset (our_root - dcml_root mod 12) applied to the When-in-Rome ground truth so the 12 transposed Bach-chorale editions grade against what OUR score actually contains. 12 of 326 WiR-covered pieces.",
+  "artifact": "OI-142 corpus-transposition offsets \u2014 the constant per-piece root offset (our_root - dcml_root mod 12) applied to the When-in-Rome ground truth so the 13 transposed Bach-chorale editions grade against what OUR score actually contains. 13 of 326 WiR-covered pieces.",
   "date": "2026-07-12",
   "decision": "user 2026-07-12 (register OI-142): ARITHMETIC CORRECTION (no score/GT file edited)",
   "applied_at": "dcml_parser.load_wir_regions \u2014 the ONE shared WiR ground-truth loading substrate; every consumer reads the corrected view through it, no consumer-side special-casing",
   "convention": "offset = (our_root - dcml_root) mod 12; the correction ADDS offset to every WiR root_pc + global_key tonic + local_key tonic. The Roman-numeral / chord_symbol strings are key-relative and stay verbatim (a transposed EDITION plays the same functional progression). Internally consistent: 'V' under the shifted local key roots at the shifted root_pc. corrected_dcml_root == our_root on the aligned chords.",
   "detection_rule": "classify_key_disagreement._piece_transposition \u2014 modal (our_root - dcml_root) mod 12 over aligned root-defined regions; transposed iff modal offset nonzero AND coverage >= 0.70 (TRANSPOSE_FRAC).",
-  "independent_reverification": "this session (verify_offsets.py): RAW parse_rntxt_file + _piece_transposition on the frozen corpus c50002fee1, all 3 presets. The modal offset is IDENTICAL across presets for every stem \u2014 a whole-piece score transposition is preset-independent, so ONE offset per stem is applied to all presets. All 12 re-verified (offset matches the recorded value, coverage >= 0.70 on every preset).",
+  "independent_reverification": "this session (verify_offsets.py): RAW parse_rntxt_file + _piece_transposition on the frozen corpus c50002fee1, all 3 presets. The modal offset is IDENTICAL across presets for every stem \u2014 a whole-piece score transposition is preset-independent, so ONE offset per stem is applied to all presets. All 12 re-verified (offset matches the recorded value, coverage >= 0.70 on every preset). The 13th, bwv226.2, verified by the same rule (RAW parse_rntxt_file + _piece_transposition, frozen corpus tools/corpus/{baroque,jazz,default}, at the placement of commit 58412e001f): modal offset 3, coverage 0.792 on 77 aligned regions on every preset. 13 verified in all.",
+  "amendment_2026_12_22": "bwv226.2 added (offset 3) on the user's ruling of 2026-12-22, 06:29 (Part B item 1 of records/cowork/fix_plan/surface_run2_rulings_2026_12_22.md; OI-142's rule): the When in Rome analysis is in G major, our score in B-flat major (notated 2 flats); built in run 3 of the fix plan, piece T.",
   "provenance": {
     "diagnosis_report": "cc_key_mode_inference_diagnosis_report.md \u00a75",
     "diagnosis_artifact": "tools/reports/key_mode_inference_diagnosis.json (transposition_contamination)",
@@ -161,6 +162,46 @@
           "n_aligned_regions": 40
         }
       }
+    },
+    "bwv226.2": {
+      "offset": 3,
+      "reverified": true,
+      "verification_by_preset": {
+        "Baroque": {
+          "modal_offset": 3,
+          "coverage_frac": 0.792,
+          "n_aligned_regions": 77
+        },
+        "Jazz": {
+          "modal_offset": 3,
+          "coverage_frac": 0.792,
+          "n_aligned_regions": 77
+        },
+        "Default": {
+          "modal_offset": 3,
+          "coverage_frac": 0.792,
+          "n_aligned_regions": 77
+        }
+      },
+      "verification_on_new_placement_2026_12_22": {
+        "Baroque": {
+          "modal_offset": 3,
+          "coverage_frac": 0.923,
+          "n_aligned_regions": 78
+        },
+        "Jazz": {
+          "modal_offset": 3,
+          "coverage_frac": 0.923,
+          "n_aligned_regions": 78
+        },
+        "Default": {
+          "modal_offset": 3,
+          "coverage_frac": 0.923,
+          "n_aligned_regions": 78
+        },
+        "source": "records/cc/reports/run4_wir/T_coverage.json (fix plan run 4): _piece_transposition over load_wir_regions at the When in Rome alignment repair's placement (OI-390), before this offset was applied"
+      },
+      "notated_signature_evidence": "notated 2 flats, major = B-flat major; WiR global G; offset +3 (Cowork's root test, records/cowork/fix_plan/surface_run2_rulings_2026_12_22.md)"
     },
     "bwv244.62": {
       "offset": 10,
