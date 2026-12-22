@@ -949,6 +949,26 @@ def compare_dcml_anchored(
     return out
 
 
+def _numeral_and_bass_tallies(results: list) -> dict:
+    """THE ONE tally both summaries publish from rows carrying `category` ('dcml_agree' /
+    'dcml_disagree' / other), `rn_agree` (True / False / None) and `ours` (finding H-7.9-40, #6:
+    dcml_anchored_summarize and dcml_direct_summarize held copied code, so their two published
+    figure sets could drift apart).  Every row of either kind that is a dcml_disagree carries an
+    `ours` region, so the `ours is not None` guard (the anchored copy's) changes neither count."""
+    return {
+        'bass_is_root_in_disagree': sum(
+            1 for r in results
+            if r.category == 'dcml_disagree' and r.ours is not None and r.ours.bass_is_root),
+        'rn_scoreable': sum(1 for r in results if r.rn_agree is not None),
+        'rn_agree':     sum(1 for r in results if r.rn_agree is True),
+        'rn_disagree':  sum(1 for r in results if r.rn_agree is False),
+        'rn_agree_in_root_disagree': sum(
+            1 for r in results if r.rn_agree is True and r.category == 'dcml_disagree'),
+        'rn_disagree_in_root_agree': sum(
+            1 for r in results if r.rn_agree is False and r.category == 'dcml_agree'),
+    }
+
+
 def dcml_anchored_summarize(results: list[DcmlAnchoredResult]) -> dict:
     """Aggregate counts for a DCML-anchored comparison.  Denominator is the
     set of DCML annotations whose root pitch class could be resolved (some
@@ -973,23 +993,14 @@ def dcml_anchored_summarize(results: list[DcmlAnchoredResult]) -> dict:
     scoreable = sum(1 for r in results
                     if r.dcml is not None and r.dcml.root_pc is not None
                     and r.category != 'no_ours_coverage')
-    bir_in_disagree = sum(
-        1 for r in results
-        if r.category == 'dcml_disagree' and r.ours is not None
-        and r.ours.bass_is_root
-    )
+    t = _numeral_and_bass_tallies(results)
+    bir_in_disagree = t['bass_is_root_in_disagree']
     # ── Roman numeral agreement ──────────────────────────────────────────
-    rn_scoreable = sum(1 for r in results if r.rn_agree is not None)
-    rn_agree     = sum(1 for r in results if r.rn_agree is True)
-    rn_disagree  = sum(1 for r in results if r.rn_agree is False)
-    rn_agree_in_root_disagree = sum(
-        1 for r in results
-        if r.rn_agree is True and r.category == 'dcml_disagree'
-    )
-    rn_disagree_in_root_agree = sum(
-        1 for r in results
-        if r.rn_agree is False and r.category == 'dcml_agree'
-    )
+    rn_scoreable = t['rn_scoreable']
+    rn_agree     = t['rn_agree']
+    rn_disagree  = t['rn_disagree']
+    rn_agree_in_root_disagree = t['rn_agree_in_root_disagree']
+    rn_disagree_in_root_agree = t['rn_disagree_in_root_agree']
     return {
         'total_dcml':           total,
         'with_ours_coverage':   with_ours_coverage,
@@ -1027,22 +1038,13 @@ def dcml_direct_summarize(results: list[DcmlDirectResult]) -> dict:
     disagree  = sum(1 for r in results if r.category == 'dcml_disagree')
     unaligned = total - aligned
 
-    bir_in_disagree = sum(
-        1 for r in results
-        if r.category == 'dcml_disagree' and r.ours.bass_is_root
-    )
-
-    rn_scoreable = sum(1 for r in results if r.rn_agree is not None)
-    rn_agree     = sum(1 for r in results if r.rn_agree is True)
-    rn_disagree  = sum(1 for r in results if r.rn_agree is False)
-    rn_agree_in_root_disagree = sum(
-        1 for r in results
-        if r.rn_agree is True and r.category == 'dcml_disagree'
-    )
-    rn_disagree_in_root_agree = sum(
-        1 for r in results
-        if r.rn_agree is False and r.category == 'dcml_agree'
-    )
+    t = _numeral_and_bass_tallies(results)
+    bir_in_disagree = t['bass_is_root_in_disagree']
+    rn_scoreable = t['rn_scoreable']
+    rn_agree     = t['rn_agree']
+    rn_disagree  = t['rn_disagree']
+    rn_agree_in_root_disagree = t['rn_agree_in_root_disagree']
+    rn_disagree_in_root_agree = t['rn_disagree_in_root_agree']
 
     return {
         'total':           total,
