@@ -311,6 +311,25 @@ def merge_runs(cells):
     return runs
 
 
+def fold_wir_source(hasher, stem, wir_path):
+    """Fold one graded stem's When in Rome source into the running source fingerprint (OI-124):
+    the stem, a NUL byte, and the sha256 of the file's raw bytes.  The one definition of the
+    fingerprint a8 stamps as coverage.wir_source_sha256 (finding H-7.8-11); a tool that grades
+    against When in Rome stamps its own through wir_source_sha256.  Raises OSError when the file
+    cannot be read: a fingerprint never stands for a file it did not read (#16)."""
+    hasher.update(stem.encode("utf-8") + b"\0" + hashlib.sha256(Path(wir_path).read_bytes()).digest())
+
+
+def wir_source_sha256(graded):
+    """The When in Rome source fingerprint over graded (stem, wir_path) pairs, folded in the order
+    given (fold_wir_source).  a8 folds its covered stems in the order of its sorted .ours.json
+    paths; the same stems in the same order give the same hex digest as a8's."""
+    hasher = hashlib.sha256()
+    for stem, wir_path in graded:
+        fold_wir_source(hasher, stem, wir_path)
+    return hasher.hexdigest()
+
+
 def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EXPECT_ARM_DEFAULT):
     # corpus_root: the dir holding the per-preset corpus subdirs (<root>/<preset>).
     # Default = tools/corpus (the frozen corpus). The Stage-5 fitter passes a scratch
@@ -437,13 +456,12 @@ def measure_preset(preset, out_dir, corpus_root=None, scores=None, expect_arm=EX
         # hashing empty bytes in its place would let wir_source_sha256 stand for a source other
         # than the one graded, with no counter and no message.
         try:
-            wir_bytes = Path(wir_path).read_bytes()
+            fold_wir_source(wir_source_hasher, stem, wir_path)
         except OSError as exc:
             raise SystemExit(
                 f"[{preset}] !! STOP: the When in Rome file of {stem} ({wir_path}) was graded but "
                 f"cannot be read for the source fingerprint ({type(exc).__name__}: {exc}); "
                 f"wir_source_sha256 would not stand for the source graded.")
-        wir_source_hasher.update(stem.encode("utf-8") + b"\0" + hashlib.sha256(wir_bytes).digest())
         # OI-390: how the labels were placed (every loaded stem is placed from its score; those
         # whose written-out repeat is unfolded are named) and the identity of the score read (#16).
         placement = dcml.wir_placement_status(str(WIR_DIR), stem, score_root=str(corpus_root))

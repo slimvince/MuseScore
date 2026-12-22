@@ -93,7 +93,8 @@ import compare_analyses as cmp         # noqa: E402
 import compare_rn as crn               # noqa: E402
 import dcml_parser as dcml             # noqa: E402
 import measure_joint_probe as mjp      # noqa: E402  (reuse _key_ident; #6)
-import a8_rebaseline_measure as a8     # noqa: E402  (PRESETS: the gate's presets and corpus folders)
+import a8_rebaseline_measure as a8     # noqa: E402  (PRESETS: the gate's presets and corpus folders;
+                                       #               wir_source_sha256: the When in Rome fingerprint)
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 WIR_DIR = _REPO_ROOT / "tools" / "dcml" / "when_in_rome"
@@ -513,10 +514,15 @@ def _primary_cause(run, our_ident, g_ident, l_ident, prev_agree, next_agree, sho
     return "unclassified"
 
 
+def _preset_corpus_dir(preset):
+    """The frozen corpus folder a preset's regions are read from (tools/corpus/<a8's folder name>)."""
+    return _REPO_ROOT / "tools" / "corpus" / PRESET_DIR[preset]
+
+
 def _collect_one(args_tuple):
     exe, xml_path, preset, scratch = args_tuple
     stem = xml_path.stem
-    corpus_dir = _REPO_ROOT / "tools" / "corpus" / PRESET_DIR[preset]
+    corpus_dir = _preset_corpus_dir(preset)
     ours_path = corpus_dir / f"{stem}.ours.json"
     if not ours_path.exists():
         return (stem, "NO_OURS", None)
@@ -752,6 +758,21 @@ def _summarize(preset, results, a8_ref):
     }
 
 
+def _preset_stamp(corpus_dir, graded_stems):
+    """What pins one preset's graded inputs (#16, M-S9 (b); finding H-7.8-11): the git_hash of the
+    manifest of the corpus folder this preset's regions are read from (_collect_one's corpus_dir;
+    None when the folder holds no manifest), and the fingerprint of the When in Rome files graded
+    against, a8_rebaseline_measure.wir_source_sha256 over the graded stems in the order a8 folds its
+    own (its sorted .ours.json paths). A When in Rome file that cannot be read ends the run (OSError)."""
+    corpus_dir = Path(corpus_dir)
+    mp = corpus_dir / "corpus_manifest.json"
+    corpus_git_hash = json.loads(mp.read_text())["git_hash"] if mp.exists() else None
+    graded = sorted(graded_stems, key=lambda s: corpus_dir / f"{s}.ours.json")
+    return {"corpus_git_hash": corpus_git_hash,
+            "wir_source_sha256": a8.wir_source_sha256(
+                (s, dcml.find_wir_file(str(WIR_DIR), s)) for s in graded)}
+
+
 def _load_a8_ref(a8_summary_path):
     d = json.loads(Path(a8_summary_path).read_text())
     ref = {}
@@ -814,7 +835,12 @@ def main():
                     if done % 50 == 0:
                         print(f"  {done}/{len(work)} ...")
             summ = _summarize(preset, results, a8_ref[preset])
-            report["presets"][preset] = summ
+            # the folder each preset's regions are read from, and the When in Rome files graded
+            # (H-7.8-11); the top-level corpus_git_hash is --corpus-dir's Baroque manifest.
+            report["presets"][preset] = dict(
+                _preset_stamp(_preset_corpus_dir(preset),
+                              [stem for stem, status, _ in results if status == "OK"]),
+                **summ)
             rc = summ["reconciliation"]
             print(f"  RECONCILE: agree_ok={rc['agree_ok']} disagree_ok={rc['disagree_ok']} "
                   f"keyfail_ok={rc['keyfail_ok']} scored_ok={rc['scored_ok']} "
