@@ -887,15 +887,21 @@ def _active_index_at(spans: list, tick: int) -> Optional[int]:
     return None
 
 
-def grid_score_regions(ours_regions: list, dcml_regions: list) -> GridStats:
-    """Duration-weighted, segmentation-invariant scoring of one already-loaded
-    (ours_regions, dcml_regions) pair (design §2).  Reuses
-    ``compare_analyses._dcml_time_spans`` for the DCML-side tick spans (the same
-    span arithmetic ``align_dcml_regions`` uses) and the reused ``classify_pair``
-    for the per-cell verdict."""
-    gs = GridStats()
+def union_of_boundaries_cells(ours_regions: list, dcml_regions: list,
+                              ) -> list[tuple[int, int, Optional[int], Optional[int]]]:
+    """The cells of the union-of-boundaries grid of one already-loaded (ours_regions,
+    dcml_regions) pair (design §2): each half-open [t0, t1) between two consecutive boundaries
+    of either side, as (t0, t1, our index, annotation index), the index being that of the
+    region of each side active at t0, or None where that side has none.
+
+    THE one construction of the grid (finding H-7.2-1): grid_score_regions reads it, and a tool
+    that grades over the same cells calls it instead of typing the loop again.  The
+    annotation's spans are ``compare_analyses._dcml_time_spans``'s (the same span arithmetic
+    ``align_dcml_regions`` uses).  Empty when either side is empty or fewer than two distinct
+    boundaries exist.  The boundaries are distinct and sorted, so every cell is wider than
+    zero."""
     if not ours_regions or not dcml_regions:
-        return gs
+        return []
     ours_spans = [(r.start_tick, r.end_tick) for r in ours_regions]
     dcml_spans = cmp._dcml_time_spans(ours_regions, dcml_regions)
 
@@ -909,17 +915,26 @@ def grid_score_regions(ours_regions: list, dcml_regions: list) -> GridStats:
             bounds.add(s)
             bounds.add(e)
     if len(bounds) < 2:
+        return []
+
+    grid = sorted(bounds)
+    return [(t0, t1, _active_index_at(ours_spans, t0), _active_index_at(dcml_spans, t0))
+            for t0, t1 in zip(grid, grid[1:])]
+
+
+def grid_score_regions(ours_regions: list, dcml_regions: list) -> GridStats:
+    """Duration-weighted, segmentation-invariant scoring of one already-loaded
+    (ours_regions, dcml_regions) pair (design §2), over the cells of
+    ``union_of_boundaries_cells``, with the reused ``classify_pair`` for the per-cell
+    verdict."""
+    gs = GridStats()
+    cells = union_of_boundaries_cells(ours_regions, dcml_regions)
+    if not cells:
         return gs
 
     gs.pieces = 1
-    grid = sorted(bounds)
-    for i in range(len(grid) - 1):
-        t0, t1 = grid[i], grid[i + 1]
+    for t0, t1, oi, di in cells:
         w = t1 - t0
-        if w <= 0:                       # coincident boundaries -> zero-width cell
-            continue
-        oi = _active_index_at(ours_spans, t0)
-        di = _active_index_at(dcml_spans, t0)
         if oi is None or di is None:
             gs.unscored_dur += w
             continue
