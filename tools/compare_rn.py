@@ -27,7 +27,9 @@ classified as one of:
 The buckets compare numerals as text, which M-S23 forbids; reading each label into
 its values first waits on an established label reader (run 6 of the fix plan, K2).
 
-``rn_agree`` = (exact + partial) / matched.
+``rn_agree`` = exact / matched: the whole label agrees only where it is exact, and a
+``partial`` pair is a disagreement (M-S24 (b), (d); run 6 of the fix plan, K2).  The
+a8 driver forms its own RN respect (a8_rebaseline_measure.py) and is not changed here.
 
 Comparison surface
 ------------------
@@ -922,8 +924,11 @@ def format_report(label: str, stats: PieceStats, top_n: int = 10) -> str:
     lines.append(f"=== {label} ===")
     lines.append(f"  movements:       {stats.movements}")
     lines.append(f"  matched regions: {m}")
-    rn_agree = stats.exact + stats.partial
-    lines.append(f"  rn_agree:        {_pct(rn_agree, m):5.1f}%  ({rn_agree}/{m})")
+    # The whole label agrees only where it is exact; 'partial' is a disagreement (M-S24 (b),
+    # (d); findings F-7.10-8, H-7.10-36 — the pattern list below already read it so).
+    rn_agree = stats.exact
+    lines.append(f"  rn_agree:        {_pct(rn_agree, m):5.1f}%  ({rn_agree}/{m})"
+                 f"   whole label (exact)")
     lines.append(f"  root_agree:      {_pct(stats.root_agree, stats.root_aligned):5.1f}%"
                  f"  ({stats.root_agree}/{stats.root_aligned}  — compare_analyses parity)")
     lines.append(f"    exact_match:   {_pct(stats.exact, m):5.1f}%  ({stats.exact}/{m})")
@@ -987,9 +992,9 @@ def format_grid_report(label: str, gs: GridStats) -> str:
     lines.append(f"  scored duration:   {tot} ticks")
     lines.append(f"  unscored duration: {gs.unscored_dur} ticks"
                  f"   (cells with no scoreable pair)")
-    rn_agree = gs.bucket_dur['exact'] + gs.bucket_dur['partial']
+    rn_agree = gs.bucket_dur['exact']   # the whole label only (M-S24 (b)); see format_report
     lines.append(f"  rn_agree:          {_pct(rn_agree, tot):5.1f}%"
-                 f"  ({rn_agree}/{tot} ticks)")
+                 f"  ({rn_agree}/{tot} ticks)   whole label (exact)")
     for k in RN_CATEGORIES:
         lines.append(f"    {k:<16}: {_pct(gs.bucket_dur[k], tot):5.1f}%"
                      f"  ({gs.bucket_dur[k]}/{tot})")
