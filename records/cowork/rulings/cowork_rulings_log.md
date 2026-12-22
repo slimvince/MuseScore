@@ -4543,3 +4543,32 @@ after the L1 layer has been checked against its specification; (c) after the bui
 **Ruled (b)** (Vincent, project chat, 00:33: "b"). The unification is placed in group 3 of 5, immediately after L1's
 check against its specification. Its change, its measured effect on precision and its re-baseline come to the user
 to ratify before adoption. OI-184's interim leave-out rule for the fitted tables stays in force until then.
+
+## 2026-12-22, 06:29: run 2 of the fix plan, the seven rulings on the When in Rome alignment repair
+
+**The questions** (surface `records/cowork/fix_plan/surface_run2_rulings_2026_12_22.md`, three fresh readers and a
+corrections reader, rule 27; report `records/cc/reports/cc_report_fix_plan_run2_2026_12_22.md`, `270da0620f`). The
+repair (G3) was built and checked, not committed: check 3 did not hold, 15 chorales unplaced.
+
+**Ruled, all as recommended** (Vincent, project chat, 06:29: "yes to all recommendations"):
+1. The eleven chorales whose score writes out a repeat the analysis marks with a repeat sign: (b) the reader unfolds
+   the repeat signs on load (files unchanged) for the nine without written-out endings (bwv20.7, bwv110.7, bwv112.5,
+   bwv190.7, bwv227.1, bwv245.40, bwv277, bwv279, bwv366); bwv244.40 and bwv348 (endings only in Note lines) left
+   out of the graded set and listed. Checked by the root test and the bar-by-bar identity of the written-out passage,
+   not by music21's unfolding.
+2. bwv140.7, bwv324, bwv48.3, bwv374 and bwv62.6: (b) left out of the graded set, listed, each an open item to place
+   later.
+3. The three diagnostic scripts partly uncorrected on the 12 transposed chorales: (a) the one call G1a left in
+   `cc_layer3_keymode_baseline.py` routed as ruled at 00:22, and the three music21 readers (`cc_layer3`, `cc_layer4`,
+   `compare_when_in_rome`) corrected through one helper in the shared reader (`dcml_parser`).
+4. The programs that rebuild the fitted tables, weights, folds and calibration maps: (b) they take the new placement
+   now; the committed artifacts remain the fit-time record until group 3; the break in their re-derivation from HEAD
+   is declared under #23, retired at the reader unification.
+5. Check 3 also runs the root test on every graded chorale; any below 85 % is examined before the re-baseline (the
+   threshold set from run 2's figures). bwv364 (84 %) is examined in the commit run.
+6. A missing score: the gate stops; a changed score: it warns, as for the analysis files.
+7. Part B, no objection: bwv226.2 becomes the 13th transposed edition under OI-142's rule, in its own commit, ratified
+   with the re-baseline; the reviewers' code points; the commit run writes its prediction first; the register; a note
+   on OI-388.
+
+The re-baseline is not ratified by this; it comes to the user with the measured figures.
