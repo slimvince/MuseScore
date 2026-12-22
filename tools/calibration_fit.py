@@ -310,7 +310,10 @@ def fit_row(name, layer, decision, conf_name, carrier, cells, squash_note, prove
                                    "squashed confidence the scale is the declared, unfitted squash "
                                    "constant's, so the pre-map ECE moves with that constant"),
         },
-        "signed_gap_pre": {"fitting": pre_fit_d["signed_gap"], "held_out": pre_hel_d["signed_gap"]},
+        # M-S55 (d)'s direction before the map: mean confidence less agreement share (>0
+        # over-confident). It replaces signed_gap_pre (agreement less confidence; same magnitude,
+        # opposite sign), which the maps fitted before run 6 of the fix plan carry.
+        "direction_pre": {"fitting": pre_fit_d["direction"], "held_out": pre_hel_d["direction"]},
         "overall_correct": {"fitting": pre_fit_d["overall_correct"], "held_out": pre_hel_d["overall_correct"]},
         "raw_monotonicity_violations": {"fitting": pre_fit_d["monotonicity_violations"],
                                         "held_out": pre_hel_d["monotonicity_violations"]},

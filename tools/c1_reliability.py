@@ -67,7 +67,7 @@ PRESETS = ["baroque", "jazz", "default"]
 # s(x) = x/(x+k), monotone, [0,inf)->[0,1). The squash keeps the ORDER of the values, but the
 # tables bin the squashed value into fixed equal-width bins on [0,1], so k decides which values
 # share a bin: the per-bin correctness, the monotonicity violations (counted BETWEEN bins), the
-# ECE and the signed gap all move with k (and so does the pre-map ECE calibration_fit records for
+# ECE and the direction all move with k (and so does the pre-map ECE calibration_fit records for
 # the L3 row, a gap measured on this squash's arbitrary scale). Only a per-value ranking would be
 # k-free, and no figure here is one. These are DECLARED here, NOT fitted (fitting is the Stage-5
 # job this dispatch does NOT do).
@@ -130,18 +130,32 @@ def curve_diagnostics(rows, tot_w):
     ece = None
     if tot_w > 0:
         ece = sum(r["w"] * abs(r["emp"] - r["mean_conf"]) for r in nonempty) / tot_w
-    # over/under-confidence sign: mean(emp - mean_conf) weighted
-    signed = None
+    # The direction, M-S55 (d) (ratified 2026-12-13): the mean confidence over the graded weight
+    # less the agreement share over it; above zero the confidences run higher than the agreement
+    # (over-confident), below zero lower (under-confident). (M-S55 sets it on the principal value
+    # mass, which the analysis does not publish yet; here it is the published confidence each row
+    # bins — F-7.6-1.) It replaces the former signed_gap, agreement less confidence: same
+    # magnitude, opposite sign.
+    direction = None
     if tot_w > 0:
-        signed = sum(r["w"] * (r["emp"] - r["mean_conf"]) for r in nonempty) / tot_w
+        direction = sum(r["w"] * (r["mean_conf"] - r["emp"]) for r in nonempty) / tot_w
     return {
         "monotonicity_violations": viol,
         "violation_bins": viol_bins,
         "ece": ece,
-        "signed_gap": signed,   # >0 underconfident (emp>conf); <0 overconfident
+        "direction": direction,   # >0 over-confident (conf>emp); <0 under-confident; 0 neither
         "nonempty_bins": len(nonempty),
         "overall_correct": (sum(r["w"] * r["emp"] for r in nonempty) / tot_w) if tot_w > 0 else None,
     }
+
+
+def direction_label(direction):
+    """over-confident above zero, under-confident below, neither at zero (M-S55 (d))."""
+    if direction > 0:
+        return "over-confident"
+    if direction < 0:
+        return "under-confident"
+    return "neither over- nor under-confident"
 
 
 def fmt_curve(title, rows, diag, tot_w, weight_label):
@@ -155,8 +169,8 @@ def fmt_curve(title, rows, diag, tot_w, weight_label):
                  f"{r['mass']:>6.3f} {r['emp']:>11.4f} {r['mean_conf']:>9.4f}")
     L.append(f"    -> overall correct={diag['overall_correct']:.4f}  "
              f"monotonicity_violations={diag['monotonicity_violations']}  "
-             f"ECE={diag['ece']:.4f}  signed_gap={diag['signed_gap']:+.4f} "
-             f"({'under' if diag['signed_gap'] and diag['signed_gap']>0 else 'over'}-confident)")
+             f"ECE={diag['ece']:.4f}  direction={diag['direction']:+.4f} "
+             f"({direction_label(diag['direction'])})")
     if diag["violation_bins"]:
         L.append(f"    violations: {diag['violation_bins']}")
     return "\n".join(L)
