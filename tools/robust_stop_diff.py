@@ -123,16 +123,27 @@ def ref_class_durs(manifest_path: Path, preset: str):
     return p["class_b_root_disagree_dur"], p["class_a_root_disagree_dur"]
 
 
+def pct_of_scored(agg: dict, field: str):
+    """The share of the scored duration that `field` of an a8 summary's `agg` holds, in percent:
+    100 * agg[field] / agg["scored_dur"]. The ONE derivation of an agreement or abstain column
+    from an a8 summary (#6): this diff's key columns and robust_stop_restamp's manifest columns
+    both call it, so the denominator (scored_dur, the OI-33 convention) is written once.
+    0.0 when scored_dur is 0; None when the agg lacks `field` or scored_dur (a summary that
+    predates the field), so a missing figure reads n/a and is never folded into 0."""
+    scored = agg.get("scored_dur")
+    num = agg.get(field)
+    if scored is None or num is None:
+        return None
+    return (100.0 * num / scored) if scored else 0.0
+
+
 def key_pcts_from_summary(summary_path: Path, preset: str):
     """Candidate key-agreement % vs the home (global) key AND vs the local key (OI-143).
-    Local is None if the summary predates the dual-column instrument."""
+    Either is None if the summary lacks its field (local: the summary predates the dual-column
+    instrument)."""
     S = json.load(open(summary_path, encoding="utf-8"))
     a = S[preset]["agg"]
-    scored = a["scored_dur"]
-    home = (100.0 * a["b_key_agree"] / scored) if scored else 0.0
-    local = ((100.0 * a["b_key_agree_local"] / scored)
-             if (scored and "b_key_agree_local" in a) else None)
-    return home, local
+    return pct_of_scored(a, "b_key_agree"), pct_of_scored(a, "b_key_agree_local")
 
 
 def scored_durs_from_summary(summary_path: Path, preset: str):
@@ -221,11 +232,11 @@ def key_abstain_from_summary(summary_path: Path, preset: str):
     """Candidate key-ABSTAIN % (OI-33): the fraction of scored duration where OUR key is
     unparseable/absent (b_key_fail) and is therefore EXCLUDED from the key-agree denominator
     (which is only agree+disagree). A metric that abstains on hard slices can flatter its
-    key-agree-%; this figure is reported beside key-agree so opting out cannot hide."""
+    key-agree-%; this figure is reported beside key-agree so opting out cannot hide.
+    None (printed n/a, and the abstain-rise flag is then not evaluated) when the summary lacks
+    b_key_fail or scored_dur: a missing abstain figure is never reported as 0.0 % abstain."""
     S = json.load(open(summary_path, encoding="utf-8"))
-    a = S[preset]["agg"]
-    scored = a.get("scored_dur", 0)
-    return (100.0 * a.get("b_key_fail", 0) / scored) if scored else 0.0
+    return pct_of_scored(S[preset]["agg"], "b_key_fail")
 
 
 def ref_key_abstain(manifest_path: Path, preset: str):

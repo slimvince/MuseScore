@@ -43,6 +43,8 @@ REF_DIR = Path("tools/robust_stop")
 # The graded presets are the ones the A-8 instrument measures: its one list, read here, never
 # typed again (#6; a preset added to a8 reaches the re-stamp with it).
 from a8_rebaseline_measure import PRESETS  # noqa: E402
+# The one derivation of a column as a share of scored_dur, shared with the consuming diff (#6).
+from robust_stop_diff import pct_of_scored  # noqa: E402
 
 # The input files whose identity the manifest records (#16). Both are read by
 # dcml_parser.load_wir_regions; the leave-out list exists only once the alignment repair lands.
@@ -112,17 +114,23 @@ def preset_block(summary: dict, preset: str) -> dict:
     a = s["agg"]
     sd = a["scored_dur"]
 
-    def pct(num: int) -> float:
-        return round(100.0 * num / sd, 4) if sd else 0.0
+    def pct(field: str) -> float:
+        # The one derivation of a column from the summary (robust_stop_diff.pct_of_scored, #6),
+        # stored at 4 dp. A field the summary lacks stops the re-stamp: a reference column is
+        # never written from a missing figure.
+        v = pct_of_scored(a, field)
+        if v is None:
+            raise KeyError(f"{preset}: the candidate summary's agg has no {field!r}")
+        return round(v, 4)
 
     return {
         "scored_dur": sd,
         "unscored_dur": a["unscored_dur"],
-        "root_agree_pct": pct(a["b_root_agree"]),
-        "rn_agree_pct": pct(a["b_rn_agree"]),
-        "key_agree_pct": pct(a["b_key_agree"]),
-        "key_agree_pct_local": pct(a["b_key_agree_local"]),
-        "key_parse_fail_pct": pct(a["b_key_fail"]),
+        "root_agree_pct": pct("b_root_agree"),
+        "rn_agree_pct": pct("b_rn_agree"),
+        "key_agree_pct": pct("b_key_agree"),
+        "key_agree_pct_local": pct("b_key_agree_local"),
+        "key_parse_fail_pct": pct("b_key_fail"),
         "root_disagree_dur": a["b_root_dis"],
         "root_disagree_cells": a["b_root_dis_cells"],
         "class_b_root_disagree_dur": a["b_cls_b_dur"],
