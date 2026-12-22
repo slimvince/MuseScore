@@ -36,7 +36,7 @@ def main() -> None:
         if not wir_path:
             continue
         try:
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(_WIR_DIR), stem)
         except Exception:
             continue
         wir_aligned = cmp.align_dcml_regions(ours_regions, wir_regions)

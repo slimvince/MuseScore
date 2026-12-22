@@ -475,7 +475,7 @@ def run_full(output_root: Path, exe: Path | None,
             wir_path = dcml.find_wir_file(str(dcml_dir), stem)
             if wir_path:
                 try:
-                    dcml_regions = dcml.parse_rntxt_file(wir_path)
+                    dcml_regions = dcml.load_wir_regions(str(dcml_dir), stem)
                 except Exception:
                     dcml_regions = None
 

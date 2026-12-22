@@ -53,7 +53,7 @@ def main():
         wir_path = dcml.find_wir_file(str(_WIR), stem)
         wir_regs = []
         if wir_path:
-            try: wir_regs = dcml.parse_rntxt_file(wir_path)
+            try: wir_regs = dcml.load_wir_regions(str(_WIR), stem)
             except Exception: pass
 
         aligned = cmp.align_regions(ours, m21)

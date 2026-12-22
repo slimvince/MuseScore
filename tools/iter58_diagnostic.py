@@ -55,7 +55,7 @@ def collect_genuine_bir_true():
         if not wir_path:
             continue
         try:
-            wir_regs = dcml.parse_rntxt_file(wir_path)
+            wir_regs = dcml.load_wir_regions(str(WIR), stem)
         except Exception:
             continue
         wir_aligned = cmp.align_dcml_regions(ours_regs, wir_regs)

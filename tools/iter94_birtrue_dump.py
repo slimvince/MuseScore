@@ -36,7 +36,7 @@ def main():
         wirp = _dcml.find_wir_file(str(_WIR_DIR), stem)
         wir = []
         if wirp:
-            try: wir = _dcml.parse_rntxt_file(wirp)
+            try: wir = _dcml.load_wir_regions(str(_WIR_DIR), stem)
             except Exception: pass
         if not wir: continue
         wal = cmp.align_dcml_regions(ours, wir)

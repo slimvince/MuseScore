@@ -19,7 +19,7 @@ Produces, per CARRIER (Baroque/Jazz/Default) at CURRENT weights, on the FULL cor
 
 Reuses verbatim: stage5_fit_driver (PARAMS / POST_SCORING_RULES / regen / measure /
 write_override), compare_analyses (load_analysis / _dcml_time_spans / Region),
-compare_rn (_active_index_at), dcml_parser (find_wir_file / parse_rntxt_file).
+compare_rn (_active_index_at), dcml_parser (find_wir_file / load_wir_regions).
 """
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def wir_context(stem, ours_regions):
     if not wir_path:
         return None, None
     try:
-        wir = dcml.parse_rntxt_file(wir_path)
+        wir = dcml.load_wir_regions(str(WIR_DIR), stem)
     except Exception:
         return None, None
     if not wir:

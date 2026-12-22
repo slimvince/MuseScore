@@ -330,7 +330,7 @@ def run_bach(corpus_dir: Path, dcml_dir: Path | None) -> dict | None:
             wir_path = dcml.find_wir_file(str(dcml_loader), stem)
             if wir_path:
                 try:
-                    dcml_regions = dcml.parse_rntxt_file(wir_path)
+                    dcml_regions = dcml.load_wir_regions(str(dcml_loader), stem)
                 except Exception:
                     dcml_regions = None
                 if dcml_regions:

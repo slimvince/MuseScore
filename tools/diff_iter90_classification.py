@@ -32,7 +32,7 @@ for stem_path in sorted(POST.glob("*.ours.json")):
     wir_path = dcml.find_wir_file(str(WIR), stem)
     wir_regs = []
     if wir_path:
-        try: wir_regs = dcml.parse_rntxt_file(wir_path)
+        try: wir_regs = dcml.load_wir_regions(str(WIR), stem)
         except: pass
 
     aligned_post = cmp.align_regions(post_r, m_r)

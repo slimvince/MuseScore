@@ -101,7 +101,7 @@ def collect_fb_fires(carrier, fs_dir, splits):
         if not wir_path:
             continue
         try:
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(WIR_BASE), stem)
         except Exception:
             continue
         if not chain_regions or not wir_regions:
@@ -150,7 +150,7 @@ def collect_fa_mods(carrier, fs_dir, splits):
         if not wir_path:
             continue
         try:
-            wir_regions = dcml.parse_rntxt_file(wir_path)
+            wir_regions = dcml.load_wir_regions(str(WIR_BASE), stem)
         except Exception:
             continue
         if not wir_regions:
