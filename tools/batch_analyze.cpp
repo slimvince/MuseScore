@@ -2453,6 +2453,11 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     const double sliceMs =
         std::chrono::duration_cast<std::chrono::duration<double, std::milli>>(t1 - t0).count();
 
+    // Every check below records EVERY violating moment it finds, not only its first:
+    // M-S22 (b) publishes the number of violations and each violating moment named
+    // (audit F-7.4-1). The per-check counts and the B-statement each check answers are
+    // emitted with them (the "checks" list below).
+
     // #6 — determinism: identical output across two calls. ────────────────────
     bool deterministic = (slices.size() == slices2.size());
     if (deterministic) {
@@ -2462,7 +2467,6 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
                 violations.push_back({ "determinism",
                     "two changePointSlices calls disagree at index " + std::to_string(i),
                     slices[i].start, slices2[i].start });
-                break;
             }
         }
     } else {
@@ -2492,38 +2496,44 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
             sliceBoundaries.insert(s.end);
         }
         if (sliceBoundaries != bexp) {
-            // Report the first divergence in each direction.
+            // Report every divergence in each direction.
             for (int b : bexp) {
                 if (!sliceBoundaries.count(b)) {
                     violations.push_back({ "boundary-set-match",
                         "expected boundary missing from slicer output", b, 0 });
-                    break;
                 }
             }
             for (int b : sliceBoundaries) {
                 if (!bexp.count(b)) {
                     violations.push_back({ "boundary-set-match",
                         "spurious boundary in slicer output (not in oracle)", b, 0 });
-                    break;
                 }
             }
         }
 
         // #2 — covering, no gaps/overlaps; endpoints anchored to the domain. ──
-        if (slices.front().start != *bexp.begin()) {
-            violations.push_back({ "covering-front",
-                "first slice start != domain start", slices.front().start, *bexp.begin() });
-        }
-        if (slices.back().end != *bexp.rbegin()) {
-            violations.push_back({ "covering-back",
-                "last slice end != domain end", slices.back().end, *bexp.rbegin() });
+        // An empty slice list over a domain of two or more boundaries is itself the
+        // covering failure, recorded as such: front()/back() of an empty list would be
+        // undefined behavior, not a recorded violation (audit H-7.4-3).
+        if (slices.empty()) {
+            violations.push_back({ "covering-empty",
+                "no slice over a domain of " + std::to_string(bexp.size()) + " distinct eligible boundaries",
+                *bexp.begin(), *bexp.rbegin() });
+        } else {
+            if (slices.front().start != *bexp.begin()) {
+                violations.push_back({ "covering-front",
+                    "first slice start != domain start", slices.front().start, *bexp.begin() });
+            }
+            if (slices.back().end != *bexp.rbegin()) {
+                violations.push_back({ "covering-back",
+                    "last slice end != domain end", slices.back().end, *bexp.rbegin() });
+            }
         }
         for (std::size_t i = 0; i + 1 < slices.size(); ++i) {
             if (slices[i].end != slices[i + 1].start) {
                 violations.push_back({ "covering-contiguous",
                     "gap/overlap between consecutive slices at index " + std::to_string(i),
                     slices[i].end, slices[i + 1].start });
-                break;
             }
         }
     }
@@ -2534,7 +2544,6 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
             violations.push_back({ "positive-width",
                 "non-positive-width slice at index " + std::to_string(i),
                 slices[i].start, slices[i].end });
-            break;
         }
     }
 
@@ -2542,25 +2551,17 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     //      (s,e) no eligible note onset or release lies strictly inside. The
     //      eligible overlap set is therefore constant across the slice. ────────
     for (const Slice& sl : slices) {
-        bool bad = false;
         for (const NoteEvent* e : eligible) {
             if (sl.start < e->onset && e->onset < sl.end) {
                 violations.push_back({ "constant-sonority",
                     "eligible onset strictly inside slice [" + std::to_string(sl.start)
                     + "," + std::to_string(sl.end) + ")", sl.start, e->onset });
-                bad = true;
-                break;
             }
             if (sl.start < e->release && e->release < sl.end) {
                 violations.push_back({ "constant-sonority",
                     "eligible release strictly inside slice [" + std::to_string(sl.start)
                     + "," + std::to_string(sl.end) + ")", sl.start, e->release });
-                bad = true;
-                break;
             }
-        }
-        if (bad) {
-            break;
         }
     }
 
@@ -2579,7 +2580,7 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
             if (e->onset > e->release) {
                 violations.push_back({ "tie-span",
                     "eligible note onset > release (inverted span)", e->onset, e->release });
-                break;
+                continue;
             }
             // A zero-width eligible note contributes a single deduped tick that
             // opens no slice (a fact) — its endpoint need not be a slice boundary
@@ -2591,7 +2592,6 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
                 violations.push_back({ "tie-span",
                     "eligible note endpoint absent from slicer boundaries",
                     e->onset, e->release });
-                break;
             }
         }
     }
@@ -2659,6 +2659,44 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
     os << "  \"releaseOpenedNonEmptySlices\": " << releaseOpenedNonEmpty << ",\n";
     os << "  \"deterministic\": " << (deterministic ? "true" : "false") << ",\n";
     os << "  \"sliceMs\": " << fmtDouble(sliceMs, 6) << ",\n";
+    // M-S22 (b): the number of violations, then per check its own count and the
+    // B-statement of FRAMEWORK.md §10.2 it answers, where one is ruled (the adjudication
+    // of audit F-7.4-1: the covering and positive-width checks answer B8, "Slices tile
+    // the working span exactly"; determinism and the tie spot check are not
+    // B-statements; for the other checks no reading as a B-statement is ruled: null).
+    struct CheckName { const char* invariant; const char* statement; };
+    static const CheckName kChecks[] = {
+        { "determinism", nullptr },
+        { "empty-domain", nullptr },
+        { "boundary-set-match", nullptr },
+        { "covering-empty", "B8" },
+        { "covering-front", "B8" },
+        { "covering-back", "B8" },
+        { "covering-contiguous", "B8" },
+        { "positive-width", "B8" },
+        { "constant-sonority", nullptr },
+        { "tie-span", nullptr },
+    };
+    os << "  \"violationCount\": " << violations.size() << ",\n";
+    os << "  \"checks\": [";
+    for (std::size_t k = 0; k < sizeof(kChecks) / sizeof(kChecks[0]); ++k) {
+        long long n = 0;
+        for (const SliceViolation& v : violations) {
+            if (v.invariant == kChecks[k].invariant) {
+                ++n;
+            }
+        }
+        os << (k ? ",\n    " : "\n    ");
+        os << "{ \"invariant\": \"" << kChecks[k].invariant << "\""
+           << ", \"statement\": ";
+        if (kChecks[k].statement) {
+            os << "\"" << kChecks[k].statement << "\"";
+        } else {
+            os << "null";
+        }
+        os << ", \"violations\": " << n << " }";
+    }
+    os << "\n  ],\n";
     os << "  \"violations\": [";
     for (std::size_t i = 0; i < violations.size(); ++i) {
         const SliceViolation& v = violations[i];
@@ -3051,12 +3089,26 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
 // feeds it through voiceleading.py `vl_profile` / voiceleading2.py `vl_profile_B` and
 // diffs against the profiles here. DORMANT: the only exerciser besides the tests.
 static std::string runVlDump(const Score* score, const std::string& stem,
-                             const std::set<size_t>& /*excludeStaves*/)
+                             const std::set<size_t>& excludeStaves)
 {
     namespace vl = mu::composing::analysis::voiceleading;
 
     const NoteModel model = NoteModel::build(score);
-    const vl::VoiceLinearView view = vl::buildVoiceLinearView(model);
+    // The tool's staff exclusion applies here as on its other analysis paths (audit
+    // H-7.4-15): the notes of an excluded staff are left out of the view's input. The
+    // view keeps everything it is given, flagged (voicelinearview.h), and filters by the
+    // note model's staffEligible flag. That flag is the same predicate as excludeStaves
+    // (engravingbridge::staffIsEligible) read at each note's onset, where the tool reads
+    // it once at tick 0; so a staff whose instrument is a drumset at tick 0 and pitched
+    // later is excluded by the tool and still carries eligible notes.
+    std::vector<NoteEvent> viewNotes;
+    viewNotes.reserve(model.notes().size());
+    for (const NoteEvent& e : model.notes()) {
+        if (!excludeStaves.count(static_cast<size_t>(e.staff))) {
+            viewNotes.push_back(e);
+        }
+    }
+    const vl::VoiceLinearView view = vl::buildVoiceLinearView(viewNotes);
     std::vector<vl::MotionEvent> motionEvents;
     const vl::MotionProfile motion = vl::computeMotionProfile(view, &motionEvents);
     const vl::IntervalProfile interval = vl::computeIntervalProfileAggregate(view);
