@@ -29,6 +29,7 @@ written into a temporary folder; the repository is only read (a Bach chorale fro
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import subprocess
@@ -80,9 +81,26 @@ def param_dump(batch_analyze: Path, out: Path, override: Path | None = None) -> 
     return load(out)
 
 
+# The fullspine dumps already made in this process, by the batch_analyze path and the argument list
+# without the output path: a check that needs the dump of an argument list another check has already
+# run reads that dump (parsed as soon as its command wrote it) instead of running the command again
+# (the checks of H-7.18-16 and H-7.18-8 both need the plain and the --fullspine-no-override dump of
+# CHORALE, and the check of H-7.18-9 the latter). Only argument lists of plain strings are kept: a file argument (--param-override's)
+# is never matched, since its content could differ between two calls with the same name.
+_FULLSPINE_DUMPS: dict = {}
+
+
 def fullspine(batch_analyze: Path, score: Path, out: Path, *flags) -> dict:
-    run(batch_analyze, [score, out, "--preset", PRESET, "--dump-fullspine", *flags])
-    return load(out)
+    args = [score, out, "--preset", PRESET, "--dump-fullspine", *flags]
+    reusable = all(isinstance(f, str) for f in flags)
+    key = (str(batch_analyze), *(str(a) for i, a in enumerate(args) if i != 1))
+    if reusable and key in _FULLSPINE_DUMPS:
+        return copy.deepcopy(_FULLSPINE_DUMPS[key])
+    run(batch_analyze, args)
+    dump = load(out)
+    if reusable:
+        _FULLSPINE_DUMPS[key] = copy.deepcopy(dump)
+    return dump
 
 
 def check_param_defaults(batch_analyze: Path, tmp: Path, score: Path) -> None:
