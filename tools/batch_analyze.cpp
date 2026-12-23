@@ -6411,8 +6411,8 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
     } else {
         h << "null";
     }
-    h << ",\"declaredMode\":\"" << jsonEscape(fx.declaredMode) << "\",\"decodeThreads\":"
-      << joint::decodeThreadCount() << ",\"segCap\":4,\"measureMin\":" << ms.mMin << ",\"measureMax\":" << ms.mMax
+    h << ",\"declaredMode\":\"" << jsonEscape(fx.declaredMode) << "\",\"segCap\":4,\"measureMin\":" << ms.mMin
+      << ",\"measureMax\":" << ms.mMax
       << ",\"measuresMonotone\":" << spanStudyBool(ms.monotone) << ",\"keySignatureChanges\":[";
     if (score->nstaves() > 0 && score->staff(0)) {
         bool first = true;

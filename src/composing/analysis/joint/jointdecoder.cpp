@@ -24,18 +24,10 @@
 
 #include <algorithm>
 #include <array>
-#include <atomic>
-#include <cfenv>
-#include <condition_variable>
 #include <cstdint>
-#include <cstdlib>
-#include <exception>
 #include <fstream>
-#include <functional>
 #include <iterator>
 #include <limits>
-#include <mutex>
-#include <thread>
 #include <tuple>
 
 #include "serialization/json.h"
@@ -355,13 +347,12 @@ struct ContentFeatures {
     bool valid = false;
 };
 
-// `info` is cache.get(cls, tonic, isMajor), resolved by the caller: the scoring itself touches no shared
-// mutable state, so the decode may run it on any thread (OI-387's remedy 5).
 ContentFeatures segmentFeatures(const Piece& piece, int i, int j, int tonic, bool isMajor,
-                                const LabelClass& cls, const ChordInfo& info, const FittedAdapter& adapter,
+                                const LabelClass& cls, const FittedAdapter& adapter, ChordCache& cache,
                                 const NoteEmissionInputs& in, PcMask segPcs)
 {
     ContentFeatures b;
+    const ChordInfo& info = cache.get(cls, tonic, isMajor);
     if (!info.mem.has_value()) {
         return b;                          // invalid — unmappable class in this key
     }
@@ -426,175 +417,16 @@ double weightedContent(const ContentFeatures& f, const WeightVector& w)
 }
 
 // The weighted within-segment content score of one candidate, or NEG_INF for a class unmappable in
-// the key — the ONE scoring path of the Viterbi's content scores, the posterior slice and the public
-// diagnostic segmentContentScore (#6). `info` is cache.get(cls, tonic, isMajor); `in` must cover the
-// segment's events; `segPcs` is piece.overlapPcs(i, j). Reads only const data (the piece, `info`, the
-// adapter's tables and weights, `in`): safe on any thread, each call's sums wholly on the calling thread.
-double segmentContentScoreOf(const Piece& piece, int i, int j, int tonic, bool isMajor, const LabelClass& cls,
-                             const ChordInfo& info, const FittedAdapter& adapter, const NoteEmissionInputs& in,
-                             PcMask segPcs)
-{
-    const ContentFeatures feat = segmentFeatures(piece, i, j, tonic, isMajor, cls, info, adapter, in, segPcs);
-    return feat.valid ? weightedContent(feat, adapter.weights()) : NEG_INF;
-}
-
-// segmentContentScoreOf with the chord content resolved through the cache (single-threaded callers).
+// the key — the ONE scoring path of the Viterbi's `content`, the posterior slice and the public
+// diagnostic segmentContentScore (#6). `in` must cover the segment's events; `segPcs` is
+// piece.overlapPcs(i, j).
 double segmentContentScoreWith(const Piece& piece, int i, int j, int tonic, bool isMajor, const LabelClass& cls,
                                const FittedAdapter& adapter, ChordCache& cache, const NoteEmissionInputs& in,
                                PcMask segPcs)
 {
-    return segmentContentScoreOf(piece, i, j, tonic, isMajor, cls, cache.get(cls, tonic, isMajor), adapter, in,
-                                 segPcs);
+    const ContentFeatures feat = segmentFeatures(piece, i, j, tonic, isMajor, cls, adapter, cache, in, segPcs);
+    return feat.valid ? weightedContent(feat, adapter.weights()) : NEG_INF;
 }
-
-// ── the content scoring in parallel (OI-387's remedy 5, fix plan run 7) ─────────────────────────────
-// The thread count: setDecodeThreadCount's value if >= 1, else MUSE_JOINT_DECODE_THREADS (read once at
-// start-up, the MUSE_JOINT_KEY_WIRING pattern) if it is an integer >= 1, else hardware_concurrency().
-std::atomic<int> s_decodeThreadOverride { 0 };
-const int s_decodeThreadEnv = []() {
-    const char* e = std::getenv("MUSE_JOINT_DECODE_THREADS");
-    if (e == nullptr || *e == '\0') {
-        return 0;
-    }
-    char* end = nullptr;
-    const long v = std::strtol(e, &end, 10);
-    if (end == nullptr || *end != '\0' || v < 1) {
-        return 0;
-    }
-    return static_cast<int>(std::min<long>(v, std::numeric_limits<int>::max()));
-}();
-std::atomic<std::uint64_t> s_decodeContentScores { 0 };
-std::atomic<std::uint64_t> s_decodeWorkerBatches { 0 };
-
-// The worker threads of one decode's content scoring. run(n, fn) calls fn(k) exactly once for every k in
-// [0, n), each call wholly on one thread (the calling thread or a worker), and returns when all n are done;
-// at most min(threads, n) threads take part. Workers are made on first need and joined when the pool is
-// destroyed. Before it takes an item each worker applies the calling thread's floating-point environment
-// (rounding, denormal handling), so every call computes as it would on the calling thread. fn(k) must
-// write only its own outputs. An exception thrown by fn is rethrown by run after every thread has stopped.
-class ContentScoringPool
-{
-public:
-    explicit ContentScoringPool(int threads)
-        : m_threads(std::max(1, threads)) {}
-
-    ~ContentScoringPool()
-    {
-        {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            m_stop = true;
-        }
-        m_wake.notify_all();
-        for (std::thread& t : m_workers) {
-            t.join();
-        }
-    }
-
-    ContentScoringPool(const ContentScoringPool&) = delete;
-    ContentScoringPool& operator=(const ContentScoringPool&) = delete;
-
-    void run(size_t n, const std::function<void(size_t)>& fn)
-    {
-        const size_t want = std::min(static_cast<size_t>(m_threads), n);
-        if (want <= 1) {
-            for (size_t k = 0; k < n; ++k) {
-                fn(k);
-            }
-            return;
-        }
-        while (m_workers.size() < want - 1) {
-            const std::uint64_t seen = m_generation;   // a new worker waits for the NEXT batch
-            m_workers.emplace_back([this, seen]() { workerLoop(seen); });
-        }
-        {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            m_task = &fn;
-            m_n = n;
-            m_next.store(0, std::memory_order_relaxed);
-            m_pending = m_workers.size();
-            std::fegetenv(&m_fenv);
-            ++m_generation;
-        }
-        s_decodeWorkerBatches.fetch_add(1, std::memory_order_relaxed);
-        m_wake.notify_all();
-        try {
-            drain(fn, n);
-        } catch (...) {
-            record(std::current_exception());
-        }
-        std::unique_lock<std::mutex> lock(m_mutex);
-        m_done.wait(lock, [this]() { return m_pending == 0; });
-        m_task = nullptr;
-        if (m_error) {
-            const std::exception_ptr e = m_error;
-            m_error = nullptr;
-            std::rethrow_exception(e);
-        }
-    }
-
-private:
-    void drain(const std::function<void(size_t)>& fn, size_t n)
-    {
-        for (size_t k = m_next.fetch_add(1, std::memory_order_relaxed); k < n;
-             k = m_next.fetch_add(1, std::memory_order_relaxed)) {
-            fn(k);
-        }
-    }
-
-    void record(std::exception_ptr e)
-    {
-        std::lock_guard<std::mutex> lock(m_mutex);
-        if (!m_error) {
-            m_error = e;
-        }
-    }
-
-    void workerLoop(std::uint64_t seen)
-    {
-        for (;;) {
-            const std::function<void(size_t)>* task = nullptr;
-            size_t n = 0;
-            std::fenv_t env;
-            {
-                std::unique_lock<std::mutex> lock(m_mutex);
-                m_wake.wait(lock, [this, seen]() { return m_stop || m_generation != seen; });
-                if (m_stop) {
-                    return;
-                }
-                seen = m_generation;
-                task = m_task;
-                n = m_n;
-                env = m_fenv;
-            }
-            std::fesetenv(&env);
-            try {
-                drain(*task, n);
-            } catch (...) {
-                record(std::current_exception());
-            }
-            {
-                std::lock_guard<std::mutex> lock(m_mutex);
-                if (--m_pending == 0) {
-                    m_done.notify_one();
-                }
-            }
-        }
-    }
-
-    const int m_threads;
-    std::vector<std::thread> m_workers;
-    std::mutex m_mutex;
-    std::condition_variable m_wake;
-    std::condition_variable m_done;
-    const std::function<void(size_t)>* m_task = nullptr;   // guarded by m_mutex
-    size_t m_n = 0;                                        // guarded by m_mutex
-    size_t m_pending = 0;                                  // guarded by m_mutex
-    std::uint64_t m_generation = 0;                        // written by the calling thread under m_mutex
-    std::fenv_t m_fenv {};                                 // guarded by m_mutex
-    std::exception_ptr m_error;                            // guarded by m_mutex
-    bool m_stop = false;                                   // guarded by m_mutex
-    std::atomic<size_t> m_next { 0 };
-};
 
 // cadence features toward (tonic,isMajor) at the boundary starting event i (approach i-1 -> arrival i).
 // isMajor is part of the probe_decoder signature but the four features are mode-independent (tonic-
@@ -700,37 +532,6 @@ std::vector<std::tuple<int, bool, std::string> > candidateStates(
     return cand;
 }
 } // namespace
-
-int decodeThreadCount()
-{
-    const int forced = s_decodeThreadOverride.load(std::memory_order_relaxed);
-    if (forced >= 1) {
-        return forced;
-    }
-    if (s_decodeThreadEnv >= 1) {
-        return s_decodeThreadEnv;
-    }
-    const unsigned hw = std::thread::hardware_concurrency();   // 0 when unknown
-    if (hw == 0) {
-        return 1;
-    }
-    return static_cast<int>(std::min<unsigned>(hw, static_cast<unsigned>(std::numeric_limits<int>::max())));
-}
-
-void setDecodeThreadCount(int threads)
-{
-    s_decodeThreadOverride.store(threads >= 1 ? threads : 0, std::memory_order_relaxed);
-}
-
-std::uint64_t decodeContentScoreCount()
-{
-    return s_decodeContentScores.load(std::memory_order_relaxed);
-}
-
-std::uint64_t decodeWorkerBatchCount()
-{
-    return s_decodeWorkerBatches.load(std::memory_order_relaxed);
-}
 
 double segmentContentScore(const Piece& piece, int i, int j, int tonic, bool isMajor,
                            const LabelClass& cls, const FittedAdapter& adapter, ChordCache& cache)
@@ -918,8 +719,9 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
     // each note's emission inputs, once per decode (OI-387's remedy 4): read by every content score below
     const NoteEmissionInputs emissionInputs = buildNoteEmissionInputs(piece, adapter, 0, N);
 
-    // caches (the content scores need none: each (i, j) is scored once per decode, below)
+    // caches
     std::unordered_map<long long, PcMask> overlapCache;
+    std::unordered_map<std::string, double> contentCache;
     std::unordered_map<std::string, std::vector<std::tuple<int, bool, std::string> > > candCache;
     std::unordered_map<std::string, std::array<bool, 4> > cadCache;
     auto ijKey = [](int i, int j) { return static_cast<long long>(i) * 100000 + j; };
@@ -941,6 +743,17 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
             return it->second;
         }
         return candCache.emplace(k, candidateStates(piece, i, j, vocab, cache, sigKey)).first->second;
+    };
+    auto content = [&](int i, int j, int tonic, bool major, const std::string& ckey) -> double {
+        const std::string k = std::to_string(i) + "," + std::to_string(j) + "," + stateEnc(tonic, major, ckey);
+        const auto it = contentCache.find(k);
+        if (it != contentCache.end()) {
+            return it->second;
+        }
+        const double v = segmentContentScoreWith(piece, i, j, tonic, major, *vocab.find(ckey), adapter, cache,
+                                                 emissionInputs, overlap(i, j));
+        contentCache.emplace(k, v);
+        return v;
     };
     auto cadenceAt = [&](int i, int tonic, bool major) -> double {
         if (!cadenceOn || i <= 0) {
@@ -1004,73 +817,14 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
         return s;
     };
 
-    // ── the content scores of each boundary's segments, in parallel (OI-387's remedy 5) ──
-    // A content score depends only on (i, j, state) and the piece, never on V; so the scores of every
-    // segment ending at j are computed before j's transition pass, in three steps: [1] sequentially, each
-    // candidate with what its scoring reads (the ChordCache lookups and the candidate lists stay on this
-    // thread); [2] in parallel, each score wholly on one thread through segmentContentScoreOf — no sum is
-    // split or reduced across threads, so every score is the same double the sequential scoring gives;
-    // [3] sequentially, the transition pass reads them in candidate order. The same candidates are scored
-    // as before, once each; the thread count (decodeThreadCount) changes no result.
-    struct ContentItem {
-        int i;
-        int j;
-        int tonic;
-        bool major;
-        const LabelClass* cls;
-        const ChordInfo* info;
-        PcMask segPcs;
-    };
-    using CandidateList = std::vector<std::tuple<int, bool, std::string> >;
-    std::vector<ContentItem> contentItems;
-    std::vector<double> contentScores;
-    std::vector<size_t> contentFirst;                // per segment start i, at i - iBegin: its first item
-    std::vector<const CandidateList*> contentCand;   // per segment start i, at i - iBegin: its candidates
-    ContentScoringPool pool(decodeThreadCount());
-    const std::function<void(size_t)> scoreItem = [&](size_t k) {
-        const ContentItem& it = contentItems[k];
-        contentScores[k] = segmentContentScoreOf(piece, it.i, it.j, it.tonic, it.major, *it.cls, *it.info, adapter,
-                                                 emissionInputs, it.segPcs);
-    };
-
     for (int j = 1; j <= N; ++j) {
         Boundary& bh = V[j];
-        const int iBegin = std::max(0, j - segCap);
-        // [1] the candidates of every live segment ending at j, and what each one's scoring reads
-        contentItems.clear();
-        contentFirst.assign(static_cast<size_t>(j - iBegin), 0);
-        contentCand.assign(static_cast<size_t>(j - iBegin), nullptr);
-        for (int i = iBegin; i < j; ++i) {
-            contentFirst[static_cast<size_t>(i - iBegin)] = contentItems.size();
-            if (!V[i].hasStart && V[i].states.empty()) {
-                continue;
-            }
-            const CandidateList& cand = candidates(i, j);
-            contentCand[static_cast<size_t>(i - iBegin)] = &cand;
-            if (cand.empty()) {
-                continue;
-            }
-            const PcMask segPcs = overlap(i, j);
-            for (const auto& c : cand) {
-                const int tonic = std::get<0>(c);
-                const bool major = std::get<1>(c);
-                const LabelClass* cls = vocab.find(std::get<2>(c));
-                contentItems.push_back({ i, j, tonic, major, cls, &cache.get(*cls, tonic, major), segPcs });
-            }
-        }
-        // [2] every one of those scores, each on one thread
-        contentScores.assign(contentItems.size(), 0.0);
-        pool.run(contentItems.size(), scoreItem);
-        s_decodeContentScores.fetch_add(contentItems.size(), std::memory_order_relaxed);
-
-        // [3] the transition pass
-        for (int i = iBegin; i < j; ++i) {
+        for (int i = std::max(0, j - segCap); i < j; ++i) {
             if (!V[i].hasStart && V[i].states.empty()) {
                 continue;
             }
             const Summary& sm = summarize(i);
-            const CandidateList& cand = *contentCand[static_cast<size_t>(i - iBegin)];   // step [1]'s list
-            size_t contentAt = contentFirst[static_cast<size_t>(i - iBegin)];          // its scores, in order
+            const std::vector<std::tuple<int, bool, std::string> >& cand = candidates(i, j);
 
             // (c) precompute the best key-CHANGE into each distinct target key
             struct Kchg { double best; bool hasArg; std::string backEnc; };
@@ -1103,7 +857,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
                 const int tonic = std::get<0>(c);
                 const bool major = std::get<1>(c);
                 const std::string& ckey = std::get<2>(c);
-                const double cscore = contentScores[contentAt++];
+                const double cscore = content(i, j, tonic, major, ckey);
                 if (cscore == NEG_INF) {
                     continue;
                 }

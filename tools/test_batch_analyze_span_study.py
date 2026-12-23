@@ -122,7 +122,7 @@ def check_header(lines: list, mode: str) -> dict:
     if lines[-1].get("type") != "end" or lines[-1].get("exit") != 0:
         raise AssertionError(f"{mode}: the last line is not a clean end: {lines[-1]}")
     header = lines[0]
-    for field in ("stem", "nEvents", "nNotes", "sigFifths", "declaredMode", "decodeThreads", "segCap",
+    for field in ("stem", "nEvents", "nNotes", "sigFifths", "declaredMode", "segCap",
                   "measureMin", "measureMax", "measuresMonotone", "keySignatureChanges", "capSelectionS",
                   "capScoreS", "adapterMs"):
         if field not in header:

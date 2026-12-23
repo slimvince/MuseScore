@@ -24,7 +24,6 @@
 #define MU_COMPOSING_ANALYSIS_JOINT_JOINTDECODER_H
 
 #include <array>
-#include <cstdint>
 #include <map>
 #include <optional>
 #include <string>
@@ -163,33 +162,16 @@ std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
                                                 ChordCache& cache);
 
 /// Diagnostic: the weighted within-segment content score of one candidate — the value the Viterbi
-/// scores as that candidate's content (score_segment_content). Used to localize decode-parity divergences.
-/// Tables the emission inputs of the span's notes per call (the Viterbi and the slice table them once per
-/// call).
+/// caches as `content` (score_segment_content). Used to localize decode-parity divergences. Tables the
+/// emission inputs of the span's notes per call (the Viterbi and the slice table them once per call).
 double segmentContentScore(const Piece& piece, int i, int j, int tonic, bool isMajor,
                            const LabelClass& cls, const FittedAdapter& adapter, ChordCache& cache);
-
-/// The number of threads decodePiece scores segment content on (OI-387's remedy 5): the value given to
-/// setDecodeThreadCount if it is >= 1; else the environment variable MUSE_JOINT_DECODE_THREADS if it is an
-/// integer >= 1 (read once at start-up — batch_analyze and the test executables honor it); else
-/// std::thread::hardware_concurrency() (1 if unknown). No decode result depends on it.
-int decodeThreadCount();
-/// Force decodePiece's thread count for this process (tests); 0 (or less) restores the default above.
-void setDecodeThreadCount(int threads);
-/// Test-visible counts in this process, monotonic and never reset, with no effect on a result: how many
-/// content scores decodePiece has computed, and how many of its batches of content scores it handed to
-/// worker threads (0 when every batch ran on the calling thread).
-std::uint64_t decodeContentScoreCount();
-std::uint64_t decodeWorkerBatchCount();
 
 /// The exact semi-Markov Viterbi. `segCap` = the segment-length cap in events; `sigFifths` /
 /// `declaredMode` are the initial-state prior inputs. Uses the full 24-key set with the ratified
 /// top-K key prune (K=6, as committed). Each note's emission inputs (pitch emission per category,
 /// spelling per key, boundary per event) are tabled once per decode (OI-387's remedy 4), each entry the
-/// same adapter call the scoring made, so the decode is bit-identical to rescoring them per state. The
-/// content scores of the segments ending at each boundary are computed in parallel on
-/// decodeThreadCount() threads, each score wholly on one thread (OI-387's remedy 5), so the decode is
-/// bit-identical at every thread count; the transition pass stays sequential.
+/// same adapter call the scoring made, so the decode is bit-identical to rescoring them per state.
 DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const Vocabulary& vocab,
                          ChordCache& cache, int segCap, std::optional<int> sigFifths,
                          const std::string& declaredMode);
