@@ -102,15 +102,40 @@ std::optional<double> expectGap(const joint::SegmentSlice& slice)
     }
     return ax.scores[static_cast<size_t>(ax.committed)] - best;
 }
+
+// The pb_chorale score and its default record, read and produced ONCE for the three tests below that
+// map a produced record ((1)-(3)): they assert on the adapter's mapping of the record, not on producing
+// it, and neither they nor the adapter change the score or the record (analyzeSectionFromRecord takes
+// both by const). Made on first use, so each of the three also runs alone. The score is never deleted:
+// gmain.cpp tears the engraving modules down (Environment::deinit) before static destruction, so it
+// lives until the process ends.
+struct SharedPbChorale {
+    const MasterScore* score = nullptr;
+    joint::NotationRecordResult rec;
+};
+
+const SharedPbChorale& sharedPbChorale()
+{
+    static const SharedPbChorale shared = [] {
+        SharedPbChorale s;
+        MasterScore* sc = ScoreRW::readScore(u"data/pb_chorale.mscx");
+        s.score = sc;
+        if (sc) {
+            s.rec = joint::produceNotationRecord(sc, "pb_chorale");
+        }
+        return s;
+    }();
+    return shared;
+}
 } // namespace
 
 // ── (1) the whole-span map: every record segment -> one faithful AnalyzedRegion ───────────────────────
 TEST(SectionRecordAdapterTests, MapsRecordFieldsFaithfullyOverTheWholeSpan)
 {
-    MasterScore* sc = ScoreRW::readScore(u"data/pb_chorale.mscx");
+    const MasterScore* sc = sharedPbChorale().score;
     ASSERT_TRUE(sc) << "failed to read pb_chorale.mscx";
 
-    const joint::NotationRecordResult rec = joint::produceNotationRecord(sc, "pb_chorale");
+    const joint::NotationRecordResult& rec = sharedPbChorale().rec;
     ASSERT_TRUE(rec.ok) << rec.error;
     ASSERT_FALSE(rec.record.segments.empty());
     ASSERT_EQ(rec.record.slices.size(), rec.record.segments.size());
@@ -198,16 +223,14 @@ TEST(SectionRecordAdapterTests, MapsRecordFieldsFaithfullyOverTheWholeSpan)
         EXPECT_GE(r.keyAreaId, 0);
         EXPECT_LT(r.keyAreaId, static_cast<int>(sec.keyAreas.size()));
     }
-
-    delete sc;
 }
 
 // ── (2) the [from, to) window includes exactly the overlapping segments (unclipped) ───────────────────
 TEST(SectionRecordAdapterTests, WindowSelectsOverlappingSegmentsUnclipped)
 {
-    MasterScore* sc = ScoreRW::readScore(u"data/pb_chorale.mscx");
+    const MasterScore* sc = sharedPbChorale().score;
     ASSERT_TRUE(sc);
-    const joint::NotationRecordResult rec = joint::produceNotationRecord(sc, "pb_chorale");
+    const joint::NotationRecordResult& rec = sharedPbChorale().rec;
     ASSERT_TRUE(rec.ok) << rec.error;
     ASSERT_GE(rec.record.segments.size(), 3u);
 
@@ -232,8 +255,6 @@ TEST(SectionRecordAdapterTests, WindowSelectsOverlappingSegmentsUnclipped)
     // window bounds recorded on the section
     EXPECT_EQ(sec.startTick, fromTick);
     EXPECT_EQ(sec.endTick, toTick);
-
-    delete sc;
 }
 
 // ── (3) the guards: a null score or a degenerate window returns an empty section ──────────────────────
@@ -246,17 +267,15 @@ TEST(SectionRecordAdapterTests, NullScoreAndDegenerateWindowReturnEmpty)
     EXPECT_TRUE(nullSec.keyAreas.empty());
 
     // to <= from — empty, even with a valid score
-    MasterScore* sc = ScoreRW::readScore(u"data/pb_chorale.mscx");
+    const MasterScore* sc = sharedPbChorale().score;
     ASSERT_TRUE(sc);
-    const joint::NotationRecordResult rec = joint::produceNotationRecord(sc, "pb_chorale");
+    const joint::NotationRecordResult& rec = sharedPbChorale().rec;
     ASSERT_TRUE(rec.ok) << rec.error;
 
     const an::AnalyzedSection degen = an::analyzeSectionFromRecord(
         sc, Fraction::fromTicks(960), Fraction::fromTicks(960), {}, rec.record);
     EXPECT_TRUE(degen.regions.empty());
     EXPECT_TRUE(degen.keyAreas.empty());
-
-    delete sc;
 }
 
 // ── (4) the DISPLAY chord-symbol carriage (P-strings Task 1) ──────────────────────────────────────
