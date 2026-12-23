@@ -29,6 +29,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/notationinteraction_harmony_pinning_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_record_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_recordcache_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_skipdecode_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_producecount_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_splitcapture_tests.cpp

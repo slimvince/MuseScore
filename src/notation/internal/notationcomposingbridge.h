@@ -90,7 +90,8 @@ struct NoteHarmonicContext {
 
 /// Computes the harmonic annotation string appended to the status bar when a
 /// note is selected.  Returns "[Key] Sym [Roman] (score) | ..." or "" if no
-/// analysis is possible.
+/// analysis is possible.  When the display preferences show neither the key nor
+/// any chord line, returns "" without analyzing (no whole-score decode; OI-387).
 std::string harmonicAnnotation(const mu::engraving::Note* note);
 
 /// Extract pitch context from a note and run harmonic analysis, preferring the

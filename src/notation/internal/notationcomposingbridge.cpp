@@ -953,6 +953,23 @@ std::string harmonicAnnotation(const Note* note)
         return "";
     }
 
+    // What the status bar shows, read BEFORE the decode (OI-387, remedy 2: skip the decode when nothing is
+    // shown). The key is shown only with showKeyModeInStatusBar; a chord line only for a format that is both
+    // analyzed and shown, and only when at least one alternative may be shown (the loop below stops at
+    // maxShown). With neither, every branch below returns "" whatever the reading is, so the whole-score
+    // decode is skipped and "" returned. In every other case the code below runs as before: the decode reads
+    // no preference and changes none, so reading these values ahead of it changes no answer.
+    const bool wantKey = prefs->showKeyModeInStatusBar();
+    const bool wantSym = prefs->analyzeForChordSymbols() && prefs->showChordSymbolsInStatusBar();
+    // Keep function labels paired with the shown chord analysis even when the key guess is tentative.
+    const bool wantRoman = prefs->analyzeForChordFunction() && prefs->showRomanNumeralsInStatusBar();
+    const bool wantNashville = prefs->analyzeForChordFunction() && prefs->showNashvilleNumbersInStatusBar();
+    const int maxShown = prefs->analysisAlternatives();
+    const bool wantChordLine = maxShown > 0 && (wantSym || wantRoman || wantNashville);
+    if (!wantKey && !wantChordLine) {
+        return "";
+    }
+
     const NoteHarmonicContext context = analyzeNoteHarmonicContextDetails(note);
     const int keyFifths = context.keyFifths;
     const auto keyMode = context.keyMode;
@@ -960,7 +977,7 @@ std::string harmonicAnnotation(const Note* note)
 
     // Key/mode string (optional)
     std::string keyStr;
-    if (prefs->showKeyModeInStatusBar()) {
+    if (wantKey) {
         using mu::composing::analysis::keyModeTonicName;
         using mu::composing::analysis::keyModeSuffix;
         keyStr = std::string(keyModeTonicName(keyFifths, keyMode)) + " " + keyModeSuffix(keyMode);
@@ -979,15 +996,9 @@ std::string harmonicAnnotation(const Note* note)
     // [0] is the top-ranked candidate.  Trust the analyzer's ranking.
     // (Phase 3c-impl deleted the legacy prepend pattern; see docs/divergence_d_recon.md.)
 
-    // Determine which display formats are active
-    const bool wantSym = prefs->analyzeForChordSymbols() && prefs->showChordSymbolsInStatusBar();
-    // Keep function labels paired with the shown chord analysis even when the key guess is tentative.
-    const bool wantRoman = prefs->analyzeForChordFunction() && prefs->showRomanNumeralsInStatusBar();
-    const bool wantNashville = prefs->analyzeForChordFunction() && prefs->showNashvilleNumbersInStatusBar();
-
+    // The active display formats (wantSym, wantRoman, wantNashville) and maxShown are read above.
     const mu::composing::analysis::ChordSymbolFormatter::Options fmtOpts{ scoreNoteSpelling(note->score()) };
     int shown = 0;
-    const int maxShown = prefs->analysisAlternatives();
     std::string candidates;
     std::set<std::string> seenKeys;
 
