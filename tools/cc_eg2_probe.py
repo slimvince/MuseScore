@@ -53,6 +53,7 @@ import compare_analyses as cmp        # noqa: E402
 import compare_rn as crn              # noqa: E402
 import characterise_bir_false as cbf  # noqa: E402
 import dcml_parser as dcml            # noqa: E402
+import run_bach_preset as rbp         # noqa: E402  (the arm values' one home, OI-409)
 import a8_rebaseline_measure as a8    # noqa: E402  (cell_class + the symmetric tests; merge_runs)
 
 WIR_DIR = _ROOT / "tools" / "dcml" / "when_in_rome"
@@ -433,8 +434,8 @@ def main():
                     help="Grade both arms on EXACTLY the ours∩ours∩DCML intersection so "
                          "scored coverage is byte-exactly equal (the airtight Task-1.5 mode). "
                          "Uses the --anchor arm's DCML spans as the common anchoring.")
-    arm_choices = [cbf.ARM_JOINT, cbf.ARM_LEGACY, "any"]
-    ap.add_argument("--legacy-expect-arm", default=cbf.ARM_LEGACY, choices=arm_choices,
+    arm_choices = [rbp.ARM_JOINT, rbp.ARM_LEGACY, "any"]
+    ap.add_argument("--legacy-expect-arm", default=rbp.ARM_LEGACY, choices=arm_choices,
                     help="the inference arm the legacy directory's manifest must record "
                          "(default: %(default)s; OI-307)")
     ap.add_argument("--rebuilt-expect-arm", default="any", choices=arm_choices,

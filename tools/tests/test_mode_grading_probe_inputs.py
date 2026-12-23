@@ -30,6 +30,7 @@ sys.path.insert(0, str(_TOOLS_DIR))
 import characterise_bir_false as cbf          # noqa: E402
 import compare_rn as crn                      # noqa: E402
 import mode_grading_adjudication_probe as mgp  # noqa: E402
+import run_bach_preset as rbp                 # noqa: E402  (the manifest's name's one home, OI-409)
 
 
 def _manifest(arm):
@@ -46,7 +47,7 @@ class TheCorpusArmIsDemanded(unittest.TestCase):
         (self.root / "baroque").mkdir()
 
     def _write(self, arm):
-        p = self.root / "baroque" / cbf.MANIFEST_NAME
+        p = self.root / "baroque" / rbp.MANIFEST_NAME
         p.write_text(json.dumps(_manifest(arm)), encoding="utf-8")
         return p
 

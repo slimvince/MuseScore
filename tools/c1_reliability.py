@@ -60,6 +60,7 @@ import compare_rn as crn                 # noqa: E402
 import dcml_parser as dcml               # noqa: E402
 import compare_l6_oracle as l6           # noqa: E402
 import characterise_bir_false as cbf     # noqa: E402  (validate_corpus_dir — OI-129 anti-contamination guard)
+import run_bach_preset as rbp            # noqa: E402  (the arm values' one home, OI-409)
 
 PRESETS = ["baroque", "jazz", "default"]
 
@@ -481,7 +482,7 @@ def main():
         # analysis's, the joint arm's: a corpus of the other arm is refused (OI-307). The key-margin
         # dump is the legacy arm's by construction (batch_analyze --dump-region-keymargin runs
         # analyzeScore), so ROW 1 still joins two arms by start tick (F-7.6-2, held for its producer).
-        cbf.validate_corpus_dir(_ROOT / "tools" / "corpus" / preset, expect_arm=cbf.ARM_JOINT)
+        cbf.validate_corpus_dir(_ROOT / "tools" / "corpus" / preset, expect_arm=rbp.ARM_JOINT)
         pr = {}
         counts = Counter()
         # L3

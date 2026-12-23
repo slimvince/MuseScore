@@ -45,6 +45,7 @@ sys.path.insert(0, str(_ROOT / "tools"))
 
 import c1_reliability as c1        # noqa: E402  (reuse cell-join primitives + squash + PRESETS)
 import characterise_bir_false as cbf  # noqa: E402  (validate_corpus_dir — OI-129 anti-contamination guard)
+import run_bach_preset as rbp         # noqa: E402  (the arm values' one home, OI-409)
 import stage5_fit_driver as drv    # noqa: E402  (the Stage-5 run stamp and file fingerprints, #16)
 
 CARRIERS = ["baroque", "default"]  # idiom-#2 carriers; Jazz excluded (A-7)
@@ -393,7 +394,7 @@ def main():
         # analysisPath are checked by c1_reliability.load_dump.) The corpus is the analysis's, the
         # joint arm's: a corpus of the other arm is refused (OI-307). The key-margin dump is the
         # legacy arm's by construction (F-7.6-2, held for its producer).
-        cbf.validate_corpus_dir(_ROOT / "tools" / "corpus" / carrier, expect_arm=cbf.ARM_JOINT)
+        cbf.validate_corpus_dir(_ROOT / "tools" / "corpus" / carrier, expect_arm=rbp.ARM_JOINT)
         km_dir = Path(args.km_root) / f"km_{carrier}"
         fs_dir = Path(args.fs_root) / f"fs_{carrier}"
         prov = fit_provenance(carrier, km_dir, fs_dir)

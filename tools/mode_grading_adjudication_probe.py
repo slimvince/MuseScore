@@ -79,10 +79,9 @@ sys.path.insert(0, str(_ROOT / "tools"))
 import compare_rn as crn                 # noqa: E402  (the shared graded substrate — reused verbatim)
 import compare_analyses as cmp           # noqa: E402
 import dcml_parser as dcml               # noqa: E402
-import characterise_bir_false as cbf     # noqa: E402
 from characterise_bir_false import validate_corpus_dir  # noqa: E402
 import a8_rebaseline_measure as a8       # noqa: E402  (EXPECT_ARM_DEFAULT: the arm a8 measures)
-import run_bach_preset as rbp            # noqa: E402  (_get_git_hash: the reports' instrument commit)
+import run_bach_preset as rbp            # noqa: E402  (_get_git_hash; the manifest's names' one home, OI-409)
 
 WIR_DIR = _ROOT / "tools" / "dcml" / "when_in_rome"
 CORPUS_ROOT = _ROOT / "tools" / "corpus"
@@ -204,7 +203,7 @@ def corpus_stamp(corpus_dir: Path, manifest: dict) -> dict:
     """What pins one preset's graded outputs (#16): the corpus is ignored by git, so its manifest
     is the record — its git_hash, its own sha256 (over the per-output fingerprints it lists), the
     arm it records and the batch_analyze it names."""
-    mpath = Path(corpus_dir) / cbf.MANIFEST_NAME
+    mpath = Path(corpus_dir) / rbp.MANIFEST_NAME
     return {"corpus_dir": str(corpus_dir),
             "manifest_sha256": hashlib.sha256(mpath.read_bytes()).hexdigest(),
             "manifest_git_hash": manifest.get("git_hash"),
@@ -365,7 +364,7 @@ def main():
                          "tools/reports/mode_grading_adjudication_probe.json explicitly to "
                          "overwrite the committed OI-132 ruling evidence)")
     ap.add_argument("--expect-arm", default=a8.EXPECT_ARM_DEFAULT,
-                    choices=[cbf.ARM_JOINT, cbf.ARM_LEGACY, "any"],
+                    choices=[rbp.ARM_JOINT, rbp.ARM_LEGACY, "any"],
                     help="the inference arm each corpus must record (default: the arm a8 "
                          "measures, %(default)s; OI-307)")
     args = ap.parse_args()

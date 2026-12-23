@@ -76,7 +76,7 @@ GATE_PRESETS = ["baroque", "jazz", "default"]
 
 # The arm every CLAUDE.md gate block (A) baseline was measured on (the OI-178 adoption,
 # user-ratified 2026-07-26).
-GATE_ARM = cbf.ARM_JOINT
+GATE_ARM = rbp.ARM_JOINT
 
 BACKSTAMP_OUT = os.path.join(HERE, "corpus_arm_backstamp.json")
 ESTABLISH_OUT = os.path.join(HERE, "corpus_arm_establishment.json")
@@ -123,7 +123,7 @@ def observe_dir(corpus_dir: str) -> dict:
 
 
 def read_manifest(corpus_dir: str) -> dict | None:
-    path = os.path.join(corpus_dir, cbf.MANIFEST_NAME)
+    path = os.path.join(corpus_dir, rbp.MANIFEST_NAME)
     if not os.path.exists(path):
         return None
     try:
@@ -138,7 +138,7 @@ def corpus_dirs() -> list[str]:
     if not os.path.isdir(CORPUS_ROOT):
         return []
     found = [d for d in sorted(os.listdir(CORPUS_ROOT))
-             if os.path.exists(os.path.join(CORPUS_ROOT, d, cbf.MANIFEST_NAME))]
+             if os.path.exists(os.path.join(CORPUS_ROOT, d, rbp.MANIFEST_NAME))]
     gate = [d for d in GATE_PRESETS if d in found]
     return gate + [d for d in found if d not in gate]
 
@@ -256,7 +256,7 @@ def backstamp_one(name: str) -> dict:
         "arm_before": manifest.get("inference_arm"),
     })
 
-    if obs["observed_arm"] not in (cbf.ARM_JOINT, cbf.ARM_LEGACY):
+    if obs["observed_arm"] not in (rbp.ARM_JOINT, rbp.ARM_LEGACY):
         rec["outcome"] = "NOT ESTABLISHED"
         rec["why"] = (f"the files do not settle it (observed {obs['observed_arm']}). Left "
                       f"ARM-UNKNOWN rather than guessed, and NOT regenerated to find out -- "
@@ -293,7 +293,7 @@ def backstamp_one(name: str) -> dict:
                             "files say about themselves; the corroboration is why that reading "
                             "is unsurprising, not why it is believed.",
     }
-    path = os.path.join(corpus_dir, cbf.MANIFEST_NAME)
+    path = os.path.join(corpus_dir, rbp.MANIFEST_NAME)
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(json.dumps(manifest, indent=2, sort_keys=True))
     rec["outcome"] = "ESTABLISHED"
@@ -365,7 +365,7 @@ def _build_corpus(dirpath: str, bodies: dict, requested_arm=None, schema=None) -
                   "inference_arm_observed", "joint_inference_dir", "analysis_path_values"):
             manifest.pop(k, None)
         manifest["schema"] = schema
-        with open(os.path.join(dirpath, cbf.MANIFEST_NAME), "w", encoding="utf-8") as fh:
+        with open(os.path.join(dirpath, rbp.MANIFEST_NAME), "w", encoding="utf-8") as fh:
             json.dump(manifest, fh, indent=2, sort_keys=True)
     return manifest
 
@@ -419,28 +419,28 @@ def establish() -> dict:
         tampered_dir = os.path.join(tmp, "tampered")
 
         m_joint = _build_corpus(joint_dir, {"a": _JOINT_BODY, "b": _JOINT_BODY},
-                                requested_arm=cbf.ARM_JOINT)
+                                requested_arm=rbp.ARM_JOINT)
         m_legacy = _build_corpus(legacy_dir, {"a": _LEGACY_BODY, "b": _LEGACY_BODY},
-                                 requested_arm=cbf.ARM_LEGACY)
+                                 requested_arm=rbp.ARM_LEGACY)
         m_old = _build_corpus(old_dir, {"a": _NO_PATH_BODY}, schema=1)
         m_mixed = _build_corpus(mixed_dir, {"a": _JOINT_BODY, "b": _LEGACY_BODY},
-                                requested_arm=cbf.ARM_JOINT)
+                                requested_arm=rbp.ARM_JOINT)
         m_lied = _build_corpus(lied_dir, {"a": _LEGACY_BODY},
-                               requested_arm=cbf.ARM_JOINT)
+                               requested_arm=rbp.ARM_JOINT)
 
         # The pre-existing guard, unchanged: a file overwritten after the manifest was
         # written must still be caught as CONTAMINATION.
         _build_corpus(tampered_dir, {"a": _JOINT_BODY, "b": _JOINT_BODY},
-                      requested_arm=cbf.ARM_JOINT)
+                      requested_arm=rbp.ARM_JOINT)
         with open(os.path.join(tampered_dir, "a.ours.json"), "wb") as fh:
             fh.write(_JOINT_BODY + b"\n")
 
-        right = _validate(joint_dir, expect_arm=cbf.ARM_JOINT)
-        wrong = _validate(legacy_dir, expect_arm=cbf.ARM_JOINT)
+        right = _validate(joint_dir, expect_arm=rbp.ARM_JOINT)
+        wrong = _validate(legacy_dir, expect_arm=rbp.ARM_JOINT)
         no_demand = _validate(legacy_dir, expect_arm=None)
-        old = _validate(old_dir, expect_arm=cbf.ARM_JOINT)
-        mixed = _validate(mixed_dir, expect_arm=cbf.ARM_JOINT)
-        tampered = _validate(tampered_dir, expect_arm=cbf.ARM_JOINT)
+        old = _validate(old_dir, expect_arm=rbp.ARM_JOINT)
+        mixed = _validate(mixed_dir, expect_arm=rbp.ARM_JOINT)
+        tampered = _validate(tampered_dir, expect_arm=rbp.ARM_JOINT)
 
         probes = {
             "1_the_stamp_reads_the_arm_off_the_files": {
@@ -454,8 +454,8 @@ def establish() -> dict:
                              "legacy_dir_arm": m_legacy["inference_arm"],
                              "legacy_dir_source": m_legacy["inference_arm_source"]},
                 "verdict": "READS THE OBJECT" if (
-                    m_joint["inference_arm"] == cbf.ARM_JOINT
-                    and m_legacy["inference_arm"] == cbf.ARM_LEGACY
+                    m_joint["inference_arm"] == rbp.ARM_JOINT
+                    and m_legacy["inference_arm"] == rbp.ARM_LEGACY
                     and "produced" in m_joint["inference_arm_source"]) else "DOES NOT",
             },
             "2_a_wrong_arm_corpus_is_REFUSED": {
@@ -511,7 +511,7 @@ def establish() -> dict:
                                     "reported as mixed rather than resolved by majority.",
                 "expected": "recorded arm 'mixed', and refused.",
                 "observed": {"recorded_arm": m_mixed["inference_arm"], "validate": mixed},
-                "verdict": "DETECTED" if (m_mixed["inference_arm"] == cbf.ARM_MIXED
+                "verdict": "DETECTED" if (m_mixed["inference_arm"] == rbp.ARM_MIXED
                                           and mixed["refused"]) else "NOT DETECTED",
             },
             "7_a_disagreement_between_flag_and_output_is_VISIBLE": {
@@ -524,9 +524,9 @@ def establish() -> dict:
                 "observed": {"requested": m_lied["inference_arm_requested"],
                              "observed": m_lied["inference_arm_observed"],
                              "arm_of_record": m_lied["inference_arm"]},
-                "verdict": "VISIBLE" if (m_lied["inference_arm_requested"] == cbf.ARM_JOINT
-                                         and m_lied["inference_arm_observed"] == cbf.ARM_LEGACY
-                                         and m_lied["inference_arm"] == cbf.ARM_LEGACY)
+                "verdict": "VISIBLE" if (m_lied["inference_arm_requested"] == rbp.ARM_JOINT
+                                         and m_lied["inference_arm_observed"] == rbp.ARM_LEGACY
+                                         and m_lied["inference_arm"] == rbp.ARM_LEGACY)
                            else "HIDDEN",
             },
             "8_the_checks_that_existed_before_still_fire": {

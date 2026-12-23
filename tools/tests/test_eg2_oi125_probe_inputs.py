@@ -35,6 +35,7 @@ sys.path.insert(0, str(_TOOLS_DIR))
 
 import characterise_bir_false as cbf          # noqa: E402
 import cc_eg2_probe as eg2                     # noqa: E402
+import run_bach_preset as rbp                  # noqa: E402  (the manifest's name's one home, OI-409)
 import cc_oi125_extrapolation_probe as oi125   # noqa: E402
 
 
@@ -49,7 +50,7 @@ def _corpus(folder: Path, arm: str, files: dict) -> Path:
     manifest = {"schema": 2, "preset": "Baroque", "git_hash": "h", "complete": True,
                 "expected_count": len(files), "ours_count": len(files),
                 "inference_arm": arm, "scores": scores}
-    (folder / cbf.MANIFEST_NAME).write_text(json.dumps(manifest), encoding="utf-8")
+    (folder / rbp.MANIFEST_NAME).write_text(json.dumps(manifest), encoding="utf-8")
     return folder
 
 

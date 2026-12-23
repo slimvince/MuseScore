@@ -70,6 +70,7 @@ import compare_analyses as cmp        # noqa: E402
 import compare_rn as crn              # noqa: E402
 import characterise_bir_false as cbf  # noqa: E402
 import dcml_parser as dcml            # noqa: E402
+import run_bach_preset as rbp         # noqa: E402  (the arm values' one home, OI-409)
 
 WIR_DIR = _ROOT / "tools" / "dcml" / "when_in_rome"
 
@@ -87,7 +88,7 @@ PRESETS = ["baroque", "jazz", "default"]
 # from the other pipeline. `--expect-arm legacy|any` states a different intent explicitly;
 # a corpus whose manifest predates the field reports ARM-UNKNOWN and is not refused (the
 # declared transition in characterise_bir_false).
-EXPECT_ARM_DEFAULT = cbf.ARM_JOINT
+EXPECT_ARM_DEFAULT = rbp.ARM_JOINT
 
 RN_CATEGORIES = crn.RN_CATEGORIES  # (exact, partial, key_disagree, quality_disagree, root_err)
 
@@ -705,7 +706,7 @@ def main():
                          "objective to exactly those scores (the fitting/held-out split). "
                          "Default: all scores (byte-identical to the historical run).")
     ap.add_argument("--expect-arm", default=EXPECT_ARM_DEFAULT,
-                    choices=[cbf.ARM_JOINT, cbf.ARM_LEGACY, "any"],
+                    choices=[rbp.ARM_JOINT, rbp.ARM_LEGACY, "any"],
                     help="OI-307: the inference arm this measurement is about. Default "
                          "'joint' — the arm every gate block (A) baseline was measured on. "
                          "A corpus recorded as the other arm is REFUSED; one whose manifest "

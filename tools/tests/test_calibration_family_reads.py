@@ -142,7 +142,7 @@ class CorpusGuardDemandsTheJointArm(unittest.TestCase):
             c1.main()
         self.assertEqual(val.call_count, len(c1.PRESETS))
         for call in val.call_args_list:
-            self.assertEqual(call.kwargs.get("expect_arm"), c1.cbf.ARM_JOINT)
+            self.assertEqual(call.kwargs.get("expect_arm"), c1.rbp.ARM_JOINT)
 
     def test_calibration_fit(self):
         with tempfile.TemporaryDirectory() as d:
@@ -155,7 +155,7 @@ class CorpusGuardDemandsTheJointArm(unittest.TestCase):
                 cf.main()
         self.assertEqual(val.call_count, len(cf.CARRIERS))
         for call in val.call_args_list:
-            self.assertEqual(call.kwargs.get("expect_arm"), cf.cbf.ARM_JOINT)
+            self.assertEqual(call.kwargs.get("expect_arm"), cf.rbp.ARM_JOINT)
 
 
 class Provenance(unittest.TestCase):
