@@ -130,6 +130,7 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, 
 #include "composing/analysis/joint/jointfactadapter.h"      // Task C fact adapter: --joint-adapter-facts / --joint-decode-from-adapter
 #include "composing/analysis/joint/jointweights.h"          // the identity + selected weight vectors
 #include "composing/analysis/joint/jointrender.h"           // §3.2/§5.6 presentation derivations (single-sourced)
+#include "composing/analysis/joint/jointnotationproducer.h" // --joint-probe-key-menu: the joint arm's key axis (§3.3)
 #include "global/serialization/json.h"                      // --joint-decode-corpus: parse the decode-parity reference
 #include "global/types/bytearray.h"
 #include "notation/internal/notationanalysisinternal.h"
@@ -2329,6 +2330,14 @@ static void printHelp(const std::string& prog)
         << "            pedal flags, and the argmax carry roots. Measures whether re-deciding the\n"
         << "            chord under alternative keys improves root-correctness (the joint-step\n"
         << "            go/no-go). Standard corpus byte-identical by construction. Default OFF.\n"
+        << "  --joint-probe-key-menu\n"
+        << "            (read-only DIAGNOSTIC — only with --dump-joint-probe; an error without it)\n"
+        << "            Append \"jointKeyMenu\": the JOINT arm's key menu, from the notation record\n"
+        << "            of the one producer (the decode --joint-inference renders): per joint\n"
+        << "            segment its ticks, its committed key, and the §3.3 group (i) key axis in\n"
+        << "            full (every scoreable key's label and score; 'committed' indexes the\n"
+        << "            committed key). The probe's regions and carried keys stay the legacy\n"
+        << "            region path's. Default OFF (the joint-probe dump unchanged).\n"
         << "  --dump-l6\n"
         << "            (L6, read-only DIAGNOSTIC) Run --dump-fullspine AND append an additive\n"
         << "            \"l6\" object: the dormant Layer-6 grouping structure assembled from the\n"
@@ -4105,13 +4114,32 @@ static std::string runJointProbe(
     const analysis::KeyModeAnalyzerPreferences& keyPrefs,
     const analysis::ChordAnalyzerPreferences& chordPrefs,
     const analysis::chordslice::ChordSliceDecoderPreferences& decoderPrefs,
-    const std::set<size_t>& excludeStaves)
+    const std::set<size_t>& excludeStaves,
+    bool emitJointKeyMenu = false)
 {
     namespace cs = mu::composing::analysis::chordslice;
     namespace cra = mu::composing::analysis::region;
+    namespace joint = mu::composing::analysis::joint;
     using mu::composing::analysis::notemodel::NoteModel;
     using mu::composing::analysis::slicing::Slice;
     using mu::composing::analysis::HarmonicRegion;
+
+    // ── --joint-probe-key-menu (audit H-7.8-20): the JOINT arm's key menu ──
+    // The regions and their carried keys below are the legacy region path's (analyzeRegions),
+    // while the corpus a reader joins them to is the joint arm's. The joint arm carries no
+    // per-region key alternatives (keyAlternatives is one of the record's deliberately excluded
+    // fields, jointnotationrecord.h §3.6); its established key-uncertainty surface is the §3.3
+    // group (i) key axis: the committed chord class re-scored under every scoreable key. It is
+    // taken from the notation record of the one producer (produceNotationRecord: the fact adapter,
+    // the embedded tables and selected weights, decodePiece at seg_cap 4, the decode
+    // --joint-inference renders), with the same empty staff exclusion --joint-inference uses. It
+    // is produced FIRST, before the legacy path runs: the producer reads the score through a
+    // const pointer, while whether analyzeRegions changes the score it is given is not
+    // established, so this order keeps the menu the joint arm's own.
+    std::optional<joint::NotationRecordResult> jointRecord;
+    if (emitJointKeyMenu) {
+        jointRecord = joint::produceNotationRecord(score, stem);
+    }
 
     // ── L1 + L2 for the decoder (the pure re-decode substrate; same as fullspine) ──
     const NoteModel model = NoteModel::build(score);
@@ -4260,7 +4288,47 @@ static std::string runJointProbe(
         os << "      }\n";
         os << "    }";
     }
-    os << (regions.empty() ? "]" : "\n  ]") << "\n}\n";
+    os << (regions.empty() ? "]" : "\n  ]");
+    if (jointRecord) {
+        // Per joint segment: its ticks, its committed key, and the key axis in full (every
+        // scoreable key's label and weighted content score, lock-step; `committed` indexes the
+        // committed key). A record the producer could not make is published as ok false with
+        // its error and no segment.
+        os << ",\n  \"jointKeyMenu\": { \"ok\": " << (jointRecord->ok ? "true" : "false");
+        if (!jointRecord->ok) {
+            os << ", \"error\": \"" << jsonEscape(jointRecord->error) << "\"";
+        }
+        os << ", \"segments\": [";
+        if (jointRecord->ok) {
+            const joint::NotationRecord& rec = jointRecord->record;
+            for (size_t si = 0; si < rec.segments.size(); ++si) {
+                const joint::RecordSegment& seg = rec.segments[si];
+                os << (si ? ",\n    " : "\n    ")
+                   << "{ \"startTick\": " << seg.startTick << ", \"endTick\": " << seg.endTick
+                   << ", \"key\": \"" << jsonEscape(seg.key) << "\""
+                   << ", \"tonicPc\": " << seg.tonicPc
+                   << ", \"isMajor\": " << (seg.isMajor ? "true" : "false");
+                if (si < rec.slices.size()) {
+                    const joint::PosteriorAxis& axis = rec.slices[si].keyAxis;
+                    os << ", \"keys\": [";
+                    for (size_t k = 0; k < axis.labels.size(); ++k) {
+                        os << (k ? ", " : "") << "\"" << jsonEscape(axis.labels[k]) << "\"";
+                    }
+                    os << "], \"scores\": [";
+                    for (size_t k = 0; k < axis.scores.size(); ++k) {
+                        os << (k ? ", " : "") << fmtDouble(axis.scores[k], 17);
+                    }
+                    os << "], \"committed\": " << axis.committed;
+                } else {
+                    os << ", \"keys\": [], \"scores\": [], \"committed\": -1";
+                }
+                os << " }";
+            }
+            os << (rec.segments.empty() ? "" : "\n  ");
+        }
+        os << "] }";
+    }
+    os << "\n}\n";
     return os.str();
 }
 
@@ -5575,6 +5643,9 @@ int main(int argc, char* argv[])
     // --dump-manifest: open each dump with a "dumpManifest" object (dumpManifestJson; H-7.18-9,
     // H-7.7-17). Default OFF = every dump unchanged.
     bool dumpManifest = false;
+    // --joint-probe-key-menu (only with --dump-joint-probe): append the joint arm's key menu
+    // (runJointProbe; H-7.8-20). Default OFF = the joint-probe dump unchanged.
+    bool jointProbeKeyMenu = false;
 
     for (int i = 1; i < args.size(); ++i) {
         const QString a = args.at(i);
@@ -5642,6 +5713,8 @@ int main(int argc, char* argv[])
             fullSpineFireTrace = true;
         } else if (a == "--dump-manifest") {
             dumpManifest = true;
+        } else if (a == "--joint-probe-key-menu") {
+            jointProbeKeyMenu = true;
         } else if (a == "--dump-regions") {
             if (i + 1 >= args.size()) {
                 std::cerr << "ERROR: --dump-regions requires a mode argument\n";
@@ -5890,6 +5963,10 @@ int main(int argc, char* argv[])
     // The two flags that only add to a dump are refused without it, rather than dropped unseen.
     if (fullSpineFireTrace && !dumpFullSpine) {
         std::cerr << "ERROR: --fullspine-fire-trace adds to the --dump-fullspine dump; give --dump-fullspine\n";
+        return 1;
+    }
+    if (jointProbeKeyMenu && !dumpJointProbe) {
+        std::cerr << "ERROR: --joint-probe-key-menu adds to the --dump-joint-probe dump; give --dump-joint-probe\n";
         return 1;
     }
     if (dumpManifest) {
@@ -6301,7 +6378,8 @@ int main(int argc, char* argv[])
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string report = stampedDump(
-            runJointProbe(score, stem, presetName, keyPrefs, chordPrefs, chordDecoderPrefs, excludeStaves),
+            runJointProbe(score, stem, presetName, keyPrefs, chordPrefs, chordDecoderPrefs, excludeStaves,
+                          jointProbeKeyMenu),
             "--dump-joint-probe", nullptr);
         if (report.empty()) {
             delete score;

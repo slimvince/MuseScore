@@ -21,6 +21,9 @@ written into a temporary folder; the repository is only read (a Bach chorale fro
    flag, preset, analysisPath, fine-grain override state, the override file's sha256 and the
    arguments; the rest of the dump is unchanged; the flag, and --fullspine-fire-trace, are refused
    where they would be dropped unseen.
+5. --joint-probe-key-menu (audit H-7.8-20): the joint-probe dump gains only "jointKeyMenu", whose
+   segments are the --joint-inference output's regions (ticks and key) and whose key axis holds the
+   committed key at its committed index; the flag is refused without --dump-joint-probe.
 """
 
 from __future__ import annotations
@@ -289,12 +292,45 @@ def check_dump_manifest(batch_analyze: Path, tmp: Path, score: Path) -> None:
             raise AssertionError(f"{label}: exit {completed.returncode}, expected 1")
 
 
+def check_joint_key_menu(batch_analyze: Path, tmp: Path, score: Path) -> None:
+    """H-7.8-20: the joint arm's key menu beside the legacy probe, from the joint arm's own decode."""
+    plain, menu_out, joint_out = tmp / "jk_plain.json", tmp / "jk_menu.json", tmp / "jk_joint.json"
+    run(batch_analyze, [score, plain, "--preset", PRESET, "--dump-joint-probe"])
+    run(batch_analyze, [score, menu_out, "--preset", PRESET, "--dump-joint-probe", "--joint-probe-key-menu"])
+    # The <artifact-dir> argument triggers the joint arm; its fitted values are compiled in.
+    run(batch_analyze, [score, joint_out, "--preset", PRESET, "--joint-inference",
+                        score.parent.parent / "joint_estimator"])
+    menu = load(menu_out)
+    if without(menu, ("jointKeyMenu",)) != load(plain):
+        raise AssertionError("--joint-probe-key-menu must add only the jointKeyMenu object")
+    jk = menu["jointKeyMenu"]
+    if jk.get("ok") is not True or not jk.get("segments"):
+        raise AssertionError(f"jointKeyMenu not ok or empty: {jk.get('ok')!r}, {jk.get('error')!r}")
+    segs = [(s["startTick"], s["endTick"], s["key"]) for s in jk["segments"]]
+    joint_regions = [(r["startTick"], r["endTick"], r["key"]) for r in load(joint_out)["regions"]]
+    if segs != joint_regions:
+        raise AssertionError(f"the menu's segments are not the --joint-inference regions: "
+                             f"{len(segs)} vs {len(joint_regions)}; first difference "
+                             f"{next(((a, b) for a, b in zip(segs, joint_regions) if a != b), None)}")
+    for k, s in enumerate(jk["segments"]):
+        keys, scores, committed = s["keys"], s["scores"], s["committed"]
+        if not keys or len(keys) != len(scores) or not 0 <= committed < len(keys) \
+                or keys[committed] != s["key"]:
+            raise AssertionError(f"segment {k}: key axis {keys!r} / {len(scores)} scores / committed "
+                                 f"{committed} does not hold the committed key {s['key']!r}")
+    completed = run(batch_analyze, [score, tmp / "x3.json", "--joint-probe-key-menu"], ok_codes=(0, 1))
+    if completed.returncode != 1:
+        raise AssertionError(f"--joint-probe-key-menu without --dump-joint-probe: exit "
+                             f"{completed.returncode}, expected 1")
+
+
 CHECKS = [
     check_param_defaults,
     check_theta_override,
     check_fire_trace,
     check_modulation_override_decision,
     check_dump_manifest,
+    check_joint_key_menu,
 ]
 
 
