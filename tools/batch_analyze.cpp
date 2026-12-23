@@ -2095,7 +2095,7 @@ static void printHelp(const std::string& prog)
         << "            the note model. Emits one per-stem JSON object and RETURNS before\n"
         << "            any analysis runs (the analysis pipeline is never invoked, so its\n"
         << "            output is unchanged). Exit 0 if all invariants held, 2 if any\n"
-        << "            failed. Default OFF.\n"
+        << "            failed, 1 if the output file cannot be written. Default OFF.\n"
         << "  --joint-decode-corpus <artifact-dir>\n"
         << "            (OI-180 dual-path diagnostic) Run the DORMANT joint estimator\n"
         << "            (src/composing/analysis/joint) over the committed note events under\n"
@@ -2123,7 +2123,8 @@ static void printHelp(const std::string& prog)
         << "            tools/joint_estimator) INSTEAD of the legacy analyzeScore pipeline.\n"
         << "            INTENTIONAL behavior change; batch/corpus surface only (notation\n"
         << "            stays legacy). Default OFF (default output byte-identical).\n"
-        << "            Exit 0 on a non-empty analysis; 1 on an error (nothing written);\n"
+        << "            Exit 0 on a non-empty analysis; 1 on an error (nothing written, or\n"
+        << "            an output file that could not be written whole);\n"
         << "            3 on an EMPTY analysis (the fact adapter failed, the decode is not\n"
         << "            complete, or no region was written): the output is still written,\n"
         << "            with an empty region list, and stderr carries one line\n"
@@ -5059,12 +5060,12 @@ static constexpr int kExitJointEmptyAnalysis = 3;
 
 // Drive the joint estimator over ONE loaded score and write the .ours.json (the adoption wiring).
 // Returns 0 on a non-empty analysis; 1 when the embedded artifacts do not load or the output file
-// cannot be opened (nothing written); kExitJointEmptyAnalysis (3) when the analysis is EMPTY — the
-// fact adapter failed, the decode is not complete (DecodeResult::complete false: no state reaches
-// the last event, OI-215), or no region was written. An empty analysis still writes its output
-// (the empty region list, as before) and adds one std::cerr line
-// `joint-inference: EMPTY ANALYSIS for <stem>: <reason>`, so a corpus run counts it as a failure
-// instead of a success (H-7.5-38, OI-388; it returned 0 until run 2 of the fix plan).
+// cannot be opened (nothing written) or written whole (H-7.6-23); kExitJointEmptyAnalysis (3)
+// when the analysis is EMPTY — the fact adapter failed, the decode is not complete
+// (DecodeResult::complete false: no state reaches the last event, OI-215), or no region was written.
+// An empty analysis still writes its output (the empty region list, as before) and adds one
+// std::cerr line `joint-inference: EMPTY ANALYSIS for <stem>: <reason>`, so a corpus run counts it
+// as a failure instead of a success (H-7.5-38, OI-388; it returned 0 until run 2 of the fix plan).
 static int runJointInference(mu::engraving::MasterScore* score, const std::string& stem,
                              const std::string& sourceName, const std::string& presetName,
                              const muse::io::path_t& outputPath)
@@ -5117,9 +5118,15 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
                       << outputPath.toQString().toUtf8().toStdString() << "\n";
             return 1;
         }
-        outFile.write(json.data(), static_cast<qint64>(json.size()));
-        outFile.flush();
+        const qint64 nWritten = outFile.write(json.data(), static_cast<qint64>(json.size()));
+        const bool flushed = outFile.flush();
         outFile.close();
+        if (nWritten != static_cast<qint64>(json.size()) || !flushed) {
+            // A write that fails is an error, as an open that fails is (H-7.6-23).
+            std::cerr << "joint-inference: cannot write output file: "
+                      << outputPath.toQString().toUtf8().toStdString() << "\n";
+            return 1;
+        }
     }
 
     // The empty-analysis check (H-7.5-38, OI-388): the first reason that holds is reported.
@@ -5138,6 +5145,30 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
         return kExitJointEmptyAnalysis;
     }
     return 0;
+}
+
+// Write one diagnostic report to <outputPath> (std::ios::binary, the diagnostic writers'
+// discipline: see LINE-ENDING DISCIPLINE at the standard writer in main), or to stdout when no
+// output path is given. Returns false, after one std::cerr line, when the file cannot be opened
+// or written, so the caller exits 1 instead of reporting success over a missing or partial file
+// (H-7.6-23).
+static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std::string& report)
+{
+    if (outputPath.empty()) {
+        std::cout << report;
+        return true;
+    }
+    const std::string path = outputPath.toQString().toStdString();
+    std::ofstream ofs(path, std::ios::binary);
+    if (ofs) {
+        ofs << report;
+        ofs.close();
+    }
+    if (!ofs) {
+        std::cerr << "ERROR: cannot write output file: " << path << "\n";
+        return false;
+    }
+    return true;
 }
 
 int main(int argc, char* argv[])
@@ -5718,20 +5749,16 @@ int main(int argc, char* argv[])
     // This path never reaches analyzeScore/analyzeRegions, so the analysis
     // pipeline is not invoked and its output cannot change. Emits one per-stem
     // JSON object (to outputPath if given, else stdout); exit 0 if every §2
-    // invariant held, 2 if any failed (the §5 stop signal for the driver).
+    // invariant held, 2 if any failed (the §5 stop signal for the driver); 1 if the
+    // output file cannot be written (H-7.6-23).
     if (validateSlices) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         bool ok = false;
         const std::string report = runSliceValidation(score, stem, ok);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << report;
-        } else {
-            std::cout << report;
-        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
-        return ok ? 0 : 2;
+        return written ? (ok ? 0 : 2) : 1;
     }
 
     // ── Build exclude-staves set ───────────────────────────────────────────
@@ -5771,14 +5798,9 @@ int main(int argc, char* argv[])
         if (ovInBoth) { decodeKeyPrefs.scaleScoreInBoth = *ovInBoth; }
         if (ovLeadingTone) { decodeKeyPrefs.leadingToneWeight = *ovLeadingTone; }
         const std::string report = runKeyModeDecode(score, stem, decodeKeyPrefs, keySigFifths, declaredMode, seqPrefs);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << report;
-        } else {
-            std::cout << report;
-        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
-        return 0;
+        return written ? 0 : 1;
     }
 
     // ── Layer-4 chord decode (diagnostic; returns BEFORE any analysis) ──────
@@ -5802,14 +5824,9 @@ int main(int argc, char* argv[])
         }
         const std::string report = runChordDecode(score, stem, chordPrefs, keySigFifths, keyMode,
                                                    chordDecoderPrefs, excludeStaves);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << report;
-        } else {
-            std::cout << report;
-        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
-        return 0;
+        return written ? 0 : 1;
     }
 
     // ── Layer-3 reach-back A/B (diagnostic; returns BEFORE the corpus path) ──
@@ -5820,14 +5837,9 @@ int main(int argc, char* argv[])
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string report = runReachBackAB(score, stem, chordPrefs, keyPrefs, excludeStaves);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << report;
-        } else {
-            std::cout << report;
-        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
-        return 0;
+        return written ? 0 : 1;
     }
 
     // ── Axis 2 (voice leading) — the dormant VL-A/B/C dump (--dump-vl) ──
@@ -5838,14 +5850,9 @@ int main(int argc, char* argv[])
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string report = runVlDump(score, stem, excludeStaves);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << report;
-        } else {
-            std::cout << report;
-        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
-        return 0;
+        return written ? 0 : 1;
     }
 
     // ── E0 — the dormant FULL-SPINE measurement (--dump-fullspine) ──
@@ -5860,14 +5867,9 @@ int main(int argc, char* argv[])
         const std::string report = runFullSpine(score, stem, presetName, keyPrefs, chordPrefs,
                                                  chordDecoderPrefs, excludeStaves, sectionLevel, dumpL6,
                                                  dumpProgressions, fullSpineNoOverride);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << report;
-        } else {
-            std::cout << report;
-        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
-        return 0;
+        return written ? 0 : 1;
     }
 
     // ── C1 reliability — the L3 sequence-margin export (--dump-region-keymargin) ──
@@ -5882,14 +5884,9 @@ int main(int argc, char* argv[])
             analyzeScore(score, excludeStaves, keyPrefs, chordPrefs, /*sectionLevel=*/false);
         std::ostringstream km;
         writeRegionKeyMarginJson(kmRegions, stem, presetName, km);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << km.str();
-        } else {
-            std::cout << km.str();
-        }
+        const bool written = writeDiagnosticReport(outputPath, km.str());
         delete score;
-        return 0;
+        return written ? 0 : 1;
     }
 
     // ── Engage arc #8 — the uncapped fan-out export (--dump-fanout) ──
@@ -5904,14 +5901,9 @@ int main(int argc, char* argv[])
             analyzeScore(score, excludeStaves, keyPrefs, chordPrefs, /*sectionLevel=*/false);
         std::ostringstream fo;
         writeFanoutJson(foRegions, stem, presetName, fo);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << fo.str();
-        } else {
-            std::cout << fo.str();
-        }
+        const bool written = writeDiagnosticReport(outputPath, fo.str());
         delete score;
-        return 0;
+        return written ? 0 : 1;
     }
 
     // ── Engage arc #12 — the joint key↔chord re-decode probe (--dump-joint-probe) ──
@@ -5924,14 +5916,9 @@ int main(int argc, char* argv[])
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string report = runJointProbe(score, stem, presetName, keyPrefs,
                                                  chordPrefs, chordDecoderPrefs, excludeStaves);
-        if (!outputPath.empty()) {
-            std::ofstream ofs(outputPath.toQString().toStdString(), std::ios::binary);
-            ofs << report;
-        } else {
-            std::cout << report;
-        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
-        return 0;
+        return written ? 0 : 1;
     }
 
     // ── --joint-inference: THE OI-178 ADOPTION WIRING (user-ratified 2026-07-26, option 1) ──
@@ -6060,9 +6047,16 @@ int main(int argc, char* argv[])
             writeJson(regions, sourceName, presetName, openingKey, regionDumpModeName(dumpMode), out, dumpCadenceAnchor, phraseBoundaryTicks, notatedSignatureFifths, dumpTonicization, dumpModulation, dumpJointKey, declaredModeOrdinal, dumpL5);
         }
         const std::string json = out.str();
-        outFile.write(json.data(), static_cast<qint64>(json.size()));
-        outFile.flush();
+        const qint64 nWritten = outFile.write(json.data(), static_cast<qint64>(json.size()));
+        const bool flushed = outFile.flush();
         outFile.close();
+        if (nWritten != static_cast<qint64>(json.size()) || !flushed) {
+            // A write that fails is an error, as an open that fails is (H-7.6-23).
+            std::cerr << "ERROR: cannot write output file: "
+                      << outputPath.toQString().toUtf8().toStdString() << "\n";
+            delete score;
+            return 1;
+        }
     }
 
     // OI-168 measurement (default-OFF): flush the key-collection probe counters beside the

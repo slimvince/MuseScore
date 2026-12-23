@@ -16,6 +16,9 @@ Exit 0 on pass; every failed check is printed, then the exit code is 1.
    option) and `<score> <out> extra.json` (a third positional argument) each exit 1 with one
    `ERROR:` line and write no output; before the fix both exited 0 and wrote the standard JSON.
    A control run (`<score> <out> --preset Baroque`) still exits 0 and writes its output.
+3. H-7.6-23: an output that cannot be written fails. `--decode-keymode` and `--validate-slices`
+   with an output path in a folder that does not exist each exit 1 with one `ERROR: cannot write
+   output file:` line; before the fix they exited 0 (or 2) and wrote nothing.
 
 The batch_analyze runs need --batch-analyze; without it they are reported as skipped (not passed).
 They read a one-measure score this script writes into the work folder (a new temporary folder, or
@@ -103,6 +106,25 @@ def check_unknown_arguments(batch_analyze: Path, work: Path) -> None:
         raise AssertionError("unknown arguments (H-7.6-10):\n  " + "\n  ".join(problems))
 
 
+def check_unwritable_output(batch_analyze: Path, work: Path) -> None:
+    score = write_triad(work)
+    missing_dir = work / "b3_no_such_folder"
+    if missing_dir.exists():
+        raise AssertionError(f"{missing_dir} exists; the check needs a folder that does not")
+    problems = []
+    for flag in ("--decode-keymode", "--validate-slices"):
+        out = missing_dir / f"b3{flag.replace('-', '_')}.json"
+        done = run_batch(batch_analyze, [str(score), str(out), flag], work)
+        expected = "ERROR: cannot write output file: "
+        errors = [ln for ln in done.stderr.splitlines() if ln.startswith(expected)]
+        if done.returncode != 1:
+            problems.append(f"{flag}: exit {done.returncode} != 1")
+        if len(errors) != 1:
+            problems.append(f"{flag}: expected one stderr line starting {expected!r}; stderr:\n{done.stderr}")
+    if problems:
+        raise AssertionError("unwritable output (H-7.6-23):\n  " + "\n  ".join(problems))
+
+
 def python_qual_str(repo_root: Path) -> dict[str, str]:
     """probe_run._QUAL_STR, read with ast (a literal dict)."""
     tree = ast.parse((repo_root / PROBE_RUN).read_text(encoding="utf-8"))
@@ -153,7 +175,8 @@ def check_quality_map(repo_root: Path) -> None:
 
 def run_checks(repo_root: Path, batch_analyze: Path | None, work: Path) -> int:
     checks = [("H-S-7 quality map", lambda: check_quality_map(repo_root))]
-    exe_checks = [("H-7.6-10 unknown arguments", lambda: check_unknown_arguments(batch_analyze, work))]
+    exe_checks = [("H-7.6-10 unknown arguments", lambda: check_unknown_arguments(batch_analyze, work)),
+                  ("H-7.6-23 unwritable output", lambda: check_unwritable_output(batch_analyze, work))]
     if batch_analyze is not None:
         checks += exe_checks
     failed = 0
