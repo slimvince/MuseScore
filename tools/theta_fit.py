@@ -2,10 +2,15 @@
 """theta_fit.py — Stage-5 Phase 3 Task C: declare the frame contradiction scales +
 fit override θ CANDIDATES (RECORDED, NOTHING WIRED).
 
-MEASUREMENT + LEDGER ONLY. No behaviour change; the override θ (forwardoverride.h
-baseBar/confidenceScale) is NOT exposed to --param-override, so this fits candidates
-POST-HOC from the dumped fired sites — it does not re-run or recompile anything. The
-frames are dormant-chain sites; adoption rides the engage arc (design §4.5.2 / O-13).
+MEASUREMENT + LEDGER ONLY. No behaviour change. This tool fits candidates POST-HOC from the
+dumped fired sites, with its own copy of the bar (bar() below) — it does not re-run or
+recompile anything. Since run 7's B5 the override θ (forwardoverride.h baseBar/confidenceScale)
+IS exposed to --param-override, by four names that act on the --dump-fullspine dump only
+(fineGrainOverrideBaseBar, fineGrainOverrideConfidenceScale for F-B; modulationOverrideBaseBar,
+modulationOverrideConfidenceScale for F-A), and --fullspine-fire-trace publishes the engine's
+own bar (l5OverrideBar per committed region, overrideBar per modulation); this tool uses
+neither yet (OPEN_ITEMS.md OI-424). The frames are dormant-chain sites; adoption rides the
+engage arc (design §4.5.2 / O-13).
 
 Deliverables (design §4.5.2 / contract §7 D-FS):
   1. Re-confirm the F-A (cadentialWeight) and F-B (bestPlaus-committedPlaus) contradiction
@@ -25,18 +30,22 @@ count divided by the number of pieces graded in that split; M-S12's form for a c
 The one-sided limitation (RECORDED): the dump emits S_contra ONLY at sites that fired at
 the CURRENT bar (S > 1.0 + 1.0*C). So candidates can be explored only in the STRICTER-bar
 direction (raising the bar drops current fires — measurable); a LOOSER bar would create
-unseen fires (not measurable without exposing θ to --param-override + a re-run, an additive
-engage-arc step, deferred). This is a limit of what the dump can measure, not a finding
-about the other direction: that the current override is net-harmful does not show that no
-lower bar, or a bar lower at some C and higher at others, does better. That premise is
-unchecked (#18), and those bars are unexplored.
+unseen fires (not measurable from the dump this tool reads; measurable by a re-run of
+--dump-fullspine with θ moved through the --param-override names above, which this tool does
+not do: an additive engage-arc step, deferred, OI-424). This is a limit of what the dump can
+measure, not a finding about the other direction: that the current override is net-harmful
+does not show that no lower bar, or a bar lower at some C and higher at others, does better.
+That premise is unchecked (#18), and those bars are unexplored.
 
 The proxy of the F-B outcome (RECORDED): each fire is graded on the region where it fired
 (l5OverrodeCommit). A fire also rewrites the progression and re-resolves the abstained
 slices after it (functionresolver.cpp), and those changed readings carry l5OverrodeCommit
 false, so they are counted nowhere here: the fired region's outcome stands for the
-override's whole effect. The dump does not mark the re-resolved slices, so this tool cannot
-check that proxy.
+override's whole effect. Since run 7's B5 the dump marks them when --fullspine-fire-trace is
+given: per region l5ReresolvedAfterFire (an abstained slice after a fire), l5ChangedByFire, and
+the reading without any fire (l5NoOverrideRootPitchClass, l5NoOverrideQuality,
+l5NoOverrideOpenMark), with the counts reresolvedAfterFireUnits and changedByFireUnits. This
+tool does not read them yet (OI-424), so it still does not check that proxy.
 
 Inputs: every fullspine dump is checked to be of the carrier's preset and of the fullspine
 analysis path (c1_reliability.check_dump); the F-B and F-A populations are drawn from ONE
@@ -302,8 +311,11 @@ def fit_fb(fires, l4map, n_pieces=None):
 
 def fit_fa(mods, n_pieces=None):
     """Reduced F-A candidate: threshold tau on cadentialWeight (confidenceScale term
-    unavailable — the per-modulation L3 incumbent confidence is not in the modulations[]
-    dump; the full form is deferred to the engage arc). Maximize corr-harm on fitting."""
+    omitted — this tool does not read the incumbent confidence; since run 7's B5,
+    --fullspine-fire-trace publishes it per modulation as overrideIncumbentConfidence, beside
+    overrideTested, overrideFired, overrideContradiction, overrideBar and overrideSlicesReread;
+    reading them is OI-424; the full form is deferred to the engage arc). Maximize corr-harm
+    on fitting."""
     fit = [m for m in mods if m["split"] == "fitting"]
     hel = [m for m in mods if m["split"] == "held_out"]
 

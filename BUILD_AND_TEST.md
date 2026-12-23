@@ -249,11 +249,12 @@ python tools/audit/corpus_arm_stamp.py --check    # the guard: the gate corpora 
 
 **The commands below are UNCHANGED in what they run and where they write** (the measuring lines
 now also state the arm their tool demands by default; see the next paragraph) — they are the
-procedure of record, and CLAUDE.md gate block
-(C) carries the same two pairs. **Redirecting them to a scratch dir would fix the hazard, and it
-is deliberately not done here:** that is a change to a procedure a user-ratified surface also
-states, so it is reported for a ruling rather than taken (OI-307), and this note is the warning
-in the meantime.
+procedure of record, and gate block (C) (`docs/rules/gate_and_preset_policy.md`, "(C)
+RETROSPECTIVE") carries the same two pairs without the `--expect-arm legacy` written here;
+they run the same, because `legacy` is that option's default. **Redirecting them to a scratch
+dir would fix the hazard, and it is deliberately not done here:** that is a change to a
+procedure a user-ratified surface also states, so it is reported for a ruling rather than taken
+(OI-307), and this note is the warning in the meantime.
 
 **`characterise_bir_false.py` demands an arm (since run 6's K3-2).** Its `main` passes
 `--expect-arm` to `validate_corpus_dir`, with the choices `joint`, `legacy` and `any` and the

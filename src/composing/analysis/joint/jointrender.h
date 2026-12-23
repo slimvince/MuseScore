@@ -46,8 +46,8 @@
 
 namespace mu::composing::analysis::joint {
 
-/// probe_run._QUAL_STR: the joint chord quality -> the coarse .ours.json quality string a8/compare_rn
-/// grades ("Major"/"Minor"/"Diminished"/"HalfDiminished"/"Augmented"). An unknown quality -> "Unknown".
+/// probe_run._QUAL_STR: the joint chord quality -> the coarse .ours.json quality string ("Major"/"Minor"/
+/// "Diminished"/"HalfDiminished"/"Augmented"; unknown -> "Unknown"), graded by compare_analyses, not compare_rn or a8.
 std::string jointOursQuality(const std::string& quality);
 
 /// The chord-symbol string: the root's canonical pc name (jointPcKeyName) followed by the class's own
