@@ -4768,3 +4768,29 @@ recommended"*.
    was withheld until these answers and is checked against them.
 
 **Algorithm:** none ruled.
+
+## 2026-12-23, 17:52: the surface after run 8 (project chat)
+
+**The question.** `records/cowork/fix_plan/surface_run8_rulings_2026_12_23.md` (three fresh readers, then a corrections
+reader), relayed in the project chat at 17:46 with the same question numbers and letters.
+
+**The user's words:** 17:52 *"all as recommended"*.
+
+**Ruled.**
+1. **Q1 (a):** the decoder's parallel scoring (P5, `38e4a290b0`, OI-426) is removed, with its thread-count setting
+   and its tests. Judged on the end user only: run 8 measured its part at 0.4 to 1.9 % of the decode, about 1 s of
+   100 on Brandenburg 4 III; the analysis is bit-identical either way.
+2. **Q2 (a):** D-011's whole-score and no-caching halves are retired; "the analysis is deterministic" is kept as its
+   own entry. D-031 covers an explicit whole-score request (select all, the batch tool, the gate); D-030 and the
+   ruling of 2026-12-21 11:45 (the record cache) cover storing results (OI-430).
+3. **Q3 (a):** in the bounded-span build, Tune selection and the chord track (implode) are greyed out unless a passage
+   or a single note is selected (OI-437). Not built before the span study's figures (rulings of 2026-12-22 18:21 and
+   21:24 to 22:28).
+4. **Q4, no objection (Part B):** run 9 runs the span study first, with its tool's test corrected in two lines and the
+   correction proved (fails on the code before, passes after) and confirmed by both reviewers before commit; the
+   instruction's own rule for a mistake in a piece's own new test (a bar this side wrote for itself); run 7's
+   appended-dump proofs re-proved on the legacy path, and the proof scheme corrected (OI-432); the 52 empty DCML
+   movements diagnosed against OI-215's and OI-227's causes; two test-only savings; the register lines of run 8 and
+   the candidate songs with two analyses each (OI-441), candidates only.
+
+**Algorithm:** none ruled.

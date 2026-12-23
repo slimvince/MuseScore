@@ -88,15 +88,14 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5):** runs 1 to 7 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
-   The first re-baseline landed in run 7 (root 86.61 %, hard stop 1,007,640). Ruled 2026-12-22 18:21 (the rulings log;
-   surface `records/cowork/fix_plan/surface_bounded_span_2026_12_22.md`): the bounded context (D-030, D-260 to D-265)
-   is decided and the code's whole-score decode is a defect (OI-210, OI-212); measure in run 8, then build (every
-   caller states its span; whole score only on explicit request; a guard test over all callers); no background
-   analysis for now. Run 8: `records/cc/instructions/cc_instruction_fix_plan_run8_2026_12_23.md` (measurement:
-   the callers, the span study, the decode profile, the repeated analyses; B2-2 re-made). The surface after run 7
-   (`records/cowork/fix_plan/surface_run7_rulings_2026_12_23.md`) was answered 2026-12-23 10:25 (Q1 (a), the rule in
-   conventions step 2; Q2 (b), P5 left until run 8; Q3 none). Then: the bounded-span build; the second re-baseline (blocks (A), (B)).
+2. **The fix plan (phase 5 of 5):** runs 1 to 8 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
+   The first re-baseline landed in run 7 (root 86.61 %, hard stop 1,007,640). The bounded context (D-030, D-260 to
+   D-265) is decided (2026-12-22 18:21); measure, then build. Run 8's span study did not run (its tool held on its own
+   test). The surface after run 8 (`records/cowork/fix_plan/surface_run8_rulings_2026_12_23.md`) was answered
+   2026-12-23 17:52 (the rulings log): P5 removed; D-011 retired in part; Tune selection and the chord track greyed
+   out without a passage (in the build); Part B none. Run 9: `records/cc/instructions/cc_instruction_fix_plan_run9_2026_12_23.md`
+   (the span study first; P5 removed; D-011; run 7's dump proofs; the 52 empty DCML movements). Then: the
+   bounded-span build; the second re-baseline (blocks (A), (B)).
 
 ## Who does what
 
