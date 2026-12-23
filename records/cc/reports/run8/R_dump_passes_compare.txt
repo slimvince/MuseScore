@@ -1,0 +1,40 @@
+dump-cadence-anchor: 20 .ours.json
+dump-fullspine: 20 .ours.json
+dump-fullspine_fullspine-no-override: 20 .ours.json
+dump-joint-key: 20 .ours.json
+dump-l5: 20 .ours.json
+dump-modulation: 20 .ours.json
+dump-tonicization: 20 .ours.json
+plain joint Baroque pass (start/baroque), same 20 names: 20 present
+
+flag | files equal to the plain joint pass | files differing | names missing
+---|---|---|---
+dump-cadence-anchor | 20 | 0 | 0
+dump-fullspine | 0 | 20 | 0
+dump-fullspine_fullspine-no-override | 0 | 20 | 0
+dump-joint-key | 20 | 0 | 0
+dump-l5 | 20 | 0 | 0
+dump-modulation | 20 | 0 | 0
+dump-tonicization | 20 | 0 | 0
+
+pairwise identical dump folders (every name, same normalized bytes):
+  dump-cadence-anchor == dump-joint-key
+  dump-cadence-anchor == dump-l5
+  dump-cadence-anchor == dump-modulation
+  dump-cadence-anchor == dump-tonicization
+  dump-joint-key == dump-l5
+  dump-joint-key == dump-modulation
+  dump-joint-key == dump-tonicization
+  dump-l5 == dump-modulation
+  dump-l5 == dump-tonicization
+  dump-modulation == dump-tonicization
+
+top-level JSON keys of the first file per flag:
+  dump-cadence-anchor (bwv164.6.ours.json): ['source', 'preset', 'analysisPath', 'regions']
+  dump-fullspine (bwv164.6.ours.json): ['source', 'preset', 'analysisPath', 'detectedKey', 'keyConfidence', 'homeTonicPc', 'homeMinor', 'slicesTotal', 'committedUnits', 'abstainUnits', 'openMarkUnits', 'overrodeCommits', 'committedExtKnown', 'committedExtUnknown', 'altExtKnown', 'altExtUnknown', 'modulationsConfirmed', 'modulationSlicesReread', 'wallTimeLegacyMs', 'wallTimeDecodeMs', 'phraseBoundaryTicks', 'phraseTextureTicks', 'phraseTextureStrength', 'phraseNumVoices', 'cadences', 'modulations', 'regions']
+  dump-fullspine_fullspine-no-override (bwv164.6.ours.json): ['source', 'preset', 'analysisPath', 'detectedKey', 'keyConfidence', 'homeTonicPc', 'homeMinor', 'slicesTotal', 'committedUnits', 'abstainUnits', 'openMarkUnits', 'overrodeCommits', 'committedExtKnown', 'committedExtUnknown', 'altExtKnown', 'altExtUnknown', 'modulationsConfirmed', 'modulationSlicesReread', 'wallTimeLegacyMs', 'wallTimeDecodeMs', 'phraseBoundaryTicks', 'phraseTextureTicks', 'phraseTextureStrength', 'phraseNumVoices', 'cadences', 'modulations', 'regions']
+  dump-joint-key (bwv164.6.ours.json): ['source', 'preset', 'analysisPath', 'regions']
+  dump-l5 (bwv164.6.ours.json): ['source', 'preset', 'analysisPath', 'regions']
+  dump-modulation (bwv164.6.ours.json): ['source', 'preset', 'analysisPath', 'regions']
+  dump-tonicization (bwv164.6.ours.json): ['source', 'preset', 'analysisPath', 'regions']
+  start/baroque (bwv164.6.ours.json): ['source', 'preset', 'analysisPath', 'regions']

@@ -1,0 +1,13 @@
+bach_suites_joint: 1.14 %
+beethoven: 1.15 %
+chopin_joint: 0.67 %
+corelli_joint: 0.80 %
+cpe_bach_joint: 3.70 %
+dvorak_joint: 0.78 %
+grieg_joint: 2.35 %
+mozart_joint: 2.37 %
+schumann_joint: 0.32 %
+tchaikovsky_joint: 1.24 %
+all: unparsed duration 1003761 of 61949774 = 1.62 %
+normalise_rn('It6') -> 'It6' split: None
+normalise_rn('It') -> 'It' split: None

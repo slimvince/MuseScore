@@ -1,0 +1,22 @@
+composing_tests {'rc': 0, 'wall_s': 230.3, 'lines': ['(\\d+) tests?=1192', '\\[  PASSED  =1192']}
+notation_tests {'rc': 0, 'wall_s': 81.1, 'lines': ['(\\d+) tests?=77', '\\[  PASSED  =73', '\\[  SKIPPED =4']}
+pipeline_snapshot_shard0 {'rc': 0, 'wall_s': 141.4, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard1 {'rc': 0, 'wall_s': 64.0, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard2 {'rc': 0, 'wall_s': 48.2, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =1', '\\[  SKIPPED =1']}
+pipeline_snapshot_shard3 {'rc': 0, 'wall_s': 35.5, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard4 {'rc': 0, 'wall_s': 28.2, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard5 {'rc': 0, 'wall_s': 117.7, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard6 {'rc': 0, 'wall_s': 79.1, 'lines': ['(\\d+) tests?=1', '\\[  PASSED  =1']}
+pipeline_snapshot_shard7 {'rc': 0, 'wall_s': 120.6, 'lines': ['(\\d+) tests?=1', '\\[  PASSED  =1']}
+test_batch_analyze_B1 {'rc': 0, 'wall_s': 16.2, 'lines': ['(checks? pas=checks passed (5)']}
+test_batch_analyze_B3 {'rc': 0, 'wall_s': 8.8, 'lines': ['(all \\d+ che=all 3 checks run passed']}
+test_batch_analyze_B5 {'rc': 0, 'wall_s': 76.3, 'lines': ['(checks? pas=checks passed (6)']}
+test_batch_analyze_joint_empty_analysis {'rc': 0, 'wall_s': 13.0, 'lines': ['(checks? pas=checks passed', '(empty-analy=empty-analysis checks passed']}
+test_batch_analyze_reference_writers {'rc': 0, 'wall_s': 44.4, 'lines': ['(reference w=reference writers: PASS', 'PASS_lines=16']}
+test_batch_analyze_regressions {'rc': 0, 'wall_s': 12.2, 'lines': ['(regressions=regressions passed']}
+unittest_tools_tests {'rc': 0, 'wall_s': 21.8, 'lines': ['Ran (\\d+) te=503', '^(OK.*)$=OK']}
+unittest_dcml_parser {'rc': 0, 'wall_s': 0.2, 'lines': ['Ran (\\d+) te=4', '^(OK.*)$=OK']}
+_snapshot_total {'ran': 14, 'passed': 13, 'skipped': 1}
+_total_wall_s 230.4
+_workers 6
+--- differences in pass lines vs C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/G0/suite_start

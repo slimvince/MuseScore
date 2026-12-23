@@ -1,0 +1,24 @@
+composing_tests {'rc': 0, 'wall_s': 215.8, 'lines': ['(\\d+) tests?=1192', '\\[  PASSED  =1192']}
+notation_tests {'rc': 0, 'wall_s': 78.3, 'lines': ['(\\d+) tests?=77', '\\[  PASSED  =73', '\\[  SKIPPED =4']}
+pipeline_snapshot_shard0 {'rc': 0, 'wall_s': 146.6, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard1 {'rc': 0, 'wall_s': 65.4, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard2 {'rc': 0, 'wall_s': 48.3, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =1', '\\[  SKIPPED =1']}
+pipeline_snapshot_shard3 {'rc': 0, 'wall_s': 35.7, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard4 {'rc': 0, 'wall_s': 29.5, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard5 {'rc': 0, 'wall_s': 122.4, 'lines': ['(\\d+) tests?=2', '\\[  PASSED  =2']}
+pipeline_snapshot_shard6 {'rc': 0, 'wall_s': 82.1, 'lines': ['(\\d+) tests?=1', '\\[  PASSED  =1']}
+pipeline_snapshot_shard7 {'rc': 0, 'wall_s': 124.3, 'lines': ['(\\d+) tests?=1', '\\[  PASSED  =1']}
+test_batch_analyze_B1 {'rc': 0, 'wall_s': 15.3, 'lines': ['(checks? pas=checks passed (5)']}
+test_batch_analyze_B2_2 {'rc': 0, 'wall_s': 8.8, 'lines': ['(checks? pas=checks passed']}
+test_batch_analyze_B3 {'rc': 0, 'wall_s': 9.7, 'lines': ['(all \\d+ che=all 3 checks run passed']}
+test_batch_analyze_B5 {'rc': 0, 'wall_s': 76.6, 'lines': ['(checks? pas=checks passed (6)']}
+test_batch_analyze_joint_empty_analysis {'rc': 0, 'wall_s': 14.7, 'lines': ['(checks? pas=checks passed', '(empty-analy=empty-analysis checks passed']}
+test_batch_analyze_reference_writers {'rc': 0, 'wall_s': 46.6, 'lines': ['(reference w=reference writers: PASS', 'PASS_lines=16']}
+test_batch_analyze_regressions {'rc': 0, 'wall_s': 14.8, 'lines': ['(regressions=regressions passed']}
+unittest_tools_tests {'rc': 0, 'wall_s': 21.5, 'lines': ['Ran (\\d+) te=513', '^(OK.*)$=OK']}
+unittest_dcml_parser {'rc': 0, 'wall_s': 0.2, 'lines': ['Ran (\\d+) te=4', '^(OK.*)$=OK']}
+_snapshot_total {'ran': 14, 'passed': 13, 'skipped': 1}
+_total_wall_s 215.8
+_workers 8
+--- differences in pass lines vs C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/C/B-1/suite
+DIFF unittest_tools_tests ['Ran (\\d+) te=513', '^(OK.*)$=OK'] | ['Ran (\\d+) te=503', '^(OK.*)$=OK']

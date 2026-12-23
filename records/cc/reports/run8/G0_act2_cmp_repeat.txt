@@ -1,0 +1,4 @@
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start/baroque
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start2/baroque
+files A=705 B=705 common=705 equal=705 differ=0 only_A=0 only_B=0
+RESULT: EQUAL

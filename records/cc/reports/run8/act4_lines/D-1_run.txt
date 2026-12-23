@@ -1,0 +1,4 @@
+suite rc:0
+a8_D-1 rc 0 wall_s 10.5
+diff rc:0
+PROVE_DONE

@@ -1,0 +1,7 @@
+started 2026-12-23T14:19:47; ended 2026-12-23T14:29:37; runs 12
+profile exe C:/b8/prof/batch_analyze.exe
+head exe C:/s/MS/ninja_build_rel/batch_analyze.exe
+output pairs differing: 0
+unexpected exit codes: 0
+analysis processes alive at the end (other than none): 0
+OVERALL: PASS

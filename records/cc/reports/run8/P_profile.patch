@@ -1,0 +1,624 @@
+diff --git a/src/composing/analysis/joint/jointdecoder.cpp b/src/composing/analysis/joint/jointdecoder.cpp
+index 3aa950c484..063a6784d3 100644
+--- a/src/composing/analysis/joint/jointdecoder.cpp
++++ b/src/composing/analysis/joint/jointdecoder.cpp
+@@ -41,6 +41,8 @@
+ #include "serialization/json.h"
+ #include "types/bytearray.h"
+ 
++#include "jointprofile.h"   // PROFILE BUILD ONLY (fix plan run 8, piece P)
++
+ namespace mu::composing::analysis::joint {
+ namespace {
+ constexpr double NEG_INF = -std::numeric_limits<double>::infinity();
+@@ -744,6 +746,7 @@ std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
+                                                 const FittedAdapter& adapter, const Vocabulary& vocab,
+                                                 ChordCache& cache)
+ {
++    profile::Scope profileSlice("posterior_slice");   // PROFILE BUILD ONLY (fix plan run 8, piece P): whole call
+     // The CHORD axis iterates the vocabulary in SORTED class-key order — probe_decoder iterates
+     // vocab.keylist = sorted(classes); the reference artifact's chord_axis_labels are in this order.
+     // (byte-lexicographic == Python's sorted() on these ASCII class keys.)
+@@ -827,6 +830,59 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+     result.stem = piece.stem;
+     const int N = static_cast<int>(piece.events.size());
+     result.nEvents = N;
++
++    // ── PROFILE BUILD ONLY (fix plan run 8, piece P): stage timers and counters, all on this thread ──
++    namespace jp = profile;
++    const bool prof = jp::enabled();
++    auto pnow = [prof]() { return prof ? jp::Clock::now() : jp::Clock::time_point {}; };
++    const jp::Clock::time_point tDecode0 = pnow();
++    jp::Acc aSetup, aStep1, aCandGen, aStep2, aStep3, aSumm, aKchg, aCadEntry, aInit, aSameQuery, aSameCompare,
++            aKchgTerm, aUpdate, aTie, aTerminal;
++    std::uint64_t cBoundaries = 0, cLiveSegments = 0, cCandidates = 0, cFiniteCandidates = 0, cChordTransCalls = 0,
++                  cKeyTransCalls = 0, cBetterCalls = 0, cTies = 0, cTieSteps = 0, cStatesTotal = 0, cStatesMax = 0;
++    const std::uint64_t emission0 = emissionLogpCallCount();
++    const std::uint64_t spelling0 = spellingLogpCallCount();
++    const std::uint64_t contentScores0 = s_decodeContentScores.load(std::memory_order_relaxed);
++    const std::uint64_t workerBatches0 = s_decodeWorkerBatches.load(std::memory_order_relaxed);
++    auto profilePrint = [&](jp::Clock::time_point tEnd) {
++        if (!prof) {
++            return;
++        }
++        std::fprintf(stderr, "[joint-profile] context events=%d notes=%zu threads=%d segCap=%d stem=%s\n", N,
++                     piece.notes.size(), decodeThreadCount(), segCap, piece.stem.c_str());
++        jp::printStage("decode.inner_total", jp::msBetween(tDecode0, tEnd), 1);
++        aSetup.print("decode.setup");
++        aStep1.print("decode.step1_candidates_and_items");
++        aCandGen.print("decode.step1.candidate_generation");
++        aStep2.print("decode.step2_content_scoring");
++        aStep3.print("decode.step3_transitions");
++        aSumm.print("decode.step3.summarize");
++        aKchg.print("decode.step3.key_change_prepass");
++        aCadEntry.print("decode.step3.cadence_entry");
++        aInit.print("decode.step3.initial_segment");
++        aSameQuery.print("decode.step3.same_key_query");
++        aSameCompare.print("decode.step3.same_key_compare");
++        aKchgTerm.print("decode.step3.key_change_term");
++        aUpdate.print("decode.step3.state_update");
++        aTerminal.print("decode.terminal_backtrack");
++        aTie.print("decode.tie_walks_nested");
++        jp::printCounter("boundaries", cBoundaries);
++        jp::printCounter("live_segments", cLiveSegments);
++        jp::printCounter("candidates", cCandidates);
++        jp::printCounter("finite_candidates", cFiniteCandidates);
++        jp::printCounter("chord_trans_calls", cChordTransCalls);
++        jp::printCounter("key_trans_calls", cKeyTransCalls);
++        jp::printCounter("better_calls", cBetterCalls);
++        jp::printCounter("ties", cTies);
++        jp::printCounter("tie_walk_steps", cTieSteps);
++        jp::printCounter("states_total", cStatesTotal);
++        jp::printCounter("states_max_per_boundary", cStatesMax);
++        jp::printCounter("emission_logp_calls", emissionLogpCallCount() - emission0);
++        jp::printCounter("spelling_logp_calls", spellingLogpCallCount() - spelling0);
++        jp::printCounter("content_scores", s_decodeContentScores.load(std::memory_order_relaxed) - contentScores0);
++        jp::printCounter("worker_batches", s_decodeWorkerBatches.load(std::memory_order_relaxed) - workerBatches0);
++    };
++
+     const WeightVector& w = adapter.weights();
+     const double wPrior = w.get("prior"), wDmode = w.get("declared_mode");
+     const double wEntry = w.get("entry"), wKey = w.get("key_trans"), wChord = w.get("chord_trans");
+@@ -879,6 +935,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+         int jj = bi;
+         std::string enc = bstateEnc;
+         while (enc != kStartEnc) {
++            ++cTieSteps;   // PROFILE
+             const Boundary& B = V[jj];
+             const auto it = B.idx.find(enc);
+             const StateEntry& e = B.states[it->second];
+@@ -901,18 +958,32 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+     // A = (score, bi, bstateEnc, state) strictly §5-preferred over B?
+     auto better = [&](double aScore, int aBi, const std::string& aEnc, int aT, bool aM, const std::string& aC,
+                       double bScore, int bBi, const std::string& bEnc, int bT, bool bM, const std::string& bC) -> bool {
++        ++cBetterCalls;   // PROFILE
+         if (aScore != bScore) {
+             return aScore > bScore;
+         }
+-        return sigLess(fullSig(aBi, aEnc, aT, aM, aC), fullSig(bBi, bEnc, bT, bM, bC));
++        ++cTies;   // PROFILE
++        const jp::Clock::time_point tt0 = pnow();
++        const bool r = sigLess(fullSig(aBi, aEnc, aT, aM, aC), fullSig(bBi, bEnc, bT, bM, bC));
++        if (prof) {
++            aTie.add(tt0, jp::Clock::now());
++        }
++        return r;
+     };
+     // A = (val, prefix ending in state aEnc at boundary atI) strictly §5-preferred over B?
+     auto betterPrefix = [&](double aVal, const std::string& aEnc, double bVal, const std::string& bEnc,
+                             int atI) -> bool {
++        ++cBetterCalls;   // PROFILE
+         if (aVal != bVal) {
+             return aVal > bVal;
+         }
+-        return sigLess(prefixSig(atI, aEnc), prefixSig(atI, bEnc));
++        ++cTies;   // PROFILE
++        const jp::Clock::time_point tt0 = pnow();
++        const bool r = sigLess(prefixSig(atI, aEnc), prefixSig(atI, bEnc));
++        if (prof) {
++            aTie.add(tt0, jp::Clock::now());
++        }
++        return r;
+     };
+ 
+     // each note's emission inputs, once per decode (OI-387's remedy 4): read by every content score below
+@@ -1033,7 +1104,14 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                                                  emissionInputs, it.segPcs);
+     };
+ 
++    std::vector<double> chordTransBuf;   // PROFILE: one candidate's same-key chord-transition values, in order
++    if (prof) {
++        aSetup.add(tDecode0, jp::Clock::now());
++    }
++
+     for (int j = 1; j <= N; ++j) {
++        ++cBoundaries;   // PROFILE
++        const jp::Clock::time_point tS1 = pnow();
+         Boundary& bh = V[j];
+         const int iBegin = std::max(0, j - segCap);
+         // [1] the candidates of every live segment ending at j, and what each one's scoring reads
+@@ -1045,7 +1123,12 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+             if (!V[i].hasStart && V[i].states.empty()) {
+                 continue;
+             }
++            ++cLiveSegments;   // PROFILE
++            const jp::Clock::time_point tCg0 = pnow();
+             const CandidateList& cand = candidates(i, j);
++            if (prof) {
++                aCandGen.add(tCg0, jp::Clock::now());
++            }
+             contentCand[static_cast<size_t>(i - iBegin)] = &cand;
+             if (cand.empty()) {
+                 continue;
+@@ -1058,9 +1141,18 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                 contentItems.push_back({ i, j, tonic, major, cls, &cache.get(*cls, tonic, major), segPcs });
+             }
+         }
++        const jp::Clock::time_point tS2 = pnow();
++        if (prof) {
++            aStep1.add(tS1, tS2);
++        }
++        cCandidates += contentItems.size();   // PROFILE
+         // [2] every one of those scores, each on one thread
+         contentScores.assign(contentItems.size(), 0.0);
+         pool.run(contentItems.size(), scoreItem);
++        const jp::Clock::time_point tS3 = pnow();
++        if (prof) {
++            aStep2.add(tS2, tS3);
++        }
+         s_decodeContentScores.fetch_add(contentItems.size(), std::memory_order_relaxed);
+ 
+         // [3] the transition pass
+@@ -1068,7 +1160,12 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+             if (!V[i].hasStart && V[i].states.empty()) {
+                 continue;
+             }
++            const jp::Clock::time_point tSm0 = pnow();
+             const Summary& sm = summarize(i);
++            const jp::Clock::time_point tSm1 = pnow();
++            if (prof) {
++                aSumm.add(tSm0, tSm1);
++            }
+             const CandidateList& cand = *contentCand[static_cast<size_t>(i - iBegin)];   // step [1]'s list
+             size_t contentAt = contentFirst[static_cast<size_t>(i - iBegin)];          // its scores, in order
+ 
+@@ -1087,6 +1184,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                     if (kb.tonic == tt && kb.major == tm) {
+                         continue;
+                     }
++                    ++cKeyTransCalls;   // PROFILE
+                     const double val = kb.score + wKey * adapter.keyTransLogp(kb.tonic, kb.major, tt, tm);
+                     const std::string candEnc = stateEnc(kb.tonic, kb.major, kb.arg);
+                     // §5: on an exact val tie the change-source is the §5-preferred predecessor prefix.
+@@ -1098,6 +1196,9 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                 }
+                 kchg.emplace(tkey, kc);
+             }
++            if (prof) {
++                aKchg.add(tSm1, jp::Clock::now());
++            }
+ 
+             for (const auto& c : cand) {
+                 const int tonic = std::get<0>(c);
+@@ -1107,6 +1208,8 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                 if (cscore == NEG_INF) {
+                     continue;
+                 }
++                ++cFiniteCandidates;   // PROFILE
++                const jp::Clock::time_point tc0 = pnow();
+                 const LabelClass* cls = vocab.find(ckey);
+                 const double cad = cadenceAt(i, tonic, major);
+                 const double entryLp = wEntry * adapter.entryLogp(*cls, major);
+@@ -1114,6 +1217,7 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                 int backI = -1;
+                 std::string backEnc;
+                 bool haveBack = false;
++                const jp::Clock::time_point tc1 = pnow();
+                 // (a) initial segment
+                 if (sm.hasStart) {
+                     const auto pr = adapter.priorTerms(tonic, major, sigFifths, declaredMode);
+@@ -1123,20 +1227,37 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                         bestIn = tin; backI = i; backEnc = kStartEnc; haveBack = true;
+                     }
+                 }
++                const jp::Clock::time_point tc2 = pnow();
+                 // (b) same-key chord transition (+ stay key-cell)
++                // PROFILE: the chord-transition values are computed first, in the same order, then the
++                // unchanged comparison reads them (the same doubles: pck.second + wChord * value + stay).
++                jp::Clock::time_point tc3 = tc2;
++                jp::Clock::time_point tc4 = tc2;
+                 const std::string kk = keyEnc(tonic, major);
+                 const auto pcIt = sm.perClass.find(kk);
+                 if (pcIt != sm.perClass.end()) {
++                    ++cKeyTransCalls;   // PROFILE
+                     const double stay = wKey * adapter.keyTransLogp(tonic, major, tonic, major);
++                    chordTransBuf.clear();
++                    for (const auto& pck : pcIt->second) {
++                        chordTransBuf.push_back(adapter.chordTransLogp(*vocab.find(pck.first), *cls, major));
++                    }
++                    cChordTransCalls += pcIt->second.size();   // PROFILE
++                    tc3 = pnow();
++                    size_t q = 0;
+                     for (const auto& pck : pcIt->second) {
+                         const double tin = pck.second
+-                            + wChord * adapter.chordTransLogp(*vocab.find(pck.first), *cls, major) + stay;
++                            + wChord * chordTransBuf[q++] + stay;
+                         const std::string candEnc = stateEnc(tonic, major, pck.first);
+                         if (!haveBack || better(tin, i, candEnc, tonic, major, ckey,
+                                                 bestIn, backI, backEnc, tonic, major, ckey)) {
+                             bestIn = tin; backI = i; backEnc = candEnc; haveBack = true;
+                         }
+                     }
++                    tc4 = pnow();
++                } else {
++                    tc3 = pnow();
++                    tc4 = tc3;
+                 }
+                 // (c) key-change transition + entry
+                 const auto kcIt = kchg.find(kk);
+@@ -1147,6 +1268,14 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                         bestIn = tin; backI = i; backEnc = kcIt->second.backEnc; haveBack = true;
+                     }
+                 }
++                const jp::Clock::time_point tc5 = pnow();
++                if (prof) {
++                    aCadEntry.add(tc0, tc1);
++                    aInit.add(tc1, tc2);
++                    aSameQuery.add(tc2, tc3);
++                    aSameCompare.add(tc3, tc4);
++                    aKchgTerm.add(tc4, tc5);
++                }
+                 if (!haveBack) {
+                     continue;
+                 }
+@@ -1165,13 +1294,27 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+                         se.backEnc = backEnc;
+                     }
+                 }
++                if (prof) {
++                    aUpdate.add(tc5, jp::Clock::now());
++                }
+             }
+         }
++        if (prof) {
++            aStep3.add(tS3, jp::Clock::now());
++        }
++        cStatesTotal += bh.states.size();                                              // PROFILE
++        cStatesMax = std::max<std::uint64_t>(cStatesMax, bh.states.size());            // PROFILE
+     }
+ 
++    const jp::Clock::time_point tTerm0 = pnow();
+     if (V[N].states.empty()) {
+         result.complete = false;
+         result.totalScore = NEG_INF;
++        if (prof) {
++            const jp::Clock::time_point tEnd = jp::Clock::now();
++            aTerminal.add(tTerm0, tEnd);
++            profilePrint(tEnd);
++        }
+         return result;
+     }
+     // terminal: the §5-best full-coverage state (exact-score ties by the total order on paths).
+@@ -1220,6 +1363,11 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
+     }
+     std::reverse(segs.begin(), segs.end());
+     result.segments = std::move(segs);
++    if (prof) {
++        const jp::Clock::time_point tEnd = jp::Clock::now();
++        aTerminal.add(tTerm0, tEnd);
++        profilePrint(tEnd);
++    }
+     return result;
+ }
+ 
+diff --git a/src/composing/analysis/joint/jointnotationproducer.cpp b/src/composing/analysis/joint/jointnotationproducer.cpp
+index 74d235c61b..1d47f2badf 100644
+--- a/src/composing/analysis/joint/jointnotationproducer.cpp
++++ b/src/composing/analysis/joint/jointnotationproducer.cpp
+@@ -25,6 +25,7 @@
+ #include "jointfactadapter.h"   // buildAdapterFacts / AdapterFacts (the score -> facts step)
+ #include "jointweights.h"       // selectedWeights / WeightVector (the SELECTED production vector)
+ #include <atomic>
++#include "jointprofile.h"       // PROFILE BUILD ONLY (fix plan run 8, piece P)
+ // JointTables / Vocabulary / ChordCache / FittedAdapter / decodePiece come via jointnotationrecord.h
+ // (-> jointdecoder.h / jointadapter.h / jointtables.h). assembleNotationRecord is declared there too.
+ 
+@@ -34,20 +35,27 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
+                                            const std::string& declaredMode)
+ {
+     NotationRecordResult res;
++    profile::Scope pCore("producer.core_total");   // PROFILE BUILD ONLY (fix plan run 8, piece P)
+ 
+     // The PRODUCTION fitted values (ratified Decision D1): the compiled-in EMBEDDED tables + adapter +
+     // the SELECTED weight vector — byte-identical to the committed tools/joint_estimator artifacts. No
+     // filesystem read, no caching: loaded fresh per call (a shared/cached loader is a later, measured
+     // concern, not built speculatively — #17's funnel; this increment is dormant).
++    profile::Scope pTables("producer.tables_load");
+     JointTables tables = JointTables::loadEmbedded("all");
++    pTables.stop();
+     if (!tables.loaded) {
+         res.error = "embedded tables load failed: " + tables.error;
+         return res;
+     }
++    profile::Scope pVocab("producer.vocabulary");
+     Vocabulary vocab(tables);
++    pVocab.stop();
+     ChordCache cache;
++    profile::Scope pAdapter("producer.adapter_load");
+     const WeightVector selected = selectedWeights();
+     FittedAdapter adapter = FittedAdapter::loadEmbedded(selected);
++    pAdapter.stop();
+     if (!adapter.loaded()) {
+         res.error = "embedded adapter load failed: " + adapter.error();
+         return res;
+@@ -55,7 +63,9 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
+ 
+     // Whole-score decode, ONCE (§5 total order, seg_cap 4); then the record assembly, which attaches the
+     // §3.3 posterior slice (it re-scores the committed spans; it does NOT re-decode). Deterministic.
++    profile::Scope pDecode("producer.decode");
+     const DecodeResult r = decodePiece(piece, adapter, vocab, cache, 4, sigFifths, declaredMode);
++    pDecode.stop();
+     res.record = assembleNotationRecord(piece, r, sigFifths, declaredMode, adapter, vocab, cache);
+     res.ok = true;
+     return res;
+@@ -74,8 +84,11 @@ NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, co
+                                            const std::set<size_t>& excludeStaves)
+ {
+     s_produceCount.fetch_add(1, std::memory_order_relaxed);
++    profile::Scope pTotal("producer.total");   // PROFILE BUILD ONLY (fix plan run 8, piece P)
+     NotationRecordResult res;
++    profile::Scope pFacts("producer.facts");
+     const AdapterFacts fx = buildAdapterFacts(score, stem, excludeStaves);
++    pFacts.stop();
+     if (!fx.ok) {
+         // The adapter could not extract the score (e.g. a null score): an unambiguous FAILURE, never a
+         // partial record, never a silent fallback to anything (#13). The caller branches on `ok`.
+diff --git a/src/composing/analysis/joint/jointnotationrecord.cpp b/src/composing/analysis/joint/jointnotationrecord.cpp
+index 39ba1c5987..88dda5e5e8 100644
+--- a/src/composing/analysis/joint/jointnotationrecord.cpp
++++ b/src/composing/analysis/joint/jointnotationrecord.cpp
+@@ -27,6 +27,7 @@
+ 
+ #include "jointembeddedartifacts.h"   // §2 provenance constants (Decision D1 — dormancy discharged)
+ #include "jointrender.h"              // the §3.2/§5.6 presentation derivations (single-sourced, Task 1)
++#include "jointprofile.h"             // PROFILE BUILD ONLY (fix plan run 8, piece P)
+ 
+ namespace mu::composing::analysis::joint {
+ 
+@@ -178,6 +179,7 @@ NotationRecord assembleNotationRecord(const Piece& piece, const DecodeResult& re
+                                       const FittedAdapter& adapter, const Vocabulary& vocab,
+                                       ChordCache& cache)
+ {
++    profile::Scope profileAssemble("assemble_record");   // PROFILE BUILD ONLY: whole call, the slice included
+     NotationRecord rec;
+     rec.stem = piece.stem;
+ 
+diff --git a/src/composing/analysis/joint/jointprofile.h b/src/composing/analysis/joint/jointprofile.h
+new file mode 100644
+index 0000000000..da1f9a0507
+--- /dev/null
++++ b/src/composing/analysis/joint/jointprofile.h
+@@ -0,0 +1,109 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-only
++ * MuseScore-Studio-CLA-applies
++ *
++ * MuseScore Studio
++ * Music Composition & Notation
++ *
++ * Copyright (C) 2026 MuseScore Limited
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 3 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++
++#ifndef MU_COMPOSING_ANALYSIS_JOINT_JOINTPROFILE_H
++#define MU_COMPOSING_ANALYSIS_JOINT_JOINTPROFILE_H
++
++// PROFILE BUILD ONLY (fix plan run 8, piece P; never committed). Stage timers for the joint decode path.
++// When the environment variable MUSE_JOINT_PROFILE is exactly "1" (read once), each timed stage prints one
++// line to stderr:
++//   [joint-profile] stage=<name> ms=<milliseconds, 3 decimals> n=<number of timed intervals>
++//   [joint-profile] counter=<name> value=<integer>
++//   [joint-profile] context <key>=<value> ...
++// Otherwise nothing is printed and no clock is read. No analysis output depends on it.
++
++#include <chrono>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++namespace mu::composing::analysis::joint::profile {
++using Clock = std::chrono::steady_clock;
++
++inline bool enabled()
++{
++    static const bool on = []() {
++        const char* e = std::getenv("MUSE_JOINT_PROFILE");
++        return e != nullptr && std::strcmp(e, "1") == 0;
++    }();
++    return on;
++}
++
++inline double msBetween(Clock::time_point a, Clock::time_point b)
++{
++    return std::chrono::duration<double, std::milli>(b - a).count();
++}
++
++inline void printStage(const char* name, double ms, std::uint64_t n)
++{
++    std::fprintf(stderr, "[joint-profile] stage=%s ms=%.3f n=%llu\n", name, ms, static_cast<unsigned long long>(n));
++    std::fflush(stderr);
++}
++
++inline void printCounter(const char* name, std::uint64_t v)
++{
++    std::fprintf(stderr, "[joint-profile] counter=%s value=%llu\n", name, static_cast<unsigned long long>(v));
++    std::fflush(stderr);
++}
++
++// An accumulated stage: the sum of its timed intervals and their number. Owned by one thread.
++struct Acc {
++    double ms = 0.0;
++    std::uint64_t n = 0;
++    void add(Clock::time_point a, Clock::time_point b)
++    {
++        ms += msBetween(a, b);
++        ++n;
++    }
++    void print(const char* name) const { printStage(name, ms, n); }
++};
++
++// One timed scope, printed when it ends (only when enabled() at construction).
++class Scope
++{
++public:
++    explicit Scope(const char* name)
++        : m_name(name), m_on(enabled())
++    {
++        if (m_on) {
++            m_t0 = Clock::now();
++        }
++    }
++    ~Scope() { stop(); }
++    void stop()
++    {
++        if (m_on) {
++            printStage(m_name, msBetween(m_t0, Clock::now()), 1);
++            m_on = false;
++        }
++    }
++    Scope(const Scope&) = delete;
++    Scope& operator=(const Scope&) = delete;
++private:
++    const char* m_name;
++    bool m_on;
++    Clock::time_point m_t0 {};
++};
++} // namespace mu::composing::analysis::joint::profile
++
++#endif // MU_COMPOSING_ANALYSIS_JOINT_JOINTPROFILE_H
+diff --git a/tools/batch_analyze.cpp b/tools/batch_analyze.cpp
+index 8f96a64196..a6f67d9a5d 100644
+--- a/tools/batch_analyze.cpp
++++ b/tools/batch_analyze.cpp
+@@ -131,6 +131,7 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess,
+ #include "composing/analysis/joint/jointweights.h"          // the identity + selected weight vectors
+ #include "composing/analysis/joint/jointrender.h"           // §3.2/§5.6 presentation derivations (single-sourced)
+ #include "composing/analysis/joint/jointnotationproducer.h" // --joint-probe-key-menu: the joint arm's key axis (§3.3)
++#include "composing/analysis/joint/jointprofile.h"         // PROFILE BUILD ONLY (fix plan run 8, piece P)
+ #include "global/serialization/json.h"                      // --joint-decode-corpus: parse the decode-parity reference
+ #include "global/types/bytearray.h"
+ #include "notation/internal/notationanalysisinternal.h"
+@@ -5303,40 +5304,55 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
+                              const muse::io::path_t& outputPath)
+ {
+     namespace joint = mu::composing::analysis::joint;
++    namespace jp = mu::composing::analysis::joint::profile;   // PROFILE BUILD ONLY (fix plan run 8, piece P)
++    jp::Scope pTotal("ji.total");   // printed on every return (its end: the output written, or the error)
+ 
+     // The fitted tables AND the SELECTED weight vector are the compiled-in EMBEDDED artifacts
+     // (ratified Decision D1) — provenance-locked at build time (#16/#19); no fitted value is
+     // read from the filesystem <artifact-dir>. The embedded bytes are byte-identical to the
+     // committed tools/joint_estimator/ artifacts (the joint_embedded_tests drift guard), so this
+     // decode reproduces the file-based path exactly.
++    jp::Scope pTables("ji.tables_load");
+     joint::JointTables tables = joint::JointTables::loadEmbedded("all");
++    pTables.stop();
+     if (!tables.loaded) {
+         std::cerr << "joint-inference: " << tables.error << "\n";
+         return 1;
+     }
++    jp::Scope pVocab("ji.vocabulary");
+     joint::Vocabulary vocab(tables);
++    pVocab.stop();
+     joint::ChordCache cache;
+ 
++    jp::Scope pAdapter("ji.adapter_load");
+     const joint::WeightVector selected = joint::selectedWeights();
+     joint::FittedAdapter adapter = joint::FittedAdapter::loadEmbedded(selected);
++    pAdapter.stop();
+     if (!adapter.loaded()) {
+         std::cerr << "joint-inference: " << adapter.error() << "\n";
+         return 1;
+     }
+ 
++    jp::Scope pFacts("ji.facts");
+     joint::AdapterFacts fx = joint::buildAdapterFacts(score, stem);
++    pFacts.stop();
+     joint::DecodeResult r;
++    jp::Scope pDecode("ji.decode");
+     if (fx.ok) {
+         r = joint::decodePiece(fx.piece, adapter, vocab, cache, 4, fx.sigFifths, fx.declaredMode);
+     }
++    pDecode.stop();
+     // A stem the adapter cannot extract, or one whose decode is empty, still gets its output (an
+     // empty region list) so the corpus file set stays whole; the exit code and the EMPTY ANALYSIS
+     // line below report it. The 326 WiR-covered pieces (the establishment set) always extract.
+ 
++    jp::Scope pRender("ji.render");
+     std::ostringstream out;
+     const int regionsWritten =
+         writeJointInferenceJson(fx.piece, r, vocab, cache, sourceName, presetName, out);
+     const std::string json = out.str();
++    pRender.stop();
++    jp::Scope pWrite("ji.write_output");
+     if (outputPath.empty()) {
+         std::cout << json;
+         std::cout.flush();
+@@ -5360,6 +5376,7 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
+             return 1;
+         }
+     }
++    pWrite.stop();
+ 
+     // The empty-analysis check (H-7.5-38, OI-388): the first reason that holds is reported.
+     std::string emptyReason;
+@@ -6179,10 +6196,14 @@ int main(int argc, char* argv[])
+     }
+ 
+     // ── Initialize MuseScore headless ──────────────────────────────────────
++    mu::composing::analysis::joint::profile::Scope profInit("init_modules");   // PROFILE BUILD ONLY (run 8, P)
+     initModules();
++    profInit.stop();
+ 
+     // ── Load score ─────────────────────────────────────────────────────────
++    mu::composing::analysis::joint::profile::Scope profLoad("load_score");     // PROFILE BUILD ONLY (run 8, P)
+     MasterScore* score = loadScore(inputPath);
++    profLoad.stop();
+     if (!score) {
+         std::cerr << "ERROR: failed to load score: "
+                   << inputPath.toQString().toUtf8().toStdString() << "\n";
+@@ -6377,10 +6398,12 @@ int main(int argc, char* argv[])
+     if (dumpJointProbe) {
+         const std::string stem =
+             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
++        mu::composing::analysis::joint::profile::Scope profProbe("probe.total");   // PROFILE BUILD ONLY
+         const std::string report = stampedDump(
+             runJointProbe(score, stem, presetName, keyPrefs, chordPrefs, chordDecoderPrefs, excludeStaves,
+                           jointProbeKeyMenu),
+             "--dump-joint-probe", nullptr);
++        profProbe.stop();
+         if (report.empty()) {
+             delete score;
+             return 1;
+@@ -6403,7 +6426,9 @@ int main(int argc, char* argv[])
+         const std::string jiSource =
+             QFileInfo(inputPath.toQString()).fileName().toUtf8().toStdString();
+         const int rc = runJointInference(score, jiStem, jiSource, presetName, outputPath);
++        mu::composing::analysis::joint::profile::Scope profDelete("delete_score");   // PROFILE BUILD ONLY
+         delete score;
++        profDelete.stop();
+         // OI-388: force-exit carrying rc, as the standard path below does (see EXIT-PATH
+         // ASYMMETRY there). A normal return runs the static teardown, where the global IoC's
+         // ~ModulesIoCBase -> reset() calls a stale onChanges callback and the process dies

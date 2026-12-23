@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\s\MS\tools\test_batch_analyze_span_study.py", line 299, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\s\MS\tools\test_batch_analyze_span_study.py", line 287, in main
+    header, rows = check_measures(exe, score, tmp)
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\s\MS\tools\test_batch_analyze_span_study.py", line 136, in check_measures
+    lines = span_study(exe, score, tmp, "measures", {"mode": "measures"})
+  File "C:\s\MS\tools\test_batch_analyze_span_study.py", line 66, in span_study
+    raise AssertionError(f"{name}: exit {completed.returncode} != {expect_rc}\nstderr:\n{completed.stderr}")
+AssertionError: measures: exit 1 != 0
+stderr:
+ERROR: unknown option '--span-study' (batch_analyze.exe --help lists the options)
+

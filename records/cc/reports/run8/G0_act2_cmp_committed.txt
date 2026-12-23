@@ -1,0 +1,5 @@
+A=tools/corpus/baroque
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start/baroque
+files A=705 B=705 common=705 equal=704 differ=1 only_A=0 only_B=0
+RESULT: DIFFERENT
+DIFF corpus_manifest.json

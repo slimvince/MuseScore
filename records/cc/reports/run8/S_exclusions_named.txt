@@ -1,0 +1,12 @@
+anacrusis_exclusion_mismatch [decode-critical]: count=20 affected=3 in_window_study=3 ['bwv113.8', 'bwv274', 'bwv384']
+event_field:beat [cosmetic (never read by the decode)]: count=68 affected=23 in_window_study=8 ['bwv113.8', 'bwv226.2', 'bwv274', 'bwv304', 'bwv384', 'bwv409', 'bwv426', 'bwv48.3']
+event_field:measure [cosmetic (never read by the decode)]: count=1582 affected=25 in_window_study=9 ['bwv113.8', 'bwv226.2', 'bwv274', 'bwv304', 'bwv324', 'bwv384', 'bwv409', 'bwv426', 'bwv48.3']
+event_field:metric_class_code [decode-critical]: count=38 affected=22 in_window_study=7 ['bwv113.8', 'bwv274', 'bwv304', 'bwv384', 'bwv409', 'bwv426', 'bwv48.3']
+note_field:beat [cosmetic (never read by the decode)]: count=744 affected=7 in_window_study=3 ['bwv304', 'bwv324', 'bwv48.3']
+note_field:measure [cosmetic (never read by the decode)]: count=4045 affected=25 in_window_study=9 ['bwv113.8', 'bwv226.2', 'bwv274', 'bwv304', 'bwv324', 'bwv384', 'bwv409', 'bwv426', 'bwv48.3']
+note_field:metric_class_code [decode-critical]: count=518 affected=7 in_window_study=3 ['bwv304', 'bwv324', 'bwv48.3']
+note_field:tied [decode-critical]: count=1 affected=1 in_window_study=1 ['bwv362']
+UNION over all pieces: 26 (perfect_pieces + this should equal pieces_compared: 300 + 26 vs 326)
+UNION in window study: 10 ['bwv113.8', 'bwv226.2', 'bwv274', 'bwv304', 'bwv324', 'bwv362', 'bwv384', 'bwv409', 'bwv426', 'bwv48.3']
+queries in excluded pieces: 160 of 1485
+summary keys: ['anacrusis_exclusion_mismatch_notes', 'anacrusis_exclusion_mismatch_pieces', 'divergence_class_count', 'matched_events', 'matched_notes', 'perfect_pieces', 'pieces_compared', 'pieces_only_in_adapter', 'pieces_only_in_reference', 'total_events_adapter', 'total_events_reference', 'total_notes_adapter', 'total_notes_reference']

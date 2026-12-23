@@ -1,0 +1,3 @@
+a: C:\Users\vince\AppData\Local\Temp\claude\s\955702481956\scratchpad\F\start_legacy\baroque (352 .ours.json)
+b: C:\s\MS\tools\corpus\baroque (352 .ours.json)
+common names: 352; equal: 0; differing: 352; only in a: 0; only in b: 0

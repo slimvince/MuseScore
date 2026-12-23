@@ -1,0 +1,60 @@
+build start 2026-12-23T11:49:38+01:00
+build end 2026-12-23T12:04:59+01:00
+suite rc:0
+B-1_baroque_joint rc 0 wall_s 476.1
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start/baroque
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/baroque
+files A=705 B=705 common=705 equal=705 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+B-1_baroque_legacy rc 0 wall_s 255.4
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start_legacy/baroque
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/legacy
+files A=705 B=705 common=705 equal=705 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+B-1_dumps_dump-cadence-anchor rc 0 wall_s 32.4
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start_dumps/dump-cadence-anchor
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/dumps/dump-cadence-anchor
+files A=41 B=41 common=41 equal=41 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+B-1_dumps_dump-tonicization rc 0 wall_s 32.5
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start_dumps/dump-tonicization
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/dumps/dump-tonicization
+files A=41 B=41 common=41 equal=41 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+B-1_dumps_dump-fullspine rc 0 wall_s 15.7
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start_dumps/dump-fullspine
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/dumps/dump-fullspine
+files A=41 B=41 common=41 equal=41 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+B-1_dumps_dump-l5 rc 0 wall_s 32.3
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start_dumps/dump-l5
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/dumps/dump-l5
+files A=41 B=41 common=41 equal=41 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+B-1_dumps_dump-modulation rc 0 wall_s 33.0
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start_dumps/dump-modulation
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/dumps/dump-modulation
+files A=41 B=41 common=41 equal=41 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+B-1_dumps_dump-joint-key rc 0 wall_s 33.0
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start_dumps/dump-joint-key
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/dumps/dump-joint-key
+files A=41 B=41 common=41 equal=41 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+B-1_dumps_fullspine_no_override rc 0 wall_s 16.6
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start_dumps/dump-fullspine_fullspine-no-override
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/dumps/dump-fullspine_fullspine-no-override
+files A=41 B=41 common=41 equal=41 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+a8_B-1 rc 0 wall_s 10.3
+diff rc:0
+PROVE_DONE

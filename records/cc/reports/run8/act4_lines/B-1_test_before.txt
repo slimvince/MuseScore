@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "c:\s\MS\tools\test_batch_analyze_B2_2.py", line 232, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "c:\s\MS\tools\test_batch_analyze_B2_2.py", line 226, in main
+    return run_checks(repo_root, batch_analyze, work)
+  File "c:\s\MS\tools\test_batch_analyze_B2_2.py", line 200, in run_checks
+    assert_validation_counts(run_flag(batch_analyze, path, out, "--validate-slices"), label)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\s\MS\tools\test_batch_analyze_B2_2.py", line 166, in assert_validation_counts
+    raise AssertionError(f"{label}: --validate-slices publishes no violationCount")
+AssertionError: mono_smoke_test.musicxml: --validate-slices publishes no violationCount

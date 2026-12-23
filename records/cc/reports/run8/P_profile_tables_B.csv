@@ -1,0 +1,40 @@
+part,score,threads,stage,runs,ms_median,ms_min,ms_max,share_median_pct,share_min_pct,share_max_pct
+B,K279-1,default,producer.total,3,26204.683,26189.135,31847.164,100.000,100.000,100.000
+B,K279-1,default,producer.facts,3,14.416,13.984,22.233,0.055,0.053,0.070
+B,K279-1,default,producer.core_total,3,26190.288,26174.240,31824.820,99.943,99.930,99.945
+B,K279-1,default,producer.tables_load,3,5.040,4.927,7.263,0.019,0.019,0.023
+B,K279-1,default,producer.vocabulary,3,0.324,0.316,0.476,0.001,0.001,0.001
+B,K279-1,default,producer.adapter_load,3,5.147,5.083,8.253,0.020,0.019,0.026
+B,K279-1,default,producer.decode,3,26095.459,26077.753,31722.479,99.583,99.575,99.608
+B,K279-1,default,assemble_record,3,84.936,83.495,85.225,0.319,0.268,0.324
+B,K279-1,default,posterior_slice,3,83.985,82.523,84.208,0.315,0.264,0.321
+B,K279-1,default,probe.total,3,50162.797,50111.370,56749.907,191.344,178.195,191.427
+B,K279-1,default,load_score,3,43.286,43.203,49.770,0.165,0.156,0.165
+B,K279-1,default,init_modules,3,2149.742,2117.673,2826.330,8.209,8.081,8.875
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,producer.total,3,102272.386,101659.419,109747.105,100.000,100.000,100.000
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,producer.facts,3,30.083,30.037,31.908,0.030,0.027,0.031
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,producer.core_total,3,102240.345,101629.269,109716.887,99.970,99.969,99.972
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,producer.tables_load,3,5.054,4.985,5.672,0.005,0.005,0.006
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,producer.vocabulary,3,0.337,0.334,0.462,0.000,0.000,0.000
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,producer.adapter_load,3,5.299,5.134,6.848,0.005,0.005,0.007
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,producer.decode,3,102094.170,101486.391,109573.381,99.830,99.826,99.842
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,assemble_record,3,131.927,131.489,132.124,0.129,0.120,0.129
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,posterior_slice,3,130.058,129.756,130.288,0.127,0.119,0.128
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,probe.total,3,171184.731,170789.187,182583.711,167.381,166.368,168.001
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,load_score,3,75.950,74.729,90.330,0.074,0.069,0.088
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,init_modules,3,2260.969,2212.083,2561.430,2.211,2.176,2.334
+B,bwv66.6,default,producer.total,3,2483.502,2470.354,3132.238,100.000,100.000,100.000
+B,bwv66.6,default,producer.facts,3,0.341,0.336,0.343,0.014,0.011,0.014
+B,bwv66.6,default,producer.core_total,3,2483.133,2469.983,3131.865,99.985,99.985,99.988
+B,bwv66.6,default,producer.tables_load,3,4.999,4.901,5.190,0.198,0.160,0.209
+B,bwv66.6,default,producer.vocabulary,3,0.327,0.327,0.328,0.013,0.010,0.013
+B,bwv66.6,default,producer.adapter_load,3,5.164,5.156,6.598,0.208,0.165,0.267
+B,bwv66.6,default,producer.decode,3,2465.250,2451.186,3114.377,99.265,99.224,99.430
+B,bwv66.6,default,assemble_record,3,5.934,5.811,6.048,0.235,0.189,0.244
+B,bwv66.6,default,posterior_slice,3,5.814,5.704,5.930,0.231,0.186,0.239
+B,bwv66.6,default,probe.total,3,3292.387,3279.502,4069.116,132.570,129.911,132.754
+B,bwv66.6,default,load_score,3,12.972,12.896,13.528,0.522,0.432,0.522
+B,bwv66.6,default,init_modules,3,2247.202,2166.386,2833.551,90.464,87.231,90.967
+B,K279-1,default,COST:outside HEAD's range: overhead bound +13.61 % ((profile max − HEAD min) / HEAD min),,52421.200,52398.600,59735.400,52644.100,52581.100,55310.100
+B,bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto,default,COST:outside HEAD's range: overhead bound +6.27 % ((profile max − HEAD min) / HEAD min),,173638.500,173183.900,185333.000,174970.800,174401.400,187116.300
+B,bwv66.6,default,COST:within HEAD's range,,5639.800,5561.100,7013.400,5544.900,5537.900,7021.700

@@ -1,0 +1,3 @@
+regions 62447, rn unparsed 11 (0.02 %), empty rn 0, key abstain 819
+top unparsed: [('Ger+6', 11)]
+pieces 520, root_agree_dur != scored - root_err: 0

@@ -1,0 +1,12 @@
+build start 2026-12-23T12:31:38+01:00
+build end 2026-12-23T12:41:55+01:00
+suite rc:0
+S-1_baroque_joint rc 0 wall_s 460.3
+A=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/start/baroque
+B=C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/S-1/baroque
+files A=705 B=705 common=705 equal=705 differ=0 only_A=0 only_B=0
+RESULT: EQUAL
+
+a8_S-1 rc 0 wall_s 9.5
+diff rc:0
+PROVE_DONE

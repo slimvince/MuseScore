@@ -1,0 +1,5 @@
+dirs: ['C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/B-1/baroque', 'C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/final/jazz', 'C:/Users/vince/AppData/Local/Temp/claude/s/955702481956/scratchpad/F/final/default']
+patterns: ['.ours.json', '.music21.json']
+files in first dir: 704
+equal across all three (preset key removed): 704
+differences: 0
