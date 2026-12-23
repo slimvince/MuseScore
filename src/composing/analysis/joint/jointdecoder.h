@@ -43,6 +43,12 @@
 // DORMANT (no production consumer). Spec: cowork_joint_estimator_factorization.md §5.
 
 namespace mu::composing::analysis::joint {
+// The module's pinned tick convention: ticks per quarter note of every tick a Piece carries (the
+// note_events.json provenance field ticks_per_quarter; music21_batch.py's round(offset * 480); the
+// fact adapter reads the engraving's ticks, whose DIVISION is the same 480). The decoder's four-beat
+// cadence approach window and the batch render's region duration in quarters are stated in it.
+inline constexpr int kJointTicksPerQuarter = 480;
+
 // A note record (note_events.json note fields; `beat` is not used by the decode arithmetic).
 struct NoteRec {
     int onset = 0, dur = 0, pc = 0, midi = 0, lof = 0, part = 0, measure = 0, mc = 0, ap = 0, dp = 0,
@@ -169,7 +175,8 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
 struct LoadedCorpus {
     bool ok = false;
     std::string error;
-    int ticksPerQuarter = 0;
+    int ticksPerQuarter = 0;   // the artifact's recorded value; the decode assumes kJointTicksPerQuarter
+                               // and nothing compares the two at load yet (H-7.1-11)
     std::map<std::string, Piece> pieces;
 };
 LoadedCorpus loadPiecesFromNoteEvents(const std::string& noteEventsPath);

@@ -37,7 +37,7 @@ namespace mu::composing::analysis::joint {
 namespace {
 constexpr double NEG_INF = -std::numeric_limits<double>::infinity();
 constexpr int kKeyPruneTopK = 6;
-constexpr int kCadenceApproachTicks = 4 * 480;   // ★R1: the four-beat approach window
+constexpr int kCadenceApproachTicks = 4 * kJointTicksPerQuarter;   // ★R1: the four-beat approach window
 const std::string kStartEnc = "\x02START";
 
 // gen_note_tables._MC_INV / _MV_INV

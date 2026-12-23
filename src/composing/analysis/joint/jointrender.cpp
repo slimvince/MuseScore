@@ -30,7 +30,11 @@
 
 namespace mu::composing::analysis::joint {
 
-// probe_run._QUAL_STR: joint chord quality -> the .ours.json quality string a8/compare_rn grades.
+// probe_run._QUAL_STR: joint chord quality -> the .ours.json "quality" string. Its grader is
+// compare_analyses (_quality_matches, against the music21 reading); compare_rn grades the Roman
+// numeral's letter case and never reads this field, and a8_rebaseline_measure only copies it into
+// its output. The map is a copy of _QUAL_STR, value for value; tools/test_batch_analyze_B3.py checks
+// the two are equal (H-S-7).
 std::string jointOursQuality(const std::string& quality)
 {
     static const std::map<std::string, std::string> kMap = {
