@@ -1,0 +1,1434 @@
+diff --git a/src/notation/internal/notationaccessibility.cpp b/src/notation/internal/notationaccessibility.cpp
+index 1194d10e54..c6643d80f8 100644
+--- a/src/notation/internal/notationaccessibility.cpp
++++ b/src/notation/internal/notationaccessibility.cpp
+@@ -48,6 +48,14 @@ NotationAccessibility::NotationAccessibility(const Notation* notation)
+     notation->notationChanged().onReceive(this, [this](const muse::RectF&) {
+         updateAccessibilityInfo();
+     });
++
++    // The harmonic part of a single note's text is decoded in the background (OI-387, remedy 3): when a
++    // decode of this notation's score ends, read the text again (the record is then at hand).
++    backgroundHarmonicDecodeFinished().onReceive(this, [this](const mu::engraving::Score* decoded) {
++        if (decoded && decoded == score()) {
++            updateAccessibilityInfo();
++        }
++    });
+ }
+ 
+ const mu::engraving::Score* NotationAccessibility::score() const
+@@ -199,11 +207,13 @@ QString NotationAccessibility::singleElementAccessibilityInfo() const
+         }
+     }
+ 
+-    // When a single note is selected, append harmonic analysis to the status bar.
++    // When a single note is selected, append harmonic analysis to the status bar. The status bar does not
++    // wait for a whole-score decode (OI-387, remedy 3): while one runs in the background the harmonic part
++    // is left out, and the text is read again when it ends (see the constructor).
+     if (element->isNote()) {
+-        const std::string annotation = harmonicAnnotation(toNote(element));
+-        if (!annotation.empty()) {
+-            accessibilityInfo += "; " + QString::fromStdString(annotation);
++        const std::optional<std::string> annotation = harmonicAnnotationIfReady(toNote(element));
++        if (annotation && !annotation->empty()) {
++            accessibilityInfo += "; " + QString::fromStdString(*annotation);
+         }
+     }
+ 
+diff --git a/src/notation/internal/notationcomposingbridge.cpp b/src/notation/internal/notationcomposingbridge.cpp
+index 49f5cad76d..eabd2b4782 100644
+--- a/src/notation/internal/notationcomposingbridge.cpp
++++ b/src/notation/internal/notationcomposingbridge.cpp
+@@ -33,15 +33,25 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <condition_variable>
++#include <exception>
++#include <functional>
+ #include <iterator>
+ #include <memory>
++#include <mutex>
+ #include <optional>
+ #include <set>
+ #include <string>
+ #include <utility>
+ #include <vector>
+ 
++#include <QCoreApplication>                  // the background decode posts its end to the UI thread (P3)
++#include <QThreadPool>                       // the background decode's worker thread (P3)
++
++#include "muse_framework_config.h"           // MUSE_THREADS_SUPPORT (no background decode without threads)
++
+ #include "global/async/asyncable.h"          // the note seam's record cache subscribes to Score::changesChannel()
++#include "global/async/channel.h"            // backgroundHarmonicDecodeFinished (P3)
+ 
+ #include "engraving/dom/factory.h"
+ #include "engraving/dom/harmony.h"
+@@ -61,6 +71,7 @@
+ #include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord / regionFromRecordSegment (record path)
+ #include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView / NotationRecord
+ #include "composing/analysis/joint/jointdecoder.h"             // ChordCache (the note-seam record arm resolves alternatives)
++#include "composing/analysis/joint/jointfactadapter.h"         // buildAdapterFacts (the background decode's UI-thread half, P3)
+ #include "composing/icomposinganalysisconfiguration.h"
+ #include "modularity/ioc.h"
+ 
+@@ -663,6 +674,57 @@ namespace {
+ // notification or flush.
+ // Single-threaded (UI thread), like the bounded-window cache. Made once and never destroyed, so no
+ // static destructor runs against the async library's own statics at exit.
++//
++// ── The background decode (OI-387, remedy 3; the fix plan's run 7, piece P3) ──────────────────────────
++//
++// A whole-score produce is two steps (produceNotationRecord, jointnotationproducer.cpp): buildAdapterFacts,
++// which READS THE SCORE and returns a Piece (plain values only: events, notes, ints, strings; jointdecoder.h),
++// then the decode of that Piece (the Piece overload of produceNotationRecord), which reads the Piece and the
++// compiled-in tables and nothing else. The status bar's query (harmonicAnnotationIfReady, through
++// noteSeamRecordIfReady) runs the first step on the UI thread and the second on a worker thread:
++//  * NO OTHER THREAD TOUCHES THE SCORE. The worker (runBackgroundDecode) is handed a BackgroundDecodeJob
++//    holding a value copy of the Piece; it reads job->piece, sigFifths, declaredMode and hook, and writes
++//    job->result and done. It is never handed a Score, a Note or any other engraving object (the job's
++//    uiScore is read on the UI thread only, by onBackgroundDecodeFinished, as an identity). The decode holds
++//    no mutable state shared between calls: produceNotationRecord builds its tables, vocabulary, chord cache,
++//    adapter and weights per call, and the statics of the joint sources are all `static const` locals
++//    (initialized thread-safely, read-only).
++//  * NOTHING IS STARTED WHILE AN EDIT IS OPEN (UndoStack::hasActiveCommand()): the status bar then produces
++//    synchronously, as before. Since the score is read on the UI thread only, an edit, which also runs on
++//    the UI thread, can never overlap a read of the score.
++//  * A RESULT IS NEVER STORED FOR A SCORE THAT CHANGED AFTER ITS DECODE STARTED. The job is keyed as the
++//    record is (the key above); the cache subscribes to the score's changes channel when the job starts, and
++//    every notification (edit, undo, redo), every flush and every change of key marks the job stale. A stale
++//    job's record is discarded when it is collected.
++//  * ONE BACKGROUND DECODE AT A TIME. While one runs, the status bar shows no harmonic part and starts
++//    nothing; when it ends with a record, backgroundHarmonicDecodeFinished() is sent and the status bar asks
++//    again (then a hit, or a new decode of the current state).
++//  * The synchronous note seam (noteSeamRecord; the context menu) waits for a running job of the very same
++//    score state instead of decoding a second time; otherwise it produces as before. ("Tune as" queries it
++//    inside its command, where it bypasses the cache and produces fresh, as before.)
++//  * A finished job is collected on the UI thread only: by the next query of either form, by a synchronous
++//    wait, or by the callback the worker posts to the application object (a queued
++//    QMetaObject::invokeMethod), which also sends backgroundHarmonicDecodeFinished().
++// The worker runs on QThreadPool::globalInstance(). Limits: a decode cannot be cancelled once started (the
++// decoder takes no cancel flag), so a stale one runs to its end before the next starts; and whether the
++// application waits for a running decode at exit (the global pool being waited for when the application
++// object is destroyed) is not established here.
++
++struct BackgroundDecodeJob {
++    // Inputs: written on the UI thread before the worker starts; read-only from then on.
++    mu::composing::analysis::joint::Piece piece;
++    std::optional<int> sigFifths;
++    std::string declaredMode;
++    std::function<void(mu::notation::BackgroundDecodePoint)> hook;   // test-only; copied when the job starts
++    const mu::engraving::Score* uiScore = nullptr;   // identity for the notification: read on the UI thread only
++
++    // Output: written by the worker under `mutex`, `done` last; read on the UI thread once `done` is seen.
++    std::mutex mutex;
++    std::condition_variable cv;
++    bool done = false;
++    mu::composing::analysis::joint::NotationRecordResult result;
++};
++
+ struct NoteSeamRecordCache : public muse::async::Asyncable {
+     std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> record;   // null: nothing served
+     const mu::engraving::Score* score = nullptr;
+@@ -670,10 +732,16 @@ struct NoteSeamRecordCache : public muse::async::Asyncable {
+     std::set<size_t> excludeStaves;
+     bool concertPitch = false;
+ 
+-    // Forget the record and the score, and leave the channel.
++    // The background decode last started (P3); null once collected. While jobStale is false, the job was
++    // started for the key above and nothing has changed since.
++    std::shared_ptr<BackgroundDecodeJob> job;
++    bool jobStale = false;
++
++    // Forget the record and the score, and leave the channel; a running job no longer matches anything held.
+     void drop()
+     {
+         record.reset();
++        jobStale = true;
+         score = nullptr;
+         excludeStaves.clear();
+         concertPitch = false;
+@@ -682,6 +750,33 @@ struct NoteSeamRecordCache : public muse::async::Asyncable {
+             channel.reset();
+         }
+     }
++
++    // Take `s`'s key and subscribe to its changes channel (called after drop()).
++    void subscribe(const mu::engraving::Score* s,
++                   const muse::async::Channel<mu::engraving::ScoreChanges>& scoreChannel,
++                   const std::set<size_t>& staves,
++                   bool concert)
++    {
++        score = s;
++        excludeStaves = staves;
++        concertPitch = concert;
++        channel = scoreChannel;
++        channel->onReceive(this, [this](const mu::engraving::ScoreChanges&) {
++            record.reset();                                // any edit, undo or redo: produce again next time
++            jobStale = true;                               // and a decode started before it is discarded
++        });
++    }
++
++    bool holds(const mu::engraving::Score* s,
++               const muse::async::Channel<mu::engraving::ScoreChanges>& scoreChannel,
++               const std::set<size_t>& staves,
++               bool concert) const
++    {
++        return score == s
++               && channel && channel->key() == scoreChannel.key()
++               && excludeStaves == staves
++               && concertPitch == concert;
++    }
+ };
+ 
+ NoteSeamRecordCache& noteSeamRecordCache()
+@@ -690,8 +785,140 @@ NoteSeamRecordCache& noteSeamRecordCache()
+     return *cache;
+ }
+ 
++// Test-only state of the background decode; read and written on the UI thread only.
++mu::notation::BackgroundHarmonicDecodeCounts s_backgroundDecodeCounts;
++std::function<void(mu::notation::BackgroundDecodePoint)> s_backgroundDecodeHook;
++
++muse::async::Channel<const mu::engraving::Score*>& backgroundDecodeFinishedChannel()
++{
++    static auto* ch = new muse::async::Channel<const mu::engraving::Score*>();   // never destroyed (see above)
++    return *ch;
++}
++
++bool jobDone(BackgroundDecodeJob& job)
++{
++    std::lock_guard<std::mutex> lock(job.mutex);
++    return job.done;
++}
++
++void waitJobDone(BackgroundDecodeJob& job)
++{
++    std::unique_lock<std::mutex> lock(job.mutex);
++    job.cv.wait(lock, [&job]() { return job.done; });
++}
++
++// Collect the background decode if it has ended (UI thread): store its record when nothing changed since it
++// started, else discard it. Nothing when no job is held or it is still running.
++void collectBackgroundDecode(NoteSeamRecordCache& cache)
++{
++    if (!cache.job || !jobDone(*cache.job)) {
++        return;
++    }
++    const std::shared_ptr<BackgroundDecodeJob> job = std::move(cache.job);
++    cache.job.reset();
++    if (!cache.jobStale && job->result.ok) {
++        cache.record = std::make_shared<const mu::composing::analysis::joint::NotationRecord>(
++            std::move(job->result.record));
++        ++s_backgroundDecodeCounts.stored;
++    } else {
++        ++s_backgroundDecodeCounts.discarded;
++    }
++    cache.jobStale = false;
++}
++
++// UI thread, posted by the worker when its job has ended (its `done` was set before the post).
++void onBackgroundDecodeFinished(const std::shared_ptr<BackgroundDecodeJob>& job)
++{
++    NoteSeamRecordCache& cache = noteSeamRecordCache();
++    if (cache.job == job) {
++        collectBackgroundDecode(cache);
++    }
++    // A failed decode is not announced: the status bar asking again would start a decode that fails again,
++    // in a loop. It asks again at its next selection or score change, as the synchronous path retries.
++    if (job->result.ok) {
++        backgroundDecodeFinishedChannel().send(job->uiScore);
++    }
++}
++
++// The worker. It reads job->piece, sigFifths, declaredMode and hook, and writes job->result and done: never
++// a score (see above).
++void runBackgroundDecode(const std::shared_ptr<BackgroundDecodeJob>& job)
++{
++    namespace joint = mu::composing::analysis::joint;
++
++    joint::NotationRecordResult res;
++    try {
++        if (job->hook) {
++            job->hook(mu::notation::BackgroundDecodePoint::BeforeDecode);
++        }
++        res = joint::produceNotationRecord(job->piece, job->sigFifths, job->declaredMode);
++        if (job->hook) {
++            job->hook(mu::notation::BackgroundDecodePoint::AfterDecode);
++        }
++    } catch (const std::exception& e) {
++        res = joint::NotationRecordResult {};
++        res.error = std::string("background decode failed: ") + e.what();   // ok stays false: never stored
++    } catch (...) {
++        res = joint::NotationRecordResult {};
++        res.error = "background decode failed";
++    }
++    {
++        std::lock_guard<std::mutex> lock(job->mutex);
++        job->result = std::move(res);
++        job->done = true;
++    }
++    job->cv.notify_all();
++
++    if (QCoreApplication* app = QCoreApplication::instance()) {
++        QMetaObject::invokeMethod(app, [job]() { onBackgroundDecodeFinished(job); }, Qt::QueuedConnection);
++    }
++}
++
++// Start the background decode of `score` (UI thread; no command open; no job held). False when the facts
++// cannot be read (as a failed produce: nothing started, nothing stored) or the build has no threads.
++bool startBackgroundDecode(NoteSeamRecordCache& cache,
++                           const mu::engraving::Score* score,
++                           const std::set<size_t>& excludeStaves,
++                           const muse::async::Channel<mu::engraving::ScoreChanges>& scoreChannel,
++                           bool concertPitch)
++{
++#ifdef MUSE_THREADS_SUPPORT
++    namespace joint = mu::composing::analysis::joint;
++
++    // The one read of the score, here on the UI thread: the first step of produceNotationRecord.
++    joint::AdapterFacts fx = joint::buildAdapterFacts(score, std::string(), excludeStaves);
++    if (!fx.ok) {
++        return false;
++    }
++
++    auto job = std::make_shared<BackgroundDecodeJob>();
++    job->piece = std::move(fx.piece);
++    job->sigFifths = fx.sigFifths;
++    job->declaredMode = std::move(fx.declaredMode);
++    job->hook = s_backgroundDecodeHook;
++    job->uiScore = score;
++
++    cache.drop();
++    cache.subscribe(score, scoreChannel, excludeStaves, concertPitch);
++    cache.job = job;
++    cache.jobStale = false;
++    ++s_backgroundDecodeCounts.started;
++
++    QThreadPool::globalInstance()->start([job]() { runBackgroundDecode(job); });
++    return true;
++#else
++    (void)cache;
++    (void)score;
++    (void)excludeStaves;
++    (void)scoreChannel;
++    (void)concertPitch;
++    return false;
++#endif
++}
++
+ // The record the note seam reads for `score`: served from the cache when its key holds, else produced
+-// (and stored unless a command is open). Null when the produce fails.
++// (and stored unless a command is open). Null when the produce fails. When a background decode of this very
++// score state is running, it is waited for instead of producing a second time (P3).
+ std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> noteSeamRecord(
+     const mu::engraving::Score* score,
+     const std::set<size_t>& excludeStaves)
+@@ -712,32 +939,74 @@ std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> noteSeamRe
+     }
+ 
+     NoteSeamRecordCache& cache = noteSeamRecordCache();
++    collectBackgroundDecode(cache);
+     const muse::async::Channel<mu::engraving::ScoreChanges> scoreChannel = score->changesChannel();
+     const bool concertPitch = score->style().styleB(mu::engraving::Sid::concertPitch);
+-    if (cache.record
+-        && cache.score == score
+-        && cache.channel && cache.channel->key() == scoreChannel.key()
+-        && cache.excludeStaves == excludeStaves
+-        && cache.concertPitch == concertPitch) {
++    if (cache.record && cache.holds(score, scoreChannel, excludeStaves, concertPitch)) {
+         return cache.record;                               // hit
+     }
+ 
++    if (cache.job && !cache.jobStale && cache.holds(score, scoreChannel, excludeStaves, concertPitch)) {
++        ++s_backgroundDecodeCounts.joined;
++        waitJobDone(*cache.job);                           // the background decode of this state: wait for it
++        collectBackgroundDecode(cache);
++        if (cache.record && cache.holds(score, scoreChannel, excludeStaves, concertPitch)) {
++            return cache.record;
++        }
++        // its decode failed: produce here, as before
++    }
++
+     cache.drop();
+     std::shared_ptr<const joint::NotationRecord> fresh = produceFresh();
+     if (!fresh) {
+         return nullptr;                                    // a failed produce is never cached
+     }
++    cache.subscribe(score, scoreChannel, excludeStaves, concertPitch);
+     cache.record = fresh;
+-    cache.score = score;
+-    cache.excludeStaves = excludeStaves;
+-    cache.concertPitch = concertPitch;
+-    cache.channel = scoreChannel;
+-    cache.channel->onReceive(&cache, [&cache](const mu::engraving::ScoreChanges&) {
+-        cache.record.reset();                              // any edit, undo or redo: produce again next time
+-    });
+     return fresh;
+ }
+ 
++// What the status bar reads (P3): the record of this score state when it is at hand, without waiting for a
++// decode. `pending` is true when a background decode is running (started now or before) and no record of
++// this state is at hand; a null record with `pending` false is a failed produce, as noteSeamRecord's null.
++struct NoteSeamRecordPoll {
++    bool pending = false;
++    std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> record;
++};
++
++NoteSeamRecordPoll noteSeamRecordIfReady(const mu::engraving::Score* score, const std::set<size_t>& excludeStaves)
++{
++#ifdef MUSE_THREADS_SUPPORT
++    const mu::engraving::UndoStack* stack = score->undoStack();
++    if (!stack || stack->hasActiveCommand()) {
++        return NoteSeamRecordPoll { false, noteSeamRecord(score, excludeStaves) };   // synchronous, as before
++    }
++
++    NoteSeamRecordCache& cache = noteSeamRecordCache();
++    collectBackgroundDecode(cache);
++    const muse::async::Channel<mu::engraving::ScoreChanges> scoreChannel = score->changesChannel();
++    const bool concertPitch = score->style().styleB(mu::engraving::Sid::concertPitch);
++    if (cache.record && cache.holds(score, scoreChannel, excludeStaves, concertPitch)) {
++        return NoteSeamRecordPoll { false, cache.record };                           // hit
++    }
++    if (cache.job) {
++        return NoteSeamRecordPoll { true, nullptr };                                 // one at a time
++    }
++    if (!startBackgroundDecode(cache, score, excludeStaves, scoreChannel, concertPitch)) {
++        return NoteSeamRecordPoll { false, nullptr };                                // as a failed produce
++    }
++    return NoteSeamRecordPoll { true, nullptr };
++#else
++    return NoteSeamRecordPoll { false, noteSeamRecord(score, excludeStaves) };
++#endif
++}
++
++// How the record arm of the note seam takes its record.
++enum class RecordWait {
++    Wait,        // noteSeamRecord: produce (or wait for a running background decode) when not at hand
++    DoNotWait,   // noteSeamRecordIfReady: start a background decode and report "pending" when not at hand
++};
++
+ }
+ 
+ // ── Tick-local (P4) path ─────────────────────────────────────────────────────
+@@ -826,10 +1095,17 @@ namespace mu::notation {
+ // (cachedWindowSection), so the answer at every tick is byte-identical while warm
+ // re-queries on already-seen windows skip the re-analysis. (Q1 re-decided 2026-06-12:
+ // the whole-score variant was shelved — docs/p3_granularity_ab_3_1b.md.)
+-NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* score,
+-                                                 const mu::engraving::Fraction& tick,
+-                                                 size_t preferredStaffIdx,
+-                                                 const std::set<size_t>& excludeStaves)
++//
++// The one body of analyzeHarmonicContextAtTick and of the status bar's non-waiting query (P3, OI-387 remedy
++// 3): `wait` says how the record arm takes its record. With RecordWait::DoNotWait and no record of this
++// score state at hand, `pending` is set and an EMPTY context returned (a background decode is running).
++namespace {
++NoteHarmonicContext harmonicContextAtTick(const mu::engraving::Score* score,
++                                          const mu::engraving::Fraction& tick,
++                                          size_t preferredStaffIdx,
++                                          const std::set<size_t>& excludeStaves,
++                                          RecordWait wait,
++                                          bool& pending)
+ {
+     using namespace mu::engraving;
+ 
+@@ -850,15 +1126,25 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
+     // edit, served to every later query on the same score state, and a fresh produce on every query while
+     // a command is open. A produce failure returns an EMPTY context and is not cached (no partial, no
+     // legacy fallback — the record is the surface, A2/#13). Flag OFF -> the legacy path below runs
+-    // byte-identically.
++    // byte-identically. The status bar's query takes the record without waiting (noteSeamRecordIfReady, P3):
++    // the same record, decoded in the background when it is not at hand.
+     {
+         static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
+         const auto* prefs = config.get().get();
+         if (prefs && prefs->useJointNotationRecord()) {
+             // OI-204: the record's decode excludes the same chord-track staves the legacy note-seam
+             // funnel below excludes from analysis input (arm-for-arm input parity).
+-            const std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> rec =
+-                noteSeamRecord(score, excludeStaves);
++            std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> rec;
++            if (wait == RecordWait::Wait) {
++                rec = noteSeamRecord(score, excludeStaves);
++            } else {
++                const NoteSeamRecordPoll poll = noteSeamRecordIfReady(score, excludeStaves);
++                if (poll.pending) {
++                    pending = true;
++                    return {};
++                }
++                rec = poll.record;
++            }
+             if (!rec) {
+                 return {};
+             }
+@@ -883,6 +1169,35 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
+     return local;
+ }
+ 
++// The one body of analyzeNoteHarmonicContextDetails, with the record taken as `wait` says (see above).
++NoteHarmonicContext noteHarmonicContext(const mu::engraving::Note* note, RecordWait wait, bool& pending)
++{
++    using namespace mu::engraving;
++
++    NoteHarmonicContext emptyContext;
++
++    if (!note) {
++        return emptyContext;
++    }
++
++    const Score* sc = note->score();
++    const Fraction tick = note->tick();
++
++    std::set<size_t> excludeStaves = chordTrackExcludeStaves(sc);
++
++    return harmonicContextAtTick(sc, tick, static_cast<size_t>(note->staffIdx()), excludeStaves, wait, pending);
++}
++} // namespace
++
++NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* score,
++                                                 const mu::engraving::Fraction& tick,
++                                                 size_t preferredStaffIdx,
++                                                 const std::set<size_t>& excludeStaves)
++{
++    bool pending = false;   // never set when waiting
++    return harmonicContextAtTick(score, tick, preferredStaffIdx, excludeStaves, RecordWait::Wait, pending);
++}
++
+ // ── Stage 3.1b byte-identity A/B + cache instrumentation ─────────────────────
+ //
+ // NOT the production path. analyzeHarmonicContextAtTickUncachedForTesting runs the
+@@ -937,7 +1252,13 @@ void clearHarmonicDecodeCache()
+ void clearHarmonicDecodeCacheForTesting()
+ {
+     g_windowCache = WindowDecodeCache{};
+-    noteSeamRecordCache().drop();
++    NoteSeamRecordCache& cache = noteSeamRecordCache();
++    if (cache.job) {
++        waitJobDone(*cache.job);   // a test never leaves a background decode running into the next one
++        cache.job.reset();
++    }
++    cache.drop();
++    cache.jobStale = false;
+ }
+ 
+ size_t harmonicDecodeCacheBuildCountForTesting()
+@@ -945,32 +1266,83 @@ size_t harmonicDecodeCacheBuildCountForTesting()
+     return g_windowCache.buildCount;
+ }
+ 
+-std::string harmonicAnnotation(const Note* note)
++muse::async::Channel<const mu::engraving::Score*> backgroundHarmonicDecodeFinished()
+ {
+-    static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
+-    const auto* prefs = config.get().get();
+-    if (!prefs) {
+-        return "";
++    return backgroundDecodeFinishedChannel();
++}
++
++void setBackgroundHarmonicDecodeHookForTesting(std::function<void(BackgroundDecodePoint)> hook)
++{
++    s_backgroundDecodeHook = std::move(hook);
++}
++
++bool waitForBackgroundHarmonicDecodeForTesting(bool collect)
++{
++    NoteSeamRecordCache& cache = noteSeamRecordCache();
++    if (!cache.job) {
++        return false;
++    }
++    waitJobDone(*cache.job);
++    if (collect) {
++        collectBackgroundDecode(cache);
+     }
++    return true;
++}
+ 
+-    // What the status bar shows, read BEFORE the decode (OI-387, remedy 2: skip the decode when nothing is
+-    // shown). The key is shown only with showKeyModeInStatusBar; a chord line only for a format that is both
+-    // analyzed and shown, and only when at least one alternative may be shown (the loop below stops at
+-    // maxShown). With neither, every branch below returns "" whatever the reading is, so the whole-score
+-    // decode is skipped and "" returned. In every other case the code below runs as before: the decode reads
+-    // no preference and changes none, so reading these values ahead of it changes no answer.
+-    const bool wantKey = prefs->showKeyModeInStatusBar();
+-    const bool wantSym = prefs->analyzeForChordSymbols() && prefs->showChordSymbolsInStatusBar();
+-    // Keep function labels paired with the shown chord analysis even when the key guess is tentative.
+-    const bool wantRoman = prefs->analyzeForChordFunction() && prefs->showRomanNumeralsInStatusBar();
+-    const bool wantNashville = prefs->analyzeForChordFunction() && prefs->showNashvilleNumbersInStatusBar();
+-    const int maxShown = prefs->analysisAlternatives();
+-    const bool wantChordLine = maxShown > 0 && (wantSym || wantRoman || wantNashville);
+-    if (!wantKey && !wantChordLine) {
+-        return "";
++BackgroundHarmonicDecodeCounts backgroundHarmonicDecodeCountsForTesting()
++{
++    return s_backgroundDecodeCounts;
++}
++
++namespace {
++// What the status bar shows, read BEFORE the decode (OI-387, remedy 2: skip the decode when nothing is
++// shown). The key is shown only with showKeyModeInStatusBar; a chord line only for a format that is both
++// analyzed and shown, and only when at least one alternative may be shown (the loop in
++// formatHarmonicAnnotation stops at maxShown). With neither, every branch of formatHarmonicAnnotation
++// returns "" whatever the reading is, so the whole-score decode is skipped and "" returned. In every other
++// case the decode runs as before: it reads no preference and changes none, so reading these values ahead of
++// it changes no answer.
++struct StatusBarDisplay {
++    bool analyzeSymbols = false;
++    bool analyzeFunction = false;
++    bool wantKey = false;
++    bool wantSym = false;
++    bool wantRoman = false;
++    bool wantNashville = false;
++    int maxShown = 0;
++
++    bool showsAnything() const
++    {
++        const bool wantChordLine = maxShown > 0 && (wantSym || wantRoman || wantNashville);
++        return wantKey || wantChordLine;
+     }
++};
++
++StatusBarDisplay readStatusBarDisplay(const mu::composing::IComposingAnalysisConfiguration& prefs)
++{
++    StatusBarDisplay d;
++    d.analyzeSymbols = prefs.analyzeForChordSymbols();
++    d.analyzeFunction = prefs.analyzeForChordFunction();
++    d.wantKey = prefs.showKeyModeInStatusBar();
++    d.wantSym = d.analyzeSymbols && prefs.showChordSymbolsInStatusBar();
++    // Keep function labels paired with the shown chord analysis even when the key guess is tentative.
++    d.wantRoman = d.analyzeFunction && prefs.showRomanNumeralsInStatusBar();
++    d.wantNashville = d.analyzeFunction && prefs.showNashvilleNumbersInStatusBar();
++    d.maxShown = prefs.analysisAlternatives();
++    return d;
++}
++
++// The status-bar text of `note` from its harmonic context: the one formatter of harmonicAnnotation and
++// harmonicAnnotationIfReady.
++std::string formatHarmonicAnnotation(const Note* note, const NoteHarmonicContext& context,
++                                     const StatusBarDisplay& display)
++{
++    const bool wantKey = display.wantKey;
++    const bool wantSym = display.wantSym;
++    const bool wantRoman = display.wantRoman;
++    const bool wantNashville = display.wantNashville;
++    const int maxShown = display.maxShown;
+ 
+-    const NoteHarmonicContext context = analyzeNoteHarmonicContextDetails(note);
+     const int keyFifths = context.keyFifths;
+     const auto keyMode = context.keyMode;
+     const auto& chordResults = context.chordResults;
+@@ -984,7 +1356,7 @@ std::string harmonicAnnotation(const Note* note)
+     }
+ 
+     // If no chord-level analysis is requested, show only key/mode (no "in" prefix)
+-    if (!prefs->analyzeForChordSymbols() && !prefs->analyzeForChordFunction()) {
++    if (!display.analyzeSymbols && !display.analyzeFunction) {
+         return keyStr.empty() ? "" : "key: " + keyStr;
+     }
+ 
+@@ -1081,29 +1453,57 @@ std::string harmonicAnnotation(const Note* note)
+     }
+     return headed;
+ }
++} // namespace
+ 
+-} // namespace mu::notation
++std::string harmonicAnnotation(const Note* note)
++{
++    static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
++    const auto* prefs = config.get().get();
++    if (!prefs) {
++        return "";
++    }
+ 
+-// ── analyzeNoteHarmonicContext ────────────────────────────────────────────────
++    const StatusBarDisplay display = readStatusBarDisplay(*prefs);   // read BEFORE the decode (remedy 2)
++    if (!display.showsAnything()) {
++        return "";
++    }
+ 
+-namespace mu::notation {
++    return formatHarmonicAnnotation(note, analyzeNoteHarmonicContextDetails(note), display);
++}
+ 
+-NoteHarmonicContext analyzeNoteHarmonicContextDetails(const mu::engraving::Note* note)
++std::optional<std::string> harmonicAnnotationIfReady(const Note* note)
+ {
+-    using namespace mu::engraving;
++    static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
++    const auto* prefs = config.get().get();
++    if (!prefs) {
++        return std::string();
++    }
+ 
+-    NoteHarmonicContext emptyContext;
++    const StatusBarDisplay display = readStatusBarDisplay(*prefs);   // read BEFORE the decode (remedy 2)
++    if (!display.showsAnything()) {
++        return std::string();
++    }
+ 
+-    if (!note) {
+-        return emptyContext;
++    // The same steps as harmonicAnnotation, the record taken without waiting (P3): when a background decode
++    // runs, "pending"; the text is formatted once the record of this score state is at hand.
++    bool pending = false;
++    const NoteHarmonicContext context = noteHarmonicContext(note, RecordWait::DoNotWait, pending);
++    if (pending) {
++        return std::nullopt;
+     }
++    return formatHarmonicAnnotation(note, context, display);
++}
+ 
+-    const Score* sc = note->score();
+-    const Fraction tick = note->tick();
++} // namespace mu::notation
+ 
+-    std::set<size_t> excludeStaves = chordTrackExcludeStaves(sc);
++// ── analyzeNoteHarmonicContext ────────────────────────────────────────────────
++
++namespace mu::notation {
+ 
+-    return analyzeHarmonicContextAtTick(sc, tick, static_cast<size_t>(note->staffIdx()), excludeStaves);
++NoteHarmonicContext analyzeNoteHarmonicContextDetails(const mu::engraving::Note* note)
++{
++    bool pending = false;   // never set when waiting
++    return noteHarmonicContext(note, RecordWait::Wait, pending);
+ }
+ 
+ NoteHarmonicContext analyzeRestHarmonicContextDetails(const mu::engraving::Rest* rest)
+diff --git a/src/notation/internal/notationcomposingbridge.h b/src/notation/internal/notationcomposingbridge.h
+index badc2174cd..6a89f71928 100644
+--- a/src/notation/internal/notationcomposingbridge.h
++++ b/src/notation/internal/notationcomposingbridge.h
+@@ -31,11 +31,15 @@
+ // Callers outside the notation module should include this header rather
+ // than calling composing functions directly.
+ 
++#include <cstdint>
++#include <functional>
+ #include <optional>
+ #include <set>
+ #include <string>
+ #include <vector>
+ 
++#include "async/channel.h"                            // backgroundHarmonicDecodeFinished (OI-387, remedy 3)
++
+ #include "composing/analyzed_section.h"               // KeyArea
+ #include "composing/analysis/chord/chordanalyzer.h"   // ChordAnalysisResult, KeyMode, ChordAnalysisTone
+ #include "composing/analysis/region/harmonicrhythm.h"  // HarmonicRegion
+@@ -94,6 +98,22 @@ struct NoteHarmonicContext {
+ /// any chord line, returns "" without analyzing (no whole-score decode; OI-387).
+ std::string harmonicAnnotation(const mu::engraving::Note* note);
+ 
++/// The status bar's form of harmonicAnnotation, which does not wait for a whole-score decode (OI-387,
++/// remedy 3: decode in the background). It returns the text harmonicAnnotation returns whenever that needs
++/// no decode or can have one at once: nothing shown, the legacy arm, a command open (then it produces
++/// synchronously, as before), a build without threads, or the note seam's record cache holding the record
++/// of this score state. Otherwise it reads the score's facts on the calling (UI) thread, decodes them on a
++/// worker thread, and returns std::nullopt ("pending"); when the decode ends,
++/// backgroundHarmonicDecodeFinished() is sent on the UI thread, and a call made then returns the text. A
++/// decode's result is never stored for a score that changed after the decode started; one background
++/// decode runs at a time.
++std::optional<std::string> harmonicAnnotationIfReady(const mu::engraving::Note* note);
++
++/// Sent on the UI thread each time a background decode started by harmonicAnnotationIfReady ends with a
++/// record (stored, or discarded because the score changed meanwhile; a failed decode is not sent), with the
++/// score it decoded: an identity to compare with, never to read through.
++muse::async::Channel<const mu::engraving::Score*> backgroundHarmonicDecodeFinished();
++
+ /// Extract pitch context from a note and run harmonic analysis, preferring the
+ /// same regional accumulation path used by chord-track population when enabled.
+ NoteHarmonicContext analyzeNoteHarmonicContextDetails(const mu::engraving::Note* note);
+@@ -159,9 +179,35 @@ NoteHarmonicContext analyzeHarmonicContextAtTickUncachedForTesting(const mu::eng
+                                                                    const std::set<size_t>& excludeStaves = {});
+ 
+ /// Drop the bounded-window decode cache (MRU of per-window sections) and the note
+-/// seam's record cache.  Test-only.
++/// seam's record cache; a running background decode is waited for first, then dropped.  Test-only.
+ void clearHarmonicDecodeCacheForTesting();
+ 
++/// The points of a background decode at which the test hook below is called, on the worker thread:
++/// before the decode starts, and after it ends but before its result is handed to the UI thread.
++enum class BackgroundDecodePoint {
++    BeforeDecode,
++    AfterDecode,
++};
++
++/// Test-only: a hook each background decode started from now on calls at both points (copied when the
++/// decode starts; an empty function sets none). A test uses it to force a fixed interleaving.
++void setBackgroundHarmonicDecodeHookForTesting(std::function<void(BackgroundDecodePoint)> hook);
++
++/// Test-only: wait until the background decode last started has ended; with `collect`, then collect it on
++/// this thread (store its record, or discard it if the score changed since it started). False when no
++/// background decode is held (none started, or already collected).
++bool waitForBackgroundHarmonicDecodeForTesting(bool collect = true);
++
++/// Test-only counts since the process started: background decodes started, collected and stored,
++/// collected and discarded, and synchronous note-seam queries that waited for a running one.
++struct BackgroundHarmonicDecodeCounts {
++    std::uint64_t started = 0;
++    std::uint64_t stored = 0;
++    std::uint64_t discarded = 0;
++    std::uint64_t joined = 0;
++};
++BackgroundHarmonicDecodeCounts backgroundHarmonicDecodeCountsForTesting();
++
+ /// Number of cold window-section builds in the decode cache this process.
+ /// Test-only — lets cache tests assert hit/miss behaviour.
+ size_t harmonicDecodeCacheBuildCountForTesting();
+diff --git a/src/notation/tests/CMakeLists.txt b/src/notation/tests/CMakeLists.txt
+index 3cef6bc36b..1be58f9957 100644
+--- a/src/notation/tests/CMakeLists.txt
++++ b/src/notation/tests/CMakeLists.txt
+@@ -30,6 +30,7 @@ set(MODULE_TEST_SRC
+     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_record_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_recordcache_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_skipdecode_tests.cpp
++    ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_background_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_producecount_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_splitcapture_tests.cpp
+diff --git a/src/notation/tests/notationnoteseam_background_tests.cpp b/src/notation/tests/notationnoteseam_background_tests.cpp
+new file mode 100644
+index 0000000000..8cfa720867
+--- /dev/null
++++ b/src/notation/tests/notationnoteseam_background_tests.cpp
+@@ -0,0 +1,636 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-only
++ * MuseScore-Studio-CLA-applies
++ *
++ * MuseScore Studio
++ * Music Composition & Notation
++ *
++ * Copyright (C) 2026 MuseScore Limited
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 3 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++
++// ── The status bar's decode in the background (OI-387, remedy 3; the fix plan's run 7, P3) ─────────────
++//
++// harmonicAnnotationIfReady (the status bar's text of a selected note) reads the score's facts on the
++// calling thread and decodes them on a worker thread; until the record is at hand it returns "pending"
++// (std::nullopt). These tests pin:
++//   1. the background record equals the synchronous one: the status-bar text, and the context at every
++//      analyzed tick, read from it without a synchronous produce;
++//   2. an edit during the decode discards its result, at each point of a fixed interleaving forced by the
++//      test hook (the worker held before the decode, held after the decode before its result is handed
++//      over, and the decode ended but not yet collected), with the same interleavings without an edit as
++//      the control (stored); one background decode at a time;
++//   3. the synchronous note seam (the context menu) waits for the running decode of the same score state
++//      instead of decoding a second time;
++//   4. with a command open nothing is started in the background (a synchronous produce, as before);
++//   5. the end of a decode is sent on the UI thread (backgroundHarmonicDecodeFinished), with the score;
++//   6. (DISABLED) the UI-thread wait of one cold status-bar query, synchronous and in the background, on
++//      a large score whose absolute path is in the environment variable MS_P3_TIMING_SCORE.
++// On the code before P3 none of this compiles (harmonicAnnotationIfReady and the hooks are new); the
++// assertions that would fail there are the "pending" ones (the status bar always waited for the decode).
++
++#include <algorithm>
++#include <chrono>
++#include <condition_variable>
++#include <cstdint>
++#include <cstdlib>
++#include <functional>
++#include <iostream>
++#include <memory>
++#include <mutex>
++#include <optional>
++#include <set>
++#include <string>
++#include <thread>
++#include <vector>
++
++#include <gtest/gtest.h>
++
++#include <QCoreApplication>
++#include <QEvent>
++
++#include "global/async/asyncable.h"
++#include "global/types/translatablestring.h"
++#include "modularity/ioc.h"
++
++#include "composing/icomposinganalysisconfiguration.h"
++#include "composing/analysis/joint/jointnotationproducer.h"   // notationRecordProduceCount
++
++#include "engraving/dom/chord.h"
++#include "engraving/dom/chordrest.h"
++#include "engraving/dom/masterscore.h"
++#include "engraving/dom/note.h"
++#include "engraving/dom/segment.h"
++#include "engraving/editing/editnote.h"
++#include "engraving/editing/undo.h"
++
++#include "engraving/tests/utils/scorerw.h"
++
++#include "notation/internal/notationcomposingbridge.h"
++
++#include "test_helpers.h"
++
++using namespace mu::engraving;
++
++namespace joint = mu::composing::analysis::joint;
++using mu::notation::BackgroundDecodePoint;
++using mu::notation::BackgroundHarmonicDecodeCounts;
++using mu::notation::NoteHarmonicContext;
++
++namespace {
++
++// A fixture the record arm decodes to a non-empty record (the one notationnoteseam_recordcache_tests.cpp uses).
++const String kFixture = u"harmony_pinning_i_iv_v_i.mscx";
++
++// How long a test waits for the worker to reach a point before it fails (the fixture decodes in far less).
++constexpr std::chrono::seconds kArriveTimeout { 120 };
++
++// RAII: the record arm ON and a status bar that shows the key, chord symbols and Roman numerals (three
++// alternatives); no hook. Every value it sets is restored on scope exit; the record cache is flushed on
++// entry and on exit (a running background decode is waited for first).
++class BackgroundConfig
++{
++public:
++    BackgroundConfig()
++    {
++        if (!m_cfg) {
++            return;
++        }
++        m_regional       = m_cfg->useRegionalAccumulation();
++        m_record         = m_cfg->useJointNotationRecord();
++        m_analyzeSymbols = m_cfg->analyzeForChordSymbols();
++        m_analyzeFunc    = m_cfg->analyzeForChordFunction();
++        m_showKey        = m_cfg->showKeyModeInStatusBar();
++        m_showSymbols    = m_cfg->showChordSymbolsInStatusBar();
++        m_showRoman      = m_cfg->showRomanNumeralsInStatusBar();
++        m_showNashville  = m_cfg->showNashvilleNumbersInStatusBar();
++        m_alternatives   = m_cfg->analysisAlternatives();
++
++        m_cfg->setUseRegionalAccumulation(true);
++        m_cfg->setUseJointNotationRecord(true);
++        m_cfg->setAnalyzeForChordSymbols(true);
++        m_cfg->setAnalyzeForChordFunction(true);
++        m_cfg->setShowKeyModeInStatusBar(true);
++        m_cfg->setShowChordSymbolsInStatusBar(true);
++        m_cfg->setShowRomanNumeralsInStatusBar(true);
++        m_cfg->setShowNashvilleNumbersInStatusBar(false);
++        m_cfg->setAnalysisAlternatives(3);
++        mu::notation::setBackgroundHarmonicDecodeHookForTesting(nullptr);
++        mu::notation::clearHarmonicDecodeCacheForTesting();
++    }
++
++    ~BackgroundConfig()
++    {
++        mu::notation::setBackgroundHarmonicDecodeHookForTesting(nullptr);
++        mu::notation::clearHarmonicDecodeCacheForTesting();
++        if (!m_cfg) {
++            return;
++        }
++        m_cfg->setUseRegionalAccumulation(m_regional);
++        m_cfg->setUseJointNotationRecord(m_record);
++        m_cfg->setAnalyzeForChordSymbols(m_analyzeSymbols);
++        m_cfg->setAnalyzeForChordFunction(m_analyzeFunc);
++        m_cfg->setShowKeyModeInStatusBar(m_showKey);
++        m_cfg->setShowChordSymbolsInStatusBar(m_showSymbols);
++        m_cfg->setShowRomanNumeralsInStatusBar(m_showRoman);
++        m_cfg->setShowNashvilleNumbersInStatusBar(m_showNashville);
++        m_cfg->setAnalysisAlternatives(m_alternatives);
++    }
++
++    bool ok() const { return m_cfg != nullptr; }
++
++private:
++    std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> m_cfg { analysisConfig() };
++    bool m_regional = true;
++    bool m_record = false;
++    bool m_analyzeSymbols = true;
++    bool m_analyzeFunc = true;
++    bool m_showKey = true;
++    bool m_showSymbols = true;
++    bool m_showRoman = true;
++    bool m_showNashville = false;
++    int m_alternatives = 3;
++};
++
++// The test's side of the hook: the worker, at the chosen point, says it has arrived and waits to be
++// released. The state is shared with the hook the job copies, so it outlives this object; the destructor
++// releases, so a failing test never leaves the worker held. Declare it AFTER the BackgroundConfig, so it is
++// destroyed (released) before the config's flush waits for the worker.
++class Gate
++{
++public:
++    explicit Gate(BackgroundDecodePoint at)
++        : m_state(std::make_shared<State>())
++    {
++        m_state->at = at;
++    }
++
++    ~Gate() { release(); }
++
++    std::function<void(BackgroundDecodePoint)> hook() const
++    {
++        const std::shared_ptr<State> s = m_state;
++        return [s](BackgroundDecodePoint point) {
++            if (point != s->at) {
++                return;
++            }
++            std::unique_lock<std::mutex> lock(s->mutex);
++            s->arrived = true;
++            s->cv.notify_all();
++            s->cv.wait(lock, [s]() { return s->released; });
++        };
++    }
++
++    bool waitArrived() const
++    {
++        std::unique_lock<std::mutex> lock(m_state->mutex);
++        const std::shared_ptr<State> s = m_state;
++        return m_state->cv.wait_for(lock, kArriveTimeout, [s]() { return s->arrived; });
++    }
++
++    void release()
++    {
++        {
++            std::lock_guard<std::mutex> lock(m_state->mutex);
++            m_state->released = true;
++        }
++        m_state->cv.notify_all();
++    }
++
++private:
++    struct State {
++        std::mutex mutex;
++        std::condition_variable cv;
++        BackgroundDecodePoint at = BackgroundDecodePoint::BeforeDecode;
++        bool arrived = false;
++        bool released = false;
++    };
++    std::shared_ptr<State> m_state;
++};
++
++std::uint64_t produces()
++{
++    return joint::notationRecordProduceCount();
++}
++
++BackgroundHarmonicDecodeCounts counts()
++{
++    return mu::notation::backgroundHarmonicDecodeCountsForTesting();
++}
++
++// The first note at each chord-bearing tick of the analyzed (not excluded) staves, in tick order.
++std::vector<Note*> analyzedNotes(MasterScore* score)
++{
++    const std::set<size_t> exclude = mu::notation::chordTrackExcludeStaves(score);
++    std::vector<Note*> out;
++    std::set<int> seenTicks;
++    for (Segment* seg = score->firstSegment(SegmentType::ChordRest); seg;
++         seg = seg->next1(SegmentType::ChordRest)) {
++        for (track_idx_t t = 0; t < score->ntracks(); ++t) {
++            if (exclude.count(static_cast<size_t>(track2staff(t))) != 0) {
++                continue;
++            }
++            ChordRest* cr = seg->cr(t);
++            if (!cr || !cr->isChord() || toChord(cr)->notes().empty()) {
++                continue;
++            }
++            if (seenTicks.insert(seg->tick().ticks()).second) {
++                out.push_back(toChord(cr)->notes().front());
++            }
++        }
++    }
++    return out;
++}
++
++::testing::AssertionResult sameContext(const NoteHarmonicContext& a, const NoteHarmonicContext& b)
++{
++    if (a.keyFifths != b.keyFifths) {
++        return ::testing::AssertionFailure() << "keyFifths";
++    }
++    if (a.keyMode != b.keyMode) {
++        return ::testing::AssertionFailure() << "keyMode";
++    }
++    if (a.keyConfidence != b.keyConfidence) {
++        return ::testing::AssertionFailure() << "keyConfidence";
++    }
++    if (a.wasRegional != b.wasRegional) {
++        return ::testing::AssertionFailure() << "wasRegional";
++    }
++    if (a.chordResults.size() != b.chordResults.size()) {
++        return ::testing::AssertionFailure() << "chordResults size";
++    }
++    for (size_t i = 0; i < a.chordResults.size(); ++i) {
++        const auto& ia = a.chordResults[i].identity;
++        const auto& ib = b.chordResults[i].identity;
++        const auto& fa = a.chordResults[i].function;
++        const auto& fb = b.chordResults[i].function;
++        if (ia.rootPc != ib.rootPc || ia.bassPc != ib.bassPc || ia.quality != ib.quality
++            || ia.extensions != ib.extensions || ia.score != ib.score) {
++            return ::testing::AssertionFailure() << "chordResults[" << i << "] identity";
++        }
++        if (fa.degree != fb.degree || fa.diatonicToKey != fb.diatonicToKey
++            || fa.keyTonicPc != fb.keyTonicPc || fa.keyMode != fb.keyMode) {
++            return ::testing::AssertionFailure() << "chordResults[" << i << "] function";
++        }
++    }
++    return ::testing::AssertionSuccess();
++}
++
++// One undoable edit: the note up an octave (same spelling), as one committed command (sent on the score's
++// changes channel at endCmd, on this thread).
++void editOctaveUp(MasterScore* score, Note* note)
++{
++    score->startCmd(muse::TranslatableString::untranslatable("note seam background test edit"));
++    EditNote::undoChangePitch(score, note, note->pitch() + 12, note->tpc1(), note->tpc2());
++    score->endCmd();
++}
++
++// Deliver the queued calls posted to the application object (the worker's end-of-decode callback).
++void deliverPostedCalls()
++{
++    if (QCoreApplication* app = QCoreApplication::instance()) {
++        QCoreApplication::sendPostedEvents(app, QEvent::MetaCall);
++    }
++}
++
++// Where a test holds the background decode, and lands its edit (if any).
++enum class Hold {
++    BeforeDecode,            // the worker held by the hook before the decode starts
++    AfterDecode,             // the worker held by the hook after the decode, before its result is handed over
++    AfterEndBeforeCollect,   // the decode ended and its result handed over, not yet collected on this thread
++};
++
++const char* holdName(Hold hold)
++{
++    switch (hold) {
++    case Hold::BeforeDecode: return "before the decode";
++    case Hold::AfterDecode: return "after the decode, before the hand-over";
++    case Hold::AfterEndBeforeCollect: return "after the hand-over, before the collection";
++    }
++    return "?";
++}
++
++// One fixed interleaving: start the background decode, hold it at `hold`, make the edit there (or not),
++// let it end, collect it, and check it was discarded (edit) or stored (no edit). Then the text read in the
++// background equals the synchronous text of the score as it now is.
++void runInterleaving(Hold hold, bool edit)
++{
++    SCOPED_TRACE(std::string(holdName(hold)) + (edit ? ", with an edit" : ", no edit"));
++
++    BackgroundConfig config;
++    ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
++
++    MasterScore* score = ScoreRW::readScore(kFixture);
++    ASSERT_TRUE(score);
++    const std::vector<Note*> notes = analyzedNotes(score);
++    ASSERT_GE(notes.size(), 2u);
++    Note* selected = notes[notes.size() / 2];
++    Note* edited = notes.front();
++    ASSERT_NE(selected, edited);
++
++    std::unique_ptr<Gate> gate;
++    if (hold == Hold::BeforeDecode) {
++        gate = std::make_unique<Gate>(BackgroundDecodePoint::BeforeDecode);
++    } else if (hold == Hold::AfterDecode) {
++        gate = std::make_unique<Gate>(BackgroundDecodePoint::AfterDecode);
++    }
++    if (gate) {
++        mu::notation::setBackgroundHarmonicDecodeHookForTesting(gate->hook());
++    }
++
++    const BackgroundHarmonicDecodeCounts c0 = counts();
++    EXPECT_FALSE(mu::notation::harmonicAnnotationIfReady(selected).has_value()) << "a cold cache: pending";
++    EXPECT_EQ(counts().started - c0.started, 1u);
++
++    if (gate) {
++        ASSERT_TRUE(gate->waitArrived()) << "the worker never reached the hook";
++    } else {
++        ASSERT_TRUE(mu::notation::waitForBackgroundHarmonicDecodeForTesting(/*collect=*/ false));
++    }
++
++    if (edit) {
++        editOctaveUp(score, edited);   // lands at the chosen point, on this (the UI) thread
++        if (gate) {
++            // the worker is held: a query now starts nothing (one background decode at a time)
++            EXPECT_FALSE(mu::notation::harmonicAnnotationIfReady(selected).has_value());
++            EXPECT_EQ(counts().started - c0.started, 1u) << "one background decode at a time";
++        }
++    }
++
++    if (gate) {
++        gate->release();
++    }
++    ASSERT_TRUE(mu::notation::waitForBackgroundHarmonicDecodeForTesting(/*collect=*/ true));
++    mu::notation::setBackgroundHarmonicDecodeHookForTesting(nullptr);
++
++    if (edit) {
++        EXPECT_EQ(counts().discarded - c0.discarded, 1u) << "a decode started before an edit must be discarded";
++        EXPECT_EQ(counts().stored - c0.stored, 0u) << "a decode started before an edit must not be stored";
++    } else {
++        EXPECT_EQ(counts().stored - c0.stored, 1u) << "a decode with no edit is stored";
++        EXPECT_EQ(counts().discarded - c0.discarded, 0u);
++    }
++
++    std::optional<std::string> text = mu::notation::harmonicAnnotationIfReady(selected);
++    if (edit) {
++        EXPECT_FALSE(text.has_value()) << "the discarded record is not served: a decode of the edited score starts";
++        EXPECT_EQ(counts().started - c0.started, 2u);
++        ASSERT_TRUE(mu::notation::waitForBackgroundHarmonicDecodeForTesting());
++        EXPECT_EQ(counts().stored - c0.stored, 1u);
++        text = mu::notation::harmonicAnnotationIfReady(selected);
++    } else {
++        EXPECT_EQ(counts().started - c0.started, 1u) << "the stored record is served: nothing more started";
++    }
++    ASSERT_TRUE(text.has_value());
++
++    mu::notation::clearHarmonicDecodeCacheForTesting();
++    EXPECT_EQ(*text, mu::notation::harmonicAnnotation(selected))
++        << "the text read in the background equals the synchronous text of the score as it now is";
++
++    delete score;
++}
++
++} // namespace
++
++class NotationNoteSeamBackground : public ::testing::Test {};
++
++// ── 1. the background record equals the synchronous one ──────────────────────────────────────────────
++TEST_F(NotationNoteSeamBackground, BackgroundRecordEqualsSynchronous)
++{
++    BackgroundConfig config;
++    ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
++
++    MasterScore* score = ScoreRW::readScore(kFixture);
++    ASSERT_TRUE(score);
++    const std::set<size_t> exclude = mu::notation::chordTrackExcludeStaves(score);
++    const std::vector<Note*> notes = analyzedNotes(score);
++    ASSERT_GE(notes.size(), 2u);
++    Note* selected = notes[notes.size() / 2];
++
++    // the synchronous reference: the text, and the context at every analyzed tick (one produce)
++    mu::notation::clearHarmonicDecodeCacheForTesting();
++    const std::string syncText = mu::notation::harmonicAnnotation(selected);
++    EXPECT_FALSE(syncText.empty());
++    std::vector<NoteHarmonicContext> syncContexts;
++    for (const Note* n : notes) {
++        syncContexts.push_back(mu::notation::analyzeHarmonicContextAtTick(score, n->tick(), 0, exclude));
++    }
++
++    // the background: pending, then the record stored, then every reading from it
++    mu::notation::clearHarmonicDecodeCacheForTesting();
++    const std::uint64_t p0 = produces();
++    const BackgroundHarmonicDecodeCounts c0 = counts();
++    EXPECT_FALSE(mu::notation::harmonicAnnotationIfReady(selected).has_value()) << "a cold cache: pending";
++    EXPECT_EQ(counts().started - c0.started, 1u);
++    ASSERT_TRUE(mu::notation::waitForBackgroundHarmonicDecodeForTesting());
++    EXPECT_EQ(counts().stored - c0.stored, 1u);
++
++    const std::optional<std::string> text = mu::notation::harmonicAnnotationIfReady(selected);
++    ASSERT_TRUE(text.has_value());
++    EXPECT_EQ(*text, syncText);
++
++    for (size_t i = 0; i < notes.size(); ++i) {
++        const NoteHarmonicContext ctx = mu::notation::analyzeHarmonicContextAtTick(score, notes[i]->tick(), 0, exclude);
++        EXPECT_TRUE(sameContext(ctx, syncContexts[i])) << "tick " << notes[i]->tick().ticks();
++    }
++    EXPECT_EQ(produces() - p0, 0u) << "every reading came from the background record: no synchronous produce";
++    EXPECT_EQ(counts().started - c0.started, 1u);
++
++    std::cout << "[ NOTE     ] note seam background: text at tick " << selected->tick().ticks() << ": " << *text
++              << std::endl;
++    delete score;
++}
++
++// ── 2. an edit at a chosen point of the decode discards its result; the same points without an edit ──
++TEST_F(NotationNoteSeamBackground, EditAtEachPointOfTheDecodeDiscardsItsResult)
++{
++    for (const Hold hold : { Hold::BeforeDecode, Hold::AfterDecode, Hold::AfterEndBeforeCollect }) {
++        runInterleaving(hold, /*edit=*/ true);
++    }
++}
++
++TEST_F(NotationNoteSeamBackground, SamePointsWithoutAnEditStoreTheResult)
++{
++    for (const Hold hold : { Hold::BeforeDecode, Hold::AfterDecode, Hold::AfterEndBeforeCollect }) {
++        runInterleaving(hold, /*edit=*/ false);
++    }
++}
++
++// ── 3. the synchronous note seam waits for the running decode of the same score state ─────────────────
++TEST_F(NotationNoteSeamBackground, SynchronousSeamWaitsForTheRunningDecode)
++{
++    BackgroundConfig config;
++    ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
++
++    MasterScore* score = ScoreRW::readScore(kFixture);
++    ASSERT_TRUE(score);
++    const std::vector<Note*> notes = analyzedNotes(score);
++    ASSERT_GE(notes.size(), 2u);
++    Note* selected = notes[notes.size() / 2];
++
++    // The worker is held before its decode and released by another thread after 200 ms, so the synchronous
++    // query below always finds it running (a fixed interleaving).
++    Gate gate(BackgroundDecodePoint::BeforeDecode);
++    mu::notation::setBackgroundHarmonicDecodeHookForTesting(gate.hook());
++
++    const std::uint64_t p0 = produces();
++    const BackgroundHarmonicDecodeCounts c0 = counts();
++    EXPECT_FALSE(mu::notation::harmonicAnnotationIfReady(selected).has_value()) << "a cold cache: pending";
++    ASSERT_TRUE(gate.waitArrived());
++
++    std::thread releaser([&gate]() {
++        std::this_thread::sleep_for(std::chrono::milliseconds(200));
++        gate.release();
++    });
++    const std::string syncText = mu::notation::harmonicAnnotation(selected);   // waits for the running decode
++    releaser.join();
++    mu::notation::setBackgroundHarmonicDecodeHookForTesting(nullptr);
++
++    EXPECT_EQ(counts().joined - c0.joined, 1u) << "the synchronous query waited for the running decode";
++    EXPECT_EQ(counts().stored - c0.stored, 1u);
++    EXPECT_EQ(produces() - p0, 0u) << "the synchronous query did not decode a second time";
++    EXPECT_FALSE(syncText.empty());
++
++    mu::notation::clearHarmonicDecodeCacheForTesting();
++    EXPECT_EQ(syncText, mu::notation::harmonicAnnotation(selected)) << "equal to a fresh synchronous produce";
++
++    delete score;
++}
++
++// ── 4. with a command open, nothing is started in the background ──────────────────────────────────────
++TEST_F(NotationNoteSeamBackground, OpenCommandDecodesSynchronously)
++{
++    BackgroundConfig config;
++    ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
++
++    MasterScore* score = ScoreRW::readScore(kFixture);
++    ASSERT_TRUE(score);
++    const std::vector<Note*> notes = analyzedNotes(score);
++    ASSERT_GE(notes.size(), 2u);
++    Note* selected = notes[notes.size() / 2];
++
++    score->startCmd(muse::TranslatableString::untranslatable("note seam background test command"));
++    ASSERT_TRUE(score->undoStack()->hasActiveCommand());
++    const std::uint64_t p0 = produces();
++    const BackgroundHarmonicDecodeCounts c0 = counts();
++    const std::optional<std::string> text = mu::notation::harmonicAnnotationIfReady(selected);
++    ASSERT_TRUE(text.has_value()) << "inside a command the status bar produces synchronously, as before";
++    EXPECT_EQ(counts().started - c0.started, 0u) << "nothing is started in the background while a command is open";
++    EXPECT_EQ(produces() - p0, 1u);
++    EXPECT_EQ(*text, mu::notation::harmonicAnnotation(selected));
++    score->endCmd(/*rollback*/ true);
++
++    delete score;
++}
++
++// ── 5. the end of a decode is sent on the UI thread, with the score ──────────────────────────────────
++TEST_F(NotationNoteSeamBackground, EndOfDecodeIsSentOnTheUiThread)
++{
++    if (!QCoreApplication::instance()) {
++        GTEST_SKIP() << "no application object to post to";
++    }
++
++    BackgroundConfig config;
++    ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
++
++    MasterScore* score = ScoreRW::readScore(kFixture);
++    ASSERT_TRUE(score);
++    const std::vector<Note*> notes = analyzedNotes(score);
++    ASSERT_GE(notes.size(), 2u);
++    Note* selected = notes[notes.size() / 2];
++
++    struct Receiver : public muse::async::Asyncable {
++        std::vector<const Score*> received;
++    };
++    Receiver receiver;
++    mu::notation::backgroundHarmonicDecodeFinished().onReceive(&receiver, [&receiver](const Score* decoded) {
++        receiver.received.push_back(decoded);
++    });
++    deliverPostedCalls();            // ends posted by earlier tests, before this one starts
++    receiver.received.clear();
++
++    const BackgroundHarmonicDecodeCounts c0 = counts();
++    EXPECT_FALSE(mu::notation::harmonicAnnotationIfReady(selected).has_value()) << "a cold cache: pending";
++    ASSERT_TRUE(mu::notation::waitForBackgroundHarmonicDecodeForTesting(/*collect=*/ false));
++
++    const Score* expected = score;
++    bool seen = false;
++    for (int i = 0; i < 1000 && !seen; ++i) {
++        deliverPostedCalls();
++        seen = std::find(receiver.received.begin(), receiver.received.end(), expected) != receiver.received.end();
++        if (!seen) {
++            std::this_thread::sleep_for(std::chrono::milliseconds(10));
++        }
++    }
++    EXPECT_TRUE(seen) << "the end of the decode was not sent on this thread";
++    EXPECT_EQ(counts().stored - c0.stored, 1u) << "the posted callback collected and stored the record";
++    EXPECT_TRUE(mu::notation::harmonicAnnotationIfReady(selected).has_value()) << "the record is then at hand";
++
++    delete score;
++}
++
++// ── 6. timing (DISABLED): the UI-thread wait of one cold status-bar query, synchronous and background ─
++//   MS_P3_TIMING_SCORE=<absolute path to a large score> notation_tests.exe --gtest_also_run_disabled_tests
++//       --gtest_filter=NotationNoteSeamBackground.DISABLED_UiThreadWaitOnLargeScore
++TEST_F(NotationNoteSeamBackground, DISABLED_UiThreadWaitOnLargeScore)
++{
++    const char* path = std::getenv("MS_P3_TIMING_SCORE");
++    if (!path || !*path) {
++        GTEST_SKIP() << "MS_P3_TIMING_SCORE (the absolute path of a large score) is not set";
++    }
++
++    BackgroundConfig config;
++    ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
++
++    MasterScore* score = ScoreRW::readScore(muse::String::fromUtf8(path), /*isAbsolutePath=*/ true);
++    ASSERT_TRUE(score) << "failed to read " << path;
++    const std::vector<Note*> notes = analyzedNotes(score);
++    ASSERT_FALSE(notes.empty());
++    Note* selected = notes[notes.size() / 2];
++
++    using Clock = std::chrono::steady_clock;
++    auto ms = [](Clock::time_point a, Clock::time_point b) {
++        return std::chrono::duration<double, std::milli>(b - a).count();
++    };
++
++    // (a) synchronous: the UI thread waits for the whole decode (the code before P3)
++    mu::notation::clearHarmonicDecodeCacheForTesting();
++    const auto s0 = Clock::now();
++    const std::string syncText = mu::notation::harmonicAnnotation(selected);
++    const auto s1 = Clock::now();
++
++    // (b) background: the UI thread waits for the fact extraction only; the record is ready later
++    mu::notation::clearHarmonicDecodeCacheForTesting();
++    const auto b0 = Clock::now();
++    const std::optional<std::string> first = mu::notation::harmonicAnnotationIfReady(selected);
++    const auto b1 = Clock::now();
++    const bool held = mu::notation::waitForBackgroundHarmonicDecodeForTesting();
++    const auto b2 = Clock::now();
++    const std::optional<std::string> second = mu::notation::harmonicAnnotationIfReady(selected);
++    const auto b3 = Clock::now();
++
++    std::cout << "[ TIMING   ] status bar, synchronous cold query (UI thread): " << ms(s0, s1) << " ms" << std::endl;
++    std::cout << "[ TIMING   ] status bar, background cold query (UI thread): " << ms(b0, b1) << " ms, pending "
++              << (first.has_value() ? 0 : 1) << std::endl;
++    std::cout << "[ TIMING   ] status bar, background record ready after: " << ms(b0, b2) << " ms" << std::endl;
++    std::cout << "[ TIMING   ] status bar, query once ready (UI thread): " << ms(b2, b3) << " ms" << std::endl;
++    std::cout << "[ TIMING   ] score " << path << std::endl;
++
++    EXPECT_FALSE(first.has_value());
++    EXPECT_TRUE(held);
++    ASSERT_TRUE(second.has_value());
++    EXPECT_EQ(*second, syncText);
++
++    delete score;
++}

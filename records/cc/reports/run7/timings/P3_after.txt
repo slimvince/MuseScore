@@ -1,0 +1,16 @@
+Note: Google Test filter = NotationNoteSeamBackground.DISABLED_UiThreadWaitOnLargeScore
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from NotationNoteSeamBackground
+[ RUN      ] NotationNoteSeamBackground.DISABLED_UiThreadWaitOnLargeScore
+[ TIMING   ] status bar, synchronous cold query (UI thread): 106464 ms
+[ TIMING   ] status bar, background cold query (UI thread): 29.5123 ms, pending 1
+[ TIMING   ] status bar, background record ready after: 106164 ms
+[ TIMING   ] status bar, query once ready (UI thread): 0.2262 ms
+[ TIMING   ] score C:/s/MS/tools/extra scores/large/bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto.mscz
+[       OK ] NotationNoteSeamBackground.DISABLED_UiThreadWaitOnLargeScore (213423 ms)
+[----------] 1 test from NotationNoteSeamBackground (213429 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (213430 ms total)
+[  PASSED  ] 1 test.

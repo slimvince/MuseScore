@@ -1,0 +1,16 @@
+== baroque vs committed
+files: a=705 b=705 equal=704 differ=1 only_a=0 only_b=0
+DIFF corpus_manifest.json
+exit:1
+== jazz vs committed
+files: a=705 b=705 equal=704 differ=1 only_a=0 only_b=0
+DIFF corpus_manifest.json
+exit:1
+== default vs committed
+files: a=705 b=705 equal=704 differ=1 only_a=0 only_b=0
+DIFF corpus_manifest.json
+exit:1
+== determinism
+files: a=705 b=705 equal=705 differ=0 only_a=0 only_b=0
+EQUAL 705
+exit:0

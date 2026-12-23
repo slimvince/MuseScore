@@ -1,0 +1,12 @@
+Note: Google Test filter = Notation_TuningSplitCapture.DISABLED_TimeRegionTuningLargeScore
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Notation_TuningSplitCapture
+[ RUN      ] Notation_TuningSplitCapture.DISABLED_TimeRegionTuningLargeScore
+[p1 timing] score=C:/s/MS/tools/extra scores/large/bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto.mscz applied=1 produces=1 applyRegionTuning_ms=104682
+[       OK ] Notation_TuningSplitCapture.DISABLED_TimeRegionTuningLargeScore (106100 ms)
+[----------] 1 test from Notation_TuningSplitCapture (106100 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (106106 ms total)
+[  PASSED  ] 1 test.

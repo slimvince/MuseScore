@@ -1,0 +1,13 @@
+Note: Google Test filter = NotationNoteSeamSkipDecode.DISABLED_StatusBarQueryTimingOnLargeScore
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from NotationNoteSeamSkipDecode
+[ RUN      ] NotationNoteSeamSkipDecode.DISABLED_StatusBarQueryTimingOnLargeScore
+[ TIMING   ] status bar, nothing shown, cold cache: 0.0166 ms, produces 0, text length 0, score C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K279-1.mscx
+[ TIMING   ] status bar, shown (key, symbols, Roman), cold cache: 26679 ms, produces 1, text length 84, score C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K279-1.mscx
+[       OK ] NotationNoteSeamSkipDecode.DISABLED_StatusBarQueryTimingOnLargeScore (27335 ms)
+[----------] 1 test from NotationNoteSeamSkipDecode (27342 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (27342 ms total)
+[  PASSED  ] 1 test.

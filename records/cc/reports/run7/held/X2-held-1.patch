@@ -1,0 +1,112 @@
+diff --git a/tools/tests/test_theta_fit_fa_mode.py b/tools/tests/test_theta_fit_fa_mode.py
+new file mode 100644
+index 0000000000..dbba03b82a
+--- /dev/null
++++ b/tools/tests/test_theta_fit_fa_mode.py
+@@ -0,0 +1,51 @@
++#!/usr/bin/env python3
++"""
++test_theta_fit_fa_mode.py — theta_fit grades an F-A modulation by its key's tonic AND mode (M-S27
++(a)), not by the tonic pitch class alone (fix plan run 7, piece X2; F-7.18-3, HELD: it changes
++what the F-A fit produces, which waits for group 3's refit, OI-422, and how a key is graded, the
++second re-baseline).
++
++A modulation to C minor inside an annotated C major span was graded correct; it is wrong. A
++modulation to C major there stays correct. Every input is made up; no dump, map or registry is
++read.
++
++Run:
++    cd C:\\s\\MS && python -m unittest tools.tests.test_theta_fit_fa_mode -v
++"""
++from __future__ import annotations
++
++import sys
++import types
++import unittest
++from pathlib import Path
++
++_TOOLS_DIR = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(_TOOLS_DIR))
++
++import theta_fit as tf          # noqa: E402
++
++
++def _piece(local_key, minor_mode):
++    mod = {"isModulation": True, "cadenceConfirmed": True, "cadentialWeight": 5.0,
++           "tonicPc": 0, "minorMode": minor_mode, "startTick": 0, "endTick": 960}
++    return {"stem": "s", "split": "fitting", "data": {"modulations": [mod]},
++            "wir_regions": [types.SimpleNamespace(local_key=local_key)], "spans": [(0, 960)]}
++
++
++class ModeIsGraded(unittest.TestCase):
++    def test_c_minor_in_a_c_major_span_is_wrong(self):
++        (m,) = tf.collect_fa_mods([_piece("C", True)])
++        self.assertFalse(m["correct"])
++        self.assertEqual((m["dcml_tonic"], m["dcml_major"], m["our_major"]), (0, True, False))
++
++    def test_c_major_in_a_c_major_span_is_right(self):
++        (m,) = tf.collect_fa_mods([_piece("C", False)])
++        self.assertTrue(m["correct"])
++
++    def test_c_minor_in_a_c_minor_span_is_right(self):
++        (m,) = tf.collect_fa_mods([_piece("c", True)])
++        self.assertTrue(m["correct"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/theta_fit.py b/tools/theta_fit.py
+index 3633b8e43a..878f419fe4 100644
+--- a/tools/theta_fit.py
++++ b/tools/theta_fit.py
+@@ -176,7 +176,10 @@ def collect_fb_fires(pieces):
+ 
+ def collect_fa_mods(pieces):
+     """Per confirmed modulation (F-A fire): dict(stem, split, S=cadentialWeight, correct).
+-    'correct' = our modulation tonic agrees with the DCML key tonic over the span."""
++    'correct' = our modulation's key, tonic AND mode (M-S27 (a)), agrees with the DCML local key at
++    the span's midpoint; a DCML mode the shared reduction abstains on (is_major None) compares the
++    tonic only (OI-155). Held (fix plan run 7, X2, F-7.18-3): the midpoint reading is still not
++    M-S28 (b)'s one-to-one matching of changes within a tolerance."""
+     out = []
+     for pc in pieces:
+         stem, split, data = pc["stem"], pc["split"], pc["data"]
+@@ -186,25 +189,30 @@ def collect_fa_mods(pieces):
+                 continue
+             S = float(m.get("cadentialWeight", 0.0))
+             our_tonic = int(m.get("tonicPc", -1))
++            our_major = not bool(m.get("minorMode", False))
+             st = int(m.get("startTick", -1)); et = int(m.get("endTick", st))
+             mid = (st + et) // 2
+-            dcml_tonic = _dcml_key_tonic_at(spans, wir_regions, mid)
+-            correct = (dcml_tonic is not None and our_tonic == dcml_tonic)
++            dcml_key = _dcml_key_at(spans, wir_regions, mid)
++            dcml_tonic, dcml_major = dcml_key if dcml_key is not None else (None, None)
++            correct = (dcml_tonic is not None and our_tonic == dcml_tonic
++                       and (dcml_major is None or dcml_major == our_major))
+             out.append({"stem": stem, "split": split, "S": S, "correct": bool(correct),
+-                        "our_tonic": our_tonic, "dcml_tonic": dcml_tonic})
++                        "our_tonic": our_tonic, "our_major": our_major,
++                        "dcml_tonic": dcml_tonic, "dcml_major": dcml_major})
+     return out
+ 
+ 
+-def _dcml_key_tonic_at(spans, wir_regions, tick):
+-    """Local-key tonic pc of the WiR region whose (start,end) span contains `tick`."""
++def _dcml_key_at(spans, wir_regions, tick):
++    """(tonic_pc, is_major) of the local key of the WiR region whose (start,end) span contains
++    `tick` (compare_rn._dcml_key_tonic, the shared reduction), or None."""
+     try:
+         idx = C._active_index_at(spans, tick)
+         if idx is None:
+             return None
+-        pc_major = C._dcml_key_tonic(wir_regions[idx].local_key)
+-        if pc_major is None:
++        key = C._dcml_key_tonic(wir_regions[idx].local_key)
++        if key is None or key[0] is None:
+             return None
+-        return pc_major[0]   # (tonic_pc, is_major)
++        return key
+     except Exception:
+         return None
+ 

@@ -1,0 +1,12 @@
+2026-12-23T08:04:49+01:00
+P2_after rc=0 wall_ms=27910
+P4_before_b4 rc=0 wall_ms=106100
+P4_after_b4 rc=0 wall_ms=101445
+P4_before_tests rc=0 wall_ms=23261
+P4_after_tests rc=0 wall_ms=21767
+P5_before_parity rc=0 wall_ms=19624
+P5_after_parity_t1 rc=0 wall_ms=18283
+P5_after_parity_default rc=0 wall_ms=18435
+P5_after_b4_t1 rc=0 wall_ms=101102
+P5_after_b4_default rc=0 wall_ms=101361
+TIMINGS_DONE

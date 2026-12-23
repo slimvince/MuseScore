@@ -1,0 +1,61 @@
+OK   baroque root 86.6117
+OK   baroque rn 72.5460
+OK   baroque key_home 56.4364
+OK   baroque key_local 82.5594
+OK   baroque class_b 1007640
+OK   baroque scored 8078400
+OK   baroque wir_covered 316
+OK   baroque total_ours_files 352
+OK   baroque runs 3100
+OK   baroque superseded_oi390 runs 3103
+OK   baroque superseded_oi178 runs 4547
+OK   baroque summary agg.bucket_dur == stacked table
+OK   jazz root 86.6117
+OK   jazz rn 72.5460
+OK   jazz key_home 56.4364
+OK   jazz key_local 82.5594
+OK   jazz class_b 1007640
+OK   jazz scored 8078400
+OK   jazz wir_covered 316
+OK   jazz total_ours_files 352
+OK   jazz runs 3100
+OK   jazz superseded_oi390 runs 3103
+OK   jazz superseded_oi178 runs 4547
+OK   jazz summary agg.bucket_dur == stacked table
+OK   default root 86.6117
+OK   default rn 72.5460
+OK   default key_home 56.4364
+OK   default key_local 82.5594
+OK   default class_b 1007640
+OK   default scored 8078400
+OK   default wir_covered 316
+OK   default total_ours_files 352
+OK   default runs 3100
+OK   default superseded_oi390 runs 3103
+OK   default superseded_oi178 runs 4547
+OK   default summary agg.bucket_dur == stacked table
+OK   README paragraph contains 'root 86.61 %'
+OK   README paragraph contains 'RN 72.55 %'
+OK   README paragraph contains 'key vs HOME 56.44 %'
+OK   README paragraph contains 'key vs LOCAL\n82.56 %'
+OK   README paragraph contains '**1,007,640 ticks per preset**'
+OK   README paragraph contains '316 of 352 scores graded'
+OK   policy has two inserted paragraphs
+OK   policy paragraph 1 contains 'root-agree 86.61 %'
+OK   policy paragraph 1 contains 'RN-agree\n72.55 %'
+OK   policy paragraph 1 contains 'key-agree vs HOME/global 56.44 %'
+OK   policy paragraph 1 contains 'key-agree vs LOCAL 82.56 %'
+OK   policy paragraph 1 contains '(variant b, 316/352 coverage)'
+OK   policy paragraph 1 contains 'is 1,007,640 ticks per preset'
+OK   policy paragraph 1 contains '(scored duration 8,078,400)'
+OK   policy paragraph 2 contains 'root-agree 86.61 %'
+OK   policy paragraph 2 contains 'RN-agree\n72.55 %'
+OK   policy paragraph 2 contains 'key-agree vs HOME/global 56.44 %'
+OK   policy paragraph 2 contains 'key-agree vs LOCAL 82.56 %'
+OK   policy paragraph 2 contains '(variant b, 316/352 coverage)'
+OK   policy paragraph 2 contains 'is 1,007,640 ticks per preset'
+OK   policy paragraph 2 contains '(scored duration 8,078,400)'
+OK   policy run sentence 3100 / 3103 / 4547
+OK   two Superseded renames
+OK   no old ★ heading left
+ALL OK

@@ -1,0 +1,3 @@
+id,verdict,note
+OI-409,fixed,"R-1: run_bach_preset keeps MANIFEST_NAME, ARM_* and MANIFEST_SCHEMA as its own and imports nothing from characterise_bir_false (K7-5's import dropped); characterise_bir_false imports them from run_bach_preset (K3-2). Both import orders succeed; guard tests TheManifestNamesHaveOneHome in tools/tests/test_run_bach_preset_report.py. Six other modules still read cbf.ARM_* / cbf.MANIFEST_NAME, outside R's files (see notes)."
+OI-419,fixed,"R-1: the comment at run_bach_preset.py:39 and characterise_bir_false.py lines 42-45 now say run_bach_preset is the one home and a reader imports the names from it; no 'kept in sync' wording is left. Comment-only."

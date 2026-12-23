@@ -1,0 +1,9 @@
+### C:/Users/vince/AppData/Local/Temp/claude/s/643955635909/scratchpad/RB/hunk/k25/tools/compare_rn.py vs C:/Users/vince/AppData/Local/Temp/claude/s/643955635909/scratchpad/RB/hunk/s12/tools/compare_rn.py: 8 diff lines
+--- C:/Users/vince/AppData/Local/Temp/claude/s/643955635909/scratchpad/RB/hunk/k25/tools/compare_rn.py
++++ C:/Users/vince/AppData/Local/Temp/claude/s/643955635909/scratchpad/RB/hunk/s12/tools/compare_rn.py
+@@ -966 +966 @@
+-                 f"   (exact only)")
++                 f"   whole label (exact)")
+@@ -1032 +1032 @@
+-                 f"  ({rn_agree}/{tot} ticks, exact only)")
++                 f"  ({rn_agree}/{tot} ticks)   whole label (exact)")

@@ -1,0 +1,363 @@
+diff --git a/tools/batch_analyze.cpp b/tools/batch_analyze.cpp
+index 5b68bee95a..2d74f76abf 100644
+--- a/tools/batch_analyze.cpp
++++ b/tools/batch_analyze.cpp
+@@ -2272,6 +2272,11 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
+     const double sliceMs =
+         std::chrono::duration_cast<std::chrono::duration<double, std::milli>>(t1 - t0).count();
+ 
++    // Every check below records EVERY violating moment it finds, not only its first:
++    // M-S22 (b) publishes the number of violations and each violating moment named
++    // (audit F-7.4-1). The per-check counts and the B-statement each check answers are
++    // emitted with them (the "checks" list below).
++
+     // #6 — determinism: identical output across two calls. ────────────────────
+     bool deterministic = (slices.size() == slices2.size());
+     if (deterministic) {
+@@ -2281,7 +2286,6 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
+                 violations.push_back({ "determinism",
+                     "two changePointSlices calls disagree at index " + std::to_string(i),
+                     slices[i].start, slices2[i].start });
+-                break;
+             }
+         }
+     } else {
+@@ -2311,38 +2315,44 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
+             sliceBoundaries.insert(s.end);
+         }
+         if (sliceBoundaries != bexp) {
+-            // Report the first divergence in each direction.
++            // Report every divergence in each direction.
+             for (int b : bexp) {
+                 if (!sliceBoundaries.count(b)) {
+                     violations.push_back({ "boundary-set-match",
+                         "expected boundary missing from slicer output", b, 0 });
+-                    break;
+                 }
+             }
+             for (int b : sliceBoundaries) {
+                 if (!bexp.count(b)) {
+                     violations.push_back({ "boundary-set-match",
+                         "spurious boundary in slicer output (not in oracle)", b, 0 });
+-                    break;
+                 }
+             }
+         }
+ 
+         // #2 — covering, no gaps/overlaps; endpoints anchored to the domain. ──
+-        if (slices.front().start != *bexp.begin()) {
+-            violations.push_back({ "covering-front",
+-                "first slice start != domain start", slices.front().start, *bexp.begin() });
+-        }
+-        if (slices.back().end != *bexp.rbegin()) {
+-            violations.push_back({ "covering-back",
+-                "last slice end != domain end", slices.back().end, *bexp.rbegin() });
++        // An empty slice list over a domain of two or more boundaries is itself the
++        // covering failure, recorded as such: front()/back() of an empty list would be
++        // undefined behavior, not a recorded violation (audit H-7.4-3).
++        if (slices.empty()) {
++            violations.push_back({ "covering-empty",
++                "no slice over a domain of " + std::to_string(bexp.size()) + " distinct eligible boundaries",
++                *bexp.begin(), *bexp.rbegin() });
++        } else {
++            if (slices.front().start != *bexp.begin()) {
++                violations.push_back({ "covering-front",
++                    "first slice start != domain start", slices.front().start, *bexp.begin() });
++            }
++            if (slices.back().end != *bexp.rbegin()) {
++                violations.push_back({ "covering-back",
++                    "last slice end != domain end", slices.back().end, *bexp.rbegin() });
++            }
+         }
+         for (std::size_t i = 0; i + 1 < slices.size(); ++i) {
+             if (slices[i].end != slices[i + 1].start) {
+                 violations.push_back({ "covering-contiguous",
+                     "gap/overlap between consecutive slices at index " + std::to_string(i),
+                     slices[i].end, slices[i + 1].start });
+-                break;
+             }
+         }
+     }
+@@ -2353,7 +2363,6 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
+             violations.push_back({ "positive-width",
+                 "non-positive-width slice at index " + std::to_string(i),
+                 slices[i].start, slices[i].end });
+-            break;
+         }
+     }
+ 
+@@ -2361,26 +2370,18 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
+     //      (s,e) no eligible note onset or release lies strictly inside. The
+     //      eligible overlap set is therefore constant across the slice. ────────
+     for (const Slice& sl : slices) {
+-        bool bad = false;
+         for (const NoteEvent* e : eligible) {
+             if (sl.start < e->onset && e->onset < sl.end) {
+                 violations.push_back({ "constant-sonority",
+                     "eligible onset strictly inside slice [" + std::to_string(sl.start)
+                     + "," + std::to_string(sl.end) + ")", sl.start, e->onset });
+-                bad = true;
+-                break;
+             }
+             if (sl.start < e->release && e->release < sl.end) {
+                 violations.push_back({ "constant-sonority",
+                     "eligible release strictly inside slice [" + std::to_string(sl.start)
+                     + "," + std::to_string(sl.end) + ")", sl.start, e->release });
+-                bad = true;
+-                break;
+             }
+         }
+-        if (bad) {
+-            break;
+-        }
+     }
+ 
+     // #5 — ties don't split (cross-layer spot check): every eligible note's
+@@ -2398,7 +2399,7 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
+             if (e->onset > e->release) {
+                 violations.push_back({ "tie-span",
+                     "eligible note onset > release (inverted span)", e->onset, e->release });
+-                break;
++                continue;
+             }
+             // A zero-width eligible note contributes a single deduped tick that
+             // opens no slice (a fact) — its endpoint need not be a slice boundary
+@@ -2410,7 +2411,6 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
+                 violations.push_back({ "tie-span",
+                     "eligible note endpoint absent from slicer boundaries",
+                     e->onset, e->release });
+-                break;
+             }
+         }
+     }
+@@ -2478,6 +2478,44 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
+     os << "  \"releaseOpenedNonEmptySlices\": " << releaseOpenedNonEmpty << ",\n";
+     os << "  \"deterministic\": " << (deterministic ? "true" : "false") << ",\n";
+     os << "  \"sliceMs\": " << fmtDouble(sliceMs, 6) << ",\n";
++    // M-S22 (b): the number of violations, then per check its own count and the
++    // B-statement of FRAMEWORK.md §10.2 it answers, where one is ruled (the adjudication
++    // of audit F-7.4-1: the covering and positive-width checks answer B8, "Slices tile
++    // the working span exactly"; determinism and the tie spot check are not
++    // B-statements; for the other checks no reading as a B-statement is ruled: null).
++    struct CheckName { const char* invariant; const char* statement; };
++    static const CheckName kChecks[] = {
++        { "determinism", nullptr },
++        { "empty-domain", nullptr },
++        { "boundary-set-match", nullptr },
++        { "covering-empty", "B8" },
++        { "covering-front", "B8" },
++        { "covering-back", "B8" },
++        { "covering-contiguous", "B8" },
++        { "positive-width", "B8" },
++        { "constant-sonority", nullptr },
++        { "tie-span", nullptr },
++    };
++    os << "  \"violationCount\": " << violations.size() << ",\n";
++    os << "  \"checks\": [";
++    for (std::size_t k = 0; k < sizeof(kChecks) / sizeof(kChecks[0]); ++k) {
++        long long n = 0;
++        for (const SliceViolation& v : violations) {
++            if (v.invariant == kChecks[k].invariant) {
++                ++n;
++            }
++        }
++        os << (k ? ",\n    " : "\n    ");
++        os << "{ \"invariant\": \"" << kChecks[k].invariant << "\""
++           << ", \"statement\": ";
++        if (kChecks[k].statement) {
++            os << "\"" << kChecks[k].statement << "\"";
++        } else {
++            os << "null";
++        }
++        os << ", \"violations\": " << n << " }";
++    }
++    os << "\n  ],\n";
+     os << "  \"violations\": [";
+     for (std::size_t i = 0; i < violations.size(); ++i) {
+         const SliceViolation& v = violations[i];
+@@ -2870,12 +2908,24 @@ static std::string runChordDecode(const Score* score, const std::string& stem,
+ // feeds it through voiceleading.py `vl_profile` / voiceleading2.py `vl_profile_B` and
+ // diffs against the profiles here. DORMANT: the only exerciser besides the tests.
+ static std::string runVlDump(const Score* score, const std::string& stem,
+-                             const std::set<size_t>& /*excludeStaves*/)
++                             const std::set<size_t>& excludeStaves)
+ {
+     namespace vl = mu::composing::analysis::voiceleading;
+ 
+     const NoteModel model = NoteModel::build(score);
+-    const vl::VoiceLinearView view = vl::buildVoiceLinearView(model);
++    // The tool's staff exclusion applies here as on its other analysis paths (audit
++    // H-7.4-15): the notes of an excluded staff are left out of the view's input. The
++    // view keeps everything it is given, flagged (voicelinearview.h); the note model's own
++    // staffEligible flag is a different predicate (engravingbridge::staffIsEligible) from
++    // the tool's excludeStaves, so a staff the tool excludes can carry eligible notes.
++    std::vector<NoteEvent> viewNotes;
++    viewNotes.reserve(model.notes().size());
++    for (const NoteEvent& e : model.notes()) {
++        if (!excludeStaves.count(static_cast<size_t>(e.staff))) {
++            viewNotes.push_back(e);
++        }
++    }
++    const vl::VoiceLinearView view = vl::buildVoiceLinearView(viewNotes);
+     std::vector<vl::MotionEvent> motionEvents;
+     const vl::MotionProfile motion = vl::computeMotionProfile(view, &motionEvents);
+     const vl::IntervalProfile interval = vl::computeIntervalProfileAggregate(view);
+diff --git a/tools/test_batch_analyze_B2.py b/tools/test_batch_analyze_B2.py
+new file mode 100644
+index 0000000000..b92d01421b
+--- /dev/null
++++ b/tools/test_batch_analyze_B2.py
+@@ -0,0 +1,153 @@
++#!/usr/bin/env python3
++"""Checks of batch_analyze's diagnostic flags changed by run 7's piece B2.
++
++Same arguments as test_batch_analyze_regressions.py (--batch-analyze, --repo-root).
++
++1. --validate-slices (audit F-7.4-1, H-7.4-3): the per-stem JSON publishes the count
++   of violations (`violationCount`) and a `checks` list naming every invariant with its
++   own count and the B-statement it answers where one is ruled (B8 for the covering and
++   positive-width checks; none for the others), so that M-S22 (b)'s count and full list
++   of violating moments are published, not only the first violation of each check. On a
++   correct slicer every count is 0 and `ok` is true.
++2. --dump-vl (audit H-7.4-15): the voice-leading dump applies the tool's staff exclusion
++   (excludeStaves), as the tool's other analysis paths do. A generated two-part score
++   whose second part is named "Chords" (a staff the tool excludes, which the note model's
++   own eligibility flag keeps) must give no reduced line on that staff.
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++import subprocess
++import tempfile
++from pathlib import Path
++
++# The checks runSliceValidation runs, in its order, and the B-statement each answers
++# (FRAMEWORK.md §10.2; the adjudication of audit F-7.4-1: the covering and positive-width
++# checks answer B8; determinism and the tie spot check are not B-statements; for the
++# others no reading as a B-statement is ruled).
++EXPECTED_CHECKS = [
++    ("determinism", None),
++    ("empty-domain", None),
++    ("boundary-set-match", None),
++    ("covering-empty", "B8"),
++    ("covering-front", "B8"),
++    ("covering-back", "B8"),
++    ("covering-contiguous", "B8"),
++    ("positive-width", "B8"),
++    ("constant-sonority", None),
++    ("tie-span", None),
++]
++
++TWO_PART_CHORDS_XML = """<?xml version="1.0" encoding="UTF-8" standalone="no"?>
++<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
++<score-partwise version="3.1">
++  <part-list>
++    <score-part id="P1"><part-name>Soprano</part-name></score-part>
++    <score-part id="P2"><part-name>Chords</part-name></score-part>
++  </part-list>
++  <part id="P1">
++    <measure number="1">
++      <attributes><divisions>1</divisions><key><fifths>0</fifths></key>
++        <time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
++      <note><pitch><step>C</step><octave>5</octave></pitch><duration>1</duration><type>quarter</type></note>
++      <note><pitch><step>D</step><octave>5</octave></pitch><duration>1</duration><type>quarter</type></note>
++      <note><pitch><step>E</step><octave>5</octave></pitch><duration>1</duration><type>quarter</type></note>
++      <note><pitch><step>F</step><octave>5</octave></pitch><duration>1</duration><type>quarter</type></note>
++    </measure>
++  </part>
++  <part id="P2">
++    <measure number="1">
++      <attributes><divisions>1</divisions><key><fifths>0</fifths></key>
++        <time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>F</sign><line>4</line></clef></attributes>
++      <note><pitch><step>C</step><octave>3</octave></pitch><duration>1</duration><type>quarter</type></note>
++      <note><pitch><step>B</step><octave>2</octave></pitch><duration>1</duration><type>quarter</type></note>
++      <note><pitch><step>A</step><octave>2</octave></pitch><duration>1</duration><type>quarter</type></note>
++      <note><pitch><step>G</step><octave>2</octave></pitch><duration>1</duration><type>quarter</type></note>
++    </measure>
++  </part>
++</score-partwise>
++"""
++
++
++def run_flag(batch_analyze: Path, input_path: Path, output_path: Path, flag: str,
++             ok_codes: tuple = (0,)) -> dict:
++    completed = subprocess.run(
++        [str(batch_analyze), str(input_path), str(output_path), flag],
++        check=False,
++        capture_output=True,
++        text=True,
++    )
++    if completed.returncode not in ok_codes:
++        raise AssertionError(
++            f"batch_analyze {flag} failed for {input_path} (exit {completed.returncode})\n"
++            f"stdout:\n{completed.stdout}\n"
++            f"stderr:\n{completed.stderr}"
++        )
++    with output_path.open(encoding="utf-8") as handle:
++        return json.load(handle)
++
++
++def assert_validation_counts(data: dict, label: str) -> None:
++    if "violationCount" not in data:
++        raise AssertionError(f"{label}: --validate-slices publishes no violationCount")
++    if "checks" not in data:
++        raise AssertionError(f"{label}: --validate-slices publishes no checks list")
++    got = [(c.get("invariant"), c.get("statement")) for c in data["checks"]]
++    if got != EXPECTED_CHECKS:
++        raise AssertionError(f"{label}: checks {got!r} != {EXPECTED_CHECKS!r}")
++    listed = len(data.get("violations", []))
++    counted = sum(int(c.get("violations", -1)) for c in data["checks"])
++    if not (data["violationCount"] == listed == counted):
++        raise AssertionError(
++            f"{label}: violationCount {data['violationCount']}, listed {listed}, "
++            f"sum of the checks' counts {counted} disagree")
++    if data["violationCount"] != 0 or data.get("ok") is not True:
++        raise AssertionError(
++            f"{label}: a correct slicer gives no violation; got {data['violationCount']} "
++            f"(ok={data.get('ok')!r}): {data.get('violations')!r}")
++
++
++def assert_vl_excludes_chords_staff(data: dict) -> None:
++    staves = sorted({line.get("staff") for line in data.get("reducedLines", [])})
++    if 0 not in staves:
++        raise AssertionError(f"--dump-vl: the Soprano staff (0) has no reduced line; staves {staves}")
++    if 1 in staves:
++        raise AssertionError(
++            "--dump-vl: the staff the tool excludes (1, part 'Chords') still has a reduced "
++            f"line; staves {staves}")
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--batch-analyze", required=True)
++    parser.add_argument("--repo-root", required=True)
++    args = parser.parse_args()
++
++    batch_analyze = Path(args.batch_analyze)
++    repo_root = Path(args.repo_root)
++
++    musicxml_path = repo_root / "src" / "composing" / "tests" / "data" / "mono_smoke_test.musicxml"
++    bach_path = repo_root / "tools" / "corpus" / "bwv227.7.xml"
++
++    with tempfile.TemporaryDirectory() as tmp_dir:
++        tmp = Path(tmp_dir)
++
++        # 1. --validate-slices publishes the count and the per-check list.
++        for label, path in (("mono_smoke_test.musicxml", musicxml_path), ("bwv227.7", bach_path)):
++            out = tmp / f"{path.stem}.validate.json"
++            assert_validation_counts(run_flag(batch_analyze, path, out, "--validate-slices"), label)
++
++        # 2. --dump-vl applies the tool's staff exclusion.
++        score = tmp / "two_part_chords.musicxml"
++        score.write_text(TWO_PART_CHORDS_XML, encoding="utf-8")
++        assert_vl_excludes_chords_staff(
++            run_flag(batch_analyze, score, tmp / "two_part_chords.vl.json", "--dump-vl"))
++
++    print("batch_analyze B2 checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

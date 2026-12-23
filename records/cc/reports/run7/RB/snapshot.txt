@@ -1,0 +1,15 @@
+copied 14 files; mismatches 0
+README.md
+baroque_mapping.json
+baroque_variant_a_root_fail_runs.txt
+baroque_variant_b_root_fail_runs.txt
+batch_stop_frozen_history.json
+corpus_transposition_offsets.json
+default_mapping.json
+default_variant_a_root_fail_runs.txt
+default_variant_b_root_fail_runs.txt
+jazz_mapping.json
+jazz_variant_a_root_fail_runs.txt
+jazz_variant_b_root_fail_runs.txt
+manifest.json
+summary.json
