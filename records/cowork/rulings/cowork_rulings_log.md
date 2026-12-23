@@ -4666,3 +4666,105 @@ two corrections readers), from run 6's report (`ff475d1b45`) and N's measurement
 **What follows.** Two re-baselines, each brought to Vincent: first Q1's four fixes; then, in a later run, Q3 (a),
 Q4 (a′), Q5 (b)'s intervals and the gate's Roman-numeral column in M-S24's form, measured together and ratified
 before anything is committed.
+
+## 2026-12-22, correction to the 17:28 entry: background analysis was not approved
+
+The 17:28 entry's Part B item 6 says "the next run carries the held-back C++ work and the performance group's later
+remedies". That wording did not approve analysis in the background (OI-387's third remedy, "decode in the
+background"). The surface's Q6 said only "the remaining speed improvements", and OI-387 (2026-12-21, 11:45) requires
+each remedy to be its own ratified commit. Run 7's instruction builds, proves and times the background trial (P3) and
+then removes it, holding it for the user. Whether background analysis is allowed at all, and in which form, is a
+separate question put to the user on 2026-12-22 (`records/cowork/fix_plan/surface_bounded_span_2026_12_22.md`, Q3 to
+Q5). The user's words of 18:06 (project chat) are recorded with that question: a score changing during the analysis
+and a score changing after it are separate problems; an always-in-the-background form needs detection of every change
+that can affect the analysis and a way to force an analysis regardless. Item 6 still covers skipping analyses nobody
+sees, computing each note's inputs once per analysis and scoring in parallel.
+
+## 2026-12-22, 18:21: how much a click analyzes, and background analysis
+
+**The question.** The surface `records/cowork/fix_plan/surface_bounded_span_2026_12_22.md` (three fresh readers, then a
+corrections reader), from the user's challenge of 17:59 that a note click analyzes the whole score, and their points on
+background analysis of 18:06.
+
+**The user's words (project chat, 18:21):** *"Q1. How much should a click analyze?" - have this not been decided over
+and over again already? Why are we coming back to this again and again? / Q2: a / Q3: a / Q4: do not know - one could
+try and look in musescore how it is done for Cantai. / Q5: a / Q6: no objection"*
+
+**What stands and what is ruled.**
+1. **Q1 is not a new ruling.** The extent was decided on 2026-07-02 (D-030, D-031) and in the entries D-260 to D-265
+   (ratified 2026-08-02): a click's analysis covers exactly the selection, reads further music only as evidence, and
+   grows until its reading of the selection stops changing; the amount is discovered, never chosen. OI-210's extent
+   axis is decided by those entries. OI-212 (the producer analyzes the whole score) is a conformance defect against
+   them. The question is not put to the user again unless new measured evidence against those entries is presented
+   as such.
+2. **Q2 (a):** run 8 measures first, read-only, then the build: a premise list and predictions (#17), one specified
+   growing rule, a harness that hands the C++ analysis a slice of the score, a grader of the analysis against the DCML
+   human analyses (built if missing), accuracy on the gate's chorales and the DCML pieces, agreement with the whole
+   score where it finishes, answers on the 23 large scores, and cost.
+3. **Q3 (a):** no background analysis for now; decided after the bounded span is measured in C++.
+4. **Q4 open**, not ruled. At the user's suggestion MuseScore's own practice was read (Cowork, 2026-12-22, read-only;
+   corrected at the user's challenge of 18:25). The online-sound renderer that Cantai voices use is a closed library
+   (MuseSampler) and a cloud service, but the client side is in the source: processing runs automatically at an
+   interval or only when the user triggers it ("process-online-sounds"; muse framework `musesamplerwrapper.cpp`,
+   `src/playback/internal/onlinesoundscontroller.cpp`); an edit to an online track re-enables processing
+   (`onlinesoundsstatusmodel.cpp`); the library reports the ranges it is rendering, which MuseScore converts from seconds
+   to ticks against the current score and draws on the score (`notationregionsbeingprocessedmodel.cpp:322-361`, shown by
+   `NotationView.qml:236`). Which ranges need re-rendering appears to be decided inside the closed library (inferred: the
+   client hands it every event again). The events it renders come from the playback model, which reads the score only on
+   the main thread, re-extracts only the edit's changed range (`playbackmodel.cpp:75-95`) and hands the worker a value
+   copy; nothing reads the live score from another thread while edits are allowed; save and export make the main thread
+   wait. That practice resembles option (a), a fixed copy, and is the reference for the "always in the background, plus
+   a way to force it" option when background analysis comes up again.
+5. **Q5 (a):** run 7's background trial finishes as evidence, held for the user's ruling, never committed by run 7.
+6. **Q6, no objection:** the correction to the 17:28 entry (filed with this entry); run 7's other speed work continues;
+   notes on OI-210, OI-212 and OI-387; the conflict between D-011 and D-030 rowed as OI-430, to go to the user with the build.
+
+**Algorithm:** none ruled; the extent is the one D-030 and D-260 to D-265 already state.
+
+## 2026-12-22, 21:24 to 22:28: the user's requirements on whole-score analysis (project chat)
+
+**The user's words:** 21:24 *"Does this mean that everytime we (CC) run tests and measurements we reinfer ENTIRE score
+over and over (=this is yet another reason for tests/measurements requiring hours)?"*; 22:27 *"Have we once and for
+all, FINALLY eradicated ANY possibility that the entire score is inferred when the entire score is NOT selected by
+end-user or you or CC or anybody anywhere anyhow?"*; 22:28 *"YEs, we have ALWAYS said we extend beyond selection when
+it improves inference, that is NOT news."*
+
+**What follows (requirements, not a new algorithm).** (1) The bounded-span build covers every caller, not only a note
+click: the producer cannot be called without a stated span; the whole score is an explicit request only (the batch
+tool, the gate, select-all); an inventory lists every caller at HEAD and the span it asks for; the guard test covers
+all of them. Growing beyond the selection for evidence stays as D-030 and D-260 to D-265 say and is never put to the
+user again; only the safety cap's size may come back, and only if run 8's figures show it matters and the entries do
+not settle it. (2) Repeated whole-score analysis is designed out of tests and measurements without weakening a proof;
+run 8 states the saving, measured or marked as an estimate. Answered at 22:27: not yet eradicated; built only after
+run 8's measurement.
+
+## 2026-12-23, 10:18 to 10:25: the surface after run 7, and two standing rules (project chat)
+
+**The question.** `records/cowork/fix_plan/surface_run7_rulings_2026_12_23.md` (three fresh readers, then a corrections
+reader). Its Q2 was re-weighed in the project chat at 10:22 for the end user only (the coordinator's post), and its
+recommendation changed from (a) to (b); the surface's Q2 grounds that used test overload are withdrawn (see the rule of
+10:22 below).
+
+**The user's words:** 10:18 *"Errr .... Am I to answer your questions FIRST or dispatch to CC first? Remember we have rules in
+place to make sure everything is always done i the right order …"*; 10:22 *"Do not use reasoning (pros and cons) for our
+testing processes as basis for what to do in real life scenario (end user using musescore)."*; 10:25 *"Q1-Q3 - as
+recommended"*.
+
+**Ruled.**
+1. **Q1 (a):** the rule against asking decided questions again is added to step 2 of the decision-surface rule in
+   `docs/rules/conventions.md`, in the surface's wording (live `DECISIONS.md` entries and rulings named and quoted;
+   a decided question is not asked again; reopened only on new measured evidence; a conflict between two is put to
+   the user).
+2. **Q2 (b):** the decoder's parallel scoring (P5, OI-426) stays as it is until run 8 has measured where the decode's
+   time goes; keeping it, a one-thread default or removing it is then weighed for the end user only.
+3. **Q3, no objection:** Part B items 1 to 5 (the joint analysis measured once, done with the gate rule rewrite of
+   the second re-baseline, D-003; run 8 profiles the decode; B2-2 re-made in run 8; the diagnostic key-signature mode
+   stays held; the register lines of run 7, landed with run 8).
+4. **Standing rule (10:22):** what the program does for an end user in MuseScore is weighed only on the end user's
+   situation, never on what suits this project's tests or measurements. Recorded in step 2 of the decision-surface
+   rule.
+5. **Standing rule (10:18):** questions go to the user first; the Claude Code paste that carries their answers comes
+   after, checked against them, never in the same post. Recorded in step 2 of the decision-surface rule. Run 8's paste
+   was withheld until these answers and is checked against them.
+
+**Algorithm:** none ruled.

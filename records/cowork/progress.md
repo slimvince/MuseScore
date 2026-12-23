@@ -88,18 +88,17 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5):** runs 1 to 6 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
-   Run 6's held fixes and the three gate questions were ruled 2026-12-22 17:28 (all as recommended; surface
-   `records/cowork/fix_plan/surface_run6_rulings_2026_12_22.md`): the first re-baseline (K1-3, K1-4, K2-5's spelling,
-   K8-6) on run 6's stacked figures; the #23 gap widened (OI-422); the home key "not covered" on When in Rome files,
-   the design's counting with silence classed (a), and today's stop kept with the design's intervals: these three are
-   the second re-baseline, after Cowork rewrites blocks (A) and (B). Run 7:
-   `records/cc/instructions/cc_instruction_fix_plan_run7_2026_12_22.md` with
-   `records/cowork/fix_plan/run7_worklist_2026_12_22.csv` (the first re-baseline, run 6's follow-ups, 118 held lines,
-   the C++ lines, the performance remedies 2 to 5). Then Cowork checks its report and writes the second re-baseline's
-   block rewrite and run.
+2. **The fix plan (phase 5 of 5):** runs 1 to 7 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
+   The first re-baseline landed in run 7 (root 86.61 %, hard stop 1,007,640). Ruled 2026-12-22 18:21 (the rulings log;
+   surface `records/cowork/fix_plan/surface_bounded_span_2026_12_22.md`): the bounded context (D-030, D-260 to D-265)
+   is decided and the code's whole-score decode is a defect (OI-210, OI-212); measure in run 8, then build (every
+   caller states its span; whole score only on explicit request; a guard test over all callers); no background
+   analysis for now. Run 8: `records/cc/instructions/cc_instruction_fix_plan_run8_2026_12_23.md` (measurement:
+   the callers, the span study, the decode profile, the repeated analyses; B2-2 re-made). The surface after run 7
+   (`records/cowork/fix_plan/surface_run7_rulings_2026_12_23.md`) was answered 2026-12-23 10:25 (Q1 (a), the rule in
+   conventions step 2; Q2 (b), P5 left until run 8; Q3 none). Then: the bounded-span build; the second re-baseline (blocks (A), (B)).
 
 ## Who does what
 
-1. **Now:** the user pastes run 7 to Claude Code (Opus). Then Cowork checks its report
-   (`records/cc/reports/cc_report_fix_plan_run7_2026_12_22.md`).
+1. **Now:** the user pastes run 8 to Claude Code (Opus); the removal build is the run right after it. Then Cowork checks its
+   report (`records/cc/reports/cc_report_fix_plan_run8_2026_12_23.md`).

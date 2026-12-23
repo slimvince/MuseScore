@@ -323,7 +323,17 @@
      and present NO decision surface** (the user's ruling of 2026-09-21, clause 1, generalising his
      ruling of 2026-08-28: *"There is no choice anymore, B or what?"*). **A bar this side wrote for
      itself is not a question for the user**: check whether the record already answers it before
-     escalating it (2026-08-28).
+     escalating it (2026-08-28). **Before a question about how the system behaves is put to the user, and in every Claude Code
+     instruction that changes a behavior, the live entries of `DECISIONS.md` and the rulings in
+     `records/cowork/rulings/` that bear on it are named and quoted. A question that one of them
+     already decides is not asked again: it is reported as decided, and the code is treated as
+     conforming to it or not. It is reopened only on new measured evidence against it, presented as
+     "reopen D-xxx (or the ruling of <date>) on this evidence?". Where two live entries or rulings
+     conflict, the conflict itself is put to the user** (the user's ruling of 2026-12-23, 10:25, Q1 (a)).
+     **What the program does for an end user in MuseScore is weighed only on the end user's situation,
+     never on what suits this project's tests or measurements** (the user, 2026-12-23, 10:22).
+     **Questions go to the user before the Claude Code paste that carries their answers, never with
+     it** (the user, 2026-12-23, 10:18).
   3. **WHERE A CHOICE REMAINS, A DECISION SURFACE IS OWED** (2026-09-21, clause 2), **and it presents
      ALL the alternatives** (clause 3).
   4. **EVERY ALTERNATIVE IS WEIGHED ON THREE STANDING GROUNDS** (clause 3, sharpening **D-424** and
