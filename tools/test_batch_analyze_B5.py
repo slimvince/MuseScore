@@ -11,11 +11,22 @@ written into a temporary folder; the repository is only read (a Bach chorale fro
 2. θ through --param-override (audit H-7.18-16): the four θ names are accepted; an impassable
    fine-grain base bar gives the --fullspine-no-override dump, and the four names set to the values
    the parameter dump reports give the dump of a run with no override file.
+3. --fullspine-fire-trace (audits H-7.18-8, F-7.18-7): the trace only adds fields; each region's
+   reading without any fire equals the --fullspine-no-override dump's reading; a slice is marked
+   re-resolved exactly when it is abstained and after a fire, and changed exactly when re-resolved
+   with a reading that differs; a fired slice's contradiction exceeds its published bar; per
+   modulation, the published override decision is the bar test at the published bar, the fires
+   counted match modulationsConfirmed, and moving the F-A θ moves the decision.
+4. --dump-manifest (audits H-7.18-9, H-7.7-17): the dump opens with a manifest stamping the dump
+   flag, preset, analysisPath, fine-grain override state, the override file's sha256 and the
+   arguments; the rest of the dump is unchanged; the flag, and --fullspine-fire-trace, are refused
+   where they would be dropped unseen.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -24,6 +35,15 @@ from pathlib import Path
 PRESET = "Baroque"
 # A chorale whose Baroque fullspine dump has fine-grain override fires (three at the start binary).
 CHORALE = "bwv227.7"
+# A chorale whose Baroque fullspine dump has two modulations, cadential weights 6 and 6.85, home-key
+# confidence about 0.867 (the start binary): both fire at the default bar (1 + c); at a base bar of
+# 5.5 (bar about 6.37) one fires and one does not.
+MODULATION_CHORALE = "bwv284"
+TRACE_TOP_KEYS = ("reresolvedAfterFireUnits", "changedByFireUnits")
+TRACE_REGION_KEYS = ("l5NoOverrideRootPitchClass", "l5NoOverrideQuality", "l5NoOverrideOpenMark",
+                     "l5ReresolvedAfterFire", "l5ChangedByFire", "l5OverrideBar")
+TRACE_MODULATION_KEYS = ("overrideTested", "overrideFired", "overrideContradiction",
+                         "overrideIncumbentConfidence", "overrideBar", "overrideSlicesReread")
 THETA_NAMES = ("fineGrainOverrideBaseBar", "fineGrainOverrideConfidenceScale",
                "modulationOverrideBaseBar", "modulationOverrideConfidenceScale")
 # The fullspine dump's two wall times differ from run to run; every comparison leaves them out.
@@ -117,9 +137,164 @@ def check_theta_override(batch_analyze: Path, tmp: Path, score: Path) -> None:
         raise AssertionError("θ set to its reported defaults must give the plain fullspine dump")
 
 
+def without_trace(data: dict) -> dict:
+    out = without(data, TRACE_TOP_KEYS + WALL_TIME_KEYS)
+    out["regions"] = [without(r, TRACE_REGION_KEYS) for r in data.get("regions", [])]
+    out["modulations"] = [without(m, TRACE_MODULATION_KEYS) for m in data.get("modulations", [])]
+    return out
+
+
+def check_fire_trace(batch_analyze: Path, tmp: Path, score: Path) -> None:
+    """H-7.18-8: the slices the fine-grain fires re-resolve, and the reading without any fire."""
+    plain = fullspine(batch_analyze, score, tmp / "ft_plain.json")
+    traced = fullspine(batch_analyze, score, tmp / "ft_traced.json", "--fullspine-fire-trace")
+    no_override = fullspine(batch_analyze, score, tmp / "ft_no_override.json", "--fullspine-no-override")
+    if without_trace(traced) != without(plain, WALL_TIME_KEYS):
+        raise AssertionError("--fullspine-fire-trace must only add its fields to the fullspine dump")
+    regions, no_regions = traced["regions"], no_override["regions"]
+    if len(regions) != len(no_regions):
+        raise AssertionError(f"region counts {len(regions)} != {len(no_regions)}")
+    fired = [i for i, r in enumerate(regions) if r["l5OverrodeCommit"]]
+    if not fired:
+        raise AssertionError(f"{CHORALE}: no fine-grain fire to trace")
+    reresolved = changed = 0
+    for i, (r, n) in enumerate(zip(regions, no_regions)):
+        mine = (r["l5NoOverrideRootPitchClass"], r["l5NoOverrideQuality"], r["l5NoOverrideOpenMark"])
+        theirs = (n["rootPitchClass"], n["quality"], n["openMark"])
+        if mine != theirs:
+            raise AssertionError(f"region {i}: reading without a fire {mine} != the "
+                                 f"--fullspine-no-override dump's {theirs}")
+        want_reresolved = r["l4Decision"] == "Abstain" and i > fired[0]
+        if r["l5ReresolvedAfterFire"] != want_reresolved:
+            raise AssertionError(f"region {i}: l5ReresolvedAfterFire {r['l5ReresolvedAfterFire']} "
+                                 f"!= {want_reresolved}")
+        final = (r["rootPitchClass"], r["quality"], r["openMark"])
+        want_changed = want_reresolved and final != mine
+        if r["l5ChangedByFire"] != want_changed:
+            raise AssertionError(f"region {i}: l5ChangedByFire {r['l5ChangedByFire']} != {want_changed} "
+                                 f"(final {final}, without a fire {mine})")
+        reresolved += want_reresolved
+        changed += want_changed
+        bar = r["l5OverrideBar"]
+        if (bar is None) != (r["l4Decision"] != "Commit"):
+            raise AssertionError(f"region {i}: l5OverrideBar {bar!r} on a {r['l4Decision']} slice")
+        # The contradiction is published with 4 significant digits; the bar at full precision.
+        if r["l5OverrodeCommit"] and not r["l5OverrideContradiction"] >= bar * (1 - 1e-3):
+            raise AssertionError(f"region {i}: a fire whose contradiction {r['l5OverrideContradiction']} "
+                                 f"does not exceed its bar {bar}")
+    if reresolved == 0:
+        raise AssertionError(f"{CHORALE}: no abstained slice after a fire")
+    if (traced["reresolvedAfterFireUnits"], traced["changedByFireUnits"]) != (reresolved, changed):
+        raise AssertionError(f"counts ({traced['reresolvedAfterFireUnits']}, {traced['changedByFireUnits']}) "
+                             f"!= the regions' ({reresolved}, {changed})")
+
+
+def modulation_decisions(dump: dict) -> list:
+    """The modulations' published override decisions, each checked against the bar test."""
+    conf = dump["keyConfidence"]
+    out = []
+    for k, m in enumerate(dump["modulations"]):
+        if m["overrideTested"] != m["isModulation"]:
+            raise AssertionError(f"modulation {k}: overrideTested {m['overrideTested']} but isModulation "
+                                 f"{m['isModulation']}")
+        if abs(m["overrideIncumbentConfidence"] - conf) > 1e-5 * max(1.0, abs(conf)):
+            raise AssertionError(f"modulation {k}: incumbent confidence {m['overrideIncumbentConfidence']} "
+                                 f"is not the home-key confidence {conf}")
+        want = m["overrideTested"] and m["overrideContradiction"] > m["overrideBar"]
+        if m["overrideFired"] != want:
+            raise AssertionError(f"modulation {k}: overrideFired {m['overrideFired']} but the bar test "
+                                 f"{m['overrideContradiction']} > {m['overrideBar']} gives {want}")
+        out.append(m["overrideFired"])
+    if sum(out) != dump["modulationsConfirmed"]:
+        raise AssertionError(f"{sum(out)} fires published, modulationsConfirmed {dump['modulationsConfirmed']}")
+    return out
+
+
+def check_modulation_override_decision(batch_analyze: Path, tmp: Path, score: Path) -> None:
+    """F-7.18-7: the §5.4 override decision per modulation, at the default and at a moved θ."""
+    mscore = score.parent / f"{MODULATION_CHORALE}.xml"
+    default = fullspine(batch_analyze, mscore, tmp / "fa_default.json", "--fullspine-fire-trace")
+    if not any(m["isModulation"] for m in default["modulations"]):
+        raise AssertionError(f"{MODULATION_CHORALE}: no modulation to test")
+    fired_default = modulation_decisions(default)
+    conf = min(1.0, max(0.0, default["modulations"][0]["overrideIncumbentConfidence"]))
+    params = param_dump(batch_analyze, tmp / "fa_params.json")["registeredGlobals"]
+    for m in default["modulations"]:
+        want_bar = params["modulationOverrideBaseBar"] + params["modulationOverrideConfidenceScale"] * conf
+        if abs(m["overrideBar"] - want_bar) > 1e-12:
+            raise AssertionError(f"overrideBar {m['overrideBar']} != baseBar + confidenceScale * c = {want_bar}")
+    moved_file = tmp / "fa_theta.txt"
+    moved_file.write_text("modulationOverrideBaseBar 5.5\n", encoding="utf-8")
+    moved = fullspine(batch_analyze, mscore, tmp / "fa_moved.json", "--fullspine-fire-trace",
+                      "--param-override", moved_file)
+    fired_moved = modulation_decisions(moved)
+    if fired_moved == fired_default:
+        raise AssertionError(f"modulationOverrideBaseBar 5.5 left the decisions {fired_default} unchanged")
+
+
+def check_dump_manifest(batch_analyze: Path, tmp: Path, score: Path) -> None:
+    """H-7.18-9, H-7.7-17: the manifest stamps how the dump was made, and adds nothing else."""
+    out = tmp / "mf_fullspine.json"
+    flags = ["--dump-fullspine", "--dump-manifest", "--fullspine-no-override"]
+    run(batch_analyze, [score, out, "--preset", PRESET, *flags])
+    stamped = load(out)
+    if next(iter(stamped)) != "dumpManifest":
+        raise AssertionError(f"the dump's first field is {next(iter(stamped))!r}, not dumpManifest")
+    m = stamped["dumpManifest"]
+    want = {"dumpFlag": "--dump-fullspine", "preset": PRESET, "analysisPath": "fullspine",
+            "fineGrainOverride": "disabled", "jointInferenceRequested": False, "paramOverride": None,
+            "paramOverrideSha256": None,
+            "arguments": [str(score), str(out), "--preset", PRESET, *flags]}
+    got = {k: m.get(k) for k in want}
+    if got != want:
+        raise AssertionError(f"dumpManifest {got!r} != {want!r}")
+    if m.get("batchAnalyze", {}).get("size") != batch_analyze.stat().st_size:
+        raise AssertionError(f"dumpManifest.batchAnalyze {m.get('batchAnalyze')!r}")
+    no_override = fullspine(batch_analyze, score, tmp / "mf_no_override.json", "--fullspine-no-override")
+    if without(stamped, ("dumpManifest",) + WALL_TIME_KEYS) != without(no_override, WALL_TIME_KEYS):
+        raise AssertionError("--dump-manifest must add only the dumpManifest object")
+
+    live = tmp / "mf_live.json"
+    run(batch_analyze, [score, live, "--preset", PRESET, "--dump-fullspine", "--dump-manifest"])
+    if load(live)["dumpManifest"].get("fineGrainOverride") != "live":
+        raise AssertionError("a fullspine dump without --fullspine-no-override must stamp 'live'")
+
+    km_plain, km_stamped = tmp / "mf_km_plain.json", tmp / "mf_km_stamped.json"
+    run(batch_analyze, [score, km_plain, "--preset", PRESET, "--dump-region-keymargin"])
+    run(batch_analyze, [score, km_stamped, "--preset", PRESET, "--dump-region-keymargin", "--dump-manifest"])
+    km = load(km_stamped)
+    if (km["dumpManifest"].get("analysisPath"), km["dumpManifest"].get("fineGrainOverride")) \
+            != ("region-keymargin", None):
+        raise AssertionError(f"keymargin dumpManifest {km['dumpManifest']!r}")
+    if without(km, ("dumpManifest",)) != load(km_plain):
+        raise AssertionError("--dump-manifest must add only the dumpManifest object to the keymargin dump")
+
+    override = tmp / "mf_override.txt"
+    override.write_text("fineGrainOverrideBaseBar 2.5\n", encoding="utf-8")
+    params = tmp / "mf_params.json"
+    run(batch_analyze, ["--dump-param-defaults", params, "--preset", PRESET, "--param-override", override,
+                        "--dump-manifest"])
+    pm = load(params)["dumpManifest"]
+    if pm.get("paramOverrideSha256") != hashlib.sha256(override.read_bytes()).hexdigest() \
+            or pm.get("paramOverride") != str(override):
+        raise AssertionError(f"param dump manifest {pm!r}")
+
+    # Refused where the flag would be dropped unseen.
+    for label, args in (
+            ("--dump-manifest on the standard output", [score, tmp / "x1.json", "--dump-manifest"]),
+            ("--fullspine-fire-trace without --dump-fullspine", [score, tmp / "x2.json", "--fullspine-fire-trace"]),
+            ("--dump-param-defaults with --dump-fullspine", ["--dump-param-defaults", "--dump-fullspine"])):
+        completed = run(batch_analyze, args, ok_codes=(0, 1))
+        if completed.returncode != 1:
+            raise AssertionError(f"{label}: exit {completed.returncode}, expected 1")
+
+
 CHECKS = [
     check_param_defaults,
     check_theta_override,
+    check_fire_trace,
+    check_modulation_override_decision,
+    check_dump_manifest,
 ]
 
 

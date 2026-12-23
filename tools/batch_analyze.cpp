@@ -42,6 +42,8 @@
 #include <QIODevice>
 #include <QProcess>       // the joint drivers' run stamp (OI-391): git rev-parse / git status at run time
 #include <QStringList>
+#include <QCryptographicHash>   // --dump-manifest: the --param-override file's sha256
+#include <QDateTime>            // --dump-manifest: the binary's modification time
 
 #ifdef _WIN32
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess(void);
@@ -2282,6 +2284,27 @@ static void printHelp(const std::string& prog)
         << "            baseBar) so attemptFineGrainOverride never fires — Phase-1 abstain\n"
         << "            resolution untouched. Default OFF (override live, as-built). No production\n"
         << "            reach (fullspine returns before analyzeScore).\n"
+        << "  --fullspine-fire-trace\n"
+        << "            (read-only DIAGNOSTIC — only with --dump-fullspine; an error without it)\n"
+        << "            Add to the fullspine dump: per region the reading without any fine-grain\n"
+        << "            fire (l5NoOverrideRootPitchClass, l5NoOverrideQuality, l5NoOverrideOpenMark;\n"
+        << "            a second resolver pass with the override bar impassable), whether a fire\n"
+        << "            re-resolved the slice (l5ReresolvedAfterFire: an abstained slice after a\n"
+        << "            fire) and changed its reading (l5ChangedByFire), and on a committed slice\n"
+        << "            the override bar (l5OverrideBar); per modulation the §5.4 override decision\n"
+        << "            (overrideTested, overrideFired, overrideContradiction,\n"
+        << "            overrideIncumbentConfidence, overrideBar, overrideSlicesReread); and the\n"
+        << "            counts reresolvedAfterFireUnits and changedByFireUnits. Default OFF (the\n"
+        << "            fullspine dump unchanged).\n"
+        << "  --dump-manifest\n"
+        << "            (read-only) Open the dump with a \"dumpManifest\" object: the dump flag,\n"
+        << "            the preset, the dump's analysisPath, the fine-grain override live or\n"
+        << "            disabled (--dump-fullspine; null elsewhere), whether --joint-inference was\n"
+        << "            also passed, the --param-override file and its sha256, the binary's path,\n"
+        << "            size and modification time, and the arguments. Only with one of\n"
+        << "            --dump-param-defaults, --dump-vl, --dump-fullspine (incl. --dump-l6,\n"
+        << "            --dump-progressions), --dump-region-keymargin, --dump-fanout,\n"
+        << "            --dump-joint-probe; an error otherwise. Default OFF (dumps unchanged).\n"
         << "  --dump-region-keymargin\n"
         << "            (C1 reliability, read-only DIAGNOSTIC — returns before the standard\n"
         << "            writeJson) Run the BATCH region path and emit, per region, the two\n"
@@ -3346,7 +3369,8 @@ static std::string runFullSpine(Score* score, const std::string& stem,
                                 bool sectionLevel,
                                 bool emitL6 = false,
                                 bool emitProgressions = false,
-                                bool noFineGrainOverride = false)
+                                bool noFineGrainOverride = false,
+                                bool emitFireTrace = false)
 {
     namespace cs = mu::composing::analysis::chordslice;
     namespace eb = mu::composing::analysis::engravingbridge;
@@ -3494,7 +3518,12 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     modulationParams.override.confidenceScale = gModulationOverrideConfidenceScale;
     analysis::OnePassClosure closure;
     int recomputeFired = 0, recomputeSlices = 0, keyDecisionId = 1;
-    for (const analysis::ModulationDecision& md : mods) {
+    // Per modulation, for --fullspine-fire-trace (audit F-7.18-7): whether the §5.4 override was
+    // tested on it (a modulation that overlaps a slice) and what modulationRecompute returned.
+    std::vector<char> modOverrideTested(mods.size(), 0);
+    std::vector<analysis::ModulationRecomputeResult> modOverrideResult(mods.size());
+    for (size_t mi = 0; mi < mods.size(); ++mi) {
+        const analysis::ModulationDecision& md = mods[mi];
         if (!md.isModulation) { continue; }
         int first = -1, last = -1;
         for (size_t i = 0; i < slices.size(); ++i) {
@@ -3513,6 +3542,8 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         const analysis::ModulationRecomputeResult rr = analysis::modulationRecompute(
             md, homeConf, first, last, reread, closure, keyDecisionId++, modulationParams);
         if (rr.fired) { ++recomputeFired; recomputeSlices += (rr.slicesReread > 0 ? rr.slicesReread : 0); }
+        modOverrideTested[mi] = 1;
+        modOverrideResult[mi] = rr;
     }
 
     // ── L5 Step 3 — the RESOLVER + the §5.5 case-4 fine-grain OVERRIDE (headline) ─
@@ -3553,26 +3584,42 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     const analysis::ResolverResult res =
         analysis::resolveCarriedReadings(funcSlices, cadences, rkey, resolverParams);
 
-    // The FINAL per-unit chord identity (post-resolver): the resolver's reading is
-    // the committed chord for an unchanged commit, the corrected reading on an
-    // override, or the selected reading on a resolved abstain.
-    auto finalReadingOf = [&](size_t i) -> cs::ChordSliceCandidate {
-        if (i < res.readings.size()) {
-            const analysis::ResolvedReading& rr = res.readings[i];
+    // --fullspine-fire-trace (audit H-7.18-8): the same resolver over the same slices with the
+    // fine-grain override impassable, so no fire happens: its readings are Phase 1's, the readings
+    // every fire's forward recompute starts from. The fires' whole effect is read against them.
+    analysis::FunctionResolverParams noFireParams = resolverParams;
+    noFireParams.override.baseBar = kImpassableOverrideBar;
+    const analysis::ResolverResult resNoFire = emitFireTrace
+        ? analysis::resolveCarriedReadings(funcSlices, cadences, rkey, noFireParams)
+        : analysis::ResolverResult{};
+
+    // The per-unit chord identity a resolver result gives: its reading is the committed
+    // chord for an unchanged commit, the corrected reading on an override, or the selected
+    // reading on a resolved abstain. Read for `res` (the dump's readings) and, under the
+    // fire trace, for `resNoFire`, by the same rules.
+    auto readingIn = [&](const analysis::ResolverResult& r, size_t i) -> cs::ChordSliceCandidate {
+        if (i < r.readings.size()) {
+            const analysis::ResolvedReading& rr = r.readings[i];
             if (rr.reading.rootPc >= 0) { return rr.reading; }
         }
         return decoded[i].chosen;
     };
-    auto unitHasChord = [&](size_t i) -> bool {
+    auto hasChordIn = [&](const analysis::ResolverResult& r, size_t i) -> bool {
         // A committed/inherited slice, or an abstain the resolver resolved.
         if (isCommitted(i)) { return true; }
-        if (i < res.readings.size() && res.readings[i].resolved && !res.readings[i].openMark) {
-            return res.readings[i].reading.rootPc >= 0;
+        if (i < r.readings.size() && r.readings[i].resolved && !r.readings[i].openMark) {
+            return r.readings[i].reading.rootPc >= 0;
         }
         return false;
     };
+    auto openMarkIn = [&](const analysis::ResolverResult& r, size_t i) -> bool {
+        return i < r.readings.size() && r.readings[i].openMark;
+    };
+    // The FINAL per-unit chord identity (post-resolver).
+    auto finalReadingOf = [&](size_t i) -> cs::ChordSliceCandidate { return readingIn(res, i); };
+    auto unitHasChord = [&](size_t i) -> bool { return hasChordIn(res, i); };
     auto unitOpenMark = [&](size_t i) -> bool {
-        return i < res.readings.size() && res.readings[i].openMark;
+        return openMarkIn(res, i);
     };
     // The internally-consistent local-key triple for slice i (preserving the EXACT
     // home key — incl. a non-Aeolian home mode — where unmodulated).
@@ -3675,6 +3722,35 @@ static std::string runFullSpine(Score* score, const std::string& stem,
         }
     }
 
+    // --fullspine-fire-trace (audit H-7.18-8): the slices the fine-grain fires re-resolve, and
+    // those whose reading the fires changed. A fire re-reads every abstained slice after it
+    // (attemptFineGrainOverride's forward recompute, functionresolver.cpp), so an abstained slice
+    // after the first fire is re-resolved; it is changed when its reading (chord or none, root,
+    // quality, open mark) differs from the reading without any fire (resNoFire).
+    std::vector<char> reresolvedAfterFire(decoded.size(), 0);
+    std::vector<char> changedByFire(decoded.size(), 0);
+    long long reresolvedAfterFireCount = 0, changedByFireCount = 0;
+    if (emitFireTrace) {
+        bool afterFire = false;
+        for (size_t i = 0; i < decoded.size(); ++i) {
+            if (afterFire && decoded[i].decision == cs::SliceDecision::Abstain) {
+                reresolvedAfterFire[i] = 1;
+                ++reresolvedAfterFireCount;
+                const bool has = unitHasChord(i);
+                const cs::ChordSliceCandidate fr = finalReadingOf(i);
+                const cs::ChordSliceCandidate nf = readingIn(resNoFire, i);
+                if (has != hasChordIn(resNoFire, i) || unitOpenMark(i) != openMarkIn(resNoFire, i)
+                    || (has && (fr.rootPc != nf.rootPc || fr.quality != nf.quality))) {
+                    changedByFire[i] = 1;
+                    ++changedByFireCount;
+                }
+            }
+            if (i < res.readings.size() && res.readings[i].overrodeCommit) {
+                afterFire = true;
+            }
+        }
+    }
+
     std::ostringstream os;
     os << "{\n";
     os << "  \"source\": \"" << jsonEscape(stem) << "\",\n";
@@ -3695,6 +3771,10 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     os << "  \"altExtUnknown\": " << altExtUnknown << ",\n";
     os << "  \"modulationsConfirmed\": " << recomputeFired << ",\n";
     os << "  \"modulationSlicesReread\": " << recomputeSlices << ",\n";
+    if (emitFireTrace) {
+        os << "  \"reresolvedAfterFireUnits\": " << reresolvedAfterFireCount << ",\n";
+        os << "  \"changedByFireUnits\": " << changedByFireCount << ",\n";
+    }
     os << "  \"wallTimeLegacyMs\": " << fmtDouble(legacyMs, 3) << ",\n";
     os << "  \"wallTimeDecodeMs\": " << fmtDouble(decodeMs, 3) << ",\n";
 
@@ -3760,7 +3840,21 @@ static std::string runFullSpine(Score* score, const std::string& stem,
            << ", \"isHomeKey\": " << (m.isHomeKey ? "true" : "false")
            << ", \"cadenceConfirmed\": " << (m.cadenceConfirmed ? "true" : "false")
            << ", \"cadentialWeight\": " << fmtDouble(m.cadentialWeight, 4)   // D-FS §5.4 contradiction quantity
-           << ", \"isModulation\": " << (m.isModulation ? "true" : "false") << " }";
+           << ", \"isModulation\": " << (m.isModulation ? "true" : "false");
+        if (emitFireTrace) {
+            // The §5.4 override decision on this modulation (audit F-7.18-7): this list is the
+            // modulation detector's, written before that test, so whether the override was tested
+            // and fired is published beside it, with the quantities it compared (the cadential
+            // weight at full precision, the home-key confidence modulationRecompute was given) and
+            // the bar it compared them by (overrideBar, the engine's one rule, at this run's θ).
+            os << ", \"overrideTested\": " << (modOverrideTested[i] ? "true" : "false")
+               << ", \"overrideFired\": " << (modOverrideResult[i].fired ? "true" : "false")
+               << ", \"overrideContradiction\": " << fmtDouble(m.cadentialWeight, 17)
+               << ", \"overrideIncumbentConfidence\": " << fmtDouble(homeConf, 17)
+               << ", \"overrideBar\": " << fmtDouble(analysis::overrideBar(homeConf, modulationParams.override), 17)
+               << ", \"overrideSlicesReread\": " << modOverrideResult[i].slicesReread;
+        }
+        os << " }";
     }
     os << "],\n";
 
@@ -3839,6 +3933,26 @@ static std::string runFullSpine(Score* score, const std::string& stem,
            << ", \"l4ChosenExtensions\": " << (hasChord ? static_cast<long long>(fr.extensions) : 0)
            << ", \"l4ChosenExtKnown\": " << (hasChord && fr.extensionsKnown ? "true" : "false")
            << ", \"openMark\": " << (unitOpenMark(i) ? "true" : "false");
+        if (emitFireTrace) {
+            // H-7.18-8: the reading without any fine-grain fire (resNoFire, by the same rules as
+            // the fields above), whether a fire re-resolved this slice, whether the fires changed
+            // its reading, and, on a committed slice (the only kind the override tests), the bar
+            // the override compared its contradiction with (overrideBar of the L4 composite).
+            const bool nfHas = hasChordIn(resNoFire, i);
+            const cs::ChordSliceCandidate nf = readingIn(resNoFire, i);
+            os << ", \"l5NoOverrideRootPitchClass\": " << (nfHas ? nf.rootPc : -1)
+               << ", \"l5NoOverrideQuality\": \"" << (nfHas ? qualityToString(nf.quality) : "Unknown") << "\""
+               << ", \"l5NoOverrideOpenMark\": " << (openMarkIn(resNoFire, i) ? "true" : "false")
+               << ", \"l5ReresolvedAfterFire\": " << (reresolvedAfterFire[i] ? "true" : "false")
+               << ", \"l5ChangedByFire\": " << (changedByFire[i] ? "true" : "false")
+               << ", \"l5OverrideBar\": ";
+            if (decoded[i].decision == cs::SliceDecision::Commit) {
+                os << fmtDouble(analysis::overrideBar(decoded[i].confidenceModel.composite,
+                                                      resolverParams.override), 17);
+            } else {
+                os << "null";
+            }
+        }
 
         os << ", \"alternatives\": [";
         for (size_t a = 0; a < decoded[i].alternatives.size(); ++a) {
@@ -5268,6 +5382,76 @@ static bool paramDefaultsJson(const std::string& presetName,
     return true;
 }
 
+// ── --dump-manifest (audit H-7.18-9, H-7.7-17; OI-129's producer-side residual) ──
+// A dump written to a scratch folder carries no record of how it was made, so a reader cannot
+// tell a dump of another preset, of another analysis path, made with --fullspine-no-override, or
+// made by another binary, from the one it means to read. With --dump-manifest each dump of this
+// tool opens with a "dumpManifest" object stamping exactly that: the dump flag, the preset, the
+// dump's own analysisPath (read from the dump it stamps, not a second copy of the writer's
+// literal), whether the fine-grain override was live (--dump-fullspine only; null elsewhere),
+// whether --joint-inference was also passed (these dumps never run the joint arm), the
+// --param-override file and its sha256, the binary's path, size and modification time, and the
+// arguments as given. The dump's own fields are unchanged; without the flag nothing is added.
+static std::string dumpManifestJson(const std::string& dumpFlag, const std::string& report,
+                                    const std::string& presetName, const char* fineGrainOverride,
+                                    bool jointInferenceRequested,
+                                    const std::optional<std::string>& paramOverridePath,
+                                    const QStringList& args)
+{
+    std::string analysisPath;
+    const std::string key = "\"analysisPath\": \"";
+    const size_t at = report.find(key);
+    if (at != std::string::npos) {
+        const size_t from = at + key.size();
+        const size_t to = report.find('"', from);
+        if (to != std::string::npos) {
+            analysisPath = report.substr(from, to - from);   // already JSON-escaped by its writer
+        }
+    }
+    std::string overrideSha;
+    if (paramOverridePath) {
+        QFile f(QString::fromStdString(*paramOverridePath));
+        if (f.open(QIODevice::ReadOnly)) {
+            overrideSha = QCryptographicHash::hash(f.readAll(), QCryptographicHash::Sha256).toHex().toStdString();
+        }
+    }
+    const QFileInfo exe(QCoreApplication::applicationFilePath());
+
+    std::ostringstream os;
+    os << "{ \"dumpFlag\": \"" << jsonEscape(dumpFlag) << "\""
+       << ", \"preset\": \"" << jsonEscape(presetName) << "\""
+       << ", \"analysisPath\": " << (at != std::string::npos ? "\"" + analysisPath + "\"" : std::string("null"))
+       << ", \"fineGrainOverride\": "
+       << (fineGrainOverride ? "\"" + std::string(fineGrainOverride) + "\"" : std::string("null"))
+       << ", \"jointInferenceRequested\": " << (jointInferenceRequested ? "true" : "false")
+       << ", \"paramOverride\": "
+       << (paramOverridePath ? "\"" + jsonEscape(*paramOverridePath) + "\"" : std::string("null"))
+       << ", \"paramOverrideSha256\": "
+       << (overrideSha.empty() ? std::string("null") : "\"" + overrideSha + "\"")
+       << ", \"batchAnalyze\": { \"path\": \""
+       << jsonEscape(exe.absoluteFilePath().toUtf8().toStdString()) << "\""
+       << ", \"size\": " << exe.size()
+       << ", \"mtime\": " << exe.lastModified().toSecsSinceEpoch() << " }"
+       << ", \"arguments\": [";
+    for (int i = 1; i < args.size(); ++i) {
+        os << (i > 1 ? ", " : "") << "\"" << jsonEscape(args.at(i).toUtf8().toStdString()) << "\"";
+    }
+    os << "] }";
+    return os.str();
+}
+
+// The dump with the manifest inserted as its first field. Every dump this applies to opens with
+// "{\n" (its writer's first line); a report that does not is returned empty, which the caller
+// reports as an error rather than writing an unstamped dump under the flag.
+static std::string withDumpManifest(const std::string& report, const std::string& manifest)
+{
+    if (report.compare(0, 2, "{\n") != 0) {
+        std::cerr << "ERROR: --dump-manifest: the dump does not open with a JSON object\n";
+        return std::string();
+    }
+    return "{\n  \"dumpManifest\": " + manifest + ",\n" + report.substr(2);
+}
+
 int main(int argc, char* argv[])
 {
     QCoreApplication::setOrganizationName("MuseScore");
@@ -5384,6 +5568,13 @@ int main(int argc, char* argv[])
     // --dump-param-defaults [output.json]: write the registered parameters as delivered for --preset
     // (paramDefaultsJson) and return before any score is loaded (H-7.15-5). Default OFF.
     bool dumpParamDefaults = false;
+    // --fullspine-fire-trace (only with --dump-fullspine): add the fine-grain fires' re-resolved
+    // slices, the readings without any fire, and the §5.4 override decision per modulation
+    // (H-7.18-8, F-7.18-7). Default OFF = the fullspine dump unchanged.
+    bool fullSpineFireTrace = false;
+    // --dump-manifest: open each dump with a "dumpManifest" object (dumpManifestJson; H-7.18-9,
+    // H-7.7-17). Default OFF = every dump unchanged.
+    bool dumpManifest = false;
 
     for (int i = 1; i < args.size(); ++i) {
         const QString a = args.at(i);
@@ -5447,6 +5638,10 @@ int main(int argc, char* argv[])
             updateReference = true;
         } else if (a == "--dump-param-defaults") {
             dumpParamDefaults = true;
+        } else if (a == "--fullspine-fire-trace") {
+            fullSpineFireTrace = true;
+        } else if (a == "--dump-manifest") {
+            dumpManifest = true;
         } else if (a == "--dump-regions") {
             if (i + 1 >= args.size()) {
                 std::cerr << "ERROR: --dump-regions requires a mode argument\n";
@@ -5692,6 +5887,25 @@ int main(int argc, char* argv[])
             return 1;
         }
     }
+    // The two flags that only add to a dump are refused without it, rather than dropped unseen.
+    if (fullSpineFireTrace && !dumpFullSpine) {
+        std::cerr << "ERROR: --fullspine-fire-trace adds to the --dump-fullspine dump; give --dump-fullspine\n";
+        return 1;
+    }
+    if (dumpManifest) {
+        const bool hasStampableDump = dumpParamDefaults || dumpVl || dumpFullSpine || dumpRegionKeyMargin
+            || dumpFanout || dumpJointProbe;
+        const bool preempted = !jointDecodeCorpusDir.empty() || !jointPosteriorSliceDir.empty()
+            || !jointSpellingParityDir.empty() || !jointAdapterFactsDir.empty()
+            || !jointDecodeFromAdapterDir.empty() || validateSlices || decodeKeyMode || decodeChords
+            || reachBackAB;
+        if (!hasStampableDump || preempted) {
+            std::cerr << "ERROR: --dump-manifest stamps one of the dumps --dump-param-defaults, --dump-vl, "
+                         "--dump-fullspine, --dump-region-keymargin, --dump-fanout, --dump-joint-probe, "
+                         "and no other output\n";
+            return 1;
+        }
+    }
 
     // ── --joint-decode-corpus (OI-180 dual-path driver; default OFF) ────────
     // Self-driving: consumes only the committed tools/joint_estimator artifacts, needs no input
@@ -5860,6 +6074,18 @@ int main(int argc, char* argv[])
         }
     }
 
+    // --dump-manifest (H-7.18-9, H-7.7-17): a dump with its manifest first, or the dump unchanged
+    // without the flag. Empty when the manifest cannot be inserted (withDumpManifest says why);
+    // each dump branch below then exits 1 instead of writing.
+    auto stampedDump = [&](const std::string& report, const char* dumpFlag,
+                           const char* fineGrainOverride) -> std::string {
+        if (!dumpManifest) {
+            return report;
+        }
+        return withDumpManifest(report, dumpManifestJson(dumpFlag, report, presetName, fineGrainOverride,
+                                                         !jointInferenceDir.empty(), paramOverridePath, args));
+    };
+
     // ── --dump-param-defaults (H-7.15-5; returns before any score is loaded) ──
     // The values as delivered above (preset, per-carrier writes, any --param-override); the one
     // path given, if any, is the output file (stdout otherwise).
@@ -5868,7 +6094,11 @@ int main(int argc, char* argv[])
         if (!paramDefaultsJson(presetName, paramOverridePath, chordPrefs, report)) {
             return 1;
         }
-        return writeDiagnosticReport(inputPath, report) ? 0 : 1;
+        const std::string out = stampedDump(report, "--dump-param-defaults", nullptr);
+        if (out.empty()) {
+            return 1;
+        }
+        return writeDiagnosticReport(inputPath, out) ? 0 : 1;
     }
 
     // ── Initialize MuseScore headless ──────────────────────────────────────
@@ -5986,7 +6216,11 @@ int main(int argc, char* argv[])
     if (dumpVl) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
-        const std::string report = runVlDump(score, stem, excludeStaves);
+        const std::string report = stampedDump(runVlDump(score, stem, excludeStaves), "--dump-vl", nullptr);
+        if (report.empty()) {
+            delete score;
+            return 1;
+        }
         const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
         return written ? 0 : 1;
@@ -6001,9 +6235,14 @@ int main(int argc, char* argv[])
     if (dumpFullSpine) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
-        const std::string report = runFullSpine(score, stem, presetName, keyPrefs, chordPrefs,
-                                                 chordDecoderPrefs, excludeStaves, sectionLevel, dumpL6,
-                                                 dumpProgressions, fullSpineNoOverride);
+        const std::string report = stampedDump(
+            runFullSpine(score, stem, presetName, keyPrefs, chordPrefs, chordDecoderPrefs, excludeStaves,
+                         sectionLevel, dumpL6, dumpProgressions, fullSpineNoOverride, fullSpineFireTrace),
+            "--dump-fullspine", fullSpineNoOverride ? "disabled" : "live");
+        if (report.empty()) {
+            delete score;
+            return 1;
+        }
         const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
         return written ? 0 : 1;
@@ -6021,7 +6260,12 @@ int main(int argc, char* argv[])
             analyzeScore(score, excludeStaves, keyPrefs, chordPrefs, /*sectionLevel=*/false);
         std::ostringstream km;
         writeRegionKeyMarginJson(kmRegions, stem, presetName, km);
-        const bool written = writeDiagnosticReport(outputPath, km.str());
+        const std::string report = stampedDump(km.str(), "--dump-region-keymargin", nullptr);
+        if (report.empty()) {
+            delete score;
+            return 1;
+        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
         return written ? 0 : 1;
     }
@@ -6038,7 +6282,12 @@ int main(int argc, char* argv[])
             analyzeScore(score, excludeStaves, keyPrefs, chordPrefs, /*sectionLevel=*/false);
         std::ostringstream fo;
         writeFanoutJson(foRegions, stem, presetName, fo);
-        const bool written = writeDiagnosticReport(outputPath, fo.str());
+        const std::string report = stampedDump(fo.str(), "--dump-fanout", nullptr);
+        if (report.empty()) {
+            delete score;
+            return 1;
+        }
+        const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
         return written ? 0 : 1;
     }
@@ -6051,8 +6300,13 @@ int main(int argc, char* argv[])
     if (dumpJointProbe) {
         const std::string stem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
-        const std::string report = runJointProbe(score, stem, presetName, keyPrefs,
-                                                 chordPrefs, chordDecoderPrefs, excludeStaves);
+        const std::string report = stampedDump(
+            runJointProbe(score, stem, presetName, keyPrefs, chordPrefs, chordDecoderPrefs, excludeStaves),
+            "--dump-joint-probe", nullptr);
+        if (report.empty()) {
+            delete score;
+            return 1;
+        }
         const bool written = writeDiagnosticReport(outputPath, report);
         delete score;
         return written ? 0 : 1;
