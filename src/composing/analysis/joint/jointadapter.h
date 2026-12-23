@@ -24,6 +24,7 @@
 #define MU_COMPOSING_ANALYSIS_JOINT_JOINTADAPTER_H
 
 #include <cmath>
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -45,6 +46,12 @@
 namespace mu::composing::analysis::joint {
 inline double log0Floor() { return std::log(1e-9); }         // LOG0_FLOOR
 double safeLog(double p);                                     // _safe_log
+
+/// How many times FittedAdapter::emissionLogp and FittedAdapter::spellingLogp have run in this process:
+/// test-visible counts of the per-note emission queries (OI-387's remedy 4, fix plan run 7). Monotonic;
+/// never reset; no effect on a result.
+std::uint64_t emissionLogpCallCount();
+std::uint64_t spellingLogpCallCount();
 
 class FittedAdapter
 {

@@ -23,6 +23,7 @@
 #include "jointadapter.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cstdint>
 #include <fstream>
 #include <iterator>
@@ -41,6 +42,9 @@ double safeLog(double p)
 }
 
 namespace {
+std::atomic<std::uint64_t> s_emissionLogpCalls { 0 };
+std::atomic<std::uint64_t> s_spellingLogpCalls { 0 };
+
 double distSum(const Dist& d)
 {
     // BIT-IDENTICAL to Python sum(dist.values()) (the emission-floor denominator) — CPython 3.12+ sum()
@@ -107,6 +111,16 @@ void fillModeMarginal(const muse::JsonObject& root,
     }
 }
 } // namespace
+
+std::uint64_t emissionLogpCallCount()
+{
+    return s_emissionLogpCalls.load(std::memory_order_relaxed);
+}
+
+std::uint64_t spellingLogpCallCount()
+{
+    return s_spellingLogpCalls.load(std::memory_order_relaxed);
+}
 
 const std::string& FittedAdapter::modeName(bool isMajor)
 {
@@ -396,6 +410,7 @@ double FittedAdapter::chordTransLogp(const LabelClass& prev, const LabelClass& c
 double FittedAdapter::emissionLogp(const std::string& category, const std::string& mc,
                                    const std::string& ap, const std::string& dp, bool tied) const
 {
+    s_emissionLogpCalls.fetch_add(1, std::memory_order_relaxed);
     const std::string dk = emitDisplay(mc, ap, dp, tied);
     const Dist* dist = nullptr;
     const auto rit = m_tables.emission.rows.find(dk);
@@ -419,6 +434,7 @@ double FittedAdapter::emissionLogp(const std::string& category, const std::strin
 
 double FittedAdapter::spellingLogp(const std::string& sbin, bool isMajor) const
 {
+    s_spellingLogpCalls.fetch_add(1, std::memory_order_relaxed);
     const auto sit = m_tables.spelling.find(modeName(isMajor));
     static const Dist kEmpty;
     const Dist& dist = (sit != m_tables.spelling.end()) ? sit->second : kEmpty;
