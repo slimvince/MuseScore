@@ -275,6 +275,73 @@ const LabelClass* Vocabulary::find(const std::string& ckey) const
 // ── within-segment factor scoring ─────────────────────────────────────────────────────────────
 
 namespace {
+// ── each note's emission inputs, once per decode (OI-387's remedy 4, fix plan run 7) ──────────────
+// The within-segment content score adds, per note of the segment, the pitch-emission log-probability
+// (it depends on the note only through (mc, ap, dp, tied) and on the candidate only through the note's
+// category: 3 values) and the spelling log-probability (on the note only through its lof, on the
+// candidate only through the key: 24 values); and per event the boundary log-probability (first event
+// of the segment or not: 2 values). The Viterbi used to recompute these per note per (segment, state).
+// They are tabled here once: each entry is the SAME adapter call with the SAME arguments the scoring
+// made, so segmentFeatures adds the identical doubles in the identical order into the same accumulators
+// (bit-identical results). Filled only for the notes notesByEvent holds over events [evBegin, evEnd) —
+// exactly the notes segmentFeatures reads for a segment inside that range.
+struct NoteEmissionInputs {
+    std::vector<std::array<double, 3> > emission;    // per note index: by noteCategoryIndex
+    std::vector<std::array<double, 24> > spelling;   // per note index: by emissionKeySlot(tonic, isMajor)
+    std::vector<std::array<double, 2> > boundary;    // per event: [0] not the segment's first, [1] first
+};
+
+// The spelling table's slot of a key. spellingLogp reads the key only through pcToFifths(tonic), which
+// normalizes the tonic, and the mode — so the normalized tonic selects the same value.
+int emissionKeySlot(int tonic, bool isMajor)
+{
+    return normalizePc(tonic) * 2 + (isMajor ? 0 : 1);
+}
+
+NoteEmissionInputs buildNoteEmissionInputs(const Piece& piece, const FittedAdapter& adapter, int evBegin,
+                                           int evEnd)
+{
+    NoteEmissionInputs in;
+    in.emission.resize(piece.notes.size());
+    in.spelling.resize(piece.notes.size());
+    in.boundary.resize(piece.events.size());
+    // memos keyed by the adapter call's own arguments, so each distinct call is made once
+    std::map<std::array<int, 4>, std::array<double, 3> > emissionMemo;   // (mc, ap, dp, tied)
+    std::map<std::pair<int, bool>, double> spellingMemo;                  // (rel, isMajor)
+    for (int e = evBegin; e < evEnd; ++e) {
+        for (int idx : piece.notesByEvent[e]) {
+            const NoteRec& n = piece.notes[idx];
+            const std::array<int, 4> ctx = { n.mc, n.ap, n.dp, n.tied != 0 ? 1 : 0 };
+            auto eit = emissionMemo.find(ctx);
+            if (eit == emissionMemo.end()) {
+                std::array<double, 3> v{};
+                for (int c = 0; c < 3; ++c) {
+                    v[c] = adapter.emissionLogp(noteCategoryName(c), kMcName[n.mc], kMvName[n.ap],
+                                                kMvName[n.dp], n.tied != 0);
+                }
+                eit = emissionMemo.emplace(ctx, v).first;
+            }
+            in.emission[idx] = eit->second;
+            for (int t = 0; t < 12; ++t) {
+                for (bool m : { true, false }) {
+                    const int rel = n.lof - pcToFifths(t);
+                    const std::pair<int, bool> sk = std::make_pair(rel, m);
+                    auto sit = spellingMemo.find(sk);
+                    if (sit == spellingMemo.end()) {
+                        sit = spellingMemo.emplace(sk, adapter.spellingLogp(spellingBin(rel, m), m)).first;
+                    }
+                    in.spelling[idx][emissionKeySlot(t, m)] = sit->second;
+                }
+            }
+        }
+        const std::string& beatClass = kMcName[piece.events[e].mc];
+        const bool fermCtx = piece.evFermCtx[e] != 0;
+        in.boundary[e][0] = adapter.boundaryLogp(beatClass, false, fermCtx);
+        in.boundary[e][1] = adapter.boundaryLogp(beatClass, true, fermCtx);
+    }
+    return in;
+}
+
 struct ContentFeatures {
     double emission = 0.0, spelling = 0.0, bass = 0.0, missing = 0.0, boundary = 0.0;
     bool valid = false;
@@ -282,7 +349,7 @@ struct ContentFeatures {
 
 ContentFeatures segmentFeatures(const Piece& piece, int i, int j, int tonic, bool isMajor,
                                 const LabelClass& cls, const FittedAdapter& adapter, ChordCache& cache,
-                                PcMask segPcs)
+                                const NoteEmissionInputs& in, PcMask segPcs)
 {
     ContentFeatures b;
     const ChordInfo& info = cache.get(cls, tonic, isMajor);
@@ -292,14 +359,13 @@ ContentFeatures segmentFeatures(const Piece& piece, int i, int j, int tonic, boo
     b.valid = true;
     const PcMask mem = *info.mem;
     const int nEvents = j - i;
-    const int keyLof = pcToFifths(tonic);
+    const int slot = emissionKeySlot(tonic, isMajor);
 
     for (int e = i; e < j; ++e) {
         for (int idx : piece.notesByEvent[e]) {
             const NoteRec& n = piece.notes[idx];
-            const std::string cat = noteCategory(n.pc, mem, tonic, isMajor);
-            b.emission += adapter.emissionLogp(cat, kMcName[n.mc], kMvName[n.ap], kMvName[n.dp], n.tied != 0);
-            b.spelling += adapter.spellingLogp(spellingBin(n.lof - keyLof, isMajor), isMajor);
+            b.emission += in.emission[idx][static_cast<size_t>(noteCategoryIndex(n.pc, mem, tonic, isMajor))];
+            b.spelling += in.spelling[idx][static_cast<size_t>(slot)];
         }
     }
 
@@ -329,7 +395,7 @@ ContentFeatures segmentFeatures(const Piece& piece, int i, int j, int tonic, boo
     }
 
     for (int e = i; e < j; ++e) {
-        b.boundary += adapter.boundaryLogp(kMcName[piece.events[e].mc], e == i, piece.evFermCtx[e] != 0);
+        b.boundary += in.boundary[e][e == i ? 1 : 0];
     }
     return b;
 }
@@ -348,6 +414,18 @@ double weightedContent(const ContentFeatures& f, const WeightVector& w)
         f.missing * w.get("emission"), f.boundary * w.get("boundary")
     };
     return neumaierSum(terms, 5);
+}
+
+// The weighted within-segment content score of one candidate, or NEG_INF for a class unmappable in
+// the key — the ONE scoring path of the Viterbi's `content`, the posterior slice and the public
+// diagnostic segmentContentScore (#6). `in` must cover the segment's events; `segPcs` is
+// piece.overlapPcs(i, j).
+double segmentContentScoreWith(const Piece& piece, int i, int j, int tonic, bool isMajor, const LabelClass& cls,
+                               const FittedAdapter& adapter, ChordCache& cache, const NoteEmissionInputs& in,
+                               PcMask segPcs)
+{
+    const ContentFeatures feat = segmentFeatures(piece, i, j, tonic, isMajor, cls, adapter, cache, in, segPcs);
+    return feat.valid ? weightedContent(feat, adapter.weights()) : NEG_INF;
 }
 
 // cadence features toward (tonic,isMajor) at the boundary starting event i (approach i-1 -> arrival i).
@@ -458,9 +536,8 @@ std::vector<std::tuple<int, bool, std::string> > candidateStates(
 double segmentContentScore(const Piece& piece, int i, int j, int tonic, bool isMajor,
                            const LabelClass& cls, const FittedAdapter& adapter, ChordCache& cache)
 {
-    const ContentFeatures feat = segmentFeatures(piece, i, j, tonic, isMajor, cls, adapter, cache,
-                                                 piece.overlapPcs(i, j));
-    return feat.valid ? weightedContent(feat, adapter.weights()) : NEG_INF;
+    const NoteEmissionInputs in = buildNoteEmissionInputs(piece, adapter, i, j);
+    return segmentContentScoreWith(piece, i, j, tonic, isMajor, cls, adapter, cache, in, piece.overlapPcs(i, j));
 }
 
 std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
@@ -481,11 +558,19 @@ std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
                   return a->first < b->first;
               });
 
+    // each note's emission inputs, once for the whole call (OI-387's remedy 4); every candidate below is
+    // scored through segmentContentScoreWith — the scoring path of segmentContentScore, bit for bit.
+    // (No segment, nothing scored: no table, so an empty slice reads no piece data, as before.)
+    const NoteEmissionInputs in = segments.empty()
+                                  ? NoteEmissionInputs{}
+                                  : buildNoteEmissionInputs(piece, adapter, 0, static_cast<int>(piece.events.size()));
+
     std::vector<SegmentSlice> out;
     out.reserve(segments.size());
     for (const SegmentSummary& s : segments) {
         SegmentSlice slice;
         const LabelClass* committedCls = vocab.find(s.classKey);
+        const PcMask segPcs = piece.overlapPcs(s.i, s.j);
 
         // KEY axis: the committed chord class re-scored under every scoreable candidate key, in
         // KEYS_24 order (tonic 0..11, major before minor). Filter == probe_decoder._segment_posterior:
@@ -497,7 +582,8 @@ std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
                     if (!info.root.has_value()) {
                         continue;
                     }
-                    const double sc = segmentContentScore(piece, s.i, s.j, t, m, *committedCls, adapter, cache);
+                    const double sc = segmentContentScoreWith(piece, s.i, s.j, t, m, *committedCls, adapter, cache,
+                                                              in, segPcs);
                     if (sc == NEG_INF) {
                         continue;
                     }
@@ -516,8 +602,8 @@ std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
             if (!info.root.has_value()) {
                 continue;
             }
-            const double sc = segmentContentScore(piece, s.i, s.j, s.tonicPc, s.isMajor, cp->second,
-                                                  adapter, cache);
+            const double sc = segmentContentScoreWith(piece, s.i, s.j, s.tonicPc, s.isMajor, cp->second,
+                                                      adapter, cache, in, segPcs);
             if (sc == NEG_INF) {
                 continue;
             }
@@ -630,6 +716,9 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
         return sigLess(prefixSig(atI, aEnc), prefixSig(atI, bEnc));
     };
 
+    // each note's emission inputs, once per decode (OI-387's remedy 4): read by every content score below
+    const NoteEmissionInputs emissionInputs = buildNoteEmissionInputs(piece, adapter, 0, N);
+
     // caches
     std::unordered_map<long long, PcMask> overlapCache;
     std::unordered_map<std::string, double> contentCache;
@@ -661,9 +750,8 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
         if (it != contentCache.end()) {
             return it->second;
         }
-        const ContentFeatures feat = segmentFeatures(piece, i, j, tonic, major, *vocab.find(ckey),
-                                                     adapter, cache, overlap(i, j));
-        const double v = feat.valid ? weightedContent(feat, w) : NEG_INF;
+        const double v = segmentContentScoreWith(piece, i, j, tonic, major, *vocab.find(ckey), adapter, cache,
+                                                 emissionInputs, overlap(i, j));
         contentCache.emplace(k, v);
         return v;
     };

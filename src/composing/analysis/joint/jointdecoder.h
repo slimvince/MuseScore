@@ -152,21 +152,26 @@ struct SegmentSlice {
 };
 
 /// The per-segment posterior slice (contract §3.3 group (i)) for a decode's committed segments — the
-/// C++ mirror of probe_decoder's key-axis/chord-axis re-scoring, built on segmentContentScore (so it
-/// inherits the established Neumaier bit-parity). One SegmentSlice per input segment, same order.
+/// C++ mirror of probe_decoder's key-axis/chord-axis re-scoring, built on segmentContentScore's own
+/// scoring path (so it inherits the established Neumaier bit-parity; every published score equals
+/// segmentContentScore of that candidate bit for bit). One SegmentSlice per input segment, same order.
+/// Each note's emission inputs are tabled once per call (OI-387's remedy 4).
 std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
                                                 const std::vector<SegmentSummary>& segments,
                                                 const FittedAdapter& adapter, const Vocabulary& vocab,
                                                 ChordCache& cache);
 
 /// Diagnostic: the weighted within-segment content score of one candidate — the value the Viterbi
-/// caches as `content` (score_segment_content). Used to localize decode-parity divergences.
+/// caches as `content` (score_segment_content). Used to localize decode-parity divergences. Tables the
+/// emission inputs of the span's notes per call (the Viterbi and the slice table them once per call).
 double segmentContentScore(const Piece& piece, int i, int j, int tonic, bool isMajor,
                            const LabelClass& cls, const FittedAdapter& adapter, ChordCache& cache);
 
 /// The exact semi-Markov Viterbi. `segCap` = the segment-length cap in events; `sigFifths` /
 /// `declaredMode` are the initial-state prior inputs. Uses the full 24-key set with the ratified
-/// top-K key prune (K=6, as committed).
+/// top-K key prune (K=6, as committed). Each note's emission inputs (pitch emission per category,
+/// spelling per key, boundary per event) are tabled once per decode (OI-387's remedy 4), each entry the
+/// same adapter call the scoring made, so the decode is bit-identical to rescoring them per state.
 DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const Vocabulary& vocab,
                          ChordCache& cache, int segCap, std::optional<int> sigFifths,
                          const std::string& declaredMode);

@@ -124,6 +124,12 @@ std::optional<PcMask> memberPcs(const LabelClass& cls, int tonic, bool isMajor);
 std::optional<std::vector<ChordFactor> > chordFactorPcs(const LabelClass& cls, int tonic, bool isMajor);
 /// note_category: "member" / "within" / "outside".
 std::string noteCategory(int pc, PcMask mem, int tonic, bool isMajor);
+/// The same category as an index into noteCategoryName: 0 member, 1 within, 2 outside. The ONE
+/// definition of the category (#6): noteCategory is noteCategoryName(noteCategoryIndex(...)); the
+/// decoder's per-note emission table is indexed by it (OI-387's remedy 4).
+int noteCategoryIndex(int pc, PcMask mem, int tonic, bool isMajor);
+/// The category name of an index 0..2 ("member" / "within" / "outside").
+const std::string& noteCategoryName(int index);
 /// The local key's diatonic collection as a pc mask (major scale / composite minor).
 PcMask keyCollectionMask(int tonic, bool isMajor);
 

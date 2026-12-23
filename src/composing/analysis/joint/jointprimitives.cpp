@@ -276,13 +276,24 @@ std::optional<std::vector<ChordFactor> > chordFactorPcs(const LabelClass& cls, i
     return out;
 }
 
-std::string noteCategory(int pc, PcMask mem, int tonic, bool isMajor)
+int noteCategoryIndex(int pc, PcMask mem, int tonic, bool isMajor)
 {
     if ((mem >> normalizePc(pc)) & 1u) {
-        return "member";
+        return 0;                           // member
     }
     const PcMask coll = isMajor ? majRelColl() : minRelColl();
-    return ((coll >> normalizePc(pc - tonic)) & 1u) ? "within" : "outside";
+    return ((coll >> normalizePc(pc - tonic)) & 1u) ? 1 : 2;   // within : outside
+}
+
+const std::string& noteCategoryName(int index)
+{
+    static const std::array<std::string, 3> kNames = { "member", "within", "outside" };
+    return kNames[static_cast<size_t>(index)];
+}
+
+std::string noteCategory(int pc, PcMask mem, int tonic, bool isMajor)
+{
+    return noteCategoryName(noteCategoryIndex(pc, mem, tonic, isMajor));
 }
 
 // ── notated key-signature fifths + tonal spelling (contract §3.2) ─────────────────────────────────
