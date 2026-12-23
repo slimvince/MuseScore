@@ -5520,10 +5520,22 @@ int main(int argc, char* argv[])
                     return 1;
                 }
             }
+        } else if (a.size() > 1 && a.startsWith(QLatin1Char('-'))) {
+            // An option this program does not have (a mistyped one, say) is an error, not a
+            // path: taken as the output path it used to make the run write the standard JSON
+            // to a file of that name and exit 0 (H-7.6-10).
+            std::cerr << "ERROR: unknown option '" << a.toUtf8().toStdString()
+                      << "' (" << programName << " --help lists the options)\n";
+            return 1;
         } else if (inputPath.empty()) {
             inputPath = a;
         } else if (outputPath.empty()) {
             outputPath = a;
+        } else {
+            // A third positional argument used to be dropped without a word (H-7.6-10).
+            std::cerr << "ERROR: unexpected argument '" << a.toUtf8().toStdString()
+                      << "': the input and output paths are already given\n";
+            return 1;
         }
     }
 
