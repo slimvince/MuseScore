@@ -2070,6 +2070,20 @@ static void printHelp(const std::string& prog)
         << "            'disable_rule <Name>' disables one docs/scoring_model.md §6\n"
         << "            post-scoring rule (measurement-only, Phase 2.2). Byte-identical\n"
         << "            when absent; strict (an unknown name or malformed line aborts).\n"
+        << "            Four further names move θ, the override bar baseBar + confidenceScale*c\n"
+        << "            of --dump-fullspine's two dormant override frames, and act on that dump\n"
+        << "            only: fineGrainOverrideBaseBar, fineGrainOverrideConfidenceScale (the\n"
+        << "            §5.5 fine-grain override, frame F-B) and modulationOverrideBaseBar,\n"
+        << "            modulationOverrideConfidenceScale (the §5.4 modulation recompute,\n"
+        << "            frame F-A). Each defaults to the engine's own default.\n"
+        << "  --dump-param-defaults [output.json]\n"
+        << "            (read-only) Write every registered global and every\n"
+        << "            ChordAnalyzerPreferences field the --param-override grammar names, as\n"
+        << "            delivered to the analysis for --preset (after the per-carrier writes\n"
+        << "            and any --param-override), with 17 significant digits; then exit,\n"
+        << "            before any score is loaded. The one path, if given, is the output\n"
+        << "            file (stdout otherwise). Combined with another output option: an\n"
+        << "            error. Default OFF.\n"
         << "  --dump-regions <mode>\n"
         << "            Select which analysis path to serialize. 'batch' writes the\n"
         << "            tool's current batch path, 'notation' writes the notation\n"
@@ -3294,6 +3308,35 @@ static std::string fsGroupingJson(const mu::composing::analysis::grouping::Group
     return os.str();
 }
 
+// ── θ, the §8 override bar's two parameters, exposed to --param-override (audit H-7.18-16) ──
+// The fine-grain override (frame F-B, the resolver's §5.5 case 4) and the cadence-confirmed
+// modulation recompute (frame F-A, §5.4) each fire only when a contradiction exceeds
+// overrideBar = baseBar + confidenceScale · c (forwardoverride.h). Both run, in this tool, only on
+// the --dump-fullspine path (the dormant spine; they have no production consumer), so their θ is
+// registered here, by this tool, and read only by runFullSpine: --param-override can then move θ for
+// a re-run of the dump, and nothing else reads these four values. Each is initialized from the
+// engine's own default (no literal copy), so without an override the dump is unchanged. They are
+// registered in main before the override file is read.
+static double gFineGrainOverrideBaseBar = analysis::kDefaultFunctionResolverParams.override.baseBar;
+static double gFineGrainOverrideConfidenceScale
+    = analysis::kDefaultFunctionResolverParams.override.confidenceScale;
+static double gModulationOverrideBaseBar = analysis::kDefaultModulationParams.override.baseBar;
+static double gModulationOverrideConfidenceScale
+    = analysis::kDefaultModulationParams.override.confidenceScale;
+
+static void registerFullSpineOverrideBar()
+{
+    namespace params = mu::composing::params;
+    params::registerDouble("fineGrainOverrideBaseBar", &gFineGrainOverrideBaseBar);
+    params::registerDouble("fineGrainOverrideConfidenceScale", &gFineGrainOverrideConfidenceScale);
+    params::registerDouble("modulationOverrideBaseBar", &gModulationOverrideBaseBar);
+    params::registerDouble("modulationOverrideConfidenceScale", &gModulationOverrideConfidenceScale);
+}
+
+// The base bar --fullspine-no-override sets: no contradiction strength reaches it, so the
+// fine-grain override never fires (overrides() is always false).
+static constexpr double kImpassableOverrideBar = 1.0e9;
+
 static std::string runFullSpine(Score* score, const std::string& stem,
                                 const std::string& presetName,
                                 const analysis::KeyModeAnalyzerPreferences& keyPrefs,
@@ -3445,6 +3488,10 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     // modulations onto the affected slice range.
     std::vector<int>  localTonic(slices.size(), homeTonicPc);
     std::vector<bool> localMinor(slices.size(), homeMinor);
+    // The F-A bar's θ: the engine's default unless --param-override moved it (H-7.18-16).
+    analysis::ModulationParams modulationParams = analysis::kDefaultModulationParams;
+    modulationParams.override.baseBar = gModulationOverrideBaseBar;
+    modulationParams.override.confidenceScale = gModulationOverrideConfidenceScale;
     analysis::OnePassClosure closure;
     int recomputeFired = 0, recomputeSlices = 0, keyDecisionId = 1;
     for (const analysis::ModulationDecision& md : mods) {
@@ -3464,7 +3511,7 @@ static std::string runFullSpine(Score* score, const std::string& stem,
             }
         };
         const analysis::ModulationRecomputeResult rr = analysis::modulationRecompute(
-            md, homeConf, first, last, reread, closure, keyDecisionId++);
+            md, homeConf, first, last, reread, closure, keyDecisionId++, modulationParams);
         if (rr.fired) { ++recomputeFired; recomputeSlices += (rr.slicesReread > 0 ? rr.slicesReread : 0); }
     }
 
@@ -3495,10 +3542,13 @@ static std::string runFullSpine(Score* score, const std::string& stem,
     // (baseBar) impassably high so overrides() is always false and attemptFineGrainOverride
     // returns before any mutation/forwardRecompute (functionresolver.cpp:468-469). Phase-1
     // abstain resolution is untouched. Default (noFineGrainOverride=false) = the as-built
-    // override live, byte-identical to the prior E0 dump.
+    // override live, byte-identical to the prior E0 dump. The F-B bar's θ is the engine's
+    // default unless --param-override moved it (H-7.18-16); --fullspine-no-override wins.
     analysis::FunctionResolverParams resolverParams;   // = kDefaultFunctionResolverParams
+    resolverParams.override.baseBar = gFineGrainOverrideBaseBar;
+    resolverParams.override.confidenceScale = gFineGrainOverrideConfidenceScale;
     if (noFineGrainOverride) {
-        resolverParams.override.baseBar = 1.0e9;       // impassable ⇒ override never fires
+        resolverParams.override.baseBar = kImpassableOverrideBar;   // impassable ⇒ override never fires
     }
     const analysis::ResolverResult res =
         analysis::resolveCarriedReadings(funcSlices, cadences, rkey, resolverParams);
@@ -5171,6 +5221,53 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
     return true;
 }
 
+// ── --dump-param-defaults (audit H-7.15-5) — the registered parameters as delivered ──
+// Every registered global (params::registeredGlobalNames, read by getRegisteredGlobal) and every
+// ChordAnalyzerPreferences field the override grammar names (params::prefsFieldNames, read by
+// getPrefsField), as this process delivers them to the analysis for --preset: after the per-carrier
+// writes in main and after any --param-override. Values are written with 17 significant digits, so
+// they read back exactly. A tool that keeps a copy of a production value (stage5_fit_driver's
+// registry, say) can compare it with this dump instead of with history. Returns false, after one
+// std::cerr line, when a field the grammar names has no reader (the writer, the name list and the
+// reader in paramoverride.cpp have parted).
+static bool paramDefaultsJson(const std::string& presetName,
+                              const std::optional<std::string>& paramOverridePath,
+                              const analysis::ChordAnalyzerPreferences& chordPrefs,
+                              std::string& report)
+{
+    namespace params = mu::composing::params;
+    std::vector<std::string> globals = params::registeredGlobalNames();
+    std::sort(globals.begin(), globals.end());
+    const std::vector<std::string> fields = params::prefsFieldNames();
+
+    std::ostringstream os;
+    os << "{\n";
+    os << "  \"preset\": \"" << jsonEscape(presetName) << "\",\n";
+    os << "  \"analysisPath\": \"param-defaults\",\n";
+    os << "  \"paramOverride\": "
+       << (paramOverridePath ? "\"" + jsonEscape(*paramOverridePath) + "\"" : std::string("null")) << ",\n";
+    os << "  \"registeredGlobals\": {";
+    for (size_t i = 0; i < globals.size(); ++i) {
+        os << (i ? ",\n    \"" : "\n    \"") << jsonEscape(globals[i]) << "\": "
+           << fmtDouble(params::getRegisteredGlobal(globals[i]), 17);
+    }
+    os << (globals.empty() ? "}" : "\n  }") << ",\n";
+    os << "  \"prefsFields\": {";
+    for (size_t i = 0; i < fields.size(); ++i) {
+        double value = 0.0;
+        if (!params::getPrefsField(chordPrefs, fields[i], value)) {
+            std::cerr << "ERROR: --dump-param-defaults: the prefs field '" << fields[i]
+                      << "' has no reader (paramoverride.cpp getPrefsField)\n";
+            return false;
+        }
+        os << (i ? ",\n    \"" : "\n    \"") << jsonEscape(fields[i]) << "\": " << fmtDouble(value, 17);
+    }
+    os << (fields.empty() ? "}" : "\n  }") << "\n";
+    os << "}\n";
+    report = os.str();
+    return true;
+}
+
 int main(int argc, char* argv[])
 {
     QCoreApplication::setOrganizationName("MuseScore");
@@ -5284,6 +5381,9 @@ int main(int argc, char* argv[])
     // --update-reference: the five joint drivers above refuse to overwrite their existing (tracked)
     // result file in <artifact-dir> unless this is given (OI-391). Read by those five drivers only.
     bool updateReference = false;
+    // --dump-param-defaults [output.json]: write the registered parameters as delivered for --preset
+    // (paramDefaultsJson) and return before any score is loaded (H-7.15-5). Default OFF.
+    bool dumpParamDefaults = false;
 
     for (int i = 1; i < args.size(); ++i) {
         const QString a = args.at(i);
@@ -5345,6 +5445,8 @@ int main(int argc, char* argv[])
             }
         } else if (a == "--update-reference") {
             updateReference = true;
+        } else if (a == "--dump-param-defaults") {
+            dumpParamDefaults = true;
         } else if (a == "--dump-regions") {
             if (i + 1 >= args.size()) {
                 std::cerr << "ERROR: --dump-regions requires a mode argument\n";
@@ -5570,6 +5672,27 @@ int main(int argc, char* argv[])
         }
     }
 
+    // --dump-param-defaults loads no score and returns before every analysis path, so a flag that
+    // asks for another output, or a second path, would be dropped without a word: refused instead.
+    if (dumpParamDefaults) {
+        const bool otherOutput = !jointDecodeCorpusDir.empty() || !jointPosteriorSliceDir.empty()
+            || !jointSpellingParityDir.empty() || !jointAdapterFactsDir.empty()
+            || !jointDecodeFromAdapterDir.empty() || !jointInferenceDir.empty()
+            || validateSlices || decodeKeyMode || decodeChords || reachBackAB || dumpVl
+            || dumpFullSpine || dumpRegionKeyMargin || dumpFanout || dumpJointProbe
+            || !dumpKeyTicks.empty() || !diagnoseMeasures.empty();
+        if (otherOutput) {
+            std::cerr << "ERROR: --dump-param-defaults writes only the parameter dump; it cannot be "
+                         "combined with another output option\n";
+            return 1;
+        }
+        if (!outputPath.empty()) {
+            std::cerr << "ERROR: --dump-param-defaults takes at most one path, the output file "
+                         "(it reads no score)\n";
+            return 1;
+        }
+    }
+
     // ── --joint-decode-corpus (OI-180 dual-path driver; default OFF) ────────
     // Self-driving: consumes only the committed tools/joint_estimator artifacts, needs no input
     // score, and returns before any production analysis path — so the standard corpus stays
@@ -5600,7 +5723,7 @@ int main(int argc, char* argv[])
         return runJointDecodeFromAdapter(jointDecodeFromAdapterDir, updateReference);
     }
 
-    if (inputPath.empty()) {
+    if (inputPath.empty() && !dumpParamDefaults) {
         printHelp(programName);
         return 1;
     }
@@ -5721,6 +5844,9 @@ int main(int argc, char* argv[])
     // Reaches the file-level scoring constants (registered globals: G1/G6/G7) AND the
     // preset-configured ChordAnalyzerPreferences fields (G2–G5). Byte-identical when
     // the flag is absent. Strict: an unknown name or malformed line aborts the run.
+    // The four θ globals of --dump-fullspine's two override frames are registered first, so the
+    // file can name them (H-7.18-16; registerFullSpineOverrideBar).
+    registerFullSpineOverrideBar();
     if (paramOverridePath) {
         try {
             const auto st = mu::composing::params::loadAndApply(*paramOverridePath, chordPrefs);
@@ -5732,6 +5858,17 @@ int main(int argc, char* argv[])
             std::cerr << "ERROR: --param-override: " << e.what() << "\n";
             return 1;
         }
+    }
+
+    // ── --dump-param-defaults (H-7.15-5; returns before any score is loaded) ──
+    // The values as delivered above (preset, per-carrier writes, any --param-override); the one
+    // path given, if any, is the output file (stdout otherwise).
+    if (dumpParamDefaults) {
+        std::string report;
+        if (!paramDefaultsJson(presetName, paramOverridePath, chordPrefs, report)) {
+            return 1;
+        }
+        return writeDiagnosticReport(inputPath, report) ? 0 : 1;
     }
 
     // ── Initialize MuseScore headless ──────────────────────────────────────

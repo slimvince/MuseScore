@@ -229,6 +229,39 @@ bool applyPrefsOverride(analysis::ChordAnalyzerPreferences& prefs,
     return false;
 }
 
+// The reader of the fields applyPrefsOverride above writes, name for name (dump-only; see the header).
+// The three lists (this one, the writer's and prefsFieldNames) are checked against each other by
+// tools/test_batch_analyze_B5.py, which writes every field through --param-override and reads it back
+// through --dump-param-defaults.
+bool getPrefsField(const analysis::ChordAnalyzerPreferences& prefs, const std::string& name, double& value)
+{
+    // ── double-valued fields ──────────────────────────────────────────────────
+    if (name == "bassNoteRootBonus")             { value = prefs.bassNoteRootBonus; return true; }
+    if (name == "bassRootThirdOnlyMultiplier")   { value = prefs.bassRootThirdOnlyMultiplier; return true; }
+    if (name == "bassRootAloneMultiplier")       { value = prefs.bassRootAloneMultiplier; return true; }
+    if (name == "diatonicRootBonus")             { value = prefs.diatonicRootBonus; return true; }
+    if (name == "tpcConsistencyBonusPerTone")    { value = prefs.tpcConsistencyBonusPerTone; return true; }
+    if (name == "rootContinuityBonus")           { value = prefs.rootContinuityBonus; return true; }
+    if (name == "resolutionBonus")               { value = prefs.resolutionBonus; return true; }
+    if (name == "stepwiseBassInversionBonus")    { value = prefs.stepwiseBassInversionBonus; return true; }
+    if (name == "stepwiseBassLookaheadBonus")    { value = prefs.stepwiseBassLookaheadBonus; return true; }
+    if (name == "completeTriadInversionBonus")   { value = prefs.completeTriadInversionBonus; return true; }
+    if (name == "sameRootInversionBonus")        { value = prefs.sameRootInversionBonus; return true; }
+    if (name == "maxTotalInversionContextBonus") { value = prefs.maxTotalInversionContextBonus; return true; }
+    if (name == "inversionSuspicionMargin")      { value = prefs.inversionSuspicionMargin; return true; }
+    if (name == "inversionBonusReduction")       { value = prefs.inversionBonusReduction; return true; }
+    if (name == "harmonicBoundaryJaccardThreshold") { value = prefs.harmonicBoundaryJaccardThreshold; return true; }
+    if (name == "pedalTailWeightMultiplier")     { value = prefs.pedalTailWeightMultiplier; return true; }
+    if (name == "bassPassingToneMinWeightFraction") { value = prefs.bassPassingToneMinWeightFraction; return true; }
+    if (name == "pedalConfidenceThreshold")      { value = prefs.pedalConfidenceThreshold; return true; }
+    if (name == "extensionThreshold")            { value = prefs.extensionThreshold; return true; }
+    // ── int-valued field ──────────────────────────────────────────────────────
+    if (name == "minDistinctPcsForCandidate")    { value = static_cast<double>(prefs.minDistinctPcsForCandidate); return true; }
+    // ── bool-valued field ─────────────────────────────────────────────────────
+    if (name == "preferMinorOverMajorAdd6")      { value = prefs.preferMinorOverMajorAdd6 ? 1.0 : 0.0; return true; }
+    return false;
+}
+
 std::vector<std::string> prefsFieldNames()
 {
     return {

@@ -139,4 +139,11 @@ std::vector<std::string> registeredGlobalNames();
 bool isKnownName(const std::string& name);             ///< registered global OR prefs field
 std::vector<std::string> prefsFieldNames();            ///< the settable ChordAnalyzerPreferences field names
 
+/// Read one ChordAnalyzerPreferences field by name: the reader beside applyPrefsOverride, for the batch
+/// tool's --dump-param-defaults (audit H-7.15-5), which publishes the delivered values so that a tool's
+/// copy of them can be compared with their one source. Dump-only: no analysis path calls it. Returns
+/// true and sets @p value iff @p name is one of prefsFieldNames() (an int field reads as its integer, a
+/// bool field as 1 or 0).
+bool getPrefsField(const analysis::ChordAnalyzerPreferences& prefs, const std::string& name, double& value);
+
 }
