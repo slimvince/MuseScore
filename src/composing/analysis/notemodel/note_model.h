@@ -51,7 +51,10 @@
 // decision is an explicit, reversible, downstream step (the views apply the old
 // analysis filter; the lossless model retains everything).
 
+#include <array>
 #include <cstddef>
+#include <cstdint>
+#include <set>
 #include <vector>
 
 #include "engraving/types/fraction.h"
@@ -61,6 +64,76 @@ class Score;
 }
 
 namespace mu::composing::analysis::notemodel {
+
+// ── the read record (a test instrument; no effect on any result) ──────────────────────────────────
+//
+// What an analysis request READ of the score, place by place, so that a test can check that a passage
+// request touched its own passage only (joint_passage_guard_tests.cpp). Each place that collects notes,
+// builds facts or searches bars names the tick of every measure, note, event or entry it reads or makes;
+// that counts as touching the measure the tick lies in. Nothing is recorded unless a ReadRecorder is
+// alive on the calling thread.
+
+/// The places that read the score or a structure built from it.
+enum class ReadPlace {
+    NoteWalk,          ///< NoteModel: the segments walked for their notes
+    TiedChain,         ///< NoteModel: the start of a tied chain, reached by its tie from a note inside the walk
+    FactNotes,         ///< fact adapter: the note facts made
+    MeterWalk,         ///< fact adapter: the measures read for the metrical grid's meter changes
+    GridFill,          ///< fact adapter: the metrical grid's entries made
+    BarMap,            ///< fact adapter: the event bar map's entries made
+    MeterFields,       ///< fact adapter: the measures read for the meter fields and `multiMeter`
+    EventLattice,      ///< fact adapter: the events made
+    SpanCut,           ///< the events searched for those of the span asked for
+    DecoderInput,      ///< producer: the events and notes handed to the decoder
+    BarList,           ///< bounded span: the events read for the list of bars
+    BarRange,          ///< bounded span: the events read to find a range of bars
+    GrowthSelection,   ///< bounded span: the events read to find the selection's
+    ModalReading,      ///< bounded span: the notes the selection's modal reading is counted from
+    ToolTable,         ///< tools/batch_analyze --span-study, product mode: the bar table
+    ToolKeyList,       ///< tools/batch_analyze --span-study, product mode: the key list
+    PointLookup,       ///< a lookup by tick, of one measure, or of the score's first or last one: not a walk
+    Count
+};
+
+const char* readPlaceName(ReadPlace place);
+
+struct ReadRecord {
+    struct Place {
+        std::set<int> ticks;             ///< every tick touched
+        std::uint64_t entries = 0;       ///< entries read or made, over every pass
+        std::uint64_t largestPass = 0;   ///< the most of them in one pass
+        std::uint64_t pass = 0;          ///< those of the pass in progress
+    };
+    std::array<Place, static_cast<std::size_t>(ReadPlace::Count)> places;
+
+    const Place& at(ReadPlace place) const { return places[static_cast<std::size_t>(place)]; }
+};
+
+/// Records every read of the calling thread while it is alive. Recorders nest: the innermost one records.
+class ReadRecorder
+{
+public:
+    ReadRecorder();
+    ~ReadRecorder();
+    ReadRecorder(const ReadRecorder&) = delete;
+    ReadRecorder& operator=(const ReadRecorder&) = delete;
+
+    const ReadRecord& record() const { return m_record; }
+    /// The record so far; recording goes on from an empty one.
+    ReadRecord take();
+
+private:
+    friend void beginReadPass(ReadPlace);
+    friend void recordRead(ReadPlace, int);
+
+    ReadRecord m_record;
+    ReadRecorder* m_outer = nullptr;
+};
+
+/// A new pass at `place` begins (one build, one search).
+void beginReadPass(ReadPlace place);
+/// `place` read or made the entry at `tick`.
+void recordRead(ReadPlace place, int tick);
 
 // A single sounding note, tie-resolved, with its true span and annotations.
 //

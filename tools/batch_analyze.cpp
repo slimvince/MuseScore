@@ -5536,6 +5536,10 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
 //                  read limited to the span, is refused until it is built. "reuseAnalyses": true (default false;
 //                  for comparing many settings, never for a timing) reads the facts once and analyzes each
 //                  distinct span once per run. "capSelectionS" does not apply: the limit ends a growth.
+//                  "guard": true (default false) adds the read record (notemodel::ReadRecorder): a "guard" line for
+//                  what the mode read before the selections, and one after each selection line, with the measures
+//                  (their start ticks) and the entries each place touched, and the ticks of the last step's
+//                  measures with one more on each side ("allowed").
 //
 // The bars, the widening, the reading inside the selection and the stop tests are the product's own
 // (joint/jointboundedspan.h); the growth mode adds the reference, the time caps and both stop tests in one run.
@@ -5559,6 +5563,7 @@ static constexpr int kExitSpanStudyParity = 5;     // a span's decode differed f
 
 namespace {
 namespace ssj = mu::composing::analysis::joint;
+namespace ssn = mu::composing::analysis::notemodel;   // the read record
 
 struct SpanStudySelection {
     int lo = 0;
@@ -5572,6 +5577,7 @@ struct SpanStudyRequest {
     std::vector<int> windowSpans;                 // fixed-window
     std::vector<ssj::BoundedSpanSettings> settings;   // product
     bool reuseAnalyses = false;                       // product
+    bool guard = false;                               // product
     double capSelectionS = 900.0;
     double capScoreS = 3600.0;
 };
@@ -5609,6 +5615,12 @@ std::string spanStudyReadProductFields(const muse::JsonObject& o, SpanStudyReque
             return "\"reuseAnalyses\" must be true or false";
         }
         req.reuseAnalyses = o.value("reuseAnalyses").toBool();
+    }
+    if (o.contains("guard")) {
+        if (!o.value("guard").isBool()) {
+            return "\"guard\" must be true or false";
+        }
+        req.guard = o.value("guard").toBool();
     }
     const muse::JsonValue sv = o.value("settings");
     if (!sv.isArray() || sv.toArray().empty()) {
@@ -6258,9 +6270,55 @@ const char* spanStudyEndingName(ssj::BoundedSpanEnding e)
     return "";
 }
 
-int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score, const std::string& stem,
-                     const ssj::AdapterFacts& fx, const SpanStudyRequest& req)
+// The read record as a "guard" line. `allowed`: the measures of [spanStart, spanEnd) and one more on each side.
+std::string spanStudyGuardLine(const mu::engraving::MasterScore* score, const std::string& scope,
+                               const ssn::ReadRecord& record, int spanStart, int spanEnd)
 {
+    using mu::engraving::Fraction;
+    using mu::engraving::Measure;
+    std::ostringstream os;
+    os << "{\"type\":\"guard\",\"scope\":\"" << scope << "\",\"allowed\":";
+    const Measure* first = spanStart < spanEnd ? score->tick2measure(Fraction::fromTicks(spanStart)) : nullptr;
+    const Measure* last = first ? score->tick2measure(Fraction::fromTicks(spanEnd - 1)) : nullptr;
+    if (first && last) {
+        first = first->prevMeasure() ? first->prevMeasure() : first;
+        last = last->nextMeasure() ? last->nextMeasure() : last;
+        os << "[" << first->tick().ticks() << "," << last->endTick().ticks() << "]";
+    } else {
+        os << "null";
+    }
+    os << ",\"places\":{";
+    bool firstPlace = true;
+    for (int i = 0; i < static_cast<int>(ssn::ReadPlace::Count); ++i) {
+        const ssn::ReadPlace place = static_cast<ssn::ReadPlace>(i);
+        const ssn::ReadRecord::Place& p = record.at(place);
+        if (p.entries == 0) {
+            continue;
+        }
+        std::set<int> measures;
+        for (int tick : p.ticks) {
+            const Measure* m = score->tick2measure(Fraction::fromTicks(std::max(0, tick)));
+            measures.insert(m ? m->tick().ticks() : tick);
+        }
+        os << (firstPlace ? "" : ",") << "\"" << ssn::readPlaceName(place) << "\":{\"measures\":[";
+        firstPlace = false;
+        bool firstMeasure = true;
+        for (int m : measures) {
+            os << (firstMeasure ? "" : ",") << m;
+            firstMeasure = false;
+        }
+        os << "],\"entries\":" << p.entries << ",\"largestPass\":" << p.largestPass << "}";
+    }
+    os << "}}";
+    return os.str();
+}
+
+int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score, const std::string& stem,
+                     const ssj::AdapterFacts& fx, const SpanStudyRequest& req, ssn::ReadRecorder* guard)
+{
+    if (guard) {
+        spanStudyWrite(out, spanStudyGuardLine(score, "tool", guard->take(), 0, 0));
+    }
     const ssj::Piece& whole = fx.piece;
     // "reuseAnalyses": the analyses made so far, by tick range (without their slices, which no line writes)
     std::map<std::pair<int, int>, ssj::NotationRecordResult> analyses;
@@ -6306,7 +6364,11 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
                 out.during = during;
             }
             auto stepT0 = t0;
+            int guardStart = 0;   // the last step's span
+            int guardEnd = 0;
             const ssj::BoundedSpanObserver observer = [&](const ssj::BoundedSpanStep& s) {
+                guardStart = s.spanStartTick;
+                guardEnd = s.spanEndTick;
                 const double stepMs = spanStudyMsSince(stepT0);   // step 0: the loop's own fact read included
                 const std::string line = "{" + spanStudySpanFields(s.step, s.span, s.spanStartTick, s.spanEndTick)
                                          + ",\"stepMs\":" + spanStudyMs(stepMs) + ","
@@ -6342,6 +6404,9 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
                << ",\"recordEndTick\":" << r.record.spanEndTick << ",\"answer\":" << spanStudyReadingJson(r.record.segments)
                << ",\"growthMs\":" << spanStudyMs(growthMs) << "}";
             spanStudyWriteLocked(out, os.str());
+            if (guard) {
+                spanStudyWriteLocked(out, spanStudyGuardLine(score, "selection", guard->take(), guardStart, guardEnd));
+            }
             out.run = SpanStudyRun();
         }
     }
@@ -6487,6 +6552,10 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
         std::cerr << "span-study: " << reqErr << "\n";
         return 1;
     }
+    std::optional<ssn::ReadRecorder> guard;
+    if (req.guard) {
+        guard.emplace();
+    }
     const auto ta = std::chrono::steady_clock::now();
     const joint::AdapterFacts fx = joint::buildAdapterFacts(score, stem);
     const double adapterMs = spanStudyMsSince(ta);
@@ -6520,6 +6589,7 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
     if (score->nstaves() > 0 && score->staff(0)) {
         bool first = true;
         for (const auto& kv : *score->staff(0)->keyList()) {
+            ssn::recordRead(ssn::ReadPlace::ToolKeyList, kv.first);
             h << (first ? "" : ",") << "[" << kv.first << "," << static_cast<int>(kv.second.concertKey()) << "]";
             first = false;
         }
@@ -6550,6 +6620,7 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
       << spanStudyBool(bars.monotone) << ",\"rows\":[";
     for (size_t i = 0; i < bars.rows.size(); ++i) {
         const joint::EventBars::Row& r = bars.rows[i];
+        ssn::recordRead(ssn::ReadPlace::ToolTable, fx.piece.events[static_cast<size_t>(r.eventLo)].start);
         m << (i ? "," : "") << "[" << r.bar << "," << r.eventLo << "," << r.eventHi << ","
           << fx.piece.events[static_cast<size_t>(r.eventLo)].start << ","
           << fx.piece.events[static_cast<size_t>(r.eventHi - 1)].end << "]";
@@ -6590,7 +6661,7 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
         if (req.mode == "growth") {
             rc = spanStudyGrowth(out, score, fx, bars, req, sourceName, parityFailed);
         } else if (req.mode == "product") {
-            rc = spanStudyProduct(out, score, stem, fx, req);
+            rc = spanStudyProduct(out, score, stem, fx, req, guard.has_value() ? &*guard : nullptr);
         } else if (req.mode == "fixed-window") {
             rc = spanStudyFixedWindow(out, fx, bars, req);
         } else if (req.mode == "facts") {

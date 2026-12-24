@@ -138,7 +138,9 @@ Grid buildGrid(const Score* sc)
     // meter segments: (startTick, nominalLen, beatDur), recorded at each meter change
     struct Seg { int start; int nominal; int beatDur; };
     std::vector<Seg> segs;
+    nm::beginReadPass(nm::ReadPlace::MeterWalk);
     for (const Measure* m = first; m; m = m->nextMeasure()) {
+        nm::recordRead(nm::ReadPlace::MeterWalk, m->tick().ticks());
         const Fraction ts = m->timesig();
         const int nl = ts.ticks();
         if (nl <= 0) {
@@ -184,6 +186,10 @@ Grid buildGrid(const Score* sc)
     }
     if (g.meas.empty()) {
         g.meas.push_back({ 0, 1, kTicksPerQuarter });
+    }
+    nm::beginReadPass(nm::ReadPlace::GridFill);
+    for (const GridMeas& gm : g.meas) {
+        nm::recordRead(nm::ReadPlace::GridFill, gm.downbeat);
     }
     return g;
 }
@@ -239,8 +245,10 @@ struct EventMeasMap {
 EventMeasMap buildEventMeasMap(const Score* sc, const Grid& g)
 {
     std::map<int, int> numToStart;               // base_number -> LAST measure start (dict overwrite)
+    nm::beginReadPass(nm::ReadPlace::BarMap);
     for (const Measure* m = sc->firstMeasure(); m; m = m->nextMeasure()) {
         const int st = m->tick().ticks();
+        nm::recordRead(nm::ReadPlace::BarMap, st);
         numToStart[measureNumberOf(g, st)] = st;
     }
     EventMeasMap em;
@@ -354,7 +362,9 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     // (numerator, denominator) across measures. n_quarter = numerator*4/denominator (quarter-beats).
     int nQuarter = 0;
     std::set<std::pair<int, int> > sigs;
+    nm::beginReadPass(nm::ReadPlace::MeterFields);
     for (const Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {
+        nm::recordRead(nm::ReadPlace::MeterFields, m->tick().ticks());
         const Fraction ts = m->timesig();
         if (ts.numerator() > 0 && ts.denominator() > 0) {
             sigs.insert({ ts.numerator(), ts.denominator() });
@@ -404,7 +414,9 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
 
     std::vector<NoteRec> notes;
     notes.reserve(model.notatedNotes().size());
+    nm::beginReadPass(nm::ReadPlace::FactNotes);
     for (const nm::NotatedNote& nn : model.notatedNotes()) {
+        nm::recordRead(nm::ReadPlace::FactNotes, nn.onset);
         if (nn.isGrace) {
             continue;                       // music21 skips grace (duration.quarterLength == 0 => dur<=0)
         }
@@ -478,6 +490,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     const std::vector<int> bounds(boundSet.begin(), boundSet.end());
 
     std::vector<EventRec> events;
+    nm::beginReadPass(nm::ReadPlace::EventLattice);
     for (size_t bi = 0; bi + 1 < bounds.size(); ++bi) {
         const int a = bounds[bi];
         const int b = bounds[bi + 1];
@@ -503,6 +516,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
         ev.mc = beatClass(ev.beat, nQuarter);
         ev.ferm = anyFerm ? 1 : 0;
         events.push_back(ev);
+        nm::recordRead(nm::ReadPlace::EventLattice, a);
     }
 
     // ── assemble the Piece ────────────────────────────────────────────────────────────────────────

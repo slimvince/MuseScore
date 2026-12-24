@@ -24,11 +24,13 @@
 
 #include "jointfactadapter.h"   // buildAdapterFacts / AdapterFacts (the score -> facts step)
 #include "jointweights.h"       // selectedWeights / WeightVector (the SELECTED production vector)
+#include "composing/analysis/notemodel/note_model.h"   // the read record (a test instrument)
 #include <atomic>
 // JointTables / Vocabulary / ChordCache / FittedAdapter / decodePiece come via jointnotationrecord.h
 // (-> jointdecoder.h / jointadapter.h / jointtables.h). assembleNotationRecord is declared there too.
 
 namespace mu::composing::analysis::joint {
+namespace nm = mu::composing::analysis::notemodel;
 
 NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int> sigFifths,
                                            const std::string& declaredMode)
@@ -70,14 +72,32 @@ std::atomic<std::uint64_t> s_spanProduceCount { 0 };
 void eventsOverlapping(const Piece& p, int startTick, int endTick, int& lo, int& hi)
 {
     const int n = static_cast<int>(p.events.size());
+    nm::beginReadPass(nm::ReadPlace::SpanCut);
+    const auto eventAt = [&](int e) -> const EventRec& {
+        nm::recordRead(nm::ReadPlace::SpanCut, p.events[static_cast<size_t>(e)].start);
+        return p.events[static_cast<size_t>(e)];
+    };
     lo = 0;
-    while (lo < n && p.events[static_cast<size_t>(lo)].end <= startTick) {
+    while (lo < n && eventAt(lo).end <= startTick) {
         ++lo;
     }
     hi = lo;
-    while (hi < n && p.events[static_cast<size_t>(hi)].start < endTick) {
+    while (hi < n && eventAt(hi).start < endTick) {
         ++hi;
     }
+}
+
+// The decode of a request on a score; what it hands to the decoder is recorded.
+NotationRecordResult decodeRequest(const Piece& piece, const AdapterFacts& fx)
+{
+    nm::beginReadPass(nm::ReadPlace::DecoderInput);
+    for (const EventRec& e : piece.events) {
+        nm::recordRead(nm::ReadPlace::DecoderInput, e.start);
+    }
+    for (const NoteRec& n : piece.notes) {
+        nm::recordRead(nm::ReadPlace::DecoderInput, n.onset);
+    }
+    return produceNotationRecord(piece, fx.sigFifths, fx.declaredMode);
 }
 }
 
@@ -112,10 +132,10 @@ NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, co
         int hi = 0;
         eventsOverlapping(fx.piece, span.startTick(), span.endTick(), lo, hi);
         if (lo > 0 || hi < static_cast<int>(fx.piece.events.size())) {
-            return produceNotationRecord(subPieceOfEvents(fx.piece, lo, hi), fx.sigFifths, fx.declaredMode);
+            return decodeRequest(subPieceOfEvents(fx.piece, lo, hi), fx);
         }
     }
-    return produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode);
+    return decodeRequest(fx.piece, fx);
 }
 
 std::vector<int> spanViewSegments(const NotationRecord& rec, int startTick, int endTick)

@@ -25,7 +25,10 @@
 #include <algorithm>
 #include <utility>
 
+#include "composing/analysis/notemodel/note_model.h"   // the read record (a test instrument)
+
 namespace mu::composing::analysis::joint {
+namespace nm = mu::composing::analysis::notemodel;
 namespace {
 // How many steps in a row must give the same reading.
 int equalStepsNeeded(BoundedSpanStopTest test)
@@ -58,6 +61,10 @@ NotationRecord recordOfSelection(NotationRecord rec, const Piece& whole, int a, 
         t.isMajor = s.isMajor;
         cut.segments.push_back(std::move(t));
     }
+    nm::beginReadPass(nm::ReadPlace::ModalReading);
+    for (const NoteRec& n : whole.notes) {
+        nm::recordRead(nm::ReadPlace::ModalReading, n.onset);
+    }
     rec.modalReading = computeModalReading(whole, cut, rec.sigFifths.value_or(0));
     return rec;
 }
@@ -88,7 +95,9 @@ EventBars eventBars(const Piece& whole)
     bool haveReal = false;
     int realMin = 0;
     int anyMin = 0;
+    nm::beginReadPass(nm::ReadPlace::BarList);
     for (size_t e = 0; e < whole.events.size(); ++e) {
+        nm::recordRead(nm::ReadPlace::BarList, whole.events[e].start);
         const int bar = whole.events[e].measure;
         if (e == 0) {
             anyMin = bar;
@@ -120,7 +129,9 @@ bool eventRangeOfBars(const Piece& whole, int barLo, int barHi, int& eventLo, in
 {
     eventLo = -1;
     eventHi = -1;
+    nm::beginReadPass(nm::ReadPlace::BarRange);
     for (int i = 0; i < static_cast<int>(whole.events.size()); ++i) {
+        nm::recordRead(nm::ReadPlace::BarRange, whole.events[static_cast<size_t>(i)].start);
         const int bar = whole.events[static_cast<size_t>(i)].measure;
         if (barLo <= bar && bar <= barHi) {
             if (eventLo < 0) {
@@ -234,11 +245,16 @@ BoundedSpanResult growBoundedSpan(const AdapterFacts& facts, int startTick, int 
     const Piece& whole = facts.piece;
     GrowthSelection sel;
     const int n = static_cast<int>(whole.events.size());
-    while (sel.eventLo < n && whole.events[static_cast<size_t>(sel.eventLo)].end <= startTick) {
+    nm::beginReadPass(nm::ReadPlace::GrowthSelection);
+    const auto eventAt = [&](int e) -> const EventRec& {
+        nm::recordRead(nm::ReadPlace::GrowthSelection, whole.events[static_cast<size_t>(e)].start);
+        return whole.events[static_cast<size_t>(e)];
+    };
+    while (sel.eventLo < n && eventAt(sel.eventLo).end <= startTick) {
         ++sel.eventLo;
     }
     sel.eventHi = sel.eventLo;
-    while (sel.eventHi < n && whole.events[static_cast<size_t>(sel.eventHi)].start < endTick) {
+    while (sel.eventHi < n && eventAt(sel.eventHi).start < endTick) {
         ++sel.eventHi;
     }
     if (sel.eventLo == sel.eventHi) {

@@ -41,6 +41,70 @@
 
 namespace mu::composing::analysis::notemodel {
 
+// ── the read record ──────────────────────────────────────────────────────────
+namespace {
+thread_local ReadRecorder* t_recorder = nullptr;
+}
+
+const char* readPlaceName(ReadPlace place)
+{
+    switch (place) {
+    case ReadPlace::NoteWalk: return "note walk";
+    case ReadPlace::TiedChain: return "tied chain start";
+    case ReadPlace::FactNotes: return "note facts";
+    case ReadPlace::MeterWalk: return "meter changes";
+    case ReadPlace::GridFill: return "grid entries";
+    case ReadPlace::BarMap: return "bar map entries";
+    case ReadPlace::MeterFields: return "meter fields";
+    case ReadPlace::EventLattice: return "events";
+    case ReadPlace::SpanCut: return "span cut";
+    case ReadPlace::DecoderInput: return "decoder input";
+    case ReadPlace::BarList: return "bar list";
+    case ReadPlace::BarRange: return "bar range search";
+    case ReadPlace::GrowthSelection: return "selection search";
+    case ReadPlace::ModalReading: return "modal reading";
+    case ReadPlace::ToolTable: return "tool bar table";
+    case ReadPlace::ToolKeyList: return "tool key list";
+    case ReadPlace::PointLookup: return "point lookup";
+    case ReadPlace::Count: break;
+    }
+    return "";
+}
+
+ReadRecorder::ReadRecorder()
+    : m_outer(t_recorder)
+{
+    t_recorder = this;
+}
+
+ReadRecorder::~ReadRecorder()
+{
+    t_recorder = m_outer;
+}
+
+ReadRecord ReadRecorder::take()
+{
+    return std::exchange(m_record, ReadRecord());
+}
+
+void beginReadPass(ReadPlace place)
+{
+    if (t_recorder) {
+        t_recorder->m_record.places[static_cast<std::size_t>(place)].pass = 0;
+    }
+}
+
+void recordRead(ReadPlace place, int tick)
+{
+    if (t_recorder) {
+        ReadRecord::Place& p = t_recorder->m_record.places[static_cast<std::size_t>(place)];
+        p.ticks.insert(tick);
+        ++p.entries;
+        ++p.pass;
+        p.largestPass = std::max(p.largestPass, p.pass);
+    }
+}
+
 namespace {
 
 // Emit one NoteEvent for a (tie-resolved) note. Tie continuations are skipped by
@@ -212,10 +276,12 @@ void NoteModel::rebuildForLoadedSpan()
 
     // Walk every ChordRest segment across the whole score (next1 crosses
     // barlines). For each, walk every staff and voice.
+    beginReadPass(ReadPlace::NoteWalk);
     for (const Segment* s = firstMeasure->first(SegmentType::ChordRest);
          s != nullptr;
          s = s->next1(SegmentType::ChordRest)) {
         const int segTick = s->tick().ticks();
+        recordRead(ReadPlace::NoteWalk, segTick);
 
         for (std::size_t si = 0; si < sc->nstaves(); ++si) {
             // staffEligible is an ANNOTATION computed once per note at its onset
