@@ -64,6 +64,9 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/joint_embedded_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_emission_inputs_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_modal_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/joint_passage_facts_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/joint_passage_guard_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/joint_passage_record_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_primitives_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_producer_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_record_tests.cpp

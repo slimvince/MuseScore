@@ -80,14 +80,15 @@ std::uint64_t notationRecordSpanProduceCount();
 ///
 /// `span` is what the request asks for, and every caller states it (AnalysisSpan has no default):
 ///   * AnalysisSpan::wholeScore() decodes the whole score's facts.
-///   * AnalysisSpan::ticks(start, end) decodes only the events that overlap [start, end): the whole score's
-///     facts are read, then cut to those events (subPieceOfEvents), with the whole piece's `sigFifths` and
-///     `declaredMode`. An event (a stretch between two consecutive note onsets or releases) is never split, so
-///     when an edge falls inside one, the record reaches to that event's own edge; `spanStartTick` and
-///     `spanEndTick` say what was decoded, and the record's event indices (EventBassFact::eventIndex) count
-///     the decoded events, not the score's. A range that overlaps every event decodes the whole score's facts
-///     as they are. A range with no event in it (only rests) gives an ok record with no segment; an empty or
-///     inverted range (start >= end) is a FAILURE.
+///   * AnalysisSpan::ticks(start, end) decodes only the events that overlap [start, end), with the notes that
+///     sound into the first of them, from facts read in the range's own measures and the one on each side
+///     (buildAdapterFacts with the span), never from the whole score; `sigFifths` and `declaredMode` are the
+///     score's initial ones. An event (a stretch between two consecutive note onsets or releases) is never
+///     split, so when an edge falls inside one, the record reaches to that event's own edge; `spanStartTick`
+///     and `spanEndTick` say what was decoded, and the record's event indices (EventBassFact::eventIndex) count
+///     the decoded events, not the score's. A range that takes in every event decodes the whole score's facts.
+///     A range with no event in it (only rests) gives an ok record with no segment; an empty or inverted range
+///     (start >= end) is a FAILURE.
 ///
 /// `excludeStaves` (OI-204) is forwarded to buildAdapterFacts as INPUT-SCOPING: the named staves'
 /// notes never enter the decode's fact surface. Each notation seam passes the SAME chord-track exclude
@@ -95,6 +96,10 @@ std::uint64_t notationRecordSpanProduceCount();
 /// never re-analyzed. The EMPTY set (the default; the batch/corpus path) skips nothing -> byte-identical.
 NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
                                            const AnalysisSpan& span, const std::set<size_t>& excludeStaves = {});
+
+/// A tick-range request whose facts are read already (buildAdapterFacts with the range): the decode and the record,
+/// counted as the tick-range request it is. Facts that are not ok give the FAILURE that request gives.
+NotationRecordResult produceSpanRecord(const AdapterFacts& spanFacts);
 
 /// The facts->record CORE of the producer (the above minus buildAdapterFacts): a prepared decode Piece
 /// + its prior inputs (`sigFifths`/`declaredMode`) -> the record. Loads the embedded production

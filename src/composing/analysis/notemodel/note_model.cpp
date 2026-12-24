@@ -24,6 +24,7 @@
 
 #include <algorithm>
 #include <climits>
+#include <tuple>
 #include <unordered_map>
 #include <utility>
 
@@ -34,6 +35,7 @@
 #include "engraving/dom/score.h"
 #include "engraving/dom/segment.h"
 #include "engraving/dom/staff.h"
+#include "engraving/dom/tie.h"
 
 // Reuse the existing staff-eligibility predicate (hidden / drumset / chord-track)
 // as a per-note annotation — derived, not duplicated. See design §1/§4.1.
@@ -105,7 +107,33 @@ void recordRead(ReadPlace place, int tick)
     }
 }
 
+bool recordingReads()
+{
+    return t_recorder != nullptr;
+}
+
 namespace {
+
+// The start of a tied chain that sounds into the walk from before it, and its place in the build order.
+struct ChainStart {
+    const mu::engraving::Note* note = nullptr;
+    NoteEvent event;
+    // onset, staff, voice, then grace chords before the main chord, each chord's notes in order
+    std::tuple<int, int, int, bool, std::size_t, std::size_t> order;
+};
+
+template<typename T>
+std::size_t indexIn(const std::vector<T*>& items, const T* item)
+{
+    return static_cast<std::size_t>(std::find(items.begin(), items.end(), item) - items.begin());
+}
+
+// The chord whose segment a note's onset is read from: a grace note's parent chord, else its own.
+const mu::engraving::Chord* mainChordOf(const mu::engraving::Note* n)
+{
+    const mu::engraving::Chord* chord = n->chord();
+    return chord->isGrace() ? mu::engraving::toChord(chord->explicitParent()) : chord;
+}
 
 // Emit one NoteEvent for a (tie-resolved) note. Tie continuations are skipped by
 // the caller (they are subsumed into the tie-start note's span).
@@ -229,9 +257,8 @@ void NoteModel::rebuildForLoadedSpan()
     using namespace mu::engraving;
     namespace ebr = mu::composing::analysis::engravingbridge;
 
-    // Interim Phase-1a: re-walk the whole score and retain the notes whose span
-    // overlaps the current loaded span. (Phase 1b replaces this with a span-scoped
-    // walk + an incremental index, byte-identical to here.)
+    // The walk covers the measures the loaded span touches; what sounds into it from
+    // before them is reached by its ties (below).
     m_notes.clear();
     m_notated.clear();
 
@@ -240,14 +267,21 @@ void NoteModel::rebuildForLoadedSpan()
         m_index.build(m_notes);
         return;
     }
-    const Measure* firstMeasure = sc->firstMeasure();
-    if (!firstMeasure) {
+    const int t0 = m_loadedStart;
+    const int t1 = m_loadedEnd;
+    if (!sc->firstMeasure() || t0 >= m_scoreEnd || t1 <= m_scoreStart) {
+        m_index.build(m_notes);   // no measure, or a span outside the score: nothing sounds in it
+        return;
+    }
+    // An empty span still holds what sounds at its tick, so the walk always takes that tick in.
+    const int walkEnd = std::max(t1, t0 + 1);
+    const Measure* walkFirst = sc->tick2measure(Fraction::fromTicks(std::max(t0, m_scoreStart)));
+    recordRead(ReadPlace::PointLookup, std::max(t0, m_scoreStart));
+    if (!walkFirst) {
         m_index.build(m_notes);
         return;
     }
-
-    const int t0 = m_loadedStart;
-    const int t1 = m_loadedEnd;
+    const int walkStart = walkFirst->tick().ticks();
 
     // ADDITIVE notated-note publication (Task B): built ALONGSIDE the tie-resolved NoteEvents in the
     // SAME single walk. `tieStartIdx` maps each tie-START note (the note that owns the resolved
@@ -256,6 +290,7 @@ void NoteModel::rebuildForLoadedSpan()
     // test as before, only re-expressed to also record the tie-start index.
     std::unordered_map<const Note*, int> tieStartIdx;
     std::vector<std::pair<const Note*, NotatedNote> > pendingNotated;
+    std::vector<ChainStart> chainStarts;   // those before the walk, each once
 
     // Retain a note iff its span overlaps [t0, t1): onset < t1 && release > t0.
     // This keeps sustained-in notes (onset < t0, release > t0) for free. The walk
@@ -266,6 +301,47 @@ void NoteModel::rebuildForLoadedSpan()
             tieStartIdx[n] = static_cast<int>(m_notes.size());
             m_notes.push_back(e);
         }
+        if (e.release > walkEnd && recordingReads()) {
+            // the release was read at the chain's last note, found by the ties
+            for (const Note* last = n->lastTiedNote(); n != last && n->tieFor();) {
+                n = n->tieFor()->endNote();
+                if (mainChordOf(n)->tick().ticks() >= walkEnd) {
+                    recordRead(ReadPlace::TiedChain, mainChordOf(n)->tick().ticks());
+                }
+            }
+        }
+    };
+    // A tie continuation inside the walk: if its chain begins before the walk, take the chain's start.
+    const auto considerChain = [&](const Note* n) {
+        const Note* start = n->firstTiedNote();
+        const Chord* main = mainChordOf(start);
+        const int onset = main->tick().ticks();
+        if (onset >= walkStart || start->tieBack()) {
+            return;   // the walk itself emits it, or it is not a chain's start (as in the walk below)
+        }
+        if (recordingReads()) {
+            while (n != start && n->tieBack()) {
+                n = n->tieBack()->startNote();
+                if (mainChordOf(n)->tick().ticks() < walkStart) {
+                    recordRead(ReadPlace::TiedChain, mainChordOf(n)->tick().ticks());
+                }
+            }
+        }
+        if (std::any_of(chainStarts.begin(), chainStarts.end(), [&](const ChainStart& c) { return c.note == start; })) {
+            return;
+        }
+        const Chord* chord = start->chord();
+        const int staff = static_cast<int>(track2staff(main->track()));
+        const int voice = static_cast<int>(track2voice(main->track()));
+        ChainStart c;
+        c.note = start;
+        c.event = makeEvent(start, onset, staff, voice, chord->isGrace(),
+                            ebr::staffIsEligible(sc, static_cast<std::size_t>(staff), main->tick()));
+        c.order = { onset, staff, voice, !chord->isGrace(),
+                    chord->isGrace() ? indexIn<Chord>(main->graceNotes(), chord) : 0, indexIn<Note>(chord->notes(), start) };
+        if (c.event.onset < t1 && c.event.release > t0) {
+            chainStarts.push_back(std::move(c));
+        }
     };
     // Notated notes are retained by the SAME overlap test on their OWN notated span (onset..onset+dur).
     const auto considerNotated = [&](const Note* n, NotatedNote nn) {
@@ -274,11 +350,15 @@ void NoteModel::rebuildForLoadedSpan()
         }
     };
 
-    // Walk every ChordRest segment across the whole score (next1 crosses
-    // barlines). For each, walk every staff and voice.
+    // Walk the ChordRest segments from the first measure of the span to its end
+    // (next1 crosses barlines). For each, walk every staff and voice.
     beginReadPass(ReadPlace::NoteWalk);
-    for (const Segment* s = firstMeasure->first(SegmentType::ChordRest);
-         s != nullptr;
+    const Segment* firstSegment = nullptr;
+    for (const Measure* m = walkFirst; m && !firstSegment; m = m->nextMeasure()) {
+        firstSegment = m->first(SegmentType::ChordRest);
+    }
+    for (const Segment* s = firstSegment;
+         s != nullptr && s->tick().ticks() < walkEnd;
          s = s->next1(SegmentType::ChordRest)) {
         const int segTick = s->tick().ticks();
         recordRead(ReadPlace::NoteWalk, segTick);
@@ -310,6 +390,7 @@ void NoteModel::rebuildForLoadedSpan()
                         considerNotated(gn, makeNotatedNote(gn, segTick, static_cast<int>(si), v,
                                                             true, eligible, graceFerm));
                         if (gn->tieBack()) {
+                            considerChain(gn);
                             continue;  // resolved event: continuation subsumed into its tie-start
                         }
                         considerEvent(gn, makeEvent(gn, segTick, static_cast<int>(si), v, true, eligible));
@@ -324,12 +405,30 @@ void NoteModel::rebuildForLoadedSpan()
                     if (n->tieBack()) {
                         // Tie continuation: already represented by the tie-start
                         // note's resolved span. Exactly one onset per tied group.
+                        considerChain(n);
                         continue;
                     }
                     considerEvent(n, makeEvent(n, segTick, static_cast<int>(si), v, false, eligible));
                 }
             }
         }
+    }
+
+    // The chain starts from before the walk go in front: their onsets are all earlier.
+    if (!chainStarts.empty()) {
+        std::sort(chainStarts.begin(), chainStarts.end(),
+                  [](const ChainStart& a, const ChainStart& b) { return a.order < b.order; });
+        for (auto& kv : tieStartIdx) {
+            kv.second += static_cast<int>(chainStarts.size());
+        }
+        std::vector<NoteEvent> early;
+        early.reserve(chainStarts.size() + m_notes.size());
+        for (const ChainStart& c : chainStarts) {
+            tieStartIdx[c.note] = static_cast<int>(early.size());
+            early.push_back(c.event);
+        }
+        early.insert(early.end(), m_notes.begin(), m_notes.end());
+        m_notes = std::move(early);
     }
 
     // Phase 2: resolve each notated note's link to its tie-resolved NoteEvent (the event emitted at its

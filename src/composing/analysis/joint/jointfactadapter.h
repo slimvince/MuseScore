@@ -42,7 +42,7 @@ class Score;
 // signature/mode, meter). It NEVER re-walks the note DOM: every note fact is read through
 // notemodel::NoteModel::notatedNotes(); the only score reads are the metric layout (measures/ticks),
 // the initial KeySigEvent (signature fifths + declared mode — the OI-180-listed adapter inputs), and
-// the time signature. There is no L1 publication of the measure/meter/signature structure, so those
+// the time signature map. There is no L1 publication of the measure/meter/signature structure, so those
 // structural facts are read from the Score directly (reported in the include-closure audit). A
 // module-private RAW-NOTE walk stays forbidden (OI-180); this reads the published notated notes.
 //
@@ -69,6 +69,13 @@ class Score;
 
 namespace mu::composing::analysis::joint {
 
+// WHAT A PASSAGE READS. The facts of a tick range are built from the range's measures, the measure before (for a
+// note's approach) and the downbeat of the measure after (for its departure), never from the whole score; the whole
+// score is the same read over all its measures. What does not lie in those measures is looked up, not walked: the
+// score's first measure (its pickup and first time signature) and its last one, the initial key signature, the list
+// of time-signature changes, and the measure at a given tick. Bar numbers and metric classes follow from these: a
+// bar's number is computed from the pickup's length and the changes of meter, not counted from the score's start.
+
 struct AdapterFacts {
     bool ok = false;
     std::string error;
@@ -80,6 +87,10 @@ struct AdapterFacts {
 
     std::optional<int> sigFifths;         ///< initial key-signature fifths (read_xml_header init_fifths).
     std::string declaredMode;             ///< "major" | "minor" | "" (read_xml_header declared_mode).
+
+    /// The request took in the score's first (last) measure, and no event of the score lies before (after) its own.
+    bool reachesStart = false;
+    bool reachesEnd = false;
 };
 
 /// What an analysis request asks for: the WHOLE SCORE, asked for by name, or the ticks [startTick, endTick).
@@ -112,6 +123,24 @@ private:
 /// tools/batch_analyze.cpp's --span-study lists.
 Piece subPieceOfEvents(const Piece& whole, int eventLo, int eventHi);
 
+/// The facts of the score itself, no note read: meter, initial key signature, declared mode, `piece.stem` and
+/// `piece.nQuarter`. Lookups only. Not ok for a null score.
+AdapterFacts buildScoreFacts(const mu::engraving::Score* score, const std::string& stem);
+
+/// The score's bars in the event facts' numbers (EventRec::measure), by lookups at its two ends.
+struct ScoreBars {
+    int first = 1;        ///< the first bar that is not a pickup
+    int last = 0;
+    int startTick = 0;
+    int endTick = 0;      ///< the score's end
+};
+ScoreBars scoreBars(const mu::engraving::Score* score);
+
+/// The tick from which the events are numbered `bar` or higher: the bar's own start, or the next bar's when no
+/// measure begins in it. The score's start for a number at or below its first measure's, its end past the last bar.
+/// So the events of the bars [m, n] are those in [barStartTick(m), barStartTick(n + 1)). Lookups only.
+int barStartTick(const mu::engraving::Score* score, int bar);
+
 /// Build the joint decoder's inputs for one score from the published note-model surface + the score's
 /// structural facts. `stem` labels the returned Piece. Never re-walks the note DOM (OI-180).
 ///
@@ -122,6 +151,17 @@ Piece subPieceOfEvents(const Piece& whole, int eventLo, int eventHi);
 /// so re-analysis never consumes the imploded chord track's OWN notes (the self-feedback hazard). The
 /// EMPTY set (the default; the batch/corpus path) skips nothing -> byte-identical extraction.
 AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem,
+                               const std::set<size_t>& excludeStaves = {});
+
+/// The same for a stated span. AnalysisSpan::wholeScore() is the read above. AnalysisSpan::ticks(start, end) gives
+///   * the events that overlap the range, none split, with the facts the whole score's read gives them;
+///   * the notes that begin in those events, with the facts the whole score's read gives them, and the notes that
+///     began before the first event and sound into it, with their real onsets. These reach the decode's reading of
+///     what sounds and of what came before, and the fermata context; no event has them among its own notes.
+/// A pickup's notes (measure 0), which no factor reads, are left out unless the range is the whole score. The order
+/// of two notes of one part with the same onset and pitch is that of the sorts below, which do not promise to keep it.
+/// A range without a note gives no event; an empty or inverted range (start >= end) is a failure.
+AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem, const AnalysisSpan& span,
                                const std::set<size_t>& excludeStaves = {});
 
 } // namespace mu::composing::analysis::joint

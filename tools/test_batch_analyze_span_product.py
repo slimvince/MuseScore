@@ -6,15 +6,21 @@
 Exit 0 on pass. Every case is a real batch_analyze run on tools/corpus/bwv227.7.xml, writing only into a
 temporary folder:
 
-1. Refusals: "construction": "reader" (not built yet), a setting that is not one of its alternatives, and
-   no settings each exit 1 and write nothing.
+1. Refusals: "construction": "subpiece" (the whole score's facts, cut), a setting that is not one of its
+   alternatives, no settings, and a selection that is neither measures nor ticks each exit 1 and write nothing.
 2. With E1 and the limit 32, each stop test and step gives, step for step, what the growth mode gives on the
-   same selections, up to the step at which that stop test first holds, or the whole score.
+   same selections, up to the step at which that stop test first holds, or the whole score. (No note sounds into
+   any of these spans; where one does, the product's span holds it and the growth mode's does not.)
 3. The answer is the last non-empty step's reading; the cut-off mark is set for the endings "limit" and
    "emptyStep" only.
 4. "reuseAnalyses": true gives the same lines as fresh analyses, once every field ending in "Ms" is removed.
+5. A selection of ticks that begins and ends inside a bar: step 0 is those ticks, step k the bars they touch and k
+   more on each side. Measure 0 is the pickup.
+6. The passage guard ("guard": true): before the selections nothing is read but single lookups, and for each
+   selection no place reads a measure outside the last step's span and one more on each side.
 
-(The endings under the empty-step rules and the limits: src/composing/tests/joint_boundedspan_tests.cpp.)
+(The endings under the empty-step rules and the limits: src/composing/tests/joint_boundedspan_tests.cpp; the guard
+on the producer's entries: src/composing/tests/joint_passage_guard_tests.cpp.)
 """
 
 from __future__ import annotations
@@ -23,12 +29,13 @@ import argparse
 import tempfile
 from pathlib import Path
 
-from test_batch_analyze_span_study import check_header, run, span_study, strip_ms, write_request
+from test_batch_analyze_span_study import run, span_study, strip_ms, write_request
 
 # the step fields both modes write
-SHARED = ("k", "measureLo", "measureHi", "eventLo", "eventHi", "nEvents", "reachesStart", "reachesEnd", "whole",
+SHARED = ("k", "measureLo", "measureHi", "nEvents", "reachesStart", "reachesEnd", "whole",
           "spanStartTick", "spanEndTick", "nSegments", "empty", "counted", "changed", "reading")
 SELECTIONS = [(2, 2), (5, 6)]
+BEAT = 480
 
 
 def setting(stop: str, step: int, empty: str = "E1", limit: int = 32) -> dict:
@@ -39,10 +46,26 @@ def product_request(settings: list, **more) -> dict:
     return {"mode": "product", "settings": settings, "selections": [{"lo": lo, "hi": hi} for lo, hi in SELECTIONS], **more}
 
 
+def check_header(lines: list) -> None:
+    header, end = lines[0], lines[-1]
+    if header.get("type") != "header" or header.get("mode") != "product" or header.get("construction") != "reader":
+        raise AssertionError(f"product: unexpected first line {header}")
+    if header.get("stem") != "bwv227.7" or "sigFifths" not in header or "declaredMode" not in header:
+        raise AssertionError(f"product: unexpected header {header}")
+    if any(field in header for field in ("nEvents", "nNotes", "measureMax", "keySignatureChanges")):
+        raise AssertionError("product: the header states a fact of the whole score")
+    if any(ln["type"] == "measures" for ln in lines) or end.get("type") != "end" or end.get("exit") != 0:
+        raise AssertionError(f"product: a measure table was written, or no clean end: {end}")
+
+
 def check_refusals(exe: Path, score: Path, tmp: Path) -> None:
     out = tmp / "refuse.jsonl"
     for label, request in {
-        "reader": product_request([setting("A", 1)], construction="reader"),
+        "subpiece": product_request([setting("A", 1)], construction="subpiece"),
+        "an empty tick range": {**product_request([setting("A", 1)]),
+                                "selections": [{"startTick": 480, "endTick": 480}]},
+        "ticks and measures": {**product_request([setting("A", 1)]),
+                               "selections": [{"startTick": 0, "endTick": 480, "lo": 1, "hi": 1}]},
         "stop test C": product_request([setting("C", 1)]),
         "step 3": product_request([setting("A", 3)]),
         "limit 64": product_request([setting("A", 1, limit=64)]),
@@ -58,8 +81,8 @@ def check_against_growth(exe: Path, score: Path, tmp: Path) -> None:
         "mode": "growth", "selections": [{"lo": lo, "hi": hi, "steps": [1, 2]} for lo, hi in SELECTIONS]})
         if ln["type"] == "selection"}
     settings = [setting(stop, step) for stop in "AB" for step in (1, 2)]
-    lines = span_study(exe, score, tmp, "product", product_request(settings, construction="subpiece"))
-    check_header(lines, "product")
+    lines = span_study(exe, score, tmp, "product", product_request(settings, construction="reader"))
+    check_header(lines)
     runs = [ln for ln in lines if ln["type"] == "selection"]
     if len(runs) != len(SELECTIONS) * len(settings):
         raise AssertionError(f"product: {len(runs)} selection lines, expected {len(SELECTIONS) * len(settings)}")
@@ -91,6 +114,48 @@ def check_reuse(exe: Path, score: Path, tmp: Path) -> None:
             raise AssertionError(f"product: ending {r['ending']!r} with cutOff {r['cutOff']!r}")
 
 
+def check_ticks(exe: Path, score: Path, tmp: Path) -> None:
+    table = next(ln for ln in span_study(exe, score, tmp, "table", {"mode": "measures"}) if ln["type"] == "measures")
+    starts = {row[0]: row[3] for row in table["rows"]}
+    start, end = starts[3] + BEAT, starts[4] + 2 * BEAT
+    request = {**product_request([setting("B", 1)]),
+               "selections": [{"startTick": start, "endTick": end}, {"lo": 0, "hi": 0}]}
+    ticks, pickup = (ln for ln in span_study(exe, score, tmp, "ticks", request) if ln["type"] == "selection")
+    if "lo" in ticks or (ticks["selStartTick"], ticks["selEndTick"]) != (start, end):
+        raise AssertionError(f"ticks: the line does not state its selection: {ticks}")
+    for s in ticks["steps"]:
+        k = s["k"]
+        want = (start, end) if k == 0 else (starts.get(3 - k, 0), starts[4 + k + 1])
+        if (s["spanStartTick"], s["spanEndTick"]) != want or (s["measureLo"], s["measureHi"]) != (max(3 - k, 1), 4 + k):
+            raise AssertionError(f"ticks: step {k} spans {s['spanStartTick']} to {s['spanEndTick']}, expected {want}")
+    if ticks["lastStep"] < 2 or (ticks["recordStartTick"], ticks["recordEndTick"]) != (start, end):
+        raise AssertionError(f"ticks: unexpected record: {ticks}")
+    if 0 in starts:
+        if (pickup["steps"][0]["spanStartTick"], pickup["steps"][0]["spanEndTick"]) != (starts[0], starts[1]):
+            raise AssertionError(f"measure 0 is not the pickup: {pickup['steps'][0]}")
+    elif "error" not in pickup:
+        raise AssertionError(f"a score without a pickup has no measure 0: {pickup}")
+
+
+def check_guard(exe: Path, score: Path, tmp: Path) -> None:
+    problems = []
+    for reuse in (False, True):
+        request = {**product_request([setting("A", 1)], guard=True, reuseAnalyses=reuse),
+                   "selections": [{"lo": 6, "hi": 6}, {"startTick": 6 * 4 * BEAT, "endTick": 6 * 4 * BEAT + BEAT}]}
+        lines = [ln for ln in span_study(exe, score, tmp, "guard", request) if ln["type"] == "guard"]
+        if [ln["scope"] for ln in lines] != ["tool", "selection", "selection"]:
+            raise AssertionError(f"guard: unexpected lines {[ln['scope'] for ln in lines]}")
+        for n, ln in enumerate(lines):
+            lo, hi = ln["allowed"] or (0, 0)
+            for place, read in ln["places"].items():
+                outside = [m for m in read["measures"] if not lo <= m < hi]
+                if outside and place not in ("point lookup", "tied chain start"):
+                    problems.append(f"line {n} ({ln['scope']}), reuse {reuse}: place '{place}' read "
+                                    f"{len(outside)} measure(s) outside [{lo}, {hi}): ticks {outside}")
+    if problems:
+        raise AssertionError("the passage guard:\n" + "\n".join(problems))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch-analyze", required=True)
@@ -103,6 +168,8 @@ def main() -> int:
         check_refusals(exe, score, tmp)
         check_against_growth(exe, score, tmp)
         check_reuse(exe, score, tmp)
+        check_ticks(exe, score, tmp)
+        check_guard(exe, score, tmp)
     print("batch_analyze --span-study product checks passed")
     return 0
 

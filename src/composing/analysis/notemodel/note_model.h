@@ -134,6 +134,8 @@ private:
 void beginReadPass(ReadPlace place);
 /// `place` read or made the entry at `tick`.
 void recordRead(ReadPlace place, int tick);
+/// Whether a recorder is alive on this thread.
+bool recordingReads();
 
 // A single sounding note, tie-resolved, with its true span and annotations.
 //
@@ -257,12 +259,14 @@ private:
 // (the derived views need it for beat weights / pedal windows / measure lookups,
 // and the interim extend() re-walks it); the Score must outlive the model.
 //
-// PHASE 1a (interim) — extend() re-walks the whole score and re-filters to the
-// new loaded span, then rebuilds the static index. Correct and byte-identical to
-// a fresh build over the enlarged span; a span-scoped walk + an incremental index
-// are Phase 1b (deferred behind this byte-identity gate). The live analysis path
-// (region analyzer, batch_analyze) uses the whole-score build(sc) only; extend()
-// is the L1 capability the layers above are written against. It is dormant in
+// THE WALK IS THE LOADED SPAN'S: build() and extend() read the measures the loaded
+// span touches and no others. A note sounding into the span from an earlier measure
+// can only be the start of a tied chain, since a written note ends inside its own
+// measure; it is reached from its continuation inside the walk, by the tie. extend()
+// walks its new loaded span afresh and rebuilds the static index (an incremental one
+// is not built): the result is that of a fresh build over the enlarged span. The
+// region analyzer and batch_analyze's legacy path use the whole-score build(sc) only;
+// extend() is the L1 capability the layers above are written against. It is dormant in
 // SUBSTANCE, not unused: callers exist but are gated off on the production path
 // (regionanalyzer.cpp:702 behind ReachBackOptions::enabled=false;
 // chordslicedecoder.cpp:1387/1393 behind the decoder's enableEdgeExtension;
@@ -283,16 +287,16 @@ public:
     /// span (one walk path).
     static NoteModel build(const mu::engraving::Score* sc);
 
-    /// Build over a SELECTION span [loadedStart, loadedEnd): walks the score and
-    /// retains the notes whose span OVERLAPS the loaded span
+    /// Build over a SELECTION span [loadedStart, loadedEnd): walks the measures it
+    /// touches and retains the notes whose span OVERLAPS the loaded span
     /// (`onset < loadedEnd && release > loadedStart` — this captures notes that
     /// started before loadedStart and sustain into the span). Records the loaded
     /// span and the selection span (== the same range at build time). Ticks.
     static NoteModel build(const mu::engraving::Score* sc, int loadedStart, int loadedEnd);
 
     /// Grow the LOADED span by `amountTicks` in direction `dir`, clamped at the
-    /// score start/end, then re-derive the retained notes (interim: re-walk +
-    /// re-filter) and rebuild the index. Exactly ONE step — does not loop and
+    /// score start/end, then re-derive the retained notes (a fresh walk of the
+    /// new loaded span) and rebuild the index. Exactly ONE step — does not loop and
     /// never evaluates any stop/convergence condition (the caller's job).
     /// Append-only (never shrinks the loaded span or drops a retained note).
     /// A non-positive amount, or a request for an already-covered span, is a
@@ -332,10 +336,9 @@ public:
     std::vector<const NoteEvent*> onsetIn(int t0, int t1) const;
 
 private:
-    /// Interim Phase-1a worker: (re-)walk the whole score, retain the notes whose
-    /// span overlaps the current loaded span [m_loadedStart, m_loadedEnd), and
-    /// (re-)build the index. Used by both build(sc,lo,hi) and extend() — one walk
-    /// path, no duplication.
+    /// Walk the measures of the current loaded span [m_loadedStart, m_loadedEnd),
+    /// retain the notes whose span overlaps it, and (re-)build the index. Used by both
+    /// build(sc,lo,hi) and extend() — one walk path, no duplication.
     void rebuildForLoadedSpan();
 
     const mu::engraving::Score* m_score = nullptr;

@@ -37,7 +37,8 @@ int equalStepsNeeded(BoundedSpanStopTest test)
 }
 
 // `rec`, the analysis of a span around the selection, cut to the ticks [a, b) of the selection (D-260).
-NotationRecord recordOfSelection(NotationRecord rec, const Piece& whole, int a, int b)
+// `selection`: the selection's own facts.
+NotationRecord recordOfSelection(NotationRecord rec, const Piece& selection, int a, int b)
 {
     const std::vector<int> kept = spanViewSegments(rec, a, b);
     std::vector<SegmentSlice> slices;
@@ -62,10 +63,10 @@ NotationRecord recordOfSelection(NotationRecord rec, const Piece& whole, int a, 
         cut.segments.push_back(std::move(t));
     }
     nm::beginReadPass(nm::ReadPlace::ModalReading);
-    for (const NoteRec& n : whole.notes) {
+    for (const NoteRec& n : selection.notes) {
         nm::recordRead(nm::ReadPlace::ModalReading, n.onset);
     }
-    rec.modalReading = computeModalReading(whole, cut, rec.sigFifths.value_or(0));
+    rec.modalReading = computeModalReading(selection, cut, rec.sigFifths.value_or(0));
     return rec;
 }
 } // namespace
@@ -124,7 +125,7 @@ EventBars eventBars(const Piece& whole)
     return b;
 }
 
-// gen_window_study._event_range_for_measures, its fallback included.
+// gen_window_study._event_range_for_measures, without its fallback to every event.
 bool eventRangeOfBars(const Piece& whole, int barLo, int barHi, int& eventLo, int& eventHi)
 {
     eventLo = -1;
@@ -142,7 +143,7 @@ bool eventRangeOfBars(const Piece& whole, int barLo, int barHi, int& eventLo, in
     }
     if (eventLo < 0) {
         eventLo = 0;
-        eventHi = static_cast<int>(whole.events.size());
+        eventHi = 0;
         return false;
     }
     return true;
@@ -220,15 +221,12 @@ bool ReadingRun::holds(BoundedSpanStopTest test) const
     return m_equal >= equalStepsNeeded(test);
 }
 
-BoundedSpanResult growBoundedSpan(const AdapterFacts& facts, int startTick, int endTick,
-                                  const BoundedSpanSettings& settings, const SpanAnalysis& analyze,
+BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::string& stem, int startTick,
+                                  int endTick, const BoundedSpanSettings& settings,
+                                  const std::set<size_t>& excludeStaves, const SpanAnalysis& analyze,
                                   const BoundedSpanObserver& observer)
 {
     BoundedSpanResult res;
-    if (!facts.ok) {
-        res.error = "adapter extraction failed: " + facts.error;
-        return res;
-    }
     if (startTick >= endTick) {
         res.error = "empty selection: [" + std::to_string(startTick) + ", " + std::to_string(endTick) + ")";
         return res;
@@ -241,52 +239,56 @@ BoundedSpanResult growBoundedSpan(const AdapterFacts& facts, int startTick, int 
         return res;
     }
 
-    // the selection: its events (disjoint and in order), their bars, and the part of its ticks they cover
-    const Piece& whole = facts.piece;
-    GrowthSelection sel;
-    const int n = static_cast<int>(whole.events.size());
-    nm::beginReadPass(nm::ReadPlace::GrowthSelection);
-    const auto eventAt = [&](int e) -> const EventRec& {
-        nm::recordRead(nm::ReadPlace::GrowthSelection, whole.events[static_cast<size_t>(e)].start);
-        return whole.events[static_cast<size_t>(e)];
+    // the selection: its events, their bars, and the part of its ticks they cover. Its facts are step 0's.
+    const auto factsOf = [&](int from, int to) {
+        return buildAdapterFacts(score, stem, AnalysisSpan::ticks(from, to), excludeStaves);
     };
-    while (sel.eventLo < n && eventAt(sel.eventLo).end <= startTick) {
-        ++sel.eventLo;
-    }
-    sel.eventHi = sel.eventLo;
-    while (sel.eventHi < n && eventAt(sel.eventHi).start < endTick) {
-        ++sel.eventHi;
-    }
-    if (sel.eventLo == sel.eventHi) {
-        res.ok = true;   // only rests: there is nothing to analyze, and more music would not change that
-        res.record.stem = whole.stem;
-        res.record.sigFifths = facts.sigFifths;
-        res.record.declaredMode = facts.declaredMode;
+    const AdapterFacts selection = factsOf(startTick, endTick);
+    if (!selection.ok) {
+        res.error = "adapter extraction failed: " + selection.error;
         return res;
     }
-    const EventRec& firstEvent = whole.events[static_cast<size_t>(sel.eventLo)];
-    const EventRec& lastEvent = whole.events[static_cast<size_t>(sel.eventHi - 1)];
-    sel.barLo = firstEvent.measure;
-    sel.barHi = lastEvent.measure;
+    if (selection.piece.events.empty()) {
+        res.ok = true;   // only rests: there is nothing to analyze, and more music would not change that
+        res.record.stem = selection.piece.stem;
+        res.record.sigFifths = selection.sigFifths;
+        res.record.declaredMode = selection.declaredMode;
+        return res;
+    }
+    const EventRec& firstEvent = selection.piece.events.front();
+    const EventRec& lastEvent = selection.piece.events.back();
     const int a = std::max(startTick, firstEvent.start);
     const int b = std::min(endTick, lastEvent.end);
 
-    const EventBars bars = eventBars(whole);
+    const ScoreBars bars = scoreBars(score);
     ReadingRun run(settings.emptyStep);
     NotationRecord answer;   // the last non-empty step's record
     for (int k = 0;; ++k) {
-        BoundedSpanStep step;
-        step.step = k;
-        step.span = growthSpan(whole, bars, sel, settings.stepBars, k);
-        step.spanStartTick = whole.events[static_cast<size_t>(step.span.eventLo)].start;
-        step.spanEndTick = whole.events[static_cast<size_t>(step.span.eventHi - 1)].end;
+        // the step's bars, looked up outward from the selection's, and the facts of their ticks
+        const int barLo = firstEvent.measure - k * settings.stepBars;
+        const int barHi = lastEvent.measure + k * settings.stepBars;
+        AdapterFacts widened;
+        if (k > 0) {
+            widened = factsOf(barLo < bars.first ? bars.startTick : barStartTick(score, barLo),
+                              barHi >= bars.last ? bars.endTick : barStartTick(score, barHi + 1));
+        }
+        const AdapterFacts& facts = k > 0 ? widened : selection;
 
-        NotationRecordResult r = analyze(AnalysisSpan::ticks(step.spanStartTick, step.spanEndTick));
-        if (!r.ok) {
+        NotationRecordResult r = analyze(facts);
+        if (!r.ok || facts.piece.events.empty()) {
             res = BoundedSpanResult();
-            res.error = r.error;
+            res.error = r.ok ? "a wider step lost the selection's events" : r.error;   // the first cannot happen
             return res;
         }
+        BoundedSpanStep step;
+        step.step = k;
+        step.span.barLo = k > 0 ? std::max(barLo, bars.first) : barLo;
+        step.span.barHi = k > 0 ? std::min(barHi, bars.last) : barHi;
+        step.span.reachesStart = facts.reachesStart;
+        step.span.reachesEnd = facts.reachesEnd;
+        step.events = static_cast<int>(facts.piece.events.size());
+        step.spanStartTick = facts.piece.events.front().start;
+        step.spanEndTick = facts.piece.events.back().end;
         step.segments = static_cast<int>(r.record.segments.size());
         step.empty = r.record.segments.empty();
         step.reading = readingInside(r.record, a, b);
@@ -325,7 +327,7 @@ BoundedSpanResult growBoundedSpan(const AdapterFacts& facts, int startTick, int 
             break;
         }
     }
-    res.record = recordOfSelection(std::move(answer), whole, a, b);
+    res.record = recordOfSelection(std::move(answer), selection.piece, a, b);
     res.ok = true;
     return res;
 }
@@ -335,9 +337,6 @@ BoundedSpanResult produceBoundedNotationRecord(const mu::engraving::Score* score
                                                const std::set<size_t>& excludeStaves,
                                                const BoundedSpanObserver& observer)
 {
-    return growBoundedSpan(buildAdapterFacts(score, stem, excludeStaves), startTick, endTick, settings,
-                           [&](const AnalysisSpan& span) {
-        return produceNotationRecord(score, stem, span, excludeStaves);
-    }, observer);
+    return growBoundedSpan(score, stem, startTick, endTick, settings, excludeStaves, produceSpanRecord, observer);
 }
 } // namespace mu::composing::analysis::joint

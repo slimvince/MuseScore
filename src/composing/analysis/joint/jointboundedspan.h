@@ -44,8 +44,10 @@ class Score;
 // else (D-260). Every step is a fresh analysis of its whole span, never a patch of the previous one (D-264).
 // A growth that ends before the reading settled, by the limit or at an empty step, is marked cut off (D-263).
 //
-// The growth's parts (the bars, the widening, the reading, the stop tests) are shared with the span study's
-// growth mode, tools/batch_analyze --span-study, so that what was measured is what runs (#6).
+// Each step reads its own span, never the whole score: its bars are looked up (barStartTick), its facts are those of
+// its own ticks (buildAdapterFacts with the span). The span study's growth mode, tools/batch_analyze --span-study,
+// cuts the same bars from the whole score's facts, because it also decodes the whole score as its reference; the
+// reading inside the selection and the stop tests are shared with it.
 //
 // The notation bridges do not use the loop yet; its caller so far is --span-study's "product" mode.
 //
@@ -89,7 +91,7 @@ bool isBoundedSpanLimitBars(int bars);
 /// Every setting is one of its alternatives.
 bool isBoundedSpanSettings(const BoundedSpanSettings& settings);
 
-// ── the bars and the widening ──
+// ── the bars and the widening on a whole score's facts (the span study's growth and fixed-window modes) ──
 
 /// The bars that hold events, in the fact adapter's measure numbers (0 is a pickup).
 struct EventBars {
@@ -106,18 +108,22 @@ struct EventBars {
 EventBars eventBars(const Piece& whole);
 
 /// The events [eventLo, eventHi) from the first to the last one whose bar lies in [barLo, barHi]. Returns false,
-/// with every event, when no event does.
+/// with no event, when no event does.
 bool eventRangeOfBars(const Piece& whole, int barLo, int barHi, int& eventLo, int& eventHi);
 
-/// The span of one step: what is analyzed.
-struct GrowthSpan {
+/// The bars of one step's span: what is analyzed.
+struct GrowthBars {
     int barLo = 0;
     int barHi = 0;             ///< inclusive
-    int eventLo = 0;
-    int eventHi = 0;           ///< exclusive
     bool reachesStart = false;
     bool reachesEnd = false;
     bool wholeScore() const { return reachesStart && reachesEnd; }
+};
+
+/// The same, with its events in the whole score's facts.
+struct GrowthSpan : GrowthBars {
+    int eventLo = 0;
+    int eventHi = 0;           ///< exclusive
 };
 
 /// The selection's events, which lie in the bars [barLo, barHi].
@@ -179,9 +185,10 @@ enum class BoundedSpanEnding {
 /// One step, as the observer sees it.
 struct BoundedSpanStep {
     int step = 0;
-    GrowthSpan span;
-    int spanStartTick = 0;
-    int spanEndTick = 0;
+    GrowthBars span;
+    int events = 0;                        ///< of the span
+    int spanStartTick = 0;                 ///< the first event's start
+    int spanEndTick = 0;                   ///< the last event's end
     int segments = 0;                      ///< of the whole span's analysis
     bool empty = false;
     bool counted = false;                  ///< compared with an earlier step
@@ -190,8 +197,8 @@ struct BoundedSpanStep {
 };
 using BoundedSpanObserver = std::function<void (const BoundedSpanStep&)>;
 
-/// How one span of the score is analyzed.
-using SpanAnalysis = std::function<NotationRecordResult(const AnalysisSpan&)>;
+/// How one step is analyzed, from the facts of its span.
+using SpanAnalysis = std::function<NotationRecordResult(const AdapterFacts&)>;
 
 struct BoundedSpanResult {
     bool ok = false;
@@ -209,21 +216,24 @@ struct BoundedSpanResult {
     bool stopTestHeld = false; ///< also possible with ending WholeScore
     int answerStep = -1;       ///< the step the record comes from: the last non-empty one
     int lastStep = -1;         ///< the last step analyzed
-    GrowthSpan span;           ///< the last step's span
+    GrowthBars span;           ///< the last step's span
 
     /// The mark of D-263: the growth was ended by a rule, not by the reading or by the score.
     bool cutOff() const { return ending == BoundedSpanEnding::Limit || ending == BoundedSpanEnding::EmptyStep; }
 };
 
-/// The loop over a score's facts, each step's span analyzed by `analyze`. The selection is the ticks
-/// [startTick, endTick); its events are those that overlap it, and its bars are the first and last event's.
-/// `facts` serve the bars and events only. A failed step, facts that are not ok, an empty or inverted range, or
-/// a setting that is not one of its alternatives give a failure, never a partial result.
-BoundedSpanResult growBoundedSpan(const AdapterFacts& facts, int startTick, int endTick,
-                                  const BoundedSpanSettings& settings, const SpanAnalysis& analyze,
+/// The loop on `score`, each step analyzed by `analyze`. The selection is the ticks [startTick, endTick), at any
+/// tick (D-031); its events are those that overlap it, and its bars are the first and last event's. Step 0 is the
+/// selection's events and the notes sounding in them, never widened to a barline; step k adds k * stepBars bars on
+/// each side of the selection's bars. A side that passes the first real bar reaches the score's start (the pickup
+/// included); one that reaches the last bar reaches its end. A failed step, a null score, an empty or inverted
+/// range, or a setting that is not one of its alternatives give a failure, never a partial result.
+BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::string& stem, int startTick,
+                                  int endTick, const BoundedSpanSettings& settings,
+                                  const std::set<size_t>& excludeStaves, const SpanAnalysis& analyze,
                                   const BoundedSpanObserver& observer = {});
 
-/// The product's entry: the loop on `score`, each step one span request to produceNotationRecord (so it counts in
+/// The product's entry: the loop on `score`, each step one span request (produceSpanRecord, so it counts in
 /// notationRecordSpanProduceCount, never as a whole-score request, also when the growth reaches both ends). The
 /// caller states the settings. `excludeStaves` as for produceNotationRecord.
 BoundedSpanResult produceBoundedNotationRecord(const mu::engraving::Score* score, const std::string& stem,

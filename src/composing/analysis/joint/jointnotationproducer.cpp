@@ -67,37 +67,24 @@ namespace {
 std::atomic<std::uint64_t> s_produceCount { 0 };
 std::atomic<std::uint64_t> s_spanProduceCount { 0 };
 
-// The events of `p` that overlap [startTick, endTick), as the half-open index range [lo, hi); lo == hi when
-// there is none. The events are disjoint and in ascending order, so the overlapping ones are consecutive.
-void eventsOverlapping(const Piece& p, int startTick, int endTick, int& lo, int& hi)
-{
-    const int n = static_cast<int>(p.events.size());
-    nm::beginReadPass(nm::ReadPlace::SpanCut);
-    const auto eventAt = [&](int e) -> const EventRec& {
-        nm::recordRead(nm::ReadPlace::SpanCut, p.events[static_cast<size_t>(e)].start);
-        return p.events[static_cast<size_t>(e)];
-    };
-    lo = 0;
-    while (lo < n && eventAt(lo).end <= startTick) {
-        ++lo;
-    }
-    hi = lo;
-    while (hi < n && eventAt(hi).start < endTick) {
-        ++hi;
-    }
-}
-
 // The decode of a request on a score; what it hands to the decoder is recorded.
-NotationRecordResult decodeRequest(const Piece& piece, const AdapterFacts& fx)
+NotationRecordResult decodeRequest(const AdapterFacts& fx)
 {
+    if (!fx.ok) {
+        // The adapter could not extract what was asked for (a null score, an empty range): an unambiguous FAILURE,
+        // never a partial record, never a silent fallback to anything (#13). The caller branches on `ok`.
+        NotationRecordResult res;
+        res.error = "adapter extraction failed: " + fx.error;
+        return res;
+    }
     nm::beginReadPass(nm::ReadPlace::DecoderInput);
-    for (const EventRec& e : piece.events) {
+    for (const EventRec& e : fx.piece.events) {
         nm::recordRead(nm::ReadPlace::DecoderInput, e.start);
     }
-    for (const NoteRec& n : piece.notes) {
+    for (const NoteRec& n : fx.piece.notes) {
         nm::recordRead(nm::ReadPlace::DecoderInput, n.onset);
     }
-    return produceNotationRecord(piece, fx.sigFifths, fx.declaredMode);
+    return produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode);
 }
 }
 
@@ -114,28 +101,18 @@ std::uint64_t notationRecordSpanProduceCount()
 NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
                                            const AnalysisSpan& span, const std::set<size_t>& excludeStaves)
 {
-    (span.isWholeScore() ? s_produceCount : s_spanProduceCount).fetch_add(1, std::memory_order_relaxed);
-    NotationRecordResult res;
-    if (!span.isWholeScore() && span.startTick() >= span.endTick()) {
-        res.error = "empty span: [" + std::to_string(span.startTick()) + ", " + std::to_string(span.endTick()) + ")";
-        return res;
-    }
-    const AdapterFacts fx = buildAdapterFacts(score, stem, excludeStaves);
-    if (!fx.ok) {
-        // The adapter could not extract the score (e.g. a null score): an unambiguous FAILURE, never a
-        // partial record, never a silent fallback to anything (#13). The caller branches on `ok`.
-        res.error = "adapter extraction failed: " + fx.error;
-        return res;
-    }
+    const AdapterFacts fx = buildAdapterFacts(score, stem, span, excludeStaves);
     if (!span.isWholeScore()) {
-        int lo = 0;
-        int hi = 0;
-        eventsOverlapping(fx.piece, span.startTick(), span.endTick(), lo, hi);
-        if (lo > 0 || hi < static_cast<int>(fx.piece.events.size())) {
-            return decodeRequest(subPieceOfEvents(fx.piece, lo, hi), fx);
-        }
+        return produceSpanRecord(fx);
     }
-    return decodeRequest(fx.piece, fx);
+    s_produceCount.fetch_add(1, std::memory_order_relaxed);
+    return decodeRequest(fx);
+}
+
+NotationRecordResult produceSpanRecord(const AdapterFacts& spanFacts)
+{
+    s_spanProduceCount.fetch_add(1, std::memory_order_relaxed);
+    return decodeRequest(spanFacts);
 }
 
 std::vector<int> spanViewSegments(const NotationRecord& rec, int startTick, int endTick)

@@ -50,6 +50,17 @@ using Empty = joint::BoundedSpanEmptyStep;
 namespace {
 constexpr int kBar = 1920;
 
+// A score of `bars` bars (100, 5 or 1) of one whole note each.
+struct BarsScore {
+    MasterScore* score;
+
+    explicit BarsScore(int bars)
+        : score(ScoreRW::readScore(u"data/jp_bars_" + muse::String::number(bars) + u".mscx")) {}
+    ~BarsScore() { delete score; }
+    BarsScore(const BarsScore&) = delete;
+    BarsScore& operator=(const BarsScore&) = delete;
+};
+
 // Facts of a score of `bars` bars (numbered from `firstBar`), one event in each and no note.
 joint::AdapterFacts madeUpFacts(int bars, int firstBar = 1)
 {
@@ -66,13 +77,22 @@ joint::AdapterFacts madeUpFacts(int bars, int firstBar = 1)
     return fx;
 }
 
-// The growth of the selection of event `selected`, whose step k gives the reading script[k]: '.' is an empty
+// The analysis of a step as one segment over its whole span.
+joint::RecordSegment wholeSpanSegment(const joint::AdapterFacts& facts)
+{
+    joint::RecordSegment s;
+    s.startTick = facts.piece.events.front().start;
+    s.endTick = facts.piece.events.back().end;
+    return s;
+}
+
+// The growth of the selection of bar `selected` (from 0), whose step k gives the reading script[k]: '.' is an empty
 // analysis, any other character one segment over the whole span with that character as its class.
-joint::BoundedSpanResult growScripted(const joint::AdapterFacts& fx, int selected, const std::string& script,
+joint::BoundedSpanResult growScripted(const BarsScore& bars, int selected, const std::string& script,
                                       const joint::BoundedSpanSettings& settings)
 {
     size_t k = 0;
-    const joint::SpanAnalysis analyze = [&](const joint::AnalysisSpan& span) {
+    const joint::SpanAnalysis analyze = [&](const joint::AdapterFacts& facts) {
         joint::NotationRecordResult r;
         if (k >= script.size()) {
             r.error = "the growth went past the script";
@@ -80,9 +100,7 @@ joint::BoundedSpanResult growScripted(const joint::AdapterFacts& fx, int selecte
         }
         const char c = script[k++];
         if (c != '.') {
-            joint::RecordSegment s;
-            s.startTick = span.startTick();
-            s.endTick = span.endTick();
+            joint::RecordSegment s = wholeSpanSegment(facts);
             s.classKey = std::string(1, c);
             r.record.segments.push_back(s);
             r.record.slices.emplace_back();
@@ -90,7 +108,7 @@ joint::BoundedSpanResult growScripted(const joint::AdapterFacts& fx, int selecte
         r.ok = true;
         return r;
     };
-    return joint::growBoundedSpan(fx, selected * kBar, (selected + 1) * kBar, settings, analyze);
+    return joint::growBoundedSpan(bars.score, "scripted", selected * kBar, (selected + 1) * kBar, settings, {}, analyze);
 }
 
 struct Case {
@@ -103,14 +121,15 @@ struct Case {
     bool held;
 };
 
-void expectCases(const joint::AdapterFacts& fx, int selected, const std::vector<Case>& cases)
+void expectCases(const BarsScore& bars, int selected, const std::vector<Case>& cases)
 {
+    ASSERT_TRUE(bars.score);
     for (const Case& c : cases) {
         const std::string ctx = "'" + c.script + "' stop test " + (c.settings.stopTest == Stop::A ? "A" : "B") + " step "
                                 + std::to_string(c.settings.stepBars) + " E"
                                 + std::to_string(static_cast<int>(c.settings.emptyStep) + 1) + " limit "
                                 + std::to_string(c.settings.limitBars);
-        const joint::BoundedSpanResult r = growScripted(fx, selected, c.script, c.settings);
+        const joint::BoundedSpanResult r = growScripted(bars, selected, c.script, c.settings);
         ASSERT_TRUE(r.ok) << ctx << ": " << r.error;
         EXPECT_EQ(static_cast<int>(r.ending), static_cast<int>(c.ending)) << ctx;
         EXPECT_EQ(r.lastStep, c.lastStep) << ctx;
@@ -149,8 +168,8 @@ void expectSameSegments(const std::vector<joint::RecordSegment>& x, const std::v
 // ── (a) the ends of a growth ─────────────────────────────────────────────────────────────────────────
 TEST(JointBoundedSpanTests, StopTestsAndEmptySteps)
 {
-    const joint::AdapterFacts fx = madeUpFacts(100);
-    expectCases(fx, 50, {
+    const BarsScore bars(100);
+    expectCases(bars, 50, {
         // the stop tests
         { "AA", { Stop::A, 1, Empty::E1, 32 }, Ending::Settled, 1, 1, false, true },
         { "ABB", { Stop::A, 1, Empty::E1, 32 }, Ending::Settled, 2, 2, false, true },
@@ -175,11 +194,11 @@ TEST(JointBoundedSpanTests, StopTestsAndEmptySteps)
 
 TEST(JointBoundedSpanTests, TheLimit)
 {
-    const joint::AdapterFacts fx = madeUpFacts(100);
+    const BarsScore bars(100);
     const std::string changing = "ABABABABABABABABABABABABABABABABAB";   // 34 steps
     const std::string emptied = "A" + std::string(33, '.');
     const std::string nothing(34, '.');
-    expectCases(fx, 50, {
+    expectCases(bars, 50, {
         { changing, { Stop::A, 1, Empty::E1, 8 }, Ending::Limit, 8, 8, true, false },
         { changing, { Stop::A, 1, Empty::E1, 16 }, Ending::Limit, 16, 16, true, false },
         { changing, { Stop::A, 1, Empty::E1, 32 }, Ending::Limit, 32, 32, true, false },
@@ -199,9 +218,9 @@ TEST(JointBoundedSpanTests, TheLimit)
 
 TEST(JointBoundedSpanTests, BothEndsOfTheScore)
 {
-    const joint::AdapterFacts fx = madeUpFacts(5);
+    const BarsScore bars(5);
     // the middle bar reaches both ends at step 2; the first bar only at step 4, since growth goes on on one side
-    expectCases(fx, 2, {
+    expectCases(bars, 2, {
         { "ABA", { Stop::A, 1, Empty::E1, 32 }, Ending::WholeScore, 2, 2, false, false },
         { "ABB", { Stop::A, 1, Empty::E1, 32 }, Ending::WholeScore, 2, 2, false, true },
         { "AB", { Stop::A, 2, Empty::E1, 32 }, Ending::WholeScore, 1, 1, false, false },
@@ -209,8 +228,8 @@ TEST(JointBoundedSpanTests, BothEndsOfTheScore)
         { "AB.", { Stop::A, 1, Empty::E3, 32 }, Ending::EmptyStep, 2, 1, true, false },
         { "...", { Stop::A, 1, Empty::E1, 32 }, Ending::WholeScore, 2, -1, false, false },
     });
-    expectCases(fx, 0, { { "ABABA", { Stop::A, 1, Empty::E1, 32 }, Ending::WholeScore, 4, 4, false, false } });
-    expectCases(madeUpFacts(1), 0, { { "A", { Stop::A, 1, Empty::E1, 32 }, Ending::WholeScore, 0, 0, false, false } });
+    expectCases(bars, 0, { { "ABABA", { Stop::A, 1, Empty::E1, 32 }, Ending::WholeScore, 4, 4, false, false } });
+    expectCases(BarsScore(1), 0, { { "A", { Stop::A, 1, Empty::E1, 32 }, Ending::WholeScore, 0, 0, false, false } });
 }
 
 // ── (b) the widening ─────────────────────────────────────────────────────────────────────────────────
@@ -309,19 +328,17 @@ TEST(JointBoundedSpanTests, EveryStepIsAFreshSpanRequestAndTheRecordCoversTheSel
 
 TEST(JointBoundedSpanTests, ASelectionInsideAnEventIsNotOverstepped)
 {
-    const joint::AdapterFacts fx = madeUpFacts(20);
-    const joint::SpanAnalysis analyze = [](const joint::AnalysisSpan& span) {
+    const BarsScore bars(100);
+    ASSERT_TRUE(bars.score);
+    const joint::SpanAnalysis analyze = [](const joint::AdapterFacts& facts) {
         joint::NotationRecordResult r;
-        joint::RecordSegment s;
-        s.startTick = span.startTick();
-        s.endTick = span.endTick();
-        r.record.segments.push_back(s);
+        r.record.segments.push_back(wholeSpanSegment(facts));
         r.record.slices.emplace_back();
         r.ok = true;
         return r;
     };
-    const joint::BoundedSpanResult r = joint::growBoundedSpan(fx, 5 * kBar + 480, 6 * kBar + 960,
-                                                              { Stop::A, 1, Empty::E1, 8 }, analyze);
+    const joint::BoundedSpanResult r = joint::growBoundedSpan(bars.score, "inside", 5 * kBar + 480, 6 * kBar + 960,
+                                                              { Stop::A, 1, Empty::E1, 8 }, {}, analyze);
     ASSERT_TRUE(r.ok) << r.error;
     EXPECT_EQ(r.record.spanStartTick, 5 * kBar + 480);
     EXPECT_EQ(r.record.spanEndTick, 6 * kBar + 960);
@@ -368,7 +385,9 @@ TEST(JointBoundedSpanTests, EdgeDuties)
     delete sc;
 
     // a step that fails fails the growth: no partial result (the script ends before the reading settles)
-    const joint::BoundedSpanResult failed = growScripted(madeUpFacts(100), 50, "AB", ok);
+    const BarsScore bars(100);
+    ASSERT_TRUE(bars.score);
+    const joint::BoundedSpanResult failed = growScripted(bars, 50, "AB", ok);
     EXPECT_FALSE(failed.ok);
     EXPECT_FALSE(failed.answered);
     EXPECT_TRUE(failed.record.segments.empty());
