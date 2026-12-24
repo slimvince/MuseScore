@@ -1,0 +1,5 @@
+joint scores 18 identical 18
+legacy scores 18 identical 18
+growth scores 18 identical 18
+facts scores 18 identical 18
+exit codes not 0: none

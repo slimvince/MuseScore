@@ -1,0 +1,73 @@
+## whole_status_bar: CAUGHT; 1 failed
+     Notation_SelectionSpanTests.StatusBarOfASingleNoteAsksForASpan
+## whole_note_seam: CAUGHT; 3 failed
+     Notation_SelectionSpanTests.ContextMenuOfANoteAsksForASpan
+     Notation_SelectionSpanTests.StatusBarOfASingleNoteAsksForASpan
+     Notation_SelectionSpanTests.TuneAsAsksForASpan
+## whole_rest_menu: CAUGHT; 1 failed
+     Notation_SelectionSpanTests.ContextMenuOfARestAsksForASpan
+## whole_tune_as: CAUGHT; 1 failed
+     Notation_SelectionSpanTests.TuneAsAsksForASpan
+## whole_chord_symbols: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_chord_symbols_to_selection
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_chord_symbols_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_chord_symbols_to_selection
+## whole_roman_numerals: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_roman_numerals_to_selection
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_roman_numerals_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_roman_numerals_to_selection
+## whole_nashville: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_nashville_numbers_to_selection
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_nashville_numbers_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_nashville_numbers_to_selection
+## whole_tune_selection: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/tune_selection
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/tune_selection
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/tune_selection
+## whole_chord_track: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/implode_to_chord_track
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/implode_to_chord_track
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/implode_to_chord_track
+## fallback_tune_selection: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanDisabledTests.NothingSelected/tune_selection
+     Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/tune_selection
+     Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/tune_selection
+## fallback_chord_track: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanDisabledTests.NothingSelected/implode_to_chord_track
+     Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/implode_to_chord_track
+     Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/implode_to_chord_track
+## enabled_chord_track: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanDisabledTests.NothingSelected/implode_to_chord_track
+     Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/implode_to_chord_track
+     Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/implode_to_chord_track
+## enabled_tune_selection: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanDisabledTests.NothingSelected/tune_selection
+     Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/tune_selection
+     Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/tune_selection
+## select_all_as_ticks: CAUGHT; 5 failed
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_chord_symbols_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_nashville_numbers_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_roman_numerals_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/implode_to_chord_track
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/tune_selection
+## nothing_annotate: CAUGHT; 9 failed
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_chord_symbols_to_selection
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_nashville_numbers_to_selection
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_roman_numerals_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_chord_symbols_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_nashville_numbers_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_roman_numerals_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_chord_symbols_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_nashville_numbers_to_selection
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_roman_numerals_to_selection
+## nothing_tune_selection: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/tune_selection
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/tune_selection
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/tune_selection
+## nothing_chord_track: CAUGHT; 3 failed
+     Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/implode_to_chord_track
+     Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/implode_to_chord_track
+     Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/implode_to_chord_track
+## nothing_tune_as: CAUGHT; 1 failed
+     Notation_SelectionSpanTests.TuneAsAsksForASpan
+final build ok: True

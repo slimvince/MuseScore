@@ -1,0 +1,5 @@
+20 hand cases, 0 differ
+i.pkl 5273 runs; stops unlike the flag's: 0 ; combination results unlike the second implementation: 0 of 126552
+ii.pkl 8593 runs; stops unlike the flag's: 0 ; combination results unlike the second implementation: 0 of 206232
+iii_run9.pkl 276 runs; stops unlike the flag's: 0 ; combination results unlike the second implementation: 0 of 6624
+iii.pkl 460 runs; stops unlike the flag's: 0 ; combination results unlike the second implementation: 0 of 11040

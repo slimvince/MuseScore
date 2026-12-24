@@ -1,0 +1,20 @@
+--- a/src/composing/analysis/joint/jointfactadapter.cpp
++++ b/src/composing/analysis/joint/jointfactadapter.cpp
+@@ -508,7 +508,7 @@
+     }
+     for (auto& kv : byPart) {
+         std::vector<size_t>& idxs = kv.second;
+-        std::sort(idxs.begin(), idxs.end(), [&](size_t a, size_t b) {
++        std::stable_sort(idxs.begin(), idxs.end(), [&](size_t a, size_t b) {
+             return notes[a].onset != notes[b].onset ? notes[a].onset < notes[b].onset
+                                                     : notes[a].midi < notes[b].midi;
+         });
+@@ -524,7 +524,7 @@
+     }
+ 
+     // final global order: (onset, part, midi) — gen_note_events.notes.sort.
+-    std::sort(notes.begin(), notes.end(), [](const NoteRec& a, const NoteRec& b) {
++    std::stable_sort(notes.begin(), notes.end(), [](const NoteRec& a, const NoteRec& b) {
+         if (a.onset != b.onset) {
+             return a.onset < b.onset;
+         }

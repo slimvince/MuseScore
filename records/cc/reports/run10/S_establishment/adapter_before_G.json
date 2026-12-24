@@ -1,0 +1,217 @@
+{
+ "seed": 20261223,
+ "eligible": 266,
+ "pieces": [
+  {
+   "id": "bach_suites__BWV808_04_Sarabande",
+   "ranges": 24,
+   "summed": {
+    "b_root_agree": 18480,
+    "b_root_dis": 16080,
+    "b_rn_agree": 3600,
+    "b_rn_dis": 30960,
+    "b_key_agree_local": 9360,
+    "b_key_dis_local": 25200
+   },
+   "whole": {
+    "b_root_agree": 18480,
+    "b_root_dis": 16080,
+    "b_rn_agree": 3600,
+    "b_rn_dis": 30960,
+    "b_key_agree_local": 9360,
+    "b_key_dis_local": 25200
+   },
+   "equal": true
+  },
+  {
+   "id": "bach_suites__BWV816_01_Allemande",
+   "ranges": 25,
+   "summed": {
+    "b_root_agree": 32040,
+    "b_root_dis": 14040,
+    "b_rn_agree": 10680,
+    "b_rn_dis": 35400,
+    "b_key_agree_local": 27600,
+    "b_key_dis_local": 18480
+   },
+   "whole": {
+    "b_root_agree": 32040,
+    "b_root_dis": 14040,
+    "b_rn_agree": 10680,
+    "b_rn_dis": 35400,
+    "b_key_agree_local": 27600,
+    "b_key_dis_local": 18480
+   },
+   "equal": true
+  },
+  {
+   "id": "beethoven__n09op59-3_02",
+   "ranges": 207,
+   "summed": {
+    "b_root_agree": 186960,
+    "b_root_dis": 109680,
+    "b_rn_agree": 52800,
+    "b_rn_dis": 243840,
+    "b_key_agree_local": 196800,
+    "b_key_dis_local": 99840
+   },
+   "whole": {
+    "b_root_agree": 186960,
+    "b_root_dis": 109680,
+    "b_rn_agree": 52800,
+    "b_rn_dis": 243840,
+    "b_key_agree_local": 196800,
+    "b_key_dis_local": 99840
+   },
+   "equal": true
+  },
+  {
+   "id": "beethoven__n09op59-3_04",
+   "ranges": 429,
+   "summed": {
+    "b_root_agree": 504240,
+    "b_root_dis": 313680,
+    "b_rn_agree": 156960,
+    "b_rn_dis": 660960,
+    "b_key_agree_local": 460560,
+    "b_key_dis_local": 357360
+   },
+   "whole": {
+    "b_root_agree": 504240,
+    "b_root_dis": 313680,
+    "b_rn_agree": 156960,
+    "b_rn_dis": 660960,
+    "b_key_agree_local": 460560,
+    "b_key_dis_local": 357360
+   },
+   "equal": true
+  },
+  {
+   "id": "beethoven__n14op131_05",
+   "ranges": 495,
+   "summed": {
+    "b_root_agree": 715200,
+    "b_root_dis": 231360,
+    "b_rn_agree": 281280,
+    "b_rn_dis": 665280,
+    "b_key_agree_local": 688800,
+    "b_key_dis_local": 257760
+   },
+   "whole": {
+    "b_root_agree": 715200,
+    "b_root_dis": 231360,
+    "b_rn_agree": 281280,
+    "b_rn_dis": 665280,
+    "b_key_agree_local": 688800,
+    "b_key_dis_local": 257760
+   },
+   "equal": true
+  },
+  {
+   "id": "chopin__BI89-2op24-2",
+   "ranges": 120,
+   "summed": {
+    "b_root_agree": 154000,
+    "b_root_dis": 15440,
+    "b_rn_agree": 96720,
+    "b_rn_dis": 72720,
+    "b_key_agree_local": 140640,
+    "b_key_dis_local": 28800
+   },
+   "whole": {
+    "b_root_agree": 154000,
+    "b_root_dis": 15440,
+    "b_rn_agree": 96720,
+    "b_rn_dis": 72720,
+    "b_key_agree_local": 140640,
+    "b_key_dis_local": 28800
+   },
+   "equal": true
+  },
+  {
+   "id": "corelli__op04n04b",
+   "ranges": 42,
+   "summed": {
+    "b_root_agree": 43200,
+    "b_root_dis": 15600,
+    "b_rn_agree": 21120,
+    "b_rn_dis": 37680,
+    "b_key_agree_local": 54720,
+    "b_key_dis_local": 4080
+   },
+   "whole": {
+    "b_root_agree": 43200,
+    "b_root_dis": 15600,
+    "b_rn_agree": 21120,
+    "b_rn_dis": 37680,
+    "b_key_agree_local": 54720,
+    "b_key_dis_local": 4080
+   },
+   "equal": true
+  },
+  {
+   "id": "cpe_bach__wq50n05c",
+   "ranges": 229,
+   "summed": {
+    "b_root_agree": 185160,
+    "b_root_dis": 142800,
+    "b_rn_agree": 45000,
+    "b_rn_dis": 282960,
+    "b_key_agree_local": 155760,
+    "b_key_dis_local": 172200
+   },
+   "whole": {
+    "b_root_agree": 185160,
+    "b_root_dis": 142800,
+    "b_rn_agree": 45000,
+    "b_rn_dis": 282960,
+    "b_key_agree_local": 155760,
+    "b_key_dis_local": 172200
+   },
+   "equal": true
+  },
+  {
+   "id": "schumann__n12",
+   "ranges": 32,
+   "summed": {
+    "b_root_agree": 21480,
+    "b_root_dis": 8760,
+    "b_rn_agree": 14400,
+    "b_rn_dis": 15840,
+    "b_key_agree_local": 21840,
+    "b_key_dis_local": 8400
+   },
+   "whole": {
+    "b_root_agree": 21480,
+    "b_root_dis": 8760,
+    "b_rn_agree": 14400,
+    "b_rn_dis": 15840,
+    "b_key_agree_local": 21840,
+    "b_key_dis_local": 8400
+   },
+   "equal": true
+  },
+  {
+   "id": "tchaikovsky__op37a03",
+   "ranges": 46,
+   "summed": {
+    "b_root_agree": 30700,
+    "b_root_dis": 13220,
+    "b_rn_agree": 12260,
+    "b_rn_dis": 31660,
+    "b_key_agree_local": 32040,
+    "b_key_dis_local": 11880
+   },
+   "whole": {
+    "b_root_agree": 30700,
+    "b_root_dis": 13220,
+    "b_rn_agree": 12260,
+    "b_rn_dis": 31660,
+    "b_key_agree_local": 32040,
+    "b_key_dis_local": 11880
+   },
+   "equal": true
+  }
+ ],
+ "all_equal": true
+}

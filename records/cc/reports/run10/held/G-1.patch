@@ -1,0 +1,275 @@
+diff --git a/tools/compare_rn.py b/tools/compare_rn.py
+index 840bccbd2e..006ef63236 100644
+--- a/tools/compare_rn.py
++++ b/tools/compare_rn.py
+@@ -153,7 +153,9 @@ def split_rn(rn: str) -> Optional[tuple[str, str, str]]:
+     # Augmented-sixth Italian token ("It6", "It", "It6/ii") begins with the
+     # letter 'I' that the degree regex would otherwise mis-read as a major
+     # tonic.  Route it to the unparseable -> root-only fallback, matching how
+-    # Ger / Fr / N (which the degree regex already rejects) are handled.  We do
++    # Ger / Fr / N (which the degree regex already rejects) are handled
++    # (classify_pair rewrites N as bII first: _neapolitan_as_degree; it compares
++    # two augmented sixths by _augmented_sixth).  We do
+     # NOT invent a root mapping; the DCML-side root_pc is owned by dcml_parser.
+     # (Stage 2.2-ii F-2; dossier §4.)
+     if _IT6_RE.match(rn):
+@@ -232,6 +234,54 @@ def _comparable_notation(rn_norm: str) -> str:
+     return s
+ 
+ 
++# ── The Neapolitan, `N` (run 10 of the fix plan, piece G; OI-438) ──
++# The joint writer (jointRenderRn) and RomanText write the Neapolitan `N`; the DCML tables write the
++# same chord as a numeral, `bII` / `bII6`.  It is the major triad on the lowered second degree
++# (M-S24 (a) 4), so classify_pair compares it as `bII` with its figure.  The bare `N` is the
++# RomanText shorthand of `N6` (music21 9.9.1, the reader the When in Rome guide names, gives `N` and
++# `N6` the same notes, F A-flat D-flat in C — checked), so it reads `bII6`.  The joint writer has no
++# bass for this class (jointprimitives: it carries no chord factors), so its `N` says nothing more.
++# split_rn and extract_quality keep giving None and '?' for the text `N…` itself: tools/
++# joint_estimator/normalize.py routes the token on that None.  The token's pattern is dcml_parser's.
++
++def _neapolitan_as_degree(rn_norm: str) -> str:
++    """A normalised label with the Neapolitan `N…` written as `bII…` (see above); any other label
++    unchanged."""
++    if not dcml._NEAPOLITAN_TOKEN.match(rn_norm):
++        return rn_norm
++    rest = rn_norm[1:]
++    return 'bII' + ('6' if not rest or rest.startswith('/') else '') + rest
++
++
++# ── The augmented sixths, `It`, `Ger`, `Fr` (run 10 of the fix plan, piece G; OI-438) ──
++# The joint writer writes `It` and `It/ii`; the DCML tables and RomanText write `It6`, `It6/ii`,
++# `Ger6`, `Fr43`.  They have no degree (M-S24 (a)), so split_rn gives None for them; two of them are one
++# label where the kind, the figure and the applied target are the same.  A bare token and its usual
++# figure are one spelling: `It` is `It6`, `Ger` is `Ger6` and `Ger65`, `Fr` is `Fr6` and `Fr43` (the DCML
++# tables give each group one `figbass`; music21 9.9.1 gives each group the same notes — checked).
++# The three kinds are three qualities (M-S24 (a) 4), so `It` is not `Ger6`, although the joint writer's
++# `It` stands for the whole family (its vocabulary holds only the Italian content).
++#
++# The root test comes first, as for every label, and it limits this against the DCML tables: DCML roots
++# `It` and `Ger` as vii/V and `Fr` as V/V, while the joint writer, like dcml_parser's reading of
++# RomanText `It6`, roots `It` on the tonic of its key.  So an `It` of ours against a DCML `It6` in one
++# key is `root_err`, whatever the labels say.  Leaving the augmented sixths out of the root share
++# (M-S25 (c)) is a counting change of the second re-baseline and is not made here.
++_AUGMENTED_SIXTH_RE = re.compile(r'^(It|Ger|Fr)(\d*)(?:/(.+))?$')
++_AUGMENTED_SIXTH_FIGURE = {('It', ''): '6', ('Ger', ''): '65', ('Ger', '6'): '65',
++                           ('Fr', ''): '43', ('Fr', '6'): '43'}
++
++
++def _augmented_sixth(rn_norm: str) -> Optional[tuple[str, str, str]]:
++    """(kind, figure, applied target) of a normalised augmented-sixth label, the bare token and the
++    short figure read as the usual figure (see above); None for any other label."""
++    m = _AUGMENTED_SIXTH_RE.match(_comparable_notation(rn_norm))
++    if not m:
++        return None
++    kind, figure = m.group(1), m.group(2)
++    return kind, _AUGMENTED_SIXTH_FIGURE.get((kind, figure), figure), m.group(3) or ''
++
++
+ def _quality_suffix(suffix: str) -> str:
+     """The part of a numeral's suffix that carries its quality: the applied target (a slash
+     followed by an optional accidental and a Roman numeral, and everything after it) dropped,
+@@ -593,8 +643,8 @@ class RnPair:
+     beat:         float
+     ours_rn_raw:  str
+     dcml_rn_raw:  str
+-    ours_rn:      str          # normalised
+-    dcml_rn:      str          # normalised
++    ours_rn:      str          # normalised; the Neapolitan `N…` as `bII…`
++    dcml_rn:      str          # normalised; the Neapolitan `N…` as `bII…`
+     ours_root_pc: int
+     dcml_root_pc: Optional[int]
+     category:     str          # one of RN_CATEGORIES
+@@ -612,18 +662,22 @@ def classify_pair(ours_region, dcml_region) -> Optional[RnPair]:
+     ours_raw = ours_region.roman_numeral or ""
+     dcml_raw = dcml_region.chord_symbol or ""
+ 
+-    ours_norm = normalise_rn(ours_raw)
+-    dcml_norm = normalise_rn(dcml_raw)
++    ours_norm = _neapolitan_as_degree(normalise_rn(ours_raw))
++    dcml_norm = _neapolitan_as_degree(normalise_rn(dcml_raw))
+ 
+     ours_parts = split_rn(ours_norm)
+     dcml_parts = split_rn(dcml_norm)
+ 
+-    # If either side is unparseable, fall back to root-only classification.
++    # If either side has no degree, fall back to root-only classification, except that two
++    # augmented sixths with one label are compared (_augmented_sixth).
+     if ours_parts is None or dcml_parts is None:
+         if cmp.roots_agree(ours_region.root_pc, dcml_region.root_pc):   # OI-52
+-            # Root agrees, but we can't compare RN strings — treat as partial
++            # Root agrees.  Two augmented sixths of one kind, figure and target are the same
++            # label; otherwise we can't compare RN strings — treat as partial
+             # (unknown extension/quality difference) so we don't claim exact.
+-            cat = "partial"
++            ours_a6 = _augmented_sixth(ours_norm)
++            cat = ("exact" if ours_a6 is not None and ours_a6 == _augmented_sixth(dcml_norm)
++                   else "partial")
+         else:
+             cat = "root_err"
+         return RnPair(
+diff --git a/tools/tests/test_compare_rn_augmented_sixth.py b/tools/tests/test_compare_rn_augmented_sixth.py
+new file mode 100644
+index 0000000000..19c6e73634
+--- /dev/null
++++ b/tools/tests/test_compare_rn_augmented_sixth.py
+@@ -0,0 +1,72 @@
++#!/usr/bin/env python3
++"""Run 10 of the fix plan, piece G (OI-438): compare_rn.classify_pair compares two augmented sixths by
++kind, figure and applied target, the joint writer's `It` and `It/ii` being the `It6` and `It6/ii` of the
++DCML tables and of RomanText.
++
++On the code before, neither label could be read, so a pair with equal roots was always `partial`
++(TheItalianSixthIsCompared fails there).
++
++Run (from the repository root):
++    python -m unittest discover -s tools/tests -p "test_compare_rn_augmented_sixth.py" -v
++"""
++
++from __future__ import annotations
++
++import sys
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++
++import compare_rn as crn        # noqa: E402
++import dcml_parser as dcml      # noqa: E402
++
++
++def _category(ours, theirs, ours_root=0, dcml_root=0):
++    o = SimpleNamespace(measure_number=1, beat=1.0, roman_numeral=ours, root_pc=ours_root, key="Cmaj")
++    d = SimpleNamespace(chord_symbol=theirs, root_pc=dcml_root)
++    return crn.classify_pair(o, d).category
++
++
++class TheItalianSixthIsCompared(unittest.TestCase):
++
++    def test_the_joint_writers_spellings(self):
++        self.assertEqual(_category("It", "It6"), "exact")
++        self.assertEqual(_category("It", "It6(2)"), "exact")
++        self.assertEqual(_category("It/ii", "It6/ii"), "exact")
++
++    def test_one_spelling_per_kind(self):
++        for a, b in (("Ger6", "Ger65"), ("Ger", "Ger6/5"), ("Fr6", "Fr43"), ("Fr", "Fr4/3")):
++            with self.subTest(a=a, b=b):
++                self.assertEqual(_category(a, b), "exact")
++
++
++class WhatStays(unittest.TestCase):
++
++    def test_another_kind_figure_or_target_is_partial(self):
++        for theirs in ("Ger6", "Fr6", "It64", "It6/ii", "I", "V7"):
++            with self.subTest(theirs=theirs):
++                self.assertEqual(_category("It", theirs), "partial")
++
++    def test_the_root_test_comes_first(self):
++        # In C major: DCML's It6 is vii of V (F sharp); the joint writer roots its It on C.
++        key = dcml._resolve_effective_dcml_key("I", "C", "V", convention=dcml.CONVENTION_DCML)
++        dcml_root = dcml._compute_root_pc("vii", key, convention=dcml.CONVENTION_DCML)
++        self.assertEqual(dcml_root, 6)
++        self.assertEqual(_category("It", "It6", ours_root=0, dcml_root=dcml_root), "root_err")
++
++    def test_split_rn_still_gives_none(self):
++        # tools/joint_estimator/normalize.py routes the tokens on this None.
++        for rn in ("It", "It6", "It/ii", "Ger6", "Fr43"):
++            with self.subTest(rn=rn):
++                self.assertIsNone(crn.split_rn(rn))
++
++    def test_other_labels_are_not_augmented_sixths(self):
++        for rn in ("I", "I6", "iv", "Italian", "", "bII6"):
++            with self.subTest(rn=rn):
++                self.assertIsNone(crn._augmented_sixth(rn))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/tests/test_compare_rn_neapolitan.py b/tools/tests/test_compare_rn_neapolitan.py
+new file mode 100644
+index 0000000000..8183a6cec1
+--- /dev/null
++++ b/tools/tests/test_compare_rn_neapolitan.py
+@@ -0,0 +1,82 @@
++#!/usr/bin/env python3
++"""Run 10 of the fix plan, piece G (OI-438): compare_rn.classify_pair reads the Neapolitan `N`, which
++the joint writer and RomanText write, as the lowered second degree the DCML tables write `bII` / `bII6`
++(M-S24 (a) 4), the bare `N` being RomanText's shorthand of `N6`.
++
++On the code before, `N` had no degree the comparison could read: a pair with equal roots was always
++`partial`, so `N` against `bII6` was never `exact`, and `N` against a minor numeral was never a quality
++disagreement (TheNeapolitanIsCompared fails there).
++
++Run (from the repository root):
++    python -m unittest discover -s tools/tests -p "test_compare_rn_neapolitan.py" -v
++"""
++
++from __future__ import annotations
++
++import sys
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++
++import compare_rn as crn        # noqa: E402
++import dcml_parser as dcml      # noqa: E402
++
++
++def _pair(ours, theirs, ours_root=1, dcml_root=1):
++    o = SimpleNamespace(measure_number=1, beat=1.0, roman_numeral=ours, root_pc=ours_root, key="Cmaj")
++    d = SimpleNamespace(chord_symbol=theirs, root_pc=dcml_root)
++    return crn.classify_pair(o, d)
++
++
++class TheNeapolitanIsCompared(unittest.TestCase):
++
++    def test_the_bare_n_is_the_dcml_first_inversion(self):
++        self.assertEqual(_pair("N", "bII6").category, "exact")
++        self.assertEqual(_pair("N", "bII6(2)").category, "exact")
++        self.assertEqual(_pair("N/V", "bII6/V").category, "exact")
++        self.assertEqual(_pair("bII6", "N6").category, "exact")
++        self.assertEqual(_pair("N", "N6").category, "exact")
++
++    def test_another_quality_on_the_same_root(self):
++        pair = _pair("N", "i")
++        self.assertEqual(pair.category, "quality_disagree")
++        self.assertEqual((crn.extract_quality(pair.ours_rn), crn.extract_quality(pair.dcml_rn)),
++                         ("Maj", "Min"))
++
++    def test_the_written_label_is_kept(self):
++        pair = _pair("N", "bII6")
++        self.assertEqual((pair.ours_rn_raw, pair.ours_rn), ("N", "bII6"))
++
++
++class WhatStays(unittest.TestCase):
++
++    def test_another_inversion_or_target_is_partial(self):
++        for theirs in ("bII", "bII64", "bIIM7", "bII6/V"):
++            with self.subTest(theirs=theirs):
++                self.assertEqual(_pair("N", theirs).category, "partial")
++
++    def test_another_root_is_a_root_error(self):
++        self.assertEqual(_pair("N", "bII6", ours_root=1, dcml_root=2).category, "root_err")
++
++    def test_split_rn_still_gives_none(self):
++        # tools/joint_estimator/normalize.py routes the token on this None.
++        self.assertIsNone(crn.split_rn("N"))
++        self.assertIsNone(crn.split_rn("N6"))
++
++    def test_the_bare_n_is_n6_in_music21(self):
++        try:
++            from music21 import roman
++        except ImportError:
++            self.skipTest("music21 not importable")
++        for key in ("C", "c"):
++            notes = [[p.name for p in roman.RomanNumeral(f, key).pitches] for f in ("N", "N6", "bII6")]
++            self.assertEqual(notes[0], notes[1])
++            self.assertEqual(notes[0], notes[2])
++            self.assertEqual(roman.RomanNumeral("N", key).root().pitchClass,
++                             dcml._compute_root_pc("bII", key, convention=dcml.CONVENTION_DCML))
++
++
++if __name__ == "__main__":
++    unittest.main()

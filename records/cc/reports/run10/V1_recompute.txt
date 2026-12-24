@@ -1,0 +1,33 @@
+== i 4394 selections 316 pieces; no reference line: 0 pieces without: 0 ; reading empty 0
+limit 8 cut 0 0.0 no answer 0
+limit 16 cut 0 0.0 no answer 0
+limit 32 cut 0 0.0 no answer 0
+B other 128 cost 2.066 agree diff [1.444, 1.089, 1.843] [-0.015, -0.119, 0.08] [0.023, -0.168, 0.207] [0.169, -0.071, 0.392]
+E2 other 0 cost 1.0 agree diff [0.0, 0.0, 0.0] [0.0, 0.0, 0.0] [0.0, 0.0, 0.0] [0.0, 0.0, 0.0]
+E3 other 0 cost 1.0 agree diff [0.0, 0.0, 0.0] [0.0, 0.0, 0.0] [0.0, 0.0, 0.0] [0.0, 0.0, 0.0]
+step2 879 other 30 cost 1.646 full agreement 879 of 879 diff [2.012, 1.209, 2.918] [0.082, -0.087, 0.248] [-0.112, -0.667, 0.409] [0.127, -0.565, 0.783]
+as tabled: baseline on all answered, whole on every selection | baseline 4394 [87.2, 72.98, 82.35] ticks 7961280 | whole, with graded ticks 4394 [87.18, 73.0, 82.53] ticks 7961280
+same selections, both graded | baseline 4394 [87.2, 72.98, 82.35] ticks 7961280 | whole, with graded ticks 4394 [87.18, 73.0, 82.53] ticks 7961280
+== ii 7162 selections 295 pieces; no reference line: 35 pieces without: 2 ; reading empty 668
+limit 8 cut 45 0.63 no answer 21
+    32 ('whole', 'later stored nonempty', False, 'whole-score analysis has segments', False, 'whole reading here nonempty', False)
+    5 ('capSelection', 'later stored nonempty', False, 'whole-score analysis has segments', False, 'whole reading here nonempty', False)
+    6 ('capSelection', 'later stored nonempty', False, 'whole-score analysis has segments', None, 'whole reading here nonempty', False)
+    2 ('capScore', 'later stored nonempty', False, 'whole-score analysis has segments', None, 'whole reading here nonempty', False)
+limit 16 cut 38 0.53 no answer 21
+limit 32 cut 20 0.28 no answer 21
+B other 506 cost 1.885 agree diff [2.413, 2.008, 2.888] [-0.072, -0.191, 0.05] [0.026, -0.143, 0.191] [0.24, 0.004, 0.479]
+E2 other 0 cost 0.999 agree diff [0.0, 0.0, 0.0] [0.0, 0.0, 0.0] [0.0, 0.0, 0.0] [0.0, 0.0, 0.0]
+E3 other 9 cost 0.997 agree diff [-0.017, -0.042, 0.0] [0.004, -0.008, 0.018] [0.008, -0.006, 0.032] [-0.004, -0.015, 0.004]
+step2 1431 other 97 cost 1.361 full agreement 1260 of 1291 diff [1.944, 1.357, 2.584] [-0.158, -0.376, 0.035] [0.109, -0.115, 0.337] [0.117, -0.25, 0.471]
+as tabled: baseline on all answered, whole on every selection | baseline 7132 [63.03, 22.55, 66.96] ticks 18634260 | whole, with graded ticks 6459 [63.11, 22.67, 67.02] ticks 16987140
+same selections, both graded | baseline 6459 [63.14, 22.77, 66.88] ticks 16988220 | whole, with graded ticks 6459 [63.11, 22.67, 67.02] ticks 16987140
+== iii 230 selections 23 pieces; no reference line: 0 pieces without: 0 ; reading empty 130
+limit 8 cut 4 1.74 no answer 3
+    4 ('capSelection', 'later stored nonempty', False, 'whole-score analysis has segments', False, 'whole reading here nonempty', False)
+limit 16 cut 4 1.74 no answer 3
+limit 32 cut 4 1.74 no answer 3
+B other 19 cost 2.098 agree diff [0.821, 0.0, 2.808]
+E2 other 0 cost 0.999 agree diff [0.0, 0.0, 0.0]
+E3 other 2 cost 0.992 agree diff [-0.547, -1.98, 0.0]
+step2 223 other 21 cost 1.606 full agreement 99 of 100 diff [0.821, 0.0, 2.808]

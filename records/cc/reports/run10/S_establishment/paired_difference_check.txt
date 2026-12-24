@@ -1,0 +1,9 @@
+i all B, step 1, E1, no limit (reference) human: root, common set [-0.0001507295309297607, -0.001230989778110203, 0.0008685941183769197] equal
+i all B, step 1, E1, no limit (reference) agreement with the whole-score reading, all_three [0.014439889063065259, 0.010768710827086192, 0.01828021135162783] equal
+i pairs A, step 2, E1, no limit (reference) human: root, common set [0.0008228605625373309, -0.0008001163805644307, 0.0024587792884003257] equal
+i pairs A, step 2, E1, no limit (reference) agreement with the whole-score reading, all_three [0.020122681029323797, 0.011984659635666306, 0.02942865345966117] equal
+ii all B, step 1, E1, no limit (reference) human: root, common set [-0.000717296117247801, -0.0019094715744002455, 0.0005970237462691319] equal
+ii all B, step 1, E1, no limit (reference) agreement with the whole-score reading, all_three [0.02413035378830697, 0.020073381795721823, 0.02903443099482217] equal
+ii pairs A, step 2, E1, no limit (reference) human: root, common set [-0.0015828311937822193, -0.0036589342663063684, 0.0003007518796992459] equal
+ii pairs A, step 2, E1, no limit (reference) agreement with the whole-score reading, all_three [0.01944303888969201, 0.013769800901031859, 0.02567453094772032] equal
+OVERALL: PASS

@@ -1,0 +1,531 @@
+﻿Note: Google Test filter = *SelectionSpan*
+[==========] Running 31 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from Notation_SelectionSpanTests
+[ RUN      ] Notation_SelectionSpanTests.StatusBarOfASingleNoteAsksForASpan
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Notation_SelectionSpanTests.StatusBarOfASingleNoteAsksForASpan (2433 ms)
+[ RUN      ] Notation_SelectionSpanTests.StatusBarOfARangeAnalyzesNothing
+[       OK ] Notation_SelectionSpanTests.StatusBarOfARangeAnalyzesNothing (14 ms)
+[ RUN      ] Notation_SelectionSpanTests.ContextMenuOfANoteAsksForASpan
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Notation_SelectionSpanTests.ContextMenuOfANoteAsksForASpan (7186 ms)
+[ RUN      ] Notation_SelectionSpanTests.ContextMenuOfARestAsksForASpan
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Notation_SelectionSpanTests.ContextMenuOfARestAsksForASpan (7111 ms)
+[ RUN      ] Notation_SelectionSpanTests.TuneAsAsksForASpan
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Notation_SelectionSpanTests.TuneAsAsksForASpan (7148 ms)
+[----------] 5 tests from Notation_SelectionSpanTests (23894 ms total)
+
+[----------] 20 tests from Commands/Notation_SelectionSpanCommandTests
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_chord_symbols_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_chord_symbols_to_selection, where GetParam() = "add-chord-symbols-to-selection" (2385 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_roman_numerals_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_roman_numerals_to_selection, where GetParam() = "add-roman-numerals-to-selection" (2379 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_nashville_numbers_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_nashville_numbers_to_selection, where GetParam() = "add-nashville-numbers-to-selection" (2373 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/tune_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/tune_selection, where GetParam() = "tune-selection" (2373 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/implode_to_chord_track
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/implode_to_chord_track, where GetParam() = "implode-to-chord-track" (2387 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_chord_symbols_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_chord_symbols_to_selection, where GetParam() = "add-chord-symbols-to-selection" (2372 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_roman_numerals_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_roman_numerals_to_selection, where GetParam() = "add-roman-numerals-to-selection" (2394 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_nashville_numbers_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_nashville_numbers_to_selection, where GetParam() = "add-nashville-numbers-to-selection" (2366 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/tune_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(410): error: Value of: tick >= from && tick < to
+  Actual: false
+Expected: true
+written outside the selection, at tick 6720
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/tune_selection, where GetParam() = "tune-selection" (2374 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/implode_to_chord_track
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(417): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(418): error: Expected: (asked.span) > (0u), actual: 0 vs 0
+the selection was not analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/implode_to_chord_track, where GetParam() = "implode-to-chord-track" (2398 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_chord_symbols_to_selection
+[       OK ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_chord_symbols_to_selection (2365 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_roman_numerals_to_selection
+[       OK ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_roman_numerals_to_selection (2376 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_nashville_numbers_to_selection
+[       OK ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/add_nashville_numbers_to_selection (2374 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/tune_selection
+[       OK ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/tune_selection (2367 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/implode_to_chord_track
+[       OK ] Commands/Notation_SelectionSpanCommandTests.SelectAllAsksForTheWholeScore/implode_to_chord_track (2385 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_chord_symbols_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(462): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_chord_symbols_to_selection, where GetParam() = "add-chord-symbols-to-selection" (2353 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_roman_numerals_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(462): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_roman_numerals_to_selection, where GetParam() = "add-roman-numerals-to-selection" (2358 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_nashville_numbers_to_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(462): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_nashville_numbers_to_selection, where GetParam() = "add-nashville-numbers-to-selection" (2365 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/tune_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(462): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/tune_selection, where GetParam() = "tune-selection" (2378 ms)
+[ RUN      ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/implode_to_chord_track
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(462): error: Expected equality of these values:
+  asked.whole
+    Which is: 1
+  0u
+    Which is: 0
+the whole score was analyzed
+
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/implode_to_chord_track, where GetParam() = "implode-to-chord-track" (2367 ms)
+[----------] 20 tests from Commands/Notation_SelectionSpanCommandTests (47500 ms total)
+
+[----------] 6 tests from Commands/Notation_SelectionSpanDisabledTests
+[ RUN      ] Commands/Notation_SelectionSpanDisabledTests.NothingSelected/tune_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(486): error: Value of: enabled(GetParam())
+  Actual: true
+Expected: false
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(496): error: Expected equality of these values:
+  asked.whole
+    Which is: 2
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(498): error: Expected equality of these values:
+  undoIndex()
+    Which is: 1
+  index
+    Which is: 0
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(499): error: Value of: writtenTicks(GetParam()).empty()
+  Actual: false
+Expected: true
+
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.NothingSelected/tune_selection, where GetParam() = "tune-selection" (4711 ms)
+[ RUN      ] Commands/Notation_SelectionSpanDisabledTests.NothingSelected/implode_to_chord_track
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(486): error: Value of: enabled(GetParam())
+  Actual: true
+Expected: false
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(496): error: Expected equality of these values:
+  asked.whole
+    Which is: 2
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(498): error: Expected equality of these values:
+  undoIndex()
+    Which is: 2
+  index
+    Which is: 0
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(499): error: Value of: writtenTicks(GetParam()).empty()
+  Actual: false
+Expected: true
+
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.NothingSelected/implode_to_chord_track, where GetParam() = "implode-to-chord-track" (4758 ms)
+[ RUN      ] Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/tune_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(486): error: Value of: enabled(GetParam())
+  Actual: true
+Expected: false
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(496): error: Expected equality of these values:
+  asked.whole
+    Which is: 2
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(498): error: Expected equality of these values:
+  undoIndex()
+    Which is: 1
+  index
+    Which is: 0
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(499): error: Value of: writtenTicks(GetParam()).empty()
+  Actual: false
+Expected: true
+
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/tune_selection, where GetParam() = "tune-selection" (4740 ms)
+[ RUN      ] Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/implode_to_chord_track
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(486): error: Value of: enabled(GetParam())
+  Actual: true
+Expected: false
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(496): error: Expected equality of these values:
+  asked.whole
+    Which is: 2
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(498): error: Expected equality of these values:
+  undoIndex()
+    Which is: 2
+  index
+    Which is: 0
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(499): error: Value of: writtenTicks(GetParam()).empty()
+  Actual: false
+Expected: true
+
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/implode_to_chord_track, where GetParam() = "implode-to-chord-track" (4822 ms)
+[ RUN      ] Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/tune_selection
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(486): error: Value of: enabled(GetParam())
+  Actual: true
+Expected: false
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(496): error: Expected equality of these values:
+  asked.whole
+    Which is: 2
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(498): error: Expected equality of these values:
+  undoIndex()
+    Which is: 1
+  index
+    Which is: 0
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(499): error: Value of: writtenTicks(GetParam()).empty()
+  Actual: false
+Expected: true
+
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/tune_selection, where GetParam() = "tune-selection" (4698 ms)
+[ RUN      ] Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/implode_to_chord_track
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(486): error: Value of: enabled(GetParam())
+  Actual: true
+Expected: false
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(496): error: Expected equality of these values:
+  asked.whole
+    Which is: 2
+  0u
+    Which is: 0
+the whole score was analyzed
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(498): error: Expected equality of these values:
+  undoIndex()
+    Which is: 2
+  index
+    Which is: 0
+
+C:\s\MS\src\notation\tests\notationselectionspan_tests.cpp(499): error: Value of: writtenTicks(GetParam()).empty()
+  Actual: false
+Expected: true
+
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/implode_to_chord_track, where GetParam() = "implode-to-chord-track" (4746 ms)
+[----------] 6 tests from Commands/Notation_SelectionSpanDisabledTests (28477 ms total)
+
+[----------] Global test environment tear-down
+[==========] 31 tests from 3 test suites ran. (99872 ms total)
+[  PASSED  ] 6 tests.
+[  FAILED  ] 25 tests, listed below:
+[  FAILED  ] Notation_SelectionSpanTests.StatusBarOfASingleNoteAsksForASpan
+[  FAILED  ] Notation_SelectionSpanTests.ContextMenuOfANoteAsksForASpan
+[  FAILED  ] Notation_SelectionSpanTests.ContextMenuOfARestAsksForASpan
+[  FAILED  ] Notation_SelectionSpanTests.TuneAsAsksForASpan
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_chord_symbols_to_selection, where GetParam() = "add-chord-symbols-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_roman_numerals_to_selection, where GetParam() = "add-roman-numerals-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/add_nashville_numbers_to_selection, where GetParam() = "add-nashville-numbers-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/tune_selection, where GetParam() = "tune-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.SingleNoteAsksForASpan/implode_to_chord_track, where GetParam() = "implode-to-chord-track"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_chord_symbols_to_selection, where GetParam() = "add-chord-symbols-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_roman_numerals_to_selection, where GetParam() = "add-roman-numerals-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/add_nashville_numbers_to_selection, where GetParam() = "add-nashville-numbers-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/tune_selection, where GetParam() = "tune-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.RangeOfBarsAsksForASpan/implode_to_chord_track, where GetParam() = "implode-to-chord-track"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_chord_symbols_to_selection, where GetParam() = "add-chord-symbols-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_roman_numerals_to_selection, where GetParam() = "add-roman-numerals-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/add_nashville_numbers_to_selection, where GetParam() = "add-nashville-numbers-to-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/tune_selection, where GetParam() = "tune-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanCommandTests.OnlyRestsAnalyzesAndWritesNothing/implode_to_chord_track, where GetParam() = "implode-to-chord-track"
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.NothingSelected/tune_selection, where GetParam() = "tune-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.NothingSelected/implode_to_chord_track, where GetParam() = "implode-to-chord-track"
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/tune_selection, where GetParam() = "tune-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.SingleRestSelected/implode_to_chord_track, where GetParam() = "implode-to-chord-track"
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/tune_selection, where GetParam() = "tune-selection"
+[  FAILED  ] Commands/Notation_SelectionSpanDisabledTests.SeveralNotesSelected/implode_to_chord_track, where GetParam() = "implode-to-chord-track"
+
+25 FAILED TESTS

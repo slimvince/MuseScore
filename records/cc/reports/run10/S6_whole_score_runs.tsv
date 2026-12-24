@@ -1,0 +1,1854 @@
+run	what	kind	wall s
+act 2	corpus pass, 352 chorales: Baroque joint (F/start/baroque)	whole score	449.1
+act 2	corpus pass, 352 chorales: Baroque legacy (F/start_legacy/baroque)	whole score	332.4
+proof B1-1	corpus pass, 352 chorales: B1-1 joint	whole score	833.1
+proof B1-1	corpus pass, 352 chorales: B1-1 legacy	whole score	368.9
+proof B2-1	corpus pass, 352 chorales: B2-1 joint	whole score	348.3
+proof B2-1	corpus pass, 352 chorales: B2-1 legacy	whole score	308.4
+proof B3	corpus pass, 352 chorales: B3 joint	whole score	545.9
+proof B3	corpus pass, 352 chorales: B3 legacy	whole score	355.0
+proof HEAD	corpus pass, 352 chorales: HEAD Jazz joint	whole score	443.6
+proof HEAD	corpus pass, 352 chorales: HEAD Default joint	whole score	371.8
+suite start	composing_shard0	mixed	13.9
+suite start	composing_shard1	mixed	35.8
+suite start	composing_shard2	mixed	12.5
+suite start	composing_shard3	mixed	66.3
+suite start	pipeline_snapshot_shard0	mixed	104.6
+suite start	pipeline_snapshot_shard1	mixed	47.2
+suite start	pipeline_snapshot_shard2	mixed	36.8
+suite start	pipeline_snapshot_shard3	mixed	26.6
+suite start	pipeline_snapshot_shard4	mixed	22.7
+suite start	pipeline_snapshot_shard5	mixed	87.3
+suite start	pipeline_snapshot_shard6	mixed	57.2
+suite start	pipeline_snapshot_shard7	mixed	86.6
+suite start	notation_tests	mixed	58.5
+suite start	test_batch_analyze_B1	mixed	10.7
+suite start	test_batch_analyze_B2_2	mixed	7.3
+suite start	test_batch_analyze_B3	mixed	7.4
+suite start	test_batch_analyze_B5	mixed	51.3
+suite start	test_batch_analyze_joint_empty_analysis	mixed	10.1
+suite start	test_batch_analyze_reference_writers	mixed	33.0
+suite start	test_batch_analyze_regressions	mixed	10.0
+suite start	test_batch_analyze_span_study	mixed	67.5
+suite B1-1	composing_shard0	mixed	58.6
+suite B1-1	composing_shard1	mixed	46.9
+suite B1-1	composing_shard2	mixed	22.3
+suite B1-1	composing_shard3	mixed	71.2
+suite B1-1	pipeline_snapshot_shard0	mixed	152.7
+suite B1-1	pipeline_snapshot_shard1	mixed	66.5
+suite B1-1	pipeline_snapshot_shard2	mixed	49.0
+suite B1-1	pipeline_snapshot_shard3	mixed	35.6
+suite B1-1	pipeline_snapshot_shard4	mixed	30.0
+suite B1-1	pipeline_snapshot_shard5	mixed	125.9
+suite B1-1	pipeline_snapshot_shard6	mixed	82.7
+suite B1-1	pipeline_snapshot_shard7	mixed	129.2
+suite B1-1	notation_tests	mixed	77.9
+suite B1-1	test_batch_analyze_B1	mixed	15.2
+suite B1-1	test_batch_analyze_B2_2	mixed	8.7
+suite B1-1	test_batch_analyze_B3	mixed	9.2
+suite B1-1	test_batch_analyze_B5	mixed	68.9
+suite B1-1	test_batch_analyze_joint_empty_analysis	mixed	14.0
+suite B1-1	test_batch_analyze_reference_writers	mixed	46.4
+suite B1-1	test_batch_analyze_regressions	mixed	13.0
+suite B1-1	test_batch_analyze_span_study	mixed	100.5
+suite B2-1	composing_shard0	mixed	42.0
+suite B2-1	composing_shard1	mixed	30.6
+suite B2-1	composing_shard2	mixed	14.0
+suite B2-1	composing_shard3	mixed	55.2
+suite B2-1	pipeline_snapshot_shard0	mixed	100.7
+suite B2-1	pipeline_snapshot_shard1	mixed	46.0
+suite B2-1	pipeline_snapshot_shard2	mixed	34.6
+suite B2-1	pipeline_snapshot_shard3	mixed	25.1
+suite B2-1	pipeline_snapshot_shard4	mixed	19.8
+suite B2-1	pipeline_snapshot_shard5	mixed	82.5
+suite B2-1	pipeline_snapshot_shard6	mixed	55.3
+suite B2-1	pipeline_snapshot_shard7	mixed	84.5
+suite B2-1	notation_tests	mixed	59.7
+suite B2-1	test_batch_analyze_B1	mixed	12.9
+suite B2-1	test_batch_analyze_B2_2	mixed	7.0
+suite B2-1	test_batch_analyze_B3	mixed	7.9
+suite B2-1	test_batch_analyze_B5	mixed	51.9
+suite B2-1	test_batch_analyze_joint_empty_analysis	mixed	10.7
+suite B2-1	test_batch_analyze_reference_writers	mixed	32.8
+suite B2-1	test_batch_analyze_regressions	mixed	9.9
+suite B2-1	test_batch_analyze_span_study	mixed	68.4
+suite B3	composing_shard0	mixed	26.7
+suite B3	composing_shard1	mixed	48.0
+suite B3	composing_shard2	mixed	10.0
+suite B3	composing_shard3	mixed	51.7
+suite B3	pipeline_snapshot_shard0	mixed	65.3
+suite B3	pipeline_snapshot_shard1	mixed	47.5
+suite B3	pipeline_snapshot_shard2	mixed	47.9
+suite B3	pipeline_snapshot_shard3	mixed	51.3
+suite B3	pipeline_snapshot_shard4	mixed	52.4
+suite B3	pipeline_snapshot_shard5	mixed	122.1
+suite B3	pipeline_snapshot_shard6	mixed	116.7
+suite B3	pipeline_snapshot_shard7	mixed	55.1
+suite B3	notation_tests	mixed	156.3
+suite B3	test_batch_analyze_B1	mixed	14.4
+suite B3	test_batch_analyze_B2_2	mixed	10.6
+suite B3	test_batch_analyze_B3	mixed	8.8
+suite B3	test_batch_analyze_B5	mixed	56.4
+suite B3	test_batch_analyze_joint_empty_analysis	mixed	11.1
+suite B3	test_batch_analyze_reference_writers	mixed	34.7
+suite B3	test_batch_analyze_regressions	mixed	11.2
+suite B3	test_batch_analyze_span_product	mixed	171.1
+suite B3	test_batch_analyze_span_study	mixed	73.4
+suite HEAD	composing_shard0	mixed	51.7
+suite HEAD	composing_shard1	mixed	35.8
+suite HEAD	composing_shard2	mixed	14.1
+suite HEAD	composing_shard3	mixed	69.0
+suite HEAD	pipeline_snapshot_shard0	mixed	141.8
+suite HEAD	pipeline_snapshot_shard1	mixed	57.3
+suite HEAD	pipeline_snapshot_shard2	mixed	40.1
+suite HEAD	pipeline_snapshot_shard3	mixed	27.2
+suite HEAD	pipeline_snapshot_shard4	mixed	25.6
+suite HEAD	pipeline_snapshot_shard5	mixed	125.3
+suite HEAD	pipeline_snapshot_shard6	mixed	84.7
+suite HEAD	pipeline_snapshot_shard7	mixed	125.2
+suite HEAD	notation_tests	mixed	81.2
+suite HEAD	test_batch_analyze_B1	mixed	19.5
+suite HEAD	test_batch_analyze_B2_2	mixed	11.4
+suite HEAD	test_batch_analyze_B3	mixed	12.2
+suite HEAD	test_batch_analyze_B5	mixed	79.5
+suite HEAD	test_batch_analyze_joint_empty_analysis	mixed	15.9
+suite HEAD	test_batch_analyze_reference_writers	mixed	49.7
+suite HEAD	test_batch_analyze_regressions	mixed	16.2
+suite HEAD	test_batch_analyze_span_product	mixed	153.3
+suite HEAD	test_batch_analyze_span_study	mixed	98.1
+suite T-1	composing_shard0	mixed	21.5
+suite T-1	composing_shard1	mixed	47.7
+suite T-1	composing_shard2	mixed	17.2
+suite T-1	composing_shard3	mixed	91.0
+suite T-1	pipeline_snapshot_shard0	mixed	148.9
+suite T-1	pipeline_snapshot_shard1	mixed	65.0
+suite T-1	pipeline_snapshot_shard2	mixed	49.2
+suite T-1	pipeline_snapshot_shard3	mixed	35.4
+suite T-1	pipeline_snapshot_shard4	mixed	29.7
+suite T-1	pipeline_snapshot_shard5	mixed	122.9
+suite T-1	pipeline_snapshot_shard6	mixed	82.1
+suite T-1	pipeline_snapshot_shard7	mixed	126.2
+suite T-1	notation_tests	mixed	77.6
+suite T-1	test_batch_analyze_B1	mixed	15.4
+suite T-1	test_batch_analyze_B2_2	mixed	9.0
+suite T-1	test_batch_analyze_B3	mixed	10.3
+suite T-1	test_batch_analyze_B5	mixed	71.6
+suite T-1	test_batch_analyze_joint_empty_analysis	mixed	14.4
+suite T-1	test_batch_analyze_reference_writers	mixed	46.2
+suite T-1	test_batch_analyze_regressions	mixed	12.8
+suite T-1	test_batch_analyze_span_study	mixed	98.6
+suite T-2	composing_shard0	mixed	19.3
+suite T-2	composing_shard1	mixed	47.3
+suite T-2	composing_shard2	mixed	16.8
+suite T-2	composing_shard3	mixed	89.6
+suite T-2	pipeline_snapshot_shard0	mixed	143.8
+suite T-2	pipeline_snapshot_shard1	mixed	64.3
+suite T-2	pipeline_snapshot_shard2	mixed	48.7
+suite T-2	pipeline_snapshot_shard3	mixed	35.2
+suite T-2	pipeline_snapshot_shard4	mixed	29.4
+suite T-2	pipeline_snapshot_shard5	mixed	121.9
+suite T-2	pipeline_snapshot_shard6	mixed	81.4
+suite T-2	pipeline_snapshot_shard7	mixed	123.7
+suite T-2	notation_tests	mixed	76.4
+suite T-2	test_batch_analyze_B1	mixed	14.6
+suite T-2	test_batch_analyze_B2_2	mixed	9.4
+suite T-2	test_batch_analyze_B3	mixed	10.0
+suite T-2	test_batch_analyze_B5	mixed	69.7
+suite T-2	test_batch_analyze_joint_empty_analysis	mixed	14.2
+suite T-2	test_batch_analyze_reference_writers	mixed	44.9
+suite T-2	test_batch_analyze_regressions	mixed	12.7
+suite T-2	test_batch_analyze_span_study	mixed	99.3
+suite T-3	composing_shard0	mixed	51.2
+suite T-3	composing_shard1	mixed	41.3
+suite T-3	composing_shard2	mixed	18.1
+suite T-3	composing_shard3	mixed	55.0
+suite T-3	pipeline_snapshot_shard0	mixed	99.4
+suite T-3	pipeline_snapshot_shard1	mixed	43.8
+suite T-3	pipeline_snapshot_shard2	mixed	32.7
+suite T-3	pipeline_snapshot_shard3	mixed	24.0
+suite T-3	pipeline_snapshot_shard4	mixed	19.9
+suite T-3	pipeline_snapshot_shard5	mixed	84.3
+suite T-3	pipeline_snapshot_shard6	mixed	56.4
+suite T-3	pipeline_snapshot_shard7	mixed	86.4
+suite T-3	notation_tests	mixed	57.6
+suite T-3	test_batch_analyze_B1	mixed	11.9
+suite T-3	test_batch_analyze_B2_2	mixed	7.8
+suite T-3	test_batch_analyze_B3	mixed	8.1
+suite T-3	test_batch_analyze_B5	mixed	58.3
+suite T-3	test_batch_analyze_joint_empty_analysis	mixed	11.4
+suite T-3	test_batch_analyze_reference_writers	mixed	35.7
+suite T-3	test_batch_analyze_regressions	mixed	12.7
+suite T-3	test_batch_analyze_span_study	mixed	73.1
+act 2 dump 1	legacy dump bwv164.6	whole score	8.4
+act 2 dump 1	legacy dump bwv166.6	whole score	8.3
+act 2 dump 1	legacy dump bwv244.10	whole score	8.3
+act 2 dump 1	legacy dump bwv244.37	whole score	8.4
+act 2 dump 1	legacy dump bwv244.40	whole score	8.4
+act 2 dump 1	legacy dump bwv245.37	whole score	8.6
+act 2 dump 1	legacy dump bwv256	whole score	8.4
+act 2 dump 1	legacy dump bwv263	whole score	8.3
+act 2 dump 1	legacy dump bwv316	whole score	7.6
+act 2 dump 1	legacy dump bwv336	whole score	7.5
+act 2 dump 1	legacy dump bwv382	whole score	7.6
+act 2 dump 1	legacy dump bwv383	whole score	8.0
+act 2 dump 1	legacy dump bwv39.7	whole score	7.7
+act 2 dump 1	legacy dump bwv40.3	whole score	7.7
+act 2 dump 1	legacy dump bwv40.8	whole score	7.8
+act 2 dump 1	legacy dump bwv412	whole score	7.5
+act 2 dump 1	legacy dump bwv46.6	whole score	3.4
+act 2 dump 1	legacy dump bwv7.7	whole score	3.4
+act 2 dump 1	legacy dump bwv80.8	whole score	3.3
+act 2 dump 1	legacy dump bwv84.5	whole score	3.2
+act 2 dump 2	legacy dump bwv164.6	whole score	7.8
+act 2 dump 2	legacy dump bwv166.6	whole score	7.8
+act 2 dump 2	legacy dump bwv244.10	whole score	7.8
+act 2 dump 2	legacy dump bwv244.37	whole score	7.8
+act 2 dump 2	legacy dump bwv244.40	whole score	7.8
+act 2 dump 2	legacy dump bwv245.37	whole score	8.0
+act 2 dump 2	legacy dump bwv256	whole score	7.8
+act 2 dump 2	legacy dump bwv263	whole score	7.7
+act 2 dump 2	legacy dump bwv316	whole score	7.6
+act 2 dump 2	legacy dump bwv336	whole score	7.6
+act 2 dump 2	legacy dump bwv382	whole score	7.7
+act 2 dump 2	legacy dump bwv383	whole score	8.1
+act 2 dump 2	legacy dump bwv39.7	whole score	7.7
+act 2 dump 2	legacy dump bwv40.3	whole score	7.8
+act 2 dump 2	legacy dump bwv40.8	whole score	7.9
+act 2 dump 2	legacy dump bwv412	whole score	7.6
+act 2 dump 2	legacy dump bwv46.6	whole score	3.2
+act 2 dump 2	legacy dump bwv7.7	whole score	3.2
+act 2 dump 2	legacy dump bwv80.8	whole score	3.1
+act 2 dump 2	legacy dump bwv84.5	whole score	3.1
+proof dump B1-1	legacy dump bwv164.6	whole score	3.5
+proof dump B1-1	legacy dump bwv166.6	whole score	3.5
+proof dump B1-1	legacy dump bwv244.10	whole score	3.5
+proof dump B1-1	legacy dump bwv244.37	whole score	3.6
+proof dump B1-1	legacy dump bwv244.40	whole score	3.4
+proof dump B1-1	legacy dump bwv245.37	whole score	3.5
+proof dump B1-1	legacy dump bwv256	whole score	3.4
+proof dump B1-1	legacy dump bwv263	whole score	3.2
+proof dump B1-1	legacy dump bwv316	whole score	3.4
+proof dump B1-1	legacy dump bwv336	whole score	3.2
+proof dump B1-1	legacy dump bwv382	whole score	3.3
+proof dump B1-1	legacy dump bwv383	whole score	3.6
+proof dump B1-1	legacy dump bwv39.7	whole score	3.3
+proof dump B1-1	legacy dump bwv40.3	whole score	3.3
+proof dump B1-1	legacy dump bwv40.8	whole score	3.4
+proof dump B1-1	legacy dump bwv412	whole score	3.2
+proof dump B1-1	legacy dump bwv46.6	whole score	3.2
+proof dump B1-1	legacy dump bwv7.7	whole score	3.3
+proof dump B1-1	legacy dump bwv80.8	whole score	3.2
+proof dump B1-1	legacy dump bwv84.5	whole score	3.1
+proof dump B2-1	legacy dump bwv164.6	whole score	8.3
+proof dump B2-1	legacy dump bwv166.6	whole score	8.2
+proof dump B2-1	legacy dump bwv244.10	whole score	8.3
+proof dump B2-1	legacy dump bwv244.37	whole score	8.3
+proof dump B2-1	legacy dump bwv244.40	whole score	8.3
+proof dump B2-1	legacy dump bwv245.37	whole score	8.5
+proof dump B2-1	legacy dump bwv256	whole score	8.3
+proof dump B2-1	legacy dump bwv263	whole score	8.2
+proof dump B2-1	legacy dump bwv316	whole score	8.0
+proof dump B2-1	legacy dump bwv336	whole score	7.9
+proof dump B2-1	legacy dump bwv382	whole score	8.1
+proof dump B2-1	legacy dump bwv383	whole score	8.5
+proof dump B2-1	legacy dump bwv39.7	whole score	8.1
+proof dump B2-1	legacy dump bwv40.3	whole score	8.1
+proof dump B2-1	legacy dump bwv40.8	whole score	8.3
+proof dump B2-1	legacy dump bwv412	whole score	8.0
+proof dump B2-1	legacy dump bwv46.6	whole score	3.4
+proof dump B2-1	legacy dump bwv7.7	whole score	3.5
+proof dump B2-1	legacy dump bwv80.8	whole score	3.3
+proof dump B2-1	legacy dump bwv84.5	whole score	3.3
+proof dump B3	legacy dump bwv164.6	whole score	11.2
+proof dump B3	legacy dump bwv166.6	whole score	11.1
+proof dump B3	legacy dump bwv244.10	whole score	11.2
+proof dump B3	legacy dump bwv244.37	whole score	11.3
+proof dump B3	legacy dump bwv244.40	whole score	11.2
+proof dump B3	legacy dump bwv245.37	whole score	11.5
+proof dump B3	legacy dump bwv256	whole score	11.3
+proof dump B3	legacy dump bwv263	whole score	11.2
+proof dump B3	legacy dump bwv316	whole score	11.1
+proof dump B3	legacy dump bwv336	whole score	11.1
+proof dump B3	legacy dump bwv382	whole score	11.3
+proof dump B3	legacy dump bwv383	whole score	11.7
+proof dump B3	legacy dump bwv39.7	whole score	11.2
+proof dump B3	legacy dump bwv40.3	whole score	11.2
+proof dump B3	legacy dump bwv40.8	whole score	11.5
+proof dump B3	legacy dump bwv412	whole score	11.1
+proof dump B3	legacy dump bwv46.6	whole score	5.3
+proof dump B3	legacy dump bwv7.7	whole score	5.4
+proof dump B3	legacy dump bwv80.8	whole score	5.3
+proof dump B3	legacy dump bwv84.5	whole score	5.2
+R, first run	dump-fullspine bwv164.6	whole score	3.0
+R, first run	dump-fullspine bwv166.6	whole score	2.9
+R, first run	dump-fullspine bwv244.10	whole score	2.9
+R, first run	dump-fullspine bwv244.37	whole score	2.9
+R, first run	dump-fullspine bwv244.40	whole score	2.8
+R, first run	dump-fullspine bwv245.37	whole score	3.0
+R, first run	dump-fullspine bwv256	whole score	3.2
+R, first run	dump-fullspine bwv263	whole score	2.9
+R, first run	dump-fullspine bwv316	whole score	3.0
+R, first run	dump-fullspine bwv336	whole score	2.8
+R, first run	dump-fullspine bwv382	whole score	2.9
+R, first run	dump-fullspine bwv383	whole score	3.6
+R, first run	dump-fullspine bwv39.7	whole score	3.2
+R, first run	dump-fullspine bwv40.3	whole score	3.0
+R, first run	dump-fullspine bwv40.8	whole score	3.7
+R, first run	dump-fullspine bwv412	whole score	3.8
+R, first run	dump-fullspine bwv46.6	whole score	3.9
+R, first run	dump-fullspine bwv7.7	whole score	3.9
+R, first run	dump-fullspine bwv80.8	whole score	4.1
+R, first run	dump-fullspine bwv84.5	whole score	4.0
+R, first run	decode-keymode bwv164.6	whole score	3.5
+R, first run	decode-keymode bwv166.6	whole score	5.1
+R, first run	decode-keymode bwv244.10	whole score	5.1
+R, first run	decode-keymode bwv244.37	whole score	6.7
+R, first run	decode-keymode bwv244.40	whole score	4.0
+R, first run	decode-keymode bwv245.37	whole score	4.0
+R, first run	decode-keymode bwv256	whole score	3.7
+R, first run	decode-keymode bwv263	whole score	3.5
+R, first run	decode-keymode bwv316	whole score	3.4
+R, first run	decode-keymode bwv336	whole score	3.1
+R, first run	decode-keymode bwv382	whole score	3.0
+R, first run	decode-keymode bwv383	whole score	2.8
+R, first run	decode-keymode bwv39.7	whole score	2.5
+R, first run	decode-keymode bwv40.3	whole score	2.6
+R, first run	decode-keymode bwv40.8	whole score	3.3
+R, first run	decode-keymode bwv412	whole score	3.4
+R, first run	decode-keymode bwv46.6	whole score	3.4
+R, first run	decode-keymode bwv7.7	whole score	3.4
+R, first run	decode-keymode bwv80.8	whole score	3.5
+R, first run	decode-keymode bwv84.5	whole score	3.3
+R, first run	decode-chords bwv164.6	whole score	3.3
+R, first run	decode-chords bwv166.6	whole score	3.4
+R, first run	decode-chords bwv244.10	whole score	3.4
+R, first run	decode-chords bwv244.37	whole score	3.4
+R, first run	decode-chords bwv244.40	whole score	3.3
+R, first run	decode-chords bwv245.37	whole score	3.4
+R, first run	decode-chords bwv256	whole score	3.4
+R, first run	decode-chords bwv263	whole score	3.4
+R, first run	decode-chords bwv316	whole score	3.3
+R, first run	decode-chords bwv336	whole score	3.3
+R, first run	decode-chords bwv382	whole score	3.5
+R, first run	decode-chords bwv383	whole score	3.8
+R, first run	decode-chords bwv39.7	whole score	3.7
+R, first run	decode-chords bwv40.3	whole score	3.5
+R, first run	decode-chords bwv40.8	whole score	3.5
+R, first run	decode-chords bwv412	whole score	3.5
+R, first run	decode-chords bwv46.6	whole score	3.3
+R, first run	decode-chords bwv7.7	whole score	3.1
+R, first run	decode-chords bwv80.8	whole score	3.4
+R, first run	decode-chords bwv84.5	whole score	3.4
+R, first run	reachback-ab bwv164.6	whole score	3.8
+R, first run	reachback-ab bwv166.6	whole score	3.6
+R, first run	reachback-ab bwv244.10	whole score	3.7
+R, first run	reachback-ab bwv244.37	whole score	3.9
+R, first run	reachback-ab bwv244.40	whole score	4.0
+R, first run	reachback-ab bwv245.37	whole score	4.1
+R, first run	reachback-ab bwv256	whole score	4.1
+R, first run	reachback-ab bwv263	whole score	4.2
+R, first run	reachback-ab bwv316	whole score	3.9
+R, first run	reachback-ab bwv336	whole score	3.7
+R, first run	reachback-ab bwv382	whole score	4.3
+R, first run	reachback-ab bwv383	whole score	5.7
+R, first run	reachback-ab bwv39.7	whole score	4.0
+R, first run	reachback-ab bwv40.3	whole score	3.9
+R, first run	reachback-ab bwv40.8	whole score	4.9
+R, first run	reachback-ab bwv412	whole score	4.3
+R, first run	reachback-ab bwv46.6	whole score	4.2
+R, first run	reachback-ab bwv7.7	whole score	4.8
+R, first run	reachback-ab bwv80.8	whole score	4.4
+R, first run	reachback-ab bwv84.5	whole score	4.1
+R, first run	diagnose-measures bwv164.6	whole score	3.8
+R, first run	diagnose-measures bwv166.6	whole score	3.5
+R, first run	diagnose-measures bwv244.10	whole score	3.1
+R, first run	diagnose-measures bwv244.37	whole score	3.2
+R, first run	diagnose-measures bwv244.40	whole score	3.0
+R, first run	diagnose-measures bwv245.37	whole score	3.1
+R, first run	diagnose-measures bwv256	whole score	2.9
+R, first run	diagnose-measures bwv263	whole score	2.8
+R, first run	diagnose-measures bwv316	whole score	2.8
+R, first run	diagnose-measures bwv336	whole score	3.1
+R, first run	diagnose-measures bwv382	whole score	2.9
+R, first run	diagnose-measures bwv383	whole score	3.4
+R, first run	diagnose-measures bwv39.7	whole score	2.8
+R, first run	diagnose-measures bwv40.3	whole score	2.9
+R, first run	diagnose-measures bwv40.8	whole score	3.0
+R, first run	diagnose-measures bwv412	whole score	2.8
+R, first run	diagnose-measures bwv46.6	whole score	2.9
+R, first run	diagnose-measures bwv7.7	whole score	2.9
+R, first run	diagnose-measures bwv80.8	whole score	2.9
+R, first run	diagnose-measures bwv84.5	whole score	2.8
+R, first run	dump-key-candidates bwv164.6	whole score	3.5
+R, first run	dump-key-candidates bwv166.6	whole score	3.6
+R, first run	dump-key-candidates bwv244.10	whole score	3.6
+R, first run	dump-key-candidates bwv244.37	whole score	3.8
+R, first run	dump-key-candidates bwv244.40	whole score	3.0
+R, first run	dump-key-candidates bwv245.37	whole score	3.3
+R, first run	dump-key-candidates bwv256	whole score	3.3
+R, first run	dump-key-candidates bwv263	whole score	2.9
+R, first run	dump-key-candidates bwv316	whole score	3.1
+R, first run	dump-key-candidates bwv336	whole score	2.8
+R, first run	dump-key-candidates bwv382	whole score	3.1
+R, first run	dump-key-candidates bwv383	whole score	3.7
+R, first run	dump-key-candidates bwv39.7	whole score	3.1
+R, first run	dump-key-candidates bwv40.3	whole score	3.1
+R, first run	dump-key-candidates bwv40.8	whole score	3.4
+R, first run	dump-key-candidates bwv412	whole score	3.7
+R, first run	dump-key-candidates bwv46.6	whole score	4.1
+R, first run	dump-key-candidates bwv7.7	whole score	4.3
+R, first run	dump-key-candidates bwv80.8	whole score	3.8
+R, first run	dump-key-candidates bwv84.5	whole score	2.9
+R, first run	dump-region-keymargin bwv164.6	whole score	2.7
+R, first run	dump-region-keymargin bwv166.6	whole score	2.6
+R, first run	dump-region-keymargin bwv244.10	whole score	2.8
+R, first run	dump-region-keymargin bwv244.37	whole score	3.0
+R, first run	dump-region-keymargin bwv244.40	whole score	3.0
+R, first run	dump-region-keymargin bwv245.37	whole score	3.1
+R, first run	dump-region-keymargin bwv256	whole score	2.9
+R, first run	dump-region-keymargin bwv263	whole score	2.9
+R, first run	dump-region-keymargin bwv316	whole score	3.0
+R, first run	dump-region-keymargin bwv336	whole score	2.6
+R, first run	dump-region-keymargin bwv382	whole score	2.8
+R, first run	dump-region-keymargin bwv383	whole score	3.2
+R, first run	dump-region-keymargin bwv39.7	whole score	2.9
+R, first run	dump-region-keymargin bwv40.3	whole score	2.8
+R, first run	dump-region-keymargin bwv40.8	whole score	3.0
+R, first run	dump-region-keymargin bwv412	whole score	2.9
+R, first run	dump-region-keymargin bwv46.6	whole score	2.9
+R, first run	dump-region-keymargin bwv7.7	whole score	3.1
+R, first run	dump-region-keymargin bwv80.8	whole score	2.7
+R, first run	dump-region-keymargin bwv84.5	whole score	3.2
+R, first run	dump-vl bwv164.6	whole score	2.6
+R, first run	dump-vl bwv166.6	whole score	2.9
+R, first run	dump-vl bwv244.10	whole score	2.5
+R, first run	dump-vl bwv244.37	whole score	2.5
+R, first run	dump-vl bwv244.40	whole score	2.9
+R, first run	dump-vl bwv245.37	whole score	2.6
+R, first run	dump-vl bwv256	whole score	2.7
+R, first run	dump-vl bwv263	whole score	2.9
+R, first run	dump-vl bwv316	whole score	2.6
+R, first run	dump-vl bwv336	whole score	2.6
+R, first run	dump-vl bwv382	whole score	2.5
+R, first run	dump-vl bwv383	whole score	2.7
+R, first run	dump-vl bwv39.7	whole score	2.5
+R, first run	dump-vl bwv40.3	whole score	2.6
+R, first run	dump-vl bwv40.8	whole score	2.6
+R, first run	dump-vl bwv412	whole score	2.4
+R, first run	dump-vl bwv46.6	whole score	2.5
+R, first run	dump-vl bwv7.7	whole score	2.4
+R, first run	dump-vl bwv80.8	whole score	2.4
+R, first run	dump-vl bwv84.5	whole score	2.4
+R, first run	dump-fanout bwv164.6	whole score	2.7
+R, first run	dump-fanout bwv166.6	whole score	2.6
+R, first run	dump-fanout bwv244.10	whole score	2.8
+R, first run	dump-fanout bwv244.37	whole score	2.7
+R, first run	dump-fanout bwv244.40	whole score	2.8
+R, first run	dump-fanout bwv245.37	whole score	2.9
+R, first run	dump-fanout bwv256	whole score	3.3
+R, first run	dump-fanout bwv263	whole score	3.2
+R, first run	dump-fanout bwv316	whole score	2.9
+R, first run	dump-fanout bwv336	whole score	2.6
+R, first run	dump-fanout bwv382	whole score	2.8
+R, first run	dump-fanout bwv383	whole score	3.2
+R, first run	dump-fanout bwv39.7	whole score	3.1
+R, first run	dump-fanout bwv40.3	whole score	2.9
+R, first run	dump-fanout bwv40.8	whole score	3.2
+R, first run	dump-fanout bwv412	whole score	2.6
+R, first run	dump-fanout bwv46.6	whole score	2.9
+R, first run	dump-fanout bwv7.7	whole score	2.7
+R, first run	dump-fanout bwv80.8	whole score	2.6
+R, first run	dump-fanout bwv84.5	whole score	2.8
+R, first run	dump-joint-probe bwv164.6	whole score	3.0
+R, first run	dump-joint-probe bwv166.6	whole score	2.9
+R, first run	dump-joint-probe bwv244.10	whole score	3.1
+R, first run	dump-joint-probe bwv244.37	whole score	3.3
+R, first run	dump-joint-probe bwv244.40	whole score	3.5
+R, first run	dump-joint-probe bwv245.37	whole score	3.6
+R, first run	dump-joint-probe bwv256	whole score	3.2
+R, first run	dump-joint-probe bwv263	whole score	3.2
+R, first run	dump-joint-probe bwv316	whole score	3.3
+R, first run	dump-joint-probe bwv336	whole score	3.0
+R, first run	dump-joint-probe bwv382	whole score	3.8
+R, first run	dump-joint-probe bwv383	whole score	5.0
+R, first run	dump-joint-probe bwv39.7	whole score	3.4
+R, first run	dump-joint-probe bwv40.3	whole score	3.8
+R, first run	dump-joint-probe bwv40.8	whole score	4.2
+R, first run	dump-joint-probe bwv412	whole score	3.8
+R, first run	dump-joint-probe bwv46.6	whole score	3.9
+R, first run	dump-joint-probe bwv7.7	whole score	3.6
+R, first run	dump-joint-probe bwv80.8	whole score	3.8
+R, first run	dump-joint-probe bwv84.5	whole score	3.1
+R, second run	dump-fullspine bwv164.6	whole score	2.9
+R, second run	dump-fullspine bwv166.6	whole score	3.1
+R, second run	dump-fullspine bwv244.10	whole score	3.0
+R, second run	dump-fullspine bwv244.37	whole score	3.2
+R, second run	dump-fullspine bwv244.40	whole score	3.1
+R, second run	dump-fullspine bwv245.37	whole score	3.3
+R, second run	dump-fullspine bwv256	whole score	3.2
+R, second run	dump-fullspine bwv263	whole score	3.2
+R, second run	dump-fullspine bwv316	whole score	3.2
+R, second run	dump-fullspine bwv336	whole score	2.8
+R, second run	dump-fullspine bwv382	whole score	3.0
+R, second run	dump-fullspine bwv383	whole score	3.2
+R, second run	dump-fullspine bwv39.7	whole score	3.0
+R, second run	dump-fullspine bwv40.3	whole score	2.8
+R, second run	dump-fullspine bwv40.8	whole score	3.1
+R, second run	dump-fullspine bwv412	whole score	2.8
+R, second run	dump-fullspine bwv46.6	whole score	2.9
+R, second run	dump-fullspine bwv7.7	whole score	2.9
+R, second run	dump-fullspine bwv80.8	whole score	2.6
+R, second run	dump-fullspine bwv84.5	whole score	2.7
+R, second run	decode-keymode bwv164.6	whole score	2.6
+R, second run	decode-keymode bwv166.6	whole score	2.5
+R, second run	decode-keymode bwv244.10	whole score	2.5
+R, second run	decode-keymode bwv244.37	whole score	2.6
+R, second run	decode-keymode bwv244.40	whole score	2.5
+R, second run	decode-keymode bwv245.37	whole score	2.8
+R, second run	decode-keymode bwv256	whole score	2.5
+R, second run	decode-keymode bwv263	whole score	2.6
+R, second run	decode-keymode bwv316	whole score	2.7
+R, second run	decode-keymode bwv336	whole score	2.5
+R, second run	decode-keymode bwv382	whole score	2.5
+R, second run	decode-keymode bwv383	whole score	2.7
+R, second run	decode-keymode bwv39.7	whole score	2.5
+R, second run	decode-keymode bwv40.3	whole score	2.6
+R, second run	decode-keymode bwv40.8	whole score	2.8
+R, second run	decode-keymode bwv412	whole score	2.7
+R, second run	decode-keymode bwv46.6	whole score	2.5
+R, second run	decode-keymode bwv7.7	whole score	2.6
+R, second run	decode-keymode bwv80.8	whole score	2.6
+R, second run	decode-keymode bwv84.5	whole score	2.7
+R, second run	decode-chords bwv164.6	whole score	3.2
+R, second run	decode-chords bwv166.6	whole score	3.4
+R, second run	decode-chords bwv244.10	whole score	3.4
+R, second run	decode-chords bwv244.37	whole score	3.5
+R, second run	decode-chords bwv244.40	whole score	3.5
+R, second run	decode-chords bwv245.37	whole score	3.0
+R, second run	decode-chords bwv256	whole score	2.8
+R, second run	decode-chords bwv263	whole score	2.6
+R, second run	decode-chords bwv316	whole score	2.5
+R, second run	decode-chords bwv336	whole score	2.5
+R, second run	decode-chords bwv382	whole score	2.5
+R, second run	decode-chords bwv383	whole score	2.7
+R, second run	decode-chords bwv39.7	whole score	2.6
+R, second run	decode-chords bwv40.3	whole score	2.5
+R, second run	decode-chords bwv40.8	whole score	2.5
+R, second run	decode-chords bwv412	whole score	2.5
+R, second run	decode-chords bwv46.6	whole score	3.0
+R, second run	decode-chords bwv7.7	whole score	3.4
+R, second run	decode-chords bwv80.8	whole score	3.7
+R, second run	decode-chords bwv84.5	whole score	3.4
+R, second run	reachback-ab bwv164.6	whole score	3.9
+R, second run	reachback-ab bwv166.6	whole score	3.6
+R, second run	reachback-ab bwv244.10	whole score	3.8
+R, second run	reachback-ab bwv244.37	whole score	4.1
+R, second run	reachback-ab bwv244.40	whole score	4.2
+R, second run	reachback-ab bwv245.37	whole score	3.9
+R, second run	reachback-ab bwv256	whole score	3.9
+R, second run	reachback-ab bwv263	whole score	3.8
+R, second run	reachback-ab bwv316	whole score	3.6
+R, second run	reachback-ab bwv336	whole score	3.9
+R, second run	reachback-ab bwv382	whole score	4.5
+R, second run	reachback-ab bwv383	whole score	5.8
+R, second run	reachback-ab bwv39.7	whole score	3.7
+R, second run	reachback-ab bwv40.3	whole score	3.7
+R, second run	reachback-ab bwv40.8	whole score	4.6
+R, second run	reachback-ab bwv412	whole score	4.3
+R, second run	reachback-ab bwv46.6	whole score	4.3
+R, second run	reachback-ab bwv7.7	whole score	4.0
+R, second run	reachback-ab bwv80.8	whole score	3.5
+R, second run	reachback-ab bwv84.5	whole score	3.7
+R, second run	diagnose-measures bwv164.6	whole score	3.7
+R, second run	diagnose-measures bwv166.6	whole score	3.5
+R, second run	diagnose-measures bwv244.10	whole score	3.4
+R, second run	diagnose-measures bwv244.37	whole score	3.3
+R, second run	diagnose-measures bwv244.40	whole score	3.7
+R, second run	diagnose-measures bwv245.37	whole score	3.6
+R, second run	diagnose-measures bwv256	whole score	3.5
+R, second run	diagnose-measures bwv263	whole score	3.4
+R, second run	diagnose-measures bwv316	whole score	3.5
+R, second run	diagnose-measures bwv336	whole score	3.4
+R, second run	diagnose-measures bwv382	whole score	3.3
+R, second run	diagnose-measures bwv383	whole score	3.9
+R, second run	diagnose-measures bwv39.7	whole score	3.3
+R, second run	diagnose-measures bwv40.3	whole score	3.6
+R, second run	diagnose-measures bwv40.8	whole score	4.0
+R, second run	diagnose-measures bwv412	whole score	3.8
+R, second run	diagnose-measures bwv46.6	whole score	4.0
+R, second run	diagnose-measures bwv7.7	whole score	4.0
+R, second run	diagnose-measures bwv80.8	whole score	3.9
+R, second run	diagnose-measures bwv84.5	whole score	3.0
+R, second run	dump-key-candidates bwv164.6	whole score	4.0
+R, second run	dump-key-candidates bwv166.6	whole score	3.0
+R, second run	dump-key-candidates bwv244.10	whole score	3.0
+R, second run	dump-key-candidates bwv244.37	whole score	2.9
+R, second run	dump-key-candidates bwv244.40	whole score	3.2
+R, second run	dump-key-candidates bwv245.37	whole score	3.5
+R, second run	dump-key-candidates bwv256	whole score	3.0
+R, second run	dump-key-candidates bwv263	whole score	2.9
+R, second run	dump-key-candidates bwv316	whole score	3.2
+R, second run	dump-key-candidates bwv336	whole score	2.8
+R, second run	dump-key-candidates bwv382	whole score	3.1
+R, second run	dump-key-candidates bwv383	whole score	3.9
+R, second run	dump-key-candidates bwv39.7	whole score	3.2
+R, second run	dump-key-candidates bwv40.3	whole score	3.4
+R, second run	dump-key-candidates bwv40.8	whole score	4.3
+R, second run	dump-key-candidates bwv412	whole score	4.0
+R, second run	dump-key-candidates bwv46.6	whole score	4.1
+R, second run	dump-key-candidates bwv7.7	whole score	4.2
+R, second run	dump-key-candidates bwv80.8	whole score	3.7
+R, second run	dump-key-candidates bwv84.5	whole score	3.7
+R, second run	dump-region-keymargin bwv164.6	whole score	3.4
+R, second run	dump-region-keymargin bwv166.6	whole score	3.0
+R, second run	dump-region-keymargin bwv244.10	whole score	3.3
+R, second run	dump-region-keymargin bwv244.37	whole score	3.6
+R, second run	dump-region-keymargin bwv244.40	whole score	3.6
+R, second run	dump-region-keymargin bwv245.37	whole score	3.7
+R, second run	dump-region-keymargin bwv256	whole score	3.8
+R, second run	dump-region-keymargin bwv263	whole score	3.6
+R, second run	dump-region-keymargin bwv316	whole score	3.8
+R, second run	dump-region-keymargin bwv336	whole score	3.4
+R, second run	dump-region-keymargin bwv382	whole score	3.7
+R, second run	dump-region-keymargin bwv383	whole score	4.0
+R, second run	dump-region-keymargin bwv39.7	whole score	3.6
+R, second run	dump-region-keymargin bwv40.3	whole score	3.5
+R, second run	dump-region-keymargin bwv40.8	whole score	3.8
+R, second run	dump-region-keymargin bwv412	whole score	3.4
+R, second run	dump-region-keymargin bwv46.6	whole score	3.4
+R, second run	dump-region-keymargin bwv7.7	whole score	3.6
+R, second run	dump-region-keymargin bwv80.8	whole score	3.4
+R, second run	dump-region-keymargin bwv84.5	whole score	3.4
+R, second run	dump-vl bwv164.6	whole score	3.3
+R, second run	dump-vl bwv166.6	whole score	3.6
+R, second run	dump-vl bwv244.10	whole score	3.4
+R, second run	dump-vl bwv244.37	whole score	3.4
+R, second run	dump-vl bwv244.40	whole score	3.4
+R, second run	dump-vl bwv245.37	whole score	3.8
+R, second run	dump-vl bwv256	whole score	3.5
+R, second run	dump-vl bwv263	whole score	3.5
+R, second run	dump-vl bwv316	whole score	3.4
+R, second run	dump-vl bwv336	whole score	3.4
+R, second run	dump-vl bwv382	whole score	3.5
+R, second run	dump-vl bwv383	whole score	3.6
+R, second run	dump-vl bwv39.7	whole score	3.4
+R, second run	dump-vl bwv40.3	whole score	3.3
+R, second run	dump-vl bwv40.8	whole score	3.5
+R, second run	dump-vl bwv412	whole score	3.4
+R, second run	dump-vl bwv46.6	whole score	3.6
+R, second run	dump-vl bwv7.7	whole score	3.4
+R, second run	dump-vl bwv80.8	whole score	3.6
+R, second run	dump-vl bwv84.5	whole score	3.4
+R, second run	dump-fanout bwv164.6	whole score	3.6
+R, second run	dump-fanout bwv166.6	whole score	3.5
+R, second run	dump-fanout bwv244.10	whole score	3.6
+R, second run	dump-fanout bwv244.37	whole score	3.7
+R, second run	dump-fanout bwv244.40	whole score	3.8
+R, second run	dump-fanout bwv245.37	whole score	4.0
+R, second run	dump-fanout bwv256	whole score	3.5
+R, second run	dump-fanout bwv263	whole score	3.6
+R, second run	dump-fanout bwv316	whole score	3.6
+R, second run	dump-fanout bwv336	whole score	3.6
+R, second run	dump-fanout bwv382	whole score	3.5
+R, second run	dump-fanout bwv383	whole score	4.0
+R, second run	dump-fanout bwv39.7	whole score	3.9
+R, second run	dump-fanout bwv40.3	whole score	3.8
+R, second run	dump-fanout bwv40.8	whole score	3.6
+R, second run	dump-fanout bwv412	whole score	3.4
+R, second run	dump-fanout bwv46.6	whole score	3.5
+R, second run	dump-fanout bwv7.7	whole score	3.4
+R, second run	dump-fanout bwv80.8	whole score	3.5
+R, second run	dump-fanout bwv84.5	whole score	3.9
+R, second run	dump-joint-probe bwv164.6	whole score	4.0
+R, second run	dump-joint-probe bwv166.6	whole score	5.0
+R, second run	dump-joint-probe bwv244.10	whole score	7.7
+R, second run	dump-joint-probe bwv244.37	whole score	5.8
+R, second run	dump-joint-probe bwv244.40	whole score	6.9
+R, second run	dump-joint-probe bwv245.37	whole score	9.7
+R, second run	dump-joint-probe bwv256	whole score	5.5
+R, second run	dump-joint-probe bwv263	whole score	4.5
+R, second run	dump-joint-probe bwv316	whole score	4.1
+R, second run	dump-joint-probe bwv336	whole score	4.3
+R, second run	dump-joint-probe bwv382	whole score	4.7
+R, second run	dump-joint-probe bwv383	whole score	6.2
+R, second run	dump-joint-probe bwv39.7	whole score	4.5
+R, second run	dump-joint-probe bwv40.3	whole score	4.5
+R, second run	dump-joint-probe bwv40.8	whole score	4.9
+R, second run	dump-joint-probe bwv412	whole score	4.8
+R, second run	dump-joint-probe bwv46.6	whole score	4.7
+R, second run	dump-joint-probe bwv7.7	whole score	4.3
+R, second run	dump-joint-probe bwv80.8	whole score	4.9
+R, second run	dump-joint-probe bwv84.5	whole score	3.8
+act 5, 28b050e76d	diagnose-measures bwv164.6	whole score	4.7
+act 5, 28b050e76d	diagnose-measures bwv166.6	whole score	4.7
+act 5, 28b050e76d	diagnose-measures bwv244.10	whole score	4.7
+act 5, 28b050e76d	diagnose-measures bwv244.37	whole score	4.8
+act 5, 28b050e76d	diagnose-measures bwv244.40	whole score	3.3
+act 5, 28b050e76d	diagnose-measures bwv245.37	whole score	3.4
+act 5, 28b050e76d	diagnose-measures bwv256	whole score	3.3
+act 5, 28b050e76d	diagnose-measures bwv263	whole score	3.1
+act 5, 28b050e76d	diagnose-measures bwv316	whole score	3.3
+act 5, 28b050e76d	diagnose-measures bwv336	whole score	3.1
+act 5, 28b050e76d	diagnose-measures bwv382	whole score	3.2
+act 5, 28b050e76d	diagnose-measures bwv383	whole score	3.6
+act 5, 28b050e76d	diagnose-measures bwv39.7	whole score	3.3
+act 5, 28b050e76d	diagnose-measures bwv40.3	whole score	3.3
+act 5, 28b050e76d	diagnose-measures bwv40.8	whole score	3.5
+act 5, 28b050e76d	diagnose-measures bwv412	whole score	3.2
+act 5, 28b050e76d	diagnose-measures bwv46.6	whole score	3.2
+act 5, 28b050e76d	diagnose-measures bwv7.7	whole score	3.4
+act 5, 28b050e76d	diagnose-measures bwv80.8	whole score	3.2
+act 5, 28b050e76d	diagnose-measures bwv84.5	whole score	3.1
+act 5, 28b050e76d	dump-key-candidates bwv164.6	whole score	3.4
+act 5, 28b050e76d	dump-key-candidates bwv166.6	whole score	3.5
+act 5, 28b050e76d	dump-key-candidates bwv244.10	whole score	3.6
+act 5, 28b050e76d	dump-key-candidates bwv244.37	whole score	3.6
+act 5, 28b050e76d	dump-key-candidates bwv244.40	whole score	3.4
+act 5, 28b050e76d	dump-key-candidates bwv245.37	whole score	3.7
+act 5, 28b050e76d	dump-key-candidates bwv256	whole score	3.4
+act 5, 28b050e76d	dump-key-candidates bwv263	whole score	3.2
+act 5, 28b050e76d	dump-key-candidates bwv316	whole score	3.3
+act 5, 28b050e76d	dump-key-candidates bwv336	whole score	3.3
+act 5, 28b050e76d	dump-key-candidates bwv382	whole score	3.4
+act 5, 28b050e76d	dump-key-candidates bwv383	whole score	4.0
+act 5, 28b050e76d	dump-key-candidates bwv39.7	whole score	3.4
+act 5, 28b050e76d	dump-key-candidates bwv40.3	whole score	3.4
+act 5, 28b050e76d	dump-key-candidates bwv40.8	whole score	3.7
+act 5, 28b050e76d	dump-key-candidates bwv412	whole score	3.1
+act 5, 28b050e76d	dump-key-candidates bwv46.6	whole score	3.2
+act 5, 28b050e76d	dump-key-candidates bwv7.7	whole score	3.6
+act 5, 28b050e76d	dump-key-candidates bwv80.8	whole score	3.2
+act 5, 28b050e76d	dump-key-candidates bwv84.5	whole score	3.1
+act 5, bc2f85900b	diagnose-measures bwv164.6	whole score	5.2
+act 5, bc2f85900b	diagnose-measures bwv166.6	whole score	4.9
+act 5, bc2f85900b	diagnose-measures bwv244.10	whole score	5.2
+act 5, bc2f85900b	diagnose-measures bwv244.37	whole score	4.9
+act 5, bc2f85900b	diagnose-measures bwv244.40	whole score	3.3
+act 5, bc2f85900b	diagnose-measures bwv245.37	whole score	3.4
+act 5, bc2f85900b	diagnose-measures bwv256	whole score	3.2
+act 5, bc2f85900b	diagnose-measures bwv263	whole score	3.2
+act 5, bc2f85900b	diagnose-measures bwv316	whole score	3.3
+act 5, bc2f85900b	diagnose-measures bwv336	whole score	3.2
+act 5, bc2f85900b	diagnose-measures bwv382	whole score	3.3
+act 5, bc2f85900b	diagnose-measures bwv383	whole score	3.7
+act 5, bc2f85900b	diagnose-measures bwv39.7	whole score	3.4
+act 5, bc2f85900b	diagnose-measures bwv40.3	whole score	3.4
+act 5, bc2f85900b	diagnose-measures bwv40.8	whole score	3.6
+act 5, bc2f85900b	diagnose-measures bwv412	whole score	3.3
+act 5, bc2f85900b	diagnose-measures bwv46.6	whole score	3.3
+act 5, bc2f85900b	diagnose-measures bwv7.7	whole score	3.4
+act 5, bc2f85900b	diagnose-measures bwv80.8	whole score	3.3
+act 5, bc2f85900b	diagnose-measures bwv84.5	whole score	3.2
+act 5, bc2f85900b	dump-key-candidates bwv164.6	whole score	3.3
+act 5, bc2f85900b	dump-key-candidates bwv166.6	whole score	3.3
+act 5, bc2f85900b	dump-key-candidates bwv244.10	whole score	3.4
+act 5, bc2f85900b	dump-key-candidates bwv244.37	whole score	3.4
+act 5, bc2f85900b	dump-key-candidates bwv244.40	whole score	3.4
+act 5, bc2f85900b	dump-key-candidates bwv245.37	whole score	3.7
+act 5, bc2f85900b	dump-key-candidates bwv256	whole score	3.4
+act 5, bc2f85900b	dump-key-candidates bwv263	whole score	3.2
+act 5, bc2f85900b	dump-key-candidates bwv316	whole score	3.3
+act 5, bc2f85900b	dump-key-candidates bwv336	whole score	3.2
+act 5, bc2f85900b	dump-key-candidates bwv382	whole score	3.4
+act 5, bc2f85900b	dump-key-candidates bwv383	whole score	4.1
+act 5, bc2f85900b	dump-key-candidates bwv39.7	whole score	3.5
+act 5, bc2f85900b	dump-key-candidates bwv40.3	whole score	3.5
+act 5, bc2f85900b	dump-key-candidates bwv40.8	whole score	3.9
+act 5, bc2f85900b	dump-key-candidates bwv412	whole score	3.3
+act 5, bc2f85900b	dump-key-candidates bwv46.6	whole score	3.3
+act 5, bc2f85900b	dump-key-candidates bwv7.7	whole score	3.5
+act 5, bc2f85900b	dump-key-candidates bwv80.8	whole score	3.1
+act 5, bc2f85900b	dump-key-candidates bwv84.5	whole score	3.1
+act 5, control	dump-fullspine bwv164.6	whole score	4.1
+act 5, control	dump-fullspine bwv166.6	whole score	3.6
+act 5, control	dump-fullspine bwv244.10	whole score	4.1
+act 5, control	dump-fullspine bwv244.37	whole score	3.7
+act 5, control	dump-fullspine bwv244.40	whole score	3.8
+act 5, control	dump-fullspine bwv245.37	whole score	3.9
+act 5, control	dump-fullspine bwv256	whole score	3.7
+act 5, control	dump-fullspine bwv263	whole score	3.6
+act 5, control	dump-fullspine bwv316	whole score	2.7
+act 5, control	dump-fullspine bwv336	whole score	2.5
+act 5, control	dump-fullspine bwv382	whole score	2.7
+act 5, control	dump-fullspine bwv383	whole score	3.1
+act 5, control	dump-fullspine bwv39.7	whole score	2.6
+act 5, control	dump-fullspine bwv40.3	whole score	2.7
+act 5, control	dump-fullspine bwv40.8	whole score	2.9
+act 5, control	dump-fullspine bwv412	whole score	2.7
+act 5, control	dump-fullspine bwv46.6	whole score	2.7
+act 5, control	dump-fullspine bwv7.7	whole score	2.8
+act 5, control	dump-fullspine bwv80.8	whole score	2.6
+act 5, control	dump-fullspine bwv84.5	whole score	2.5
+act 5, control	decode-keymode bwv164.6	whole score	2.4
+act 5, control	decode-keymode bwv166.6	whole score	2.4
+act 5, control	decode-keymode bwv244.10	whole score	2.3
+act 5, control	decode-keymode bwv244.37	whole score	2.4
+act 5, control	decode-keymode bwv244.40	whole score	2.4
+act 5, control	decode-keymode bwv245.37	whole score	2.4
+act 5, control	decode-keymode bwv256	whole score	2.4
+act 5, control	decode-keymode bwv263	whole score	2.4
+act 5, control	decode-keymode bwv316	whole score	2.4
+act 5, control	decode-keymode bwv336	whole score	2.4
+act 5, control	decode-keymode bwv382	whole score	2.5
+act 5, control	decode-keymode bwv383	whole score	2.6
+act 5, control	decode-keymode bwv39.7	whole score	2.5
+act 5, control	decode-keymode bwv40.3	whole score	2.5
+act 5, control	decode-keymode bwv40.8	whole score	2.6
+act 5, control	decode-keymode bwv412	whole score	2.6
+act 5, control	decode-keymode bwv46.6	whole score	2.5
+act 5, control	decode-keymode bwv7.7	whole score	2.4
+act 5, control	decode-keymode bwv80.8	whole score	2.4
+act 5, control	decode-keymode bwv84.5	whole score	2.4
+act 5, control	decode-chords bwv164.6	whole score	2.5
+act 5, control	decode-chords bwv166.6	whole score	2.4
+act 5, control	decode-chords bwv244.10	whole score	2.5
+act 5, control	decode-chords bwv244.37	whole score	2.4
+act 5, control	decode-chords bwv244.40	whole score	2.4
+act 5, control	decode-chords bwv245.37	whole score	2.5
+act 5, control	decode-chords bwv256	whole score	2.4
+act 5, control	decode-chords bwv263	whole score	2.4
+act 5, control	decode-chords bwv316	whole score	2.4
+act 5, control	decode-chords bwv336	whole score	2.4
+act 5, control	decode-chords bwv382	whole score	2.5
+act 5, control	decode-chords bwv383	whole score	2.6
+act 5, control	decode-chords bwv39.7	whole score	2.5
+act 5, control	decode-chords bwv40.3	whole score	2.5
+act 5, control	decode-chords bwv40.8	whole score	2.6
+act 5, control	decode-chords bwv412	whole score	2.5
+act 5, control	decode-chords bwv46.6	whole score	2.5
+act 5, control	decode-chords bwv7.7	whole score	2.5
+act 5, control	decode-chords bwv80.8	whole score	2.5
+act 5, control	decode-chords bwv84.5	whole score	2.4
+act 5, control	reachback-ab bwv164.6	whole score	2.8
+act 5, control	reachback-ab bwv166.6	whole score	2.6
+act 5, control	reachback-ab bwv244.10	whole score	3.0
+act 5, control	reachback-ab bwv244.37	whole score	3.1
+act 5, control	reachback-ab bwv244.40	whole score	3.2
+act 5, control	reachback-ab bwv245.37	whole score	3.1
+act 5, control	reachback-ab bwv256	whole score	3.0
+act 5, control	reachback-ab bwv263	whole score	2.9
+act 5, control	reachback-ab bwv316	whole score	3.0
+act 5, control	reachback-ab bwv336	whole score	2.8
+act 5, control	reachback-ab bwv382	whole score	3.2
+act 5, control	reachback-ab bwv383	whole score	4.4
+act 5, control	reachback-ab bwv39.7	whole score	2.9
+act 5, control	reachback-ab bwv40.3	whole score	2.9
+act 5, control	reachback-ab bwv40.8	whole score	3.6
+act 5, control	reachback-ab bwv412	whole score	3.1
+act 5, control	reachback-ab bwv46.6	whole score	3.1
+act 5, control	reachback-ab bwv7.7	whole score	3.3
+act 5, control	reachback-ab bwv80.8	whole score	2.9
+act 5, control	reachback-ab bwv84.5	whole score	2.6
+act 5, control	diagnose-measures bwv164.6	whole score	2.6
+act 5, control	diagnose-measures bwv166.6	whole score	2.6
+act 5, control	diagnose-measures bwv244.10	whole score	2.5
+act 5, control	diagnose-measures bwv244.37	whole score	2.6
+act 5, control	diagnose-measures bwv244.40	whole score	2.6
+act 5, control	diagnose-measures bwv245.37	whole score	2.8
+act 5, control	diagnose-measures bwv256	whole score	2.6
+act 5, control	diagnose-measures bwv263	whole score	2.5
+act 5, control	diagnose-measures bwv316	whole score	2.7
+act 5, control	diagnose-measures bwv336	whole score	2.5
+act 5, control	diagnose-measures bwv382	whole score	2.7
+act 5, control	diagnose-measures bwv383	whole score	3.0
+act 5, control	diagnose-measures bwv39.7	whole score	2.7
+act 5, control	diagnose-measures bwv40.3	whole score	2.7
+act 5, control	diagnose-measures bwv40.8	whole score	2.8
+act 5, control	diagnose-measures bwv412	whole score	2.6
+act 5, control	diagnose-measures bwv46.6	whole score	2.7
+act 5, control	diagnose-measures bwv7.7	whole score	2.7
+act 5, control	diagnose-measures bwv80.8	whole score	2.6
+act 5, control	diagnose-measures bwv84.5	whole score	2.6
+act 5, control	dump-key-candidates bwv164.6	whole score	2.8
+act 5, control	dump-key-candidates bwv166.6	whole score	2.7
+act 5, control	dump-key-candidates bwv244.10	whole score	2.8
+act 5, control	dump-key-candidates bwv244.37	whole score	2.9
+act 5, control	dump-key-candidates bwv244.40	whole score	2.8
+act 5, control	dump-key-candidates bwv245.37	whole score	3.0
+act 5, control	dump-key-candidates bwv256	whole score	2.7
+act 5, control	dump-key-candidates bwv263	whole score	2.5
+act 5, control	dump-key-candidates bwv316	whole score	2.8
+act 5, control	dump-key-candidates bwv336	whole score	2.6
+act 5, control	dump-key-candidates bwv382	whole score	2.9
+act 5, control	dump-key-candidates bwv383	whole score	3.5
+act 5, control	dump-key-candidates bwv39.7	whole score	2.9
+act 5, control	dump-key-candidates bwv40.3	whole score	2.9
+act 5, control	dump-key-candidates bwv40.8	whole score	3.4
+act 5, control	dump-key-candidates bwv412	whole score	2.9
+act 5, control	dump-key-candidates bwv46.6	whole score	3.1
+act 5, control	dump-key-candidates bwv7.7	whole score	3.3
+act 5, control	dump-key-candidates bwv80.8	whole score	2.8
+act 5, control	dump-key-candidates bwv84.5	whole score	2.8
+act 5, control	dump-region-keymargin bwv164.6	whole score	2.7
+act 5, control	dump-region-keymargin bwv166.6	whole score	2.6
+act 5, control	dump-region-keymargin bwv244.10	whole score	2.7
+act 5, control	dump-region-keymargin bwv244.37	whole score	2.8
+act 5, control	dump-region-keymargin bwv244.40	whole score	3.0
+act 5, control	dump-region-keymargin bwv245.37	whole score	3.0
+act 5, control	dump-region-keymargin bwv256	whole score	2.7
+act 5, control	dump-region-keymargin bwv263	whole score	2.6
+act 5, control	dump-region-keymargin bwv316	whole score	2.8
+act 5, control	dump-region-keymargin bwv336	whole score	2.7
+act 5, control	dump-region-keymargin bwv382	whole score	3.1
+act 5, control	dump-region-keymargin bwv383	whole score	3.5
+act 5, control	dump-region-keymargin bwv39.7	whole score	2.9
+act 5, control	dump-region-keymargin bwv40.3	whole score	3.1
+act 5, control	dump-region-keymargin bwv40.8	whole score	3.2
+act 5, control	dump-region-keymargin bwv412	whole score	3.4
+act 5, control	dump-region-keymargin bwv46.6	whole score	3.0
+act 5, control	dump-region-keymargin bwv7.7	whole score	3.3
+act 5, control	dump-region-keymargin bwv80.8	whole score	3.0
+act 5, control	dump-region-keymargin bwv84.5	whole score	3.0
+act 5, control	dump-vl bwv164.6	whole score	2.9
+act 5, control	dump-vl bwv166.6	whole score	3.1
+act 5, control	dump-vl bwv244.10	whole score	2.9
+act 5, control	dump-vl bwv244.37	whole score	3.5
+act 5, control	dump-vl bwv244.40	whole score	3.5
+act 5, control	dump-vl bwv245.37	whole score	3.4
+act 5, control	dump-vl bwv256	whole score	3.5
+act 5, control	dump-vl bwv263	whole score	3.0
+act 5, control	dump-vl bwv316	whole score	3.0
+act 5, control	dump-vl bwv336	whole score	2.5
+act 5, control	dump-vl bwv382	whole score	2.6
+act 5, control	dump-vl bwv383	whole score	2.5
+act 5, control	dump-vl bwv39.7	whole score	2.6
+act 5, control	dump-vl bwv40.3	whole score	2.5
+act 5, control	dump-vl bwv40.8	whole score	2.9
+act 5, control	dump-vl bwv412	whole score	2.7
+act 5, control	dump-vl bwv46.6	whole score	2.9
+act 5, control	dump-vl bwv7.7	whole score	2.9
+act 5, control	dump-vl bwv80.8	whole score	3.1
+act 5, control	dump-vl bwv84.5	whole score	2.7
+act 5, control	dump-fanout bwv164.6	whole score	2.5
+act 5, control	dump-fanout bwv166.6	whole score	2.4
+act 5, control	dump-fanout bwv244.10	whole score	2.5
+act 5, control	dump-fanout bwv244.37	whole score	2.6
+act 5, control	dump-fanout bwv244.40	whole score	2.9
+act 5, control	dump-fanout bwv245.37	whole score	3.0
+act 5, control	dump-fanout bwv256	whole score	2.7
+act 5, control	dump-fanout bwv263	whole score	2.6
+act 5, control	dump-fanout bwv316	whole score	2.8
+act 5, control	dump-fanout bwv336	whole score	2.6
+act 5, control	dump-fanout bwv382	whole score	2.8
+act 5, control	dump-fanout bwv383	whole score	3.2
+act 5, control	dump-fanout bwv39.7	whole score	2.8
+act 5, control	dump-fanout bwv40.3	whole score	2.7
+act 5, control	dump-fanout bwv40.8	whole score	2.9
+act 5, control	dump-fanout bwv412	whole score	2.7
+act 5, control	dump-fanout bwv46.6	whole score	2.6
+act 5, control	dump-fanout bwv7.7	whole score	2.9
+act 5, control	dump-fanout bwv80.8	whole score	2.8
+act 5, control	dump-fanout bwv84.5	whole score	2.7
+act 5, control	dump-joint-probe bwv164.6	whole score	2.8
+act 5, control	dump-joint-probe bwv166.6	whole score	2.6
+act 5, control	dump-joint-probe bwv244.10	whole score	2.9
+act 5, control	dump-joint-probe bwv244.37	whole score	2.8
+act 5, control	dump-joint-probe bwv244.40	whole score	3.2
+act 5, control	dump-joint-probe bwv245.37	whole score	3.2
+act 5, control	dump-joint-probe bwv256	whole score	3.1
+act 5, control	dump-joint-probe bwv263	whole score	3.0
+act 5, control	dump-joint-probe bwv316	whole score	3.1
+act 5, control	dump-joint-probe bwv336	whole score	2.9
+act 5, control	dump-joint-probe bwv382	whole score	3.6
+act 5, control	dump-joint-probe bwv383	whole score	4.6
+act 5, control	dump-joint-probe bwv39.7	whole score	3.0
+act 5, control	dump-joint-probe bwv40.3	whole score	3.1
+act 5, control	dump-joint-probe bwv40.8	whole score	3.8
+act 5, control	dump-joint-probe bwv412	whole score	3.8
+act 5, control	dump-joint-probe bwv46.6	whole score	3.5
+act 5, control	dump-joint-probe bwv7.7	whole score	3.4
+act 5, control	dump-joint-probe bwv80.8	whole score	3.3
+act 5, control	dump-joint-probe bwv84.5	whole score	2.6
+act 5, old	dump-fullspine bwv164.6	whole score	3.9
+act 5, old	dump-fullspine bwv166.6	whole score	3.9
+act 5, old	dump-fullspine bwv244.10	whole score	4.0
+act 5, old	dump-fullspine bwv244.37	whole score	4.0
+act 5, old	dump-fullspine bwv244.40	whole score	2.9
+act 5, old	dump-fullspine bwv245.37	whole score	2.6
+act 5, old	dump-fullspine bwv256	whole score	2.9
+act 5, old	dump-fullspine bwv263	whole score	2.8
+act 5, old	dump-fullspine bwv316	whole score	4.2
+act 5, old	dump-fullspine bwv336	whole score	4.0
+act 5, old	dump-fullspine bwv382	whole score	4.1
+act 5, old	dump-fullspine bwv383	whole score	4.5
+act 5, old	dump-fullspine bwv39.7	whole score	4.2
+act 5, old	dump-fullspine bwv40.3	whole score	4.4
+act 5, old	dump-fullspine bwv40.8	whole score	4.7
+act 5, old	dump-fullspine bwv412	whole score	5.3
+act 5, old	dump-fullspine bwv46.6	whole score	7.3
+act 5, old	dump-fullspine bwv7.7	whole score	6.4
+act 5, old	dump-fullspine bwv80.8	whole score	7.8
+act 5, old	dump-fullspine bwv84.5	whole score	6.2
+act 5, old	decode-keymode bwv164.6	whole score	5.9
+act 5, old	decode-keymode bwv166.6	whole score	5.5
+act 5, old	decode-keymode bwv244.10	whole score	4.9
+act 5, old	decode-keymode bwv244.37	whole score	4.8
+act 5, old	decode-keymode bwv244.40	whole score	5.2
+act 5, old	decode-keymode bwv245.37	whole score	5.3
+act 5, old	decode-keymode bwv256	whole score	5.2
+act 5, old	decode-keymode bwv263	whole score	5.2
+act 5, old	decode-keymode bwv316	whole score	4.9
+act 5, old	decode-keymode bwv336	whole score	4.9
+act 5, old	decode-keymode bwv382	whole score	5.0
+act 5, old	decode-keymode bwv383	whole score	5.1
+act 5, old	decode-keymode bwv39.7	whole score	5.1
+act 5, old	decode-keymode bwv40.3	whole score	5.0
+act 5, old	decode-keymode bwv40.8	whole score	5.0
+act 5, old	decode-keymode bwv412	whole score	4.9
+act 5, old	decode-keymode bwv46.6	whole score	4.6
+act 5, old	decode-keymode bwv7.7	whole score	4.7
+act 5, old	decode-keymode bwv80.8	whole score	4.8
+act 5, old	decode-keymode bwv84.5	whole score	4.7
+act 5, old	decode-chords bwv164.6	whole score	4.8
+act 5, old	decode-chords bwv166.6	whole score	4.8
+act 5, old	decode-chords bwv244.10	whole score	4.7
+act 5, old	decode-chords bwv244.37	whole score	4.6
+act 5, old	decode-chords bwv244.40	whole score	4.4
+act 5, old	decode-chords bwv245.37	whole score	4.5
+act 5, old	decode-chords bwv256	whole score	4.4
+act 5, old	decode-chords bwv263	whole score	4.3
+act 5, old	decode-chords bwv316	whole score	4.9
+act 5, old	decode-chords bwv336	whole score	5.0
+act 5, old	decode-chords bwv382	whole score	5.0
+act 5, old	decode-chords bwv383	whole score	5.0
+act 5, old	decode-chords bwv39.7	whole score	4.7
+act 5, old	decode-chords bwv40.3	whole score	4.7
+act 5, old	decode-chords bwv40.8	whole score	4.8
+act 5, old	decode-chords bwv412	whole score	4.7
+act 5, old	decode-chords bwv46.6	whole score	4.2
+act 5, old	decode-chords bwv7.7	whole score	4.2
+act 5, old	decode-chords bwv80.8	whole score	4.3
+act 5, old	decode-chords bwv84.5	whole score	4.4
+act 5, old	reachback-ab bwv164.6	whole score	4.1
+act 5, old	reachback-ab bwv166.6	whole score	3.9
+act 5, old	reachback-ab bwv244.10	whole score	4.0
+act 5, old	reachback-ab bwv244.37	whole score	4.1
+act 5, old	reachback-ab bwv244.40	whole score	3.8
+act 5, old	reachback-ab bwv245.37	whole score	3.8
+act 5, old	reachback-ab bwv256	whole score	3.6
+act 5, old	reachback-ab bwv263	whole score	3.5
+act 5, old	reachback-ab bwv316	whole score	3.9
+act 5, old	reachback-ab bwv336	whole score	3.6
+act 5, old	reachback-ab bwv382	whole score	4.1
+act 5, old	reachback-ab bwv383	whole score	5.2
+act 5, old	reachback-ab bwv39.7	whole score	3.9
+act 5, old	reachback-ab bwv40.3	whole score	3.8
+act 5, old	reachback-ab bwv40.8	whole score	4.8
+act 5, old	reachback-ab bwv412	whole score	4.2
+act 5, old	reachback-ab bwv46.6	whole score	3.9
+act 5, old	reachback-ab bwv7.7	whole score	4.2
+act 5, old	reachback-ab bwv80.8	whole score	4.1
+act 5, old	reachback-ab bwv84.5	whole score	4.1
+act 5, old	diagnose-measures bwv164.6	whole score	4.7
+act 5, old	diagnose-measures bwv166.6	whole score	4.8
+act 5, old	diagnose-measures bwv244.10	whole score	4.4
+act 5, old	diagnose-measures bwv244.37	whole score	4.5
+act 5, old	diagnose-measures bwv244.40	whole score	4.3
+act 5, old	diagnose-measures bwv245.37	whole score	4.8
+act 5, old	diagnose-measures bwv256	whole score	4.7
+act 5, old	diagnose-measures bwv263	whole score	4.6
+act 5, old	diagnose-measures bwv316	whole score	5.0
+act 5, old	diagnose-measures bwv336	whole score	4.3
+act 5, old	diagnose-measures bwv382	whole score	4.7
+act 5, old	diagnose-measures bwv383	whole score	5.3
+act 5, old	diagnose-measures bwv39.7	whole score	5.1
+act 5, old	diagnose-measures bwv40.3	whole score	5.3
+act 5, old	diagnose-measures bwv40.8	whole score	5.8
+act 5, old	diagnose-measures bwv412	whole score	5.4
+act 5, old	diagnose-measures bwv46.6	whole score	5.4
+act 5, old	diagnose-measures bwv7.7	whole score	5.3
+act 5, old	diagnose-measures bwv80.8	whole score	4.7
+act 5, old	diagnose-measures bwv84.5	whole score	4.2
+act 5, old	dump-key-candidates bwv164.6	whole score	4.4
+act 5, old	dump-key-candidates bwv166.6	whole score	4.5
+act 5, old	dump-key-candidates bwv244.10	whole score	4.6
+act 5, old	dump-key-candidates bwv244.37	whole score	4.6
+act 5, old	dump-key-candidates bwv244.40	whole score	4.6
+act 5, old	dump-key-candidates bwv245.37	whole score	4.9
+act 5, old	dump-key-candidates bwv256	whole score	4.4
+act 5, old	dump-key-candidates bwv263	whole score	4.1
+act 5, old	dump-key-candidates bwv316	whole score	4.0
+act 5, old	dump-key-candidates bwv336	whole score	3.6
+act 5, old	dump-key-candidates bwv382	whole score	3.7
+act 5, old	dump-key-candidates bwv383	whole score	4.4
+act 5, old	dump-key-candidates bwv39.7	whole score	3.1
+act 5, old	dump-key-candidates bwv40.3	whole score	3.2
+act 5, old	dump-key-candidates bwv40.8	whole score	3.7
+act 5, old	dump-key-candidates bwv412	whole score	3.4
+act 5, old	dump-key-candidates bwv46.6	whole score	3.6
+act 5, old	dump-key-candidates bwv7.7	whole score	3.8
+act 5, old	dump-key-candidates bwv80.8	whole score	3.2
+act 5, old	dump-key-candidates bwv84.5	whole score	3.2
+act 5, old	dump-region-keymargin bwv164.6	whole score	2.9
+act 5, old	dump-region-keymargin bwv166.6	whole score	3.1
+act 5, old	dump-region-keymargin bwv244.10	whole score	3.2
+act 5, old	dump-region-keymargin bwv244.37	whole score	3.2
+act 5, old	dump-region-keymargin bwv244.40	whole score	3.1
+act 5, old	dump-region-keymargin bwv245.37	whole score	3.2
+act 5, old	dump-region-keymargin bwv256	whole score	3.1
+act 5, old	dump-region-keymargin bwv263	whole score	3.0
+act 5, old	dump-region-keymargin bwv316	whole score	3.0
+act 5, old	dump-region-keymargin bwv336	whole score	2.9
+act 5, old	dump-region-keymargin bwv382	whole score	3.0
+act 5, old	dump-region-keymargin bwv383	whole score	3.4
+act 5, old	dump-region-keymargin bwv39.7	whole score	3.0
+act 5, old	dump-region-keymargin bwv40.3	whole score	2.9
+act 5, old	dump-region-keymargin bwv40.8	whole score	3.1
+act 5, old	dump-region-keymargin bwv412	whole score	3.0
+act 5, old	dump-region-keymargin bwv46.6	whole score	3.0
+act 5, old	dump-region-keymargin bwv7.7	whole score	3.0
+act 5, old	dump-region-keymargin bwv80.8	whole score	2.9
+act 5, old	dump-region-keymargin bwv84.5	whole score	2.9
+act 5, old	dump-vl bwv164.6	whole score	2.8
+act 5, old	dump-vl bwv166.6	whole score	2.7
+act 5, old	dump-vl bwv244.10	whole score	2.7
+act 5, old	dump-vl bwv244.37	whole score	2.8
+act 5, old	dump-vl bwv244.40	whole score	2.8
+act 5, old	dump-vl bwv245.37	whole score	2.8
+act 5, old	dump-vl bwv256	whole score	2.8
+act 5, old	dump-vl bwv263	whole score	2.9
+act 5, old	dump-vl bwv316	whole score	2.8
+act 5, old	dump-vl bwv336	whole score	2.7
+act 5, old	dump-vl bwv382	whole score	2.9
+act 5, old	dump-vl bwv383	whole score	2.9
+act 5, old	dump-vl bwv39.7	whole score	2.9
+act 5, old	dump-vl bwv40.3	whole score	2.8
+act 5, old	dump-vl bwv40.8	whole score	2.8
+act 5, old	dump-vl bwv412	whole score	2.9
+act 5, old	dump-vl bwv46.6	whole score	2.9
+act 5, old	dump-vl bwv7.7	whole score	2.7
+act 5, old	dump-vl bwv80.8	whole score	2.9
+act 5, old	dump-vl bwv84.5	whole score	2.9
+act 5, old	dump-fanout bwv164.6	whole score	3.1
+act 5, old	dump-fanout bwv166.6	whole score	3.0
+act 5, old	dump-fanout bwv244.10	whole score	2.9
+act 5, old	dump-fanout bwv244.37	whole score	3.0
+act 5, old	dump-fanout bwv244.40	whole score	3.0
+act 5, old	dump-fanout bwv245.37	whole score	3.1
+act 5, old	dump-fanout bwv256	whole score	2.9
+act 5, old	dump-fanout bwv263	whole score	2.9
+act 5, old	dump-fanout bwv316	whole score	3.0
+act 5, old	dump-fanout bwv336	whole score	2.9
+act 5, old	dump-fanout bwv382	whole score	2.9
+act 5, old	dump-fanout bwv383	whole score	3.3
+act 5, old	dump-fanout bwv39.7	whole score	3.0
+act 5, old	dump-fanout bwv40.3	whole score	3.0
+act 5, old	dump-fanout bwv40.8	whole score	3.0
+act 5, old	dump-fanout bwv412	whole score	3.0
+act 5, old	dump-fanout bwv46.6	whole score	3.1
+act 5, old	dump-fanout bwv7.7	whole score	3.1
+act 5, old	dump-fanout bwv80.8	whole score	2.8
+act 5, old	dump-fanout bwv84.5	whole score	2.9
+act 5, old	dump-joint-probe bwv164.6	whole score	3.2
+act 5, old	dump-joint-probe bwv166.6	whole score	3.1
+act 5, old	dump-joint-probe bwv244.10	whole score	3.4
+act 5, old	dump-joint-probe bwv244.37	whole score	3.3
+act 5, old	dump-joint-probe bwv244.40	whole score	3.7
+act 5, old	dump-joint-probe bwv245.37	whole score	3.6
+act 5, old	dump-joint-probe bwv256	whole score	3.3
+act 5, old	dump-joint-probe bwv263	whole score	3.1
+act 5, old	dump-joint-probe bwv316	whole score	3.4
+act 5, old	dump-joint-probe bwv336	whole score	3.2
+act 5, old	dump-joint-probe bwv382	whole score	3.8
+act 5, old	dump-joint-probe bwv383	whole score	4.6
+act 5, old	dump-joint-probe bwv39.7	whole score	3.4
+act 5, old	dump-joint-probe bwv40.3	whole score	3.4
+act 5, old	dump-joint-probe bwv40.8	whole score	3.7
+act 5, old	dump-joint-probe bwv412	whole score	3.8
+act 5, old	dump-joint-probe bwv46.6	whole score	3.7
+act 5, old	dump-joint-probe bwv7.7	whole score	3.7
+act 5, old	dump-joint-probe bwv80.8	whole score	3.2
+act 5, old	dump-joint-probe bwv84.5	whole score	2.5
+S (iii) re-run	dvorak_cello_concerto_mvt1.jsonl	growth, with the whole-score reference	1110.2
+S (iii) re-run	bach_mass_bwv232_part1.jsonl	growth, with the whole-score reference	1775.4
+S (iii) re-run	holst_mercury.jsonl	growth, with the whole-score reference	1885.4
+S (iii) re-run	haydn_sym8_le_soir.jsonl	growth, with the whole-score reference	1965.5
+S (iii) re-run	tchaikovsky_1812.jsonl	growth, with the whole-score reference	955.2
+S (iii) re-run	faure_piano_quintet2.jsonl	growth, with the whole-score reference	885.1
+S (iii) re-run	gluck_iphigenie.jsonl	growth, with the whole-score reference	2960.6
+S (iii) re-run	beethoven_sym7_i.jsonl	growth, with the whole-score reference	1970.4
+S (iii) re-run	bach_art_of_fugue.jsonl	growth, with the whole-score reference	3095.7
+S (iii) re-run	haydn_sym6.jsonl	growth, with the whole-score reference	1770.3
+S (iii) re-run	bach_brandenburg3_bwv1048.jsonl	growth, with the whole-score reference	765.1
+S (iii) re-run	mozart_jupiter_k551.jsonl	growth, with the whole-score reference	645.1
+S (iii) re-run	mozart_jupiter.jsonl	growth, with the whole-score reference	670.1
+S (iii) re-run	butterworth_green_willow.jsonl	growth, with the whole-score reference	1580.3
+S (iii) re-run	beethoven_sym9_openscore.jsonl	growth, with the whole-score reference	110.0
+S (iii) re-run	dvorak_sym9_i.jsonl	growth, with the whole-score reference	140.0
+S (iii) re-run	beethoven_sym9.jsonl	growth, with the whole-score reference	155.0
+S (iii) re-run	bach_brandenburg4_mvt3.jsonl	growth, with the whole-score reference	225.1
+S (iii) re-run	bach_brandenburg3_short.jsonl	growth, with the whole-score reference	500.1
+S (iii) re-run	holst_planets.jsonl	growth, with the whole-score reference	140.0
+S (iii) re-run	dvorak_cello_concerto_mvt3.jsonl	growth, with the whole-score reference	90.0
+S (iii) re-run	dvorak_cello_concerto_mvt2.jsonl	growth, with the whole-score reference	140.0
+S (iii) re-run	schubert_d810_death_maiden.jsonl	growth, with the whole-score reference	130.0
+B2 parity	growth/iii/holst_planets.jsonl	growth, with the whole-score reference	15.8
+B2 parity	product/iii/holst_planets.jsonl	growth	24.8
+B2 parity	growth/iii/dvorak_cello_concerto_mvt3.jsonl	growth, with the whole-score reference	26.3
+B2 parity	product/iii/dvorak_cello_concerto_mvt3.jsonl	growth	24.3
+B2 parity	product/iii/holst_mercury.jsonl	growth	9.0
+B2 parity	growth/iii/holst_mercury.jsonl	growth, with the whole-score reference	21.7
+B2 parity	product/iii/haydn_sym8_le_soir.jsonl	growth	6.0
+B2 parity	product/iii/butterworth_green_willow.jsonl	growth	82.0
+B2 parity	growth/iii/haydn_sym8_le_soir.jsonl	growth, with the whole-score reference	96.9
+B2 parity	product/iii/haydn_sym6.jsonl	growth	116.3
+B2 parity	product/iii/bach_brandenburg4_mvt3.jsonl	growth	20.0
+B2 parity	growth/iii/bach_brandenburg4_mvt3.jsonl	growth, with the whole-score reference	129.6
+B2 parity	product/iii/dvorak_sym9_i.jsonl	growth	11.0
+B2 parity	growth/iii/dvorak_sym9_i.jsonl	growth, with the whole-score reference	98.6
+B2 parity	product/iii/bach_mass_bwv232_part1.jsonl	growth	45.0
+B2 parity	growth/iii/dvorak_cello_concerto_mvt1.jsonl	growth, with the whole-score reference	69.0
+B2 parity	product/iii/dvorak_cello_concerto_mvt1.jsonl	growth	14.0
+B2 parity	growth/i/bwv244.46.jsonl	growth, with the whole-score reference	20.0
+B2 parity	product/i/bwv244.46.jsonl	growth	15.0
+B2 parity	fresh/i/bwv244.46.jsonl	growth	21.0
+B2 parity	growth/i/bwv393.jsonl	growth, with the whole-score reference	15.0
+B2 parity	product/i/bwv393.jsonl	growth	8.0
+B2 parity	fresh/i/bwv393.jsonl	growth	13.0
+B2 parity	growth/i/bwv5.7.jsonl	growth, with the whole-score reference	21.0
+B2 parity	product/i/bwv5.7.jsonl	growth	15.0
+B2 parity	fresh/i/bwv5.7.jsonl	growth	8.0
+B2 parity	growth/i/bwv78.7.jsonl	growth, with the whole-score reference	15.0
+B2 parity	product/i/bwv78.7.jsonl	growth	8.0
+B2 parity	fresh/i/bwv78.7.jsonl	growth	12.0
+B2 parity	growth/i/bwv329.jsonl	growth, with the whole-score reference	11.0
+B2 parity	product/i/bwv329.jsonl	growth	5.0
+B2 parity	fresh/i/bwv329.jsonl	growth	7.0
+B2 parity	growth/i/bwv127.5.jsonl	growth, with the whole-score reference	20.0
+B2 parity	product/i/bwv127.5.jsonl	growth	14.0
+B2 parity	fresh/i/bwv127.5.jsonl	growth	23.0
+B2 parity	growth/i/bwv352.jsonl	growth, with the whole-score reference	13.0
+B2 parity	product/i/bwv352.jsonl	growth	8.0
+B2 parity	fresh/i/bwv352.jsonl	growth	12.0
+B2 parity	growth/i/bwv80.8.jsonl	growth, with the whole-score reference	33.0
+B2 parity	product/i/bwv80.8.jsonl	growth	24.0
+B2 parity	fresh/i/bwv80.8.jsonl	growth	22.0
+B2 parity	growth/i/bwv271.jsonl	growth, with the whole-score reference	13.0
+B2 parity	product/i/bwv271.jsonl	growth	8.0
+B2 parity	fresh/i/bwv271.jsonl	growth	12.0
+B2 parity	growth/i/bwv101.7.jsonl	growth, with the whole-score reference	16.0
+B2 parity	product/i/bwv101.7.jsonl	growth	10.0
+B2 parity	fresh/i/bwv101.7.jsonl	growth	16.0
+B2 parity	growth/i/bwv10.7.jsonl	growth, with the whole-score reference	14.0
+B2 parity	product/i/bwv10.7.jsonl	growth	9.0
+B2 parity	fresh/i/bwv10.7.jsonl	growth	4.0
+B2 parity	growth/i/bwv293.jsonl	growth, with the whole-score reference	12.0
+B2 parity	product/i/bwv293.jsonl	growth	7.0
+B2 parity	fresh/i/bwv293.jsonl	growth	11.0
+B2 parity	growth/i/bwv187.7.jsonl	growth, with the whole-score reference	16.0
+B2 parity	product/i/bwv187.7.jsonl	growth	10.0
+B2 parity	fresh/i/bwv187.7.jsonl	growth	6.0
+B2 parity	growth/i/bwv306.jsonl	growth, with the whole-score reference	14.0
+B2 parity	product/i/bwv306.jsonl	growth	7.0
+B2 parity	fresh/i/bwv306.jsonl	growth	11.0
+B2 parity	growth/i/bwv347.jsonl	growth, with the whole-score reference	21.0
+B2 parity	product/i/bwv347.jsonl	growth	14.0
+B2 parity	fresh/i/bwv347.jsonl	growth	24.0
+B2 parity	growth/i/bwv346.jsonl	growth, with the whole-score reference	14.0
+B2 parity	product/i/bwv346.jsonl	growth	7.0
+B2 parity	fresh/i/bwv346.jsonl	growth	11.0
+B2 parity	growth/i/bwv64.4.jsonl	growth, with the whole-score reference	14.0
+B2 parity	product/i/bwv64.4.jsonl	growth	8.0
+B2 parity	fresh/i/bwv64.4.jsonl	growth	13.0
+B2 parity	growth/i/bwv292.jsonl	growth, with the whole-score reference	34.0
+B2 parity	product/i/bwv292.jsonl	growth	23.0
+B2 parity	fresh/i/bwv292.jsonl	growth	31.0
+B2 parity	growth/i/bwv307.jsonl	growth, with the whole-score reference	10.0
+B2 parity	product/i/bwv307.jsonl	growth	5.0
+B2 parity	growth/iii/bach_mass_bwv232_part1.jsonl	growth, with the whole-score reference	957.5
+B2 parity	fresh/i/bwv307.jsonl	growth	7.3
+B2 parity	growth/i/bwv248.35-3.jsonl	growth, with the whole-score reference	21.3
+B2 parity	product/i/bwv248.35-3.jsonl	growth	18.0
+B2 parity	growth/i/bwv414.jsonl	growth, with the whole-score reference	10.0
+B2 parity	product/i/bwv414.jsonl	growth	5.0
+B2 parity	growth/iii/butterworth_green_willow.jsonl	growth, with the whole-score reference	1297.1
+B2 parity	fresh/i/bwv248.35-3.jsonl	growth	22.0
+B2 parity	growth/i/bwv245.22.jsonl	growth, with the whole-score reference	9.0
+B2 parity	product/i/bwv245.22.jsonl	growth	6.0
+B2 parity	product/i/bwv357.jsonl	growth	30.8
+B2 parity	growth/i/bwv357.jsonl	growth, with the whole-score reference	42.3
+B2 parity	growth/i/bwv245.3.jsonl	growth, with the whole-score reference	21.5
+B2 parity	product/i/bwv245.3.jsonl	growth	14.5
+B2 parity	product/i/bwv426.jsonl	growth	8.3
+B2 parity	growth/i/bwv426.jsonl	growth, with the whole-score reference	16.8
+B2 parity	product/i/bwv83.5.jsonl	growth	7.0
+B2 parity	growth/i/bwv83.5.jsonl	growth, with the whole-score reference	10.8
+B2 parity	product/i/bwv144.3.jsonl	growth	7.3
+B2 parity	growth/i/bwv144.3.jsonl	growth, with the whole-score reference	12.8
+B2 parity	product/i/bwv355.jsonl	growth	17.3
+B2 parity	growth/i/bwv153.1.jsonl	growth, with the whole-score reference	12.0
+B2 parity	growth/i/bwv355.jsonl	growth, with the whole-score reference	25.1
+B2 parity	product/i/bwv153.1.jsonl	growth	8.5
+B2 parity	product/i/bwv317.jsonl	growth	9.3
+B2 parity	growth/i/bwv317.jsonl	growth, with the whole-score reference	18.8
+B2 parity	product/i/bwv267.jsonl	growth	16.3
+B2 parity	growth/i/bwv39.7.jsonl	growth, with the whole-score reference	9.0
+B2 parity	product/i/bwv39.7.jsonl	growth	5.3
+B2 parity	growth/i/bwv267.jsonl	growth, with the whole-score reference	27.3
+B2 parity	product/i/bwv184.5.jsonl	growth	8.3
+B2 parity	growth/i/bwv184.5.jsonl	growth, with the whole-score reference	14.8
+B2 parity	growth/i/bwv244.54.jsonl	growth, with the whole-score reference	14.5
+B2 parity	product/i/bwv244.54.jsonl	growth	8.3
+B2 parity	growth/i/bwv288.jsonl	growth, with the whole-score reference	18.5
+B2 parity	product/i/bwv288.jsonl	growth	13.5
+B2 parity	growth/i/bwv20.11.jsonl	growth, with the whole-score reference	13.3
+B2 parity	product/i/bwv20.11.jsonl	growth	7.5
+B2 parity	product/i/bwv408.jsonl	growth	17.3
+B2 parity	growth/i/bwv408.jsonl	growth, with the whole-score reference	20.8
+B2 parity	growth/i/bwv14.5.jsonl	growth, with the whole-score reference	20.5
+B2 parity	product/i/bwv14.5.jsonl	growth	14.5
+B2 parity	growth/i/bwv278.jsonl	growth, with the whole-score reference	15.5
+B2 parity	product/i/bwv278.jsonl	growth	10.3
+B2 parity	product/i/bwv87.7.jsonl	growth	15.3
+B2 parity	growth/i/bwv87.7.jsonl	growth, with the whole-score reference	21.8
+B2 parity	growth/i/bwv362.jsonl	growth, with the whole-score reference	21.5
+B2 parity	product/i/bwv362.jsonl	growth	10.5
+B2 parity	growth/i/bwv28.6.jsonl	growth, with the whole-score reference	13.0
+B2 parity	product/i/bwv28.6.jsonl	growth	7.0
+B2 parity	product/i/bwv437.jsonl	growth	28.8
+B2 parity	product/i/bwv326.jsonl	growth	16.0
+B2 parity	growth/i/bwv437.jsonl	growth, with the whole-score reference	50.6
+B2 parity	growth/i/bwv326.jsonl	growth, with the whole-score reference	23.8
+B2 parity	product/i/bwv304.jsonl	growth	8.3
+B2 parity	growth/i/bwv48.7.jsonl	growth, with the whole-score reference	12.3
+B2 parity	product/i/bwv48.7.jsonl	growth	7.3
+B2 parity	growth/i/bwv304.jsonl	growth, with the whole-score reference	18.3
+B2 parity	product/i/bwv3.6.jsonl	growth	13.3
+B2 parity	growth/i/bwv3.6.jsonl	growth, with the whole-score reference	18.8
+B2 parity	growth/i/bwv406.jsonl	growth, with the whole-score reference	18.5
+B2 parity	product/i/bwv406.jsonl	growth	10.5
+B2 parity	product/i/bwv38.6.jsonl	growth	10.3
+B2 parity	growth/i/bwv38.6.jsonl	growth, with the whole-score reference	14.8
+B2 parity	growth/i/bwv260.jsonl	growth, with the whole-score reference	20.5
+B2 parity	product/i/bwv260.jsonl	growth	14.3
+B2 parity	growth/i/bwv86.6.jsonl	growth, with the whole-score reference	8.0
+B2 parity	growth/i/bwv407.jsonl	growth, with the whole-score reference	24.8
+B2 parity	product/i/bwv407.jsonl	growth	12.5
+B2 parity	product/i/bwv86.6.jsonl	growth	4.3
+B2 parity	product/i/bwv17.7.jsonl	growth	6.3
+B2 parity	growth/i/bwv17.7.jsonl	growth, with the whole-score reference	13.8
+B2 parity	product/i/bwv360.jsonl	growth	14.3
+B2 parity	growth/i/bwv360.jsonl	growth, with the whole-score reference	21.8
+B2 parity	product/i/bwv433.jsonl	growth	13.3
+B2 parity	growth/i/bwv433.jsonl	growth, with the whole-score reference	24.8
+B2 parity	growth/i/bwv366.jsonl	growth, with the whole-score reference	17.5
+B2 parity	product/i/bwv366.jsonl	growth	10.5
+B2 parity	product/i/bwv325.jsonl	growth	14.3
+B2 parity	growth/i/bwv325.jsonl	growth, with the whole-score reference	24.8
+B2 parity	product/i/bwv328.jsonl	growth	20.3
+B2 parity	growth/i/bwv25.6.jsonl	growth, with the whole-score reference	20.3
+B2 parity	product/i/bwv25.6.jsonl	growth	14.3
+B2 parity	growth/i/bwv328.jsonl	growth, with the whole-score reference	46.3
+B2 parity	growth/i/bwv113.8.jsonl	growth, with the whole-score reference	12.5
+B2 parity	product/i/bwv113.8.jsonl	growth	7.3
+B2 parity	product/i/bwv340.jsonl	growth	9.3
+B2 parity	growth/i/bwv81.7.jsonl	growth, with the whole-score reference	11.3
+B2 parity	growth/i/bwv340.jsonl	growth, with the whole-score reference	19.0
+B2 parity	product/i/bwv81.7.jsonl	growth	6.5
+B2 parity	product/i/bwv177.5.jsonl	growth	19.3
+B2 parity	growth/i/bwv177.5.jsonl	growth, with the whole-score reference	27.8
+B2 parity	growth/i/bwv378.jsonl	growth, with the whole-score reference	24.5
+B2 parity	product/i/bwv378.jsonl	growth	16.5
+B2 parity	product/i/bwv291.jsonl	growth	9.0
+B2 parity	growth/iii/haydn_sym6.jsonl	growth, with the whole-score reference	1703.1
+B2 parity	growth/i/bwv291.jsonl	growth, with the whole-score reference	16.1
+B2 parity	product/i/bwv282.jsonl	growth	6.5
+B2 parity	growth/i/bwv282.jsonl	growth, with the whole-score reference	11.0
+B2 parity	product/i/bwv342.jsonl	growth	5.3
+B2 parity	growth/i/bwv342.jsonl	growth, with the whole-score reference	8.1
+B2 parity	product/i/bwv354.jsonl	growth	13.5
+B2 parity	growth/i/bwv354.jsonl	growth, with the whole-score reference	20.1
+B2 parity	product/i/bwv176.6.jsonl	growth	16.5
+B2 parity	product/i/bwv280.jsonl	growth	9.3
+B2 parity	growth/i/bwv94.8.jsonl	growth, with the whole-score reference	10.3
+B2 parity	growth/i/bwv280.jsonl	growth, with the whole-score reference	16.0
+B2 parity	product/i/bwv94.8.jsonl	growth	4.5
+B2 parity	growth/i/bwv176.6.jsonl	growth, with the whole-score reference	31.1
+B2 parity	product/i/bwv174.5.jsonl	growth	5.0
+B2 parity	product/i/bwv104.6.jsonl	growth	7.8
+B2 parity	growth/i/bwv104.6.jsonl	growth, with the whole-score reference	13.3
+B2 parity	growth/i/bwv174.5.jsonl	growth, with the whole-score reference	11.8
+B2 parity	product/i/bwv395.jsonl	growth	6.5
+B2 parity	growth/i/bwv395.jsonl	growth, with the whole-score reference	11.1
+B2 parity	product/i/bwv144.6.jsonl	growth	7.0
+B2 parity	growth/i/bwv144.6.jsonl	growth, with the whole-score reference	13.5
+B2 parity	product/i/bwv37.6.jsonl	growth	20.0
+B2 parity	product/i/bwv320.jsonl	growth	4.0
+B2 parity	growth/i/bwv320.jsonl	growth, with the whole-score reference	11.8
+B2 parity	growth/i/bwv37.6.jsonl	growth, with the whole-score reference	30.1
+B2 parity	growth/ii/cpe_bach__wq55n03c.jsonl	growth, with the whole-score reference	5.0
+B2 parity	product/ii/cpe_bach__wq55n03c.jsonl	growth	4.3
+B2 parity	product/ii/beethoven__n14op131_05.jsonl	growth	5.0
+B2 parity	growth/ii/tchaikovsky__op37a09.jsonl	growth, with the whole-score reference	24.0
+B2 parity	product/ii/corelli__op03n03c.jsonl	growth	54.6
+B2 parity	product/ii/tchaikovsky__op37a09.jsonl	growth	17.3
+B2 parity	growth/ii/corelli__op01n10d.jsonl	growth, with the whole-score reference	7.3
+B2 parity	product/ii/corelli__op01n10d.jsonl	growth	4.3
+B2 parity	growth/ii/chopin__BI61-5op07-5.jsonl	growth, with the whole-score reference	8.3
+B2 parity	product/ii/chopin__BI61-5op07-5.jsonl	growth	6.3
+B2 parity	growth/ii/beethoven__n14op131_05.jsonl	growth, with the whole-score reference	74.4
+B2 parity	growth/ii/corelli__op03n03c.jsonl	growth, with the whole-score reference	91.7
+B2 parity	growth/ii/corelli__op01n09a.jsonl	growth, with the whole-score reference	7.0
+B2 parity	product/ii/corelli__op01n09a.jsonl	growth	6.3
+B2 parity	product/ii/beethoven__n10op74_03.jsonl	growth	8.0
+B2 parity	growth/ii/bach_suites__BWV815_05_Air.jsonl	growth, with the whole-score reference	9.0
+B2 parity	product/ii/bach_suites__BWV815_05_Air.jsonl	growth	6.0
+B2 parity	product/ii/cpe_bach__wq55n06a.jsonl	growth	64.9
+B2 parity	growth/ii/beethoven__n10op74_03.jsonl	growth, with the whole-score reference	63.3
+B2 parity	growth/ii/cpe_bach__wq55n06a.jsonl	growth, with the whole-score reference	98.7
+B2 parity	growth/ii/corelli__op04n01c.jsonl	growth, with the whole-score reference	22.3
+B2 parity	product/ii/corelli__op04n01c.jsonl	growth	13.3
+B2 parity	product/ii/corelli__op04n03b.jsonl	growth	6.0
+B2 parity	growth/ii/corelli__op04n03b.jsonl	growth, with the whole-score reference	14.5
+B2 parity	product/ii/cpe_bach__wq50n05c.jsonl	growth	4.0
+B2 parity	growth/ii/grieg__op68n04.jsonl	growth, with the whole-score reference	17.0
+B2 parity	growth/ii/cpe_bach__wq50n05c.jsonl	growth, with the whole-score reference	26.8
+B2 parity	growth/ii/corelli__op04n10c.jsonl	growth, with the whole-score reference	4.0
+B2 parity	product/ii/grieg__op68n04.jsonl	growth	9.5
+B2 parity	product/ii/corelli__op04n10c.jsonl	growth	3.0
+B2 parity	product/ii/corelli__op04n11a.jsonl	growth	7.0
+B2 parity	growth/ii/corelli__op04n11a.jsonl	growth, with the whole-score reference	16.5
+B2 parity	product/ii/corelli__op03n05d.jsonl	growth	6.0
+B2 parity	growth/ii/corelli__op03n05d.jsonl	growth, with the whole-score reference	16.5
+B2 parity	product/ii/mozart__K457-3.jsonl	growth	8.0
+B2 parity	product/ii/mozart__K281-1.jsonl	growth	136.5
+B2 parity	growth/ii/mozart__K457-3.jsonl	growth, with the whole-score reference	34.8
+B2 parity	growth/ii/corelli__op04n02b.jsonl	growth, with the whole-score reference	36.5
+B2 parity	product/ii/corelli__op04n02b.jsonl	growth	22.5
+B2 parity	growth/ii/corelli__op01n02a.jsonl	growth, with the whole-score reference	23.5
+B2 parity	product/ii/corelli__op01n02a.jsonl	growth	14.5
+B2 parity	growth/ii/beethoven__n07op59-1_02.jsonl	growth, with the whole-score reference	6.0
+B2 parity	product/ii/grieg__op62n02.jsonl	growth	9.5
+B2 parity	product/ii/beethoven__n07op59-1_02.jsonl	growth	5.3
+B2 parity	growth/ii/grieg__op62n02.jsonl	growth, with the whole-score reference	27.3
+B2 parity	product/ii/beethoven__n04op18-4_04.jsonl	growth	6.3
+B2 parity	product/ii/bach_suites__BWV814_02_Courante.jsonl	growth	31.0
+B2 parity	growth/ii/beethoven__n04op18-4_04.jsonl	growth, with the whole-score reference	50.1
+B2 parity	growth/ii/bach_suites__BWV814_02_Courante.jsonl	growth, with the whole-score reference	51.8
+B2 parity	product/ii/corelli__op01n10c.jsonl	growth	26.3
+B2 parity	growth/ii/corelli__op01n10c.jsonl	growth, with the whole-score reference	39.8
+B2 parity	growth/ii/beethoven__n12op127_02.jsonl	growth, with the whole-score reference	36.5
+B2 parity	product/ii/beethoven__n12op127_02.jsonl	growth	26.5
+B2 parity	growth/ii/dvorak__op08n11.jsonl	growth, with the whole-score reference	22.5
+B2 parity	product/ii/dvorak__op08n11.jsonl	growth	11.5
+B2 parity	product/ii/grieg__op43n06.jsonl	growth	8.3
+B2 parity	product/ii/corelli__op03n07c.jsonl	growth	8.0
+B2 parity	growth/ii/grieg__op43n06.jsonl	growth, with the whole-score reference	20.0
+B2 parity	growth/ii/corelli__op03n07c.jsonl	growth, with the whole-score reference	14.5
+B2 parity	growth/ii/bach_suites__BWV815_04_Gavotte.jsonl	growth, with the whole-score reference	10.5
+B2 parity	product/ii/bach_suites__BWV815_04_Gavotte.jsonl	growth	9.5
+B2 parity	product/ii/corelli__op01n04a.jsonl	growth	9.3
+B2 parity	growth/ii/corelli__op01n04a.jsonl	growth, with the whole-score reference	18.8
+B2 parity	growth/ii/beethoven__n02op18-2_03.jsonl	growth, with the whole-score reference	9.5
+B2 parity	product/ii/beethoven__n02op18-2_03.jsonl	growth	8.5
+B2 parity	product/ii/beethoven__n13op130_06.jsonl	growth	8.3
+B2 parity	growth/ii/beethoven__n13op130_06.jsonl	growth, with the whole-score reference	10.8
+B2 parity	product/ii/grieg__op62n03.jsonl	growth	13.3
+B2 parity	growth/ii/schumann__n04.jsonl	growth, with the whole-score reference	14.3
+B2 parity	product/ii/schumann__n04.jsonl	growth	8.3
+B2 parity	product/ii/chopin__BI77-2op17-2.jsonl	growth	10.0
+B2 parity	growth/ii/grieg__op62n03.jsonl	growth, with the whole-score reference	35.6
+B2 parity	growth/ii/chopin__BI77-2op17-2.jsonl	growth, with the whole-score reference	22.8
+B2 parity	product/ii/grieg__op12n06.jsonl	growth	9.3
+B2 parity	growth/ii/corelli__op03n06b.jsonl	growth, with the whole-score reference	11.3
+B2 parity	product/ii/corelli__op03n06b.jsonl	growth	7.0
+B2 parity	growth/ii/grieg__op12n06.jsonl	growth, with the whole-score reference	19.3
+B2 parity	product/ii/beethoven__n12op127_03.jsonl	growth	15.3
+B2 parity	growth/ii/bach_suites__BWV816_03_Sarabande.jsonl	growth, with the whole-score reference	23.3
+B2 parity	product/ii/bach_suites__BWV816_03_Sarabande.jsonl	growth	11.3
+B2 parity	product/ii/corelli__op04n06b.jsonl	growth	5.0
+B2 parity	growth/ii/corelli__op04n06b.jsonl	growth, with the whole-score reference	10.5
+B2 parity	product/ii/corelli__op04n04b.jsonl	growth	4.0
+B2 parity	growth/ii/corelli__op04n04b.jsonl	growth, with the whole-score reference	10.5
+B2 parity	growth/ii/beethoven__n12op127_03.jsonl	growth, with the whole-score reference	61.4
+B2 parity	product/ii/mozart__K331-1.jsonl	growth	26.3
+B2 parity	growth/ii/bach_suites__BWV809_04_Sarabande.jsonl	growth, with the whole-score reference	16.3
+B2 parity	product/ii/bach_suites__BWV809_04_Sarabande.jsonl	growth	8.0
+B2 parity	product/ii/mozart__K332-1.jsonl	growth	7.0
+B2 parity	growth/ii/mozart__K331-1.jsonl	growth, with the whole-score reference	79.6
+B2 parity	growth/ii/mozart__K332-1.jsonl	growth, with the whole-score reference	43.8
+B2 parity	product/ii/beethoven__n12op127_01.jsonl	growth	6.3
+B2 parity	product/ii/corelli__op01n12a.jsonl	growth	15.0
+B2 parity	growth/ii/beethoven__n12op127_01.jsonl	growth, with the whole-score reference	62.1
+B2 parity	growth/ii/corelli__op01n12a.jsonl	growth, with the whole-score reference	27.8
+B2 parity	product/ii/beethoven__n08op59-2_03.jsonl	growth	19.3
+B2 parity	growth/ii/dvorak__op08n04.jsonl	growth, with the whole-score reference	20.3
+B2 parity	product/ii/dvorak__op08n04.jsonl	growth	5.3
+B2 parity	growth/ii/beethoven__n08op59-2_03.jsonl	growth, with the whole-score reference	50.3
+B2 parity	product/ii/corelli__op01n06b.jsonl	growth	23.3
+B2 parity	growth/ii/corelli__op01n06b.jsonl	growth, with the whole-score reference	42.8
+B2 parity	product/ii/mozart__K330-1.jsonl	growth	27.3
+B2 parity	growth/ii/bach_suites__BWV814_04_Gavotte.jsonl	growth, with the whole-score reference	18.3
+B2 parity	product/ii/bach_suites__BWV814_04_Gavotte.jsonl	growth	8.0
+B2 parity	product/ii/beethoven__n11op95_04.jsonl	growth	9.0
+B2 parity	growth/ii/bach_suites__BWV814_05_Menuett.jsonl	growth, with the whole-score reference	10.0
+B2 parity	product/ii/bach_suites__BWV814_05_Menuett.jsonl	growth	5.0
+B2 parity	growth/ii/mozart__K330-1.jsonl	growth, with the whole-score reference	67.1
+B2 parity	product/ii/corelli__op04n07d.jsonl	growth	7.0
+B2 parity	growth/ii/corelli__op04n07d.jsonl	growth, with the whole-score reference	13.5
+B2 parity	growth/ii/beethoven__n16op135_04.jsonl	growth, with the whole-score reference	12.3
+B2 parity	product/ii/beethoven__n16op135_04.jsonl	growth	8.3
+B2 parity	growth/ii/beethoven__n11op95_04.jsonl	growth, with the whole-score reference	54.4
+B2 parity	product/ii/bach_suites__BWV806_09_Bouree_II.jsonl	growth	15.3
+B2 parity	product/ii/tchaikovsky__op37a12.jsonl	growth	5.0
+B2 parity	growth/ii/bach_suites__BWV806_09_Bouree_II.jsonl	growth, with the whole-score reference	29.1
+B2 parity	growth/ii/tchaikovsky__op37a12.jsonl	growth, with the whole-score reference	26.8
+B2 parity	product/ii/chopin__BI61-3op07-3.jsonl	growth	7.3
+B2 parity	product/ii/bach_suites__BWV811_01_Prelude.jsonl	growth	15.0
+B2 parity	growth/ii/chopin__BI61-3op07-3.jsonl	growth, with the whole-score reference	31.1
+B2 parity	product/ii/beethoven__n11op95_01.jsonl	growth	5.0
+B2 parity	growth/ii/beethoven__n11op95_01.jsonl	growth, with the whole-score reference	27.5
+B2 parity	product/ii/beethoven__n12op127_04.jsonl	growth	9.0
+B2 parity	growth/ii/beethoven__n12op127_04.jsonl	growth, with the whole-score reference	78.6
+B2 parity	growth/ii/cpe_bach__wq50n05a.jsonl	growth, with the whole-score reference	56.3
+B2 parity	product/ii/cpe_bach__wq50n05a.jsonl	growth	9.3
+B2 parity	growth/ii/bach_suites__BWV811_01_Prelude.jsonl	growth, with the whole-score reference	112.4
+B2 parity	growth/ii/corelli__op01n06a.jsonl	growth, with the whole-score reference	11.0
+B2 parity	product/ii/grieg__op65n01.jsonl	growth	12.5
+B2 parity	product/ii/corelli__op01n06a.jsonl	growth	6.3
+B2 parity	product/ii/mozart__K576-3.jsonl	growth	15.0
+B2 parity	growth/ii/grieg__op65n01.jsonl	growth, with the whole-score reference	42.6
+B2 parity	growth/ii/corelli__op01n07b.jsonl	growth, with the whole-score reference	18.3
+B2 parity	product/ii/corelli__op01n07b.jsonl	growth	11.3
+B2 parity	growth/ii/mozart__K576-3.jsonl	growth, with the whole-score reference	51.3
+B2 parity	product/ii/bach_suites__BWV814_06_Trio.jsonl	growth	11.0
+B2 parity	growth/ii/bach_suites__BWV814_06_Trio.jsonl	growth, with the whole-score reference	15.8
+B2 parity	product/ii/chopin__BI34op68-3.jsonl	growth	6.3
+B2 parity	growth/ii/chopin__BI34op68-3.jsonl	growth, with the whole-score reference	18.8
+B2 parity	product/ii/corelli__op01n03a.jsonl	growth	13.3
+B2 parity	growth/ii/corelli__op01n03a.jsonl	growth, with the whole-score reference	19.8
+B2 parity	product/ii/beethoven__n01op18-1_02.jsonl	growth	21.3
+B2 parity	product/ii/corelli__op01n12d.jsonl	growth	14.0
+B2 parity	growth/ii/corelli__op01n12d.jsonl	growth, with the whole-score reference	41.5
+B2 parity	product/ii/chopin__BI157-3op59-3.jsonl	growth	8.0
+B2 parity	growth/ii/beethoven__n01op18-1_02.jsonl	growth, with the whole-score reference	59.6
+B2 parity	product/ii/mozart__K330-3.jsonl	growth	10.0
+B2 parity	growth/ii/corelli__op04n10d.jsonl	growth, with the whole-score reference	10.0
+B2 parity	growth/ii/chopin__BI157-3op59-3.jsonl	growth, with the whole-score reference	49.3
+B2 parity	product/ii/corelli__op04n10d.jsonl	growth	6.0
+B2 parity	product/ii/grieg__op71n01.jsonl	growth	9.0
+B2 parity	growth/ii/mozart__K330-3.jsonl	growth, with the whole-score reference	42.6
+B2 parity	product/ii/grieg__op12n02.jsonl	growth	7.0
+B2 parity	B2/rule12/new/measures/bwv164.6.jsonl	growth	3.0
+B2 parity	B2/rule12/new/facts/bwv164.6.jsonl	growth	3.0
+B2 parity	growth/ii/grieg__op12n02.jsonl	growth, with the whole-score reference	18.0
+B2 parity	growth/ii/grieg__op71n01.jsonl	growth, with the whole-score reference	30.8
+B2 parity	B2/rule12/new/measures/bwv166.6.jsonl	growth	3.0
+B2 parity	B2/rule12/new/facts/bwv166.6.jsonl	growth	3.3
+B2 parity	B2/rule12/new/measures/bwv244.10.jsonl	growth	3.0
+B2 parity	B2/rule12/new/facts/bwv244.10.jsonl	growth	3.0
+B2 parity	B2/rule12/new/fixed-window/bwv166.6.jsonl	growth	17.8
+B2 parity	B2/rule12/new/measures/butterworth_green_willow.jsonl	growth	3.0
+B2 parity	B2/rule12/new/fixed-window/bwv164.6.jsonl	growth	33.1
+B2 parity	B2/rule12/new/facts/butterworth_green_willow.jsonl	growth	9.0
+B2 parity	B2/rule12/new/fixed-window/bwv244.10.jsonl	growth	45.5
+B2 parity	growth/ii/mozart__K281-1.jsonl	growth, with the whole-score reference	1377.6
+B1-2	/whole/new/facts/bwv164.6.out	whole score or growth	8.6
+B1-2	/whole/old/facts/bwv164.6.out	whole score or growth	8.6
+B1-2	/whole/new/legacy/bwv164.6.out	whole score or growth	8.9
+B1-2	/whole/old/legacy/bwv164.6.out	whole score or growth	8.9
+B1-2	/whole/new/joint/bwv164.6.out	whole score or growth	11.7
+B1-2	/whole/old/joint/bwv164.6.out	whole score or growth	11.7
+B1-2	/whole/new/legacy/bwv166.6.out	whole score or growth	3.4
+B1-2	/whole/old/legacy/bwv166.6.out	whole score or growth	3.4
+B1-2	/whole/new/joint/bwv166.6.out	whole score or growth	5.1
+B1-2	/whole/old/joint/bwv166.6.out	whole score or growth	5.1
+B1-2	/whole/new/facts/bwv166.6.out	whole score or growth	4.0
+B1-2	/whole/old/facts/bwv166.6.out	whole score or growth	4.0
+B1-2	/whole/new/growth/bwv166.6.out	whole score or growth	7.1
+B1-2	/whole/old/growth/bwv166.6.out	whole score or growth	7.1
+B1-2	/whole/new/growth/bwv164.6.out	whole score or growth	19.2
+B1-2	/whole/new/legacy/bwv244.10.out	whole score or growth	2.8
+B1-2	/whole/old/legacy/bwv244.10.out	whole score or growth	2.8
+B1-2	/whole/old/growth/bwv164.6.out	whole score or growth	19.4
+B1-2	/whole/new/joint/bwv244.10.out	whole score or growth	7.7
+B1-2	/whole/old/joint/bwv244.10.out	whole score or growth	7.9
+B1-2	/whole/new/facts/bwv244.10.out	whole score or growth	7.3
+B1-2	/whole/old/facts/bwv244.10.out	whole score or growth	7.2
+B1-2	/whole/new/legacy/bwv244.37.out	whole score or growth	6.0
+B1-2	/whole/old/legacy/bwv244.37.out	whole score or growth	5.8
+B1-2	/whole/new/facts/bwv244.37.out	whole score or growth	3.2
+B1-2	/whole/old/facts/bwv244.37.out	whole score or growth	3.2
+B1-2	/whole/new/joint/bwv244.37.out	whole score or growth	12.3
+B1-2	/whole/old/joint/bwv244.37.out	whole score or growth	12.3
+B1-2	/whole/new/legacy/bwv244.40.out	whole score or growth	3.4
+B1-2	/whole/new/growth/bwv244.10.out	whole score or growth	16.3
+B1-2	/whole/old/growth/bwv244.10.out	whole score or growth	16.3
+B1-2	/whole/old/legacy/bwv244.40.out	whole score or growth	3.4
+B1-2	/whole/new/facts/bwv244.40.out	whole score or growth	3.4
+B1-2	/whole/old/facts/bwv244.40.out	whole score or growth	3.4
+B1-2	/whole/new/joint/bwv244.40.out	whole score or growth	10.1
+B1-2	/whole/old/joint/bwv244.40.out	whole score or growth	10.3
+B1-2	/whole/new/growth/bwv244.37.out	whole score or growth	15.1
+B1-2	/whole/old/growth/bwv244.37.out	whole score or growth	15.1
+B1-2	/whole/new/legacy/bwv245.37.out	whole score or growth	3.6
+B1-2	/whole/old/legacy/bwv245.37.out	whole score or growth	3.4
+B1-2	/whole/new/joint/bwv245.37.out	whole score or growth	6.7
+B1-2	/whole/old/joint/bwv245.37.out	whole score or growth	6.7
+B1-2	/whole/new/facts/bwv245.37.out	whole score or growth	3.2
+B1-2	/whole/old/facts/bwv245.37.out	whole score or growth	3.2
+B1-2	/whole/old/legacy/bwv256.out	whole score or growth	2.8
+B1-2	/whole/new/legacy/bwv256.out	whole score or growth	3.0
+B1-2	/whole/new/joint/bwv256.out	whole score or growth	6.9
+B1-2	/whole/old/joint/bwv256.out	whole score or growth	6.8
+B1-2	/whole/new/growth/bwv245.37.out	whole score or growth	11.7
+B1-2	/whole/old/growth/bwv245.37.out	whole score or growth	11.7
+B1-2	/whole/new/facts/bwv256.out	whole score or growth	3.2
+B1-2	/whole/old/facts/bwv256.out	whole score or growth	3.2
+B1-2	/whole/new/growth/bwv244.40.out	whole score or growth	22.4
+B1-2	/whole/old/growth/bwv244.40.out	whole score or growth	22.4
+B1-2	/whole/new/legacy/bwv263.out	whole score or growth	2.8
+B1-2	/whole/old/legacy/bwv263.out	whole score or growth	2.8
+B1-2	/whole/new/joint/bwv263.out	whole score or growth	7.9
+B1-2	/whole/old/joint/bwv263.out	whole score or growth	7.9
+B1-2	/whole/new/facts/bwv263.out	whole score or growth	3.2
+B1-2	/whole/old/facts/bwv263.out	whole score or growth	3.2
+B1-2	/whole/new/growth/bwv256.out	whole score or growth	10.9
+B1-2	/whole/old/growth/bwv256.out	whole score or growth	11.1
+B1-2	/whole/new/growth/bwv263.out	whole score or growth	12.5
+B1-2	/whole/old/growth/bwv263.out	whole score or growth	12.5
+B1-2	/whole/new/legacy/beethoven__n07op59-1_04.out	whole score or growth	11.9
+B1-2	/whole/old/legacy/beethoven__n07op59-1_04.out	whole score or growth	11.9
+B1-2	/whole/old/facts/beethoven__n07op59-1_04.out	whole score or growth	10.8
+B1-2	/whole/new/facts/beethoven__n07op59-1_04.out	whole score or growth	11.3
+B1-2	/whole/new/legacy/cpe_bach__wq55n02a.out	whole score or growth	3.4
+B1-2	/whole/old/legacy/cpe_bach__wq55n02a.out	whole score or growth	3.6
+B1-2	/whole/new/joint/cpe_bach__wq55n02a.out	whole score or growth	20.7
+B1-2	/whole/old/joint/cpe_bach__wq55n02a.out	whole score or growth	20.7
+B1-2	/whole/old/facts/cpe_bach__wq55n02a.out	whole score or growth	3.0
+B1-2	/whole/new/facts/cpe_bach__wq55n02a.out	whole score or growth	3.0
+B1-2	/whole/new/growth/cpe_bach__wq55n02a.out	whole score or growth	31.3
+B1-2	/whole/old/growth/cpe_bach__wq55n02a.out	whole score or growth	31.3
+B1-2	/whole/new/legacy/grieg__op71n04.out	whole score or growth	3.4
+B1-2	/whole/old/legacy/grieg__op71n04.out	whole score or growth	3.6
+B1-2	/whole/new/joint/grieg__op71n04.out	whole score or growth	26.1
+B1-2	/whole/old/joint/grieg__op71n04.out	whole score or growth	26.1
+B1-2	/whole/new/facts/grieg__op71n04.out	whole score or growth	3.0
+B1-2	/whole/old/facts/grieg__op71n04.out	whole score or growth	3.0
+B1-2	/whole/new/growth/grieg__op71n04.out	whole score or growth	29.9
+B1-2	/whole/old/growth/grieg__op71n04.out	whole score or growth	29.7
+B1-2	/whole/new/legacy/mozart__K284-2.out	whole score or growth	3.6
+B1-2	/whole/old/legacy/mozart__K284-2.out	whole score or growth	3.4
+B1-2	/whole/new/joint/mozart__K284-2.out	whole score or growth	27.5
+B1-2	/whole/old/joint/mozart__K284-2.out	whole score or growth	27.5
+B1-2	/whole/new/joint/beethoven__n07op59-1_04.out	whole score or growth	95.5
+B1-2	/whole/old/joint/beethoven__n07op59-1_04.out	whole score or growth	96.1
+B1-2	/whole/new/facts/mozart__K284-2.out	whole score or growth	3.8
+B1-2	/whole/old/facts/mozart__K284-2.out	whole score or growth	3.8
+B1-2	/whole/new/legacy/corelli__op03n05d.out	whole score or growth	3.8
+B1-2	/whole/old/legacy/corelli__op03n05d.out	whole score or growth	3.8
+B1-2	/whole/new/growth/beethoven__n07op59-1_04.out	whole score or growth	101.3
+B1-2	/whole/old/growth/beethoven__n07op59-1_04.out	whole score or growth	101.1
+B1-2	/whole/new/facts/corelli__op03n05d.out	whole score or growth	2.8
+B1-2	/whole/old/facts/corelli__op03n05d.out	whole score or growth	2.8
+B1-2	/whole/new/joint/corelli__op03n05d.out	whole score or growth	14.1
+B1-2	/whole/old/joint/corelli__op03n05d.out	whole score or growth	14.1
+B1-2	/whole/new/legacy/bach_suites__BWV809_02_Allemande.out	whole score or growth	3.6
+B1-2	/whole/old/legacy/bach_suites__BWV809_02_Allemande.out	whole score or growth	3.4
+B1-2	/whole/new/growth/corelli__op03n05d.out	whole score or growth	23.1
+B1-2	/whole/new/joint/bach_suites__BWV809_02_Allemande.out	whole score or growth	18.9
+B1-2	/whole/old/growth/corelli__op03n05d.out	whole score or growth	23.1
+B1-2	/whole/old/joint/bach_suites__BWV809_02_Allemande.out	whole score or growth	19.1
+B1-2	/whole/new/growth/mozart__K284-2.out	whole score or growth	34.2
+B1-2	/whole/old/growth/mozart__K284-2.out	whole score or growth	34.0
+B1-2	/whole/new/facts/bach_suites__BWV809_02_Allemande.out	whole score or growth	3.6
+B1-2	/whole/old/facts/bach_suites__BWV809_02_Allemande.out	whole score or growth	3.6
+B1-2	/whole/new/legacy/corelli__op04n03c.out	whole score or growth	3.6
+B1-2	/whole/old/legacy/corelli__op04n03c.out	whole score or growth	3.6
+B1-2	/whole/new/joint/corelli__op04n03c.out	whole score or growth	8.3
+B1-2	/whole/old/joint/corelli__op04n03c.out	whole score or growth	8.3
+B1-2	/whole/new/facts/corelli__op04n03c.out	whole score or growth	2.6
+B1-2	/whole/old/facts/corelli__op04n03c.out	whole score or growth	2.6
+B1-2	/whole/new/legacy/mozart__K309-1.out	whole score or growth	5.2
+B1-2	/whole/old/legacy/mozart__K309-1.out	whole score or growth	5.2
+B1-2	/whole/new/growth/corelli__op04n03c.out	whole score or growth	12.3
+B1-2	/whole/old/growth/corelli__op04n03c.out	whole score or growth	12.5
+B1-2	/whole/new/facts/mozart__K309-1.out	whole score or growth	4.4
+B1-2	/whole/old/facts/mozart__K309-1.out	whole score or growth	4.4
+B1-2	/whole/new/growth/bach_suites__BWV809_02_Allemande.out	whole score or growth	35.2
+B1-2	/whole/old/growth/bach_suites__BWV809_02_Allemande.out	whole score or growth	35.6
+B1-2	/whole/new/legacy/chopin__BI145-2op50-2.out	whole score or growth	4.2
+B1-2	/whole/old/legacy/chopin__BI145-2op50-2.out	whole score or growth	4.6
+B1-2	/whole/new/joint/chopin__BI145-2op50-2.out	whole score or growth	25.9
+B1-2	/whole/old/joint/mozart__K309-1.out	whole score or growth	38.0
+B1-2	/whole/new/joint/mozart__K309-1.out	whole score or growth	38.6
+B1-2	/whole/old/joint/chopin__BI145-2op50-2.out	whole score or growth	26.5
+B1-2	/whole/new/facts/chopin__BI145-2op50-2.out	whole score or growth	5.2
+B1-2	/whole/old/facts/chopin__BI145-2op50-2.out	whole score or growth	5.4
+B1-2	/whole/new/legacy/bach_suites__BWV806_02_Allemande.out	whole score or growth	5.0
+B1-2	/whole/old/legacy/bach_suites__BWV806_02_Allemande.out	whole score or growth	5.2
+B1-2	/whole/old/growth/mozart__K309-1.out	whole score or growth	44.5
+B1-2	/whole/new/growth/mozart__K309-1.out	whole score or growth	44.7
+B1-2	/whole/new/facts/bach_suites__BWV806_02_Allemande.out	whole score or growth	4.4
+B1-2	/whole/old/facts/bach_suites__BWV806_02_Allemande.out	whole score or growth	4.4
+B1-2	/whole/old/joint/bach_suites__BWV806_02_Allemande.out	whole score or growth	28.9
+B1-2	/whole/new/joint/bach_suites__BWV806_02_Allemande.out	whole score or growth	30.1
+B1-2	/whole/new/growth/chopin__BI145-2op50-2.out	whole score or growth	51.6
+B1-2	/whole/old/growth/chopin__BI145-2op50-2.out	whole score or growth	50.4
+B1-2	/whole/new/growth/bach_suites__BWV806_02_Allemande.out	whole score or growth	40.5
+B1-2	/whole/old/growth/bach_suites__BWV806_02_Allemande.out	whole score or growth	41.3
+B3	base_pipeline pipeline_snapshot_tests.exe 	mixed	2.4
+B3	base_notation notation_tests.exe 	mixed	10.7
+B3	guard_b3 notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	15.9
+B3	guard_b3 notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	31.1
+B3	notation_b3 notation_tests.exe 	mixed	90.2
+B3	cadence notation_tests.exe --gtest_filter=*CadenceAtThe*	mixed	7.4
+B3	explore notation_tests.exe --gtest_filter=*ZZExplore*	mixed	0.5
+B3	explore notation_tests.exe --gtest_filter=*ZZExplore*	mixed	0.5
+B3	explore notation_tests.exe --gtest_filter=*ZZExplore*	mixed	38.0
+B3	explore notation_tests.exe --gtest_filter=*ZZExplore*	mixed	38.5
+B3	explore notation_tests.exe --gtest_filter=*ZZExplore*	mixed	39.3
+B3	notation_b3 notation_tests.exe 	mixed	125.9
+B3	b3_notation_dcml notation_tests.exe --gtest_filter=*DecodeCache*:*Implode*:*CutOff*	mixed	67.0
+B3	batch_bwv164.6_legacy_old batch_analyze.exe 	whole score	5.5
+B3	batch_bwv166.6_joint_old batch_analyze.exe 	whole score	7.9
+B3	batch_bwv166.6_joint_new batch_analyze.exe 	whole score	8.4
+B3	batch_bwv164.6_legacy_new batch_analyze.exe 	whole score	9.7
+B3	batch_bwv164.6_joint_old batch_analyze.exe 	whole score	10.2
+B3	batch_bwv166.6_legacy_new batch_analyze.exe 	whole score	4.8
+B3	batch_bwv166.6_legacy_old batch_analyze.exe 	whole score	5.0
+B3	batch_bwv164.6_joint_new batch_analyze.exe 	whole score	14.1
+B3	batch_bwv244.10_legacy_new batch_analyze.exe 	whole score	5.2
+B3	batch_bwv244.10_legacy_old batch_analyze.exe 	whole score	5.2
+B3	batch_bwv244.37_legacy_new batch_analyze.exe 	whole score	4.6
+B3	batch_bwv244.10_joint_new batch_analyze.exe 	whole score	11.6
+B3	batch_bwv244.37_legacy_old batch_analyze.exe 	whole score	4.5
+B3	batch_bwv244.10_joint_old batch_analyze.exe 	whole score	11.7
+B3	batch_bwv244.40_legacy_new batch_analyze.exe 	whole score	5.1
+B3	batch_bwv244.37_joint_new batch_analyze.exe 	whole score	12.3
+B3	batch_bwv244.40_legacy_old batch_analyze.exe 	whole score	4.6
+B3	batch_bwv244.37_joint_old batch_analyze.exe 	whole score	12.1
+B3	batch_bwv245.37_legacy_new batch_analyze.exe 	whole score	5.2
+B3	batch_bwv245.37_legacy_old batch_analyze.exe 	whole score	5.1
+B3	batch_bwv244.40_joint_new batch_analyze.exe 	whole score	15.6
+B3	batch_bwv244.40_joint_old batch_analyze.exe 	whole score	15.5
+B3	batch_bwv245.37_joint_new batch_analyze.exe 	whole score	11.1
+B3	batch_bwv245.37_joint_old batch_analyze.exe 	whole score	11.1
+B3	batch_bwv256_legacy_new batch_analyze.exe 	whole score	5.0
+B3	batch_bwv256_legacy_old batch_analyze.exe 	whole score	4.9
+B3	batch_bwv256_joint_new batch_analyze.exe 	whole score	9.5
+B3	batch_bwv256_joint_old batch_analyze.exe 	whole score	9.6
+B3	batch_bwv263_legacy_old batch_analyze.exe 	whole score	3.8
+B3	batch_bwv263_legacy_new batch_analyze.exe 	whole score	4.0
+B3	batch_bwv263_joint_old batch_analyze.exe 	whole score	11.8
+B3	batch_bwv263_joint_new batch_analyze.exe 	whole score	12.1
+B3	b3_composing composing_tests.exe 	mixed	136.6
+B3	mut_whole_status_bar notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	46.1
+B3	mut_whole_note_seam notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	43.8
+B3	mut_whole_rest_menu notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	51.0
+B3	mut_whole_tune_as notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	54.6
+B3	mut_whole_chord_symbols notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	54.5
+B3	mut_whole_roman_numerals notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	53.1
+B3	b3_pipeline pipeline_snapshot_tests.exe 	mixed	713.0
+B3	mut_whole_nashville notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	48.5
+B3	mut_whole_tune_selection notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	50.2
+B3	mut_whole_chord_track notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	38.8
+B3	mut_fallback_tune_selection notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	40.2
+B3	mut_fallback_chord_track notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	46.5
+B3	mut_enabled_chord_track notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	32.7
+B3	mut_enabled_tune_selection notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	32.1
+B3	mut_select_all_as_ticks notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	32.2
+B3	mut_nothing_annotate notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	19.7
+B3	mut_nothing_tune_selection notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	28.8
+B3	mut_nothing_chord_track notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	29.1
+B3	mut_nothing_tune_as notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	29.1
+B3	explore_time notation_tests.exe --gtest_filter=*ZZTime*	mixed	75.3
+B3	guard_base notation_tests.exe --gtest_filter=*SelectionSpan*	mixed	103.8
+B3	base_notation_dcml notation_tests.exe --gtest_filter=-*SelectionSpan*	mixed	72.4
+B3	head_notation notation_tests.exe 	mixed	199.3
+B3	base_pipeline_dcml pipeline_snapshot_tests.exe 	mixed	525.8
+B3	final_notation notation_tests.exe 	mixed	139.3
+B3	final_pipeline_137 pipeline_snapshot_tests.exe --gtest_filter=*137*:*003*	mixed	62.4
+act 7	r1/bwv164.6__whole.jsonl	growth, with the whole-score decode	23.0
+act 7	r1/bwv418__whole.jsonl	growth, with the whole-score decode	20.8
+act 7	r1/bwv438__whole.jsonl	growth, with the whole-score decode	30.8
+act 7	r1/mozart__K332-3__whole.jsonl	growth, with the whole-score decode	57.9
+act 7	r1/corelli__op01n10b__whole.jsonl	growth, with the whole-score decode	31.2
+act 7	r1/corelli__op01n10d__whole.jsonl	growth, with the whole-score decode	11.1
+act 7	r1/bach_brandenburg4_mvt3__whole.jsonl	growth, with the whole-score decode	137.4
+act 7	r2/bwv164.6__whole.jsonl	growth, with the whole-score decode	20.7
+act 7	r2/bwv418__whole.jsonl	growth, with the whole-score decode	20.3
+act 7	r2/bwv438__whole.jsonl	growth, with the whole-score decode	30.0
+act 7	r2/mozart__K332-3__whole.jsonl	growth, with the whole-score decode	55.0
+act 7	r2/corelli__op01n10b__whole.jsonl	growth, with the whole-score decode	30.1
+act 7	r2/corelli__op01n10d__whole.jsonl	growth, with the whole-score decode	11.0
+act 7	r2/bach_brandenburg4_mvt3__whole.jsonl	growth, with the whole-score decode	133.2
+act 7	r3/bwv164.6__whole.jsonl	growth, with the whole-score decode	20.7
+act 7	r3/bwv418__whole.jsonl	growth, with the whole-score decode	20.0
+act 7	r3/bwv438__whole.jsonl	growth, with the whole-score decode	30.2
+act 7	r3/mozart__K332-3__whole.jsonl	growth, with the whole-score decode	56.9
+act 7	r3/corelli__op01n10b__whole.jsonl	growth, with the whole-score decode	30.2
+act 7	r3/corelli__op01n10d__whole.jsonl	growth, with the whole-score decode	10.8
+act 7	r3/bach_brandenburg4_mvt3__whole.jsonl	growth, with the whole-score decode	134.4
+R trial	ten flags on bwv164.6, 10 processes one after another	whole score	27.5
+B1 own tests	composing	mixed	139.0
+B1 own proof	prove_b1_1: 20 joint, 20 legacy, 4 key-menu and the span-study runs	whole score	481.0
+B1 own tests	notation	mixed	16.0
+B1 own tests	test_batch_analyze_B1	mixed	17.0
+B1 own tests	test_batch_analyze_B2_2	mixed	6.0
+B1 own tests	test_batch_analyze_B3	mixed	8.0
+B1 own tests	test_batch_analyze_B5	mixed	13.0
+B1 own tests	test_batch_analyze_joint_empty_analysis	mixed	5.0
+B1 own tests	test_batch_analyze_reference_writers	mixed	1.0
+B1 own tests	test_batch_analyze_regressions	mixed	8.0
+B1 own tests	test_batch_analyze_span_study	mixed	3.0
+B1 own tests	pipeline	mixed	2.0
+B1 own tests, again	test_batch_analyze_B1	mixed	19.0
+B1 own tests, again	test_batch_analyze_B2_2	mixed	10.0
+B1 own tests, again	test_batch_analyze_B3	mixed	10.0
+B1 own tests, again	test_batch_analyze_B5	mixed	73.0
+B1 own tests, again	test_batch_analyze_joint_empty_analysis	mixed	15.0
+B1 own tests, again	test_batch_analyze_reference_writers	mixed	55.0
+B1 own tests, again	test_batch_analyze_regressions	mixed	14.0
+B1 own tests, again	test_batch_analyze_span_study	mixed	100.0
+B1 own proof	prove_b1_1 once more, on the main build (act 4)	whole score	not kept
+B2 own tests	composing_tests	mixed	120.9
+B2 own tests	test_batch_analyze_B1	mixed	12.1
+B2 own tests	test_batch_analyze_B2_2	mixed	7.2
+B2 own tests	test_batch_analyze_B3	mixed	7.6
+B2 own tests	test_batch_analyze_B5	mixed	51.1
+B2 own tests	test_batch_analyze_joint_empty_analysis	mixed	9.9
+B2 own tests	test_batch_analyze_reference_writers	mixed	32.1
+B2 own tests	test_batch_analyze_regressions	mixed	9.5
+B1-2 own tests	composing_tests	mixed	123.0
+B1-2 own tests	test_batch_analyze_B1.py	mixed	11.0
+B1-2 own tests	test_batch_analyze_B2_2.py	mixed	7.0
+B1-2 own tests	test_batch_analyze_B3.py	mixed	7.0
+B1-2 own tests	test_batch_analyze_B5.py	mixed	49.0
+B1-2 own tests	test_batch_analyze_joint_empty_analysis.py	mixed	10.0
+B1-2 own tests	test_batch_analyze_reference_writers.py	mixed	31.0
+B1-2 own tests	test_batch_analyze_regressions.py	mixed	9.0
+B1-2 own tests	test_batch_analyze_span_product.py	mixed	155.0
+B1-2 own tests	test_batch_analyze_span_study.py	mixed	71.0
+act 4, beside the suite	B2-1: test_batch_analyze_span_product	mixed	110.0
+act 4b, beside the suite	the guard test on the code before	mixed	102.0
+act 4b, beside the suite	the snapshot tests of the throwaway folder, 6 processes	mixed	not kept
+B1-2, a growth that reached the whole score	B1b/out2/reader/i/bwv166.6.jsonl	growth	39.0
+B1-2, a growth that reached the whole score	B1b/out2/reader/i/bwv244.10.jsonl	growth	126.0
+B1-2, a growth that reached the whole score	B1b/out2/reader/i/bwv256.jsonl	growth	100.0
+B1-2, a growth that reached the whole score	B1b/out2/reader/i/bwv263.jsonl	growth	136.3
+B1-2, a growth that reached the whole score	B1b/out2/reader/i/bwv316.jsonl	growth	98.7
+B1-2, a growth that reached the whole score	B1b/out2/reader/i/bwv336.jsonl	growth	67.0
+B1-2, a growth that reached the whole score	B1b/out2/reader/i/bwv40.3.jsonl	growth	106.6
+B1-2, a growth that reached the whole score	B1b/out2/reader/i/bwv80.8.jsonl	growth	132.7
+B1-2, a growth that reached the whole score	B1b/out2/reader_fresh/i/bwv166.6.jsonl	growth	19.6
+B1-2, a growth that reached the whole score	B1b/out2/reader_fresh/i/bwv336.jsonl	growth	64.5
+B1-2, a growth that reached the whole score	B1b/out/reader/i/bwv166.6.jsonl	growth	26.8
+B1-2, a growth that reached the whole score	B1b/out/reader/i/bwv244.10.jsonl	growth	98.7
+B1-2, a growth that reached the whole score	B1b/out/reader/i/bwv256.jsonl	growth	68.9
+B1-2, a growth that reached the whole score	B1b/out/reader/i/bwv263.jsonl	growth	110.2
+B1-2, a growth that reached the whole score	B1b/out/reader/i/bwv316.jsonl	growth	82.6
+B1-2, a growth that reached the whole score	B1b/out/reader/i/bwv336.jsonl	growth	59.0
+B1-2, a growth that reached the whole score	B1b/out/reader/i/bwv40.3.jsonl	growth	80.2
+B1-2, a growth that reached the whole score	B1b/out/reader/i/bwv80.8.jsonl	growth	88.5
+B1-2, a growth that reached the whole score	B1b/out/subpiece/i/bwv166.6.jsonl	growth	25.3
+B1-2, a growth that reached the whole score	B1b/out/subpiece/i/bwv244.10.jsonl	growth	83.4
+B1-2, a growth that reached the whole score	B1b/out/subpiece/i/bwv256.jsonl	growth	65.9
+B1-2, a growth that reached the whole score	B1b/out/subpiece/i/bwv263.jsonl	growth	91.9
+B1-2, a growth that reached the whole score	B1b/out/subpiece/i/bwv316.jsonl	growth	66.3
+B1-2, a growth that reached the whole score	B1b/out/subpiece/i/bwv336.jsonl	growth	45.3
+B1-2, a growth that reached the whole score	B1b/out/subpiece/i/bwv40.3.jsonl	growth	76.4
+B1-2, a growth that reached the whole score	B1b/out/subpiece/i/bwv80.8.jsonl	growth	89.9
+act 7, a growth that reached the whole score	r1/bwv438__B2.jsonl	growth	41.4
+act 7, a growth that reached the whole score	r2/bwv438__B2.jsonl	growth	42.1
+act 7, a growth that reached the whole score	r3/bwv438__B2.jsonl	growth	39.9

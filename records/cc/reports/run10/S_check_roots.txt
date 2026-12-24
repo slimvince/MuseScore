@@ -1,0 +1,11 @@
+{
+ "a8_rebaseline_measure": "C:\\w10\\S\\tools\\a8_rebaseline_measure.py",
+ "compare_analyses": "C:\\w10/S/tools\\compare_analyses.py",
+ "compare_rn": "C:\\w10\\S\\tools\\compare_rn.py",
+ "dcml_parser": "C:\\w10\\S\\tools\\dcml_parser.py",
+ "dcml_joint_grade": "C:\\w10/S/tools\\dcml_joint_grade.py"
+}
+data roots C:\s\MS\tools\dcml\when_in_rome C:\s\MS\tools\corpus C:/s/MS/tools/dcml/dvorak_silhouettes/harmonies/op08n02.harmonies.tsv
+worktree {"bwv10.7": {"b_key_dis": 1920, "b_key_dis_local": 1920, "b_rn_agree": 960, "b_rn_dis": 960, "b_root_agree": 1920, "bucket:key_disagree": 960, "bucket:partial": 960, "scored_dur": 1920, "unscored_dur": 0}, "dvorak__op08n02": {"b_key_agree_local": 1920, "b_key_dis_local": 0, "b_rn_agree": 1200, "b_rn_dis": 720, "b_root_agree": 1920, "b_root_dis": 0}}
+main     {"bwv10.7": {"b_key_dis": 1920, "b_key_dis_local": 1920, "b_rn_agree": 960, "b_rn_dis": 960, "b_root_agree": 1920, "bucket:key_disagree": 960, "bucket:partial": 960, "scored_dur": 1920, "unscored_dur": 0}, "dvorak__op08n02": {"b_key_agree_local": 1920, "b_key_dis_local": 0, "b_rn_agree": 1200, "b_rn_dis": 720, "b_root_agree": 1920, "b_root_dis": 0}}
+EQUAL

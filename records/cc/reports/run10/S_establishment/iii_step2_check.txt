@@ -1,0 +1,13 @@
+beethoven_sym7_i 1: capped; run 9 capSelection after 57 steps, the re-run capSelection after 54; common steps equal True
+dvorak_cello_concerto_mvt1 4: capped; run 9 capSelection after 39 steps, the re-run capSelection after 41; common steps equal True
+haydn_sym6 2: capped; run 9 capSelection after 69 steps, the re-run capSelection after 70; common steps equal True
+230 of 230 selections equal to run 9 at step 2 (1507 steps compared)
+pairs cut by a cap: 7 of 230 (3.0 %; the bar is 10 %)
+  ('beethoven_sym7_i', 1, 'step 1 capSelection after 72 steps, step 2 capSelection after 54')
+  ('butterworth_green_willow', 2, 'step 1 capSelection after 82 steps, step 2 whole after 50')
+  ('dvorak_cello_concerto_mvt1', 4, 'step 1 stopB after 7 steps, step 2 capSelection after 41')
+  ('haydn_sym6', 2, 'step 1 capSelection after 76 steps, step 2 capSelection after 70')
+  ('haydn_sym8_le_soir', 9, 'step 1 capSelection after 119 steps, step 2 capSelection after 72')
+  ('holst_mercury', 9, 'step 1 capSelection after 79 steps, step 2 capSelection after 52')
+  ('tchaikovsky_1812', 2, 'step 1 stopB after 4 steps, step 2 capSelection after 73')
+OVERALL: PASS

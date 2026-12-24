@@ -1,0 +1,3335 @@
+diff --git a/src/composing/analysis/joint/jointboundedspan.h b/src/composing/analysis/joint/jointboundedspan.h
+index fa2f52b1e7..86919e98c9 100644
+--- a/src/composing/analysis/joint/jointboundedspan.h
++++ b/src/composing/analysis/joint/jointboundedspan.h
+@@ -47,7 +47,8 @@ class Score;
+ // The growth's parts (the bars, the widening, the reading, the stop tests) are shared with the span study's
+ // growth mode, tools/batch_analyze --span-study, so that what was measured is what runs (#6).
+ //
+-// The notation bridges do not use the loop yet; its caller so far is --span-study's "product" mode.
++// Its callers are the notation module's one request function (selectionRecord, src/notation/internal/
++// notationcomposingbridge.cpp) and --span-study's "product" mode.
+ //
+ // Spec: cowork_bounded_context_design.md §3 (items 5 to 10) and §4.
+ 
+diff --git a/src/notation/internal/notationanalysisinternal.h b/src/notation/internal/notationanalysisinternal.h
+index ea3fd42a4c..51d6802b9a 100644
+--- a/src/notation/internal/notationanalysisinternal.h
++++ b/src/notation/internal/notationanalysisinternal.h
+@@ -35,9 +35,11 @@
+ #pragma once
+ 
+ #include <cstddef>
++#include <memory>
+ #include <set>
+ #include <vector>
+ 
++#include "composing/analysis/joint/jointnotationrecord.h"
+ #include "composing/analysis/region/harmonicrhythm.h"
+ #include "engraving/dom/score.h"
+ #include "engraving/dom/staff.h"
+@@ -98,6 +100,38 @@ inline std::set<size_t> chordTrackExcludeStaves(const mu::engraving::Score* sc)
+     return out;
+ }
+ 
++/// The answer to one analysis request of the notation module.
++struct SelectionRecord {
++    /// The requested ticks and nothing else (D-260).
++    mu::composing::analysis::joint::NotationRecord record;
++
++    /// `record`, then the segments the same analysis read after the requested ticks. They are evidence for what
++    /// needs to know how the music goes on (cadences, pivot chords), never a result.
++    mu::composing::analysis::joint::NotationRecord recordWithFollowing;
++
++    /// Where the analysis has the first chord of `record` begin and its last chord end. They lie outside the
++    /// requested ticks when these cut the chord; its length in the music is measured here, not on `record`.
++    int firstChordStartTick = 0;
++    int lastChordEndTick = 0;
++
++    /// The analysis was ended by a rule (the limit, an empty step) before its reading settled (D-263).
++    bool cutOff = false;
++};
++
++/// The one request for a joint notation record: every analysis of the notation module on the record arm asks here,
++/// for the ticks [startTick, endTick). A range that covers the whole score is asked as the whole score, explicitly
++/// (D-031); any other range is analyzed by the bounded span's growth (produceBoundedNotationRecord's loop, D-030)
++/// under the user's four settings. Served from the record cache when its key holds (see the cache's comment in
++/// notationcomposingbridge.cpp).
++///
++/// Null when the analysis fails, also when a stored setting is not one of its alternatives: the reason is logged and
++/// the caller writes or shows nothing. There is no fallback to the whole score. A range that holds only rests
++/// succeeds with a record that has no segment.
++std::shared_ptr<const SelectionRecord> selectionRecord(const mu::engraving::Score* score,
++                                                       const mu::engraving::Fraction& startTick,
++                                                       const mu::engraving::Fraction& endTick,
++                                                       const std::set<size_t>& excludeStaves);
++
+ struct HarmonicRegionDebugCapture {
+     std::vector<mu::composing::analysis::HarmonicRegion>* preMergeRegions = nullptr;
+     std::vector<mu::composing::analysis::HarmonicRegion>* postMergeRegions = nullptr;
+diff --git a/src/notation/internal/notationcomposingbridge.cpp b/src/notation/internal/notationcomposingbridge.cpp
+index d69915b32e..2585c2c9af 100644
+--- a/src/notation/internal/notationcomposingbridge.cpp
++++ b/src/notation/internal/notationcomposingbridge.cpp
+@@ -34,6 +34,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <iterator>
++#include <limits>
+ #include <memory>
+ #include <optional>
+ #include <set>
+@@ -59,11 +60,14 @@
+ #include "composing/analysis/key/keymodeanalyzer.h"
+ #include "composing/analysis/section/sectionanalyzer.h"
+ #include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord / regionFromRecordSegment (record path)
++#include "composing/analysis/joint/jointboundedspan.h"         // growBoundedSpan (a selection's analysis)
+ #include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView / NotationRecord
+ #include "composing/analysis/joint/jointdecoder.h"             // ChordCache (the note-seam record arm resolves alternatives)
+ #include "composing/icomposinganalysisconfiguration.h"
+ #include "modularity/ioc.h"
+ 
++#include "log.h"
++
+ using namespace mu::engraving;
+ using mu::notation::internal::isChordTrackStaff;
+ using mu::notation::internal::staffIsEligible;
+@@ -582,7 +586,7 @@ mu::notation::NoteHarmonicContext analyzeHarmonicContextRegionallyAtTick(
+ namespace mu::notation {
+ 
+ // The record-arm note-seam builder (notation output-surface contract §1 seam 2): the note seam is a
+-// VIEW into the whole-score joint notation record (noteView) — NOT a second computation (#6). Fills
++// VIEW into the joint notation record of the note's bar (noteView) — NOT a second computation (#6). Fills
+ // NoteHarmonicContext from the record's published facts via the SHARED per-segment mapping
+ // (regionFromRecordSegment -> chordResultFromRecordSegment for chordResults[0] + recordAlternatives for
+ // [1..], content-score ranked). keyConfidence carries the RAW §3.3 key-axis gap (nats), NO [0,1] remap.
+@@ -626,18 +630,18 @@ NoteHarmonicContext buildNoteContextFromRecord(
+ 
+ namespace {
+ 
+-// ── The note seam's record cache (OI-387; the fix plan's run 1, piece P2) ─────────────────────────────
++// ── The record cache (OI-387; keyed by the selection since OI-212) ────────────────────────────────────
+ //
+-// The record arm of analyzeHarmonicContextAtTick is a view into the whole-score joint notation record, and
+-// producing that record is a whole-score decode. A note selection (status bar), the context menu and "Tune
+-// as" each query the seam, so before this cache every query paid one decode. The cache holds ONE record and
+-// serves it to every query on the same score state: one decode per score edit, not one per query. It
+-// changes no answer: the record is a function of the score's content and the excluded staves only
+-// (produceNotationRecord and buildAdapterFacts read no preference; the stem passed here is always empty),
+-// so a served record is the record a fresh produce would return.
++// Every record-arm request of the notation module goes through selectionRecord below, and each one is an
++// analysis: a whole-score decode, or the growth of a bounded span, which is several decodes. The status bar,
++// the context menu and a second click in the same bar ask for the same ticks, so the cache holds the LAST
++// answer and serves it to every equal request. It changes no answer: a record is a function of the score's
++// content, the excluded staves, the requested ticks and the four settings only (the stem passed here is always
++// empty), so a served record is the record a fresh analysis would return.
+ //
+-// What a record is served for: the same Score*, the same changes channel (identity below), the same
+-// excluded staves, the same Concert Pitch state, and no score change since it was produced.
++// What a record is served for: the same Score*, the same changes channel (identity below), the same Concert
++// Pitch state, no score change since it was produced, the same excluded staves, the same requested ticks (or
++// the whole score), and the same four settings.
+ //  * EVERY EDIT, UNDO AND REDO drops the record. The cache subscribes to Score::changesChannel(), which is
+ //    the master score's channel (an excerpt's Score::changesChannel() forwards to it, score.cpp). That
+ //    channel is sent by Score::endCmd() for every committed command that is not empty, and by
+@@ -646,15 +650,15 @@ namespace {
+ //    left empty sends nothing and leaves the score as it was. A sender and a subscriber on one thread are
+ //    called synchronously (kors ChannelImpl::sendAuto); edits and queries both run on the UI thread.
+ //    UndoStack::currentIndex() is NOT used: it returns to an earlier value after an undo then a new edit.
+-//  * BYPASSED while a command is open (UndoStack::hasActiveCommand(); region tuning with split-and-slur
+-//    edits inside one): those edits are sent only at endCmd, so a query inside the command produces fresh
+-//    and stores nothing. Also bypassed when the score has no undo stack.
++//  * BYPASSED while a command is open (UndoStack::hasActiveCommand(); "Tune as", Tune selection and the chord
++//    track run inside one): its edits are sent only at endCmd, so a request inside the command is analyzed
++//    fresh and stores nothing. Also bypassed when the score has no undo stack.
+ //  * NEVER SERVED ACROSS SCORES: the cache keeps a copy of the channel it subscribed to, which keeps that
+ //    channel's shared state alive, so a score made after the cached one is freed has a channel whose key
+ //    (kors Channel::key(), the address of that shared state) differs from the held one, even when the
+ //    new score reuses the freed Score* address. clearHarmonicDecodeCache() (called by Notation::setScore)
+ //    and clearHarmonicDecodeCacheForTesting() also drop the record and the subscription.
+-//  * A FAILED PRODUCE IS NEVER CACHED (the caller returns an empty context, as before).
++//  * A FAILED ANALYSIS IS NEVER CACHED (the caller shows or writes nothing).
+ //  * Concert Pitch is in the key as well, though changing it is itself an undoable command that is sent.
+ // Limit, the same as the bounded-window cache's: an edit made with no command open, which
+ // UndoStack::pushAndPerform performs directly ("this can happen for layout() outside of a command
+@@ -663,12 +667,14 @@ namespace {
+ // notification or flush.
+ // Single-threaded (UI thread), like the bounded-window cache. Made once and never destroyed, so no
+ // static destructor runs against the async library's own statics at exit.
+-struct NoteSeamRecordCache : public muse::async::Asyncable {
+-    std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> record;   // null: nothing served
++struct SelectionRecordCache : public muse::async::Asyncable {
++    std::shared_ptr<const mu::notation::internal::SelectionRecord> record;          // null: nothing served
+     const mu::engraving::Score* score = nullptr;
+     std::optional<muse::async::Channel<mu::engraving::ScoreChanges> > channel;      // subscribed, held
+-    std::set<size_t> excludeStaves;
+     bool concertPitch = false;
++    std::set<size_t> excludeStaves;
++    mu::composing::analysis::joint::AnalysisSpan span = mu::composing::analysis::joint::AnalysisSpan::wholeScore();
++    mu::composing::analysis::joint::BoundedSpanSettings settings {};
+ 
+     // Forget the record and the score, and leave the channel.
+     void drop()
+@@ -684,62 +690,175 @@ struct NoteSeamRecordCache : public muse::async::Asyncable {
+     }
+ };
+ 
+-NoteSeamRecordCache& noteSeamRecordCache()
++SelectionRecordCache& selectionRecordCache()
+ {
+-    static NoteSeamRecordCache* cache = new NoteSeamRecordCache();   // never destroyed (see above)
++    static SelectionRecordCache* cache = new SelectionRecordCache();   // never destroyed (see above)
+     return *cache;
+ }
+ 
+-// The record the note seam reads for `score`: served from the cache when its key holds, else produced
+-// (and stored unless a command is open). Null when the produce fails.
+-std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> noteSeamRecord(
++bool sameSpan(const mu::composing::analysis::joint::AnalysisSpan& x, const mu::composing::analysis::joint::AnalysisSpan& y)
++{
++    return x.isWholeScore() == y.isWholeScore() && x.startTick() == y.startTick() && x.endTick() == y.endTick();
++}
++
++bool sameSettings(const mu::composing::analysis::joint::BoundedSpanSettings& x,
++                  const mu::composing::analysis::joint::BoundedSpanSettings& y)
++{
++    return x.stopTest == y.stopTest && x.stepBars == y.stepBars && x.emptyStep == y.emptyStep && x.limitBars == y.limitBars;
++}
++
++// The requested ticks as the analysis is asked for them: the whole score by name when they cover all of it (D-031).
++mu::composing::analysis::joint::AnalysisSpan requestedSpan(const mu::engraving::Score* score,
++                                                           const mu::engraving::Fraction& startTick,
++                                                           const mu::engraving::Fraction& endTick)
++{
++    using mu::composing::analysis::joint::AnalysisSpan;
++    if (startTick <= mu::engraving::Fraction(0, 1) && endTick >= score->endTick()) {
++        return AnalysisSpan::wholeScore();
++    }
++    return AnalysisSpan::ticks(startTick.ticks(), endTick.ticks());
++}
++
++// Fill the fields that read beyond `result.record` from `answer`, the uncut analysis it was cut from.
++void addWhatSurroundsTheSelection(mu::notation::internal::SelectionRecord& result,
++                                  const mu::composing::analysis::joint::NotationRecord& answer,
++                                  int endTick)
++{
++    result.recordWithFollowing = result.record;
++    if (result.record.segments.empty()) {
++        return;
++    }
++    const int firstCutStart = result.record.segments.front().startTick;
++    const int lastCutEnd = result.record.segments.back().endTick;
++    result.firstChordStartTick = firstCutStart;
++    result.lastChordEndTick = lastCutEnd;
++    for (size_t i = 0; i < answer.segments.size(); ++i) {
++        const auto& segment = answer.segments[i];
++        if (segment.startTick < firstCutStart && segment.endTick > firstCutStart) {
++            result.firstChordStartTick = segment.startTick;
++        }
++        if (segment.startTick < lastCutEnd && segment.endTick > lastCutEnd) {
++            result.lastChordEndTick = segment.endTick;
++        }
++        if (segment.startTick < endTick) {
++            continue;
++        }
++        result.recordWithFollowing.segments.push_back(segment);
++        if (i < answer.slices.size()) {
++            result.recordWithFollowing.slices.push_back(answer.slices[i]);
++        }
++        result.recordWithFollowing.spanEndTick = answer.spanEndTick;
++    }
++}
++
++// One fresh analysis. Null, with the reason logged, when it fails.
++std::shared_ptr<const mu::notation::internal::SelectionRecord> analyzeSpan(
+     const mu::engraving::Score* score,
+-    const std::set<size_t>& excludeStaves)
++    const mu::composing::analysis::joint::AnalysisSpan& span,
++    const std::set<size_t>& excludeStaves,
++    const mu::composing::analysis::joint::BoundedSpanSettings& settings)
+ {
+     namespace joint = mu::composing::analysis::joint;
++    auto result = std::make_shared<mu::notation::internal::SelectionRecord>();
+ 
+-    auto produceFresh = [&]() -> std::shared_ptr<const joint::NotationRecord> {
+-        joint::NotationRecordResult res = joint::produceNotationRecord(score, std::string(),
+-            joint::AnalysisSpan::wholeScore(), excludeStaves);
+-        if (!res.ok) {
++    if (span.isWholeScore()) {
++        joint::NotationRecordResult whole = joint::produceNotationRecord(score, std::string(), span, excludeStaves);
++        if (!whole.ok) {
++            LOGE() << "the analysis of the whole score failed: " << whole.error;
+             return nullptr;
+         }
+-        return std::make_shared<const joint::NotationRecord>(std::move(res.record));
++        result->record = std::move(whole.record);
++        addWhatSurroundsTheSelection(*result, result->record, std::numeric_limits<int>::max());   // nothing follows
++        return result;
++    }
++
++    // The loop of produceBoundedNotationRecord, with its last analysis that gave a reading kept uncut: that is the
++    // one the loop answers from, and the record it returns no longer holds what follows the selection.
++    joint::NotationRecord answer;
++    joint::BoundedSpanResult bounded = joint::growBoundedSpan(
++        joint::buildAdapterFacts(score, std::string(), excludeStaves), span.startTick(), span.endTick(), settings,
++        [&](const joint::AnalysisSpan& stepSpan) {
++        joint::NotationRecordResult step = joint::produceNotationRecord(score, std::string(), stepSpan, excludeStaves);
++        if (step.ok && !step.record.segments.empty()) {
++            answer = step.record;
++        }
++        return step;
++    });
++    if (!bounded.ok) {
++        LOGE() << "the analysis of the ticks [" << span.startTick() << ", " << span.endTick() << ") failed: "
++               << bounded.error;
++        return nullptr;
++    }
++    result->cutOff = bounded.cutOff();
++    if (result->cutOff) {
++        LOGW() << "the analysis of the ticks [" << span.startTick() << ", " << span.endTick()
++               << ") was cut off before its reading settled";
++    }
++    result->record = std::move(bounded.record);
++    addWhatSurroundsTheSelection(*result, answer, span.endTick());
++    return result;
++}
++
++}
++
++namespace mu::notation::internal {
++
++std::shared_ptr<const SelectionRecord> selectionRecord(const mu::engraving::Score* score,
++                                                       const mu::engraving::Fraction& startTick,
++                                                       const mu::engraving::Fraction& endTick,
++                                                       const std::set<size_t>& excludeStaves)
++{
++    namespace joint = mu::composing::analysis::joint;
++
++    static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
++    const auto* prefs = config.get().get();
++    if (!score || !prefs) {
++        LOGE() << "an analysis was requested without a score or without the analysis settings";
++        return nullptr;
++    }
++
++    const joint::AnalysisSpan span = requestedSpan(score, startTick, endTick);
++    const joint::BoundedSpanSettings settings {
++        prefs->boundedSpanStopTest(), prefs->boundedSpanStepBars(), prefs->boundedSpanEmptyStep(), prefs->boundedSpanLimitBars()
+     };
+ 
+     const mu::engraving::UndoStack* stack = score->undoStack();
+     if (!stack || stack->hasActiveCommand()) {
+-        return produceFresh();                             // bypass: produce, store nothing
++        return analyzeSpan(score, span, excludeStaves, settings);      // bypass: analyze, store nothing
+     }
+ 
+-    NoteSeamRecordCache& cache = noteSeamRecordCache();
++    SelectionRecordCache& cache = selectionRecordCache();
+     const muse::async::Channel<mu::engraving::ScoreChanges> scoreChannel = score->changesChannel();
+     const bool concertPitch = score->style().styleB(mu::engraving::Sid::concertPitch);
+     if (cache.record
+         && cache.score == score
+         && cache.channel && cache.channel->key() == scoreChannel.key()
++        && cache.concertPitch == concertPitch
+         && cache.excludeStaves == excludeStaves
+-        && cache.concertPitch == concertPitch) {
++        && sameSpan(cache.span, span)
++        && sameSettings(cache.settings, settings)) {
+         return cache.record;                               // hit
+     }
+ 
+     cache.drop();
+-    std::shared_ptr<const joint::NotationRecord> fresh = produceFresh();
++    std::shared_ptr<const SelectionRecord> fresh = analyzeSpan(score, span, excludeStaves, settings);
+     if (!fresh) {
+-        return nullptr;                                    // a failed produce is never cached
++        return nullptr;                                    // a failed analysis is never cached
+     }
+     cache.record = fresh;
+     cache.score = score;
+-    cache.excludeStaves = excludeStaves;
+     cache.concertPitch = concertPitch;
++    cache.excludeStaves = excludeStaves;
++    cache.span = span;
++    cache.settings = settings;
+     cache.channel = scoreChannel;
+     cache.channel->onReceive(&cache, [&cache](const mu::engraving::ScoreChanges&) {
+-        cache.record.reset();                              // any edit, undo or redo: produce again next time
++        cache.record.reset();                              // any edit, undo or redo: analyze again next time
+     });
+     return fresh;
+ }
+ 
+-}
++} // namespace mu::notation::internal
+ 
+ // ── Tick-local (P4) path ─────────────────────────────────────────────────────
+ 
+@@ -844,13 +963,12 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
+     }
+ 
+     // Record arm (default ON, useJointNotationRecord — the production notation analysis since the
+-    // user-ratified notation switch of 2026-07-27): the note seam is a VIEW into the whole-score
+-    // joint notation record (contract §1 seam 2), NOT the legacy Pass-0 / expanding-window path. Take
+-    // the record and look up `tick`. The bounded-window decode cache is not used on this arm; the record
+-    // comes from the note seam's record cache (noteSeamRecord, OI-387): one whole-score produce per score
+-    // edit, served to every later query on the same score state, and a fresh produce on every query while
+-    // a command is open. A produce failure returns an EMPTY context and is not cached (no partial, no
+-    // legacy fallback — the record is the surface, A2/#13). Flag OFF -> the legacy path below runs
++    // user-ratified notation switch of 2026-07-27): the note seam is a VIEW into the joint notation
++    // record (contract §1 seam 2), NOT the legacy Pass-0 / expanding-window path. Ask for the record of
++    // the bar that holds `tick` (selectionRecord: the bounded span's growth, and its cache) and look up
++    // `tick`. A failed analysis returns an EMPTY context (no partial, no legacy fallback — the record is
++    // the surface, A2/#13), and so does a tick in the part of the bar before its first or after its last
++    // sounding note, which the record does not cover. Flag OFF -> the legacy path below runs
+     // byte-identically.
+     {
+         static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
+@@ -858,12 +976,15 @@ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* sco
+         if (prefs && prefs->useJointNotationRecord()) {
+             // OI-204: the record's decode excludes the same chord-track staves the legacy note-seam
+             // funnel below excludes from analysis input (arm-for-arm input parity).
+-            const std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> rec =
+-                noteSeamRecord(score, excludeStaves);
++            const Measure* measure = seg->measure();
++            const std::shared_ptr<const mu::notation::internal::SelectionRecord> rec =
++                mu::notation::internal::selectionRecord(score, measure->tick(), measure->endTick(), excludeStaves);
+             if (!rec) {
+                 return {};
+             }
+-            return buildNoteContextFromRecord(*rec, tick);
++            NoteHarmonicContext context = buildNoteContextFromRecord(rec->record, tick);
++            context.cutOff = rec->cutOff;
++            return context;
+         }
+     }
+ 
+@@ -923,7 +1044,7 @@ NoteHarmonicContext analyzeHarmonicContextAtTickUncachedForTesting(const mu::eng
+ // Production lifecycle flush — called by Notation::setScore() on every score install
+ // to close the pointer-reuse hazard (see the cache comment above). Drops the whole
+ // cache but preserves the diagnostic buildCount (so tests can observe a rebuild).
+-// Also drops the note seam's record cache (noteSeamRecord) and its channel subscription.
++// Also drops the record cache (selectionRecord) and its channel subscription.
+ void clearHarmonicDecodeCache()
+ {
+     g_windowCache.score = nullptr;
+@@ -932,13 +1053,13 @@ void clearHarmonicDecodeCache()
+     g_windowCache.entries.clear();
+     g_windowCache.valid = false;
+     // buildCount intentionally retained (diagnostic / test observability).
+-    noteSeamRecordCache().drop();
++    selectionRecordCache().drop();
+ }
+ 
+ void clearHarmonicDecodeCacheForTesting()
+ {
+     g_windowCache = WindowDecodeCache{};
+-    noteSeamRecordCache().drop();
++    selectionRecordCache().drop();
+ }
+ 
+ size_t harmonicDecodeCacheBuildCountForTesting()
+@@ -957,9 +1078,9 @@ std::string harmonicAnnotation(const Note* note)
+     // What the status bar shows, read BEFORE the decode (OI-387, remedy 2: skip the decode when nothing is
+     // shown). The key is shown only with showKeyModeInStatusBar; a chord line only for a format that is both
+     // analyzed and shown, and only when at least one alternative may be shown (the loop below stops at
+-    // maxShown). With neither, every branch below returns "" whatever the reading is, so the whole-score
+-    // decode is skipped and "" returned. In every other case the code below runs as before: the decode reads
+-    // no preference and changes none, so reading these values ahead of it changes no answer.
++    // maxShown). With neither, every branch below returns "" whatever the reading is, so the analysis is
++    // skipped and "" returned. In every other case the code below runs as before: the analysis changes no
++    // preference, so reading these values ahead of it changes no answer.
+     const bool wantKey = prefs->showKeyModeInStatusBar();
+     const bool wantSym = prefs->analyzeForChordSymbols() && prefs->showChordSymbolsInStatusBar();
+     // Keep function labels paired with the shown chord analysis even when the key guess is tentative.
+@@ -976,6 +1097,11 @@ std::string harmonicAnnotation(const Note* note)
+     const auto keyMode = context.keyMode;
+     const auto& chordResults = context.chordResults;
+ 
++    // On the record arm an empty context is "no reading": its key is only the default value, so nothing is shown.
++    if (chordResults.empty() && prefs->useJointNotationRecord()) {
++        return "";
++    }
++
+     // Key/mode string (optional)
+     std::string keyStr;
+     if (wantKey) {
+@@ -1190,6 +1316,11 @@ struct EmitAnnotationOptions {
+     /// rule.  Empty = nothing to emit.
+     std::vector<mu::engraving::staff_idx_t> writeStaves;
+ 
++    /// Record path: where the first emitted region's chord begins and the last one's ends in the music, for the
++    /// duration gate. The regions themselves are cut to the selection. Unset on the legacy path.
++    std::optional<int> firstChordStartTick;
++    std::optional<int> lastChordEndTick;
++
+     bool writeChordSymbols = false;
+     bool writeRomanNumerals = false;
+     bool writeNashvilleNumbers = false;
+@@ -1281,9 +1412,11 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
+     for (size_t i = 0; i < selectionCount; ++i) {
+         const AnalyzedRegion& region = allRegions[i];
+ 
+-        // Divergence-C minimum duration gate.
++        // Divergence-C minimum duration gate: the chord's length in the music, also when the selection cuts it.
++        const int chordStartTick = (i == 0) ? options.firstChordStartTick.value_or(region.startTick) : region.startTick;
++        const int chordEndTick = (i + 1 == selectionCount) ? options.lastChordEndTick.value_or(region.endTick) : region.endTick;
+         if (minDurationTicks > 0
+-            && (region.endTick - region.startTick) < minDurationTicks) {
++            && (chordEndTick - chordStartTick) < minDurationTicks) {
+             continue;
+         }
+ 
+@@ -1547,6 +1680,8 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
+ 
+     Fraction startTick;
+     Fraction endTick;
++    Fraction analysisStartTick;     // record arm: what is asked for. A single note asks for its bar.
++    Fraction analysisEndTick;
+     staff_idx_t staffFirst = 0;
+     staff_idx_t staffLast  = 0; // exclusive
+ 
+@@ -1555,6 +1690,8 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
+         endTick    = sel.tickEnd();
+         staffFirst = sel.staffStart();
+         staffLast  = sel.staffEnd();
++        analysisStartTick = startTick;
++        analysisEndTick   = endTick;
+     } else {
+         // List or single-element selection: derive range from selected notes.
+         const std::vector<Note*> notes = sel.noteList();
+@@ -1574,6 +1711,13 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
+             if (si < staffFirst)     staffFirst = si;
+             if (si + 1 > staffLast)  staffLast  = si + 1;
+         }
++        analysisStartTick = startTick;
++        analysisEndTick   = endTick;
++        if (notes.size() == 1) {
++            const Measure* measure = notes.front()->chord()->measure();
++            analysisStartTick = measure->tick();
++            analysisEndTick   = std::max(endTick, measure->endTick());
++        }
+     }
+ 
+     // Build analysis exclude set: chord track staves contribute symbols, not notes.
+@@ -1616,40 +1760,56 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
+     options.minimumDisplayDurationBeats =
+         Fraction(static_cast<int>(prefBeats * kFractionDenom + 0.5), kFractionDenom);
+ 
+-    // Run harmonic analysis over an extended tick range when Roman numerals
+-    // are requested.  The lookahead regions are read-only: used for cadence
+-    // and pivot detection but never annotated.
+-    const Fraction lookaheadEndTick = writeRomanNumerals
+-        ? Fraction::fromTicks(endTick.ticks()
+-            + mu::composing::analysis::kMaxPivotLookaheadRegions
+-              * 4 * Constants::DIVISION)  // ~8 measures of lookahead
+-        : endTick;
+-
+     // Record path (default ON, useJointNotationRecord — the production notation analysis since the
+     // user-ratified notation switch of 2026-07-27): derive the AnalyzedSection from the joint
+-    // estimator's whole-score notation record instead of the legacy Pass-0 stream, and emit the
+-    // record's derived chord-symbol/Roman strings (§5.6, A2 — the record IS the surface).
+-    // analyzeSectionFromRecord windows the whole-score record to [startTick, lookaheadEndTick). A
+-    // produce failure writes NOTHING (no legacy fallback — the record is the surface; #13 no silent
+-    // partial). Flag OFF -> the legacy path below runs byte-identically.
++    // estimator's notation record of the selection instead of the legacy Pass-0 stream, and emit the
++    // record's derived chord-symbol/Roman strings (§5.6, A2 — the record IS the surface). Roman numerals
++    // also read the segments after the selection that the same analysis covered: they are read-only, used
++    // for cadence and pivot detection but never annotated, and how far they reach is what the growth
++    // needed for the reading to settle, not a fixed distance (D-260, D-261). A failed analysis writes
++    // NOTHING (no legacy fallback — the record is the surface; #13 no silent partial). Flag OFF -> the
++    // legacy path below runs byte-identically.
+     const bool useRecord = prefs && prefs->useJointNotationRecord();
+     if (useRecord) {
+         // OI-204: the record's decode excludes the same chord-track staves the legacy
+         // analyzeHarmonicRhythm arm below excludes from analysis input (arm-for-arm input parity).
+-        const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+-            mu::composing::analysis::joint::AnalysisSpan::wholeScore(), excludeStaves);
+-        if (!rec.ok) {
++        const auto rec = mu::notation::internal::selectionRecord(score, analysisStartTick, analysisEndTick, excludeStaves);
++        if (!rec) {
+             return;
+         }
+-        const auto section = mu::composing::analysis::analyzeSectionFromRecord(
+-            score, startTick, lookaheadEndTick, excludeStaves, rec.record);
+-        if (section.regions.empty()) {
+-            return;
++        const auto& record = writeRomanNumerals ? rec->recordWithFollowing : rec->record;
++        const Fraction sectionEndTick = writeRomanNumerals
++                                        ? std::max(endTick, Fraction::fromTicks(record.spanEndTick)) : endTick;
++        auto section = mu::composing::analysis::analyzeSectionFromRecord(
++            score, startTick, sectionEndTick, excludeStaves, record);
++        if (section.regions.empty() || section.regions.front().startTick >= endTick.ticks()) {
++            return;     // no chord in the selection
+         }
+-        emitHarmonicAnnotations(score, section, options, &rec.record);
++
++        // A chord that began before the selection is written at the selection's start. A range's record is already
++        // cut there; a single note's covers the note's bar.
++        auto& first = section.regions.front();
++        const auto last = std::find_if(section.regions.rbegin(), section.regions.rend(), [&endTick](const auto& region) {
++            return region.startTick < endTick.ticks();
++        });
++        options.firstChordStartTick = first.startTick == rec->record.segments.front().startTick
++                                      ? rec->firstChordStartTick : first.startTick;
++        options.lastChordEndTick = last->endTick == rec->record.segments.back().endTick
++                                   ? rec->lastChordEndTick : last->endTick;
++        first.startTick = std::max(first.startTick, startTick.ticks());
++        emitHarmonicAnnotations(score, section, options, &record);
+         return;
+     }
+ 
++    // Legacy path: run harmonic analysis over an extended tick range when Roman numerals
++    // are requested.  The lookahead regions are read-only: used for cadence
++    // and pivot detection but never annotated.
++    const Fraction lookaheadEndTick = writeRomanNumerals
++        ? Fraction::fromTicks(endTick.ticks()
++            + mu::composing::analysis::kMaxPivotLookaheadRegions
++              * 4 * Constants::DIVISION)  // ~8 measures of lookahead
++        : endTick;
++
+     const auto rawRegions = mu::notation::analyzeHarmonicRhythm(
+         score, startTick, lookaheadEndTick, excludeStaves,
+         mu::notation::HarmonicRegionGranularity::Smoothed);
+diff --git a/src/notation/internal/notationcomposingbridge.h b/src/notation/internal/notationcomposingbridge.h
+index badc2174cd..f06a7f83c9 100644
+--- a/src/notation/internal/notationcomposingbridge.h
++++ b/src/notation/internal/notationcomposingbridge.h
+@@ -86,12 +86,16 @@ struct NoteHarmonicContext {
+     /// Phase 5b: status-bar and right-click menu can surface both the per-region
+     /// key (keyFifths/keyMode) and the enclosing structural key area.
+     std::optional<mu::composing::analysis::KeyArea> enclosingKeyArea;
++
++    /// Record arm: the analysis was ended by a rule before its reading settled (D-263). Always false on the
++    /// legacy arm.
++    bool cutOff = false;
+ };
+ 
+ /// Computes the harmonic annotation string appended to the status bar when a
+ /// note is selected.  Returns "[Key] Sym [Roman] (score) | ..." or "" if no
+ /// analysis is possible.  When the display preferences show neither the key nor
+-/// any chord line, returns "" without analyzing (no whole-score decode; OI-387).
++/// any chord line, returns "" without analyzing (OI-387).
+ std::string harmonicAnnotation(const mu::engraving::Note* note);
+ 
+ /// Extract pitch context from a note and run harmonic analysis, preferring the
+@@ -104,15 +108,16 @@ NoteHarmonicContext analyzeRestHarmonicContextDetails(const mu::engraving::Rest*
+ 
+ /// Run the same user-facing harmonic inference used by note context at an
+ /// arbitrary score tick. On the record arm (useJointNotationRecord) it is a view
+-/// into the whole-score joint notation record, produced once per score edit and
+-/// cached (OI-387); on the legacy arm it expands a bounded local window only
+-/// until the displayed harmonic result stabilizes.
++/// into the joint notation record of the bar that holds the tick, analyzed with as
++/// much music around it as its reading needs to settle (D-030) and cached (OI-387);
++/// on the legacy arm it expands a bounded local window only until the displayed
++/// harmonic result stabilizes.
+ NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* score,
+                                                  const mu::engraving::Fraction& tick,
+                                                  size_t preferredStaffIdx = 0,
+                                                  const std::set<size_t>& excludeStaves = {});
+ 
+-/// The note seam's record lookup: the context at `tick` read from a whole-score joint notation
++/// The note seam's record lookup: the context at `tick` read from a joint notation
+ /// record the caller holds (noteView, then the shared per-segment mapping regionFromRecordSegment;
+ /// chordResults[0] is the committed reading, the alternatives follow). An EMPTY context (no
+ /// chordResults) where `tick` lies outside the record's analyzed span. The record arm of
+@@ -139,9 +144,9 @@ NoteHarmonicContext analyzeHarmonicContextLocallyAtTick(
+ /// (no per-lifetime id exists in engraving), so a freed-then-reallocated score at the
+ /// same address could otherwise false-hit. Every score the cache is queried with is
+ /// installed via setScore first, so flushing there drops any stale entry before a
+-/// reused-address score can be queried. Also drops the note seam's record cache
+-/// (the record arm of analyzeHarmonicContextAtTick; OI-387), which in addition keys
+-/// on the score's changes channel and is cleared by every edit, undo and redo.
++/// reused-address score can be queried. Also drops the record cache (the record arm;
++/// OI-387), which in addition keys on the score's changes channel and is cleared by
++/// every edit, undo and redo.
+ void clearHarmonicDecodeCache();
+ 
+ // ── Stage 3.1b bounded-window cache byte-identity A/B + instrumentation ───────
+@@ -158,8 +163,8 @@ NoteHarmonicContext analyzeHarmonicContextAtTickUncachedForTesting(const mu::eng
+                                                                    size_t preferredStaffIdx = 0,
+                                                                    const std::set<size_t>& excludeStaves = {});
+ 
+-/// Drop the bounded-window decode cache (MRU of per-window sections) and the note
+-/// seam's record cache.  Test-only.
++/// Drop the bounded-window decode cache (MRU of per-window sections) and the record
++/// cache.  Test-only.
+ void clearHarmonicDecodeCacheForTesting();
+ 
+ /// Number of cold window-section builds in the decode cache this process.
+diff --git a/src/notation/internal/notationimplodebridge.cpp b/src/notation/internal/notationimplodebridge.cpp
+index 4ccc20c988..3e3a91e66c 100644
+--- a/src/notation/internal/notationimplodebridge.cpp
++++ b/src/notation/internal/notationimplodebridge.cpp
+@@ -60,7 +60,7 @@
+ #include "composing/analysis/key/keymodeanalyzer.h"
+ #include "composing/analysis/section/sectionanalyzer.h"
+ #include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord (record path)
+-#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView
++#include "composing/analysis/joint/jointnotationproducer.h"    // noteView
+ #include "composing/analysis/joint/jointnotationrecord.h"      // NotationRecord / RecordSegment
+ #include "composing/icomposingchordstaffconfiguration.h"
+ #include "composing/icomposinganalysisconfiguration.h"         // useJointNotationRecord (record path flag)
+@@ -1407,7 +1407,7 @@ bool populateChordTrack(
+ 
+     // Record path (default ON, useJointNotationRecord — the production notation analysis since the
+     // user-ratified notation switch of 2026-07-27): derive the AnalyzedSection from the joint
+-    // estimator's whole-score notation record (analyzeSectionFromRecord — the P3a pattern) instead of
++    // estimator's notation record of the range (analyzeSectionFromRecord — the P3a pattern) instead of
+     // the legacy Pass-0 stream, then run the SAME implode emitter with the record-arm specifics
+     // (Roman = published fact, rootless symbol suppressed, two-mode source keys). A produce failure
+     // writes NOTHING (the record IS the surface, A2 — no legacy fallback, #13). Flag OFF -> the legacy
+@@ -1418,18 +1418,17 @@ bool populateChordTrack(
+         // OI-204: the record's decode excludes the same chord-track (treble+bass target) staves the
+         // legacy analyzeHarmonicRhythm arm below excludes — so re-imploding a populated chord track
+         // never feeds the previous run's own notes back into the analysis (arm-for-arm input parity).
+-        const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+-            mu::composing::analysis::joint::AnalysisSpan::wholeScore(), excludeStaves);
+-        if (!rec.ok) {
++        const auto rec = mu::notation::internal::selectionRecord(score, startTick, endTick, excludeStaves);
++        if (!rec) {
+             return false;
+         }
+         const auto section = mu::composing::analysis::analyzeSectionFromRecord(
+-            score, startTick, endTick, excludeStaves, rec.record);
++            score, startTick, endTick, excludeStaves, rec->record);
+         if (section.regions.empty()) {
+             return false;
+         }
+         return emitImplodedChordTrack(score, section, startTick, endTick,
+-                                       trebleStaffIdx, useCollectedTones, &rec.record);
++                                       trebleStaffIdx, useCollectedTones, &rec->record);
+     }
+ 
+     const auto rawRegions = mu::notation::analyzeHarmonicRhythm(
+diff --git a/src/notation/internal/notationinteraction.cpp b/src/notation/internal/notationinteraction.cpp
+index 75e67fba40..fb65d04daf 100644
+--- a/src/notation/internal/notationinteraction.cpp
++++ b/src/notation/internal/notationinteraction.cpp
+@@ -8749,26 +8749,32 @@ void NotationInteraction::checkAndShowError()
+ 
+ // ── Composing-module operations ─────────────────────────────────────────────
+ 
+-void NotationInteraction::implodeToChordTrack(engraving::staff_idx_t trebleStaffIdx, bool useCollectedTones)
++// The ticks that "Implode to chord track" and "Tune selection" act on: the selected range, or the bar of the single
++// selected note. False when neither is selected: nothing is done then, and the two commands are disabled
++// (NotationActionController::rangeOrSingleNoteSelected).
++static bool rangeOrBarOfSingleNote(const Selection& sel, Fraction& startTick, Fraction& endTick)
+ {
+-    const Selection& sel = score()->selection();
+-
+-    Fraction startTick;
+-    Fraction endTick;
+     if (sel.isRange()) {
+         startTick = sel.tickStart();
+         endTick   = sel.tickEnd();
+     } else if (sel.isSingle() && sel.element() && sel.element()->isNote()) {
+-        const Chord* ch = toNote(sel.element())->chord();
+-        if (ch) {
+-            startTick = ch->tick();
+-            endTick   = ch->tick() + ch->actualTicks();
++        const Measure* measure = toNote(sel.element())->findMeasure();
++        if (!measure) {
++            return false;
+         }
++        startTick = measure->tick();
++        endTick   = measure->endTick();
+     }
+ 
+-    if (endTick <= startTick) {
+-        startTick = Fraction(0, 1);
+-        endTick   = score()->endTick();
++    return endTick > startTick;
++}
++
++void NotationInteraction::implodeToChordTrack(engraving::staff_idx_t trebleStaffIdx, bool useCollectedTones)
++{
++    Fraction startTick;
++    Fraction endTick;
++    if (!rangeOrBarOfSingleNote(score()->selection(), startTick, endTick)) {
++        return;
+     }
+ 
+     startEdit(TranslatableString("undoableAction", "Implode to chord track"));
+@@ -8785,27 +8791,10 @@ void NotationInteraction::implodeToChordTrack(engraving::staff_idx_t trebleStaff
+ 
+ void NotationInteraction::tuneSelection()
+ {
+-    const Selection& sel = score()->selection();
+-
+     Fraction startTick;
+     Fraction endTick;
+-    if (sel.isRange()) {
+-        startTick = sel.tickStart();
+-        endTick   = sel.tickEnd();
+-    } else if (sel.isSingle() && sel.element() && sel.element()->isNote()) {
+-        const Chord* ch = toNote(sel.element())->chord();
+-        if (ch) {
+-            const Measure* m = ch->findMeasure();
+-            if (m) {
+-                startTick = m->tick();
+-                endTick   = m->endTick();
+-            }
+-        }
+-    }
+-
+-    if (endTick <= startTick) {
+-        startTick = Fraction(0, 1);
+-        endTick   = score()->endTick();
++    if (!rangeOrBarOfSingleNote(score()->selection(), startTick, endTick)) {
++        return;
+     }
+ 
+     startEdit(TranslatableString("undoableAction", "Tune selection"));
+diff --git a/src/notation/internal/notationtuningbridge.cpp b/src/notation/internal/notationtuningbridge.cpp
+index b7693c5d2f..7f4cd19757 100644
+--- a/src/notation/internal/notationtuningbridge.cpp
++++ b/src/notation/internal/notationtuningbridge.cpp
+@@ -35,7 +35,7 @@
+ #include "notationanalysisinternal.h"
+ 
+ #include <cmath>
+-#include <optional>
++#include <memory>
+ #include <set>
+ 
+ #include "engraving/dom/chord.h"
+@@ -54,7 +54,6 @@
+ #include "composing/analysis/region/harmonicrhythm.h"
+ #include "composing/analysis/key/keymodeanalyzer.h"
+ #include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord (record path)
+-#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord (record path)
+ #include "composing/intonation/just_intonation.h"
+ #include "composing/intonation/tuning_system.h"
+ #include "composing/intonation/tuning_utils.h"
+@@ -169,12 +168,11 @@ const mu::engraving::Note* authorityNoteForTieChain(const mu::engraving::Note* n
+ }
+ 
+ // The note seam's committed chord and key at `note`'s tick, read from a record the caller already holds
+-// (OI-386: applyRegionTuning's record, produced once before its loop) instead of producing the
+-// whole-score record again. The lookup itself is the note seam's own record-arm lookup,
+-// buildNoteContextFromRecord (notationcomposingbridge.h; OI-400: one lookup, not two), on the WHOLE
+-// record (not the section of the tuned range: a full chain's authority note can lie before the range's
+-// start). This function keeps only the note seam's guards ahead of that lookup (a note with no score, a
+-// tick with no ChordRest segment, as analyzeHarmonicContextAtTick) and returns the two facts
++// (OI-386: applyRegionTuning's record, produced once before its loop) instead of analyzing again. The
++// lookup itself is the note seam's own record-arm lookup, buildNoteContextFromRecord
++// (notationcomposingbridge.h; OI-400: one lookup, not two). This function keeps only the note seam's
++// guards ahead of that lookup (a note with no score, a tick with no ChordRest segment, as
++// analyzeHarmonicContextAtTick) and returns the two facts
+ // computeTieChainOffset reads, the committed reading (chordResults[0]) and the key. Returns false where the
+ // note seam returns an empty context.
+ bool noteContextFromHeldRecord(const mu::composing::analysis::joint::NotationRecord& record,
+@@ -203,8 +201,8 @@ bool noteContextFromHeldRecord(const mu::composing::analysis::joint::NotationRec
+     return true;
+ }
+ 
+-// `heldRecord`: the record applyRegionTuning produced on the record arm, or null on the legacy arm, where
+-// the note seam is asked as before (analyzeNoteHarmonicContext).
++// `heldRecord`: the record of the tuned range, when `authorityNote` lies in it. Null: the note seam is asked
++// (analyzeNoteHarmonicContext) — on the legacy arm, and on the record arm for an authority note before the range.
+ bool computeTieChainOffset(const mu::engraving::Note* authorityNote,
+                            const mu::composing::analysis::joint::NotationRecord* heldRecord,
+                            const mu::composing::intonation::TuningSystem& tuningSystem,
+@@ -818,16 +816,15 @@ bool applyRegionTuning(mu::engraving::Score* score,
+     // record IS the surface, A2/#13 -- no legacy fallback). Flag OFF -> byte-identical.
+     std::vector<HarmonicRegion> regions;
+     // The record is kept past the region list (OI-386): the tie-chain loop below reads each chain's
+-    // chord and key from it (computeTieChainOffset) instead of producing the whole-score record again
+-    // per chain. It is the record produced before any edit of this call, the same one the regions and
+-    // the non-tied notes read. Empty on the legacy arm.
+-    std::optional<mu::composing::analysis::joint::NotationRecordResult> heldRecord;
++    // chord and key from it (computeTieChainOffset) instead of analyzing again per chain. It is the
++    // record produced before any edit of this call, the same one the regions and the non-tied notes
++    // read. It covers the tuned range only (D-260). Null on the legacy arm.
++    std::shared_ptr<const mu::notation::internal::SelectionRecord> heldRecord;
+     if (cfg && cfg->useJointNotationRecord()) {
+         // OI-204: the record's decode excludes the same chord-track staves the legacy
+         // analyzeHarmonicRhythm arm excludes from analysis input (arm-for-arm input parity).
+-        heldRecord = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+-            mu::composing::analysis::joint::AnalysisSpan::wholeScore(), excludeStaves);
+-        if (!heldRecord->ok) {
++        heldRecord = mu::notation::internal::selectionRecord(score, startTick, endTick, excludeStaves);
++        if (!heldRecord) {
+             return false;
+         }
+         const auto section = mu::composing::analysis::analyzeSectionFromRecord(
+@@ -1127,11 +1124,18 @@ bool applyRegionTuning(mu::engraving::Score* score,
+                                     continue;
+                                 }
+                                 tieOffset = finalOffset(authorityNote->ppitch());
+-                            } else if (!computeTieChainOffset(authorityNote,
+-                                                              heldRecord ? &heldRecord->record : nullptr,
+-                                                              tuningSystem, tonicAnchored,
+-                                                              tuningMode, tieOffset)) {
+-                                continue;
++                            } else {
++                                // A chain tuned whole (split-and-slur off) can begin before the tuned
++                                // range; its authority note then has its own bar analyzed. No note
++                                // structure was edited by this call in that case, so the analysis reads
++                                // the same music the held record was made from.
++                                const bool authorityInRange = authorityNote->tick() >= startTick;
++                                if (!computeTieChainOffset(authorityNote,
++                                                           heldRecord && authorityInRange ? &heldRecord->record : nullptr,
++                                                           tuningSystem, tonicAnchored,
++                                                           tuningMode, tieOffset)) {
++                                    continue;
++                                }
+                             }
+ 
+                             if (allowTieBoundarySegmentation
+diff --git a/src/notation/tests/CMakeLists.txt b/src/notation/tests/CMakeLists.txt
+index 3cef6bc36b..73f423c89e 100644
+--- a/src/notation/tests/CMakeLists.txt
++++ b/src/notation/tests/CMakeLists.txt
+@@ -30,6 +30,9 @@ set(MODULE_TEST_SRC
+     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_record_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_recordcache_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_skipdecode_tests.cpp
++    ${CMAKE_CURRENT_LIST_DIR}/notationselectionspan_tests.cpp
++    # notationselectionspan_tests.cpp drives the real action controller, through the real dispatcher (muse::actions)
++    ${PROJECT_SOURCE_DIR}/src/notationscene/internal/notationactioncontroller.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_producecount_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/notationtuning_splitcapture_tests.cpp
+@@ -50,8 +53,11 @@ set(MODULE_TEST_LINK
+     notation
+     composing
+     engraving
++    muse::actions
+ )
+ 
++set(MODULE_TEST_INCLUDE ${PROJECT_SOURCE_DIR}/src/notationscene)
++
+ include(SetupGTest)
+ 
+ # Phase 1b pipeline snapshot harness — builds a second notation-level test
+diff --git a/src/notation/tests/notationnoteseam_recordcache_tests.cpp b/src/notation/tests/notationnoteseam_recordcache_tests.cpp
+index f725d927ea..b342de1fbd 100644
+--- a/src/notation/tests/notationnoteseam_recordcache_tests.cpp
++++ b/src/notation/tests/notationnoteseam_recordcache_tests.cpp
+@@ -33,6 +33,13 @@
+ //   5. the context served from the cache equals the context of a fresh produce;
+ //   6. a score deleted and another loaded never gets the first one's record; and the two flushes.
+ // Before the cache, every query produced, so the "no produce" expectations below fail on that code.
++//
++// ── The cache keyed by the selection (OI-212) ─────────────────────────────────────────────────────────
++//
++// A query now asks for the bar of its tick, and the cache's key also holds the requested ticks and the four
++// bounded-span settings. The suite NotationSelectionRecordCache at the end pins that key, the same
++// invalidation rules on span requests, and what a caller of the shared request gets: a failed analysis that
++// shows and writes nothing, the segments after the selection, and the length of a chord the selection cuts.
+ 
+ #include <algorithm>
+ #include <cstdint>
+@@ -47,19 +54,26 @@
+ #include "modularity/ioc.h"
+ 
+ #include "composing/icomposinganalysisconfiguration.h"
++#include "composing/analysis/joint/jointboundedspan.h"        // BoundedSpanStopTest, BoundedSpanEmptyStep
+ #include "composing/analysis/joint/jointnotationproducer.h"   // notationRecordProduceCount
+ 
+ #include "engraving/dom/chord.h"
+ #include "engraving/dom/chordrest.h"
++#include "engraving/dom/harmony.h"
+ #include "engraving/dom/masterscore.h"
++#include "engraving/dom/measure.h"
+ #include "engraving/dom/note.h"
+ #include "engraving/dom/segment.h"
++#include "engraving/dom/stafftext.h"
++#include "engraving/dom/tie.h"
+ #include "engraving/editing/editnote.h"
+ #include "engraving/editing/undo.h"
+ 
+ #include "engraving/tests/utils/scorerw.h"
+ 
++#include "notation/internal/notationanalysisinternal.h"     // selectionRecord
+ #include "notation/internal/notationcomposingbridge.h"
++#include "notation/internal/notationtuningbridge.h"         // applyRegionTuning
+ 
+ #include "test_helpers.h"
+ 
+@@ -422,3 +436,331 @@ TEST_F(NotationNoteSeamRecordCache, DeletedScoreNeverServesItsRecord)
+         delete s;
+     }
+ }
++
++// ── The cache keyed by the selection ──────────────────────────────────────────────────────────────────
++
++namespace {
++// Sixteen bars in C major; bars count from 1. The fixture of notationselectionspan_tests.cpp.
++const String kSixteenBars = u"selection_span_sixteen_bars.mscx";
++
++Measure* barOf(MasterScore* score, int number)
++{
++    Measure* m = score->firstMeasure();
++    for (int i = 1; m && i < number; ++i) {
++        m = m->nextMeasure();
++    }
++    return m;
++}
++
++// The four bounded-span settings, restored on scope exit.
++struct BoundedSpanSettingsGuard {
++    std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> cfg{ analysisConfig() };
++    const joint::BoundedSpanStopTest stopTest = cfg->boundedSpanStopTest();
++    const int stepBars = cfg->boundedSpanStepBars();
++    const joint::BoundedSpanEmptyStep emptyStep = cfg->boundedSpanEmptyStep();
++    const int limitBars = cfg->boundedSpanLimitBars();
++
++    ~BoundedSpanSettingsGuard()
++    {
++        cfg->setBoundedSpanStopTest(stopTest);
++        cfg->setBoundedSpanStepBars(stepBars);
++        cfg->setBoundedSpanEmptyStep(emptyStep);
++        cfg->setBoundedSpanLimitBars(limitBars);
++    }
++};
++} // namespace
++
++class NotationSelectionRecordCache : public ::testing::Test
++{
++protected:
++    void SetUp() override
++    {
++        ASSERT_TRUE(m_arm.cfg);
++        m_score = ScoreRW::readScore(kSixteenBars);
++        ASSERT_TRUE(m_score);
++        m_exclude = mu::notation::chordTrackExcludeStaves(m_score);
++        ASSERT_EQ(m_exclude.size(), 2u);
++    }
++
++    void TearDown() override { delete m_score; }
++
++    // Whether asking for [from, to) runs an analysis, rather than being served.
++    bool analyzes(const Fraction& from, const Fraction& to)
++    {
++        const std::uint64_t before = joint::notationRecordProduceCount() + joint::notationRecordSpanProduceCount();
++        EXPECT_TRUE(mu::notation::internal::selectionRecord(m_score, from, to, m_exclude));
++        return joint::notationRecordProduceCount() + joint::notationRecordSpanProduceCount() != before;
++    }
++
++    bool analyzesBar(int number) { return analyzes(barOf(m_score, number)->tick(), barOf(m_score, number)->endTick()); }
++
++    Note* noteAt(int bar, staff_idx_t staff, int beat) const
++    {
++        Segment* seg = barOf(m_score, bar)->findSegment(SegmentType::ChordRest, barOf(m_score, bar)->tick() + Fraction(beat, 4));
++        ChordRest* cr = seg ? seg->cr(staff * VOICES) : nullptr;
++        return cr && cr->isChord() ? toChord(cr)->notes().front() : nullptr;
++    }
++
++    // The Roman numerals and staff texts at `tick`, in the order they were written.
++    std::vector<std::string> romanLayerAt(const Fraction& tick) const
++    {
++        std::vector<std::string> out;
++        const Segment* seg = m_score->tick2segment(tick, true, SegmentType::ChordRest);
++        for (const EngravingItem* item : seg->annotations()) {
++            if (item->isHarmony() && toHarmony(item)->harmonyType() == HarmonyType::ROMAN) {
++                out.push_back(toHarmony(item)->harmonyName().toStdString());
++            } else if (item->isStaffText()) {
++                out.push_back(toStaffText(item)->plainText().toStdString());
++            }
++        }
++        return out;
++    }
++
++    size_t harmonies() const
++    {
++        size_t n = 0;
++        for (const Segment* seg = m_score->firstSegment(SegmentType::ChordRest); seg; seg = seg->next1(SegmentType::ChordRest)) {
++            for (const EngravingItem* item : seg->annotations()) {
++                n += item->isHarmony() ? 1 : 0;
++            }
++        }
++        return n;
++    }
++
++    RecordArmOn m_arm;
++    MasterScore* m_score = nullptr;
++    std::set<size_t> m_exclude;
++};
++
++TEST_F(NotationSelectionRecordCache, KeyHoldsTheSelection)
++{
++    EXPECT_TRUE(analyzesBar(5));
++    EXPECT_FALSE(analyzesBar(5)) << "the same selection is served";
++    EXPECT_TRUE(analyzesBar(6)) << "another selection is analyzed";
++    EXPECT_TRUE(analyzes(barOf(m_score, 6)->tick(), barOf(m_score, 7)->endTick())) << "a longer selection is analyzed";
++    EXPECT_TRUE(analyzes(Fraction(0, 1), m_score->endTick())) << "the whole score is another request";
++    EXPECT_FALSE(analyzes(Fraction(0, 1), m_score->endTick()));
++    EXPECT_TRUE(analyzesBar(5)) << "the cache holds one answer, the last";
++}
++
++TEST_F(NotationSelectionRecordCache, KeyHoldsTheExcludedStaves)
++{
++    EXPECT_TRUE(analyzesBar(5));
++    m_exclude.insert(0);
++    EXPECT_TRUE(analyzesBar(5));
++    EXPECT_FALSE(analyzesBar(5));
++}
++
++TEST_F(NotationSelectionRecordCache, KeyHoldsTheFourSettings)
++{
++    const BoundedSpanSettingsGuard settings;
++    ASSERT_TRUE(analyzesBar(5));
++
++    // each setting moved to another of its alternatives, one after the other
++    settings.cfg->setBoundedSpanStopTest(settings.stopTest == joint::BoundedSpanStopTest::A
++                                         ? joint::BoundedSpanStopTest::B : joint::BoundedSpanStopTest::A);
++    EXPECT_TRUE(analyzesBar(5)) << "the stop test";
++    settings.cfg->setBoundedSpanStepBars(settings.stepBars == joint::kBoundedSpanStepBars.front()
++                                         ? joint::kBoundedSpanStepBars.back() : joint::kBoundedSpanStepBars.front());
++    EXPECT_TRUE(analyzesBar(5)) << "the step";
++    settings.cfg->setBoundedSpanEmptyStep(settings.emptyStep == joint::BoundedSpanEmptyStep::E1
++                                          ? joint::BoundedSpanEmptyStep::E2 : joint::BoundedSpanEmptyStep::E1);
++    EXPECT_TRUE(analyzesBar(5)) << "the empty step";
++    settings.cfg->setBoundedSpanLimitBars(settings.limitBars == joint::kBoundedSpanLimitBars.front()
++                                          ? joint::kBoundedSpanLimitBars.back() : joint::kBoundedSpanLimitBars.front());
++    EXPECT_TRUE(analyzesBar(5)) << "the limit";
++    EXPECT_FALSE(analyzesBar(5));
++}
++
++TEST_F(NotationSelectionRecordCache, EditUndoAndRedoInvalidate)
++{
++    Note* note = noteAt(5, 0, 0);
++    ASSERT_TRUE(note);
++    ASSERT_TRUE(analyzesBar(5));
++    editOctaveUp(m_score, note);
++    EXPECT_TRUE(analyzesBar(5)) << "after an edit";
++    EXPECT_FALSE(analyzesBar(5));
++    m_score->undoRedo(/*undo*/ true, nullptr);
++    EXPECT_TRUE(analyzesBar(5)) << "after an undo";
++    m_score->undoRedo(/*undo*/ false, nullptr);
++    EXPECT_TRUE(analyzesBar(5)) << "after a redo";
++    EXPECT_FALSE(analyzesBar(5));
++}
++
++TEST_F(NotationSelectionRecordCache, OpenCommandIsBypassed)
++{
++    ASSERT_TRUE(analyzesBar(5));
++    m_score->startCmd(muse::TranslatableString::untranslatable("selection record cache test command"));
++    EXPECT_TRUE(analyzesBar(5)) << "a record from before the command is not served inside it";
++    EXPECT_TRUE(analyzesBar(6));
++    EXPECT_TRUE(analyzesBar(6)) << "nothing is stored inside a command";
++    m_score->endCmd(/*rollback*/ true);
++    EXPECT_TRUE(analyzesBar(6)) << "nor is it there after the command";
++}
++
++TEST_F(NotationSelectionRecordCache, AnotherScoreIsAnalyzed)
++{
++    ASSERT_TRUE(analyzesBar(5));
++    delete m_score;
++    m_score = ScoreRW::readScore(kSixteenBars);
++    ASSERT_TRUE(m_score);
++    EXPECT_TRUE(analyzesBar(5)) << "a deleted score's record must not be served";
++    mu::notation::clearHarmonicDecodeCache();              // what Notation::setScore calls
++    EXPECT_TRUE(analyzesBar(5));
++}
++
++// Served and fresh answers are equal, and the record covers the requested ticks and no others.
++TEST_F(NotationSelectionRecordCache, ServedAnswerEqualsAFreshOne)
++{
++    for (int number : { 1, 4, 5, 8, 16 }) {
++        const int from = barOf(m_score, number)->tick().ticks();
++        const int to = barOf(m_score, number)->endTick().ticks();
++        const NoteHarmonicContext first = query(m_score, from, m_exclude);
++        const std::uint64_t before = joint::notationRecordSpanProduceCount();
++        const NoteHarmonicContext served = query(m_score, from, m_exclude);
++        EXPECT_EQ(joint::notationRecordSpanProduceCount(), before);
++        EXPECT_FALSE(first.chordResults.empty());
++        EXPECT_TRUE(sameContext(first, served)) << "bar " << number;
++        EXPECT_TRUE(sameContext(first, freshQuery(m_score, from, m_exclude))) << "bar " << number;
++
++        const auto answer = mu::notation::internal::selectionRecord(m_score, Fraction::fromTicks(from),
++                                                                    Fraction::fromTicks(to), m_exclude);
++        ASSERT_TRUE(answer);
++        ASSERT_FALSE(answer->record.segments.empty());
++        EXPECT_GE(answer->record.segments.front().startTick, from);
++        EXPECT_LE(answer->record.segments.back().endTick, to);
++    }
++}
++
++// A stored setting that is not one of its alternatives: the analysis fails, and nothing is shown or written.
++// There is no analysis of the whole score in its place.
++TEST_F(NotationSelectionRecordCache, BadStoredSettingShowsAndWritesNothing)
++{
++    const BoundedSpanSettingsGuard settings;
++    settings.cfg->setBoundedSpanStopTest(static_cast<joint::BoundedSpanStopTest>(99));
++
++    Note* note = noteAt(5, 0, 0);
++    ASSERT_TRUE(note);
++    const std::uint64_t whole = joint::notationRecordProduceCount();
++    EXPECT_FALSE(mu::notation::internal::selectionRecord(m_score, barOf(m_score, 5)->tick(), barOf(m_score, 5)->endTick(), m_exclude));
++    EXPECT_EQ(mu::notation::harmonicAnnotation(note), "") << "not even a key: there is no reading";
++    m_score->select(note);
++    mu::notation::addHarmonicAnnotationsToSelection(m_score, true, true, true);
++    EXPECT_EQ(harmonies(), 0u);
++    EXPECT_FALSE(mu::notation::applyRegionTuning(m_score, barOf(m_score, 5)->tick(), barOf(m_score, 5)->endTick()));
++    EXPECT_EQ(joint::notationRecordProduceCount(), whole);
++}
++
++// The mark of D-263. Bar 26 of this score has not settled when the shortest limit is reached, under these settings
++// (stated here to reach a cut-off, not a recommendation); bar 1 has. The mark is on the record, on what the status
++// bar and the menus read, and on the served answer too.
++TEST_F(NotationSelectionRecordCache, CutOffReadingIsMarked)
++{
++    const BoundedSpanSettingsGuard settings;
++    settings.cfg->setBoundedSpanStopTest(joint::BoundedSpanStopTest::B);
++    settings.cfg->setBoundedSpanStepBars(2);
++    settings.cfg->setBoundedSpanEmptyStep(joint::BoundedSpanEmptyStep::E1);
++    settings.cfg->setBoundedSpanLimitBars(8);
++
++    MasterScore* score = ScoreRW::readScore(u"../../../../tools/dcml/corelli/MS3/op01n08d.mscx");
++    ASSERT_TRUE(score);
++    const Measure* unsettled = barOf(score, 26);
++    ASSERT_TRUE(unsettled);
++    const auto answer = mu::notation::internal::selectionRecord(score, unsettled->tick(), unsettled->endTick(), {});
++    ASSERT_TRUE(answer);
++    EXPECT_TRUE(answer->cutOff);
++    EXPECT_FALSE(answer->record.segments.empty()) << "a cut-off result is still a result";
++    EXPECT_TRUE(query(score, unsettled->tick().ticks(), {}).cutOff);
++    EXPECT_FALSE(query(score, 0, {}).cutOff);
++    delete score;
++}
++
++// A selection of only rests: no analysis, no failure, no reading.
++TEST_F(NotationSelectionRecordCache, OnlyRestsGiveAnEmptyRecord)
++{
++    const std::uint64_t before = joint::notationRecordProduceCount() + joint::notationRecordSpanProduceCount();
++    const auto answer = mu::notation::internal::selectionRecord(m_score, barOf(m_score, 12)->tick(), barOf(m_score, 12)->endTick(), m_exclude);
++    ASSERT_TRUE(answer);
++    EXPECT_TRUE(answer->record.segments.empty());
++    EXPECT_TRUE(answer->recordWithFollowing.segments.empty());
++    EXPECT_FALSE(answer->cutOff);
++    EXPECT_EQ(joint::notationRecordProduceCount() + joint::notationRecordSpanProduceCount(), before);
++}
++
++// The segments after the selection come from the same analysis: they begin where the selection ends or later,
++// and the selection's own segments are unchanged before them.
++TEST_F(NotationSelectionRecordCache, FollowingSegmentsAreEvidenceAfterTheSelection)
++{
++    const int to = barOf(m_score, 5)->endTick().ticks();
++    const auto answer = mu::notation::internal::selectionRecord(m_score, barOf(m_score, 5)->tick(), barOf(m_score, 5)->endTick(), m_exclude);
++    ASSERT_TRUE(answer);
++    const size_t own = answer->record.segments.size();
++    ASSERT_GT(answer->recordWithFollowing.segments.size(), own);
++    EXPECT_EQ(answer->recordWithFollowing.segments.size(), answer->recordWithFollowing.slices.size());
++    for (size_t i = 0; i < answer->recordWithFollowing.segments.size(); ++i) {
++        const auto& segment = answer->recordWithFollowing.segments[i];
++        if (i < own) {
++            EXPECT_EQ(segment.startTick, answer->record.segments[i].startTick);
++            EXPECT_EQ(segment.classKey, answer->record.segments[i].classKey);
++        } else {
++            EXPECT_GE(segment.startTick, to);
++        }
++    }
++
++    const auto whole = mu::notation::internal::selectionRecord(m_score, Fraction(0, 1), m_score->endTick(), m_exclude);
++    ASSERT_TRUE(whole);
++    EXPECT_EQ(whole->recordWithFollowing.segments.size(), whole->record.segments.size()) << "nothing follows the whole score";
++}
++
++// Roman numerals on the first chord of a cadence that ends after the selection (bar 14 is IV, bar 15 is I): the
++// chord after the selection is read, so the plagal cadence is found, and nothing is written outside the selection.
++TEST_F(NotationSelectionRecordCache, CadenceIntoTheMusicAfterTheSelectionIsFound)
++{
++    m_score->select(barOf(m_score, 14), SelectType::RANGE, 0);
++    mu::notation::addHarmonicAnnotationsToSelection(m_score, false, true, false);
++    EXPECT_EQ(romanLayerAt(barOf(m_score, 14)->tick()), (std::vector<std::string> { "IV", "PC" }));
++    EXPECT_EQ(harmonies(), 1u);
++    EXPECT_TRUE(romanLayerAt(barOf(m_score, 15)->tick()).empty());
++}
++
++// A chord that began before the selected note is written on the note, and the duration gate measures the chord,
++// not the part of it the selection leaves.
++TEST_F(NotationSelectionRecordCache, ChordBegunBeforeTheNoteIsWrittenOnTheNote)
++{
++    Note* note = noteAt(5, 0, 1);           // the second quarter of a chord of two
++    ASSERT_TRUE(note);
++    const double gate = m_arm.cfg->minimumDisplayDurationBeats();
++    m_arm.cfg->setMinimumDisplayDurationBeats(1.5);      // more than the note, less than the chord
++    m_score->select(note);
++    mu::notation::addHarmonicAnnotationsToSelection(m_score, true, false, false);
++    m_arm.cfg->setMinimumDisplayDurationBeats(gate);
++
++    EXPECT_EQ(harmonies(), 1u);
++    const Segment* seg = m_score->tick2segment(note->tick(), true, SegmentType::ChordRest);
++    EXPECT_TRUE(seg->findAnnotation(ElementType::HARMONY, 0, VOICES - 1)) << "on the note, not where the chord began";
++}
++
++// Tune selection with split-and-slur off tunes a tied chain whole. A chain that begins in the bar before the
++// range is tuned from that bar's own reading, never from the whole score.
++TEST_F(NotationSelectionRecordCache, TieChainFromBeforeTheTunedRangeAsksForItsBar)
++{
++    Note* start = noteAt(7, 0, 2);
++    ASSERT_TRUE(start);
++    ASSERT_TRUE(start->tieFor());
++    ASSERT_EQ(start->tieFor()->endNote()->tick(), barOf(m_score, 8)->tick());
++
++    const auto mode = m_arm.cfg->tuningMode();
++    const bool split = m_arm.cfg->allowSplitSlurOfSustainedEvents();
++    m_arm.cfg->setTuningMode(mu::composing::intonation::TuningMode::TonicAnchored);
++    m_arm.cfg->setAllowSplitSlurOfSustainedEvents(false);
++    const std::uint64_t whole = joint::notationRecordProduceCount();
++    m_score->startCmd(muse::TranslatableString::untranslatable("selection record cache test tuning"));
++    EXPECT_TRUE(mu::notation::applyRegionTuning(m_score, barOf(m_score, 8)->tick(), barOf(m_score, 8)->endTick()));
++    m_score->endCmd();
++    m_arm.cfg->setTuningMode(mode);
++    m_arm.cfg->setAllowSplitSlurOfSustainedEvents(split);
++
++    EXPECT_EQ(joint::notationRecordProduceCount(), whole);
++    EXPECT_EQ(start->tuning(), start->tieFor()->endNote()->tuning());
++    EXPECT_NE(start->tuning(), 0.0) << "the chain must have been tuned";
++}
+diff --git a/src/notation/tests/notationselectionspan_tests.cpp b/src/notation/tests/notationselectionspan_tests.cpp
+new file mode 100644
+index 0000000000..551cb33007
+--- /dev/null
++++ b/src/notation/tests/notationselectionspan_tests.cpp
+@@ -0,0 +1,616 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-only
++ * MuseScore-Studio-CLA-applies
++ *
++ * MuseScore Studio
++ * Music Composition & Notation
++ *
++ * Copyright (C) 2026 MuseScore Limited
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 3 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++
++// ── What each analyzing action asks the analysis for (OI-212, OI-437; D-030, D-031) ───────────────────
++//
++// Nine user actions analyze the score: the status bar, the context menu on a note and on a rest, "Tune as",
++// "Add chord symbols / Roman numerals / Nashville numbers to selection", "Tune selection" and "Implode to
++// chord track". With the record arm on, each must ask for its selection, never silently for the whole score:
++//   * a single note or a range of bars: no whole-score analysis, at least one analysis of a span of ticks;
++//   * select all, for the five commands that act on a range: an explicit whole-score analysis;
++//   * nothing selected: "Tune selection" and "Implode to chord track" are disabled and do nothing.
++//
++// The counts are the analysis's own counters (jointnotationproducer.h): one for whole-score requests, one for
++// span requests. The commands run as the application runs them: dispatched to a real NotationActionController,
++// on a real notation interaction. The context menu model is a QML class of another library; what it does to get
++// its reading is one call of the bridge, and the tests make that call. Every count starts from empty caches, on
++// a freshly loaded score, and every test also checks that its action had its effect, so an action that did not
++// run cannot pass. The status bar analyzes on every selection change and every edit: its display is switched off
++// while another action is counted.
++
++#include <cstdint>
++#include <functional>
++#include <memory>
++#include <string>
++#include <vector>
++
++#include <gmock/gmock.h>
++#include <gtest/gtest.h>
++
++#include "modularity/ioc.h"
++
++#include "actions/internal/actionsdispatcher.h"
++
++#include "composing/analysis/joint/jointnotationproducer.h"   // the two counters
++#include "composing/icomposinganalysisconfiguration.h"
++#include "composing/intonation/tuning_utils.h"                // TuningMode
++
++#include "engraving/dom/chord.h"
++#include "engraving/dom/harmony.h"
++#include "engraving/dom/masterscore.h"
++#include "engraving/dom/measure.h"
++#include "engraving/dom/note.h"
++#include "engraving/dom/rest.h"
++#include "engraving/dom/segment.h"
++#include "engraving/editing/undo.h"
++
++#include "engraving/tests/utils/scorerw.h"
++
++#include "notation/internal/notation.h"
++#include "notation/internal/notationcomposingbridge.h"
++
++#include "notationscene/internal/notationactioncontroller.h"
++#include "notationscene/qml/MuseScore/NotationScene/abstractelementpopupmodel.h"
++
++#include "playback/tests/mocks/playbackcontrollermock.h"
++
++#include "mocks/notationconfigurationmock.h"
++#include "test_helpers.h"
++
++using namespace mu::engraving;
++using ::testing::NiceMock;
++using ::testing::Return;
++
++namespace joint = mu::composing::analysis::joint;
++
++// The controller asks this of a QML class whose library these tests do not link. No tested action uses it.
++bool mu::notation::AbstractElementPopupModel::hasElementEditPopup(const EngravingItem*)
++{
++    return false;
++}
++
++namespace {
++
++// Sixteen bars of 4/4 in C major: "Upper" and "Lower" carry the music, two chord-track staves are empty.
++// Bar 4 of "Upper" ends with a rest over sounding notes; bar 12 has only rests.
++const String kFixture = u"selection_span_sixteen_bars.mscx";
++constexpr staff_idx_t kUpper = 0;
++constexpr staff_idx_t kLower = 1;
++constexpr staff_idx_t kChordTrackTreble = 2;
++constexpr int kNoteBar = 5;        // bars count from 1
++constexpr int kRangeFirstBar = 5;
++constexpr int kRangeLastBar = 6;
++constexpr int kRestBar = 4;
++constexpr int kOnlyRestsBar = 12;
++
++constexpr const char* kTune = "tune-selection";
++constexpr const char* kImplode = "implode-to-chord-track";
++
++// The master notation as the controller asks for it: one that has parts.
++class MasterNotationStub : public mu::notation::IMasterNotation
++{
++public:
++    mu::project::INotationProject* project() const override { return nullptr; }
++    muse::Ret setupNewScore(MasterScore*, const mu::notation::ScoreCreateOptions&) override { return muse::make_ok(); }
++    void applyOptions(MasterScore*, const mu::notation::ScoreCreateOptions&, bool) override {}
++    MasterScore* masterScore() const override { return nullptr; }
++    void setMasterScore(MasterScore*, bool) override {}
++    mu::notation::INotationPtr notation() override { return nullptr; }
++    int mscVersion() const override { return 0; }
++    mu::notation::IExcerptNotationPtr createEmptyExcerpt(const QString&) const override { return nullptr; }
++    const mu::notation::ExcerptNotationList& excerpts() const override { return m_excerpts; }
++    muse::async::Notification excerptsChanged() const override { return {}; }
++    const mu::notation::ExcerptNotationList& potentialExcerpts() const override { return m_excerpts; }
++    void initExcerpts(const mu::notation::ExcerptNotationList&) override {}
++    void setExcerpts(const mu::notation::ExcerptNotationList&) override {}
++    void resetExcerpt(mu::notation::IExcerptNotationPtr) override {}
++    void sortExcerpts(mu::notation::ExcerptNotationList&) override {}
++    void setExcerptIsOpen(const mu::notation::INotationPtr, bool) override {}
++    mu::notation::INotationPartsPtr parts() const override { return nullptr; }
++    bool hasParts() const override { return true; }
++    muse::async::Notification hasPartsChanged() const override { return {}; }
++    mu::notation::INotationPlaybackPtr playback() const override { return nullptr; }
++    void initNotationSoloMuteState(const mu::notation::INotationPtr) override {}
++    mu::notation::INotationAutomationPtr automation() const override { return nullptr; }
++
++private:
++    mu::notation::ExcerptNotationList m_excerpts;
++};
++
++class GlobalContextStub : public mu::context::IGlobalContext
++{
++public:
++    void setCurrentProject(const mu::project::INotationProjectPtr&) override {}
++    mu::project::INotationProjectPtr currentProject() const override { return nullptr; }
++    muse::async::Notification currentProjectChanged() const override { return m_changed; }
++    mu::notation::IMasterNotationPtr currentMasterNotation() const override { return m_masterNotation; }
++    muse::async::Notification currentMasterNotationChanged() const override { return m_changed; }
++    void setCurrentNotation(const mu::notation::INotationPtr& notation) override { m_notation = notation; }
++    mu::notation::INotationPtr currentNotation() const override { return m_notation; }
++    muse::async::Notification currentNotationChanged() const override { return m_changed; }
++    void setCurrentPlayer(const muse::audio::IPlayerPtr&) override {}
++    mu::context::IPlaybackStatePtr playbackState() const override { return nullptr; }
++
++private:
++    mu::notation::IMasterNotationPtr m_masterNotation = std::make_shared<MasterNotationStub>();
++    mu::notation::INotationPtr m_notation;
++    muse::async::Notification m_changed;
++};
++
++// The notation page is open.
++class UiContextResolverStub : public muse::ui::IUiContextResolver
++{
++public:
++    const muse::ui::UiContext& currentUiContext() const override { return mu::context::UiCtxProjectOpened; }
++    muse::async::Notification currentUiContextChanged() const override { return {}; }
++    bool match(const muse::ui::UiContext&, const muse::ui::UiContext&) const override { return true; }
++    bool matchWithCurrent(const muse::ui::UiContext&) const override { return true; }
++    bool isShortcutContextAllowed(const std::string&) const override { return true; }
++};
++
++struct Requests {
++    std::uint64_t whole = 0;
++    std::uint64_t span = 0;
++};
++
++// The settings these tests need, each restored on scope exit.
++class Settings
++{
++public:
++    Settings()
++    {
++        if (!cfg) {
++            return;
++        }
++        keep(cfg->useJointNotationRecord(), [this](bool v) { cfg->setUseJointNotationRecord(v); }, true);
++        keep(cfg->useRegionalAccumulation(), [this](bool v) { cfg->setUseRegionalAccumulation(v); }, true);
++        keep(cfg->analyzeForChordSymbols(), [this](bool v) { cfg->setAnalyzeForChordSymbols(v); }, true);
++        keep(cfg->analyzeForChordFunction(), [this](bool v) { cfg->setAnalyzeForChordFunction(v); }, true);
++        keep(cfg->annotateTuningOffsets(), [this](bool v) { cfg->setAnnotateTuningOffsets(v); }, false);
++        keep(cfg->annotateDriftAtBoundaries(), [this](bool v) { cfg->setAnnotateDriftAtBoundaries(v); }, false);
++        keep(cfg->tonicAnchoredTuning(), [this](bool v) { cfg->setTonicAnchoredTuning(v); }, true);
++        keep(cfg->tuningMode(), [this](mu::composing::intonation::TuningMode v) { cfg->setTuningMode(v); },
++             mu::composing::intonation::TuningMode::TonicAnchored);
++        keep(cfg->tuningSystemKey(), [this](const std::string& v) { cfg->setTuningSystemKey(v); }, std::string("just"));
++        keep(cfg->showKeyModeInStatusBar(), [this](bool v) { cfg->setShowKeyModeInStatusBar(v); }, false);
++        keep(cfg->showChordSymbolsInStatusBar(), [this](bool v) { cfg->setShowChordSymbolsInStatusBar(v); }, false);
++        keep(cfg->showRomanNumeralsInStatusBar(), [this](bool v) { cfg->setShowRomanNumeralsInStatusBar(v); }, false);
++        keep(cfg->showNashvilleNumbersInStatusBar(), [this](bool v) { cfg->setShowNashvilleNumbersInStatusBar(v); }, false);
++    }
++
++    ~Settings()
++    {
++        for (const auto& restore : m_restore) {
++            restore();
++        }
++    }
++
++    // The status bar shows its reading. Off otherwise: it analyzes nothing then.
++    void showStatusBar()
++    {
++        cfg->setShowKeyModeInStatusBar(true);
++        cfg->setShowChordSymbolsInStatusBar(true);
++        cfg->setShowRomanNumeralsInStatusBar(true);
++    }
++
++    std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> cfg { analysisConfig() };
++
++private:
++    template<typename T, typename Setter>
++    void keep(T before, Setter set, T now)
++    {
++        m_restore.push_back([before, set]() { set(before); });
++        set(now);
++    }
++
++    std::vector<std::function<void()> > m_restore;
++};
++
++} // namespace
++
++class Notation_SelectionSpanTests : public ::testing::Test
++{
++protected:
++    void SetUp() override
++    {
++        ASSERT_TRUE(m_settings.cfg) << "IComposingAnalysisConfiguration not registered";
++
++        m_configuration = std::make_shared<NiceMock<mu::notation::NotationConfigurationMock> >();
++        ON_CALL(*m_configuration, canvasOrientation()).WillByDefault(Return(muse::ValCh<muse::Orientation>()));
++        muse::modularity::globalIoc()->registerExport<mu::notation::INotationConfiguration>("utests", m_configuration);
++
++        m_playback = std::make_shared<NiceMock<mu::playback::PlaybackControllerMock> >();
++        ON_CALL(*m_playback, isPlaying()).WillByDefault(Return(false));
++        m_dispatcher = std::make_shared<muse::actions::ActionsDispatcher>();
++        m_context = std::make_shared<GlobalContextStub>();
++
++        auto ioc = muse::modularity::ioc(m_iocContext);
++        ioc->registerExport<mu::playback::IPlaybackController>("utests", m_playback);
++        ioc->registerExport<muse::actions::IActionsDispatcher>("utests", m_dispatcher);
++        ioc->registerExport<mu::context::IGlobalContext>("utests", m_context);
++        ioc->registerExport<muse::ui::IUiContextResolver>("utests", std::make_shared<UiContextResolverStub>());
++
++        m_controller = std::make_unique<mu::notation::NotationActionController>(m_iocContext);
++        m_controller->init();
++        load();
++    }
++
++    void TearDown() override
++    {
++        unload();
++        m_controller.reset();
++        muse::modularity::removeIoC(m_iocContext);
++        muse::modularity::globalIoc()->unregister<mu::notation::INotationConfiguration>("utests");
++        mu::notation::clearHarmonicDecodeCacheForTesting();
++    }
++
++    // A fresh copy of the test score, shown by a fresh notation, with nothing selected.
++    void load()
++    {
++        unload();
++        m_score = ScoreRW::readScore(kFixture);
++        ASSERT_TRUE(m_score);
++        ASSERT_EQ(m_score->nstaves(), 4u);
++        ASSERT_TRUE(m_score->selection().isNone());
++        m_notation = std::make_shared<mu::notation::Notation>(nullptr, m_iocContext, m_score);
++        m_context->setCurrentNotation(m_notation);
++    }
++
++    void unload()
++    {
++        m_context->setCurrentNotation(nullptr);
++        m_notation.reset();
++        delete m_score;
++        m_score = nullptr;
++    }
++
++    Measure* bar(int number) const
++    {
++        Measure* m = m_score->firstMeasure();
++        for (int i = 1; m && i < number; ++i) {
++            m = m->nextMeasure();
++        }
++        return m;
++    }
++
++    // The first note of a staff in a bar, `beat` quarters after the bar line (0 = on it).
++    Note* noteAt(int barNumber, staff_idx_t staff, int beat = 0) const
++    {
++        Segment* seg = bar(barNumber)->findSegment(SegmentType::ChordRest, bar(barNumber)->tick() + Fraction(beat, 4));
++        ChordRest* cr = seg ? seg->cr(staff * VOICES) : nullptr;
++        return cr && cr->isChord() ? toChord(cr)->notes().front() : nullptr;
++    }
++
++    Rest* restAt(int barNumber, staff_idx_t staff, int beat) const
++    {
++        Segment* seg = bar(barNumber)->findSegment(SegmentType::ChordRest, bar(barNumber)->tick() + Fraction(beat, 4));
++        ChordRest* cr = seg ? seg->cr(staff * VOICES) : nullptr;
++        return cr && cr->isRest() ? toRest(cr) : nullptr;
++    }
++
++    mu::notation::INotationInteractionPtr interaction() const { return m_notation->interaction(); }
++
++    void selectItem(EngravingItem* item)
++    {
++        ASSERT_TRUE(item);
++        interaction()->select({ item }, SelectType::SINGLE, item->staffIdx());
++        ASSERT_EQ(m_score->selection().element(), item);
++    }
++
++    void selectNote() { selectItem(noteAt(kNoteBar, kUpper)); }
++
++    void selectBars(int first, int last)
++    {
++        interaction()->select({ bar(first) }, SelectType::RANGE, kUpper);
++        interaction()->select({ bar(last) }, SelectType::RANGE, kLower);
++        ASSERT_TRUE(m_score->selection().isRange());
++        ASSERT_EQ(m_score->selection().tickStart(), bar(first)->tick());
++        ASSERT_EQ(m_score->selection().tickEnd(), bar(last)->endTick());
++    }
++
++    void selectAll()
++    {
++        interaction()->selectAll();
++        ASSERT_TRUE(m_score->selection().isRange());
++        ASSERT_EQ(m_score->selection().tickStart(), Fraction(0, 1));
++        ASSERT_EQ(m_score->selection().tickEnd(), m_score->endTick());
++    }
++
++    // What `action` asks for, from empty caches.
++    static Requests requestsOf(const std::function<void()>& action)
++    {
++        mu::notation::clearHarmonicDecodeCacheForTesting();
++        const Requests before { joint::notationRecordProduceCount(), joint::notationRecordSpanProduceCount() };
++        action();
++        return { joint::notationRecordProduceCount() - before.whole, joint::notationRecordSpanProduceCount() - before.span };
++    }
++
++    void dispatch(const std::string& code)
++    {
++        if (code == kImplode) {
++            m_dispatcher->dispatch(code, muse::actions::ActionData::make_arg2<staff_idx_t, bool>(kChordTrackTreble, true));
++        } else {
++            m_dispatcher->dispatch(code);
++        }
++    }
++
++    bool enabled(const std::string& code) const { return m_controller->canReceiveAction(code); }
++
++    size_t undoIndex() const { return m_score->undoStack()->currentIndex(); }
++
++    // The ticks at which the command `code` has written something.
++    std::vector<Fraction> writtenTicks(const std::string& code) const
++    {
++        std::vector<Fraction> ticks;
++        for (Segment* seg = m_score->firstSegment(SegmentType::ChordRest); seg; seg = seg->next1(SegmentType::ChordRest)) {
++            if (code == kTune) {
++                for (track_idx_t t = 0; t < m_score->ntracks(); ++t) {
++                    ChordRest* cr = seg->cr(t);
++                    if (!cr || !cr->isChord()) {
++                        continue;
++                    }
++                    for (const Note* note : toChord(cr)->notes()) {
++                        if (note->tuning() != 0.0) {
++                            ticks.push_back(seg->tick());
++                        }
++                    }
++                }
++            } else if (code == kImplode) {
++                for (staff_idx_t staff : { kChordTrackTreble, kChordTrackTreble + 1 }) {
++                    ChordRest* cr = seg->cr(staff * VOICES);
++                    if (cr && cr->isChord()) {
++                        ticks.push_back(seg->tick());
++                    }
++                }
++            } else {
++                const HarmonyType type = code == "add-roman-numerals-to-selection" ? HarmonyType::ROMAN
++                                         : code == "add-nashville-numbers-to-selection" ? HarmonyType::NASHVILLE
++                                         : HarmonyType::STANDARD;
++                for (const EngravingItem* item : seg->annotations()) {
++                    if (item->isHarmony() && toHarmony(item)->harmonyType() == type) {
++                        ticks.push_back(seg->tick());
++                    }
++                }
++            }
++        }
++        return ticks;
++    }
++
++    // The command `code`, dispatched on the present selection: one edit, all of it inside [from, to).
++    Requests runCommand(const std::string& code, const Fraction& from, const Fraction& to)
++    {
++        EXPECT_TRUE(enabled(code));
++        EXPECT_TRUE(writtenTicks(code).empty()) << "the test score must not already hold what the command writes";
++        const size_t index = undoIndex();
++        const Requests asked = requestsOf([&]() { dispatch(code); });
++        EXPECT_EQ(undoIndex(), index + 1) << "the command must make one edit";
++
++        const std::vector<Fraction> ticks = writtenTicks(code);
++        EXPECT_FALSE(ticks.empty()) << "the command must write something";
++        for (const Fraction& tick : ticks) {
++            EXPECT_TRUE(tick >= from && tick < to) << "written outside the selection, at tick " << tick.ticks();
++        }
++        return asked;
++    }
++
++    void expectSpanOnly(const Requests& asked)
++    {
++        EXPECT_EQ(asked.whole, 0u) << "the whole score was analyzed";
++        EXPECT_GT(asked.span, 0u) << "the selection was not analyzed";
++    }
++
++    Settings m_settings;
++    muse::modularity::ContextPtr m_iocContext = std::make_shared<muse::modularity::Context>(static_cast<muse::modularity::IoCID>(4212));
++    std::shared_ptr<NiceMock<mu::notation::NotationConfigurationMock> > m_configuration;
++    std::shared_ptr<NiceMock<mu::playback::PlaybackControllerMock> > m_playback;
++    std::shared_ptr<muse::actions::ActionsDispatcher> m_dispatcher;
++    std::shared_ptr<GlobalContextStub> m_context;
++    std::unique_ptr<mu::notation::NotationActionController> m_controller;
++    MasterScore* m_score = nullptr;
++    std::shared_ptr<mu::notation::Notation> m_notation;
++};
++
++// ── The five commands that act on a range or on a single note ─────────────────────────────────────────
++class Notation_SelectionSpanCommandTests : public Notation_SelectionSpanTests, public ::testing::WithParamInterface<const char*>
++{
++};
++
++TEST_P(Notation_SelectionSpanCommandTests, SingleNoteAsksForASpan)
++{
++    selectNote();
++    expectSpanOnly(runCommand(GetParam(), bar(kNoteBar)->tick(), bar(kNoteBar)->endTick()));
++}
++
++TEST_P(Notation_SelectionSpanCommandTests, RangeOfBarsAsksForASpan)
++{
++    selectBars(kRangeFirstBar, kRangeLastBar);
++    expectSpanOnly(runCommand(GetParam(), bar(kRangeFirstBar)->tick(), bar(kRangeLastBar)->endTick()));
++}
++
++TEST_P(Notation_SelectionSpanCommandTests, SelectAllAsksForTheWholeScore)
++{
++    selectAll();
++    const Requests asked = runCommand(GetParam(), Fraction(0, 1), m_score->endTick());
++    EXPECT_EQ(asked.whole, 1u) << "select all is one explicit whole-score request";
++    EXPECT_EQ(asked.span, 0u) << "select all must not grow a span to the ends of the score";
++}
++
++TEST_P(Notation_SelectionSpanCommandTests, OnlyRestsAnalyzesAndWritesNothing)
++{
++    selectBars(kOnlyRestsBar, kOnlyRestsBar);
++    const size_t index = undoIndex();
++    const Requests asked = requestsOf([&]() { dispatch(GetParam()); });
++    EXPECT_EQ(asked.whole, 0u) << "the whole score was analyzed";
++    EXPECT_EQ(asked.span, 0u);
++    EXPECT_EQ(undoIndex(), index);
++    EXPECT_TRUE(writtenTicks(GetParam()).empty());
++}
++
++INSTANTIATE_TEST_SUITE_P(Commands, Notation_SelectionSpanCommandTests,
++                         ::testing::Values("add-chord-symbols-to-selection", "add-roman-numerals-to-selection",
++                                           "add-nashville-numbers-to-selection", kTune, kImplode),
++                         [](const ::testing::TestParamInfo<const char*>& info) {
++    std::string name;
++    for (const char* c = info.param; *c; ++c) {
++        name += *c == '-' ? '_' : *c;
++    }
++    return name;
++});
++
++// ── Nothing selected: the two commands that used to fall back to the whole score ──────────────────────
++class Notation_SelectionSpanDisabledTests : public Notation_SelectionSpanTests, public ::testing::WithParamInterface<const char*>
++{
++protected:
++    // Disabled, and without effect both when dispatched and when the interaction is called directly.
++    void expectDisabledAndInert()
++    {
++        EXPECT_FALSE(enabled(GetParam()));
++        const size_t index = undoIndex();
++        const Requests asked = requestsOf([&]() {
++            dispatch(GetParam());
++            if (std::string(GetParam()) == kTune) {
++                interaction()->tuneSelection();
++            } else {
++                interaction()->implodeToChordTrack(kChordTrackTreble, true);
++            }
++        });
++        EXPECT_EQ(asked.whole, 0u) << "the whole score was analyzed";
++        EXPECT_EQ(asked.span, 0u);
++        EXPECT_EQ(undoIndex(), index);
++        EXPECT_TRUE(writtenTicks(GetParam()).empty());
++    }
++};
++
++TEST_P(Notation_SelectionSpanDisabledTests, NothingSelected)
++{
++    ASSERT_TRUE(m_score->selection().isNone());
++    expectDisabledAndInert();
++}
++
++TEST_P(Notation_SelectionSpanDisabledTests, SingleRestSelected)
++{
++    selectItem(restAt(kRestBar, kUpper, 3));
++    expectDisabledAndInert();
++}
++
++TEST_P(Notation_SelectionSpanDisabledTests, SeveralNotesSelected)
++{
++    interaction()->select({ noteAt(kNoteBar, kUpper) }, SelectType::SINGLE, kUpper);
++    interaction()->select({ noteAt(kNoteBar + 1, kUpper) }, SelectType::ADD, kUpper);
++    ASSERT_TRUE(m_score->selection().isList());
++    ASSERT_EQ(m_score->selection().elements().size(), 2u);
++    expectDisabledAndInert();
++}
++
++INSTANTIATE_TEST_SUITE_P(Commands, Notation_SelectionSpanDisabledTests, ::testing::Values(kTune, kImplode),
++                         [](const ::testing::TestParamInfo<const char*>& info) {
++    return std::string(info.param) == kTune ? "tune_selection" : "implode_to_chord_track";
++});
++
++// ── The status bar ────────────────────────────────────────────────────────────────────────────────────
++TEST_F(Notation_SelectionSpanTests, StatusBarOfASingleNoteAsksForASpan)
++{
++    m_settings.showStatusBar();
++    Note* note = noteAt(kNoteBar, kUpper);
++    const Requests asked = requestsOf([&]() { selectItem(note); });
++    expectSpanOnly(asked);
++
++    const std::string annotation = mu::notation::harmonicAnnotation(note);
++    EXPECT_FALSE(annotation.empty());
++    EXPECT_NE(m_notation->accessibility()->accessibilityInfo().val.find(annotation), std::string::npos)
++        << "the status bar must show the reading";
++}
++
++TEST_F(Notation_SelectionSpanTests, StatusBarOfARangeAnalyzesNothing)
++{
++    m_settings.showStatusBar();
++    const Requests asked = requestsOf([&]() {
++        selectBars(kRangeFirstBar, kRangeLastBar);
++        selectAll();
++    });
++    EXPECT_EQ(asked.whole, 0u);
++    EXPECT_EQ(asked.span, 0u);
++    EXPECT_FALSE(m_notation->accessibility()->accessibilityInfo().val.empty());
++}
++
++// ── The context menu, on a note and on a rest: its bar, whatever is selected ──────────────────────────
++TEST_F(Notation_SelectionSpanTests, ContextMenuOfANoteAsksForASpan)
++{
++    const std::vector<std::function<void()> > selections {
++        [this]() { selectNote(); },
++        [this]() { selectBars(kRangeFirstBar, kRangeLastBar); },
++        [this]() { selectAll(); },
++    };
++    for (const auto& select : selections) {
++        load();
++        select();
++        mu::notation::NoteHarmonicContext context;
++        expectSpanOnly(requestsOf([&]() {
++            context = mu::notation::analyzeNoteHarmonicContextDetails(noteAt(kNoteBar, kUpper));
++        }));
++        EXPECT_FALSE(context.chordResults.empty()) << "the menu must have readings to offer";
++    }
++}
++
++TEST_F(Notation_SelectionSpanTests, ContextMenuOfARestAsksForASpan)
++{
++    Rest* rest = restAt(kRestBar, kUpper, 3);
++    ASSERT_TRUE(rest);
++    const std::vector<std::function<void()> > selections {
++        [this, rest]() { selectItem(rest); },
++        [this]() { selectBars(kRestBar, kRestBar + 1); },
++        [this]() { selectAll(); },
++    };
++    for (const auto& select : selections) {
++        select();
++        mu::notation::NoteHarmonicContext context;
++        expectSpanOnly(requestsOf([&]() { context = mu::notation::analyzeRestHarmonicContextDetails(rest); }));
++        EXPECT_FALSE(context.chordResults.empty()) << "the menu must have readings to offer";
++    }
++}
++
++// ── "Tune as": the note under the menu, whatever is selected ──────────────────────────────────────────
++TEST_F(Notation_SelectionSpanTests, TuneAsAsksForASpan)
++{
++    const std::vector<std::function<void()> > selections {
++        [this]() { selectNote(); },
++        [this]() { selectBars(kRangeFirstBar, kRangeLastBar); },
++        [this]() { selectAll(); },
++    };
++    for (const auto& select : selections) {
++        load();
++        Note* note = noteAt(kNoteBar, kLower);
++        ASSERT_TRUE(note);
++        select();
++        interaction()->setHitElementContext({ note, note->staff() });
++        const size_t index = undoIndex();
++        expectSpanOnly(requestsOf([&]() {
++            m_dispatcher->dispatch("compose-tune-as", muse::actions::ActionData::make_arg3<int, int, QString>(0, 0, "just"));
++        }));
++        EXPECT_EQ(undoIndex(), index + 1) << "the command must make one edit";
++        const std::vector<Fraction> tuned = writtenTicks(kTune);
++        EXPECT_FALSE(tuned.empty()) << "the command must tune notes";
++        for (const Fraction& tick : tuned) {
++            EXPECT_EQ(tick, note->tick()) << "only the notes sounding at the clicked note are tuned";
++        }
++    }
++}
+diff --git a/src/notation/tests/notationtuning_data/selection_span_sixteen_bars.mscx b/src/notation/tests/notationtuning_data/selection_span_sixteen_bars.mscx
+new file mode 100644
+index 0000000000..e47563fc25
+--- /dev/null
++++ b/src/notation/tests/notationtuning_data/selection_span_sixteen_bars.mscx
+@@ -0,0 +1,1372 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<museScore version="3.01">
++  <Score>
++    <Division>480</Division>
++    <metaTag name="workTitle">Selection span, sixteen bars</metaTag>
++    <Part>
++      <Staff id="1">
++        <StaffType group="pitched">
++          <name>stdNormal</name>
++        </StaffType>
++      </Staff>
++      <trackName>Upper</trackName>
++      <Instrument>
++        <trackName>Upper</trackName>
++        <minPitchP>21</minPitchP>
++        <maxPitchP>108</maxPitchP>
++        <minPitchA>21</minPitchA>
++        <maxPitchA>108</maxPitchA>
++        <Channel/>
++      </Instrument>
++    </Part>
++    <Part>
++      <Staff id="2">
++        <StaffType group="pitched">
++          <name>stdNormal</name>
++        </StaffType>
++      </Staff>
++      <trackName>Lower</trackName>
++      <Instrument>
++        <trackName>Lower</trackName>
++        <minPitchP>21</minPitchP>
++        <maxPitchP>108</maxPitchP>
++        <minPitchA>21</minPitchA>
++        <maxPitchA>108</maxPitchA>
++        <Channel/>
++      </Instrument>
++    </Part>
++    <Part>
++      <Staff id="3">
++        <StaffType group="pitched">
++          <name>stdNormal</name>
++        </StaffType>
++      </Staff>
++      <trackName>Chord Track Treble</trackName>
++      <Instrument>
++        <trackName>Chord Track Treble</trackName>
++        <minPitchP>21</minPitchP>
++        <maxPitchP>108</maxPitchP>
++        <minPitchA>21</minPitchA>
++        <maxPitchA>108</maxPitchA>
++        <Channel/>
++      </Instrument>
++    </Part>
++    <Part>
++      <Staff id="4">
++        <StaffType group="pitched">
++          <name>stdNormal</name>
++        </StaffType>
++      </Staff>
++      <trackName>Chord Track Bass</trackName>
++      <Instrument>
++        <trackName>Chord Track Bass</trackName>
++        <minPitchP>21</minPitchP>
++        <maxPitchP>108</maxPitchP>
++        <minPitchA>21</minPitchA>
++        <maxPitchA>108</maxPitchA>
++        <Channel/>
++      </Instrument>
++    </Part>
++    <Staff id="1">
++      <Measure>
++        <voice>
++          <TimeSig>
++            <sigN>4</sigN>
++            <sigD>4</sigD>
++          </TimeSig>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>77</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>81</pitch>
++              <tpc>17</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>79</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>77</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>79</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Rest>
++            <durationType>quarter</durationType>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>77</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>81</pitch>
++              <tpc>17</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>77</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <Spanner type="Tie">
++                <Tie/>
++                <next>
++                  <location>
++                    <measures>1</measures>
++                    <fractions>-1/2</fractions>
++                  </location>
++                </next>
++              </Spanner>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <Spanner type="Tie">
++                <prev>
++                  <location>
++                    <measures>-1</measures>
++                    <fractions>1/2</fractions>
++                  </location>
++                </prev>
++              </Spanner>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>77</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>81</pitch>
++              <tpc>17</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>79</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>77</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>77</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>81</pitch>
++              <tpc>17</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>77</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>81</pitch>
++              <tpc>17</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>74</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>79</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>72</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>76</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <BarLine>
++            <subtype>end</subtype>
++          </BarLine>
++        </voice>
++      </Measure>
++    </Staff>
++    <Staff id="2">
++      <Measure>
++        <voice>
++          <TimeSig>
++            <sigN>4</sigN>
++            <sigD>4</sigD>
++          </TimeSig>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++            <Note>
++              <pitch>57</pitch>
++              <tpc>17</tpc>
++            </Note>
++            <Note>
++              <pitch>60</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>43</pitch>
++              <tpc>15</tpc>
++            </Note>
++            <Note>
++              <pitch>47</pitch>
++              <tpc>19</tpc>
++            </Note>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>45</pitch>
++              <tpc>17</tpc>
++            </Note>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++            <Note>
++              <pitch>57</pitch>
++              <tpc>17</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>43</pitch>
++              <tpc>15</tpc>
++            </Note>
++            <Note>
++              <pitch>47</pitch>
++              <tpc>19</tpc>
++            </Note>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++            <Note>
++              <pitch>57</pitch>
++              <tpc>17</tpc>
++            </Note>
++            <Note>
++              <pitch>60</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>43</pitch>
++              <tpc>15</tpc>
++            </Note>
++            <Note>
++              <pitch>47</pitch>
++              <tpc>19</tpc>
++            </Note>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>45</pitch>
++              <tpc>17</tpc>
++            </Note>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++            <Note>
++              <pitch>57</pitch>
++              <tpc>17</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>43</pitch>
++              <tpc>15</tpc>
++            </Note>
++            <Note>
++              <pitch>47</pitch>
++              <tpc>19</tpc>
++            </Note>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++            <Note>
++              <pitch>57</pitch>
++              <tpc>17</tpc>
++            </Note>
++            <Note>
++              <pitch>60</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>43</pitch>
++              <tpc>15</tpc>
++            </Note>
++            <Note>
++              <pitch>47</pitch>
++              <tpc>19</tpc>
++            </Note>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>45</pitch>
++              <tpc>17</tpc>
++            </Note>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++            <Note>
++              <pitch>57</pitch>
++              <tpc>17</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++            <Note>
++              <pitch>57</pitch>
++              <tpc>17</tpc>
++            </Note>
++            <Note>
++              <pitch>60</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>53</pitch>
++              <tpc>13</tpc>
++            </Note>
++            <Note>
++              <pitch>57</pitch>
++              <tpc>17</tpc>
++            </Note>
++            <Note>
++              <pitch>60</pitch>
++              <tpc>14</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>43</pitch>
++              <tpc>15</tpc>
++            </Note>
++            <Note>
++              <pitch>47</pitch>
++              <tpc>19</tpc>
++            </Note>
++            <Note>
++              <pitch>50</pitch>
++              <tpc>16</tpc>
++            </Note>
++          </Chord>
++          <Chord>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>48</pitch>
++              <tpc>14</tpc>
++            </Note>
++            <Note>
++              <pitch>52</pitch>
++              <tpc>18</tpc>
++            </Note>
++            <Note>
++              <pitch>55</pitch>
++              <tpc>15</tpc>
++            </Note>
++          </Chord>
++          <BarLine>
++            <subtype>end</subtype>
++          </BarLine>
++        </voice>
++      </Measure>
++    </Staff>
++    <Staff id="3">
++      <Measure>
++        <voice>
++          <TimeSig>
++            <sigN>4</sigN>
++            <sigD>4</sigD>
++          </TimeSig>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++          <BarLine>
++            <subtype>end</subtype>
++          </BarLine>
++        </voice>
++      </Measure>
++    </Staff>
++    <Staff id="4">
++      <Measure>
++        <voice>
++          <TimeSig>
++            <sigN>4</sigN>
++            <sigD>4</sigD>
++          </TimeSig>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++        </voice>
++      </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>4/4</duration>
++          </Rest>
++          <BarLine>
++            <subtype>end</subtype>
++          </BarLine>
++        </voice>
++      </Measure>
++    </Staff>
++  </Score>
++</museScore>
+diff --git a/src/notationscene/internal/notationactioncontroller.cpp b/src/notationscene/internal/notationactioncontroller.cpp
+index b3b1f0c6c3..8bf6a676b6 100644
+--- a/src/notationscene/internal/notationactioncontroller.cpp
++++ b/src/notationscene/internal/notationactioncontroller.cpp
+@@ -422,10 +422,10 @@ void NotationActionController::init()
+         const auto staffIdx = args.arg<mu::engraving::staff_idx_t>(0);
+         const bool useCollectedTones = args.arg<bool>(1);
+         currentNotationInteraction()->implodeToChordTrack(staffIdx, useCollectedTones);
+-    });
++    }, &Controller::rangeOrSingleNoteSelected);
+     registerAction("tune-selection", [this](const ActionData&) {
+         currentNotationInteraction()->tuneSelection();
+-    });
++    }, &Controller::rangeOrSingleNoteSelected);
+     registerAction("extend-to-next-note", &Interaction::extendToNextNote);
+     registerAction("time-delete", &Interaction::removeSelectedRange);
+     registerAction("del-empty-measures", &Interaction::removeEmptyTrailingMeasures);
+@@ -2327,6 +2327,21 @@ bool NotationActionController::noteOrRestSelected() const
+     return selection && selection->elementsSelected(NOTE_REST_TYPES);
+ }
+ 
++bool NotationActionController::rangeOrSingleNoteSelected() const
++{
++    INotationSelectionPtr selection = isNotationPage() ? currentNotationSelection() : nullptr;
++    if (!selection) {
++        return false;
++    }
++
++    if (selection->isRange()) {
++        return true;
++    }
++
++    const EngravingItem* element = selection->element();
++    return element && element->isNote();
++}
++
+ const mu::engraving::Harmony* NotationActionController::editedChordSymbol() const
+ {
+     INotationInteractionPtr interaction = currentNotationInteraction();
+diff --git a/src/notationscene/internal/notationactioncontroller.h b/src/notationscene/internal/notationactioncontroller.h
+index bad21d40fd..e1dd8a103b 100644
+--- a/src/notationscene/internal/notationactioncontroller.h
++++ b/src/notationscene/internal/notationactioncontroller.h
+@@ -217,6 +217,7 @@ private:
+     bool hasSelection() const;
+     mu::engraving::EngravingItem* selectedElement() const;
+     bool noteOrRestSelected() const;
++    bool rangeOrSingleNoteSelected() const;
+ 
+     const mu::engraving::Harmony* editedChordSymbol() const;
+ 

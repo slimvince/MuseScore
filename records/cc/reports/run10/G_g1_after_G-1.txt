@@ -1,0 +1,55 @@
+pieces 534 scored 61949174
+root_err 23245294 37.5232
+partial 13605079 21.9617
+exact 12653879 20.4262
+key_disagree 10431398 16.8386
+quality_disagree 2013524 3.2503
+all 61949174 100.0
+ours It/ii 347128 0.5603
+ours other 380940 0.6149
+ours It 529704 0.8551
+672060 1.0849 ('It', 'other', 'root_err')
+258350 0.417 ('other', 'Ge', 'root_err')
+145252 0.2345 ('It', 'other', 'partial')
+56150 0.0906 ('other', 'It', 'root_err')
+44120 0.0712 ('other', 'Fr', 'root_err')
+21850 0.0353 ('It', 'It', 'root_err')
+16240 0.0262 ('It', 'Fr', 'root_err')
+13570 0.0219 ('It', 'Ge', 'root_err')
+12240 0.0198 ('other', 'Fr', 'partial')
+6720 0.0108 ('other', 'Ge', 'partial')
+5460 0.0088 ('It', 'bII', 'root_err')
+3360 0.0054 ('other', 'It', 'partial')
+1440 0.0023 ('It', 'bII', 'partial')
+480 0.0008 ('It', 'Ge', 'partial')
+480 0.0008 ('It', 'It', 'partial')
+--- ours It/N against an augmented sixth or bII
+16650 It It6 root_err root False
+6250 It/ii Ger6 root_err root False
+3960 It Fr6 root_err root False
+3720 It Ger6 root_err root False
+3360 It/ii It6/ii root_err root False
+3360 It Fr7 root_err root False
+2880 It Fr6/V root_err root False
+2080 It bII6 root_err root False
+1800 It/ii bII6 root_err root False
+1600 It Fr43 root_err root False
+1440 It Fr65/vi root_err root False
+1440 It Fr65/bi root_err root False
+1440 It Ger43 root_err root False
+1340 It/ii bIII root_err root False
+960 It It64 root_err root False
+960 It bII6/ii partial root True
+960 It Ger6/iv root_err root False
+720 It It6/ii root_err root False
+600 It/ii Fr43 root_err root False
+480 It/ii Ger6 partial root True
+480 It Fr65 root_err root False
+480 It Fr6/IV root_err root False
+480 It bII6 partial root True
+480 It Ger6/V root_err root False
+480 It Ger65 root_err root False
+480 It/ii It6 partial root True
+240 It/ii bII6/vi root_err root False
+240 It/ii Ger6/ii root_err root False
+160 It/ii It6 root_err root False

@@ -1,0 +1,11 @@
+bach_suites__BWV808_04_Sarabande: 24 ranges; equal True
+bach_suites__BWV816_01_Allemande: 25 ranges; equal True
+beethoven__n09op59-3_02: 207 ranges; equal True
+beethoven__n09op59-3_04: 429 ranges; equal True
+beethoven__n14op131_05: 495 ranges; equal True
+chopin__BI89-2op24-2: 120 ranges; equal True
+corelli__op04n04b: 42 ranges; equal True
+cpe_bach__wq50n05c: 229 ranges; equal True
+schumann__n12: 32 ranges; equal True
+tchaikovsky__op37a03: 46 ranges; equal True
+ALL EQUAL (10 pieces of 266 eligible)

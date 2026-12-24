@@ -1,0 +1,48 @@
+Note: Google Test filter = *ZZTime*
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from NotationSelectionRecordCache
+[ RUN      ] NotationSelectionRecordCache.ZZTime
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx WHOLE of 23 steps 0 cut 0 ms 5014
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 1 steps 3 cut 0 ms 346
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 3 steps 2 cut 0 ms 707
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 5 steps 2 cut 0 ms 432
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 7 steps 2 cut 0 ms 334
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 9 steps 2 cut 0 ms 456
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 11 steps 3 cut 0 ms 1726
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 13 steps 3 cut 0 ms 1527
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 15 steps 3 cut 0 ms 1373
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 17 steps 2 cut 0 ms 496
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 19 steps 2 cut 0 ms 651
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 21 steps 2 cut 0 ms 480
+EXPLORE h_chorales/MS3/001 Aus meines Herzens Grunde.mscx bar 23 steps 2 cut 0 ms 136
+EXPLORE elli/MS3/op01n08d.mscx WHOLE of 39 steps 0 cut 0 ms 4500
+EXPLORE elli/MS3/op01n08d.mscx bar 1 steps 4 cut 0 ms 821
+EXPLORE elli/MS3/op01n08d.mscx bar 5 steps 3 cut 0 ms 461
+EXPLORE elli/MS3/op01n08d.mscx bar 9 steps 3 cut 0 ms 668
+EXPLORE elli/MS3/op01n08d.mscx bar 13 steps 2 cut 0 ms 127
+EXPLORE elli/MS3/op01n08d.mscx bar 17 steps 4 cut 0 ms 2224
+EXPLORE elli/MS3/op01n08d.mscx bar 21 steps 4 cut 0 ms 1461
+EXPLORE elli/MS3/op01n08d.mscx bar 25 steps 3 cut 0 ms 514
+EXPLORE elli/MS3/op01n08d.mscx bar 29 steps 3 cut 0 ms 776
+EXPLORE elli/MS3/op01n08d.mscx bar 33 steps 4 cut 0 ms 1517
+EXPLORE elli/MS3/op01n08d.mscx bar 37 steps 3 cut 0 ms 436
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx WHOLE of 100 steps 0 cut 0 ms 25954
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 1 steps 3 cut 0 ms 941
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 10 steps 2 cut 0 ms 916
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 19 steps 4 cut 0 ms 3628
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 28 steps 2 cut 0 ms 558
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 37 steps 3 cut 0 ms 816
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 46 steps 2 cut 0 ms 1010
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 55 steps 3 cut 0 ms 1855
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 64 steps 2 cut 0 ms 1012
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 73 steps 4 cut 0 ms 3024
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 82 steps 3 cut 0 ms 1932
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 91 steps 3 cut 0 ms 1930
+EXPLORE art_piano_sonatas/MS3/K279-1.mscx bar 100 steps 3 cut 0 ms 500
+[       OK ] NotationSelectionRecordCache.ZZTime (71729 ms)
+[----------] 1 test from NotationSelectionRecordCache (71729 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (71729 ms total)
+[  PASSED  ] 1 test.

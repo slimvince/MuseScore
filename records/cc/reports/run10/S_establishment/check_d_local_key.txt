@@ -1,0 +1,31 @@
+bwv164.6: PASS ranges=11 local key agree 18720/18720 disagree 480/480
+bwv166.6: PASS ranges=10 local key agree 14400/14400 disagree 2880/2880
+bwv244.10: PASS ranges=13 local key agree 23040/23040 disagree 0/0
+bwv244.37: PASS ranges=13 local key agree 18240/18240 disagree 4800/4800
+bwv244.40: left out of a8 (OI-405); not checked
+bwv245.37: PASS ranges=17 local key agree 21840/21840 disagree 10800/10800
+bwv256: PASS ranges=11 local key agree 15840/15840 disagree 3360/3360
+bwv263: PASS ranges=12 local key agree 19440/19440 disagree 3600/3600
+bwv316: PASS ranges=11 local key agree 18720/18720 disagree 480/480
+bwv336: PASS ranges=9 local key agree 13680/13680 disagree 1680/1680
+bwv382: PASS ranges=13 local key agree 23280/23280 disagree 240/240
+bwv383: PASS ranges=27 local key agree 39840/39840 disagree 10560/10560
+bwv39.7: PASS ranges=13 local key agree 20400/20400 disagree 4560/4560
+bwv40.3: PASS ranges=12 local key agree 15120/15120 disagree 6000/6000
+bwv40.8: PASS ranges=20 local key agree 29280/29280 disagree 9120/9120
+bwv412: PASS ranges=16 local key agree 24240/24240 disagree 3600/3600
+bwv46.6: PASS ranges=19 local key agree 21600/21600 disagree 11520/11520
+bwv7.7: PASS ranges=19 local key agree 0/0 disagree 0/0
+bwv80.8: PASS ranges=13 local key agree 17760/17760 disagree 5280/5280
+bwv84.5: PASS ranges=10 local key agree 13920/13920 disagree 3360/3360
+all 316 chorales, b_root_agree: 6996840 / a8 6996840 equal
+all 316 chorales, b_root_dis: 1081560 / a8 1081560 equal
+all 316 chorales, b_rn_agree: 5860560 / a8 5860560 equal
+all 316 chorales, b_rn_dis: 2217840 / a8 2217840 equal
+all 316 chorales, b_key_agree_local: 6669480 / a8 6669480 equal
+all 316 chorales, b_key_dis_local: 1408920 / a8 1408920 equal
+all 316 chorales, b_key_fail_local: 0 / a8 0 equal
+all 316 chorales, b_dcml_keyfail_local: 0 / a8 0 equal
+all 316 chorales, scored_dur: 8078400 / a8 8078400 equal
+all 316 chorales, unscored_dur: 40320 / a8 40320 equal
+OVERALL: PASS (19 chorales over the partition)

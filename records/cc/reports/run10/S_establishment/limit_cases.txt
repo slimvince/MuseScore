@@ -1,0 +1,15 @@
+## data/i.pkl 0 cut at 8, in 0 pieces
+first 12 steps, whole score empty: []
+{}
+steps 0-8 hold no non-empty reading: 0 ; step 8 itself empty: 0
+cut by E3 0 of which under E1: Counter()
+## data/ii.pkl 45 cut at 8, in 17 pieces
+first 12 steps, whole score empty: [(('------------', True), 17), (('x-----------', True), 9), (('xx----------', True), 8), (('------------', False), 3), (('xxx---------', True), 2), (('xx----------', False), 2), (('xxx---------', False), 2), (('----------', True), 1), (('x-----------', False), 1)]
+{'every later stored step empty': 45}
+steps 0-8 hold no non-empty reading: 21 ; step 8 itself empty: 45
+cut by E3 44 of which under E1: Counter({'settled': 19, 'whole': 16, 'undeterminable': 9})
+## data/iii.pkl 4 cut at 8, in 4 pieces
+first 12 steps, whole score empty: [(('------------', True), 3), (('xx----------', True), 1)]
+{'every later stored step empty': 4}
+steps 0-8 hold no non-empty reading: 3 ; step 8 itself empty: 4
+cut by E3 3 of which under E1: Counter({'settled': 2, 'undeterminable': 1})

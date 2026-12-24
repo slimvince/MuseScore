@@ -1,0 +1,5 @@
+old build against the patch
+i {'scores': 318, 'events': 25977, 'scores that differ': 0, 'events that differ': 0, 'scores with a differing value': 0, 'events with a differing value': 0, 'events differing outside the notes': 0}
+ii {'scores': 295, 'events': 171390, 'scores that differ': 0, 'events that differ': 0, 'scores with a differing value': 0, 'events with a differing value': 0, 'events differing outside the notes': 0}
+iii {'scores': 23, 'events': 172611, 'scores that differ': 0, 'events that differ': 0, 'scores with a differing value': 0, 'events with a differing value': 0, 'events differing outside the notes': 0}
+scores that differ (events, events with a value): []

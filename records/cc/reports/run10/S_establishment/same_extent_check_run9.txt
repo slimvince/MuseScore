@@ -1,0 +1,21 @@
+## C:/Users/vince/AppData/Local/Temp/claude/s/712743335681/scratchpad/S/data/i.pkl
+refs {'same ref': 879}
+same extent, (reading, empty, whole) equal: {(0, (True, True, True)): 879, (2, (True, True, True)): 879, (4, (True, True, True)): 70, (6, (True, True, True)): 1}
+examples []
+step lo run {0: (466, 413), 1: (810, 69), 2: (873, 6), 3: (424, 3), 4: (70, 0), 5: (6, 0), 6: (2, 0)}
+step 2lo run {0: (466, 413), 2: (873, 6), 4: (878, 1), 6: (417, 0), 8: (6, 0), 10: (1, 0)}
+answers against the whole-score reading {('A lo', 'equal to whole'): 849, ('B lo', 'equal to whole'): 878, ('A 2lo', 'equal to whole'): 879, ('B 2lo', 'equal to whole'): 879, ('A lo', 'differs'): 30, ('B lo', 'differs'): 1}
+## C:/Users/vince/AppData/Local/Temp/claude/s/712743335681/scratchpad/S/data/ii.pkl
+refs {'same ref': 1431}
+same extent, (reading, empty, whole) equal: {(0, (True, True, True)): 1431, (2, (True, True, True)): 1431, (4, (True, True, True)): 395, (6, (True, True, True)): 61, (8, (True, True, True)): 20, (10, (True, True, True)): 15, (12, (True, True, True)): 15, (14, (True, True, True)): 14, (16, (True, True, True)): 13, (18, (True, True, True)): 13, (20, (True, True, True)): 10, (22, (True, True, True)): 9, (24, (True, True, True)): 9, (26, (True, True, True)): 9, (28, (True, True, True)): 9, (30, (True, True, True)): 9, (32, (True, True, True)): 7, (34, (True, True, True)): 5, (36, (True, True, True)): 5, (38, (True, True, True)): 5, (40, (True, True, True)): 5, (42, (True, True, True)): 5, (44, (True, True, True)): 5, (46, (True, True, True)): 5, (48, (True, True, True)): 5, (50, (True, True, True)): 5, (52, (True, True, True)): 5, (54, (True, True, True)): 5, (56, (True, True, True)): 5, (58, (True, True, True)): 5, (60, (True, True, True)): 4, (62, (True, True, True)): 4, (64, (True, True, True)): 3, (66, (True, True, True)): 3, (68, (True, True, True)): 3, (70, (True, True, True)): 3, (72, (True, True, True)): 2, (74, (True, True, True)): 2, (76, (True, True, True)): 2, (78, (True, True, True)): 2, (80, (True, True, True)): 2, (82, (True, True, True)): 2, (84, (True, True, True)): 2, (86, (True, True, True)): 2, (88, (True, True, True)): 2, (90, (True, True, True)): 1, (92, (True, True, True)): 1, (94, (True, True, True)): 1, (96, (True, True, True)): 1, (98, (True, True, True)): 1, (100, (True, True, True)): 1, (102, (True, True, True)): 1, (104, (True, True, True)): 1, (106, (True, True, True)): 1}
+examples []
+step lo run {0: (345, 937), 1: (952, 338), 2: (1178, 113), 3: (924, 48), 4: (319, 24), 5: (90, 14), 6: (36, 6), 7: (14, 2), 8: (5, 1), 9: (2, 1), 10: (1, 0), 11: (1, 0)}
+step 2lo run {0: (345, 937), 2: (1178, 113), 4: (1259, 31), 6: (942, 13), 8: (113, 7), 10: (23, 6), 12: (6, 2), 14: (1, 2)}
+answers against the whole-score reading {('A lo', 'equal to whole'): 1178, ('B lo', 'equal to whole'): 1251, ('A 2lo', 'equal to whole'): 1253, ('B 2lo', 'equal to whole'): 1275, ('A lo', 'differs'): 113, ('B lo', 'differs'): 40, ('A 2lo', 'differs'): 38, ('B 2lo', 'differs'): 16}
+## C:/Users/vince/AppData/Local/Temp/claude/s/712743335681/scratchpad/S/data/iii_run9.pkl
+refs {'same ref': 46}
+same extent, (reading, empty, whole) equal: {(0, (True, True, True)): 46, (4, (True, True, True)): 46, (8, (True, True, True)): 5}
+examples []
+step lo run {0: (10, 15), 2: (23, 2), 4: (25, 0), 6: (15, 0), 8: (2, 0)}
+step 2lo run {0: (10, 15), 4: (25, 0), 8: (25, 0), 12: (15, 0)}
+answers against the whole-score reading {('A lo', 'equal to whole'): 24, ('B lo', 'equal to whole'): 25, ('A 2lo', 'equal to whole'): 25, ('B 2lo', 'equal to whole'): 25, ('A lo', 'differs'): 1}

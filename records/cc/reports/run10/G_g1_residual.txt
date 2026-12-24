@@ -1,0 +1,14 @@
+corpus | scored ticks | exact % before | exact % after | exact+partial % before | after | same augmented sixth, roots differ % | our augmented sixth, root-only partial %
+dvorak | 881520 | 24.867 | 24.867 | 46.531 | 46.531 | 0.000 | 0.000
+all | 61949174 | 20.422 | 20.426 | 42.400 | 42.388 | 0.032 | 0.238
+chopin | 6163440 | 20.451 | 20.451 | 44.016 | 43.970 | 0.000 | 0.093
+corelli | 8474520 | 25.895 | 25.904 | 46.978 | 46.978 | 0.000 | 0.218
+mozart | 9036360 | 21.686 | 21.691 | 42.280 | 42.270 | 0.096 | 0.229
+schumann | 444360 | 32.532 | 32.532 | 52.300 | 52.300 | 0.000 | 0.000
+tchaikovsky | 1701680 | 22.146 | 22.146 | 42.037 | 42.030 | 0.028 | 0.209
+grieg | 7640760 | 16.552 | 16.565 | 37.170 | 37.160 | 0.013 | 0.490
+beethoven | 15851880 | 20.169 | 20.169 | 43.242 | 43.242 | 0.033 | 0.140
+cpe_bach | 6068094 | 17.572 | 17.580 | 38.268 | 38.228 | 0.077 | 0.463
+bach_suites | 5686560 | 17.019 | 17.019 | 41.803 | 41.795 | 0.000 | 0.203
+same augmented sixth, roots differ, all, ticks: 20010
+our N regions, (label, bassIsRoot): count {('N', False): 219}

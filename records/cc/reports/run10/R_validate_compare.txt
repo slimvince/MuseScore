@@ -1,0 +1,9 @@
+PASS  an exact copy is identical: 0
+PASS  changed timing values are not a difference: 0
+PASS  CRLF against LF is not a difference: 0
+PASS  one changed number per flag is found, in one file each, with no pattern named: {'dump-fullspine': (20, 19, 1, 0), 'decode-keymode': (20, 19, 1, 0), 'decode-chords': (20, 19, 1, 0), 'reachback-ab': (20, 19, 1, 0), 'diagnose-measures': (20, 19, 1, 0), 'dump-key-candidates': (20, 19, 1, 0), 'dump-region-keymargin': (20, 19, 1, 0), 'dump-vl': (20, 19, 1, 0), 'dump-fanout': (20, 19, 1, 0), 'dump-joint-probe': (20, 19, 1, 0)}
+PASS  a white-space change is found: (20, 19, 1, 0)
+PASS  a missing file is found: (20, 19, 1, 0)
+PASS  without 28b050e76d's additions: every differing file is named as its pattern, no other flag differs: diagnose-measures (20, 11, 9, 9), dump-key-candidates (20, 14, 6, 6) (files, identical, differing, patterned)
+PASS  with one further change in every file, no file is named as a pattern: ((20, 0, 20, 0), (20, 0, 20, 0))
+ALL PASS

@@ -1,0 +1,14829 @@
+[
+ {
+  "global": "A",
+  "local": "I",
+  "rows": 5538,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "dvorak",
+   "grieg",
+   "mozart",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "II",
+  "rows": 44,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "IV",
+  "rows": 242,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "mozart",
+   "schumann"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "V",
+  "rows": 1075,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "VII",
+  "rows": 31,
+  "corpora": [
+   "grieg",
+   "tchaikovsky"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "bII",
+  "rows": 9,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "bIII",
+  "rows": 167,
+  "corpora": [
+   "beethoven",
+   "cpe_bach",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "bVI",
+  "rows": 37,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "bVII",
+  "rows": 8,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "biii",
+  "rows": 15,
+  "corpora": [
+   "beethoven",
+   "tchaikovsky"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "i",
+  "rows": 145,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "ii",
+  "rows": 135,
+  "corpora": [
+   "bach_suites",
+   "corelli",
+   "cpe_bach"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "iii",
+  "rows": 127,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "iv",
+  "rows": 42,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "v",
+  "rows": 72,
+  "corpora": [
+   "beethoven",
+   "cpe_bach",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "A",
+  "local": "vi",
+  "rows": 245,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "#I",
+  "rows": 10,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "#V",
+  "rows": 131,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "#iii",
+  "rows": 19,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "I",
+  "rows": 1545,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "tchaikovsky"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "III",
+  "rows": 26,
+  "corpora": [
+   "chopin",
+   "tchaikovsky"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "IV",
+  "rows": 101,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "V",
+  "rows": 20,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "bIII",
+  "rows": 26,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "bVI",
+  "rows": 88,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "F-",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "F-",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "F-",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "F-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "i",
+  "rows": 39,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "ab",
+  "grader": [
+   8,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "default_links": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "flat_figure": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "flat_links": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "iii",
+  "rows": 41,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "iii/bVI",
+  "rows": 24,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "ab",
+  "grader": [
+   8,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "default_links": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "flat_figure": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "flat_links": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Ab",
+  "local": "vi",
+  "rows": 23,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "I",
+  "rows": 685,
+  "corpora": [
+   "chopin",
+   "dvorak",
+   "grieg"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "IV",
+  "rows": 3,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "V",
+  "rows": 7,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "VI",
+  "rows": 8,
+  "corpora": [
+   "dvorak"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "bII",
+  "rows": 2,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "bIII",
+  "rows": 3,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "bIV",
+  "rows": 45,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "bVI",
+  "rows": 96,
+  "corpora": [
+   "chopin",
+   "dvorak"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "bVII",
+  "rows": 33,
+  "corpora": [
+   "chopin",
+   "dvorak"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "biii",
+  "rows": 1,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "i",
+  "rows": 8,
+  "corpora": [
+   "dvorak"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "ii",
+  "rows": 12,
+  "corpora": [
+   "dvorak"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "iv",
+  "rows": 3,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "v",
+  "rows": 3,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "B",
+  "local": "vi",
+  "rows": 8,
+  "corpora": [
+   "dvorak"
+  ],
+  "grader_key": "ab",
+  "grader": [
+   8,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "default_links": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "flat_figure": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "flat_links": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "#I",
+  "rows": 21,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "#IV",
+  "rows": 16,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "#i",
+  "rows": 8,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "#ii",
+  "rows": 4,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "#iv",
+  "rows": 19,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "I",
+  "rows": 5196,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "dvorak",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "II",
+  "rows": 25,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "III",
+  "rows": 58,
+  "corpora": [
+   "beethoven",
+   "dvorak"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "IV",
+  "rows": 361,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "dvorak",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "V",
+  "rows": 1245,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "VI",
+  "rows": 52,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "VII",
+  "rows": 15,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "bII",
+  "rows": 5,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "bIII",
+  "rows": 129,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "bVI",
+  "rows": 150,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "bVII",
+  "rows": 116,
+  "corpora": [
+   "beethoven",
+   "dvorak"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "i",
+  "rows": 190,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "ii",
+  "rows": 174,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "iii",
+  "rows": 229,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "iv",
+  "rows": 44,
+  "corpora": [
+   "beethoven",
+   "corelli"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "v",
+  "rows": 132,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "vi",
+  "rows": 453,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Bb",
+  "local": "vii",
+  "rows": 32,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "#i",
+  "rows": 30,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "I",
+  "rows": 5415,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart",
+   "schumann"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "II",
+  "rows": 234,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "III",
+  "rows": 43,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "IV",
+  "rows": 286,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "V",
+  "rows": 1158,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "V/V",
+  "rows": 5,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "bII",
+  "rows": 96,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "bIII",
+  "rows": 70,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "bVI",
+  "rows": 61,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "bVII",
+  "rows": 26,
+  "corpora": [
+   "beethoven",
+   "cpe_bach"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "bvii",
+  "rows": 4,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "i",
+  "rows": 459,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "ii",
+  "rows": 69,
+  "corpora": [
+   "beethoven",
+   "mozart",
+   "schumann"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "iii",
+  "rows": 151,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "grieg"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "iv",
+  "rows": 27,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "v",
+  "rows": 11,
+  "corpora": [
+   "mozart"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "C",
+  "local": "vi",
+  "rows": 393,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "I",
+  "rows": 5259,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "dvorak",
+   "grieg",
+   "mozart",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "II",
+  "rows": 20,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "III",
+  "rows": 25,
+  "corpora": [
+   "cpe_bach",
+   "grieg"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "IV",
+  "rows": 346,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "cpe_bach",
+   "grieg",
+   "mozart",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "V",
+  "rows": 986,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "V/V",
+  "rows": 4,
+  "corpora": [
+   "corelli"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "VII",
+  "rows": 25,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bII",
+  "rows": 11,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bIII",
+  "rows": 128,
+  "corpora": [
+   "beethoven",
+   "cpe_bach",
+   "grieg",
+   "mozart",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bIII/V",
+  "rows": 22,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bIII/bIII/V",
+  "rows": 38,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bIV",
+  "rows": 7,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bV",
+  "rows": 24,
+  "corpora": [
+   "beethoven",
+   "tchaikovsky"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bVI",
+  "rows": 89,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bVII",
+  "rows": 15,
+  "corpora": [
+   "beethoven",
+   "tchaikovsky"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bii",
+  "rows": 14,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "bvii",
+  "rows": 12,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "i",
+  "rows": 148,
+  "corpora": [
+   "beethoven",
+   "grieg",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "ii",
+  "rows": 182,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "iii",
+  "rows": 53,
+  "corpora": [
+   "beethoven",
+   "tchaikovsky"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "iv",
+  "rows": 52,
+  "corpora": [
+   "beethoven",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "v",
+  "rows": 93,
+  "corpora": [
+   "beethoven",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "D",
+  "local": "vi",
+  "rows": 301,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "dvorak",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "#II",
+  "rows": 45,
+  "corpora": [
+   "beethoven",
+   "dvorak"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "#V",
+  "rows": 36,
+  "corpora": [
+   "dvorak"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "#i",
+  "rows": 5,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "#vii",
+  "rows": 23,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "I",
+  "rows": 846,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "dvorak",
+   "grieg"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "III",
+  "rows": 27,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "IV",
+  "rows": 33,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "V",
+  "rows": 90,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "VI",
+  "rows": 39,
+  "corpora": [
+   "beethoven",
+   "dvorak"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "i",
+  "rows": 2,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "D-",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "D-",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "D-",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "D-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "ii",
+  "rows": 3,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "iii",
+  "rows": 41,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Db",
+  "local": "vi",
+  "rows": 9,
+  "corpora": [
+   "beethoven",
+   "dvorak"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "I",
+  "rows": 2112,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "tchaikovsky"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "II",
+  "rows": 61,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "III/v",
+  "rows": 4,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "IV",
+  "rows": 224,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "V",
+  "rows": 315,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "bII",
+  "rows": 32,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "bIII",
+  "rows": 79,
+  "corpora": [
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "bV",
+  "rows": 13,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "bVI",
+  "rows": 71,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "bVII",
+  "rows": 9,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "i",
+  "rows": 101,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "grieg"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "ii",
+  "rows": 45,
+  "corpora": [
+   "bach_suites"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "iii",
+  "rows": 43,
+  "corpora": [
+   "beethoven",
+   "tchaikovsky"
+  ],
+  "grader_key": "ab",
+  "grader": [
+   8,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "default_links": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "flat_figure": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "flat_links": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "iv",
+  "rows": 34,
+  "corpora": [
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "v",
+  "rows": 18,
+  "corpora": [
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "E",
+  "local": "vi",
+  "rows": 88,
+  "corpora": [
+   "bach_suites",
+   "corelli"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "#iv",
+  "rows": 3,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "I",
+  "rows": 3161,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "grieg",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "II",
+  "rows": 19,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "III",
+  "rows": 68,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "IV",
+  "rows": 181,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "V",
+  "rows": 572,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "grieg",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "VI",
+  "rows": 89,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "VII",
+  "rows": 8,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "bIII",
+  "rows": 28,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "bVI",
+  "rows": 7,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "C-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "bVII",
+  "rows": 57,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "i",
+  "rows": 95,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "ii",
+  "rows": 90,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "iii",
+  "rows": 133,
+  "corpora": [
+   "beethoven",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "iv",
+  "rows": 12,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "ab",
+  "grader": [
+   8,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "default_links": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "flat_figure": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "flat_links": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "v",
+  "rows": 76,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "Eb",
+  "local": "vi",
+  "rows": 358,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "I",
+  "rows": 6638,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart",
+   "schumann"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "II",
+  "rows": 37,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "III",
+  "rows": 34,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "IV",
+  "rows": 309,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "V",
+  "rows": 1895,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "mozart",
+   "schumann"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "VI",
+  "rows": 19,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "bII",
+  "rows": 10,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "bIII",
+  "rows": 79,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "bVI",
+  "rows": 119,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "bVII",
+  "rows": 28,
+  "corpora": [
+   "beethoven",
+   "cpe_bach"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "i",
+  "rows": 345,
+  "corpora": [
+   "beethoven",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "ii",
+  "rows": 234,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "cpe_bach",
+   "mozart",
+   "schumann"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "iii",
+  "rows": 91,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "cpe_bach"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "iv",
+  "rows": 25,
+  "corpora": [
+   "beethoven",
+   "cpe_bach"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "v",
+  "rows": 185,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "mozart"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F",
+  "local": "vi",
+  "rows": 720,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart",
+   "schumann"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F#",
+  "local": "I",
+  "rows": 223,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "F#",
+  "local": "V",
+  "rows": 16,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "#IV",
+  "rows": 15,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "#iv",
+  "rows": 21,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "I",
+  "rows": 5174,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "dvorak",
+   "grieg",
+   "mozart",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "II",
+  "rows": 2,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "III",
+  "rows": 12,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "IV",
+  "rows": 201,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "V",
+  "rows": 1251,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart",
+   "tchaikovsky"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "VII",
+  "rows": 12,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "bII",
+  "rows": 4,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "bIII",
+  "rows": 23,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "bVI",
+  "rows": 56,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "bVII",
+  "rows": 30,
+  "corpora": [
+   "beethoven",
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "biii",
+  "rows": 3,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "bvi",
+  "rows": 26,
+  "corpora": [
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "bvii",
+  "rows": 24,
+  "corpora": [
+   "beethoven",
+   "cpe_bach"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "i",
+  "rows": 173,
+  "corpora": [
+   "beethoven",
+   "cpe_bach",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "ii",
+  "rows": 82,
+  "corpora": [
+   "corelli",
+   "cpe_bach",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "iii",
+  "rows": 121,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "iii/i",
+  "rows": 15,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "iv",
+  "rows": 30,
+  "corpora": [
+   "beethoven",
+   "mozart"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "v",
+  "rows": 41,
+  "corpora": [
+   "beethoven",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "G",
+  "local": "vi",
+  "rows": 388,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "dvorak",
+   "mozart",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "#iii",
+  "rows": 3,
+  "corpora": [
+   "mozart"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "#vi",
+  "rows": 18,
+  "corpora": [
+   "mozart"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "F##",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "F##",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "a",
+  "local": "#vii",
+  "rows": 23,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "ab",
+  "grader": [
+   8,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "G##",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "G##",
+   "minor"
+  ],
+  "flat_figure": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "flat_links": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "a",
+  "local": "I",
+  "rows": 805,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "III",
+  "rows": 1187,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "VI",
+  "rows": 128,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "VII",
+  "rows": 54,
+  "corpora": [
+   "bach_suites",
+   "beethoven"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "bV",
+  "rows": 30,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "bii",
+  "rows": 11,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "bv",
+  "rows": 12,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "i",
+  "rows": 4808,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "iii",
+  "rows": 69,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "iv",
+  "rows": 190,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "v",
+  "rows": 612,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "a",
+  "local": "vi",
+  "rows": 82,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "a",
+  "local": "vii",
+  "rows": 23,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "default_links": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "b",
+  "local": "I",
+  "rows": 84,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "III",
+  "rows": 493,
+  "corpora": [
+   "corelli",
+   "cpe_bach",
+   "dvorak",
+   "grieg",
+   "tchaikovsky"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "IV",
+  "rows": 19,
+  "corpora": [
+   "beethoven",
+   "tchaikovsky"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "V",
+  "rows": 16,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "V/III",
+  "rows": 14,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "VI",
+  "rows": 62,
+  "corpora": [
+   "cpe_bach",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "VII",
+  "rows": 3,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "bI",
+  "rows": 38,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "bII",
+  "rows": 23,
+  "corpora": [
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "bIV",
+  "rows": 26,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "i",
+  "rows": 2927,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "dvorak",
+   "grieg",
+   "schumann",
+   "tchaikovsky"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "iv",
+  "rows": 127,
+  "corpora": [
+   "corelli",
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "iv/iv",
+  "rows": 28,
+  "corpora": [
+   "tchaikovsky"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "v",
+  "rows": 329,
+  "corpora": [
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "tchaikovsky"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "b",
+  "local": "vii",
+  "rows": 14,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "A#",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "A#",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "bb",
+  "local": "#iii",
+  "rows": 7,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "bb",
+  "local": "I",
+  "rows": 100,
+  "corpora": [
+   "beethoven",
+   "grieg"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "bb",
+  "local": "II",
+  "rows": 3,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "bb",
+  "local": "III",
+  "rows": 115,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "bb",
+  "local": "V",
+  "rows": 4,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "bb",
+  "local": "i",
+  "rows": 376,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "grieg"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "#VII",
+  "rows": 15,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "I",
+  "rows": 464,
+  "corpora": [
+   "beethoven",
+   "cpe_bach"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "III",
+  "rows": 485,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "IV",
+  "rows": 22,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "V",
+  "rows": 32,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "VI",
+  "rows": 90,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "cpe_bach"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "VII",
+  "rows": 158,
+  "corpora": [
+   "chopin",
+   "corelli",
+   "cpe_bach"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "bII",
+  "rows": 38,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "i",
+  "rows": 3247,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "mozart"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "ii",
+  "rows": 59,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "iii",
+  "rows": 15,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "iv",
+  "rows": 222,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c",
+  "local": "v",
+  "rows": 169,
+  "corpora": [
+   "beethoven",
+   "corelli",
+   "mozart"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "I",
+  "rows": 165,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "dvorak"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "III",
+  "rows": 60,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "IV",
+  "rows": 23,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "V",
+  "rows": 53,
+  "corpora": [
+   "chopin",
+   "dvorak"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "G#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "VI",
+  "rows": 50,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "VII",
+  "rows": 173,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "bII",
+  "rows": 75,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "bVI",
+  "rows": 4,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "bbII",
+  "rows": 3,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "bbV",
+  "rows": 6,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "biii",
+  "rows": 8,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "bvii",
+  "rows": 4,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "c#",
+  "local": "i",
+  "rows": 1388,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "dvorak"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "iii",
+  "rows": 18,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "iv",
+  "rows": 86,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "c#",
+  "local": "vii",
+  "rows": 27,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "B#",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "B#",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "d",
+  "local": "I",
+  "rows": 238,
+  "corpora": [
+   "beethoven",
+   "grieg"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "d",
+  "local": "III",
+  "rows": 795,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "d",
+  "local": "IV",
+  "rows": 29,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "d",
+  "local": "VI",
+  "rows": 108,
+  "corpora": [
+   "bach_suites",
+   "cpe_bach"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "d",
+  "local": "VII",
+  "rows": 6,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "d",
+  "local": "i",
+  "rows": 3401,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "tchaikovsky"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "d",
+  "local": "iv",
+  "rows": 211,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "tchaikovsky"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "d",
+  "local": "v",
+  "rows": 593,
+  "corpora": [
+   "bach_suites",
+   "corelli",
+   "cpe_bach"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "d",
+  "local": "vii",
+  "rows": 10,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "e",
+  "local": "I",
+  "rows": 484,
+  "corpora": [
+   "beethoven",
+   "grieg",
+   "schumann"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "III",
+  "rows": 479,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "schumann"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "V",
+  "rows": 77,
+  "corpora": [
+   "chopin"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "V/VII",
+  "rows": 16,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "VI",
+  "rows": 261,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "schumann"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "VII",
+  "rows": 16,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "bI",
+  "rows": 8,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "bII",
+  "rows": 18,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "bIV",
+  "rows": 11,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "bV",
+  "rows": 14,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "bi",
+  "rows": 4,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "i",
+  "rows": 3153,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "schumann"
+  ],
+  "grader_key": "e",
+  "grader": [
+   4,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "default_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_figure": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "flat_links": [
+   4,
+   false,
+   "E",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "iii",
+  "rows": 31,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "iii/V/VII",
+  "rows": 6,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "iv",
+  "rows": 182,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "grieg"
+  ],
+  "grader_key": "a",
+  "grader": [
+   9,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "default_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_figure": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "flat_links": [
+   9,
+   false,
+   "A",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "iv/iv",
+  "rows": 26,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "v",
+  "rows": 324,
+  "corpora": [
+   "bach_suites",
+   "beethoven",
+   "corelli",
+   "cpe_bach",
+   "grieg"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "e",
+  "local": "vi",
+  "rows": 19,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "e",
+  "local": "vii",
+  "rows": 39,
+  "corpora": [
+   "beethoven",
+   "grieg"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "D#",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "D#",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "eb",
+  "local": "#VI",
+  "rows": 9,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "eb",
+  "local": "III/#VI",
+  "rows": 8,
+  "corpora": [
+   "grieg"
+  ],
+  "grader_key": "E",
+  "grader": [
+   4,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "default_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_figure": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "flat_links": [
+   4,
+   true,
+   "E",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "eb",
+  "local": "i",
+  "rows": 122,
+  "corpora": [
+   "chopin",
+   "grieg"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "E-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "#III",
+  "rows": 82,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "#VI",
+  "rows": 84,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "#iv",
+  "rows": 12,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "#v",
+  "rows": 2,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "#vi",
+  "rows": 28,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "D#",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "D#",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "f",
+  "local": "I",
+  "rows": 321,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F",
+  "grader": [
+   5,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "default_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_figure": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "flat_links": [
+   5,
+   true,
+   "F",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "III",
+  "rows": 236,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "Ab",
+  "grader": [
+   8,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "default_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_figure": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "flat_links": [
+   8,
+   true,
+   "A-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "V",
+  "rows": 25,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "C",
+  "grader": [
+   0,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "default_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_figure": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "flat_links": [
+   0,
+   true,
+   "C",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "VI",
+  "rows": 192,
+  "corpora": [
+   "beethoven",
+   "chopin"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "D-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "bII",
+  "rows": 27,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "G-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "i",
+  "rows": 1758,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "default_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "ii",
+  "rows": 20,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "iv",
+  "rows": 56,
+  "corpora": [
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "v",
+  "rows": 291,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "mozart"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f",
+  "local": "vi",
+  "rows": 17,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "D-",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "D-",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "f#",
+  "local": "I",
+  "rows": 212,
+  "corpora": [
+   "chopin",
+   "dvorak"
+  ],
+  "grader_key": "F#",
+  "grader": [
+   6,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "default_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_figure": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "flat_links": [
+   6,
+   true,
+   "F#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f#",
+  "local": "III",
+  "rows": 142,
+  "corpora": [
+   "chopin",
+   "cpe_bach",
+   "dvorak",
+   "grieg"
+  ],
+  "grader_key": "A",
+  "grader": [
+   9,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "default_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_figure": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "flat_links": [
+   9,
+   true,
+   "A",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f#",
+  "local": "V",
+  "rows": 30,
+  "corpora": [
+   "dvorak"
+  ],
+  "grader_key": "C#",
+  "grader": [
+   1,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "default_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_figure": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "flat_links": [
+   1,
+   true,
+   "C#",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f#",
+  "local": "VI",
+  "rows": 6,
+  "corpora": [
+   "dvorak"
+  ],
+  "grader_key": "D",
+  "grader": [
+   2,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "default_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_figure": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "flat_links": [
+   2,
+   true,
+   "D",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f#",
+  "local": "i",
+  "rows": 675,
+  "corpora": [
+   "chopin",
+   "cpe_bach",
+   "dvorak",
+   "grieg"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "f#",
+  "local": "iv",
+  "rows": 2,
+  "corpora": [
+   "dvorak"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "#iii",
+  "rows": 10,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "b",
+  "grader": [
+   11,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "default_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_figure": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "flat_links": [
+   11,
+   false,
+   "B",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "#vii",
+  "rows": 13,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "f#",
+  "grader": [
+   6,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "F##",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "F##",
+   "minor"
+  ],
+  "flat_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "g",
+  "local": "I",
+  "rows": 75,
+  "corpora": [
+   "cpe_bach",
+   "tchaikovsky"
+  ],
+  "grader_key": "G",
+  "grader": [
+   7,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "default_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_figure": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "flat_links": [
+   7,
+   true,
+   "G",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "III",
+  "rows": 551,
+  "corpora": [
+   "bach_suites",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "tchaikovsky"
+  ],
+  "grader_key": "Bb",
+  "grader": [
+   10,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "default_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_figure": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "flat_links": [
+   10,
+   true,
+   "B-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "VI",
+  "rows": 227,
+  "corpora": [
+   "bach_suites",
+   "chopin",
+   "grieg"
+  ],
+  "grader_key": "Eb",
+  "grader": [
+   3,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "default_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_figure": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "flat_links": [
+   3,
+   true,
+   "E-",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "bii",
+  "rows": 4,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "ab",
+  "grader": [
+   8,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "default_links": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "flat_figure": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "flat_links": [
+   8,
+   false,
+   "A-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "i",
+  "rows": 2508,
+  "corpora": [
+   "bach_suites",
+   "chopin",
+   "corelli",
+   "cpe_bach",
+   "grieg",
+   "tchaikovsky"
+  ],
+  "grader_key": "g",
+  "grader": [
+   7,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "default_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_figure": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "flat_links": [
+   7,
+   false,
+   "G",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "iii",
+  "rows": 9,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "bb",
+  "grader": [
+   10,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "default_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_figure": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "flat_links": [
+   10,
+   false,
+   "B-",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "iv",
+  "rows": 125,
+  "corpora": [
+   "corelli",
+   "cpe_bach"
+  ],
+  "grader_key": "c",
+  "grader": [
+   0,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "default_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_figure": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "flat_links": [
+   0,
+   false,
+   "C",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "v",
+  "rows": 269,
+  "corpora": [
+   "bach_suites",
+   "corelli",
+   "cpe_bach"
+  ],
+  "grader_key": "d",
+  "grader": [
+   2,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "default_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_figure": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "flat_links": [
+   2,
+   false,
+   "D",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g",
+  "local": "vii",
+  "rows": 7,
+  "corpora": [
+   "cpe_bach"
+  ],
+  "grader_key": "f",
+  "grader": [
+   5,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "default_links": [
+   6,
+   false,
+   "F#",
+   "minor"
+  ],
+  "flat_figure": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "flat_links": [
+   5,
+   false,
+   "F",
+   "minor"
+  ],
+  "lower67_in_minor": true
+ },
+ {
+  "global": "g#",
+  "local": "III",
+  "rows": 68,
+  "corpora": [
+   "chopin",
+   "schumann"
+  ],
+  "grader_key": "B",
+  "grader": [
+   11,
+   true
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "0"
+   ]
+  ],
+  "default_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "default_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_figure": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "flat_links": [
+   11,
+   true,
+   "B",
+   "major"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g#",
+  "local": "i",
+  "rows": 138,
+  "corpora": [
+   "beethoven",
+   "chopin",
+   "schumann"
+  ],
+  "grader_key": "ab",
+  "grader": [
+   8,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "default_links": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "flat_figure": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "flat_links": [
+   8,
+   false,
+   "G#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g#",
+  "local": "iv",
+  "rows": 11,
+  "corpora": [
+   "beethoven"
+  ],
+  "grader_key": "c#",
+  "grader": [
+   1,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "default_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_figure": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "flat_links": [
+   1,
+   false,
+   "C#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ },
+ {
+  "global": "g#",
+  "local": "v",
+  "rows": 8,
+  "corpora": [
+   "schumann"
+  ],
+  "grader_key": "eb",
+  "grader": [
+   3,
+   false
+  ],
+  "ms3_flags": [
+   [
+    "1",
+    "1"
+   ]
+  ],
+  "default_figure": [
+   3,
+   false,
+   "D#",
+   "minor"
+  ],
+  "default_links": [
+   3,
+   false,
+   "D#",
+   "minor"
+  ],
+  "flat_figure": [
+   3,
+   false,
+   "D#",
+   "minor"
+  ],
+  "flat_links": [
+   3,
+   false,
+   "D#",
+   "minor"
+  ],
+  "lower67_in_minor": false
+ }
+]

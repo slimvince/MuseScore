@@ -1,0 +1,9 @@
+| score | steps | one whole fact read, ms | growth, sub-piece, ms | growth, reader, ms | reader: step 0 (with the loop's whole read), ms | reader: a later step, ms |
+|---|---|---|---|---|---|---|
+| holst_planets | 5 | 1585 | 9846 | 2964 | 1742 | 303 |
+| bach_mass_bwv232_part1 | 3 | 1032 | 10810 | 7975 | 1725 | 3130 |
+| dvorak_cello_concerto_mvt3 | 3 | 87 | 1622 | 1399 | 229 | 585 |
+| holst_mercury | 6 | 40 | 2625 | 2580 | 161 | 480 |
+answers equal: {'holst_planets': True, 'bach_mass_bwv232_part1': True, 'dvorak_cello_concerto_mvt3': True, 'holst_mercury': True}
+spread (min-max ms): {'holst_planets/subpiece': (9819, 9864), 'holst_planets/reader': (2955, 3006), 'bach_mass_bwv232_part1/subpiece': (10706, 10970), 'bach_mass_bwv232_part1/reader': (7891, 8068), 'dvorak_cello_concerto_mvt3/subpiece': (1579, 1717), 'dvorak_cello_concerto_mvt3/reader': (1378, 1496), 'holst_mercury/subpiece': (2618, 2646), 'holst_mercury/reader': (2509, 2582)}
+load before each run (cpu %, analysis processes): [['3', '0'], ['5', '0'], ['5', '0'], ['2', '0'], ['4', '0'], ['9', '0'], ['6', '0'], ['1', '0'], ['4', '0'], ['4', '0'], ['4', '0'], ['3', '0'], ['4', '0'], ['5', '0'], ['1', '0'], ['9', '0'], ['0', '0'], ['4', '0'], ['3', '0'], ['8', '0'], ['17', '0'], ['7', '0'], ['1', '0'], ['9', '0']]

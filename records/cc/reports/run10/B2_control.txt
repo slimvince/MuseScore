@@ -1,0 +1,12 @@
+product m_class -> differences 2 
+product m_numeral -> differences 2 
+product m_span -> differences 2 
+product m_drop -> differences 2 
+product m_cut -> differences 1 
+product m_answer -> differences 1 
+product m_astep -> differences 1 
+product m_end -> differences 1 
+fresh m_class -> differences 1 
+fresh m_cut -> differences 1 
+none unchanged -> differences 0 
+controls failed 0

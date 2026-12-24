@@ -1,0 +1,15 @@
+--dump-fullspine: 20 scores, 1653 slices; decisions {'Commit': 602, 'Abstain': 1002, 'Inherit': 49}
+  fine-grain override fired: 71 slices in 20 scores; abstained slices the resolver resolved 664; open marks 338
+  modulations listed 52, isModulation 4, recompute fired 4 in 4 scores
+  cadences 61; picked phrase ticks in 20 scores; measure 0 19
+--decode-keymode: 20 scores, 1653 slices, uncertain 224, measure 0 19, beat not 1 1353
+--decode-chords: 20 scores, 1653 slices, uncertain 1006, measure 0 19, beat not 1 1353, chord symbols 60 distinct, alternatives 10705
+--reachback-ab: 275 ranges, changed by reach-back 114 in 20 scores
+--diagnose-measures: 294 blocks and 37 not-found stubs; repeated-number files ['bwv166.6', 'bwv244.10', 'bwv256', 'bwv316', 'bwv336', 'bwv382', 'bwv7.7', 'bwv80.8', 'bwv84.5'], blocks with occurrence >= 2 11
+  template labels {'Dom7 {0,4,7,10}': 236, 'Maj7 {0,4,7,11}': 222, 'Major triad {0,4,7}': 210, 'Min7 {0,3,7,10}': 203, 'Minor triad {0,3,7}': 178, 'HalfDim {0,3,6,10}': 106, 'Sus4 {0,5,7,10}': 33, 'Diminished {0,3,6}': 90, 'Sus#4 {0,6,7}': 30, 'Sus2 {0,2,7}': 48, 'Sus4+Maj7 {0,5,7,11}': 19, 'Augmented {0,4,8}': 30, 'Power {0,7}': 23, 'Sus4b5 {0,5,6,10}': 17, 'Dom7b5 {0,4,6,10}': 5, 'Sus4#5 {0,5,8,10}': 7, 'Aug dom7 {0,4,8,10}': 2}
+  qualities ['Augmented', 'Diminished', 'HalfDiminished', 'Major', 'Minor', 'Power', 'Suspended2', 'Suspended4']
+--dump-key-candidates: 648 regions, 14 stubs in ['bwv244.10', 'bwv383', 'bwv412', 'bwv46.6', 'bwv7.7', 'bwv84.5']; tonic names [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+--dump-region-keymargin: 648 regions, uncertain 77, not 571
+--dump-vl: 20 scores, lines {4: 20}, motion events 8036
+--dump-fanout: 648 regions, with a fresh competition 648
+--dump-joint-probe: 648 regions, carried alternative keys 2606

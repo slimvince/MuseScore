@@ -1,0 +1,1037 @@
+diff --git a/src/composing/analysis/joint/jointfactadapter.cpp b/src/composing/analysis/joint/jointfactadapter.cpp
+index 7e59f78faf..608340dad5 100644
+--- a/src/composing/analysis/joint/jointfactadapter.cpp
++++ b/src/composing/analysis/joint/jointfactadapter.cpp
+@@ -318,6 +318,47 @@ int melodic(const std::vector<std::tuple<int, int, int> >& pn, size_t i, int dir
+     }
+     return (std::abs(otherMidi - curMidi) <= 2) ? MV_STEP : MV_LEAP;
+ }
++
++// The ticks [first, second) whose notes decide the facts of every event that overlaps [startTick, endTick):
++// the bars that hold the range, the bar before them, and the tick at which the last of them ends. It rests on
++// one property of the score: a chord belongs to one bar and ends inside it. So
++//   * every note that sounds in a bar begins in it, and an event never crosses a barline;
++//   * a note's approach and departure marks (melodic, above) can name only a neighbor that touches it: the
++//     neighbor before begins in the same bar or, for a note on the barline, in the bar before; the neighbor
++//     after begins at the note's end, at the latest on the tick where the bar ends.
++std::pair<int, int> noteWindow(const Score* sc, int startTick, int endTick)
++{
++    std::pair<int, int> window(0, 0);
++    bool found = false;
++    const Measure* before = nullptr;
++    for (const Measure* m = sc->firstMeasure(); m && m->tick().ticks() < endTick; m = m->nextMeasure()) {
++        if (m->endTick().ticks() > startTick) {
++            if (!found) {
++                window.first = (before ? before : m)->tick().ticks();
++                found = true;
++            }
++            window.second = m->endTick().ticks() + 1;
++        }
++        before = m;
++    }
++    return window;
++}
++
++// The events of `p` that overlap [startTick, endTick), as the half-open index range [first, second), empty when
++// there is none. The events are disjoint and in ascending order, so the overlapping ones are consecutive.
++std::pair<int, int> eventsOverlapping(const Piece& p, int startTick, int endTick)
++{
++    const int n = static_cast<int>(p.events.size());
++    int lo = 0;
++    while (lo < n && p.events[static_cast<size_t>(lo)].end <= startTick) {
++        ++lo;
++    }
++    int hi = lo;
++    while (hi < n && p.events[static_cast<size_t>(hi)].start < endTick) {
++        ++hi;
++    }
++    return { lo, hi };
++}
+ } // namespace
+ 
+ Piece subPieceOfEvents(const Piece& whole, int eventLo, int eventHi)
+@@ -335,8 +376,21 @@ Piece subPieceOfEvents(const Piece& whole, int eventLo, int eventHi)
+     return sp;
+ }
+ 
++Piece subPieceOfTicks(const Piece& whole, int startTick, int endTick)
++{
++    const std::pair<int, int> r = eventsOverlapping(whole, startTick, endTick);
++    const bool every = r.first == 0 && r.second == static_cast<int>(whole.events.size());
++    return every ? whole : subPieceOfEvents(whole, r.first, r.second);
++}
++
+ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem,
+                                const std::set<size_t>& excludeStaves)
++{
++    return buildAdapterFacts(score, stem, AnalysisSpan::wholeScore(), excludeStaves);
++}
++
++AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem, const AnalysisSpan& span,
++                               const std::set<size_t>& excludeStaves)
+ {
+     using namespace mu::engraving;
+ 
+@@ -345,6 +399,10 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
+         fx.error = "null score";
+         return fx;
+     }
++    if (!span.isWholeScore() && span.startTick() >= span.endTick()) {
++        fx.error = "empty span: [" + std::to_string(span.startTick()) + ", " + std::to_string(span.endTick()) + ")";
++        return fx;
++    }
+ 
+     // ── structural facts: metrical grid, meter, initial key signature / declared mode ────────────
+     const Grid grid = buildGrid(score);
+@@ -400,7 +458,15 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
+     }
+ 
+     // ── notes from the L1 published surface (notatedNotes — tie-UNRESOLVED atoms) ─────────────────
+-    const nm::NoteModel model = nm::NoteModel::build(score);
++    // A tick range reads only the notes that decide its events' facts (noteWindow).
++    const auto readNotes = [&]() {
++        if (span.isWholeScore()) {
++            return nm::NoteModel::build(score);
++        }
++        const std::pair<int, int> window = noteWindow(score, span.startTick(), span.endTick());
++        return nm::NoteModel::build(score, window.first, window.second);
++    };
++    const nm::NoteModel model = readNotes();
+ 
+     std::vector<NoteRec> notes;
+     notes.reserve(model.notatedNotes().size());
+@@ -511,6 +577,16 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
+     fx.piece.notes = std::move(notes);
+     fx.piece.events = std::move(events);
+     fx.piece.prepare();
++    if (!span.isWholeScore()) {
++        if (model.loadedStart() <= model.scoreStart() && model.loadedEnd() >= model.scoreEnd()) {
++            fx.piece = subPieceOfTicks(fx.piece, span.startTick(), span.endTick());
++        } else {
++            // the score has bars that were not read, so the range is a part of it even when it holds every
++            // event read: cut (what the cut leaves out is the notes of a pickup, which no factor reads)
++            const std::pair<int, int> r = eventsOverlapping(fx.piece, span.startTick(), span.endTick());
++            fx.piece = subPieceOfEvents(fx.piece, r.first, r.second);
++        }
++    }
+     fx.ok = true;
+     return fx;
+ }
+diff --git a/src/composing/analysis/joint/jointfactadapter.h b/src/composing/analysis/joint/jointfactadapter.h
+index ab2f090bc9..75ec838b95 100644
+--- a/src/composing/analysis/joint/jointfactadapter.h
++++ b/src/composing/analysis/joint/jointfactadapter.h
+@@ -112,6 +112,10 @@ private:
+ /// tools/batch_analyze.cpp's --span-study lists.
+ Piece subPieceOfEvents(const Piece& whole, int eventLo, int eventHi);
+ 
++/// The same cut by ticks: the sub-Piece of the events of `whole` that overlap [startTick, endTick), an event
++/// never split; `whole` itself, uncut, when they are all of its events; no event and no note when there is none.
++Piece subPieceOfTicks(const Piece& whole, int startTick, int endTick);
++
+ /// Build the joint decoder's inputs for one score from the published note-model surface + the score's
+ /// structural facts. `stem` labels the returned Piece. Never re-walks the note DOM (OI-180).
+ ///
+@@ -124,6 +128,17 @@ Piece subPieceOfEvents(const Piece& whole, int eventLo, int eventHi);
+ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem,
+                                const std::set<size_t>& excludeStaves = {});
+ 
++/// The same for a stated span. AnalysisSpan::wholeScore() is the read above. AnalysisSpan::ticks(start, end)
++/// gives the facts of the events that overlap the range, built from the notes of the bars that hold it, the bar
++/// before and the tick after (cowork_bounded_context_design.md §3 item 1), then cut to those events: the facts
++/// subPieceOfTicks cuts from the whole score's, with one exception. Notes of one part with the same onset and
++/// pitch (two voices in unison) are ordered by std::sort, which does not keep the order of equal elements: their
++/// order, and with it the approach or departure mark of a note beside them, can depend on how many notes were
++/// read. Bar numbers, beats, meter, `sigFifths` and `declaredMode` are the whole score's: they come from the
++/// bar layout and the initial signature, not from notes. An empty or inverted range (start >= end) is a failure.
++AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem, const AnalysisSpan& span,
++                               const std::set<size_t>& excludeStaves = {});
++
+ } // namespace mu::composing::analysis::joint
+ 
+ #endif // MU_COMPOSING_ANALYSIS_JOINT_JOINTFACTADAPTER_H
+diff --git a/src/composing/analysis/joint/jointnotationproducer.cpp b/src/composing/analysis/joint/jointnotationproducer.cpp
+index 3065fed1dd..d22881d345 100644
+--- a/src/composing/analysis/joint/jointnotationproducer.cpp
++++ b/src/composing/analysis/joint/jointnotationproducer.cpp
+@@ -64,21 +64,6 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
+ namespace {
+ std::atomic<std::uint64_t> s_produceCount { 0 };
+ std::atomic<std::uint64_t> s_spanProduceCount { 0 };
+-
+-// The events of `p` that overlap [startTick, endTick), as the half-open index range [lo, hi); lo == hi when
+-// there is none. The events are disjoint and in ascending order, so the overlapping ones are consecutive.
+-void eventsOverlapping(const Piece& p, int startTick, int endTick, int& lo, int& hi)
+-{
+-    const int n = static_cast<int>(p.events.size());
+-    lo = 0;
+-    while (lo < n && p.events[static_cast<size_t>(lo)].end <= startTick) {
+-        ++lo;
+-    }
+-    hi = lo;
+-    while (hi < n && p.events[static_cast<size_t>(hi)].start < endTick) {
+-        ++hi;
+-    }
+-}
+ }
+ 
+ std::uint64_t notationRecordProduceCount()
+@@ -96,25 +81,13 @@ NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, co
+ {
+     (span.isWholeScore() ? s_produceCount : s_spanProduceCount).fetch_add(1, std::memory_order_relaxed);
+     NotationRecordResult res;
+-    if (!span.isWholeScore() && span.startTick() >= span.endTick()) {
+-        res.error = "empty span: [" + std::to_string(span.startTick()) + ", " + std::to_string(span.endTick()) + ")";
+-        return res;
+-    }
+-    const AdapterFacts fx = buildAdapterFacts(score, stem, excludeStaves);
++    const AdapterFacts fx = buildAdapterFacts(score, stem, span, excludeStaves);
+     if (!fx.ok) {
+-        // The adapter could not extract the score (e.g. a null score): an unambiguous FAILURE, never a
++        // The adapter could not extract the span (a null score, an empty range): an unambiguous FAILURE, never a
+         // partial record, never a silent fallback to anything (#13). The caller branches on `ok`.
+         res.error = "adapter extraction failed: " + fx.error;
+         return res;
+     }
+-    if (!span.isWholeScore()) {
+-        int lo = 0;
+-        int hi = 0;
+-        eventsOverlapping(fx.piece, span.startTick(), span.endTick(), lo, hi);
+-        if (lo > 0 || hi < static_cast<int>(fx.piece.events.size())) {
+-            return produceNotationRecord(subPieceOfEvents(fx.piece, lo, hi), fx.sigFifths, fx.declaredMode);
+-        }
+-    }
+     return produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode);
+ }
+ 
+diff --git a/src/composing/analysis/joint/jointnotationproducer.h b/src/composing/analysis/joint/jointnotationproducer.h
+index a2f3583e62..3e3148102c 100644
+--- a/src/composing/analysis/joint/jointnotationproducer.h
++++ b/src/composing/analysis/joint/jointnotationproducer.h
+@@ -80,13 +80,13 @@ std::uint64_t notationRecordSpanProduceCount();
+ ///
+ /// `span` is what the request asks for, and every caller states it (AnalysisSpan has no default):
+ ///   * AnalysisSpan::wholeScore() decodes the whole score's facts.
+-///   * AnalysisSpan::ticks(start, end) decodes only the events that overlap [start, end): the whole score's
+-///     facts are read, then cut to those events (subPieceOfEvents), with the whole piece's `sigFifths` and
++///   * AnalysisSpan::ticks(start, end) decodes only the events that overlap [start, end), from a fact read
++///     limited to the range (buildAdapterFacts with the span), with the whole piece's `sigFifths` and
+ ///     `declaredMode`. An event (a stretch between two consecutive note onsets or releases) is never split, so
+ ///     when an edge falls inside one, the record reaches to that event's own edge; `spanStartTick` and
+ ///     `spanEndTick` say what was decoded, and the record's event indices (EventBassFact::eventIndex) count
+-///     the decoded events, not the score's. A range that overlaps every event decodes the whole score's facts
+-///     as they are. A range with no event in it (only rests) gives an ok record with no segment; an empty or
++///     the decoded events, not the score's. A range that overlaps every event decodes the whole score's
++///     facts. A range with no event in it (only rests) gives an ok record with no segment; an empty or
+ ///     inverted range (start >= end) is a FAILURE.
+ ///
+ /// `excludeStaves` (OI-204) is forwarded to buildAdapterFacts as INPUT-SCOPING: the named staves'
+diff --git a/src/composing/tests/CMakeLists.txt b/src/composing/tests/CMakeLists.txt
+index f501dc1d65..0ad5bff6ff 100644
+--- a/src/composing/tests/CMakeLists.txt
++++ b/src/composing/tests/CMakeLists.txt
+@@ -69,6 +69,7 @@ set(MODULE_TEST_SRC
+     ${CMAKE_CURRENT_LIST_DIR}/joint_record_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/joint_slice_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/joint_span_tests.cpp
++    ${CMAKE_CURRENT_LIST_DIR}/joint_spanread_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/joint_spelling_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/joint_tables_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/jointkeydecision_tests.cpp
+diff --git a/src/composing/tests/data/js_pickup_rest.mscx b/src/composing/tests/data/js_pickup_rest.mscx
+new file mode 100644
+index 0000000000..ffb87d8a9f
+--- /dev/null
++++ b/src/composing/tests/data/js_pickup_rest.mscx
+@@ -0,0 +1,155 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<museScore version="5.00">
++  <programVersion>5.0.0</programVersion>
++  <programRevision></programRevision>
++  <Score>
++    <Division>480</Division>
++    <showInvisible>1</showInvisible>
++    <showUnprintable>1</showUnprintable>
++    <showFrames>1</showFrames>
++    <showMargins>0</showMargins>
++    <open>1</open>
++    <metaTag name="arranger"></metaTag>
++    <metaTag name="composer"></metaTag>
++    <metaTag name="copyright"></metaTag>
++    <metaTag name="creationDate">2026-06-21</metaTag>
++    <metaTag name="lyricist"></metaTag>
++    <metaTag name="movementNumber"></metaTag>
++    <metaTag name="movementTitle"></metaTag>
++    <metaTag name="originalFormat">musicxml</metaTag>
++    <metaTag name="platform">Microsoft Windows</metaTag>
++    <metaTag name="source"></metaTag>
++    <metaTag name="translator"></metaTag>
++    <metaTag name="workNumber"></metaTag>
++    <metaTag name="workTitle"></metaTag>
++    <Part id="1">
++      <Staff>
++        <StaffType group="pitched">
++          <name>stdNormal</name>
++          </StaffType>
++        </Staff>
++      <Instrument id="grand-piano">
++        <InstrumentLabel>
++          <longName>Lead</longName>
++          </InstrumentLabel>
++        <trackName></trackName>
++        <instrumentId>keyboard.piano.grand</instrumentId>
++        <Articulation>
++          <velocity>100</velocity>
++          <gateTime>100</gateTime>
++          </Articulation>
++        <Articulation name="staccatissimo">
++          <velocity>100</velocity>
++          <gateTime>33</gateTime>
++          </Articulation>
++        <Articulation name="staccato">
++          <velocity>100</velocity>
++          <gateTime>50</gateTime>
++          </Articulation>
++        <Articulation name="portato">
++          <velocity>100</velocity>
++          <gateTime>67</gateTime>
++          </Articulation>
++        <Articulation name="tenuto">
++          <velocity>100</velocity>
++          <gateTime>100</gateTime>
++          </Articulation>
++        <Articulation name="marcato">
++          <velocity>120</velocity>
++          <gateTime>67</gateTime>
++          </Articulation>
++        <Articulation name="sforzato">
++          <velocity>150</velocity>
++          <gateTime>100</gateTime>
++          </Articulation>
++        <Articulation name="sforzatoStaccato">
++          <velocity>150</velocity>
++          <gateTime>50</gateTime>
++          </Articulation>
++        <Articulation name="marcatoStaccato">
++          <velocity>120</velocity>
++          <gateTime>50</gateTime>
++          </Articulation>
++        <Articulation name="marcatoTenuto">
++          <velocity>120</velocity>
++          <gateTime>100</gateTime>
++          </Articulation>
++        <Channel>
++          <program value="0"/>
++          <controller ctrl="10" value="63"/>
++          <synti>Fluid</synti>
++          </Channel>
++        </Instrument>
++      </Part>
++    <Staff id="1">
++      <VBox>
++        <height>10</height>
++        </VBox>
++      <Measure len="1/4">
++        <voice>
++          <Clef>
++            <concertClefType>G</concertClefType>
++            <transposingClefType>G</transposingClefType>
++            <isHeader>1</isHeader>
++            </Clef>
++          <TimeSig>
++            <sigN>3</sigN>
++            <sigD>4</sigD>
++            </TimeSig>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>64</pitch>
++              <tpc>18</tpc>
++              </Note>
++            </Chord>
++          </voice>
++        </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>60</pitch>
++              <tpc>14</tpc>
++              </Note>
++            </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>62</pitch>
++              <tpc>16</tpc>
++              </Note>
++            </Chord>
++          <Chord>
++            <durationType>quarter</durationType>
++            <Note>
++              <pitch>64</pitch>
++              <tpc>18</tpc>
++              </Note>
++            </Chord>
++          </voice>
++        </Measure>
++      <Measure>
++        <voice>
++          <Rest>
++            <durationType>measure</durationType>
++            <duration>3/4</duration>
++            </Rest>
++          </voice>
++        </Measure>
++      <Measure>
++        <voice>
++          <Chord>
++            <dots>1</dots>
++            <durationType>half</durationType>
++            <Note>
++              <pitch>67</pitch>
++              <tpc>15</tpc>
++              </Note>
++            </Chord>
++          </voice>
++        </Measure>
++      </Staff>
++    </Score>
++  </museScore>
+diff --git a/src/composing/tests/joint_spanread_tests.cpp b/src/composing/tests/joint_spanread_tests.cpp
+new file mode 100644
+index 0000000000..be53f09277
+--- /dev/null
++++ b/src/composing/tests/joint_spanread_tests.cpp
+@@ -0,0 +1,217 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-only
++ * MuseScore-Studio-CLA-applies
++ *
++ * MuseScore Studio
++ * Music Composition & Notation
++ *
++ * Copyright (C) 2026 MuseScore Limited
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 3 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++
++// Joint estimator — the FACT READ LIMITED TO A SPAN (fix plan run 10, piece B1; cowork_bounded_context_design.md
++// §3 item 1). joint::buildAdapterFacts with AnalysisSpan::ticks reads the notes of the bars around the range
++// only. Pinned here: (a) its facts are, field for field, the whole score's facts cut to the range, at every bar,
++// at range edges inside events, with several voices and staves, with ties, rests and a fermata; (b) the same with
++// a staff excluded; (c) a range over every event, and the whole score by name, are the whole score's facts, a
++// smaller one is a part of it; (d) a range with no note in it; (e) the failures. No test here decodes.
++
++#include <gtest/gtest.h>
++
++#include <algorithm>
++#include <set>
++#include <string>
++#include <tuple>
++#include <vector>
++
++#include "composing/analysis/joint/jointfactadapter.h"
++
++#include "engraving/dom/masterscore.h"
++#include "engraving/dom/measure.h"
++#include "engraving/tests/utils/scorerw.h"
++
++namespace joint = mu::composing::analysis::joint;
++using mu::engraving::MasterScore;
++using mu::engraving::Measure;
++using mu::engraving::ScoreRW;
++
++namespace {
++auto noteFields(const joint::NoteRec& n)
++{
++    return std::make_tuple(n.onset, n.dur, n.pc, n.midi, n.lof, n.part, n.measure, n.mc, n.ap, n.dp, n.tied, n.ferm,
++                           n.beat);
++}
++
++auto eventFields(const joint::EventRec& e)
++{
++    return std::make_tuple(e.start, e.end, e.measure, e.mc, e.ferm, e.beat);
++}
++
++// Every field of the facts, but the piece.
++void expectSameHeader(const joint::AdapterFacts& a, const joint::AdapterFacts& b, const std::string& ctx)
++{
++    EXPECT_EQ(a.sigFifths, b.sigFifths) << ctx;
++    EXPECT_EQ(a.declaredMode, b.declaredMode) << ctx;
++    EXPECT_EQ(a.meterBeats, b.meterBeats) << ctx;
++    EXPECT_EQ(a.meterBeatType, b.meterBeatType) << ctx;
++    EXPECT_EQ(a.multiMeter, b.multiMeter) << ctx;
++}
++
++// Every field of the piece, what prepare() derived included.
++void expectSamePiece(const joint::Piece& a, const joint::Piece& b, const std::string& ctx)
++{
++    EXPECT_EQ(a.stem, b.stem) << ctx;
++    EXPECT_EQ(a.nQuarter, b.nQuarter) << ctx;
++    ASSERT_EQ(a.events.size(), b.events.size()) << ctx;
++    ASSERT_EQ(a.notes.size(), b.notes.size()) << ctx;
++    for (size_t e = 0; e < a.events.size(); ++e) {
++        EXPECT_EQ(eventFields(a.events[e]), eventFields(b.events[e])) << ctx << " event " << e;
++    }
++    for (size_t n = 0; n < a.notes.size(); ++n) {
++        EXPECT_EQ(noteFields(a.notes[n]), noteFields(b.notes[n])) << ctx << " note " << n;
++    }
++    EXPECT_EQ(a.notesByEvent, b.notesByEvent) << ctx;
++    EXPECT_EQ(a.evBass, b.evBass) << ctx;
++    EXPECT_EQ(a.evOnsetPcs, b.evOnsetPcs) << ctx;
++    EXPECT_EQ(a.evFermCtx, b.evFermCtx) << ctx;
++    EXPECT_EQ(a.liveNotes, b.liveNotes) << ctx;
++}
++
++// The read limited to [start, end) against the whole score's facts cut to it; returns its number of notes.
++size_t expectReadIsTheCut(const MasterScore* score, const joint::AdapterFacts& whole, int start, int end,
++                          const std::set<size_t>& excludeStaves, const std::string& ctx)
++{
++    const joint::AdapterFacts read = joint::buildAdapterFacts(score, whole.piece.stem,
++                                                              joint::AnalysisSpan::ticks(start, end), excludeStaves);
++    EXPECT_TRUE(read.ok) << ctx << ": " << read.error;
++    expectSameHeader(read, whole, ctx);
++    expectSamePiece(read.piece, joint::subPieceOfTicks(whole.piece, start, end), ctx);
++    return read.piece.notes.size();
++}
++
++// The start tick of every bar, then the score's end.
++std::vector<int> barTicks(const MasterScore* score)
++{
++    std::vector<int> ticks;
++    for (const Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {
++        ticks.push_back(m->tick().ticks());
++    }
++    ticks.push_back(score->endTick().ticks());
++    return ticks;
++}
++} // namespace
++
++// ── (a) every range of one, two and three bars, its edges on the barlines and inside events ──────────────────
++TEST(JointSpanReadTests, ReadLimitedToARangeIsTheWholeReadCutToIt)
++{
++    for (const char16_t* file : { u"data/pb_chorale.mscx", u"data/eb_dense.mscx", u"data/eb_steps.mscx",
++                                  u"data/eb_pedal.mscx", u"data/eb_compound.mscx", u"data/nm_tie_chain.mscx",
++                                  u"data/nm_long_sustain.mscx", u"data/nm_two_staff.mscx",
++                                  u"data/nm_slice_held_melody.mscx", u"data/reachback_anchor.mscx" }) {
++        const std::string name = muse::String(file).toStdString();
++        MasterScore* score = ScoreRW::readScore(file);
++        ASSERT_TRUE(score) << "failed to read " << name;
++        const joint::AdapterFacts whole = joint::buildAdapterFacts(score, "span read");
++        ASSERT_TRUE(whole.ok) << name << ": " << whole.error;
++        ASSERT_FALSE(whole.piece.events.empty()) << name;
++
++        const std::vector<int> bars = barTicks(score);
++        size_t notes = 0;
++        for (size_t lo = 0; lo + 1 < bars.size(); ++lo) {
++            for (size_t hi = lo + 1; hi < std::min(bars.size(), lo + 4); ++hi) {
++                for (int shift : { 0, 120 }) {
++                    notes += expectReadIsTheCut(score, whole, bars[lo] + shift, bars[hi] + shift, {},
++                                                name + " bars " + std::to_string(lo) + " to " + std::to_string(hi)
++                                                + ", shifted by " + std::to_string(shift));
++                }
++            }
++        }
++        EXPECT_GT(notes, 0u) << name;
++        delete score;
++    }
++}
++
++// ── (b) an excluded staff stays out of the read, its neighbors and its event edges too ───────────────────────
++TEST(JointSpanReadTests, ExcludedStaffStaysOutOfTheRead)
++{
++    MasterScore* score = ScoreRW::readScore(u"data/pb_chorale.mscx");
++    ASSERT_TRUE(score);
++    const std::set<size_t> bass { size_t(3) };
++    const joint::AdapterFacts all = joint::buildAdapterFacts(score, "excluded");
++    const joint::AdapterFacts whole = joint::buildAdapterFacts(score, "excluded", bass);
++    ASSERT_TRUE(whole.ok) << whole.error;
++    ASSERT_LT(whole.piece.notes.size(), all.piece.notes.size());
++    const std::vector<int> bars = barTicks(score);
++    for (size_t lo = 0; lo + 1 < bars.size(); ++lo) {
++        expectReadIsTheCut(score, whole, bars[lo], bars[lo + 1], bass, "bar " + std::to_string(lo));
++    }
++    delete score;
++}
++
++// ── (c) a range over every event, and the whole score by name ────────────────────────────────────────────────
++TEST(JointSpanReadTests, FullRangeAndWholeScoreAreTheWholeRead)
++{
++    MasterScore* score = ScoreRW::readScore(u"data/pb_chorale.mscx");
++    ASSERT_TRUE(score);
++    const joint::AdapterFacts whole = joint::buildAdapterFacts(score, "full");
++    ASSERT_TRUE(whole.ok) << whole.error;
++    for (const joint::AnalysisSpan& span : { joint::AnalysisSpan::wholeScore(),
++                                             joint::AnalysisSpan::ticks(whole.piece.events.front().start,
++                                                                        whole.piece.events.back().end),
++                                             joint::AnalysisSpan::ticks(-480, score->endTick().ticks() + 480) }) {
++        const joint::AdapterFacts read = joint::buildAdapterFacts(score, "full", span);
++        ASSERT_TRUE(read.ok) << read.error;
++        expectSameHeader(read, whole, "full");
++        expectSamePiece(read.piece, whole.piece, "full");
++    }
++    delete score;
++}
++
++// ── (c) a range that holds every event of the bars read, but not of the score, is still cut as a part ────────
++TEST(JointSpanReadTests, PickupNotesAreLeftOutOfAPartOfTheScore)
++{
++    // a pickup, a bar of three notes, a bar of rest, a bar of one note
++    MasterScore* score = ScoreRW::readScore(u"data/js_pickup_rest.mscx");
++    ASSERT_TRUE(score);
++    const joint::AdapterFacts whole = joint::buildAdapterFacts(score, "pickup");
++    ASSERT_TRUE(whole.ok) << whole.error;
++    ASSERT_EQ(whole.piece.events.size(), 5u);
++    ASSERT_EQ(whole.piece.notes.front().measure, 0);
++    EXPECT_EQ(expectReadIsTheCut(score, whole, 0, whole.piece.events[3].end, {}, "pickup and bar 1"), 3u);
++    EXPECT_EQ(expectReadIsTheCut(score, whole, 0, whole.piece.events[4].end, {}, "every event"), 5u);
++    delete score;
++}
++
++// ── (d) + (e) no note in the range, and the failures ─────────────────────────────────────────────────────────
++TEST(JointSpanReadTests, EdgeDuties)
++{
++    MasterScore* score = ScoreRW::readScore(u"data/nm_slice_rest.mscx");
++    ASSERT_TRUE(score);
++    const joint::AdapterFacts whole = joint::buildAdapterFacts(score, "rest");
++    ASSERT_TRUE(whole.ok) << whole.error;
++    ASSERT_EQ(whole.piece.events.size(), 2u);   // fixture precondition: a rest in every voice between two events
++    const int past = score->endTick().ticks();
++    EXPECT_EQ(expectReadIsTheCut(score, whole, whole.piece.events[0].end, whole.piece.events[1].start, {}, "rests"), 0u);
++    EXPECT_EQ(expectReadIsTheCut(score, whole, past, past + 480, {}, "past the end"), 0u);
++
++    for (const joint::AnalysisSpan& span : { joint::AnalysisSpan::ticks(480, 480), joint::AnalysisSpan::ticks(480, 0) }) {
++        const joint::AdapterFacts read = joint::buildAdapterFacts(score, "rest", span);
++        EXPECT_FALSE(read.ok);
++        EXPECT_FALSE(read.error.empty());
++        EXPECT_TRUE(read.piece.events.empty());
++    }
++    EXPECT_FALSE(joint::buildAdapterFacts(nullptr, "none", joint::AnalysisSpan::ticks(0, 480)).ok);
++    EXPECT_FALSE(joint::buildAdapterFacts(nullptr, "none", joint::AnalysisSpan::wholeScore()).ok);
++    delete score;
++}
+diff --git a/tools/batch_analyze.cpp b/tools/batch_analyze.cpp
+index 2506c2406b..7e495f8b12 100644
+--- a/tools/batch_analyze.cpp
++++ b/tools/batch_analyze.cpp
+@@ -36,6 +36,7 @@
+ #include <sstream>
+ #include <string>
+ #include <thread>               // --span-study: the score cap's watchdog
++#include <tuple>
+ #include <vector>
+ 
+ // ── Qt ─────────────────────────────────────────────────────────────────────
+@@ -2354,10 +2355,12 @@ static void printHelp(const std::string& prog)
+         << "            or the span is the whole score; the whole score is decoded once as the\n"
+         << "            reference), \"fixed-window\" (gen_window_study.py's windows, \"spans\" in\n"
+         << "            measures, at every downbeat), \"facts\" (each span's prepared per-event facts,\n"
+-        << "            no decode), \"measures\" (the measure table, no decode) or \"product\" (the\n"
++        << "            no decode), \"constructions\" (each span's facts from the read limited to the\n"
++        << "            span against the whole score's facts cut to it, field by field, no decode),\n"
++        << "            \"measures\" (the measure table, no decode) or \"product\" (the\n"
+         << "            product's own loop on each selection {lo, hi} under each of \"settings\"\n"
+         << "            {stopTest, stepBars, emptyStep, limitBars}, with how each growth ended and its\n"
+-        << "            cut-off mark; \"construction\": \"subpiece\"). Optional caps\n"
++        << "            cut-off mark; \"construction\": \"subpiece\" or \"reader\"). Optional caps\n"
+         << "            \"capSelectionS\" (900) and \"capScoreS\" (3600; hard: the output is marked\n"
+         << "            and the run exits 4). Writes JSON Lines; every timing field ends in \"Ms\".\n"
+         << "            Exit 5 if a span's decode differs from produceNotationRecord's. Reads no\n"
+@@ -5488,7 +5491,7 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
+ // value (D-003) and changes nothing in src/: every call it makes is one the joint producer makes.
+ //
+ // THE SPANS. The fact adapter's Piece is built ONCE per score. Each span is a sub-Piece cut from it by
+-// joint::subPieceOfEvents, the producer's own construction, as probe_decoder.sub_piece cuts one (the
++// joint::subPieceOfEvents, as probe_decoder.sub_piece cuts one (the
+ // construction OI-206's window study, gen_window_study.py, used as the honest bounded context): the span's
+ // events by index, the notes whose onset falls in those events (notesByEvent, which already leaves out the
+ // measure-0 notes), every tick, measure number and per-note covariate kept (the adapter's ap/dp, computed
+@@ -5525,15 +5528,20 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
+ //                  Piece's. A query the whole Piece's decode does not cover is skipped, as there.
+ //   "facts"        no decode: the prepared per-event facts of the whole Piece, then of every span the growth
+ //                  mode would cut for each selection and step, up to the whole score.
++//   "constructions"  no decode: for each selection and step, every span the growth would analyze up to the
++//                  largest limit (joint::kBoundedSpanLimitBars), its facts built twice: the whole score's facts cut
++//                  to the span, and the producer's read limited to it (joint::buildAdapterFacts with the span's
++//                  ticks). Every field is compared; a line per span counts the differing values by field with the
++//                  first difference, and the last line gives the values compared and differing by field.
+ //   "measures"     no decode: the measure table (measure, first event, last event + 1, start and end tick)
+ //                  the selection generator draws from.
+ //   "product"      the product's own loop (joint::produceBoundedNotationRecord): each selection {"lo", "hi"}
+ //                  under each of "settings" [{"stopTest": "A"|"B", "stepBars": 1|2, "emptyStep": "E1"|"E2"|"E3",
+ //                  "limitBars": 8|16|32}, ...], every step's reading as the growth mode writes it, then how the
+ //                  growth ended ("ending"), the cut-off mark (D-263), the answering step and the answer. No
+-//                  reference is decoded. "construction": "subpiece" (the default) analyzes a step's span as the
+-//                  producer's tick range does today, the whole score's facts cut to the span; "reader", a fact
+-//                  read limited to the span, is refused until it is built. "reuseAnalyses": true (default false;
++//                  reference is decoded. "construction": "reader" is the product as it is, a step's facts read
++//                  from the span's own bars; "subpiece" (the default) reads the whole score's facts at every step
++//                  and cuts them to the span, the growth mode's spans. "reuseAnalyses": true (default false;
+ //                  for comparing many settings, never for a timing) reads the facts once and analyzes each
+ //                  distinct span once per run. "capSelectionS" does not apply: the limit ends a growth.
+ //
+@@ -5547,7 +5555,8 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
+ // process with kExitSpanStudyScoreCap (D-263: a truncated result is marked, never absorbed).
+ //
+ // THE OUTPUT is JSON Lines, flushed line by line: "header", "measures", the mode's lines ("selection" and
+-// "reference" for growth, "selection" for product, "window" for fixed-window, "facts" for facts), then "end".
++// "reference" for growth, "selection" for product, "window" for fixed-window, "facts" for facts, "span" and
++// "totals" for constructions), then "end".
+ // Every timing field's name ends in "Ms"; two runs are identical once those are removed, barring a cap. A region list in the
+ // .ours.json form ("oursDocument") is the one joint writer's document (writeJointInferenceJson) on one
+ // line, with an empty "preset" label.
+@@ -5571,6 +5580,7 @@ struct SpanStudyRequest {
+     std::vector<SpanStudySelection> selections;   // growth, facts
+     std::vector<int> windowSpans;                 // fixed-window
+     std::vector<ssj::BoundedSpanSettings> settings;   // product
++    bool reader = false;                              // product: "construction" is "reader", not "subpiece"
+     bool reuseAnalyses = false;                       // product
+     double capSelectionS = 900.0;
+     double capScoreS = 3600.0;
+@@ -5597,12 +5607,10 @@ std::string spanStudyReadProductFields(const muse::JsonObject& o, SpanStudyReque
+     if (o.contains("construction")) {
+         const muse::JsonValue c = o.value("construction");
+         const std::string name = c.isString() ? c.toStdString() : std::string();
+-        if (name == "reader") {
+-            return "construction \"reader\" (a fact read limited to the span) is not built yet; use \"subpiece\"";
+-        }
+-        if (name != "subpiece") {
++        if (name != "subpiece" && name != "reader") {
+             return "\"construction\" must be \"subpiece\" or \"reader\"";
+         }
++        req.reader = name == "reader";
+     }
+     if (o.contains("reuseAnalyses")) {
+         if (!o.value("reuseAnalyses").isBool()) {
+@@ -5671,9 +5679,9 @@ std::string spanStudyReadRequest(const std::string& path, SpanStudyRequest& req)
+         return "the request has no string \"mode\": " + path;
+     }
+     req.mode = mode.toStdString();
+-    if (req.mode != "growth" && req.mode != "fixed-window" && req.mode != "facts" && req.mode != "measures"
+-        && req.mode != "product") {
+-        return "unknown mode '" + req.mode + "' (growth, fixed-window, facts, measures, product)";
++    if (req.mode != "growth" && req.mode != "fixed-window" && req.mode != "facts" && req.mode != "constructions"
++        && req.mode != "measures" && req.mode != "product") {
++        return "unknown mode '" + req.mode + "' (growth, fixed-window, facts, constructions, measures, product)";
+     }
+     auto readCap = [&](const std::string& name, double& cap) -> std::string {
+         if (!o.contains(name)) {
+@@ -5700,7 +5708,7 @@ std::string spanStudyReadRequest(const std::string& path, SpanStudyRequest& req)
+             return productErr;
+         }
+     }
+-    if (req.mode == "growth" || req.mode == "facts" || product) {
++    if (req.mode == "growth" || req.mode == "facts" || req.mode == "constructions" || product) {
+         const muse::JsonValue sv = o.value("selections");
+         if (!sv.isArray()) {
+             return "mode " + req.mode + " needs an array \"selections\"";
+@@ -6262,13 +6270,25 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
+                      const ssj::AdapterFacts& fx, const SpanStudyRequest& req)
+ {
+     const ssj::Piece& whole = fx.piece;
++    // "construction": the producer's own span request, or the whole score's facts cut to the span, which are
++    // read again at every step unless analyses are reused
++    const ssj::SpanAnalysis fresh = [&](const ssj::AnalysisSpan& span) {
++        if (req.reader) {
++            return ssj::produceNotationRecord(score, stem, span);
++        }
++        const auto cut = [&](const ssj::AdapterFacts& facts) {
++            return ssj::produceNotationRecord(ssj::subPieceOfTicks(facts.piece, span.startTick(), span.endTick()),
++                                              facts.sigFifths, facts.declaredMode);
++        };
++        return req.reuseAnalyses ? cut(fx) : cut(ssj::buildAdapterFacts(score, stem));
++    };
+     // "reuseAnalyses": the analyses made so far, by tick range (without their slices, which no line writes)
+     std::map<std::pair<int, int>, ssj::NotationRecordResult> analyses;
+     const ssj::SpanAnalysis reusing = [&](const ssj::AnalysisSpan& span) {
+         const auto key = std::make_pair(span.startTick(), span.endTick());
+         auto it = analyses.find(key);
+         if (it == analyses.end()) {
+-            ssj::NotationRecordResult r = ssj::produceNotationRecord(score, stem, span);
++            ssj::NotationRecordResult r = fresh(span);
+             r.record.slices.clear();
+             it = analyses.emplace(key, std::move(r)).first;
+         }
+@@ -6318,7 +6338,8 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
+             };
+             const ssj::BoundedSpanResult r
+                 = req.reuseAnalyses ? ssj::growBoundedSpan(fx, a, b, set, reusing, observer)
+-                                    : ssj::produceBoundedNotationRecord(score, stem, a, b, set, {}, observer);
++                  : req.reader ? ssj::produceBoundedNotationRecord(score, stem, a, b, set, {}, observer)
++                  : ssj::growBoundedSpan(ssj::buildAdapterFacts(score, stem), a, b, set, fresh, observer);
+             const double growthMs = spanStudyMsSince(t0);
+             if (!r.ok) {
+                 std::cerr << "span-study: " << r.error << "\n";
+@@ -6472,6 +6493,183 @@ int spanStudyFacts(SpanStudyOut& out, const ssj::AdapterFacts& fx, const ssj::Ev
+     }
+     return 0;
+ }
++
++// ── the constructions mode ──
++// The values compared and differing, by field, over the spans of one run or one span.
++struct SpanStudyComparison {
++    std::map<std::string, std::pair<long long, long long> > counts;   // field -> (compared, differing)
++    std::string firstField;                                            // the first difference, "" when there is none
++    std::string firstAt;
++
++    void add(const char* field, bool same, const std::string& at)
++    {
++        std::pair<long long, long long>& c = counts[field];
++        ++c.first;
++        if (!same) {
++            ++c.second;
++            if (firstField.empty()) {
++                firstField = field;
++                firstAt = at;
++            }
++        }
++    }
++};
++
++// Every field of `y` (the read limited to the span) against `x` (the whole score's facts cut to it). Events and
++// notes are compared by position; "noteSet" compares each event's notes as a set, so that notes that only stand in
++// another order can be told from notes that differ.
++void spanStudyCompareFacts(const ssj::AdapterFacts& x, const ssj::AdapterFacts& y, SpanStudyComparison& c)
++{
++    const ssj::Piece& p = x.piece;
++    const ssj::Piece& q = y.piece;
++    c.add("ok", x.ok == y.ok && x.error == y.error, "");
++    c.add("sigFifths", x.sigFifths == y.sigFifths, "");
++    c.add("declaredMode", x.declaredMode == y.declaredMode, "");
++    c.add("meterBeats", x.meterBeats == y.meterBeats, "");
++    c.add("meterBeatType", x.meterBeatType == y.meterBeatType, "");
++    c.add("multiMeter", x.multiMeter == y.multiMeter, "");
++    c.add("stem", p.stem == q.stem, "");
++    c.add("nQuarter", p.nQuarter == q.nQuarter, "");
++    c.add("eventCount", p.events.size() == q.events.size(), "");
++    c.add("noteCount", p.notes.size() == q.notes.size(), "");
++    c.add("liveNotes", p.liveNotes == q.liveNotes, "");
++
++    const auto noteKey = [](const ssj::NoteRec& n) {
++        return std::make_tuple(n.onset, n.part, n.midi, n.dur, n.pc, n.lof, n.measure, n.mc, n.ap, n.dp, n.tied,
++                               n.ferm, n.beat);
++    };
++    const size_t nNotes = std::min(p.notes.size(), q.notes.size());
++    for (size_t i = 0; i < nNotes; ++i) {
++        const ssj::NoteRec& n = p.notes[i];
++        const ssj::NoteRec& m = q.notes[i];
++        const std::string at = "note " + std::to_string(i) + " at tick " + std::to_string(n.onset);
++        c.add("note.onset", n.onset == m.onset, at);
++        c.add("note.dur", n.dur == m.dur, at);
++        c.add("note.pc", n.pc == m.pc, at);
++        c.add("note.midi", n.midi == m.midi, at);
++        c.add("note.lof", n.lof == m.lof, at);
++        c.add("note.part", n.part == m.part, at);
++        c.add("note.measure", n.measure == m.measure, at);
++        c.add("note.beat", n.beat == m.beat, at);
++        c.add("note.mc", n.mc == m.mc, at);
++        c.add("note.ap", n.ap == m.ap, at);
++        c.add("note.dp", n.dp == m.dp, at);
++        c.add("note.tied", n.tied == m.tied, at);
++        c.add("note.ferm", n.ferm == m.ferm, at);
++    }
++    const size_t nEvents = std::min(p.events.size(), q.events.size());
++    for (size_t e = 0; e < nEvents; ++e) {
++        const ssj::EventRec& ev = p.events[e];
++        const ssj::EventRec& ew = q.events[e];
++        const int l = static_cast<int>(e);
++        const std::string at = "event " + std::to_string(e) + " of " + std::to_string(p.events.size()) + " at tick "
++                               + std::to_string(ev.start);
++        c.add("event.start", ev.start == ew.start, at);
++        c.add("event.end", ev.end == ew.end, at);
++        c.add("event.measure", ev.measure == ew.measure, at);
++        c.add("event.beat", ev.beat == ew.beat, at);
++        c.add("event.mc", ev.mc == ew.mc, at);
++        c.add("event.ferm", ev.ferm == ew.ferm, at);
++        c.add("bassPc", p.evBass[e] == q.evBass[e], at);
++        c.add("onsetPcs", p.evOnsetPcs[e] == q.evOnsetPcs[e], at);
++        c.add("fermCtx", p.evFermCtx[e] == q.evFermCtx[e], at);
++        c.add("overlapPcs", p.overlapPcs(l, l + 1) == q.overlapPcs(l, l + 1), at);
++        c.add("approachPcs", p.approachWindowPcs(l) == q.approachWindowPcs(l), at);
++        c.add("hasNext", (e + 1 < p.events.size()) == (e + 1 < q.events.size()), at);
++        c.add("notesByEvent", p.notesByEvent[e] == q.notesByEvent[e], at);
++        const auto keysOf = [&](const ssj::Piece& piece) {
++            std::vector<decltype(noteKey(ssj::NoteRec()))> keys;
++            for (int i : piece.notesByEvent[e]) {
++                keys.push_back(noteKey(piece.notes[static_cast<size_t>(i)]));
++            }
++            std::sort(keys.begin(), keys.end());
++            return keys;
++        };
++        c.add("noteSet", keysOf(p) == keysOf(q), at);
++    }
++}
++
++std::string spanStudyDifferingJson(const SpanStudyComparison& c)
++{
++    std::ostringstream os;
++    os << "{";
++    bool first = true;
++    for (const auto& kv : c.counts) {
++        if (kv.second.second > 0) {
++            os << (first ? "" : ",") << "\"" << kv.first << "\":" << kv.second.second;
++            first = false;
++        }
++    }
++    os << "}";
++    return os.str();
++}
++
++int spanStudyConstructions(SpanStudyOut& out, const mu::engraving::MasterScore* score, const std::string& stem,
++                           const ssj::AdapterFacts& fx, const ssj::EventBars& bars, const SpanStudyRequest& req)
++{
++    const ssj::Piece& whole = fx.piece;
++    const int limit = ssj::kBoundedSpanLimitBars.back();
++    SpanStudyComparison total;
++    int spans = 0;
++    int spansDiffering = 0;
++    double cutMs = 0.0;
++    double readerMs = 0.0;
++    for (size_t si = 0; si < req.selections.size(); ++si) {
++        const SpanStudySelection& sel = req.selections[si];
++        int s0 = 0;
++        int s1 = 0;
++        const bool found = ssj::eventRangeOfBars(whole, sel.lo, sel.hi, s0, s1);
++        for (int n : sel.steps) {
++            const std::string head = "{\"type\":\"span\",\"index\":" + std::to_string(si) + ",\"lo\":"
++                                     + std::to_string(sel.lo) + ",\"hi\":" + std::to_string(sel.hi) + ",\"step\":"
++                                     + std::to_string(n);
++            if (!found) {
++                spanStudyWrite(out, head + ",\"error\":\"no event in these measures\"}");
++                continue;
++            }
++            for (int k = 0; k * n <= limit; ++k) {
++                const ssj::GrowthSpan g = ssj::growthSpan(whole, bars, { sel.lo, sel.hi, s0, s1 }, n, k);
++                const int spanStart = whole.events[static_cast<size_t>(g.eventLo)].start;
++                const int spanEnd = whole.events[static_cast<size_t>(g.eventHi - 1)].end;
++                auto t = std::chrono::steady_clock::now();
++                ssj::AdapterFacts cut = fx;
++                cut.piece = g.wholeScore() ? whole : ssj::subPieceOfEvents(whole, g.eventLo, g.eventHi);
++                cutMs += spanStudyMsSince(t);
++                t = std::chrono::steady_clock::now();
++                const ssj::AdapterFacts read
++                    = ssj::buildAdapterFacts(score, stem, ssj::AnalysisSpan::ticks(spanStart, spanEnd));
++                readerMs += spanStudyMsSince(t);
++
++                SpanStudyComparison c;
++                spanStudyCompareFacts(cut, read, c);
++                for (const auto& kv : c.counts) {
++                    total.counts[kv.first].first += kv.second.first;
++                    total.counts[kv.first].second += kv.second.second;
++                }
++                ++spans;
++                spansDiffering += c.firstField.empty() ? 0 : 1;
++                spanStudyWrite(out, head + "," + spanStudySpanFields(k, g, spanStart, spanEnd) + ",\"nNotes\":"
++                               + std::to_string(cut.piece.notes.size()) + ",\"differing\":" + spanStudyDifferingJson(c)
++                               + ",\"firstField\":\"" + jsonEscape(c.firstField) + "\",\"firstAt\":\""
++                               + jsonEscape(c.firstAt) + "\"}");
++                if (g.wholeScore()) {
++                    break;
++                }
++            }
++        }
++    }
++    std::ostringstream os;
++    os << "{\"type\":\"totals\",\"spans\":" << spans << ",\"spansDiffering\":" << spansDiffering << ",\"compared\":{";
++    bool first = true;
++    for (const auto& kv : total.counts) {
++        os << (first ? "" : ",") << "\"" << kv.first << "\":" << kv.second.first;
++        first = false;
++    }
++    os << "},\"differing\":" << spanStudyDifferingJson(total) << ",\"cutMs\":" << spanStudyMs(cutMs)
++       << ",\"readerMs\":" << spanStudyMs(readerMs) << "}";
++    spanStudyWrite(out, os.str());
++    return 0;
++}
+ } // namespace
+ 
+ // Drive --span-study over ONE loaded score (see the block comment above). Returns the process exit code.
+@@ -6530,9 +6728,9 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
+         h << ",\"readingIdentity\":[\"start\",\"end\",\"tonicPc\",\"isMajor\",\"classKey\"],\"stopAEqualSteps\":2,"
+              "\"stopBEqualSteps\":3,\"selections\":" << req.selections.size();
+     } else if (req.mode == "product") {
+-        h << ",\"readingIdentity\":[\"start\",\"end\",\"tonicPc\",\"isMajor\",\"classKey\"],\"construction\":\"subpiece\","
+-             "\"reuseAnalyses\":" << spanStudyBool(req.reuseAnalyses) << ",\"selections\":" << req.selections.size()
+-          << ",\"settings\":" << req.settings.size();
++        h << ",\"readingIdentity\":[\"start\",\"end\",\"tonicPc\",\"isMajor\",\"classKey\"],\"construction\":\""
++          << (req.reader ? "reader" : "subpiece") << "\",\"reuseAnalyses\":" << spanStudyBool(req.reuseAnalyses)
++          << ",\"selections\":" << req.selections.size() << ",\"settings\":" << req.settings.size();
+     } else if (req.mode == "facts") {
+         h << ",\"factFields\":" << kSpanStudyFactFields << ",\"noteFields\":" << kSpanStudyNoteFields;
+     } else if (req.mode == "fixed-window") {
+@@ -6595,6 +6793,8 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
+             rc = spanStudyFixedWindow(out, fx, bars, req);
+         } else if (req.mode == "facts") {
+             rc = spanStudyFacts(out, fx, bars, req);
++        } else if (req.mode == "constructions") {
++            rc = spanStudyConstructions(out, score, stem, fx, bars, req);
+         }
+     } catch (const std::exception& e) {
+         std::cerr << "span-study: " << e.what() << "\n";
+diff --git a/tools/test_batch_analyze_span_product.py b/tools/test_batch_analyze_span_product.py
+index 02949bb630..905c70ef79 100644
+--- a/tools/test_batch_analyze_span_product.py
++++ b/tools/test_batch_analyze_span_product.py
+@@ -6,13 +6,15 @@
+ Exit 0 on pass. Every case is a real batch_analyze run on tools/corpus/bwv227.7.xml, writing only into a
+ temporary folder:
+ 
+-1. Refusals: "construction": "reader" (not built yet), a setting that is not one of its alternatives, and
++1. Refusals: an unknown "construction", a setting that is not one of its alternatives, and
+    no settings each exit 1 and write nothing.
+ 2. With E1 and the limit 32, each stop test and step gives, step for step, what the growth mode gives on the
+    same selections, up to the step at which that stop test first holds, or the whole score.
+ 3. The answer is the last non-empty step's reading; the cut-off mark is set for the endings "limit" and
+    "emptyStep" only.
+ 4. "reuseAnalyses": true gives the same lines as fresh analyses, once every field ending in "Ms" is removed.
++5. "construction": "reader" (a fact read limited to the span) runs, the header names it, and it gives the same
++   lines as "subpiece".
+ 
+ (The endings under the empty-step rules and the limits: src/composing/tests/joint_boundedspan_tests.cpp.)
+ """
+@@ -42,7 +44,7 @@ def product_request(settings: list, **more) -> dict:
+ def check_refusals(exe: Path, score: Path, tmp: Path) -> None:
+     out = tmp / "refuse.jsonl"
+     for label, request in {
+-        "reader": product_request([setting("A", 1)], construction="reader"),
++        "construction": product_request([setting("A", 1)], construction="window"),
+         "stop test C": product_request([setting("C", 1)]),
+         "step 3": product_request([setting("A", 3)]),
+         "limit 64": product_request([setting("A", 1, limit=64)]),
+@@ -91,6 +93,16 @@ def check_reuse(exe: Path, score: Path, tmp: Path) -> None:
+             raise AssertionError(f"product: ending {r['ending']!r} with cutOff {r['cutOff']!r}")
+ 
+ 
++def check_reader(exe: Path, score: Path, tmp: Path) -> None:
++    settings = [setting("A", 1), setting("B", 2)]
++    subpiece, reader = (span_study(exe, score, tmp, name, product_request(settings, construction=name))
++                        for name in ("subpiece", "reader"))
++    if [lines[0]["construction"] for lines in (subpiece, reader)] != ["subpiece", "reader"]:
++        raise AssertionError("product: the header does not name the construction asked for")
++    if len(reader) != 3 + len(SELECTIONS) * len(settings) or strip_ms(reader[1:]) != strip_ms(subpiece[1:]):
++        raise AssertionError("product: the reader construction gives other lines than the sub-piece construction")
++
++
+ def main() -> int:
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--batch-analyze", required=True)
+@@ -103,6 +115,7 @@ def main() -> int:
+         check_refusals(exe, score, tmp)
+         check_against_growth(exe, score, tmp)
+         check_reuse(exe, score, tmp)
++        check_reader(exe, score, tmp)
+     print("batch_analyze --span-study product checks passed")
+     return 0
+ 

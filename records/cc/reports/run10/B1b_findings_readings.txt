@@ -1,0 +1,72 @@
+== sample: sub-piece (first build) against reader (patch build)
+files 30 30 only in one []
+selections 517 selection-setting lines 2068 steps 6791 reading segments 28592 empty steps 21
+DIFFERING lines 0 steps 0 answers 0 other 0 without a clean end none
+{'lines': 2068, 'steps': 6791, 'growths with such a step': 127, 'distinct spans with another ap/dp value, analyzed': 102, 'steps with a difference': 219, 'steps with another ap/dp value': 210}
+{'ii\\bach_suites__BWV806_02_Allemande.jsonl': 110, 'ii\\bach_suites__BWV809_02_Allemande.jsonl': 19, 'ii\\cpe_bach__wq55n02a.jsonl': 33, 'ii\\grieg__op71n04.jsonl': 48}
+== reader without reuse against reader with reuse
+growths compared 360 different 0
+== 8 more movements
+files 8 8 only in one []
+  STEP bach_suites__BWV806_10_Gigue.jsonl [15,15] A step 1 k 0 ['reading']
+  STEP bach_suites__BWV806_10_Gigue.jsonl [15,15] A step 2 k 0 ['reading']
+  STEP bach_suites__BWV806_10_Gigue.jsonl [15,15] B step 1 k 0 ['reading']
+  STEP bach_suites__BWV806_10_Gigue.jsonl [15,15] B step 2 k 0 ['reading']
+  STEP grieg__op62n01.jsonl [8,8] A step 1 k 2 ['reading']
+  STEP grieg__op62n01.jsonl [8,8] A step 1 k 3 ['reading']
+  ANSWER grieg__op62n01.jsonl [8,8] A step 1 [{"start": 10200, "end": 10680, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "VI | Min |  | IV", "rootPc": 4, "quality": "Min", "chordSymbol": "EMin", "romanNumeral": "vi/IV"}, {"start": 10680, "end": 11640, "tonicPc": 11, "isMajor": false, "key": "Bmin", "classKey": "I | Min |  | ", "rootPc": 11, "quality": "Min", "chordSymbol": "BMin", "romanNumeral": "i6/4"}] | [{"start": 10200, "end": 10680, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "VI | Min |  | IV", "rootPc": 4, "quality": "Min", "chordSymbol": "EMin", "romanNumeral": "vi/IV"}, {"start": 10680, "end": 11640, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "IV | Maj7 |  | ", "rootPc": 7, "quality": "Maj7", "chordSymbol": "GMaj7", "romanNumeral": "IV4/2"}]
+  STEP grieg__op62n01.jsonl [8,8] A step 2 k 1 ['reading']
+  STEP grieg__op62n01.jsonl [8,8] A step 2 k 2 ['reading']
+  ANSWER grieg__op62n01.jsonl [8,8] A step 2 [{"start": 10200, "end": 10680, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "VI | Min |  | IV", "rootPc": 4, "quality": "Min", "chordSymbol": "EMin", "romanNumeral": "vi/IV"}, {"start": 10680, "end": 11640, "tonicPc": 11, "isMajor": false, "key": "Bmin", "classKey": "I | Min |  | ", "rootPc": 11, "quality": "Min", "chordSymbol": "BMin", "romanNumeral": "i6/4"}] | [{"start": 10200, "end": 10680, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "VI | Min |  | IV", "rootPc": 4, "quality": "Min", "chordSymbol": "EMin", "romanNumeral": "vi/IV"}, {"start": 10680, "end": 11640, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "IV | Maj7 |  | ", "rootPc": 7, "quality": "Maj7", "chordSymbol": "GMaj7", "romanNumeral": "IV4/2"}]
+  STEP grieg__op62n01.jsonl [8,8] B step 1 k 2 ['reading']
+  STEP grieg__op62n01.jsonl [8,8] B step 1 k 3 ['reading']
+  STEP grieg__op62n01.jsonl [8,8] B step 1 k 4 ['reading']
+  ANSWER grieg__op62n01.jsonl [8,8] B step 1 [{"start": 10200, "end": 10680, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "VI | Min |  | IV", "rootPc": 4, "quality": "Min", "chordSymbol": "EMin", "romanNumeral": "vi/IV"}, {"start": 10680, "end": 11640, "tonicPc": 11, "isMajor": false, "key": "Bmin", "classKey": "I | Min |  | ", "rootPc": 11, "quality": "Min", "chordSymbol": "BMin", "romanNumeral": "i6/4"}] | [{"start": 10200, "end": 10680, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "VI | Min |  | IV", "rootPc": 4, "quality": "Min", "chordSymbol": "EMin", "romanNumeral": "vi/IV"}, {"start": 10680, "end": 11640, "tonicPc": 2, "isMajor": true, "key": "Dmaj", "classKey": "IV | Maj7 |  | ", "rootPc": 7, "quality": "Maj7", "chordSymbol": "GMaj7", "romanNumeral": "IV4/2"}]
+  STEP grieg__op62n01.jsonl [8,8] B step 2 k 1 ['reading']
+  STEP grieg__op62n01.jsonl [8,8] B step 2 k 2 ['reading']
+  STEP grieg__op62n01.jsonl [8,8] B step 2 k 3 ['changed']
+  ENDING grieg__op62n01.jsonl [8,8] B step 2 settled settled 4 6
+  STEP grieg__op62n01.jsonl [9,12] A step 1 k 2 ['changed', 'reading']
+  ENDING grieg__op62n01.jsonl [9,12] A step 1 settled settled 3 5
+  STEP grieg__op62n01.jsonl [9,12] A step 2 k 1 ['reading']
+  STEP grieg__op62n01.jsonl [9,12] A step 2 k 2 ['changed']
+  ENDING grieg__op62n01.jsonl [9,12] A step 2 settled settled 3 4
+  STEP grieg__op62n01.jsonl [9,12] B step 1 k 2 ['changed', 'reading']
+  STEP grieg__op62n01.jsonl [9,12] B step 1 k 3 ['changed']
+  ENDING grieg__op62n01.jsonl [9,12] B step 1 settled settled 4 6
+  STEP grieg__op62n01.jsonl [9,12] B step 2 k 1 ['reading']
+  STEP grieg__op62n01.jsonl [9,12] B step 2 k 2 ['changed']
+  ENDING grieg__op62n01.jsonl [9,12] B step 2 settled settled 4 5
+  STEP grieg__op62n01.jsonl [56,56] A step 2 k 2 ['reading']
+  STEP grieg__op62n01.jsonl [56,56] A step 2 k 3 ['changed']
+  ENDING grieg__op62n01.jsonl [56,56] A step 2 settled settled 4 5
+  STEP grieg__op62n01.jsonl [56,56] B step 1 k 3 ['reading']
+  STEP grieg__op62n01.jsonl [56,56] B step 1 k 4 ['reading']
+  STEP grieg__op62n01.jsonl [56,56] B step 1 k 5 ['reading']
+  ANSWER grieg__op62n01.jsonl [56,56] B step 1 [{"start": 83160, "end": 84600, "tonicPc": 6, "isMajor": false, "key": "F#min", "classKey": "It | AugSixth |  | ", "rootPc": 6, "quality": "AugSixth", "chordSymbol": "F#AugSixth", "romanNumeral": "It"}] | [{"start": 83160, "end": 84600, "tonicPc": 6, "isMajor": false, "key": "F#min", "classKey": "VI | Maj7 |  | ", "rootPc": 2, "quality": "Maj7", "chordSymbol": "DMaj7", "romanNumeral": "VI7"}]
+  STEP grieg__op62n01.jsonl [56,56] B step 2 k 2 ['reading']
+  STEP grieg__op62n01.jsonl [56,56] B step 2 k 3 ['changed']
+  ENDING grieg__op62n01.jsonl [56,56] B step 2 settled settled 5 6
+  STEP schumann__n08.jsonl [13,13] A step 1 k 1 ['nSegments', 'changed', 'reading']
+  ENDING schumann__n08.jsonl [13,13] A step 1 settled settled 2 4
+  STEP schumann__n08.jsonl [13,13] B step 1 k 1 ['nSegments', 'changed', 'reading']
+  STEP schumann__n08.jsonl [13,13] B step 1 k 2 ['changed']
+  ENDING schumann__n08.jsonl [13,13] B step 1 settled settled 3 5
+  STEP schumann__n08.jsonl [14,14] A step 1 k 1 ['nSegments', 'changed', 'reading']
+  ENDING schumann__n08.jsonl [14,14] A step 1 settled settled 2 4
+  STEP schumann__n08.jsonl [14,14] B step 1 k 1 ['nSegments', 'changed', 'reading']
+  STEP schumann__n08.jsonl [14,14] B step 1 k 2 ['changed']
+  ENDING schumann__n08.jsonl [14,14] B step 1 settled settled 3 5
+  STEP schumann__n08.jsonl [14,17] A step 1 k 1 ['nSegments', 'changed', 'reading']
+  ENDING schumann__n08.jsonl [14,17] A step 1 settled settled 2 4
+  STEP schumann__n08.jsonl [14,17] B step 1 k 1 ['nSegments', 'changed', 'reading']
+  STEP schumann__n08.jsonl [14,17] B step 1 k 2 ['changed']
+  ENDING schumann__n08.jsonl [14,17] B step 1 settled settled 3 5
+  STEP schumann__n08.jsonl [15,15] A step 2 k 1 ['nSegments']
+  STEP schumann__n08.jsonl [15,15] B step 1 k 2 ['nSegments']
+  STEP schumann__n08.jsonl [15,15] B step 2 k 1 ['nSegments']
+  STEP schumann__n08.jsonl [17,17] B step 2 k 2 ['nSegments']
+selections 198 selection-setting lines 792 steps 2709 reading segments 11334 empty steps 4
+DIFFERING lines 25 steps 41 answers 4 other 0 without a clean end none
+{'lines': 792, 'steps': 2731, 'growths with such a step': 343, 'steps with a difference': 779, 'steps with another ap/dp value': 740, 'distinct spans with another ap/dp value, analyzed': 333}
+{'bach_suites__BWV806_01_Prelude.jsonl': 35, 'bach_suites__BWV806_10_Gigue.jsonl': 76, 'grieg__op62n01.jsonl': 177, 'grieg__op62n03.jsonl': 62, 'schumann__n05.jsonl': 108, 'schumann__n08.jsonl': 74, 'schumann__n12.jsonl': 137, 'tchaikovsky__op37a01.jsonl': 71}

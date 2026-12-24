@@ -1,0 +1,1602 @@
+[
+ {
+  "pop": "i",
+  "piece": "bwv244.46",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv244.46.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv393",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv393.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv5.7",
+  "lo": 12,
+  "hi": 12,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv5.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv78.7",
+  "lo": 4,
+  "hi": 4,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv78.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv329",
+  "lo": 14,
+  "hi": 14,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv329.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv127.5",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv127.5.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv352",
+  "lo": 12,
+  "hi": 12,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv352.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv80.8",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv80.8.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv271",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv271.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv101.7",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv101.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv10.7",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv10.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv293",
+  "lo": 6,
+  "hi": 6,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv293.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv187.7",
+  "lo": 27,
+  "hi": 27,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv187.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv306",
+  "lo": 14,
+  "hi": 14,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv306.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv347",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv347.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv346",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv346.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv64.4",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv64.4.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv292",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv292.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv307",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv307.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv248.35-3",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv248.35-3.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv414",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv414.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv357",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv357.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv245.22",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv245.22.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv245.3",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv245.3.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv426",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv426.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv83.5",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv83.5.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv144.3",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv144.3.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv248.35-3",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv248.35-3.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv355",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv355.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv153.1",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv153.1.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv317",
+  "lo": 11,
+  "hi": 11,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv317.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv267",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv267.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv357",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv357.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv39.7",
+  "lo": 13,
+  "hi": 13,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv39.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv184.5",
+  "lo": 4,
+  "hi": 4,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv184.5.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv292",
+  "lo": 14,
+  "hi": 14,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv292.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv244.54",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv244.54.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv288",
+  "lo": 4,
+  "hi": 4,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv288.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv20.11",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv20.11.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv408",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv408.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv14.5",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv14.5.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv278",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv278.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv87.7",
+  "lo": 6,
+  "hi": 6,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv87.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv362",
+  "lo": 19,
+  "hi": 19,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv362.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv437",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv437.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv408",
+  "lo": 6,
+  "hi": 6,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv408.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv187.7",
+  "lo": 12,
+  "hi": 12,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv187.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv28.6",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv28.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv326",
+  "lo": 16,
+  "hi": 16,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv326.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv304",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv304.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv48.7",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv48.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv3.6",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv3.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv406",
+  "lo": 4,
+  "hi": 4,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv406.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv38.6",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv38.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv260",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv260.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv10.7",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv10.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv407",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv407.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv86.6",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv86.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv326",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv326.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv17.7",
+  "lo": 17,
+  "hi": 17,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv17.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv360",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv360.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv433",
+  "lo": 14,
+  "hi": 14,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv433.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv5.7",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv5.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv366",
+  "lo": 19,
+  "hi": 19,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv366.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv325",
+  "lo": 16,
+  "hi": 16,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv325.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv328",
+  "lo": 23,
+  "hi": 23,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv328.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv25.6",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv25.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv113.8",
+  "lo": 4,
+  "hi": 4,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv113.8.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv340",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv340.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv81.7",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv81.7.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv177.5",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv177.5.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv378",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv378.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv291",
+  "lo": 6,
+  "hi": 6,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv291.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv282",
+  "lo": 18,
+  "hi": 18,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv282.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv342",
+  "lo": 23,
+  "hi": 23,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv342.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv354",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv354.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv244.46",
+  "lo": 11,
+  "hi": 11,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv244.46.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv176.6",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv176.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv280",
+  "lo": 14,
+  "hi": 14,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv280.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv437",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv437.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv94.8",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv94.8.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv104.6",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv104.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv282",
+  "lo": 3,
+  "hi": 3,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv282.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv177.5",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv177.5.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv437",
+  "lo": 22,
+  "hi": 22,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv437.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv326",
+  "lo": 11,
+  "hi": 11,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv326.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv174.5",
+  "lo": 19,
+  "hi": 19,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv174.5.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv395",
+  "lo": 6,
+  "hi": 6,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv395.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv245.3",
+  "lo": 11,
+  "hi": 11,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv245.3.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv37.6",
+  "lo": 14,
+  "hi": 14,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv37.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv144.6",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv144.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv320",
+  "lo": 38,
+  "hi": 38,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv320.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv437",
+  "lo": 4,
+  "hi": 4,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv437.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv37.6",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv37.6.xml"
+ },
+ {
+  "pop": "i",
+  "piece": "bwv80.8",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/corpus/bwv80.8.xml"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op03n03c",
+  "lo": 23,
+  "hi": 23,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op03n03c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "cpe_bach__wq55n03c",
+  "lo": 3,
+  "hi": 3,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/cpe_bach_keyboard/MS3/wq55n03c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n14op131_05",
+  "lo": 166,
+  "hi": 166,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n14op131_05.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "tchaikovsky__op37a09",
+  "lo": 46,
+  "hi": 49,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/tchaikovsky_seasons/MS3/op37a09.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n10d",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n10d.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "chopin__BI61-5op07-5",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/chopin_mazurkas/MS3/BI61-5op07-5.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "cpe_bach__wq55n06a",
+  "lo": 53,
+  "hi": 56,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/cpe_bach_keyboard/MS3/wq55n06a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n09a",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n09a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n10op74_03",
+  "lo": 178,
+  "hi": 181,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n10op74_03.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV815_05_Air",
+  "lo": 3,
+  "hi": 3,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV815_05_Air.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K281-1",
+  "lo": 89,
+  "hi": 89,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K281-1.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n01c",
+  "lo": 3,
+  "hi": 3,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n01c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "chopin__BI61-5op07-5",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/chopin_mazurkas/MS3/BI61-5op07-5.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n03b",
+  "lo": 48,
+  "hi": 48,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n03b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K281-1",
+  "lo": 13,
+  "hi": 13,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K281-1.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "cpe_bach__wq50n05c",
+  "lo": 146,
+  "hi": 146,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/cpe_bach_keyboard/MS3/wq50n05c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op68n04",
+  "lo": 47,
+  "hi": 47,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op68n04.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n10c",
+  "lo": 4,
+  "hi": 4,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n10c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n11a",
+  "lo": 24,
+  "hi": 24,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n11a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "cpe_bach__wq55n06a",
+  "lo": 12,
+  "hi": 12,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/cpe_bach_keyboard/MS3/wq55n06a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "tchaikovsky__op37a09",
+  "lo": 1,
+  "hi": 4,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/tchaikovsky_seasons/MS3/op37a09.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op03n05d",
+  "lo": 33,
+  "hi": 33,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op03n05d.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n01c",
+  "lo": 2,
+  "hi": 5,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n01c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K457-3",
+  "lo": 86,
+  "hi": 86,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K457-3.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n02b",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n02b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n02a",
+  "lo": 4,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n02a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op62n02",
+  "lo": 35,
+  "hi": 35,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op62n02.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n07op59-1_02",
+  "lo": 27,
+  "hi": 27,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n07op59-1_02.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n04op18-4_04",
+  "lo": 57,
+  "hi": 57,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n04op18-4_04.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV814_02_Courante",
+  "lo": 27,
+  "hi": 27,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV814_02_Courante.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n10c",
+  "lo": 26,
+  "hi": 26,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n10c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n12op127_02",
+  "lo": 45,
+  "hi": 45,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n12op127_02.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "dvorak__op08n11",
+  "lo": 16,
+  "hi": 16,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/dvorak_silhouettes/MS3/op08n11.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op43n06",
+  "lo": 64,
+  "hi": 64,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op43n06.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op03n07c",
+  "lo": 17,
+  "hi": 17,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op03n07c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV814_02_Courante",
+  "lo": 4,
+  "hi": 4,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV814_02_Courante.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV815_04_Gavotte",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV815_04_Gavotte.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op62n02",
+  "lo": 78,
+  "hi": 78,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op62n02.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n04a",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n04a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n02op18-2_03",
+  "lo": 25,
+  "hi": 25,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n02op18-2_03.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n13op130_06",
+  "lo": 32,
+  "hi": 35,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n13op130_06.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op62n03",
+  "lo": 23,
+  "hi": 23,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op62n03.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "schumann__n04",
+  "lo": 3,
+  "hi": 3,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/schumann_kinderszenen/MS3/n04.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "chopin__BI77-2op17-2",
+  "lo": 12,
+  "hi": 12,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/chopin_mazurkas/MS3/BI77-2op17-2.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op12n06",
+  "lo": 13,
+  "hi": 13,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op12n06.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op03n06b",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op03n06b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n12op127_03",
+  "lo": 222,
+  "hi": 222,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n12op127_03.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV816_03_Sarabande",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV816_03_Sarabande.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n06b",
+  "lo": 20,
+  "hi": 23,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n06b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n04b",
+  "lo": 28,
+  "hi": 28,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n04b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K331-1",
+  "lo": 96,
+  "hi": 96,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K331-1.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV809_04_Sarabande",
+  "lo": 10,
+  "hi": 13,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV809_04_Sarabande.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K332-1",
+  "lo": 167,
+  "hi": 167,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K332-1.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n12op127_01",
+  "lo": 170,
+  "hi": 170,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n12op127_01.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n12a",
+  "lo": 1,
+  "hi": 4,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n12a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n08op59-2_03",
+  "lo": 94,
+  "hi": 94,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n08op59-2_03.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op03n03c",
+  "lo": 21,
+  "hi": 21,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op03n03c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "dvorak__op08n04",
+  "lo": 36,
+  "hi": 36,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/dvorak_silhouettes/MS3/op08n04.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n06b",
+  "lo": 2,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n06b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K330-1",
+  "lo": 53,
+  "hi": 56,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K330-1.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV814_04_Gavotte",
+  "lo": 13,
+  "hi": 13,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV814_04_Gavotte.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n11op95_04",
+  "lo": 90,
+  "hi": 90,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n11op95_04.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV814_05_Menuett",
+  "lo": 32,
+  "hi": 32,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV814_05_Menuett.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n07d",
+  "lo": 6,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n07d.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n16op135_04",
+  "lo": 276,
+  "hi": 276,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n16op135_04.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV806_09_Bouree_II",
+  "lo": 30,
+  "hi": 30,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV806_09_Bouree_II.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "tchaikovsky__op37a12",
+  "lo": 5,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/tchaikovsky_seasons/MS3/op37a12.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op03n03c",
+  "lo": 11,
+  "hi": 14,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op03n03c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "chopin__BI61-3op07-3",
+  "lo": 97,
+  "hi": 97,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/chopin_mazurkas/MS3/BI61-3op07-3.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV806_09_Bouree_II",
+  "lo": 27,
+  "hi": 27,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV806_09_Bouree_II.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV811_01_Prelude",
+  "lo": 146,
+  "hi": 146,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV811_01_Prelude.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n06b",
+  "lo": 28,
+  "hi": 28,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n06b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n11op95_01",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n11op95_01.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n12op127_04",
+  "lo": 100,
+  "hi": 100,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n12op127_04.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "cpe_bach__wq50n05a",
+  "lo": 73,
+  "hi": 73,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/cpe_bach_keyboard/MS3/wq50n05a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n02b",
+  "lo": 8,
+  "hi": 11,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n02b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op65n01",
+  "lo": 165,
+  "hi": 165,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op65n01.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n06a",
+  "lo": 2,
+  "hi": 2,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n06a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K576-3",
+  "lo": 8,
+  "hi": 8,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K576-3.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n07b",
+  "lo": 2,
+  "hi": 5,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n07b.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "bach_suites__BWV814_06_Trio",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV814_06_Trio.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "chopin__BI34op68-3",
+  "lo": 50,
+  "hi": 50,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/chopin_mazurkas/MS3/BI34op68-3.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n12op127_03",
+  "lo": 272,
+  "hi": 272,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n12op127_03.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n03a",
+  "lo": 10,
+  "hi": 10,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n03a.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n01op18-1_02",
+  "lo": 23,
+  "hi": 23,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n01op18-1_02.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n12d",
+  "lo": 30,
+  "hi": 30,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n12d.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "chopin__BI157-3op59-3",
+  "lo": 109,
+  "hi": 109,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/chopin_mazurkas/MS3/BI157-3op59-3.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K330-1",
+  "lo": 103,
+  "hi": 103,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K330-1.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "beethoven__n01op18-1_02",
+  "lo": 31,
+  "hi": 31,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/ABC/MS3/n01op18-1_02.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "mozart__K330-3",
+  "lo": 164,
+  "hi": 167,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/mozart_piano_sonatas/MS3/K330-3.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n10d",
+  "lo": 1,
+  "hi": 1,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n10d.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op71n01",
+  "lo": 17,
+  "hi": 17,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op71n01.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "grieg__op12n02",
+  "lo": 75,
+  "hi": 75,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/grieg_lyric_pieces/MS3/op12n02.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op04n01c",
+  "lo": 9,
+  "hi": 9,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op04n01c.mscx"
+ },
+ {
+  "pop": "ii",
+  "piece": "corelli__op01n10c",
+  "lo": 9,
+  "hi": 12,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/dcml/corelli/MS3/op01n10c.mscx"
+ },
+ {
+  "pop": "iii",
+  "piece": "holst_planets",
+  "lo": 1298,
+  "hi": 1298,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/extra scores/large/holst-the-planets-op-32.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "butterworth_green_willow",
+  "lo": 65,
+  "hi": 65,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/extra scores/large/butterworth-the-banks-of-green-willow.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "dvorak_cello_concerto_mvt3",
+  "lo": 35,
+  "hi": 35,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/extra scores/large/dvorak-cello-concerto-in-b-minor-movement-iii.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "holst_mercury",
+  "lo": 68,
+  "hi": 68,
+  "stratum": "empty",
+  "score": "C:/s/MS/tools/extra scores/large/holst-openscore-transcription-of-mercury.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "haydn_sym8_le_soir",
+  "lo": 33,
+  "hi": 33,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/extra scores/large/haydn-8th-symphony-le-soir.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "haydn_sym6",
+  "lo": 154,
+  "hi": 154,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/extra scores/large/haydn-symphony-no-6.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "bach_brandenburg4_mvt3",
+  "lo": 238,
+  "hi": 238,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/extra scores/large/bach-brandenburg-concerto-no-4-bwv-1049-mvt-iii-presto.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "dvorak_sym9_i",
+  "lo": 7,
+  "hi": 7,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/extra scores/large/dvorak-symphony-no-9-mvt-i.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "bach_mass_bwv232_part1",
+  "lo": 595,
+  "hi": 595,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/extra scores/large/bach-mass-in-b-minor-bwv-232-part-1.mscz"
+ },
+ {
+  "pop": "iii",
+  "piece": "dvorak_cello_concerto_mvt1",
+  "lo": 128,
+  "hi": 128,
+  "stratum": "random",
+  "score": "C:/s/MS/tools/extra scores/large/dvorak-cello-concerto-in-b-minor-mvt-1.mscz"
+ }
+]

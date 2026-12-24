@@ -1,0 +1,8 @@
+42362 graded readings
+root agree: 0 readings change; total ticks 68170828 -> 68170828
+root disagree: 0 readings change; total ticks 40581332 -> 40581332
+numeral agree: 22 readings change; total ticks 23621695 -> 23626975
+numeral disagree: 22 readings change; total ticks 85130465 -> 85125185
+local key agree: 0 readings change; total ticks 70360104 -> 70360104
+local key disagree: 0 readings change; total ticks 38392056 -> 38392056
+OVERALL: PASS (root and local key unchanged)

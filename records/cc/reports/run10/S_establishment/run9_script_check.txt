@@ -1,0 +1,4 @@
+802 figures compared, 0 differ
+
+selections: i 4394, ii 7162, iii 230
+OVERALL: PASS
