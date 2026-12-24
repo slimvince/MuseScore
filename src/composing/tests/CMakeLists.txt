@@ -59,6 +59,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/harmonicvocabulary_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/inference_presentation_boundary_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_adapter_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/joint_boundedspan_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_decoder_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_embedded_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_emission_inputs_tests.cpp
@@ -96,6 +97,7 @@ set(MODULE_TEST_SRC
 )
 
 set(MODULE_TEST_LINK
+    composing             # ComposingConfiguration (joint_boundedspan_tests.cpp)
     composing_analysis
     intonation
     engraving

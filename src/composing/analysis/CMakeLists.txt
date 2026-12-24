@@ -400,6 +400,11 @@ target_sources(composing_analysis PRIVATE
     # notation consumers). It composes only established parts; no inference, no new derivation.
     ${CMAKE_CURRENT_LIST_DIR}/joint/jointnotationproducer.h
     ${CMAKE_CURRENT_LIST_DIR}/joint/jointnotationproducer.cpp
+    # jointboundedspan — a selection's growth (D-030, D-260 to D-264): the loop that analyzes a selection
+    # with more music on each side, through the producer's span request, until the reading inside it settles,
+    # with its four settings. Its parts are shared with tools/batch_analyze --span-study; no caller in src/ yet.
+    ${CMAKE_CURRENT_LIST_DIR}/joint/jointboundedspan.h
+    ${CMAKE_CURRENT_LIST_DIR}/joint/jointboundedspan.cpp
     # jointembeddedartifacts — GENERATED (tools/joint_estimator/gen_embedded_tables.py, Decision
     # D1): the five committed table artifacts + the SELECTED weight vector embedded VERBATIM as
     # compiled-in bytes, provenance-locked at build time. loadEmbedded() parses these through the

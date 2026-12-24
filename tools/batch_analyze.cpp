@@ -134,6 +134,7 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, 
 #include "composing/analysis/joint/jointfactadapter.h"      // Task C fact adapter: --joint-adapter-facts / --joint-decode-from-adapter
 #include "composing/analysis/joint/jointweights.h"          // the identity + selected weight vectors
 #include "composing/analysis/joint/jointrender.h"           // §3.2/§5.6 presentation derivations (single-sourced)
+#include "composing/analysis/joint/jointboundedspan.h"      // --span-study: the bounded span's loop and its parts
 #include "composing/analysis/joint/jointnotationproducer.h" // --joint-probe-key-menu: the joint arm's key axis (§3.3)
 #include "global/serialization/json.h"                      // --joint-decode-corpus: parse the decode-parity reference
 #include "global/types/bytearray.h"
@@ -2353,7 +2354,10 @@ static void printHelp(const std::string& prog)
         << "            or the span is the whole score; the whole score is decoded once as the\n"
         << "            reference), \"fixed-window\" (gen_window_study.py's windows, \"spans\" in\n"
         << "            measures, at every downbeat), \"facts\" (each span's prepared per-event facts,\n"
-        << "            no decode) or \"measures\" (the measure table, no decode). Optional caps\n"
+        << "            no decode), \"measures\" (the measure table, no decode) or \"product\" (the\n"
+        << "            product's own loop on each selection {lo, hi} under each of \"settings\"\n"
+        << "            {stopTest, stepBars, emptyStep, limitBars}, with how each growth ended and its\n"
+        << "            cut-off mark; \"construction\": \"subpiece\"). Optional caps\n"
         << "            \"capSelectionS\" (900) and \"capScoreS\" (3600; hard: the output is marked\n"
         << "            and the run exits 4). Writes JSON Lines; every timing field ends in \"Ms\".\n"
         << "            Exit 5 if a span's decode differs from produceNotationRecord's. Reads no\n"
@@ -5523,6 +5527,18 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
 //                  mode would cut for each selection and step, up to the whole score.
 //   "measures"     no decode: the measure table (measure, first event, last event + 1, start and end tick)
 //                  the selection generator draws from.
+//   "product"      the product's own loop (joint::produceBoundedNotationRecord): each selection {"lo", "hi"}
+//                  under each of "settings" [{"stopTest": "A"|"B", "stepBars": 1|2, "emptyStep": "E1"|"E2"|"E3",
+//                  "limitBars": 8|16|32}, ...], every step's reading as the growth mode writes it, then how the
+//                  growth ended ("ending"), the cut-off mark (D-263), the answering step and the answer. No
+//                  reference is decoded. "construction": "subpiece" (the default) analyzes a step's span as the
+//                  producer's tick range does today, the whole score's facts cut to the span; "reader", a fact
+//                  read limited to the span, is refused until it is built. "reuseAnalyses": true (default false;
+//                  for comparing many settings, never for a timing) reads the facts once and analyzes each
+//                  distinct span once per run. "capSelectionS" does not apply: the limit ends a growth.
+//
+// The bars, the widening, the reading inside the selection and the stop tests are the product's own
+// (joint/jointboundedspan.h); the growth mode adds the reference, the time caps and both stop tests in one run.
 // Optional caps: "capSelectionS" (900 s: one selection at one step) and "capScoreS" (3600 s: the whole
 // run). The selection cap is checked before each step against the time spent plus the next decode's
 // predicted time (this run's largest decode time per event so far, times the next span's events), and
@@ -5531,8 +5547,8 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
 // process with kExitSpanStudyScoreCap (D-263: a truncated result is marked, never absorbed).
 //
 // THE OUTPUT is JSON Lines, flushed line by line: "header", "measures", the mode's lines ("selection" and
-// "reference" for growth, "window" for fixed-window, "facts" for facts), then "end". Every timing field's
-// name ends in "Ms"; two runs are identical once those are removed, barring a cap. A region list in the
+// "reference" for growth, "selection" for product, "window" for fixed-window, "facts" for facts), then "end".
+// Every timing field's name ends in "Ms"; two runs are identical once those are removed, barring a cap. A region list in the
 // .ours.json form ("oursDocument") is the one joint writer's document (writeJointInferenceJson) on one
 // line, with an empty "preset" label.
 // ══════════════════════════════════════════════════════════════════════════
@@ -5554,9 +5570,93 @@ struct SpanStudyRequest {
     std::string mode;
     std::vector<SpanStudySelection> selections;   // growth, facts
     std::vector<int> windowSpans;                 // fixed-window
+    std::vector<ssj::BoundedSpanSettings> settings;   // product
+    bool reuseAnalyses = false;                       // product
     double capSelectionS = 900.0;
     double capScoreS = 3600.0;
 };
+
+const char* spanStudyStopTestName(ssj::BoundedSpanStopTest t)
+{
+    return t == ssj::BoundedSpanStopTest::A ? "A" : "B";
+}
+
+const char* spanStudyEmptyStepName(ssj::BoundedSpanEmptyStep e)
+{
+    switch (e) {
+    case ssj::BoundedSpanEmptyStep::E1: return "E1";
+    case ssj::BoundedSpanEmptyStep::E2: return "E2";
+    case ssj::BoundedSpanEmptyStep::E3: return "E3";
+    }
+    return "";
+}
+
+// The product mode's own fields; returns "" or the error.
+std::string spanStudyReadProductFields(const muse::JsonObject& o, SpanStudyRequest& req)
+{
+    if (o.contains("construction")) {
+        const muse::JsonValue c = o.value("construction");
+        const std::string name = c.isString() ? c.toStdString() : std::string();
+        if (name == "reader") {
+            return "construction \"reader\" (a fact read limited to the span) is not built yet; use \"subpiece\"";
+        }
+        if (name != "subpiece") {
+            return "\"construction\" must be \"subpiece\" or \"reader\"";
+        }
+    }
+    if (o.contains("reuseAnalyses")) {
+        if (!o.value("reuseAnalyses").isBool()) {
+            return "\"reuseAnalyses\" must be true or false";
+        }
+        req.reuseAnalyses = o.value("reuseAnalyses").toBool();
+    }
+    const muse::JsonValue sv = o.value("settings");
+    if (!sv.isArray() || sv.toArray().empty()) {
+        return "mode product needs a non-empty array \"settings\"";
+    }
+    const muse::JsonArray sa = sv.toArray();
+    for (size_t i = 0; i < sa.size(); ++i) {
+        const std::string where = "settings " + std::to_string(i);
+        if (!sa.at(i).isObject()) {
+            return where + " is not an object";
+        }
+        const muse::JsonObject so = sa.at(i).toObject();
+        const muse::JsonValue stop = so.value("stopTest");
+        const muse::JsonValue empty = so.value("emptyStep");
+        const muse::JsonValue step = so.value("stepBars");
+        const muse::JsonValue limit = so.value("limitBars");
+        ssj::BoundedSpanSettings s = ssj::kPlaceholderBoundedSpanSettings;   // every field is set below, or refused
+        bool ok = stop.isString() && empty.isString() && step.isNumber() && limit.isNumber();
+        if (ok) {
+            const std::string stopName = stop.toStdString();
+            const std::string emptyName = empty.toStdString();
+            bool stopFound = false;
+            for (ssj::BoundedSpanStopTest t : { ssj::BoundedSpanStopTest::A, ssj::BoundedSpanStopTest::B }) {
+                if (stopName == spanStudyStopTestName(t)) {
+                    s.stopTest = t;
+                    stopFound = true;
+                }
+            }
+            bool emptyFound = false;
+            for (ssj::BoundedSpanEmptyStep e : { ssj::BoundedSpanEmptyStep::E1, ssj::BoundedSpanEmptyStep::E2,
+                                                 ssj::BoundedSpanEmptyStep::E3 }) {
+                if (emptyName == spanStudyEmptyStepName(e)) {
+                    s.emptyStep = e;
+                    emptyFound = true;
+                }
+            }
+            s.stepBars = step.toInt();
+            s.limitBars = limit.toInt();
+            ok = stopFound && emptyFound && ssj::isBoundedSpanSettings(s);
+        }
+        if (!ok) {
+            return where + " needs \"stopTest\" (\"A\", \"B\"), \"stepBars\" (1, 2), \"emptyStep\" (\"E1\", \"E2\", "
+                           "\"E3\") and \"limitBars\" (8, 16, 32)";
+        }
+        req.settings.push_back(s);
+    }
+    return std::string();
+}
 
 // Read and check the request; returns "" or the error.
 std::string spanStudyReadRequest(const std::string& path, SpanStudyRequest& req)
@@ -5571,8 +5671,9 @@ std::string spanStudyReadRequest(const std::string& path, SpanStudyRequest& req)
         return "the request has no string \"mode\": " + path;
     }
     req.mode = mode.toStdString();
-    if (req.mode != "growth" && req.mode != "fixed-window" && req.mode != "facts" && req.mode != "measures") {
-        return "unknown mode '" + req.mode + "' (growth, fixed-window, facts, measures)";
+    if (req.mode != "growth" && req.mode != "fixed-window" && req.mode != "facts" && req.mode != "measures"
+        && req.mode != "product") {
+        return "unknown mode '" + req.mode + "' (growth, fixed-window, facts, measures, product)";
     }
     auto readCap = [&](const std::string& name, double& cap) -> std::string {
         if (!o.contains(name)) {
@@ -5592,7 +5693,14 @@ std::string spanStudyReadRequest(const std::string& path, SpanStudyRequest& req)
     if (!capErr.empty()) {
         return capErr;
     }
-    if (req.mode == "growth" || req.mode == "facts") {
+    const bool product = req.mode == "product";
+    if (product) {
+        const std::string productErr = spanStudyReadProductFields(o, req);
+        if (!productErr.empty()) {
+            return productErr;
+        }
+    }
+    if (req.mode == "growth" || req.mode == "facts" || product) {
         const muse::JsonValue sv = o.value("selections");
         if (!sv.isArray()) {
             return "mode " + req.mode + " needs an array \"selections\"";
@@ -5607,14 +5715,19 @@ std::string spanStudyReadRequest(const std::string& path, SpanStudyRequest& req)
             const muse::JsonValue lo = so.value("lo");
             const muse::JsonValue hi = so.value("hi");
             const muse::JsonValue st = so.value("steps");
-            if (!lo.isNumber() || !hi.isNumber() || !st.isArray()) {
-                return where + " needs the numbers \"lo\" and \"hi\" and an array \"steps\"";
+            if (!lo.isNumber() || !hi.isNumber() || (!product && !st.isArray())) {
+                return where + " needs the numbers \"lo\" and \"hi\""
+                       + (product ? std::string() : std::string(" and an array \"steps\""));
             }
             SpanStudySelection s;
             s.lo = lo.toInt();
             s.hi = hi.toInt();
             if (s.lo < 1 || s.hi < s.lo) {
                 return where + " needs 1 <= lo <= hi (measure 0, the pickup, is never a selection)";
+            }
+            if (product) {   // the step is one of the settings
+                req.selections.push_back(std::move(s));
+                continue;
             }
             const muse::JsonArray sta = st.toArray();
             for (size_t j = 0; j < sta.size(); ++j) {
@@ -5643,87 +5756,6 @@ std::string spanStudyReadRequest(const std::string& path, SpanStudyRequest& req)
         }
     }
     return std::string();
-}
-
-// The adapter's event measures: the real-measure bounds as gen_window_study._measure_bounds takes them
-// (measure 0 is the pickup; the lowest real measure, else the lowest; the highest), whether they never
-// decrease in event order, and the measures that have events, in event order.
-struct SpanStudyMeasures {
-    int mMin = 0;
-    int mMax = 0;
-    bool monotone = true;
-    std::vector<std::array<int, 3> > rows;   // (measure, first event, last event + 1)
-};
-
-SpanStudyMeasures spanStudyMeasures(const ssj::Piece& p)
-{
-    SpanStudyMeasures m;
-    bool haveReal = false;
-    int realMin = 0;
-    int anyMin = 0;
-    for (size_t e = 0; e < p.events.size(); ++e) {
-        const int meas = p.events[e].measure;
-        if (e == 0) {
-            anyMin = meas;
-            m.mMax = meas;
-        } else {
-            anyMin = std::min(anyMin, meas);
-            m.mMax = std::max(m.mMax, meas);
-            if (meas < p.events[e - 1].measure) {
-                m.monotone = false;
-            }
-        }
-        if (meas >= 1) {
-            realMin = haveReal ? std::min(realMin, meas) : meas;
-            haveReal = true;
-        }
-        const int ei = static_cast<int>(e);
-        if (m.rows.empty() || m.rows.back()[0] != meas) {
-            m.rows.push_back({ meas, ei, ei + 1 });
-        } else {
-            m.rows.back()[2] = ei + 1;
-        }
-    }
-    m.mMin = haveReal ? realMin : anyMin;
-    return m;
-}
-
-// gen_window_study._event_range_for_measures: the event range [lo, hi) from the first to the last event whose
-// measure lies in [mLo, mHi]. Returns false, with (0, N) (the Python's fallback), when no event does.
-bool spanStudyEventRange(const ssj::Piece& p, int mLo, int mHi, int& lo, int& hi)
-{
-    lo = -1;
-    hi = -1;
-    for (int i = 0; i < static_cast<int>(p.events.size()); ++i) {
-        const int m = p.events[i].measure;
-        if (mLo <= m && m <= mHi) {
-            if (lo < 0) {
-                lo = i;
-            }
-            hi = i + 1;
-        }
-    }
-    if (lo < 0) {
-        lo = 0;
-        hi = static_cast<int>(p.events.size());
-        return false;
-    }
-    return true;
-}
-
-// The growth mode's span for the measures [lo, hi] widened by g >= 1 measures on each side: the events of the
-// widened measures clipped to the real ones; a side that passes the first real measure reaches the score's
-// start (event 0, the pickup included), a side that reaches the last measure reaches its end (event N).
-void spanStudyGrowthRange(const ssj::Piece& p, const SpanStudyMeasures& ms, int lo, int hi, int g, int& e0, int& e1)
-{
-    const int n = static_cast<int>(p.events.size());
-    const int mLo = lo - g;
-    const int mHi = hi + g;
-    int rLo = 0;
-    int rHi = n;
-    spanStudyEventRange(p, std::max(mLo, ms.mMin), std::min(mHi, ms.mMax), rLo, rHi);
-    e0 = (mLo < ms.mMin) ? 0 : rLo;
-    e1 = (mHi >= ms.mMax) ? n : rHi;
 }
 
 double spanStudyMsSince(const std::chrono::steady_clock::time_point& t0)
@@ -5825,27 +5857,14 @@ std::string spanStudyOursDocument(const ssj::Piece& piece, SpanStudyDecode& d, c
     return s;
 }
 
-// The in-selection reading of a record: the segments overlapping [a, b) (spanViewSegments), clipped to it.
-using SpanStudyCell = std::tuple<int, int, int, bool, std::string>;   // (start, end, tonicPc, isMajor, classKey)
-
-struct SpanStudyReading {
-    std::vector<int> segIdx;
-    std::vector<SpanStudyCell> cells;
-    std::string json;
-};
-
-SpanStudyReading spanStudyReading(const ssj::NotationRecord& rec, int a, int b)
+// The reading inside a selection (joint::readingInside), as JSON.
+std::string spanStudyReadingJson(const std::vector<ssj::RecordSegment>& reading)
 {
-    SpanStudyReading rd;
-    rd.segIdx = ssj::spanViewSegments(rec, a, b);
     std::ostringstream os;
     os << "[";
-    for (size_t n = 0; n < rd.segIdx.size(); ++n) {
-        const ssj::RecordSegment& s = rec.segments[static_cast<size_t>(rd.segIdx[n])];
-        const int cs = std::max(s.startTick, a);
-        const int ce = std::min(s.endTick, b);
-        rd.cells.emplace_back(cs, ce, s.tonicPc, s.isMajor, s.classKey);
-        os << (n ? "," : "") << "{\"start\":" << cs << ",\"end\":" << ce << ",\"tonicPc\":" << s.tonicPc
+    for (size_t n = 0; n < reading.size(); ++n) {
+        const ssj::RecordSegment& s = reading[n];
+        os << (n ? "," : "") << "{\"start\":" << s.startTick << ",\"end\":" << s.endTick << ",\"tonicPc\":" << s.tonicPc
            << ",\"isMajor\":" << spanStudyBool(s.isMajor) << ",\"key\":\"" << jsonEscape(s.key)
            << "\",\"classKey\":\"" << jsonEscape(s.classKey) << "\",\"rootPc\":";
         if (s.rootPc.has_value()) {
@@ -5857,8 +5876,28 @@ SpanStudyReading spanStudyReading(const ssj::NotationRecord& rec, int a, int b)
            << "\",\"romanNumeral\":\"" << jsonEscape(s.romanNumeral) << "\"}";
     }
     os << "]";
-    rd.json = os.str();
-    return rd;
+    return os.str();
+}
+
+// A step's fields that the growth and product modes share: its span, then what was found there.
+std::string spanStudySpanFields(int k, const ssj::GrowthSpan& g, int spanStart, int spanEnd)
+{
+    std::ostringstream os;
+    os << "\"k\":" << k << ",\"measureLo\":" << g.barLo << ",\"measureHi\":" << g.barHi << ",\"eventLo\":" << g.eventLo
+       << ",\"eventHi\":" << g.eventHi << ",\"nEvents\":" << (g.eventHi - g.eventLo) << ",\"reachesStart\":"
+       << spanStudyBool(g.reachesStart) << ",\"reachesEnd\":" << spanStudyBool(g.reachesEnd) << ",\"whole\":"
+       << spanStudyBool(g.wholeScore()) << ",\"spanStartTick\":" << spanStart << ",\"spanEndTick\":" << spanEnd;
+    return os.str();
+}
+
+std::string spanStudyReadingFields(size_t nSegments, bool empty, bool counted, bool changed,
+                                   const std::vector<ssj::RecordSegment>& reading)
+{
+    std::ostringstream os;
+    os << "\"nSegments\":" << nSegments << ",\"empty\":" << spanStudyBool(empty) << ",\"counted\":"
+       << spanStudyBool(counted) << ",\"changed\":" << (counted ? spanStudyBool(changed) : "null") << ",\"reading\":"
+       << spanStudyReadingJson(reading);
+    return os.str();
 }
 
 // The distinct key signatures (concert fifths) in effect on staff 0, the staff the adapter reads at tick 0,
@@ -6033,11 +6072,10 @@ std::string spanStudyRowJson(const SpanStudyRow& r)
 
 // ── the growth mode ──
 int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const ssj::AdapterFacts& fx,
-                    const SpanStudyMeasures& ms, const SpanStudyRequest& req, const std::string& sourceName,
+                    const ssj::EventBars& bars, const SpanStudyRequest& req, const std::string& sourceName,
                     bool& parityFailed)
 {
     const ssj::Piece& whole = fx.piece;
-    const int nEv = static_cast<int>(whole.events.size());
     const double capSelMs = req.capSelectionS * 1000.0;
 
     std::optional<SpanStudyDecode> reference;
@@ -6053,7 +6091,7 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
         const SpanStudySelection& sel = req.selections[si];
         int s0 = 0;
         int s1 = 0;
-        const bool found = spanStudyEventRange(whole, sel.lo, sel.hi, s0, s1);
+        const bool found = ssj::eventRangeOfBars(whole, sel.lo, sel.hi, s0, s1);
         for (int n : sel.steps) {
             std::ostringstream head;
             head << "{\"type\":\"selection\",\"index\":" << si << ",\"lo\":" << sel.lo << ",\"hi\":" << sel.hi
@@ -6074,24 +6112,16 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
                 out.run.head = head.str();
                 out.run.t0 = runT0;
             }
-            std::vector<SpanStudyCell> prevCells;
-            bool prevEmpty = true;
-            int equalRun = 0;
+            ssj::ReadingRun run(ssj::BoundedSpanEmptyStep::E1);
             int stopA = -1;
             int stopB = -1;
             double msPerEvent = 0.0;   // this run's largest decode time per event so far
             std::string end;
             for (int k = 0;; ++k) {
-                int e0 = s0;
-                int e1 = s1;
-                int mLo = sel.lo;
-                int mHi = sel.hi;
-                if (k > 0) {
-                    spanStudyGrowthRange(whole, ms, sel.lo, sel.hi, k * n, e0, e1);
-                    mLo = std::max(sel.lo - k * n, ms.mMin);
-                    mHi = std::min(sel.hi + k * n, ms.mMax);
-                }
-                const bool isWhole = (e0 == 0 && e1 == nEv);
+                const ssj::GrowthSpan g = ssj::growthSpan(whole, bars, { sel.lo, sel.hi, s0, s1 }, n, k);
+                const int e0 = g.eventLo;
+                const int e1 = g.eventHi;
+                const bool isWhole = g.wholeScore();
                 if (k > 0) {
                     const double predicted = (isWhole && reference.has_value()) ? 0.0 : msPerEvent * (e1 - e0);
                     if (spanStudyMsSince(runT0) + predicted > capSelMs) {
@@ -6137,34 +6167,23 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
                     std::lock_guard<std::mutex> lk(out.mutex);
                     out.run.parity = same ? 1 : 0;
                 }
-                const SpanStudyReading rd = spanStudyReading(d->record, a, b);
+                const std::vector<ssj::RecordSegment> reading = ssj::readingInside(d->record, a, b);
+                const std::vector<int> segIdx = ssj::spanViewSegments(d->record, a, b);
                 const bool empty = d->record.segments.empty();
-                const bool counted = k > 0 && !empty && !prevEmpty;
-                const bool changed = counted && rd.cells != prevCells;
-                if (empty) {
-                    equalRun = 0;
-                } else if (counted && !changed) {
-                    ++equalRun;
-                } else {
-                    equalRun = 1;
-                }
-                if (equalRun >= 2 && stopA < 0) {
+                run.add(empty, reading);
+                if (run.holds(ssj::BoundedSpanStopTest::A) && stopA < 0) {
                     stopA = k;
                 }
                 const int spanStart = whole.events[static_cast<size_t>(e0)].start;
                 const int spanEnd = whole.events[static_cast<size_t>(e1 - 1)].end;
                 std::ostringstream st;
-                st << "{\"k\":" << k << ",\"measureLo\":" << mLo << ",\"measureHi\":" << mHi << ",\"eventLo\":" << e0
-                   << ",\"eventHi\":" << e1 << ",\"nEvents\":" << (e1 - e0) << ",\"reachesStart\":"
-                   << spanStudyBool(e0 == 0) << ",\"reachesEnd\":" << spanStudyBool(e1 == nEv) << ",\"whole\":"
-                   << spanStudyBool(isWhole) << ",\"spanStartTick\":" << spanStart << ",\"spanEndTick\":" << spanEnd
+                st << "{" << spanStudySpanFields(k, g, spanStart, spanEnd)
                    << ",\"sliceMs\":" << spanStudyMs(sliceMs) << ",\"loadMs\":" << spanStudyMs(d->loadMs)
                    << ",\"decodeMs\":" << spanStudyMs(d->decodeMs) << ",\"assemblyMs\":" << spanStudyMs(d->assemblyMs)
                    << ",\"reusedReference\":" << spanStudyBool(reused) << ",\"complete\":"
-                   << spanStudyBool(d->result.complete) << ",\"nSegments\":" << d->record.segments.size()
-                   << ",\"empty\":" << spanStudyBool(empty) << ",\"counted\":" << spanStudyBool(counted)
-                   << ",\"changed\":" << (counted ? spanStudyBool(changed) : "null") << ",\"reading\":" << rd.json
-                   << ",\"oursDocument\":" << spanStudyOursDocument(*piece, *d, &rd.segIdx, sourceName) << "}";
+                   << spanStudyBool(d->result.complete) << ","
+                   << spanStudyReadingFields(d->record.segments.size(), empty, run.counted(), run.changed(), reading)
+                   << ",\"oursDocument\":" << spanStudyOursDocument(*piece, *d, &segIdx, sourceName) << "}";
                 const std::string keySigs = spanStudyKeySigsJson(score, spanStart, spanEnd);
                 {
                     std::lock_guard<std::mutex> lk(out.mutex);
@@ -6172,9 +6191,7 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
                     out.run.stopA = stopA;
                     out.run.keySigs = keySigs;
                 }
-                prevCells = rd.cells;
-                prevEmpty = empty;
-                if (equalRun >= 3) {
+                if (run.holds(ssj::BoundedSpanStopTest::B)) {
                     stopB = k;
                     end = "stopB";
                     break;
@@ -6212,14 +6229,15 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
     for (size_t si = 0; si < req.selections.size(); ++si) {
         int s0 = 0;
         int s1 = 0;
-        if (!spanStudyEventRange(whole, req.selections[si].lo, req.selections[si].hi, s0, s1)) {
+        if (!ssj::eventRangeOfBars(whole, req.selections[si].lo, req.selections[si].hi, s0, s1)) {
             continue;
         }
         const int a = whole.events[static_cast<size_t>(s0)].start;
         const int b = whole.events[static_cast<size_t>(s1 - 1)].end;
-        const SpanStudyReading rd = spanStudyReading(ref.record, a, b);
-        os << (first ? "" : ",") << "{\"index\":" << si << ",\"reading\":" << rd.json
-           << ",\"oursDocument\":" << spanStudyOursDocument(whole, ref, &rd.segIdx, sourceName) << "}";
+        const std::vector<int> segIdx = ssj::spanViewSegments(ref.record, a, b);
+        os << (first ? "" : ",") << "{\"index\":" << si << ",\"reading\":"
+           << spanStudyReadingJson(ssj::readingInside(ref.record, a, b))
+           << ",\"oursDocument\":" << spanStudyOursDocument(whole, ref, &segIdx, sourceName) << "}";
         first = false;
     }
     os << "]}";
@@ -6227,8 +6245,111 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
     return 0;
 }
 
+// ── the product mode ──
+const char* spanStudyEndingName(ssj::BoundedSpanEnding e)
+{
+    switch (e) {
+    case ssj::BoundedSpanEnding::Settled: return "settled";
+    case ssj::BoundedSpanEnding::WholeScore: return "whole";
+    case ssj::BoundedSpanEnding::Limit: return "limit";
+    case ssj::BoundedSpanEnding::EmptyStep: return "emptyStep";
+    case ssj::BoundedSpanEnding::NoEvents: return "noEvents";
+    }
+    return "";
+}
+
+int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score, const std::string& stem,
+                     const ssj::AdapterFacts& fx, const SpanStudyRequest& req)
+{
+    const ssj::Piece& whole = fx.piece;
+    // "reuseAnalyses": the analyses made so far, by tick range (without their slices, which no line writes)
+    std::map<std::pair<int, int>, ssj::NotationRecordResult> analyses;
+    const ssj::SpanAnalysis reusing = [&](const ssj::AnalysisSpan& span) {
+        const auto key = std::make_pair(span.startTick(), span.endTick());
+        auto it = analyses.find(key);
+        if (it == analyses.end()) {
+            ssj::NotationRecordResult r = ssj::produceNotationRecord(score, stem, span);
+            r.record.slices.clear();
+            it = analyses.emplace(key, std::move(r)).first;
+        }
+        return it->second;
+    };
+
+    for (size_t si = 0; si < req.selections.size(); ++si) {
+        const SpanStudySelection& sel = req.selections[si];
+        int s0 = 0;
+        int s1 = 0;
+        const bool found = ssj::eventRangeOfBars(whole, sel.lo, sel.hi, s0, s1);
+        for (const ssj::BoundedSpanSettings& set : req.settings) {
+            std::ostringstream head;
+            head << "{\"type\":\"selection\",\"index\":" << si << ",\"lo\":" << sel.lo << ",\"hi\":" << sel.hi
+                 << ",\"step\":" << set.stepBars << ",\"stopTest\":\"" << spanStudyStopTestName(set.stopTest)
+                 << "\",\"emptyStep\":\"" << spanStudyEmptyStepName(set.emptyStep) << "\",\"limitBars\":" << set.limitBars;
+            if (!found) {
+                spanStudyWrite(out, head.str() + ",\"error\":\"no event in these measures\"}");
+                continue;
+            }
+            const int a = whole.events[static_cast<size_t>(s0)].start;
+            const int b = whole.events[static_cast<size_t>(s1 - 1)].end;
+            head << ",\"selEventLo\":" << s0 << ",\"selEventHi\":" << s1 << ",\"selStartTick\":" << a
+                 << ",\"selEndTick\":" << b;
+            const std::string during = "selection " + std::to_string(si) + " settings " + std::string(
+                spanStudyStopTestName(set.stopTest)) + " " + std::to_string(set.stepBars) + " "
+                                       + spanStudyEmptyStepName(set.emptyStep) + " " + std::to_string(set.limitBars);
+            const auto t0 = std::chrono::steady_clock::now();
+            {
+                std::lock_guard<std::mutex> lk(out.mutex);
+                out.run = SpanStudyRun();
+                out.run.active = true;
+                out.run.head = head.str();
+                out.run.t0 = t0;
+                out.during = during;
+            }
+            auto stepT0 = t0;
+            const ssj::BoundedSpanObserver observer = [&](const ssj::BoundedSpanStep& s) {
+                const double stepMs = spanStudyMsSince(stepT0);   // step 0: the loop's own fact read included
+                const std::string line = "{" + spanStudySpanFields(s.step, s.span, s.spanStartTick, s.spanEndTick)
+                                         + ",\"stepMs\":" + spanStudyMs(stepMs) + ","
+                                         + spanStudyReadingFields(static_cast<size_t>(s.segments), s.empty, s.counted,
+                                                                  s.changed, s.reading) + "}";
+                std::lock_guard<std::mutex> lk(out.mutex);
+                out.run.steps.push_back(line);
+                stepT0 = std::chrono::steady_clock::now();
+            };
+            const ssj::BoundedSpanResult r
+                = req.reuseAnalyses ? ssj::growBoundedSpan(fx, a, b, set, reusing, observer)
+                                    : ssj::produceBoundedNotationRecord(score, stem, a, b, set, {}, observer);
+            const double growthMs = spanStudyMsSince(t0);
+            if (!r.ok) {
+                std::cerr << "span-study: " << r.error << "\n";
+                return 1;
+            }
+            std::ostringstream os;
+            os << head.str() << ",\"steps\":[";
+            std::lock_guard<std::mutex> lk(out.mutex);
+            for (size_t i = 0; i < out.run.steps.size(); ++i) {
+                os << (i ? "," : "") << out.run.steps[i];
+            }
+            os << "],\"ending\":\"" << spanStudyEndingName(r.ending) << "\",\"cutOff\":" << spanStudyBool(r.cutOff())
+               << ",\"stopTestHeld\":" << spanStudyBool(r.stopTestHeld) << ",\"answered\":" << spanStudyBool(r.answered)
+               << ",\"answerStep\":";
+            if (r.answered) {
+                os << r.answerStep;
+            } else {
+                os << "null";
+            }
+            os << ",\"lastStep\":" << r.lastStep << ",\"recordStartTick\":" << r.record.spanStartTick
+               << ",\"recordEndTick\":" << r.record.spanEndTick << ",\"answer\":" << spanStudyReadingJson(r.record.segments)
+               << ",\"growthMs\":" << spanStudyMs(growthMs) << "}";
+            spanStudyWriteLocked(out, os.str());
+            out.run = SpanStudyRun();
+        }
+    }
+    return 0;
+}
+
 // ── the fixed-window mode ──
-int spanStudyFixedWindow(SpanStudyOut& out, const ssj::AdapterFacts& fx, const SpanStudyMeasures& ms,
+int spanStudyFixedWindow(SpanStudyOut& out, const ssj::AdapterFacts& fx, const ssj::EventBars& bars,
                          const SpanStudyRequest& req)
 {
     const ssj::Piece& whole = fx.piece;
@@ -6268,7 +6389,7 @@ int spanStudyFixedWindow(SpanStudyOut& out, const ssj::AdapterFacts& fx, const S
     int queries = 0;
     int skipped = 0;
     for (const ssj::EventRec& ev : whole.events) {
-        if (!(ev.beat == 1.0 && ev.measure >= ms.mMin)) {
+        if (!(ev.beat == 1.0 && ev.measure >= bars.first)) {
             continue;
         }
         const SpanStudyRow* w = spanStudyAt(*wholeRows, ev.start);
@@ -6283,11 +6404,11 @@ int spanStudyFixedWindow(SpanStudyOut& out, const ssj::AdapterFacts& fx, const S
         for (size_t si = 0; si < req.windowSpans.size(); ++si) {
             const int width = req.windowSpans[si];
             const int half = width / 2;
-            const int mLo = std::max(ms.mMin, ev.measure - half);
-            const int mHi = std::min(ms.mMax, ev.measure + (width - 1 - half));
+            const int mLo = std::max(bars.first, ev.measure - half);
+            const int mHi = std::min(bars.last, ev.measure + (width - 1 - half));
             int lo = 0;
             int hi = nEv;
-            spanStudyEventRange(whole, mLo, mHi, lo, hi);
+            ssj::eventRangeOfBars(whole, mLo, mHi, lo, hi);
             const std::vector<SpanStudyRow>* rows = rowsFor(lo, hi, err);
             if (!rows) {
                 std::cerr << "span-study: " << err << "\n";
@@ -6314,7 +6435,7 @@ int spanStudyFixedWindow(SpanStudyOut& out, const ssj::AdapterFacts& fx, const S
 }
 
 // ── the facts mode ──
-int spanStudyFacts(SpanStudyOut& out, const ssj::AdapterFacts& fx, const SpanStudyMeasures& ms,
+int spanStudyFacts(SpanStudyOut& out, const ssj::AdapterFacts& fx, const ssj::EventBars& bars,
                    const SpanStudyRequest& req)
 {
     const ssj::Piece& whole = fx.piece;
@@ -6325,7 +6446,7 @@ int spanStudyFacts(SpanStudyOut& out, const ssj::AdapterFacts& fx, const SpanStu
         const SpanStudySelection& sel = req.selections[si];
         int s0 = 0;
         int s1 = 0;
-        const bool found = spanStudyEventRange(whole, sel.lo, sel.hi, s0, s1);
+        const bool found = ssj::eventRangeOfBars(whole, sel.lo, sel.hi, s0, s1);
         for (int n : sel.steps) {
             if (!found) {
                 spanStudyWrite(out, "{\"type\":\"facts\",\"scope\":\"span\",\"index\":" + std::to_string(si)
@@ -6333,12 +6454,10 @@ int spanStudyFacts(SpanStudyOut& out, const ssj::AdapterFacts& fx, const SpanStu
                 continue;
             }
             for (int k = 0;; ++k) {
-                int e0 = s0;
-                int e1 = s1;
-                if (k > 0) {
-                    spanStudyGrowthRange(whole, ms, sel.lo, sel.hi, k * n, e0, e1);
-                }
-                const bool isWhole = (e0 == 0 && e1 == nEv);
+                const ssj::GrowthSpan g = ssj::growthSpan(whole, bars, { sel.lo, sel.hi, s0, s1 }, n, k);
+                const int e0 = g.eventLo;
+                const int e1 = g.eventHi;
+                const bool isWhole = g.wholeScore();
                 const std::string events = isWhole ? spanStudyFactsJson(whole, 0)
                                                    : spanStudyFactsJson(ssj::subPieceOfEvents(whole, e0, e1), e0);
                 spanStudyWrite(out, "{\"type\":\"facts\",\"scope\":\"span\",\"index\":" + std::to_string(si)
@@ -6375,7 +6494,7 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
         std::cerr << "span-study: the fact adapter failed: " << fx.error << "\n";
         return 1;
     }
-    const SpanStudyMeasures ms = spanStudyMeasures(fx.piece);
+    const joint::EventBars bars = joint::eventBars(fx.piece);
     const int nEv = static_cast<int>(fx.piece.events.size());
 
     SpanStudyOut out;
@@ -6395,9 +6514,9 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
     } else {
         h << "null";
     }
-    h << ",\"declaredMode\":\"" << jsonEscape(fx.declaredMode) << "\",\"segCap\":4,\"measureMin\":" << ms.mMin
-      << ",\"measureMax\":" << ms.mMax
-      << ",\"measuresMonotone\":" << spanStudyBool(ms.monotone) << ",\"keySignatureChanges\":[";
+    h << ",\"declaredMode\":\"" << jsonEscape(fx.declaredMode) << "\",\"segCap\":4,\"measureMin\":" << bars.first
+      << ",\"measureMax\":" << bars.last
+      << ",\"measuresMonotone\":" << spanStudyBool(bars.monotone) << ",\"keySignatureChanges\":[";
     if (score->nstaves() > 0 && score->staff(0)) {
         bool first = true;
         for (const auto& kv : *score->staff(0)->keyList()) {
@@ -6410,6 +6529,10 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
     if (req.mode == "growth") {
         h << ",\"readingIdentity\":[\"start\",\"end\",\"tonicPc\",\"isMajor\",\"classKey\"],\"stopAEqualSteps\":2,"
              "\"stopBEqualSteps\":3,\"selections\":" << req.selections.size();
+    } else if (req.mode == "product") {
+        h << ",\"readingIdentity\":[\"start\",\"end\",\"tonicPc\",\"isMajor\",\"classKey\"],\"construction\":\"subpiece\","
+             "\"reuseAnalyses\":" << spanStudyBool(req.reuseAnalyses) << ",\"selections\":" << req.selections.size()
+          << ",\"settings\":" << req.settings.size();
     } else if (req.mode == "facts") {
         h << ",\"factFields\":" << kSpanStudyFactFields << ",\"noteFields\":" << kSpanStudyNoteFields;
     } else if (req.mode == "fixed-window") {
@@ -6423,13 +6546,13 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
     spanStudyWrite(out, h.str());
 
     std::ostringstream m;
-    m << "{\"type\":\"measures\",\"measureMin\":" << ms.mMin << ",\"measureMax\":" << ms.mMax << ",\"monotone\":"
-      << spanStudyBool(ms.monotone) << ",\"rows\":[";
-    for (size_t i = 0; i < ms.rows.size(); ++i) {
-        const std::array<int, 3>& r = ms.rows[i];
-        m << (i ? "," : "") << "[" << r[0] << "," << r[1] << "," << r[2] << ","
-          << fx.piece.events[static_cast<size_t>(r[1])].start << ","
-          << fx.piece.events[static_cast<size_t>(r[2] - 1)].end << "]";
+    m << "{\"type\":\"measures\",\"measureMin\":" << bars.first << ",\"measureMax\":" << bars.last << ",\"monotone\":"
+      << spanStudyBool(bars.monotone) << ",\"rows\":[";
+    for (size_t i = 0; i < bars.rows.size(); ++i) {
+        const joint::EventBars::Row& r = bars.rows[i];
+        m << (i ? "," : "") << "[" << r.bar << "," << r.eventLo << "," << r.eventHi << ","
+          << fx.piece.events[static_cast<size_t>(r.eventLo)].start << ","
+          << fx.piece.events[static_cast<size_t>(r.eventHi - 1)].end << "]";
     }
     m << "]}";
     spanStudyWrite(out, m.str());
@@ -6465,11 +6588,13 @@ static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& st
     bool parityFailed = false;
     try {
         if (req.mode == "growth") {
-            rc = spanStudyGrowth(out, score, fx, ms, req, sourceName, parityFailed);
+            rc = spanStudyGrowth(out, score, fx, bars, req, sourceName, parityFailed);
+        } else if (req.mode == "product") {
+            rc = spanStudyProduct(out, score, stem, fx, req);
         } else if (req.mode == "fixed-window") {
-            rc = spanStudyFixedWindow(out, fx, ms, req);
+            rc = spanStudyFixedWindow(out, fx, bars, req);
         } else if (req.mode == "facts") {
-            rc = spanStudyFacts(out, fx, ms, req);
+            rc = spanStudyFacts(out, fx, bars, req);
         }
     } catch (const std::exception& e) {
         std::cerr << "span-study: " << e.what() << "\n";

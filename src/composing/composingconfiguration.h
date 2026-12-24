@@ -98,6 +98,22 @@ public:
     void setUseJointNotationRecord(bool value) override;
     muse::async::Notification useJointNotationRecordChanged() const override;
 
+    analysis::joint::BoundedSpanStopTest boundedSpanStopTest() const override;
+    void setBoundedSpanStopTest(analysis::joint::BoundedSpanStopTest value) override;
+    muse::async::Notification boundedSpanStopTestChanged() const override;
+
+    int boundedSpanStepBars() const override;
+    void setBoundedSpanStepBars(int value) override;
+    muse::async::Notification boundedSpanStepBarsChanged() const override;
+
+    analysis::joint::BoundedSpanEmptyStep boundedSpanEmptyStep() const override;
+    void setBoundedSpanEmptyStep(analysis::joint::BoundedSpanEmptyStep value) override;
+    muse::async::Notification boundedSpanEmptyStepChanged() const override;
+
+    int boundedSpanLimitBars() const override;
+    void setBoundedSpanLimitBars(int value) override;
+    muse::async::Notification boundedSpanLimitBarsChanged() const override;
+
     bool showKeyModeInStatusBar() const override;
     void setShowKeyModeInStatusBar(bool value) override;
     muse::async::Notification showKeyModeInStatusBarChanged() const override;
@@ -243,6 +259,10 @@ private:
     muse::async::Notification m_minimumDisplayDurationBeatsChanged;
     muse::async::Notification m_minKeyStabilityBeatsChanged;
     muse::async::Notification m_useJointNotationRecordChanged;
+    muse::async::Notification m_boundedSpanStopTestChanged;
+    muse::async::Notification m_boundedSpanStepBarsChanged;
+    muse::async::Notification m_boundedSpanEmptyStepChanged;
+    muse::async::Notification m_boundedSpanLimitBarsChanged;
     muse::async::Notification m_showKeyModeInStatusBarChanged;
     muse::async::Notification m_showChordSymbolsInStatusBarChanged;
     muse::async::Notification m_showRomanNumeralsInStatusBarChanged;

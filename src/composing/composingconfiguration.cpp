@@ -24,11 +24,17 @@
 #include <algorithm>
 #include <cmath>
 
+#include "composing/analysis/joint/jointboundedspan.h" // the bounded span's settings, alternatives and defaults
 #include "composing/analysis/types/analysistypes.h"   // kDefaultOnsetBoundaryThreshold
 #include "settings.h"
 
+#include "log.h"
+
 using namespace mu::composing;
 using namespace muse;
+using mu::composing::analysis::joint::BoundedSpanEmptyStep;
+using mu::composing::analysis::joint::BoundedSpanStopTest;
+using mu::composing::analysis::joint::kPlaceholderBoundedSpanSettings;
 
 static const std::string module_name("composing");
 
@@ -49,6 +55,10 @@ static const Settings::Key MODE_NAME_CONFIDENCE_THRESHOLD(module_name, "composin
 static const Settings::Key MINIMUM_DISPLAY_DURATION_BEATS(module_name, "composing/minimumDisplayDurationBeats");
 static const Settings::Key MIN_KEY_STABILITY_BEATS(module_name, "composing/minKeyStabilityBeats");
 static const Settings::Key USE_JOINT_NOTATION_RECORD(module_name, "composing/useJointNotationRecord");
+static const Settings::Key BOUNDED_SPAN_STOP_TEST(module_name,  "composing/boundedSpanStopTest");
+static const Settings::Key BOUNDED_SPAN_STEP_BARS(module_name,  "composing/boundedSpanStepBars");
+static const Settings::Key BOUNDED_SPAN_EMPTY_STEP(module_name, "composing/boundedSpanEmptyStep");
+static const Settings::Key BOUNDED_SPAN_LIMIT_BARS(module_name, "composing/boundedSpanLimitBars");
 static const Settings::Key SHOW_KEY_MODE_IN_STATUS_BAR(module_name,       "composing/showKeyModeInStatusBar");
 static const Settings::Key SHOW_CHORD_SYMBOLS_IN_STATUS_BAR(module_name,  "composing/showChordSymbolsInStatusBar");
 static const Settings::Key SHOW_ROMAN_NUMERALS_IN_STATUS_BAR(module_name, "composing/showRomanNumeralsInStatusBar");
@@ -178,6 +188,28 @@ void ComposingConfiguration::init()
     settings()->setDefaultValue(USE_JOINT_NOTATION_RECORD, Val(true));
     settings()->valueChanged(USE_JOINT_NOTATION_RECORD).onReceive(nullptr, [this](const Val&) {
         m_useJointNotationRecordChanged.notify();
+    });
+
+    // The bounded span's four settings (no settings UI). The defaults are the placeholder values of
+    // kPlaceholderBoundedSpanSettings, their one home: the user has not chosen them yet.
+    settings()->setDefaultValue(BOUNDED_SPAN_STOP_TEST, Val(static_cast<int>(kPlaceholderBoundedSpanSettings.stopTest)));
+    settings()->valueChanged(BOUNDED_SPAN_STOP_TEST).onReceive(nullptr, [this](const Val&) {
+        m_boundedSpanStopTestChanged.notify();
+    });
+
+    settings()->setDefaultValue(BOUNDED_SPAN_STEP_BARS, Val(kPlaceholderBoundedSpanSettings.stepBars));
+    settings()->valueChanged(BOUNDED_SPAN_STEP_BARS).onReceive(nullptr, [this](const Val&) {
+        m_boundedSpanStepBarsChanged.notify();
+    });
+
+    settings()->setDefaultValue(BOUNDED_SPAN_EMPTY_STEP, Val(static_cast<int>(kPlaceholderBoundedSpanSettings.emptyStep)));
+    settings()->valueChanged(BOUNDED_SPAN_EMPTY_STEP).onReceive(nullptr, [this](const Val&) {
+        m_boundedSpanEmptyStepChanged.notify();
+    });
+
+    settings()->setDefaultValue(BOUNDED_SPAN_LIMIT_BARS, Val(kPlaceholderBoundedSpanSettings.limitBars));
+    settings()->valueChanged(BOUNDED_SPAN_LIMIT_BARS).onReceive(nullptr, [this](const Val&) {
+        m_boundedSpanLimitBarsChanged.notify();
     });
 
     settings()->setDefaultValue(SHOW_KEY_MODE_IN_STATUS_BAR, Val(true));
@@ -604,6 +636,76 @@ void ComposingConfiguration::setUseJointNotationRecord(bool value)
 muse::async::Notification ComposingConfiguration::useJointNotationRecordChanged() const
 {
     return m_useJointNotationRecordChanged;
+}
+
+// ── the bounded span's four settings (internal; no settings UI) ──────────────
+
+BoundedSpanStopTest ComposingConfiguration::boundedSpanStopTest() const
+{
+    return static_cast<BoundedSpanStopTest>(settings()->value(BOUNDED_SPAN_STOP_TEST).toInt());
+}
+
+void ComposingConfiguration::setBoundedSpanStopTest(BoundedSpanStopTest value)
+{
+    settings()->setSharedValue(BOUNDED_SPAN_STOP_TEST, Val(static_cast<int>(value)));
+}
+
+muse::async::Notification ComposingConfiguration::boundedSpanStopTestChanged() const
+{
+    return m_boundedSpanStopTestChanged;
+}
+
+int ComposingConfiguration::boundedSpanStepBars() const
+{
+    return settings()->value(BOUNDED_SPAN_STEP_BARS).toInt();
+}
+
+void ComposingConfiguration::setBoundedSpanStepBars(int value)
+{
+    if (!analysis::joint::isBoundedSpanStepBars(value)) {
+        LOGE() << "not a bounded-span step: " << value;
+        return;
+    }
+    settings()->setSharedValue(BOUNDED_SPAN_STEP_BARS, Val(value));
+}
+
+muse::async::Notification ComposingConfiguration::boundedSpanStepBarsChanged() const
+{
+    return m_boundedSpanStepBarsChanged;
+}
+
+BoundedSpanEmptyStep ComposingConfiguration::boundedSpanEmptyStep() const
+{
+    return static_cast<BoundedSpanEmptyStep>(settings()->value(BOUNDED_SPAN_EMPTY_STEP).toInt());
+}
+
+void ComposingConfiguration::setBoundedSpanEmptyStep(BoundedSpanEmptyStep value)
+{
+    settings()->setSharedValue(BOUNDED_SPAN_EMPTY_STEP, Val(static_cast<int>(value)));
+}
+
+muse::async::Notification ComposingConfiguration::boundedSpanEmptyStepChanged() const
+{
+    return m_boundedSpanEmptyStepChanged;
+}
+
+int ComposingConfiguration::boundedSpanLimitBars() const
+{
+    return settings()->value(BOUNDED_SPAN_LIMIT_BARS).toInt();
+}
+
+void ComposingConfiguration::setBoundedSpanLimitBars(int value)
+{
+    if (!analysis::joint::isBoundedSpanLimitBars(value)) {
+        LOGE() << "not a bounded-span limit: " << value;
+        return;
+    }
+    settings()->setSharedValue(BOUNDED_SPAN_LIMIT_BARS, Val(value));
+}
+
+muse::async::Notification ComposingConfiguration::boundedSpanLimitBarsChanged() const
+{
+    return m_boundedSpanLimitBarsChanged;
 }
 
 // ── showKeyModeInStatusBar ───────────────────────────────────────────────────

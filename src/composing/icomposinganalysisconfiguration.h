@@ -28,6 +28,11 @@
 #include "composing/analysis/key/modepriorpresets.h"   // ModePriorPreset, modePriorPresets()
 #include "composing/intonation/tuning_system.h"        // TuningMode
 
+namespace mu::composing::analysis::joint {
+enum class BoundedSpanStopTest;    // defined, with their values' meanings, in
+enum class BoundedSpanEmptyStep;   // composing/analysis/joint/jointboundedspan.h
+}
+
 namespace mu::composing {
 
 /// Settings required by the analysis bridge, context menu, and status bar.
@@ -146,6 +151,32 @@ public:
     virtual bool useJointNotationRecord() const = 0;
     virtual void setUseJointNotationRecord(bool value) = 0;
     virtual muse::async::Notification useJointNotationRecordChanged() const = 0;
+
+    // ── The bounded span: how far a selection's analysis grows (D-030, D-035) ──
+    // The four settings of joint::BoundedSpanSettings (jointboundedspan.h, which says what each value does).
+    // INTERNAL: no settings UI. The defaults are placeholders until the user has chosen them; nothing reads
+    // these settings yet. The two setters in bars refuse a value that is not one of the alternatives; a stored
+    // value is not checked here, but the loop refuses settings that are not alternatives.
+
+    /// When the reading inside the selection counts as settled: A (two equal steps in a row) or B (three).
+    virtual analysis::joint::BoundedSpanStopTest boundedSpanStopTest() const = 0;
+    virtual void setBoundedSpanStopTest(analysis::joint::BoundedSpanStopTest value) = 0;
+    virtual muse::async::Notification boundedSpanStopTestChanged() const = 0;
+
+    /// Bars of music added on each side per step: 1 or 2.
+    virtual int boundedSpanStepBars() const = 0;
+    virtual void setBoundedSpanStepBars(int value) = 0;
+    virtual muse::async::Notification boundedSpanStepBarsChanged() const = 0;
+
+    /// What a step whose analysis gives nothing does: E1 (count again), E2 (skip it) or E3 (stop there).
+    virtual analysis::joint::BoundedSpanEmptyStep boundedSpanEmptyStep() const = 0;
+    virtual void setBoundedSpanEmptyStep(analysis::joint::BoundedSpanEmptyStep value) = 0;
+    virtual muse::async::Notification boundedSpanEmptyStepChanged() const = 0;
+
+    /// The most bars added on each side: 8, 16 or 32.
+    virtual int boundedSpanLimitBars() const = 0;
+    virtual void setBoundedSpanLimitBars(int value) = 0;
+    virtual muse::async::Notification boundedSpanLimitBarsChanged() const = 0;
 
     // ── Status-bar display ───────────────────────────────────────────────────
 
