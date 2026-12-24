@@ -622,7 +622,7 @@ std::vector<SegmentSlice> computePosteriorSlice(const Piece& piece,
 
 DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const Vocabulary& vocab,
                          ChordCache& cache, int segCap, std::optional<int> sigFifths,
-                         const std::string& declaredMode)
+                         const std::string& declaredMode, bool atScoreStart)
 {
     DecodeResult result;
     result.stem = piece.stem;
@@ -868,10 +868,14 @@ DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const
                 int backI = -1;
                 std::string backEnc;
                 bool haveBack = false;
-                // (a) initial segment
+                // (a) initial segment; the prior only where the score begins (D-450)
                 if (sm.hasStart) {
-                    const auto pr = adapter.priorTerms(tonic, major, sigFifths, declaredMode);
-                    const double tin = sm.startScore + wPrior * pr.first + wDmode * pr.second + entryLp;
+                    double start = sm.startScore;
+                    if (atScoreStart) {
+                        const auto pr = adapter.priorTerms(tonic, major, sigFifths, declaredMode);
+                        start = start + wPrior * pr.first + wDmode * pr.second;
+                    }
+                    const double tin = start + entryLp;
                     if (!haveBack || better(tin, i, kStartEnc, tonic, major, ckey,
                                             bestIn, backI, backEnc, tonic, major, ckey)) {
                         bestIn = tin; backI = i; backEnc = kStartEnc; haveBack = true;

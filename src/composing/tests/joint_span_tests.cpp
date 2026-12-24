@@ -23,10 +23,11 @@
 // Joint estimator — the STATED SPAN of a produce request (fix plan run 10, piece B1; D-030, D-031). The score
 // overload of joint::produceNotationRecord takes an AnalysisSpan: the whole score by name, or a tick range.
 // Pinned here: (a) a range's record covers only its span, and is the decode of the sub-Piece of the events
-// overlapping it, with the whole piece's signature and declared mode; (b) an edge inside an event takes the
-// whole event; (c) a range over every event gives the whole-score record; (d) the staff exclusion applies to
-// a range too; (e) the edge duties (only rests, past the end, empty, inverted, a null score); (f) the two
-// counters: a whole-score request and a range request are each counted in their own counter only.
+// overlapping it, with the prior of the opening signature and declared mode only when it starts in the first
+// measure; (b) an edge inside an event takes the whole event; (c) a range over every event gives the
+// whole-score record; (d) the staff exclusion applies to a range too; (e) the edge duties (only rests, past
+// the end, empty, inverted, a null score); (f) the two counters: a whole-score request and a range request
+// are each counted in their own counter only.
 //
 // Most records here are decodes of a few events of pb_chorale; one test decodes the whole of it, twice.
 
@@ -160,9 +161,9 @@ TEST(JointSpanTests, RangeRecordCoversOnlyItsSpanAndIsTheSubPieceDecode)
         }
         EXPECT_EQ(sub.notes.size(), onsets) << ctx;
 
-        // and the record is its decode, with the whole piece's signature and declared mode
+        // and the record is its decode, with the prior of the opening signature and declared mode for measure 1 only
         const joint::NotationRecordResult core
-            = joint::produceNotationRecord(sub, c.facts.sigFifths, c.facts.declaredMode);
+            = joint::produceNotationRecord(sub, c.facts.sigFifths, c.facts.declaredMode, r.mLo == 1);
         ASSERT_TRUE(core.ok) << ctx << ": " << core.error;
         expectSameRecord(res.record, core.record, ctx);
         EXPECT_EQ(res.record.sigFifths, c.facts.sigFifths) << ctx;
@@ -246,7 +247,7 @@ TEST(JointSpanTests, ExcludedStavesStayOutOfARange)
         bass);
     ASSERT_TRUE(res.ok) << res.error;
     const joint::NotationRecordResult core = joint::produceNotationRecord(
-        joint::subPieceOfEvents(scoped.piece, lo, hi), scoped.sigFifths, scoped.declaredMode);
+        joint::subPieceOfEvents(scoped.piece, lo, hi), scoped.sigFifths, scoped.declaredMode, false);
     ASSERT_TRUE(core.ok) << core.error;
     expectSameRecord(res.record, core.record, "bass staff excluded");
 }

@@ -88,6 +88,10 @@ struct AdapterFacts {
     std::optional<int> sigFifths;         ///< initial key-signature fifths (read_xml_header init_fifths).
     std::string declaredMode;             ///< "major" | "minor" | "" (read_xml_header declared_mode).
 
+    /// The request starts in the score's first measure (a pickup, if there is one): only then does the decode begin
+    /// where the notated opening stands, and only then does the prior of `sigFifths` and `declaredMode` apply (D-450).
+    bool startsInFirstMeasure = false;
+
     /// The request took in the score's first (last) measure, and no event of the score lies before (after) its own.
     bool reachesStart = false;
     bool reachesEnd = false;

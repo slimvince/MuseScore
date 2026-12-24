@@ -10,7 +10,9 @@ temporary folder:
    alternatives, no settings, and a selection that is neither measures nor ticks each exit 1 and write nothing.
 2. With E1 and the limit 32, each stop test and step gives, step for step, what the growth mode gives on the
    same selections, up to the step at which that stop test first holds, or the whole score. (No note sounds into
-   any of these spans; where one does, the product's span holds it and the growth mode's does not.)
+   any of these spans; where one does, the product's span holds it and the growth mode's does not. The growth mode
+   applies the opening signature's prior to every span, the product only to one that starts in the first measure:
+   it changes no reading here.)
 3. The answer is the last non-empty step's reading; the cut-off mark is set for the endings "limit" and
    "emptyStep" only.
 4. "reuseAnalyses": true gives the same lines as fresh analyses, once every field ending in "Ms" is removed.

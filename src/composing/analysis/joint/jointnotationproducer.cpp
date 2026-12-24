@@ -33,7 +33,7 @@ namespace mu::composing::analysis::joint {
 namespace nm = mu::composing::analysis::notemodel;
 
 NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int> sigFifths,
-                                           const std::string& declaredMode)
+                                           const std::string& declaredMode, bool atScoreStart)
 {
     NotationRecordResult res;
 
@@ -57,7 +57,7 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
 
     // ONE decode of `piece` (§5 total order, seg_cap 4); then the record assembly, which attaches the
     // §3.3 posterior slice (it re-scores the committed spans; it does NOT re-decode). Deterministic.
-    const DecodeResult r = decodePiece(piece, adapter, vocab, cache, 4, sigFifths, declaredMode);
+    const DecodeResult r = decodePiece(piece, adapter, vocab, cache, 4, sigFifths, declaredMode, atScoreStart);
     res.record = assembleNotationRecord(piece, r, sigFifths, declaredMode, adapter, vocab, cache);
     res.ok = true;
     return res;
@@ -84,7 +84,7 @@ NotationRecordResult decodeRequest(const AdapterFacts& fx)
     for (const NoteRec& n : fx.piece.notes) {
         nm::recordRead(nm::ReadPlace::DecoderInput, n.onset);
     }
-    return produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode);
+    return produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode, fx.startsInFirstMeasure);
 }
 }
 

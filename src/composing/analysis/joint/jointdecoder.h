@@ -172,9 +172,12 @@ double segmentContentScore(const Piece& piece, int i, int j, int tonic, bool isM
 /// top-K key prune (K=6, as committed). Each note's emission inputs (pitch emission per category,
 /// spelling per key, boundary per event) are tabled once per decode (OI-387's remedy 4), each entry the
 /// same adapter call the scoring made, so the decode is bit-identical to rescoring them per state.
+/// `atScoreStart`: `piece` begins where the score begins. The prior conditions the score's initial key state only
+/// (D-450), so a passage from later in the score is decoded with false: its first segment has no signature or
+/// declared-mode term. The signature's major key stays among the candidate keys either way: that is the prune's rule.
 DecodeResult decodePiece(const Piece& piece, const FittedAdapter& adapter, const Vocabulary& vocab,
                          ChordCache& cache, int segCap, std::optional<int> sigFifths,
-                         const std::string& declaredMode);
+                         const std::string& declaredMode, bool atScoreStart = true);
 
 // The committed note_events.json, parsed into prepared pieces.
 struct LoadedCorpus {

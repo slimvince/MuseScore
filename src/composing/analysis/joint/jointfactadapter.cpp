@@ -508,6 +508,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
         fx.piece.prepare();                 // no measure: no note
         return fx;
     }
+    fx.startsInFirstMeasure = first == scoreFirst;
 
     // staff -> Part index (== music21 part index). For this SATB corpus each Part is one staff, so
     // part == staff; using the Part index is the general music21-part-grouping rule (a multi-staff

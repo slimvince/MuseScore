@@ -302,6 +302,29 @@ TEST(JointPassageGuardTests, NothingOfTheWholeScoreIsKeptBetweenRequests)
     EXPECT_LE(before.at(ReadPlace::PointLookup).entries, 60u);
 }
 
+// Whether the opening prior applies (D-450) is asked of the first measure and the one the passage starts in, by lookups.
+TEST(JointPassageGuardTests, WhetherAPassageStartsInTheFirstMeasureIsAPointTest)
+{
+    const Fixture f;
+    ASSERT_TRUE(f.score);
+    struct Case { std::string name; int start; int end; int barLo; int barHi; bool first; };
+    for (const Case& c : { Case{ "from inside bar 1", kBeat, f.start(3), 1, 2, true },
+                           Case{ "from bar 2, next to the first", f.start(2), f.start(4), 2, 3, false },
+                           Case{ "from bar 12", f.start(12), f.start(14), 12, 13, false } }) {
+        const nm::ReadRecord rec = recordOf([&]() {
+            const joint::AdapterFacts fx
+                = joint::buildAdapterFacts(f.score, "passage", joint::AnalysisSpan::ticks(c.start, c.end));
+            EXPECT_EQ(fx.startsInFirstMeasure, c.first) << c.name;
+        });
+        expectInside(f, rec, c.barLo, c.barHi, c.name);
+        // the lookups: the first measure, the changes of meter (bars 1, 15 and 17), the passage and its neighbors
+        for (int bar : f.barsOf(rec.at(ReadPlace::PointLookup).ticks)) {
+            EXPECT_TRUE(bar == 1 || bar == 15 || bar == 17 || (c.barLo - 1 <= bar && bar <= c.barHi + 1))
+                << c.name << ": a lookup in bar " << bar;
+        }
+    }
+}
+
 TEST(JointPassageGuardTests, AWholeScoreRequestReadsEveryBar)
 {
     const Fixture f;

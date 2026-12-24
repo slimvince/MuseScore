@@ -83,11 +83,12 @@ std::uint64_t notationRecordSpanProduceCount();
 ///   * AnalysisSpan::ticks(start, end) decodes only the events that overlap [start, end), with the notes that
 ///     sound into the first of them, from facts read in the range's own measures and the one on each side
 ///     (buildAdapterFacts with the span), never from the whole score; `sigFifths` and `declaredMode` are the
-///     score's initial ones. An event (a stretch between two consecutive note onsets or releases) is never
-///     split, so when an edge falls inside one, the record reaches to that event's own edge; `spanStartTick`
-///     and `spanEndTick` say what was decoded, and the record's event indices (EventBassFact::eventIndex) count
-///     the decoded events, not the score's. A range that takes in every event decodes the whole score's facts.
-///     A range with no event in it (only rests) gives an ok record with no segment; an empty or inverted range
+///     score's initial ones, and their prior applies only when `start` lies in the score's first measure.
+///     An event (a stretch between two consecutive note onsets or releases) is never split, so when an edge
+///     falls inside one, the record reaches to that event's own edge; `spanStartTick` and `spanEndTick` say
+///     what was decoded, and the record's event indices (EventBassFact::eventIndex) count the decoded events,
+///     not the score's. A range from the first measure over every event gives the whole score's record. A range
+///     with no event in it (only rests) gives an ok record with no segment; an empty or inverted range
 ///     (start >= end) is a FAILURE.
 ///
 /// `excludeStaves` (OI-204) is forwarded to buildAdapterFacts as INPUT-SCOPING: the named staves'
@@ -105,9 +106,9 @@ NotationRecordResult produceSpanRecord(const AdapterFacts& spanFacts);
 /// + its prior inputs (`sigFifths`/`declaredMode`) -> the record. Loads the embedded production
 /// tables/adapter/weights, decodes ONCE, assembles. `piece.stem` labels the record. Shared by the
 /// score overload; also the establishment seam (exercised on the committed note_events pieces, where the
-/// score-reading half is separately established by the input-parity drivers).
+/// score-reading half is separately established by the input-parity drivers). `atScoreStart` as for decodePiece.
 NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int> sigFifths,
-                                           const std::string& declaredMode);
+                                           const std::string& declaredMode, bool atScoreStart = true);
 
 /// §1 seam 1 — the SPAN VIEW: the record segments intersecting [startTick, endTick), in segment order.
 /// A pure view (NO recompute, #6): a segment is included iff it OVERLAPS the span
