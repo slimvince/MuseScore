@@ -106,11 +106,11 @@
 
 **Why.** Stated constraint, ARCHITECTURE.md:214-216: bypassing the bounded-window cache is recorded as a cost, not a structural incompatibility - a record cache is 'a later measured concern', the same measure-before-build funnel as D-011.
 
-**Status.** LIVE · decided 2026-07-27 · ratifier not stated
+**Status.** SUPERSEDED BY the ruling of 2026-12-21 11:45 (the record cache), on Q2 (a) of the entry of 2026-12-24 09:28, both in `records/cowork/rulings/cowork_rulings_log.md` · decided 2026-07-27 · ratifier not stated
 
 **Home.** `ARCHITECTURE.md:220-222`
 
-**Provenance.** open_items/OI-203 (OPEN, priority raised post-switch); open_items/OI-206 ★ THE DECIDING ACT RECORDED AND KEPT (user's ruling of 2026-08-17, cowork_rulings_2026_08_17_residue_sitting.md §2 (Ruling 2) — a ratification of a document reaches the decisions that document carries): the recovered act ratifies `cc_instruction_notation_switch.md`, and that document carries this entry's own subject recogniser the decisions register's own recogniser `OI-203` at line 81, reading — "(this commit), half (b) open; `open_items/OI-203.md` dated note — the latency is now on the DEFAULT path, the cache increment's priority rises. INDEX rows only where status actually changes. 6. **Commit + push origin only.** Message: `THE NOTATION SWITCH: the record path is the production notation analysis (user-ratified 2026-07-27) — flag default ON; goldens" The match is quoted from `tools/audit/ratified_document_check.json`; no other field of this entry is touched.
+**Provenance.** open_items/OI-203 (OPEN, priority raised post-switch); open_items/OI-206 ★ THE DECIDING ACT RECORDED AND KEPT (user's ruling of 2026-08-17, cowork_rulings_2026_08_17_residue_sitting.md §2 (Ruling 2) — a ratification of a document reaches the decisions that document carries): the recovered act ratifies `cc_instruction_notation_switch.md`, and that document carries this entry's own subject recogniser the decisions register's own recogniser `OI-203` at line 81, reading — "(this commit), half (b) open; `open_items/OI-203.md` dated note — the latency is now on the DEFAULT path, the cache increment's priority rises. INDEX rows only where status actually changes. 6. **Commit + push origin only.** Message: `THE NOTATION SWITCH: the record path is the production notation analysis (user-ratified 2026-07-27) — flag default ON; goldens" The match is quoted from `tools/audit/ratified_document_check.json`; no other field of this entry is touched. ★ USER RULING 2026-12-24 09:28 (Q2 (a) of the entry of 2026-12-24 09:28 in `records/cowork/rulings/cowork_rulings_log.md`, the user's words "agree on all as recommended"; applied by run 10 of the fix plan, piece T, `records/cc/instructions/cc_instruction_fix_plan_run10_2026_12_24.md`): "D-020's "no cache of its own" part is marked superseded by the ruling of 2026-12-21 11:45 (the record cache), as D-011's no-caching half was; the decisions register only." That part is SUPERSEDED BY the ruling of 2026-12-21 11:45 in the same log (was live). The other part, that the interactive path bypasses the old window cache, is kept as its own entry, D-682. The quote's "a whole-score produce per invocation" restates D-011's whole-score half, which Q2 (a) of the entry of 2026-12-23 17:52 in the same log retired. The quoted wording, its home and the 2026-08-17 deciding-act stamp above are kept (#12); `ARCHITECTURE.md:220-222` is not changed by this act, because the ruling is for the decisions register only.
 
 ### D-021 — The pedal-point fields are suspended on the record arm
 
@@ -224,4 +224,19 @@
 **Home.** `ARCHITECTURE.md:126-127`
 
 **Provenance.** User ruling of 2026-12-23 17:52, Q2 (a) of the entry of 2026-12-23 17:52 in `records/cowork/rulings/cowork_rulings_log.md` (the user's words: "all as recommended"): "D-011's whole-score and no-caching halves are retired; "the analysis is deterministic" is kept as its own entry." Entered in the same commit that marks D-011 superseded (written by run 9 of the fix plan, piece T, and held there, `records/cc/reports/run9/held/T-1.md`; landed by run 10 of the fix plan, piece T, `records/cc/instructions/cc_instruction_fix_plan_run10_2026_12_24.md`, on Q4 of the entry of 2026-12-24 09:28 in the same log). The quoted word is D-011's own, at D-011's home; `ARCHITECTURE.md` is not changed by this act, because its paragraph is the as-built record and the code still analyzes the whole score (OI-212). The entry itself carries no separate ratification event (#14): the user ruled the split, and the entry text was written afterwards. Cross-ref D-011 (the entry this part was kept from), OI-430 (the conflict the ruling settles).
+
+### D-682 — The interactive path bypasses the old window cache
+
+> The bounded-window decode
+> cache is BYPASSED on the record arm
+
+**In plain words.** The old shortcut that reused a small window's work is not used on the new path.
+
+**Why.** Stated constraint, ARCHITECTURE.md:220-222: bypassing the bounded-window cache is recorded as a cost, not a structural incompatibility.
+
+**Status.** LIVE · decided 2026-07-27 · ratifier not stated
+
+**Home.** `ARCHITECTURE.md:220-221`
+
+**Provenance.** Kept from D-020 when Q2 (a) of the entry of 2026-12-24 09:28 in `records/cowork/rulings/cowork_rulings_log.md` (the user's words: "agree on all as recommended") superseded D-020's "no cache of its own" part. Entered by run 10 of the fix plan (piece T, `records/cc/instructions/cc_instruction_fix_plan_run10_2026_12_24.md`) in the same commit that marks D-020 superseded. The title, the quote, the plain words and the reason are D-020's own for this part, at D-020's home, and the date and the ratifier ("not stated") are D-020's own values. The entry itself carries no separate ratification event (#14): the user ruled that D-020's other part is superseded, and the entry text was written afterwards. Cross-ref D-020 (the entry this part was kept from).
 
