@@ -9,6 +9,14 @@ artifacts, with CLAUDE.md pointing at them.
 
 **This IS the hard regression stop** (since R10-b, 2026-07-06; CLAUDE.md gate block (A)).
 
+**★ RE-BASELINED 2026-12-24 (the Neapolitan and Italian-sixth labels, fix plan run 11, user-ratified 2026-12-24
+19:51).** This is the re-baseline of the label-reading robust-stop reference (variant-b union-of-boundaries; root
+governs, RN and key home/local tracked). The grader reads the joint writer's `N`, `It` and `It/ii` as the Neapolitan
+and augmented-sixth classes. The analysis is unchanged: every `.ours.json` hash is unchanged. Inference is
+preset-independent, so one value per column: **root 86.61 %, RN 72.52 %, key vs HOME 56.44 %, key vs LOCAL
+82.56 %**; the class-(b) root-disagree duration is **1,007,640 ticks per preset**; 316 of 352 scores graded. The
+outgoing label-reading reference is preserved byte for byte in `snapshot_2026-12-24_pre_run11_grader/` (O-12).
+
 **★ RE-BASELINED 2026-12-22 (the label-reading fixes, fix plan run 7, user-ratified 2026-12-22 17:28).** This is
 the label-reading re-baseline (fix plan runs 6 and 7) of the When in Rome alignment robust-stop reference (variant-b
 union-of-boundaries; root governs, RN and key home/local tracked). The parser reads the When in Rome Neapolitan
@@ -65,6 +73,7 @@ DCML **home/global** key (`key_agree_pct`, as before) and vs the DCML **local** 
 | `snapshot_2026-07-12_pre_oi142_oi143/` | **O-12 snapshot** — the outgoing R10-b reference byte-for-byte, before the OI-142/OI-143 re-baseline. |
 | `snapshot_2026-12-22_pre_oi390_wir_alignment/` | **O-12 snapshot** — the outgoing OI-178 joint-estimator adoption reference byte-for-byte, before the When in Rome alignment re-baseline (OI-390). |
 | `snapshot_2026-12-22_pre_run7_label_reading/` | **O-12 snapshot** — the outgoing When in Rome alignment reference byte-for-byte, before the label-reading re-baseline (fix plan run 7). |
+| `snapshot_2026-12-24_pre_run11_grader/` | **O-12 snapshot** — the outgoing label-reading reference byte-for-byte, before the Neapolitan and Italian-sixth re-baseline (fix plan run 11). |
 
 The finer per-**cell** enumerations are **regenerable scratch** (the committed instrument is their
 pin) — regenerate with `python tools/a8_rebaseline_measure.py --out-dir <dir>`.

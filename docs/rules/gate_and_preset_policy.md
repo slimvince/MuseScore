@@ -48,7 +48,15 @@ absent from precisely the invocation that most needs it. **Reversal is one defau
 `EXPECT_ARM_DEFAULT` to `"any"` and the field is inert again. This is a change to a PINNED instrument
 and is recorded here because this block is what pins it (#7).
 
-**★ Ratified baselines — RE-BASELINED AT THE LABEL-READING FIXES, 2026-12-22 (user-ratified 2026-12-22 17:28,
+**★ Ratified baselines — RE-BASELINED AT THE NEAPOLITAN AND ITALIAN-SIXTH LABELS, 2026-12-24 (user-ratified 2026-12-24
+19:51, the rulings log; judged by this block's protocol; measurement `records/cc/reports/run10/held/G-1.md`,
+commits `records/cc/reports/cc_report_fix_plan_run11_2026_12_24.md`).** The grader reads the joint writer's `N`, `It`
+and `It/ii` as the Neapolitan and augmented-sixth classes; the analysis is unchanged. One value per column, all three presets: **root-agree 86.61 %, RN-agree
+72.52 %, key-agree vs HOME/global 56.44 %, key-agree vs LOCAL 82.56 %** (variant b, 316/352 coverage); **the
+hard-stop class-(b) root-disagree duration is 1,007,640 ticks per preset** (scored duration 8,078,400). Outgoing
+reference: `tools/robust_stop/snapshot_2026-12-24_pre_run11_grader/`.
+
+**Superseded 2026-12-24 — the baselines RE-BASELINED AT THE LABEL-READING FIXES, 2026-12-22 (user-ratified 2026-12-22 17:28,
 the rulings log; judged by this block's protocol; measurement `records/cc/reports/cc_report_fix_plan_run6_2026_12_22.md`,
 commits `records/cc/reports/cc_report_fix_plan_run7_2026_12_22.md`).** The parser reads the When in Rome Neapolitan
 and roots applied chains through the whole chain, and the comparison treats notation the standards make equivalent
@@ -361,7 +369,15 @@ more easily violated prohibition (#12).
 **primary reported metric AND the Stage-5 fitting-objective basis** is the robust unit above: root
 governs, RN + key(home,local) tracked beside.
 
-**★ Ratified baselines — RE-BASELINED AT THE LABEL-READING FIXES, 2026-12-22 (user-ratified 2026-12-22 17:28,
+**★ Ratified baselines — RE-BASELINED AT THE NEAPOLITAN AND ITALIAN-SIXTH LABELS, 2026-12-24 (user-ratified 2026-12-24
+19:51, the rulings log; judged by this block's protocol; measurement `records/cc/reports/run10/held/G-1.md`,
+commits `records/cc/reports/cc_report_fix_plan_run11_2026_12_24.md`).** The grader reads the joint writer's `N`, `It`
+and `It/ii` as the Neapolitan and augmented-sixth classes; the analysis is unchanged. One value per column, all three presets: **root-agree 86.61 %, RN-agree
+72.52 %, key-agree vs HOME/global 56.44 %, key-agree vs LOCAL 82.56 %** (variant b, 316/352 coverage); **the
+hard-stop class-(b) root-disagree duration is 1,007,640 ticks per preset** (scored duration 8,078,400). Outgoing
+reference: `tools/robust_stop/snapshot_2026-12-24_pre_run11_grader/`.
+
+**Superseded 2026-12-24 — the baselines RE-BASELINED AT THE LABEL-READING FIXES, 2026-12-22 (user-ratified 2026-12-22 17:28,
 the rulings log; judged by this block's protocol; measurement `records/cc/reports/cc_report_fix_plan_run6_2026_12_22.md`,
 commits `records/cc/reports/cc_report_fix_plan_run7_2026_12_22.md`).** The parser reads the When in Rome Neapolitan
 and roots applied chains through the whole chain, and the comparison treats notation the standards make equivalent
