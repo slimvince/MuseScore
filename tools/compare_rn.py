@@ -153,7 +153,9 @@ def split_rn(rn: str) -> Optional[tuple[str, str, str]]:
     # Augmented-sixth Italian token ("It6", "It", "It6/ii") begins with the
     # letter 'I' that the degree regex would otherwise mis-read as a major
     # tonic.  Route it to the unparseable -> root-only fallback, matching how
-    # Ger / Fr / N (which the degree regex already rejects) are handled.  We do
+    # Ger / Fr / N (which the degree regex already rejects) are handled
+    # (classify_pair rewrites N as bII first: _neapolitan_as_degree; it compares
+    # two augmented sixths by _augmented_sixth).  We do
     # NOT invent a root mapping; the DCML-side root_pc is owned by dcml_parser.
     # (Stage 2.2-ii F-2; dossier §4.)
     if _IT6_RE.match(rn):
@@ -230,6 +232,54 @@ def _comparable_notation(rn_norm: str) -> str:
     s = _FIGURE_42_RE.sub('2', s)
     s = _FIGURE_9_RE.sub('7', s)
     return s
+
+
+# ── The Neapolitan, `N` (run 10 of the fix plan, piece G; OI-438) ──
+# The joint writer (jointRenderRn) and RomanText write the Neapolitan `N`; the DCML tables write the
+# same chord as a numeral, `bII` / `bII6`.  It is the major triad on the lowered second degree
+# (M-S24 (a) 4), so classify_pair compares it as `bII` with its figure.  The bare `N` is the
+# RomanText shorthand of `N6` (music21 9.9.1, the reader the When in Rome guide names, gives `N` and
+# `N6` the same notes, F A-flat D-flat in C — checked), so it reads `bII6`.  The joint writer has no
+# bass for this class (jointprimitives: it carries no chord factors), so its `N` says nothing more.
+# split_rn and extract_quality keep giving None and '?' for the text `N…` itself: tools/
+# joint_estimator/normalize.py routes the token on that None.  The token's pattern is dcml_parser's.
+
+def _neapolitan_as_degree(rn_norm: str) -> str:
+    """A normalised label with the Neapolitan `N…` written as `bII…` (see above); any other label
+    unchanged."""
+    if not dcml._NEAPOLITAN_TOKEN.match(rn_norm):
+        return rn_norm
+    rest = rn_norm[1:]
+    return 'bII' + ('6' if not rest or rest.startswith('/') else '') + rest
+
+
+# ── The augmented sixths, `It`, `Ger`, `Fr` (run 10 of the fix plan, piece G; OI-438) ──
+# The joint writer writes `It` and `It/ii`; the DCML tables and RomanText write `It6`, `It6/ii`,
+# `Ger6`, `Fr43`.  They have no degree (M-S24 (a)), so split_rn gives None for them; two of them are one
+# label where the kind, the figure and the applied target are the same.  A bare token and its usual
+# figure are one spelling: `It` is `It6`, `Ger` is `Ger6` and `Ger65`, `Fr` is `Fr6` and `Fr43` (the DCML
+# tables give each group one `figbass`; music21 9.9.1 gives each group the same notes — checked).
+# The three kinds are three qualities (M-S24 (a) 4), so `It` is not `Ger6`, although the joint writer's
+# `It` stands for the whole family (its vocabulary holds only the Italian content).
+#
+# The root test comes first, as for every label, and it limits this against the DCML tables: DCML roots
+# `It` and `Ger` as vii/V and `Fr` as V/V, while the joint writer, like dcml_parser's reading of
+# RomanText `It6`, roots `It` on the tonic of its key.  So an `It` of ours against a DCML `It6` in one
+# key is `root_err`, whatever the labels say.  Leaving the augmented sixths out of the root share
+# (M-S25 (c)) is a counting change of the second re-baseline and is not made here.
+_AUGMENTED_SIXTH_RE = re.compile(r'^(It|Ger|Fr)(\d*)(?:/(.+))?$')
+_AUGMENTED_SIXTH_FIGURE = {('It', ''): '6', ('Ger', ''): '65', ('Ger', '6'): '65',
+                           ('Fr', ''): '43', ('Fr', '6'): '43'}
+
+
+def _augmented_sixth(rn_norm: str) -> Optional[tuple[str, str, str]]:
+    """(kind, figure, applied target) of a normalised augmented-sixth label, the bare token and the
+    short figure read as the usual figure (see above); None for any other label."""
+    m = _AUGMENTED_SIXTH_RE.match(_comparable_notation(rn_norm))
+    if not m:
+        return None
+    kind, figure = m.group(1), m.group(2)
+    return kind, _AUGMENTED_SIXTH_FIGURE.get((kind, figure), figure), m.group(3) or ''
 
 
 def _quality_suffix(suffix: str) -> str:
@@ -593,8 +643,8 @@ class RnPair:
     beat:         float
     ours_rn_raw:  str
     dcml_rn_raw:  str
-    ours_rn:      str          # normalised
-    dcml_rn:      str          # normalised
+    ours_rn:      str          # normalised; the Neapolitan `N…` as `bII…`
+    dcml_rn:      str          # normalised; the Neapolitan `N…` as `bII…`
     ours_root_pc: int
     dcml_root_pc: Optional[int]
     category:     str          # one of RN_CATEGORIES
@@ -612,18 +662,22 @@ def classify_pair(ours_region, dcml_region) -> Optional[RnPair]:
     ours_raw = ours_region.roman_numeral or ""
     dcml_raw = dcml_region.chord_symbol or ""
 
-    ours_norm = normalise_rn(ours_raw)
-    dcml_norm = normalise_rn(dcml_raw)
+    ours_norm = _neapolitan_as_degree(normalise_rn(ours_raw))
+    dcml_norm = _neapolitan_as_degree(normalise_rn(dcml_raw))
 
     ours_parts = split_rn(ours_norm)
     dcml_parts = split_rn(dcml_norm)
 
-    # If either side is unparseable, fall back to root-only classification.
+    # If either side has no degree, fall back to root-only classification, except that two
+    # augmented sixths with one label are compared (_augmented_sixth).
     if ours_parts is None or dcml_parts is None:
         if cmp.roots_agree(ours_region.root_pc, dcml_region.root_pc):   # OI-52
-            # Root agrees, but we can't compare RN strings — treat as partial
+            # Root agrees.  Two augmented sixths of one kind, figure and target are the same
+            # label; otherwise we can't compare RN strings — treat as partial
             # (unknown extension/quality difference) so we don't claim exact.
-            cat = "partial"
+            ours_a6 = _augmented_sixth(ours_norm)
+            cat = ("exact" if ours_a6 is not None and ours_a6 == _augmented_sixth(dcml_norm)
+                   else "partial")
         else:
             cat = "root_err"
         return RnPair(
