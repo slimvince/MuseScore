@@ -149,7 +149,8 @@ double committedContentScore(const joint::SegmentSlice* slice)
 // notes and its committed content scores would diverge from the funnel's — hence the shared helper (#6).
 joint::NotationRecordResult produceFunnelRecord(MasterScore* score)
 {
-    return joint::produceNotationRecord(score, "noteseam", mu::notation::chordTrackExcludeStaves(score));
+    return joint::produceNotationRecord(score, "noteseam", joint::AnalysisSpan::wholeScore(),
+                                        mu::notation::chordTrackExcludeStaves(score));
 }
 
 } // namespace
@@ -381,7 +382,7 @@ TEST_F(NotationNoteSeamRecordArm, EdgesYieldNothingNoPartial)
     //     unextractable score (a null score); the record-arm branch consumes that as return-empty
     //     (no partial, no legacy fallback — the record IS the surface, A2/#13). The note seam's own
     //     null-score guard also returns empty, so a produce failure never yields partial output.
-    EXPECT_FALSE(joint::produceNotationRecord(nullptr, "noteseam").ok);
+    EXPECT_FALSE(joint::produceNotationRecord(nullptr, "noteseam", joint::AnalysisSpan::wholeScore()).ok);
     const mu::notation::NoteHarmonicContext nullCtx =
         mu::notation::analyzeHarmonicContextAtTick(nullptr, Fraction(0, 1), 0, {});
     EXPECT_TRUE(nullCtx.chordResults.empty());

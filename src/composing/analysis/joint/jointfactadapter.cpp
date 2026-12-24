@@ -320,6 +320,21 @@ int melodic(const std::vector<std::tuple<int, int, int> >& pn, size_t i, int dir
 }
 } // namespace
 
+Piece subPieceOfEvents(const Piece& whole, int eventLo, int eventHi)
+{
+    Piece sp;
+    sp.stem = whole.stem;
+    sp.nQuarter = whole.nQuarter;
+    for (int e = eventLo; e < eventHi; ++e) {
+        sp.events.push_back(whole.events[static_cast<size_t>(e)]);
+        for (int idx : whole.notesByEvent[static_cast<size_t>(e)]) {
+            sp.notes.push_back(whole.notes[static_cast<size_t>(idx)]);
+        }
+    }
+    sp.prepare();
+    return sp;
+}
+
 AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem,
                                const std::set<size_t>& excludeStaves)
 {

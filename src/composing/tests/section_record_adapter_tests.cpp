@@ -121,7 +121,7 @@ const SharedPbChorale& sharedPbChorale()
         MasterScore* sc = ScoreRW::readScore(u"data/pb_chorale.mscx");
         s.score = sc;
         if (sc) {
-            s.rec = joint::produceNotationRecord(sc, "pb_chorale");
+            s.rec = joint::produceNotationRecord(sc, "pb_chorale", joint::AnalysisSpan::wholeScore());
         }
         return s;
     }();

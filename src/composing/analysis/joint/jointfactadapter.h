@@ -82,6 +82,36 @@ struct AdapterFacts {
     std::string declaredMode;             ///< "major" | "minor" | "" (read_xml_header declared_mode).
 };
 
+/// What an analysis request asks for: the WHOLE SCORE, asked for by name, or the ticks [startTick, endTick).
+/// Every request states it: there is no default constructor, so neither an omitted argument nor `{}` can
+/// stand for "the whole score" (D-030, D-031: a request is bounded; the whole score is its degenerate case).
+class AnalysisSpan
+{
+public:
+    static AnalysisSpan wholeScore() { return AnalysisSpan(true, 0, 0); }
+    static AnalysisSpan ticks(int startTick, int endTick) { return AnalysisSpan(false, startTick, endTick); }
+
+    bool isWholeScore() const { return m_wholeScore; }
+    int startTick() const { return m_startTick; }   ///< meaningful iff !isWholeScore()
+    int endTick() const { return m_endTick; }       ///< exclusive; meaningful iff !isWholeScore()
+
+private:
+    AnalysisSpan(bool wholeScore, int startTick, int endTick)
+        : m_wholeScore(wholeScore), m_startTick(startTick), m_endTick(endTick) {}
+
+    bool m_wholeScore;
+    int m_startTick;
+    int m_endTick;
+};
+
+/// The sub-Piece of the events [eventLo, eventHi) of a prepared `whole` (probe_decoder.sub_piece's
+/// construction, the one the bounded-span study measured): those events by index, the notes whose onset
+/// falls in them (notesByEvent, which already leaves out the measure-0 notes), every tick, measure number
+/// and per-note covariate kept (ap/dp, computed on the whole part, ride along), then prepare(). At the
+/// span's edges the prepared facts differ from the whole Piece's as the block comment of
+/// tools/batch_analyze.cpp's --span-study lists.
+Piece subPieceOfEvents(const Piece& whole, int eventLo, int eventHi);
+
 /// Build the joint decoder's inputs for one score from the published note-model surface + the score's
 /// structural facts. `stem` labels the returned Piece. Never re-walks the note DOM (OI-180).
 ///

@@ -53,7 +53,7 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
         return res;
     }
 
-    // Whole-score decode, ONCE (§5 total order, seg_cap 4); then the record assembly, which attaches the
+    // ONE decode of `piece` (§5 total order, seg_cap 4); then the record assembly, which attaches the
     // §3.3 posterior slice (it re-scores the committed spans; it does NOT re-decode). Deterministic.
     const DecodeResult r = decodePiece(piece, adapter, vocab, cache, 4, sigFifths, declaredMode);
     res.record = assembleNotationRecord(piece, r, sigFifths, declaredMode, adapter, vocab, cache);
@@ -63,6 +63,22 @@ NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int
 
 namespace {
 std::atomic<std::uint64_t> s_produceCount { 0 };
+std::atomic<std::uint64_t> s_spanProduceCount { 0 };
+
+// The events of `p` that overlap [startTick, endTick), as the half-open index range [lo, hi); lo == hi when
+// there is none. The events are disjoint and in ascending order, so the overlapping ones are consecutive.
+void eventsOverlapping(const Piece& p, int startTick, int endTick, int& lo, int& hi)
+{
+    const int n = static_cast<int>(p.events.size());
+    lo = 0;
+    while (lo < n && p.events[static_cast<size_t>(lo)].end <= startTick) {
+        ++lo;
+    }
+    hi = lo;
+    while (hi < n && p.events[static_cast<size_t>(hi)].start < endTick) {
+        ++hi;
+    }
+}
 }
 
 std::uint64_t notationRecordProduceCount()
@@ -70,17 +86,34 @@ std::uint64_t notationRecordProduceCount()
     return s_produceCount.load(std::memory_order_relaxed);
 }
 
-NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
-                                           const std::set<size_t>& excludeStaves)
+std::uint64_t notationRecordSpanProduceCount()
 {
-    s_produceCount.fetch_add(1, std::memory_order_relaxed);
+    return s_spanProduceCount.load(std::memory_order_relaxed);
+}
+
+NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
+                                           const AnalysisSpan& span, const std::set<size_t>& excludeStaves)
+{
+    (span.isWholeScore() ? s_produceCount : s_spanProduceCount).fetch_add(1, std::memory_order_relaxed);
     NotationRecordResult res;
+    if (!span.isWholeScore() && span.startTick() >= span.endTick()) {
+        res.error = "empty span: [" + std::to_string(span.startTick()) + ", " + std::to_string(span.endTick()) + ")";
+        return res;
+    }
     const AdapterFacts fx = buildAdapterFacts(score, stem, excludeStaves);
     if (!fx.ok) {
         // The adapter could not extract the score (e.g. a null score): an unambiguous FAILURE, never a
         // partial record, never a silent fallback to anything (#13). The caller branches on `ok`.
         res.error = "adapter extraction failed: " + fx.error;
         return res;
+    }
+    if (!span.isWholeScore()) {
+        int lo = 0;
+        int hi = 0;
+        eventsOverlapping(fx.piece, span.startTick(), span.endTick(), lo, hi);
+        if (lo > 0 || hi < static_cast<int>(fx.piece.events.size())) {
+            return produceNotationRecord(subPieceOfEvents(fx.piece, lo, hi), fx.sigFifths, fx.declaredMode);
+        }
     }
     return produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode);
 }

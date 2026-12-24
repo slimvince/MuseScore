@@ -1419,7 +1419,7 @@ bool populateChordTrack(
         // legacy analyzeHarmonicRhythm arm below excludes — so re-imploding a populated chord track
         // never feeds the previous run's own notes back into the analysis (arm-for-arm input parity).
         const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
-                                                                               excludeStaves);
+            mu::composing::analysis::joint::AnalysisSpan::wholeScore(), excludeStaves);
         if (!rec.ok) {
             return false;
         }

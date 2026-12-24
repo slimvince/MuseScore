@@ -213,7 +213,8 @@ TEST(JointProducerTests, ScoreWrapperEqualsFactsPlusCore)
     const joint::AdapterFacts fx = joint::buildAdapterFacts(sc, "pb_chorale");
     ASSERT_TRUE(fx.ok) << fx.error;
 
-    const joint::NotationRecordResult res = joint::produceNotationRecord(sc, "pb_chorale");
+    const joint::NotationRecordResult res
+        = joint::produceNotationRecord(sc, "pb_chorale", joint::AnalysisSpan::wholeScore());
     ASSERT_TRUE(res.ok) << res.error;
     // a well-formed record: the analyzed span is set and the D1 provenance block is present.
     EXPECT_EQ(res.record.provenance.tableArtifacts.size(), joint::embedded::kTableArtifacts.size());
@@ -271,9 +272,10 @@ TEST(JointProducerTests, ExcludeStavesScopesTheFactSurfaceAndDecode)
     MasterScore* sc = ScoreRW::readScore(u"data/pb_chorale.mscx");
     ASSERT_TRUE(sc) << "failed to read pb_chorale.mscx";
 
-    const joint::NotationRecordResult recFull = joint::produceNotationRecord(sc, "pb_chorale", {});
-    const joint::NotationRecordResult recDflt = joint::produceNotationRecord(sc, "pb_chorale");
-    const joint::NotationRecordResult recExcl = joint::produceNotationRecord(sc, "pb_chorale", { size_t(3) });
+    const joint::AnalysisSpan whole = joint::AnalysisSpan::wholeScore();
+    const joint::NotationRecordResult recFull = joint::produceNotationRecord(sc, "pb_chorale", whole, {});
+    const joint::NotationRecordResult recDflt = joint::produceNotationRecord(sc, "pb_chorale", whole);
+    const joint::NotationRecordResult recExcl = joint::produceNotationRecord(sc, "pb_chorale", whole, { size_t(3) });
     ASSERT_TRUE(recFull.ok) << recFull.error;
     ASSERT_TRUE(recDflt.ok) << recDflt.error;
     ASSERT_TRUE(recExcl.ok) << recExcl.error;
@@ -297,7 +299,8 @@ TEST(JointProducerTests, ExcludeStavesScopesTheFactSurfaceAndDecode)
 // ── (c) the adapter-failure path: an unambiguous failure, no partial record (#13) ─────────────────────
 TEST(JointProducerTests, FailurePathOnNullScore)
 {
-    const joint::NotationRecordResult res = joint::produceNotationRecord(nullptr, "none");
+    const joint::NotationRecordResult res
+        = joint::produceNotationRecord(nullptr, "none", joint::AnalysisSpan::wholeScore());
     EXPECT_FALSE(res.ok);
     EXPECT_FALSE(res.error.empty());
     EXPECT_TRUE(res.record.segments.empty());   // no partial record

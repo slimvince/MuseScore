@@ -67,6 +67,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/joint_producer_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_record_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_slice_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/joint_span_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_spelling_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_tables_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/jointkeydecision_tests.cpp

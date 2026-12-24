@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include "jointfactadapter.h"      // AnalysisSpan (what a request asks for)
 #include "jointnotationrecord.h"   // NotationRecord / RecordSegment / SegmentSlice / Piece
 #include <cstdint>
 
@@ -61,23 +62,39 @@ struct NotationRecordResult {
     NotationRecord record;      ///< valid iff ok
 };
 
-/// How many times the score overload of produceNotationRecord below has run in this process: a test-visible count
-/// of whole-score produces (the fix plan's run 1, OI-386 and OI-387). Monotonic; never reset; no effect on a result.
+/// How many WHOLE-SCORE requests the score overload of produceNotationRecord below has received in this process
+/// (span AnalysisSpan::wholeScore(); a tick-range request is not counted here, whatever it covers): a test-visible
+/// count (the fix plan's run 1, OI-386 and OI-387). Monotonic; never reset; no effect on a result.
 std::uint64_t notationRecordProduceCount();
+
+/// The same count for the TICK-RANGE requests (span AnalysisSpan::ticks(...)). A request is counted in exactly one
+/// of the two, also when it fails.
+std::uint64_t notationRecordSpanProduceCount();
 
 /// The seams' one-call PRODUCER: score in -> record out. buildAdapterFacts (the L1 published-fact
 /// surface) -> the compiled-in EMBEDDED tables/adapter + the SELECTED weight vector (ratified Decision
 /// D1) -> decodePiece (§5 total order, seg_cap 4) -> computePosteriorSlice (inside assembleNotationRecord)
-/// -> the §3.1–§3.4 record. WHOLE-SCORE decode, ONCE; deterministic (§5); NO caching in this increment
-/// (a cache is a later, measured concern — #17's funnel, not built speculatively). Returns an
+/// -> the §3.1–§3.4 record. ONE decode of the span asked for; deterministic (§5); NO caching in this
+/// increment (a cache is a later, measured concern — #17's funnel, not built speculatively). Returns an
 /// unambiguous FAILURE when the adapter cannot extract the score (never a partial record).
+///
+/// `span` is what the request asks for, and every caller states it (AnalysisSpan has no default):
+///   * AnalysisSpan::wholeScore() decodes the whole score's facts.
+///   * AnalysisSpan::ticks(start, end) decodes only the events that overlap [start, end): the whole score's
+///     facts are read, then cut to those events (subPieceOfEvents), with the whole piece's `sigFifths` and
+///     `declaredMode`. An event (a stretch between two consecutive note onsets or releases) is never split, so
+///     when an edge falls inside one, the record reaches to that event's own edge; `spanStartTick` and
+///     `spanEndTick` say what was decoded, and the record's event indices (EventBassFact::eventIndex) count
+///     the decoded events, not the score's. A range that overlaps every event decodes the whole score's facts
+///     as they are. A range with no event in it (only rests) gives an ok record with no segment; an empty or
+///     inverted range (start >= end) is a FAILURE.
 ///
 /// `excludeStaves` (OI-204) is forwarded to buildAdapterFacts as INPUT-SCOPING: the named staves'
 /// notes never enter the decode's fact surface. Each notation seam passes the SAME chord-track exclude
 /// set its legacy arm passes (arm-for-arm input parity), so a populated chord track's own notes are
 /// never re-analyzed. The EMPTY set (the default; the batch/corpus path) skips nothing -> byte-identical.
 NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
-                                           const std::set<size_t>& excludeStaves = {});
+                                           const AnalysisSpan& span, const std::set<size_t>& excludeStaves = {});
 
 /// The facts->record CORE of the producer (the above minus buildAdapterFacts): a prepared decode Piece
 /// + its prior inputs (`sigFifths`/`declaredMode`) -> the record. Loads the embedded production

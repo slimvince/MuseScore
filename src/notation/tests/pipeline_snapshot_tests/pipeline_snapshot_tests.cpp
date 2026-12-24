@@ -181,6 +181,7 @@ using mu::composing::analysis::ChordQuality;
 using mu::composing::analysis::AnalyzedRegion;
 using mu::composing::analysis::AnalyzedSection;
 using mu::composing::analysis::KeySigMode;
+using mu::composing::analysis::joint::AnalysisSpan;
 using mu::composing::analysis::joint::produceNotationRecord;
 using mu::composing::analysis::joint::spanViewSegments;
 using mu::composing::analysis::joint::RecordSegment;
@@ -1073,7 +1074,7 @@ TEST(SeamsGapMeasurement, DISABLED_EmitArtifact)
         // record arm — the §3.3 key-axis content-score gap per committed segment, over the same window.
         QJsonArray recordArr;
         QString recordError;
-        const auto res = produceNotationRecord(score, std::string(entry.id));
+        const auto res = produceNotationRecord(score, std::string(entry.id), AnalysisSpan::wholeScore());
         if (res.ok) {
             const std::vector<int> idx = spanViewSegments(res.record, 0, endTick.ticks());
             for (int i : idx) {
@@ -1171,7 +1172,8 @@ TEST(SectionRecordAdapterAnnotation, RecordArmEmitsRecordDerivedStrings)
         ASSERT_TRUE(score) << "load failed: " << entry.id;
 
         const Fraction endTick = endTickForMeasureCap(score, kMaxAnalysisMeasures);
-        const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(entry.id));
+        const auto rec = mu::composing::analysis::joint::produceNotationRecord(
+            score, std::string(entry.id), AnalysisSpan::wholeScore());
         if (!rec.ok) {
             delete score;
             continue;
@@ -1324,7 +1326,7 @@ TEST(ImplodeRecordArm, RecordArmEmitsRecordDerivedChordTrack)
         ASSERT_TRUE(score) << "load failed: " << entry.id;
 
         const Fraction endTick = endTickForMeasureCap(score, kMaxAnalysisMeasures);
-        const auto rec = produceNotationRecord(score, std::string(entry.id));
+        const auto rec = produceNotationRecord(score, std::string(entry.id), AnalysisSpan::wholeScore());
         if (!rec.ok || score->nstaves() == 0) {
             delete score;
             continue;
@@ -1758,7 +1760,7 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
         std::vector<double> produceMs;
         for (int run = 0; run < kPerfRuns; ++run) {
             const auto t0 = std::chrono::steady_clock::now();
-            const auto rec = produceNotationRecord(score, std::string(ps.id), exclude);
+            const auto rec = produceNotationRecord(score, std::string(ps.id), AnalysisSpan::wholeScore(), exclude);
             const auto t1 = std::chrono::steady_clock::now();
             ASSERT_TRUE(rec.ok) << "produceNotationRecord failed for " << ps.id;
             produceMs.push_back(std::chrono::duration<double, std::milli>(t1 - t0).count());
@@ -1782,7 +1784,7 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
             funnelRuns.push_back(statsOf(funnel));
         }
         for (int run = 0; run < kPerfRuns; ++run) {
-            const auto rec = produceNotationRecord(score, std::string(ps.id), exclude);
+            const auto rec = produceNotationRecord(score, std::string(ps.id), AnalysisSpan::wholeScore(), exclude);
             ASSERT_TRUE(rec.ok);
             std::vector<double> memo;
             memo.reserve(ticks.size());

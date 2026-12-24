@@ -699,7 +699,8 @@ std::shared_ptr<const mu::composing::analysis::joint::NotationRecord> noteSeamRe
     namespace joint = mu::composing::analysis::joint;
 
     auto produceFresh = [&]() -> std::shared_ptr<const joint::NotationRecord> {
-        joint::NotationRecordResult res = joint::produceNotationRecord(score, std::string(), excludeStaves);
+        joint::NotationRecordResult res = joint::produceNotationRecord(score, std::string(),
+            joint::AnalysisSpan::wholeScore(), excludeStaves);
         if (!res.ok) {
             return nullptr;
         }
@@ -1636,7 +1637,7 @@ void addHarmonicAnnotationsToSelection(mu::engraving::Score* score,
         // OI-204: the record's decode excludes the same chord-track staves the legacy
         // analyzeHarmonicRhythm arm below excludes from analysis input (arm-for-arm input parity).
         const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
-                                                                               excludeStaves);
+            mu::composing::analysis::joint::AnalysisSpan::wholeScore(), excludeStaves);
         if (!rec.ok) {
             return;
         }

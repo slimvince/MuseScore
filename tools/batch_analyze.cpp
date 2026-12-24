@@ -4210,7 +4210,7 @@ static std::string runJointProbe(
     // established, so this order keeps the menu the joint arm's own.
     std::optional<joint::NotationRecordResult> jointRecord;
     if (emitJointKeyMenu) {
-        jointRecord = joint::produceNotationRecord(score, stem);
+        jointRecord = joint::produceNotationRecord(score, stem, joint::AnalysisSpan::wholeScore());
     }
 
     // ── L1 + L2 for the decoder (the pure re-decode substrate; same as fullspine) ──
@@ -5483,13 +5483,13 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
 // other output option beside it is refused, and it returns before every other path. It reads no preset
 // value (D-003) and changes nothing in src/: every call it makes is one the joint producer makes.
 //
-// THE SPANS. The fact adapter's Piece is built ONCE per score. Each span is a sub-Piece cut from it as
-// probe_decoder.sub_piece cuts one (the construction OI-206's window study, gen_window_study.py, used as
-// the honest bounded context): the span's events by index, the notes whose onset falls in those events
-// (notesByEvent, which already leaves out the measure-0 notes), every tick, measure number and per-note
-// covariate kept (the adapter's ap/dp, computed on the whole part, ride along), then prepare(). What that
-// changes at a span's edges is what prepare() and the factors read (jointdecoder.cpp): a note sounding
-// into the span from before it is absent from the overlap and from the four-beat approach window; the
+// THE SPANS. The fact adapter's Piece is built ONCE per score. Each span is a sub-Piece cut from it by
+// joint::subPieceOfEvents, the producer's own construction, as probe_decoder.sub_piece cuts one (the
+// construction OI-206's window study, gen_window_study.py, used as the honest bounded context): the span's
+// events by index, the notes whose onset falls in those events (notesByEvent, which already leaves out the
+// measure-0 notes), every tick, measure number and per-note covariate kept (the adapter's ap/dp, computed
+// on the whole part, ride along), then prepare(). What that changes at a span's edges is what prepare()
+// and the factors read (jointdecoder.cpp): a note sounding into the span from before it is absent from the overlap and from the four-beat approach window; the
 // first event carries no cadence factor; the fermata context loses a fermata note ending at the first
 // event's start or beginning at the last event's end; the last event has no next event for the
 // displaced-fermata look; the initial-state prior applies at the span's start. Every span is decoded with
@@ -5724,22 +5724,6 @@ void spanStudyGrowthRange(const ssj::Piece& p, const SpanStudyMeasures& ms, int 
     spanStudyEventRange(p, std::max(mLo, ms.mMin), std::min(mHi, ms.mMax), rLo, rHi);
     e0 = (mLo < ms.mMin) ? 0 : rLo;
     e1 = (mHi >= ms.mMax) ? n : rHi;
-}
-
-// The sub-Piece of the events [e0, e1) — probe_decoder.sub_piece's construction (see the block comment).
-ssj::Piece spanStudySubPiece(const ssj::Piece& whole, int e0, int e1)
-{
-    ssj::Piece sp;
-    sp.stem = whole.stem;
-    sp.nQuarter = whole.nQuarter;
-    for (int e = e0; e < e1; ++e) {
-        sp.events.push_back(whole.events[static_cast<size_t>(e)]);
-        for (int idx : whole.notesByEvent[static_cast<size_t>(e)]) {
-            sp.notes.push_back(whole.notes[static_cast<size_t>(idx)]);
-        }
-    }
-    sp.prepare();
-    return sp;
 }
 
 double spanStudyMsSince(const std::chrono::steady_clock::time_point& t0)
@@ -6129,7 +6113,7 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
                     referenceBySelection = true;
                 } else {
                     const auto ts = std::chrono::steady_clock::now();
-                    sub = spanStudySubPiece(whole, e0, e1);
+                    sub = ssj::subPieceOfEvents(whole, e0, e1);
                     sliceMs = spanStudyMsSince(ts);
                     piece = &sub;
                     local = spanStudyDecode(sub, fx.sigFifths, fx.declaredMode);
@@ -6263,7 +6247,7 @@ int spanStudyFixedWindow(SpanStudyOut& out, const ssj::AdapterFacts& fx, const S
         if (lo == 0 && hi == nEv) {
             d = spanStudyDecode(whole, fx.sigFifths, fx.declaredMode);
         } else {
-            const ssj::Piece sub = spanStudySubPiece(whole, lo, hi);
+            const ssj::Piece sub = ssj::subPieceOfEvents(whole, lo, hi);
             d = spanStudyDecode(sub, fx.sigFifths, fx.declaredMode);
         }
         if (!d.ok) {
@@ -6356,7 +6340,7 @@ int spanStudyFacts(SpanStudyOut& out, const ssj::AdapterFacts& fx, const SpanStu
                 }
                 const bool isWhole = (e0 == 0 && e1 == nEv);
                 const std::string events = isWhole ? spanStudyFactsJson(whole, 0)
-                                                   : spanStudyFactsJson(spanStudySubPiece(whole, e0, e1), e0);
+                                                   : spanStudyFactsJson(ssj::subPieceOfEvents(whole, e0, e1), e0);
                 spanStudyWrite(out, "{\"type\":\"facts\",\"scope\":\"span\",\"index\":" + std::to_string(si)
                                + ",\"step\":" + std::to_string(n) + ",\"k\":" + std::to_string(k) + ",\"eventLo\":"
                                + std::to_string(e0) + ",\"eventHi\":" + std::to_string(e1) + ",\"whole\":"
