@@ -4794,3 +4794,27 @@ reader), relayed in the project chat at 17:46 with the same question numbers and
    the candidate songs with two analyses each (OI-441), candidates only.
 
 **Algorithm:** none ruled.
+
+## 2026-12-24, 09:28: the surface after run 9 (project chat)
+
+**The question.** `records/cowork/fix_plan/surface_run9_rulings_2026_12_24.md` (three fresh readers, then a corrections
+reader), relayed in the project chat at 09:15 with the same question numbers and letters.
+
+**The user's words:** 09:28 *"agree on all as recommended"*.
+
+**Ruled.**
+1. **Q1 (a):** run 10 grades every alternative of the bounded span's four settings (the stop test, the growth step, an
+   empty step, the safety limit) against the human analyses and the whole-score reading, and builds the bounded span
+   with the settings adjustable (D-035). Nothing a user would notice is committed until the user chooses the settings
+   from those figures; a short run then commits the choice (OI-210, OI-212, OI-442).
+2. **Q2 (a):** D-020's "no cache of its own" part is marked superseded by the ruling of 2026-12-21 11:45 (the record
+   cache), as D-011's no-caching half was; the decisions register only.
+3. **Q3 (a):** the code run 7 changed behind ten developer-only diagnostic flags (B2, most of B5) gets a
+   before-and-after check on the 20 chorales, old build against current (OI-432).
+4. **Q4, no objection (Part B):** the D-011 register change lands with `retired_subject_moves.json` regenerated; D-030's
+   stale note removed; ARCHITECTURE.md's D-011 paragraph reworded as the surface quotes (the whole score is still
+   decoded until the build lands); the DCML grader reads `It`, `It/ii` and `N` and its key column is established
+   (OI-438); run 9's register lines and OI-442.
+
+**Algorithm:** none ruled. The four settings come back to the user with run 10's figures. How chords are admitted where
+fewer than two pitch classes begin (OI-215, OI-226, OI-227) comes to the user as its own decision surface.

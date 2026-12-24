@@ -88,16 +88,16 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5):** runs 1 to 8 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
+2. **The fix plan (phase 5 of 5):** runs 1 to 9 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
    The first re-baseline landed in run 7 (root 86.61 %, hard stop 1,007,640). The bounded context (D-030, D-260 to
-   D-265) is decided (2026-12-22 18:21); measure, then build. Run 8's span study did not run (its tool held on its own
-   test). The surface after run 8 (`records/cowork/fix_plan/surface_run8_rulings_2026_12_23.md`) was answered
-   2026-12-23 17:52 (the rulings log): P5 removed; D-011 retired in part; Tune selection and the chord track greyed
-   out without a passage (in the build); Part B none. Run 9: `records/cc/instructions/cc_instruction_fix_plan_run9_2026_12_23.md`
-   (the span study first; P5 removed; D-011; run 7's dump proofs; the 52 empty DCML movements). Then: the
-   bounded-span build; the second re-baseline (blocks (A), (B)).
+   D-265) is decided; run 9 measured it (`records/cc/reports/cc_report_fix_plan_run9_2026_12_23.md` §3). The surface
+   after run 9 (`records/cowork/fix_plan/surface_run9_rulings_2026_12_24.md`) was answered 2026-12-24 09:28 (the
+   rulings log): grade the four growth settings and build with them adjustable, nothing user-visible committed; D-020
+   superseded in part; run 7's diagnostic flags proved; Part B none. Run 10:
+   `records/cc/instructions/cc_instruction_fix_plan_run10_2026_12_24.md`. Then: the user chooses the settings; the
+   commit run; the second re-baseline (blocks (A), (B)).
 
 ## Who does what
 
-1. **Now:** the user pastes run 8 to Claude Code (Opus); the removal build is the run right after it. Then Cowork checks its
-   report (`records/cc/reports/cc_report_fix_plan_run8_2026_12_23.md`).
+1. **Now:** the user pastes run 10 to Claude Code (Opus). Then Cowork checks its report
+   (`records/cc/reports/cc_report_fix_plan_run10_2026_12_24.md`) and brings the four settings to the user.
