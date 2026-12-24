@@ -123,11 +123,11 @@
 > `joint::produceNotationRecord(score, stem)` is the ONE-call score->record
 > entry: `buildAdapterFacts` (the L1 published-fact surface — the only score read, no raw-DOM walk) -> the compiled-in
 > EMBEDDED tables/adapter + the SELECTED weight vector (Decision D1) -> `decodePiece` (§5 total order, seg_cap 4) ->
-> `assembleNotationRecord` (which attaches the §3.3 slice). WHOLE-score decode ONCE; deterministic; NO caching (a
-> later, measured concern — #17's funnel, not built speculatively). It returns a `NotationRecordResult` — either the
-> full record or an UNAMBIGUOUS failure (`ok=false`, `error` set, empty record) when the fact adapter cannot extract
-> the score (`AdapterFacts.ok == false`, e.g. a null score): never a partial record, never a silent fallback (#13).
-> **Input-scoping (OI-204):** `produceNotationRecord(score, stem, excludeStaves = {})` forwards `excludeStaves` to
+> `assembleNotationRecord` (which attaches the §3.3 slice). As built, the producer decodes the WHOLE score once per call (the bounded working
+> span of D-030 is not yet built, OI-212); the analysis is deterministic (D-681); the record store of the ruling of 2026-12-21 11:45 keeps a
+> record between calls. It returns a `NotationRecordResult` — either the full record or an UNAMBIGUOUS failure (`ok=false`, `error` set,
+> empty record) when the fact adapter cannot extract the score (`AdapterFacts.ok == false`, e.g. a null score): never a partial record, never
+> a silent fallback (#13). **Input-scoping (OI-204):** `produceNotationRecord(score, stem, excludeStaves = {})` forwards `excludeStaves` to
 > `buildAdapterFacts`, which skips any notated note whose owning staff is in the set — INPUT selection at the fact
 > adapter (the layer that owns its input surface, #7), before the note enters the L1 fact view the decode reads; NOT a
 > consumer-side post-filter, NOT an inference change (the empty default skips nothing → byte-identical extraction). Each
