@@ -4818,3 +4818,52 @@ reader), relayed in the project chat at 09:15 with the same question numbers and
 
 **Algorithm:** none ruled. The four settings come back to the user with run 10's figures. How chords are admitted where
 fewer than two pitch classes begin (OI-215, OI-226, OI-227) comes to the user as its own decision surface.
+
+## 2026-12-24, 19:11 to 20:16: the growth step, the click start, the score's ends, two eradications, idioms, the click measurement, and a standing rule (project chat)
+
+**The questions.** `records/cowork/fix_plan/surface_run10_rulings_2026_12_24.md` (fact-checked at the sources by three
+fresh readers, then a corrections reader), and the coordinator's posts in the project chat between them.
+
+**The user's words, and what each rules:**
+1. **19:11** *"Let us stay with bars for now - BUT make sure we can do expansion by any "size" (step-by-step where each
+   step is where we see that the set of sounding notes changes is the smallest meaningful step-size)."* Growth steps by
+   whole bars for now; the growth can be set to any step size, down to one change of the sounding notes (D-035).
+2. **19:51** *"Q1a - as recommended."* A click starts from the notes sounding at the clicked note (design §2), then
+   grows by whole bars. The rest of that post was objections, not answers: known errors are fixed, not asked; questions
+   that are not about the inference are kept off the surface; no added storing of answers. On the grader question the
+   user wrote *"Q6: your suggestion says "Correct how...". Fixing errors - why are they brought for decision? We have
+   decided that errors should be fixed?"*: the grader's reading of `N`, `It` and `It/ii` (run 10's held G-1) is fixed
+   as an error. At 19:54 the user was told that the gate's Roman-numeral agreement then goes from 72.546 to 72.516 %,
+   and did not object; run 11 re-baselines that column.
+3. **19:59** *"Q5 unison: If it is an error do not ask, fix it."* The arbitrary order of unison notes is fixed as an
+   error. Collecting every note of the score at each growth step is a defect against the whole-score rule, not a speed
+   option.
+4. **20:02** *"If inference changes between almost at end of score and at end of score - keep it internal - otherwise we
+   would ALWAYS show inference at start and end of scores as "unsure"?"* Reaching a score end never shows an answer as
+   unsure; any record of it stays internal. Settles design §3 item 10 against its §6 example. The code stays as it is
+   (cut off only at the safety limit or an empty step).
+5. **20:03, 20:04** *"That a score starts or ends is totally natural and should be considered as a fact when
+   inferrring."* / *"At least they are phrase starts / ends - also atart /ends of chord sequences."* A principle for the
+   inference: input to the group 3 recount and refit (OI-443). The opening key-signature prior applied at every span's
+   first event breaks D-450 and is fixed in run 11 as an error.
+6. **20:08** *"(At least) two necessary total eradications: inference on entire scores / jazz"*. Whole-score work
+   (decode, note collection, facts, meter grid, bar search) only on an explicit whole-score request (2026-12-22);
+   Jazz removed totally (OI-444, OI-445).
+7. **20:10, 20:11** *"Jazz: we should NOT test / measure / evaluate against JAZZ / BAROQUE - we should instead base our
+   work around the (at the moment) five identified idioms. ..."* / *"If we have based work on "jazz" or whatever - if
+   possible (maybe not) - translate that to specific idiom-settings."* Presets stop being test and measurement axes;
+   work is grouped by idiom; preset-based values are translated to idiom settings where the evidence allows, the rest
+   listed, unvalidated values kept marked. Nothing useful is deleted before it is translated or listed for the user.
+   Which idioms the inference should know goes to its own proposal.
+8. **20:14** *"Q1b: as recommended."* Run 11 measures the growth settings on clicked single notes; the user then
+   chooses the settings.
+9. **20:16** *"yes. And if you want to fix anything that is not related to abstract inference (like presentation to
+   end user in a non abstract way, or anything that is not inference at all like tuning) - stop and ask."* Run 11 may
+   commit and push directly to `master`. **Standing rule:** before changing code that is not about the abstract
+   inference (presentation to the user, menus, preferences) or not inference at all (tuning), stop and ask the user.
+
+**Withdrawn from the surface:** the old Q5 to Q11 and Q12's caching item; the preset question (already decided:
+`cowork_style_taxonomy_proposal.md` §4, §6, §6a; ARCHITECTURE.md §6.7, §6.8; D-542).
+
+**Algorithm:** the step setting of any size (item 1) and the click start (item 2) are rules of the bounded design's
+build; no fitted value changes. The growth settings come back to the user with run 11's figures.

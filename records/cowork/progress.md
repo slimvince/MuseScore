@@ -88,16 +88,18 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5):** runs 1 to 9 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
-   The first re-baseline landed in run 7 (root 86.61 %, hard stop 1,007,640). The bounded context (D-030, D-260 to
-   D-265) is decided; run 9 measured it (`records/cc/reports/cc_report_fix_plan_run9_2026_12_23.md` §3). The surface
-   after run 9 (`records/cowork/fix_plan/surface_run9_rulings_2026_12_24.md`) was answered 2026-12-24 09:28 (the
-   rulings log): grade the four growth settings and build with them adjustable, nothing user-visible committed; D-020
-   superseded in part; run 7's diagnostic flags proved; Part B none. Run 10:
-   `records/cc/instructions/cc_instruction_fix_plan_run10_2026_12_24.md`. Then: the user chooses the settings; the
-   commit run; the second re-baseline (blocks (A), (B)).
+2. **The fix plan (phase 5 of 5):** runs 1 to 10 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
+   Gate reference: root 86.61 %, hard stop 1,007,640. The bounded context (D-030, D-260 to D-265) is decided; run 10
+   built the growth loop and graded its settings on whole bars. The user's answers of 2026-12-24 19:11 to 20:16 (the
+   rulings log; `records/cowork/fix_plan/surface_run10_rulings_2026_12_24.md`;
+   `records/cowork/fix_plan/inventory_wholescore_and_presets_2026_12_24.md`): bars with any step size; a click starts
+   from the notes sounding there; whole-score work and Jazz eradicated; work by idiom; measure clicks first; ask before
+   any change outside the abstract inference. Run 11:
+   `records/cc/instructions/cc_instruction_fix_plan_run11_2026_12_24.md`. Then: the user chooses the settings; B3; the
+   preset removal (OI-444); the second re-baseline.
 
 ## Who does what
 
-1. **Now:** the user pastes run 10 to Claude Code (Opus). Then Cowork checks its report
-   (`records/cc/reports/cc_report_fix_plan_run10_2026_12_24.md`) and brings the four settings to the user.
+1. **Now:** run 11 runs on the computer (started by the project's own Claude Code session). Then Cowork checks its
+   report (`records/cc/reports/cc_report_fix_plan_run11_2026_12_24.md`) and brings the click figures to the user.
+
