@@ -20,6 +20,8 @@ temporary folder:
    more on each side. Measure 0 is the pickup.
 6. The passage guard ("guard": true): before the selections nothing is read but single lookups, and for each
    selection no place reads a measure outside the last step's span and one more on each side.
+7. The step of any size: "stepBars": 3 adds three bars on each side a step; "stepSoundingSetChanges": n adds n of the
+   whole score's event edges on each side, inside bars too, under the same passage guard.
 
 (The endings under the empty-step rules and the limits: src/composing/tests/joint_boundedspan_tests.cpp; the guard
 on the producer's entries: src/composing/tests/joint_passage_guard_tests.cpp.)
@@ -42,6 +44,10 @@ BEAT = 480
 
 def setting(stop: str, step: int, empty: str = "E1", limit: int = 32) -> dict:
     return {"stopTest": stop, "stepBars": step, "emptyStep": empty, "limitBars": limit}
+
+
+def changes(stop: str, step: int, limit: int = 8) -> dict:
+    return {"stopTest": stop, "stepSoundingSetChanges": step, "emptyStep": "E1", "limitBars": limit}
 
 
 def product_request(settings: list, **more) -> dict:
@@ -69,7 +75,11 @@ def check_refusals(exe: Path, score: Path, tmp: Path) -> None:
         "ticks and measures": {**product_request([setting("A", 1)]),
                                "selections": [{"startTick": 0, "endTick": 480, "lo": 1, "hi": 1}]},
         "stop test C": product_request([setting("C", 1)]),
-        "step 3": product_request([setting("A", 3)]),
+        "step 0": product_request([setting("A", 0)]),
+        "step 1.5": product_request([setting("A", 1.5)]),
+        "sounding-set step 0": product_request([changes("A", 0)]),
+        "both step units": product_request([{**setting("A", 1), "stepSoundingSetChanges": 1}]),
+        "no step": product_request([{"stopTest": "A", "emptyStep": "E1", "limitBars": 8}]),
         "limit 64": product_request([setting("A", 1, limit=64)]),
         "no settings": product_request([]),
     }.items():
@@ -158,6 +168,39 @@ def check_guard(exe: Path, score: Path, tmp: Path) -> None:
         raise AssertionError("the passage guard:\n" + "\n".join(problems))
 
 
+def check_step_sizes(exe: Path, score: Path, tmp: Path) -> None:
+    whole = next(ln for ln in span_study(exe, score, tmp, "facts", {"mode": "facts", "selections": []}) if ln["type"] == "facts")
+    events = [(e[1], e[2]) for e in whole["events"]]   # start and end, of the fields the header names
+    edges = sorted({tick for event in events for tick in event})
+    start, end = next(event for event in events if event[0] >= 6 * 4 * BEAT)
+    request = {**product_request([changes("B", 1), changes("B", 3), setting("B", 3)], guard=True),
+               "selections": [{"startTick": start, "endTick": end}]}
+    lines = span_study(exe, score, tmp, "sizes", request)
+    by_one, by_three, bars = (ln for ln in lines if ln["type"] == "selection")
+    for r, count in ((by_one, 1), (by_three, 3)):
+        if (r["step"], r.get("stepUnit")) != (count, "soundingSetChanges") or r["lastStep"] < 2:
+            raise AssertionError(f"sounding-set step: unexpected line {r}")
+        lo, hi = edges.index(start), edges.index(end)
+        for s in r["steps"]:
+            want = [edges[max(0, lo - s["k"] * count)], edges[min(len(edges) - 1, hi + s["k"] * count)]]
+            if [s["fromTick"], s["toTick"]] != want:
+                raise AssertionError(f"sounding-set step {count}: step {s['k']} is {s['fromTick']} to {s['toTick']}, not {want}")
+    if bars["step"] != 3 or "stepUnit" in bars or "fromTick" in bars["steps"][0]:
+        raise AssertionError(f"bars: unexpected line {bars}")
+    first = bars["steps"][0]
+    for s in bars["steps"][1:]:
+        if s["measureHi"] != first["measureHi"] + 3 * s["k"] and not s["reachesEnd"]:
+            raise AssertionError(f"3 bars: step {s['k']} reaches measure {s['measureHi']}")
+        if s["measureLo"] != max(1, first["measureLo"] - 3 * s["k"]):
+            raise AssertionError(f"3 bars: step {s['k']} begins in measure {s['measureLo']}")
+    for ln in lines:
+        lo, hi = (ln["allowed"] or (0, 0)) if ln["type"] == "guard" else (0, 0)
+        for place, read in ln.get("places", {}).items():
+            outside = [m for m in read["measures"] if not lo <= m < hi]
+            if outside and place not in ("point lookup", "tied chain start"):
+                raise AssertionError(f"step sizes: place '{place}' read outside [{lo}, {hi}): ticks {outside}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--batch-analyze", required=True)
@@ -172,6 +215,7 @@ def main() -> int:
         check_reuse(exe, score, tmp)
         check_ticks(exe, score, tmp)
         check_guard(exe, score, tmp)
+        check_step_sizes(exe, score, tmp)
     print("batch_analyze --span-study product checks passed")
     return 0
 

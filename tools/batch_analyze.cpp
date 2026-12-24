@@ -36,6 +36,7 @@
 #include <sstream>
 #include <string>
 #include <thread>               // --span-study: the score cap's watchdog
+#include <tuple>
 #include <vector>
 
 // ── Qt ─────────────────────────────────────────────────────────────────────
@@ -2356,8 +2357,9 @@ static void printHelp(const std::string& prog)
         << "            measures, at every downbeat), \"facts\" (each span's prepared per-event facts,\n"
         << "            no decode), \"measures\" (the measure table, no decode) or \"product\" (the\n"
         << "            product's own loop on each selection {lo, hi} or {startTick, endTick} under\n"
-        << "            each of \"settings\" {stopTest, stepBars, emptyStep, limitBars}, with how each\n"
-        << "            growth ended and its cut-off mark; it reads the passages only). Optional caps\n"
+        << "            each of \"settings\" {stopTest, stepBars or stepSoundingSetChanges, emptyStep,\n"
+        << "            limitBars}, with how each growth ended and its cut-off mark; it reads the\n"
+        << "            passages only). Optional caps\n"
         << "            \"capSelectionS\" (900) and \"capScoreS\" (3600; hard: the output is marked\n"
         << "            and the run exits 4). Writes JSON Lines; every timing field ends in \"Ms\".\n"
         << "            Exit 5 if a span's decode differs from produceNotationRecord's. Reads no\n"
@@ -5529,8 +5531,10 @@ static bool writeDiagnosticReport(const muse::io::path_t& outputPath, const std:
 //                  the selection generator draws from.
 //   "product"      the product's own loop (joint::produceBoundedNotationRecord): each selection, the event measures
 //                  {"lo", "hi"} (0, the pickup, included) or the ticks {"startTick", "endTick"} (any ticks, the end
-//                  exclusive), under each of "settings" [{"stopTest": "A"|"B", "stepBars": 1|2, "emptyStep":
-//                  "E1"|"E2"|"E3", "limitBars": 8|16|32}, ...], every step's reading as the growth mode writes it,
+//                  exclusive), under each of "settings" [{"stopTest": "A"|"B", "stepBars": n, "emptyStep":
+//                  "E1"|"E2"|"E3", "limitBars": 8|16|32}, ...] (n a whole number from 1; "stepSoundingSetChanges": n
+//                  in its place counts boundaries, joint::BoundedSpanStepUnit, and its lines add "stepUnit" and each
+//                  step's own ticks, "fromTick" and "toTick"), every step's reading as the growth mode writes it,
 //                  then how the growth ended ("ending"), the cut-off mark (D-263), the answering step and the
 //                  answer. Nothing of the whole score is read: a step's facts are read in its own measures and the
 //                  one on each side ("construction": "reader", the only one). So the output has no measure table
@@ -5602,6 +5606,21 @@ const char* spanStudyEmptyStepName(ssj::BoundedSpanEmptyStep e)
     return "";
 }
 
+// One settings entry's step: "stepBars" or "stepSoundingSetChanges", a whole number from 1; nothing for anything else.
+std::optional<ssj::BoundedSpanStepSize> spanStudyReadStep(const muse::JsonObject& o)
+{
+    const bool byBars = o.contains("stepBars");
+    if (byBars == o.contains("stepSoundingSetChanges")) {
+        return std::nullopt;
+    }
+    const muse::JsonValue v = o.value(byBars ? "stepBars" : "stepSoundingSetChanges");
+    if (!v.isNumber() || v.toDouble() != v.toInt()) {
+        return std::nullopt;
+    }
+    return ssj::BoundedSpanStepSize { byBars ? ssj::BoundedSpanStepUnit::Bars : ssj::BoundedSpanStepUnit::SoundingSetChanges,
+                                      v.toInt() };
+}
+
 // The product mode's own fields; returns "" or the error.
 std::string spanStudyReadProductFields(const muse::JsonObject& o, SpanStudyRequest& req)
 {
@@ -5636,10 +5655,10 @@ std::string spanStudyReadProductFields(const muse::JsonObject& o, SpanStudyReque
         const muse::JsonObject so = sa.at(i).toObject();
         const muse::JsonValue stop = so.value("stopTest");
         const muse::JsonValue empty = so.value("emptyStep");
-        const muse::JsonValue step = so.value("stepBars");
+        const std::optional<ssj::BoundedSpanStepSize> step = spanStudyReadStep(so);
         const muse::JsonValue limit = so.value("limitBars");
         ssj::BoundedSpanSettings s = ssj::kPlaceholderBoundedSpanSettings;   // every field is set below, or refused
-        bool ok = stop.isString() && empty.isString() && step.isNumber() && limit.isNumber();
+        bool ok = stop.isString() && empty.isString() && step && limit.isNumber();
         if (ok) {
             const std::string stopName = stop.toStdString();
             const std::string emptyName = empty.toStdString();
@@ -5658,13 +5677,13 @@ std::string spanStudyReadProductFields(const muse::JsonObject& o, SpanStudyReque
                     emptyFound = true;
                 }
             }
-            s.stepBars = step.toInt();
+            s.requestStep = step;
             s.limitBars = limit.toInt();
             ok = stopFound && emptyFound && ssj::isBoundedSpanSettings(s);
         }
         if (!ok) {
-            return where + " needs \"stopTest\" (\"A\", \"B\"), \"stepBars\" (1, 2), \"emptyStep\" (\"E1\", \"E2\", "
-                           "\"E3\") and \"limitBars\" (8, 16, 32)";
+            return where + " needs \"stopTest\" (\"A\", \"B\"), either \"stepBars\" or \"stepSoundingSetChanges\" (a "
+                           "whole number from 1), \"emptyStep\" (\"E1\", \"E2\", \"E3\") and \"limitBars\" (8, 16, 32)";
         }
         req.settings.push_back(s);
     }
@@ -6337,12 +6356,12 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
     if (guard) {
         spanStudyWrite(out, spanStudyGuardLine(score, "tool", guard->take(), 0, 0));
     }
-    // "reuseAnalyses": the analyses made so far, by the ticks of their events (without their slices, which no line
-    // writes)
-    std::map<std::pair<int, int>, ssj::NotationRecordResult> analyses;
+    // "reuseAnalyses": the analyses made so far (without their slices, which no line writes), by the ticks of their
+    // events and the score's ends they reach: past a silence the same events can reach an end or not, and decode apart
+    std::map<std::tuple<int, int, bool, bool>, ssj::NotationRecordResult> analyses;
     const ssj::SpanAnalysis reusing = [&](const ssj::AdapterFacts& facts) {
         const std::vector<ssj::EventRec>& events = facts.piece.events;   // never empty: the loop's spans hold events
-        const auto key = std::make_pair(events.front().start, events.back().end);
+        const auto key = std::make_tuple(events.front().start, events.back().end, facts.reachesStart, facts.reachesEnd);
         auto it = analyses.find(key);
         if (it == analyses.end()) {
             ssj::NotationRecordResult r = ssj::produceSpanRecord(facts);
@@ -6362,7 +6381,10 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
             if (!sel.byTicks) {
                 head << ",\"lo\":" << sel.lo << ",\"hi\":" << sel.hi;
             }
-            head << ",\"step\":" << set.stepBars << ",\"stopTest\":\"" << spanStudyStopTestName(set.stopTest)
+            const ssj::BoundedSpanStepSize step = set.step();
+            const bool byBars = step.unit == ssj::BoundedSpanStepUnit::Bars;
+            head << ",\"step\":" << step.count << (byBars ? "" : ",\"stepUnit\":\"soundingSetChanges\"")
+                 << ",\"stopTest\":\"" << spanStudyStopTestName(set.stopTest)
                  << "\",\"emptyStep\":\"" << spanStudyEmptyStepName(set.emptyStep) << "\",\"limitBars\":" << set.limitBars;
             if (a >= b) {
                 spanStudyWrite(out, head.str() + ",\"error\":\"the score has none of these measures\"}");
@@ -6370,7 +6392,8 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
             }
             head << ",\"selStartTick\":" << a << ",\"selEndTick\":" << b;
             const std::string during = "selection " + std::to_string(si) + " settings " + std::string(
-                spanStudyStopTestName(set.stopTest)) + " " + std::to_string(set.stepBars) + " "
+                spanStudyStopTestName(set.stopTest)) + " " + std::to_string(step.count)
+                                       + (byBars ? " " : " sounding-set changes ")
                                        + spanStudyEmptyStepName(set.emptyStep) + " " + std::to_string(set.limitBars);
             const auto t0 = std::chrono::steady_clock::now();
             {
@@ -6385,10 +6408,13 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
             int guardStart = 0;   // the last step's span
             int guardEnd = 0;
             const ssj::BoundedSpanObserver observer = [&](const ssj::BoundedSpanStep& s) {
-                guardStart = s.spanStartTick;
-                guardEnd = s.spanEndTick;
+                // a boundary step may end in a silence, past its events
+                guardStart = byBars ? s.spanStartTick : std::min(s.spanStartTick, s.fromTick);
+                guardEnd = byBars ? s.spanEndTick : std::max(s.spanEndTick, s.toTick);
                 const double stepMs = spanStudyMsSince(stepT0);   // the step's own fact read included
                 const std::string line = "{" + spanStudySpanFields(s.step, s.span, s.events, s.spanStartTick, s.spanEndTick)
+                                         + (byBars ? std::string() : ",\"fromTick\":" + std::to_string(s.fromTick)
+                                            + ",\"toTick\":" + std::to_string(s.toTick))
                                          + ",\"stepMs\":" + spanStudyMs(stepMs) + ","
                                          + spanStudyReadingFields(static_cast<size_t>(s.segments), s.empty, s.counted,
                                                                   s.changed, s.reading) + "}";

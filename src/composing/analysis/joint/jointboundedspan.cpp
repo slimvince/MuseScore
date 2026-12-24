@@ -25,7 +25,9 @@
 #include <algorithm>
 #include <utility>
 
-#include "composing/analysis/notemodel/note_model.h"   // the read record (a test instrument)
+#include "composing/analysis/notemodel/note_model.h"   // written notes; the read record (a test instrument)
+#include "engraving/dom/measure.h"
+#include "engraving/dom/score.h"
 
 namespace mu::composing::analysis::joint {
 namespace nm = mu::composing::analysis::notemodel;
@@ -69,6 +71,122 @@ NotationRecord recordOfSelection(NotationRecord rec, const Piece& selection, int
     rec.modalReading = computeModalReading(selection, cut, rec.sigFifths.value_or(0));
     return rec;
 }
+
+// One side of a growth by sounding-set changes: the boundaries outward from a tick, read measure by measure as they
+// are needed. A written note lies inside its own measure, so a measure's notes give every boundary in it but one: that
+// on its opening barline may be the end of a note of the measure before, which is read only when the search gets there.
+class BoundarySide
+{
+public:
+    enum class Way { Earlier, Later };
+
+    /// From `tick`. `barsEdge(n)`: how far out the selection's bars and n more reach, `scoreEdge` where the score ends.
+    /// The side never passes, nor reads past, barsEdge(limitBars).
+    BoundarySide(const mu::engraving::Score* score, const std::set<size_t>& excludeStaves, Way way, int tick,
+                 std::function<int(int)> barsEdge, int limitBars, int scoreEdge)
+        : m_score(score), m_excludeStaves(excludeStaves), m_earlier(way == Way::Earlier), m_tick(tick), m_read(tick),
+        m_barsEdge(std::move(barsEdge)), m_limitBars(limitBars), m_scoreEdge(scoreEdge) {}
+
+    int tick() const { return m_tick; }
+
+    /// Go `count` boundaries further out, or as many as there are. Returns whether the side moved.
+    bool advance(int count)
+    {
+        const int before = m_tick;
+        for (int i = 0; i < count && toNext(); ++i) {
+        }
+        return m_tick != before;
+    }
+
+private:
+    bool toNext()
+    {
+        while (m_found.empty()) {
+            if (m_read == m_scoreEdge) {
+                m_tick = m_scoreEdge;   // no boundary is left: the rest of the score, a silence
+                return false;
+            }
+            const int at = m_earlier ? m_read - 1 : m_read;
+            nm::recordRead(nm::ReadPlace::PointLookup, at);
+            const mu::engraving::Measure* m = m_score->tick2measure(mu::engraving::Fraction::fromTicks(at));
+            if (!m) {
+                return false;
+            }
+            const int start = m->tick().ticks();
+            const int end = m->endTick().ticks();
+            const bool entering = m_earlier ? m_read >= end : m_read <= start;   // else the rest of a measure
+            if (entering && atLimit()) {
+                return false;
+            }
+            readMeasure(start, end);
+        }
+        const int next = m_found.back();
+        if (m_bars == m_limitBars && outward(m_entered, next) && outward(m_barsEdge(m_bars), next)) {
+            return false;   // the last bar allowed has no measure of its own, and this one is past it
+        }
+        m_tick = next;
+        m_found.pop_back();
+        return true;
+    }
+
+    // Whether `b` lies further out than `a`.
+    bool outward(int a, int b) const { return m_earlier ? b < a : b > a; }
+
+    // Whether the measures read reach the limit. Where a bar ends is looked up only once its notes are read: a step may
+    // stop at its opening barline, and then its far end is no part of the step's passage.
+    bool atLimit()
+    {
+        int edge = m_barsEdge(m_bars);
+        while (!outward(m_read, edge)) {
+            if (m_bars == m_limitBars) {
+                return true;
+            }
+            ++m_bars;
+            m_entered = edge;
+            if (m_read == edge) {
+                return false;
+            }
+            edge = m_barsEdge(m_bars);
+        }
+        return false;
+    }
+
+    // Read the boundaries past m_tick in the measure [start, end), the nearest one last.
+    void readMeasure(int start, int end)
+    {
+        const nm::NoteModel model = nm::NoteModel::build(m_score, start, end);
+        std::set<int> ticks;
+        for (const nm::NotatedNote& n : model.notatedNotes()) {
+            // the notes the fact adapter makes facts of (joint_boundedspan_step_tests.cpp compares the two)
+            if (n.isGrace || n.duration <= 0 || m_excludeStaves.count(static_cast<size_t>(n.staff))) {
+                continue;
+            }
+            for (int t : { n.onset, n.onset + n.duration }) {
+                if (outward(m_tick, t)) {
+                    ticks.insert(t);
+                }
+            }
+        }
+        if (m_earlier) {
+            m_found.assign(ticks.begin(), ticks.end());
+        } else {
+            m_found.assign(ticks.rbegin(), ticks.rend());
+        }
+        m_read = m_earlier ? start : end;
+    }
+
+    const mu::engraving::Score* m_score;
+    const std::set<size_t>& m_excludeStaves;
+    bool m_earlier;
+    int m_tick;                  // where the side stands
+    int m_read;                  // how far out the measures are read
+    std::function<int(int)> m_barsEdge;
+    int m_bars = 0;              // bars entered beyond the selection's
+    int m_entered = 0;           // the barline at which the last of them was entered
+    int m_limitBars;
+    int m_scoreEdge;
+    std::vector<int> m_found;    // read and not yet passed, the nearest last
+};
 } // namespace
 
 bool isBoundedSpanStepBars(int bars)
@@ -81,12 +199,19 @@ bool isBoundedSpanLimitBars(int bars)
     return std::find(kBoundedSpanLimitBars.begin(), kBoundedSpanLimitBars.end(), bars) != kBoundedSpanLimitBars.end();
 }
 
+bool isBoundedSpanStepSize(const BoundedSpanStepSize& step)
+{
+    return (step.unit == BoundedSpanStepUnit::Bars || step.unit == BoundedSpanStepUnit::SoundingSetChanges)
+           && step.count >= 1;
+}
+
 bool isBoundedSpanSettings(const BoundedSpanSettings& s)
 {
     return (s.stopTest == BoundedSpanStopTest::A || s.stopTest == BoundedSpanStopTest::B)
            && (s.emptyStep == BoundedSpanEmptyStep::E1 || s.emptyStep == BoundedSpanEmptyStep::E2
                || s.emptyStep == BoundedSpanEmptyStep::E3)
-           && isBoundedSpanStepBars(s.stepBars) && isBoundedSpanLimitBars(s.limitBars);
+           && (s.requestStep ? isBoundedSpanStepSize(*s.requestStep) : isBoundedSpanStepBars(s.stepBars))
+           && isBoundedSpanLimitBars(s.limitBars);
 }
 
 // The bounds as gen_window_study._measure_bounds takes them.
@@ -231,10 +356,13 @@ BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::
         res.error = "empty selection: [" + std::to_string(startTick) + ", " + std::to_string(endTick) + ")";
         return res;
     }
+    const BoundedSpanStepSize stepSize = settings.step();
+    const bool byBars = stepSize.unit == BoundedSpanStepUnit::Bars;
     if (!isBoundedSpanSettings(settings)) {
         res.error = "a setting is not one of its alternatives: stop test "
-                    + std::to_string(static_cast<int>(settings.stopTest)) + ", step " + std::to_string(settings.stepBars)
-                    + " bars, empty step " + std::to_string(static_cast<int>(settings.emptyStep)) + ", limit "
+                    + std::to_string(static_cast<int>(settings.stopTest)) + ", step " + std::to_string(stepSize.count)
+                    + (byBars ? " bars" : " sounding-set changes") + ", empty step "
+                    + std::to_string(static_cast<int>(settings.emptyStep)) + ", limit "
                     + std::to_string(settings.limitBars) + " bars";
         return res;
     }
@@ -261,16 +389,33 @@ BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::
     const int b = std::min(endTick, lastEvent.end);
 
     const ScoreBars bars = scoreBars(score);
+    // the ticks from which, and to which, the span reaches when `added` bars are added on each side
+    const auto startWith = [&](int added) {
+        const int bar = firstEvent.measure - added;
+        return bar < bars.first ? bars.startTick : barStartTick(score, bar);
+    };
+    const auto endWith = [&](int added) {
+        const int bar = lastEvent.measure + added;
+        return bar >= bars.last ? bars.endTick : barStartTick(score, bar + 1);
+    };
+    std::optional<BoundarySide> earlier;
+    std::optional<BoundarySide> later;
+    if (!byBars) {
+        earlier.emplace(score, excludeStaves, BoundarySide::Way::Earlier,
+                        std::max(bars.startTick, std::min(startTick, firstEvent.start)), startWith, settings.limitBars,
+                        bars.startTick);
+        later.emplace(score, excludeStaves, BoundarySide::Way::Later,
+                      std::min(bars.endTick, std::max(endTick, lastEvent.end)), endWith, settings.limitBars, bars.endTick);
+    }
+
     ReadingRun run(settings.emptyStep);
     NotationRecord answer;   // the last non-empty step's record
+    int from = startTick;    // the step's ticks
+    int to = endTick;
     for (int k = 0;; ++k) {
-        // the step's bars, looked up outward from the selection's, and the facts of their ticks
-        const int barLo = firstEvent.measure - k * settings.stepBars;
-        const int barHi = lastEvent.measure + k * settings.stepBars;
         AdapterFacts widened;
         if (k > 0) {
-            widened = factsOf(barLo < bars.first ? bars.startTick : barStartTick(score, barLo),
-                              barHi >= bars.last ? bars.endTick : barStartTick(score, barHi + 1));
+            widened = factsOf(from, to);
         }
         const AdapterFacts& facts = k > 0 ? widened : selection;
 
@@ -282,8 +427,15 @@ BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::
         }
         BoundedSpanStep step;
         step.step = k;
-        step.span.barLo = k > 0 ? std::max(barLo, bars.first) : barLo;
-        step.span.barHi = k > 0 ? std::min(barHi, bars.last) : barHi;
+        if (byBars && k > 0) {
+            step.span.barLo = std::max(firstEvent.measure - k * stepSize.count, bars.first);
+            step.span.barHi = std::min(lastEvent.measure + k * stepSize.count, bars.last);
+        } else {
+            step.span.barLo = facts.piece.events.front().measure;
+            step.span.barHi = facts.piece.events.back().measure;
+        }
+        step.fromTick = from;
+        step.toTick = to;
         step.span.reachesStart = facts.reachesStart;
         step.span.reachesEnd = facts.reachesEnd;
         step.events = static_cast<int>(facts.piece.events.size());
@@ -322,7 +474,23 @@ BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::
             res.ending = BoundedSpanEnding::Settled;
             break;
         }
-        if ((k + 1) * settings.stepBars > settings.limitBars) {
+
+        // the next step's ticks, looked up outward from the selection's bars or from this step's ends
+        bool canGrow = false;
+        if (byBars) {
+            canGrow = stepSize.count <= settings.limitBars && (k + 1) * stepSize.count <= settings.limitBars;
+            if (canGrow) {
+                from = startWith((k + 1) * stepSize.count);
+                to = endWith((k + 1) * stepSize.count);
+            }
+        } else {
+            const bool earlierMoved = !step.span.reachesStart && earlier->advance(stepSize.count);
+            const bool laterMoved = !step.span.reachesEnd && later->advance(stepSize.count);
+            canGrow = earlierMoved || laterMoved;
+            from = earlier->tick();
+            to = later->tick();
+        }
+        if (!canGrow) {
             res.ending = BoundedSpanEnding::Limit;
             break;
         }

@@ -25,6 +25,7 @@
 
 #include <array>
 #include <functional>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -70,11 +71,34 @@ enum class BoundedSpanEmptyStep {
     E3    ///< growth stops at the first empty step after a non-empty one, whose reading is kept and marked cut off
 };
 
+/// What a step's size counts.
+enum class BoundedSpanStepUnit {
+    Bars,
+    SoundingSetChanges   ///< boundaries: the ticks at which a written note begins or ends (each part of a tied note too)
+};
+
+/// The music one step adds on each side: `count` bars, or all of it up to the `count`-th boundary further out. One
+/// boundary is the smallest step that means anything: between two of them nothing begins or ends. The boundaries are
+/// the edges of the fact adapter's events. A silence is no event but has a boundary at each edge, so a step across it
+/// adds no event. A side without a further boundary takes in the rest of the score.
+struct BoundedSpanStepSize {
+    BoundedSpanStepUnit unit;
+    int count;                        ///< at least 1
+};
+
 struct BoundedSpanSettings {
     BoundedSpanStopTest stopTest;
-    int stepBars;                     ///< bars added on each side per step: one of kBoundedSpanStepBars
+    int stepBars;                     ///< the stored setting, bars per step: one of kBoundedSpanStepBars
     BoundedSpanEmptyStep emptyStep;
-    int limitBars;                    ///< most bars added on each side: one of kBoundedSpanLimitBars
+    int limitBars;                    ///< most bars added on each side, in either unit: one of kBoundedSpanLimitBars
+
+    /// A step of any size, stated by the request; no stored setting has it. When set, `stepBars` is not read.
+    std::optional<BoundedSpanStepSize> requestStep = std::nullopt;
+
+    BoundedSpanStepSize step() const
+    {
+        return requestStep.value_or(BoundedSpanStepSize { BoundedSpanStepUnit::Bars, stepBars });
+    }
 };
 
 inline constexpr std::array<int, 2> kBoundedSpanStepBars { 1, 2 };
@@ -88,7 +112,9 @@ inline constexpr BoundedSpanSettings kPlaceholderBoundedSpanSettings {
 
 bool isBoundedSpanStepBars(int bars);
 bool isBoundedSpanLimitBars(int bars);
-/// Every setting is one of its alternatives.
+/// The check of a request's own step: a known unit and a count of at least 1.
+bool isBoundedSpanStepSize(const BoundedSpanStepSize& step);
+/// Every setting is one of its alternatives; a request's own step is checked in place of `stepBars`.
 bool isBoundedSpanSettings(const BoundedSpanSettings& settings);
 
 // ── the bars and the widening on a whole score's facts (the span study's growth and fixed-window modes) ──
@@ -185,7 +211,9 @@ enum class BoundedSpanEnding {
 /// One step, as the observer sees it.
 struct BoundedSpanStep {
     int step = 0;
-    GrowthBars span;
+    GrowthBars span;                       ///< under SoundingSetChanges, the bars of its first and last event
+    int fromTick = 0;                      ///< the ticks asked for; step 0's are the selection's
+    int toTick = 0;
     int events = 0;                        ///< of the span
     int spanStartTick = 0;                 ///< the first event's start
     int spanEndTick = 0;                   ///< the last event's end
@@ -224,10 +252,13 @@ struct BoundedSpanResult {
 
 /// The loop on `score`, each step analyzed by `analyze`. The selection is the ticks [startTick, endTick), at any
 /// tick (D-031); its events are those that overlap it, and its bars are the first and last event's. Step 0 is the
-/// selection's events and the notes sounding in them, never widened to a barline; step k adds k * stepBars bars on
-/// each side of the selection's bars. A side that passes the first real bar reaches the score's start (the pickup
-/// included); one that reaches the last bar reaches its end. A failed step, a null score, an empty or inverted
-/// range, or a setting that is not one of its alternatives give a failure, never a partial result.
+/// selection's events and the notes sounding in them, never widened to a barline; step k adds k times settings.step()
+/// on each side: bars around the selection's bars, or boundaries outward from its events. A side that passes the first
+/// real bar reaches the score's start (the pickup included); one that reaches the last bar reaches its end. The limit
+/// means the same music in both units, `limitBars` bars on each side of the selection's: a step of bars that would
+/// pass it is not taken; counting boundaries, each side stops at its last one inside it, and the growth ends when
+/// neither side can go on. A failed step, a null score, an empty or inverted range, or a setting that is not one of
+/// its alternatives give a failure, never a partial result.
 BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::string& stem, int startTick,
                                   int endTick, const BoundedSpanSettings& settings,
                                   const std::set<size_t>& excludeStaves, const SpanAnalysis& analyze,

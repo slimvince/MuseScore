@@ -259,6 +259,39 @@ TEST(JointPassageGuardTests, EveryStepOfAGrowthReadsItsOwnSpanOnly)
     }
 }
 
+TEST(JointPassageGuardTests, EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly)
+{
+    const Fixture f;
+    ASSERT_TRUE(f.score);
+    for (const Passage& p : passages(f)) {
+        for (int count : { 1, 3 }) {
+            joint::BoundedSpanSettings settings { joint::BoundedSpanStopTest::B, 1, joint::BoundedSpanEmptyStep::E1, 8 };
+            settings.requestStep = joint::BoundedSpanStepSize { joint::BoundedSpanStepUnit::SoundingSetChanges, count };
+            nm::ReadRecorder recorder;
+            int steps = 0;
+            int insideOneBar = 0;
+            int lastLo = p.barLo;
+            int lastHi = p.barHi;
+            const joint::BoundedSpanResult r = joint::produceBoundedNotationRecord(
+                f.score, "passage", p.start, p.end, settings, {}, [&](const joint::BoundedSpanStep& s) {
+                lastLo = f.barAt(s.fromTick);
+                lastHi = f.barAt(s.toTick - 1);
+                insideOneBar += (s.step > 0 && lastLo == lastHi) ? 1 : 0;
+                // the search for the step's own ticks included
+                expectInside(f, recorder.take(), lastLo, lastHi,
+                             p.name + " by " + std::to_string(count) + ", step " + std::to_string(s.step));
+                ++steps;
+            });
+            ASSERT_TRUE(r.ok) << p.name << ": " << r.error;
+            EXPECT_GE(steps, 3) << p.name;
+            if (p.name == "a click on one note" && count == 1) {
+                EXPECT_GE(insideOneBar, 1) << "a step that stays inside the bar";
+            }
+            expectInside(f, recorder.take(), lastLo, lastHi, p.name + ", the selection's record");
+        }
+    }
+}
+
 TEST(JointPassageGuardTests, TheNoteModelReadsItsLoadedSpanOnly)
 {
     const Fixture f;
