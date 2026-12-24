@@ -1,0 +1,15 @@
+files in study/ii: [] 297
+non-jsonl: ['beethoven__n09op59-3_01.stderr.txt', 'mozart__K309-3.stderr.txt']
+pieces 295 first-step selections 7162 errors 0
+ends (all steps): {'stopB': 8496, 'whole': 78, 'capSelection': 17, 'capScore': 2}
+truncated first-step: 15 Counter({'mozart__K309-3': 4, 'beethoven__n09op59-3_01': 4, 'beethoven__n11op95_01': 3, 'mozart__K281-1': 1, 'beethoven__n01op18-1_02': 1, 'beethoven__n05op18-5_01': 1, 'beethoven__n13op130_06': 1})
+request keys example: ['mode', 'capSelectionS', 'capScoreS', 'selections']
+pieces whose analysed first-step count differs from the request: {'beethoven__n09op59-3_01': ((25, 25), 22), 'mozart__K309-3': ((25, 25), 13)}
+all conv root (11722558, 18593580, 0.6304626650704168) rn (4198599, 18593580, 0.22580906958208155)
+all whole root (10721185, 16987140, 0.6311353765260074) rn (3850597, 16987140, 0.22667718050242713)
+whole non-empty (matched) conv root (10726565, 16988220, 0.6314119430993947) rn (3867117, 16988220, 0.22763520839734827)
+whole non-empty (matched) whole root (10721185, 16987140, 0.6311353765260074) rn (3850597, 16987140, 0.22667718050242713)
+whole empty only conv root (995993, 1605360, 0.6204172272885833) rn (331482, 1605360, 0.2064845268351024)
+whole empty only whole root (0, 0, None) rn (0, 0, None)
+matched bootstrap conv root (0.6314119430993947, 0.6172975524395017, 0.6455803197376413) rn (0.22763520839734827, 0.21353203899576442, 0.24140950183796706)
+matched bootstrap whole root (0.6311353765260074, 0.616751393580016, 0.6455181130318796) rn (0.22667718050242713, 0.21282820634057262, 0.2408347234277645)

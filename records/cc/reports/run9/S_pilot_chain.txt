@@ -1,0 +1,10 @@
+i ['bwv164.6', 'bwv2.6', 'bwv418', 'bwv438', 'bwv46.6']
+ii ['bach_suites__BWV808_04a_Agrements_de_la_Sarabande', 'bach_suites__BWV814_06_Trio', 'bach_suites__BWV815_06_Menuett', 'corelli__op01n01d', 'corelli__op01n10d']
+iii ['bach_brandenburg4_mvt3', 'bach_mass_bwv232_part1', 'beethoven_sym9_openscore', 'holst_mercury', 'holst_planets']
+pilot gen exit:0 2026-12-23T21:02:41+01:00
+{'i': {'pieces': 5, 'selections': 63, 'second_step': 13, 'thinned': False}, 'ii': {'pieces': 5, 'selections': 123, 'second_step': 25, 'thinned': False}, 'iii': {'pieces': 5, 'selections': 50, 'second_step': 10, 'thinned': False}}
+pilot draw exit:0 2026-12-23T21:02:42+01:00
+pilot queue start 2026-12-23T21:02:42+01:00
+15 jobs done; log C:\Users\vince\AppData\Local\Temp\claude\s\821864855154\scratchpad\S\study\logs\pilot.tsv
+pilot queue exit:0 2026-12-23T21:49:06+01:00
+estimate exit:0 2026-12-23T21:49:06+01:00

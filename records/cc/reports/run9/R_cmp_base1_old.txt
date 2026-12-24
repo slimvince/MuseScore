@@ -1,0 +1,10 @@
+# R_compare_dumps: A = `C:\Users\vince\AppData\Local\Temp\claude\s\821864855154\scratchpad\R\runs\base1`, B = `C:\Users\vince\AppData\Local\Temp\claude\s\821864855154\scratchpad\R\runs\old`
+
+Removed before comparing (rule 12, timing fields): none; CRLF->LF on both sides; sections compared: all.
+
+A: exe `C:\Users\vince\AppData\Local\Temp\claude\s\821864855154\scratchpad\bin\batch_analyze.exe` sha256 c23398916ad5c1aa..., preset Baroque, flags --dump-cadence-anchor --dump-tonicization --dump-l5 --dump-modulation --dump-joint-key
+B: exe `C:\b9\old\batch_analyze.exe` sha256 075f2612b5d44b4a..., preset Baroque, flags --dump-cadence-anchor --dump-tonicization --dump-l5 --dump-modulation --dump-joint-key
+
+
+Files compared: 20 (A 20, B 20); files differing: 0; differences listed: 0.
+VERDICT: IDENTICAL

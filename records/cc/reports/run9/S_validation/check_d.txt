@@ -1,0 +1,21 @@
+bwv164.6: PASS ranges=11 b_root_dis=1200/1200 a_root_dis=1200/1200 scored=19200/19200
+bwv166.6: PASS ranges=10 b_root_dis=960/960 a_root_dis=0/0 scored=17280/17280
+bwv244.10: PASS ranges=13 b_root_dis=2640/2640 a_root_dis=2400/2400 scored=23040/23040
+bwv244.37: PASS ranges=13 b_root_dis=3360/3360 a_root_dis=1440/1440 scored=23040/23040
+bwv244.40: left out of a8's graded set (OI-405); not checked
+bwv245.37: PASS ranges=17 b_root_dis=5280/5280 a_root_dis=2880/2880 scored=32640/32640
+bwv256: PASS ranges=11 b_root_dis=3360/3360 a_root_dis=1920/1920 scored=19200/19200
+bwv263: PASS ranges=12 b_root_dis=1320/1320 a_root_dis=1200/1200 scored=23040/23040
+bwv316: PASS ranges=11 b_root_dis=1440/1440 a_root_dis=480/480 scored=19200/19200
+bwv336: PASS ranges=9 b_root_dis=1680/1680 a_root_dis=1200/1200 scored=15360/15360
+bwv382: PASS ranges=13 b_root_dis=5280/5280 a_root_dis=3360/3360 scored=23520/23520
+bwv383: PASS ranges=27 b_root_dis=4560/4560 a_root_dis=2640/2640 scored=50400/50400
+bwv39.7: PASS ranges=13 b_root_dis=3360/3360 a_root_dis=720/720 scored=24960/24960
+bwv40.3: PASS ranges=12 b_root_dis=3120/3120 a_root_dis=2160/2160 scored=21120/21120
+bwv40.8: PASS ranges=20 b_root_dis=2160/2160 a_root_dis=960/960 scored=38400/38400
+bwv412: PASS ranges=16 b_root_dis=3840/3840 a_root_dis=1920/1920 scored=27840/27840
+bwv46.6: PASS ranges=19 b_root_dis=1920/1920 a_root_dis=1200/1200 scored=33120/33120
+bwv7.7: PASS ranges=19 b_root_dis=0/0 a_root_dis=0/0 scored=0/0
+bwv80.8: PASS ranges=13 b_root_dis=3120/3120 a_root_dis=1680/1680 scored=23040/23040
+bwv84.5: PASS ranges=10 b_root_dis=3360/3360 a_root_dis=480/480 scored=17280/17280
+OVERALL: PASS

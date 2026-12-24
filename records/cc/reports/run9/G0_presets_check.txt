@@ -1,0 +1,8 @@
+dirs: ['tools/corpus/baroque', 'tools/corpus/jazz', 'tools/corpus/default']
+patterns: ['.ours.json']
+files in tools/corpus/baroque: 352
+files in tools/corpus/jazz: 352
+files in tools/corpus/default: 352
+same set of file names: True
+equal across all (preset key removed): 352
+differences: 0

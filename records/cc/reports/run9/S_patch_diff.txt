@@ -1,0 +1,9 @@
+--- C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/S/run8_S-1.patch
++++ C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/S/S-1.patch
+@@ -1442 +1442 @@
+-+    check_header(lines, "facts")
+++    facts_header = check_header(lines, "facts")
+@@ -1453 +1453 @@
+-+        if len(s["events"][0]) != len(header["factFields"]):
+++        if len(s["events"][0]) != len(facts_header["factFields"]):
+REMOVED 2 ADDED 2

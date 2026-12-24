@@ -1,0 +1,9 @@
+dirs: ['C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/F/F-1/baroque', 'C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/F/final/jazz', 'C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/F/final/default']
+patterns: ['.ours.json']
+files in C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/F/F-1/baroque: 352
+files in C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/F/final/jazz: 352
+files in C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/F/final/default: 352
+same set of file names: True
+equal across all (preset key removed): 352
+differences: 0
+[705, 705, 705] same names: True

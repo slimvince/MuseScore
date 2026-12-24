@@ -1,0 +1,18 @@
+--- C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/S/tools_orig/span_study_tables.py
++++ C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/S/tools/span_study_tables.py
+@@ -192 +192,4 @@
+-        if conv is not None and whole is not None:
++        # run 9, act 6 item 3 (correction 2): a selection whose whole-score reading is empty is left out of
++        # the agreement-with-the-whole-score figures and reported in a row of its own.
++        r["wholeSelEmpty"] = whole is not None and not whole["reading"]
++        if conv is not None and whole is not None and not r["wholeSelEmpty"]:
+@@ -264 +267,7 @@
+-        if pop == "iii":
++        # run 9, act 6 item 3 (correction 2): the row of its own
++        figs["selections whose whole-score reading is empty (left out of the agreement figures)"] = bootstrap(
++            first, share(lambda r: r["wholeSelEmpty"]))
++        figs["selections whose whole-score reading is empty, count"] = sum(
++            1 for v in first.values() for r in v if r["wholeSelEmpty"])
++        # run 9, act 6 item 3 (correction 1): computed for population (ii) as well as (iii)
++        if pop in ("ii", "iii"):
+REMOVED 2 ADDED 11

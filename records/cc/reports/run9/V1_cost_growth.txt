@@ -1,0 +1,7 @@
+bach_brandenburg4_mvt3: whole 99797 ms; growth to A 1545-3323 ms; growth to the run's end 2939-6940 ms; selections with growth-to-A above whole: 0/5
+bwv164.6: whole 2919 ms; growth to A 916-1884 ms; growth to the run's end 2140-3579 ms; selections with growth-to-A above whole: 0/5
+bwv418: whole 4340 ms; growth to A 213-3081 ms; growth to the run's end 808-5117 ms; selections with growth-to-A above whole: 0/5
+bwv438: whole 3639 ms; growth to A 1350-3211 ms; growth to the run's end 3408-6270 ms; selections with growth-to-A above whole: 0/5
+corelli__op01n10b: whole 5699 ms; growth to A 653-3710 ms; growth to the run's end 2134-6347 ms; selections with growth-to-A above whole: 0/5
+corelli__op01n10d: whole 3091 ms; growth to A 56-551 ms; growth to the run's end 177-2373 ms; selections with growth-to-A above whole: 0/5
+mozart__K332-3: whole 41483 ms; growth to A 305-1074 ms; growth to the run's end 791-4178 ms; selections with growth-to-A above whole: 0/5

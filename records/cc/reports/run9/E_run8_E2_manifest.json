@@ -1,0 +1,4704 @@
+{
+ "exe": "C:/s/MS/ninja_build_rel/batch_analyze.exe",
+ "exe_sha256": "c23398916ad5c1aa499d118cb9f6337851c810f5b745d266e59416ce05460018",
+ "artifacts": "C:\\s\\MS\\tools\\joint_estimator",
+ "k": 8,
+ "timeout_s": 1800,
+ "threads_env": "MUSE_JOINT_DECODE_THREADS=1",
+ "wall_seconds": 2027.5,
+ "jobs": 586,
+ "rc_counts": {
+  "0": 534,
+  "3": 52
+ },
+ "runs": [
+  {
+   "key": "dvorak/op08n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 25.99,
+   "sha256": "66b51161c21127c175f20340f3e12210cfd7c51ee3aa9a8975047ee4e6d6fdbf",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.81,
+   "sha256": "914a37aac5d8037ac3ade7eff8b0c51a34278097fe92004163a68dad84f4b1bf",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 33.87,
+   "sha256": "1c6bbaa13ece0a8f8490b79158e73f134dfbecd4a7590710130155c4a21ad409",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 29.06,
+   "sha256": "39110d07833a8383c14c28f79df222b55634a5d8184c41cbc887c990b38b8bc1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.17,
+   "sha256": "5c1bb9f41fd5762c2df086a402c3c86ba7d9f201a718e09499c2faa021eb5300",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 26.04,
+   "sha256": "1a83af23031bcebadf1e31888729ca3142df8425dd138b611cfb42432d515e26",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n07",
+   "rc": 0,
+   "written": true,
+   "seconds": 27.61,
+   "sha256": "cdba27d1a97e86b662df068ae2b9213e730fb413636ca8a70d669c043c4bc2f2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n08",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.78,
+   "sha256": "6a84cc00626820ce0e86b7ad2175d873cf766fb159ca39c85671f6b87eddad42",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n09",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.86,
+   "sha256": "08f6c04bdf8011c954fbf788b127c8a820d969a12951b04a956f1ac59f2d7c22",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n10",
+   "rc": 0,
+   "written": true,
+   "seconds": 27.8,
+   "sha256": "6f5ff3ede6d2ba06d4a7339c7bd4a4e903249834a52556481114849956fdac64",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n11",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.98,
+   "sha256": "f608ddd5bcba45ca1c452f03e84b939b2e575d38ede40474b46c5a774e4e6fb4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "dvorak/op08n12",
+   "rc": 0,
+   "written": true,
+   "seconds": 26.59,
+   "sha256": "ce34612b0e2d26c953533da5398f4fceab8803336147e51ec8b71418100c7ffd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI105-2op30-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.1,
+   "sha256": "5aa0dbcf942426385a887d44898cefac20161105748339e4cf1cd4a550391e6e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI105-3op30-3",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.0,
+   "sha256": "23c3ff670da7c283f1eec2bde9cee74e3d3b8f441d832d9086b28513641fdd87",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BI105-3op30-3: the decode is not complete (403 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "chopin/BI105-4op30-4",
+   "rc": 0,
+   "written": true,
+   "seconds": 40.46,
+   "sha256": "af208aa090a8e61253ea32c219f77eb530b03e6e8ad51756316b21eda4a0a2dd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI115-1op33-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.39,
+   "sha256": "c8a74d17652ccb839b91a1ff549d378b30dd5c535c38c5f01d474f66be255a76",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI115-2op33-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 55.47,
+   "sha256": "eeea641cbcb7969cefb0b4438620e84a570f698f6ed4d45ed429f25de95fe8be",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI115-3op33-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.43,
+   "sha256": "f1b019da39ad962a5a898991fd0ee3c26abeb67a4f0702532d9efb103f1e15c0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI115-4op33-4",
+   "rc": 0,
+   "written": true,
+   "seconds": 57.72,
+   "sha256": "165e8df91312e72941a35d21f5083952884e150fc6621edcdd88ea9ee5ff31d3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI122op41-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.49,
+   "sha256": "42a02845e176cfa6dd5c788b8d69ccdd0491d96ee13a813c061def35873a8819",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI126-1op41-4",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.05,
+   "sha256": "a272e9c5d1238e1341489a6e0270b450552f88d37bf25e0d800fef5ed4abb9c5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI126-3op41-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 45.26,
+   "sha256": "2cd646963d40d2d902aa91e84a858b2d5e113691ab8011bb8077d80f488e1281",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI126-4op41-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 27.05,
+   "sha256": "d024ce73b932eab23b964be5b4f1efdc35b35d04f7935766f7d34bcd6afaa1a0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI134",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.66,
+   "sha256": "ccd1d2fa5984a2becf901056ef5f5e1361394fea2f13d5bb169779d572a0e422",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI140",
+   "rc": 0,
+   "written": true,
+   "seconds": 34.52,
+   "sha256": "93869ee4ee7f4f36c4c35c2c815d373e088a4efdbed2f4f6ad8eea9c87c7ca26",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI145-1op50-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 35.42,
+   "sha256": "824f63b87c697934d36819ed688b7c5321978f3f1f88a26fca1cfd9e84bf4f1b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI145-2op50-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 31.62,
+   "sha256": "be64e4862df78940c3d2259d000b259472fa34af3332034df19a42a87c3a05eb",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI145-3op50-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 50.94,
+   "sha256": "2b30a0f6abe1b4a22c90a20e52017c634ad3ef269be4b283bf8d7c163ac94189",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI153-1op56-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 69.01,
+   "sha256": "f699a93b4c581db30dbb5ee82a1a01734d1e4e493f81c0a372849a49d86d3f62",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI153-2op56-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 29.18,
+   "sha256": "e40d16e16f7159b39845da799613c301b307df7f0ceafbdfad01c8628b02f4af",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI153-3op56-3",
+   "rc": 3,
+   "written": true,
+   "seconds": 14.13,
+   "sha256": "a1a839024fe693c07e73192c50c5edcaf9b709f973adbaaa963828d910503902",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BI153-3op56-3: the decode is not complete (954 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "chopin/BI157-1op59-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.98,
+   "sha256": "c8c42a982dd3464fa405b3dbc1556065e468ae9d84e4ac427d1842dbf5fc85e4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI157-2op59-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 35.47,
+   "sha256": "8b6c7921bec74f0d85e461a9ed5bd6d142464c33e260080af95de65a57a7cb68",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI157-3op59-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 64.57,
+   "sha256": "b09347bea8a295c6bd34f6eed55a7e003a12e9afff7fd7fa036ce31986778ace",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI16-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.37,
+   "sha256": "b08b9a2b361faf66d8700a81a22e8cd02309955c9b10c74519bfe8f3ab9178b8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI16-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.57,
+   "sha256": "1feb1b5682bc43bc9cb4ead2c5d399e60da26581dc2cf758b45d73febe68527a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI162-1op63-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 34.86,
+   "sha256": "967806121f60ef5c1c27dfefa04be9dc34f3102ea3766d4176e463fdaf7f3e54",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI162-2op63-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.02,
+   "sha256": "625255c515ec0cd782e7bebf2730f7ec62a1898a4494100f33491a49d3b5ccee",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI162-3op63-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.55,
+   "sha256": "987baecd3ad5bd51a77ff099e6897312c01633a4fcc263278b61567007d6e448",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI163op67-4",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.83,
+   "sha256": "f812461548816354937cefe81d11b4c6cc579cb5581483f9585fcb63a76fafc4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI167op67-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.63,
+   "sha256": "15048a0e3e0c74c28468d09cfa40138dc6d840b0930d3ed1a070860681f61a09",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI168op68-4",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.97,
+   "sha256": "e85226f5b8a63e2e16bdca0ad0b6021eb62f8ab5d753e4ec47e765668c31011f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI18op68-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.41,
+   "sha256": "e5686662fc6accb6d08e477a61d65b6f1e3310784c7ca834aa47862ace187e27",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI34op68-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.19,
+   "sha256": "ab7752f8fa954be1be0fa2cd6c94197e4f8e135f41073ff9817039bdee941321",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI38op68-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 28.46,
+   "sha256": "b91dadc3b557cd75db5efec3fde2ccc302d2ebd1ff8d5987aaf02dd789888080",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI60-1op06-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.43,
+   "sha256": "c12163a382aeb25b0ecda79b1f7611821b309ca2720f580b426c831ea57525a5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI60-2op06-2",
+   "rc": 3,
+   "written": true,
+   "seconds": 9.19,
+   "sha256": "84e01d3a8c8d565b83102d907e74de9aec778786a3fa0a3ea89c2f9a5fd462ed",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BI60-2op06-2: the decode is not complete (351 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "chopin/BI60-3op06-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.61,
+   "sha256": "4b115e3923661a3e5330fa81a74816385b3bf8c7c972bcbdf14a94e4af1add4a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI60-4op06-4",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.52,
+   "sha256": "38d76b3365f4359e96861d6af19dc8e7fa67dd6d0b3a3bb683f69a21b78668db",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI61-1op07-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.12,
+   "sha256": "cdabedf52aac32799ef56109a6fda1423013c67ba6961ba05b29a5d6805dae70",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI61-2op07-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.13,
+   "sha256": "067c0c868d243a05c4ff77e3697a12241903d01c6ee836b4a60a30f7779148c5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI61-3op07-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 39.22,
+   "sha256": "d242bd7f67c11eea5248eaec530e9d5371cc66d509a2ec72d719fb6b66ec088c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI61-4op07-4",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.33,
+   "sha256": "16f5fb4d15ea30192f7ac55f7fc6173eff09721dbf7672c1c05cef9fa6add5fc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI61-5op07-5",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.75,
+   "sha256": "b46ac5cb02d296a13211c906a54d405dfaa6b4d698de61fa4a215924daece49c",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BI61-5op07-5: the decode is not complete (104 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "chopin/BI71",
+   "rc": 0,
+   "written": true,
+   "seconds": 23.32,
+   "sha256": "0a7518c375ca21bdb25055e96d2b9f3997ce4732a99135cf00217a64f9958091",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI73",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.75,
+   "sha256": "6d4a206a8688801edd7fb2c673d3cc1c050139b2afa091a5d483b91da8355d54",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BI73: the decode is not complete (146 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "chopin/BI77-1op17-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.01,
+   "sha256": "775bb6c13e91df3df764bad60da28e1b29407d6967e0b11676941e631b0c77ce",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI77-2op17-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.29,
+   "sha256": "9d46559565948aed3435411d5e14853caa8232e8e1844684caf13191be14595a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI77-3op17-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 30.2,
+   "sha256": "6b2f9af6ac81850a359413d01c2c7e1583f8193389a269d5f965267fd2e711fd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI77-4op17-4",
+   "rc": 0,
+   "written": true,
+   "seconds": 43.2,
+   "sha256": "17f95dc6508398247032fe9131c73ac1cf5f5d305d1f43829f90bf313cfb2b02",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI85",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.3,
+   "sha256": "4e76fe333aa7b67b691d9c919538a248b8b628ecb8dea28c329bffdfe7cc67a3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI89-1op24-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.41,
+   "sha256": "e8592386c0be15a16f7fd57b3ff5dd97cbdfff6e14f3bcda70e8efa2327acd45",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI89-2op24-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 39.88,
+   "sha256": "1dd0d0738b848240ea4d574c0e5f2228b2048c39e7a60b3a269585b35e3e48f2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI89-3op24-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.41,
+   "sha256": "7eafb8e4edceefc4f0c5b13975bf4a32f19500fa8ccd4ab332c517b1ffca5068",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI89-4op24-4",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.75,
+   "sha256": "dd29e12c4d99ab9e06c77c61039104b949b90b143118b3e3861fbf43a4a33044",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BI89-4op24-4: the decode is not complete (729 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "chopin/BI93-1op67-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.01,
+   "sha256": "b35450a4191697e3e0d8bb834ef2b49192b775d7508b4d56129beb58219d5bea",
+   "stderr_tail": ""
+  },
+  {
+   "key": "chopin/BI93-2op67-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.02,
+   "sha256": "b418dfc1a1355776752f4acf4a63dcd690f30be3f39cc20e7b009f81f0b6cf0d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n01a",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.22,
+   "sha256": "3c54a969fa2c05b1de6c5327fdfd54de14094b2903c8afbc051c1daa8b9dcfe2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n01b",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.99,
+   "sha256": "1e13b34e7b47f19f34088ea18742af375cd2200f6d48f06593bc75237f65e91b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n01c",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.11,
+   "sha256": "683cf10f482820127ebbbd1b3a4a6f28480669ed91a0bc5d14895570732a9822",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n01d",
+   "rc": 0,
+   "written": true,
+   "seconds": 27.67,
+   "sha256": "d0370cbe7660342e520ccf6f551924dc20a58d40a9bcc8ad66a91e8d8863c1fd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n02a",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.39,
+   "sha256": "fc7e3aa73aa4804e550876dcec577412565392f90fbd99c0d25bd4741e8d1e0a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n02b",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.15,
+   "sha256": "9a9f112e559d13421c258165e104e484bde13c7120980b9f1150166de4fff7f7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n02c",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.67,
+   "sha256": "d7413bd3bbdafa8e598ae5d055a0df35fe142f0702d1ca60cb106b8e3b56ec5b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n02d",
+   "rc": 0,
+   "written": true,
+   "seconds": 26.53,
+   "sha256": "70e799d918ede27250acc7bc92501e0ffca63029e5d0bebcae3cc792dd4bfd37",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n03a",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.86,
+   "sha256": "9c267a4d5157bdaeaec00f8ccadf61dda60c806ef3e48e980b133dfa4d51fabd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n03b",
+   "rc": 0,
+   "written": true,
+   "seconds": 42.11,
+   "sha256": "39eb7400837200ea2ddda29082b5a7dfc4995766127b23a00bac5a5ac6473552",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n03c",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.46,
+   "sha256": "f8523961b9cb275a1fc4ee5a987869c540e6ce91023e4b9a444436cb63a61217",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n03d",
+   "rc": 0,
+   "written": true,
+   "seconds": 34.75,
+   "sha256": "cdde795f2082646ef0daaba5af22404991710a1397d904ca01731685043c4a7f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n04a",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.36,
+   "sha256": "1149fa658abfe5851216fed72cd05c248c1599b94c3886d2c925dba100f4efac",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n04b",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.6,
+   "sha256": "dbd10eea846f5881e8626c9b70367182a3a648f84d3269cbeae8e7f2b54ae777",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n04c",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.56,
+   "sha256": "efb732be4faad547afdc7013d37ca4899a352b5e0a6dacb8ccafc9727e7b4861",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n04d",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.24,
+   "sha256": "1e2041152cd1d3f94ab057d2ace54d548440754788d749df3d1fef5128823978",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n05a",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.09,
+   "sha256": "4249aea0210f7dde8a55ba79de67e59c593f3fb9bd04f210147f92cec537d36c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n05b",
+   "rc": 0,
+   "written": true,
+   "seconds": 25.9,
+   "sha256": "28de9958ffab4a1a669e93fdb99b4d42b373ca2eb976a809216cf16c9625efdf",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n05c",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.68,
+   "sha256": "bace00c16982d24b0adcfce8273c4db57bd9546e38bee99824b5289307348f3c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n05d",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.97,
+   "sha256": "2d79d7a1ab1de300b7b3be0c848864e5f5355ba9aefa919f6c148949a6048e1b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n06a",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.77,
+   "sha256": "598f81acb791b6af994b5533efc359bac516fa662f0290dbcdeebe3f94197164",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n06b",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.34,
+   "sha256": "2744b7393dd90b3d521cc9efa584c99064a50bbd0d78c8d3b681b3a93b3ca433",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n06c",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.49,
+   "sha256": "f3bd41c1f10c715b459beb8241a178b75108fc3587ca33d95607f1199efb2398",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n06d",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.85,
+   "sha256": "75a8675ac93c84073124c3288d4b197ba6321ad5a90c4c3e9003dbaa2f1b2790",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n07a",
+   "rc": 0,
+   "written": true,
+   "seconds": 28.43,
+   "sha256": "da49d0dc3a011e755e125c92b5e797110a824b523da7f6ff3439fe85c30b9e77",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n07b",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.88,
+   "sha256": "9fcbd7bd7ac16d5d32443fd65bc6af30f7849fe615be1341be468e292ee6e857",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n07c",
+   "rc": 0,
+   "written": true,
+   "seconds": 26.81,
+   "sha256": "a041afb6349a4fd0cc4bd4d05b400d48ff088c3d16647217172257bfaa3ec4f7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n08a",
+   "rc": 0,
+   "written": true,
+   "seconds": 6.18,
+   "sha256": "ce40c9c05f24f3b8800cf822c002422ba63e46bcd7d93304ae14a88f66748bd1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n08b",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.48,
+   "sha256": "ea445640a743cb6ffc81fece6b8e2b3da0adcdef6ae4c1da9522fb72f01a1941",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n08c",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.99,
+   "sha256": "829d1f8e29e2bf12f2892a776e9c5920df796e2b43d9b80c4388592b4a93cf78",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n08d",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.53,
+   "sha256": "3664b95bab3fa06cfe264428e96e741aa0027b98da46212b8a8d1fea39a00cc6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n09a",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.14,
+   "sha256": "0861a2b10832d2e8ebe4b9ca2a9f7e08b9668d53621332b2deafae221216efcd",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for op01n09a: the decode is not complete (227 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "corelli/op01n09b",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.42,
+   "sha256": "7d7660b44bdc6a7248e6d00392a1caaa11e8ae3dde8c34e8e360a6762756b541",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n09c",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.35,
+   "sha256": "b693dd59fe1e8ebb5f2871e315b8d94b5743f80d5ca4770c01441b3ef28d6aad",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n09d",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.61,
+   "sha256": "c6bf07251bbeeaf71da2c6f8aa136f7beefafe49a2d36c022d61ef914f64c16e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n10a",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.49,
+   "sha256": "eff6500ab565928ada58a1f70d54209bc75fedd983424dfe65d89506f5101bb4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n10b",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.82,
+   "sha256": "5ab23314f44dc0eae013b9f582a9c07d03ce70ba830ff5fdb752d4fe9f34aeca",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n10c",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.66,
+   "sha256": "8d108d3e0e47a437ad5213553eb91b0e664151ab345648c91ae8fc060f439ba9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n10d",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.69,
+   "sha256": "014133746c3ff522ead3191fa68d1abb2fb6a30a7014f708c781de680cefa794",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n10e",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.87,
+   "sha256": "5bab445d9a0cc17a0092f40fd18cf9f3e8da794807cf559bd65a790a8f1c9be4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n11a",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.0,
+   "sha256": "b3da66ea52ade88c86b9f5b850129f8157d593acbb1bea0edbfb79f14ce04a0c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n11b",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.91,
+   "sha256": "40377d68ff8594346e740637674cd039a5570368fb4b5265af5a6cc376146315",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n11c",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.04,
+   "sha256": "43fa71756de08fe610273a828ee818f8fe8e9f756b751e8e56bbbc801a8ea1de",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n11d",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.22,
+   "sha256": "cc6d71a2c05f4c85efcd6b1b137482e3018ae5d97cb9286ad04ed38c288e689c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n12a",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.58,
+   "sha256": "9d331f5007194ccc4e23acbc5b969c6ccbbabcdb3c6e9b9efcf095525552efe2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n12b",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.98,
+   "sha256": "eaaa9dbe540b1c338fb220896c20049c67b8f02e87352429929c293bc3902570",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n12c",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.02,
+   "sha256": "906234293f64f09703971e99a14556ace540094a3a695c9d02db00d17b70d2ee",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op01n12d",
+   "rc": 0,
+   "written": true,
+   "seconds": 43.56,
+   "sha256": "36e01e2dd5d45e3ab2a9bfde6656b8533bb5431245108d8ae4c67af4e505e009",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n01a",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.99,
+   "sha256": "93b93b83867655097be7e207de74afb752516ca8f4682284981c4d7366c981e0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n01b",
+   "rc": 0,
+   "written": true,
+   "seconds": 29.14,
+   "sha256": "8be82d9d41f68ed67cd2e1d4fc4179e5ba68cc4bf4a66b37e7a09a09dac40ff7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n01c",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.28,
+   "sha256": "81a2870a9cc19f91523b4ed2137042ab77fc1b036ec9d03bcfde61480217e6fc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n01d",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.1,
+   "sha256": "e7d1d852175aa6693643afe0517159a83a31f82b4be843dd51fc1ce77ca42116",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n02a",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.19,
+   "sha256": "5778d1a99f83412f5efa972afcf34aa4806893e0f1c683a1fa0cbd86a2481c21",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n02b",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.45,
+   "sha256": "8b0cf3ed8f881cb58e05d90d3dc00132b3b39ae23dfd665ade15038bbd3a888e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n02c",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.23,
+   "sha256": "b306e5d9e130fdd941ef8bed1ff68518bca340d4f8fd8c8d64d0d96924480fa3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n02d",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.92,
+   "sha256": "4c5fd10f7c3ba0bf3347e32dc020b6d7d80f857681e52c7add84b5bbd70193e2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n03a",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.22,
+   "sha256": "65d291770f3913dd46cad078063d2e26ea82eb1cb57fa67d1d2fa16135c7426a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n03b",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.74,
+   "sha256": "6f27825db5ebd8e7929d1a8783ee24d0d3d8b022072a4ff11c790d48f8fa571f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n03c",
+   "rc": 0,
+   "written": true,
+   "seconds": 25.76,
+   "sha256": "908a23b2ef15d8f06edd4d8492e8fa67cf72c946e39d93f092a119957a0c4bb7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n03d",
+   "rc": 0,
+   "written": true,
+   "seconds": 31.18,
+   "sha256": "2e39e5251be5685b7b5abba4aababbec9f45f467253a29d6dfba09084e9a0c70",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n04a",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.85,
+   "sha256": "d8d3ffdff79fd1bc16c361e3270f2182e819279bb98b54d7217f4d5dcf88baec",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n04b",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.18,
+   "sha256": "b11c02d9766f89dd230804812d18cacf483da3b92c467ba2e50327b63f63efcd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n04c",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.62,
+   "sha256": "d2f346c9d80a37a85c092987b5c03dad5c8f42460d2b8ba89d1acd839637fa1a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n04d",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.43,
+   "sha256": "85ac8f0a53e1720d5d8a25185d0d98dc797137d9bf62478c9f78549fae336313",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n05a",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.59,
+   "sha256": "789c8f797caafc38fcadc80b4ca6516582db06a5cff8816ff9e689be1ac9a627",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n05b",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.93,
+   "sha256": "10fb648e785149f23f7450ebf41a3e01a7939d5af1751565403cf1eb9abe90da",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n05c",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.16,
+   "sha256": "31c1f51d870b2d329a441291b8ead18fc586f7d733e69e5ed5475e01873f47c9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n05d",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.28,
+   "sha256": "4a1d202b52d918d6a4c9ac40653df67506b4ce105ba4e57814986a9c41693b28",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n06a",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.96,
+   "sha256": "21c1f2b06586cff6bfc475b36501c5d0e6a1408b04ad440a14d64b53feb47d7d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n06b",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.03,
+   "sha256": "715d33193a12d7a8d7f8259a7500535d4fa138c7a42fe8ccd04ff562b1be879c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n06c",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.55,
+   "sha256": "3af0b2b01ce0e75a6df37567049e6695289505f1bd4b3b4df955739136252cf1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n06d",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.36,
+   "sha256": "a3fb18a300d9b58dd37670f7640d4ea7cbed0906f50cd2786e7f97b37a2abc41",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n07a",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.62,
+   "sha256": "fd7b5c3d698c49f0c36b7a0732d597046c5c4f3000e8d3ceb44a13bc3a388fc9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n07b",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.21,
+   "sha256": "b6383415f5ab85e66e621d701f04d4cf1efe41932018fb9f2d01ef11d226f932",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n07c",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.6,
+   "sha256": "d640dae7f72889fd1cee3cd09afa9e7efd5d8ae3a375292dd43f675093a12327",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n07d",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.49,
+   "sha256": "7f8bb241b2d467f41541d5b9340bc07ed3ebf05f530cccea2596cf7f3b889b62",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n08a",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.25,
+   "sha256": "592fd6b0e40e2e65729b45c4d7d623b6368f5cff05a7637c6637a799e5f52c2a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n08b",
+   "rc": 0,
+   "written": true,
+   "seconds": 26.13,
+   "sha256": "95b1eea401ab13df85d058971d000d97d0c307883723818f92e21c2824bf3b40",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n08c",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.92,
+   "sha256": "f5a9a2867e5873bacb9be83d2979dddbc4845e7792e6b0e18b2e149cc7eb0bbd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n08d",
+   "rc": 0,
+   "written": true,
+   "seconds": 35.51,
+   "sha256": "68a6f0399684bc813429058bc6b4b955c17cfe86ec2ef5550324514916a29c50",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n09a",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.48,
+   "sha256": "32e66e6810b91522221ebe3ef998858f57834c74d17e0172e5b1890d94358159",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n09b",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.59,
+   "sha256": "9dfb6dbbd39afe366912ed89c43ac198e83fc00a66469ff8bde0632e55096893",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n09c",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.73,
+   "sha256": "8af36246f1773b49d2a124a00456ec7a2280653dd5e94b359a37b2f516aea3d0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n09d",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.73,
+   "sha256": "849512fa5ecee2952ed16c2517a9165b72c792b7a2473a8f5f5ba6bd54580552",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n10a",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.63,
+   "sha256": "81f55fcf4910e96c910d88111310b91ac8ba42601b2f909b5e8ce1b21bc6a7f4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n10b",
+   "rc": 0,
+   "written": true,
+   "seconds": 23.81,
+   "sha256": "489e81f221064af5f7943f08527066deabd3e05da387b4c800757bfb16b6df02",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n10c",
+   "rc": 0,
+   "written": true,
+   "seconds": 4.27,
+   "sha256": "854986fc5d35b5dfa69e31fa6ab9a7344fbb183a69a029050d233e88f56653e3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n10d",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.67,
+   "sha256": "329f827188a416472c0d9dd30f85c20e01b489637a6093d3d6882d5090605994",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n11a",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.71,
+   "sha256": "d4b06123ca02c56dc84afdc9d27a35eeda105b310f9acfefd9b1d2b46f5b64ed",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n11b",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.43,
+   "sha256": "7f0e9c296cd8184fbacd2ded431a592fd71f444f480472ac204d3afd1417576e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n11c",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.4,
+   "sha256": "2a28e10f9cc8e90822652561995d7ae228b4a85c68dfad03e4b9c396f8ac22e0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n11d",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.4,
+   "sha256": "d0b4a816fd622d7a4df8da1576535cc07a91409b07e47e4563b117c4fa5dabbd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n12a",
+   "rc": 0,
+   "written": true,
+   "seconds": 6.14,
+   "sha256": "f120a31e978a031e921000c702065d994b5d9af003c050f223ca76cdd620c37a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n12b",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.86,
+   "sha256": "441e507552645ec94e48c2c659fe5497b2bdad006e3509aa03184bc072b6037a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n12c",
+   "rc": 0,
+   "written": true,
+   "seconds": 5.91,
+   "sha256": "e077e4da78c168707761677f96898a8a58352027cd24cbebb67b2605fe656907",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n12d",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.29,
+   "sha256": "887e0800fb628728776224a8a143d387730ab10bc0e56ca34bc8ced5b4140d2e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n12e",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.19,
+   "sha256": "452071c08f7798a4d7d1cbd4e9ffa7e18524362fa1a7ce4833c0549a7155666b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n12f",
+   "rc": 0,
+   "written": true,
+   "seconds": 25.06,
+   "sha256": "13bad7726d00644e8e2baedffb67bedae8a3bb0bc4113e118d7949e812e50375",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op03n12g",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.23,
+   "sha256": "d6d13614801ad9e42885bc66d67c16dee4844783bea149758e3f67cb9e01cc0c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n01a",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.27,
+   "sha256": "699fddf7a3e3d192affe16cdd4d36e39d126ff015d0c990a803df9aba339700e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n01b",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.15,
+   "sha256": "a9fc338caf4f0d88fa161ce3502b2af0c0e55de488ceb235df6e9e8231de6bf5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n01c",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.89,
+   "sha256": "683b8843ea415a741306ff08f2cde55f8751cf980e9b31e53e6f93c9351ae725",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for op04n01c: the decode is not complete (83 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "corelli/op04n01d",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.22,
+   "sha256": "dea23fecfac35b968445cf8bf1dab700063a0f7d4caf7cc1332c987cb4ac419f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n02a",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.12,
+   "sha256": "695d99b8187fd5abfe8285c0ecd9de2be79b3c0a4ef6b4f4b67090555dbd16af",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n02b",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.05,
+   "sha256": "232e5de7dfd388a9ff0c27f4cc0613ae68921f01d085201aa1adb351cb9179c3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n02c",
+   "rc": 0,
+   "written": true,
+   "seconds": 3.22,
+   "sha256": "3d559052236ff9a0acc5407e2603ede5d1c6fef4c5c1f71b0f89ca89d0f63939",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n02d",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.15,
+   "sha256": "baea52a9549e27eaf651957b0b93365c6fd2d1ff05c93ca9c8a3f04dbb9c5ee7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n03a",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.38,
+   "sha256": "46adc57993009d176dbc89f9e1050dd88301f810d916a4b498f95894656902ee",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n03b",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.48,
+   "sha256": "423c3d20e0e543a504cc6ca3c388db016859228e1dcbabba7412b33d766d1aa8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n03c",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.95,
+   "sha256": "4e686c817d8c0ac6bf5026d0da98a357ede0e10992a4503b4b2a9624f02c96f4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n03d",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.48,
+   "sha256": "6fe6aceaccda8b87040223a99e02ba1a6c6a89f46ae203bd0de2c7c0cbcc50de",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n04a",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.95,
+   "sha256": "8e0ff5d291e88e83ddc4b814a24183ad5ab7c21994583cc7a0db9316a40aa432",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n04b",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.68,
+   "sha256": "ab75950c75180793b406af739866804404c42952ed1849d0f923d0cc2fc8227d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n04c",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.55,
+   "sha256": "33ba53bfd94f6a31cac65a081300b48f4d27462c062e0081fe5b92eae25436fc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n04d",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.72,
+   "sha256": "171b621c350feb8cca9d685ab69b9448a0889d8675340d499d7874dd9fc2496b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n05a",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.0,
+   "sha256": "805b40d2f6d56375376af7ac35a88a86148848c54d1f420e5f45440caa4d9419",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n05b",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.64,
+   "sha256": "ab6af1b6c1bfcf859c2cfe242c90f7937f9cff8f7ea756fe9c4fa342fe3bbd49",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n05c",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.58,
+   "sha256": "116be7c4e674f36bac771ad4d12c2cdb531f6639baa6ebf02fc2f293174bf2a1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n05d",
+   "rc": 0,
+   "written": true,
+   "seconds": 6.12,
+   "sha256": "de8029d3d734077a9fc4ec640278eb5cb6eaead58650e3fd0cf32e4b572afc37",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n06a",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.71,
+   "sha256": "1342e6fa0bd765677ba44822a4d699b8ba73701cc6c9bc3900f7e96e61ec1410",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n06b",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.77,
+   "sha256": "0d14077e2fc24b9d579b6c86d03d19424a9e2fb45d773d1e98bb6e4672bbb49e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n06c",
+   "rc": 0,
+   "written": true,
+   "seconds": 3.92,
+   "sha256": "86095e48ab980bda14809940d47d8e0472333457361712c761302a7efd4d25dc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n06d",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.77,
+   "sha256": "fb0d2f6a273d646557d2cb1563cc9ec13bb0d12f40ee5dd87bd7f980988acee7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n06e",
+   "rc": 0,
+   "written": true,
+   "seconds": 4.3,
+   "sha256": "4ba28bffb0528376b57e1ec17cccf18c6ecc98b527188fb5c23aa4bdf7310795",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n06f",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.06,
+   "sha256": "66a56f5c7ba7df01f7d78d0a4af67e6661b1506462bce6710df6bdb15f11f107",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n06g",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.2,
+   "sha256": "9261825947c886cfe251c7b8d66f89560731caabb262c3011e1fec1a51841a3d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n07a",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.28,
+   "sha256": "ddc8b2109f42369aeef8e3299e1276b954a9d74acd349fa842f3be85c65eafac",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n07b",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.82,
+   "sha256": "46b3682a2eccb75b3b3b5ca56278ed282658a422e321ffd055dc160f258dcf2c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n07c",
+   "rc": 0,
+   "written": true,
+   "seconds": 3.14,
+   "sha256": "654f2eaa753079d6e23467131c66f4d61c941923c5403f9e2372cccc10a160ad",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n07d",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.01,
+   "sha256": "8c206032fe2ffc240c18dd19e60413265cf1d9fab2ba2f1e40061be9403d63c0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n07e",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.95,
+   "sha256": "dcc33dd445bc55dc049769088377d5263bb059a5085e887540934bd450323572",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n08a",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.52,
+   "sha256": "8bcd13b13e50bf00a1b789f67e1eaeebb55816380c6d70155121a344432935cc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n08b",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.02,
+   "sha256": "8a244b958f761135450020836f8f0d96c1f6f81aafafa93295ccf63e1043cbd6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n08c",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.42,
+   "sha256": "5a7b504a1bab7762cb446ca3cf6c9032adf1d549775b6fbe4ee4f19c9e8a5f38",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n09a",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.25,
+   "sha256": "69f4b9d067fd3f5db2ea7854961169dc0a53f80220b1073fe4040d883df9459d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n09b",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.4,
+   "sha256": "891a4f60bf4f198554b12d388727c6d078dcaf6887922a26e5e58ab5b267cb01",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n09c",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.3,
+   "sha256": "abf28853aff55edf87130ef9a4bc9b2a72527123de8032f424c46a9bfafaef30",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n09d",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.16,
+   "sha256": "265da54abe4df6ec6fb52b0d318e226e8aefb4f7c9bb2f2fd9e8265e48520c4e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n10a",
+   "rc": 0,
+   "written": true,
+   "seconds": 3.22,
+   "sha256": "a0031d07d84e50d0cd5cb7406f40100fc8b785e53efc02ec4666ebdaa2e2df05",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n10b",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.08,
+   "sha256": "6e01dda52f57e9a00dc355458cf8d01555f8a9b83c9f1378269d3a9c734057bc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n10c",
+   "rc": 0,
+   "written": true,
+   "seconds": 4.2,
+   "sha256": "76b052dcae9206671e760f21a4d72c8f7ca4396c4809f5565d1133b0f37966d3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n10d",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.23,
+   "sha256": "cfdf57904d9930f7dc5c4f6c2e31326773eb7688d26f1e1e29af057b2686988e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n10e",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.2,
+   "sha256": "3bead133334d1b54b852ec343415c4e3378f7ebc778350becc57387850125697",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n11a",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.27,
+   "sha256": "2937fcb98d76e68344a0902f80ff2b8d3b14973ca6bd470be34c05c28a86efa6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n11b",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.87,
+   "sha256": "bfef00c767ef6a4975417dbf39edf12ee5f2bf28be656e2e231fd32f7ae0da28",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n11c",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.83,
+   "sha256": "86afd7d47749530472959fd8ed5ad384ab9cccebdda9882a8b09415151b5f816",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n12a",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.37,
+   "sha256": "aec9ed283288cbd009d029b12aed1f5f5a41ae9cbdd5b56897c9751e4a85002f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n12b",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.87,
+   "sha256": "3c92589b7072af8d94ee75074a66ad02699592430dbe5eacef237cd888333bc9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "corelli/op04n12c",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.84,
+   "sha256": "4ca32b4f744270bdbfc2b242820828e1d4ca29c49eaf39eef07f441c5c1c83ef",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K279-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 46.75,
+   "sha256": "f95dde6cc01722ebe34975409ae157a03c26a062012615a734658e900bf0360b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K279-2",
+   "rc": 3,
+   "written": true,
+   "seconds": 9.54,
+   "sha256": "b7ba6ec1d17a1e77181be453b08f559ea5a9133382f9b27e22ebd11610e714df",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for K279-2: the decode is not complete (684 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "mozart/K279-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 42.97,
+   "sha256": "1426244b5479b5329c0d1c5a7478dbf3e9242f0d6e8a79456f846c9bfbec7081",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K280-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 41.77,
+   "sha256": "8a3e8c37897e14a87fb64fc56aae1493c5a93d992c0397d06d09091b943e3a98",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K280-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.85,
+   "sha256": "41e9096cc6ef4cceed2cc711b56062beedc82a32ffd13cd8b8f12ee8418668cd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K280-3",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.89,
+   "sha256": "e1167ea1b531b1b65b5fa28bceae6fc4809becd6918242804e3cda542dafb45d",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for K280-3: the decode is not complete (801 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "mozart/K281-1",
+   "rc": 3,
+   "written": true,
+   "seconds": 38.33,
+   "sha256": "d18bc42efa8b9356ca696ac7096cce9f02de0ecc164471c77c0ba8cd405c2c99",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for K281-1: the decode is not complete (1335 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "mozart/K281-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 28.71,
+   "sha256": "f67ef757cb8934d3223da66a4ba851bc786542b720ba9ca6cce6ad21bf0fd694",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K281-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 52.02,
+   "sha256": "e8ff8e70fb58e6639075069fd519a28e18a9f603ce37035c401a49b22cd8456b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K282-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.96,
+   "sha256": "c107e522d1156b3ea9b6210737c6b48fa671425017b18003886c787f1e375b18",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K282-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.87,
+   "sha256": "5df5b0e9f431e73cbbce3f77446db7a2af71e4bc6afe9d1ade4ad982582ab65c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K282-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.54,
+   "sha256": "d9113fa48ce5ff25298f6b7c40fc14288dda7959eb9501743535f7763e1a3b21",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K283-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 39.7,
+   "sha256": "522a51e940f04acde606e74d2f72e52dfd580b937796de904e94108236f59e60",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K283-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 30.91,
+   "sha256": "6e9a66a9c92f636bcd44ede4d2e2d73536a2b0af79e100816d881a59ac968be9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K283-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 46.04,
+   "sha256": "d34d8857b9d506176a82dfbc3cc5b566cde9c5d175dc26535c57a2052406ee27",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K284-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 48.05,
+   "sha256": "b72b326d16cfbe129fbd4d77b3522a368e40b494b94e1584a568d3edc7583c1e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K284-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 41.7,
+   "sha256": "069bea2bd1d066e69f88e83992dea37fd362561ab2de9807d8f3db64f3083db7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K284-3",
+   "rc": 3,
+   "written": true,
+   "seconds": 41.61,
+   "sha256": "08966e452f0e0a51a477b20af6c87d8020c3673e074fa708568150db32b0d852",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for K284-3: the decode is not complete (2777 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "mozart/K309-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 50.1,
+   "sha256": "a45cf1e1e68e08e62accb4624c94b8a969d6bccd28b740310625fb9e704cb39f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K309-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 40.05,
+   "sha256": "5e761f564cd66c4cb27ad240d6e3bf50c457f6214a2e6213b69dd895a6d4765f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K309-3",
+   "rc": 3,
+   "written": true,
+   "seconds": 18.17,
+   "sha256": "7d70cff5cf3b37175a8ffb3d71e530421614bf4ede940786ecf8e7253d399a62",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for K309-3: the decode is not complete (2196 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "mozart/K310-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 75.73,
+   "sha256": "206182c69421dc93470e47aa2d98da6f74bcde3ef6f91d3d89de567a1a462246",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K310-2",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.29,
+   "sha256": "3d619df7020c0d9df5a8b542d6bcae8501b229d90472f8fdbd126b3435846cec",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for K310-2: the decode is not complete (1238 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "mozart/K310-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 54.47,
+   "sha256": "91bc316957ab637044379d05f286fbc39a7aa60beccc87fe8836e1a9119ef220",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K311-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 52.83,
+   "sha256": "2a4437b07c7e6e89c96232f608540dff2edca90cba1e7a4638a68cc601ea3b47",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K311-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 36.93,
+   "sha256": "6caa9be3da437accabe64795a8915d78cad17f04da9ab334cbef95e3987101c6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K311-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 81.9,
+   "sha256": "d7d716d3ac353d79dc18a380dcd7699009dbb6dbc8ffe35fb9e1bc7d165d19e9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K330-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 51.97,
+   "sha256": "499998aa3482063c83b5efc870eaf72b9c9387cddf724d3801829241f8e2612c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K330-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.42,
+   "sha256": "5eb87f201c7b6c0733238b7447661e01dcdfc59fcd8f41219464d2fec37d799d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K330-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 50.48,
+   "sha256": "da702528a93a0e7430f8e803878ac713541e5557196bbacb771ce3c99befb554",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K331-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 83.15,
+   "sha256": "3dad1346c2b6d8c3b9baa4da0976e30e351efde00042f2b979e5c7d5e8c1e8b0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K331-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 34.65,
+   "sha256": "c4d13c750eaa8d007c130dec3d2a7ddb7afae6c41c3da0934ebef96062c48880",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K331-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 35.29,
+   "sha256": "05bbe29b368b94f3a5d58610777fd3183cfd1275af0f6b7b56672dcde289272f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K332-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 61.64,
+   "sha256": "4d09745ed6bfec2265a7ad4ea56cb45de141a2a5d468ef6bc81728d92a652891",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K332-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 35.1,
+   "sha256": "b4bd0b4705e1daaede142a7b920d038c6cabfaf8cb7ad61a5c56bb5cdb866cfc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K332-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 69.48,
+   "sha256": "5167431ae3e5de0556931f460054780902128225696621ee1337ba5c98cea118",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K333-1",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.79,
+   "sha256": "2cd11f56f8c337af5704f3b5edd710807a7b81ffb2807829ab469ff9d3ed7e00",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for K333-1: the decode is not complete (1848 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "mozart/K333-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.88,
+   "sha256": "4f7379e3b2a7d0c8406b4e7d56e3b243bca0835adba69f893d7b51d126c1826f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K333-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 78.53,
+   "sha256": "82d791a6daae9a5b24781008f811d848caff9abfebd0e67aeb75281ef1ba6b1d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K457-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 38.44,
+   "sha256": "458893b98161b22d86babf9168601848d1ac93b3de58266b8f80659cb40058c5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K457-2",
+   "rc": 3,
+   "written": true,
+   "seconds": 37.24,
+   "sha256": "61ca5d62e0e30e669d1054dff50d8c25a555ae504f35b35d57711a6d2b8cc458",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for K457-2: the decode is not complete (1231 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "mozart/K457-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 41.7,
+   "sha256": "7a9b459b601b24d6ffec12c494671ca821e219b415e8c3a4754c17f8535f7f46",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K533-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 86.79,
+   "sha256": "5cba516776172c382100a2af7cd3cdd59bc075bfa7889186b62a150ae6057a89",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K533-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 45.72,
+   "sha256": "55768ca2befd8914c6b6cb49cd2fbfae356e337a5d487b82dd911af1a157dcb5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K533-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 68.6,
+   "sha256": "db225fcd8e62777d12482bd5b13e3682a11b8d18ed1fdb20f49f9ef1f837eaa6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K545-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 28.18,
+   "sha256": "312a9989b45aeb6efc3e84b486257c87a7cdeb05f4ec85333fc617a5f16d9bc3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K545-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 34.01,
+   "sha256": "d783585b909bf17b9a6a50f5ac0f2f8a05c71897c5d63239e67ea05338cf5cee",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K545-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.83,
+   "sha256": "98ba3170bd2b226df439e38a1f23853d65ef373b849e27649d517f7a38faedf2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K570-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 46.36,
+   "sha256": "c4627cb4dd23d7e3c5ccd13cf2696e9d695ed445cfc63a26095ea366bd7d2790",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K570-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 35.36,
+   "sha256": "85feedcbdf218d439f6556afcda407161255af1c45ebbcf8e584643facd865dd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K570-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.05,
+   "sha256": "198819f6888c0657918aed30d5bde5fe4aed23c0043c8df2525832f4d9522602",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K576-1",
+   "rc": 0,
+   "written": true,
+   "seconds": 52.16,
+   "sha256": "89c270e9ace145b2f91bf331ce8f29c523bbe2c28bf3b4678fcb4459e01b716f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K576-2",
+   "rc": 0,
+   "written": true,
+   "seconds": 34.53,
+   "sha256": "d6255990fa7876b6f6b5951ed1d6d2ccf02b2eb0308a75ba2bc207dd82bede48",
+   "stderr_tail": ""
+  },
+  {
+   "key": "mozart/K576-3",
+   "rc": 0,
+   "written": true,
+   "seconds": 56.24,
+   "sha256": "a8173311c120738159681b63d863cfc6f26fc60c5b75c90685c01d20128aea41",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 6.88,
+   "sha256": "8c4780a62a62a35ff92219438cc149b089b66d26906f05d481d48ea701ef186a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.39,
+   "sha256": "7e2e7942d1ed70ba2df97a476ef9a330fab0a2ab9df1c9a014456a7816ea8ff2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.5,
+   "sha256": "35a5950d799e2dc37f116c7d6ef246fbe810fcce06f8d0420a48ff0021176129",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.3,
+   "sha256": "b51df78cffa14c5f5e313d072285dc44e8e6a9f066bf901f437ea0f467f98af9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.8,
+   "sha256": "dd3c5f14f4d1c1020b47bd07de6dde1aa1c7e631eb780c204481c1760048e500",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.34,
+   "sha256": "7cc283111dc37ca76b06d8911a94a4fc546651db02f52b52c6b5f4f93bf38842",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n07",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.05,
+   "sha256": "f81717cda656d88f91a48c8bab80c5c6723fc53910c00d56697be3d8bfd6b8ba",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n08",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.02,
+   "sha256": "91154062726ead71f4529acd6a0aca9b36d963310432173d35eac6d98f6fbc1f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n09",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.5,
+   "sha256": "b3b713b3879dfe5023a998766e11d6006314511d055f0ea0d017ebe721005af1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n10",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.9,
+   "sha256": "14c1448fcbdb319ef2276e7d15c1ccb610ce617d203dcbf7feaa93654de395d3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n11",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.72,
+   "sha256": "4bd364dc33270643786ac902030ca649d9b65a8294a3863f027f048342eb7a2f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n12",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.37,
+   "sha256": "89a2ccd43b04517a937ee4e81468256c65add5b8a94bc856484ede050145ac4e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "schumann/n13",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.0,
+   "sha256": "73c58096d9491ec15ef30e21ddd782774a3acdbc4a2f3627894e12167ea962a2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a01",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.95,
+   "sha256": "69c05f01049e030fb88a0c2dd25c32d639d824b7fb541be5643c2e0c1782170f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a02",
+   "rc": 0,
+   "written": true,
+   "seconds": 46.98,
+   "sha256": "24ad589b9bda8ed35de8c7f346dd0620d238a4ca86718da361f9fe553e99a5b8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a03",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.78,
+   "sha256": "ec4deab85ac8bd68a368cfebaf17bf0f7bf5c392175becf621983ecee5aba0f8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a04",
+   "rc": 0,
+   "written": true,
+   "seconds": 34.2,
+   "sha256": "102d65e15968404b345f999a554a7c8d45c4d8d1c15ad2e3d763ebfba26187b5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a05",
+   "rc": 0,
+   "written": true,
+   "seconds": 26.7,
+   "sha256": "e4654ac44808f7a9c4f8a7f14a7e806aa2eda44fa49d984286fd4cb18096abc8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a06",
+   "rc": 0,
+   "written": true,
+   "seconds": 42.9,
+   "sha256": "3fdd70b8b966b5c1668914a97b45ccba620a1d6d636cac68c7adb1549a44d50a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a07",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.92,
+   "sha256": "ae81db99b9bdbd1ed9033b7610728eecc0c8057123fb201aca8cdb11dea15b58",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a08",
+   "rc": 0,
+   "written": true,
+   "seconds": 53.79,
+   "sha256": "c37cdd58fa728c949f4a8af00ed972f1dbf15b3cb92d68dbbb5165d7391527b6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a09",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.14,
+   "sha256": "610ce21b0ceec551860c5f6200f73daef734ba1bff8d53c2715ce301a9d991e0",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for op37a09: the decode is not complete (790 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "tchaikovsky/op37a10",
+   "rc": 0,
+   "written": true,
+   "seconds": 25.25,
+   "sha256": "bf53335def5a177c0e0e8323e8f8d2153d28cebae7ee10c659896bc93253ba00",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a11",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.14,
+   "sha256": "2be321c8c32aeed0d611439b14753b11b575264c40808608fea423251f3383e8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "tchaikovsky/op37a12",
+   "rc": 0,
+   "written": true,
+   "seconds": 39.28,
+   "sha256": "358acd9f7070c075e481330a74a069202663c0bb20c04956f329b39f1653e8fe",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op12n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.53,
+   "sha256": "e20cbe061520080ecee6014eb9f8f1e3d521de878642a6229c1465d98086cb8f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op12n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.44,
+   "sha256": "c9c52b698730d21d3c9867192084f5452df78f90fca554955d781b0541447187",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op12n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.74,
+   "sha256": "5fae241c4cc4c0ecd83abe77dce22f098b1b1c83a92351fcf02c88ce1d905da8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op12n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.96,
+   "sha256": "85b62495c8c9b389c326922259177981e47210ddab20b01226b4e9f641170e6c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op12n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.44,
+   "sha256": "d8c4bf34def0a99cbf6f2d0a1614e765300a46ebb1438a9634e8638c72467071",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op12n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.57,
+   "sha256": "28cf62fd02adb450bd546914f5941cb41bc327b359ca877c9757cf699fbf04ef",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op12n07",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.88,
+   "sha256": "c53ba40a6a200d5fa85cd10e7eced6b9bd29427219fe1dc900952a8e14c440c0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op12n08",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.42,
+   "sha256": "b5573d7d470d87d5d2e83fd0d32f3629e8d7d2ed2c5fefd961e75f331d8696c6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op38n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 29.41,
+   "sha256": "16f4b54c71a6d7375e30f6289127f8edeceaad2d560bd4d5602c321a14261d3f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op38n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.25,
+   "sha256": "ceb71f7a4e84a0e5035607d577e24b52a030f62030ad2d5801b8b30e0bc41d65",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op38n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.49,
+   "sha256": "0274553cec74d3b89273e57cdb1b91675a9d6bfcc8bc827d7dacf7f700e6bcb2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op38n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.78,
+   "sha256": "9349af3ed4a86c70f3823997040f550179e945d3af72b87faace88bd5450f1e3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op38n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.14,
+   "sha256": "e20ce300264ba6c585018f8853c656b03ec283a32367adf15e58d3de23e7a087",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op38n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.09,
+   "sha256": "20e91f7b5ef4b4897867da0a0f93e21b2715be75bfd2bde0572134197dd11b87",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op38n07",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.97,
+   "sha256": "49137106655319b2f3e43b571d59dc45cc0623026a3c1edb0d3d3cefaccd8e5b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op38n08",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.56,
+   "sha256": "f2e9d23932bb4b1c931d61151fe78804e95e66611aa00c7496ed99fe61bc54f1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op43n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.85,
+   "sha256": "b57356400b487016835a598672369f3f7dc5a83ad327691ee07b02c105ec5434",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op43n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.93,
+   "sha256": "4e41cb9bb7cccaf7fd8cf613f6c9c3a815e08576bc6f3b0f278aaeb4b75a3cd9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op43n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.21,
+   "sha256": "c5222c3ea353cd9271cf70fde74eabba8d5e707e4dcaae21096de57a1ce54c5c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op43n04",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.73,
+   "sha256": "7e7e80c2c1e1c22f4688bdaae211ec175851a35ed68bd9c48cafb37451ea588e",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for op43n04: the decode is not complete (284 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "grieg/op43n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.16,
+   "sha256": "6b1d4b141f1f5620bd8935e60ba5ad0bf22c73b5e70515931474e33fdbfce05d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op43n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.24,
+   "sha256": "519b93a1fb5a710c6fd07723e627aa797086873915ce9beda86a9ffc7b97f3bb",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op47n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.82,
+   "sha256": "d2003bc8921367252586b7f86f81ecdd78afbaa9db6a67fb3600185f1b82cabe",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op47n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.61,
+   "sha256": "253fdb6c1891736d4beeef3c9bf67333de8545afee137997e0cee977dc7bbd58",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op47n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 33.6,
+   "sha256": "4b8fc4388840a12b72ac58aa9c1a2e3dcecd4423c374871e8078d99711ace534",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op47n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.22,
+   "sha256": "d159e67fb1569f9ec844ca54268f932419c05832bf0c11a9dc3422f0ee2428cd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op47n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.72,
+   "sha256": "e8a2a2e954e5d99dbf110da5759d8a1c4d30e0a3affa38190ecc6e8001b5c592",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op47n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.31,
+   "sha256": "5668e944331fe70699d8953d7856eec1448edb9e2a98bac849fd78ddab9fbb45",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op47n07",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.71,
+   "sha256": "6461faa4d0549a876a3d5321ffcb1c535738ce6b76751a5c2d66b317392c85e8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op54n01",
+   "rc": 3,
+   "written": true,
+   "seconds": 8.38,
+   "sha256": "3faf0f4f69e74e816a54b99feecf3c63f0ee7657243111c442e876f206dcfee9",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for op54n01: the decode is not complete (309 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "grieg/op54n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 62.1,
+   "sha256": "a39bf1e4f95c762c1012383341613ec303a948c51a20402b837ab1f7ffd1256f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op54n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 53.04,
+   "sha256": "b20ece4bb6b15977e46f4e9fc3773ec1bcbe0a1190fadb3ace0c7334d05ff3da",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op54n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 30.79,
+   "sha256": "6d6cfb82c57efd8901eeaa7d6d4fb00a24115db7fe7cef5c6a28600fd7878f93",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op54n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 36.77,
+   "sha256": "648fc5762d51a7ca58c1d349ad2e381781295ed73d0aa51850c25321406441af",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op54n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 29.66,
+   "sha256": "a3edbed8bcd3365fc6afb5703212a75aed6d680f44a77cebe2366e358b33ca8f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op57n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 56.69,
+   "sha256": "128c20fb3532d81dca9a10184422f77eb75c2098afdc01a06665e660f6223c31",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op57n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 47.43,
+   "sha256": "4a6023b6d3878167762b7ff1e85c0b6e06663ac8e7b07ab3f5a20dffde9d19ac",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op57n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 25.99,
+   "sha256": "2bc30e9e64a6698999a5b7a62eb7a633f2dd5a4c220b5fdd74332c0e7a192c9a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op57n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.49,
+   "sha256": "68fe5d54727c6957a6089eb991c36145f2ffa07fe5c6fe955d4c4a7c89632e42",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op57n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 42.65,
+   "sha256": "cc3123771166de942c3f14f3fa6c634d92a6161aeaa94c1f43d5a002c0a6f8ff",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op57n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 29.7,
+   "sha256": "e5e0f6c23c2a51ba45f56e30b13e735dac7c9107bb1d212f30103f4f22bb91b4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op62n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.85,
+   "sha256": "7d1391bdddf2396fe2fcda42963280789fe21daf086c3e72c8f30a8f85c40d8b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op62n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 27.8,
+   "sha256": "9db236b3bdb0819906188b0a8470780d78893b3ffc045f0a18d78d2090657e98",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op62n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 30.94,
+   "sha256": "691b16806f94b9642d76c405f9c2078a1528f371386dba05eee6e4989dc2cc39",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op62n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 40.19,
+   "sha256": "68c309ca9e90390bb1840e33dadd3be60b45631855e8f6bac21d47f0e17a79f1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op62n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.01,
+   "sha256": "32f3b369f00910695d9a8dd0907ed8c45bbb95b41261c025d90568808930966b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op62n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 38.23,
+   "sha256": "aa4ebee576094df35fc882ab0fe4def9a4f50af63896b68da5e7f472fd0880af",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op65n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 47.47,
+   "sha256": "d67e8abde022546bd633ca9a6e457984f132e3a3d21ee13c40c24b3c6ad2766b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op65n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.34,
+   "sha256": "33309c5bb90be1c3dbd8a8b4fddd21a054aa91ff638e676a1669fa32b7b34e01",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op65n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.45,
+   "sha256": "271d0b54c09ba52b065ff2062fa01df15dff3bc3c5931787cd58138a98b7c260",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op65n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.86,
+   "sha256": "e98c5df550f8aae7d6dec23a6c6c9309cdaaa2a0eb24d91ba4fe28913c3df4ee",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op65n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.36,
+   "sha256": "59b0a195c8c80221f6a3fb76aebb8acc52c0fa4cc5adfa70f17a7814a667a853",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op65n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 92.43,
+   "sha256": "a4a1835c70028ac9ea413e790d4402d4ea9e26013a54431bb866da53f3c4af00",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op68n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.63,
+   "sha256": "6f718a0f9fb986cba4f77adba9579a35f44f77734d2462cce667a6fa17f4b1fa",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op68n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.62,
+   "sha256": "fc688d54309d610628ef5647220d4b748086b3e785ae955ee30305ac3286ae62",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op68n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.24,
+   "sha256": "79826d51a46e1952af5f3173a00699fbddd27c5ba4289cc4deb8d6fd7c2dbfe6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op68n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.32,
+   "sha256": "b04ecf2574b990a12adadc40ebfebe65f4c3b51065fa5e1a321ada3dd5586625",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op68n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.14,
+   "sha256": "e38dc4ef3cb94892a4fb46b6e7f34f879e948babc9ff2851d7bfed79a62440e2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op68n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 49.68,
+   "sha256": "d1eac48ad4d0a4bb35e567eec339271309ac2981b6ef5935fd50e66e90a979c9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op71n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 36.13,
+   "sha256": "23a675c7115d5bc66ee6c6db5543669acd06aac3897f16196d29e8a1815c687f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op71n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.36,
+   "sha256": "7f493937de542859ce35200f006066098906c88ebf6406c777972b8337edb2fc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op71n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.21,
+   "sha256": "d02a97f25a5edc39da4a504b0e1b123409ffe18a845ee550603fe75a657d0acc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op71n04",
+   "rc": 0,
+   "written": true,
+   "seconds": 39.77,
+   "sha256": "c093e862649e0d0e41e655ef05f1ad16c4082f60f4729aeeb460ab417cf0f230",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op71n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.05,
+   "sha256": "6242f489c0bba6132d50807d568fe9723f0bf37a56bbefda3b18372c2bb0b4c5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op71n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.44,
+   "sha256": "beee41dd3c85a15a92118fa7b31c653cd48c6b1c58faa48d66f725ded904d87e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "grieg/op71n07",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.09,
+   "sha256": "54c440007a140ca3dc7b56e8afeeafb692c76c2ace7d71bc5739ac68790ae112",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n01op18-1_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 103.12,
+   "sha256": "93758ec82c14bd5b8842846eb3b246d87ef8629e2024a458c8040fe93ee61186",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n01op18-1_02",
+   "rc": 3,
+   "written": true,
+   "seconds": 54.99,
+   "sha256": "da9b452173758a02a279c09f5ecd09a0b2a54676ade1d59d0b9fef4dce737ba4",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n01op18-1_02: the decode is not complete (1423 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n01op18-1_03",
+   "rc": 3,
+   "written": true,
+   "seconds": 17.41,
+   "sha256": "9304335bf5c22a757711d25c5c1555f8ef84be2ecf1a9495c67011cb94c52593",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n01op18-1_03: the decode is not complete (510 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n01op18-1_04",
+   "rc": 3,
+   "written": true,
+   "seconds": 50.38,
+   "sha256": "1dcfaad2007f18b04578b3e862b6b30fc4216902f6584c39ada26571a6065c7c",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n01op18-1_04: the decode is not complete (2650 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n02op18-2_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 78.01,
+   "sha256": "076b8800dcd29141274039807e1e9ee26ce37b452fe194a368d34df748043fdf",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n02op18-2_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 41.19,
+   "sha256": "53ba852069b104b02ef2ad8f8b0f50aa5b04ed682cb56d4b61d12fc5ddcce808",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n02op18-2_03",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.6,
+   "sha256": "1f4e4c5761ac9f6fe028697769ed2e5ea80dd541ee7d651b03adb2b82780c6ba",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n02op18-2_03: the decode is not complete (637 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n02op18-2_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 99.16,
+   "sha256": "046b6f00a42d9ab2b3a5ec426c3945ec9249cff672f15870b77a0270248da01d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n03op18-3_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 82.61,
+   "sha256": "e6da1a35f4e6c596dbebcc39580e0fc2ee183daff53a7a25f96e9946486c800b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n03op18-3_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 81.23,
+   "sha256": "61b604f058eec85483ebdab32f84280952f8a52fe551cd411817d4f611c68542",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n03op18-3_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 29.61,
+   "sha256": "e97d8ab2fc684186c6cd0ebfd8d41c57802f2a46ae582ccc0e19d09c27784c91",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n03op18-3_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 96.51,
+   "sha256": "423755c926888a139fe28a07a32b5dbefc8cb279938fb9d6e723f9af52d18413",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n04op18-4_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 85.46,
+   "sha256": "fef3ed54fe23a1b043820043c1cba93dc270bfd9c0101478c411b82651f58ec2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n04op18-4_02",
+   "rc": 3,
+   "written": true,
+   "seconds": 41.96,
+   "sha256": "a24ca2ab9b281781324e77e26d3eff047110e0b7d946737f67741e9d3538b78f",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n04op18-4_02: the decode is not complete (1246 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n04op18-4_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.23,
+   "sha256": "2aabc79685cb2ea66418ed35e6415be26cd7a67e3d2c9e87ed8f8b8195670349",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n04op18-4_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 71.07,
+   "sha256": "947fc275be015ce3020b245ef033a9e4f5da7546626462519423d3347a009395",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n05op18-5_01",
+   "rc": 3,
+   "written": true,
+   "seconds": 21.24,
+   "sha256": "65c3d70f7522217bf3673cae376d70bfeab9696bd014356c3975ba2054988961",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n05op18-5_01: the decode is not complete (1378 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n05op18-5_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.06,
+   "sha256": "9ab80d94be74cf817c77fc31ebf5d3c22118857e89b9246dacc82386242d1fa0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n05op18-5_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 71.46,
+   "sha256": "60de55e1d306874d0e46ac9e97326fb0feaaa5dac8f2ca7efeb0e643ab1a6514",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n05op18-5_04",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.93,
+   "sha256": "d8305d43f04aab2fade718645a9273c1c6cc6ec9f9b58c727fb586108508683f",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n05op18-5_04: the decode is not complete (1809 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n06op18-6_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 102.24,
+   "sha256": "7db8dac19aff4e3eda2833778eb211b8b9d9f5f85b5dd7454148f985f1f55bf5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n06op18-6_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 37.88,
+   "sha256": "87e14e8d7793a7f3b73ebbba65fd5a9b4dd60ba90dbfed61023fe1201f131ded",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n06op18-6_03",
+   "rc": 3,
+   "written": true,
+   "seconds": 18.0,
+   "sha256": "ba21e97ae19d4472ec3a84c5381bf0f499474a1bf9a4e71e97812f0daec47491",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n06op18-6_03: the decode is not complete (440 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n06op18-6_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 90.39,
+   "sha256": "0e2ec3d1136f97bb8d97064ea4619d8d0b8ce2127f84005460bd5a8294369e83",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n07op59-1_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 161.02,
+   "sha256": "d8fe3801915e72ddadc01ea438826fdc6cfc896d2d7fb7d33d7f77d65f03264d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n07op59-1_02",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.82,
+   "sha256": "a1a1ad77593703dc4f05254b84c7adc42eac65008d9dc6f9e85cffa519e2d8eb",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n07op59-1_02: the decode is not complete (2346 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n07op59-1_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 73.46,
+   "sha256": "52382a3e67fc80df9586bc5fe6b2e9647f554602cf1f1129742fc3658d32628c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n07op59-1_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 137.9,
+   "sha256": "5b47cf5e1ac6915627c29139bdffc6cd7137636d41fd2f58d8b3bec31ed7a472",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n08op59-2_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 101.71,
+   "sha256": "8443d870637ecd1af53cd88f6c6f0a42db2a16f27ad741e406340d0f7f4255e7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n08op59-2_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 58.54,
+   "sha256": "285b98eb3e13047e816fdc5160f4cadcdf3bd0ac775e220e46adaf8ec12e34bc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n08op59-2_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 47.22,
+   "sha256": "767f42fd643d3dddfb71be18da33b38c7ecdc2591c630f321a45f63e51f04ab1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n08op59-2_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 135.74,
+   "sha256": "fb5cd32d933060b032869716f04d7002d7b8fbe90b23c08e8291c6428061abeb",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n09op59-3_01",
+   "rc": 3,
+   "written": true,
+   "seconds": 18.74,
+   "sha256": "4cee8883f9e6700f19a3752890a06a210a7c60bbec562f4d086bdf93555ee421",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n09op59-3_01: the decode is not complete (2242 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n09op59-3_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 77.84,
+   "sha256": "026c70ca17653ef6d8a0acf05003be0cacb04b796f95a7b12667019c65d059f3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n09op59-3_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 43.76,
+   "sha256": "39c5b881c56cf6c3f0e1f6fcb43034e0d1ddabd31cc48f6087940ed5d26822ed",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n09op59-3_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 147.46,
+   "sha256": "fe9865a08264b7660a310764bed652370c2f78eabb99f864aec134baedaa5e1b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n10op74_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 109.09,
+   "sha256": "9fbaf6b21824a88cda39a2eec802e51559ca5a772261f709a5a89ced1eb975e7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n10op74_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 62.16,
+   "sha256": "7e4995801f954a380cbabddec133c639c0881ab6c59e90dca497b6c817b9e0a1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n10op74_03",
+   "rc": 3,
+   "written": true,
+   "seconds": 88.54,
+   "sha256": "6533290ac61667c25d9d2aec44d38bfae13876a07bba5415e91d4fbcbd81f8b8",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n10op74_03: the decode is not complete (2074 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n10op74_04",
+   "rc": 3,
+   "written": true,
+   "seconds": 22.14,
+   "sha256": "c405c19dafd62a903d90eb7ec5538c1b8cb2c850f7923ded9ba9f1238e44b18c",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n10op74_04: the decode is not complete (1143 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n11op95_01",
+   "rc": 3,
+   "written": true,
+   "seconds": 37.91,
+   "sha256": "dc8a1676a8ab84aace4b0c9133f870d681fcfba73a9f9db51198c3d1c8f0cc9e",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n11op95_01: the decode is not complete (1512 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n11op95_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 46.3,
+   "sha256": "2e012123797c3653198a9b188f7cc28ba0edb9b8617c5b7089948ceb5d19434e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n11op95_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 43.56,
+   "sha256": "bf10be7b04ce17ccd242ffb374f65e716247e45b830a3b9498f293010a12f1ec",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n11op95_04",
+   "rc": 3,
+   "written": true,
+   "seconds": 68.22,
+   "sha256": "e50c531c982180a98a438c2ca89b88cdcfeaadce674e2d917e993eb110d0b1ed",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n11op95_04: the decode is not complete (1437 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n12op127_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 88.97,
+   "sha256": "8a728f88ad7386da1537b1d3b540e8b07da3bbcd6a359ff392e207d6dac3ba23",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n12op127_02",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.47,
+   "sha256": "62f81a831fe60136852b67a9b0e55868a118925decfb86ff41f7397453b8f462",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n12op127_02: the decode is not complete (1820 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n12op127_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 71.29,
+   "sha256": "e92a35e77da5a980e994c237c55700387be5c820a3f62308bd7eb36d91d3fcf5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n12op127_04",
+   "rc": 3,
+   "written": true,
+   "seconds": 112.53,
+   "sha256": "0af678d0ae1a9af2107a4eb3fb3774474cb2b4e0f9ec51093b52434047144b0f",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n12op127_04: the decode is not complete (2148 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n13op130_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 166.34,
+   "sha256": "a1c2a5b71b16bf76783bbc10ea71dacf8bba267415510a4625f12bdc3fc5d072",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n13op130_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 31.04,
+   "sha256": "868bec9673ebf9edc8e35d4e21e03a1aa309811d911c27979f06644300987399",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n13op130_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 107.18,
+   "sha256": "e75194f6629c99a76b6312ea152a0ded568faaa4398e23bea7430cf84a351252",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n13op130_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 60.56,
+   "sha256": "57de5df194fc53382e7d3839c92f5c006b7f59d082aa36418717b03222e8444f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n13op130_05",
+   "rc": 3,
+   "written": true,
+   "seconds": 19.27,
+   "sha256": "71e0c82e88dc13bb34c6a6e72e93ac29010bd5bb83afc3a6c1764e2ee018feb1",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n13op130_05: the decode is not complete (460 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n13op130_06",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.73,
+   "sha256": "b6c7e5e5a6bb0e1c494b8e83c32e4ad957aef3ec7796bf8cfeb36b5d8c67baa8",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n13op130_06: the decode is not complete (2674 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n14op131_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 43.4,
+   "sha256": "2dab64533a5873da10f62097ca1e04449f957a307532ea244068b99d767d4668",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n14op131_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 53.4,
+   "sha256": "e37acb28dd2b476041cf3b82ddcdfb3cc658bdedd8ed644fc133bb12263efdd2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n14op131_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 6.32,
+   "sha256": "69814bc29365994f77c8f4b95c0758db78dbfa0cede1f2630b5c5cb1eb9f7282",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n14op131_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 140.0,
+   "sha256": "b55aa06482024b994570e229b237c7c60154af9ce1b6f31e0ee0a1fdfd7d1263",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n14op131_05",
+   "rc": 0,
+   "written": true,
+   "seconds": 113.57,
+   "sha256": "3001ced806bc3c58fd935f1d66a6a05aa3350980fee8cecbe06821c54168b6c3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n14op131_06",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.28,
+   "sha256": "cc12e86869c4cc044a811cc3a83727afa7027203faded84b8bc2ba4448ed82f9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n14op131_07",
+   "rc": 0,
+   "written": true,
+   "seconds": 105.23,
+   "sha256": "08be5557777ea822a384126873fdb0610428e157f305baf8a9fec04a26445c93",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n15op132_01",
+   "rc": 3,
+   "written": true,
+   "seconds": 115.77,
+   "sha256": "494da9a6ec3aa686467065d981e25a3cfb88f07d880ad0b948bffd5a880a2ab3",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n15op132_01: the decode is not complete (2322 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n15op132_02",
+   "rc": 0,
+   "written": true,
+   "seconds": 87.64,
+   "sha256": "2991c65de160760856fdfd8aaa5104fc22bc8645e49251d2bb6b3ce69b77b3ef",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n15op132_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 112.43,
+   "sha256": "b8a115f453454d5621cbed215336eed79a1882c2b5e3b1fa6b1db280dc438b6e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n15op132_04",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.39,
+   "sha256": "3864db286504464286f7d7064e1239eff6e473ff64c45a133488d7c37177516a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n15op132_05",
+   "rc": 0,
+   "written": true,
+   "seconds": 124.52,
+   "sha256": "f52e46ea8aa8a0e88e73513731af9152c16a57b3204fbac268bc99d32d2ae6b0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n16op135_01",
+   "rc": 0,
+   "written": true,
+   "seconds": 80.55,
+   "sha256": "e5c43b006b75f5fcdb932ee45bec5ca11b94e4fc26c8c6cdbb0762b2eaec764e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n16op135_02",
+   "rc": 3,
+   "written": true,
+   "seconds": 8.26,
+   "sha256": "e376e9e994de453569822d7f3029e19810eb5d2884f562bcfb3330abfb28b84a",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n16op135_02: the decode is not complete (922 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "beethoven/n16op135_03",
+   "rc": 0,
+   "written": true,
+   "seconds": 29.59,
+   "sha256": "ce637d02fb4c2d29061107d9ace76c3df1c2279927cf400f01eb38752c2cee12",
+   "stderr_tail": ""
+  },
+  {
+   "key": "beethoven/n16op135_04",
+   "rc": 3,
+   "written": true,
+   "seconds": 6.5,
+   "sha256": "e54559713a35f9fe24c2dcbd3cee5032270b9e7464252159c5a1cee2ce4d106d",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for n16op135_04: the decode is not complete (1059 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "cpe_bach/wq112n02",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.92,
+   "sha256": "37a28c5032eb0d0356b51e926e76ce7a5008acb119ab4bae2a94d7883447989b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq112n08",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.49,
+   "sha256": "8ce6ac461ee14ce65f40f27e9db11a16de19b2b29b86f4574a6783709705590b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq112n15",
+   "rc": 0,
+   "written": true,
+   "seconds": 4.95,
+   "sha256": "85e3414350ff342885e9b29a39b71dca2cdf5ef28d73d2008a58128ebcf9d716",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq113n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.09,
+   "sha256": "5c4ce11425e80840cf2b275d8a3a899eed4a0dd34bab0714c25f484da428185b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq114n07",
+   "rc": 0,
+   "written": true,
+   "seconds": 4.55,
+   "sha256": "ce45a3a1bb7f1983db75e8e6fa50dd798dc1c410145e0dbdc282627223a2dd86",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq117n11",
+   "rc": 0,
+   "written": true,
+   "seconds": 6.81,
+   "sha256": "9a8d3af43abaed56f3b17a2aa85b86b79194e7727a2e17b3518b1ceaf125d6b1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq117n12",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.41,
+   "sha256": "722376edaf190c973a8a5c40ddaaca5dbaf619a171cb1511e3e7dbb9ce2aad16",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq117n13",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.67,
+   "sha256": "f78c68f3ecf0c31af5b89778d7137179d194e8304b12f0b620092bdf0e953dfa",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq117n14",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.09,
+   "sha256": "6ae0c1ca06b3e6d8ff35d35feb3864ab8a91b02dead69f6c1d37775a5185f7c8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq119n07",
+   "rc": 0,
+   "written": true,
+   "seconds": 53.25,
+   "sha256": "071c7ab7a49d74fc3766df2699998b2e9743937e4180a2bfe51287ffd5a07893",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n01a",
+   "rc": 0,
+   "written": true,
+   "seconds": 23.96,
+   "sha256": "75e9dcabb3e6a78823fc1fd5b1e15a641563ae51c18ef339bde4c243fc84a3a1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n01b",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.01,
+   "sha256": "fef19366a0acf9ddc1c6385996f66d63a6acd885389376e468245c4b1227b866",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n01c",
+   "rc": 0,
+   "written": true,
+   "seconds": 28.61,
+   "sha256": "98ad4de053e70b827ce14488baa5777baeea1e2a7ec8119e1d0a0adad022fe81",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n02a",
+   "rc": 0,
+   "written": true,
+   "seconds": 38.02,
+   "sha256": "08086fc59a4e97a0c0e36e56154cef7622d7f7c725a24117ce44bbadadfdabbf",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n02b",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.62,
+   "sha256": "d312664d3a326da92ec39100cad31a48696b0f408b4f88514df1011be3d20044",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n02c",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.21,
+   "sha256": "f9081e03b0560a08baccf3e31550c991c89f6330fdd894ff62f9583833d0e1f2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n03a",
+   "rc": 3,
+   "written": true,
+   "seconds": 28.36,
+   "sha256": "357e7a4819c9427561ba118142a73dc0de56e77812eedd00844b112d79430397",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for wq50n03a: the decode is not complete (1638 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "cpe_bach/wq50n03b",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.36,
+   "sha256": "dc5cafd456c9b4e133a1f33b142fc3633c646e506e03cd2cf217c1647df9b899",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n03c",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.07,
+   "sha256": "a736495a709b9e3fd5044ef25c4b57e63a64d0bc127d508b9a58742e307fd36e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n04a",
+   "rc": 0,
+   "written": true,
+   "seconds": 38.88,
+   "sha256": "d1b1f457ee5a3c5bcffdf5d834453ac21e5d2d63377eb14fc8c953141cc2d964",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n04b",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.53,
+   "sha256": "08b391359c4ecefe6e018528e2ab2ddfe11faaa4ee025264d6aaa0397ba095b2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n04c",
+   "rc": 0,
+   "written": true,
+   "seconds": 34.36,
+   "sha256": "251bbe6e4eb1434b9cd43d38c93cf509a87fa086479d1b1a7e393dba48e1c911",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n05a",
+   "rc": 0,
+   "written": true,
+   "seconds": 63.17,
+   "sha256": "253be8c44c366a80b5740b7bcc94439788ab427e48cdcdaa4b625ac9a452319b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n05b",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.48,
+   "sha256": "85e4a87202c02f545522af8f8a46410fc824575fd3caeb5a34cab474b94a6f6a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n05c",
+   "rc": 0,
+   "written": true,
+   "seconds": 32.09,
+   "sha256": "a8a7a55d62d68de35d96d83ac9c5d2d8473767a58b5d4004f87c328191a7bbc0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq50n06",
+   "rc": 0,
+   "written": true,
+   "seconds": 40.16,
+   "sha256": "5a6ebaf9335e49659e3815189426a296beac9936fcf0ad5e0debc8800485e538",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n01a",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.25,
+   "sha256": "d4ecb6403fec4b280b709ffa1d43c95939669e685ed7f9bbb2a9d1c1e81e7472",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n01b",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.75,
+   "sha256": "9eab379b4fbfca41becc35dfa5b63e008b01bc95d173c1fb397d29f3ac4a8cc1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n01c",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.95,
+   "sha256": "21e8189658279f8c78a2b9a20255c496b679e99f9ece1df2c009ebb841658a6a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n02a",
+   "rc": 0,
+   "written": true,
+   "seconds": 31.89,
+   "sha256": "40be4f4bae57cba09650bee26c47bb51736504eff98c3b1b304c6af55ea544ee",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n02b",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.4,
+   "sha256": "7d6f17df5592afc9fb25ca14ec047b1516150cac92aa89d3c2e7228e2bba6ba8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n02c",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.86,
+   "sha256": "370d12d6b7102691ea32f27d57c088a5ba955f90d635a9d268b56bf53156e2f4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n03a",
+   "rc": 3,
+   "written": true,
+   "seconds": 5.18,
+   "sha256": "ee6398aa41e994cd170efecf7872953f57b2ecf8c339745597f8ce371a7537f2",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for wq55n03a: the decode is not complete (341 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "cpe_bach/wq55n03b",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.04,
+   "sha256": "607b36de83613d4bc9c3f5001b929b06596c29551a30cd90adea05e9c76c2be8",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n03c",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.92,
+   "sha256": "5c02db52c175f19205e2275ba5dcf6c0f60fdf0d90650c787d705fd99327d735",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for wq55n03c: the decode is not complete (484 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "cpe_bach/wq55n04a",
+   "rc": 0,
+   "written": true,
+   "seconds": 46.09,
+   "sha256": "662d7492ec86069e5cb9ab8594c4f439ab5b2b1979c076db96e595a4c3b976a9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n04b",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.27,
+   "sha256": "0dc0dbb0048eb5633e8397ce58f7ccbdf838059f2f5a0a35de77ad49b33555bc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n04c",
+   "rc": 3,
+   "written": true,
+   "seconds": 13.35,
+   "sha256": "46884d4ac1336e90e9b34c9e3785e077b123ddeb73c6df630db5920fe3b2de28",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for wq55n04c: the decode is not complete (1265 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "cpe_bach/wq55n05a",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.39,
+   "sha256": "9097363f23af385fda1fa741e98887e17a5a5c192cbf689e6a6e46d3ba95a8e2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n05b",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.06,
+   "sha256": "3ad9c58a8fe4654188a247d29d1df33575f8cadcd997880ed24204a3a6455fb2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n05c",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.95,
+   "sha256": "340b29e3cdc19fd6bfd3a8c129dfcc6986320eceeb0c0da301c80a6775d7d9b9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n06a",
+   "rc": 0,
+   "written": true,
+   "seconds": 33.34,
+   "sha256": "049ebb1e430d95ec6665f8fefd47676f4ed9e2166914480944bef81a7a99bc30",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n06b",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.07,
+   "sha256": "74693a0a7d6227435027b1d8aec11e45bc20262e34a48fe31521983625fdfaa0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq55n06c",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.65,
+   "sha256": "551110d9313a96cd8003909d40ed720d1c8ebb1b65d52e95ed85f8e27c978ba1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 51.9,
+   "sha256": "6e936e832407642b77626bcac74f7700dd323d2332985af80d16ccc2a9bfac19",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n02a",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.98,
+   "sha256": "05f92accb4c7ebcfc434e35a8b01db8695967fa1294084c263724e395c6f86df",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n02b",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.84,
+   "sha256": "6b42d547df3446740b70218d3d5cb977a3e2c36afd52175da5d4c0d232338f00",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n02c",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.42,
+   "sha256": "c6ac91be97d3bb77f98538c6a4b645490e414825ad8dd7d364e12caa1330c66c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n03",
+   "rc": 0,
+   "written": true,
+   "seconds": 43.73,
+   "sha256": "e0bcaedd18fa3bc27e0ec5254945e1e849fc7734ed0192ae71b215f6af68bf6a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n04a",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.75,
+   "sha256": "b8dcea9deb5eecc938e8b90bdb2de4e7d5dd594775a36eb72409183d5254c009",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n04b",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.15,
+   "sha256": "dc0a355d6f8767079ac5b2ef3a07fe929e74b81a1e40d1826067fa8f66a182a2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 38.5,
+   "sha256": "f0db8e93ae091e05962b7684b681209092c7778d16aceed0e3b1b90cbf0847fb",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n06a",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.64,
+   "sha256": "8c11a6f181d10953345f44880590b63a83ef589ac77c2be95b81b4ce28a57878",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq56n06b",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.69,
+   "sha256": "e67ecac2f07d901a654d263080b33bed0933837bbf9e841999c4da6b3f535d78",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n01",
+   "rc": 0,
+   "written": true,
+   "seconds": 55.62,
+   "sha256": "71ab895893ad3c3381e890b09f0a1e70a7940c5495d0999664a4c5144a56d6c1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n02a",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.76,
+   "sha256": "40919766baf14c29eaa5d523c40f5777f5c15e7752d7bea9c399f28a8dbea9a2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n02b",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.09,
+   "sha256": "80d7756a853d8384eb8b1e54333f78597bbc5ac2f9af4832bac92962f6d3e378",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n02c",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.78,
+   "sha256": "6218d7cf2b264523e6025358cd804d1fadd505cfeae7864e01f8fc619f6d3b02",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for wq57n02c: the decode is not complete (648 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "cpe_bach/wq57n03",
+   "rc": 3,
+   "written": true,
+   "seconds": 20.56,
+   "sha256": "a430c82559e39222e6b9a34c5e379fc76dc73d507e98a5748c98fca0b4c6db86",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for wq57n03: the decode is not complete (1000 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "cpe_bach/wq57n04a",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.67,
+   "sha256": "1be8d4aae0355ed82f77e04a635c928b1542391ae81096322b72ea549f69ae1e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n04b",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.51,
+   "sha256": "b796500c6a60287cff642df6e4fd68d2fb61c79e7c662107637aca5278285591",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n04c",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.64,
+   "sha256": "925403da023c226a8469842d6f48313e055294dd1e9f40f6f189a4b4ea367949",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n05",
+   "rc": 0,
+   "written": true,
+   "seconds": 42.17,
+   "sha256": "705bac4967636f80a0092bac29d6edbf2a2e7168da69f78c8ce94d9dbbdd9e71",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n06a",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.37,
+   "sha256": "c908c18cf9089166c7256a0bd9b1c64cc591bda3258eac45aecb6b6d3350d6c0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n06b",
+   "rc": 0,
+   "written": true,
+   "seconds": 23.55,
+   "sha256": "66059be8eefcb6b32e675e69c846c5fff9bea782d4847fa6fb2f855d08746895",
+   "stderr_tail": ""
+  },
+  {
+   "key": "cpe_bach/wq57n06c",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.31,
+   "sha256": "acb4b3a0c49c220102defac969b6f14e6cfe28dae6567a5b838e53ba652aab20",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_01_Prelude",
+   "rc": 0,
+   "written": true,
+   "seconds": 32.44,
+   "sha256": "f21b8b2c294288f47cf8c27ee47c20667dbc9b276110e9195f30453c4c74214a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_02_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 27.16,
+   "sha256": "44f03b4188722b2790d184071fc187963473617704c57354081e278d4f248095",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_03_Courante_I",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.75,
+   "sha256": "7d34ad450f24ac54887687a13b2e17a2b1ace4a22f1991365134f5cb09adafe4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_04_Courante_II",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.98,
+   "sha256": "d08d7ec345189cabc8903c51fdda8f4505c6f171221eac95b93d46aa1b366d8d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_05_Double_I",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.11,
+   "sha256": "3e981e6225b3506e133c3e4643045da048bc80466993331bea08c96a7af47f8f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_06_Double_II",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.27,
+   "sha256": "ed8d8f741ef03561c1013664421b1e0a13a70e2ad63103f106407821785e55a1",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_07_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.53,
+   "sha256": "80e90e56b331c500d9038286e55de78291dfcd5c261faed6aa2afb63a3a1e975",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_08_Bouree_I",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.04,
+   "sha256": "a1686d1ac876d9c1d88570b513bdeda7dbcfef59300695499ff84c29a9d413d0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_09_Bouree_II",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.84,
+   "sha256": "9b117eb37126ef411bf205a12dd42ad66544812a71dc85f91f62a83d5e2cb2f5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV806_10_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 27.32,
+   "sha256": "bf7a418436e6dccb58aa01812842fa0e961e69f91e98c937e6f93fe956442b9d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV807_01_Prelude",
+   "rc": 0,
+   "written": true,
+   "seconds": 83.32,
+   "sha256": "3917dd201a802e7ab78a1de82d3f73d6e6aa2948a6a25bc5c442c86818d0ea7d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV807_02_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.45,
+   "sha256": "bd61af852f98e990d238ec0e63a52eef1bd3d1f1dc02567e6c2d77ea7718c79d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV807_03_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.05,
+   "sha256": "eba78162822873596dc7bd87a37b9937af1e45a11faa50d940327f361ee0a325",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV807_04_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.33,
+   "sha256": "38612813ab0db096845b28fb141b50f631df706a63b193f2f2206cb143ffc799",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV807_04a_Agrements_de_la_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.28,
+   "sha256": "5d3768e281e63c986fd2a03f43d2ade5d9a58cafb42071497c3aa4cd76a8221c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV807_05_Bourree_I",
+   "rc": 0,
+   "written": true,
+   "seconds": 25.78,
+   "sha256": "5cd22fb252c114d6a17cfa2b85424ee4e0fabf7bdf211395a574bd9e77f73073",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV807_06_Bourree_II",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.54,
+   "sha256": "13a6e9c147b316169764cf2ffb5f4c622d1cee15e1c5c6493b7c89be1e1afc14",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV807_07_Gigue",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.64,
+   "sha256": "944ca3d83699a8cae752082425a15e6db8fc2933af37a42de0a4415d884bb167",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BWV807_07_Gigue: the decode is not complete (465 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "bach_suites/BWV808_01_Prelude",
+   "rc": 0,
+   "written": true,
+   "seconds": 69.32,
+   "sha256": "908921b1dfb8f4906ff61912088ed7180fd8c393365d474f5cce874a445d89e0",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV808_02_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.51,
+   "sha256": "c19b76a706deb207840a6d20a58fcc85957ff1eea5c0f357b11a1667b4f2df96",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV808_03_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.93,
+   "sha256": "f67e37809f139bee6f3b50d2a665669d0db222f6d7ee5f1255c414cfe163c38f",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV808_04_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.61,
+   "sha256": "ac080528e6b26de589898948c79e5a992895d62e6003f73dc9fbec53f4df5e1e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV808_04a_Agrements_de_la_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.21,
+   "sha256": "c0037b715184d1904d59c8b492ebcf5b5e6875c36883f50f5d3861e7ba63352d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV808_05_Gavotte_I",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.57,
+   "sha256": "6e6bcf59199e24b447060ab501915cf9e615e34420f7ceb0916b537baa213466",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV808_06_Gavotte_II",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.26,
+   "sha256": "f99ca5a07846ef6c8a0e065c74816253db4c7b6137e12f210ef65229313f2bdd",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV808_07_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 31.1,
+   "sha256": "1bf308267a0d9c407907d55ce7e9d0d6d543319cefe091d90bb7ded58f1f22fa",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV809_01_Prelude",
+   "rc": 0,
+   "written": true,
+   "seconds": 99.75,
+   "sha256": "345707ad35fbf5098632466da9c558224a04f0370332b2f99e7b1b1b227daa1c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV809_02_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 25.79,
+   "sha256": "8974f8f12f362c9ddab2924bb959939b6abaefaf6d4c7d5694fa951467827bc3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV809_03_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 13.66,
+   "sha256": "c6f06cee9dcb6c7b7138dc6cbdf357721b0de56bbd85f4b43250a3a567ed9973",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV809_04_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.11,
+   "sha256": "5269139d5b0efbff1a624fea825302253929f53d6ae5c6f4bfcc549f2c0f96c2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV809_05_Menuett_I",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.25,
+   "sha256": "839cb80f2aa9354fd6770e465a4900ac5ad0875159a1b7b631d0bb9af9034b34",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV809_06_Menuett_II",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.82,
+   "sha256": "71798a2bb1949e0b1015c47267fc2741d3fc3e90feff72449b098c6e6e72ca7b",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV809_07_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 30.68,
+   "sha256": "827bffdaaff975157161e32f523a45047bbae0d98a6d70b8338b5b43f720d3df",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV810_01_Prelude",
+   "rc": 0,
+   "written": true,
+   "seconds": 98.49,
+   "sha256": "69e2d2233e0ec27191b5e443e7ad326e12b41a4526ce8941b9e46adc05918027",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV810_02_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.36,
+   "sha256": "aa7a59c5ebcf9cd859f11c3ff728ba8bae753104ca786515d0bf0db13a9c05f5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV810_03_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.23,
+   "sha256": "ff6c5dbd31805362b3267934c7f3079db1523c768e1d0b73f5bcd624b2f0a206",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV810_04_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.85,
+   "sha256": "de575524da8d7ba0487f97a2d16d5f1fdc0a524576652388ae08b15d2998a744",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV810_05_Passepied_I",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.51,
+   "sha256": "65d7c8c4156e591fda9775b28a903c89b3d96f74f7175c7a0b079683d4983834",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV810_06_Passepied_II",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.48,
+   "sha256": "013016e5064dbddcc02e33499fc4ee500c29eab19be020a279668b0df1a6de3e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV810_07_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 27.0,
+   "sha256": "81d5bab310334ee5c3c4854ecd8b88de024a43ad407c0a759149473eafe17e54",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV811_01_Prelude",
+   "rc": 0,
+   "written": true,
+   "seconds": 136.39,
+   "sha256": "dfedeb80c87c91517f08aa540fbfd4b262ee3eaf0a9a337545a97ec00f7b2795",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV811_02_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.52,
+   "sha256": "88a495813efa9a90e912bca4328b486197926461327ef2b47d70af3df9fd7df5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV811_03_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.11,
+   "sha256": "f5ee3d3b0e48e5e47abd316e9c39233d98b508f2ab607cb739201c0b447baa7e",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV811_04_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.76,
+   "sha256": "91fcfca6c29894858d052df8b8950cfb4ee0d37647f5a37af9c48a4457c1e676",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV811_05_Double",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.9,
+   "sha256": "c8cf958064c9a86b7c5c9818afd4938ae31ef1ba8cb45e08af7aeeaa3f6336a4",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV811_06_Gavotte_I",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.86,
+   "sha256": "eaa51b6e642e578418c9091f934179f3115038cfff11057b9acdd188ace9d387",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BWV811_06_Gavotte_I: the decode is not complete (259 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "bach_suites/BWV811_07_Gavotte_II",
+   "rc": 3,
+   "written": true,
+   "seconds": 3.1,
+   "sha256": "3771ebc7b1a9d5b01109aa07d956d2fe9c4f522f04c89a48a1829d4652cde7d4",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BWV811_07_Gavotte_II: the decode is not complete (208 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "bach_suites/BWV811_08_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 26.48,
+   "sha256": "a0b16dde4c5355f72a9176b31807e80b5f8284e242a07d0069f283cb0f6dae06",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV812_01_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.06,
+   "sha256": "727009aff698fbd633ac9728b16b7751825d0606f3b4e6b217d2b52a28fbada5",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV812_02_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.8,
+   "sha256": "be8dd286228d6148ad0f64630878630cf5d6fc359f3aaaac288009ee09319111",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV812_03_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.51,
+   "sha256": "a1dcc6c7eb01c2b05f1d98bb4440f196be25a476a650c23bbcf70c8d68ab3e75",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV812_04_Menuett_I",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.54,
+   "sha256": "1d84a1826c18cfb556df5e45b00d4b239eafe792f0d56c573255797e6f233638",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV812_05_Menuett_II",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.72,
+   "sha256": "83aec0822a78ba348ef32daedd36360a59695ef7a651ee6ef4a3de21c3b48933",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV812_06_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.95,
+   "sha256": "7bdefc4167f07aa7f589adc91482b2f89396438c936313df04fbffdef7df8bcc",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV813_01_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.59,
+   "sha256": "9f0aab8ef0c6a018f30a1aa85dd0bd1cca590896a2564cdc20dc25b09b9b470c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV813_02_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.17,
+   "sha256": "93aed1dbf40236f1ae32e825f133f44b52cef8a5049bed4664824e0da802d79a",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV813_03_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.92,
+   "sha256": "bc5f8bfccf8218f2b2b237c2091d935680e619f0b45e6d5be84a7c9a5073f50d",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV813_04_Air",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.1,
+   "sha256": "7a92e4345d3709ce2e7f46a786761459981718104b2140cb32dce33452845742",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV813_05_Menuett",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.06,
+   "sha256": "6fe92c896248b1354ee0730eb2f3cfbc164ad1c37f0fa481f9ed3b8a093d2999",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV813_06_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.56,
+   "sha256": "33af0dc086388125acf5dabded0b6f2a53fff64336dee099b63a64d21dd5da78",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV814_01_Allemande",
+   "rc": 3,
+   "written": true,
+   "seconds": 7.24,
+   "sha256": "d7e1a66b38cbdd0ddde2a5e398abfbdc55a0669e80280895c0bc8e2e1e8982b9",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BWV814_01_Allemande: the decode is not complete (372 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "bach_suites/BWV814_02_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 21.79,
+   "sha256": "3323ecf3106168ec94381bea3995e42fe5fd7e9183e569126f51fd8ad3785a90",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV814_03_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.79,
+   "sha256": "c19be73cb35b1aa1b6220f37e0a7e19eadee0f8b59d3e4d849f01fe13d29fdd9",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV814_04_Gavotte",
+   "rc": 0,
+   "written": true,
+   "seconds": 16.16,
+   "sha256": "2a17f78847b3577a156d0f1575af0d703c6845bd6737ffc20bfa0be28af8ded2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV814_05_Menuett",
+   "rc": 0,
+   "written": true,
+   "seconds": 9.77,
+   "sha256": "69df0358d8eafafd0c5c9f2517e03017eaaeff75c4f0800fd7ed3c9f75f36401",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV814_06_Trio",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.93,
+   "sha256": "750f3127f3742d53aacefa235bf680f5fdd5b325e8d4dea3e369af48bf0456b3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV814_07_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 19.34,
+   "sha256": "7bab5b57948a33e9a4325b64aeb2ebecf61c85726b8a72a111de27a2ecb694c7",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV815_01_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.78,
+   "sha256": "ae099871b4bff24860e7c6dbef3b39d7c47fb2e1328306e954d8e1cab047a574",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV815_02_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.33,
+   "sha256": "8f9ae2b4310c42e9d9158edb4939504a83b92299b74e5fb262bd39cb41f0b460",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV815_03_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 12.97,
+   "sha256": "7ee6867d8145c99cdfde232110d0dfb4c72ea2a892f81697a1bb6364647b05a2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV815_04_Gavotte",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.98,
+   "sha256": "06fb547538d22cd476294d08921434c6c418bd4e9c7e6ff76b6447c61c5523bd",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BWV815_04_Gavotte: the decode is not complete (179 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "bach_suites/BWV815_05_Air",
+   "rc": 3,
+   "written": true,
+   "seconds": 2.4,
+   "sha256": "4f1f2f0a1e97f67bce58646e2b0bae100226b60ee08a1189d2d5b8b446421a0d",
+   "stderr_tail": "joint-inference: EMPTY ANALYSIS for BWV815_05_Air: the decode is not complete (350 events; no state reaches the end of the piece)\r\n"
+  },
+  {
+   "key": "bach_suites/BWV815_06_Menuett",
+   "rc": 0,
+   "written": true,
+   "seconds": 8.78,
+   "sha256": "bbba92e231103d598b78de8c4f49715fef4ad6b93a10b20afca9f3c2173615af",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV815_07_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 24.41,
+   "sha256": "4bb4deebdd186ce0ebf3ae4d254ea15aff855b7625b4f25a157d29bbf41fa389",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV816_01_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 22.01,
+   "sha256": "cb488b268a5193b1fad9c050125e360489fa490d2204fe5181cf5c13c061b257",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV816_02_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 23.17,
+   "sha256": "577f728a69a6094caa0e72687dd114a22fe960f315966bd49722878e9f628aaf",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV816_03_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 20.15,
+   "sha256": "cd7f71e36bd2e0fa7ba6edb8ed035cb812c6568428994ef58cc568b31e406247",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV816_04_Gavotte",
+   "rc": 0,
+   "written": true,
+   "seconds": 15.73,
+   "sha256": "6b80ada6f9da9f4dd7dbfb8c3870e4dbeff9bf5b8ba72f321595ee9b65cf9083",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV816_05_Bourree",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.07,
+   "sha256": "8a226517c2582571ff8d479c49d3c66d69bf242abc6a53d1332e90f76186d974",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV816_06_Loure",
+   "rc": 0,
+   "written": true,
+   "seconds": 11.55,
+   "sha256": "d9b67d98e366c9348e9f4896e98a4d8bba5589a71e76155f817e7cf98ee0ceb2",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV816_07_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 35.11,
+   "sha256": "12213a0107578f1481e285ca1b9b43a64ede14dbd34f02b79907daf2ccb7cdff",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV817_01_Allemande",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.79,
+   "sha256": "ed8d3f3e5302e0aa67aafe3f39cef55c96dc887cbe0040b3547fe5c56e38ae47",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV817_02_Courante",
+   "rc": 0,
+   "written": true,
+   "seconds": 14.39,
+   "sha256": "a09277806dc8438910fb2c856cac3c845ea15fdef7fa7efd9b9faa8075cb74d6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV817_03_Sarabande",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.44,
+   "sha256": "d276ab93e41036e26f811bd0c8b251aa45cdaab6398b10cf3386608643bcaa2c",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV817_04_Gavotte",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.64,
+   "sha256": "53fc76652e7a7bb2c69157c9c42fd0aa973375fdf430180b40629700639da0e3",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV817_05_Polonaise",
+   "rc": 0,
+   "written": true,
+   "seconds": 10.94,
+   "sha256": "b11bcccc469f55758887acc40b25bd391c61de7637a860485ddc91d19fa884a6",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV817_06_Bourree",
+   "rc": 0,
+   "written": true,
+   "seconds": 18.6,
+   "sha256": "9db97e7b6c339c26b4c166781bae69c51059e0489ceca9862e7775d18096bdbf",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV817_07_Gigue",
+   "rc": 0,
+   "written": true,
+   "seconds": 17.9,
+   "sha256": "772336fbd37371d526f85e428dd0ed9a54e07e549ac026da19d8abc9c799c145",
+   "stderr_tail": ""
+  },
+  {
+   "key": "bach_suites/BWV817_08_Menuett",
+   "rc": 0,
+   "written": true,
+   "seconds": 7.38,
+   "sha256": "59852444a4c0afae28462a137426499b310b5e8d2f182de20606a15939db50bd",
+   "stderr_tail": ""
+  }
+ ]
+}

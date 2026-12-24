@@ -1,0 +1,1 @@
+{'i': {'pieces': 316, 'selections': 4394, 'second_step': 879, 'thinned': False}, 'ii': {'pieces': 295, 'selections': 7177, 'second_step': 1435, 'thinned': True}, 'iii': {'pieces': 23, 'selections': 230, 'second_step': 46, 'thinned': False}}

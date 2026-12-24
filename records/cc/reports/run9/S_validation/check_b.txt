@@ -1,0 +1,56 @@
+bwv113.8: NAMED EXCLUSION, 12 difference(s)
+    tick 0 width 4: window study ('Bmin', 'I | Min |  | ') flag None
+    tick 0 width 8: window study ('Bmin', 'I | Min |  | ') flag None
+    tick 0 width 16: window study ('Bmin', 'I | Min |  | ') flag None
+    tick 480 width 4: window study ('Bmin', 'I | Min |  | ') flag ('Bmin', 'IV | Min |  | ')
+    tick 480 width 8: window study ('Bmin', 'I | Min |  | ') flag ('Bmin', 'IV | Min |  | ')
+    tick 480 width 16: window study ('Bmin', 'I | Min |  | ') flag ('Bmin', 'IV | Min |  | ')
+    tick 6240 width 4: window study ('Bmin', 'I | Min |  | ') flag None
+    tick 6240 width 8: window study ('Bmin', 'I | Min |  | ') flag None
+    tick 6240 width 16: window study ('Bmin', 'I | Min |  | ') flag None
+    tick 13920 width 4: window study ('F#min', 'I | Min |  | ') flag None
+    tick 13920 width 8: window study ('F#min', 'I | Min |  | ') flag None
+    tick 13920 width 16: window study ('F#min', 'I | Min |  | ') flag None
+bwv226.2: NAMED EXCLUSION, 1 difference(s)
+    tick 21600 width 4: window study ('Bbmaj', 'VI | Min |  | V') flag ('Dmin', 'I | Min |  | ')
+bwv274: NAMED EXCLUSION, 9 difference(s)
+    tick 0 width 4: window study ('Bbmaj', 'VI | Min |  | ') flag None
+    tick 0 width 8: window study ('Bbmaj', 'VI | Min |  | ') flag None
+    tick 0 width 16: window study ('Bbmaj', 'VI | Min |  | ') flag None
+    tick 480 width 4: window study ('Gmin', 'I | Min |  | ') flag ('Bbmaj', 'VI | Min |  | ')
+    tick 480 width 8: window study ('Gmin', 'I | Min |  | ') flag ('Bbmaj', 'VI | Min |  | ')
+    tick 480 width 16: window study ('Gmin', 'I | Min |  | ') flag ('Bbmaj', 'VI | Min |  | ')
+    tick 6240 width 4: window study ('Bbmaj', 'I | Maj |  | ') flag None
+    tick 6240 width 8: window study ('Bbmaj', 'I | Maj |  | ') flag None
+    tick 6240 width 16: window study ('Bbmaj', 'I | Maj |  | ') flag None
+bwv304: NAMED EXCLUSION, 3 difference(s)
+    tick 15360 width 4: window study ('Dmaj', 'I | Maj |  | ') flag None
+    tick 15360 width 8: window study ('Dmaj', 'I | Maj |  | ') flag None
+    tick 15360 width 16: window study ('Dmaj', 'I | Maj |  | ') flag None
+bwv324: NAMED EXCLUSION, 0 difference(s)
+bwv362: NAMED EXCLUSION, 0 difference(s)
+bwv384: NAMED EXCLUSION, 9 difference(s)
+    tick 0 width 4: window study ('Ebmaj', 'VI | Min |  | ') flag None
+    tick 0 width 8: window study ('Ebmaj', 'VI | Min |  | ') flag None
+    tick 0 width 16: window study ('Ebmaj', 'VI | Min |  | ') flag None
+    tick 960 width 4: window study ('Cmin', 'I | Min |  | ') flag ('Ebmaj', 'VI | Min |  | ')
+    tick 960 width 8: window study ('Cmin', 'I | Min |  | ') flag ('Ebmaj', 'VI | Min |  | ')
+    tick 960 width 16: window study ('Cmin', 'I | Min |  | ') flag ('Ebmaj', 'VI | Min |  | ')
+    tick 6720 width 4: window study ('Ebmaj', 'I | Maj |  | ') flag None
+    tick 6720 width 8: window study ('Ebmaj', 'I | Maj |  | ') flag None
+    tick 6720 width 16: window study ('Ebmaj', 'I | Maj |  | ') flag None
+bwv409: NAMED EXCLUSION, 3 difference(s)
+    tick 9600 width 4: window study ('Amaj', 'V | Maj |  | ') flag None
+    tick 9600 width 8: window study ('Amaj', 'V | Maj |  | ') flag None
+    tick 9600 width 16: window study ('Amaj', 'V | Maj |  | ') flag None
+bwv426: NAMED EXCLUSION, 4 difference(s)
+    tick 19200 width 4: window study ('Gmaj', 'I | Maj |  | ') flag ('Gmaj', 'V | Maj |  | IV')
+    tick 21120 width 4: window study ('Gmaj', 'I | Maj |  | ') flag None
+    tick 21120 width 8: window study ('Gmaj', 'I | Maj |  | ') flag None
+    tick 21120 width 16: window study ('Gmaj', 'I | Maj |  | ') flag None
+bwv48.3: NAMED EXCLUSION, 3 difference(s)
+    tick 8160 width 4: window study ('Bbmaj', 'I | Maj |  | ') flag None
+    tick 8160 width 8: window study ('Bbmaj', 'I | Maj |  | ') flag None
+    tick 8160 width 16: window study ('Bbmaj', 'I | Maj |  | ') flag None
+queries x widths compared: 3975 (differences 0); in the named exclusions: 480 (differences 44)
+OVERALL: PASS

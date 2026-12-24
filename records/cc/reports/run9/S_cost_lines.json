@@ -1,0 +1,842 @@
+[
+ {
+  "piece": "bach_brandenburg4_mvt3",
+  "selection": 0,
+  "step": 2,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 27,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1464.7027,
+   1456.4057,
+   1471.281
+  ],
+  "fixedMs [median, min, max]": [
+   11.6855,
+   11.6599,
+   12.2913
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   99796.7295,
+   98812.2482,
+   99940.7028
+  ]
+ },
+ {
+  "piece": "bach_brandenburg4_mvt3",
+  "selection": 1,
+  "step": 2,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 104,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   993.3546,
+   987.4242,
+   1027.6845
+  ],
+  "fixedMs [median, min, max]": [
+   15.8092,
+   15.727,
+   15.994299999999999
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   99796.7295,
+   98812.2482,
+   99940.7028
+  ]
+ },
+ {
+  "piece": "bach_brandenburg4_mvt3",
+  "selection": 2,
+  "step": 2,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 67,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   2189.8488,
+   2180.0475,
+   2234.9618
+  ],
+  "fixedMs [median, min, max]": [
+   14.1907,
+   13.824300000000001,
+   14.195
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   99796.7295,
+   98812.2482,
+   99940.7028
+  ]
+ },
+ {
+  "piece": "bach_brandenburg4_mvt3",
+  "selection": 3,
+  "step": 2,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 40,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   2349.8139,
+   2291.2628,
+   2417.6433
+  ],
+  "fixedMs [median, min, max]": [
+   12.2244,
+   12.1601,
+   13.002099999999999
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   99796.7295,
+   98812.2482,
+   99940.7028
+  ]
+ },
+ {
+  "piece": "bach_brandenburg4_mvt3",
+  "selection": 4,
+  "step": 2,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 38,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1902.7541,
+   1899.8135,
+   1931.7906
+  ],
+  "fixedMs [median, min, max]": [
+   12.6032,
+   12.587900000000001,
+   12.878699999999998
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   99796.7295,
+   98812.2482,
+   99940.7028
+  ]
+ },
+ {
+  "piece": "bwv164.6",
+  "selection": 0,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 20,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   789.058,
+   775.2073,
+   856.1877
+  ],
+  "fixedMs [median, min, max]": [
+   12.494299999999999,
+   12.4833,
+   12.776
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   2919.1451,
+   2913.8585,
+   2946.076
+  ]
+ },
+ {
+  "piece": "bwv164.6",
+  "selection": 1,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 22,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   934.666,
+   918.8316,
+   945.2645
+  ],
+  "fixedMs [median, min, max]": [
+   12.750800000000002,
+   12.5406,
+   16.8254
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   2919.1451,
+   2913.8585,
+   2946.076
+  ]
+ },
+ {
+  "piece": "bwv164.6",
+  "selection": 2,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 15,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   640.1461,
+   634.2911,
+   672.9057
+  ],
+  "fixedMs [median, min, max]": [
+   11.863,
+   11.7674,
+   13.003599999999999
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   2919.1451,
+   2913.8585,
+   2946.076
+  ]
+ },
+ {
+  "piece": "bwv164.6",
+  "selection": 3,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 15,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   831.0648,
+   796.3835,
+   841.0914
+  ],
+  "fixedMs [median, min, max]": [
+   11.4725,
+   11.2389,
+   11.9622
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   2919.1451,
+   2913.8585,
+   2946.076
+  ]
+ },
+ {
+  "piece": "bwv164.6",
+  "selection": 4,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 27,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1108.466,
+   1082.3487,
+   1137.8907
+  ],
+  "fixedMs [median, min, max]": [
+   13.3159,
+   13.284600000000001,
+   14.2881
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   2919.1451,
+   2913.8585,
+   2946.076
+  ]
+ },
+ {
+  "piece": "bwv418",
+  "selection": 0,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 21,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   643.4265,
+   631.9047,
+   652.0473
+  ],
+  "fixedMs [median, min, max]": [
+   12.4679,
+   12.4132,
+   12.4908
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   4339.6647,
+   4268,
+   4457.2151
+  ]
+ },
+ {
+  "piece": "bwv418",
+  "selection": 1,
+  "step": 1,
+  "repetitions": 3,
+  "k": 3,
+  "nEvents": 39,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1442.7131,
+   1431.6767,
+   1465.8451
+  ],
+  "fixedMs [median, min, max]": [
+   13.9772,
+   13.3385,
+   16.6521
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   4339.6647,
+   4268,
+   4457.2151
+  ]
+ },
+ {
+  "piece": "bwv418",
+  "selection": 2,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 12,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   482.809,
+   466.7354,
+   496.505
+  ],
+  "fixedMs [median, min, max]": [
+   11.2767,
+   11.1761,
+   11.3385
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   4339.6647,
+   4268,
+   4457.2151
+  ]
+ },
+ {
+  "piece": "bwv418",
+  "selection": 3,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 15,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   731.807,
+   715.823,
+   798.8495
+  ],
+  "fixedMs [median, min, max]": [
+   11.3495,
+   11.2776,
+   11.5161
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   4339.6647,
+   4268,
+   4457.2151
+  ]
+ },
+ {
+  "piece": "bwv418",
+  "selection": 4,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 9,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   211.6589,
+   204.4736,
+   215.473
+  ],
+  "fixedMs [median, min, max]": [
+   11.151800000000001,
+   10.1907,
+   11.3467
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   4339.6647,
+   4268,
+   4457.2151
+  ]
+ },
+ {
+  "piece": "bwv438",
+  "selection": 0,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 29,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1531.3437,
+   1525.6575,
+   1547.5745
+  ],
+  "fixedMs [median, min, max]": [
+   12.6597,
+   12.6243,
+   13.369900000000001
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3639.1035,
+   3606.425,
+   3651.4799
+  ]
+ },
+ {
+  "piece": "bwv438",
+  "selection": 1,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 23,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1348.8217,
+   1344.698,
+   1395.5483
+  ],
+  "fixedMs [median, min, max]": [
+   12.0387,
+   12.0093,
+   12.065999999999999
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3639.1035,
+   3606.425,
+   3651.4799
+  ]
+ },
+ {
+  "piece": "bwv438",
+  "selection": 2,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 39,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   2252.2292,
+   2194.9694,
+   2272.9316
+  ],
+  "fixedMs [median, min, max]": [
+   13.55,
+   13.3054,
+   13.8568
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3639.1035,
+   3606.425,
+   3651.4799
+  ]
+ },
+ {
+  "piece": "bwv438",
+  "selection": 3,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 30,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1607.3982,
+   1600.4434,
+   1626.5677
+  ],
+  "fixedMs [median, min, max]": [
+   12.6088,
+   12.3188,
+   12.9628
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3639.1035,
+   3606.425,
+   3651.4799
+  ]
+ },
+ {
+  "piece": "bwv438",
+  "selection": 4,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 22,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1218.5636,
+   1211.4977,
+   1242.4911
+  ],
+  "fixedMs [median, min, max]": [
+   12.101099999999999,
+   11.977500000000001,
+   12.5466
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3639.1035,
+   3606.425,
+   3651.4799
+  ]
+ },
+ {
+  "piece": "corelli__op01n10b",
+  "selection": 0,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 30,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   957.9511,
+   941.7005,
+   972.605
+  ],
+  "fixedMs [median, min, max]": [
+   11.8916,
+   11.8668,
+   12.1568
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   5698.999,
+   5691.2868,
+   5839.6374
+  ]
+ },
+ {
+  "piece": "corelli__op01n10b",
+  "selection": 1,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 31,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1128.9439,
+   1125.7938,
+   1142.7691
+  ],
+  "fixedMs [median, min, max]": [
+   12.0467,
+   11.865200000000002,
+   12.0537
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   5698.999,
+   5691.2868,
+   5839.6374
+  ]
+ },
+ {
+  "piece": "corelli__op01n10b",
+  "selection": 2,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 52,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   2253.2166,
+   2222.282,
+   2277.2405
+  ],
+  "fixedMs [median, min, max]": [
+   13.5577,
+   13.378200000000001,
+   13.6481
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   5698.999,
+   5691.2868,
+   5839.6374
+  ]
+ },
+ {
+  "piece": "corelli__op01n10b",
+  "selection": 3,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 51,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   1714.444,
+   1703.7774,
+   1735.557
+  ],
+  "fixedMs [median, min, max]": [
+   13.0434,
+   12.6121,
+   13.2295
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   5698.999,
+   5691.2868,
+   5839.6374
+  ]
+ },
+ {
+  "piece": "corelli__op01n10b",
+  "selection": 4,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 28,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   528.8512,
+   523.4888,
+   531.518
+  ],
+  "fixedMs [median, min, max]": [
+   11.561300000000001,
+   11.094999999999999,
+   12.139199999999999
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   5698.999,
+   5691.2868,
+   5839.6374
+  ]
+ },
+ {
+  "piece": "corelli__op01n10d",
+  "selection": 0,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 5,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   48.98,
+   48.4937,
+   49.5585
+  ],
+  "fixedMs [median, min, max]": [
+   10.5928,
+   10.2964,
+   10.9322
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3090.9764,
+   3085.1974,
+   3145.3743
+  ]
+ },
+ {
+  "piece": "corelli__op01n10d",
+  "selection": 1,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 11,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   377.3309,
+   366.187,
+   377.6359
+  ],
+  "fixedMs [median, min, max]": [
+   11.8067,
+   11.5392,
+   12.035
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3090.9764,
+   3085.1974,
+   3145.3743
+  ]
+ },
+ {
+  "piece": "corelli__op01n10d",
+  "selection": 2,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 7,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   149.3235,
+   144.5028,
+   149.5694
+  ],
+  "fixedMs [median, min, max]": [
+   10.8219,
+   10.686,
+   11.0187
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3090.9764,
+   3085.1974,
+   3145.3743
+  ]
+ },
+ {
+  "piece": "corelli__op01n10d",
+  "selection": 3,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 9,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   210.3196,
+   207.5183,
+   212.8985
+  ],
+  "fixedMs [median, min, max]": [
+   10.606200000000001,
+   10.3602,
+   11.8969
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3090.9764,
+   3085.1974,
+   3145.3743
+  ]
+ },
+ {
+  "piece": "corelli__op01n10d",
+  "selection": 4,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 7,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   92.2623,
+   91.2867,
+   93.8415
+  ],
+  "fixedMs [median, min, max]": [
+   10.282,
+   9.5837,
+   10.303099999999999
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   3090.9764,
+   3085.1974,
+   3145.3743
+  ]
+ },
+ {
+  "piece": "mozart__K332-3",
+  "selection": 0,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 29,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   338.5032,
+   334.3921,
+   340.6315
+  ],
+  "fixedMs [median, min, max]": [
+   11.8064,
+   11.7669,
+   11.8881
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   41483.1062,
+   41449.859,
+   41958.8584
+  ]
+ },
+ {
+  "piece": "mozart__K332-3",
+  "selection": 1,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 50,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   593.1173,
+   589.1431,
+   599.9924
+  ],
+  "fixedMs [median, min, max]": [
+   13.0264,
+   12.6803,
+   13.329799999999999
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   41483.1062,
+   41449.859,
+   41958.8584
+  ]
+ },
+ {
+  "piece": "mozart__K332-3",
+  "selection": 2,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 33,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   527.2277,
+   525.4645,
+   537.9443
+  ],
+  "fixedMs [median, min, max]": [
+   11.9699,
+   11.9296,
+   12.6781
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   41483.1062,
+   41449.859,
+   41958.8584
+  ]
+ },
+ {
+  "piece": "mozart__K332-3",
+  "selection": 3,
+  "step": 1,
+  "repetitions": 3,
+  "k": 2,
+  "nEvents": 33,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   581.4823,
+   574.1741,
+   588.8078
+  ],
+  "fixedMs [median, min, max]": [
+   11.952599999999999,
+   11.732399999999998,
+   12.5933
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   41483.1062,
+   41449.859,
+   41958.8584
+  ]
+ },
+ {
+  "piece": "mozart__K332-3",
+  "selection": 4,
+  "step": 1,
+  "repetitions": 3,
+  "k": 1,
+  "nEvents": 18,
+  "converged": true,
+  "decodeMs [median, min, max]": [
+   259.0074,
+   252.857,
+   269.4415
+  ],
+  "fixedMs [median, min, max]": [
+   10.9327,
+   10.9115,
+   13.2373
+  ],
+  "wholeDecodeMs [median, min, max]": [
+   41483.1062,
+   41449.859,
+   41958.8584
+  ]
+ }
+]

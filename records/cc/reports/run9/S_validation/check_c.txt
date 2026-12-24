@@ -1,0 +1,26 @@
+bwv164.6: 85 spans, interior differences 0
+bwv166.6: 70 spans, interior differences 0
+bwv244.10: 120 spans, interior differences 0
+bwv244.37: 120 spans, interior differences 0
+bwv244.40: 200 spans, interior differences 0
+bwv245.37: 225 spans, interior differences 0
+bwv256: 85 spans, interior differences 0
+bwv263: 114 spans, interior differences 0
+bwv316: 85 spans, interior differences 0
+bwv336: 56 spans, interior differences 0
+bwv382: 120 spans, interior differences 0
+bwv383: 560 spans, interior differences 0
+bwv39.7: 133 spans, interior differences 0
+bwv40.3: 102 spans, interior differences 0
+bwv40.8: 310 spans, interior differences 0
+bwv412: 184 spans, interior differences 0
+bwv46.6: 261 spans, interior differences 0
+bwv7.7: 261 spans, interior differences 0
+bwv80.8: 120 spans, interior differences 0
+bwv84.5: 70 spans, interior differences 0
+spans 3281; interior events 141901; edge events 48614
+edge differences by field: {"hasNext": 1906, "fermCtx": 615, "approachPcs": 8607}
+  approachPcs: bwv164.6 sel 1 k=0 event 7 (local 0 of 5); bwv164.6 sel 1 k=0 event 8 (local 1 of 5); bwv164.6 sel 1 k=0 event 9 (local 2 of 5); bwv164.6 sel 1 k=0 event 10 (local 3 of 5); bwv164.6 sel 2 k=0 event 12 (local 0 of 8)
+  fermCtx: bwv164.6 sel 0 k=8 event 55 (local 55 of 56); bwv164.6 sel 1 k=7 event 55 (local 55 of 56); bwv164.6 sel 2 k=6 event 55 (local 55 of 56); bwv164.6 sel 3 k=0 event 20 (local 0 of 2); bwv164.6 sel 3 k=5 event 55 (local 55 of 56)
+  hasNext: bwv164.6 sel 0 k=0 event 6 (local 5 of 6); bwv164.6 sel 0 k=1 event 11 (local 11 of 12); bwv164.6 sel 0 k=2 event 19 (local 19 of 20); bwv164.6 sel 0 k=3 event 21 (local 21 of 22); bwv164.6 sel 0 k=4 event 29 (local 29 of 30)
+OVERALL: PASS

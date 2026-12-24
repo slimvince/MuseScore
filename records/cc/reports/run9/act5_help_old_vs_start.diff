@@ -1,0 +1,113 @@
+--- C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/bin/help.txt
++++ C:/Users/vince/AppData/Local/Temp/claude/s/821864855154/scratchpad/act5/help_old.txt
+@@ -21,14 +20,0 @@
+-            Four further names move θ, the override bar baseBar + confidenceScale*c
+-            of --dump-fullspine's two dormant override frames, and act on that dump
+-            only: fineGrainOverrideBaseBar, fineGrainOverrideConfidenceScale (the
+-            §5.5 fine-grain override, frame F-B) and modulationOverrideBaseBar,
+-            modulationOverrideConfidenceScale (the §5.4 modulation recompute,
+-            frame F-A). Each defaults to the engine's own default.
+-  --dump-param-defaults [output.json]
+-            (read-only) Write every registered global and every
+-            ChordAnalyzerPreferences field the --param-override grammar names, as
+-            delivered to the analysis for --preset (after the per-carrier writes
+-            and any --param-override), with 17 significant digits; then exit,
+-            before any score is loaded. The one path, if given, is the output
+-            file (stdout otherwise). Combined with another output option: an
+-            error. Default OFF.
+@@ -37 +23 @@
+-            tool's current batch path, 'notation' writes the notation
++            tool's current batch path, 'notation' writes the live notation
+@@ -39,6 +25 @@
+-            bridge regions before same-chord merge/absorption. The tool
+-            registers no composing configuration, so the bridge runs on its
+-            fallbacks (the KeyModeAnalyzerPreferences default mode priors,
+-            which differ from the app's registered defaults, and its own
+-            onset threshold), not the app's settings; --preset does not
+-            reach the notation modes.
++            bridge regions before same-chord merge/absorption.
+@@ -49,3 +30 @@
+-            region stream. Default OFF. Read by the standard output with
+-            --dump-regions batch, and by --dump-fullspine's timed legacy pass
+-            (it changes that dump's wallTimeLegacyMs only); no other path.
++            region stream. Default OFF. Only affects --dump-regions batch.
+@@ -60 +39 @@
+-            failed, 1 if the output file cannot be written. Default OFF.
++            failed. Default OFF.
+@@ -88,2 +67 @@
+-            Exit 0 on a non-empty analysis; 1 on an error (nothing written, or
+-            an output file that could not be written whole);
++            Exit 0 on a non-empty analysis; 1 on an error (nothing written);
+@@ -160,3 +138,2 @@
+-            ChordSliceDecoderPreferences. Read by --decode-chords, --dump-fullspine
+-            and --dump-joint-probe (their layer-4 decodes), and by no other path:
+-            the standard output and --joint-inference never read them. Default =
++            ChordSliceDecoderPreferences for the --decode-chords path only
++            (read nowhere else; production stays byte-identical). Default =
+@@ -173,6 +150,2 @@
+-            the full root × template scoring breakdown. A number that more
+-            than one measure bears (a pickup and the first full measure, a
+-            numbering offset, a section restarting at 1) gives one block per
+-            measure, in score order, each with "occurrence" and
+-            "occurrences". Output replaces the standard regions JSON.
+-            Example: --diagnose-measures 1,2,3,5,7
++            the full root × template scoring breakdown. Output replaces the
++            standard regions JSON. Example: --diagnose-measures 1,2,3,5,7
+@@ -185,4 +158,2 @@
+-            only serializes scores already computed. A listed tick that no
+-            region contains gets a stub entry ("tick", "error"). Output
+-            replaces the standard regions JSON.
+-            Example: --dump-key-candidates 0,4800,9600
++            only serializes scores already computed. Output replaces the
++            standard regions JSON. Example: --dump-key-candidates 0,4800,9600
+@@ -194,4 +165,2 @@
+-            pitch content (never the resolved key). The dump feeds nothing;
+-            the detector itself feeds the region key under --joint-key-wiring
+-            (through decideJointKey). Production analysis is byte-identical.
+-            Default OFF.
++            pitch content (never the resolved key) and NEVER feeds scoring;
++            production analysis is byte-identical. Default OFF.
+@@ -233,21 +201,0 @@
+-  --fullspine-fire-trace
+-            (read-only DIAGNOSTIC — only with --dump-fullspine; an error without it)
+-            Add to the fullspine dump: per region the reading without any fine-grain
+-            fire (l5NoOverrideRootPitchClass, l5NoOverrideQuality, l5NoOverrideOpenMark;
+-            a second resolver pass with the override bar impassable), whether a fire
+-            re-resolved the slice (l5ReresolvedAfterFire: an abstained slice after a
+-            fire) and changed its reading (l5ChangedByFire), and on a committed slice
+-            the override bar (l5OverrideBar); per modulation the §5.4 override decision
+-            (overrideTested, overrideFired, overrideContradiction,
+-            overrideIncumbentConfidence, overrideBar, overrideSlicesReread); and the
+-            counts reresolvedAfterFireUnits and changedByFireUnits. Default OFF (the
+-            fullspine dump unchanged).
+-  --dump-manifest
+-            (read-only) Open the dump with a "dumpManifest" object: the dump flag,
+-            the preset, the dump's analysisPath, the fine-grain override live or
+-            disabled (--dump-fullspine; null elsewhere), whether --joint-inference was
+-            also passed, the --param-override file and its sha256, the binary's path,
+-            size and modification time, and the arguments. Only with one of
+-            --dump-param-defaults, --dump-vl, --dump-fullspine (incl. --dump-l6,
+-            --dump-progressions), --dump-region-keymargin, --dump-fanout,
+-            --dump-joint-probe; an error otherwise. Default OFF (dumps unchanged).
+@@ -278,8 +225,0 @@
+-  --joint-probe-key-menu
+-            (read-only DIAGNOSTIC — only with --dump-joint-probe; an error without it)
+-            Append "jointKeyMenu": the JOINT arm's key menu, from the notation record
+-            of the one producer (the decode --joint-inference renders): per joint
+-            segment its ticks, its committed key, and the §3.3 group (i) key axis in
+-            full (every scoreable key's label and score; 'committed' indexes the
+-            committed key). The probe's regions and carried keys stay the legacy
+-            region path's. Default OFF (the joint-probe dump unchanged).
+@@ -313,3 +253,2 @@
+-            resolved key/KeyArea). The dump feeds nothing; the detector itself
+-            feeds the region key under --joint-key-wiring (through
+-            decideJointKey). Production analysis is byte-identical. Default OFF.
++            resolved key/KeyArea) and NEVER feeds scoring; production analysis
++            is byte-identical. Default OFF.
+@@ -322,3 +261,2 @@
+-            (the production resolved key is an ECHOED reference, never read).
+-            The dump feeds nothing; the decision itself feeds the region key
+-            under --joint-key-wiring (below). Production analysis is
++            (the production resolved key is an ECHOED reference, never read) and
++            NEVER feeds the resolver/winner/RN; production analysis is
+REMOVED 79 ADDED 17
