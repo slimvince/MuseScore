@@ -88,12 +88,12 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5):** runs 1 to 11 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
+2. **The fix plan (phase 5 of 5):** runs 1 to 12 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
    Gate reference: root 86.61 %, Roman numerals 72.516 %, hard stop 1,007,640. ADOPTED 2026-12-25 12:09: the plan in 12
    steps, `records/cowork/fix_plan/fix_plan_2026_12_25.md` (replaces the five groups); values learned once, after the
-   rebuild. Growth settings provisional (2 equal answers, 1 bar, keep growing, limit 16). Next: step 1 of 12 (one
-   analysis only), first the last whole-score place (`analyzeSectionFromRecord`, OI-445); the user sees the full
-   deletion list before anything is deleted. Inputs kept: `records/cowork/fix_plan/fix_plan_additions_2026_12_25.md`.
+   rebuild. Growth settings provisional (2 equal answers, 1 bar, keep growing, limit 16). Step 1 of 12 (one analysis
+   only): run 12 = part 1; run 13 = one note source for the chord track (no written note changed), the status bar's
+   passage reading, small faults, the guard; run 14 = the deletion, after "Prove nothing worthy is lost". Inputs kept: `records/cowork/fix_plan/fix_plan_additions_2026_12_25.md`.
 
 ## Who does what
 

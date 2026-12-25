@@ -4991,3 +4991,11 @@ Asked (project chat, 16:56), from the preparation of steps 3 and 4: (1) working 
 The user, 16:57: "a"
 
 Ruled, reading stated by the coordinator to the user: (a) on both. In a part the analysis listens to the full score at that place (plan step 2); x-head notes are left out of the harmony, with the reason recorded (plan step 4). The notices drew no objection.
+
+## 2026-12-25, 19:19 — no inference while the score is being changed
+
+Asked (project chat, 18:59, with the run 13 draft): while a note is dragged, should the status bar (A) analyze only when the drag ends and show nothing meanwhile, or (B) analyze at every move, now from the passage only?
+
+The user, 19:19: "So, by dragging you are suggesting that one would like to see the different chords inferred - because that is what decides where the user wànts to drop a note? Not very likely. My instinct says NO inference while dragging (or any other ongoing score change)"
+
+Ruled, reading stated by the coordinator to the user: (A), widened. While any change of the score is in progress (dragging, note input, text or value editing, grip editing), the status bar infers nothing and shows no chord or key; when the change has ended, the one selected note is read once with the bounded reading. Where the code cannot tell a change's end safely (holding an arrow key: each press is a finished command), nothing is guessed and the user is told. Carried out for the status bar in run 13 (piece S, item 4); the same rule is written into the plan's step 2 for the right-click menu and the commands.
