@@ -35,8 +35,9 @@
 // rehearsal letter, a voice's rest, and the metric strength class of a mark's position.
 //
 // WHAT IS READ: the measures the range touches, and the spanners MuseScore's own index gives for the range. The
-// whole score is read only through readNotatedMarks(score). No caller in the analysis yet (declared dormancy:
-// its consumer is the L1 surface of the fix plan's step 4).
+// whole score is read only through readNotatedMarks(score) or a range that covers it. The joint estimator's fact adapter
+// takes the pedal marks from here; the other kinds and the change points have no caller in the analysis yet (declared
+// dormancy: their consumer is the L1 surface of the fix plan's step 4).
 
 #include <string>
 #include <vector>
@@ -123,6 +124,11 @@ struct NotatedMarks {
 /// since the measure that ends there holds it. So two ranges side by side give each of these once. A pedal or tempo line is in every range it overlaps, with
 /// its own whole span.
 NotatedMarks readNotatedMarks(const mu::engraving::Score* score, int startTick, int endTick);
+
+/// The same marks without the change points (`changePoints` stays empty). The change points need a note model, which
+/// readNotatedMarks builds for them; a caller that has its own, as the joint estimator's fact adapter, asks here, so that
+/// one request builds one note model.
+NotatedMarks readMarksOnly(const mu::engraving::Score* score, int startTick, int endTick);
 
 /// The marks of the WHOLE score, for a caller that asks for exactly that.
 NotatedMarks readNotatedMarks(const mu::engraving::Score* score);

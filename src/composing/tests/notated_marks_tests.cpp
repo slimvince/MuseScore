@@ -347,6 +347,26 @@ TEST(Composing_NotatedMarksTests, RangesSideBySideGiveEveryMarkOnce)
     }
 }
 
+TEST(Composing_NotatedMarksTests, TheMarksAloneAreTheSameAndReadNoNote)
+{
+    const Fixture f;
+    ASSERT_TRUE(f.score);
+    for (int step : { kEnd, kBar, 480 }) {
+        for (int from = 0; from < kEnd; from += step) {
+            nm::ReadRecorder recorder;
+            const nm::NotatedMarks alone = nm::readMarksOnly(f.score, from, from + step);
+            EXPECT_EQ(recorder.record().at(nm::ReadPlace::NoteWalk).entries, 0u) << from;
+            const nm::NotatedMarks full = nm::readNotatedMarks(f.score, from, from + step);
+            EXPECT_EQ(alone.startTick, full.startTick);
+            EXPECT_EQ(alone.endTick, full.endTick);
+            EXPECT_TRUE(alone.marks == full.marks) << from;
+            EXPECT_TRUE(alone.changePoints.empty());
+        }
+    }
+    EXPECT_TRUE(nm::readMarksOnly(nullptr, 0, kEnd).marks.empty());
+    EXPECT_TRUE(nm::readMarksOnly(f.score, kBar, kBar).marks.empty());
+}
+
 TEST(Composing_NotatedMarksTests, OnlyTheMeasuresOfTheRangeAreRead)
 {
     const Fixture f;

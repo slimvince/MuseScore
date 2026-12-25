@@ -278,8 +278,9 @@ target_sources(composing_analysis PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/notemodel/note_model.h
     ${CMAKE_CURRENT_LIST_DIR}/notemodel/note_model.cpp
     # notatedmarks — the marks on the page for a tick range (fermatas, breath marks, bar lines, tempo
-    # marks, key-signature changes, pedal marks) and the change points a pedal mark holds. DORMANT: no
-    # consumer yet (the L1 surface of the fix plan's step 4); exercised by notated_marks_tests.cpp.
+    # marks, key-signature changes, pedal marks) and the change points a pedal mark holds. The joint fact
+    # adapter takes the pedal marks; the rest is DORMANT: no consumer yet (the L1 surface of the fix plan's
+    # step 4); exercised by notated_marks_tests.cpp.
     ${CMAKE_CURRENT_LIST_DIR}/notemodel/notatedmarks.h
     ${CMAKE_CURRENT_LIST_DIR}/notemodel/notatedmarks.cpp
 

@@ -225,6 +225,9 @@ TEST(JointPassageGuardTests, ATickRangeReadsItsPassageOnly)
             EXPECT_TRUE(r.ok) << p.name << ": " << r.error;
         });
         expectInside(f, rec, p.barLo, p.barHi, p.name);
+        EXPECT_GT(rec.at(ReadPlace::NoteWalk).entries, 0u) << p.name;
+        EXPECT_EQ(rec.at(ReadPlace::NoteWalk).entries, rec.at(ReadPlace::NoteWalk).largestPass)
+            << p.name << ": one request builds one note model";
         // the passage itself was read
         const std::set<int> decoded = f.barsOf(rec.at(ReadPlace::DecoderInput).ticks);
         for (int bar = p.barLo; bar <= p.barHi; ++bar) {

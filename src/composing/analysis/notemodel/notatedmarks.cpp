@@ -440,7 +440,7 @@ bool operator==(const NotatedMark& a, const NotatedMark& b)
     return fields(a) == fields(b);
 }
 
-NotatedMarks readNotatedMarks(const Score* score, int startTick, int endTick)
+NotatedMarks readMarksOnly(const Score* score, int startTick, int endTick)
 {
     NotatedMarks out;
     if (!score || !score->firstMeasure()) {
@@ -453,7 +453,15 @@ NotatedMarks readNotatedMarks(const Score* score, int startTick, int endTick)
         return out;
     }
     out.marks = Reader(score, out.startTick, out.endTick).read();
-    out.changePoints = readChangePoints(score, out.startTick, out.endTick, out.marks);
+    return out;
+}
+
+NotatedMarks readNotatedMarks(const Score* score, int startTick, int endTick)
+{
+    NotatedMarks out = readMarksOnly(score, startTick, endTick);
+    if (out.startTick < out.endTick) {
+        out.changePoints = readChangePoints(score, out.startTick, out.endTick, out.marks);
+    }
     return out;
 }
 

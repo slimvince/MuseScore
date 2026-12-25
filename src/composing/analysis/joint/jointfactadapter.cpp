@@ -369,7 +369,7 @@ int melodic(const std::vector<std::tuple<int, int, int> >& pn, size_t i, int dir
 ebr::PedalWindowsByStaff sustainPedals(const Score* score, int startTick, int endTick)
 {
     ebr::PedalWindowsByStaff out;
-    for (const nm::NotatedMark& m : nm::readNotatedMarks(score, startTick, endTick).marks) {   // by start, end
+    for (const nm::NotatedMark& m : nm::readMarksOnly(score, startTick, endTick).marks) {   // by start, end
         if (m.kind == nm::NotatedMarkKind::Pedal && m.pedal == nm::PedalKind::Damper && m.staff >= 0 && m.endTick > m.tick) {
             out[static_cast<size_t>(m.staff)].push_back({ m.tick, m.endTick });
         }
