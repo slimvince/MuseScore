@@ -277,6 +277,11 @@ target_sources(composing_analysis PRIVATE
     # cowork_layer1_note_model_design.md + cc_layer1_audit_dossier.md.
     ${CMAKE_CURRENT_LIST_DIR}/notemodel/note_model.h
     ${CMAKE_CURRENT_LIST_DIR}/notemodel/note_model.cpp
+    # notatedmarks — the marks on the page for a tick range (fermatas, breath marks, bar lines, tempo
+    # marks, key-signature changes, pedal marks) and the change points a pedal mark holds. DORMANT: no
+    # consumer yet (the L1 surface of the fix plan's step 4); exercised by notated_marks_tests.cpp.
+    ${CMAKE_CURRENT_LIST_DIR}/notemodel/notatedmarks.h
+    ${CMAKE_CURRENT_LIST_DIR}/notemodel/notatedmarks.cpp
 
     # engravingbridge/ — single source of truth for the score-walking helpers
     # shared by the notation bridge and tools/batch_analyze.cpp. Replaces the
@@ -437,13 +442,4 @@ target_sources(composing_analysis PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/voiceleading/textureclassifierreference.h
     ${CMAKE_CURRENT_LIST_DIR}/voiceleading/textureclassifier.h
     ${CMAKE_CURRENT_LIST_DIR}/voiceleading/textureclassifier.cpp
-
-    # notemodel/notatedmarks — the marks on the page for a tick range (fermatas, breath marks, bar lines,
-    # tempo marks, key-signature changes, pedal marks) and the change points a pedal mark holds. DORMANT:
-    # no consumer yet (the L1 surface of the fix plan's step 4); exercised by notated_marks_tests.cpp.
-    # Listed last, not beside note_model: the unity build groups the sources in this order, and
-    # joint/jointdecoder.cpp uses normalizePc without including chord/analysisutils.h, so it does not
-    # compile as the first file of a group.
-    ${CMAKE_CURRENT_LIST_DIR}/notemodel/notatedmarks.h
-    ${CMAKE_CURRENT_LIST_DIR}/notemodel/notatedmarks.cpp
 )

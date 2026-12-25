@@ -30,6 +30,8 @@
 #include <limits>
 #include <tuple>
 
+#include "composing/analysis/chord/analysisutils.h"   // normalizePc (the sanctioned pitch leaf)
+
 #include "serialization/json.h"
 #include "types/bytearray.h"
 
