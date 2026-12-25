@@ -188,6 +188,7 @@ NotationRecord assembleNotationRecord(const Piece& piece, const DecodeResult& re
     }
     rec.sigFifths = sigFifths;
     rec.declaredMode = declaredMode;
+    rec.decodeComplete = result.complete;
     // §2 provenance — the compiled-in D1 embedded constants (discharges their declared dormancy).
     for (const embedded::EmbeddedBlob* b : embedded::kTableArtifacts) {
         rec.provenance.tableArtifacts.emplace_back(std::string(b->name), std::string(b->sha256));
@@ -216,6 +217,15 @@ NotationRecord assembleNotationRecord(const Piece& piece, const DecodeResult& re
         rs.inversion = s.inversion;
         rs.target = s.target;
         rs.rootPc = s.rootPc;
+
+        // its place and struck notes
+        if (s.i >= 0 && s.i < static_cast<int>(piece.events.size())) {
+            rs.measureNumber = piece.events[s.i].measure;
+            rs.beat = piece.events[s.i].beat;
+        }
+        for (int e = s.i; e < s.j && e >= 0 && e < static_cast<int>(piece.evOnsetPcs.size()); ++e) {
+            rs.onsetPcs |= piece.evOnsetPcs[e];
+        }
 
         const LabelClass* cls = vocab.find(s.classKey);
         const LabelClass resolved = cls ? *cls : classFromKey(s.classKey);

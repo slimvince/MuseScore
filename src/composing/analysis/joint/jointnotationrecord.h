@@ -86,6 +86,11 @@ struct RecordSegment {
     std::string degree, quality, inversion, target;
     std::optional<int> rootPc;
 
+    // the segment's place and struck notes, from the Piece's events ─────────────────────────────────
+    int measureNumber = 0;              ///< the measure of the segment's first event
+    double beat = 1.0;                  ///< the beat of the segment's first event
+    PcMask onsetPcs = 0;                ///< the pitch classes struck in its events (held notes not among them)
+
     // derived chord facts ─────────────────────────────────────────────────────────────────────────
     int keySignatureFifths = 0;                  ///< (tonic, mode) -> notated key-signature fifths
     std::optional<int> rootSpellingLof;          ///< the root's tonal spelling (line-of-fifths, C=0);
@@ -142,6 +147,8 @@ struct NotationRecord {
     // mid-piece notated signature-change re-anchor points, so §3.1's OI-94(a) re-anchor list is empty
     // here (recorded, not invented — adding a score read would breach the L1-only isolation, OI-180).
     RecordProvenance provenance;
+
+    bool decodeComplete = false;                 ///< the decode reached the last event (DecodeResult::complete)
 
     // §3.2 committed segments (same order as the decode) ──────────────────────────────────────────
     std::vector<RecordSegment> segments;

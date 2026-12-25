@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <array>
+#include <bitset>
 #include <chrono>
 #include <cmath>
 #include <condition_variable>   // --span-study: the score cap's watchdog
@@ -30,7 +31,6 @@
 #include <iostream>
 #include <limits>
 #include <map>
-#include <memory>
 #include <mutex>                // --span-study: the output shared with the score cap's watchdog
 #include <set>
 #include <sstream>
@@ -136,7 +136,7 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, 
 #include "composing/analysis/joint/jointweights.h"          // the identity + selected weight vectors
 #include "composing/analysis/joint/jointrender.h"           // §3.2/§5.6 presentation derivations (single-sourced)
 #include "composing/analysis/joint/jointboundedspan.h"      // --span-study: the bounded span's loop and its parts
-#include "composing/analysis/joint/jointnotationproducer.h" // --joint-probe-key-menu: the joint arm's key axis (§3.3)
+#include "composing/analysis/joint/jointnotationproducer.h" // the notation record: the default output, --joint-probe-key-menu
 #include "global/serialization/json.h"                      // --joint-decode-corpus: parse the decode-parity reference
 #include "global/types/bytearray.h"
 #include "notation/internal/notationanalysisinternal.h"
@@ -5244,7 +5244,8 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir, bool update
 // decode (fact adapter -> §5 decoder at the all-326 tables + the direct-metric SELECTED weight vector), NOT by the legacy
 // analyzeScore pipeline. Tables and weights are the COMPILED-IN EMBEDDED artifacts (ratified
 // Decision D1 — provenance-locked at build time, byte-identical to tools/joint_estimator/); the
-// <artifact-dir> is no longer read for fitted values. The render below is the C++ counterpart of probe_run.decode_to_regions
+// <artifact-dir> is no longer read for fitted values. The output is written from the notation record
+// (writeJointInferenceJson); the record's assembly is the C++ counterpart of probe_run.decode_to_regions
 // + adoption_measure.region_to_dict — the exact rendering the ratified adoption record (root 77.03,
 // RN 64.12, key-local 78.42) was measured through, so a8 over the regenerated corpus reproduces it.
 // STAGED SCOPE, AS THE OI-178 ADOPTION LEFT IT: that adoption put the joint estimator on the
@@ -5269,7 +5270,7 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir, bool update
 // formatter continuity requires ONE derivation shared by this batch render and the §3.2 record (#6).
 
 // The joint module's tick convention and the engraving's are one number: the fact adapter hands the
-// engraving's ticks to the decoder, and the render below divides them by the joint convention (H-S-9).
+// engraving's ticks to the decoder, and the writer below divides them by the joint convention (H-S-9).
 static_assert(mu::composing::analysis::joint::kJointTicksPerQuarter == mu::engraving::Constants::DIVISION,
               "the joint module's ticks per quarter must equal the engraving's DIVISION");
 
@@ -5287,15 +5288,12 @@ static std::string jointFmtDouble(double v)
     return s;
 }
 
-// Render one DecodeResult to the .ours.json region schema compare_analyses._load_region reads —
-// byte-for-grading-identical to probe_run.decode_to_regions + adoption_measure.region_to_dict.
-// Returns the number of regions written (the caller's empty-analysis check reads it).
-static int writeJointInferenceJson(const mu::composing::analysis::joint::Piece& piece,
-                                   const mu::composing::analysis::joint::DecodeResult& r,
-                                   mu::composing::analysis::joint::Vocabulary& vocab,
-                                   mu::composing::analysis::joint::ChordCache& cache,
-                                   const std::string& sourceName, const std::string& presetName,
-                                   std::ostream& out)
+// Write the notation record's segments, the record MuseScore reads, in the .ours.json region schema
+// compare_analyses._load_region reads. Nothing is worked out again here: every field is the record's own, or a
+// plain function of one (the duration in quarters, the grading quality, the count of the struck pitch classes).
+static void writeJointInferenceJson(const std::vector<mu::composing::analysis::joint::RecordSegment>& segments,
+                                    const std::string& sourceName, const std::string& presetName,
+                                    std::ostream& out)
 {
     namespace joint = mu::composing::analysis::joint;
     out << "{\n";
@@ -5304,73 +5302,40 @@ static int writeJointInferenceJson(const mu::composing::analysis::joint::Piece& 
     out << "  \"analysisPath\": \"joint\",\n";
     out << "  \"regions\": [";
     bool first = true;
-    int written = 0;
-    for (const joint::SegmentSummary& s : r.segments) {
-        const joint::LabelClass* cls = vocab.find(s.classKey);
-        if (!cls) {
-            continue;                            // a decoded class is always in the vocabulary
-        }
-        const joint::ChordInfo& info = cache.get(*cls, s.tonicPc, s.isMajor);
-        const bool hasSeventh = info.fac.has_value() && info.fac->size() == 4;
-        // bass role: the factor role of the FIRST event's bass pc, if it is a chord factor
-        std::string bassRole;
-        const std::optional<int> bass = (s.i >= 0 && s.i < static_cast<int>(piece.evBass.size()))
-            ? piece.evBass[s.i] : std::nullopt;
-        if (bass.has_value() && info.fac.has_value()) {
-            for (const joint::ChordFactor& f : *info.fac) {
-                if (f.pc == *bass) { bassRole = f.role; break; }
-            }
-        }
-        // onset pcs = union over events [i, j)
-        uint32_t onsetMask = 0;
-        for (int e = s.i; e < s.j && e < static_cast<int>(piece.evOnsetPcs.size()); ++e) {
-            onsetMask |= static_cast<uint32_t>(piece.evOnsetPcs[e]);
-        }
-        int noteCount = 0;
-        for (int b = 0; b < 12; ++b) {
-            if (onsetMask & (1u << b)) { ++noteCount; }
-        }
-        const int rootPc = info.root.has_value() ? *info.root : -1;
-        const std::string quality = joint::jointOursQuality(cls->quality());
-        const std::string chordSym = joint::jointChordSymbol(info.root, cls->quality());
-        const std::string rn = joint::jointRenderRn(*cls, bassRole, hasSeventh);
+    for (const joint::RecordSegment& s : segments) {
+        // the bass and its factor role at the segment's FIRST event, as the record's Roman numeral reads it
+        const joint::EventBassFact bass = s.bassPerEvent.empty() ? joint::EventBassFact() : s.bassPerEvent.front();
         const double durationQ = static_cast<double>(s.endTick - s.startTick)
                                  / static_cast<double>(joint::kJointTicksPerQuarter);
-        const int measureNumber = (s.i >= 0 && s.i < static_cast<int>(piece.events.size()))
-            ? piece.events[s.i].measure : 0;
-        const double beat = (s.i >= 0 && s.i < static_cast<int>(piece.events.size()))
-            ? piece.events[s.i].beat : 1.0;
 
         out << (first ? "\n" : ",\n");
         first = false;
         out << "    {";
-        out << "\"measureNumber\": " << measureNumber;
-        out << ", \"beat\": " << jointFmtDouble(beat);
+        out << "\"measureNumber\": " << s.measureNumber;
+        out << ", \"beat\": " << jointFmtDouble(s.beat);
         out << ", \"startTick\": " << s.startTick;
         out << ", \"endTick\": " << s.endTick;
         out << ", \"duration\": " << jointFmtDouble(durationQ);
-        out << ", \"rootPitchClass\": " << rootPc;
-        out << ", \"quality\": \"" << jsonEscape(quality) << "\"";
-        out << ", \"chordSymbol\": \"" << jsonEscape(chordSym) << "\"";
-        out << ", \"romanNumeral\": \"" << jsonEscape(rn) << "\"";
+        out << ", \"rootPitchClass\": " << s.rootPc.value_or(-1);
+        out << ", \"quality\": \"" << jsonEscape(joint::jointOursQuality(s.quality)) << "\"";
+        out << ", \"chordSymbol\": \"" << jsonEscape(s.chordSymbol) << "\"";
+        out << ", \"romanNumeral\": \"" << jsonEscape(s.romanNumeral) << "\"";
         out << ", \"key\": \"" << jsonEscape(s.key) << "\"";
         out << ", \"keyConfidence\": 1.0";
         out << ", \"diatonicToKey\": null";
         out << ", \"alternatives\": []";
-        if (bass.has_value()) {
-            out << ", \"bassPitchClass\": " << *bass;
+        if (bass.bassPc.has_value()) {
+            out << ", \"bassPitchClass\": " << *bass.bassPc;
         } else {
             out << ", \"bassPitchClass\": null";
         }
-        out << ", \"bassIsRoot\": " << (bassRole == "root" ? "true" : "false");
-        out << ", \"noteCount\": " << noteCount;
-        out << ", \"pitchClassSet\": " << onsetMask;
+        out << ", \"bassIsRoot\": " << (bass.role == "root" ? "true" : "false");
+        out << ", \"noteCount\": " << std::bitset<12>(s.onsetPcs).count();
+        out << ", \"pitchClassSet\": " << s.onsetPcs;
         out << "}";
-        ++written;
     }
     out << (first ? "" : "\n  ") << "]\n";
     out << "}\n";
-    return written;
 }
 
 // The exit code of an EMPTY joint analysis (H-7.5-38, OI-388): the adapter failed, the decode is
@@ -5393,38 +5358,26 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
 {
     namespace joint = mu::composing::analysis::joint;
 
-    // The fitted tables AND the SELECTED weight vector are the compiled-in EMBEDDED artifacts
-    // (ratified Decision D1) — provenance-locked at build time (#16/#19); no fitted value is
-    // read from the filesystem <artifact-dir>. The embedded bytes are byte-identical to the
-    // committed tools/joint_estimator/ artifacts (the joint_embedded_tests drift guard), so this
-    // decode reproduces the file-based path exactly.
-    joint::JointTables tables = joint::JointTables::loadEmbedded("all");
-    if (!tables.loaded) {
-        std::cerr << "joint-inference: " << tables.error << "\n";
-        return 1;
-    }
-    joint::Vocabulary vocab(tables);
-    joint::ChordCache cache;
-
-    const joint::WeightVector selected = joint::selectedWeights();
-    joint::FittedAdapter adapter = joint::FittedAdapter::loadEmbedded(selected);
-    if (!adapter.loaded()) {
-        std::cerr << "joint-inference: " << adapter.error() << "\n";
-        return 1;
-    }
-
-    joint::AdapterFacts fx = joint::buildAdapterFacts(score, stem);
-    joint::DecodeResult r;
+    // The record as MuseScore gets it: the fact adapter's facts, then the one producer's decode and record
+    // (produceNotationRecord, on the compiled-in EMBEDDED tables and weights, ratified Decision D1). The facts
+    // are built here, not inside the producer, because a score the adapter cannot extract and a table that
+    // does not load end this program differently (exit 3 with an output, exit 1 without).
+    const joint::AdapterFacts fx = joint::buildAdapterFacts(score, stem);
+    joint::NotationRecordResult res;
     if (fx.ok) {
-        r = joint::decodePiece(fx.piece, adapter, vocab, cache, 4, fx.sigFifths, fx.declaredMode);
+        res = joint::produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode, fx.startsInFirstMeasure);
+        if (!res.ok) {
+            std::cerr << "joint-inference: " << res.error << "\n";
+            return 1;
+        }
     }
+    const joint::NotationRecord& rec = res.record;   // no segment when the facts are not ok
     // A stem the adapter cannot extract, or one whose decode is empty, still gets its output (an
     // empty region list) so the corpus file set stays whole; the exit code and the EMPTY ANALYSIS
     // line below report it. The 326 WiR-covered pieces (the establishment set) always extract.
 
     std::ostringstream out;
-    const int regionsWritten =
-        writeJointInferenceJson(fx.piece, r, vocab, cache, sourceName, presetName, out);
+    writeJointInferenceJson(rec.segments, sourceName, presetName, out);
     const std::string json = out.str();
     if (outputPath.empty()) {
         std::cout << json;
@@ -5454,12 +5407,11 @@ static int runJointInference(mu::engraving::MasterScore* score, const std::strin
     std::string emptyReason;
     if (!fx.ok) {
         emptyReason = "the fact adapter failed: " + fx.error;
-    } else if (!r.complete) {
-        emptyReason = "the decode is not complete (" + std::to_string(r.nEvents)
+    } else if (!rec.decodeComplete) {
+        emptyReason = "the decode is not complete (" + std::to_string(fx.piece.events.size())
                       + " events; no state reaches the end of the piece)";
-    } else if (regionsWritten == 0) {
-        emptyReason = "no region written (" + std::to_string(r.segments.size())
-                      + " decoded segments)";
+    } else if (rec.segments.empty()) {
+        emptyReason = "no region written (0 decoded segments)";
     }
     if (!emptyReason.empty()) {
         std::cerr << "joint-inference: EMPTY ANALYSIS for " << stem << ": " << emptyReason << "\n";
@@ -5830,15 +5782,12 @@ const char* spanStudyBool(bool b)
     return b ? "true" : "false";
 }
 
-// One span's decode: the producer's three calls, timed apart; the vocabulary and chord cache are kept for the
-// region writer.
+// One span's decode: the producer's three calls, timed apart.
 struct SpanStudyDecode {
     bool ok = false;
     std::string error;
     ssj::DecodeResult result;
     ssj::NotationRecord record;
-    std::unique_ptr<ssj::Vocabulary> vocab;
-    ssj::ChordCache cache;
     double loadMs = 0.0;
     double decodeMs = 0.0;
     double assemblyMs = 0.0;
@@ -5853,7 +5802,8 @@ SpanStudyDecode spanStudyDecode(const ssj::Piece& piece, std::optional<int> sigF
         d.error = "embedded tables load failed: " + tables.error;
         return d;
     }
-    d.vocab = std::make_unique<ssj::Vocabulary>(tables);
+    ssj::Vocabulary vocab(tables);
+    ssj::ChordCache cache;
     const ssj::WeightVector selected = ssj::selectedWeights();
     ssj::FittedAdapter adapter = ssj::FittedAdapter::loadEmbedded(selected);
     if (!adapter.loaded()) {
@@ -5862,10 +5812,10 @@ SpanStudyDecode spanStudyDecode(const ssj::Piece& piece, std::optional<int> sigF
     }
     d.loadMs = spanStudyMsSince(t0);
     const auto t1 = std::chrono::steady_clock::now();
-    d.result = ssj::decodePiece(piece, adapter, *d.vocab, d.cache, 4, sigFifths, declaredMode);
+    d.result = ssj::decodePiece(piece, adapter, vocab, cache, 4, sigFifths, declaredMode);
     d.decodeMs = spanStudyMsSince(t1);
     const auto t2 = std::chrono::steady_clock::now();
-    d.record = ssj::assembleNotationRecord(piece, d.result, sigFifths, declaredMode, adapter, *d.vocab, d.cache);
+    d.record = ssj::assembleNotationRecord(piece, d.result, sigFifths, declaredMode, adapter, vocab, cache);
     d.assemblyMs = spanStudyMsSince(t2);
     d.ok = true;
     return d;
@@ -5889,26 +5839,21 @@ bool spanStudySameSegments(const ssj::NotationRecord& x, const ssj::NotationReco
     return true;
 }
 
-// The decoded segments `segIdx` (all of them when null) in the .ours.json region schema: the one joint writer's
+// The record's segments `segIdx` (all of them when null) in the .ours.json region schema: the one joint writer's
 // document, on one line (its newlines are formatting only; every string in it is escaped by jsonEscape).
-// `piece` is the Piece the decode read (the writer reads its events and bass per segment).
-std::string spanStudyOursDocument(const ssj::Piece& piece, SpanStudyDecode& d, const std::vector<int>* segIdx,
+std::string spanStudyOursDocument(const ssj::NotationRecord& record, const std::vector<int>* segIdx,
                                   const std::string& sourceName)
 {
-    ssj::DecodeResult r;
-    r.stem = d.result.stem;
-    r.totalScore = d.result.totalScore;
-    r.nEvents = d.result.nEvents;
-    r.complete = d.result.complete;
-    if (segIdx) {
-        for (int i : *segIdx) {
-            r.segments.push_back(d.result.segments[static_cast<size_t>(i)]);
-        }
-    } else {
-        r.segments = d.result.segments;
-    }
     std::ostringstream os;
-    writeJointInferenceJson(piece, r, *d.vocab, d.cache, sourceName, std::string(), os);
+    if (segIdx) {
+        std::vector<ssj::RecordSegment> chosen;
+        for (int i : *segIdx) {
+            chosen.push_back(record.segments[static_cast<size_t>(i)]);
+        }
+        writeJointInferenceJson(chosen, sourceName, std::string(), os);
+    } else {
+        writeJointInferenceJson(record.segments, sourceName, std::string(), os);
+    }
     std::string s = os.str();
     s.erase(std::remove(s.begin(), s.end(), '\n'), s.end());
     return s;
@@ -6243,7 +6188,7 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
                    << ",\"reusedReference\":" << spanStudyBool(reused) << ",\"complete\":"
                    << spanStudyBool(d->result.complete) << ","
                    << spanStudyReadingFields(d->record.segments.size(), empty, run.counted(), run.changed(), reading)
-                   << ",\"oursDocument\":" << spanStudyOursDocument(*piece, *d, &segIdx, sourceName) << "}";
+                   << ",\"oursDocument\":" << spanStudyOursDocument(d->record, &segIdx, sourceName) << "}";
                 const std::string keySigs = spanStudyKeySigsJson(score, spanStart, spanEnd);
                 {
                     std::lock_guard<std::mutex> lk(out.mutex);
@@ -6284,7 +6229,7 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
        << ref.record.segments.size() << ",\"decodedForSelection\":" << spanStudyBool(referenceBySelection)
        << ",\"loadMs\":" << spanStudyMs(ref.loadMs) << ",\"decodeMs\":" << spanStudyMs(ref.decodeMs)
        << ",\"assemblyMs\":" << spanStudyMs(ref.assemblyMs)
-       << ",\"oursDocument\":" << spanStudyOursDocument(whole, ref, nullptr, sourceName) << ",\"selections\":[";
+       << ",\"oursDocument\":" << spanStudyOursDocument(ref.record, nullptr, sourceName) << ",\"selections\":[";
     bool first = true;
     for (size_t si = 0; si < req.selections.size(); ++si) {
         int s0 = 0;
@@ -6297,7 +6242,7 @@ int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const 
         const std::vector<int> segIdx = ssj::spanViewSegments(ref.record, a, b);
         os << (first ? "" : ",") << "{\"index\":" << si << ",\"reading\":"
            << spanStudyReadingJson(ssj::readingInside(ref.record, a, b))
-           << ",\"oursDocument\":" << spanStudyOursDocument(whole, ref, &segIdx, sourceName) << "}";
+           << ",\"oursDocument\":" << spanStudyOursDocument(ref.record, &segIdx, sourceName) << "}";
         first = false;
     }
     os << "]}";
