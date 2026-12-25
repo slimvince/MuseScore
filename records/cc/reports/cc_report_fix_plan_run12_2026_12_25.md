@@ -62,6 +62,7 @@ adapter no longer reads the score, and the chord track no longer calls the old h
 - **The comparison** (38 scores, 16,610 written chords for each voicing, `W_chord_track_comparison.txt`):
   - "Close position", the default: none changes.
   - "As written": 926 change. 738 because of the sustain pedal, 180 because of an upbeat, 6 by both, 2 by a tie across a gap in a voice.
+  - What a pedal change does: `W_pedal_kinds.txt`. A written chord here is the chord on one staff.
   - For whole-score requests alone: 44 of 1,818 in the 20 chorales, 127 of 3,636 in the 11 snapshot scores, 368 of 2,160 in
     7 pedaled scores.
   - Chord symbols, numerals, texts, region bounds and key areas: unchanged everywhere. Regions' own tones: 412 of 7,005 changed.
@@ -224,7 +225,10 @@ it fails on today's code and passes with the change. MuseScore's commands still 
 **Did written notes change?** On master, no. With the held change:
 - In "Close position", the default, no written note changes in any of the 38 scores compared.
 - In "As written", 926 of 16,610 written chords change (each chord counted once for every request it was tested in).
-  - Most of them (738) are because of the sustain pedal, which the new source does not use yet; 61 of these only lose notes, by a count over `held/W/changed_written_notes.tsv`. Example: Chopin op. 30 no. 1, bar 25, beat 2: C3 A♭3 C4 G4 becomes A♭3 C4 G4.
+  - Most of them (738, at 519 places) are because of the sustain pedal, which the new source does not use yet: a low note that only the pedal
+    holds is no longer counted. At 255 places the lowest written note then moves up. At 194 it stays and a higher octave of it is
+    added, because each stretch keeps only the lowest octave of a note and the pedal-held one no longer hides the other (`W_pedal_kinds.txt`).
+    Example: Chopin op. 30 no. 1, bar 25, beat 2: F2 C3 A♭3 C4 G4 becomes C3 A♭3 C4 G4.
   - 180 are at an upbeat, where the chord track then writes the notes of what follows it. Example: chorale 001's upbeat, where the bass G2 becomes G3. This is worse than today.
   - 6 have both causes, and 2 are one B4 tied over a gap (BWV 806, Prelude, bar 20).
 - Chord symbols and Roman numerals do not change.

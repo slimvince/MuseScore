@@ -1,0 +1,7 @@
+rows (one staff each) with the pedal as the cause: 738
+0 lowest note changed: moved down
+255 lowest note changed: moved up
+194 lowest note stayed: its octave higher was added, nothing lost
+519 moments
+255 the lowest note changed
+264 the lowest note stayed
