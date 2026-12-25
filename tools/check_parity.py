@@ -2,7 +2,8 @@
 """
 check_parity.py — Compare batch_analyze batch output against notation-bridge output.
 
-The script runs batch_analyze three times for one score:
+The script runs batch_analyze's old analysis (--legacy-analysis: only it reads --dump-regions; the
+script goes with it) three times for one score:
   - --dump-regions batch
   - --dump-regions notation
   - --dump-regions notation-premerge
@@ -102,7 +103,7 @@ def _run_batch_analyze(
     direct launch it replaced was measured in fix plan run 7 (piece L)."""
     stderr = io.StringIO()
     ok = rbp._run_batch_analyze(executable, score_path, output_path, preset_name,
-                                diag_fh=stderr, extra_args=f"--dump-regions {dump_mode}",
+                                diag_fh=stderr, extra_args=f"--legacy-analysis --dump-regions {dump_mode}",
                                 timeout=BATCH_ANALYZE_TIMEOUT_S)
     if not ok:
         raise RuntimeError(

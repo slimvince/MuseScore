@@ -5,7 +5,7 @@
 measure_l3_firerate.py — behavioral characterization (protocol P4) for the EG-7
 Layer-3 (key/mode) certification audit, PASS 1.
 
-READ-ONLY. Runs the EXISTING default-OFF batch_analyze --decode-keymode diagnostic
+READ-ONLY. Runs the EXISTING batch_analyze --legacy-analysis --decode-keymode diagnostic
 (the least-invasive route — no new instrumentation, production byte-identical) over
 the pinned Baroque corpus (git_hash c50002fee1, 352 stems) and aggregates the LIVE
 Layer-3 decoder's fire rates:
@@ -61,7 +61,7 @@ def limit():
 
 def run_decode(src, extra=()):
     try:
-        p = subprocess.run([BIN, src, "--preset", "Baroque", "--decode-keymode", *extra],
+        p = subprocess.run([BIN, src, "--legacy-analysis", "--preset", "Baroque", "--decode-keymode", *extra],
                            capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired:
         return None
@@ -82,7 +82,7 @@ def main():
 
     agg = {
         "corpus": "tools/corpus/baroque (git_hash c50002fee1)",
-        "diagnostic": "batch_analyze --preset Baroque --decode-keymode (default-OFF, read-only)",
+        "diagnostic": "batch_analyze --legacy-analysis --preset Baroque --decode-keymode (read-only)",
         "stems_requested": len(stems),
         "stems_measured": 0,
         "stems_failed": [],

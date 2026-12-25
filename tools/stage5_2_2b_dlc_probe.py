@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """stage5_2_2b_dlc_probe.py — Task 1.5 DLC generalization probe (validation-only, NC data,
-shapes no value). Runs run_dlc_baseline.py on 2-3 DLC styles under three configs:
+shapes no value). Runs run_dlc_baseline.py --legacy-analysis on 2-3 DLC styles under three configs:
   (baseline) no override; (a) the inert-7 disabled; (b) GateJ disabled.
 Reports per-style DCML root-agree deltas. Reuses run_dlc_baseline --param-override (O-8).
 Writes tools/fit_ledgers/stage5_dlc_probe.jsonl (committed evidence)."""
@@ -26,7 +26,7 @@ CONFIGS = [
 
 def run_cfg(name, override):
     cmd = [sys.executable, str(_ROOT / "tools" / "run_dlc_baseline.py"),
-           "--corpora", CORPORA, "--limit", LIMIT, "--timeout", "120"]
+           "--corpora", CORPORA, "--limit", LIMIT, "--timeout", "120", "--legacy-analysis"]
     if override:
         cmd += ["--param-override", override]
     print(f"=== config {name} (override={override}) ===", flush=True)

@@ -103,12 +103,13 @@ def _run_dump(exe, mscx, out, bash, timeout=180) -> bool:
     env.setdefault("QT_QPA_PLATFORM", "offscreen")
     try:
         if platform.system() == "Windows" and bash:
-            cmd = f'{_to_unix(exe)} "{_to_unix(mscx)}" --dump-progressions > "{_to_unix(out)}"'
+            cmd = (f'{_to_unix(exe)} "{_to_unix(mscx)}" --legacy-analysis --dump-progressions'
+                   f' > "{_to_unix(out)}"')
             r = subprocess.run([str(bash), "-c", cmd], stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=timeout, env=env)
         else:
             with open(out, "wb") as fh:
-                r = subprocess.run([str(exe), str(mscx), "--dump-progressions"],
+                r = subprocess.run([str(exe), str(mscx), "--legacy-analysis", "--dump-progressions"],
                                    stdout=fh, stderr=subprocess.DEVNULL, timeout=timeout, env=env)
         return r.returncode == 0 and out.exists() and out.stat().st_size > 0
     except Exception:

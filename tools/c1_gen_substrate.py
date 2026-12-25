@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """c1_gen_substrate.py — regenerate the C1 reliability substrate on the CURRENT binary.
 
-READ-ONLY DIAGNOSTIC GENERATION. Runs batch_analyze's two default-off diagnostic dump
-paths over the frozen gate-corpus source scores (tools/corpus/*.xml) for each of the
-three carriers (Baroque / Jazz / Default), writing the substrate c1_reliability.py reads:
+READ-ONLY DIAGNOSTIC GENERATION. Runs two diagnostic dump paths of batch_analyze's old
+analysis (--legacy-analysis) over the frozen gate-corpus source scores (tools/corpus/*.xml)
+for each of the three carriers (Baroque / Jazz / Default), writing the substrate c1_reliability.py reads:
 
   {out_root}/fs_{preset}/{stem}.ours.json    (--dump-fullspine   : L4/L5 + D-FS + bothLicensed)
   {out_root}/km_{preset}/{stem}.keymargin.json (--dump-region-keymargin : L3 sequence margin)
@@ -63,12 +63,13 @@ def _run_one(args_tuple) -> tuple:
     try:
         if kind == "fs":
             # fullspine → stdout, redirected to out
-            core = f'{_to_unix(exe)} "{_to_unix(xml_path)}" --preset {preset} --dump-fullspine'
+            core = (f'{_to_unix(exe)} "{_to_unix(xml_path)}" --preset {preset} '
+                    f'--legacy-analysis --dump-fullspine')
             cmd = f'{core} > "{_to_unix(out_path)}"'
         else:
             # keymargin → positional out path
             cmd = (f'{_to_unix(exe)} "{_to_unix(xml_path)}" "{_to_unix(out_path)}" '
-                   f'--preset {preset} --dump-region-keymargin')
+                   f'--preset {preset} --legacy-analysis --dump-region-keymargin')
         if platform.system() == "Windows" and bash:
             r = subprocess.run([str(bash), "-c", cmd], stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=180)

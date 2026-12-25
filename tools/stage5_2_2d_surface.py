@@ -13,6 +13,10 @@ For each candidate (srib, kw) [bassNoteRootBonus fixed 0.70]:
   - DLC generalization probe (run_dlc_baseline --param-override, Default config, 3 styles);
   - snapshot-impact preview (batch_analyze --dump-regions notation, 11 goldens, cand vs base).
 
+Every run here is the old analysis's (--legacy-analysis). The baseline folder below holds the joint
+analysis's output today, so the first measure stops (stage5_fit_driver.measure demands the legacy arm)
+instead of comparing the two analyses.
+
 Baseline = the FROZEN tools/corpus/<preset> (all-on, byte-identical to the RETIRE-4 binary),
 measured read-only. The frozen corpus is NEVER regenerated/written. Reuses stage5_fit_driver
 (regen/measure), run_dlc_baseline.py, batch_analyze. Writes committed
@@ -84,7 +88,7 @@ def diffs(m, b):
 def dlc_probe(override_file, tag):
     cmd = [sys.executable, str(_ROOT / "tools" / "run_dlc_baseline.py"),
            "--corpora", "corelli,mozart_piano_sonatas,schumann_kinderszenen",
-           "--limit", "12", "--timeout", "120"]
+           "--limit", "12", "--timeout", "120", "--legacy-analysis"]
     if override_file:
         cmd += ["--param-override", str(override_file)]
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -112,7 +116,7 @@ def snapshot_preview(override_file, scratch):
         cand_out = tmp / f"cand_{i}.json"
         for out, ov in ((base_out, None), (cand_out, override_file)):
             cmd = (f'{winpath(BA)} "{winpath(sc)}" "{winpath(out)}" --preset Default '
-                   f'--dump-regions notation')
+                   f'--legacy-analysis --dump-regions notation')
             if ov:
                 cmd += f' --param-override "{winpath(ov)}"'
             subprocess.run([str(BASH), "-c", cmd], stdout=subprocess.DEVNULL,

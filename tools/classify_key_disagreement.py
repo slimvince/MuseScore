@@ -29,7 +29,9 @@ The failing MASS and its per-cause duration are computed over the FROZEN corpus
 (tools/corpus/<preset>/*.ours.json, corpus c50002fee1) so reconciliation to a8 is
 guaranteed by construction. The carried KEY menu (keyAlternatives) — needed only
 for the carried/outranked flags and the wrong-neighborhood cause — comes from a
---dump-joint-probe run, joined to the frozen regions by start tick; the join match
+--legacy-analysis --dump-joint-probe run, joined to the frozen regions by start tick, so the
+frozen corpus must be the old analysis's too (checked before any work: a folder holding the
+joint analysis's output, as tools/corpus/<preset> does today, is refused); the join match
 rate is reported (a coverage caveat, OI-33), and the standard .ours.json does NOT
 carry the key menu (only keyModeRunnerUp), which is why the probe is run.
 
@@ -93,6 +95,7 @@ import compare_analyses as cmp         # noqa: E402
 import compare_rn as crn               # noqa: E402
 import dcml_parser as dcml             # noqa: E402
 import measure_joint_probe as mjp      # noqa: E402  (reuse _key_ident; #6)
+import characterise_bir_false as cbf    # noqa: E402  (validate_corpus_dir)
 import a8_rebaseline_measure as a8     # noqa: E402  (PRESETS: the gate's presets and corpus folders;
                                        #               wir_source_sha256: the When in Rome fingerprint)
 
@@ -204,14 +207,14 @@ def _measure_ticks(ours_regions):
 
 
 def _run_probe_menus(exe, xml_path, preset, scratch):
-    """Run --dump-joint-probe for one score; return {startTick: (menu_idents, keyconf_pop)}
+    """Run --legacy-analysis --dump-joint-probe for one score; return {startTick: (menu_idents, keyconf_pop)}
     where menu_idents is the frozenset of (pc,is_major) for argmaxKey ∪ alternatives, and
     keyconf_pop is True iff any carried alt has keyConf>0. Also returns the probe region
     (startTick,endTick,key) tuples for the region-stream match check."""
     stem = xml_path.stem
     out_path = Path(scratch) / f"{preset}_{stem}.joint.json"
     ok = rbp._run_batch_analyze(exe, xml_path, out_path, preset,
-                                diag_fh=None, extra_args="--dump-joint-probe")
+                                diag_fh=None, extra_args="--legacy-analysis --dump-joint-probe")
     menus = {}
     probe_regions = []
     if not ok or not out_path.exists():
@@ -819,6 +822,13 @@ def main():
     mp = corpus_dir / "baroque" / "corpus_manifest.json"
     if mp.exists():
         report["corpus_git_hash"] = json.loads(mp.read_text())["git_hash"]
+
+    for preset in presets:
+        try:
+            cbf.validate_corpus_dir(_preset_corpus_dir(preset), expect_arm=rbp.ARM_LEGACY)
+        except cbf.CorpusValidationError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            sys.exit(2)
 
     workers = min(multiprocessing.cpu_count(), len(xml_files))
     with tempfile.TemporaryDirectory() as scratch:

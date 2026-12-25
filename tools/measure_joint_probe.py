@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """measure_joint_probe.py — Engage arc #12 read-only measurement.
 
-Runs batch_analyze --dump-joint-probe over the pinned Bach corpus (tools/corpus/*.xml)
-for each of the three presets and answers the DECISIVE joint-step question
+Runs batch_analyze --legacy-analysis --dump-joint-probe over the pinned Bach corpus
+(tools/corpus/*.xml) for each of the three presets and answers the DECISIVE joint-step question
 (cowork_joint_key_chord_design.md §5): does re-deciding the chord under an alternative
 CARRIED key measurably improve root-correctness, or not?
 
@@ -159,7 +159,7 @@ def _collect_one(args_tuple):
     stem = xml_path.stem
     out_path = Path(scratch) / f"{preset}_{stem}.joint.json"
     ok = rbp._run_batch_analyze(exe, xml_path, out_path, preset,
-                                diag_fh=None, extra_args="--dump-joint-probe")
+                                diag_fh=None, extra_args="--legacy-analysis --dump-joint-probe")
     if not ok or not out_path.exists():
         return (stem, None, "FAILED")
     try:

@@ -14,7 +14,8 @@ endif()
 
 # ── batch_analyze ─────────────────────────────────────────────────────────
 # Headless harmonic analysis tool.  Loads a MusicXML (or MSCZ/MSCX) file and
-# writes our ChordAnalyzer + KeyModeAnalyzer results as JSON.
+# writes the joint analysis (the one MuseScore uses) as JSON; the old one
+# (ChordAnalyzer + KeyModeAnalyzer) only with --legacy-analysis.
 # See tools/batch_analyze.cpp for usage.
 
 add_executable(batch_analyze
@@ -43,7 +44,7 @@ target_link_libraries(batch_analyze
     muse_draw           # DrawModule (fonts, vector rendering)
     engraving           # Score model, layout, compat loaders
     notation            # Live notation bridge path for parity checks
-    composing_analysis  # ChordAnalyzer, KeyModeAnalyzer, ChordSymbolFormatter
+    composing_analysis  # the joint analysis, the old one, ChordSymbolFormatter
     iex_musicxml        # importMusicXml(), MusicXmlModule
 )
 

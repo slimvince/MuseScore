@@ -13,6 +13,9 @@ Method (reused verbatim from stage5_2_2b_evidence.firing_sites): the ADOPTED too
 regen each rule OFF (disable_rule) to scratch; a union-of-region-boundaries cell whose chosen
 root_pc OR chord_symbol differs is an effective firing site (merged into runs).
 
+The regens are the old analysis's (stage5_fit_driver), so the baseline must be too: a corpus folder
+holding the joint analysis's output, as tools/corpus/<preset> does today, is refused before any work.
+
 READ-ONLY w.r.t. the frozen corpus (baseline is read, never written; all regen -> scratch).
 Writes committed tools/fit_ledgers/stage5_2_2e_liveness.jsonl.
 """
@@ -27,6 +30,8 @@ sys.path.insert(0, str(_ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import stage5_fit_driver as drv          # regen / write_override
+import characterise_bir_false as cbf     # validate_corpus_dir
+import run_bach_preset as rbp            # the arm names
 import stage5_2_2b_evidence as ev        # firing_sites / load_regions / wir_context
 
 CORPUS = _ROOT / "tools" / "corpus"       # the ADOPTED baseline (rule ON)
@@ -60,6 +65,12 @@ def baseline_regions(carrier):
 
 
 def main():
+    for carrier in sorted({c for carriers in RETAINED.values() for c in carriers}):
+        try:
+            cbf.validate_corpus_dir(CORPUS / carrier.lower(), expect_arm=rbp.ARM_LEGACY)
+        except cbf.CorpusValidationError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            sys.exit(2)
     SCRATCH.mkdir(parents=True, exist_ok=True)
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     LEDGER.write_text("")   # fresh compact per-run ledger

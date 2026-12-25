@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """stage5_2_2b_snapshot_preview.py — Task-3 snapshot-impact preview (MEASUREMENT ONLY).
-Runs batch_analyze --preset Default --dump-regions notation on the 11 pipeline_snapshot_tests
+Runs batch_analyze --legacy-analysis --preset Default --dump-regions notation on the 11 pipeline_snapshot_tests
 scores, candidate override vs baseline, and reports which of the 11 P1-P4 notation goldens WOULD
 need refreshing at adoption. Nothing refreshed (nothing adopted)."""
 from __future__ import annotations
@@ -34,7 +34,7 @@ def winpath(p):
 
 def run(score, out, override=None):
     cmd = (f'{winpath(BA)} "{winpath(score)}" "{out}" --preset Default '
-           f'--dump-regions notation')
+           f'--legacy-analysis --dump-regions notation')
     if override:
         cmd += f' --param-override "{override}"'
     subprocess.run([str(BASH), "-c", cmd], stdout=subprocess.DEVNULL,

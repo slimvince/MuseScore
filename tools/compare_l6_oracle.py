@@ -242,17 +242,17 @@ def _to_unix(p: Path) -> str:
 
 def _run_fullspine(exe: Path, mscx: Path, out: Path, bash: "Path | None", timeout: int,
                    dump_flag: str = "--dump-fullspine") -> bool:
-    """Run batch_analyze with @p dump_flag (--dump-fullspine or --dump-l6), capturing
-    stdout to `out`.  Launched via Git Bash on Windows (direct subprocess triggers a
-    Qt access violation)."""
+    """Run batch_analyze --legacy-analysis with @p dump_flag (--dump-fullspine or --dump-l6,
+    which only the old analysis reads), capturing stdout to `out`.  Launched via Git Bash on
+    Windows (direct subprocess triggers a Qt access violation)."""
     try:
         if platform.system() == "Windows" and bash:
-            cmd = f'{_to_unix(exe)} "{_to_unix(mscx)}" {dump_flag} > "{_to_unix(out)}"'
+            cmd = f'{_to_unix(exe)} "{_to_unix(mscx)}" --legacy-analysis {dump_flag} > "{_to_unix(out)}"'
             r = subprocess.run([str(bash), "-c", cmd], stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=timeout)
         else:
             with open(out, "wb") as fh:
-                r = subprocess.run([str(exe), str(mscx), dump_flag],
+                r = subprocess.run([str(exe), str(mscx), "--legacy-analysis", dump_flag],
                                    stdout=fh, stderr=subprocess.DEVNULL, timeout=timeout)
         return r.returncode == 0 and out.exists() and out.stat().st_size > 0
     except Exception:

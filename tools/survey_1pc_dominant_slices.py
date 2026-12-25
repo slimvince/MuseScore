@@ -8,7 +8,7 @@ Power. The threshold (currently undecided) discriminates between:
   - target promote-to-V cases (e.g. Corelli op01n08d m1 b3, kc=0.9615)
   - regression risk cases   (e.g. Chopin bi105_op30_2 tick 23040, kc=0.6273)
 
-Runs batch_analyze --preset Baroque --dump-regions notation on each score,
+Runs batch_analyze --legacy-analysis --preset Baroque --dump-regions notation on each score,
 caches output under C:/Temp/dominant_survey/<corpus>/. Read-only thereafter.
 """
 
@@ -87,7 +87,7 @@ def run_one(corpus: str, score_path: Path, timeout_s: int = 120) -> tuple[Path, 
         str(BATCH_ANALYZE),
         str(score_path),
         str(out),
-        "--preset", "Baroque",
+        "--legacy-analysis", "--preset", "Baroque",
         "--dump-regions", "notation",
     ]
     try:

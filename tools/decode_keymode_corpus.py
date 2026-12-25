@@ -59,7 +59,7 @@ def _to_unix_path(p):
 
 
 def _run_one(exe, xml_path, preset, extra_args=""):
-    """Run batch_analyze --decode-keymode on one stem; return (rc, parsed_json_or_None, err).
+    """Run batch_analyze --legacy-analysis --decode-keymode on one stem; return (rc, parsed_json_or_None, err).
 
     extra_args (BOUNDED L3 SWEEP): an optional string of decode-only
     KeyModeSequencePreferences overrides (e.g. "--seq-change-base 1.5"). Read only on
@@ -69,17 +69,17 @@ def _run_one(exe, xml_path, preset, extra_args=""):
             bash = _find_git_bash()
             if bash:
                 cmd = (f'{_to_unix_path(exe)} "{_to_unix_path(xml_path)}" '
-                       f'--decode-keymode --preset {preset} {extra_args}'.rstrip())
+                       f'--legacy-analysis --decode-keymode --preset {preset} {extra_args}'.rstrip())
                 r = subprocess.run([str(bash), '-c', cmd],
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    timeout=300)
             else:
-                r = subprocess.run([str(exe), str(xml_path), '--decode-keymode',
+                r = subprocess.run([str(exe), str(xml_path), '--legacy-analysis', '--decode-keymode',
                                     '--preset', preset] + extra_args.split(),
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    timeout=300)
         else:
-            r = subprocess.run([str(exe), str(xml_path), '--decode-keymode',
+            r = subprocess.run([str(exe), str(xml_path), '--legacy-analysis', '--decode-keymode',
                                 '--preset', preset] + extra_args.split(),
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                timeout=300)

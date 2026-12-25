@@ -7,9 +7,9 @@ Replaces the ~30-copied-scripts pattern (run_<corpus>_validation.py) with ONE
 config-driven driver (per the census unification rule).  For each requested
 sub-corpus it:
 
-  1. runs batch_analyze (DEFAULT config — the user-run configuration) over every
-     tools/dcml/<repo>/MS3/*.mscx into a gitignored per-corpus output dir under
-     tools/corpus_dlc_wave1/<repo>/ (regenerable; never committed);
+  1. runs batch_analyze over every tools/dcml/<repo>/MS3/*.mscx into a gitignored
+     per-corpus output dir under tools/corpus_dlc_wave1/<repo>/ (regenerable; never
+     committed), emptied of its .ours.json first unless --skip-cpp;
   2. scores the outputs against tools/dcml/<repo>/harmonies/<stem>.harmonies.tsv
      with compare_rn.score_corpus (root_agree + rn_agree) and, when --grid,
      grid_score_corpus_tsv (granularity-robust beat-grid view).
@@ -17,6 +17,13 @@ sub-corpus it:
 The DLC members all share the MS3/ + harmonies/ layout, so the config table is
 just the list of repo names; nothing per-corpus is hand-written.  Results are
 DESCRIPTIVE research-tier baselines — no target, no tuning, no gate.
+
+One run is one analysis: the joint one (batch_analyze's default, the one MuseScore
+uses), or with --legacy-analysis the old one, for the baseline and the override alike.
+--param-override moves the old analysis's constants only, so it needs --legacy-analysis.
+Each corpus's record names the analysis its files report ("inference_arm"); a corpus
+whose files are not all the asked analysis's (possible with --skip-cpp) is not scored,
+and the run then ends with exit code 1.
 
 Output baselines are written incrementally to
 tools/corpus_dlc_wave1/results.json after EACH corpus so a killed run keeps
@@ -34,6 +41,7 @@ import platform
 import subprocess
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -41,6 +49,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "tools"))
 import compare_rn as crn  # noqa: E402
+import run_bach_preset as rbp  # noqa: E402  (which analysis an output file says it is from)
 
 _DCML = _REPO_ROOT / "tools" / "dcml"
 _OUT_ROOT = _REPO_ROOT / "tools" / "corpus_dlc_wave1"
@@ -90,20 +99,22 @@ def _to_unix(p: Path) -> str:
 
 
 def _run_one(exe: Path, mscx: Path, out: Path, bash: Path | None, timeout: int,
-             param_override: str | None = None) -> bool:
-    # --param-override (Stage-5 S-5 candidate scoring, O-8): additive and OPTIONAL. When
-    # absent the batch_analyze invocation is byte-identical to before; when a file is
-    # passed it flows to batch_analyze --param-override (byte-identical for an identity
-    # file, live for a perturbed one).
+             param_override: str | None = None, legacy: bool = False) -> bool:
+    # --param-override (Stage-5 S-5 candidate scoring, O-8): optional; it flows to
+    # batch_analyze --param-override, which only the old analysis reads.
     try:
         if platform.system() == "Windows" and bash:
             cmd = f'{_to_unix(exe)} "{_to_unix(mscx)}" "{_to_unix(out)}"'
+            if legacy:
+                cmd += " --legacy-analysis"
             if param_override:
                 cmd += f' --param-override "{_to_unix(Path(param_override))}"'
             r = subprocess.run([str(bash), "-c", cmd], stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=timeout)
         else:
             base = [str(exe), str(mscx), str(out)]
+            if legacy:
+                base.append("--legacy-analysis")
             if param_override:
                 base += ["--param-override", str(param_override)]
             r = subprocess.run(base, stdout=subprocess.DEVNULL,
@@ -111,6 +122,13 @@ def _run_one(exe: Path, mscx: Path, out: Path, bash: Path | None, timeout: int,
         return r.returncode == 0 and out.exists()
     except Exception:
         return False
+
+
+def _outputs_arm(out_dir: Path) -> str:
+    """The analysis the folder's .ours.json files say they are from (run_bach_preset's reading of
+    their analysisPath): joint, legacy, mixed, or unknown."""
+    values = Counter(rbp._analysis_path_of(p.read_bytes()) for p in out_dir.glob("*.ours.json"))
+    return rbp._observed_arm(values)
 
 
 def _pct(n: int, d: int) -> float:
@@ -128,8 +146,14 @@ def main() -> None:
     ap.add_argument("--param-override", default=None, metavar="FILE",
                     help="Stage-5 S-5 (O-8): pass a scoring-parameter override FILE to "
                          "batch_analyze so a candidate vector can be scored per style. "
-                         "Additive; absent = byte-identical to the committed baseline.")
+                         "Needs --legacy-analysis: the constants are the old analysis's.")
+    ap.add_argument("--legacy-analysis", action="store_true",
+                    help="run the old analysis instead of the joint one, with or without an "
+                         "override (a baseline for an override needs it too)")
     args = ap.parse_args()
+    if args.param_override and not args.legacy_analysis:
+        ap.error("--param-override: only the old analysis reads this; give --legacy-analysis")
+    arm = rbp.ARM_LEGACY if args.legacy_analysis else rbp.ARM_JOINT
 
     if args.corpora:
         corpora = [c.strip() for c in args.corpora.split(",") if c.strip()]
@@ -152,7 +176,8 @@ def main() -> None:
         except Exception:
             results = {}
 
-    print(f"Corpora ({len(corpora)}): {', '.join(corpora)}")
+    print(f"Corpora ({len(corpora)}), {arm} analysis: {', '.join(corpora)}")
+    wrong_arm = []
     for ci, repo in enumerate(corpora, 1):
         t0 = time.time()
         ms3 = _DCML / repo / "MS3"
@@ -162,24 +187,34 @@ def main() -> None:
         mscx_files = sorted(ms3.glob("*.mscx"))
         if args.limit:
             mscx_files = mscx_files[: args.limit]
+        if not args.skip_cpp:   # what an earlier run left is another binary's or analysis's output
+            for stale in out_dir.glob("*.ours.json"):
+                stale.unlink()
         n_ok = n_fail = 0
         for mi, mscx in enumerate(mscx_files, 1):
             out = out_dir / f"{mscx.stem}.ours.json"
             if args.skip_cpp and out.exists():
                 n_ok += 1
                 continue
-            if _run_one(exe, mscx, out, bash, args.timeout, args.param_override):
+            if _run_one(exe, mscx, out, bash, args.timeout, args.param_override,
+                        args.legacy_analysis):
                 n_ok += 1
             else:
                 n_fail += 1
         # score
-        ps = crn.score_corpus(out_dir, hdir)
+        observed = _outputs_arm(out_dir)
+        scoreable = observed == arm or not any(out_dir.glob("*.ours.json"))
+        ps = crn.score_corpus(out_dir, hdir) if scoreable else None
         rec: dict = {
             "movements_mscx": len(list(ms3.glob("*.mscx"))),
             "movements_run": len(mscx_files),
             "analyze_ok": n_ok, "analyze_fail": n_fail,
+            "inference_arm": observed,
         }
-        if ps is not None:
+        if not scoreable:
+            wrong_arm.append(repo)
+            rec["score"] = f"not_scored: {arm} asked for, the files are {observed}"
+        elif ps is not None:
             rn_matched = ps.matched
             rec.update({
                 "root_aligned": ps.root_aligned, "root_agree": ps.root_agree,
@@ -191,7 +226,7 @@ def main() -> None:
             })
         else:
             rec["score"] = "no_scoreable_pairs"
-        if args.grid:
+        if args.grid and scoreable:
             try:
                 gs = crn.grid_score_corpus_tsv(out_dir, hdir)
                 if gs:
@@ -217,6 +252,10 @@ def main() -> None:
               f"root_agree={ra}% rn_agree={rn}% ({rec['elapsed_s']}s)", flush=True)
 
     print(f"\nDONE. results -> {results_path}")
+    if wrong_arm:
+        print(f"ERROR: not scored, the files are not the {arm} analysis's: {', '.join(wrong_arm)}. "
+              f"Run without --skip-cpp.", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

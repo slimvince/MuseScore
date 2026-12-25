@@ -31,12 +31,15 @@
 #   <suite-log-dir> dir holding t_composing.txt, t_notation.txt, t_snap.txt, a8.log, rsd.log.
 #   <out>           output path (default: cc_oi170_measurements.txt).
 #
-# Reproduce the arms themselves (each writes to a scratch dir; the committed corpus is untouched):
-#     python tools/run_bach_preset.py --preset <P> --output-dir <arms-root>/off/<p>
-#     MU_KEY_COLLECTION_PROBE=1 python tools/run_bach_preset.py --preset <P> --output-dir <arms-root>/cnt/<p>
+# Reproduce the arms themselves (each writes to a scratch dir; the committed corpus is untouched). The
+# probed sites are the old analysis's, so the arms take --legacy-analysis; the committed corpus this
+# script compares them with holds the joint analysis's output today, so its byte-identity and flip
+# sections no longer say what they said when the artifact was generated:
+#     python tools/run_bach_preset.py --legacy-analysis --preset <P> --output-dir <arms-root>/off/<p>
+#     MU_KEY_COLLECTION_PROBE=1 python tools/run_bach_preset.py --legacy-analysis --preset <P> --output-dir <arms-root>/cnt/<p>
 #     MU_KEY_COLLECTION_PROBE=1 MU_KEY_COLLECTION_SIGMASK_VARIANT=1 \
-#         python tools/run_bach_preset.py --preset <P> --output-dir <arms-root>/var/<p>
-#     python tools/a8_rebaseline_measure.py --out-dir <arms-root>/a8_var --corpus-root <arms-root>/var  > <logs>/a8.log
+#         python tools/run_bach_preset.py --legacy-analysis --preset <P> --output-dir <arms-root>/var/<p>
+#     python tools/a8_rebaseline_measure.py --expect-arm legacy --out-dir <arms-root>/a8_var --corpus-root <arms-root>/var  > <logs>/a8.log
 #     python tools/robust_stop_diff.py --candidate <arms-root>/a8_var                                   > <logs>/rsd.log
 # ─────────────────────────────────────────────────────────────────────────────────────────────
 set -u

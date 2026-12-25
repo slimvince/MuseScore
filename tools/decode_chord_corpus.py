@@ -60,7 +60,7 @@ def _to_unix_path(p):
 
 
 def _run_one(exe, xml_path, preset, extra_args=""):
-    """Run batch_analyze --decode-chords on one stem; return (rc, parsed_json_or_None, err).
+    """Run batch_analyze --legacy-analysis --decode-chords on one stem; return (rc, parsed_json_or_None, err).
 
     extra_args (Layer-4 sweep): an optional string of decode-only
     ChordSliceDecoderPreferences overrides (e.g. "--chord-context-slices 0"). Read only
@@ -70,17 +70,17 @@ def _run_one(exe, xml_path, preset, extra_args=""):
             bash = _find_git_bash()
             if bash:
                 cmd = (f'{_to_unix_path(exe)} "{_to_unix_path(xml_path)}" '
-                       f'--decode-chords --preset {preset} {extra_args}'.rstrip())
+                       f'--legacy-analysis --decode-chords --preset {preset} {extra_args}'.rstrip())
                 r = subprocess.run([str(bash), '-c', cmd],
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    timeout=300)
             else:
-                r = subprocess.run([str(exe), str(xml_path), '--decode-chords',
+                r = subprocess.run([str(exe), str(xml_path), '--legacy-analysis', '--decode-chords',
                                     '--preset', preset] + extra_args.split(),
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    timeout=300)
         else:
-            r = subprocess.run([str(exe), str(xml_path), '--decode-chords',
+            r = subprocess.run([str(exe), str(xml_path), '--legacy-analysis', '--decode-chords',
                                 '--preset', preset] + extra_args.split(),
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                timeout=300)

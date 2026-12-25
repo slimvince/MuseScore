@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """measure_fanout.py — Engage arc #8 read-only measurement.
 
-Runs batch_analyze --dump-fanout over the pinned Bach corpus (tools/corpus/*.xml)
+Runs batch_analyze --legacy-analysis --dump-fanout over the pinned Bach corpus (tools/corpus/*.xml)
 for each of the three presets and reports the TRUE untruncated above-threshold
 competition fan-out distribution — the ranked-set size Layer 5 will select over,
 BEFORE applyHarmonicFunction()'s cap-of-3.
@@ -51,7 +51,7 @@ def _collect_one(args_tuple):
     stem = xml_path.stem
     out_path = Path(scratch) / f"{preset}_{stem}.fanout.json"
     ok = rbp._run_batch_analyze(exe, xml_path, out_path, preset,
-                                diag_fh=None, extra_args="--dump-fanout")
+                                diag_fh=None, extra_args="--legacy-analysis --dump-fanout")
     if not ok or not out_path.exists():
         return (stem, None, "FAILED")
     try:

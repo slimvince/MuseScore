@@ -27,12 +27,16 @@
 
 // ── OI-168 / OI-170 measurement scaffolding — DEFAULT-OFF, read-only ───────────────────
 //
+// Every site counted or switched here is in the OLD analysis, which batch_analyze runs only with
+// --legacy-analysis (fix plan run 12); its default, the joint analysis, reaches none of them. Below,
+// "production", "live" and "committed" are said within the old analysis, and this file goes with it.
+//
 // Two switches, read once from the environment at static init and both default-OFF, so an
-// unset environment leaves the production path untouched:
+// unset environment leaves the old analysis's output untouched:
 //
 //   MU_KEY_COLLECTION_PROBE            counting on; batch_analyze writes <output>.probe.json on
-//                                      its standard single-score path only (--joint-inference
-//                                      and the five joint corpus drivers return before it)
+//                                      the single-score path of --legacy-analysis only (the joint
+//                                      analysis and the five joint corpus drivers return before it)
 //   MU_KEY_COLLECTION_SIGMASK_VARIANT  the A/B: the THREE remaining collection-membership sites
 //                                      (OI-170) test the key SIGNATURE's collection instead of
 //                                      the mode-tonic-anchored set
@@ -158,7 +162,7 @@ extern const bool countingEnabled;
 
 /// True when MU_KEY_COLLECTION_SIGMASK_VARIANT is set and non-empty. Read once at static init.
 /// The three OI-170 sites take the key signature's collection instead of the mode-transposed
-/// set when this is true. FALSE in production — the default path is unchanged.
+/// set when this is true. False unless set, and the old analysis's output is then unchanged.
 extern const bool signatureMaskVariant;
 
 /// The process-global counter block.

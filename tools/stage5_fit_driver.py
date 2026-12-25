@@ -14,6 +14,11 @@ non-increase on the ratified A-8 robust unit (CLAUDE.md gate block (A), which SU
 batch stop). The mapping ALSO tracks the batch diagnostic per case for context (the superseded
 batch stop is 54/24/54 at HEAD after the OI-142/OI-143 re-baseline; NOT the live gate).
 
+The analysis: every parameter here is the old analysis's, so every run of this driver, the baseline
+without an override too, is the old analysis (run_bach_preset.py --legacy-analysis), and the measurement
+refuses a corpus of the other one (a8_rebaseline_measure.py --expect-arm legacy). The driver goes when
+the old analysis is deleted.
+
 The driver REFUSES to propose/accept a vector touching a FROZEN row (P0 enforcement),
 except under --perturb-frozen (the Phase-1b read-only frozen-row rider), which is labeled
 as such in the ledger.
@@ -357,7 +362,7 @@ def write_override(perturb, preset, path, disable_rules=None):
 def regen(preset, override_win_path, scratch_root):
     out = scratch_root / preset.lower()
     cmd = [sys.executable, str(_ROOT / "tools" / "run_bach_preset.py"),
-           "--preset", preset,
+           "--preset", preset, "--legacy-analysis",
            "--corpus-dir", str(_ROOT / "tools" / "corpus"),
            "--output-dir", str(out)]
     if override_win_path:
@@ -371,7 +376,7 @@ def regen(preset, override_win_path, scratch_root):
 def measure(preset, scratch_root, a8_out, scores_file=None):
     cmd = [sys.executable, str(_ROOT / "tools" / "a8_rebaseline_measure.py"),
            "--out-dir", str(a8_out), "--corpus-root", str(scratch_root),
-           "--preset", preset.lower()]
+           "--preset", preset.lower(), "--expect-arm", "legacy"]
     if scores_file:
         cmd += ["--scores", str(scores_file)]
     r = run(cmd)
