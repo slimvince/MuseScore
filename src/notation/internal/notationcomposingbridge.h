@@ -150,7 +150,7 @@ void clearHarmonicDecodeCache();
 
 // ── Stage 3.1b bounded-window cache byte-identity A/B + instrumentation ───────
 //
-// NOT the production status-bar path (that is analyzeHarmonicContextAtTick above,
+// NOT a production path (that is analyzeHarmonicContextAtTick above,
 // which now memoizes its per-window section build). These exist for the byte-identity
 // A/B and the decode-cache tests.
 

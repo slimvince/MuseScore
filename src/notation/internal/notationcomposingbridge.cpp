@@ -823,7 +823,8 @@ NoteHarmonicContext analyzeHarmonicContextLocallyAtTick(
 
 namespace mu::notation {
 
-// Stage 3.1b — the production status-bar P3 path, UNCHANGED in behaviour from
+// Stage 3.1b — the P3 path of the context menu, "Tune as" and the harmony writes (the status bar takes it only with
+// the joint notation record off: harmonicAnnotation, below), UNCHANGED in behaviour from
 // pre-3.1b: an expanding ±measure window that converges to a stable reading. The
 // only change is that its single expensive step (buildWindowSection = Pass-0 +
 // analyzeSection over the window) is now MEMOIZED by the bounded-window cache

@@ -50,7 +50,7 @@ class Score;
 // cuts the same bars from the whole score's facts, because it also decodes the whole score as its reference; the
 // reading inside the selection and the stop tests are shared with it.
 //
-// The notation bridges do not use the loop yet; its caller so far is --span-study's "product" mode.
+// Its callers: the status bar's reading of a selected note (notationcomposingbridge.cpp) and --span-study's "product" mode.
 //
 // Spec: cowork_bounded_context_design.md §3 (items 5 to 10) and §4.
 

@@ -32,6 +32,7 @@
 //   3. note input: the same, several notes entered;
 //   4. text editing, and 5. moving a grip: the same;
 //   6. finished steps (an arrow key moving the note; undo): one reading each; a signal without a change: none;
+//      A change that signals while its command is still open, as the Properties panel's do, is read once when it closes;
 //   7. what the reading reads of the score: each growth step its own bars only (the passage guard, passageguard.h).
 
 #include <algorithm>
@@ -372,6 +373,23 @@ TEST_F(NotationStatusBarPassage, EachFinishedStepIsReadOnce)
     }
     expectNothingRead(from, "signals without a change");
     EXPECT_EQ(text(), shown);
+}
+
+// The Properties panel, the concert pitch switch and others send their notationChanged before they close the command.
+TEST_F(NotationStatusBarPassage, AChangeThatSignalsBeforeItEndsIsReadOnceAtItsEnd)
+{
+    Note* n = m_notes[1];
+    select(n);
+    EXPECT_NE(text().find("Chord:"), std::string::npos) << text();
+
+    Requests from;
+    m_notation->undoStack()->prepareChanges(muse::TranslatableString::untranslatable("test: a property"));
+    n->undoChangeProperty(Pid::VISIBLE, false);
+    signal();
+    expectNothingRead(from, "a command still open");
+    expectNoReadingShown("a command still open");
+    m_notation->undoStack()->commitChanges();
+    expectReadOnce(from, "the command closed");
 }
 
 // ── 7 ────────────────────────────────────────────────────────────────────────────────────────────────

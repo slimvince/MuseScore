@@ -50,7 +50,12 @@ NotationAccessibility::NotationAccessibility(const Notation* notation)
         updateAccessibilityInfo();
     });
 
-    // Note input starts and ends, and text editing ends, without a signal above that is sure to follow.
+    // Note input starts and ends, and text editing ends, without a signal above that is sure to follow; and some changes
+    // send theirs while their command is still open.
+    notation->undoStack()->stackChanged().onNotify(this, [this]() {
+        updateAccessibilityInfo();
+    });
+
     m_interaction->noteInput()->noteInputStarted().onReceive(this, [this](bool) {
         updateAccessibilityInfo();
     });
