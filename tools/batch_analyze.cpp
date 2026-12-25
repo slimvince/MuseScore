@@ -2050,6 +2050,7 @@ static void printHelp(const std::string& prog)
         << "Usage:\n"
         << "  " << prog << " <input.[xml|musicxml|mxl|mscz|mscx]> [output.json]"
         << " [--preset " << validPresetNames("|") << "]"
+        << " [--legacy-analysis]"
         << " [--dump-regions batch|notation|notation-premerge]"
                            " [--section-level]"
                            " [--validate-slices]"
@@ -2062,8 +2063,9 @@ static void printHelp(const std::string& prog)
                            " [--dump-modulation]"
                            " [--dump-tonicization]\n"
         << "\n"
-        << "  Loads a score, runs harmonic analysis (ChordAnalyzer + KeyModeAnalyzer)\n"
-        << "  and writes JSON to output.json, or to stdout if no output file given.\n"
+        << "  Loads a score, runs the joint analysis (the one MuseScore uses) and writes JSON\n"
+        << "  to output.json, or to stdout if no output file given. The old analysis\n"
+        << "  (ChordAnalyzer + KeyModeAnalyzer) runs only with --legacy-analysis.\n"
         << "\n"
         << "  --preset  Apply a named mode prior preset (default: Standard).\n"
         << "            Run the same corpus under different presets and diff the\n"
@@ -2071,6 +2073,20 @@ static void printHelp(const std::string& prog)
         << "            'Default' is not a tuning preset: it reproduces the live\n"
         << "            product's out-of-box config (app mode-prior settings defaults\n"
         << "            + untouched chord prefs) for measurement (Stage 2.4 V4).\n"
+        << "            The joint analysis reads no preset: its output carries the name only.\n"
+        << "  --legacy-analysis\n"
+        << "            Run the old analysis (the default until fix plan run 12) instead of the\n"
+        << "            joint one. Every option that only the old analysis reads is an error\n"
+        << "            without it: --dump-regions, --section-level, --diagnose-measures,\n"
+        << "            --dump-key-candidates, --dump-cadence-anchor, --dump-modulation,\n"
+        << "            --dump-joint-key, --joint-key-wiring, --dump-tonicization, --dump-l5,\n"
+        << "            --dump-region-keymargin, --dump-fanout, --decode-keymode, --decode-chords,\n"
+        << "            --reachback-ab, --dump-fullspine and its --fullspine-* options, --dump-l6,\n"
+        << "            --dump-progressions, --dump-joint-probe, --joint-probe-key-menu,\n"
+        << "            --param-override, --dump-param-defaults, --ignore-declared-mode and the\n"
+        << "            --chord-*, --seq-* and --key-* overrides. In the descriptions of those\n"
+        << "            options, 'the standard regions JSON' and 'production' mean the old\n"
+        << "            analysis. An error with --joint-inference or --span-study.\n"
         << "  --param-override <file>\n"
         << "            Stage-5 fitter (design D-6): override scoring-constant values by\n"
         << "            name from a line-based file ('name value' per line, '#' comments).\n"
@@ -2140,12 +2156,9 @@ static void printHelp(const std::string& prog)
         << "            check segment-exactly vs decode_parity_ref.json (the END-TO-END parity).\n"
         << "            Writes <artifact-dir>/joint_endtoend_parity.json. Default OFF.\n"
         << "  --joint-inference <artifact-dir>\n"
-        << "            (OI-178 ADOPTION, user-ratified 2026-07-26) Produce the standard\n"
-        << "            .ours.json for the input score from the joint estimator's decode\n"
-        << "            (tables + selected weights read from <artifact-dir>, e.g.\n"
-        << "            tools/joint_estimator) INSTEAD of the legacy analyzeScore pipeline.\n"
-        << "            INTENTIONAL behavior change; batch/corpus surface only (notation\n"
-        << "            stays legacy). Default OFF (default output byte-identical).\n"
+        << "            (OI-178 ADOPTION, user-ratified 2026-07-26) The joint analysis, which is\n"
+        << "            also what runs without this option: accepted, and it changes nothing. The\n"
+        << "            tables and weights are compiled in; <artifact-dir> is not read.\n"
         << "            Exit 0 on a non-empty analysis; 1 on an error (nothing written, or\n"
         << "            an output file that could not be written whole);\n"
         << "            3 on an EMPTY analysis (the fact adapter failed, the decode is not\n"
@@ -5225,18 +5238,17 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir, bool update
     return overallPass ? 0 : 1;
 }
 
-// ── --joint-inference: THE OI-178 ADOPTION WIRING (user-ratified 2026-07-26, option 1) ─────────────
-// The joint estimator is the PRODUCTION inference layer on the batch/corpus surface. When set, the
-// standard .ours.json for one score is produced by the joint module's decode (fact adapter -> §5
-// decoder at the all-326 tables + the direct-metric SELECTED weight vector), NOT by the legacy
+// ── THE DEFAULT OUTPUT: the OI-178 adoption wiring (user-ratified 2026-07-26, option 1) ─────────────
+// The joint estimator is the PRODUCTION inference layer on the batch/corpus surface. Unless
+// --legacy-analysis is given, the standard .ours.json for one score is produced by the joint module's
+// decode (fact adapter -> §5 decoder at the all-326 tables + the direct-metric SELECTED weight vector), NOT by the legacy
 // analyzeScore pipeline. Tables and weights are the COMPILED-IN EMBEDDED artifacts (ratified
 // Decision D1 — provenance-locked at build time, byte-identical to tools/joint_estimator/); the
 // <artifact-dir> is no longer read for fitted values. The render below is the C++ counterpart of probe_run.decode_to_regions
 // + adoption_measure.region_to_dict — the exact rendering the ratified adoption record (root 77.03,
 // RN 64.12, key-local 78.42) was measured through, so a8 over the regenerated corpus reproduces it.
 // STAGED SCOPE, AS THE OI-178 ADOPTION LEFT IT: that adoption put the joint estimator on the
-// batch/corpus surface only, and this flag touches only the batch/corpus output. THAT STAGING IS
-// CLOSED — the 2026-07-27 notation switch put the joint estimator on the in-app notation surface too
+// batch/corpus surface only, behind --joint-inference. THAT STAGING IS CLOSED — the 2026-07-27 notation switch put the joint estimator on the in-app notation surface too
 // (useJointNotationRecord defaults ON), so both production surfaces are the joint arm and the legacy
 // notation path is dormant, awaiting deletion at the OI-180 retirement map. (Until 2026-08-11 this
 // sentence read: "the in-app NOTATION layer stays on the legacy analysis (its tables-packaging +
@@ -5246,11 +5258,10 @@ static int runJointDecodeFromAdapter(const std::string& artifactDir, bool update
 // staging it describes is the adoption's own history — #12 — and corrected because a comment stating
 // what is not true at HEAD is what D-231's TRUE half forbids. Licensed by the user's Ruling 59 of
 // `cowork_rulings_2026_08_11_thirteenth_stop.md`; rowed at OPEN_ITEMS.md OI-368 and OI-303.)
-// What is NOT closed by any of the above is THIS FLAG'S OWN DEFAULT, which is the same distinction
-// the flag-parsing block draws: the flag is default-OFF, so batch_analyze's default output — and
-// every legacy unit test on it — is byte-identical, and a flag-less run still measures the legacy
-// pipeline. Inference is PRESET-INDEPENDENT (the ratified mode decision): the three preset dirs
-// converge at the inference fields by construction.
+// The tool's own default followed at fix plan run 12 (step 1 of the 12-step plan, 2026-12-25): a run without
+// a mode flag writes this output, --joint-inference <dir> is still accepted and changes nothing, and the
+// legacy pipeline runs only under --legacy-analysis, until it is deleted. Inference is PRESET-INDEPENDENT
+// (the ratified mode decision): the three preset dirs converge at the inference fields by construction.
 
 // The chord-symbol / Roman-numeral / grading-quality render primitives (jointPcKeyName,
 // jointOursQuality, jointChordSymbol, jointRenderRn) are single-sourced in the joint module
@@ -6864,6 +6875,26 @@ static std::string withDumpManifest(const std::string& report, const std::string
     return "{\n  \"dumpManifest\": " + manifest + ",\n" + report.substr(2);
 }
 
+// Whether only the old analysis (--legacy-analysis) reads this option: its regions, the dumps over them, the
+// dumps of the old layers, and the values it is configured with. --preset is read by both (the joint output
+// carries its name); --validate-slices, --dump-vl, --dump-manifest, --span-study and the five joint drivers
+// do not run it.
+static bool isLegacyOnlyOption(const QString& option)
+{
+    static const std::set<QString> kOptions {
+        "--dump-regions", "--section-level", "--diagnose-measures", "--dump-key-candidates",
+        "--dump-cadence-anchor", "--dump-modulation", "--dump-joint-key", "--joint-key-wiring",
+        "--dump-tonicization", "--dump-l5", "--dump-region-keymargin", "--dump-fanout",
+        "--decode-keymode", "--decode-chords", "--reachback-ab", "--dump-fullspine",
+        "--fullspine-no-override", "--fullspine-fire-trace", "--dump-l6", "--dump-progressions",
+        "--dump-joint-probe", "--joint-probe-key-menu", "--param-override", "--dump-param-defaults",
+        "--ignore-declared-mode",
+    };
+    // the layer-4 decoder's, the layer-3 decoder's and the key emission's sweep overrides
+    return kOptions.count(option) > 0 || option.startsWith("--chord-") || option.startsWith("--seq-")
+           || option.startsWith("--key-");
+}
+
 int main(int argc, char* argv[])
 {
     QCoreApplication::setOrganizationName("MuseScore");
@@ -6954,18 +6985,15 @@ int main(int argc, char* argv[])
     // (default OFF; production byte-identical — they return before any score/preset/analysis is touched).
     std::string jointAdapterFactsDir;
     std::string jointDecodeFromAdapterDir;
-    // --joint-inference <artifact-dir>: THE OI-178 ADOPTION WIRING (user-ratified 2026-07-26).
-    // Produces the standard .ours.json for the input score from the joint estimator's decode
-    // (tables + selected weights read from <artifact-dir>, e.g. tools/joint_estimator), instead of
-    // the legacy analyzeScore pipeline. Default OFF ⇒ the default batch output is byte-identical
-    // and every legacy unit test on it keeps passing. The OI-178 adoption's staged scope was the
-    // batch/corpus surface only; that staging is CLOSED — the 2026-07-27 notation switch put the
-    // joint estimator on the in-app notation surface too (useJointNotationRecord defaults ON), so
-    // both production surfaces are the joint arm and the legacy notation path is dormant, awaiting
-    // deletion at the OI-180 retirement map. What is NOT closed is this flag's own default: it is
-    // still OFF here, so a flag-less batch_analyze still runs the legacy pipeline (BUILD_AND_TEST.md
-    // says which invocations may omit it, and CLAUDE.md gate block (A) carries the staging history).
+    // --joint-inference <artifact-dir>: the joint analysis (THE OI-178 ADOPTION WIRING, user-ratified
+    // 2026-07-26). Since fix plan run 12 it is also what a run without the flag does, so the flag is only
+    // accepted; the argument is not read (the tables and weights are compiled in).
     std::string jointInferenceDir;
+    // --legacy-analysis: the old analysis (analyzeScore and the dumps over it), the default until fix plan
+    // run 12 and reachable only through this flag until it is deleted. legacyOnlyOption is the first option
+    // given that only the old analysis reads (isLegacyOnlyOption), refused below without the flag.
+    bool legacyAnalysis = false;
+    QString legacyOnlyOption;
     // --joint-posterior-slice <artifact-dir>: the Task-3 posterior-slice PARITY driver (default OFF).
     // Computes the §3.3 group (i) slice per segment and checks it bit-identically against the Python
     // reference posterior_slice_ref.json; returns before any score/preset/analysis (byte-identical).
@@ -6996,6 +7024,9 @@ int main(int argc, char* argv[])
 
     for (int i = 1; i < args.size(); ++i) {
         const QString a = args.at(i);
+        if (legacyOnlyOption.isEmpty() && isLegacyOnlyOption(a)) {
+            legacyOnlyOption = a;
+        }
         if (a == "--preset" || a == "-p") {
             if (i + 1 < args.size()) {
                 presetName = args.at(++i).toUtf8().toStdString();
@@ -7038,6 +7069,8 @@ int main(int argc, char* argv[])
                 std::cerr << "ERROR: --joint-inference requires an artifact-dir argument\n";
                 return 1;
             }
+        } else if (a == "--legacy-analysis") {
+            legacyAnalysis = true;
         } else if (a == "--joint-posterior-slice") {
             if (i + 1 < args.size()) {
                 jointPosteriorSliceDir = args.at(++i).toUtf8().toStdString();
@@ -7342,9 +7375,9 @@ int main(int argc, char* argv[])
     if (!spanStudyRequestPath.empty()) {
         const bool otherOutput = !jointDecodeCorpusDir.empty() || !jointPosteriorSliceDir.empty()
             || !jointSpellingParityDir.empty() || !jointAdapterFactsDir.empty()
-            || !jointDecodeFromAdapterDir.empty() || !jointInferenceDir.empty() || dumpParamDefaults
-            || dumpManifest || validateSlices || decodeKeyMode || decodeChords || reachBackAB || dumpVl
-            || dumpFullSpine || dumpRegionKeyMargin || dumpFanout || dumpJointProbe || dumpCadenceAnchor
+            || !jointDecodeFromAdapterDir.empty() || !jointInferenceDir.empty() || legacyAnalysis
+            || dumpParamDefaults || dumpManifest || validateSlices || decodeKeyMode || decodeChords
+            || reachBackAB || dumpVl || dumpFullSpine || dumpRegionKeyMargin || dumpFanout || dumpJointProbe || dumpCadenceAnchor
             || dumpModulation || dumpJointKey || dumpTonicization || dumpL5 || !dumpKeyTicks.empty()
             || !diagnoseMeasures.empty();
         if (otherOutput) {
@@ -7357,6 +7390,18 @@ int main(int argc, char* argv[])
                       << " <score> <out.jsonl> --span-study <request.json>\n";
             return 1;
         }
+    }
+
+    // The two analyses exclude each other, and an option only the old one reads would be dropped without a
+    // word on the joint one (or would run the old analysis without its flag): refused instead.
+    if (legacyAnalysis && !jointInferenceDir.empty()) {
+        std::cerr << "ERROR: --legacy-analysis and --joint-inference ask for two different analyses; give one\n";
+        return 1;
+    }
+    if (!legacyAnalysis && !legacyOnlyOption.isEmpty()) {
+        std::cerr << "ERROR: " << legacyOnlyOption.toUtf8().toStdString()
+                  << " belongs to the old analysis; give --legacy-analysis with it\n";
+        return 1;
     }
 
     // ── --joint-decode-corpus (OI-180 dual-path driver; default OFF) ────────
@@ -7784,14 +7829,11 @@ int main(int argc, char* argv[])
         return written ? 0 : 1;
     }
 
-    // ── --joint-inference: THE OI-178 ADOPTION WIRING (user-ratified 2026-07-26, option 1) ──
+    // ── The default output: the joint analysis (OI-178 adoption, user-ratified 2026-07-26, option 1) ──
     // The joint estimator IS the production inference layer on the batch/corpus surface. Produce
-    // this score's .ours.json from the joint decode and return — the legacy analyzeScore pipeline
-    // below is skipped for this output. Default OFF ⇒ the standard path is byte-identical.
-    if (!jointInferenceDir.empty()) {
-        // The <artifact-dir> argument stays on the CLI (the trigger; reserved for reference
-        // inputs the joint diagnostics read), but the PRODUCTION tables/weights are now the
-        // compiled-in embedded artifacts (Decision D1), so it is not forwarded here.
+    // this score's .ours.json from the joint decode and return; the old analyzeScore pipeline
+    // below runs only under --legacy-analysis.
+    if (!legacyAnalysis) {
         const std::string jiStem =
             QFileInfo(inputPath.toQString()).completeBaseName().toUtf8().toStdString();
         const std::string jiSource =

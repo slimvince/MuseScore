@@ -2,7 +2,8 @@
 """Behavior checks for batch_analyze's fix plan run 7 piece B1 (tools/batch_analyze.cpp).
 
 Each check builds a small MusicXML score in a temporary folder, runs batch_analyze on it
-and reads the JSON it writes. Nothing is written outside the temporary folder.
+and reads the JSON it writes. Nothing is written outside the temporary folder. Every run passes
+--legacy-analysis: the checks are of the old analysis's output and dumps.
 
 1. Staff eligibility (F-7.2-12, F-7.3-1): the tool reads the analysis' own predicate
    (engravingbridge::staffIsEligible), so a part whose name merely contains "chord"
@@ -76,7 +77,8 @@ def score_xml(parts) -> str:
 
 def run_batch_analyze(batch_analyze: Path, score: Path, output: Path, *flags: str) -> dict:
     completed = subprocess.run(
-        [str(batch_analyze), str(score), str(output), "--preset", "Standard", *flags],
+        [str(batch_analyze), str(score), str(output), "--preset", "Standard",
+         "--legacy-analysis", *flags],
         check=False, capture_output=True, text=True,
     )
     if completed.returncode != 0:

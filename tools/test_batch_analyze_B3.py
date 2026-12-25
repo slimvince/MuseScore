@@ -112,9 +112,10 @@ def check_unwritable_output(batch_analyze: Path, work: Path) -> None:
     if missing_dir.exists():
         raise AssertionError(f"{missing_dir} exists; the check needs a folder that does not")
     problems = []
-    for flag in ("--decode-keymode", "--validate-slices"):
+    # --decode-keymode belongs to the old analysis, so it needs --legacy-analysis.
+    for flag, more in (("--decode-keymode", ["--legacy-analysis"]), ("--validate-slices", [])):
         out = missing_dir / f"b3{flag.replace('-', '_')}.json"
-        done = run_batch(batch_analyze, [str(score), str(out), flag], work)
+        done = run_batch(batch_analyze, [str(score), str(out), flag] + more, work)
         expected = "ERROR: cannot write output file: "
         errors = [ln for ln in done.stderr.splitlines() if ln.startswith(expected)]
         if done.returncode != 1:

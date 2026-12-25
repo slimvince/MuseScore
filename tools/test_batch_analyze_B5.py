@@ -3,6 +3,7 @@
 
 Same arguments as test_batch_analyze_regressions.py (--batch-analyze, --repo-root). Every output is
 written into a temporary folder; the repository is only read (a Bach chorale from tools/corpus/).
+The dumps are the old analysis's, so every run but the --joint-inference one passes --legacy-analysis.
 
 1. --dump-param-defaults (audit H-7.15-5): the dump lists every registered global and every
    ChordAnalyzerPreferences field the override grammar names, as delivered; writing each of them
@@ -74,7 +75,7 @@ def without(data: dict, keys) -> dict:
 
 
 def param_dump(batch_analyze: Path, out: Path, override: Path | None = None) -> dict:
-    args = ["--dump-param-defaults", out, "--preset", PRESET]
+    args = ["--dump-param-defaults", out, "--preset", PRESET, "--legacy-analysis"]
     if override is not None:
         args += ["--param-override", override]
     run(batch_analyze, args)
@@ -91,7 +92,7 @@ _FULLSPINE_DUMPS: dict = {}
 
 
 def fullspine(batch_analyze: Path, score: Path, out: Path, *flags) -> dict:
-    args = [score, out, "--preset", PRESET, "--dump-fullspine", *flags]
+    args = [score, out, "--preset", PRESET, "--legacy-analysis", "--dump-fullspine", *flags]
     reusable = all(isinstance(f, str) for f in flags)
     key = (str(batch_analyze), *(str(a) for i, a in enumerate(args) if i != 1))
     if reusable and key in _FULLSPINE_DUMPS:
@@ -256,7 +257,7 @@ def check_modulation_override_decision(batch_analyze: Path, tmp: Path, score: Pa
 def check_dump_manifest(batch_analyze: Path, tmp: Path, score: Path) -> None:
     """H-7.18-9, H-7.7-17: the manifest stamps how the dump was made, and adds nothing else."""
     out = tmp / "mf_fullspine.json"
-    flags = ["--dump-fullspine", "--dump-manifest", "--fullspine-no-override"]
+    flags = ["--legacy-analysis", "--dump-fullspine", "--dump-manifest", "--fullspine-no-override"]
     run(batch_analyze, [score, out, "--preset", PRESET, *flags])
     stamped = load(out)
     if next(iter(stamped)) != "dumpManifest":
@@ -276,13 +277,15 @@ def check_dump_manifest(batch_analyze: Path, tmp: Path, score: Path) -> None:
         raise AssertionError("--dump-manifest must add only the dumpManifest object")
 
     live = tmp / "mf_live.json"
-    run(batch_analyze, [score, live, "--preset", PRESET, "--dump-fullspine", "--dump-manifest"])
+    run(batch_analyze, [score, live, "--preset", PRESET, "--legacy-analysis", "--dump-fullspine",
+                        "--dump-manifest"])
     if load(live)["dumpManifest"].get("fineGrainOverride") != "live":
         raise AssertionError("a fullspine dump without --fullspine-no-override must stamp 'live'")
 
     km_plain, km_stamped = tmp / "mf_km_plain.json", tmp / "mf_km_stamped.json"
-    run(batch_analyze, [score, km_plain, "--preset", PRESET, "--dump-region-keymargin"])
-    run(batch_analyze, [score, km_stamped, "--preset", PRESET, "--dump-region-keymargin", "--dump-manifest"])
+    run(batch_analyze, [score, km_plain, "--preset", PRESET, "--legacy-analysis", "--dump-region-keymargin"])
+    run(batch_analyze, [score, km_stamped, "--preset", PRESET, "--legacy-analysis", "--dump-region-keymargin",
+                        "--dump-manifest"])
     km = load(km_stamped)
     if (km["dumpManifest"].get("analysisPath"), km["dumpManifest"].get("fineGrainOverride")) \
             != ("region-keymargin", None):
@@ -294,7 +297,7 @@ def check_dump_manifest(batch_analyze: Path, tmp: Path, score: Path) -> None:
     override.write_text("fineGrainOverrideBaseBar 2.5\n", encoding="utf-8")
     params = tmp / "mf_params.json"
     run(batch_analyze, ["--dump-param-defaults", params, "--preset", PRESET, "--param-override", override,
-                        "--dump-manifest"])
+                        "--dump-manifest", "--legacy-analysis"])
     pm = load(params)["dumpManifest"]
     if pm.get("paramOverrideSha256") != hashlib.sha256(override.read_bytes()).hexdigest() \
             or pm.get("paramOverride") != str(override):
@@ -302,9 +305,11 @@ def check_dump_manifest(batch_analyze: Path, tmp: Path, score: Path) -> None:
 
     # Refused where the flag would be dropped unseen.
     for label, args in (
-            ("--dump-manifest on the standard output", [score, tmp / "x1.json", "--dump-manifest"]),
-            ("--fullspine-fire-trace without --dump-fullspine", [score, tmp / "x2.json", "--fullspine-fire-trace"]),
-            ("--dump-param-defaults with --dump-fullspine", ["--dump-param-defaults", "--dump-fullspine"])):
+            ("--dump-manifest on the standard output", [score, tmp / "x1.json", "--dump-manifest", "--legacy-analysis"]),
+            ("--fullspine-fire-trace without --dump-fullspine",
+             [score, tmp / "x2.json", "--fullspine-fire-trace", "--legacy-analysis"]),
+            ("--dump-param-defaults with --dump-fullspine",
+             ["--dump-param-defaults", "--dump-fullspine", "--legacy-analysis"])):
         completed = run(batch_analyze, args, ok_codes=(0, 1))
         if completed.returncode != 1:
             raise AssertionError(f"{label}: exit {completed.returncode}, expected 1")
@@ -313,8 +318,9 @@ def check_dump_manifest(batch_analyze: Path, tmp: Path, score: Path) -> None:
 def check_joint_key_menu(batch_analyze: Path, tmp: Path, score: Path) -> None:
     """H-7.8-20: the joint arm's key menu beside the legacy probe, from the joint arm's own decode."""
     plain, menu_out, joint_out = tmp / "jk_plain.json", tmp / "jk_menu.json", tmp / "jk_joint.json"
-    run(batch_analyze, [score, plain, "--preset", PRESET, "--dump-joint-probe"])
-    run(batch_analyze, [score, menu_out, "--preset", PRESET, "--dump-joint-probe", "--joint-probe-key-menu"])
+    run(batch_analyze, [score, plain, "--preset", PRESET, "--legacy-analysis", "--dump-joint-probe"])
+    run(batch_analyze, [score, menu_out, "--preset", PRESET, "--legacy-analysis", "--dump-joint-probe",
+                        "--joint-probe-key-menu"])
     # The <artifact-dir> argument triggers the joint arm; its fitted values are compiled in.
     run(batch_analyze, [score, joint_out, "--preset", PRESET, "--joint-inference",
                         score.parent.parent / "joint_estimator"])
@@ -336,7 +342,8 @@ def check_joint_key_menu(batch_analyze: Path, tmp: Path, score: Path) -> None:
                 or keys[committed] != s["key"]:
             raise AssertionError(f"segment {k}: key axis {keys!r} / {len(scores)} scores / committed "
                                  f"{committed} does not hold the committed key {s['key']!r}")
-    completed = run(batch_analyze, [score, tmp / "x3.json", "--joint-probe-key-menu"], ok_codes=(0, 1))
+    completed = run(batch_analyze, [score, tmp / "x3.json", "--joint-probe-key-menu", "--legacy-analysis"],
+                    ok_codes=(0, 1))
     if completed.returncode != 1:
         raise AssertionError(f"--joint-probe-key-menu without --dump-joint-probe: exit "
                              f"{completed.returncode}, expected 1")

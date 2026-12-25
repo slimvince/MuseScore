@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks of batch_analyze's diagnostic flags changed by run 8's piece B (run 7's B2-2, re-made).
 
+Every run passes --legacy-analysis, which these two diagnostics accept and do not need.
 Same arguments as test_batch_analyze_regressions.py (--batch-analyze, --repo-root), and an
 optional --work-dir (an existing folder for the generated score and the outputs; default: a
 new temporary folder).
@@ -146,7 +147,7 @@ def three_part_score() -> str:
 def run_flag(batch_analyze: Path, input_path: Path, output_path: Path, flag: str,
              ok_codes: tuple = (0,)) -> dict:
     completed = subprocess.run(
-        [str(batch_analyze), str(input_path), str(output_path), flag],
+        [str(batch_analyze), str(input_path), str(output_path), "--legacy-analysis", flag],
         check=False,
         capture_output=True,
         text=True,
