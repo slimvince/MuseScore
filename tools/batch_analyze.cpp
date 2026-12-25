@@ -6357,11 +6357,13 @@ int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score,
         spanStudyWrite(out, spanStudyGuardLine(score, "tool", guard->take(), 0, 0));
     }
     // "reuseAnalyses": the analyses made so far (without their slices, which no line writes), by the ticks of their
-    // events and the score's ends they reach: past a silence the same events can reach an end or not, and decode apart
-    std::map<std::tuple<int, int, bool, bool>, ssj::NotationRecordResult> analyses;
+    // events, the score's ends they reach and whether the span starts in the first measure, where the opening
+    // signature's prior applies: past a silence the same events can differ in these, and decode apart
+    std::map<std::tuple<int, int, bool, bool, bool>, ssj::NotationRecordResult> analyses;
     const ssj::SpanAnalysis reusing = [&](const ssj::AdapterFacts& facts) {
         const std::vector<ssj::EventRec>& events = facts.piece.events;   // never empty: the loop's spans hold events
-        const auto key = std::make_tuple(events.front().start, events.back().end, facts.reachesStart, facts.reachesEnd);
+        const auto key = std::make_tuple(events.front().start, events.back().end, facts.reachesStart, facts.reachesEnd,
+                                         facts.startsInFirstMeasure);
         auto it = analyses.find(key);
         if (it == analyses.end()) {
             ssj::NotationRecordResult r = ssj::produceSpanRecord(facts);

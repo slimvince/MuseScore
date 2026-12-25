@@ -3,8 +3,8 @@
 
     python tools/test_batch_analyze_span_product.py --batch-analyze <exe> --repo-root .
 
-Exit 0 on pass. Every case is a real batch_analyze run on tools/corpus/bwv227.7.xml, writing only into a
-temporary folder:
+Exit 0 on pass. Every case is a real batch_analyze run, writing only into a temporary folder, on
+tools/corpus/bwv227.7.xml or (case 8) on a score the test writes there:
 
 1. Refusals: "construction": "subpiece" (the whole score's facts, cut), a setting that is not one of its
    alternatives, no settings, and a selection that is neither measures nor ticks each exit 1 and write nothing.
@@ -22,6 +22,8 @@ temporary folder:
    selection no place reads a measure outside the last step's span and one more on each side.
 7. The step of any size: "stepBars": 3 adds three bars on each side a step; "stepSoundingSetChanges": n adds n of the
    whole score's event edges on each side, inside bars too, under the same passage guard.
+8. "reuseAnalyses": true past a silence in the first bar: a selection that starts there and one that starts at bar 2
+   hold the same events, but only the first has the opening signature's prior, so neither gets the other's analysis.
 
 (The endings under the empty-step rules and the limits: src/composing/tests/joint_boundedspan_tests.cpp; the guard
 on the producer's entries: src/composing/tests/joint_passage_guard_tests.cpp.)
@@ -126,6 +128,39 @@ def check_reuse(exe: Path, score: Path, tmp: Path) -> None:
             raise AssertionError(f"product: ending {r['ending']!r} with cutOff {r['cutOff']!r}")
 
 
+def first_bar_silence_score() -> str:
+    """Three bars of 4/4 under a C minor signature: a quarter note and rests, then C major and G major chords."""
+    def notes(names: str, quarters: int) -> str:
+        return "".join(f"<note>{'<chord/>' if i else ''}<pitch><step>{n[0]}</step><octave>{n[1]}</octave></pitch>"
+                       f"<duration>{quarters}</duration><voice>1</voice></note>" for i, n in enumerate(names.split()))
+    tonic, dominant = notes("C4 E4 G4", 2), notes("G4 B4 D5", 2)
+    rests = "<note><rest/><duration>3</duration><voice>1</voice></note>"
+    attributes = ("<attributes><divisions>1</divisions><key><fifths>-3</fifths><mode>minor</mode></key><time><beats>4</beats>"
+                  "<beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>")
+    bars = [attributes + notes("C4", 1) + rests, tonic + dominant, tonic + tonic]
+    return ("<?xml version='1.0' encoding='UTF-8'?><score-partwise version='3.1'><part-list><score-part id='P1'><part-name>P"
+            "</part-name></score-part></part-list><part id='P1'>"
+            + "".join(f"<measure number='{i}'>{bar}</measure>" for i, bar in enumerate(bars, 1)) + "</part></score-partwise>")
+
+
+def check_reuse_past_a_first_bar_silence(exe: Path, tmp: Path) -> None:
+    score = tmp / "first_bar_silence.musicxml"
+    score.write_text(first_bar_silence_score(), encoding="utf-8")
+    bar2, bar3 = 4 * BEAT, 8 * BEAT
+    # the first selection starts in the silence of bar 1, the second at bar 2; both hold bar 2's events alone
+    request = {**product_request([changes("A", 1)]), "selections": [{"startTick": 2 * BEAT, "endTick": bar3},
+                                                                    {"startTick": bar2, "endTick": bar3}]}
+    fresh, reused = (span_study(exe, score, tmp, f"silence_{name}", {**request, "reuseAnalyses": reuse})
+                     for name, reuse in (("fresh", False), ("reused", True)))
+    first, second = (ln["steps"][0] for ln in fresh if ln["type"] == "selection")
+    if any((s["spanStartTick"], s["spanEndTick"]) != (bar2, bar3) for s in (first, second)):
+        raise AssertionError("first-bar silence: the two selections do not hold the same events")
+    if first["reading"] == second["reading"]:
+        raise AssertionError("first-bar silence: the opening signature's prior changes no reading, so the case shows nothing")
+    if strip_ms(fresh[1:]) != strip_ms(reused[1:]):
+        raise AssertionError("first-bar silence: a selection got the analysis of the other")
+
+
 def check_ticks(exe: Path, score: Path, tmp: Path) -> None:
     table = next(ln for ln in span_study(exe, score, tmp, "table", {"mode": "measures"}) if ln["type"] == "measures")
     starts = {row[0]: row[3] for row in table["rows"]}
@@ -213,6 +248,7 @@ def main() -> int:
         check_refusals(exe, score, tmp)
         check_against_growth(exe, score, tmp)
         check_reuse(exe, score, tmp)
+        check_reuse_past_a_first_bar_silence(exe, tmp)
         check_ticks(exe, score, tmp)
         check_guard(exe, score, tmp)
         check_step_sizes(exe, score, tmp)
