@@ -1,0 +1,21 @@
+default_arm exit:0
+regressions exit:0
+B1 exit:0
+B2_2 exit:0
+B3 exit:0
+B5 exit:0
+joint_empty_analysis exit:0
+reference_writers exit:0
+span_product exit:0
+span_study exit:0
+joint_flag exit:0
+joint_default exit:0
+legacy exit:0
+joint_flag vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\F\start\joint: 20 of 20 equal; differing []
+joint_default vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\F\start\joint: 20 of 20 equal; differing []
+legacy vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\F\start_legacy: 20 of 20 equal; differing []
+joint_default vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\T\t1\joint_flag: 20 of 20 equal; differing []
+manifest keys differing: ['joint_inference_dir']
+dump exit:0
+dump vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\F\legacy_dump_base1: 20 of 20 equal; differing []
+PROVE_DONE

@@ -1,0 +1,43 @@
+bwv164.6 exits 0 0 lines 7 EQUAL
+bwv256 exits 0 0 lines 7 EQUAL
+bwv39.7 exits 0 0 lines 7 EQUAL
+default_arm exit:0
+regressions exit:0
+B1 exit:0
+B2_2 exit:0
+B3 exit:0
+B5 exit:0
+joint_empty_analysis exit:0
+reference_writers exit:0
+span_product exit:0
+span_study exit:0
+joint_flag exit:0
+joint_default exit:0
+legacy exit:0
+joint_flag vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\F\start\joint: 20 of 20 equal; differing []
+joint_default vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\F\start\joint: 20 of 20 equal; differing []
+legacy vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\F\start_legacy: 20 of 20 equal; differing []
+joint_default vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\T\t2\joint_flag: 20 of 20 equal; differing []
+manifest keys differing: ['joint_inference_dir']
+dump exit:0
+dump vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\F\legacy_dump_base1: 20 of 20 equal; differing []
+PROVE_DONE
+joint_default vs C:\Users\vince\AppData\Local\Temp\claude\s\470883766499\scratchpad\T\t1\joint_default: 20 of 20 equal; differing []
+manifest keys differing: []
+composing_tests exit:0
+[  PASSED  ] 1230 tests.
+notation_tests exit:1
+[  FAILED  ] Notation_ImplodeTests.PopulateChordTrackHandlesTupletedDvorakOp08n06
+[  FAILED  ] Notation_ImplodeTests.PopulateChordTrackKeepsRomanAtLowConfidenceButSuppressesKeyAnnotationsOnDvorakOp08n06
+[  FAILED  ] Notation_ImplodeTests.HarmonicAnnotationKeepsRomanAtAmbiguousChordNoteContext
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dUserReportedChordTrackAudit
+[  FAILED  ] Notation_ImplodeTests.PopulateChordTrackCadenceMarkersGatedByPreference
+19 FAILED TESTS
+pipeline_snapshot_tests exit:1
+[  FAILED  ] Corpus/PipelineSnapshotTests.MatchesGoldenSnapshot/chopin_bi105_op30_1, where GetParam() = 24-byte object <C0-BE 30-B1 F6-7F 00-00 D8-BE 30-B1 F6-7F 00-00 20-BF 30-B1 F6-7F 00-00>
+[  FAILED  ] Corpus/PipelineSnapshotTests.MatchesGoldenSnapshot/chopin_bi105_op30_2, where GetParam() = 24-byte object <A8-BF 30-B1 F6-7F 00-00 C0-BF 30-B1 F6-7F 00-00 00-C0 30-B1 F6-7F 00-00>
+[  FAILED  ] Corpus/PipelineSnapshotTests.MatchesGoldenSnapshot/corelli_op01n08a, where GetParam() = 24-byte object <A8-C0 30-B1 F6-7F 00-00 C0-C0 30-B1 F6-7F 00-00 F0-C0 30-B1 F6-7F 00-00>
+[  FAILED  ] Corpus/PipelineSnapshotTests.MatchesGoldenSnapshot/schumann_kinderszenen_n01, where GetParam() = 24-byte object <80-C1 30-B1 F6-7F 00-00 A0-C1 30-B1 F6-7F 00-00 E0-C1 30-B1 F6-7F 00-00>
+[  FAILED  ] Corpus/PipelineSnapshotTests.MatchesGoldenSnapshot/bach_chorale_137, where GetParam() = 24-byte object <A8-C2 30-B1 F6-7F 00-00 C0-C2 30-B1 F6-7F 00-00 10-C3 30-B1 F6-7F 00-00>
+13 FAILED TESTS
+AFTER_DONE

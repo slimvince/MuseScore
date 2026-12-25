@@ -1,0 +1,61 @@
+build (run 12, T): batch_analyze runs the joint analysis by default; the old one only with --legacy-analysis
+apply:0
+build exit:0
+[29/31] Building CXX object tools\CMakeFiles\batch_analyze.dir\batch_analyze.cpp.obj
+[30/31] Linking CXX executable batch_analyze.exe
+[31/31] Linking CXX executable notation_tests.exe
+BUILD_EXIT 0 
+
+Fri Dec 25 16:10:35 WEST 2026
+suite exit:0
+Fri Dec 25 16:15:26 WEST 2026
+unittest_dcml_parser: exit 0 0.2s
+pipeline_snapshot_shard5: exit 0 84.8s
+unittest_tools_tests: exit 0 21.2s
+test_batch_analyze_reference_writers: exit 0 42.3s
+pipeline_snapshot_shard7: exit 0 88.0s
+test_batch_analyze_B5: exit 0 75.1s
+test_batch_analyze_span_study: exit 0 82.9s
+test_batch_analyze_span_product: exit 0 198.5s
+- composing: ran 1230 (unique names 1230), passed 1230, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 14 (unique names 14), passed 13, skipped 1, failed 0, disabled per process summed 8
+- notation: ran 77 (unique names 77), passed 73, skipped 4, failed 0, disabled per process summed 3
+TOTAL 290.6 FAILED: []
+a8 exit:0
+diff exit:0
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/G0/a8_start
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/T-2/a8
+files: 16 vs 16; only A 0; only B 0; differing 0; identical 16
+RESULT: IDENTICAL
+T-2 joint: rc 0 wall 506.0s; moved 1
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/T-2/joint
+committed mode: False
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+Fri Dec 25 16:23:53 WEST 2026
+T-2 legacy: rc 0 wall 569.7s; moved 1
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/F/start_legacy
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/T-2/legacy
+committed mode: False
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+Fri Dec 25 16:33:23 WEST 2026
+dump exit:0
+
+
+Files compared: 20 (A 20, B 20); files differing: 0; differences listed: 0.
+VERDICT: IDENTICAL
+Fri Dec 25 16:33:56 WEST 2026
+PROOF_DONE
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/T-2/joint
+committed mode: True
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+ALL_DONE
+
+[exited with code 0]

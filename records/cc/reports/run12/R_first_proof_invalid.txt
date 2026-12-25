@@ -1,0 +1,55 @@
+build (run 12, T): batch_analyze writes its joint output from the notation record
+apply:0
+build exit:0
+[4/35] Building CXX object src\composing\analysis\CMakeFiles\composing_analysis.dir\Unity\unity_2_cxx.cxx.obj
+[5/35] Building CXX object src\composing\analysis\CMakeFiles\composing_analysis.dir\Unity\unity_3_cxx.cxx.obj
+ninja: build stopped: subcommand failed.
+BUILD_EXIT 1 
+
+Fri Dec 25 16:34:47 WEST 2026
+suite exit:0
+Fri Dec 25 16:39:47 WEST 2026
+unittest_dcml_parser: exit 0 0.3s
+unittest_tools_tests: exit 0 24.8s
+pipeline_snapshot_shard5: exit 0 91.0s
+test_batch_analyze_reference_writers: exit 0 48.2s
+pipeline_snapshot_shard7: exit 0 94.5s
+test_batch_analyze_B5: exit 0 81.2s
+test_batch_analyze_span_study: exit 0 89.9s
+test_batch_analyze_span_product: exit 0 208.4s
+- composing: ran 1230 (unique names 1230), passed 1230, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 14 (unique names 14), passed 13, skipped 1, failed 0, disabled per process summed 8
+- notation: ran 77 (unique names 77), passed 73, skipped 4, failed 0, disabled per process summed 3
+TOTAL 299.7 FAILED: []
+a8 exit:0
+diff exit:0
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/G0/a8_start
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/R-1/a8
+files: 16 vs 16; only A 0; only B 0; differing 0; identical 16
+RESULT: IDENTICAL
+R-1 joint: rc 0 wall 524.7s; moved 1
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/R-1/joint
+committed mode: False
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+Fri Dec 25 16:48:32 WEST 2026
+R-1 legacy: rc 0 wall 552.9s; moved 1
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/F/start_legacy
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/R-1/legacy
+committed mode: False
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+Fri Dec 25 16:57:46 WEST 2026
+dump exit:0
+
+
+Files compared: 20 (A 20, B 20); files differing: 0; differences listed: 0.
+VERDICT: IDENTICAL
+Fri Dec 25 16:58:19 WEST 2026
+PROOF_DONE
+ALL_DONE
+
+[exited with code 0]

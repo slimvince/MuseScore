@@ -1,0 +1,29 @@
+pipeline_snapshot_shard3: exit 0 25.8s
+composing_shard3: exit 0 32.3s
+composing_shard2: exit 0 34.9s
+pipeline_snapshot_shard2: exit 0 35.0s
+composing_shard1: exit 0 37.3s
+pipeline_snapshot_shard1: exit 0 46.6s
+pipeline_snapshot_shard4: exit 0 20.9s
+composing_shard0: exit 0 48.9s
+test_batch_analyze_B2_2: exit 0 13.8s
+test_batch_analyze_B3: exit 0 12.5s
+test_batch_analyze_B1: exit 0 22.0s
+test_batch_analyze_joint_empty_analysis: exit 0 13.0s
+test_batch_analyze_default_arm: exit 0 25.2s
+pipeline_snapshot_shard6: exit 0 57.3s
+test_batch_analyze_regressions: exit 0 11.2s
+notation_tests: exit 0 63.3s
+pipeline_snapshot_shard0: exit 0 109.5s
+unittest_dcml_parser: exit 0 0.2s
+pipeline_snapshot_shard5: exit 0 89.6s
+unittest_tools_tests: exit 0 22.6s
+pipeline_snapshot_shard7: exit 0 91.3s
+test_batch_analyze_reference_writers: exit 0 46.7s
+test_batch_analyze_B5: exit 0 80.9s
+test_batch_analyze_span_study: exit 0 85.6s
+test_batch_analyze_span_product: exit 0 203.6s
+- composing: ran 1240 (unique names 1240), passed 1240, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 14 (unique names 14), passed 13, skipped 1, failed 0, disabled per process summed 8
+- notation: ran 77 (unique names 77), passed 73, skipped 4, failed 0, disabled per process summed 3
+TOTAL 295.8 FAILED: []

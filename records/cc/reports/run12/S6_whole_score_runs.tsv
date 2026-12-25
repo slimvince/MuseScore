@@ -1,0 +1,193 @@
+group	kind	what	scores	wall_s	note
+act 2	corpus pass	legacy baseline	352	1071.2	one line per pass
+act 2	corpus pass	joint baseline	352	1543.2	one line per pass
+act 4, W-1	corpus pass	W-1 joint	352	610.0	one line per pass
+act 4, W-1	corpus pass	W-1 legacy	352	499.1	one line per pass
+act 4, T-1	corpus pass	T-1 joint	352	526.5	one line per pass
+act 4, T-1	corpus pass	T-1 legacy	352	473.1	one line per pass
+act 4, T-1	corpus pass	T-1 joint, no flag	352	528.6	one line per pass
+act 4, T-2	corpus pass	T-2 joint	352	506.0	one line per pass
+act 4, T-2	corpus pass	T-2 legacy	352	569.7	one line per pass
+act 4, R-1_invalid_build_failed	corpus pass	R-1 joint	352	524.7	one line per pass
+act 4, R-1_invalid_build_failed	corpus pass	R-1 legacy	352	552.9	one line per pass
+act 4, R-1	corpus pass	R-1 joint	352	528.1	one line per pass
+act 4, R-1	corpus pass	R-1 legacy	352	598.6	one line per pass
+act 2	old analysis's dump	dump 1	20	60	the 20 chorales, 4 processes
+act 2	old analysis's dump	dump 2	20	57	the 20 chorales, 4 processes
+act 4, W-1	old analysis's dump	dump	20	32.3	the 20 chorales
+act 4, T-1	old analysis's dump	dump	20	30.8	the 20 chorales
+act 4, T-2	old analysis's dump	dump	20	32.1	the 20 chorales
+act 4, R-1_invalid_build_failed	old analysis's dump	dump	20	32.3	the 20 chorales
+act 4, R-1	old analysis's dump	dump	20	32.6	the 20 chorales
+W	chord-track driver, whole and 4-bar requests	code before	38	946	W's report; one process, shared computer
+W	chord-track driver, whole and 4-bar requests	code after	38	869	W's report; one process, shared computer
+W	joint output, neutrality	W-1 and W-1+W-2	40	not logged	the 20 chorales twice
+T	joint and old outputs and dumps, neutrality	T-1 and T-2	160	not logged	the 20 chorales, 4 comparisons for each patch
+R	marks of the whole score, old and new reader, no decode	scores not laid out	43	149.7	R's report
+R	marks of the whole score, old and new reader, no decode	scores laid out	43	207.1	R's report
+R	marks of the whole score, old and new reader, no decode	an earlier run	43	146.1	R's report
+D	whole-score record, chorales	assembly_pass	352	about 3300	D's report; one process, under load
+D	whole-score record, large scores	bach_brandenburg3_bwv1048	1	226	exit 0, under load
+D	whole-score record, large scores	bach_brandenburg3_short	1	210	exit 0, under load
+D	whole-score record, large scores	bach_brandenburg4_mvt3	1	118	exit 0, under load
+D	whole-score record, large scores	bach_mass_bwv232_part1	1	1142	exit 0, under load
+D	whole-score record, large scores	bach_art_of_fugue	1	1619	exit 0, under load
+D	whole-score record, large scores	beethoven_sym7_i	1	24	exit 0, under load
+D	whole-score record, large scores	beethoven_sym9	1	42	exit 0, under load
+D	whole-score record, large scores	butterworth_green_willow	1	16	exit 0, under load
+D	whole-score record, large scores	dvorak_cello_concerto_mvt3	1	4	exit 0, under load
+D	whole-score record, large scores	dvorak_cello_concerto_mvt1	1	56	exit 0, under load
+D	whole-score record, large scores	dvorak_cello_concerto_mvt2	1	52	exit 0, under load
+D	whole-score record, large scores	dvorak_sym9_i	1	88	exit 0, under load
+D	whole-score record, large scores	faure_piano_quintet2	1	508	exit 0, under load
+D	whole-score record, large scores	haydn_sym8_le_soir	1	100	exit 0, under load
+D	whole-score record, large scores	haydn_sym6	1	16	exit 0, under load
+D	whole-score record, large scores	holst_mercury	1	14	exit 0, under load
+D	whole-score record, large scores	holst_planets	1	36	exit 0, under load
+D	whole-score record, large scores	mozart_jupiter_k551	1	422	exit 0, under load
+D	whole-score record, large scores	mozart_jupiter	1	472	exit 0, under load
+D	whole-score record, large scores	schubert_d810_death_maiden	1	48	exit 0, under load
+D	whole-score record, large scores	beethoven_sym9_openscore	1	58	exit 0, under load
+D	whole-score record, large scores	tchaikovsky_1812	1	32	exit 0, under load
+D	whole-score record, large scores	gluck_iphigenie	1	2001	exit 0, under load
+D	hidden-part trial	3 with the switch on, 3 off	6	not logged	several requests in each
+D	selection counts	the fixture and chorale 001	2	not logged	
+D	trial of the timing script	timing_smoke	1	not logged	under load, not a timing
+D's timing	whole-score record	bach_bwv806_gigue 1	1	17.49	
+D's timing	whole-score record	bach_bwv806_gigue 2	1	17.50	
+D's timing	whole-score record	bach_bwv806_gigue 3	1	17.56	
+D's timing	first click, old analysis (its window)	bach_bwv806_gigue 1	1	0.37	
+D's timing	first click, old analysis (its window)	bach_bwv806_gigue 2	1	0.36	
+D's timing	first click, old analysis (its window)	bach_bwv806_gigue 3	1	0.36	
+D's timing	first click, present analysis	bach_bwv806_gigue 1	1	17.58	
+D's timing	first click, present analysis	bach_bwv806_gigue 2	1	17.93	
+D's timing	first click, present analysis	bach_bwv806_gigue 3	1	17.97	
+D's timing	whole-score record	bach_bwv806_prelude 1	1	21.58	
+D's timing	whole-score record	bach_bwv806_prelude 2	1	21.85	
+D's timing	whole-score record	bach_bwv806_prelude 3	1	22.26	
+D's timing	first click, old analysis (its window)	bach_bwv806_prelude 1	1	0.48	
+D's timing	first click, old analysis (its window)	bach_bwv806_prelude 2	1	0.48	
+D's timing	first click, old analysis (its window)	bach_bwv806_prelude 3	1	0.48	
+D's timing	first click, present analysis	bach_bwv806_prelude 1	1	21.84	
+D's timing	first click, present analysis	bach_bwv806_prelude 2	1	21.91	
+D's timing	first click, present analysis	bach_bwv806_prelude 3	1	21.40	
+D's timing	whole-score record	bach_chorale_001 1	1	5.49	
+D's timing	whole-score record	bach_chorale_001 2	1	5.55	
+D's timing	whole-score record	bach_chorale_001 3	1	5.50	
+D's timing	first click, old analysis (its window)	bach_chorale_001 1	1	0.05	
+D's timing	first click, old analysis (its window)	bach_chorale_001 2	1	0.05	
+D's timing	first click, old analysis (its window)	bach_chorale_001 3	1	0.05	
+D's timing	first click, present analysis	bach_chorale_001 1	1	5.46	
+D's timing	first click, present analysis	bach_chorale_001 2	1	5.39	
+D's timing	first click, present analysis	bach_chorale_001 3	1	5.37	
+D's timing	whole-score record	bach_chorale_003 1	1	3.23	
+D's timing	whole-score record	bach_chorale_003 2	1	3.26	
+D's timing	whole-score record	bach_chorale_003 3	1	3.27	
+D's timing	first click, old analysis (its window)	bach_chorale_003 1	1	0.06	
+D's timing	first click, old analysis (its window)	bach_chorale_003 2	1	0.06	
+D's timing	first click, old analysis (its window)	bach_chorale_003 3	1	0.06	
+D's timing	first click, present analysis	bach_chorale_003 1	1	3.16	
+D's timing	first click, present analysis	bach_chorale_003 2	1	3.16	
+D's timing	first click, present analysis	bach_chorale_003 3	1	3.16	
+D's timing	whole-score record	bach_chorale_137 1	1	4.72	
+D's timing	whole-score record	bach_chorale_137 2	1	4.65	
+D's timing	whole-score record	bach_chorale_137 3	1	4.74	
+D's timing	first click, old analysis (its window)	bach_chorale_137 1	1	0.07	
+D's timing	first click, old analysis (its window)	bach_chorale_137 2	1	0.07	
+D's timing	first click, old analysis (its window)	bach_chorale_137 3	1	0.07	
+D's timing	first click, present analysis	bach_chorale_137 1	1	4.64	
+D's timing	first click, present analysis	bach_chorale_137 2	1	4.59	
+D's timing	first click, present analysis	bach_chorale_137 3	1	4.61	
+D's timing	whole-score record	bach_mass_bwv232_part1 1	1	930.60	
+D's timing	whole-score record	bach_mass_bwv232_part1 2	1	964.54	
+D's timing	whole-score record	bach_mass_bwv232_part1 3	1	943.04	
+D's timing	first click, old analysis (its window)	bach_mass_bwv232_part1 1	1	24.73	
+D's timing	first click, old analysis (its window)	bach_mass_bwv232_part1 2	1	24.53	
+D's timing	first click, old analysis (its window)	bach_mass_bwv232_part1 3	1	24.41	
+D's timing	whole-score record	bach_suites_BWV813_04_Air 1	1	8.90	
+D's timing	whole-score record	bach_suites_BWV813_04_Air 2	1	8.82	
+D's timing	whole-score record	bach_suites_BWV813_04_Air 3	1	8.91	
+D's timing	first click, old analysis (its window)	bach_suites_BWV813_04_Air 1	1	0.52	
+D's timing	first click, old analysis (its window)	bach_suites_BWV813_04_Air 2	1	0.52	
+D's timing	first click, old analysis (its window)	bach_suites_BWV813_04_Air 3	1	0.52	
+D's timing	first click, present analysis	bach_suites_BWV813_04_Air 1	1	8.79	
+D's timing	first click, present analysis	bach_suites_BWV813_04_Air 2	1	9.07	
+D's timing	first click, present analysis	bach_suites_BWV813_04_Air 3	1	8.79	
+D's timing	whole-score record	beethoven_sym9_openscore 1	1	3.44	
+D's timing	whole-score record	beethoven_sym9_openscore 2	1	3.36	
+D's timing	whole-score record	beethoven_sym9_openscore 3	1	3.49	
+D's timing	first click, old analysis (its window)	beethoven_sym9_openscore 1	1	58.51	
+D's timing	first click, old analysis (its window)	beethoven_sym9_openscore 2	1	57.76	
+D's timing	first click, old analysis (its window)	beethoven_sym9_openscore 3	1	57.75	
+D's timing	whole-score record	chopin_bi105_op30_1 1	1	8.06	
+D's timing	whole-score record	chopin_bi105_op30_1 2	1	8.15	
+D's timing	whole-score record	chopin_bi105_op30_1 3	1	8.36	
+D's timing	first click, old analysis (its window)	chopin_bi105_op30_1 1	1	0.16	
+D's timing	first click, old analysis (its window)	chopin_bi105_op30_1 2	1	0.16	
+D's timing	first click, old analysis (its window)	chopin_bi105_op30_1 3	1	0.16	
+D's timing	first click, present analysis	chopin_bi105_op30_1 1	1	8.24	
+D's timing	first click, present analysis	chopin_bi105_op30_1 2	1	8.19	
+D's timing	first click, present analysis	chopin_bi105_op30_1 3	1	8.43	
+D's timing	whole-score record	chopin_bi105_op30_2 1	1	10.07	
+D's timing	whole-score record	chopin_bi105_op30_2 2	1	10.15	
+D's timing	whole-score record	chopin_bi105_op30_2 3	1	10.27	
+D's timing	first click, old analysis (its window)	chopin_bi105_op30_2 1	1	0.19	
+D's timing	first click, old analysis (its window)	chopin_bi105_op30_2 2	1	0.19	
+D's timing	first click, old analysis (its window)	chopin_bi105_op30_2 3	1	0.19	
+D's timing	first click, present analysis	chopin_bi105_op30_2 1	1	10.29	
+D's timing	first click, present analysis	chopin_bi105_op30_2 2	1	10.50	
+D's timing	first click, present analysis	chopin_bi105_op30_2 3	1	10.46	
+D's timing	whole-score record	corelli_op01n08a 1	1	2.18	
+D's timing	whole-score record	corelli_op01n08a 2	1	2.16	
+D's timing	whole-score record	corelli_op01n08a 3	1	2.22	
+D's timing	first click, old analysis (its window)	corelli_op01n08a 1	1	0.05	
+D's timing	first click, old analysis (its window)	corelli_op01n08a 2	1	0.05	
+D's timing	first click, old analysis (its window)	corelli_op01n08a 3	1	0.05	
+D's timing	first click, present analysis	corelli_op01n08a 1	1	2.21	
+D's timing	first click, present analysis	corelli_op01n08a 2	1	2.15	
+D's timing	first click, present analysis	corelli_op01n08a 3	1	2.17	
+D's timing	whole-score record	cpe_bach_wq56n01 1	1	36.01	
+D's timing	whole-score record	cpe_bach_wq56n01 2	1	35.57	
+D's timing	whole-score record	cpe_bach_wq56n01 3	1	35.27	
+D's timing	first click, old analysis (its window)	cpe_bach_wq56n01 1	1	2.27	
+D's timing	first click, old analysis (its window)	cpe_bach_wq56n01 2	1	2.21	
+D's timing	first click, old analysis (its window)	cpe_bach_wq56n01 3	1	2.24	
+D's timing	first click, present analysis	cpe_bach_wq56n01 1	1	35.46	
+D's timing	first click, present analysis	cpe_bach_wq56n01 2	1	35.81	
+D's timing	first click, present analysis	cpe_bach_wq56n01 3	1	35.17	
+D's timing	whole-score record	dvorak_op08n04 1	1	13.79	
+D's timing	whole-score record	dvorak_op08n04 2	1	14.25	
+D's timing	whole-score record	dvorak_op08n04 3	1	14.21	
+D's timing	first click, old analysis (its window)	dvorak_op08n04 1	1	0.29	
+D's timing	first click, old analysis (its window)	dvorak_op08n04 2	1	0.29	
+D's timing	first click, old analysis (its window)	dvorak_op08n04 3	1	0.29	
+D's timing	first click, present analysis	dvorak_op08n04 1	1	14.08	
+D's timing	first click, present analysis	dvorak_op08n04 2	1	14.01	
+D's timing	first click, present analysis	dvorak_op08n04 3	1	14.13	
+D's timing	whole-score record	mozart_k279_1 1	1	26.89	
+D's timing	whole-score record	mozart_k279_1 2	1	26.95	
+D's timing	whole-score record	mozart_k279_1 3	1	27.10	
+D's timing	first click, old analysis (its window)	mozart_k279_1 1	1	1.20	
+D's timing	first click, old analysis (its window)	mozart_k279_1 2	1	1.24	
+D's timing	first click, old analysis (its window)	mozart_k279_1 3	1	1.22	
+D's timing	first click, present analysis	mozart_k279_1 1	1	26.89	
+D's timing	first click, present analysis	mozart_k279_1 2	1	27.16	
+D's timing	first click, present analysis	mozart_k279_1 3	1	26.73	
+D's timing	whole-score record	mozart_k280_1 1	1	24.07	
+D's timing	whole-score record	mozart_k280_1 2	1	24.07	
+D's timing	whole-score record	mozart_k280_1 3	1	24.04	
+D's timing	first click, old analysis (its window)	mozart_k280_1 1	1	1.04	
+D's timing	first click, old analysis (its window)	mozart_k280_1 2	1	1.04	
+D's timing	first click, old analysis (its window)	mozart_k280_1 3	1	1.04	
+D's timing	first click, present analysis	mozart_k280_1 1	1	23.93	
+D's timing	first click, present analysis	mozart_k280_1 2	1	24.10	
+D's timing	first click, present analysis	mozart_k280_1 3	1	24.40	
+D's timing	whole-score record	schumann_kinderszenen_n01 1	1	2.84	
+D's timing	whole-score record	schumann_kinderszenen_n01 2	1	2.85	
+D's timing	whole-score record	schumann_kinderszenen_n01 3	1	2.86	
+D's timing	first click, old analysis (its window)	schumann_kinderszenen_n01 1	1	0.11	
+D's timing	first click, old analysis (its window)	schumann_kinderszenen_n01 2	1	0.11	
+D's timing	first click, old analysis (its window)	schumann_kinderszenen_n01 3	1	0.11	
+D's timing	first click, present analysis	schumann_kinderszenen_n01 1	1	2.76	
+D's timing	first click, present analysis	schumann_kinderszenen_n01 2	1	2.76	
+D's timing	first click, present analysis	schumann_kinderszenen_n01 3	1	2.74	

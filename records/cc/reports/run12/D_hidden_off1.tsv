@@ -1,0 +1,27 @@
+off	loaded, hidden in the file itself=1 part=Piano measures=59 parts=6 excerpts=6	produces=0
+off	first pass: a note selected while the part is hidden; status bar: Note; Pitch: G4; Duration: Half; Voice: 1; Measure: 19; Beat: 2; Staff 1 (S); Chord: C (3.34) in key: C maj (in area: G PhrygDom)	produces=0
+off	first pass: the part made visible; status bar: Note; Pitch: G4; Duration: Half; Voice: 1; Measure: 19; Beat: 2; Staff 1 (S); Chord: C (3.34) in key: C maj (in area: G PhrygDom)	produces=0
+off	first pass: undo, redo, hidden, shown, hidden	produces=0
+off	chord-track staves appended	produces=0
+off	round 1: a note selected while the part is hidden; status bar: Note; Pitch: D4; Duration: Quarter; Voice: 1; Measure: 12; Beat: 3; Staff 2 (Mz); Chord: C (2.85) | Am7/C (2.50) in key: C maj (in area: A harm)	produces=0
+off	round 1: the part made visible, the note still selected; status bar: Note; Pitch: D4; Duration: Quarter; Voice: 1; Measure: 12; Beat: 3; Staff 2 (Mz); Chord: C (2.85) | Am7/C (2.50) in key: C maj (in area: A harm)	produces=0
+off	round 1: a note of that part selected; status bar: Note; Pitch: B♭3; Duration: Triplet Eighth; Voice: 1; Measure: 1; Beat: 1; Staff 6 (Piano); Chord: Bb5 (2.19) | Bbsus (2.15) | F7sus/Bb (2.00) in key: Eb maj	produces=0
+off	round 1: the chord track written; its upper staff's chords: 117	produces=0
+off	round 1: undone twice, part shown=0	produces=0
+off	round 1: redone twice, part shown=1	produces=0
+off	round 1: the part hidden again	produces=0
+off	round 2: a note selected while the part is hidden; status bar: Note; Pitch: F♯4; Duration: Dotted Half; Voice: 1; Measure: 24; Beat: 1; Staff 1 (S); Chord: D7/G# (2.72) | G#7 (2.70) | Ebm/G# (2.64) in key: Eb maj (in area: C maj)	produces=0
+off	round 2: the part made visible, the note still selected; status bar: Note; Pitch: F♯4; Duration: Dotted Half; Voice: 1; Measure: 24; Beat: 1; Staff 1 (S); Chord: D7/G# (2.72) | G#7 (2.70) | Ebm/G# (2.64) in key: Eb maj (in area: C maj)	produces=0
+off	round 2: a note of that part selected; status bar: Note; Pitch: B♭3; Duration: Triplet Eighth; Voice: 1; Measure: 1; Beat: 1; Staff 6 (Piano); Chord: Bb5 (2.19) | Bbsus (2.15) | F7sus/Bb (2.00) in key: Eb maj	produces=0
+off	round 2: the chord track written; its upper staff's chords: 117	produces=0
+off	round 2: undone twice, part shown=0	produces=0
+off	round 2: redone twice, part shown=1	produces=0
+off	round 2: the part hidden again	produces=0
+off	round 3: a note selected while the part is hidden; status bar: Note; Pitch: G♭4; Duration: Quarter; Voice: 1; Measure: 34; Beat: 1; Staff 1 (S); Chord: D7 (2.60) | Am/D (2.14) in key: F maj (in area: F min)	produces=0
+off	round 3: the part made visible, the note still selected; status bar: Note; Pitch: G♭4; Duration: Quarter; Voice: 1; Measure: 34; Beat: 1; Staff 1 (S); Chord: D7 (2.60) | Am/D (2.14) in key: F maj (in area: F min)	produces=0
+off	round 3: a note of that part selected; status bar: Note; Pitch: B♭3; Duration: Triplet Eighth; Voice: 1; Measure: 1; Beat: 1; Staff 6 (Piano); Chord: Bb5 (2.19) | Bbsus (2.15) | F7sus/Bb (2.00) in key: Eb maj	produces=0
+off	round 3: the chord track written; its upper staff's chords: 117	produces=0
+off	round 3: undone twice, part shown=0	produces=0
+off	round 3: redone twice, part shown=1	produces=0
+off	round 3: the part hidden again	produces=0
+off	closed, no crash	produces=0

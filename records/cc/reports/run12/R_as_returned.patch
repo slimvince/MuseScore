@@ -1,0 +1,1087 @@
+diff --git a/src/composing/analysis/CMakeLists.txt b/src/composing/analysis/CMakeLists.txt
+index a399592122..3b9d4eb5a8 100644
+--- a/src/composing/analysis/CMakeLists.txt
++++ b/src/composing/analysis/CMakeLists.txt
+@@ -274,6 +274,11 @@ target_sources(composing_analysis PRIVATE
+     # cowork_layer1_note_model_design.md + cc_layer1_audit_dossier.md.
+     ${CMAKE_CURRENT_LIST_DIR}/notemodel/note_model.h
+     ${CMAKE_CURRENT_LIST_DIR}/notemodel/note_model.cpp
++    # notatedmarks — the marks on the page for a tick range (fermatas, breath marks, bar lines, tempo
++    # marks, key-signature changes, pedal marks) and the change points a pedal mark holds. DORMANT: no
++    # consumer yet (the L1 surface of the fix plan's step 4); exercised by notated_marks_tests.cpp.
++    ${CMAKE_CURRENT_LIST_DIR}/notemodel/notatedmarks.h
++    ${CMAKE_CURRENT_LIST_DIR}/notemodel/notatedmarks.cpp
+ 
+     # engravingbridge/ — single source of truth for the score-walking helpers
+     # shared by the notation bridge and tools/batch_analyze.cpp. Replaces the
+diff --git a/src/composing/analysis/notemodel/notatedmarks.cpp b/src/composing/analysis/notemodel/notatedmarks.cpp
+new file mode 100644
+index 0000000000..96dd6d5fc4
+--- /dev/null
++++ b/src/composing/analysis/notemodel/notatedmarks.cpp
+@@ -0,0 +1,459 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-only
++ * MuseScore-Studio-CLA-applies
++ *
++ * MuseScore Studio
++ * Music Composition & Notation
++ *
++ * Copyright (C) 2026 MuseScore Limited
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 3 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++
++#include "notatedmarks.h"
++
++#include <algorithm>
++#include <cctype>
++#include <set>
++#include <tuple>
++
++#include "composing/analysis/notemodel/note_model.h"
++#include "composing/analysis/slicing/slicer.h"
++
++#include "engraving/dom/barline.h"
++#include "engraving/dom/breath.h"
++#include "engraving/dom/chord.h"
++#include "engraving/dom/chordrest.h"
++#include "engraving/dom/gradualtempochange.h"
++#include "engraving/dom/keysig.h"
++#include "engraving/dom/measure.h"
++#include "engraving/dom/note.h"
++#include "engraving/dom/pedal.h"
++#include "engraving/dom/score.h"
++#include "engraving/dom/segment.h"
++#include "engraving/dom/spanner.h"
++#include "engraving/dom/spannermap.h"
++#include "engraving/dom/staff.h"
++#include "engraving/dom/textbase.h"
++#include "engraving/dom/textlinebase.h"
++
++namespace mu::composing::analysis::notemodel {
++
++using namespace mu::engraving;
++
++namespace {
++
++auto fields(const NotatedMark& m)
++{
++    return std::tie(m.tick, m.kind, m.staff, m.voice, m.endTick, m.visible, m.attachment, m.barLineType, m.repeatCount,
++                    m.drawnByLayout, m.tempoChange, m.recognizedByWords, m.text, m.pedal);
++}
++
++struct TempoWords {
++    bool found = false;
++    GradualTempoChangeType change = GradualTempoChangeType::Undefined;
++};
++
++// Whether a plain text speaks of the tempo, by its words. Most scores hold "ritard." as staff text, not as a tempo
++// element, so the text is the only trace of it. The words are the Italian names MuseScore's own tempo lines have
++// (GradualTempoChangeType) with their usual abbreviations, and "tempo" and "mosso" ("a tempo", "meno mosso"). Left out:
++// "sostenuto", mostly a manner of playing, and other languages ("zurückhaltend", "cédez"). The list is a choice, not
++// measured.
++TempoWords tempoWords(const std::string& text)
++{
++    struct Word {
++        const char* letters;
++        bool beginning;   // a longer word that begins so counts too
++        GradualTempoChangeType change;
++    };
++    static const std::vector<Word> words {
++        { "rit", false, GradualTempoChangeType::Ritardando }, { "ritard", true, GradualTempoChangeType::Ritardando },
++        { "riten", true, GradualTempoChangeType::Ritardando }, { "rall", true, GradualTempoChangeType::Rallentando },
++        { "allarg", true, GradualTempoChangeType::Allargando }, { "lentando", false, GradualTempoChangeType::Lentando },
++        { "slentando", false, GradualTempoChangeType::Lentando }, { "calando", false, GradualTempoChangeType::Calando },
++        { "morendo", false, GradualTempoChangeType::Morendo }, { "smorz", true, GradualTempoChangeType::Smorzando },
++        { "accel", true, GradualTempoChangeType::Accelerando }, { "stringendo", false, GradualTempoChangeType::Stringendo },
++        { "precipitando", false, GradualTempoChangeType::Precipitando },
++        { "tempo", false, GradualTempoChangeType::Undefined }, { "mosso", false, GradualTempoChangeType::Undefined },
++    };
++
++    TempoWords out;
++    std::string token;
++    for (std::size_t i = 0; i <= text.size(); ++i) {
++        const unsigned char c = i < text.size() ? static_cast<unsigned char>(text[i]) : ' ';
++        if (c >= 0x80 || std::isalpha(c)) {
++            token += static_cast<char>(std::tolower(c));
++            continue;
++        }
++        for (const Word& w : words) {
++            if (w.beginning ? token.rfind(w.letters, 0) == 0 : token == w.letters) {
++                out.found = true;
++                if (w.change != GradualTempoChangeType::Undefined) {
++                    out.change = w.change;   // the first word that names a slowing or quickening
++                    return out;
++                }
++            }
++        }
++        token.clear();
++    }
++    return out;
++}
++
++// The words of a line's begin text, without its formatting tags.
++std::string withoutTags(const std::string& xml)
++{
++    std::string out;
++    bool inTag = false;
++    for (char c : xml) {
++        if (c == '<' || c == '>') {
++            inTag = c == '<';
++        } else if (!inTag) {
++            out += c;
++        }
++    }
++    return out;
++}
++
++class Reader
++{
++public:
++    Reader(const Score* score, int start, int end)
++        : m_score(score), m_start(start), m_end(end) {}
++
++    std::vector<NotatedMark> read()
++    {
++        const Measure* first = m_score->tick2measure(Fraction::fromTicks(m_start));
++        recordRead(ReadPlace::PointLookup, m_start);
++        beginReadPass(ReadPlace::MarkWalk);
++        for (const Measure* m = first; m && m->tick().ticks() < m_end; m = m->nextMeasure()) {
++            recordRead(ReadPlace::MarkWalk, m->tick().ticks());
++            readMeasure(m);
++        }
++        readLines();
++
++        std::sort(m_marks.begin(), m_marks.end(),
++                  [](const NotatedMark& a, const NotatedMark& b) { return fields(a) < fields(b); });
++        // A mark of the whole texture can be there once per staff (a tempo text's copies): it is one mark.
++        m_marks.erase(std::unique(m_marks.begin(), m_marks.end(), [](const NotatedMark& a, const NotatedMark& b) {
++            return a.staff < 0 && a == b;
++        }), m_marks.end());
++        return std::move(m_marks);
++    }
++
++private:
++    bool opensInRange(int tick) const { return m_start <= tick && tick < m_end; }
++    bool closesInRange(int tick) const { return m_start < tick && tick <= m_end; }
++
++    static NotatedMark markAt(NotatedMarkKind kind, int tick, const EngravingItem* item)
++    {
++        NotatedMark mark;
++        mark.kind = kind;
++        mark.tick = tick;
++        mark.endTick = tick;
++        mark.staff = item->systemFlag() ? -1 : static_cast<int>(item->staffIdx());
++        mark.visible = item->visible();
++        return mark;
++    }
++
++    void readMeasure(const Measure* m)
++    {
++        const int measureTick = m->tick().ticks();
++        const int measureEnd = m->endTick().ticks();
++        for (const Segment* s = m->first(); s; s = s->next()) {
++            const int tick = s->tick().ticks();
++            // What is written at a measure's start belongs to it, whatever it is; so does what is written at its end
++            // (a text after the last note), which the next measure's segments do not hold.
++            const bool closes = tick > measureTick
++                                && (tick == measureEnd || s->isType(SegmentType::BarLineType | SegmentType::Breath));
++            const bool inRange = closes ? closesInRange(tick) : opensInRange(tick);
++            if (s->isType(SegmentType::BarLineType)) {
++                readBarLines(s, m, inRange);
++            }
++            if (!inRange) {
++                continue;
++            }
++            readAnnotations(s);
++            if (s->isBreathType()) {
++                for (const EngravingItem* e : s->elist()) {
++                    if (e && e->isBreath()) {
++                        NotatedMark mark = markAt(toBreath(e)->isCaesura() ? NotatedMarkKind::Caesura
++                                                  : NotatedMarkKind::BreathMark, tick, e);
++                        mark.voice = static_cast<int>(e->voice());
++                        m_marks.push_back(mark);
++                    }
++                }
++            } else if (s->isKeySigType()) {
++                readKeySignatures(s);
++            }
++        }
++        // the repeats at a measure's ends are flags of the measure; layout makes their bar lines from them
++        const auto drawn = [&](BarLineType type, int tick) {
++            return std::any_of(m_marks.begin(), m_marks.end(), [&](const NotatedMark& mark) {
++                return mark.kind == NotatedMarkKind::BarLine && mark.barLineType == type && mark.tick == tick;
++            });
++        };
++        if (m->repeatStart() && opensInRange(measureTick) && !drawn(BarLineType::START_REPEAT, measureTick)) {
++            addBarLine(BarLineType::START_REPEAT, measureTick, -1, true);
++        }
++        if (m->repeatEnd() && closesInRange(measureEnd) && !drawn(BarLineType::END_REPEAT, measureEnd)) {
++            addBarLine(BarLineType::END_REPEAT, measureEnd, -1, true).repeatCount = m->repeatCount();
++        }
++    }
++
++    NotatedMark& addBarLine(BarLineType type, int tick, int staff, bool visible)
++    {
++        NotatedMark mark;
++        mark.kind = NotatedMarkKind::BarLine;
++        mark.tick = tick;
++        mark.endTick = tick;
++        mark.staff = staff;
++        mark.visible = visible;
++        mark.barLineType = type;
++        m_marks.push_back(mark);
++        return m_marks.back();
++    }
++
++    // A segment holds one bar line per staff: one mark where all staves have the same type, else one per staff.
++    void readBarLines(const Segment* s, const Measure* m, bool inRange)
++    {
++        const int tick = s->tick().ticks();
++        std::vector<const BarLine*> lines;
++        std::set<BarLineType> types;
++        bool anyVisible = false;
++        bool allGenerated = true;
++        for (const EngravingItem* e : s->elist()) {
++            if (e && e->isBarLine()) {
++                lines.push_back(toBarLine(e));
++                types.insert(lines.back()->barLineType());
++                anyVisible = anyVisible || e->visible();
++                allGenerated = allGenerated && e->generated();
++            }
++        }
++        const int count = tick == m->endTick().ticks() ? m->repeatCount() : 0;
++        const auto add = [&](BarLineType type, int staff, bool visible, bool generated) {
++            if (type == BarLineType::END_START_REPEAT) {   // two signs in one: each is its own mark
++                if (inRange) {
++                    addBarLine(BarLineType::END_REPEAT, tick, staff, visible).repeatCount = count;
++                    addBarLine(BarLineType::START_REPEAT, tick, staff, visible);
++                }
++            } else if (type == BarLineType::START_REPEAT) {   // opens what follows, inside a measure too
++                if (opensInRange(tick)) {
++                    addBarLine(type, tick, staff, visible);
++                }
++            } else if (type == BarLineType::END_REPEAT) {
++                if (inRange) {
++                    addBarLine(type, tick, staff, visible).repeatCount = count;
++                }
++            } else if (type != BarLineType::NORMAL && inRange) {
++                addBarLine(type, tick, staff, visible).drawnByLayout = generated;
++            }
++        };
++        if (types.size() == 1) {
++            add(*types.begin(), -1, anyVisible, allGenerated);
++        } else {
++            for (const BarLine* line : lines) {
++                add(line->barLineType(), static_cast<int>(line->staffIdx()), line->visible(), line->generated());
++            }
++        }
++    }
++
++    void readAnnotations(const Segment* s)
++    {
++        const int tick = s->tick().ticks();
++        for (const EngravingItem* a : s->annotations()) {
++            if (!a) {
++                continue;
++            }
++            if (a->isFermata()) {
++                NotatedMark mark = markAt(NotatedMarkKind::Fermata, tick, a);
++                mark.voice = static_cast<int>(a->voice());
++                attachFermata(mark, s, a->track());
++                m_marks.push_back(mark);
++            } else if (a->isTextBase() && !a->isHarmony()) {
++                const std::string text = toTextBase(a)->plainText().toStdString();
++                const TempoWords words = tempoWords(text);
++                if (a->isTempoText() || words.found) {
++                    NotatedMark mark = markAt(NotatedMarkKind::Tempo, tick, a);
++                    mark.tempoChange = words.change;
++                    mark.recognizedByWords = !a->isTempoText();
++                    mark.text = text;
++                    m_marks.push_back(mark);
++                }
++            }
++        }
++    }
++
++    void attachFermata(NotatedMark& mark, const Segment* s, track_idx_t track)
++    {
++        if (s->isType(SegmentType::BarLineType)) {
++            mark.attachment = MarkAttachment::BarLine;
++            return;
++        }
++        if (!s->isChordRestType()) {
++            return;
++        }
++        const ChordRest* cr = s->cr(track);
++        const track_idx_t firstTrack = track - track % VOICES;
++        for (track_idx_t t = firstTrack; !cr && t < firstTrack + VOICES; ++t) {
++            cr = s->cr(t);   // written on the staff, in a voice that has nothing here
++        }
++        if (!cr) {
++            return;
++        }
++        mark.voice = static_cast<int>(cr->voice());
++        mark.endTick = cr->tick().ticks() + cr->actualTicks().ticks();
++        if (!cr->isChord()) {
++            mark.attachment = MarkAttachment::Rest;
++            return;
++        }
++        mark.attachment = MarkAttachment::Notes;
++        for (const Note* n : toChord(cr)->notes()) {
++            const Chord* last = n->lastTiedNote()->chord();
++            if (last != cr) {
++                recordRead(ReadPlace::TiedChain, last->tick().ticks());
++                mark.endTick = std::max(mark.endTick, last->tick().ticks() + last->actualTicks().ticks());
++            }
++        }
++    }
++
++    // A signature is there at each system's start too: a change is one that differs from the one in force before it.
++    void readKeySignatures(const Segment* s)
++    {
++        const int tick = s->tick().ticks();
++        if (tick <= 0) {
++            return;
++        }
++        for (const EngravingItem* e : s->elist()) {
++            if (!e || !e->isKeySig() || !e->staff()) {
++                continue;
++            }
++            const KeySigEvent before = e->staff()->keySigEvent(Fraction::fromTicks(tick - 1));
++            recordRead(ReadPlace::PointLookup, tick - 1);
++            const KeySigEvent& now = toKeySig(e)->keySigEvent();
++            // concert signatures: a transposing instrument's change alone is none
++            if (now.concertKey() != before.concertKey() || now.custom() != before.custom()
++                || now.isAtonal() != before.isAtonal()) {
++                m_marks.push_back(markAt(NotatedMarkKind::KeySignatureChange, tick, e));
++            }
++        }
++    }
++
++    // Pedal marks and tempo lines.
++    void readLines()
++    {
++        const SpannerMap::IntervalList found = m_score->spannerMap().findOverlapping(m_start, m_end);
++        for (const auto& interval : found) {
++            const Spanner* spanner = interval.value;
++            if (!spanner || !spanner->isTextLineBase()) {
++                continue;
++            }
++            const int tick = spanner->tick().ticks();
++            const int endTick = spanner->tick2().ticks();
++            // the index takes the range as closed; a line that ends where the range starts is not in it
++            if (tick >= m_end || (endTick <= m_start && tick < m_start)) {
++                continue;
++            }
++            const TextLineBase* line = toTextLineBase(spanner);
++            if (spanner->isPedal()) {
++                NotatedMark mark = markAt(NotatedMarkKind::Pedal, tick, spanner);
++                mark.endTick = endTick;
++                const muse::String& begin = line->beginText();
++                mark.pedal = begin == u"<sym>keyboardPedalSost</sym>" || begin == u"<sym>keyboardPedalS</sym>"
++                             ? PedalKind::Sostenuto : PedalKind::Damper;
++                m_marks.push_back(mark);
++                continue;
++            }
++            const std::string text = withoutTags(line->beginText().toStdString());
++            const TempoWords words = tempoWords(text);
++            const bool tempoLine = spanner->isGradualTempoChange();
++            if (tempoLine || words.found) {
++                NotatedMark mark = markAt(NotatedMarkKind::Tempo, tick, spanner);
++                mark.endTick = endTick;
++                mark.tempoChange = tempoLine ? toGradualTempoChange(spanner)->tempoChangeType() : words.change;
++                mark.recognizedByWords = !tempoLine;
++                mark.text = text;
++                m_marks.push_back(mark);
++            }
++        }
++    }
++
++    const Score* m_score = nullptr;
++    int m_start = 0;
++    int m_end = 0;
++    std::vector<NotatedMark> m_marks;
++};
++
++std::vector<ChangePoint> readChangePoints(const Score* score, int start, int end, const std::vector<NotatedMark>& marks)
++{
++    const NoteModel model = NoteModel::build(score, start, end);
++    const auto silent = [&](int from, int to) {
++        const std::vector<const NoteEvent*> notes = model.overlapping(from, to);
++        return std::none_of(notes.begin(), notes.end(),
++                            [](const NoteEvent* n) { return n->plays && n->visible && n->staffEligible; });
++    };
++
++    std::vector<ChangePoint> points;
++    const std::vector<slicing::Slice> slices = slicing::changePointSlices(model);
++    for (const slicing::Slice& slice : slices) {
++        points.push_back({ slice.start, silent(slice.start, slice.end), {} });
++    }
++    if (!slices.empty() && slices.back().end < end) {
++        points.push_back({ slices.back().end, true, {} });   // the last release: nothing sounds after it
++    }
++
++    for (std::size_t i = 0; i < marks.size(); ++i) {
++        if (marks[i].kind != NotatedMarkKind::Pedal) {
++            continue;
++        }
++        const auto before = [](const ChangePoint& p, int tick) { return p.tick < tick; };
++        const auto last = std::lower_bound(points.begin(), points.end(), marks[i].endTick, before);
++        for (auto p = std::lower_bound(points.begin(), points.end(), marks[i].tick, before); p < last; ++p) {
++            p->pedalMarks.push_back(static_cast<int>(i));
++        }
++    }
++    return points;
++}
++
++} // namespace
++
++bool operator==(const NotatedMark& a, const NotatedMark& b)
++{
++    return fields(a) == fields(b);
++}
++
++NotatedMarks readNotatedMarks(const Score* score, int startTick, int endTick)
++{
++    NotatedMarks out;
++    if (!score || !score->firstMeasure()) {
++        return out;
++    }
++    out.startTick = std::max(startTick, score->firstMeasure()->tick().ticks());
++    out.endTick = std::min(endTick, score->endTick().ticks());
++    if (out.startTick >= out.endTick) {
++        out.endTick = out.startTick;
++        return out;
++    }
++    out.marks = Reader(score, out.startTick, out.endTick).read();
++    out.changePoints = readChangePoints(score, out.startTick, out.endTick, out.marks);
++    return out;
++}
++
++NotatedMarks readNotatedMarks(const Score* score)
++{
++    if (!score || !score->firstMeasure()) {
++        return {};
++    }
++    return readNotatedMarks(score, score->firstMeasure()->tick().ticks(), score->endTick().ticks());
++}
++
++} // namespace mu::composing::analysis::notemodel
+diff --git a/src/composing/analysis/notemodel/notatedmarks.h b/src/composing/analysis/notemodel/notatedmarks.h
+new file mode 100644
+index 0000000000..778a63c058
+--- /dev/null
++++ b/src/composing/analysis/notemodel/notatedmarks.h
+@@ -0,0 +1,129 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-only
++ * MuseScore-Studio-CLA-applies
++ *
++ * MuseScore Studio
++ * Music Composition & Notation
++ *
++ * Copyright (C) 2026 MuseScore Limited
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 3 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++#pragma once
++
++// ── composing/analysis/notemodel — the notated marks ─────────────────────────
++//
++// The marks on the page that are evidence of where the music pauses, stops or changes, for a stated tick range:
++// fermatas, breath marks and caesuras, bar lines other than normal ones, tempo marks, key-signature changes and
++// pedal marks (the L0/L1 derivation's positioned marks list, S-41; its kinds, S-39 and S-43; pedal, S-54). It
++// decides nothing: one mark on the page is one item here (S-40), and nothing is weighed, merged or named a phrase end.
++//
++// Establishment (S-52): every NotatedMark is *notated*, except that a tempo mark with `recognizedByWords` is
++// *computed* (a list of words, see tempoWords in the .cpp); every ChangePoint field is *computed*.
++//
++// NOT here though the statements name them: a normal bar line, a time-signature change, the endings of a repeat, a
++// rehearsal letter, a voice's rest, and the metric strength class of a mark's position.
++//
++// WHAT IS READ: the measures the range touches, and the spanners MuseScore's own index gives for the range. The
++// whole score is read only through readNotatedMarks(score). No caller in the analysis yet (declared dormancy:
++// its consumer is the L1 surface of the fix plan's step 4).
++
++#include <string>
++#include <vector>
++
++#include "engraving/types/types.h"
++
++namespace mu::engraving {
++class Score;
++}
++
++namespace mu::composing::analysis::notemodel {
++
++enum class NotatedMarkKind {
++    Fermata,
++    BreathMark,
++    Caesura,
++    BarLine,              ///< double, final, start repeat, end repeat, or any other type but the normal one
++    Tempo,                ///< a tempo marking or a text or line that changes the tempo
++    KeySignatureChange,   ///< the fact that the signature in force changes, never its value (S-43)
++    Pedal,
++};
++
++/// What a fermata stands on.
++enum class MarkAttachment {
++    Position,   ///< no note, rest or bar line found at its place
++    Notes,
++    Rest,
++    BarLine,
++};
++
++enum class PedalKind {
++    Damper,
++    Sostenuto,
++};
++
++// One mark. Ticks are absolute.
++struct NotatedMark {
++    NotatedMarkKind kind = NotatedMarkKind::Fermata;
++    int  tick    = 0;      ///< Its written position; a line's start.
++    int  endTick = 0;      ///< A pedal's or tempo line's end. A fermata: the release of the note it sits on (tie-resolved;
++                           ///  the latest one of its chord) or the end of its rest, where S-39 places it. Else == tick.
++    int  staff   = -1;     ///< The staff it is written on; -1: the whole texture.
++    int  voice   = -1;     ///< A fermata's, breath mark's or caesura's voice; -1 otherwise.
++    bool visible = true;
++
++    MarkAttachment attachment = MarkAttachment::Position;                                  ///< Fermata.
++
++    mu::engraving::BarLineType barLineType = mu::engraving::BarLineType::NORMAL;           ///< BarLine.
++    int  repeatCount = 0;                                                                  ///< BarLine, an end repeat: times played.
++    bool drawnByLayout = false;   ///< BarLine: MuseScore's layout chose the type, the file does not hold it (the last bar
++                                  ///  line; a double one before a new signature). A score not laid out has none of these.
++
++    mu::engraving::GradualTempoChangeType tempoChange
++        = mu::engraving::GradualTempoChangeType::Undefined;                                ///< Tempo: the written slowing or quickening, if one.
++    bool recognizedByWords = false;                                                        ///< Tempo: a plain text or line, not a tempo element.
++    std::string text;                                                                      ///< Tempo: its words (UTF-8).
++
++    PedalKind pedal = PedalKind::Damper;                                                   ///< Pedal.
++};
++
++bool operator==(const NotatedMark& a, const NotatedMark& b);
++
++// A change point of the range: a tick where an eligible note begins or ends (slicing::changePointSlices). A note
++// sounding across the range's start makes that start one too (the range's edge, not an onset).
++struct ChangePoint {
++    int  tick = 0;
++    bool allSilent = false;         ///< ALL-SILENT (S-39): no eligible note sounds from here to the next one.
++    std::vector<int> pedalMarks;    ///< The pedal marks whose span [tick, endTick) this point lies in: indices into `marks`.
++
++    bool pedalHeld() const { return !pedalMarks.empty(); }   ///< PEDAL-HELD (S-54). No release is changed by it.
++};
++
++struct NotatedMarks {
++    int startTick = 0;
++    int endTick   = 0;
++    std::vector<NotatedMark> marks;          ///< By tick, then kind, staff, voice.
++    std::vector<ChangePoint> changePoints;   ///< By tick.
++};
++
++/// The marks of [startTick, endTick). A mark that stands on a note or opens what follows it (a start repeat, a key
++/// signature, a tempo text) is in the range when startTick <= tick < endTick; one that closes what precedes it (any
++/// other bar line, a breath mark, a caesura, a text after the last note of its measure) when startTick < tick <= endTick,
++/// since the measure that ends there holds it. So two ranges side by side give each of these once. A pedal or tempo line is in every range it overlaps, with
++/// its own whole span.
++NotatedMarks readNotatedMarks(const mu::engraving::Score* score, int startTick, int endTick);
++
++/// The marks of the WHOLE score, for a caller that asks for exactly that.
++NotatedMarks readNotatedMarks(const mu::engraving::Score* score);
++
++} // namespace mu::composing::analysis::notemodel
+diff --git a/src/composing/analysis/notemodel/note_model.cpp b/src/composing/analysis/notemodel/note_model.cpp
+index bd977853aa..e9185999d7 100644
+--- a/src/composing/analysis/notemodel/note_model.cpp
++++ b/src/composing/analysis/notemodel/note_model.cpp
+@@ -53,6 +53,7 @@ const char* readPlaceName(ReadPlace place)
+     switch (place) {
+     case ReadPlace::NoteWalk: return "note walk";
+     case ReadPlace::TiedChain: return "tied chain start";
++    case ReadPlace::MarkWalk: return "mark walk";
+     case ReadPlace::FactNotes: return "note facts";
+     case ReadPlace::MeterWalk: return "meter changes";
+     case ReadPlace::GridFill: return "grid entries";
+diff --git a/src/composing/analysis/notemodel/note_model.h b/src/composing/analysis/notemodel/note_model.h
+index a3cf6ed7d4..d1f4427ff1 100644
+--- a/src/composing/analysis/notemodel/note_model.h
++++ b/src/composing/analysis/notemodel/note_model.h
+@@ -77,6 +77,7 @@ namespace mu::composing::analysis::notemodel {
+ enum class ReadPlace {
+     NoteWalk,          ///< NoteModel: the segments walked for their notes
+     TiedChain,         ///< NoteModel: the start of a tied chain, reached by its tie from a note inside the walk
++    MarkWalk,          ///< notated marks: the measures walked for their marks
+     FactNotes,         ///< fact adapter: the note facts made
+     MeterWalk,         ///< fact adapter: the measures read for the metrical grid's meter changes
+     GridFill,          ///< fact adapter: the metrical grid's entries made
+diff --git a/src/composing/tests/CMakeLists.txt b/src/composing/tests/CMakeLists.txt
+index 1fb47cfd0f..9c10b5fd90 100644
+--- a/src/composing/tests/CMakeLists.txt
++++ b/src/composing/tests/CMakeLists.txt
+@@ -85,6 +85,7 @@ set(MODULE_TEST_SRC
+     ${CMAKE_CURRENT_LIST_DIR}/nashville_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/note_model_concert_pitch_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/note_model_tests.cpp
++    ${CMAKE_CURRENT_LIST_DIR}/notated_marks_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/note_notated_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/paramoverride_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/phraseboundaryview_tests.cpp
+diff --git a/src/composing/tests/data/nm_marks.mscx b/src/composing/tests/data/nm_marks.mscx
+new file mode 100644
+index 0000000000..ff2ad5f190
+--- /dev/null
++++ b/src/composing/tests/data/nm_marks.mscx
+@@ -0,0 +1,110 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<museScore version="5.00">
++  <programVersion>5.0.0</programVersion>
++  <programRevision></programRevision>
++  <Score>
++    <Division>480</Division>
++    <showInvisible>1</showInvisible>
++    <showUnprintable>1</showUnprintable>
++    <showFrames>1</showFrames>
++    <showMargins>0</showMargins>
++    <open>1</open>
++    <metaTag name="arranger"></metaTag>
++    <metaTag name="composer"></metaTag>
++    <metaTag name="copyright"></metaTag>
++    <metaTag name="creationDate">2026-06-21</metaTag>
++    <metaTag name="lyricist"></metaTag>
++    <metaTag name="movementNumber"></metaTag>
++    <metaTag name="movementTitle"></metaTag>
++    <metaTag name="originalFormat">musicxml</metaTag>
++    <metaTag name="platform">Microsoft Windows</metaTag>
++    <metaTag name="source"></metaTag>
++    <metaTag name="translator"></metaTag>
++    <metaTag name="workNumber"></metaTag>
++    <metaTag name="workTitle"></metaTag>
++    <Part id="1">
++      <Staff>
++        <StaffType group="pitched">
++          <name>stdNormal</name>
++          </StaffType>
++        </Staff>
++      <Instrument id="grand-piano">
++        <InstrumentLabel>
++          <longName>Lead</longName>
++          </InstrumentLabel>
++        <trackName></trackName>
++        <instrumentId>keyboard.piano.grand</instrumentId>
++        <Channel>
++          <program value="0"/>
++          <controller ctrl="10" value="63"/>
++          <synti>Fluid</synti>
++          </Channel>
++        </Instrument>
++      </Part>
++    <Part id="2">
++      <Staff>
++        <StaffType group="pitched">
++          <name>stdNormal</name>
++          </StaffType>
++        </Staff>
++      <Instrument id="grand-piano">
++        <InstrumentLabel>
++          <longName>Lead</longName>
++          </InstrumentLabel>
++        <trackName></trackName>
++        <instrumentId>keyboard.piano.grand</instrumentId>
++        <Channel>
++          <program value="0"/>
++          <controller ctrl="10" value="63"/>
++          <synti>Fluid</synti>
++          </Channel>
++        </Instrument>
++      </Part>
++    <Staff id="1">
++      <Measure>
++        <voice><KeySig><concertKey>0</concertKey></KeySig><TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig><Tempo><text>Allegro</text></Tempo><StaffText><text>ritmico</text></StaffText><Chord><durationType>whole</durationType><Note><pitch>72</pitch><tpc>14</tpc></Note></Chord></voice>
++        </Measure>
++      <Measure>
++        <voice><Chord><durationType>half</durationType><Note><pitch>74</pitch><tpc>16</tpc></Note></Chord><Breath><symbol>breathMarkComma</symbol></Breath><Fermata><subtype>fermataAbove</subtype></Fermata><Chord><durationType>half</durationType><Note><Spanner type="Tie"><Tie></Tie><next><location><fractions>1/2</fractions></location></next></Spanner><pitch>76</pitch><tpc>18</tpc></Note></Chord><BarLine><subtype>double</subtype></BarLine></voice>
++        </Measure>
++      <Measure>
++        <voice><Chord><durationType>half</durationType><Note><Spanner type="Tie"><prev><location><fractions>-1/2</fractions></location></prev></Spanner><pitch>76</pitch><tpc>18</tpc></Note></Chord><Spanner type="Pedal"><Pedal><beginText>&lt;sym&gt;keyboardPedalSost&lt;/sym&gt;</beginText></Pedal><next><location><fractions>1/2</fractions></location></next></Spanner><Chord><durationType>half</durationType><Note><pitch>77</pitch><tpc>13</tpc></Note></Chord></voice>
++        </Measure>
++      <Measure><startRepeat/>
++        <voice><Spanner type="Pedal"><prev><location><fractions>-1/2</fractions></location></prev></Spanner><KeySig><concertKey>2</concertKey></KeySig><Chord><durationType>half</durationType><Note><pitch>74</pitch><tpc>16</tpc></Note></Chord><BarLine><subtype>end-repeat</subtype></BarLine><StaffText><text>poco <i>ritard.</i></text></StaffText><Chord><durationType>half</durationType><Note><pitch>78</pitch><tpc>20</tpc></Note></Chord></voice>
++        </Measure>
++      <Measure><endRepeat>2</endRepeat>
++        <voice><Chord><durationType>half</durationType><Note><pitch>81</pitch><tpc>17</tpc></Note></Chord><Fermata><subtype>fermataAbove</subtype></Fermata><Rest><durationType>half</durationType></Rest><Breath><symbol>caesura</symbol></Breath></voice>
++        </Measure>
++      <Measure>
++        <voice><Spanner type="GradualTempoChange"><GradualTempoChange><tempoChangeType>ritardando</tempoChangeType><beginText>rit.</beginText></GradualTempoChange><next><location><measures>1</measures></location></next></Spanner><Chord><durationType>whole</durationType><Note><pitch>74</pitch><tpc>16</tpc></Note></Chord><StaffText><text>a tempo</text></StaffText></voice>
++        </Measure>
++      <Measure>
++        <voice><Spanner type="GradualTempoChange"><prev><location><measures>-1</measures></location></prev></Spanner><Chord><durationType>whole</durationType><Note><pitch>74</pitch><tpc>16</tpc></Note></Chord></voice>
++        </Measure>
++      </Staff>
++    <Staff id="2">
++      <Measure>
++        <voice><KeySig><concertKey>0</concertKey></KeySig><TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig><Chord><durationType>half</durationType><Note><pitch>48</pitch><tpc>14</tpc></Note></Chord><Spanner type="Pedal"><Pedal><lineVisible>0</lineVisible></Pedal><next><location><measures>1</measures><fractions>1/2</fractions></location></next></Spanner><Chord><durationType>half</durationType><Note><pitch>55</pitch><tpc>15</tpc></Note></Chord></voice>
++        </Measure>
++      <Measure>
++        <voice><Chord><durationType>half</durationType><Note><pitch>48</pitch><tpc>14</tpc></Note></Chord><Chord><durationType>half</durationType><Note><pitch>55</pitch><tpc>15</tpc></Note></Chord><BarLine><subtype>double</subtype></BarLine></voice>
++        </Measure>
++      <Measure>
++        <voice><Spanner type="Pedal"><prev><location><measures>-1</measures><fractions>-1/2</fractions></location></prev></Spanner><Spanner type="Pedal"><Pedal><lineVisible>0</lineVisible></Pedal><next><location><measures>1</measures></location></next></Spanner><Chord><durationType>half</durationType><Note><pitch>48</pitch><tpc>14</tpc></Note></Chord><Chord><durationType>half</durationType><Note><pitch>55</pitch><tpc>15</tpc></Note></Chord><Fermata><subtype>fermataAbove</subtype></Fermata></voice>
++        </Measure>
++      <Measure><startRepeat/>
++        <voice><Spanner type="Pedal"><prev><location><measures>-1</measures></location></prev></Spanner><KeySig><concertKey>2</concertKey></KeySig><Chord><durationType>half</durationType><Note><pitch>50</pitch><tpc>16</tpc></Note></Chord><BarLine><subtype>end-repeat</subtype></BarLine><Chord><durationType>half</durationType><Note><pitch>57</pitch><tpc>17</tpc></Note></Chord></voice>
++        </Measure>
++      <Measure><endRepeat>2</endRepeat>
++        <voice><Chord><durationType>half</durationType><Note><pitch>57</pitch><tpc>17</tpc></Note></Chord><Rest><durationType>half</durationType></Rest></voice>
++        </Measure>
++      <Measure>
++        <voice><Chord><durationType>whole</durationType><Note><pitch>50</pitch><tpc>16</tpc></Note></Chord></voice>
++        </Measure>
++      <Measure>
++        <voice><Chord><durationType>whole</durationType><Note><pitch>50</pitch><tpc>16</tpc></Note></Chord></voice>
++        </Measure>
++      </Staff>
++    </Score>
++  </museScore>
+diff --git a/src/composing/tests/notated_marks_tests.cpp b/src/composing/tests/notated_marks_tests.cpp
+new file mode 100644
+index 0000000000..d3d492ccd0
+--- /dev/null
++++ b/src/composing/tests/notated_marks_tests.cpp
+@@ -0,0 +1,313 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-only
++ * MuseScore-Studio-CLA-applies
++ *
++ * MuseScore Studio
++ * Music Composition & Notation
++ *
++ * Copyright (C) 2026 MuseScore Limited
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 3 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++
++// The reader of notated marks (notemodel/notatedmarks.h; fix plan run 12, piece R).
++//
++// The fixture nm_marks.mscx: 7 bars of 4/4 (1920 ticks each), two staves of one part each.
++//   bar 1 (0)      tempo text "Allegro"; staff text "ritmico" (no tempo); staff 1: a damper pedal from 960
++//   bar 2 (1920)   staff 0: a breath mark after the first half note, a fermata on the second, tied into bar 3;
++//                  the pedal held throughout; a double bar line at the end
++//   bar 3 (3840)   staff 1: the pedal changes; staff 0: a sostenuto pedal over the second half;
++//                  staff 1: a fermata on the bar line at the end
++//   bar 4 (5760)   a start repeat; both staves change to two sharps; an end-repeat bar line in the middle of the bar;
++//                  staff text "poco ritard." there
++//   bar 5 (7680)   both staves rest in the second half, staff 0 with a fermata and a caesura; an end repeat, twice
++//   bar 6 (9600)   a ritardando line to the start of bar 7; staff text "a tempo" after the bar's last note
++//   bar 7 (11520)  the final bar line at 13440
++
++#include <gtest/gtest.h>
++
++#include <algorithm>
++#include <set>
++#include <string>
++#include <vector>
++
++#include "composing/analysis/notemodel/notatedmarks.h"
++#include "composing/analysis/notemodel/note_model.h"
++
++#include "engraving/dom/masterscore.h"
++#include "engraving/dom/measure.h"
++#include "engraving/dom/spanner.h"
++#include "engraving/tests/utils/scorerw.h"
++
++namespace nm = mu::composing::analysis::notemodel;
++using mu::engraving::BarLineType;
++using mu::engraving::GradualTempoChangeType;
++using mu::engraving::MasterScore;
++using mu::engraving::ScoreRW;
++using Kind = nm::NotatedMarkKind;
++
++namespace {
++constexpr int kBar = 1920;
++constexpr int kHalf = 960;
++constexpr int kEnd = 7 * kBar;
++
++struct Fixture {
++    MasterScore* score = ScoreRW::readScore(u"data/nm_marks.mscx");
++
++    Fixture() = default;
++    ~Fixture() { delete score; }
++    Fixture(const Fixture&) = delete;
++    Fixture& operator=(const Fixture&) = delete;
++};
++
++std::vector<nm::NotatedMark> ofKind(const nm::NotatedMarks& all, Kind kind)
++{
++    std::vector<nm::NotatedMark> out;
++    std::copy_if(all.marks.begin(), all.marks.end(), std::back_inserter(out),
++                 [kind](const nm::NotatedMark& m) { return m.kind == kind; });
++    return out;
++}
++
++const nm::ChangePoint* pointAt(const nm::NotatedMarks& all, int tick)
++{
++    for (const nm::ChangePoint& p : all.changePoints) {
++        if (p.tick == tick) {
++            return &p;
++        }
++    }
++    return nullptr;
++}
++
++bool hasSpan(const nm::NotatedMark& m)
++{
++    return m.kind == Kind::Pedal || (m.kind == Kind::Tempo && m.endTick != m.tick);
++}
++} // namespace
++
++TEST(Composing_NotatedMarksTests, FermatasWithTheirStaffAndWhatTheyStandOn)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const std::vector<nm::NotatedMark> fermatas = ofKind(nm::readNotatedMarks(f.score), Kind::Fermata);
++    ASSERT_EQ(fermatas.size(), 3u);
++
++    EXPECT_EQ(fermatas[0].tick, kBar + kHalf);
++    EXPECT_EQ(fermatas[0].staff, 0) << "on one staff only";
++    EXPECT_EQ(fermatas[0].voice, 0);
++    EXPECT_EQ(fermatas[0].attachment, nm::MarkAttachment::Notes);
++    EXPECT_EQ(fermatas[0].endTick, 2 * kBar + kHalf) << "the release of the tied note";
++
++    EXPECT_EQ(fermatas[1].tick, 3 * kBar);
++    EXPECT_EQ(fermatas[1].staff, 1);
++    EXPECT_EQ(fermatas[1].attachment, nm::MarkAttachment::BarLine);
++
++    EXPECT_EQ(fermatas[2].tick, 4 * kBar + kHalf);
++    EXPECT_EQ(fermatas[2].staff, 0);
++    EXPECT_EQ(fermatas[2].attachment, nm::MarkAttachment::Rest);
++    EXPECT_EQ(fermatas[2].endTick, 5 * kBar) << "the end of the rest";
++}
++
++TEST(Composing_NotatedMarksTests, BreathMarkAndCaesura)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const nm::NotatedMarks all = nm::readNotatedMarks(f.score);
++    const std::vector<nm::NotatedMark> breaths = ofKind(all, Kind::BreathMark);
++    ASSERT_EQ(breaths.size(), 1u);
++    EXPECT_EQ(breaths[0].tick, kBar + kHalf);
++    EXPECT_EQ(breaths[0].staff, 0);
++    const std::vector<nm::NotatedMark> caesuras = ofKind(all, Kind::Caesura);
++    ASSERT_EQ(caesuras.size(), 1u);
++    EXPECT_EQ(caesuras[0].tick, 5 * kBar);
++    EXPECT_EQ(caesuras[0].staff, 0);
++}
++
++TEST(Composing_NotatedMarksTests, BarLinesThatAreNotNormalOnes)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const std::vector<nm::NotatedMark> bars = ofKind(nm::readNotatedMarks(f.score), Kind::BarLine);
++    struct Expected { int tick; BarLineType type; int repeatCount; bool drawnByLayout; };
++    const std::vector<Expected> expected {
++        { 2 * kBar, BarLineType::DOUBLE, 0, false },
++        { 3 * kBar, BarLineType::DOUBLE, 0, true },                // before the new key signature, by the style
++        { 3 * kBar, BarLineType::START_REPEAT, 0, false },
++        { 3 * kBar + kHalf, BarLineType::END_REPEAT, 0, false },   // inside bar 4
++        { 5 * kBar, BarLineType::END_REPEAT, 2, false },
++        { kEnd, BarLineType::END, 0, true },
++    };
++    ASSERT_EQ(bars.size(), expected.size());
++    for (size_t i = 0; i < bars.size(); ++i) {
++        EXPECT_EQ(bars[i].tick, expected[i].tick) << i;
++        EXPECT_EQ(bars[i].barLineType, expected[i].type) << i;
++        EXPECT_EQ(bars[i].repeatCount, expected[i].repeatCount) << i;
++        EXPECT_EQ(bars[i].drawnByLayout, expected[i].drawnByLayout) << i;
++        EXPECT_EQ(bars[i].staff, -1) << i << ": the same on every staff";
++    }
++}
++
++TEST(Composing_NotatedMarksTests, TempoMarksAndTheWordsForSlowing)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const std::vector<nm::NotatedMark> tempi = ofKind(nm::readNotatedMarks(f.score), Kind::Tempo);
++    ASSERT_EQ(tempi.size(), 4u) << "\"ritmico\" is no tempo mark";
++
++    EXPECT_EQ(tempi[0].tick, 0);
++    EXPECT_EQ(tempi[0].text, "Allegro");
++    EXPECT_EQ(tempi[0].staff, -1) << "a tempo text is the whole texture's";
++    EXPECT_FALSE(tempi[0].recognizedByWords);
++    EXPECT_EQ(tempi[0].tempoChange, GradualTempoChangeType::Undefined);
++
++    EXPECT_EQ(tempi[1].tick, 3 * kBar + kHalf);
++    EXPECT_EQ(tempi[1].text, "poco ritard.");
++    EXPECT_EQ(tempi[1].staff, 0);
++    EXPECT_TRUE(tempi[1].recognizedByWords);
++    EXPECT_EQ(tempi[1].tempoChange, GradualTempoChangeType::Ritardando);
++
++    EXPECT_EQ(tempi[2].tick, 5 * kBar);
++    EXPECT_EQ(tempi[2].endTick, 6 * kBar);
++    EXPECT_FALSE(tempi[2].recognizedByWords);
++    EXPECT_EQ(tempi[2].tempoChange, GradualTempoChangeType::Ritardando);
++
++    EXPECT_EQ(tempi[3].tick, 6 * kBar) << "written at the end of bar 6";
++    EXPECT_EQ(tempi[3].text, "a tempo");
++    EXPECT_EQ(tempi[3].tempoChange, GradualTempoChangeType::Undefined);
++}
++
++TEST(Composing_NotatedMarksTests, AKeySignatureChangeInMidScoreOnEachStaff)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const std::vector<nm::NotatedMark> changes = ofKind(nm::readNotatedMarks(f.score), Kind::KeySignatureChange);
++    ASSERT_EQ(changes.size(), 2u) << "none at the start of the score or of a system";
++    for (int staff : { 0, 1 }) {
++        EXPECT_EQ(changes[static_cast<size_t>(staff)].tick, 3 * kBar);
++        EXPECT_EQ(changes[static_cast<size_t>(staff)].staff, staff);
++    }
++}
++
++TEST(Composing_NotatedMarksTests, PedalMarksWithTheirSpansAndAChangeAsTwo)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const std::vector<nm::NotatedMark> pedals = ofKind(nm::readNotatedMarks(f.score), Kind::Pedal);
++    ASSERT_EQ(pedals.size(), 3u);
++    EXPECT_EQ(pedals[0].tick, kHalf);
++    EXPECT_EQ(pedals[0].endTick, 2 * kBar);
++    EXPECT_EQ(pedals[1].tick, 2 * kBar);
++    EXPECT_EQ(pedals[1].endTick, 3 * kBar);
++    for (size_t i : { 0, 1 }) {
++        EXPECT_EQ(pedals[i].staff, 1);
++        EXPECT_EQ(pedals[i].pedal, nm::PedalKind::Damper);
++    }
++    EXPECT_EQ(pedals[2].tick, 2 * kBar + kHalf);
++    EXPECT_EQ(pedals[2].endTick, 3 * kBar);
++    EXPECT_EQ(pedals[2].staff, 0);
++    EXPECT_EQ(pedals[2].pedal, nm::PedalKind::Sostenuto);
++}
++
++TEST(Composing_NotatedMarksTests, ChangePointsInsideAPedalAreHeldAndNoReleaseMoves)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const nm::NotatedMarks all = nm::readNotatedMarks(f.score);
++    for (const nm::ChangePoint& p : all.changePoints) {
++        EXPECT_EQ(p.pedalHeld(), kHalf <= p.tick && p.tick < 3 * kBar) << p.tick;
++        EXPECT_EQ(p.allSilent, p.tick == 4 * kBar + kHalf) << p.tick;
++        for (int i : p.pedalMarks) {
++            const nm::NotatedMark& pedal = all.marks[static_cast<size_t>(i)];
++            EXPECT_EQ(pedal.kind, Kind::Pedal);
++            EXPECT_TRUE(pedal.tick <= p.tick && p.tick < pedal.endTick) << p.tick;
++        }
++    }
++    // the half notes of staff 1 end where they are written to, so the points between them are there
++    ASSERT_TRUE(pointAt(all, kBar + kHalf));
++    EXPECT_EQ(pointAt(all, kBar + kHalf)->pedalMarks.size(), 1u);
++    ASSERT_TRUE(pointAt(all, 2 * kBar));
++    EXPECT_EQ(pointAt(all, 2 * kBar)->pedalMarks.size(), 1u) << "at the change only the new pedal";
++    ASSERT_TRUE(pointAt(all, 2 * kBar + kHalf));
++    EXPECT_EQ(pointAt(all, 2 * kBar + kHalf)->pedalMarks.size(), 2u);
++}
++
++TEST(Composing_NotatedMarksTests, ARangeInMidScoreGivesItsOwnMarksOnly)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const nm::NotatedMarks bar2 = nm::readNotatedMarks(f.score, kBar, 2 * kBar);
++    EXPECT_EQ(bar2.startTick, kBar);
++    EXPECT_EQ(bar2.endTick, 2 * kBar);
++    ASSERT_EQ(bar2.marks.size(), 4u) << "pedal, fermata, breath mark, double bar line";
++    // the pedal began before the range and has its own whole span; the next one begins at the range's end
++    EXPECT_EQ(bar2.marks[0].kind, Kind::Pedal);
++    EXPECT_EQ(bar2.marks[0].tick, kHalf);
++    EXPECT_EQ(bar2.marks[0].endTick, 2 * kBar);
++    EXPECT_EQ(bar2.marks[1].kind, Kind::Fermata);
++    EXPECT_EQ(bar2.marks[1].endTick, 2 * kBar + kHalf) << "the tie is followed out of the range";
++    EXPECT_EQ(bar2.marks[2].kind, Kind::BreathMark);
++    EXPECT_EQ(bar2.marks[3].kind, Kind::BarLine);
++    for (const nm::ChangePoint& p : bar2.changePoints) {
++        EXPECT_TRUE(kBar <= p.tick && p.tick < 2 * kBar) << p.tick;
++        EXPECT_TRUE(p.pedalHeld()) << p.tick;
++    }
++
++    const nm::NotatedMarks bar7 = nm::readNotatedMarks(f.score, 6 * kBar, kEnd);
++    ASSERT_EQ(bar7.marks.size(), 1u) << "the ritardando ended where this range starts";
++    EXPECT_EQ(bar7.marks[0].kind, Kind::BarLine);
++
++    EXPECT_TRUE(nm::readNotatedMarks(f.score, kBar, kBar).marks.empty());
++    EXPECT_TRUE(nm::readNotatedMarks(nullptr).marks.empty());
++}
++
++// Every mark is in exactly one of two ranges side by side; a pedal or tempo line in each range it overlaps.
++TEST(Composing_NotatedMarksTests, RangesSideBySideGiveEveryMarkOnce)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    const nm::NotatedMarks all = nm::readNotatedMarks(f.score);
++    for (int step : { kBar, kHalf, 480, 2 * kBar + 480 }) {
++        size_t found = 0;
++        for (int from = 0; from < kEnd; from += step) {
++            const int to = std::min(from + step, kEnd);
++            const nm::NotatedMarks part = nm::readNotatedMarks(f.score, from, to);
++            for (const nm::NotatedMark& m : part.marks) {
++                EXPECT_EQ(std::count(all.marks.begin(), all.marks.end(), m), 1) << m.tick << " in " << from;
++                found += hasSpan(m) ? 0 : 1;
++            }
++            for (const nm::NotatedMark& m : all.marks) {
++                if (hasSpan(m)) {
++                    EXPECT_EQ(std::count(part.marks.begin(), part.marks.end(), m), m.tick < to && m.endTick > from ? 1 : 0)
++                        << m.tick << " in " << from;
++                }
++            }
++        }
++        EXPECT_EQ(static_cast<int>(found), std::count_if(all.marks.begin(), all.marks.end(),
++                                                         [](const nm::NotatedMark& m) { return !hasSpan(m); }))
++            << "in steps of " << step;
++    }
++}
++
++TEST(Composing_NotatedMarksTests, OnlyTheMeasuresOfTheRangeAreRead)
++{
++    const Fixture f;
++    ASSERT_TRUE(f.score);
++    nm::ReadRecorder recorder;
++    nm::readNotatedMarks(f.score, 3 * kBar + 480, 4 * kBar + 480);
++    nm::ReadRecord part = recorder.take();
++    EXPECT_EQ(part.at(nm::ReadPlace::MarkWalk).ticks, (std::set<int> { 3 * kBar, 4 * kBar }));
++    for (int tick : part.at(nm::ReadPlace::NoteWalk).ticks) {
++        EXPECT_TRUE(3 * kBar <= tick && tick < 5 * kBar) << tick;
++    }
++    nm::readNotatedMarks(f.score);
++    EXPECT_EQ(recorder.take().at(nm::ReadPlace::MarkWalk).ticks.size(), 7u);
++}

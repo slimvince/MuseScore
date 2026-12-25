@@ -1,0 +1,63 @@
+E.EFFF
+======================================================================
+ERROR: test_an_old_option_needs_the_flag_and_empties_nothing (tools.tests.test_run_bach_preset_arm.TheArmARunAsksFor.test_an_old_option_needs_the_flag_and_empties_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\s\MS\tools\tests\test_run_bach_preset_arm.py", line 94, in test_an_old_option_needs_the_flag_and_empties_nothing
+    cases = [[o] for o in rbp.LEGACY_ONLY_OPTIONS if o not in ("--param-override", "--fullspine-no-override")]
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'run_bach_preset' has no attribute 'LEGACY_ONLY_OPTIONS'
+
+======================================================================
+ERROR: test_legacy_analysis_asks_for_the_old_arm_and_is_passed_through (tools.tests.test_run_bach_preset_arm.TheArmARunAsksFor.test_legacy_analysis_asks_for_the_old_arm_and_is_passed_through)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\s\MS\tools\tests\test_run_bach_preset_arm.py", line 80, in test_legacy_analysis_asks_for_the_old_arm_and_is_passed_through
+    self.assertEqual((code, manifest["inference_arm_requested"]), (0, rbp.ARM_LEGACY), err)
+                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_no_flag_asks_for_the_joint_arm (tools.tests.test_run_bach_preset_arm.TheArmARunAsksFor.test_no_flag_asks_for_the_joint_arm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\s\MS\tools\tests\test_run_bach_preset_arm.py", line 70, in test_no_flag_asks_for_the_joint_arm
+    self.assertEqual((code, manifest["inference_arm_requested"]), (0, rbp.ARM_JOINT), err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'legacy') != (0, 'joint')
+
+First differing element 0:
+1
+0
+
+- (1, 'legacy')
++ (0, 'joint') : 
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! INFERENCE-ARM FAULT: preset=Baroque
+!!   the invocation asked for the legacy arm and the produced files report the joint arm
+!!   This corpus is NOT safe to measure; see OPEN_ITEMS.md OI-307.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+======================================================================
+FAIL: test_the_other_arm_in_the_output_stops_the_run (tools.tests.test_run_bach_preset_arm.TheArmARunAsksFor.test_the_other_arm_in_the_output_stops_the_run) (flags=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\s\MS\tools\tests\test_run_bach_preset_arm.py", line 87, in test_the_other_arm_in_the_output_stops_the_run
+    self.assertEqual(code, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_the_other_arm_in_the_output_stops_the_run (tools.tests.test_run_bach_preset_arm.TheArmARunAsksFor.test_the_other_arm_in_the_output_stops_the_run) (flags=['--legacy-analysis'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\s\MS\tools\tests\test_run_bach_preset_arm.py", line 87, in test_the_other_arm_in_the_output_stops_the_run
+    self.assertEqual(code, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.235s
+
+FAILED (failures=3, errors=2)

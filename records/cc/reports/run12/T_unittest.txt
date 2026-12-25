@@ -1,0 +1,114 @@
+...............  !! C:\Users\vince\AppData\Local\Temp\tmpopc5vypo\bed\s1.fullspine.json: phraseTextureTicks (2) and phraseTextureStrength (1) differ in length; left out of the L1.5 row
+...................................................................................................[compare_rn] score_piece: DROPPED K000-2.ours.json — ours load failed (JSONDecodeError: Expecting value: line 1 column 14 (char 13))
+[compare_rn] grid_score_piece_tsv: DROPPED K000-2.ours.json (JSONDecodeError: Expecting value: line 1 column 14 (char 13))
+..................................................................................................................................................ERROR: CONTAMINATION: probe01.ours.json fingerprint differs from the Baroque manifest (foreign-preset / stale file)
+E.....................  !! ARM-UNKNOWN: C:\Users\vince\AppData\Local\Temp\tmpeikbjdi1 carries no established inference arm (manifest schema 2). It cannot be told apart from a corpus produced by the other pipeline. See OPEN_ITEMS.md OI-307; tools/audit/corpus_arm_stamp.py --apply establishes it where the files themselves say.
+......................................................................................................................................ss.................................C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmp10ivqn2a\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmpwxv40vzh\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmpd4r9k0l7\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmp1g0fl4tp\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmpya9jmicv\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmpw0rb_tzf\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmpq81grumi\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmpi4seazzw\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmptqkauk8m\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\w12\T\tools\wir_placement_check.py:508: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\vince\\AppData\\Local\\Temp\\tmpm2eye8fo\\analysis.txt' mode='r' encoding='utf-8'>
+  for raw in open(path, encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......................................................................
+======================================================================
+ERROR: test_main_validates_manifest_then_runs (test_metric_scripts.TestCharacteriseBirFalse.test_main_validates_manifest_then_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w12\T\tools\characterise_bir_false.py", line 441, in main
+    manifest = validate_corpus_dir(corpus_dir, expect_arm=args.expect_arm)
+  File "C:\w12\T\tools\characterise_bir_false.py", line 155, in validate_corpus_dir
+    raise CorpusValidationError(
+        f"CONTAMINATION: {stem}.ours.json fingerprint differs from the "
+        f"{preset} manifest (foreign-preset / stale file)")
+characterise_bir_false.CorpusValidationError: CONTAMINATION: probe01.ours.json fingerprint differs from the Baroque manifest (foreign-preset / stale file)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\w12\T\tools\tests\test_metric_scripts.py", line 548, in test_main_validates_manifest_then_runs
+    cbf.main(["--corpus-dir", str(corpus), "--wir-dir", str(corpus)])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\w12\T\tools\characterise_bir_false.py", line 444, in main
+    sys.exit(2)
+    ~~~~~~~~^^^
+SystemExit: 2
+
+----------------------------------------------------------------------
+Ran 531 tests in 17.209s
+
+FAILED (errors=1, skipped=2)
+dcml_parser: When in Rome stems the reader stopped on (neither placed nor on the leave-out list; never graded): probe_g3_mismatch, probe_g3_noscore, probe_w_noscore
+==============================================================================
+calibration_fit — Stage-5 Phase 3 Task A: Class-P reliability maps (L3 margin, L4 composite)
+Fit=fitting split; validate=held_out split. Jazz UNMAPPED (A-7). No behaviour change.
+==============================================================================
+
+########## CARRIER = baroque ##########
+  [L3 key margin / baroque] INSUFFICIENT cells (fit=0 hel=0)
+  [L4 chord composite / baroque] INSUFFICIENT cells (fit=0 hel=0)
+
+########## CARRIER = default ##########
+  [L3 key margin / default] INSUFFICIENT cells (fit=0 hel=0)
+  [L4 chord composite / default] INSUFFICIENT cells (fit=0 hel=0)
+
+=== WROTE ===
+==============================================================================
+conformal_check — Task D: split-conformal vs map-implied abstention (verdict material)
+==============================================================================
+
+########## CARRIER = baroque ##########
+  L3 key margin:
+    target=0.70  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.5 ret=1.0 corr=1.0 meets=True
+    target=0.75  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.625 ret=1.0 corr=1.0 meets=True
+    target=0.80  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.75 ret=1.0 corr=1.0 meets=True
+  L4 chord composite:
+    target=0.70  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.5 ret=1.0 corr=1.0 meets=True
+    target=0.75  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.625 ret=1.0 corr=1.0 meets=True
+    target=0.80  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.75 ret=1.0 corr=1.0 meets=True
+
+########## CARRIER = default ##########
+  L3 key margin:
+    target=0.70  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.5 ret=1.0 corr=1.0 meets=True
+    target=0.75  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.625 ret=1.0 corr=1.0 meets=True
+    target=0.80  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.75 ret=1.0 corr=1.0 meets=True
+  L4 chord composite:
+    target=0.70  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.5 ret=1.0 corr=1.0 meets=True
+    target=0.75  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.625 ret=1.0 corr=1.0 meets=True
+    target=0.80  CONFORMAL tau=None ret=None corr=None meets=None  |  MAP tau=0.75 ret=1.0 corr=1.0 meets=True
+
+[wrote C:\Users\vince\AppData\Local\Temp\tmpdczbtt5w\conformal.json]
+dcml_joint_grade whole: graded 1; wrote C:\Users\vince\AppData\Local\Temp\tmphtfh7atg\whole.json
+dcml_joint_grade range: graded 4; wrote C:\Users\vince\AppData\Local\Temp\tmphtfh7atg\range.json
+FIT kGateIMargin carrier=Baroque split=fitting baseline_root=66.0000 (current value 0.45)
+  ladder(coarse) lo=0.0 hi=1.2 steps=2 -> [0.0, 1.2]
+  kGateIMargin=0         root=66.0000 d=+0.0000 batch=54 newB=0 clsBdur_d=+0 feas=True
+  kGateIMargin=1.2       root=66.0000 d=+0.0000 batch=54 newB=0 clsBdur_d=+0 feas=True
+
+FIT SUMMARY kGateIMargin  baseline_root=66.0000 @ value=0.45
+  CANDIDATE (best feasible): value=0.0 root=66.0000 delta=+0.0000 batch=54
+  unconstrained-max: value=0.0 root=66.0000 feasible=True
+  RESULT: ALREADY-OPTIMAL-AT-THIS-RESOLUTION (best feasible = baseline; candidate value 0.0)

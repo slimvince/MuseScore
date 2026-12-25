@@ -1,0 +1,6 @@
+run 1 switch on exit 0 14:08:10
+run 1 switch off exit 0 14:08:21
+run 2 switch on exit 0 14:10:29
+run 2 switch off exit 0 14:10:40
+run 3 switch on exit 0 14:12:54
+run 3 switch off exit 0 14:13:04

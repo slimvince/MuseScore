@@ -1,0 +1,62 @@
+apply:0
+build exit:0
+[1/4] Automatic MOC and UIC for target batch_analyze
+[2/3] Building CXX object tools\CMakeFiles\batch_analyze.dir\batch_analyze.cpp.obj
+[3/3] Linking CXX executable batch_analyze.exe
+BUILD_EXIT 0 
+
+Fri Dec 25 15:37:53 WEST 2026
+suite exit:0
+Fri Dec 25 15:43:31 WEST 2026
+pipeline_snapshot_shard5: exit 0 94.4s
+pipeline_snapshot_shard7: exit 0 99.5s
+unittest_dcml_parser: exit 0 0.3s
+unittest_tools_tests: exit 0 23.0s
+test_batch_analyze_reference_writers: exit 0 48.0s
+test_batch_analyze_B5: exit 0 85.9s
+test_batch_analyze_span_study: exit 0 87.2s
+test_batch_analyze_span_product: exit 0 204.0s
+- composing: ran 1230 (unique names 1230), passed 1230, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 14 (unique names 14), passed 13, skipped 1, failed 0, disabled per process summed 8
+- notation: ran 77 (unique names 77), passed 73, skipped 4, failed 0, disabled per process summed 3
+TOTAL 338.2 FAILED: []
+a8 exit:0
+diff exit:0
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/G0/a8_start
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/T-1/a8
+files: 16 vs 16; only A 0; only B 0; differing 0; identical 16
+RESULT: IDENTICAL
+T-1 joint: rc 0 wall 526.5s; moved 1
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/T-1/joint
+committed mode: False
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+Fri Dec 25 15:52:19 WEST 2026
+T-1 legacy: rc 0 wall 473.1s; moved 1
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/F/start_legacy
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/T-1/legacy
+committed mode: False
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+Fri Dec 25 16:00:12 WEST 2026
+dump exit:0
+
+
+Files compared: 20 (A 20, B 20); files differing: 0; differences listed: 0.
+VERDICT: IDENTICAL
+Fri Dec 25 16:00:44 WEST 2026
+PROOF_DONE
+T-1 joint, no flag: rc 0 wall 528.6s; moved 1
+A: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/470883766499/scratchpad/act4/T-1/joint_noflag
+committed mode: True
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+Fri Dec 25 16:09:33 WEST 2026
+ALL_DONE
+
+[exited with code 0]

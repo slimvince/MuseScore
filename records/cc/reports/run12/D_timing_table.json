@@ -1,0 +1,442 @@
+{
+ "bach_chorale_001": {
+  "kind": "snapshot",
+  "measures": "23",
+  "complete": true,
+  "produceMs": [
+   5490.54,
+   5554.49,
+   5499.14
+  ],
+  "firstClickOnMs": [
+   5459.86,
+   5386.35,
+   5371.79
+  ],
+  "firstClickOffMs": [
+   53.3782,
+   46.2699,
+   46.0387
+  ],
+  "secondClickOffMs": [
+   0.0149,
+   0.0139,
+   0.0128
+  ],
+  "result": [
+   "ok segments=50"
+  ]
+ },
+ "bach_chorale_003": {
+  "kind": "snapshot",
+  "measures": "12",
+  "complete": true,
+  "produceMs": [
+   3227.44,
+   3260.7,
+   3265.95
+  ],
+  "firstClickOnMs": [
+   3164.79,
+   3159.79,
+   3155.69
+  ],
+  "firstClickOffMs": [
+   63.376,
+   62.9018,
+   62.9293
+  ],
+  "secondClickOffMs": [
+   0.0141,
+   0.0131,
+   0.0121
+  ],
+  "result": [
+   "ok segments=29"
+  ]
+ },
+ "bach_bwv806_prelude": {
+  "kind": "snapshot",
+  "measures": "37",
+  "complete": true,
+  "produceMs": [
+   21582.9,
+   21853.3,
+   22264.5
+  ],
+  "firstClickOnMs": [
+   21844.2,
+   21914.2,
+   21395.5
+  ],
+  "firstClickOffMs": [
+   483.025,
+   483.496,
+   482.799
+  ],
+  "secondClickOffMs": [
+   0.0172,
+   0.0157,
+   0.0248
+  ],
+  "result": [
+   "ok segments=153"
+  ]
+ },
+ "bach_bwv806_gigue": {
+  "kind": "snapshot",
+  "measures": "42",
+  "complete": true,
+  "produceMs": [
+   17490.7,
+   17499.2,
+   17562.2
+  ],
+  "firstClickOnMs": [
+   17576.2,
+   17930.4,
+   17967.8
+  ],
+  "firstClickOffMs": [
+   367.426,
+   361.968,
+   357.592
+  ],
+  "secondClickOffMs": [
+   0.0141,
+   0.0123,
+   0.0118
+  ],
+  "result": [
+   "ok segments=138"
+  ]
+ },
+ "mozart_k279_1": {
+  "kind": "snapshot",
+  "measures": "100",
+  "complete": true,
+  "produceMs": [
+   26889.3,
+   26952.0,
+   27101.3
+  ],
+  "firstClickOnMs": [
+   26886.1,
+   27156.7,
+   26732.0
+  ],
+  "firstClickOffMs": [
+   1195.23,
+   1237.34,
+   1221.61
+  ],
+  "secondClickOffMs": [
+   0.0198,
+   0.0134,
+   0.0132
+  ],
+  "result": [
+   "ok segments=389"
+  ]
+ },
+ "mozart_k280_1": {
+  "kind": "snapshot",
+  "measures": "144",
+  "complete": true,
+  "produceMs": [
+   24065.4,
+   24069.0,
+   24037.9
+  ],
+  "firstClickOnMs": [
+   23930.5,
+   24101.1,
+   24395.7
+  ],
+  "firstClickOffMs": [
+   1035.77,
+   1039.06,
+   1036.01
+  ],
+  "secondClickOffMs": [
+   0.0141,
+   0.014,
+   0.012
+  ],
+  "result": [
+   "ok segments=367"
+  ]
+ },
+ "chopin_bi105_op30_1": {
+  "kind": "snapshot",
+  "measures": "54",
+  "complete": true,
+  "produceMs": [
+   8063.43,
+   8150.65,
+   8360.01
+  ],
+  "firstClickOnMs": [
+   8242.03,
+   8194.46,
+   8434.96
+  ],
+  "firstClickOffMs": [
+   161.661,
+   161.542,
+   162.18
+  ],
+  "secondClickOffMs": [
+   0.0149,
+   0.0135,
+   0.016
+  ],
+  "result": [
+   "ok segments=86"
+  ]
+ },
+ "chopin_bi105_op30_2": {
+  "kind": "snapshot",
+  "measures": "65",
+  "complete": true,
+  "produceMs": [
+   10067.2,
+   10153.7,
+   10271.6
+  ],
+  "firstClickOnMs": [
+   10287.5,
+   10504.6,
+   10462.3
+  ],
+  "firstClickOffMs": [
+   193.517,
+   192.507,
+   191.444
+  ],
+  "secondClickOffMs": [
+   0.014,
+   0.0117,
+   0.0118
+  ],
+  "result": [
+   "ok segments=85"
+  ]
+ },
+ "corelli_op01n08a": {
+  "kind": "snapshot",
+  "measures": "16",
+  "complete": true,
+  "produceMs": [
+   2182.32,
+   2161.21,
+   2218.1
+  ],
+  "firstClickOnMs": [
+   2212.42,
+   2153.27,
+   2174.37
+  ],
+  "firstClickOffMs": [
+   49.1471,
+   48.3594,
+   47.226
+  ],
+  "secondClickOffMs": [
+   0.0141,
+   0.0127,
+   0.012
+  ],
+  "result": [
+   "ok segments=35"
+  ]
+ },
+ "schumann_kinderszenen_n01": {
+  "kind": "snapshot",
+  "measures": "22",
+  "complete": true,
+  "produceMs": [
+   2843.13,
+   2850.27,
+   2864.82
+  ],
+  "firstClickOnMs": [
+   2756.78,
+   2755.24,
+   2735.62
+  ],
+  "firstClickOffMs": [
+   112.549,
+   111.308,
+   111.709
+  ],
+  "secondClickOffMs": [
+   0.0146,
+   0.0122,
+   0.0131
+  ],
+  "result": [
+   "ok segments=52"
+  ]
+ },
+ "bach_chorale_137": {
+  "kind": "snapshot",
+  "measures": "14",
+  "complete": true,
+  "produceMs": [
+   4718.58,
+   4646.6,
+   4738.63
+  ],
+  "firstClickOnMs": [
+   4639.45,
+   4586.29,
+   4614.93
+  ],
+  "firstClickOffMs": [
+   69.5386,
+   67.9409,
+   68.3959
+  ],
+  "secondClickOffMs": [
+   0.0141,
+   0.0095,
+   0.0123
+  ],
+  "result": [
+   "ok segments=40"
+  ]
+ },
+ "bach_suites_BWV813_04_Air": {
+  "kind": "DCML",
+  "measures": "17",
+  "complete": true,
+  "produceMs": [
+   8903.81,
+   8819.31,
+   8912.02
+  ],
+  "firstClickOnMs": [
+   8787.61,
+   9069.04,
+   8790.89
+  ],
+  "firstClickOffMs": [
+   519.418,
+   523.008,
+   518.584
+  ],
+  "secondClickOffMs": [
+   0.0188,
+   0.0162,
+   0.0164
+  ],
+  "result": [
+   "ok segments=72"
+  ]
+ },
+ "cpe_bach_wq56n01": {
+  "kind": "DCML",
+  "measures": "176",
+  "complete": true,
+  "produceMs": [
+   36005.9,
+   35568.1,
+   35268.1
+  ],
+  "firstClickOnMs": [
+   35461.9,
+   35808.6,
+   35169.7
+  ],
+  "firstClickOffMs": [
+   2269.98,
+   2207.09,
+   2241.74
+  ],
+  "secondClickOffMs": [
+   0.0154,
+   0.0136,
+   0.013
+  ],
+  "result": [
+   "ok segments=523"
+  ]
+ },
+ "dvorak_op08n04": {
+  "kind": "DCML",
+  "measures": "59",
+  "complete": true,
+  "produceMs": [
+   13792.0,
+   14250.4,
+   14213.8
+  ],
+  "firstClickOnMs": [
+   14079.1,
+   14008.3,
+   14125.4
+  ],
+  "firstClickOffMs": [
+   287.426,
+   286.355,
+   287.838
+  ],
+  "secondClickOffMs": [
+   0.013,
+   0.011,
+   0.0115
+  ],
+  "result": [
+   "ok segments=116"
+  ]
+ },
+ "beethoven_sym9_openscore": {
+  "kind": "large",
+  "measures": "2617",
+  "complete": true,
+  "produceMs": [
+   3439.05,
+   3355.75,
+   3494.04
+  ],
+  "firstClickOnMs": [],
+  "firstClickOffMs": [
+   58514.6,
+   57764.7,
+   57754.5
+  ],
+  "secondClickOffMs": [
+   0.0624,
+   0.0887,
+   0.0585
+  ],
+  "result": [
+   "ok segments=0"
+  ]
+ },
+ "bach_mass_bwv232_part1": {
+  "kind": "large",
+  "measures": "1043",
+  "complete": true,
+  "produceMs": [
+   930601.0,
+   964544.0,
+   943042.0
+  ],
+  "firstClickOnMs": [],
+  "firstClickOffMs": [
+   24729.9,
+   24533.0,
+   24407.6
+  ],
+  "secondClickOffMs": [
+   0.0519,
+   0.0497,
+   0.0366
+  ],
+  "result": [
+   "ok segments=3960"
+  ]
+ }
+}
