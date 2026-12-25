@@ -1,0 +1,1810 @@
+{
+ "close": [
+  "OI-7",
+  "OI-84",
+  "OI-88",
+  "OI-102",
+  "OI-110",
+  "OI-112",
+  "OI-116",
+  "OI-145",
+  "OI-146",
+  "OI-161",
+  "OI-166",
+  "OI-168",
+  "OI-181",
+  "OI-183",
+  "OI-178",
+  "OI-195",
+  "OI-197",
+  "OI-199",
+  "OI-207",
+  "OI-208",
+  "OI-213",
+  "OI-219",
+  "OI-224",
+  "OI-278",
+  "OI-230",
+  "OI-232",
+  "OI-234",
+  "OI-236",
+  "OI-237",
+  "OI-238",
+  "OI-240",
+  "OI-241",
+  "OI-242",
+  "OI-246",
+  "OI-204",
+  "OI-202",
+  "OI-184",
+  "OI-187",
+  "OI-33",
+  "OI-35",
+  "OI-134",
+  "OI-89",
+  "OI-100",
+  "OI-123",
+  "OI-124",
+  "OI-126",
+  "OI-128",
+  "OI-129",
+  "OI-130",
+  "OI-132",
+  "OI-133",
+  "OI-135",
+  "OI-136",
+  "OI-137",
+  "OI-138",
+  "OI-139",
+  "OI-140",
+  "OI-153",
+  "OI-155",
+  "OI-151",
+  "OI-52",
+  "OI-157",
+  "OI-159",
+  "OI-160",
+  "OI-381",
+  "OI-382",
+  "OI-385",
+  "OI-386",
+  "OI-388",
+  "OI-389",
+  "OI-390",
+  "OI-392",
+  "OI-394",
+  "OI-395",
+  "OI-396",
+  "OI-400",
+  "OI-402",
+  "OI-404",
+  "OI-409",
+  "OI-410",
+  "OI-416",
+  "OI-419",
+  "OI-423",
+  "OI-426",
+  "OI-427",
+  "OI-430",
+  "OI-41",
+  "OI-42",
+  "OI-43",
+  "OI-44",
+  "OI-141",
+  "OI-142",
+  "OI-143",
+  "OI-144",
+  "OI-56",
+  "OI-62",
+  "OI-45",
+  "OI-47",
+  "OI-51",
+  "OI-257",
+  "OI-260",
+  "OI-265",
+  "OI-266",
+  "OI-268",
+  "OI-269",
+  "OI-270",
+  "OI-272",
+  "OI-273",
+  "OI-275",
+  "OI-276",
+  "OI-279",
+  "OI-282",
+  "OI-284",
+  "OI-285",
+  "OI-286",
+  "OI-287",
+  "OI-289",
+  "OI-291",
+  "OI-293",
+  "OI-294",
+  "OI-295",
+  "OI-298",
+  "OI-300",
+  "OI-303",
+  "OI-304",
+  "OI-305",
+  "OI-315",
+  "OI-318",
+  "OI-319",
+  "OI-320",
+  "OI-322",
+  "OI-324",
+  "OI-326",
+  "OI-327",
+  "OI-329",
+  "OI-331",
+  "OI-332",
+  "OI-333",
+  "OI-334",
+  "OI-335",
+  "OI-336",
+  "OI-337",
+  "OI-340",
+  "OI-343",
+  "OI-342",
+  "OI-344",
+  "OI-345",
+  "OI-348",
+  "OI-349",
+  "OI-350",
+  "OI-351",
+  "OI-353",
+  "OI-354",
+  "OI-355",
+  "OI-356",
+  "OI-358",
+  "OI-361",
+  "OI-362",
+  "OI-366",
+  "OI-367",
+  "OI-368",
+  "OI-369",
+  "OI-150",
+  "OI-370",
+  "OI-373",
+  "OI-375",
+  "OI-53",
+  "OI-54",
+  "OI-59",
+  "OI-60",
+  "OI-64",
+  "OI-69",
+  "OI-71",
+  "OI-78",
+  "OI-80"
+ ],
+ "old": [
+  "OI-1",
+  "OI-2",
+  "OI-3",
+  "OI-4",
+  "OI-5",
+  "OI-6",
+  "OI-8",
+  "OI-9",
+  "OI-10",
+  "OI-11",
+  "OI-12",
+  "OI-13",
+  "OI-14",
+  "OI-16",
+  "OI-17",
+  "OI-18",
+  "OI-19",
+  "OI-20",
+  "OI-21",
+  "OI-22",
+  "OI-86",
+  "OI-92",
+  "OI-93",
+  "OI-96",
+  "OI-97",
+  "OI-98",
+  "OI-99",
+  "OI-103",
+  "OI-104",
+  "OI-105",
+  "OI-106",
+  "OI-108",
+  "OI-109",
+  "OI-115",
+  "OI-117",
+  "OI-120",
+  "OI-122",
+  "OI-147",
+  "OI-163",
+  "OI-164",
+  "OI-165",
+  "OI-167",
+  "OI-169",
+  "OI-170",
+  "OI-171",
+  "OI-172",
+  "OI-173",
+  "OI-174",
+  "OI-175",
+  "OI-182",
+  "OI-23",
+  "OI-24",
+  "OI-25",
+  "OI-26",
+  "OI-27",
+  "OI-28",
+  "OI-29",
+  "OI-30",
+  "OI-87",
+  "OI-91",
+  "OI-196",
+  "OI-259",
+  "OI-261",
+  "OI-235",
+  "OI-36",
+  "OI-37",
+  "OI-131",
+  "OI-152",
+  "OI-156",
+  "OI-406",
+  "OI-424",
+  "OI-432",
+  "OI-439",
+  "OI-288",
+  "OI-63",
+  "OI-65",
+  "OI-70",
+  "OI-79",
+  "OI-81",
+  "OI-83"
+ ],
+ "marks": {
+  "OI-1": "[OLD ANALYSIS, step 1]",
+  "OI-2": "[OLD ANALYSIS, step 1]",
+  "OI-3": "[OLD ANALYSIS, step 1]",
+  "OI-4": "[OLD ANALYSIS, step 1]",
+  "OI-5": "[OLD ANALYSIS, step 1]",
+  "OI-6": "[OLD ANALYSIS, step 1]",
+  "OI-8": "[OLD ANALYSIS, step 1]",
+  "OI-9": "[OLD ANALYSIS, step 1]",
+  "OI-10": "[OLD ANALYSIS, step 1]",
+  "OI-11": "[OLD ANALYSIS, step 1]",
+  "OI-12": "[OLD ANALYSIS, step 1]",
+  "OI-13": "[OLD ANALYSIS, step 1]",
+  "OI-14": "[OLD ANALYSIS, step 1]",
+  "OI-15": "[BUG inference, step 6, with OI-243]",
+  "OI-16": "[OLD ANALYSIS, step 1]",
+  "OI-17": "[OLD ANALYSIS, step 1]",
+  "OI-18": "[OLD ANALYSIS, step 1]",
+  "OI-19": "[OLD ANALYSIS, step 1]",
+  "OI-20": "[OLD ANALYSIS, step 1]",
+  "OI-21": "[OLD ANALYSIS, step 1]",
+  "OI-22": "[OLD ANALYSIS, step 1]",
+  "OI-86": "[OLD ANALYSIS, step 1]",
+  "OI-90": "[RECORDS]",
+  "OI-92": "[OLD ANALYSIS, step 1]",
+  "OI-93": "[OLD ANALYSIS, step 1]",
+  "OI-94": "[BUG inference, step 4 and 6, with OI-247]",
+  "OI-96": "[OLD ANALYSIS, step 1]",
+  "OI-97": "[OLD ANALYSIS, step 1]",
+  "OI-98": "[OLD ANALYSIS, step 1]",
+  "OI-99": "[OLD ANALYSIS, step 1]",
+  "OI-101": "[RECORDS]",
+  "OI-103": "[OLD ANALYSIS, step 1]",
+  "OI-104": "[OLD ANALYSIS, step 1]",
+  "OI-105": "[OLD ANALYSIS, step 1]",
+  "OI-106": "[OLD ANALYSIS, step 1]",
+  "OI-107": "[RECORDS]",
+  "OI-108": "[OLD ANALYSIS, step 1]",
+  "OI-109": "[OLD ANALYSIS, step 1]",
+  "OI-111": "[RECORDS]",
+  "OI-113": "[BUG display, step 9 and 11]",
+  "OI-114": "[BUG display, step 9 and 11]",
+  "OI-115": "[OLD ANALYSIS, step 1]",
+  "OI-117": "[OLD ANALYSIS, step 1]",
+  "OI-118": "[TO DO, step 9]",
+  "OI-119": "[TO DO, step 9]",
+  "OI-120": "[OLD ANALYSIS, step 1]",
+  "OI-121": "[RECORDS]",
+  "OI-122": "[OLD ANALYSIS, step 1]",
+  "OI-147": "[OLD ANALYSIS, step 1]",
+  "OI-55": "[BUG inference, step 6]",
+  "OI-148": "[TO DO, step 1]",
+  "OI-149": "[BUG display, step 11]",
+  "OI-162": "[TO DO, step 9]",
+  "OI-163": "[OLD ANALYSIS, step 1]",
+  "OI-164": "[OLD ANALYSIS, step 1]",
+  "OI-165": "[OLD ANALYSIS, step 1]",
+  "OI-167": "[OLD ANALYSIS, step 1]",
+  "OI-169": "[OLD ANALYSIS, step 1]",
+  "OI-170": "[OLD ANALYSIS, step 1]",
+  "OI-171": "[OLD ANALYSIS, step 1]",
+  "OI-172": "[OLD ANALYSIS, step 1]",
+  "OI-173": "[OLD ANALYSIS, step 1]",
+  "OI-174": "[OLD ANALYSIS, step 1]",
+  "OI-175": "[OLD ANALYSIS, step 1]",
+  "OI-180": "[TO DO, step 1]",
+  "OI-182": "[OLD ANALYSIS, step 1]",
+  "OI-176": "[TO DO, step 7]",
+  "OI-177": "[TO DO, step 7]",
+  "OI-23": "[OLD ANALYSIS, step 1]",
+  "OI-24": "[OLD ANALYSIS, step 1]",
+  "OI-25": "[OLD ANALYSIS, step 1]",
+  "OI-26": "[OLD ANALYSIS, step 1]",
+  "OI-27": "[OLD ANALYSIS, step 1]",
+  "OI-28": "[OLD ANALYSIS, step 1]",
+  "OI-29": "[OLD ANALYSIS, step 1]",
+  "OI-30": "[OLD ANALYSIS, step 1]",
+  "OI-31": "[BUG tools, step 3 and 7, with OI-186]",
+  "OI-32": "[CHOICE, step 3, with OI-420]",
+  "OI-87": "[OLD ANALYSIS, step 1]",
+  "OI-91": "[OLD ANALYSIS, step 1]",
+  "OI-186": "[BUG tools, step 3 and 7]",
+  "OI-192": "[TO DO, step 1 and 6]",
+  "OI-193": "[TO DO, step 8]",
+  "OI-194": "[BUG inference, step 6, with OI-55]",
+  "OI-196": "[OLD ANALYSIS, step 1]",
+  "OI-198": "[TO DO, step 1]",
+  "OI-200": "[TO DO, step 5]",
+  "OI-201": "[BUG inference, step 6]",
+  "OI-206": "[BUG display, step 1]",
+  "OI-209": "[TO DO, step 5]",
+  "OI-210": "[CHOICE, step 7, with OI-442]",
+  "OI-211": "[BUG display, no step]",
+  "OI-212": "[BUG failure, step 1 and 2, with OI-445]",
+  "OI-214": "[BUG failure, step 2 and 6]",
+  "OI-215": "[BUG inference, step 6]",
+  "OI-216": "[BUG failure, step 2 and 6, with OI-214]",
+  "OI-217": "[BUG failure, step 2 and 6, with OI-214]",
+  "OI-218": "[RECORDS]",
+  "OI-220": "[RECORDS]",
+  "OI-221": "[TO DO, step 8]",
+  "OI-222": "[RECORDS]",
+  "OI-223": "[RECORDS]",
+  "OI-225": "[RECORDS]",
+  "OI-226": "[BUG inference, step 6]",
+  "OI-227": "[BUG inference, step 6, with OI-215]",
+  "OI-228": "[BUG inference, step 4 and 6]",
+  "OI-365": "[CHOICE, step 5]",
+  "OI-277": "[BUG inference, step 5 and 6]",
+  "OI-229": "[RECORDS]",
+  "OI-231": "[BUG inference, step 8]",
+  "OI-233": "[RECORDS]",
+  "OI-258": "[CHOICE, step 8]",
+  "OI-259": "[OLD ANALYSIS, step 1]",
+  "OI-261": "[OLD ANALYSIS, step 1]",
+  "OI-262": "[CHOICE, step 11]",
+  "OI-263": "[CHOICE, step 11]",
+  "OI-264": "[CHOICE, step 11]",
+  "OI-271": "[CHOICE, step 3]",
+  "OI-267": "[BUG inference, step 6, with OI-201]",
+  "OI-235": "[OLD ANALYSIS, step 1]",
+  "OI-239": "[BUG inference, step 4]",
+  "OI-243": "[BUG inference, step 6]",
+  "OI-244": "[BUG inference, step 6]",
+  "OI-245": "[BUG inference, step 4]",
+  "OI-247": "[BUG inference, step 3, 4 and 6]",
+  "OI-248": "[BUG inference, step 4]",
+  "OI-249": "[BUG inference, step 4, with OI-248]",
+  "OI-250": "[BUG inference, step 4 and 6]",
+  "OI-251": "[BUG inference, step 4]",
+  "OI-252": "[BUG inference, step 4]",
+  "OI-253": "[BUG inference, step 4]",
+  "OI-254": "[BUG display, step 11]",
+  "OI-255": "[CHOICE, step 11]",
+  "OI-256": "[TO DO, step 2]",
+  "OI-205": "[RECORDS]",
+  "OI-203": "[BUG failure, step 1 and 2, with OI-445]",
+  "OI-188": "[BUG inference, step 6, with OI-215]",
+  "OI-189": "[BUG inference, step 7]",
+  "OI-190": "[CHOICE, step 5]",
+  "OI-191": "[BUG inference, step 7]",
+  "OI-185": "[TO DO, step 3]",
+  "OI-179": "[TO DO, step 3]",
+  "OI-34": "[RECORDS]",
+  "OI-36": "[OLD ANALYSIS, step 1]",
+  "OI-37": "[OLD ANALYSIS, step 1]",
+  "OI-38": "[TO DO, step 3]",
+  "OI-39": "[TO DO, step 3, with OI-38]",
+  "OI-40": "[IDEA, no step]",
+  "OI-85": "[RECORDS]",
+  "OI-95": "[RECORDS]",
+  "OI-125": "[BUG tools, step 3]",
+  "OI-127": "[RECORDS]",
+  "OI-131": "[OLD ANALYSIS, step 1]",
+  "OI-152": "[OLD ANALYSIS, step 1]",
+  "OI-154": "[IDEA, no step]",
+  "OI-156": "[OLD ANALYSIS, step 1]",
+  "OI-158": "[TO DO, step 3]",
+  "OI-57": "[TO DO, step 3]",
+  "OI-378": "[RECORDS]",
+  "OI-379": "[RECORDS]",
+  "OI-380": "[RECORDS]",
+  "OI-383": "[RECORDS]",
+  "OI-384": "[RECORDS]",
+  "OI-387": "[BUG failure, step 1 and 2, with OI-445]",
+  "OI-391": "[BUG tools, step 3]",
+  "OI-393": "[RECORDS]",
+  "OI-397": "[BUG display, step 11]",
+  "OI-398": "[BUG display, step 12]",
+  "OI-399": "[BUG tools, step 3]",
+  "OI-401": "[BUG failure, step 1 and 2, with OI-445]",
+  "OI-403": "[RECORDS]",
+  "OI-405": "[TO DO, step 3]",
+  "OI-406": "[OLD ANALYSIS, step 1]",
+  "OI-407": "[RECORDS]",
+  "OI-408": "[BUG inference, step 4, with OI-248]",
+  "OI-411": "[BUG tools, step 3]",
+  "OI-412": "[BUG tools, step 3, with OI-411]",
+  "OI-413": "[BUG tools, step 3]",
+  "OI-414": "[BUG tools, step 3]",
+  "OI-415": "[BUG tools, step 3]",
+  "OI-417": "[RECORDS]",
+  "OI-418": "[RECORDS]",
+  "OI-420": "[BUG tools, step 3]",
+  "OI-421": "[BUG tools, step 3]",
+  "OI-422": "[BUG inference, step 7]",
+  "OI-424": "[OLD ANALYSIS, step 1]",
+  "OI-425": "[BUG tools, step 3]",
+  "OI-428": "[BUG tools, step 3]",
+  "OI-429": "[RECORDS]",
+  "OI-431": "[RECORDS]",
+  "OI-432": "[OLD ANALYSIS, step 1]",
+  "OI-433": "[BUG tools, step 1, with OI-307]",
+  "OI-434": "[RECORDS]",
+  "OI-435": "[RECORDS]",
+  "OI-436": "[BUG tools, step 1]",
+  "OI-437": "[BUG failure, step 1 and 2, with OI-445]",
+  "OI-438": "[BUG tools, step 3]",
+  "OI-439": "[OLD ANALYSIS, step 1]",
+  "OI-440": "[RECORDS]",
+  "OI-441": "[TO DO, step 3]",
+  "OI-442": "[CHOICE, step 7]",
+  "OI-443": "[TO DO, step 5]",
+  "OI-444": "[TO DO, step 3]",
+  "OI-445": "[BUG failure, step 1 and 2]",
+  "OI-446": "[BUG failure, step 2]",
+  "OI-447": "[BUG inference, step 4]",
+  "OI-448": "[BUG inference, step 2]",
+  "OI-449": "[BUG tools, step 2]",
+  "OI-450": "[BUG inference, step 5 and 6]",
+  "OI-451": "[BUG tools, step 1, with OI-436]",
+  "OI-452": "[TO DO, step 10]",
+  "OI-453": "[TO DO, step 10]",
+  "OI-454": "[CHOICE, step 7]",
+  "OI-46": "[RECORDS]",
+  "OI-48": "[BUG inference, step 4]",
+  "OI-49": "[RECORDS]",
+  "OI-50": "[RECORDS]",
+  "OI-274": "[RECORDS]",
+  "OI-280": "[RECORDS]",
+  "OI-281": "[RECORDS]",
+  "OI-283": "[RECORDS]",
+  "OI-288": "[OLD ANALYSIS, step 1]",
+  "OI-290": "[RECORDS]",
+  "OI-292": "[RECORDS]",
+  "OI-296": "[RECORDS]",
+  "OI-297": "[RECORDS]",
+  "OI-299": "[RECORDS]",
+  "OI-301": "[RECORDS]",
+  "OI-302": "[RECORDS]",
+  "OI-306": "[RECORDS]",
+  "OI-307": "[BUG tools, step 1]",
+  "OI-308": "[BUG tools, step 1, with OI-307]",
+  "OI-309": "[RECORDS]",
+  "OI-310": "[RECORDS]",
+  "OI-311": "[RECORDS]",
+  "OI-312": "[BUG tools, step 1, with OI-307]",
+  "OI-313": "[BUG tools, step 1, with OI-307]",
+  "OI-314": "[BUG tools, step 3]",
+  "OI-316": "[RECORDS]",
+  "OI-317": "[RECORDS]",
+  "OI-321": "[RECORDS]",
+  "OI-323": "[RECORDS]",
+  "OI-325": "[TO DO, step 4]",
+  "OI-328": "[RECORDS]",
+  "OI-330": "[RECORDS]",
+  "OI-338": "[RECORDS]",
+  "OI-339": "[RECORDS]",
+  "OI-341": "[RECORDS]",
+  "OI-346": "[TO DO, step 10]",
+  "OI-347": "[RECORDS]",
+  "OI-352": "[RECORDS]",
+  "OI-357": "[BUG inference, step 4 and 6, with OI-247]",
+  "OI-360": "[RECORDS]",
+  "OI-359": "[TO DO, step 3]",
+  "OI-363": "[BUG inference, step 4 and 6, with OI-247]",
+  "OI-364": "[RECORDS]",
+  "OI-371": "[RECORDS]",
+  "OI-372": "[RECORDS]",
+  "OI-374": "[RECORDS]",
+  "OI-376": "[RECORDS]",
+  "OI-377": "[RECORDS]",
+  "OI-63": "[OLD ANALYSIS, step 1]",
+  "OI-65": "[OLD ANALYSIS, step 1]",
+  "OI-66": "[IDEA, no step]",
+  "OI-67": "[TO DO, step 10]",
+  "OI-68": "[TO DO, step 12]",
+  "OI-70": "[OLD ANALYSIS, step 1]",
+  "OI-58": "[BUG inference, step 6]",
+  "OI-61": "[BUG inference, step 4, with OI-48]",
+  "OI-72": "[BUG inference, step 4 and 6, with OI-74]",
+  "OI-73": "[TO DO, step 8]",
+  "OI-74": "[BUG inference, step 4 and 6]",
+  "OI-75": "[TO DO, step 8]",
+  "OI-76": "[TO DO, step 9]",
+  "OI-77": "[BUG inference, step 6]",
+  "OI-79": "[OLD ANALYSIS, step 1]",
+  "OI-81": "[OLD ANALYSIS, step 1]",
+  "OI-82": "[BUG inference, step 6, with OI-58]",
+  "OI-83": "[OLD ANALYSIS, step 1]"
+ },
+ "sections": {
+  "OI-228": [
+   "## Known bug: Only struck notes count, not sounding ones\n\nThe analysis goes through the score from one change of notes to the next; each such point is called a moment here. At each moment, only the notes struck there count as evidence. A held bass or chord note is noticed only when the program checks whether a chord note is missing. The bass it uses is the lowest struck note, so a held C under a new E and G gives E as the bass.\n\n- Area: inference\n- Rank: 1\n- Step: 4 and 6.\n- Known: Read in the code, and counted.\n- Effect: The bass has another name than the true one at 21 % of the moments in the chorales (15 % of the time). In 38 % of the seventh chords that human analysts name, the root is not struck within the chord; that was counted before the labels were moved to their right places, so it may shift. What it costs in right answers is not measured."
+  ],
+  "OI-215": [
+   "## Known bug: Chords are thrown out before they are weighed\n\nA chord may only be considered if its root is struck, if at least two of its notes are struck, and if few foreign notes are struck. A chord that fails is gone, however well it fits its surroundings. Where nothing passes for long enough, the whole piece gets no analysis.\n\n- Area: inference\n- Rank: 2\n- Step: 6.\n- Known: Seen in runs.\n- Effect: 52 of 586 classical movements and 13 of 23 large scores get no analysis at all. The cost elsewhere is not measured."
+  ],
+  "OI-244": [
+   "## Known bug: Only six keys are considered at a time, and ties favor keys near C\n\nFor each stretch of notes, only the six keys that share the most notes with it are kept. A plain triad fits eight keys equally well, and the tie is settled by counting upward from C, not by music. So a C minor chord alone can be the tonic of C minor, but an A minor chord alone can never be the tonic of A minor. The same holds for the tonic chords of A, B flat, B and A flat, major and minor. The only exception is the major key of the key signature, which is always kept.\n\n- Area: inference\n- Rank: 3\n- Step: 6.\n- Known: Read in the code, and seen in the program's own stored results.\n- Effect: In the stored results for the 326 chorales, the bare tonic chord is read as the tonic 201 times in G minor and 142 times in D minor, but 0 times in A minor and B minor, although both keys are common there. In a trial on 12 chorales, loosening this limit and the limit of four moments together gave +2.2 points on the local key and -0.6 on roots."
+  ],
+  "OI-247": [
+   "## Known bug: The file's major/minor tag is read, and has the largest weight\n\nMany score files say, invisibly, whether the piece is major or minor. The analysis uses it once, at the opening, and gives it more weight than any other single piece of evidence. A file without it, or with a wrong one, gets a different analysis. The specification says the tag must not be read.\n\n- Area: inference\n- Rank: 4\n- Step: 3, 4 and 6.\n- Known: Read in the code.\n- Effect: 325 of the 326 chorales carry the tag, so our figures may be too good. Not measured yet; step 3 measures it.",
+   "## Known bug: The key signature itself is almost ignored\n\nWithout the tag, the key signature hardly matters. It is read once, from the top staff at the start, and a later change of signature is never seen. The specification wants a gentle lean, at the start and at every change.\n\n- Area: inference\n- Rank: 5\n- Step: 4 and 6.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-248": [
+   "## Known bug: Beats are wrong in many meters\n\nThe meter at the start is used for the whole piece when beat strength is worked out. In 6/8 the second main beat counts as weak, and 3/8 and 7/8 bars are cut to a wrong length. When a bar is written in two parts, for example around a repeat or a fermata, its real first beat is read as weak and the start of its second part as strong. One irregular bar shifts every later downbeat until the meter changes.\n\n- Area: inference\n- Rank: 6\n- Step: 4.\n- Known: Read in the code.\n- Effect: 208 of the 326 chorales contain a bar in two parts. Irregular bars occur in 18 of 186 extra scores. The effect on the answers is not measured."
+  ],
+  "OI-422": [
+   "## Known bug: Learned from labels in the wrong place\n\nThe program's values were learned when many human chord labels were lined up with the wrong beat. The grader has been corrected since, but the learned values have not.\n\n- Area: inference\n- Rank: 8\n- Step: 7.\n- Known: Seen in runs.\n- Effect: Moving the labels to their right places raised the measured root figure by more than 6 points. What learning again gives is not measured."
+  ],
+  "OI-191": [
+   "## Known bug: The learning gives a different answer each time\n\nLearning was started from 21 different points and ended in 21 different sets of values. Which one ships was partly luck.\n\n- Area: inference\n- Rank: 10\n- Step: 7.\n- Known: Seen in runs.\n- Effect: 21 starts, 21 results."
+  ],
+  "OI-189": [
+   "## Known bug: 42 % of human chord moves have no learned value of their own\n\nWhen the program has too few examples of a move from one chord to another, it falls back on one value shared by all rare moves. That happens for 42 % of the moves in the human analyses.\n\n- Area: inference\n- Rank: 11\n- Step: 7.\n- Known: Counted.\n- Effect: 42 %. Its effect on the answers is not measured."
+  ],
+  "OI-55": [
+   "## Known bug: The program does not decide what is a chord note and what is a passing note\n\nIt counts how many notes are foreign to a chord, but never says \"this is a suspension\" or \"this is a passing note\" while it chooses. So a suspended fourth can pull the reading to another chord, and a ninth cannot be told from a passing note.\n\n- Area: inference\n- Rank: 12\n- Step: 6.\n- Known: Read in the code.\n- Effect: Not measured. A sign of it: in 27 % of the time with wrong roots, the root is a fourth too high."
+  ],
+  "OI-74": [
+   "## Known bug: Steps are judged against the wrong voice\n\nWhether a note moves by step is judged against the nearest note anywhere in the part. In a piano part the two hands are mixed. A repeated note also counts as a step.\n\n- Area: inference\n- Rank: 13\n- Step: 4 and 6.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-77": [
+   "## Known bug: The inversion is never decided\n\nThe program chooses a chord without its inversion and afterwards reads the bass from the chord's first moment. If the bass moves within the chord, or is held from before, the figure is wrong.\n\n- Area: inference\n- Rank: 14\n- Step: 6.\n- Known: Read in the code.\n- Effect: Exact Roman numerals, figure included, are right for about 53.5 % of the time in the chorales. The share caused by this is not measured."
+  ],
+  "OI-277": [
+   "## Known bug: Doubled notes count twice\n\nIf the same note sounds in three octaves, it counts three times. An orchestral doubling can therefore change the chord.\n\n- Area: inference\n- Rank: 15\n- Step: 5 and 6.\n- Known: Measured on 12 pieces.\n- Effect: Doubling notes in octaves changed the reading in 13.2 % of the stretches tested. The way to count them is designed in step 5."
+  ],
+  "OI-58": [
+   "## Known bug: The length of a note does not count\n\nA sixteenth note on a beat weighs as much as a whole note there. The beat does count, but only as one of four rough classes, and those are wrong in many meters (see \"Beats are wrong in many meters\").\n\n- Area: inference\n- Rank: 16\n- Step: 6.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-243": [
+   "## Known bug: Same music, other key, other answer\n\nThe program keeps one fixed spelling for each key and does not see F sharp and G flat as different. Music moved to another key, or respelled, gets a different analysis.\n\n- Area: inference\n- Rank: 17\n- Step: 6.\n- Known: Measured on 12 pieces.\n- Effect: Only 66 % of the 1,224 stretches tested kept their reading."
+  ],
+  "OI-226": [
+   "## Known bug: A chord can be at most four moments long\n\nA chord may cover no more than four changes of notes. A longer chord must be cut, and then the same chord follows itself as if it were two.\n\n- Area: inference\n- Rank: 18\n- Step: 6.\n- Known: Read in the code, and counted in the stored results.\n- Effect: 353 of 12,737 neighboring pairs are the same chord twice. Cost not measured."
+  ],
+  "OI-447": [
+   "## Known bug: Notes in the upbeat bar are thrown away\n\nThe analysis drops every note before the first full bar. A click on such a note gets an answer only from the bars after it.\n\n- Area: inference\n- Rank: 19\n- Step: 4.\n- Known: Seen in a run.\n- Effect: All 45 clicks in upbeat bars began empty. Reading them can give at most about 0.75 points on roots in the chorales."
+  ],
+  "OI-245": [
+   "## Known bug: Drums, hidden and silent notes are analyzed\n\nPercussion, notes on hidden staves and notes set not to play count as harmony.\n\n- Area: inference\n- Rank: 20\n- Step: 4.\n- Known: Read in the code.\n- Effect: Not measured.",
+   "## Known bug: Grace notes are not used as evidence\n\nThe specification lets them count. The program skips them.\n\n- Area: inference\n- Rank: 31\n- Step: 4 and 6.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-239": [
+   "## Known bug: A tied note counts as struck again\n\nEach part of a tied note is read as a new note. A long held note therefore votes again at every tie.\n\n- Area: inference\n- Rank: 21\n- Step: 4.\n- Known: Read in the code.\n- Effect: Not measured.",
+   "## Known bug: A silence does not exist\n\nRests are skipped, so a chord before a long rest and the one after it count as direct neighbors. The user ruled on 5 October (Ruling 2) that a rest in any voice is evidence and that a complete silence is weighed too. Step 5 designs only the form and the weights.\n\n- Area: inference\n- Rank: 25\n- Step: 5 and 6.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-201": [
+   "## Known bug: Some chords are missing or incomplete\n\nGerman and French sixths are scored with only the three notes of the Italian one, so their fourth note counts as foreign. The Neapolitan and the augmented sixths are weighed without their bass or missing notes, and an augmented sixth gets the tonic as its root. A ninth is never a chord note. V of V of V cannot be expressed.\n\n- Area: inference\n- Rank: 24\n- Step: 6.\n- Known: Read in the code.\n- Effect: Not measured.",
+   "## Known bug: Augmented sixths are shown as a plain major chord\n\nBecause the program takes the tonic as their root, an augmented sixth in C major gets the symbol of a C major chord over a foreign bass.\n\n- Area: display\n- Rank: 2\n- Step: 9 and 11.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-250": [
+   "## Known bug: Repeats and endings are read straight through\n\nThe first ending is followed by the second as if they were played one after the other. The specification wants each to follow from the bar that really precedes it.\n\n- Area: inference\n- Rank: 26\n- Step: 4 and 6.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-252": [
+   "## Known bug: Bars with a repeat sign (%) are read as empty\n\nThe music that the sign stands for is missing from the analysis. How to read it is not ruled yet; you are asked in step 4.\n\n- Area: inference\n- Rank: 27\n- Step: 4.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-251": [
+   "## Known bug: A tremolo between two notes is read as two chords\n\nTwo notes that alternate fast sound together. The program reads one after the other, each at half length. How to read it is not ruled yet; the plan asks you only if no source settles it.\n\n- Area: inference\n- Rank: 28\n- Step: 4.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-253": [
+   "## Known bug: Phrase signs are hardly read\n\nBreath marks, double bar lines and the final bar are not read at all. A fermata is attached only to the voice it is written over, although the program partly makes up for that by looking at all voices at the moment. The specification wants every such sign to count for everyone.\n\n- Area: inference\n- Rank: 29\n- Step: 4.\n- Known: Read in the code.\n- Effect: For fermatas probably small. Not measured."
+  ],
+  "OI-450": [
+   "## Known bug: Equally good readings are decided by rounding\n\nWhen two readings get the same score, the tiny rounding of the computer picks one. This was seen in pieces without the major/minor tag.\n\n- Area: inference\n- Rank: 30\n- Step: 5 and 6.\n- Known: Seen in a run.\n- Effect: Not measured."
+  ],
+  "OI-48": [
+   "## Known bug: Our own chord track is read as music if it has been renamed\n\nThe program recognizes the chord track it wrote only by its name. After renaming, it analyzes its own answer.\n\n- Area: inference\n- Rank: 34\n- Step: 4.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-448": [
+   "## Known bug: Notes in unison have no fixed order\n\nWhen two voices have the same note, their order can differ between a passage and the whole score, and so can the answer. The fix is built and held until step 2.\n\n- Area: inference\n- Rank: 36\n- Step: 2.\n- Known: Seen in a run.\n- Effect: 4 of 544 scores change; 65 more could not be checked."
+  ],
+  "OI-231": [
+   "## Known bug: How sure the program is, is not a real certainty\n\nThe program publishes the bare difference between its two best scores where a number from 0 to 1 is promised. Nobody can read it as \"80 % sure\".\n\n- Area: inference\n- Rank: 37\n- Step: 8.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-445": [
+   "## Known bug: Commands still read the whole score\n\nClicking, the menu, the chord track and tuning still analyze more than was asked for. The chord track also collects all notes of the score, and the menu numerals always look a fixed distance ahead.\n\n- Area: failure\n- Rank: 1\n- Step: 1 and 2.\n- Known: Seen in runs.\n- Effect: A condition you have set; it does not change the answers by itself."
+  ],
+  "OI-446": [
+   "## Known bug: Growing by note changes reads on through a silence\n\nWith that kind of step, the search for the next change goes on through a rest, up to the safety limit. The step now chosen, one bar at a time, is not touched by it.\n\n- Area: failure\n- Rank: 3\n- Step: 2.\n- Known: Seen in a run.\n- Effect: No effect with the present setting."
+  ],
+  "OI-214": [
+   "## Known bug: Slow parts\n\nThe learned tables are read from text again for every request, preparing the notes slows down sharply with length, and the search itself compares texts instead of numbers.\n\n- Area: failure\n- Rank: 4\n- Step: 2 and 6.\n- Known: Read in the code and timed.\n- Effect: About 10 ms per request for the tables; the others matter on long passages."
+  ],
+  "OI-114": [
+   "## Known bug: Some roots are spelled wrong\n\nIn E minor the chord on the leading tone is shown as E flat diminished instead of D sharp. Known spellings are sometimes overwritten.\n\n- Area: display\n- Rank: 3\n- Step: 9 and 11.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-113": [
+   "## Known bug: Nashville numbers show \"?\" or a wrong bass\n\nEvery chord outside the key becomes \"?\", and almost every bass number is wrong: C over E in C major is written 1/5 instead of 1/3.\n\n- Area: display\n- Rank: 6\n- Step: 9 and 11.\n- Known: Read in the code.\n- Effect: Not measured."
+  ],
+  "OI-149": [
+   "## Known bug: In German spelling a flat bass disappears\n\nC over C flat is written \"C\" instead of \"C/Ces\".\n\n- Area: display\n- Rank: 7\n- Step: 11.\n- Known: Read in the code and confirmed by an existing test.\n- Effect: Not measured."
+  ],
+  "OI-206": [
+   "## Known bug: Selection is not highlighted and the spacebar does not play\n\nYou reported it on 27 July after the switch to the present analysis. The cause is not known.\n\n- Area: display\n- Rank: 10\n- Step: 1.\n- Known: Reported by you."
+  ],
+  "OI-397": [
+   "## Known bug: Replacing a chord symbol changes a list while it is being read\n\nThis can crash. It happens when a symbol is added over an existing one.\n\n- Area: display\n- Rank: 11\n- Step: 11.\n- Known: Read in the code.\n- Effect: No crash seen."
+  ],
+  "OI-211": [
+   "## Known bug: A crash when a hidden piano part was made visible\n\nSeen once, in a 60-bar arrangement, and parked until it comes back. The test that would settle it needs the old analysis, which step 1 deletes.\n\n- Area: display\n- Rank: 12\n- Step: no step.\n- Known: Seen once."
+  ],
+  "OI-254": [
+   "## Known bug: Some texts are in English only\n\nThe status bar text and the cadence labels cannot be translated, and the status bar text is not read aloud by a screen reader. That goes against the decision on language and accessibility.\n\n- Area: display\n- Rank: 13\n- Step: 11.\n- Known: Read in the code."
+  ],
+  "OI-398": [
+   "## Known bug: MuseScore's framework can abort when a program closes\n\nOur batch tool goes around it.\n\n- Area: display\n- Rank: 14\n- Step: 12.\n- Known: Seen in a run.\n- Effect: No effect known in MuseScore itself."
+  ],
+  "OI-436": [
+   "## Known bug: Tests can run on the wrong analysis\n\nSeveral tests switch the present analysis off when they finish, so the next one may test the old.\n\n- Area: tools\n- Rank: 1\n- Step: 1.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-307": [
+   "## Known bug: The batch tool's normal mode is the old analysis\n\nThe batch tool is the program that analyzes many scores at once for our measurements. Its output can land in the folder that the grader reads, and one check compares old with new and can never pass.\n\n- Area: tools\n- Rank: 2\n- Step: 1.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-411": [
+   "## Known bug: Labels the grader cannot read are merged into the one before\n\nGerman and French sixths, no-chord labels and some repeat signs.\n\n- Area: tools\n- Rank: 4\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-420": [
+   "## Known bug: The hard stop looks at struck notes, not sounding ones\n\nThe hard stop is the check that refuses a change if wrong roots increase. It can sort a wrong root into the wrong group.\n\n- Area: tools\n- Rank: 5\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-421": [
+   "## Known bug: Silence and undecided keys are counted against the rule\n\nCorrecting both is already ruled.\n\n- Area: tools\n- Rank: 6\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-415": [
+   "## Known bug: Classical labels without a position are placed too early\n\nThey land at a quarter of their real distance.\n\n- Area: tools\n- Rank: 7\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-399": [
+   "## Known bug: Minor-key roots from converted files follow another convention\n\nThe sixth and seventh degrees can be one semitone off.\n\n- Area: tools\n- Rank: 8\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-413": [
+   "## Known bug: A score that cannot be read is graded as empty\n\nIt should stop the run instead.\n\n- Area: tools\n- Rank: 9\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-391": [
+   "## Known bug: Result files do not say which program made them\n\nAnd they can be overwritten without a check.\n\n- Area: tools\n- Rank: 10\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-314": [
+   "## Known bug: Four tools can read the wrong test files\n\nThey skip the check that all files come from the same analysis.\n\n- Area: tools\n- Rank: 11\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-428": [
+   "## Known bug: One test passes although its checks were skipped\n\nIt reports success without having tested anything.\n\n- Area: tools\n- Rank: 12\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-425": [
+   "## Known bug: Two outputs differ from run to run\n\nThe same input can give a different file, so a comparison can raise a false alarm.\n\n- Area: tools\n- Rank: 13\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-414": [
+   "## Known bug: One error report misses inversion cases\n\nIts filter almost never catches anything.\n\n- Area: tools\n- Rank: 14\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-186": [
+   "## Known bug: Seventh and triad are told apart too coarsely in one grading tool\n\nIt matters when chords are counted again.\n\n- Area: tools\n- Rank: 15\n- Step: 3 and 7.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-125": [
+   "## Known bug: Some limits in the measuring tools have no reason on record\n\nNobody can say why they are what they are, so a pass means less than it seems.\n\n- Area: tools\n- Rank: 16\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-449": [
+   "## Known bug: The click study can give a false alarm\n\nWhen the outer bars are silent.\n\n- Area: tools\n- Rank: 17\n- Step: 2.\n- Known: Found in earlier runs and reviews."
+  ],
+  "OI-438": [
+   "## Known bug: The key figure for the classical collections is not secured\n\nHow the graded key is read from the human labels was never fully established. The 63.0 % is therefore less certain than the root figure.\n\n- Area: tools\n- Rank: 18\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  ]
+ },
+ "new": [
+  {
+   "key": "bug:The learned habit \"V goes to V7\" is never found",
+   "name": "The learned habit \"V goes to V7\" is never found",
+   "mark": "[BUG inference, step 5 and 6]",
+   "desc": "The program has learned how often V is followed by V7. It removes the 7 before it looks the move up, so it finds nothing. The same happens with every move to a seventh chord, and when a piece or a new key opens on one.",
+   "layer": "the analysis",
+   "sec": "## Known bug: The learned habit \"V goes to V7\" is never found\n\nThe program has learned how often V is followed by V7. It removes the 7 before it looks the move up, so it finds nothing. The same happens with every move to a seventh chord, and when a piece or a new key opens on one.\n\n- Area: inference\n- Rank: 7\n- Step: 5 and 6.\n- Known: Read in the code.\n- Effect: 0 matching entries. The table has a low weight, so this is a handicap, not a ban. Cost not measured."
+  },
+  {
+   "key": "bug:Learning looks at root and key only",
+   "name": "Learning looks at root and key only",
+   "mark": "[BUG inference, step 7]",
+   "desc": "The values were tuned to get root and key right. Whether the chord is a seventh chord or inverted did not count, although the ruled goal is the whole chord label.",
+   "layer": "the analysis",
+   "sec": "## Known bug: Learning looks at root and key only\n\nThe values were tuned to get root and key right. Whether the chord is a seventh chord or inverted did not count, although the ruled goal is the whole chord label.\n\n- Area: inference\n- Rank: 9\n- Step: 7.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:After a change of key, the chord before is forgotten",
+   "name": "After a change of key, the chord before is forgotten",
+   "mark": "[BUG inference, step 6]",
+   "desc": "V of G followed by G as the new tonic is a strong link. At a key change the program weighs almost only the change itself and what the new key usually opens with.",
+   "layer": "the analysis",
+   "sec": "## Known bug: After a change of key, the chord before is forgotten\n\nV of G followed by G as the new tonic is a strong link. At a key change the program weighs almost only the change itself and what the new key usually opens with.\n\n- Area: inference\n- Rank: 22\n- Step: 6.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:All distant key changes cost the same",
+   "name": "All distant key changes cost the same",
+   "mark": "[BUG inference, step 6]",
+   "desc": "Beyond two steps on the circle of fifths, every change of key has the same price. From C, moving to A major is as cheap as moving to F sharp major. The specification wants the price to rise with the distance.",
+   "layer": "the analysis",
+   "sec": "## Known bug: All distant key changes cost the same\n\nBeyond two steps on the circle of fifths, every change of key has the same price. From C, moving to A major is as cheap as moving to F sharp major. The specification wants the price to rise with the distance.\n\n- Area: inference\n- Rank: 23\n- Step: 6.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:Uneven tuplets create false moments",
+   "name": "Uneven tuplets create false moments",
+   "mark": "[BUG inference, step 4]",
+   "desc": "Groups of 7, 9, 11 or 13 notes do not divide evenly, and the rounding leaves tiny extra moments that are read as chord changes.",
+   "layer": "the analysis",
+   "sec": "## Known bug: Uneven tuplets create false moments\n\nGroups of 7, 9, 11 or 13 notes do not divide evenly, and the rounding leaves tiny extra moments that are read as chord changes.\n\n- Area: inference\n- Rank: 32\n- Step: 4.\n- Known: Read in the code.\n- Effect: The pattern occurs in 23 of 186 extra scores. Its effect is not measured."
+  },
+  {
+   "key": "bug:Guitar tablature linked to a staff counts twice",
+   "name": "Guitar tablature linked to a staff counts twice",
+   "mark": "[BUG inference, step 4]",
+   "desc": "If a score shows the same music as notes and as tablature, every note is read twice.",
+   "layer": "the analysis",
+   "sec": "## Known bug: Guitar tablature linked to a staff counts twice\n\nIf a score shows the same music as notes and as tablature, every note is read twice.\n\n- Area: inference\n- Rank: 33\n- Step: 4.\n- Known: Read in the code.\n- Effect: 6 of 186 extra scores have tablature, 5 of them beside the same music in notes."
+  },
+  {
+   "key": "bug:Some values were set by hand",
+   "name": "Some values were set by hand",
+   "mark": "[BUG inference, step 7]",
+   "desc": "Three lowest probabilities (0.02, 0.01 and 0.05) were picked, not learned. The rule is that such values are learned.",
+   "layer": "the analysis",
+   "sec": "## Known bug: Some values were set by hand\n\nThree lowest probabilities (0.02, 0.01 and 0.05) were picked, not learned. The rule is that such values are learned.\n\n- Area: inference\n- Rank: 35\n- Step: 7.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:A failed analysis is reported as success",
+   "name": "A failed analysis is reported as success",
+   "mark": "[BUG failure, step 2]",
+   "desc": "When the analysis finds nothing, the program says it went well, and MuseScore shows nothing. You cannot tell a failure from an empty passage.",
+   "layer": "the analysis",
+   "sec": "## Known bug: A failed analysis is reported as success\n\nWhen the analysis finds nothing, the program says it went well, and MuseScore shows nothing. You cannot tell a failure from an empty passage.\n\n- Area: failure\n- Rank: 2\n- Step: 2.\n- Known: Read in the code.\n- Effect: It hides every empty piece above."
+  },
+  {
+   "key": "bug:Every V to I is called a perfect cadence",
+   "name": "Every V to I is called a perfect cadence",
+   "mark": "[BUG read-off, step 9]",
+   "desc": "Where the key is certain enough, every V to I is called a perfect cadence, even when a chord is inverted or it happens in the middle of a phrase. So is every plain diminished chord on the leading tone that goes to I. In the same way every IV to I is called plagal.",
+   "layer": "cadences and key areas",
+   "sec": "## Known bug: Every V to I is called a perfect cadence\n\nWhere the key is certain enough, every V to I is called a perfect cadence, even when a chord is inverted or it happens in the middle of a phrase. So is every plain diminished chord on the leading tone that goes to I. In the same way every IV to I is called plagal.\n\n- Area: read-off\n- Rank: 1\n- Step: 9.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:Deceptive cadences are never marked in minor",
+   "name": "Deceptive cadences are never marked in minor",
+   "mark": "[BUG read-off, step 9]",
+   "desc": "The rule demands a minor chord on the sixth degree. In minor that chord is major, so V to VI in A minor (E to F) gets no mark.",
+   "layer": "cadences and key areas",
+   "sec": "## Known bug: Deceptive cadences are never marked in minor\n\nThe rule demands a minor chord on the sixth degree. In minor that chord is major, so V to VI in A minor (E to F) gets no mark.\n\n- Area: read-off\n- Rank: 2\n- Step: 9.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:Half cadences only at the end of the selection",
+   "name": "Half cadences only at the end of the selection",
+   "mark": "[BUG read-off, step 9]",
+   "desc": "A half cadence in the middle is never marked, and a selection that happens to end on V gets one if the key is certain enough.",
+   "layer": "cadences and key areas",
+   "sec": "## Known bug: Half cadences only at the end of the selection\n\nA half cadence in the middle is never marked, and a selection that happens to end on V gets one if the key is certain enough.\n\n- Area: read-off\n- Rank: 3\n- Step: 9.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:A half-diminished seventh on the leading tone never makes a cadence",
+   "name": "A half-diminished seventh on the leading tone never makes a cadence",
+   "mark": "[BUG read-off, step 9]",
+   "desc": "Only the plain or fully diminished chord counts.",
+   "layer": "cadences and key areas",
+   "sec": "## Known bug: A half-diminished seventh on the leading tone never makes a cadence\n\nOnly the plain or fully diminished chord counts.\n\n- Area: read-off\n- Rank: 4\n- Step: 9.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:Key areas are shown by limits copied from the old analysis",
+   "name": "Key areas are shown by limits copied from the old analysis",
+   "mark": "[BUG read-off, step 7 and 9]",
+   "desc": "Which key areas and cadences are shown depends on two fixed limits, chosen so that they appear as often as in the old analysis. A key change below the limit has no mark. When you add Roman numerals, the opening key is never marked.",
+   "layer": "cadences and key areas",
+   "sec": "## Known bug: Key areas are shown by limits copied from the old analysis\n\nWhich key areas and cadences are shown depends on two fixed limits, chosen so that they appear as often as in the old analysis. A key change below the limit has no mark. When you add Roman numerals, the opening key is never marked.\n\n- Area: read-off\n- Rank: 5\n- Step: 7 and 9.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:Pivot chords are searched twice, by different rules",
+   "name": "Pivot chords are searched twice, by different rules",
+   "mark": "[BUG read-off, step 9]",
+   "desc": "The two searches can disagree, and a pivot label hides the mark of the key change.",
+   "layer": "cadences and key areas",
+   "sec": "## Known bug: Pivot chords are searched twice, by different rules\n\nThe two searches can disagree, and a pivot label hides the mark of the key change.\n\n- Area: read-off\n- Rank: 6\n- Step: 9.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:Two writers of Roman numerals disagree",
+   "name": "Two writers of Roman numerals disagree",
+   "mark": "[BUG display, step 9]",
+   "desc": "The menu and the score can show different numerals for the same chord. V of V comes out empty in the menu, and V7 of IV as a kind of VII.",
+   "layer": "display and commands",
+   "sec": "## Known bug: Two writers of Roman numerals disagree\n\nThe menu and the score can show different numerals for the same chord. V of V comes out empty in the menu, and V7 of IV as a kind of VII.\n\n- Area: display\n- Rank: 1\n- Step: 9.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:The chord track labels E minor as the dominant key of C major",
+   "name": "The chord track labels E minor as the dominant key of C major",
+   "mark": "[BUG display, step 11]",
+   "desc": "It compares only key signatures, and E minor has the signature of G major.",
+   "layer": "display and commands",
+   "sec": "## Known bug: The chord track labels E minor as the dominant key of C major\n\nIt compares only key signatures, and E minor has the signature of G major.\n\n- Area: display\n- Rank: 4\n- Step: 11.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:The chord track goes its own way after the analysis",
+   "name": "The chord track goes its own way after the analysis",
+   "mark": "[BUG display, step 11]",
+   "desc": "It writes an unchanged chord again after two quarter notes or more, and it searches for borrowed keys by itself, so it can differ from the analysis.",
+   "layer": "display and commands",
+   "sec": "## Known bug: The chord track goes its own way after the analysis\n\nIt writes an unchanged chord again after two quarter notes or more, and it searches for borrowed keys by itself, so it can differ from the analysis.\n\n- Area: display\n- Rank: 5\n- Step: 11.\n- Known: Read in the code.\n- Effect: Not measured."
+  },
+  {
+   "key": "bug:\"Tune as\" ignores the reading you pick",
+   "name": "\"Tune as\" ignores the reading you pick",
+   "mark": "[BUG display, step 11]",
+   "desc": "The menu offers one entry per reading, but the choice is thrown away and the first reading is used.",
+   "layer": "display and commands",
+   "sec": "## Known bug: \"Tune as\" ignores the reading you pick\n\nThe menu offers one entry per reading, but the choice is thrown away and the first reading is used.\n\n- Area: display\n- Rank: 8\n- Step: 11.\n- Known: Read in the code.\n- Effect: Tuning."
+  },
+  {
+   "key": "bug:The checkbox \"Analyse for key/mode\" does nothing",
+   "name": "The checkbox \"Analyse for key/mode\" does nothing",
+   "mark": "[BUG display, step 11]",
+   "desc": "No code reads it.",
+   "layer": "display and commands",
+   "sec": "## Known bug: The checkbox \"Analyse for key/mode\" does nothing\n\nNo code reads it.\n\n- Area: display\n- Rank: 9\n- Step: 11.\n- Known: Read in the code."
+  },
+  {
+   "key": "bug:Half-right numerals count as right",
+   "name": "Half-right numerals count as right",
+   "mark": "[BUG tools, step 3]",
+   "desc": "The main table says 72.5 %; exactly right is about 53.5 %. Correcting it is already ruled.",
+   "layer": "a tool that a measurement uses",
+   "sec": "## Known bug: Half-right numerals count as right\n\nThe main table says 72.5 %; exactly right is about 53.5 %. Correcting it is already ruled.\n\n- Area: tools\n- Rank: 3\n- Step: 3.\n- Known: Found in earlier runs and reviews."
+  }
+ ],
+ "steps": {
+  "1": [
+   [
+    "OI-108",
+    "The chord-symbol formatter, which the present analysis's display uses, is still declared inside the old analyzer's header chordanalyzer.h (the implementation already has its own file; no chordsymbolformatter.h exists). Deleting the old analysis must first move that declaration out. ARCHITECTURE.md:3195-3203 describes the residue but names OI-108(b) as its only tracker, so that pointer must change when the item is archived."
+   ],
+   [
+    "OI-395",
+    "The Grep tool skips files matched by .gitignore even when they are tracked: nine tracked scripts match tools/cc_* and stay invisible, so a 'nobody uses this' search can be wrong. Search with git grep. This matters for step 1, whose test is that a search for callers comes back empty. The nine files are still tracked at c737f8e7."
+   ],
+   [
+    "OI-261",
+    "D-053 is already marked overtaken in the register data, but its sibling D-469 still stands as LIVE, without a legacy mark: it says the single-note (\"tick-local\") path stays outside the shared pipeline by design. That contradicts \"one analysis only\", and a run could follow it. The section D-P4 of ARCHITECTURE.md likewise calls the path the current contract."
+   ],
+   [
+    "OI-157",
+    "Deleting the old key analyzer breaks the surviving grader's own test: tools/producer_key_modes.py, the one reader of the mode names, parses the C++ text of keymodeanalyzer.h, keymodeformatting.cpp and analysistypes.h, and tools/tests/test_metric_primitives_l0l1.py uses it to check compare_rn's mode table. A search for C++ callers does not show this link, so step 1 must re-point or reduce the reader, the test and the 21-mode table to what the present analysis emits (major and minor)."
+   ],
+   [
+    "OI-432",
+    "A before-and-after comparison proves nothing about a part of the output that the run never writes: with --joint-inference the batch tool returns before five diagnostic dumps and gives no warning, so nine commits were first 'proved' on output that lacked the dumps. Before trusting an 'identical' result, check that the section under test is present in both outputs and that the changed code ran. This matters in step 1, whose proof is that every reading stays unchanged."
+   ],
+   [
+    "OI-60",
+    "The chord track once left gaps (reported on \"The Oak and the Lark\"; the score is no longer in the repository, so the report cannot be re-tested). The fixes were a rule that rewrites a repeated chord after a gap of 2 beats (notationimplodebridge.cpp:94, 670-676) and filling of gaps at the start and end of a passage, which lives only in the old analysis (harmonicsegmenter.cpp:799-927) and goes with step 1. No dedicated test holds the gap behavior; the row says the residue rides OI-38, but the OI-38 row does not mention it."
+   ],
+   [
+    "OI-59",
+    "Two chords in Corelli op01n08d were checked against the human analysis: bar 1 beat 3 is G (the dominant), not G minor; bar 10 beat 3 is G minor. They stand in `src/notation/tests/notationimplode_tests.cpp`, lines 1189 to 1212. Keep them when the tests move to the present analysis."
+   ]
+  ],
+  "2": [
+   [
+    "OI-386",
+    "Tuning edits the score while it loops over tied-note chains. All readings must therefore be taken before the first edit, or a later one may analyze a partly edited score. Today one whole-score record made before any edit ensures this. When step 2 moves tuning to passage readings, with one growth per tied chain, that protection disappears unless it is built in again."
+   ]
+  ],
+  "3": [
+   [
+    "OI-159",
+    "When the ground truth or a grader is corrected, evidence files computed earlier from it go stale silently, because nothing re-runs them. Correcting the 12 transposed chorales moved a committed probe's key figures by about 190 regions per preset and was noticed only by chance. Each re-baseline should list every committed result that reads the changed labels or grader, and re-run or mark it."
+   ],
+   [
+    "OI-184",
+    "Of 17,667 human chord starts in the chorales, 270 (1.53 %) fall between note onsets and releases. They cannot be hit exactly by an analysis whose chords change only where notes change. The boundary tables moved by less than 0.3 points for it."
+   ],
+   [
+    "OI-333",
+    "A check that re-reads a saved result, instead of making it again, keeps passing when the result can no longer be produced. gen_cluster_dispositions.py --check passed in every run while its write mode crashed. DT-35 (a test that cannot fail) is near but does not name this case."
+   ],
+   [
+    "OI-354",
+    "A tool with several stops in a row reports only the first. Clearing it says nothing about the later ones: here two further failures stood hidden, one after the other."
+   ],
+   [
+    "OI-381",
+    "A check that recomputes a figure with the same definition cannot see that the definition is wrong: the measurement counted text nobody reads, and its own --check passed. The same holds for any grader whose population is defined wrongly."
+   ],
+   [
+    "OI-439",
+    "On four Corelli movements (op03n10d, op04n06g, op04n07e, op04n12c) the human analysis runs 20 to 37 labels past our last tick (for example 86,400 against 59,520). The cause is unknown and may be the data, not the old analysis: the labels' time column counts all endings, so labels may sit at wrong places. That could also touch the present analysis's figures on these movements; not checked. Do not archive this as an old-analysis fault alone."
+   ],
+   [
+    "OI-402",
+    "The stored count inventory (`count_inventory.json`) was never made again after the reading of major sevenths was corrected."
+   ],
+   [
+    "OI-143",
+    "`docs/rules/gate_and_preset_policy.md` lines 256 to 260 defend the two key columns by saying that the local figure is lower than the home figure. That is now the other way round (home 56.4 %, local 82.6 %)."
+   ],
+   [
+    "OI-178",
+    "The protocol for accepting a new analysis stands at D-273. Step 3, item 7 of the plan names only D-603. Use both."
+   ]
+  ],
+  "4": [
+   [
+    "OI-389",
+    "ARCHITECTURE.md:4077 still tells the reader to 'Use tpc() for enharmonic spelling information', directly under the correct advice on ppitch(). Someone who builds step 4's note reader from it would bring the fault back. OI-403 lists other places with this fault (:8243, note_model.h) but not this one."
+   ],
+   [
+    "OI-389",
+    "Figures for scores with transposing instruments from before commit 28f07891be (21 December 2026) are not comparable with later ones: 15 of the 23 large scores have such staves. Dvorak's cello concerto, second movement, moved from C major to G major, its real key (2,633 fields changed); this was credited to the fix by elimination, not isolated by a run. The chorales and the measurement corpora have no such staves."
+   ]
+  ],
+  "5": [
+   [
+    "OI-167",
+    "The evidence inventory still says that chords can be decided from the scale alone, before the tonic is known (scale, then chords, then tonic). This item and OI-170 found that false as a general statement: anything that uses a scale degree needs the tonic. Only the narrower claim holds, that asking whether a note belongs to the scale needs no tonic. The inventory carries no correction, and ARCHITECTURE.md points to it as the catalog of evidence."
+   ],
+   [
+    "OI-70",
+    "Test passage, checked against the DCML analysis: Chopin mazurka BI105-2op30-2, ticks 4800 to 6240, is one F sharp minor region, and splitting it into B minor plus F sharp minor is wrong. An old-analysis trial that read a chord without a third on degree 5 of a minor key as V instead of v caused that split from a one-note dominant at tick 23040. How to read a dominant without its third in minor is found in no surviving document. Doubt: the split itself is an old-analysis effect, but the passage and the question may serve the rebuild."
+   ],
+   [
+    "OI-110",
+    "A ready-made, default-off counter for how often each limit of the present decoder fires, and which moments no chord can cover, was removed from the code but is kept in git as commit a5d10a328d (one cherry-pick). It can serve the step 5 trials of lifting each limit."
+   ],
+   [
+    "OI-181",
+    "Five chorale passages were checked by hand against the human analysis and traced: bwv145.5@12960, bwv352@1440 (Am6 or F#o7, decided by the bass), bwv10.7@36000 (span too long), bwv110.7@2880 (B minor that the old analysis read as D major), bwv254 (Dorian notation, d/F double reading). They are ready-made test cases for the rebuild, but only bwv352 has an open item (OI-185), and the bwv254 trace used the major/minor tag, which L2-S17 now bars."
+   ],
+   [
+    "OI-17",
+    "When a chord list holds suspended chords, a plain triad can be misread as a sus chord on its own fifth: old per-slice decoder on the Bach chorales read D-F-A as Asus (bwv87.7@9600), E-G-B as Bsus (bwv227.1@9600), D-G-B as Dsus (bwv410@24960), each checked in the score. Sus labels were 605 of the new wrong-root runs (15 % of runs, 17 % of duration). The row overstates it: 43 % is all fourth- and fifth-apart errors together, not sus alone. The cause (fifth in the bass plus a bass bonus) was never checked. The L2 specification admits suspended chords, so the rebuilt chord list can meet the same trap. In the three checked cases the next short slice gave the true root, so the false suspended chord sat on the long slice before it (`records/cc/reports/cc_eg2_probe_report.md` §2.4)."
+   ],
+   [
+    "OI-427",
+    "Where the present decoder spends its time, measured on 3 scores (run 8): 93-97 % in the sequential transition pass, 79-90 % of the decode in the same-key chord-transition lookups alone (0.93 million on bwv66.6, 8.7 million on K279-1, 36.1 million on Brandenburg 4 III); content scoring 0.4-1.9 %; program start-up 2.2 s, about half of a chorale's run."
+   ],
+   [
+    "OI-427",
+    "Two speed-ups failed because nobody had measured first: caching emission lookups (P4) and scoring in parallel (P5) were forecast to save 30-70 % and 1.4-3 times, but Brandenburg 4 III went only from 106.1 to 101.1 s. A speed change must target the chord-transition lookups; P5 was removed in run 9."
+   ],
+   [
+    "OI-141",
+    "The key-decode report's second traced error, bwv226.2 at tick 36960, is not an error of the analysis. It says the \"true\" G major ranked #116 (gap 29.39) while the decoder stayed in B-flat major, and calls this the one true search-level absence. The When in Rome analysis is in G major but our score is in B-flat major: the piece was recognised as the 13th transposed edition on 2026-12-22. The report explicitly claims the piece is not transposed. The other two traces (bwv369@10080, bwv110.7@14400) and the 2026-07-12 breakdown of key errors also predate the label-placement repair (OI-390), and bwv110.7 is one of the pieces whose repeats were then unfolded, so re-check them before use."
+   ],
+   [
+    "OI-272",
+    "D-303, D-304, D-305, D-309 and D-310 were taken out of `DECISIONS.md` on purpose, by the user's rulings of 16 and 17 August 2026 (`retired_entries` in `tools/audit/decisions/backbone_decisions.json`). Their rules still stand in `ARCHITECTURE.md` and `docs/score_inventory.md`. Do not put them back unless a deciding act is named."
+   ],
+   [
+    "OI-207",
+    "The key signature states the wrong key for about 17 % of the pieces in the sample behind `docs/architecture_joint_inference.md`, a superseded document. Check the figure there before using it for the weight of the signature."
+   ],
+   [
+    "OI-122",
+    "An augmented triad that resolves on the same root is not a dominant. L2-S14 and L3-S5 cover it; check it as a test case."
+   ],
+   [
+    "OI-207",
+    "2,644 of 14,460 groups of statements found in the documents were never classified as a ruling or as plain text; a sample held both (`DECISIONS.md`, \"The remainder, measured\"). When the register of decisions is brought up to date (step 5, item 6), go through them, or drop them on the user's word."
+   ]
+  ],
+  "6": [
+   [
+    "OI-148",
+    "A hard minimum on the evidence for a leading tone flips the key: at the opening of Mozart K279 the B natural had weight 0.093 against a cut at 0.1, so C major lost its support entirely and F major won. Evidence for a key should fade in, not switch on."
+   ]
+  ],
+  "7": [
+   [
+    "OI-184",
+    "What the final recount must check. The note tables left out 332 labeled spans in which none of the chord's own notes sound, and 7 whole pieces (bwv384, bwv274, bwv140.7, bwv113.8, bwv110.7, bwv123.6, bwv112.5). After the alignment repair the rule must find zero spans and stay only as an alarm. It catches only spans that are wholly misplaced: leaving them out raised the share of seventh chords whose seventh sounds from 0.9235 to 0.9357, against about 0.97 on well-aligned spans. The two pieces with several meters (bwv304, bwv362) are left out as well, so nine in all (`tools/joint_estimator/gen_note_tables.py:29-30`, `gen_label_tables.py:75`)."
+   ],
+   [
+    "OI-184",
+    "In the 326 chorales, 240 human-labeled spans carry two labels on exactly the same ticks: mostly a pivot chord read in the old and the new key (bwv127.5: i of D minor = I6 of C, as written in the item), some pickup artifacts. Counting code must identify a span by its index, never by its start tick; a first version keyed on the start tick dropped too many. The grading rule for pivots exists (M-S28 (f), M-S29 (b)), but not this count or the warning for the fit."
+   ],
+   [
+    "OI-187",
+    "On our own chorales (five-fold held-out test, 2026-07-20) the three ways of setting the combination weights were already compared. Local key: likelihood 70.22 %, all weights one 74.68 %, fitted to the graded measure 77.60 % (the last beats likelihood by 7.37 points, interval 6.16 to 8.65). Roman numeral: 57.99, 60.08 and 61.77 %. The measurement design (M-S20 (c)) calls this advantage an assumption until compared and asks for a prediction before the fit, without citing these figures. They come from the labels before the 2026-12-22 placement repair, so they are a prediction, not a result to reuse."
+   ],
+   [
+    "OI-187",
+    "Why fitting by likelihood failed: the human key path consists almost only of \"the key stays\" (17,264 segments, a few hundred key changes), so the fit raised the key-change weight 1.57 times and the boundary weight 2.38 times relative to the notes and the analysis stopped modulating. On the 14 pieces that moved most, key changes fell from 90 to 27 and 5 pieces ended in a single key. Home-key agreement rose (53.20 to 56.34 %) while local key fell, so the home figure hid the fault. Over all pieces, key changes per piece were 4.05 by likelihood, 7.28 with all weights one, 5.52 by the graded measure, against 5.28 in the human analyses. Watch key changes per piece in any new fit."
+   ]
+  ],
+  "8": [
+   [
+    "OI-129",
+    "The reliability and calibration tools (c1_reliability.py, calibration_fit.py) check the corpus folder, but the key-margin and full-spine dumps they also read come from a scratch folder without a manifest, so stale dumps are not detected by fingerprint. Today's reader refuses only another preset or another analysis path. OI-35 hands this half to OI-129, so archiving both leaves it with no owner. When step 8 rebuilds the test of certainty, every input dump should carry a manifest with fingerprints."
+   ]
+  ],
+  "10": [
+   [
+    "OI-173",
+    "When modes beyond major and minor are added: numbering scale degrees by a mode's diatonic parent scale is wrong for all 14 non-diatonic modes. The raised seventh of harmonic minor gets no degree at all, and for the altered modes even the tonic is not in the parent scale. Membership in the key's collection and the scale degree are two separate questions. The surviving numeral writer still uses such a parent table (chordsymbolformatter.cpp:799, 840); it is harmless while only major and minor are produced."
+   ]
+  ],
+  "11": [
+   [
+    "OI-62",
+    "In tuning, one note tied across (a non-partial tie) stops the whole chord from being split and retuned, so its untied notes are not split at a harmony change either; still in the code at notationtuningbridge.cpp:1281-1302. `ARCHITECTURE.md` §11 says this limitation is \"recorded there\" in §11.3, but no such text was found there; this item is where it stands. `ARCHITECTURE.md` §11 says this limitation is \"recorded there\" in §11.3, but no such text was found there; this item is where it stands."
+   ]
+  ],
+  "12": [
+   [
+    "OI-273",
+    "A bug report for MuseScore about the doubled sus is drafted (docs/chordlist_bug_report.md) and the user permitted sending it, at a time of their choosing. Nothing that is read says the draft exists or that it is unsent."
+   ]
+  ]
+ },
+ "notes": {
+  "OI-38": [
+   [
+    "OI-142",
+    "Physically transposing the mis-keyed chorale editions was deliberately left available for the corpus expansion (OI-38), instead of the arithmetic offset."
+   ]
+  ],
+  "OI-113": [
+   [
+    "OI-169",
+    "The Nashville number writer is given the key signature but never uses it (chordsymbolformatter.cpp:1023, checked at c737f8e7). It prints \"?\" for every root outside the key. The function is still called for the present analysis."
+   ]
+  ],
+  "OI-148": [
+   [
+    "OI-148",
+    "Only one of the four expectations (K279, C major) is backed by a human analysis. The two harmony-pinning tests use a small made-up score. The Corelli op01n08d test expects 0 cadence markers, yet its own skip message lists human-marked cadences at bars 8, 13, 21, 30 and 39; the 0 only pinned what the old detector could not find. Moved as it stands to the present analysis, it would demand that real cadences be missed. What holds is: no plagal marker at bar 38 beat 1."
+   ]
+  ],
+  "OI-399": [
+   [
+    "OI-385",
+    "Root figures graded against the DCML tables before commit b009bb8d78 (21 December 2026) used wrong human roots for #vii and similar degrees in minor. The fix moved the root of 12,986 of 304,239 label regions in 1,424 files, almost all #viio. Such older figures cannot be compared with newer ones; the item says that which measurements were affected was never established. The chorale figures did not move. The one-time check `records/cowork/pre_audit_run/item7_minor_sharp_check.py` no longer runs since that commit (it stops with a TypeError)."
+   ]
+  ],
+  "OI-398": [
+   [
+    "OI-137",
+    "In tools/batch_analyze.cpp the diagnostic paths must not be given a bare force-exit to avoid the shutdown crash: they rely on the std::ofstream destructor to write their output, which a force-exit skips and so truncates, and --validate-slices returns a meaningful 0 or 2 that exit(0) would hide. The safe fix is an explicit flush and close, then a force-exit carrying the path's own code. The full explanation stands today only in a code comment on the standard output path, which step 1 replaces; the joint path's comment merely points to it."
+   ]
+  ],
+  "OI-292": [
+   [
+    "OI-355",
+    "The guard against shell reads of repository files still misses a read whose quoted option holds a separator, for example awk -F'|' on a repository path. It was reported on 2026-08-11, not licensed for repair, and found in no open item. It is only a gap in the project's own working guard, not in the analysis, so it may not be worth keeping."
+   ]
+  ],
+  "OI-194": [
+   [
+    "OI-4",
+    "A pedal point can lie in any voice, not only in the bass. The old reader for pedals goes with the old analysis."
+   ]
+  ]
+ },
+ "cont": {
+  "OI-108": [
+   "step:1"
+  ],
+  "OI-142": [
+   "OI-38"
+  ],
+  "OI-159": [
+   "step:3"
+  ],
+  "OI-386": [
+   "step:2"
+  ],
+  "OI-395": [
+   "step:1"
+  ],
+  "OI-167": [
+   "step:5"
+  ],
+  "OI-169": [
+   "OI-113"
+  ],
+  "OI-261": [
+   "step:1"
+  ],
+  "OI-70": [
+   "step:5"
+  ],
+  "OI-110": [
+   "step:5"
+  ],
+  "OI-148": [
+   "OI-148",
+   "step:6"
+  ],
+  "OI-173": [
+   "step:10"
+  ],
+  "OI-184": [
+   "step:7",
+   "step:7",
+   "step:3",
+   "OI-447"
+  ],
+  "OI-129": [
+   "step:8"
+  ],
+  "OI-181": [
+   "step:5"
+  ],
+  "OI-385": [
+   "OI-399"
+  ],
+  "OI-389": [
+   "step:4",
+   "step:4"
+  ],
+  "OI-157": [
+   "step:1"
+  ],
+  "OI-432": [
+   "step:1"
+  ],
+  "OI-17": [
+   "step:5"
+  ],
+  "OI-60": [
+   "step:1"
+  ],
+  "OI-62": [
+   "step:11"
+  ],
+  "OI-273": [
+   "step:12"
+  ],
+  "OI-333": [
+   "step:3"
+  ],
+  "OI-354": [
+   "step:3"
+  ],
+  "OI-381": [
+   "step:3"
+  ],
+  "OI-427": [
+   "step:5",
+   "step:5"
+  ],
+  "OI-439": [
+   "step:3"
+  ],
+  "OI-137": [
+   "OI-398"
+  ],
+  "OI-141": [
+   "step:5"
+  ],
+  "OI-187": [
+   "step:7",
+   "step:7"
+  ],
+  "OI-355": [
+   "OI-292"
+  ],
+  "OI-402": [
+   "step:3"
+  ],
+  "OI-143": [
+   "step:3"
+  ],
+  "OI-178": [
+   "step:3"
+  ],
+  "OI-272": [
+   "step:5"
+  ],
+  "OI-207": [
+   "step:5"
+  ],
+  "OI-59": [
+   "step:1"
+  ],
+  "OI-122": [
+   "step:5"
+  ],
+  "OI-4": [
+   "OI-194"
+  ],
+  "OI-5": [
+   "OI-231"
+  ],
+  "OI-275": [
+   "OI-215"
+  ],
+  "OI-246": [
+   "OI-247"
+  ],
+  "OI-61": [
+   "OI-48"
+  ],
+  "OI-213": [
+   "OI-255"
+  ],
+  "OI-33": [
+   "OI-421"
+  ],
+  "OI-390": [
+   "OI-408"
+  ],
+  "OI-204": [
+   "OI-48"
+  ],
+  "OI-7": [
+   "OI-444"
+  ],
+  "OI-388": [
+   "OI-398"
+  ],
+  "OI-430": [
+   "OI-445"
+  ],
+  "OI-54": [
+   "OI-38"
+  ],
+  "OI-182": [
+   "bug:Key areas are shown by limits copied from the old analysis"
+  ]
+ },
+ "why": {
+  "OI-7": [
+   "SUPERSEDED",
+   "replaced: Jazz removed totally (user, 2026-12-24 20:08)"
+  ],
+  "OI-102": [
+   "SUPERSEDED",
+   "replaced: the phase 4 audit (records/cowork/audit_close_2026_12_21.md) did this work"
+  ],
+  "OI-145": [
+   "SUPERSEDED",
+   "replaced: old key-layer gate/design; the joint estimator replaced the key layer (D-001)"
+  ],
+  "OI-146": [
+   "SUPERSEDED",
+   "replaced: old evidence inventory; replaced by the ratified L1/L2/L3 specifications"
+  ],
+  "OI-161": [
+   "SUPERSEDED",
+   "replaced: settled by L2-S37 and L2-S49 (cadence cues read only as L1 cues)"
+  ],
+  "OI-166": [
+   "SUPERSEDED",
+   "replaced: key-agnostic cue = L1 S-44 to S-48; L2-S37 bars provisional ones"
+  ],
+  "OI-199": [
+   "SUPERSEDED",
+   "replaced: the phase 4 audit (records/cowork/audit_close_2026_12_21.md) did this work"
+  ],
+  "OI-207": [
+   "RESOLVED",
+   "the reading of all documents was finished in August 2026; the unclassified rest is stated in DECISIONS.md and kept for step 5"
+  ],
+  "OI-213": [
+   "SUPERSEDED",
+   "the command cannot be reached (OI-255)"
+  ],
+  "OI-219": [
+   "SUPERSEDED",
+   "a rule, not work: register prediction bands before measuring"
+  ],
+  "OI-224": [
+   "SUPERSEDED",
+   "replaced: the phase 4 audit (records/cowork/audit_close_2026_12_21.md) did this work"
+  ],
+  "OI-246": [
+   "SUPERSEDED",
+   "half mended, the rest is OI-247"
+  ],
+  "OI-385": [
+   "RESOLVED",
+   "the work is done: _compute_root_pc takes a convention (dcml_parser.py:216); residue is OI-399"
+  ],
+  "OI-386": [
+   "RESOLVED",
+   "the work is done: held record used: notationtuningbridge.cpp:180-231, 1130"
+  ],
+  "OI-388": [
+   "RESOLVED",
+   "the work is done: TerminateProcess on joint path batch_analyze.cpp:7579; empty output is OI-215"
+  ],
+  "OI-389": [
+   "RESOLVED",
+   "the work is done: tpc1() at note_model.cpp:148 and 191"
+  ],
+  "OI-400": [
+   "RESOLVED",
+   "the work is done: one lookup buildNoteContextFromRecord (notationcomposingbridge.h:121)"
+  ],
+  "OI-402": [
+   "RESOLVED",
+   "the work is done: _MAJOR_SEVENTH_RE compare_rn.py:185-331; only the count inventory regeneration remains (S6)"
+  ],
+  "OI-404": [
+   "RESOLVED",
+   "the work is done: tools/test_batch_analyze_reference_writers.py exists"
+  ],
+  "OI-430": [
+   "RESOLVED",
+   "the work is done: D-011 superseded (DECISIONS.md:237), D-020 too (:241)"
+  ],
+  "OI-141": [
+   "SUPERSEDED",
+   "replaced: old key-layer gate/design; the joint estimator replaced the key layer (D-001)"
+  ],
+  "OI-327": [
+   "RESOLVED",
+   "the item's own text says so"
+  ],
+  "OI-329": [
+   "RESOLVED",
+   "the item's own text says so"
+  ],
+  "OI-64": [
+   "SUPERSEDED",
+   "replaced: engage arc overtaken by D-001 (OI-259)"
+  ],
+  "OI-69": [
+   "RESOLVED",
+   "the work is done: semi-Markov joint segmentation is the production decoder (jointdecoder.cpp decodePiece)"
+  ],
+  "OI-78": [
+   "SUPERSEDED",
+   "replaced: declared mode is not read (L2-S17, 2026-10-05)"
+  ],
+  "OI-80": [
+   "SUPERSEDED",
+   "replaced: chord symbols never input: D-501, S-2"
+  ],
+  "OI-1": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-2": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm (only reached from --dump-fullspine, D-492); D-492 redesign input lapses with it"
+  ],
+  "OI-3": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-4": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy pedal reader dies; live concern (pedal in any voice) is OI-194"
+  ],
+  "OI-5": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy confidences die; live concern is OI-231/OI-193 (L2-S40)"
+  ],
+  "OI-6": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-8": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-9": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-10": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy quality-from-key gates die; joint reads degree and quality as one label"
+  ],
+  "OI-11": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-12": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-13": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-14": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-16": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-17": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-18": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-19": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-20": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm; also Jazz-only (ruling 2026-12-24 20:08)"
+  ],
+  "OI-21": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-22": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-86": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-92": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-93": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-96": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-97": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-98": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-99": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-103": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-104": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-105": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-106": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-108": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-109": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-115": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-117": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-120": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-122": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy L5 resolver, unwired (function/); aug-res/aug6 rules are L2/L3 spec matter; needs the R1-R10 ruling (OI-259)"
+  ],
+  "OI-147": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy exotic-mode emission; joint arm has two modes only (sectionrecordadapter twoModeOf)"
+  ],
+  "OI-163": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-164": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-165": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-167": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-169": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-170": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-171": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-172": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-173": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-174": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy exotic-mode emission; joint arm has two modes only (sectionrecordadapter twoModeOf)"
+  ],
+  "OI-175": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy segmenter site; index itself says retires with OI-180"
+  ],
+  "OI-182": [
+   "SUPERSEDED",
+   "old constants go with the old analysis in step 1; the two limits still used stay as a bug"
+  ],
+  "OI-23": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-24": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-25": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-26": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-27": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-28": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-29": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-30": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-87": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-91": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-196": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: duplicate exists to avoid the legacy dependency; retires at OI-180 map item 2"
+  ],
+  "OI-259": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: overtaken engage agenda; fate of R1-R10-only code (function/, slice decoder, grouping/) explicitly left to the fix plan (log 2026-12-16 09:05), plan silent"
+  ],
+  "OI-261": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy fallback contract D-053; retire D-053 with the path"
+  ],
+  "OI-235": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: joint module uses std primitives; legacy L4 boundary question dies; the joint boundary is L2-S30/S47"
+  ],
+  "OI-36": [
+   "SUPERSEDED",
+   "a rule, not work: standing retained-rule count; lapses with the old rules"
+  ],
+  "OI-37": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-131": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-152": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: only Dorian b2, a mode only the legacy arm emits; joint is two-mode"
+  ],
+  "OI-156": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-406": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: old scripts read an empty folder; retire with the arm"
+  ],
+  "OI-424": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: fit tools of the OLD analysis; deletion draft deletes them, row says \"group 3 refit\": conflict, deletion wins"
+  ],
+  "OI-432": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: re-proved run 9; the dumps go with the arm (draft 4.3)"
+  ],
+  "OI-439": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: legacy arm outputs; no fix"
+  ],
+  "OI-288": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: fire-rate question only informs deletion; moot once deleted"
+  ],
+  "OI-63": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-65": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: R1-R9 map; superseded in part by the six-item map (log 2026-12-16 09:05); see OI-259"
+  ],
+  "OI-70": [
+   "SUPERSEDED",
+   "a rule, not work: legacy scorer cautions; lapse at deletion"
+  ],
+  "OI-79": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-81": [
+   "SUPERSEDED",
+   "it belonged to the old analysis, now deleted: dies with legacy arm"
+  ],
+  "OI-83": [
+   "SUPERSEDED",
+   "a rule, not work: declared OK by design; legacy"
+  ]
+ },
+ "sha": {
+  "OI-7": "de7d3bb86b90d788",
+  "OI-102": "eeff800fe618ecdd",
+  "OI-145": "a51684d1b5a1feb3",
+  "OI-146": "5141d0948474d810",
+  "OI-161": "3e6933ac652a1863",
+  "OI-166": "8305716ce27270b5",
+  "OI-199": "65b1ef103a883f0e",
+  "OI-207": "c560a81a7a921904",
+  "OI-213": "74b512390d1630d0",
+  "OI-219": "1f85c803db534827",
+  "OI-224": "8698b914829c1c3c",
+  "OI-246": "81c40f42ac2ceb26",
+  "OI-385": "acab2b9516257a5f",
+  "OI-386": "06b529c770a5b994",
+  "OI-388": "be7aa1c18a90bf70",
+  "OI-389": "9b0265ebb53cb84e",
+  "OI-400": "1f799a0f133fb126",
+  "OI-402": "f42c3dcb7931cc9a",
+  "OI-404": "702b2cadf943cb35",
+  "OI-430": "ae052acfabed0bbe",
+  "OI-141": "cf215d13a3aaba89",
+  "OI-327": "c4fc5890f89d934c",
+  "OI-329": "f5a23cacdf86d4b2",
+  "OI-64": "3cddd31be8015941",
+  "OI-69": "c17eb07e1cbb3511",
+  "OI-78": "cbe02989b4a27969",
+  "OI-80": "33cbd14ee1490042",
+  "OI-1": "eb0dc07adf79e07e",
+  "OI-2": "4b36b3618b2e88da",
+  "OI-3": "ff46ed722a2c9272",
+  "OI-4": "d694966e1fb1e059",
+  "OI-5": "1b34de73893a2d7a",
+  "OI-6": "ad8ea48de27c0c97",
+  "OI-8": "d9e986e461ae6885",
+  "OI-9": "58c8d191147dd408",
+  "OI-10": "3a3d06c8371fe066",
+  "OI-11": "6db8a31a3d90a3ff",
+  "OI-12": "2d55028bcf920b53",
+  "OI-13": "4746af76ed0d2609",
+  "OI-14": "17de0fb7b4b352b8",
+  "OI-16": "36c1cb4936c6206c",
+  "OI-17": "284ba9bc703f5db7",
+  "OI-18": "655709ea7755168e",
+  "OI-19": "be450af08f1319ef",
+  "OI-20": "26f94242430fbfab",
+  "OI-21": "bb5e2f084bfb80fb",
+  "OI-22": "fa65381fd65a6888",
+  "OI-86": "dad325d508bc5765",
+  "OI-92": "e1dfbc1fe3c14ee8",
+  "OI-93": "65f50890292b2ddf",
+  "OI-96": "f57103f424a424eb",
+  "OI-97": "b1026a02e529c681",
+  "OI-98": "2bebf79507b6a4cf",
+  "OI-99": "abf6870cddfca2ec",
+  "OI-103": "b0eb61253d146f62",
+  "OI-104": "422d55af01f72f6e",
+  "OI-105": "cb62b1bccbac2b1a",
+  "OI-106": "9496aad8316b88a3",
+  "OI-108": "578f9ed271f080b6",
+  "OI-109": "777fe64d13851151",
+  "OI-115": "30f93b204f6439d2",
+  "OI-117": "d47e6a4087cb4ec3",
+  "OI-120": "b81991e18215b856",
+  "OI-122": "4a3b704d5f6d228b",
+  "OI-147": "d2cc3210b46b99c6",
+  "OI-163": "77fa6bc31f2bb581",
+  "OI-164": "ae1f947271e0ce9d",
+  "OI-165": "766b11d2b77545f0",
+  "OI-167": "61b23f0a309f27bf",
+  "OI-169": "246b8dd2f1e30be6",
+  "OI-170": "24fd982cd97daf13",
+  "OI-171": "66c12a972f6d6918",
+  "OI-172": "c44c6c31f2bbfee3",
+  "OI-173": "2722ebd660041dc1",
+  "OI-174": "699f20cf6e0988b3",
+  "OI-175": "98e61dbde4c82b94",
+  "OI-182": "c9028613021265e7",
+  "OI-23": "f76ce268f48f8262",
+  "OI-24": "dc0c1163ffbacc59",
+  "OI-25": "c92a2d2e2a6e61a8",
+  "OI-26": "df065d3bf7537877",
+  "OI-27": "a9b91b2b13063042",
+  "OI-28": "7e2639bf90be12ec",
+  "OI-29": "b04102eb525cf1cd",
+  "OI-30": "2a0823f7ea9b86be",
+  "OI-87": "6e256e3b71332386",
+  "OI-91": "9ca80e0877206058",
+  "OI-196": "2f787350db02189f",
+  "OI-259": "25358d162eab88a6",
+  "OI-261": "bc5ad593b71206ed",
+  "OI-235": "7ec7f1b3deaf8427",
+  "OI-36": "d70aabe17ebf307e",
+  "OI-37": "99e61cbe56589c04",
+  "OI-131": "36fdffccfe82a635",
+  "OI-152": "03d61e75499a1a7b",
+  "OI-156": "03434de68bf74f82",
+  "OI-406": "fa9c41bec5d02672",
+  "OI-424": "5ff3da8d1c5d074d",
+  "OI-432": "7e532fd22ab269e6",
+  "OI-439": "db3e263cc48020b8",
+  "OI-288": "5c0204c3e85fe341",
+  "OI-63": "08754aac406677ef",
+  "OI-65": "96de1197c14d888b",
+  "OI-70": "7b17743103a72026",
+  "OI-79": "a19adda84e488812",
+  "OI-81": "9cba06b17845bf51",
+  "OI-83": "569c44fda232f3b0"
+ }
+}

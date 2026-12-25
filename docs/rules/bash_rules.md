@@ -52,3 +52,7 @@ Build commands via `Start-Process` are isolated from these rules (exit code not 
 current time of day and leaves out the hours before it.
 - BAD:  `git log --since=2026-12-09`
 - GOOD: `git log --since='2026-12-09 00:00'`
+
+**Search for users of code with `git grep`** (from OI-395, 2026-12-25). The Grep tool leaves out files that `.gitignore`
+matches, also when they are tracked: nine tracked `tools/cc_*` scripts are invisible to it. "Nobody uses this" is
+established only by `git grep`, and code that reads source files as text must be looked for as well (OI-157).

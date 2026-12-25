@@ -129,6 +129,51 @@ FIRST_CUT_VOCAB = [
 # unnoticed resolution. But deleting the reasoning would lose it (#12), so a closed row's
 # verdict moves here: preserved, carried into the artifact as history, and never counted.
 RETIRED_VERDICTS = {
+    "OI-219": (NON_GATING, "widening",
+               "A WIDENING, stated so the user can correct it: the subject is this project's own "
+               "methodology record, which is process apparatus rather than tracking or "
+               "documentation apparatus. It is admitted because the row itself settles the "
+               "bearing test - it records that the measurements stand and that what was lost was "
+               "the guard against motivated interpretation, so no instrument is in doubt. The row "
+               "is record-only and asks for no work.",
+              "RETIRED 2026-12-25 - the row was archived when the register was cleared, on the user's word of 2026-12-25, 11:38."),
+    "OI-146": (GATES, "the analysis",
+               "The evidence inventory is the live catalog of what each layer discovers, and the "
+               "layer specifications update from it as facts are adopted. Its subject is analysis "
+               "facts, not the paperwork about them.",
+              "RETIRED 2026-12-25 - the row was archived when the register was cleared, on the user's word of 2026-12-25, 11:38."),
+    "OI-207": (GATES, "the analysis",
+               "The decision-conformance audit searches the implementation for opposition to "
+               "recorded decisions; its residual second pass is a phase-2 discovery channel and "
+               "is classified GATING in the phase-3 gate partition. The two verdicts must agree "
+               "and do.",
+              "RETIRED 2026-12-25 - the row was archived when the register was cleared, on the user's word of 2026-12-25, 11:38."),
+    "OI-327": (NON_GATING, "user",
+               "Five drafted delegation clauses awaiting the user's word. The subject is WHERE a "
+               "decision is recorded and which surface delegates to which document -- the "
+               "decisions register's own filing apparatus, which D-438's line inside the "
+               "documentation rows names on the apparatus side in terms (a pointer, an anchor, a "
+               "filing decision). It bears on no analysis, no input and no instrument: the "
+               "decisions the five documents hold are already registered and already readable at "
+               "their homes, and what the delegations would change is the CLASS the register "
+               "records for those entries, not their content. It carries no establishment "
+               "obligation, so the starred clause that makes those gate whatever their subject "
+               "does not reach it either.",
+              "RETIRED 2026-12-25 - the row was archived when the register was cleared, on the user's word of 2026-12-25, 11:38."),
+    "OI-329": (NON_GATING, "user",
+               "Two live register entries recording ONE rule at ONE home, after the wave's own "
+               "widening of a principle that already had an entry. The subject is HOW MANY "
+               "REGISTER ROWS record one rule -- the decisions register's own filing apparatus, "
+               "which D-438's line inside the documentation rows names on the apparatus side in "
+               "terms (a filing decision). It is on the apparatus side for the reason the line "
+               "makes decisive -- WHAT IS OWED decides it, and what is owed here is a filing "
+               "choice among three named treatments, not a correction to any statement about the "
+               "analysis: the RULE, its width and its home are not in doubt, both entries quote "
+               "it correctly and both verify at the cited lines, so no reader is misled about "
+               "anything the analysis does. It bears on no analysis, no input and no measurement "
+               "tool, and it carries no establishment obligation, so the starred clause that "
+               "makes those gate whatever their subject does not reach it either.",
+              "RETIRED 2026-12-25 - the row was archived when the register was cleared, on the user's word of 2026-12-25, 11:38."),
     "OI-370": (GATES, "the default - the row's own text does not settle its subject",
                "A MANDATORY SESSION-START READ CANNOT BE PERFORMED: `CLAUDE.md` names `STATUS.md` "
                "among the three files every session reads and forbids relying on memory for "
@@ -811,13 +856,6 @@ V = {
                "row's own recorded timing puts the restructure BEFORE the OI-198/199/200 reviews "
                "consume the document, which is a sequencing constraint on phase 2's conduct and "
                "not a gate on the family design."),
-    "OI-219": (NON_GATING, "widening",
-               "A WIDENING, stated so the user can correct it: the subject is this project's own "
-               "methodology record, which is process apparatus rather than tracking or "
-               "documentation apparatus. It is admitted because the row itself settles the "
-               "bearing test - it records that the measurements stand and that what was lost was "
-               "the guard against motivated interpretation, so no instrument is in doubt. The row "
-               "is record-only and asks for no work."),
     "OI-229": (NON_GATING, "user",
                "The convention is already LIVE for new writing; what remains open is a tree-wide "
                "rename that the user has ruled is not done unilaterally. A rename changes no "
@@ -953,21 +991,12 @@ V = {
     "OI-121": (GATES, "specification truth",
                "The Layer-5 design document future-tenses a grammar completion that has landed. "
                "A false statement about what is built, which is exactly phase 1's subject."),
-    "OI-146": (GATES, "the analysis",
-               "The evidence inventory is the live catalog of what each layer discovers, and the "
-               "layer specifications update from it as facts are adopted. Its subject is analysis "
-               "facts, not the paperwork about them."),
     "OI-154": (GATES, "the default - out of the declared class",
                "Explainability as an end-user feature is a product requirement, not this "
                "project's tracking or documentation apparatus, so the declaration does not reach "
                "it and the default applies. Recorded honestly: the row's own status is 'held' "
                "pending an unrelated publication wave, so nothing turns on the verdict today."),
     # OI-183's verdict moved to RETIRED_VERDICTS on 2026-08-14 when the row closed.
-    "OI-207": (GATES, "the analysis",
-               "The decision-conformance audit searches the implementation for opposition to "
-               "recorded decisions; its residual second pass is a phase-2 discovery channel and "
-               "is classified GATING in the phase-3 gate partition. The two verdicts must agree "
-               "and do."),
     "OI-220": (GATES, "specification truth",
                "Six or more joint-module headers say the module is dormant with no production "
                "consumer while it IS the production notation analysis. The same class as the "
@@ -1031,31 +1060,7 @@ V = {
     # OI-324's verdict moved to RETIRED_VERDICTS on 2026-08-11, when the user's Ruling 63 closed
     # the row.
     # ---- rowed 2026-08-04 by READ WAVE 4 -------------------------------------------------
-    "OI-327": (NON_GATING, "user",
-               "Five drafted delegation clauses awaiting the user's word. The subject is WHERE a "
-               "decision is recorded and which surface delegates to which document -- the "
-               "decisions register's own filing apparatus, which D-438's line inside the "
-               "documentation rows names on the apparatus side in terms (a pointer, an anchor, a "
-               "filing decision). It bears on no analysis, no input and no instrument: the "
-               "decisions the five documents hold are already registered and already readable at "
-               "their homes, and what the delegations would change is the CLASS the register "
-               "records for those entries, not their content. It carries no establishment "
-               "obligation, so the starred clause that makes those gate whatever their subject "
-               "does not reach it either."),
     # ---- rowed 2026-08-04 by READ WAVE 5 -------------------------------------------------
-    "OI-329": (NON_GATING, "user",
-               "Two live register entries recording ONE rule at ONE home, after the wave's own "
-               "widening of a principle that already had an entry. The subject is HOW MANY "
-               "REGISTER ROWS record one rule -- the decisions register's own filing apparatus, "
-               "which D-438's line inside the documentation rows names on the apparatus side in "
-               "terms (a filing decision). It is on the apparatus side for the reason the line "
-               "makes decisive -- WHAT IS OWED decides it, and what is owed here is a filing "
-               "choice among three named treatments, not a correction to any statement about the "
-               "analysis: the RULE, its width and its home are not in doubt, both entries quote "
-               "it correctly and both verify at the cited lines, so no reader is misled about "
-               "anything the analysis does. It bears on no analysis, no input and no measurement "
-               "tool, and it carries no establishment obligation, so the starred clause that "
-               "makes those gate whatever their subject does not reach it either."),
     # ---- rowed 2026-08-04 by READ WAVE 6 -------------------------------------------------
     # Two rows, and they fell on opposite sides -- which was the criterion doing its job rather
     # than a close call. Both verdicts are made against the row's SUBJECT, never its remedy.

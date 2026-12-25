@@ -146,3 +146,12 @@ gate not at all. It touches no measured value, no golden, no corpus of scores an
 `tools/robust_stop/`. **It closes no row**: a row that stops gating is still open. The discard
 population and every consumed verdict are DERIVED, never hand-listed, and no row identity or count
 is restated here (#17f, **D-431**).
+
+**★ RULE (g) — EVERY OPEN ROW SAYS WHAT IT IS, AND THE LIST OF KNOWN BUGS IS GENERATED (proposed to the user
+2026-12-25, 11:36; the user, 11:38: "When you feel it is safe to clear the register without loss of useful knowledge - do
+so").** The name cell of every open row begins with one mark: a bug, an open choice, work to do, an idea, upkeep of
+records, or a part of the old analysis, with its step of the 12-step plan. A bug's detail file carries its text in
+plain words. `tools/audit/gen_known_bugs.py` owns the marks and the form of that text, writes `docs/known_bugs.md`,
+and with `--check` fails when a mark, a text or the list is missing or stale. Run it with the other register checks.
+A finished or replaced row goes word for word to `OPEN_ITEMS_ARCHIVE.md` once its useful parts have a place that is
+still read; a short row stays in the index's last section, and its detail file stays where it is.

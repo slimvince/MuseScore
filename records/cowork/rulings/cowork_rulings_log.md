@@ -4959,3 +4959,35 @@ Q2 (the "infer key and mode" checkbox) is open.
 ## 2026-12-25, 13:11: the 175 candidates are weighed in step 5, before the rebuild
 
 The user, on the coordinator's 13:07 post (*"Step 5 of 12 designs the new analysis, so they must be weighed there, before we build."*): *"Make sure this is persisted in plan."* Written into the plan's step 5 "Done when": all 175 candidates of FRAMEWORK §8.7 (114 methods, 61 building blocks), plus what "Keep good ideas, discard bad ones" adds, are weighed in the design, each with an outcome and a reason; step 6 does not start before that. Weighing does not admit a candidate: admission stays the user's ruling after measurement.
+
+## 2026-12-25, 13:18 — the "infer key and mode" checkbox (deletion list Q2)
+
+Asked (project chat, 13:18): what happens to the preferences checkbox "infer key and mode", which no analysis reads and which only greys out other controls: (a) remove it, (b) make it turn off the display of keys, (c) leave it until step 11. Recommended (a).
+
+The user, 13:18: "yes"
+
+Ruled: (a). The checkbox is removed; the separate controls for showing keys ("Write key/mode annotations", status-bar "Key/mode") stay and are always available. Done in run 13 with the deletion (step 1 of 12, part 2), not in run 12. Approved under the 2026-12-24 20:16 rule (presentation changes are asked first).
+
+## 2026-12-25, 13:57 — the texture classifier
+
+Asked (project chat, 13:57): what happens to the code that sorts passages into four kinds of writing (textureclassifier), which nothing uses and nobody sees: (a) remove it now, save how it works, rebuild it for the trial in step 5; (b) leave it unused until the trial; (c) remove it and do not try it. Recommended (a). The voice-following code beneath it stays in all three.
+
+The user, 13:57: "A - IFF it is persisted in plan that this is to be done."
+
+Ruled: (a), conditional. Written into the plan (fix_plan_2026_12_25.md): step 5's "Done when" requires the classifier rebuilt from its saved description and tried in the real program, with and without it, on chords, keys and where chords change, with the result recorded, before step 6 starts; step 1 item 5a lets run 13 delete it only when that text is committed on master and its description, the values for the four kinds, its study and a named git place are saved. Each voice's movement is collected in step 4 and tried in step 5; voicelinearview/voiceleadingprofiles stay until step 4 has taken over their content.
+
+## 2026-12-25, 16:42 — asking DCML about the v1.0 piano licence
+
+Asked (project chat, 16:40): add to the open DCML question whether the v1.0 release of their nine piano corpora (December 2022, CC BY-SA 4.0; later releases NonCommercial) was meant to be CC BY-SA and covers the scores; (a) yes, add it; (b) wait for the first answer. Recommended (a).
+
+The user, 16:42: "a"
+
+Ruled: (a). The user posts the comment themselves. Nothing is learned from those pieces before DCML says yes (D-292, OI-271). Recorded in the plan, step 3 item 2, and OI-38/OI-39/OI-271.
+
+## 2026-12-25, 16:57 — which notes count: an instrument's part, and x note heads
+
+Asked (project chat, 16:56), from the preparation of steps 3 and 4: (1) working in a single instrument's part, which music should the analysis hear: (a) the full score at that place, answer shown in the part; (b) the part only, as today; (c) the part only, said beside the answer; (d) the full score with a switch to "this part only". (2) Notes with an x head on an ordinary staff: (a) left out of the harmony; (b) read as ordinary notes, as today; (c) only those marked dead notes left out. Recommended (a) and (a). Seven notices shown with them (% bars as written out; two-note tremolo as both sounding; G♯ tied to A♭ one held note; 6/4, 9/4, 12/4 in threes; written groupings followed; an alternative staff counted if set to sound; an unexplained short bar starts on a strong beat).
+
+The user, 16:57: "a"
+
+Ruled, reading stated by the coordinator to the user: (a) on both. In a part the analysis listens to the full score at that place (plan step 2); x-head notes are left out of the harmony, with the reason recorded (plan step 4). The notices drew no objection.

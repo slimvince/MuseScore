@@ -6226,7 +6226,7 @@ analysis facts.** Knowing the mode, the chord, the chord's function and the prog
 just-intonation decision be made, particularly the decision in the TIME dimension between staying in tune
 over time and allowing drift. Intonation is therefore a **named future consumer** of the published analysis
 surfaces, and a concrete instance of the rule in §2.15 that evidence-class facts are published broadly so a
-later design can recognize facts it would never have thought to ask for. Tracked at `OPEN_ITEMS.md` OI-62.
+later design can recognize facts it would never have thought to ask for. Tracked at `OPEN_ITEMS.md` OI-484 (before: OI-62).
 
 ### 11.1 Tuning Systems
 

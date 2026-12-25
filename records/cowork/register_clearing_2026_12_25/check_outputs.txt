@@ -1,0 +1,42 @@
+STOP, nothing written: records/cowork/fix_plan/fix_plan_2026_12_25.md is not in the repository; many archived items name it as the place where their facts live, so land it first
+0
+part 1: 175 items in the archive section now, 31 new items, 59 detail files added to
+tools/audit/gen_known_bugs.py 0 KNOWN BUGS: PASS, 79 bugs
+tools/audit/gen_nongating_apparatus_rows.py 0 wrote /tmp/cl/repo/tools/audit/nongating_apparatus_rows.json
+  open rows 310, first-cut candidates 45
+  NON-GATING 22, GATES 23
+  A3: confirmed ['OI-280'], refuted ['OI-274'], not in A3 but derived 21
+rows 454 neither kept nor archived word for word: [] | earlier short rows that only gained a pointer: 23
+numbers missing: []
+detail files 454 changed other than by adding at the end: []
+archive only added to: True
+other index lines missing: []
+exit 0 tools/audit/index_status_lint.py --check
+exit 0 tools/audit/register_lint.py
+exit 0 tools/open_items_split_check.py
+exit 0 tools/audit/gen_nongating_apparatus_rows.py --check
+exit 0 tools/audit/gen_governing_surface_split.py --check --pair OPEN_ITEMS.md
+exit 0 tools/audit/size_cap_check.py
+exit 0 tools/audit/gen_known_bugs.py --check
+exit 0 tools/audit/gen_discard_records.py --check
+ 108 files changed, 5435 insertions(+), 763 deletions(-)
+=== part 2
+part 2: 80 items in the archive section now, 0 new items, 0 detail files added to
+tools/audit/gen_known_bugs.py 0 KNOWN BUGS: PASS, 79 bugs
+tools/audit/gen_nongating_apparatus_rows.py 0 wrote /tmp/cl/r2/tools/audit/nongating_apparatus_rows.json
+  open rows 230, first-cut candidates 41
+  NON-GATING 21, GATES 20
+  A3: confirmed ['OI-280'], refuted ['OI-274'], not in A3 but derived 20
+rows 485 neither kept nor archived word for word: [] | earlier short rows that only gained a pointer: 0
+numbers missing: []
+detail files 485 changed other than by adding at the end: []
+archive only added to: True
+other index lines missing: []
+exit 0 tools/audit/index_status_lint.py --check
+exit 0 tools/audit/register_lint.py
+exit 0 tools/open_items_split_check.py
+exit 0 tools/audit/gen_nongating_apparatus_rows.py --check
+exit 0 tools/audit/gen_governing_surface_split.py --check --pair OPEN_ITEMS.md
+exit 0 tools/audit/size_cap_check.py
+exit 0 tools/audit/gen_known_bugs.py --check
+exit 0 tools/audit/gen_discard_records.py --check

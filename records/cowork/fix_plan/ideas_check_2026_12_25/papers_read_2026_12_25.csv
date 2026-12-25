@@ -1,0 +1,61 @@
+﻿paper,state,notes
+parncutt-1990-pitch-properties,read directly in this round,"read to the end yes. 4 main ideas, 1 known (acoustic root weight, E-05)."
+parncutt-et-al-2019-tone-profiles,read directly in this round,"yes. 5 main ideas, 1 known (E-05)."
+parncutt-radovanovic-jazz-roots,read directly in this round,"yes. 9 main ideas, 4 known (E-05; root in the bass, R4-18; suspended chord on the fifth below, S1-6X; chords from struck notes only, R4-5X, whose weakness the paper confirms: held notes ignored, most ""chords"" had one note)."
+giannos-cambouropoulos-2017-root-finding,read directly in this round,"yes. 4 main ideas, 1 known (E-05)."
+gct-2014,read directly in this round,"yes. 7 main ideas, 2 known (user-fixed chords inside a sequence, R-18/N-287; diminished seventh by the note foreign to the key, R3-16)."
+lambert-half-diminished-contexts,read directly in this round,"yes. 9 main ideas, 1 known (chords by smallest voice movement, E-09)."
+kroger-et-al-2008-rameau,read directly in this round,"yes. 9 main ideas, 3 known (spelling separates German sixth from dominant seventh, T4-35; several accepted readings, R5-13/T3-22; foreign notes learned with the chord)."
+mcmurray-et-al-2008-context-effects,read directly in this round,"yes, up to the acknowledgments, where the bundle text ends (no reference list). 2 main ideas, 0 known; the second (minor less clearly heard than major) concerns listening only and is not reported."
+parncutt-1988-root-model,read directly in this round,"yes, all 15 images, printed pages 65 to 93; page 94 is not in the scan (page 93 already holds the references). 14 main ideas, 3 known (E-05; two readings of the cadential six-four, T24; root doubling, E-06)."
+takahashi-et-al-2026-classical-nct-dataset,read directly in this round,yes; 3 of 8 known (chord must be confirmed by note roles T3-2; one note may have several valid roles T2 (a); counting beats networks on little data P1-50)
+uehara-tojo-2025-graph-nct-identification,read directly in this round,yes; 3 of 7 known (foreign notes found without the chord N-23/N-63; graph network N-17; share of foreign notes differs by style P1-35)
+finkensiep-et-al-2025-chord-types-figuration,read directly in this round,yes; 4 of 10 known (typical foreign notes per chord type P4-3; a chord's own seventh may be a passing note R1-7/T5-21; unclear roles left open in learning N-221 (a); spelling unreliable in user-entered sheets R5-33/T2-19)
+yokoi-et-al-2015-rule-processing-hmm,read directly in this round,"yes, but the Japanese text is missing from the bundle; only the English abstract, stray numbers and chord names could be read. 0 of 1 known; further ideas may be lost"
+granroth-wilding-steedman-2014-parser-author-version,read directly in this round,yes (runs from Q2_1 into Q2_2); 6 of 13 known (grammar N-106/E-08; sequence model in front and as fallback P1-25; shared later resolution P1-26; chains of dominants P4-11; chord type hints at its role P2-22; free key changes T5-39X)
+Toward a formal study of jazz chord sequences (Chemillier 2004),read directly in this round,yes; 3 of 7 known (dominant chains P4-11; tritone substitute R4-28; tracing back from the goal N-50)
+couturier-bigo-leve-2022-mozart-texture,read directly in this round,yes; 2 of 5 known (the labelled Mozart textures S1-36/T5-30; texture from how voices move R5-49)
+keller-et-al-2021-nlp-symbolic-music,read directly in this round,yes; 1 of 3 known (slicing loses held notes S2-2/P1-33)
+devaney-et-al-2015-tavern,read directly in this round,yes; 3 of 7 known (two experts for one piece P4-33; complete viio preferred to V7 without its root S1-9/R1-5; the same chord has several functions by context P1-28)
+henzel-et-al-2025-poems-set-to-music,read directly in this round,yes (runs from Q2_2 into Q2_3); 0 of 2 known
+yao-et-al-2026-bachi-v2,read directly in this round,"yes; 2 of 5 known (key fed in as a condition lowers the result, 67.6 against 68.1%, P3-19X; separate values for pop and classical T5-16)"
+karystinaios-et-al-2026-interactive-analysis-v1,read directly in this round,"yes; 4 of 8 known (completing from labels a user gives N-287, 58% at 5% known labels to 83% at 95%; pretraining on unlabelled scores P4-31; graph network N-17; several analyses are defensible T3-22)"
+bouquillard-jacquemard-2026-pse-expanded-v1,read directly in this round,"read to the end, yes. About 11 main ideas, 3 already known (distance of keys as cost of change; local and home key decided together; given chord symbols as firm help, R-18, which raised note names from 97.35% to 97.99% in jazz tunes)."
+bouquillard-jacquemard-2024-pse-v1,read directly in this round,"read to the end, yes. About 8 main ideas, 3 already known (Weber's distance; key change cost; relative keys cannot be told apart by the count of accidentals)."
+meredith-2006-ps13-author-manuscript,read directly in this round,"read to the end, yes. About 13 main ideas, 3 already known (several keys plausible at once; test of a program on inexact timing, of no use for written scores; human disagreement about keys)."
+meredith-wiggins-2005-comparison,read directly in this round,"read to the end, yes. About 7 main ideas, 2 already known (chords start on strong beats; meter and harmony in two passes); most of the rest repeats Meredith 2006. Penalizing intervals rare in major and minor is about note names only and is not reported."
+chew-chen-2005-author-manuscript,read directly in this round,"read to the end, yes. About 6 main ideas, 3 already known (map of keys E-02; several lengths of context; spelling tells the root of an augmented triad)."
+wetherfield-2020-minimum-cut,read directly in this round,"read to the end, yes. About 5 main ideas, 1 already known (answers of the user fixed in advance); its graph method concerns note names only."
+foscarin-et-al-2021-pkspell-v1,read directly in this round,"read to the end, yes. About 7 main ideas, 4 already known (transposed copies E-14; two tasks learned together P2-31, here helpful for both; learned network as key detector; signature steadier than the local key)."
+teodoru-raphael-2007-civ,read directly in this round,"read to the end, yes. About 8 main ideas, 4 already known (hidden key per stretch with best whole path; key changes counted relative to the tonic; broken chords split into voices first; learning without answers does not help, N-59, P3-29X, here slightly worse than values set by hand)."
+cogliati-et-al-2016,read directly in this round,"read to the end, yes. About 5 main ideas, 4 already known (meter and harmony found together; same root or a fifth away likeliest next; strong beats at chord changes; lines with few rests and small leaps). Its first step only repairs played timing."
+stoddard-raphael-utgoff-2004,read directly in this round,"read to the end, yes. About 9 main ideas, 2 already known (counting relative to the tonic; augmented sixth told from a dominant seventh by spelling)."
+temperley-2000-line-of-fifths,read directly in this round,"read to the end yes; 6 of 12 known (note names as key evidence, spelling chosen from context, spelling chosen by chord, diminished seventh named by its goal, a unique tritone for the key, keeping two spellings)"
+temperley-2004,read directly in this round,read to the end yes; 1 of 2 known (metre and harmony together)
+li-2024-tonalgraph,read directly in this round,"read to the end yes; 9 of 14 known (leap rule, complete chord struck together, long and doubled notes, common numerals, chord pairs, key distance, spelling for German sixth against dominant seventh, checked answers, several valid readings)"
+mauch-dixon-2010,read directly in this round,"read to the end yes; 6 of 9 known (joint choice, bass, place in the bar, key change cost, chords inside the key, chord length)"
+papadopoulos-peeters-2008,read directly in this round,"read to the end yes (the extracted text stops during the results section); 2 of 2 known (chord change by beat, metre with chords)"
+papadopoulos-peeters-2011,read directly in this round,"read to the end yes; 4 of 8 known (chord change by beat, metre with chords, near-chord errors, longer chord rows)"
+papadopoulos-tzanetakis-2017,read directly in this round,"read to the end yes; 4 of 8 known (weighted rules, chord-key fit, key succession, user-given chords)"
+degani-et-al-2017,read directly in this round,read to the end yes; 1 of 2 known (chord change by beat)
+yu-et-al-2012-ranked-chord-progressions,read directly in this round,read to the end yes; 1 of 4 known (keeping several candidates)
+MySong,read directly in this round,"read to the end yes; 4 of 5 known (chord pairs, melody notes per chord, separate values for major and minor, weight between notes and succession); trying all keys and keeping the best total is part of the present method"
+zhao-et-al-2025-beat-u,read directly in this round,"read to the end yes; 2 of 3 known (learning tasks together, one style does not teach another)"
+bock-davies-2020,read directly in this round,"read to the end yes; 2 of 4 known (learning tasks together, altered copies of learning music)"
+napoles-lopez-2022-dissertation,read directly in this round,"read to the end yes, all chapters"
+weiss-et-al-2021-winterreise-dataset,read directly in this round,"read to the end yes (the reference list is not in the bundle). 6 main ideas, 2 already known (sections from repetition and stable key, learning and test music split by work)."
+koops-et-al-2016-chord-data-fusion,read directly in this round,read to the end yes; main ideas already known: 1 of 6 (several analyzers vote)
+koops-et-al-2019-annotator-subjectivity,read directly in this round,read to the end yes; main ideas already known: 3 of 11 (human disagreement as limit; several valid answers; partial credit for shared notes)
+odekerken-koops-volk-2021-decibel,read directly in this round,"read to the end yes; main ideas already known: 3 of 9 (vote of analyzers; chord fit from matching, foreign and missing notes; fixed bar grid too coarse, 71.0% against 80.0% by beat)"
+xi-mcfee-2021-beyond-hard-decisions,read directly in this round,read to the end yes; main ideas already known: 1 of 4 (certainty corrected on held-out music)
+jiang-et-al-2026-sheetsage2-v1,read directly in this round,"read to the end yes; main ideas already known: 6 of 15 (key changes at bar lines with a cost; chord changes at beats; root, notes and bass judged apart then rebuilt; partial credit for near keys; relative major/minor told apart only by the cadence; missing answers masked)"
+guo-et-al-2017-neural-network-calibration,read directly in this round,read to the end yes; main ideas already known: 1 of 5 (certainty corrected on held-out data)
+gneiting-ranjan-combining-predictive-distributions-author,read directly in this round,read to the end yes; main ideas already known: 1 of 6 (several sources combined with learned weights)
+"Choi, Jazz Harmonic Analysis as Optimal Tonal Segmentation",in our sorting only through the research's own summary; no reading of the paper in our repository. I have now looked at the formulas in the research folder,the research's audit restates its formula wrongly
+"Lieck and Rohrmeier, Pitch Scapes",in our sorting only through the research's own summary; no reading of the paper in our repository. I have now looked at the formulas in the research folder,
+"Zaratiana and others 2023, Filtered semi-Markov CRF",in our sorting only through the research's own summary; no reading of the paper in our repository. I have now looked at the formulas in the research folder,
+"Jiang and others 2019, large-vocabulary chords",in our sorting only through the research's own summary; no reading of the paper in our repository. I have now looked at the formulas in the research folder,
+"Micchi and others 2021, frog",in our sorting only through the research's own summary; no reading of the paper in our repository. I have now looked at the formulas in the research folder,
+Harana,in our sorting only through the research's own summary; no reading of the paper in our repository. I have now looked at the formulas in the research folder,
+Krumhansl 1990,not held,not read
+Raphael and Stoddard 2004,not held,not read

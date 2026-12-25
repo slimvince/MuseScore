@@ -128,7 +128,7 @@ can strike anything you want kept. The other three questions are things no rulin
 
 *Why (a):* nothing a user sees depends on any of it, and everything worth keeping is written down first.
 
-**Q2. The "infer key and mode" checkbox in the preferences.** No analysis reads it, old or new. What it does today is
+**Q2. The "infer key and mode" checkbox in the preferences.** *[Ruled 2026-12-25 13:18: (a), remove it; done in run 13 with the deletion.]* No analysis reads it, old or new. What it does today is
 grey out other controls when unticked: the preset buttons and mode sliders (which go anyway), "Write key/mode
 annotations" on the chord-track page and "Key/mode" in the status-bar settings. This is about what you see, so it needs your word.
 - **(a) Remove it (recommended).** The two key controls are then always available, as they are today with the box ticked

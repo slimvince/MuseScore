@@ -1,0 +1,86 @@
+music,table,cause,percent_of_wrong_time,low95,high95
+chorales,chord,,25.4,20.1,31.0
+chorales,chord,chord held too long: new bass (inversion) missed,15.6,11.5,20.0
+chorales,chord,seventh dropped,15.2,11.1,19.7
+chorales,chord,chord held too long: real change missed,13.8,10.0,17.8
+chorales,chord,held note ignored,6.0,3.7,8.5
+chorales,chord,needless applied numeral (V/IV for I),5.4,2.9,8.0
+chorales,chord,change at the wrong moment,4.0,2.2,6.2
+chorales,chord,passing note taken as chord note,4.0,2.0,6.2
+chorales,chord,seventh chord named as another chord,4.0,1.9,6.6
+chorales,chord,human answer debatable or slip,1.9,0.6,3.7
+chorales,chord,bass wrong for another reason,1.7,0.4,3.6
+chorales,chord,thin or broken texture,1.3,0.2,2.9
+chorales,chord,notation or grading,0.8,0.0,2.5
+chorales,chord,other,0.4,0.0,1.2
+chorales,chord,chord not in the list,0.2,0.0,0.6
+chorales,chord,seventh invented,0.2,0.0,0.6
+chorales,key,,62.7,56.0,69.2
+chorales,key,invented_modulation,9.6,5.9,13.6
+chorales,key,late_or_early,8.5,5.4,11.9
+chorales,key,missed_modulation,7.1,3.8,10.8
+chorales,key,human_choice,4.8,2.4,7.7
+chorales,key,wrong_whole_passage,2.5,0.8,4.5
+chorales,key,opening,1.7,0.4,3.3
+chorales,key,mode,1.2,0.0,2.7
+chorales,key,human_slip,1.2,0.0,3.5
+chorales,key,grading,0.8,0.0,2.5
+chorales,verdict,human_right,78.8,74.2,83.5
+chorales,verdict,both_ok,16.0,11.9,20.4
+chorales,verdict,same_thing,2.7,1.0,4.7
+chorales,verdict,program_better,2.1,0.7,3.9
+chorales,verdict,human_misplaced,0.4,0.0,1.0
+chorales,group,held too long,29.4,24.2,34.9
+chorales,group,sevenths,19.4,14.8,24.3
+chorales,group,boundaries (held too long or wrong moment),33.5,27.9,39.2
+chorales,first or second,held_note,15.0,11.0,19.4
+chorales,first or second,nonchord_note,10.4,7.1,13.7
+chorales,first or second,spread_chord,0.0,0.0,0.0
+chorales,first or second,bass_wrong,4.6,2.5,7.2
+chorales,first or second,missed_change,18.3,14.0,22.5
+chorales,first or second,seventh_left_out,19.8,15.0,24.9
+chorales,first or second,shifted_change,7.7,4.7,10.8
+chorales,group,not clearly a program error,21.2,16.5,25.8
+classical,chord,chord held too long: real change missed,17.3,12.2,23.4
+classical,chord,change at the wrong moment,13.5,9.0,18.0
+classical,chord,thin or broken texture,12.9,8.3,17.5
+classical,chord,passing note taken as chord note,12.5,9.0,16.2
+classical,chord,,9.6,6.2,13.4
+classical,chord,notation or grading,6.7,3.5,10.4
+classical,chord,held note ignored,6.2,3.2,9.6
+classical,chord,seventh dropped,5.6,2.7,8.9
+classical,chord,seventh chord named as another chord,3.8,1.6,6.5
+classical,chord,chord held too long: new bass (inversion) missed,2.9,0.7,5.6
+classical,chord,bass wrong for another reason,2.5,1.2,4.0
+classical,chord,needless applied numeral (V/IV for I),2.3,0.4,4.5
+classical,chord,human answer debatable or slip,1.7,0.6,3.0
+classical,chord,pedal point,1.0,0.0,2.4
+classical,chord,wrong key pulled the chord,0.6,0.0,1.5
+classical,chord,other,0.4,0.0,1.3
+classical,chord,seventh invented,0.4,0.0,1.3
+classical,chord,chord not in the list,0.2,0.0,0.6
+classical,key,,56.5,48.6,64.9
+classical,key,invented_modulation,26.0,19.6,32.3
+classical,key,wrong_whole_passage,7.5,4.2,11.1
+classical,key,human_choice,3.1,1.4,5.1
+classical,key,late_or_early,2.3,0.5,4.4
+classical,key,missed_modulation,2.1,0.7,4.0
+classical,key,mode,1.5,0.3,3.2
+classical,key,grading,0.6,0.0,1.4
+classical,key,opening,0.4,0.0,1.2
+classical,verdict,human_right,85.0,80.4,89.3
+classical,verdict,both_ok,8.7,5.3,12.4
+classical,verdict,same_thing,5.0,2.7,7.5
+classical,verdict,human_misplaced,0.8,0.0,2.0
+classical,verdict,program_better,0.6,0.0,1.5
+classical,group,held too long,20.2,14.7,26.5
+classical,group,sevenths,9.8,5.9,14.1
+classical,group,boundaries (held too long or wrong moment),33.7,27.4,40.1
+classical,first or second,held_note,12.5,8.9,16.4
+classical,first or second,nonchord_note,22.1,16.7,28.0
+classical,first or second,spread_chord,16.5,11.4,21.4
+classical,first or second,bass_wrong,9.2,6.2,12.5
+classical,first or second,missed_change,21.7,16.0,28.9
+classical,first or second,seventh_left_out,7.9,4.4,11.9
+classical,first or second,shifted_change,15.0,10.1,20.2
+classical,group,not clearly a program error,15.0,10.7,19.6
