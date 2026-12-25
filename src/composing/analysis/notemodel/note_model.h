@@ -77,6 +77,7 @@ namespace mu::composing::analysis::notemodel {
 enum class ReadPlace {
     NoteWalk,          ///< NoteModel: the segments walked for their notes
     TiedChain,         ///< NoteModel: the start of a tied chain, reached by its tie from a note inside the walk
+    MarkWalk,          ///< notated marks: the measures walked for their marks
     FactNotes,         ///< fact adapter: the note facts made
     MeterWalk,         ///< fact adapter: the measures read for the metrical grid's meter changes
     GridFill,          ///< fact adapter: the metrical grid's entries made

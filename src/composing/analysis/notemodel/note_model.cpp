@@ -53,6 +53,7 @@ const char* readPlaceName(ReadPlace place)
     switch (place) {
     case ReadPlace::NoteWalk: return "note walk";
     case ReadPlace::TiedChain: return "tied chain start";
+    case ReadPlace::MarkWalk: return "mark walk";
     case ReadPlace::FactNotes: return "note facts";
     case ReadPlace::MeterWalk: return "meter changes";
     case ReadPlace::GridFill: return "grid entries";
