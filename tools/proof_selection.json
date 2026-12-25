@@ -1,0 +1,418 @@
+{
+ "purpose": "The fixed selection of pieces compared byte for byte for every patch (plan records/cowork/fix_plan/fix_plan_2026_12_25.md, section 14): the present analysis's output (batch_analyze --preset Baroque for the chorales in tools/corpus, Standard otherwise) and the written annotations (chord track in both voicings, chord symbols, numerals, texts) for the whole score and for passages.",
+ "requests": {
+  "all": "the whole score and 4 bars at 5 places, from the whole score's analysis and from the passage's own",
+  "few": "the whole score and the middle place only"
+ },
+ "cannot_catch_as_a_whole": "a change that only shows in a piece outside this selection: the full corpus pass and a8 run once, on the final state, for that",
+ "pieces": [
+  {
+   "id": "chor_bwv164.6",
+   "score": "tools/corpus/bwv164.6.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11; also a modulation to a near key",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv166.6",
+   "score": "tools/corpus/bwv166.6.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv244.10",
+   "score": "tools/corpus/bwv244.10.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11; also a modulation to a near key",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv244.37",
+   "score": "tools/corpus/bwv244.37.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv244.40",
+   "score": "tools/corpus/bwv244.40.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv245.37",
+   "score": "tools/corpus/bwv245.37.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv256",
+   "score": "tools/corpus/bwv256.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv263",
+   "score": "tools/corpus/bwv263.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv316",
+   "score": "tools/corpus/bwv316.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv336",
+   "score": "tools/corpus/bwv336.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv382",
+   "score": "tools/corpus/bwv382.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11; also a Dorian signature (minor, one flat fewer than its key)",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv383",
+   "score": "tools/corpus/bwv383.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv39.7",
+   "score": "tools/corpus/bwv39.7.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv40.3",
+   "score": "tools/corpus/bwv40.3.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv40.8",
+   "score": "tools/corpus/bwv40.8.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv412",
+   "score": "tools/corpus/bwv412.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv46.6",
+   "score": "tools/corpus/bwv46.6.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv7.7",
+   "score": "tools/corpus/bwv7.7.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv80.8",
+   "score": "tools/corpus/bwv80.8.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv84.5",
+   "score": "tools/corpus/bwv84.5.xml",
+   "requests": "all",
+   "why": "the 20-chorale core of runs 9 to 11",
+   "cannot_catch": "four-part chorale texture only: no pedal, no piano figuration, no transposing staves",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv140.7",
+   "score": "tools/corpus/bwv140.7.xml",
+   "requests": "all",
+   "why": "split bars (a bar divided in two measures); not among the graded 316",
+   "cannot_catch": "only this one way of dividing bars",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv110.7",
+   "score": "tools/corpus/bwv110.7.xml",
+   "requests": "all",
+   "why": "an unfolded chorale (its repeat written out), with an upbeat, in minor",
+   "cannot_catch": "one chorale: nothing about other textures",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv264",
+   "score": "tools/corpus/bwv264.xml",
+   "requests": "all",
+   "why": "near modulation",
+   "cannot_catch": "one chorale: nothing about other textures",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv64.8",
+   "score": "tools/corpus/bwv64.8.xml",
+   "requests": "all",
+   "why": "far modulation",
+   "cannot_catch": "one chorale: nothing about other textures",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv90.5",
+   "score": "tools/corpus/bwv90.5.xml",
+   "requests": "all",
+   "why": "far modulation",
+   "cannot_catch": "one chorale: nothing about other textures",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "chor_bwv344",
+   "score": "tools/corpus/bwv344.xml",
+   "requests": "all",
+   "why": "Dorian signature",
+   "cannot_catch": "one chorale: nothing about other textures",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_bach_chorale_001",
+   "score": "tools/dcml/bach_chorales/MS3/001 Aus meines Herzens Grunde.mscx",
+   "requests": "all",
+   "why": "fermatas stored as articulations; a native MuseScore file with an upbeat; in the suite's annotation goldens",
+   "cannot_catch": "one chorale: nothing about other textures",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_bach_chorale_003",
+   "score": "tools/dcml/bach_chorales/MS3/003 Ach Gott, vom Himmel sieh darein.mscx",
+   "requests": "all",
+   "why": "fermatas stored as articulations; in the suite's annotation goldens",
+   "cannot_catch": "one chorale: nothing about other textures",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_bach_chorale_137",
+   "score": "tools/dcml/bach_chorales/MS3/137 Du, o schönes Weltgebäude.mscx",
+   "requests": "all",
+   "why": "native MuseScore chorale; in the suite's annotation goldens",
+   "cannot_catch": "one chorale: nothing about other textures",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_bach_bwv806_prelude",
+   "score": "tools/dcml/bach_en_fr_suites/MS3/BWV806_01_Prelude.mscx",
+   "requests": "all",
+   "why": "a tie across a gap in a voice (bar 20, beat 11); 12/8 keyboard texture",
+   "cannot_catch": "one such tie only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_bach_bwv806_gigue",
+   "score": "tools/dcml/bach_en_fr_suites/MS3/BWV806_10_Gigue.mscx",
+   "requests": "all",
+   "why": "keyboard counterpoint in compound meter",
+   "cannot_catch": "no pedal",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "suite_bwv809_prelude",
+   "score": "tools/dcml/bach_en_fr_suites/MS3/BWV809_01_Prelude.mscx",
+   "requests": "all",
+   "why": "English Suite 4's Prelude (named in plan section 14)",
+   "cannot_catch": "no pedal",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_mozart_k279_1",
+   "score": "tools/dcml/mozart_piano_sonatas/MS3/K279-1.mscx",
+   "requests": "all",
+   "why": "named classical piece; broken-chord accompaniment",
+   "cannot_catch": "its own style and period only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_mozart_k280_1",
+   "score": "tools/dcml/mozart_piano_sonatas/MS3/K280-1.mscx",
+   "requests": "all",
+   "why": "named classical piece in 3/4",
+   "cannot_catch": "its own style and period only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "empty_mozart_k333_1",
+   "score": "tools/dcml/mozart_piano_sonatas/MS3/K333-1.mscx",
+   "requests": "all",
+   "why": "a movement with no analysis (OI-215): the empty answer must stay the same",
+   "cannot_catch": "says nothing about readings",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_corelli_op01n08a",
+   "score": "tools/dcml/corelli/MS3/op01n08a.mscx",
+   "requests": "all",
+   "why": "trio sonata with figured bass",
+   "cannot_catch": "its own style and period only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_schumann_n01",
+   "score": "tools/dcml/schumann_kinderszenen/MS3/n01.mscx",
+   "requests": "all",
+   "why": "triplet accompaniment",
+   "cannot_catch": "its own style and period only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "key_cpe_bach_wq117n13",
+   "score": "tools/dcml/cpe_bach_keyboard/MS3/wq117n13.mscx",
+   "requests": "all",
+   "why": "a change of key signature inside the piece",
+   "cannot_catch": "one change, in keyboard texture",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_chopin_bi105_op30_1",
+   "score": "tools/dcml/chopin_mazurkas/MS3/BI105-1op30-1.mscx",
+   "requests": "all",
+   "why": "piano piece named in plan section 14",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "snap_chopin_bi105_op30_2",
+   "score": "tools/dcml/chopin_mazurkas/MS3/BI105-2op30-2.mscx",
+   "requests": "all",
+   "why": "piano mazurka in the suite's goldens",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "ped_chopin_BI16-1",
+   "score": "tools/dcml/chopin_mazurkas/MS3/BI16-1.mscx",
+   "requests": "all",
+   "why": "sustain pedal",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "ped_chopin_BI157-1op59-1",
+   "score": "tools/dcml/chopin_mazurkas/MS3/BI157-1op59-1.mscx",
+   "requests": "all",
+   "why": "sustain pedal, and triplets where the chord track cuts a chord (bars 72 and 74)",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "ped_grieg_op12n01",
+   "score": "tools/dcml/grieg_lyric_pieces/MS3/op12n01.mscx",
+   "requests": "all",
+   "why": "sustain pedal",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "ped_grieg_op43n05",
+   "score": "tools/dcml/grieg_lyric_pieces/MS3/op43n05.mscx",
+   "requests": "all",
+   "why": "sustain pedal; named in plan section 14",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "ped_grieg_op47n05",
+   "score": "tools/dcml/grieg_lyric_pieces/MS3/op47n05.mscx",
+   "requests": "all",
+   "why": "sustain pedal",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "ped_grieg_op65n06",
+   "score": "tools/dcml/grieg_lyric_pieces/MS3/op65n06.mscx",
+   "requests": "all",
+   "why": "named in plan section 14",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "ped_schumann_n10",
+   "score": "tools/dcml/schumann_kinderszenen/MS3/n10.mscx",
+   "requests": "all",
+   "why": "sustain pedal",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "ped_tchaikovsky_op37a06",
+   "score": "tools/dcml/tchaikovsky_seasons/MS3/op37a06.mscx",
+   "requests": "all",
+   "why": "sustain pedal",
+   "cannot_catch": "pedal in this piece's manner only",
+   "on_this_computer_only": true
+  },
+  {
+   "id": "percent_altamira",
+   "score": "tools/extra scores/Steely dan/the-caves-of-altamira-steely-dan.mscz",
+   "requests": "all",
+   "why": "% bars (a repeat sign for the bar before); its whole-score analysis is empty, two of its passages are analyzed",
+   "cannot_catch": "a band score: its % bars are in some staves only",
+   "on_this_computer_only": false
+  },
+  {
+   "id": "percent_chloe",
+   "score": "tools/extra scores/chloe-meets-gerschwin-michel-petrucciani.mscz",
+   "requests": "all",
+   "why": "% bars in a second score",
+   "cannot_catch": "jazz piano only",
+   "on_this_computer_only": false
+  },
+  {
+   "id": "large_dvorak_cello_ii",
+   "score": "tools/extra scores/large/dvorak-cello-concerto-in-b-minor-mvt-ii.mscz",
+   "requests": "few",
+   "why": "large orchestral score with transposing staves",
+   "cannot_catch": "one orchestral movement; only the whole score and one place are requested",
+   "on_this_computer_only": false
+  }
+ ]
+}
