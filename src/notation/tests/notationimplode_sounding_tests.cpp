@@ -36,6 +36,8 @@
 #include "engraving/dom/segment.h"
 #include "engraving/tests/utils/scorerw.h"
 
+#include "composing/analysis/notemodel/note_model.h"
+
 #include "notation/internal/notationimplodebridge.h"
 
 using namespace mu::engraving;
@@ -92,4 +94,28 @@ TEST(Notation_ImplodeSoundingTests, TheChordTrackWritesWhatSounds)
     EXPECT_EQ(writtenAt(score, 8160).count(45), 1u) << "A2, struck three bars before, held by the pedal";
     EXPECT_EQ(writtenAt(score, 14880).count(59), 1u) << "B3, tied over a gap in its voice";
     delete score;
+}
+
+// The command still asks for the whole score's record (fix plan step 2). The chords and tones it writes for its bars are
+// made from the notes of that record, so the score's notes and marks are read once, by that one request.
+TEST(Notation_ImplodeSoundingTests, TheChordTrackReadsTheNotesOnce)
+{
+    namespace nm = mu::composing::analysis::notemodel;
+    ASSERT_TRUE(analysisConfig());
+    const PresentAnalysis presentAnalysis;
+    for (bool collected : { false, true }) {
+        MasterScore* score = ScoreRW::readScore(u"../../../composing/tests/data/rt_sounding.mscx");
+        ASSERT_TRUE(score);
+        score->startCmd(muse::TranslatableString::untranslatable("Chord track tests"));
+        nm::ReadRecorder recorder;
+        EXPECT_TRUE(mu::notation::populateChordTrack(score, Fraction::fromTicks(6240), Fraction::fromTicks(10080), kTreble,
+                                                     collected));
+        const nm::ReadRecord read = recorder.take();
+        score->endCmd();
+        for (nm::ReadPlace place : { nm::ReadPlace::NoteWalk, nm::ReadPlace::MarkWalk }) {
+            EXPECT_GT(read.at(place).entries, 0u) << nm::readPlaceName(place);
+            EXPECT_EQ(read.at(place).entries, read.at(place).largestPass) << nm::readPlaceName(place);
+        }
+        delete score;
+    }
 }

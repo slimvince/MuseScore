@@ -128,7 +128,7 @@ struct Grid {
 const Measure* measureAt(const Score* sc, int tick)
 {
     nm::recordRead(nm::ReadPlace::PointLookup, tick);
-    return sc->tick2measure(Fraction::fromTicks(tick));
+    return nm::measureAt(sc, tick);
 }
 
 // music21 beatDuration in ticks: compound meters (denominator 8, numerator a multiple of 3 > 3) beat in
@@ -154,7 +154,7 @@ int beatDurTicks(int numerator, int denominator)
 Grid buildGrid(const Score* sc)
 {
     Grid g;
-    const Measure* first = sc->firstMeasure();
+    const Measure* first = nm::firstMeasureOf(sc);
     if (!first) {
         g.stretches.push_back({ 0, 1, 0, 1, kTicksPerQuarter });
         return g;
@@ -164,6 +164,7 @@ Grid buildGrid(const Score* sc)
     std::vector<Seg> segs;
     for (const auto& change : *sc->sigmap()) {
         nm::recordRead(nm::ReadPlace::PointLookup, change.first);
+        nm::recordRead(nm::SharedRead::MeterChange, change.first);
         const Fraction ts = change.second.nominal();
         const int nl = ts.ticks();
         if (nl <= 0) {
@@ -174,7 +175,7 @@ Grid buildGrid(const Score* sc)
             segs.push_back({ change.first, nl, bd });
         }
     }
-    g.scoreEnd = sc->endTick().ticks();
+    g.scoreEnd = nm::scoreEndTick(sc);
     nm::recordRead(nm::ReadPlace::PointLookup, first->tick().ticks());
     const int firstNominal = first->timesig().ticks();
     const int firstActual = first->ticks().ticks();
@@ -299,7 +300,7 @@ std::vector<EventMeasure> eventMeasures(const Score* sc, const Grid& g, const Me
 {
     std::vector<EventMeasure> out;
     nm::beginReadPass(nm::ReadPlace::BarMap);
-    for (const Measure* m = first; m; m = (m == last) ? nullptr : m->nextMeasure()) {
+    for (const Measure* m = first; m; m = (m == last) ? nullptr : nm::measureAfter(m, last->endTick().ticks())) {
         nm::recordRead(nm::ReadPlace::BarMap, m->tick().ticks());
         out.push_back(eventMeasureOf(sc, g, m));
     }
@@ -393,6 +394,7 @@ std::vector<ebr::WeighedNote> soundingNotes(const nm::NoteModel& model, const eb
         if (pedals.count(staff)) {          // only a pedal's tail reads it
             if (!last || last->first != e.onset) {
                 nm::recordRead(nm::ReadPlace::PointLookup, e.onset);
+                nm::recordRead(nm::SharedRead::SoundingOnset, e.onset);   // the lookup is metricweights.cpp's
                 last = { e.onset, scoreharvest::regionMetricWeightForOnsetTick(model.score(), e.onset) };
             }
             weight = last->second;
@@ -408,9 +410,10 @@ AdapterFacts scoreFactsOf(const Score* score, const std::string& stem)
     // meter / n_quarter / multi-meter (gen_note_events._time_signature): first time signature; distinct
     // (numerator, denominator) across measures. n_quarter = numerator*4/denominator (quarter-beats).
     std::set<std::pair<int, int> > sigs;
-    if (const Measure* first = score->firstMeasure()) {
+    if (const Measure* first = nm::firstMeasureOf(score)) {
         for (const auto& change : *score->sigmap()) {
             nm::recordRead(nm::ReadPlace::PointLookup, change.first);
+            nm::recordRead(nm::SharedRead::MeterChange, change.first);
             const Fraction ts = change.second.nominal();
             if (ts.numerator() > 0 && ts.denominator() > 0) {
                 sigs.insert({ ts.numerator(), ts.denominator() });
@@ -429,6 +432,7 @@ AdapterFacts scoreFactsOf(const Score* score, const std::string& stem)
     // signature fifths + declared mode — the initial KeySigEvent (regionanalyzer.cpp pattern; the
     // Stage-4a <mode> import). read_xml_header reads the FIRST <fifths>/<mode>; staff 0 at tick 0.
     if (score->nstaves() > 0 && score->staff(0)) {
+        nm::recordRead(nm::SharedRead::Lookup, 0);
         const KeySigEvent kse = score->staff(0)->keySigEvent(Fraction(0, 1));
         fx.sigFifths = static_cast<int>(kse.concertKey());
         const KeyMode km = kse.mode();
@@ -457,19 +461,19 @@ AdapterFacts buildScoreFacts(const mu::engraving::Score* score, const std::strin
 ScoreBars scoreBars(const mu::engraving::Score* score)
 {
     ScoreBars bars;
-    if (!score || !score->firstMeasure()) {
+    if (!score || !nm::firstMeasureOf(score)) {
         return bars;
     }
     const Grid g = buildGrid(score);
     bars.first = std::max(1, g.stretches.front().number);
-    bars.last = gridMeasureAt(g, score->lastMeasure()->tick().ticks(), nm::ReadPlace::PointLookup).number;
+    bars.last = gridMeasureAt(g, nm::lastMeasureOf(score)->tick().ticks(), nm::ReadPlace::PointLookup).number;
     bars.endTick = g.scoreEnd;
     return bars;
 }
 
 int barStartTick(const mu::engraving::Score* score, int bar)
 {
-    if (!score || !score->firstMeasure()) {
+    if (!score || !nm::firstMeasureOf(score)) {
         return 0;
     }
     const Grid g = buildGrid(score);
@@ -533,8 +537,8 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     const int nQuarter = fx.piece.nQuarter;
 
     // ── the span's measures ───────────────────────────────────────────────────────────────────────
-    const Measure* const scoreFirst = score->firstMeasure();
-    const Measure* const scoreLast = score->lastMeasure();
+    const Measure* const scoreFirst = nm::firstMeasureOf(score);
+    const Measure* const scoreLast = nm::lastMeasureOf(score);
     nm::beginReadPass(nm::ReadPlace::GridFill);
     const Grid grid = buildGrid(score);
     const Measure* first = scoreFirst;
@@ -572,7 +576,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     // The span's measures, the one before and the downbeat of the one after. A written note ends inside its own
     // measure, so every note sounding in a measure begins in it, and only a note that touches another one, thus of the
     // same measure or across one barline, can give it an approach or departure (melodic, above).
-    const Measure* const before = first->prevMeasure();
+    const Measure* const before = nm::measureBefore(first);
     const int readStart = (before ? before : first)->tick().ticks();
     // The model starts earlier when a sustain pedal held into the span does: what was struck since then may still sound
     // (`sounding`). The facts below are made from `readStart` on, whatever the pedal.
@@ -582,6 +586,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
         modelStart = std::min(modelStart, staffPedals.second.front().startTick);   // the earliest of the staff
     }
     modelStart = std::max(modelStart, std::min(readStart, first->tick().ticks() - ebr::kPedalTailLookBackTicks));
+    const nm::PedalLookBack lookBack(readStart);   // what is read before it is read for the pedal
     const nm::NoteModel model = nm::NoteModel::build(score, modelStart,
                                                      last == scoreLast ? grid.scoreEnd : last->endTick().ticks() + 1);
     fx.sounding.notes = soundingNotes(model, fx.sounding.pedals, excludeStaves);

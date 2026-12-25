@@ -31,8 +31,10 @@
 //   2. a drag: no request during its moves, no chord or key shown, one reading after it;
 //   3. note input: the same, several notes entered;
 //   4. text editing, and 5. moving a grip: the same;
-//   6. finished steps (an arrow key moving the note; undo): one reading each; a signal without a change: none.
+//   6. finished steps (an arrow key moving the note; undo): one reading each; a signal without a change: none;
+//   7. what the reading reads of the score: each growth step its own bars only (the passage guard, passageguard.h).
 
+#include <algorithm>
 #include <cstdint>
 #include <memory>
 #include <set>
@@ -61,6 +63,8 @@
 #include "engraving/dom/slur.h"
 #include "engraving/dom/stafftext.h"
 #include "engraving/tests/utils/scorerw.h"
+
+#include "composing/tests/passageguard.h"
 
 #include "notation/internal/masternotation.h"
 #include "notation/internal/notationcomposingbridge.h"
@@ -368,4 +372,51 @@ TEST_F(NotationStatusBarPassage, EachFinishedStepIsReadOnce)
     }
     expectNothingRead(from, "signals without a change");
     EXPECT_EQ(text(), shown);
+}
+
+// ── 7 ────────────────────────────────────────────────────────────────────────────────────────────────
+TEST_F(NotationStatusBarPassage, EachStepOfAReadingReadsItsOwnBarsOnly)
+{
+    namespace pg = passageguard;
+    // jp_passage: a chain tied from bar 8 to bar 10, a change of meter at bar 15; rt_sounding: a pedal over bars 3 to 8
+    struct Click { const char16_t* file; std::vector<int> bars; const char* used; };
+    for (const Click& c : { Click { u"../../../composing/tests/data/jp_passage.mscx", { 1, 8, 12, 15, 20 }, pg::kTieAhead },
+                            Click { u"../../../composing/tests/data/rt_sounding.mscx", { 1, 6, 8, 10 }, pg::kPedalBack } }) {
+        const pg::Fixture f(c.file);
+        ASSERT_TRUE(f.score);
+        int clicks = 0;
+        int used = 0;
+        for (const Note* n : notesOf(f.score)) {
+            const int start = n->tick().ticks();
+            const int bar = f.barAt(start);
+            if (std::find(c.bars.begin(), c.bars.end(), bar) == c.bars.end() || start != f.start(bar)) {
+                continue;
+            }
+            ++clicks;
+            const std::string name = f.name + " bar " + std::to_string(bar);
+            const auto request = [&](const joint::BoundedSpanObserver& observer) {
+                return joint::produceBoundedNotationRecord(
+                    f.score, std::string(), start, start + n->chord()->actualTicks().ticks(),
+                    joint::kPlaceholderBoundedSpanSettings, mu::notation::chordTrackExcludeStaves(f.score), observer);
+            };
+            // the request the status bar makes, step by step
+            pg::nm::ReadRecorder recorder;
+            const joint::BoundedSpanResult r = request([&](const joint::BoundedSpanStep& s) {
+                used += static_cast<int>(pg::expectInside(f, recorder.take(), f.barAt(s.fromTick), f.barAt(s.toTick - 1),
+                                                          name + ", step " + std::to_string(s.step)).count(c.used));
+            });
+            ASSERT_TRUE(r.ok) << name << ": " << r.error;
+            EXPECT_GE(r.lastStep, 1) << name << ": it grew";
+            pg::expectInside(f, recorder.take(), bar, bar, name + ", the selection's record");
+
+            // the status bar reads that and nothing else
+            const pg::nm::ReadRecord statusBar = pg::recordOf([&]() {
+                const std::string shown = mu::notation::harmonicAnnotation(n);
+                EXPECT_NE(shown.find("key:"), std::string::npos) << name << ": " << shown;
+            });
+            pg::expectSameReads(statusBar, pg::recordOf([&]() { request({}); }), name + ", the status bar");
+        }
+        EXPECT_EQ(clicks, static_cast<int>(c.bars.size())) << f.name;
+        EXPECT_GT(used, 0) << f.name << ": no use of " << c.used;
+    }
 }

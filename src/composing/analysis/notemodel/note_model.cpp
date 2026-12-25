@@ -46,6 +46,7 @@ namespace mu::composing::analysis::notemodel {
 // ── the read record ──────────────────────────────────────────────────────────
 namespace {
 thread_local ReadRecorder* t_recorder = nullptr;
+thread_local int t_pedalBefore = INT_MIN;   // PedalLookBack
 }
 
 const char* readPlaceName(ReadPlace place)
@@ -108,10 +109,121 @@ void recordRead(ReadPlace place, int tick)
     }
 }
 
+void recordRead(SharedRead kind, int tick, const void* item)
+{
+    if (t_recorder) {
+        ReadRecord::Place& p = t_recorder->m_record.shared[static_cast<std::size_t>(kind)];
+        p.ticks.insert(tick);
+        ++p.entries;
+        if (item) {
+            p.items[item] = tick;
+        }
+    }
+}
+
 bool recordingReads()
 {
     return t_recorder != nullptr;
 }
+
+PedalLookBack::PedalLookBack(int beforeTick)
+    : m_outer(std::exchange(t_pedalBefore, beforeTick))
+{
+}
+
+PedalLookBack::~PedalLookBack()
+{
+    t_pedalBefore = m_outer;
+}
+
+const char* sharedReadName(SharedRead kind)
+{
+    switch (kind) {
+    case SharedRead::Measure: return "walked measure";
+    case SharedRead::Segment: return "walked segment";
+    case SharedRead::Lookup: return "measure lookup";
+    case SharedRead::MeterChange: return "meter change";
+    case SharedRead::TieBack: return "tie followed back";
+    case SharedRead::TieAhead: return "tie followed ahead";
+    case SharedRead::LineEnd: return "line end";
+    case SharedRead::PedalBack: return "read back under a pedal";
+    case SharedRead::SoundingOnset: return "sounding note's onset";
+    case SharedRead::Count: break;
+    }
+    return "";
+}
+
+// ── the shared score reads ───────────────────────────────────────────────────
+namespace {
+template<typename T>
+const T* recorded(SharedRead kind, const T* read)
+{
+    if (read) {
+        const int tick = read->tick().ticks();
+        recordRead(tick < t_pedalBefore ? SharedRead::PedalBack : kind, tick);
+    }
+    return read;
+}
+
+// The score's first or last measure: looked up for every request, whatever pedal sounds in.
+const mu::engraving::Measure* recordedEnd(const mu::engraving::Measure* m)
+{
+    if (m) {
+        recordRead(SharedRead::Lookup, m->tick().ticks());
+    }
+    return m;
+}
+}
+
+const mu::engraving::Measure* firstMeasureOf(const mu::engraving::Score* score)
+{
+    return recordedEnd(score->firstMeasure());
+}
+
+const mu::engraving::Measure* lastMeasureOf(const mu::engraving::Score* score)
+{
+    return recordedEnd(score->lastMeasure());
+}
+
+int scoreEndTick(const mu::engraving::Score* score)
+{
+    const mu::engraving::Measure* last = lastMeasureOf(score);
+    return last ? last->endTick().ticks() : 0;
+}
+
+const mu::engraving::Measure* measureAt(const mu::engraving::Score* score, int tick)
+{
+    return recorded(SharedRead::Lookup, score->tick2measure(mu::engraving::Fraction::fromTicks(tick)));
+}
+
+const mu::engraving::Measure* measureBefore(const mu::engraving::Measure* m)
+{
+    return recorded(SharedRead::Measure, m->prevMeasure());
+}
+
+const mu::engraving::Measure* measureAfter(const mu::engraving::Measure* m, int endTick)
+{
+    const mu::engraving::Measure* next = m->nextMeasure();
+    return next && next->tick().ticks() < endTick ? recorded(SharedRead::Measure, next) : nullptr;
+}
+
+const mu::engraving::Segment* firstSegmentFrom(const mu::engraving::Measure* m, mu::engraving::SegmentType type,
+                                               int endTick)
+{
+    for (; m; m = measureAfter(m, endTick)) {
+        if (const mu::engraving::Segment* s = m->first(type)) {
+            return s->tick().ticks() < endTick ? recorded(SharedRead::Segment, s) : nullptr;
+        }
+    }
+    return nullptr;
+}
+
+const mu::engraving::Segment* segmentAfter(const mu::engraving::Segment* s, mu::engraving::SegmentType type, int endTick)
+{
+    const mu::engraving::Segment* next = s->next1(type);
+    return next && next->tick().ticks() < endTick ? recorded(SharedRead::Segment, next) : nullptr;
+}
+// ── end of the shared score reads ───────────────────────────────────────────
 
 namespace {
 
@@ -136,6 +248,24 @@ const mu::engraving::Chord* mainChordOf(const mu::engraving::Note* n)
     return chord->isGrace() ? mu::engraving::toChord(chord->explicitParent()) : chord;
 }
 
+} // namespace
+
+void recordTiesAhead(const mu::engraving::Note* n, int fromTick)
+{
+    if (!recordingReads()) {
+        return;
+    }
+    for (const mu::engraving::Note* last = n->lastTiedNote(); n != last && n->tieFor();) {
+        n = n->tieFor()->endNote();
+        const int tick = mainChordOf(n)->tick().ticks();
+        if (tick >= fromTick) {
+            recordRead(ReadPlace::TiedChain, tick);
+            recordRead(SharedRead::TieAhead, tick, n);
+        }
+    }
+}
+
+namespace {
 // Emit one NoteEvent for a (tie-resolved) note. Tie continuations are skipped by
 // the caller (they are subsumed into the tie-start note's span).
 NoteEvent makeEvent(const mu::engraving::Note* n, int onsetTick, int staff, int voice,
@@ -216,11 +346,11 @@ std::pair<int, int> scoreSpan(const mu::engraving::Score* sc)
     if (!sc) {
         return { 0, 0 };
     }
-    const Measure* firstMeasure = sc->firstMeasure();
+    const Measure* firstMeasure = firstMeasureOf(sc);
     if (!firstMeasure) {
         return { 0, 0 };
     }
-    return { firstMeasure->tick().ticks(), sc->endTick().ticks() };
+    return { firstMeasure->tick().ticks(), scoreEndTick(sc) };
 }
 } // namespace
 
@@ -270,13 +400,13 @@ void NoteModel::rebuildForLoadedSpan()
     }
     const int t0 = m_loadedStart;
     const int t1 = m_loadedEnd;
-    if (!sc->firstMeasure() || t0 >= m_scoreEnd || t1 <= m_scoreStart) {
+    if (!firstMeasureOf(sc) || t0 >= m_scoreEnd || t1 <= m_scoreStart) {
         m_index.build(m_notes);   // no measure, or a span outside the score: nothing sounds in it
         return;
     }
     // An empty span still holds what sounds at its tick, so the walk always takes that tick in.
     const int walkEnd = std::max(t1, t0 + 1);
-    const Measure* walkFirst = sc->tick2measure(Fraction::fromTicks(std::max(t0, m_scoreStart)));
+    const Measure* walkFirst = measureAt(sc, std::max(t0, m_scoreStart));
     recordRead(ReadPlace::PointLookup, std::max(t0, m_scoreStart));
     if (!walkFirst) {
         m_index.build(m_notes);
@@ -302,15 +432,7 @@ void NoteModel::rebuildForLoadedSpan()
             tieStartIdx[n] = static_cast<int>(m_notes.size());
             m_notes.push_back(e);
         }
-        if (e.release > walkEnd && recordingReads()) {
-            // the release was read at the chain's last note, found by the ties
-            for (const Note* last = n->lastTiedNote(); n != last && n->tieFor();) {
-                n = n->tieFor()->endNote();
-                if (mainChordOf(n)->tick().ticks() >= walkEnd) {
-                    recordRead(ReadPlace::TiedChain, mainChordOf(n)->tick().ticks());
-                }
-            }
-        }
+        recordTiesAhead(n, walkEnd);   // makeEvent read the release at the chain's last note
     };
     // A tie continuation inside the walk: if its chain begins before the walk, take the chain's start.
     const auto considerChain = [&](const Note* n) {
@@ -325,6 +447,7 @@ void NoteModel::rebuildForLoadedSpan()
                 n = n->tieBack()->startNote();
                 if (mainChordOf(n)->tick().ticks() < walkStart) {
                     recordRead(ReadPlace::TiedChain, mainChordOf(n)->tick().ticks());
+                    recordRead(SharedRead::TieBack, mainChordOf(n)->tick().ticks(), n);
                 }
             }
         }
@@ -338,6 +461,7 @@ void NoteModel::rebuildForLoadedSpan()
         c.note = start;
         c.event = makeEvent(start, onset, staff, voice, chord->isGrace(),
                             ebr::staffIsEligible(sc, static_cast<std::size_t>(staff), main->tick()));
+        recordTiesAhead(start, walkEnd);
         c.order = { onset, staff, voice, !chord->isGrace(),
                     chord->isGrace() ? indexIn<Chord>(main->graceNotes(), chord) : 0, indexIn<Note>(chord->notes(), start) };
         if (c.event.onset < t1 && c.event.release > t0) {
@@ -352,15 +476,10 @@ void NoteModel::rebuildForLoadedSpan()
     };
 
     // Walk the ChordRest segments from the first measure of the span to its end
-    // (next1 crosses barlines). For each, walk every staff and voice.
+    // (it crosses barlines). For each, walk every staff and voice.
     beginReadPass(ReadPlace::NoteWalk);
-    const Segment* firstSegment = nullptr;
-    for (const Measure* m = walkFirst; m && !firstSegment; m = m->nextMeasure()) {
-        firstSegment = m->first(SegmentType::ChordRest);
-    }
-    for (const Segment* s = firstSegment;
-         s != nullptr && s->tick().ticks() < walkEnd;
-         s = s->next1(SegmentType::ChordRest)) {
+    for (const Segment* s = firstSegmentFrom(walkFirst, SegmentType::ChordRest, walkEnd); s;
+         s = segmentAfter(s, SegmentType::ChordRest, walkEnd)) {
         const int segTick = s->tick().ticks();
         recordRead(ReadPlace::NoteWalk, segTick);
 

@@ -108,7 +108,7 @@ private:
             }
             const int at = m_earlier ? m_read - 1 : m_read;
             nm::recordRead(nm::ReadPlace::PointLookup, at);
-            const mu::engraving::Measure* m = m_score->tick2measure(mu::engraving::Fraction::fromTicks(at));
+            const mu::engraving::Measure* m = nm::measureAt(m_score, at);
             if (!m) {
                 return false;
             }

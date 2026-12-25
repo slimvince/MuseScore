@@ -54,13 +54,18 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <map>
 #include <set>
 #include <vector>
 
 #include "engraving/types/fraction.h"
 
 namespace mu::engraving {
+class Measure;
+class Note;
 class Score;
+class Segment;
+enum class SegmentType;
 }
 
 namespace mu::composing::analysis::notemodel {
@@ -72,6 +77,9 @@ namespace mu::composing::analysis::notemodel {
 // builds facts or searches bars names the tick of every measure, note, event or entry it reads or makes;
 // that counts as touching the measure the tick lies in. Nothing is recorded unless a ReadRecorder is
 // alive on the calling thread.
+//
+// Two lists. A ReadPlace is one place in the code, which must be written to record itself. A SharedRead is a read made
+// through the shared score reads below: whoever makes it is recorded, a new place that walks the score included.
 
 /// The places that read the score or a structure built from it.
 enum class ReadPlace {
@@ -98,16 +106,35 @@ enum class ReadPlace {
 
 const char* readPlaceName(ReadPlace place);
 
+/// The kinds of read made through the shared score reads (below).
+enum class SharedRead {
+    Measure,       ///< a measure reached by walking from its neighbor
+    Segment,       ///< a segment reached by walking
+    Lookup,        ///< one measure found by its tick, or as the score's first or last: counted at that measure's start
+    MeterChange,   ///< an entry of the score's time-signature map
+    TieBack,       ///< a note before the walk, reached by a tie from one inside it
+    TieAhead,      ///< a note after the walk, reached by a tie from one inside it
+    LineEnd,       ///< the start or end stored in a text line (a pedal, a tempo line) found by its overlap with the range
+    PedalBack,     ///< a Measure, Segment or Lookup made only because a sustain pedal sounds in (PedalLookBack)
+    SoundingOnset, ///< the measure at the onset of a sounding note, looked up for the note's beat
+    Count
+};
+
+const char* sharedReadName(SharedRead kind);
+
 struct ReadRecord {
     struct Place {
         std::set<int> ticks;             ///< every tick touched
         std::uint64_t entries = 0;       ///< entries read or made, over every pass
         std::uint64_t largestPass = 0;   ///< the most of them in one pass
         std::uint64_t pass = 0;          ///< those of the pass in progress
+        std::map<const void*, int> items;   ///< SharedRead: the notes or lines read, where the read names one, with a tick
     };
     std::array<Place, static_cast<std::size_t>(ReadPlace::Count)> places;
+    std::array<Place, static_cast<std::size_t>(SharedRead::Count)> shared;   ///< no passes
 
     const Place& at(ReadPlace place) const { return places[static_cast<std::size_t>(place)]; }
+    const Place& at(SharedRead kind) const { return shared[static_cast<std::size_t>(kind)]; }
 };
 
 /// Records every read of the calling thread while it is alive. Recorders nest: the innermost one records.
@@ -126,6 +153,7 @@ public:
 private:
     friend void beginReadPass(ReadPlace);
     friend void recordRead(ReadPlace, int);
+    friend void recordRead(SharedRead, int, const void*);
 
     ReadRecord m_record;
     ReadRecorder* m_outer = nullptr;
@@ -135,8 +163,51 @@ private:
 void beginReadPass(ReadPlace place);
 /// `place` read or made the entry at `tick`.
 void recordRead(ReadPlace place, int tick);
+/// A shared read touched `tick`, of the note or line `item` where it is one. Called by the shared score reads, and
+/// written where the engraving DOM itself does the reading (a tie or a line followed, a key signature looked up).
+void recordRead(SharedRead kind, int tick, const void* item = nullptr);
+/// `note`'s ties are followed ahead to its chain's last note (Note::lastTiedNote): the notes from `fromTick` on.
+void recordTiesAhead(const mu::engraving::Note* note, int fromTick);
 /// Whether a recorder is alive on this thread.
 bool recordingReads();
+
+/// While it lives, what the shared score reads of this thread walk or look up before `beforeTick` counts as PedalBack: the
+/// caller reads that far back for a sustain pedal alone.
+class PedalLookBack
+{
+public:
+    explicit PedalLookBack(int beforeTick);
+    ~PedalLookBack();
+    PedalLookBack(const PedalLookBack&) = delete;
+    PedalLookBack& operator=(const PedalLookBack&) = delete;
+
+private:
+    int m_outer;
+};
+
+// ── the shared score reads ────────────────────────────────────────────────────────────────────────
+//
+// The ONE way the note model, the notated marks and the joint analysis find a measure or a segment of the score; each
+// records itself (SharedRead). A walk names the tick it stops at, and nothing at or past it is handed out. New code
+// that walks the score uses these, so that the passage guard sees it.
+
+/// The score's first (last) measure, or null.
+const mu::engraving::Measure* firstMeasureOf(const mu::engraving::Score* score);
+const mu::engraving::Measure* lastMeasureOf(const mu::engraving::Score* score);
+/// The end of the last measure; 0 without one.
+int scoreEndTick(const mu::engraving::Score* score);
+/// The measure that holds `tick` (Score::tick2measure).
+const mu::engraving::Measure* measureAt(const mu::engraving::Score* score, int tick);
+/// The measure before `m`, or null.
+const mu::engraving::Measure* measureBefore(const mu::engraving::Measure* m);
+/// The measure after `m` when it starts before `endTick`, else null.
+const mu::engraving::Measure* measureAfter(const mu::engraving::Measure* m, int endTick);
+/// The first segment of `type` from the start of `m` on, in it or in a later measure, that starts before `endTick`.
+const mu::engraving::Segment* firstSegmentFrom(const mu::engraving::Measure* m, mu::engraving::SegmentType type,
+                                               int endTick);
+/// The next segment of `type`, in the same measure or a later one, when it starts before `endTick`, else null.
+const mu::engraving::Segment* segmentAfter(const mu::engraving::Segment* s, mu::engraving::SegmentType type,
+                                           int endTick);
 
 // A single sounding note, tie-resolved, with its true span and annotations.
 //

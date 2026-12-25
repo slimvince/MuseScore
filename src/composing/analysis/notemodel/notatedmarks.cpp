@@ -141,10 +141,10 @@ public:
 
     std::vector<NotatedMark> read()
     {
-        const Measure* first = m_score->tick2measure(Fraction::fromTicks(m_start));
+        const Measure* first = measureAt(m_score, m_start);
         recordRead(ReadPlace::PointLookup, m_start);
         beginReadPass(ReadPlace::MarkWalk);
-        for (const Measure* m = first; m && m->tick().ticks() < m_end; m = m->nextMeasure()) {
+        for (const Measure* m = first; m && m->tick().ticks() < m_end; m = measureAfter(m, m_end)) {
             recordRead(ReadPlace::MarkWalk, m->tick().ticks());
             readMeasure(m);
         }
@@ -180,6 +180,7 @@ private:
         const int measureEnd = m->endTick().ticks();
         for (const Segment* s = m->first(); s; s = s->next()) {
             const int tick = s->tick().ticks();
+            recordRead(SharedRead::Segment, tick);
             // What is written at a measure's start belongs to it, whatever it is; so does what is written at its end
             // (a text after the last note), which the next measure's segments do not hold.
             const bool closes = tick > measureTick
@@ -329,7 +330,7 @@ private:
         for (const Note* n : toChord(cr)->notes()) {
             const Chord* last = n->lastTiedNote()->chord();
             if (last != cr) {
-                recordRead(ReadPlace::TiedChain, last->tick().ticks());
+                recordTiesAhead(n, m_end);
                 mark.endTick = std::max(mark.endTick, last->tick().ticks() + last->actualTicks().ticks());
             }
         }
@@ -348,6 +349,7 @@ private:
             }
             const KeySigEvent before = e->staff()->keySigEvent(Fraction::fromTicks(tick - 1));
             recordRead(ReadPlace::PointLookup, tick - 1);
+            recordRead(SharedRead::Lookup, tick - 1);
             const KeySigEvent& now = toKeySig(e)->keySigEvent();
             // concert signatures: a transposing instrument's change alone is none
             if (now.concertKey() != before.concertKey() || now.custom() != before.custom()
@@ -368,6 +370,8 @@ private:
             }
             const int tick = spanner->tick().ticks();
             const int endTick = spanner->tick2().ticks();
+            recordRead(SharedRead::LineEnd, tick, spanner);
+            recordRead(SharedRead::LineEnd, endTick, spanner);
             // the index takes the range as closed; a line that ends where the range starts is not in it
             if (tick >= m_end || (endTick <= m_start && tick < m_start)) {
                 continue;
@@ -443,11 +447,12 @@ bool operator==(const NotatedMark& a, const NotatedMark& b)
 NotatedMarks readMarksOnly(const Score* score, int startTick, int endTick)
 {
     NotatedMarks out;
-    if (!score || !score->firstMeasure()) {
+    const Measure* first = score ? firstMeasureOf(score) : nullptr;
+    if (!first) {
         return out;
     }
-    out.startTick = std::max(startTick, score->firstMeasure()->tick().ticks());
-    out.endTick = std::min(endTick, score->endTick().ticks());
+    out.startTick = std::max(startTick, first->tick().ticks());
+    out.endTick = std::min(endTick, scoreEndTick(score));
     if (out.startTick >= out.endTick) {
         out.endTick = out.startTick;
         return out;
@@ -467,10 +472,11 @@ NotatedMarks readNotatedMarks(const Score* score, int startTick, int endTick)
 
 NotatedMarks readNotatedMarks(const Score* score)
 {
-    if (!score || !score->firstMeasure()) {
+    const Measure* first = score ? firstMeasureOf(score) : nullptr;
+    if (!first) {
         return {};
     }
-    return readNotatedMarks(score, score->firstMeasure()->tick().ticks(), score->endTick().ticks());
+    return readNotatedMarks(score, first->tick().ticks(), scoreEndTick(score));
 }
 
 } // namespace mu::composing::analysis::notemodel
