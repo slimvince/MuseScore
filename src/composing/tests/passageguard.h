@@ -25,8 +25,11 @@
 // The PASSAGE GUARD (fix plan run 11, piece P; run 13, piece G; D-030, D-031): an analysis request for a passage reads
 // that passage, not the score. A notemodel::ReadRecorder records each request's reads twice: place by place (ReadPlace,
 // written where the read is made) and at the reads every reader shares (SharedRead), so that a new place that walks the
-// score through them is caught without being listed here. That the analysis's files reach a measure or segment in no other
-// way is joint_passage_guard_tests.cpp's TheScoreIsReachedThroughTheSharedReadsOnly.
+// score through them is caught without being listed here. joint_passage_guard_tests.cpp's
+// TheScoreIsReachedThroughTheSharedReadsOnly looks for the other ways into the score in the analysis's own files.
+// SEEN ONLY BECAUSE THEY ARE LISTED (recordRead is written beside them): ties, a line's ends, the time-signature map, key
+// signatures, the segments inside a measure of the marks, and the beat lookup in metricweights.cpp. NOT SEEN: the engraving
+// code's own lookups (its line index) and a walk in a file that test does not scan, as the notation bridges.
 //
 // THE BOUND of a span, for a growth each step's own: its bars, the bar before them, and the downbeat of the bar after.
 // THE EXCEPTIONS are exceptions(), below. Any other read outside the bound fails.

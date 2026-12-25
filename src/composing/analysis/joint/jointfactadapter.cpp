@@ -586,9 +586,10 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
         modelStart = std::min(modelStart, staffPedals.second.front().startTick);   // the earliest of the staff
     }
     modelStart = std::max(modelStart, std::min(readStart, first->tick().ticks() - ebr::kPedalTailLookBackTicks));
-    const nm::PedalLookBack lookBack(readStart);   // what is read before it is read for the pedal
-    const nm::NoteModel model = nm::NoteModel::build(score, modelStart,
-                                                     last == scoreLast ? grid.scoreEnd : last->endTick().ticks() + 1);
+    const nm::NoteModel model = [&]() {
+        const nm::PedalLookBack lookBack(readStart);   // what is read before it is read for the pedal
+        return nm::NoteModel::build(score, modelStart, last == scoreLast ? grid.scoreEnd : last->endTick().ticks() + 1);
+    }();
     fx.sounding.notes = soundingNotes(model, fx.sounding.pedals, excludeStaves);
 
     std::vector<NoteRec> notes;

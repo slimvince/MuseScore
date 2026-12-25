@@ -348,11 +348,13 @@ TEST(JointPassageGuardTests, TheMarksOfARangeReadItOnly)
     }
 }
 
-// Every passage of one bar and of two in the scores with pedals; a passage inside a pedal is among them.
+// Every passage of one bar and of two in the scores with pedals; a passage inside a pedal is among them. So too in a score
+// with an upbeat and bars split into two measures (jp_irregular).
 TEST(JointPassageGuardTests, APassageUnderAPedalReadsBackToItsStartOnly)
 {
     int underPedal = 0;
-    for (const char16_t* file : { u"data/rt_sounding.mscx", u"data/eb_pedal.mscx", u"data/nm_marks.mscx" }) {
+    for (const char16_t* file : { u"data/rt_sounding.mscx", u"data/eb_pedal.mscx", u"data/nm_marks.mscx",
+                                  u"data/jp_irregular.mscx" }) {
         const Fixture f(file);
         ASSERT_TRUE(f.score);
         const int count = static_cast<int>(f.bars.size());
@@ -495,8 +497,8 @@ TEST(JointPassageGuardTests, TheExceptionsCounted)
     }
 }
 
-// The guard sees what goes through the shared score reads. So the files a passage request runs in may reach a measure or a
-// segment in no other way.
+// The guard sees what goes through the shared score reads. So the files that build a passage's facts, marks, notes and regions
+// may not use the engraving code's own ways from a score or a measure to another one. A search of the text: it knows the names below.
 TEST(JointPassageGuardTests, TheScoreIsReachedThroughTheSharedReadsOnly)
 {
     namespace fs = std::filesystem;
@@ -510,7 +512,13 @@ TEST(JointPassageGuardTests, TheScoreIsReachedThroughTheSharedReadsOnly)
     }
     ASSERT_GT(files.size(), 10u);
     const std::regex raw("(\\.|->)(first|last|next|prev|tick2)(Measure|measure|Segment|segment)\\w*\\(|(\\.|->)(next1|prev1)\\w*\\("
-                         "|(sc|score|m_score)(\\.|->)(endTick|measures|spanner)\\(");
+                         "|\\b(next|prev)ChordRest\\w*\\(|(\\.|->)(crMeasure|findCR)\\w*\\(|spannerMap\\(\\)(\\.|->)map\\("
+                         "|(sc|score|m_score)(\\.|->)(first|last|systems|pages|endTick|measures|spanner)\\(");
+    for (const char* walk : { "for (mb = score->first(); mb; mb = mb->next()) {", "for (const System* s : sc->systems()) {",
+                              "const Measure* m = m_score->crMeasure(3);", "cr = nextChordRest(cr);",
+                              "for (const auto& e : m_score->spannerMap().map()) {", "s = s->next1(SegmentType::ChordRest);" }) {
+        EXPECT_TRUE(std::regex_search(std::string(walk), raw)) << walk;
+    }
     for (const fs::path& path : files) {
         std::ifstream in(path);
         ASSERT_TRUE(in) << path.string();
