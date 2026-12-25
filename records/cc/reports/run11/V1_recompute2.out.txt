@@ -1,0 +1,58 @@
+--- which step answers, baseline, among answers that needed 2 bars or more
+i {1: 1675, 2: 71, 3: 1, 4: 1} spans [(3.0, 1065), (2.25, 249), (2.75, 141), (3.75, 105), (2.0, 68), (5.0, 57)]
+ii {1: 3496, 2: 470, 3: 30, 4: 2} spans [(3.0, 3241), (5.0, 415), (2.0, 84), (2.5, 26), (7.0, 26), (2.75, 21)]
+iii {1: 131, 2: 15, 3: 1} spans [(3.0, 126), (5.0, 14), (2.75, 2), (4.0, 1), (6.38, 1), (2.5, 1)]
+--- E2, E3 and the limits inside each step and stop test (own replay for E3; E2 = an empty step keeps the count)
+bar1 A answers that differ from E1/32 (of 7396): {'E2': 1, 'E3': 4, '8': 0, '16': 0}
+bar1 B answers that differ from E1/32 (of 7396): {'E2': 0, 'E3': 5, '8': 1, '16': 0}
+bar2 A answers that differ from E1/32 (of 7396): {'E2': 1, 'E3': 4, '8': 2, '16': 0}
+bar2 B answers that differ from E1/32 (of 7396): {'E2': 0, 'E3': 4, '8': 4, '16': 0}
+snd1 A answers that differ from E1/32 (of 7396): {'E2': 4, 'E3': 18, '8': 0, '16': 0}
+snd1 B answers that differ from E1/32 (of 7396): {'E2': 3, 'E3': 21, '8': 0, '16': 0}
+--- bar 0 clicks
+45 step 0 empty 45
+--- step 0 span = the click? Counter({True: 7396})
+--- act 7
+whole median s {'bach_mass_bwv232_part1': 904.4, 'bach_suites__BWV813_04_Air': 8.7, 'beethoven_sym9_openscore': 0.9, 'bwv408': 3.3, 'bwv413': 9.7, 'cpe_bach__wq56n01': 35.4, 'dvorak__op08n04': 13.9} Counter({3: 210})
+A_bar1 35 median 1764 largest 6545 slower 0 mass 2697 6545
+A_bar2 35 median 3101 largest 11300 slower 1 mass 6276 11300
+A_snd1 35 median 119 largest 963 slower 0 mass 54 655
+B_bar1 35 median 4043 largest 12507 slower 2 mass 5856 12507
+B_bar2 35 median 5932 largest 21969 slower 7 mass 13539 21969
+B_snd1 35 median 328 largest 7134 slower 0 mass 262 1003
+--- large scores: bars, notes, events
+beethoven_sym9_openscore rows 2581 notes 114767 events 15067 end 4105440
+bach_mass_bwv232_part1 rows 1040 notes 59562 events 11196 end 1891800
+--- S6 list
+('act 2', 'corpus pass') 2 1410 0.56
+('act 4, P0', 'corpus pass') 2 1410 0.26
+('act 4, P1', 'corpus pass') 2 1410 0.26
+('act 4, O1', 'corpus pass') 2 1410 0.29
+('act 4, Z1', 'corpus pass') 2 1410 0.28
+('act 2', 'legacy dump') 2 40 0.09
+('act 4, P0', 'legacy dump') 1 20 0.01
+('act 4, P1', 'legacy dump') 1 20 0.01
+('act 4, O1', 'legacy dump') 1 20 0.01
+('act 4, Z1', 'legacy dump') 1 20 0.01
+("U's reading check", 'whole-score decode') 1218 1218 12.95
+("M's reference", 'whole-score decode') 522 522 4.37
+("M's establishment", 'whole-score decode') 1 24 0.0
+("M's click draw", 'whole-score facts, no decode') 925 925 0.78
+("P's parity", 'whole-score facts and span reads') 78 78 0.08
+("P's parity", 'the same') 1 156 0.0
+("P's neutrality", 'whole-score outputs') 1 398 0.0
+("Z's neutrality", 'whole-score decode') 1 28 0.0
+('act 7', 'whole-score decode') 21 21 0.88
+('act 7', 'score load and facts') 21 21 0.03
+--- U
+1218 Counter({'0': 1088, '3': 130})
+--- O growths that reached the whole piece
+31 of 2232 growths, both builds
+M clicks with a growth over the whole piece (any step size, run under B): 339 Counter({'i': 248, 'ii': 91})
+--- facts-mode and whole runs outside the list
+Z/sizes ['0_facts.jsonl', '1_facts.jsonl', '2_facts.jsonl', '3_facts.jsonl', '4_facts.jsonl', '5_facts.jsonl', '6_facts.jsonl', '7_facts.jsonl']
+Z/sizes7 ['0_facts.jsonl', '1_facts.jsonl', '2_facts.jsonl', '3_facts.jsonl', '4_facts.jsonl', '5_facts.jsonl', '6_facts.jsonl', '7_facts.jsonl']
+M/facts_try ['bwv10.7.xml.jsonl', 'facts.request.json', 'log.txt', 'op08n01.mscx.jsonl']
+P/e0 ['adapter_cpp.txt', 'B1-2.patch', 'batch_cpp.txt', 'bounded_cpp.txt', 'cmake.txt', 'fix.py', 'fix2.py', 'note_model_cpp.txt', 'note_model_h.txt', 'producer_cpp.txt'] e1 ['ad2.txt', 'ad3.txt', 'ad_cpp.txt', 'ad_h.txt', 'ba.txt', 'bst.txt', 'bs_cpp.txt', 'bs_h.txt', 'cm.txt', 'cm2.txt', 'cm3.txt', 'g2.txt', 'g3.txt', 'nm_cpp.txt', 'nm_h.txt', 'pr_cpp.txt', 'pr_h.txt', 'pt.txt', 'rec.txt']
+h_act5.json <class 'dict'> 17644 ['baroque/bwv10.7.ours.json', 'baroque/bwv101.7.ours.json']
+ours_hashes_start.json <class 'dict'> 17644 ['baroque/bwv10.7.ours.json', 'baroque/bwv101.7.ours.json']

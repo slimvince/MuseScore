@@ -1,0 +1,8 @@
+(i) pieces 316, clicks 2546; whole-score reading at 2546, none because the whole score's analysis is empty 0, nothing at the click 0, not decoded 0
+    7638 x replay equal
+(ii) pieces 586, clicks 5138; whole-score reading at 4676, none because the whole score's analysis is empty 462, nothing at the click 0, not decoded 0
+    15440 x replay equal
+    26 x other limit's run equal before a side was held
+(iii) pieces 23, clicks 230; whole-score reading at 100, none because the whole score's analysis is empty 130, nothing at the click 0, not decoded 0
+    694 x replay equal
+    4 x other limit's run equal before a side was held

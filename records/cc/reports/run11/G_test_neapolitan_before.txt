@@ -1,0 +1,56 @@
+test_another_quality_on_the_same_root (test_compare_rn_neapolitan.TheNeapolitanIsCompared.test_another_quality_on_the_same_root) ... FAIL
+test_the_bare_n_is_the_dcml_first_inversion (test_compare_rn_neapolitan.TheNeapolitanIsCompared.test_the_bare_n_is_the_dcml_first_inversion) ... FAIL
+test_the_written_label_is_kept (test_compare_rn_neapolitan.TheNeapolitanIsCompared.test_the_written_label_is_kept) ... FAIL
+test_another_inversion_or_target_is_partial (test_compare_rn_neapolitan.WhatStays.test_another_inversion_or_target_is_partial) ... ok
+test_another_root_is_a_root_error (test_compare_rn_neapolitan.WhatStays.test_another_root_is_a_root_error) ... ok
+test_split_rn_still_gives_none (test_compare_rn_neapolitan.WhatStays.test_split_rn_still_gives_none) ... ok
+test_the_bare_n_is_n6_in_music21 (test_compare_rn_neapolitan.WhatStays.test_the_bare_n_is_n6_in_music21) ... ok
+
+======================================================================
+FAIL: test_another_quality_on_the_same_root (test_compare_rn_neapolitan.TheNeapolitanIsCompared.test_another_quality_on_the_same_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_neapolitan.py", line 44, in test_another_quality_on_the_same_root
+    self.assertEqual(pair.category, "quality_disagree")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial' != 'quality_disagree'
+- partial
++ quality_disagree
+
+
+======================================================================
+FAIL: test_the_bare_n_is_the_dcml_first_inversion (test_compare_rn_neapolitan.TheNeapolitanIsCompared.test_the_bare_n_is_the_dcml_first_inversion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_neapolitan.py", line 36, in test_the_bare_n_is_the_dcml_first_inversion
+    self.assertEqual(_pair("N", "bII6").category, "exact")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial' != 'exact'
+- partial
++ exact
+
+
+======================================================================
+FAIL: test_the_written_label_is_kept (test_compare_rn_neapolitan.TheNeapolitanIsCompared.test_the_written_label_is_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_neapolitan.py", line 50, in test_the_written_label_is_kept
+    self.assertEqual((pair.ours_rn_raw, pair.ours_rn), ("N", "bII6"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('N', 'N') != ('N', 'bII6')
+
+First differing element 1:
+'N'
+'bII6'
+
+- ('N', 'N')
+?        ^
+
++ ('N', 'bII6')
+?        ^^^^
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.944s
+
+FAILED (failures=3)

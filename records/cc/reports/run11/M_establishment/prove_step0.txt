@@ -1,0 +1,42 @@
+ok   i bwv74.8 click 3 [17760, 18000): 4 notes sound there, 0 held into it; span 17760-18000, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 221, expected 221 (numbers only)
+ok   i bwv96.6 click 7 [5520, 5760): 4 notes sound there, 3 held into it; span 5520-5760, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 174, expected 174 (numbers only)
+ok   i bwv338 click 7 [15600, 15840): 4 notes sound there, 3 held into it; span 15600-15840, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 230, expected 230 (numbers only)
+ok   i bwv395 click 4 [13200, 13440): 4 notes sound there, 2 held into it; span 13200-13440, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 172, expected 172 (numbers only)
+ok   i bwv248.53-5 click 0 [14880, 15360): 4 notes sound there, 0 held into it; span 14880-15360, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 2 steps: 66, expected 66 (numbers only)
+ok   i bwv86.6 click 9 [5280, 5760): 4 notes sound there, 0 held into it; span 5280-5760, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 2 steps: 88, expected 88 (numbers only)
+ok   i bwv307 click 1 [4800, 5280): 5 notes sound there, 0 held into it; span 4800-5280, 2 events, 2 expected
+ok        events and notes handed to the decoder over the 2 steps: 81, expected 81 (numbers only)
+ok   i bwv354 click 3 [8880, 9120): 4 notes sound there, 2 held into it; span 8880-9120, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 220, expected 220 (numbers only)
+ok   ii bach_suites__BWV817_05_Polonaise click 19 [15840, 16080): 3 notes sound there, 0 held into it; span 15840-16080, 2 events, 2 expected
+ok        events and notes handed to the decoder over the 3 steps: 179, expected 179 (numbers only)
+ok   ii bach_suites__BWV806_10_Gigue click 0 [53400, 53520): 3 notes sound there, 0 held into it; span 53400-53520, 2 events, 2 expected
+ok        events and notes handed to the decoder over the 4 steps: 488, expected 488 (numbers only)
+ok   ii corelli__op04n03d click 8 [25440, 25920): 4 notes sound there, 3 held into it; span 25440-25920, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 4 steps: 220, expected 220 (numbers only)
+ok   ii bach_suites__BWV813_05_Menuett click 2 [33360, 33600): 2 notes sound there, 1 held into it; span 33360-33600, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 119, expected 119 (numbers only)
+ok   ii beethoven__n01op18-1_03 click 6 [99840, 100320): 4 notes sound there, 0 held into it; span 99840-100320, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 119, expected 119 (numbers only)
+ok   ii mozart__K282-1 click 2 [37260, 37320): 3 notes sound there, 2 held into it; span 37260-37320, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 350, expected 350 (numbers only)
+ok   ii corelli__op03n12f click 15 [26880, 27120): 4 notes sound there, 0 held into it; span 26880-27120, 2 events, 2 expected
+ok        events and notes handed to the decoder over the 3 steps: 339, expected 339 (numbers only)
+ok   ii corelli__op03n06c click 18 [60720, 60960): 4 notes sound there, 3 held into it; span 60720-60960, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 272, expected 272 (numbers only)
+ok   iii faure_piano_quintet2 click 9 [1053840, 1053960): 7 notes sound there, 6 held into it; span 1053840-1053960, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 293, expected 293 (numbers only)
+ok   iii faure_piano_quintet2 click 1 [1562160, 1562400): 4 notes sound there, 3 held into it; span 1562160-1562400, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 102, expected 102 (numbers only)
+ok   iii haydn_sym6 click 8 [551640, 552000): 6 notes sound there, 4 held into it; span 551640-552000, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 187, expected 187 (numbers only)
+ok   iii beethoven_sym9 click 4 [2088480, 2088720): 7 notes sound there, 0 held into it; span 2088480-2088720, 1 events, 1 expected
+ok        events and notes handed to the decoder over the 3 steps: 541, expected 541 (numbers only)
+ok   11 of 20 clicks have a note held into them
+OVERALL: PASS

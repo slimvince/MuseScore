@@ -1,0 +1,43 @@
+== baroque
+  moved b_rn_agree: 5860560 -> 5858160
+  moved b_rn_dis: 2217840 -> 2220240
+  moved bucket_dur.exact: 4318800 -> 4319760
+  moved bucket_dur.key_disagree: 1045800 -> 1047960
+  moved bucket_dur.partial: 1541760 -> 1538400
+  moved bucket_dur.quality_disagree: 90480 -> 90720
+  b_rn_agree: 5858160 run 10: 5858160 equal
+  scored_dur: 8078400 run 10: 8078400 equal
+  bucket_dur.exact: 4319760 run 10: 4319760 equal
+  bucket_dur.partial: 1538400 run 10: 1538400 equal
+  bucket_dur.key_disagree: 1047960 run 10: 1047960 equal
+  bucket_dur.quality_disagree: 90720 run 10: 90720 equal
+  RN agree 72.516 % (before 72.546 %)
+== jazz
+  moved b_rn_agree: 5860560 -> 5858160
+  moved b_rn_dis: 2217840 -> 2220240
+  moved bucket_dur.exact: 4318800 -> 4319760
+  moved bucket_dur.key_disagree: 1045800 -> 1047960
+  moved bucket_dur.partial: 1541760 -> 1538400
+  moved bucket_dur.quality_disagree: 90480 -> 90720
+  b_rn_agree: 5858160 run 10: 5858160 equal
+  scored_dur: 8078400 run 10: 8078400 equal
+  bucket_dur.exact: 4319760 run 10: 4319760 equal
+  bucket_dur.partial: 1538400 run 10: 1538400 equal
+  bucket_dur.key_disagree: 1047960 run 10: 1047960 equal
+  bucket_dur.quality_disagree: 90720 run 10: 90720 equal
+  RN agree 72.516 % (before 72.546 %)
+== default
+  moved b_rn_agree: 5860560 -> 5858160
+  moved b_rn_dis: 2217840 -> 2220240
+  moved bucket_dur.exact: 4318800 -> 4319760
+  moved bucket_dur.key_disagree: 1045800 -> 1047960
+  moved bucket_dur.partial: 1541760 -> 1538400
+  moved bucket_dur.quality_disagree: 90480 -> 90720
+  b_rn_agree: 5858160 run 10: 5858160 equal
+  scored_dur: 8078400 run 10: 8078400 equal
+  bucket_dur.exact: 4319760 run 10: 4319760 equal
+  bucket_dur.partial: 1538400 run 10: 1538400 equal
+  bucket_dur.key_disagree: 1047960 run 10: 1047960 equal
+  bucket_dur.quality_disagree: 90720 run 10: 90720 equal
+  RN agree 72.516 % (before 72.546 %)
+RESULT: EQUAL TO RUN 10, NOTHING ELSE MOVED

@@ -1,0 +1,11 @@
+[baroque] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[baroque] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[jazz] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[jazz] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[default] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[default] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[baroque] validated grid==oracle OK; batch_gate=641 grid_a_cells=1767 grid_a_runs=1700 grid_b_cells=3281
+[jazz] validated grid==oracle OK; batch_gate=641 grid_a_cells=1767 grid_a_runs=1700 grid_b_cells=3281
+[default] validated grid==oracle OK; batch_gate=641 grid_a_cells=1767 grid_a_runs=1700 grid_b_cells=3281
+
+Wrote summary.json + per-preset enumerations to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\G\a8_G1

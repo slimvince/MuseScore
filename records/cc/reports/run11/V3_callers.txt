@@ -1,0 +1,404 @@
+src/composing/analysis/CMakeLists.txt:396:    # output-surface contract §1). The one-call score->record producer (buildAdapterFacts ->
+src/composing/analysis/CMakeLists.txt:405:    # with its four settings. Its parts are shared with tools/batch_analyze --span-study; no caller in src/ yet.
+src/composing/analysis/engravingbridge/phraseboundaryview.cpp:293:    const NoteModel model = NoteModel::build(score);
+src/composing/analysis/engravingbridge/regiontonecollector.cpp:407:    return weightedPcView(notemodel::NoteModel::build(sc), startTickInt, endTickInt,
+src/composing/analysis/engravingbridge/regiontoneprimitives.cpp:98:    soundingAt(notemodel::NoteModel::build(sc), anchorSeg->tick().ticks(), excludeStaves, out);
+src/composing/analysis/joint/jointboundedspan.cpp:67:    nm::beginReadPass(nm::ReadPlace::ModalReading);
+src/composing/analysis/joint/jointboundedspan.cpp:69:        nm::recordRead(nm::ReadPlace::ModalReading, n.onset);
+src/composing/analysis/joint/jointboundedspan.cpp:71:    rec.modalReading = computeModalReading(selection, cut, rec.sigFifths.value_or(0));
+src/composing/analysis/joint/jointboundedspan.cpp:110:            nm::recordRead(nm::ReadPlace::PointLookup, at);
+src/composing/analysis/joint/jointboundedspan.cpp:157:        const nm::NoteModel model = nm::NoteModel::build(m_score, start, end);
+src/composing/analysis/joint/jointboundedspan.cpp:218:EventBars eventBars(const Piece& whole)
+src/composing/analysis/joint/jointboundedspan.cpp:224:    nm::beginReadPass(nm::ReadPlace::BarList);
+src/composing/analysis/joint/jointboundedspan.cpp:226:        nm::recordRead(nm::ReadPlace::BarList, whole.events[e].start);
+src/composing/analysis/joint/jointboundedspan.cpp:254:bool eventRangeOfBars(const Piece& whole, int barLo, int barHi, int& eventLo, int& eventHi)
+src/composing/analysis/joint/jointboundedspan.cpp:258:    nm::beginReadPass(nm::ReadPlace::BarRange);
+src/composing/analysis/joint/jointboundedspan.cpp:260:        nm::recordRead(nm::ReadPlace::BarRange, whole.events[static_cast<size_t>(i)].start);
+src/composing/analysis/joint/jointboundedspan.cpp:277:GrowthSpan growthSpan(const Piece& whole, const EventBars& bars, const GrowthSelection& selection, int stepBars, int step)
+src/composing/analysis/joint/jointboundedspan.cpp:291:        eventRangeOfBars(whole, g.barLo, g.barHi, g.eventLo, g.eventHi);
+src/composing/analysis/joint/jointboundedspan.cpp:349:BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::string& stem, int startTick,
+src/composing/analysis/joint/jointboundedspan.cpp:372:        return buildAdapterFacts(score, stem, AnalysisSpan::ticks(from, to), excludeStaves);
+src/composing/analysis/joint/jointboundedspan.cpp:391:    const ScoreBars bars = scoreBars(score);
+src/composing/analysis/joint/jointboundedspan.cpp:395:        return bar < bars.first ? bars.startTick : barStartTick(score, bar);
+src/composing/analysis/joint/jointboundedspan.cpp:399:        return bar >= bars.last ? bars.endTick : barStartTick(score, bar + 1);
+src/composing/analysis/joint/jointboundedspan.cpp:503:BoundedSpanResult produceBoundedNotationRecord(const mu::engraving::Score* score, const std::string& stem,
+src/composing/analysis/joint/jointboundedspan.cpp:508:    return growBoundedSpan(score, stem, startTick, endTick, settings, excludeStaves, produceSpanRecord, observer);
+src/composing/analysis/joint/jointboundedspan.h:48:// Each step reads its own span, never the whole score: its bars are looked up (barStartTick), its facts are those of
+src/composing/analysis/joint/jointboundedspan.h:49:// its own ticks (buildAdapterFacts with the span). The span study's growth mode, tools/batch_analyze --span-study,
+src/composing/analysis/joint/jointboundedspan.h:53:// The notation bridges do not use the loop yet; its caller so far is --span-study's "product" mode.
+src/composing/analysis/joint/jointboundedspan.h:134:EventBars eventBars(const Piece& whole);
+src/composing/analysis/joint/jointboundedspan.h:138:bool eventRangeOfBars(const Piece& whole, int barLo, int barHi, int& eventLo, int& eventHi);
+src/composing/analysis/joint/jointboundedspan.h:166:GrowthSpan growthSpan(const Piece& whole, const EventBars& bars, const GrowthSelection& selection, int stepBars, int step);
+src/composing/analysis/joint/jointboundedspan.h:262:BoundedSpanResult growBoundedSpan(const mu::engraving::Score* score, const std::string& stem, int startTick,
+src/composing/analysis/joint/jointboundedspan.h:267:/// The product's entry: the loop on `score`, each step one span request (produceSpanRecord, so it counts in
+src/composing/analysis/joint/jointboundedspan.h:269:/// caller states the settings. `excludeStaves` as for produceNotationRecord.
+src/composing/analysis/joint/jointboundedspan.h:270:BoundedSpanResult produceBoundedNotationRecord(const mu::engraving::Score* score, const std::string& stem,
+src/composing/analysis/joint/jointfactadapter.cpp:127:    nm::recordRead(nm::ReadPlace::PointLookup, tick);
+src/composing/analysis/joint/jointfactadapter.cpp:163:        nm::recordRead(nm::ReadPlace::PointLookup, change.first);
+src/composing/analysis/joint/jointfactadapter.cpp:175:    nm::recordRead(nm::ReadPlace::PointLookup, first->tick().ticks());
+src/composing/analysis/joint/jointfactadapter.cpp:220:    nm::recordRead(place, tick);
+src/composing/analysis/joint/jointfactadapter.cpp:234:            nm::recordRead(nm::ReadPlace::GridFill, m.downbeat);
+src/composing/analysis/joint/jointfactadapter.cpp:298:    nm::beginReadPass(nm::ReadPlace::BarMap);
+src/composing/analysis/joint/jointfactadapter.cpp:300:        nm::recordRead(nm::ReadPlace::BarMap, m->tick().ticks());
+src/composing/analysis/joint/jointfactadapter.cpp:373:            nm::recordRead(nm::ReadPlace::PointLookup, change.first);
+src/composing/analysis/joint/jointfactadapter.cpp:380:            nm::recordRead(nm::ReadPlace::PointLookup, first->tick().ticks());
+src/composing/analysis/joint/jointfactadapter.cpp:407:AdapterFacts buildScoreFacts(const mu::engraving::Score* score, const std::string& stem)
+src/composing/analysis/joint/jointfactadapter.cpp:417:ScoreBars scoreBars(const mu::engraving::Score* score)
+src/composing/analysis/joint/jointfactadapter.cpp:430:int barStartTick(const mu::engraving::Score* score, int bar)
+src/composing/analysis/joint/jointfactadapter.cpp:473:AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem,
+src/composing/analysis/joint/jointfactadapter.cpp:476:    return buildAdapterFacts(score, stem, AnalysisSpan::wholeScore(), excludeStaves);
+src/composing/analysis/joint/jointfactadapter.cpp:479:AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem, const AnalysisSpan& span,
+src/composing/analysis/joint/jointfactadapter.cpp:489:    AdapterFacts fx = buildScoreFacts(score, stem);
+src/composing/analysis/joint/jointfactadapter.cpp:498:    nm::beginReadPass(nm::ReadPlace::GridFill);
+src/composing/analysis/joint/jointfactadapter.cpp:536:    const nm::NoteModel model = nm::NoteModel::build(score, (before ? before : first)->tick().ticks(),
+src/composing/analysis/joint/jointfactadapter.cpp:541:    nm::beginReadPass(nm::ReadPlace::FactNotes);
+src/composing/analysis/joint/jointfactadapter.cpp:543:        nm::recordRead(nm::ReadPlace::FactNotes, nn.onset);
+src/composing/analysis/joint/jointfactadapter.cpp:621:    nm::beginReadPass(nm::ReadPlace::EventLattice);
+src/composing/analysis/joint/jointfactadapter.cpp:651:        nm::recordRead(nm::ReadPlace::EventLattice, a);
+src/composing/analysis/joint/jointfactadapter.h:127:/// tools/batch_analyze.cpp's --span-study lists.
+src/composing/analysis/joint/jointfactadapter.h:132:AdapterFacts buildScoreFacts(const mu::engraving::Score* score, const std::string& stem);
+src/composing/analysis/joint/jointfactadapter.h:141:ScoreBars scoreBars(const mu::engraving::Score* score);
+src/composing/analysis/joint/jointfactadapter.h:145:/// So the events of the bars [m, n] are those in [barStartTick(m), barStartTick(n + 1)). Lookups only.
+src/composing/analysis/joint/jointfactadapter.h:146:int barStartTick(const mu::engraving::Score* score, int bar);
+src/composing/analysis/joint/jointfactadapter.h:157:AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem,
+src/composing/analysis/joint/jointfactadapter.h:168:AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem, const AnalysisSpan& span,
+src/composing/analysis/joint/jointnotationproducer.cpp:25:#include "jointfactadapter.h"   // buildAdapterFacts / AdapterFacts (the score -> facts step)
+src/composing/analysis/joint/jointnotationproducer.cpp:35:NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int> sigFifths,
+src/composing/analysis/joint/jointnotationproducer.cpp:80:    nm::beginReadPass(nm::ReadPlace::DecoderInput);
+src/composing/analysis/joint/jointnotationproducer.cpp:82:        nm::recordRead(nm::ReadPlace::DecoderInput, e.start);
+src/composing/analysis/joint/jointnotationproducer.cpp:85:        nm::recordRead(nm::ReadPlace::DecoderInput, n.onset);
+src/composing/analysis/joint/jointnotationproducer.cpp:87:    return produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode, fx.startsInFirstMeasure);
+src/composing/analysis/joint/jointnotationproducer.cpp:101:NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
+src/composing/analysis/joint/jointnotationproducer.cpp:104:    const AdapterFacts fx = buildAdapterFacts(score, stem, span, excludeStaves);
+src/composing/analysis/joint/jointnotationproducer.cpp:106:        return produceSpanRecord(fx);
+src/composing/analysis/joint/jointnotationproducer.cpp:112:NotationRecordResult produceSpanRecord(const AdapterFacts& spanFacts)
+src/composing/analysis/joint/jointnotationproducer.h:43:// parts (buildAdapterFacts + the embedded tables/adapter/weights + decodePiece + assembleNotationRecord,
+src/composing/analysis/joint/jointnotationproducer.h:65:/// How many WHOLE-SCORE requests the score overload of produceNotationRecord below has received in this process
+src/composing/analysis/joint/jointnotationproducer.h:74:/// The seams' one-call PRODUCER: score in -> record out. buildAdapterFacts (the L1 published-fact
+src/composing/analysis/joint/jointnotationproducer.h:85:///     (buildAdapterFacts with the span), never from the whole score; `sigFifths` and `declaredMode` are the
+src/composing/analysis/joint/jointnotationproducer.h:94:/// `excludeStaves` (OI-204) is forwarded to buildAdapterFacts as INPUT-SCOPING: the named staves'
+src/composing/analysis/joint/jointnotationproducer.h:98:NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
+src/composing/analysis/joint/jointnotationproducer.h:101:/// A tick-range request whose facts are read already (buildAdapterFacts with the range): the decode and the record,
+src/composing/analysis/joint/jointnotationproducer.h:103:NotationRecordResult produceSpanRecord(const AdapterFacts& spanFacts);
+src/composing/analysis/joint/jointnotationproducer.h:105:/// The facts->record CORE of the producer (the above minus buildAdapterFacts): a prepared decode Piece
+src/composing/analysis/joint/jointnotationproducer.h:110:NotationRecordResult produceNotationRecord(const Piece& piece, std::optional<int> sigFifths,
+src/composing/analysis/joint/jointnotationrecord.cpp:107:std::vector<ModalKeyRun> computeModalReading(const Piece& piece, const DecodeResult& result,
+src/composing/analysis/joint/jointnotationrecord.cpp:264:    rec.modalReading = computeModalReading(piece, result, sigRef);
+src/composing/analysis/joint/jointnotationrecord.h:172:std::vector<ModalKeyRun> computeModalReading(const Piece& piece, const DecodeResult& result,
+src/composing/analysis/notemodel/note_model.cpp:48:thread_local ReadRecorder* t_recorder = nullptr;
+src/composing/analysis/notemodel/note_model.cpp:76:ReadRecorder::ReadRecorder()
+src/composing/analysis/notemodel/note_model.cpp:82:ReadRecorder::~ReadRecorder()
+src/composing/analysis/notemodel/note_model.cpp:87:ReadRecord ReadRecorder::take()
+src/composing/analysis/notemodel/note_model.cpp:92:void beginReadPass(ReadPlace place)
+src/composing/analysis/notemodel/note_model.cpp:99:void recordRead(ReadPlace place, int tick)
+src/composing/analysis/notemodel/note_model.cpp:226:NoteModel NoteModel::build(const mu::engraving::Score* sc)
+src/composing/analysis/notemodel/note_model.cpp:236:NoteModel NoteModel::build(const mu::engraving::Score* sc, int loadedStart, int loadedEnd)
+src/composing/analysis/notemodel/note_model.cpp:279:    recordRead(ReadPlace::PointLookup, std::max(t0, m_scoreStart));
+src/composing/analysis/notemodel/note_model.cpp:309:                    recordRead(ReadPlace::TiedChain, mainChordOf(n)->tick().ticks());
+src/composing/analysis/notemodel/note_model.cpp:326:                    recordRead(ReadPlace::TiedChain, mainChordOf(n)->tick().ticks());
+src/composing/analysis/notemodel/note_model.cpp:355:    beginReadPass(ReadPlace::NoteWalk);
+src/composing/analysis/notemodel/note_model.cpp:364:        recordRead(ReadPlace::NoteWalk, segTick);
+src/composing/analysis/notemodel/note_model.h:73:// that counts as touching the measure the tick lies in. Nothing is recorded unless a ReadRecorder is
+src/composing/analysis/notemodel/note_model.h:92:    ToolTable,         ///< tools/batch_analyze --span-study, product mode: the bar table
+src/composing/analysis/notemodel/note_model.h:93:    ToolKeyList,       ///< tools/batch_analyze --span-study, product mode: the key list
+src/composing/analysis/notemodel/note_model.h:113:class ReadRecorder
+src/composing/analysis/notemodel/note_model.h:116:    ReadRecorder();
+src/composing/analysis/notemodel/note_model.h:117:    ~ReadRecorder();
+src/composing/analysis/notemodel/note_model.h:118:    ReadRecorder(const ReadRecorder&) = delete;
+src/composing/analysis/notemodel/note_model.h:119:    ReadRecorder& operator=(const ReadRecorder&) = delete;
+src/composing/analysis/notemodel/note_model.h:126:    friend void beginReadPass(ReadPlace);
+src/composing/analysis/notemodel/note_model.h:127:    friend void recordRead(ReadPlace, int);
+src/composing/analysis/notemodel/note_model.h:130:    ReadRecorder* m_outer = nullptr;
+src/composing/analysis/notemodel/note_model.h:134:void beginReadPass(ReadPlace place);
+src/composing/analysis/notemodel/note_model.h:136:void recordRead(ReadPlace place, int tick);
+src/composing/analysis/region/regionanalyzer.cpp:592:        ? nmdl::NoteModel::build(score, startTick.ticks(), endTick.ticks())
+src/composing/analysis/region/regionanalyzer.cpp:593:        : nmdl::NoteModel::build(score);
+src/composing/analysis/section/sectionanalyzer.cpp:218:        = mu::composing::analysis::notemodel::NoteModel::build(sc);
+src/composing/analysis/section/sectionrecordadapter.cpp:327:    const notemodel::NoteModel noteModel = notemodel::NoteModel::build(sc);
+src/composing/analysis/section/sectionrecordadapter.h:96:/// notation record `rec` (produced by joint::produceNotationRecord). `sc`/`excludeStaves` are used
+src/notation/internal/notationcomposingbridge.cpp:62:#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView / NotationRecord
+src/notation/internal/notationcomposingbridge.cpp:636:// (produceNotationRecord and buildAdapterFacts read no preference; the stem passed here is always empty),
+src/notation/internal/notationcomposingbridge.cpp:702:        joint::NotationRecordResult res = joint::produceNotationRecord(score, std::string(),
+src/notation/internal/notationcomposingbridge.cpp:1639:        const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+src/notation/internal/notationcomposingbridgehelpers.cpp:241:        mu::composing::analysis::notemodel::NoteModel::build(sc),
+src/notation/internal/notationimplodebridge.cpp:63:#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView
+src/notation/internal/notationimplodebridge.cpp:1421:        const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+src/notation/internal/notationtuningbridge.cpp:57:#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord (record path)
+src/notation/internal/notationtuningbridge.cpp:828:        heldRecord = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+src/notation/tests/notationnoteseam_record_tests.cpp:27:// record (contract §1 seam 2): produceNotationRecord -> noteView(rec, tick) -> the ONE builder. These
+src/notation/tests/notationnoteseam_record_tests.cpp:54:#include "composing/analysis/joint/jointnotationproducer.h"         // produceNotationRecord / noteView
+src/notation/tests/notationnoteseam_record_tests.cpp:146:// chordTrackExcludeStaves into produceNotationRecord; the reference here must use the SAME exclusion for
+src/notation/tests/notationnoteseam_record_tests.cpp:152:    return joint::produceNotationRecord(score, "noteseam", joint::AnalysisSpan::wholeScore(),
+src/notation/tests/notationnoteseam_record_tests.cpp:175:        ASSERT_TRUE(rec.ok) << "produceNotationRecord failed";
+src/notation/tests/notationnoteseam_record_tests.cpp:385:    EXPECT_FALSE(joint::produceNotationRecord(nullptr, "noteseam", joint::AnalysisSpan::wholeScore()).ok);
+src/notation/tests/notationnoteseam_skipdecode_tests.cpp:26:// produceNotationRecord through the note seam, record arm) before it read any display preference. When
+src/notation/tests/notationtuning_tests.cpp:184:// notation record (produceNotationRecord -> analyzeSectionFromRecord) instead of analyzeHarmonicRhythm.
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:111:#include "composing/analysis/joint/jointfactadapter.h"        // OI-206 cost profile: buildAdapterFacts (phase 1)
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:185:using mu::composing::analysis::joint::produceNotationRecord;
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1013:// produceNotationRecord = record). No production code is instrumented. Run with:
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1077:        const auto res = produceNotationRecord(score, std::string(entry.id), AnalysisSpan::wholeScore());
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1164:    // whole-score decodes: the test's own produceNotationRecord + the emitter's internal one), so
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1175:        const auto rec = mu::composing::analysis::joint::produceNotationRecord(
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1329:        const auto rec = produceNotationRecord(score, std::string(entry.id), AnalysisSpan::wholeScore());
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1660:// runs produceNotationRecord — a WHOLE-SCORE decode — on every interactive query (the status bar fires
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1669://   (a) produce_cold_ms   — one whole-score produceNotationRecord (COLD; the producer has no cache, so
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1759:        // (a) whole-score produceNotationRecord, cold (the producer memoizes nothing — every call cold).
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1763:            const auto rec = produceNotationRecord(score, std::string(ps.id), AnalysisSpan::wholeScore(), exclude);
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1765:            ASSERT_TRUE(rec.ok) << "produceNotationRecord failed for " << ps.id;
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1787:            const auto rec = produceNotationRecord(score, std::string(ps.id), AnalysisSpan::wholeScore(), exclude);
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1853:        "returns to Cowork with these numbers). (a) produce_cold_ms: one whole-score produceNotationRecord "
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1885:// produceNotationRecord(score) is composed of FOUR separately-callable steps (jointnotationproducer.cpp):
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1886://   phase 1  buildAdapterFacts(score)                         — score reading / L1 fact extraction
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2242:// Run phases 1 (buildAdapterFacts) + 2 (embedded table/adapter/weight load) + the counts/boundary/
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2271:    // phase 1 — buildAdapterFacts (score -> facts). Timed; the facts of the last run are kept.
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2276:        fx = buildAdapterFacts(score, id, /*excludeStaves=*/{});
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2394:// LargeScoreCounts — the ALWAYS-SAFE sweep: counts + phase 1 (buildAdapterFacts) + phase 2 (load) +
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2452:        "phase 1 (buildAdapterFacts) + phase 2 (embedded table/weight load) timings + resident memory, "
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2518:        AdapterFacts fx = buildAdapterFacts(score, id, /*excludeStaves=*/{});
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2545:            AdapterFacts f2 = buildAdapterFacts(score, id, {});
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:2637:        "The full produceNotationRecord phase profile: phase 1 buildAdapterFacts, phase 2 embedded "
+tools/batch_analyze.cpp:23:#include <condition_variable>   // --span-study: the score cap's watchdog
+tools/batch_analyze.cpp:34:#include <mutex>                // --span-study: the output shared with the score cap's watchdog
+tools/batch_analyze.cpp:38:#include <thread>               // --span-study: the score cap's watchdog
+tools/batch_analyze.cpp:85:#include "engraving/dom/keylist.h"         // --span-study: staff 0's key-signature changes
+tools/batch_analyze.cpp:138:#include "composing/analysis/joint/jointboundedspan.h"      // --span-study: the bounded span's loop and its parts
+tools/batch_analyze.cpp:2347:        << "  --span-study <request.json>\n"
+tools/batch_analyze.cpp:2349:        << "            span study) Call as: <score> <out.jsonl> --span-study <request.json>.\n"
+tools/batch_analyze.cpp:2365:        << "            Exit 5 if a span's decode differs from produceNotationRecord's. Reads no\n"
+tools/batch_analyze.cpp:2451:    const NoteModel model = NoteModel::build(score);
+tools/batch_analyze.cpp:2800:    const NoteModel model = NoteModel::build(score);
+tools/batch_analyze.cpp:3003:    const NoteModel model = NoteModel::build(score);
+tools/batch_analyze.cpp:3122:    const NoteModel model = NoteModel::build(score);
+tools/batch_analyze.cpp:3254://   L1  NoteModel::build              — the lossless note model
+tools/batch_analyze.cpp:3474:    const NoteModel model = NoteModel::build(score);
+tools/batch_analyze.cpp:4211:    // taken from the notation record of the one producer (produceNotationRecord: the fact adapter,
+tools/batch_analyze.cpp:4219:        jointRecord = joint::produceNotationRecord(score, stem, joint::AnalysisSpan::wholeScore());
+tools/batch_analyze.cpp:4223:    const NoteModel model = NoteModel::build(score);
+tools/batch_analyze.cpp:5047:        const joint::AdapterFacts fx = joint::buildAdapterFacts(sc, stem);
+tools/batch_analyze.cpp:5139:        joint::AdapterFacts fx = joint::buildAdapterFacts(sc, stem);
+tools/batch_analyze.cpp:5405:    joint::AdapterFacts fx = joint::buildAdapterFacts(score, stem);
+tools/batch_analyze.cpp:5485:// --span-study <request.json> — the bounded-context SPAN STUDY's measuring instrument
+tools/batch_analyze.cpp:5504:// THE DECODE. A span is decoded by the producer's three calls (produceNotationRecord(const Piece&, ...),
+tools/batch_analyze.cpp:5506:// timed apart. On each selection's first step produceNotationRecord itself is also called and its
+tools/batch_analyze.cpp:5507:// segments compared ("producerParity"); one that differs makes the run exit kExitSpanStudyParity.
+tools/batch_analyze.cpp:5532://   "product"      the product's own loop (joint::produceBoundedNotationRecord): each selection, the event measures
+tools/batch_analyze.cpp:5545://                  "guard": true (default false) adds the read record (notemodel::ReadRecorder): a "guard" line for
+tools/batch_analyze.cpp:5557:// process with kExitSpanStudyScoreCap (D-263: a truncated result is marked, never absorbed).
+tools/batch_analyze.cpp:5566:// The exit codes of --span-study beside 0 (done) and 1 (an error: the request, the adapter, the output).
+tools/batch_analyze.cpp:5567:static constexpr int kExitSpanStudyScoreCap = 4;   // the score cap was hit; the output says where
+tools/batch_analyze.cpp:5568:static constexpr int kExitSpanStudyParity = 5;     // a span's decode differed from produceNotationRecord's
+tools/batch_analyze.cpp:5574:struct SpanStudySelection {
+tools/batch_analyze.cpp:5583:struct SpanStudyRequest {
+tools/batch_analyze.cpp:5585:    std::vector<SpanStudySelection> selections;   // growth, facts
+tools/batch_analyze.cpp:5594:const char* spanStudyStopTestName(ssj::BoundedSpanStopTest t)
+tools/batch_analyze.cpp:5599:const char* spanStudyEmptyStepName(ssj::BoundedSpanEmptyStep e)
+tools/batch_analyze.cpp:5610:std::optional<ssj::BoundedSpanStepSize> spanStudyReadStep(const muse::JsonObject& o)
+tools/batch_analyze.cpp:5625:std::string spanStudyReadProductFields(const muse::JsonObject& o, SpanStudyRequest& req)
+tools/batch_analyze.cpp:5658:        const std::optional<ssj::BoundedSpanStepSize> step = spanStudyReadStep(so);
+tools/batch_analyze.cpp:5667:                if (stopName == spanStudyStopTestName(t)) {
+tools/batch_analyze.cpp:5675:                if (emptyName == spanStudyEmptyStepName(e)) {
+tools/batch_analyze.cpp:5694:std::string spanStudyReadRequest(const std::string& path, SpanStudyRequest& req)
+tools/batch_analyze.cpp:5730:        const std::string productErr = spanStudyReadProductFields(o, req);
+tools/batch_analyze.cpp:5750:                SpanStudySelection s;
+tools/batch_analyze.cpp:5767:            SpanStudySelection s;
+tools/batch_analyze.cpp:5807:double spanStudyMsSince(const std::chrono::steady_clock::time_point& t0)
+tools/batch_analyze.cpp:5812:std::string spanStudyMs(double ms)
+tools/batch_analyze.cpp:5817:const char* spanStudyBool(bool b)
+tools/batch_analyze.cpp:5824:struct SpanStudyDecode {
+tools/batch_analyze.cpp:5836:SpanStudyDecode spanStudyDecode(const ssj::Piece& piece, std::optional<int> sigFifths, const std::string& declaredMode)
+tools/batch_analyze.cpp:5838:    SpanStudyDecode d;
+tools/batch_analyze.cpp:5852:    d.loadMs = spanStudyMsSince(t0);
+tools/batch_analyze.cpp:5855:    d.decodeMs = spanStudyMsSince(t1);
+tools/batch_analyze.cpp:5858:    d.assemblyMs = spanStudyMsSince(t2);
+tools/batch_analyze.cpp:5863:// produceNotationRecord's segments against a span decode's (the mirror's check).
+tools/batch_analyze.cpp:5864:bool spanStudySameSegments(const ssj::NotationRecord& x, const ssj::NotationRecord& y)
+tools/batch_analyze.cpp:5884:std::string spanStudyOursDocument(const ssj::Piece& piece, SpanStudyDecode& d, const std::vector<int>* segIdx,
+tools/batch_analyze.cpp:5907:std::string spanStudyReadingJson(const std::vector<ssj::RecordSegment>& reading)
+tools/batch_analyze.cpp:5914:           << ",\"isMajor\":" << spanStudyBool(s.isMajor) << ",\"key\":\"" << jsonEscape(s.key)
+tools/batch_analyze.cpp:5930:std::string spanStudySpanFields(int k, const ssj::GrowthBars& g, int nEvents, int spanStart, int spanEnd,
+tools/batch_analyze.cpp:5936:       << spanStudyBool(g.reachesStart) << ",\"reachesEnd\":" << spanStudyBool(g.reachesEnd) << ",\"whole\":"
+tools/batch_analyze.cpp:5937:       << spanStudyBool(g.wholeScore()) << ",\"spanStartTick\":" << spanStart << ",\"spanEndTick\":" << spanEnd;
+tools/batch_analyze.cpp:5941:std::string spanStudyReadingFields(size_t nSegments, bool empty, bool counted, bool changed,
+tools/batch_analyze.cpp:5945:    os << "\"nSegments\":" << nSegments << ",\"empty\":" << spanStudyBool(empty) << ",\"counted\":"
+tools/batch_analyze.cpp:5946:       << spanStudyBool(counted) << ",\"changed\":" << (counted ? spanStudyBool(changed) : "null") << ",\"reading\":"
+tools/batch_analyze.cpp:5947:       << spanStudyReadingJson(reading);
+tools/batch_analyze.cpp:5953:std::string spanStudyKeySigsJson(mu::engraving::MasterScore* score, int a, int b)
+tools/batch_analyze.cpp:5977:struct SpanStudyRun {
+tools/batch_analyze.cpp:5988:struct SpanStudyOut {
+tools/batch_analyze.cpp:5993:    SpanStudyRun run;
+tools/batch_analyze.cpp:5996:std::string spanStudyRunLine(const SpanStudyRun& run, const std::string& end)
+tools/batch_analyze.cpp:6016:       << (run.parity < 0 ? "null" : spanStudyBool(run.parity == 1)) << ",\"keySigInRange\":" << run.keySigs
+tools/batch_analyze.cpp:6017:       << ",\"elapsedMs\":" << spanStudyMs(spanStudyMsSince(run.t0)) << "}";
+tools/batch_analyze.cpp:6022:void spanStudyWriteLocked(SpanStudyOut& out, const std::string& line)
+tools/batch_analyze.cpp:6031:void spanStudyWrite(SpanStudyOut& out, const std::string& line)
+tools/batch_analyze.cpp:6034:    spanStudyWriteLocked(out, line);
+tools/batch_analyze.cpp:6037:void spanStudySetDuring(SpanStudyOut& out, const std::string& what)
+tools/batch_analyze.cpp:6043:// The prepared per-event facts of `p` (field order: spanStudyFactFields), its event l numbered globalOffset + l.
+tools/batch_analyze.cpp:6044:const char* const kSpanStudyFactFields
+tools/batch_analyze.cpp:6047:const char* const kSpanStudyNoteFields
+tools/batch_analyze.cpp:6050:std::string spanStudyFactsJson(const ssj::Piece& p, int globalOffset)
+tools/batch_analyze.cpp:6082:struct SpanStudyRow {
+tools/batch_analyze.cpp:6090:std::vector<SpanStudyRow> spanStudyRows(const ssj::DecodeResult& r)
+tools/batch_analyze.cpp:6092:    std::vector<SpanStudyRow> rows;
+tools/batch_analyze.cpp:6099:const SpanStudyRow* spanStudyAt(const std::vector<SpanStudyRow>& rows, int tick)
+tools/batch_analyze.cpp:6101:    for (const SpanStudyRow& r : rows) {
+tools/batch_analyze.cpp:6109:std::string spanStudyRowJson(const SpanStudyRow& r)
+tools/batch_analyze.cpp:6122:int spanStudyGrowth(SpanStudyOut& out, mu::engraving::MasterScore* score, const ssj::AdapterFacts& fx,
+tools/batch_analyze.cpp:6123:                    const ssj::EventBars& bars, const SpanStudyRequest& req, const std::string& sourceName,
+tools/batch_analyze.cpp:6129:    std::optional<SpanStudyDecode> reference;
+tools/batch_analyze.cpp:6131:    auto ensureReference = [&]() -> SpanStudyDecode& {
+tools/batch_analyze.cpp:6133:            reference.emplace(spanStudyDecode(whole, fx.sigFifths, fx.declaredMode));
+tools/batch_analyze.cpp:6139:        const SpanStudySelection& sel = req.selections[si];
+tools/batch_analyze.cpp:6142:        const bool found = ssj::eventRangeOfBars(whole, sel.lo, sel.hi, s0, s1);
+tools/batch_analyze.cpp:6148:                spanStudyWrite(out, head.str() + ",\"error\":\"no event in these measures\"}");
+tools/batch_analyze.cpp:6158:                out.run = SpanStudyRun();
+tools/batch_analyze.cpp:6169:                const ssj::GrowthSpan g = ssj::growthSpan(whole, bars, { sel.lo, sel.hi, s0, s1 }, n, k);
+tools/batch_analyze.cpp:6175:                    if (spanStudyMsSince(runT0) + predicted > capSelMs) {
+tools/batch_analyze.cpp:6180:                spanStudySetDuring(out, "selection " + std::to_string(si) + " step " + std::to_string(n) + " k "
+tools/batch_analyze.cpp:6184:                SpanStudyDecode local;
+tools/batch_analyze.cpp:6185:                SpanStudyDecode* d = nullptr;
+tools/batch_analyze.cpp:6195:                    sliceMs = spanStudyMsSince(ts);
+tools/batch_analyze.cpp:6197:                    local = spanStudyDecode(sub, fx.sigFifths, fx.declaredMode);
+tools/batch_analyze.cpp:6201:                    std::cerr << "span-study: " << d->error << "\n";
+tools/batch_analyze.cpp:6208:                    // the mirror's check: produceNotationRecord itself, on the same Piece
+tools/batch_analyze.cpp:6209:                    const ssj::NotationRecordResult pr = ssj::produceNotationRecord(*piece, fx.sigFifths,
+tools/batch_analyze.cpp:6211:                    const bool same = pr.ok && spanStudySameSegments(pr.record, d->record);
+tools/batch_analyze.cpp:6228:                st << "{" << spanStudySpanFields(k, g, e1 - e0, spanStart, spanEnd, "\"eventLo\":" + std::to_string(e0)
+tools/batch_analyze.cpp:6230:                   << ",\"sliceMs\":" << spanStudyMs(sliceMs) << ",\"loadMs\":" << spanStudyMs(d->loadMs)
+tools/batch_analyze.cpp:6231:                   << ",\"decodeMs\":" << spanStudyMs(d->decodeMs) << ",\"assemblyMs\":" << spanStudyMs(d->assemblyMs)
+tools/batch_analyze.cpp:6232:                   << ",\"reusedReference\":" << spanStudyBool(reused) << ",\"complete\":"
+tools/batch_analyze.cpp:6233:                   << spanStudyBool(d->result.complete) << ","
+tools/batch_analyze.cpp:6234:                   << spanStudyReadingFields(d->record.segments.size(), empty, run.counted(), run.changed(), reading)
+tools/batch_analyze.cpp:6235:                   << ",\"oursDocument\":" << spanStudyOursDocument(*piece, *d, &segIdx, sourceName) << "}";
+tools/batch_analyze.cpp:6236:                const std::string keySigs = spanStudyKeySigsJson(score, spanStart, spanEnd);
+tools/batch_analyze.cpp:6252:                if (spanStudyMsSince(runT0) > capSelMs) {
+tools/batch_analyze.cpp:6259:            spanStudyWriteLocked(out, spanStudyRunLine(out.run, end));
+tools/batch_analyze.cpp:6260:            out.run = SpanStudyRun();
+tools/batch_analyze.cpp:6265:    spanStudySetDuring(out, "reference");
+tools/batch_analyze.cpp:6266:    SpanStudyDecode& ref = ensureReference();
+tools/batch_analyze.cpp:6268:        std::cerr << "span-study: " << ref.error << "\n";
+tools/batch_analyze.cpp:6272:    os << "{\"type\":\"reference\",\"complete\":" << spanStudyBool(ref.result.complete) << ",\"nSegments\":"
+tools/batch_analyze.cpp:6273:       << ref.record.segments.size() << ",\"decodedForSelection\":" << spanStudyBool(referenceBySelection)
+tools/batch_analyze.cpp:6274:       << ",\"loadMs\":" << spanStudyMs(ref.loadMs) << ",\"decodeMs\":" << spanStudyMs(ref.decodeMs)
+tools/batch_analyze.cpp:6275:       << ",\"assemblyMs\":" << spanStudyMs(ref.assemblyMs)
+tools/batch_analyze.cpp:6276:       << ",\"oursDocument\":" << spanStudyOursDocument(whole, ref, nullptr, sourceName) << ",\"selections\":[";
+tools/batch_analyze.cpp:6281:        if (!ssj::eventRangeOfBars(whole, req.selections[si].lo, req.selections[si].hi, s0, s1)) {
+tools/batch_analyze.cpp:6288:           << spanStudyReadingJson(ssj::readingInside(ref.record, a, b))
+tools/batch_analyze.cpp:6289:           << ",\"oursDocument\":" << spanStudyOursDocument(whole, ref, &segIdx, sourceName) << "}";
+tools/batch_analyze.cpp:6293:    spanStudyWrite(out, os.str());
+tools/batch_analyze.cpp:6298:const char* spanStudyEndingName(ssj::BoundedSpanEnding e)
+tools/batch_analyze.cpp:6311:std::string spanStudyGuardLine(const mu::engraving::MasterScore* score, const std::string& scope,
+tools/batch_analyze.cpp:6353:int spanStudyProduct(SpanStudyOut& out, const mu::engraving::MasterScore* score, const std::string& stem,
+tools/batch_analyze.cpp:6354:                     const SpanStudyRequest& req, ssn::ReadRecorder* guard)
+tools/batch_analyze.cpp:6357:        spanStudyWrite(out, spanStudyGuardLine(score, "tool", guard->take(), 0, 0));
+tools/batch_analyze.cpp:6367:            ssj::NotationRecordResult r = ssj::produceSpanRecord(facts);
+tools/batch_analyze.cpp:6375:        const SpanStudySelection& sel = req.selections[si];
+tools/batch_analyze.cpp:6376:        const int a = sel.byTicks ? sel.startTick : ssj::barStartTick(score, sel.lo);
+tools/batch_analyze.cpp:6377:        const int b = sel.byTicks ? sel.endTick : ssj::barStartTick(score, sel.hi + 1);
+tools/batch_analyze.cpp:6387:                 << ",\"stopTest\":\"" << spanStudyStopTestName(set.stopTest)
+tools/batch_analyze.cpp:6388:                 << "\",\"emptyStep\":\"" << spanStudyEmptyStepName(set.emptyStep) << "\",\"limitBars\":" << set.limitBars;
+tools/batch_analyze.cpp:6390:                spanStudyWrite(out, head.str() + ",\"error\":\"the score has none of these measures\"}");
+tools/batch_analyze.cpp:6395:                spanStudyStopTestName(set.stopTest)) + " " + std::to_string(step.count)
+tools/batch_analyze.cpp:6397:                                       + spanStudyEmptyStepName(set.emptyStep) + " " + std::to_string(set.limitBars);
+tools/batch_analyze.cpp:6401:                out.run = SpanStudyRun();
+tools/batch_analyze.cpp:6414:                const double stepMs = spanStudyMsSince(stepT0);   // the step's own fact read included
+tools/batch_analyze.cpp:6415:                const std::string line = "{" + spanStudySpanFields(s.step, s.span, s.events, s.spanStartTick, s.spanEndTick)
+tools/batch_analyze.cpp:6418:                                         + ",\"stepMs\":" + spanStudyMs(stepMs) + ","
+tools/batch_analyze.cpp:6419:                                         + spanStudyReadingFields(static_cast<size_t>(s.segments), s.empty, s.counted,
+tools/batch_analyze.cpp:6426:                = req.reuseAnalyses ? ssj::growBoundedSpan(score, stem, a, b, set, {}, reusing, observer)
+tools/batch_analyze.cpp:6427:                                    : ssj::produceBoundedNotationRecord(score, stem, a, b, set, {}, observer);
+tools/batch_analyze.cpp:6428:            const double growthMs = spanStudyMsSince(t0);
+tools/batch_analyze.cpp:6430:                std::cerr << "span-study: " << r.error << "\n";
+tools/batch_analyze.cpp:6439:            os << "],\"ending\":\"" << spanStudyEndingName(r.ending) << "\",\"cutOff\":" << spanStudyBool(r.cutOff())
+tools/batch_analyze.cpp:6440:               << ",\"stopTestHeld\":" << spanStudyBool(r.stopTestHeld) << ",\"answered\":" << spanStudyBool(r.answered)
+tools/batch_analyze.cpp:6448:               << ",\"recordEndTick\":" << r.record.spanEndTick << ",\"answer\":" << spanStudyReadingJson(r.record.segments)
+tools/batch_analyze.cpp:6449:               << ",\"growthMs\":" << spanStudyMs(growthMs) << "}";
+tools/batch_analyze.cpp:6450:            spanStudyWriteLocked(out, os.str());
+tools/batch_analyze.cpp:6452:                spanStudyWriteLocked(out, spanStudyGuardLine(score, "selection", guard->take(), guardStart, guardEnd));
+tools/batch_analyze.cpp:6454:            out.run = SpanStudyRun();
+tools/batch_analyze.cpp:6461:int spanStudyFixedWindow(SpanStudyOut& out, const ssj::AdapterFacts& fx, const ssj::EventBars& bars,
+tools/batch_analyze.cpp:6462:                         const SpanStudyRequest& req)
+tools/batch_analyze.cpp:6466:    std::map<std::pair<int, int>, std::vector<SpanStudyRow> > decoded;   // by event range
+tools/batch_analyze.cpp:6469:    auto rowsFor = [&](int lo, int hi, std::string& err) -> const std::vector<SpanStudyRow>* {
+tools/batch_analyze.cpp:6475:        spanStudySetDuring(out, "window events " + std::to_string(lo) + ".." + std::to_string(hi));
+tools/batch_analyze.cpp:6476:        SpanStudyDecode d;
+tools/batch_analyze.cpp:6478:            d = spanStudyDecode(whole, fx.sigFifths, fx.declaredMode);
+tools/batch_analyze.cpp:6481:            d = spanStudyDecode(sub, fx.sigFifths, fx.declaredMode);
+tools/batch_analyze.cpp:6489:        return &decoded.emplace(key, spanStudyRows(d.result)).first->second;
+tools/batch_analyze.cpp:6493:    const std::vector<SpanStudyRow>* wholeRows = rowsFor(0, nEv, err);
+tools/batch_analyze.cpp:6495:        std::cerr << "span-study: " << err << "\n";
+tools/batch_analyze.cpp:6504:        const SpanStudyRow* w = spanStudyAt(*wholeRows, ev.start);
+tools/batch_analyze.cpp:6512:           << spanStudyRowJson(*w) << "},\"spans\":{";
+tools/batch_analyze.cpp:6520:            ssj::eventRangeOfBars(whole, mLo, mHi, lo, hi);
+tools/batch_analyze.cpp:6521:            const std::vector<SpanStudyRow>* rows = rowsFor(lo, hi, err);
+tools/batch_analyze.cpp:6523:                std::cerr << "span-study: " << err << "\n";
+tools/batch_analyze.cpp:6526:            const SpanStudyRow* r = spanStudyAt(*rows, ev.start);
+tools/batch_analyze.cpp:6529:                os << spanStudyRowJson(*r);
+tools/batch_analyze.cpp:6534:               << spanStudyBool(lo == 0 && hi == nEv) << "}";
+tools/batch_analyze.cpp:6537:        spanStudyWrite(out, os.str());
+tools/batch_analyze.cpp:6541:       << ",\"decodes\":" << decodes << ",\"decodeMs\":" << spanStudyMs(decodeMsTotal) << "}";
+tools/batch_analyze.cpp:6542:    spanStudyWrite(out, os.str());
+tools/batch_analyze.cpp:6547:int spanStudyFacts(SpanStudyOut& out, const ssj::AdapterFacts& fx, const ssj::EventBars& bars,
+tools/batch_analyze.cpp:6548:                   const SpanStudyRequest& req)
+tools/batch_analyze.cpp:6552:    spanStudyWrite(out, "{\"type\":\"facts\",\"scope\":\"whole\",\"eventLo\":0,\"eventHi\":" + std::to_string(nEv)
+tools/batch_analyze.cpp:6553:                   + ",\"events\":" + spanStudyFactsJson(whole, 0) + "}");
+tools/batch_analyze.cpp:6555:        const SpanStudySelection& sel = req.selections[si];
+tools/batch_analyze.cpp:6558:        const bool found = ssj::eventRangeOfBars(whole, sel.lo, sel.hi, s0, s1);
+tools/batch_analyze.cpp:6561:                spanStudyWrite(out, "{\"type\":\"facts\",\"scope\":\"span\",\"index\":" + std::to_string(si)
+tools/batch_analyze.cpp:6566:                const ssj::GrowthSpan g = ssj::growthSpan(whole, bars, { sel.lo, sel.hi, s0, s1 }, n, k);
+tools/batch_analyze.cpp:6570:                const std::string events = isWhole ? spanStudyFactsJson(whole, 0)
+tools/batch_analyze.cpp:6571:                                                   : spanStudyFactsJson(ssj::subPieceOfEvents(whole, e0, e1), e0);
+tools/batch_analyze.cpp:6572:                spanStudyWrite(out, "{\"type\":\"facts\",\"scope\":\"span\",\"index\":" + std::to_string(si)
+tools/batch_analyze.cpp:6575:                               + spanStudyBool(isWhole) + ",\"events\":" + events + "}");
+tools/batch_analyze.cpp:6586:// Drive --span-study over ONE loaded score (see the block comment above). Returns the process exit code.
+tools/batch_analyze.cpp:6587:static int runSpanStudy(mu::engraving::MasterScore* score, const std::string& stem, const std::string& sourceName,
+tools/batch_analyze.cpp:6593:    SpanStudyRequest req;
+tools/batch_analyze.cpp:6594:    const std::string reqErr = spanStudyReadRequest(requestPath, req);
+tools/batch_analyze.cpp:6596:        std::cerr << "span-study: " << reqErr << "\n";
+tools/batch_analyze.cpp:6599:    std::optional<ssn::ReadRecorder> guard;
+tools/batch_analyze.cpp:6606:    const joint::AdapterFacts fx = product ? joint::buildScoreFacts(score, stem) : joint::buildAdapterFacts(score, stem);
+tools/batch_analyze.cpp:6607:    const double adapterMs = spanStudyMsSince(ta);
+tools/batch_analyze.cpp:6609:        std::cerr << "span-study: the fact adapter failed: " << fx.error << "\n";
+tools/batch_analyze.cpp:6612:    const joint::EventBars bars = joint::eventBars(fx.piece);
+tools/batch_analyze.cpp:6614:    SpanStudyOut out;
+tools/batch_analyze.cpp:6617:        std::cerr << "span-study: cannot open output file: " << outPath << "\n";
+tools/batch_analyze.cpp:6623:    h << "{\"type\":\"header\",\"tool\":\"batch_analyze --span-study\",\"mode\":\"" << jsonEscape(req.mode)
+tools/batch_analyze.cpp:6637:          << spanStudyBool(bars.monotone) << ",\"keySignatureChanges\":[";
+tools/batch_analyze.cpp:6642:            ssn::recordRead(ssn::ReadPlace::ToolKeyList, kv.first);
+tools/batch_analyze.cpp:6648:      << fmtDouble(req.capScoreS, 9) << ",\"adapterMs\":" << spanStudyMs(adapterMs);
+tools/batch_analyze.cpp:6654:             "\"reuseAnalyses\":" << spanStudyBool(req.reuseAnalyses) << ",\"selections\":" << req.selections.size()
+tools/batch_analyze.cpp:6657:        h << ",\"factFields\":" << kSpanStudyFactFields << ",\"noteFields\":" << kSpanStudyNoteFields;
+tools/batch_analyze.cpp:6666:    spanStudyWrite(out, h.str());
+tools/batch_analyze.cpp:6670:      << spanStudyBool(bars.monotone) << ",\"rows\":[";
+tools/batch_analyze.cpp:6673:        ssn::recordRead(ssn::ReadPlace::ToolTable, fx.piece.events[static_cast<size_t>(r.eventLo)].start);
+tools/batch_analyze.cpp:6680:        spanStudyWrite(out, m.str());
+tools/batch_analyze.cpp:6696:            out.file << spanStudyRunLine(out.run, "capScore") << '\n';
+tools/batch_analyze.cpp:6700:                 << spanStudyMs(spanStudyMsSince(t0)) << "}\n";
+tools/batch_analyze.cpp:6703:        std::cerr << "span-study: the score cap (" << capScoreS << " s) was hit during " << out.during << "\n";
+tools/batch_analyze.cpp:6705:        ::TerminateProcess(::GetCurrentProcess(), static_cast<unsigned int>(kExitSpanStudyScoreCap));
+tools/batch_analyze.cpp:6707:        std::_Exit(kExitSpanStudyScoreCap);
+tools/batch_analyze.cpp:6714:            rc = spanStudyGrowth(out, score, fx, bars, req, sourceName, parityFailed);
+tools/batch_analyze.cpp:6716:            rc = spanStudyProduct(out, score, stem, req, guard.has_value() ? &*guard : nullptr);
+tools/batch_analyze.cpp:6718:            rc = spanStudyFixedWindow(out, fx, bars, req);
+tools/batch_analyze.cpp:6720:            rc = spanStudyFacts(out, fx, bars, req);
+tools/batch_analyze.cpp:6723:        std::cerr << "span-study: " << e.what() << "\n";
+tools/batch_analyze.cpp:6734:        std::cerr << "span-study: a span's decode differed from produceNotationRecord's (producerParity false)\n";
+tools/batch_analyze.cpp:6735:        rc = kExitSpanStudyParity;
+tools/batch_analyze.cpp:6738:    e << "{\"type\":\"end\",\"exit\":" << rc << ",\"elapsedMs\":" << spanStudyMs(spanStudyMsSince(t0)) << "}";
+tools/batch_analyze.cpp:6739:    spanStudyWrite(out, e.str());
+tools/batch_analyze.cpp:6742:        std::cerr << "span-study: cannot write output file: " << outPath << "\n";
+tools/batch_analyze.cpp:6991:    // --span-study <request.json>: the bounded-context span study's measuring instrument (runSpanStudy; fix
+tools/batch_analyze.cpp:6993:    std::string spanStudyRequestPath;
+tools/batch_analyze.cpp:7063:        } else if (a == "--span-study") {
+tools/batch_analyze.cpp:7065:                spanStudyRequestPath = args.at(++i).toUtf8().toStdString();
+tools/batch_analyze.cpp:7067:                std::cerr << "ERROR: --span-study requires a request-file argument\n";
+tools/batch_analyze.cpp:7338:    // --span-study writes only its own JSON Lines and returns before every other path, so another output
+tools/batch_analyze.cpp:7340:    if (!spanStudyRequestPath.empty()) {
+tools/batch_analyze.cpp:7349:            std::cerr << "ERROR: --span-study writes only its own output; it cannot be combined with "
+tools/batch_analyze.cpp:7354:            std::cerr << "ERROR: --span-study needs the score and the output path: " << programName
+tools/batch_analyze.cpp:7355:                      << " <score> <out.jsonl> --span-study <request.json>\n";
+tools/batch_analyze.cpp:7565:    // ── --span-study (fix plan run 8, piece S; DIAGNOSTIC; returns BEFORE every other path) ──
+tools/batch_analyze.cpp:7566:    // The bounded-context span study's measuring instrument (runSpanStudy). It reads the joint fact adapter's
+tools/batch_analyze.cpp:7568:    if (!spanStudyRequestPath.empty()) {
+tools/batch_analyze.cpp:7573:        const int rc = runSpanStudy(score, ssStem, ssSource, spanStudyRequestPath,
+tools/batch_analyze.cpp:7577:        // output is written); runSpanStudy has closed its output file.

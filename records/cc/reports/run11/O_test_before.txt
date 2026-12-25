@@ -1,0 +1,64 @@
+Note: Google Test filter = JointOpeningPrior*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from JointOpeningPriorTests
+[ RUN      ] JointOpeningPriorTests.APassageFromLaterInTheScoreIsReadWithoutTheOpeningSignature
+C:\s\MS\src\composing\tests\joint_opening_prior_tests.cpp(116): error: Expected equality of these values:
+  readingsUnderEveryOpening(score.get(), bar(6), bar(8)).size()
+    Which is: 3
+  1u
+    Which is: 1
+bars 6 and 7
+
+C:\s\MS\src\composing\tests\joint_opening_prior_tests.cpp(117): error: Expected equality of these values:
+  readingsUnderEveryOpening(score.get(), bar(6) + kBeat, bar(8)).size()
+    Which is: 5
+  1u
+    Which is: 1
+from inside bar 6
+
+C:\s\MS\src\composing\tests\joint_opening_prior_tests.cpp(118): error: Expected equality of these values:
+  readingsUnderEveryOpening(score.get(), bar(2), bar(4)).size()
+    Which is: 2
+  1u
+    Which is: 1
+from the second measure
+
+C:\s\MS\src\composing\tests\joint_opening_prior_tests.cpp(119): error: Expected equality of these values:
+  readingsUnderEveryOpening(score.get(), bar(19), bar(20) + 4 * kBeat).size()
+    Which is: 5
+  1u
+    Which is: 1
+at the end
+
+[  FAILED  ] JointOpeningPriorTests.APassageFromLaterInTheScoreIsReadWithoutTheOpeningSignature (2019 ms)
+[ RUN      ] JointOpeningPriorTests.APassageFromTheFirstMeasureIsReadWithIt
+[       OK ] JointOpeningPriorTests.APassageFromTheFirstMeasureIsReadWithIt (926 ms)
+[ RUN      ] JointOpeningPriorTests.APickupIsTheFirstMeasure
+C:\s\MS\src\composing\tests\joint_opening_prior_tests.cpp(138): error: Expected equality of these values:
+  readingsUnderEveryOpening(score.get(), bar1, bar1 + 4 * kBeat).size()
+    Which is: 6
+  1u
+    Which is: 1
+from bar 1
+
+[  FAILED  ] JointOpeningPriorTests.APickupIsTheFirstMeasure (932 ms)
+[ RUN      ] JointOpeningPriorTests.AGrowthReadsTheOpeningOnceItReachesIt
+C:\s\MS\src\composing\tests\joint_opening_prior_tests.cpp(161): error: Expected equality of these values:
+  steps[0].size()
+    Which is: 3
+  1u
+    Which is: 1
+
+[  FAILED  ] JointOpeningPriorTests.AGrowthReadsTheOpeningOnceItReachesIt (2540 ms)
+[----------] 4 tests from JointOpeningPriorTests (6419 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (6419 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 3 tests, listed below:
+[  FAILED  ] JointOpeningPriorTests.APassageFromLaterInTheScoreIsReadWithoutTheOpeningSignature
+[  FAILED  ] JointOpeningPriorTests.APickupIsTheFirstMeasure
+[  FAILED  ] JointOpeningPriorTests.AGrowthReadsTheOpeningOnceItReachesIt
+
+ 3 FAILED TESTS

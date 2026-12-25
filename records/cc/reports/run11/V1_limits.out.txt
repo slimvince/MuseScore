@@ -1,0 +1,9 @@
+A bar1 {'E1/8': (0, 'of them, one side has no answer', 0), 'E1/16': (0, 'of them, one side has no answer', 0), 'E2/32': (1, 'of them, one side has no answer', 0), 'E3/32': (4, 'of them, one side has no answer', 0)}
+    [('ii', 'corelli__op01n10e', 4, False), ('ii', 'mozart__K280-3', 2, False)]
+A bar2 {'E1/8': (2, 'of them, one side has no answer', 0), 'E1/16': (0, 'of them, one side has no answer', 0), 'E2/32': (1, 'of them, one side has no answer', 0), 'E3/32': (4, 'of them, one side has no answer', 0)}
+A snd1 {'E1/8': (0, 'of them, one side has no answer', 0), 'E1/16': (0, 'of them, one side has no answer', 0), 'E2/32': (4, 'of them, one side has no answer', 0), 'E3/32': (18, 'of them, one side has no answer', 0)}
+    [('ii', 'mozart__K280-3', 2, False)]
+B bar1 {'E1/8': (1, 'of them, one side has no answer', 0), 'E1/16': (0, 'of them, one side has no answer', 0), 'E2/32': (0, 'of them, one side has no answer', 0), 'E3/32': (5, 'of them, one side has no answer', 0)}
+    [('ii', 'corelli__op01n10e', 0, False), ('ii', 'corelli__op01n10e', 4, False), ('ii', 'mozart__K280-3', 2, False), ('ii', 'schumann__n12', 0, False)]
+B bar2 {'E1/8': (4, 'of them, one side has no answer', 0), 'E1/16': (0, 'of them, one side has no answer', 0), 'E2/32': (0, 'of them, one side has no answer', 0), 'E3/32': (4, 'of them, one side has no answer', 0)}
+B snd1 {'E1/8': (0, 'of them, one side has no answer', 0), 'E1/16': (0, 'of them, one side has no answer', 0), 'E2/32': (3, 'of them, one side has no answer', 0), 'E3/32': (21, 'of them, one side has no answer', 0)}

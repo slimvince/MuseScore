@@ -1,0 +1,1929 @@
+Note: Google Test filter = JointPassage*
+[==========] Running 8 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from JointPassageGuardTests
+[ RUN      ] JointPassageGuardTests.TheFixture
+[       OK ] JointPassageGuardTests.TheFixture (16 ms)
+[ RUN      ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+two bars in the middle, a tied chain sounding in: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 24
+two bars in the middle, a tied chain sounding in: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+two bars in the middle, a tied chain sounding in: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+two bars in the middle, a tied chain sounding in: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+two bars in the middle, a tied chain sounding in: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+two bars in the middle, a tied chain sounding in: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 46 vs 32
+two bars in the middle, a tied chain sounding in: place 'span cut' read or made 46 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+starting and ending inside a bar: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 24
+starting and ending inside a bar: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+starting and ending inside a bar: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+starting and ending inside a bar: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+starting and ending inside a bar: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+starting and ending inside a bar: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 48 vs 32
+starting and ending inside a bar: place 'span cut' read or made 48 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start: place 'note walk' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the start: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start: place 'note facts' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+at the start: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start: place 'meter changes' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the start: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start: place 'grid entries' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start: place 'bar map entries' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the start: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start: place 'meter fields' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the start: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start: place 'events' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the start: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the end: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+at the end: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the end: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the end: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the end: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the end: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 79 vs 24
+at the end: place 'span cut' read or made 79 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+a click on one note: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+a click on one note: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+a click on one note: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+a click on one note: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+a click on one note: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+a click on one note: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 49 vs 24
+a click on one note: place 'span cut' read or made 49 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+over the change of meter: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+over the change of meter: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+over the change of meter: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+over the change of meter: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+over the change of meter: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+over the change of meter: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 61 vs 24
+over the change of meter: place 'span cut' read or made 61 entries in one pass
+
+[  FAILED  ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly (224 ms)
+[ RUN      ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+two bars in the middle, a tied chain sounding in, step 0: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 24
+two bars in the middle, a tied chain sounding in, step 0: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+two bars in the middle, a tied chain sounding in, step 0: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+two bars in the middle, a tied chain sounding in, step 0: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+two bars in the middle, a tied chain sounding in, step 0: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+two bars in the middle, a tied chain sounding in, step 0: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 46 vs 32
+two bars in the middle, a tied chain sounding in, step 0: place 'span cut' read or made 46 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'bar list' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+two bars in the middle, a tied chain sounding in, step 0: place 'bar list' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 0: place 'selection search' touched bar(s) 1 2 3 4 5 6 7 8 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 46 vs 32
+two bars in the middle, a tied chain sounding in, step 0: place 'selection search' read or made 46 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 14 15 16 17 18 19 20 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+two bars in the middle, a tied chain sounding in, step 1: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 14 15 16 17 18 19 20 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 36
+two bars in the middle, a tied chain sounding in, step 1: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 14 15 16 17 18 19 20 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+two bars in the middle, a tied chain sounding in, step 1: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 14 15 16 17 18 19 20 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 14 15 16 17 18 19 20 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+two bars in the middle, a tied chain sounding in, step 1: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 14 15 16 17 18 19 20 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+two bars in the middle, a tied chain sounding in, step 1: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'events' touched bar(s) 1 2 3 4 5 6 7 14 15 16 17 18 19 20 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+two bars in the middle, a tied chain sounding in, step 1: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 50 vs 48
+two bars in the middle, a tied chain sounding in, step 1: place 'span cut' read or made 50 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 1: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 14 15 16 17 18 19 20 outside 8 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+two bars in the middle, a tied chain sounding in, step 1: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'note walk' touched bar(s) 1 2 3 4 5 6 15 16 17 18 19 20 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 32
+two bars in the middle, a tied chain sounding in, step 2: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'note facts' touched bar(s) 1 2 3 4 5 6 15 16 17 18 19 20 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 48
+two bars in the middle, a tied chain sounding in, step 2: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'meter changes' touched bar(s) 1 2 3 4 5 6 15 16 17 18 19 20 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 8
+two bars in the middle, a tied chain sounding in, step 2: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'grid entries' touched bar(s) 1 2 3 4 5 6 15 16 17 18 19 20 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 15 16 17 18 19 20 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 8
+two bars in the middle, a tied chain sounding in, step 2: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'meter fields' touched bar(s) 1 2 3 4 5 6 15 16 17 18 19 20 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 8
+two bars in the middle, a tied chain sounding in, step 2: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'events' touched bar(s) 1 2 3 4 5 6 15 16 17 18 19 20 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 32
+two bars in the middle, a tied chain sounding in, step 2: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'span cut' touched bar(s) 1 2 3 4 5 6 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, step 2: place 'bar range search' touched bar(s) 1 2 3 4 5 6 15 16 17 18 19 20 outside 7 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 32
+two bars in the middle, a tied chain sounding in, step 2: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, the selection's record: place 'modal reading' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 24
+two bars in the middle, a tied chain sounding in, the selection's record: place 'modal reading' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+starting and ending inside a bar, step 0: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 24
+starting and ending inside a bar, step 0: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+starting and ending inside a bar, step 0: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+starting and ending inside a bar, step 0: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+starting and ending inside a bar, step 0: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+starting and ending inside a bar, step 0: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 48 vs 32
+starting and ending inside a bar, step 0: place 'span cut' read or made 48 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'bar list' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+starting and ending inside a bar, step 0: place 'bar list' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 0: place 'selection search' touched bar(s) 1 2 3 4 5 6 7 8 9 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 48 vs 32
+starting and ending inside a bar, step 0: place 'selection search' read or made 48 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 15 16 17 18 19 20 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+starting and ending inside a bar, step 1: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 15 16 17 18 19 20 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 36
+starting and ending inside a bar, step 1: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 15 16 17 18 19 20 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+starting and ending inside a bar, step 1: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 15 16 17 18 19 20 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 15 16 17 18 19 20 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+starting and ending inside a bar, step 1: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 15 16 17 18 19 20 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+starting and ending inside a bar, step 1: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 15 16 17 18 19 20 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+starting and ending inside a bar, step 1: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 54 vs 48
+starting and ending inside a bar, step 1: place 'span cut' read or made 54 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 1: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 8 15 16 17 18 19 20 outside 9 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+starting and ending inside a bar, step 1: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 16 17 18 19 20 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 32
+starting and ending inside a bar, step 2: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 16 17 18 19 20 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 48
+starting and ending inside a bar, step 2: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 16 17 18 19 20 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 8
+starting and ending inside a bar, step 2: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 16 17 18 19 20 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 16 17 18 19 20 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 8
+starting and ending inside a bar, step 2: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 16 17 18 19 20 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 8
+starting and ending inside a bar, step 2: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'events' touched bar(s) 1 2 3 4 5 6 7 16 17 18 19 20 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 32
+starting and ending inside a bar, step 2: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 2: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 16 17 18 19 20 outside 8 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 32
+starting and ending inside a bar, step 2: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'note walk' touched bar(s) 1 2 3 4 5 6 17 18 19 20 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 40
+starting and ending inside a bar, step 3: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'note facts' touched bar(s) 1 2 3 4 5 6 17 18 19 20 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 60
+starting and ending inside a bar, step 3: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'meter changes' touched bar(s) 1 2 3 4 5 6 17 18 19 20 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 10
+starting and ending inside a bar, step 3: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'grid entries' touched bar(s) 1 2 3 4 5 6 17 18 19 20 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 17 18 19 20 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 10
+starting and ending inside a bar, step 3: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'meter fields' touched bar(s) 1 2 3 4 5 6 17 18 19 20 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 10
+starting and ending inside a bar, step 3: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'events' touched bar(s) 1 2 3 4 5 6 17 18 19 20 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 40
+starting and ending inside a bar, step 3: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'span cut' touched bar(s) 1 2 3 4 5 6 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, step 3: place 'bar range search' touched bar(s) 1 2 3 4 5 6 17 18 19 20 outside 7 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 40
+starting and ending inside a bar, step 3: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, the selection's record: place 'modal reading' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 24
+starting and ending inside a bar, the selection's record: place 'modal reading' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 0: place 'note walk' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the start, step 0: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 0: place 'note facts' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+at the start, step 0: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 0: place 'meter changes' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the start, step 0: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 0: place 'grid entries' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 0: place 'bar map entries' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the start, step 0: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 0: place 'meter fields' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the start, step 0: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 0: place 'events' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the start, step 0: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 0: place 'bar list' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the start, step 0: place 'bar list' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 1: place 'note walk' touched bar(s) 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 4
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+at the start, step 1: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 1: place 'note facts' touched bar(s) 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 4
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 24
+at the start, step 1: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 1: place 'meter changes' touched bar(s) 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 4
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+at the start, step 1: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 1: place 'grid entries' touched bar(s) 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 4
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 1: place 'bar map entries' touched bar(s) 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 4
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+at the start, step 1: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 1: place 'meter fields' touched bar(s) 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 4
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+at the start, step 1: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 1: place 'events' touched bar(s) 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 4
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+at the start, step 1: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 1: place 'bar range search' touched bar(s) 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 4
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+at the start, step 1: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 2: place 'note walk' touched bar(s) 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 5
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+at the start, step 2: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 2: place 'note facts' touched bar(s) 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 5
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 30
+at the start, step 2: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 2: place 'meter changes' touched bar(s) 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 5
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+at the start, step 2: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 2: place 'grid entries' touched bar(s) 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 5
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 2: place 'bar map entries' touched bar(s) 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 5
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+at the start, step 2: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 2: place 'meter fields' touched bar(s) 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 5
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+at the start, step 2: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 2: place 'events' touched bar(s) 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 5
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+at the start, step 2: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 2: place 'bar range search' touched bar(s) 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 5
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+at the start, step 2: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 3: place 'note walk' touched bar(s) 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 6
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+at the start, step 3: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 3: place 'note facts' touched bar(s) 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 6
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 36
+at the start, step 3: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 3: place 'meter changes' touched bar(s) 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 6
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+at the start, step 3: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 3: place 'grid entries' touched bar(s) 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 6
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 3: place 'bar map entries' touched bar(s) 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 6
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+at the start, step 3: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 3: place 'meter fields' touched bar(s) 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 6
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 6
+at the start, step 3: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 3: place 'events' touched bar(s) 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 6
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+at the start, step 3: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, step 3: place 'bar range search' touched bar(s) 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 6
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 24
+at the start, step 3: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, the selection's record: place 'modal reading' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+at the start, the selection's record: place 'modal reading' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the end, step 0: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+at the end, step 0: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the end, step 0: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the end, step 0: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+at the end, step 0: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the end, step 0: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 79 vs 24
+at the end, step 0: place 'span cut' read or made 79 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'bar list' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the end, step 0: place 'bar list' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 0: place 'selection search' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 79 vs 24
+at the end, step 0: place 'selection search' read or made 79 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+at the end, step 1: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 24
+at the end, step 1: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+at the end, step 1: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+at the end, step 1: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 4
+at the end, step 1: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+at the end, step 1: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 79 vs 32
+at the end, step 1: place 'span cut' read or made 79 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 1: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 outside 17 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+at the end, step 1: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+at the end, step 2: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 30
+at the end, step 2: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+at the end, step 2: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+at the end, step 2: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+at the end, step 2: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+at the end, step 2: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 79 vs 40
+at the end, step 2: place 'span cut' read or made 79 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, step 2: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 outside 16 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+at the end, step 2: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, the selection's record: place 'modal reading' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+at the end, the selection's record: place 'modal reading' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+a click on one note, step 0: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+a click on one note, step 0: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+a click on one note, step 0: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+a click on one note, step 0: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+a click on one note, step 0: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+a click on one note, step 0: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 49 vs 24
+a click on one note, step 0: place 'span cut' read or made 49 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'bar list' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+a click on one note, step 0: place 'bar list' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 0: place 'selection search' touched bar(s) 1 2 3 4 5 6 7 8 9 10 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 49 vs 24
+a click on one note, step 0: place 'selection search' read or made 49 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 15 16 17 18 19 20 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+a click on one note, step 1: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 15 16 17 18 19 20 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 30
+a click on one note, step 1: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 15 16 17 18 19 20 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+a click on one note, step 1: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 15 16 17 18 19 20 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 15 16 17 18 19 20 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+a click on one note, step 1: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 15 16 17 18 19 20 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+a click on one note, step 1: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 15 16 17 18 19 20 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+a click on one note, step 1: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 54 vs 40
+a click on one note, step 1: place 'span cut' read or made 54 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 1: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 8 9 15 16 17 18 19 20 outside 10 to 14
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+a click on one note, step 1: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 16 17 18 19 20 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 28
+a click on one note, step 2: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 16 17 18 19 20 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 42
+a click on one note, step 2: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 16 17 18 19 20 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 7
+a click on one note, step 2: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 16 17 18 19 20 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 16 17 18 19 20 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 7
+a click on one note, step 2: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 16 17 18 19 20 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 7
+a click on one note, step 2: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 16 17 18 19 20 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 28
+a click on one note, step 2: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 58 vs 56
+a click on one note, step 2: place 'span cut' read or made 58 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 2: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 8 16 17 18 19 20 outside 9 to 15
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 28
+a click on one note, step 2: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 17 18 19 20 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 36
+a click on one note, step 3: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 17 18 19 20 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 54
+a click on one note, step 3: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 17 18 19 20 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 9
+a click on one note, step 3: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 17 18 19 20 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 17 18 19 20 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 9
+a click on one note, step 3: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 17 18 19 20 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 9
+a click on one note, step 3: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'events' touched bar(s) 1 2 3 4 5 6 7 17 18 19 20 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 36
+a click on one note, step 3: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, step 3: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 17 18 19 20 outside 8 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 36
+a click on one note, step 3: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, the selection's record: place 'modal reading' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+a click on one note, the selection's record: place 'modal reading' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+over the change of meter, step 0: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+over the change of meter, step 0: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+over the change of meter, step 0: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+over the change of meter, step 0: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 3
+over the change of meter, step 0: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+over the change of meter, step 0: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 61 vs 24
+over the change of meter, step 0: place 'span cut' read or made 61 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'bar list' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+over the change of meter, step 0: place 'bar list' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 0: place 'selection search' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 61 vs 24
+over the change of meter, step 0: place 'selection search' read or made 61 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 18 19 20 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+over the change of meter, step 1: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 18 19 20 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 30
+over the change of meter, step 1: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 18 19 20 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+over the change of meter, step 1: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 18 19 20 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 18 19 20 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+over the change of meter, step 1: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 18 19 20 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 5
+over the change of meter, step 1: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 18 19 20 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+over the change of meter, step 1: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 64 vs 40
+over the change of meter, step 1: place 'span cut' read or made 64 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 1: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 18 19 20 outside 13 to 17
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+over the change of meter, step 1: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 19 20 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 28
+over the change of meter, step 2: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'note facts' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 19 20 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 42
+over the change of meter, step 2: place 'note facts' read or made 113 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'meter changes' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 19 20 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 7
+over the change of meter, step 2: place 'meter changes' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'grid entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 19 20 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'bar map entries' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 19 20 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 7
+over the change of meter, step 2: place 'bar map entries' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'meter fields' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 19 20 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 20 vs 7
+over the change of meter, step 2: place 'meter fields' read or made 20 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'events' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 19 20 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 28
+over the change of meter, step 2: place 'events' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'span cut' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 68 vs 56
+over the change of meter, step 2: place 'span cut' read or made 68 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, step 2: place 'bar range search' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 19 20 outside 12 to 18
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 28
+over the change of meter, step 2: place 'bar range search' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, the selection's record: place 'modal reading' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 113 vs 18
+over the change of meter, the selection's record: place 'modal reading' read or made 113 entries in one pass
+
+[  FAILED  ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly (2797 ms)
+[ RUN      ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+build: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 13 14 15 16 17 18 19 20 outside 10 to 12
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+build: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+extend later: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+extend later: place 'note walk' read or made 78 entries in one pass
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(147): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+extend earlier: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 14 15 16 17 18 19 20 outside 9 to 13
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(150): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 20
+extend earlier: place 'note walk' read or made 78 entries in one pass
+
+[  FAILED  ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly (14 ms)
+[ RUN      ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(286): error: Expected equality of these values:
+  f.barsOf(recorder.record().at(ReadPlace::NoteWalk).ticks)
+    Which is: { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 }
+  std::set<int>{ 10 }
+    Which is: { 10 }
+
+C:\s\MS\src\composing\tests\joint_passage_guard_tests.cpp(287): error: Expected equality of these values:
+  f.barsOf(recorder.record().at(ReadPlace::TiedChain).ticks)
+    Which is: {}
+  (std::set<int>{ 8, 9 })
+    Which is: { 8, 9 }
+
+[  FAILED  ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies (14 ms)
+[ RUN      ] JointPassageGuardTests.NothingOfTheWholeScoreIsKeptBetweenRequests
+[       OK ] JointPassageGuardTests.NothingOfTheWholeScoreIsKeptBetweenRequests (975 ms)
+[ RUN      ] JointPassageGuardTests.AWholeScoreRequestReadsEveryBar
+[       OK ] JointPassageGuardTests.AWholeScoreRequestReadsEveryBar (893 ms)
+[----------] 7 tests from JointPassageGuardTests (4937 ms total)
+
+[----------] 1 test from JointPassageRecordTests
+[ RUN      ] JointPassageRecordTests.ARangesRecordHearsTheNotesSoundingIn
+C:\s\MS\src\composing\tests\joint_passage_record_tests.cpp(82): error: Expected equality of these values:
+  record
+    Which is: { -5.9255044348903025, -6.4193483500688222, -3.4601866957772396, -4.2919696376305252, -8.7866498093857821, -8.7866498093857821, -6.4539336496289437, -4.6488719426515743, -8.9548837397382144, -8.9548837397382144, -8.7866498093857821, -8.7866498093857821, -6.4336755560122167, -8.9548837397382144, -6.6998738531190192, -8.9548837397382144, -6.1409099797503588, -6.6207007044693729, -6.6207007044693729, -6.57818718556197, -6.0732522942862044, -6.558602464943446, -6.0773658978901182, -6.5723817412828307, -4.5548227522718872, -4.5548227522718872, -8.9548837397382144, -6.6015240709121894, -8.9548837397382144, -6.2834882069643196, -3.6409367049317951, -5.9907271692045372, ... }
+  withHeld
+    Which is: { -5.9255044348903025, -6.4193483500688222, -3.4601866957772396, -4.2919696376305252, -7.2540158000502588, -8.7866498093857821, -5.4822725976751761, -4.6488719426515743, -8.9548837397382144, -7.5744173167267954, -8.7866498093857821, -8.7866498093857821, -6.4336755560122167, -8.9548837397382144, -6.6998738531190192, -8.9548837397382144, -6.1409099797503588, -6.6207007044693729, -6.6207007044693729, -6.57818718556197, -6.0732522942862044, -6.558602464943446, -6.0773658978901182, -6.5723817412828307, -4.5548227522718872, -4.5548227522718872, -7.5744173167267954, -6.6015240709121894, -7.9832226877844468, -6.2834882069643196, -2.0246862660248639, -5.9907271692045372, ... }
+
+[  FAILED  ] JointPassageRecordTests.ARangesRecordHearsTheNotesSoundingIn (53 ms)
+[----------] 1 test from JointPassageRecordTests (53 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 2 test suites ran. (4991 ms total)
+[  PASSED  ] 3 tests.
+[  FAILED  ] 5 tests, listed below:
+[  FAILED  ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly
+[  FAILED  ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly
+[  FAILED  ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly
+[  FAILED  ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies
+[  FAILED  ] JointPassageRecordTests.ARangesRecordHearsTheNotesSoundingIn
+
+ 5 FAILED TESTS

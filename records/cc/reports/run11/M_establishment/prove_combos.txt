@@ -1,0 +1,7 @@
+ok   bwv80.8: 162 fresh growths = reused
+ok   bwv266: 162 fresh growths = reused
+ok   corelli__op03n09b: 162 fresh growths = reused
+ok   corelli__op04n05a: 162 fresh growths = reused
+     sounding-set clicks that needed the limits' own runs: 0; growths by ending: {('bar1', 8, 'settled'): 72, ('bar1', 16, 'settled'): 72, ('bar1', 32, 'settled'): 72, ('bar2', 8, 'settled'): 72, ('bar2', 16, 'settled'): 72, ('bar2', 32, 'settled'): 72, ('snd1', 8, 'settled'): 72, ('snd1', 16, 'settled'): 72, ('snd1', 32, 'settled'): 72}
+ok   648 growths compared with the replay
+OVERALL: PASS

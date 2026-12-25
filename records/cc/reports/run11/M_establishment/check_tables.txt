@@ -1,0 +1,2 @@
+1608 figures compared (each with its interval), 0 differ
+OVERALL: PASS

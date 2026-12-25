@@ -1,0 +1,27 @@
+corelli__op04n10a 1 reuse True exit 0 5.1 s
+corelli__op04n10a 1 reuse False exit 0 5.4 s
+  same (0, 1, 'bars')
+  same (0, 2, 'bars')
+  same (0, 1, 'soundingSetChanges')
+  same (1, 1, 'bars')
+  same (1, 2, 'bars')
+  same (1, 1, 'soundingSetChanges')
+  lines compared 6 6 equal True
+corelli__op04n10a 2 reuse True exit 0 5.2 s
+corelli__op04n10a 2 reuse False exit 0 5.4 s
+  same (0, 1, 'bars')
+  same (0, 2, 'bars')
+  same (0, 1, 'soundingSetChanges')
+  same (1, 1, 'bars')
+  same (1, 2, 'bars')
+  same (1, 1, 'soundingSetChanges')
+  lines compared 6 6 equal True
+beethoven__n12op127_03 2 reuse True exit 0 24.2 s
+beethoven__n12op127_03 2 reuse False exit 0 30.3 s
+  same (0, 1, 'bars')
+  same (0, 2, 'bars')
+  same (0, 1, 'soundingSetChanges')
+  same (1, 1, 'bars')
+  same (1, 2, 'bars')
+  same (1, 1, 'soundingSetChanges')
+  lines compared 6 6 equal True

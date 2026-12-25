@@ -1,0 +1,135 @@
+test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) ... 
+  test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) (a='Ger6', b='Ger65') ... FAIL
+  test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) (a='Ger', b='Ger6/5') ... FAIL
+  test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) (a='Fr6', b='Fr43') ... FAIL
+  test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) (a='Fr', b='Fr4/3') ... FAIL
+test_the_joint_writers_spellings (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_the_joint_writers_spellings) ... FAIL
+test_another_kind_figure_or_target_is_partial (test_compare_rn_augmented_sixth.WhatStays.test_another_kind_figure_or_target_is_partial) ... ok
+test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) ... 
+  test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='I') ... ERROR
+  test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='I6') ... ERROR
+  test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='iv') ... ERROR
+  test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='Italian') ... ERROR
+  test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='') ... ERROR
+  test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='bII6') ... ERROR
+test_split_rn_still_gives_none (test_compare_rn_augmented_sixth.WhatStays.test_split_rn_still_gives_none) ... ok
+test_the_root_test_comes_first (test_compare_rn_augmented_sixth.WhatStays.test_the_root_test_comes_first) ... ok
+
+======================================================================
+ERROR: test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='I')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 68, in test_other_labels_are_not_augmented_sixths
+    self.assertIsNone(crn._augmented_sixth(rn))
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compare_rn' has no attribute '_augmented_sixth'
+
+======================================================================
+ERROR: test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='I6')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 68, in test_other_labels_are_not_augmented_sixths
+    self.assertIsNone(crn._augmented_sixth(rn))
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compare_rn' has no attribute '_augmented_sixth'
+
+======================================================================
+ERROR: test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='iv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 68, in test_other_labels_are_not_augmented_sixths
+    self.assertIsNone(crn._augmented_sixth(rn))
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compare_rn' has no attribute '_augmented_sixth'
+
+======================================================================
+ERROR: test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='Italian')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 68, in test_other_labels_are_not_augmented_sixths
+    self.assertIsNone(crn._augmented_sixth(rn))
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compare_rn' has no attribute '_augmented_sixth'
+
+======================================================================
+ERROR: test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 68, in test_other_labels_are_not_augmented_sixths
+    self.assertIsNone(crn._augmented_sixth(rn))
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compare_rn' has no attribute '_augmented_sixth'
+
+======================================================================
+ERROR: test_other_labels_are_not_augmented_sixths (test_compare_rn_augmented_sixth.WhatStays.test_other_labels_are_not_augmented_sixths) (rn='bII6')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 68, in test_other_labels_are_not_augmented_sixths
+    self.assertIsNone(crn._augmented_sixth(rn))
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'compare_rn' has no attribute '_augmented_sixth'
+
+======================================================================
+FAIL: test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) (a='Ger6', b='Ger65')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 42, in test_one_spelling_per_kind
+    self.assertEqual(_category(a, b), "exact")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial' != 'exact'
+- partial
++ exact
+
+
+======================================================================
+FAIL: test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) (a='Ger', b='Ger6/5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 42, in test_one_spelling_per_kind
+    self.assertEqual(_category(a, b), "exact")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial' != 'exact'
+- partial
++ exact
+
+
+======================================================================
+FAIL: test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) (a='Fr6', b='Fr43')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 42, in test_one_spelling_per_kind
+    self.assertEqual(_category(a, b), "exact")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial' != 'exact'
+- partial
++ exact
+
+
+======================================================================
+FAIL: test_one_spelling_per_kind (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_one_spelling_per_kind) (a='Fr', b='Fr4/3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 42, in test_one_spelling_per_kind
+    self.assertEqual(_category(a, b), "exact")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial' != 'exact'
+- partial
++ exact
+
+
+======================================================================
+FAIL: test_the_joint_writers_spellings (test_compare_rn_augmented_sixth.TheItalianSixthIsCompared.test_the_joint_writers_spellings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w11\G\tools\tests\test_compare_rn_augmented_sixth.py", line 35, in test_the_joint_writers_spellings
+    self.assertEqual(_category("It", "It6"), "exact")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial' != 'exact'
+- partial
++ exact
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+FAILED (failures=5, errors=6)

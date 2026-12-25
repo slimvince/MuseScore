@@ -1,0 +1,143 @@
+clicks Counter({'ii': 4684, 'i': 2528, 'iii': 184})
+pkl/raw reading mismatches 0
+ending ('i', 'bar1', 'B', 'whole', True) 1
+ending ('i', 'bar2', 'A', 'whole', True) 10
+ending ('i', 'bar2', 'B', 'whole', False) 11
+ending ('i', 'bar2', 'B', 'whole', True) 237
+ending ('ii', 'bar1', 'A', 'cut', False) 21
+ending ('ii', 'bar1', 'A', 'whole', False) 11
+ending ('ii', 'bar1', 'A', 'whole', True) 7
+ending ('ii', 'bar1', 'B', 'cut', False) 26
+ending ('ii', 'bar1', 'B', 'whole', False) 22
+ending ('ii', 'bar1', 'B', 'whole', True) 8
+ending ('ii', 'bar2', 'A', 'cut', False) 33
+ending ('ii', 'bar2', 'A', 'whole', False) 21
+ending ('ii', 'bar2', 'A', 'whole', True) 20
+ending ('ii', 'bar2', 'B', 'cut', False) 45
+ending ('ii', 'bar2', 'B', 'whole', False) 47
+ending ('ii', 'bar2', 'B', 'whole', True) 44
+ending ('ii', 'snd1', 'A', 'cut', False) 5
+ending ('ii', 'snd1', 'A', 'whole', False) 4
+ending ('ii', 'snd1', 'B', 'cut', False) 10
+ending ('ii', 'snd1', 'B', 'whole', False) 6
+ending ('ii', 'snd1', 'B', 'whole', True) 3
+ending ('iii', 'bar1', 'A', 'cut', False) 4
+ending ('iii', 'bar1', 'B', 'cut', False) 6
+ending ('iii', 'bar2', 'A', 'cut', False) 8
+ending ('iii', 'bar2', 'B', 'cut', False) 11
+ending ('iii', 'snd1', 'A', 'undet', False) 1
+ending ('iii', 'snd1', 'B', 'cut', False) 1
+ending ('iii', 'snd1', 'B', 'undet', False) 1
+(i) baseline root                                                         85.86 [84.48, 87.24]
+(i) B,bar1 less baseline root                                              0.07 [-0.05, 0.22]
+(i) A,bar2 less baseline root                                             -0.02 [-0.17, 0.12]
+(i) A,snd1 less baseline root                                             -0.24 [-1.14, 0.64]
+(i) B,snd1 less baseline root                                              0.24 [-0.45, 0.85]
+(i) B,bar2 less baseline root                                             -0.02 [-0.17, 0.12]
+(i) baseline root needed <1                                               97.34 [96.16, 98.34]
+(i) baseline root needed 1                                                77.78 [67.48, 85.97]
+(i) baseline root needed 2+                                               80.05 [78.08, 82.02]
+(i) both ways: baseline LESS whole-score root (n=2528)                     0.02 [-0.12, 0.17]
+(i) baseline numeral                                                      72.73 [70.55, 74.76]
+(i) B,bar1 less baseline numeral                                          -0.58 [-1.15, -0.07]
+(i) A,bar2 less baseline numeral                                          -0.60 [-1.19, -0.07]
+(i) A,snd1 less baseline numeral                                          -2.15 [-3.92, -0.38]
+(i) B,snd1 less baseline numeral                                           0.40 [-0.84, 1.57]
+(i) B,bar2 less baseline numeral                                          -0.58 [-1.16, -0.05]
+(i) baseline numeral needed <1                                            84.50 [81.39, 87.40]
+(i) baseline numeral needed 1                                             69.05 [56.91, 79.36]
+(i) baseline numeral needed 2+                                            66.43 [63.83, 69.06]
+(i) both ways: baseline LESS whole-score numeral (n=2528)                  0.58 [0.05, 1.16]
+(i) baseline key                                                          83.92 [81.83, 85.86]
+(i) B,bar1 less baseline key                                              -0.24 [-0.67, 0.15]
+(i) A,bar2 less baseline key                                              -0.14 [-0.62, 0.29]
+(i) A,snd1 less baseline key                                              -6.50 [-8.08, -4.88]
+(i) B,snd1 less baseline key                                              -2.55 [-3.64, -1.48]
+(i) B,bar2 less baseline key                                              -0.05 [-0.55, 0.44]
+(i) baseline key needed <1                                                84.29 [80.98, 87.31]
+(i) baseline key needed 1                                                 87.57 [77.96, 95.14]
+(i) baseline key needed 2+                                                83.44 [80.87, 85.85]
+(i) both ways: baseline LESS whole-score key (n=2528)                      0.05 [-0.44, 0.55]
+(ii) baseline root                                                        64.47 [62.58, 66.33]
+(ii) B,bar1 less baseline root                                            -0.29 [-0.57, -0.02]
+(ii) A,bar2 less baseline root                                            -0.21 [-0.52, 0.10]
+(ii) A,snd1 less baseline root                                             0.91 [-0.22, 2.02]
+(ii) B,snd1 less baseline root                                             0.39 [-0.29, 1.12]
+(ii) B,bar2 less baseline root                                            -0.27 [-0.61, 0.05]
+(ii) baseline root needed <1                                              85.61 [82.34, 88.65]
+(ii) baseline root needed 1                                               65.81 [51.55, 80.37]
+(ii) baseline root needed 2+                                              59.76 [57.71, 61.79]
+(ii) both ways: baseline LESS whole-score root (n=4268)                    0.17 [-0.15, 0.51]
+(ii) baseline numeral                                                     23.43 [21.38, 25.48]
+(ii) B,bar1 less baseline numeral                                         -0.12 [-0.72, 0.52]
+(ii) A,bar2 less baseline numeral                                         -0.03 [-0.68, 0.72]
+(ii) A,snd1 less baseline numeral                                         -2.73 [-4.06, -1.41]
+(ii) B,snd1 less baseline numeral                                         -0.57 [-1.51, 0.45]
+(ii) B,bar2 less baseline numeral                                         -0.15 [-0.92, 0.64]
+(ii) baseline numeral needed <1                                           38.00 [32.73, 43.18]
+(ii) baseline numeral needed 1                                            26.69 [13.17, 41.82]
+(ii) baseline numeral needed 2+                                           20.12 [18.16, 22.16]
+(ii) both ways: baseline LESS whole-score numeral (n=4268)                 0.29 [-0.56, 1.09]
+(ii) baseline key                                                         64.68 [62.32, 67.03]
+(ii) B,bar1 less baseline key                                              0.82 [0.06, 1.71]
+(ii) A,bar2 less baseline key                                              0.57 [-0.10, 1.23]
+(ii) A,snd1 less baseline key                                             -7.93 [-9.52, -6.46]
+(ii) B,snd1 less baseline key                                             -2.12 [-3.18, -0.96]
+(ii) B,bar2 less baseline key                                              0.80 [-0.00, 1.73]
+(ii) baseline key needed <1                                               62.20 [57.39, 67.07]
+(ii) baseline key needed 1                                                69.10 [50.55, 87.32]
+(ii) baseline key needed 2+                                               65.11 [62.70, 67.48]
+(ii) both ways: baseline LESS whole-score key (n=4268)                    -0.66 [-1.64, 0.19]
+i bar1 needed <1 27.22 1..2 3.64 2+ 69.15 median 2.75 p90 3.0 max 9.0 values of 1..2: [(1.75, 45), (1.25, 38), (1.0, 8), (1.33, 1)]
+i snd1 needed <1 87.22 1..2 11.87 2+ 0.91 median 0.5 p90 1.0 max 3.167 values of 1..2: [(1.0, 119), (1.25, 47), (1.12, 33), (1.5, 28)]
+i step0 empty 667 2528 26.38 no answer 0
+ii bar1 needed <1 13.46 1..2 0.96 2+ 85.57 median 3.0 p90 4.833 max 9.875 values of 1..2: [(1.0, 19), (1.75, 6), (1.94, 3), (1.67, 3)]
+ii snd1 needed <1 75.2 1..2 20.59 2+ 4.21 median 0.5 p90 1.417 max 6.5 values of 1..2: [(1.0, 297), (1.5, 99), (1.17, 92), (1.33, 87)]
+ii step0 empty 2180 4684 46.54 no answer 12
+iii bar1 needed <1 19.23 1..2 0.0 2+ 80.77 median 3.0 p90 3.0 max 7.0 values of 1..2: []
+iii snd1 needed <1 86.89 1..2 10.93 2+ 2.19 median 0.375 p90 1.0 max 3.0 values of 1..2: [(1.0, 7), (1.17, 2), (1.5, 2), (1.25, 2)]
+iii step0 empty 71 184 38.59 no answer 2
+i bar1 root steps 3795
+(i) bar1 root right to wrong                                               4.72 [4.05, 5.42]
+(i) bar1 root wrong to right                                               6.64 [5.88, 7.41]
+(i) bar1 root lost at the end                                              6.61 [5.62, 7.67]
+i bar1 key steps 3795
+(i) bar1 key right to wrong                                                1.77 [1.31, 2.22]
+(i) bar1 key wrong to right                                               23.11 [22.06, 24.13]
+(i) bar1 key lost at the end                                               2.41 [1.78, 3.09]
+ii bar1 root steps 7324
+(ii) bar1 root right to wrong                                              6.95 [6.37, 7.56]
+(ii) bar1 root wrong to right                                              6.44 [5.84, 7.05]
+(ii) bar1 root lost at the end                                             9.74 [8.83, 10.69]
+ii bar1 key steps 7324
+(ii) bar1 key right to wrong                                               2.64 [2.25, 3.01]
+(ii) bar1 key wrong to right                                              14.57 [13.73, 15.40]
+(ii) bar1 key lost at the end                                              3.36 [2.80, 3.90]
+i snd1 root steps 4900
+(i) snd1 root right to wrong                                               7.90 [7.17, 8.65]
+(i) snd1 root wrong to right                                              10.47 [9.68, 11.27]
+(i) snd1 root lost at the end                                              8.35 [7.20, 9.57]
+i snd1 key steps 4900
+(i) snd1 key right to wrong                                                5.59 [4.95, 6.25]
+(i) snd1 key wrong to right                                               21.02 [20.15, 21.90]
+(i) snd1 key lost at the end                                               4.15 [3.36, 4.98]
+ii snd1 root steps 13635
+(ii) snd1 root right to wrong                                             11.81 [11.25, 12.34]
+(ii) snd1 root wrong to right                                             13.13 [12.57, 13.71]
+(ii) snd1 root lost at the end                                            17.02 [15.87, 18.19]
+ii snd1 key steps 13635
+(ii) snd1 key right to wrong                                               7.19 [6.71, 7.66]
+(ii) snd1 key wrong to right                                              14.86 [14.25, 15.46]
+(ii) snd1 key lost at the end                                              8.83 [8.01, 9.67]
+(i) equal music <= 1: root (n=1861)                                        3.12 [0.97, 5.20]
+(i) equal music <= 3: root (n=2489)                                        0.68 [-0.48, 1.81]
+(i) equal music <= 7: root (n=2528)                                        0.47 [-0.55, 1.54]
+(i) equal music <= 1: key (n=1861)                                        33.37 [30.76, 35.98]
+(i) equal music <= 3: key (n=2489)                                        -4.54 [-6.13, -2.90]
+(i) equal music <= 7: key (n=2528)                                        -6.88 [-8.35, -5.38]
+(ii) equal music <= 1: root (n=2505)                                      -0.80 [-2.95, 1.31]
+(ii) equal music <= 3: root (n=4627)                                       0.28 [-0.69, 1.24]
+(ii) equal music <= 7: root (n=4668)                                       0.19 [-0.79, 1.12]
+(ii) equal music <= 1: key (n=2505)                                       19.96 [17.86, 22.09]
+(ii) equal music <= 3: key (n=4627)                                       -6.96 [-8.12, -5.80]
+(ii) equal music <= 7: key (n=4668)                                       -7.99 [-9.16, -6.84]

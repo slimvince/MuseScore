@@ -1,0 +1,43 @@
+piece | bar selections | tick ranges | spans | differing spans | with differing facts | differing readings | length differences
+bwv164.6 | 10 | 6 | 202 | 0 | 0 | 0 | 0
+bwv166.6 | 9 | 5 | 157 | 0 | 0 | 0 | 0
+bwv244.10 | 12 | 7 | 263 | 0 | 0 | 0 | 0
+bwv244.37 | 12 | 11 | 349 | 0 | 0 | 0 | 0
+bwv244.40 | 0 | 6 | 129 | 0 | 0 | 0 | 0
+bwv245.37 | 17 | 5 | 425 | 0 | 0 | 0 | 0
+bwv256 | 10 | 8 | 222 | 0 | 0 | 0 | 0
+bwv263 | 12 | 4 | 228 | 0 | 0 | 0 | 0
+bwv316 | 10 | 5 | 182 | 0 | 0 | 0 | 0
+bwv336 | 8 | 5 | 155 | 0 | 0 | 0 | 0
+bwv382 | 12 | 12 | 357 | 0 | 0 | 0 | 0
+bwv383 | 27 | 6 | 1031 | 0 | 0 | 0 | 0
+bwv39.7 | 13 | 10 | 346 | 0 | 0 | 0 | 0
+bwv40.3 | 11 | 4 | 211 | 0 | 0 | 0 | 0
+bwv40.8 | 20 | 4 | 571 | 0 | 0 | 0 | 0
+bwv412 | 15 | 6 | 410 | 0 | 0 | 0 | 0
+bwv46.6 | 18 | 6 | 534 | 0 | 0 | 0 | 0
+bwv7.7 | 0 | 5 | 98 | 0 | 0 | 0 | 0
+bwv80.8 | 12 | 8 | 291 | 0 | 0 | 0 | 0
+bwv84.5 | 9 | 8 | 195 | 0 | 0 | 0 | 0
+beethoven__n08op59-2_01 | 25 | 6 | 1550 | 0 | 0 | 0 | 0
+cpe_bach__wq55n05b | 0 | 5 | 158 | 0 | 0 | 0 | 0
+grieg__op71n06 | 0 | 9 | 292 | 0 | 0 | 0 | 0
+mozart__K310-1 | 0 | 11 | 550 | 0 | 0 | 0 | 0
+corelli__op03n06a | 0 | 7 | 271 | 0 | 0 | 0 | 0
+bach_suites__BWV809_06_Menuett_II | 25 | 6 | 1199 | 0 | 0 | 0 | 0
+corelli__op04n02d | 0 | 8 | 400 | 0 | 0 | 0 | 0
+mozart__K310-3 | 0 | 6 | 300 | 0 | 0 | 0 | 0
+chopin__BI145-2op50-2 | 25 | 8 | 1650 | 0 | 0 | 0 | 0
+bach_suites__BWV806_04_Courante_II | 25 | 3 | 769 | 0 | 0 | 0 | 0
+beethoven__n07op59-1_04 | 25 | 0 | 1250 | 0 | 0 | 0 | 0
+cpe_bach__wq55n02a | 25 | 0 | 1250 | 0 | 0 | 0 | 0
+grieg__op71n04 | 25 | 0 | 1250 | 0 | 0 | 0 | 0
+mozart__K284-2 | 25 | 0 | 1250 | 0 | 0 | 0 | 0
+corelli__op03n05d | 25 | 0 | 927 | 0 | 0 | 0 | 0
+bach_suites__BWV809_02_Allemande | 25 | 0 | 704 | 0 | 0 | 0 | 0
+corelli__op04n03c | 21 | 0 | 407 | 0 | 0 | 0 | 0
+mozart__K309-1 | 25 | 0 | 1250 | 0 | 0 | 0 | 0
+bach_suites__BWV806_02_Allemande | 25 | 0 | 969 | 0 | 0 | 0 | 0
+{'selections': 758, 'spans': 22752, 'spansWithHeldNotes': 236, 'differingSpans': 0, 'differingFacts': 0, 'decodedPairs': 0, 'differingReadings': 0, 'barSelections': 558}
+fields, by number of spans: {}
+whole-score runs (wall s): [["facts", "bwv164.6", 3.32], ["facts", "bwv166.6", 3.33], ["facts", "bwv244.10", 3.24], ["facts", "bwv244.37", 3.37], ["facts", "bwv244.40", 3.33], ["facts", "bwv245.37", 3.42], ["facts", "bwv256", 3.39], ["facts", "bwv263", 3.4], ["facts", "bwv316", 3.4], ["facts", "bwv336", 3.22], ["facts", "bwv382", 3.24], ["facts", "bwv383", 3.31], ["facts", "bwv39.7", 3.24], ["facts", "bwv40.3", 3.23], ["facts", "bwv40.8", 3.25], ["facts", "bwv412", 3.38], ["facts", "bwv46.6", 3.27], ["facts", "bwv7.7", 3.17], ["facts", "bwv80.8", 3.33], ["facts", "bwv84.5", 3.33], ["facts", "beethoven__n08op59-2_01", 3.53], ["facts", "cpe_bach__wq55n05b", 3.32], ["facts", "grieg__op71n06", 3.47], ["facts", "mozart__K310-1", 3.45], ["facts", "corelli__op03n06a", 3.24], ["facts", "bach_suites__BWV809_06_Menuett_II", 3.33], ["facts", "corelli__op04n02d", 3.21], ["facts", "mozart__K310-3", 3.52], ["facts", "chopin__BI145-2op50-2", 3.37], ["facts", "bach_suites__BWV806_04_Courante_II", 3.32], ["facts", "beethoven__n07op59-1_04", 3.55], ["facts", "cpe_bach__wq55n02a", 3.29], ["facts", "grieg__op71n04", 3.27], ["facts", "mozart__K284-2", 3.27], ["facts", "corelli__op03n05d", 3.23], ["facts", "bach_suites__BWV809_02_Allemande", 3.22], ["facts", "corelli__op04n03c", 3.66], ["facts", "mozart__K309-1", 3.74], ["facts", "bach_suites__BWV806_02_Allemande", 3.65], ["parity", "bwv164.6", 4.04], ["parity", "bwv166.6", 4.02], ["parity", "bwv244.10", 4.01], ["parity", "bwv244.37", 4.96], ["parity", "bwv244.40", 4.74], ["parity", "bwv245.37", 4.9], ["parity", "bwv256", 3.56], ["parity", "bwv263", 3.47], ["parity", "bwv316", 3.46], ["parity", "bwv336", 3.31], ["parity", "bwv382", 3.42], ["parity", "bwv383", 3.98], ["parity", "bwv39.7", 3.34], ["parity", "bwv40.3", 3.3], ["parity", "bwv40.8", 3.42], ["parity", "bwv412", 3.32], ["parity", "bwv46.6", 3.39], ["parity", "bwv7.7", 3.05], ["parity", "bwv80.8", 3.32], ["parity", "bwv84.5", 3.29], ["parity", "beethoven__n08op59-2_01", 6.01], ["parity", "cpe_bach__wq55n05b", 2.95], ["parity", "grieg__op71n06", 3.03], ["parity", "mozart__K310-1", 5.65], ["parity", "corelli__op03n06a", 3.43], ["parity", "bach_suites__BWV809_06_Menuett_II", 3.67], ["parity", "corelli__op04n02d", 2.87], ["parity", "mozart__K310-3", 2.93], ["parity", "chopin__BI145-2op50-2", 4.37], ["parity", "bach_suites__BWV806_04_Courante_II", 3.72], ["parity", "beethoven__n07op59-1_04", 5.04], ["parity", "cpe_bach__wq55n02a", 5.21], ["parity", "grieg__op71n04", 5.01], ["parity", "mozart__K284-2", 5.09], ["parity", "corelli__op03n05d", 3.96], ["parity", "bach_suites__BWV809_02_Allemande", 4.1], ["parity", "corelli__op04n03c", 2.79], ["parity", "mozart__K309-1", 5.16], ["parity", "bach_suites__BWV806_02_Allemande", 5.05]]

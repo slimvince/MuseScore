@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act8\fix\one.py", line 4, in <module>
+    with tempfile.TemporaryDirectory() as d: t.check_reuse_past_a_first_bar_silence(Path(sys.argv[1]), Path(d))
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\s/MS/tools\test_batch_analyze_span_product.py", line 161, in check_reuse_past_a_first_bar_silence
+    raise AssertionError("first-bar silence: a selection got the analysis of the other")
+AssertionError: first-bar silence: a selection got the analysis of the other

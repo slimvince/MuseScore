@@ -1,0 +1,8 @@
+['mc', 'mn', 'quarterbeats', 'quarterbeats_all_endings', 'duration_qb', 'mc_onset', 'mn_onset', 'timesig', 'staff', 'voice', 'label', 'globalkey', 'localkey', 'pedal', 'chord', 'numeral', 'form', 'figbass', 'changes', 'relativeroot', 'cadence', 'phraseend', 'chord_type', 'globalkey_is_minor', 'localkey_is_minor', 'chord_tones', 'added_tones', 'root', 'bass_note']
+movements without quarterbeats 0
+{'clicks': 4672, 'root same': 4550, 'key same': 4559, 'mine Ra': 953189, 'M Ra': 973699, 'mine Rd': 526012, 'M Rd': 536682, 'mine Ka': 955383, 'M Ka': 976923, 'mine Kd': 523818, 'M Kd': 533458}
+root mine 64.44 M 64.47; key mine 64.59 M 64.68
+ungraded by mine 102 both graded, differ 20 movements 14
+[('bach_suites__BWV809_05_Menuett_I', 5), ('bach_suites__BWV807_07_Gigue', 3), ('chopin__BI18op68-2', 1), ('corelli__op03n10c', 1), ('corelli__op03n11b', 1), ('corelli__op04n05a', 1), ('mozart__K570-2', 1), ('schumann__n02', 1), ('schumann__n08', 1), ('grieg__op57n02', 1), ('grieg__op71n05', 1), ('cpe_bach__wq117n13', 1), ('cpe_bach__wq55n06a', 1), ('cpe_bach__wq56n04a', 1)]
+by corpus Counter({'bach_suites': 8, 'corelli': 3, 'cpe_bach': 3, 'schumann': 2, 'grieg': 2, 'chopin': 1, 'mozart': 1})
+('chopin__BI18op68-2', 4, [360, 0, 0, 360], (0, 360, 0, 360), [(40440, 0, (9, False))], [(40440, 0, 0, 'I6/4')], (40440, 40800))

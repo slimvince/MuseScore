@@ -1,0 +1,200 @@
+diff --git a/src/composing/analysis/joint/jointfactadapter.cpp b/src/composing/analysis/joint/jointfactadapter.cpp
+index 7e59f78faf..e46e686392 100644
+--- a/src/composing/analysis/joint/jointfactadapter.cpp
++++ b/src/composing/analysis/joint/jointfactadapter.cpp
+@@ -435,14 +435,16 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
+     }
+ 
+     // melodic approach/departure — computed WITHIN each part (gen_note_events computes ap/dp on the
+-    // per-part note list sorted by (onset, midi), BEFORE the global sort).
++    // per-part note list sorted by (onset, midi), BEFORE the global sort). Both sorts are STABLE, as
++    // Python's: notes of one part in unison compare equal and keep the order in which they were read, so
++    // the approach mark beside them (melodic takes the first of them) comes from the score, not the sort.
+     std::unordered_map<int, std::vector<size_t> > byPart;
+     for (size_t k = 0; k < notes.size(); ++k) {
+         byPart[notes[k].part].push_back(k);
+     }
+     for (auto& kv : byPart) {
+         std::vector<size_t>& idxs = kv.second;
+-        std::sort(idxs.begin(), idxs.end(), [&](size_t a, size_t b) {
++        std::stable_sort(idxs.begin(), idxs.end(), [&](size_t a, size_t b) {
+             return notes[a].onset != notes[b].onset ? notes[a].onset < notes[b].onset
+                                                     : notes[a].midi < notes[b].midi;
+         });
+@@ -458,7 +460,7 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
+     }
+ 
+     // final global order: (onset, part, midi) — gen_note_events.notes.sort.
+-    std::sort(notes.begin(), notes.end(), [](const NoteRec& a, const NoteRec& b) {
++    std::stable_sort(notes.begin(), notes.end(), [](const NoteRec& a, const NoteRec& b) {
+         if (a.onset != b.onset) {
+             return a.onset < b.onset;
+         }
+diff --git a/src/composing/tests/CMakeLists.txt b/src/composing/tests/CMakeLists.txt
+index f501dc1d65..7007e2f4d6 100644
+--- a/src/composing/tests/CMakeLists.txt
++++ b/src/composing/tests/CMakeLists.txt
+@@ -71,6 +71,7 @@ set(MODULE_TEST_SRC
+     ${CMAKE_CURRENT_LIST_DIR}/joint_span_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/joint_spelling_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/joint_tables_tests.cpp
++    ${CMAKE_CURRENT_LIST_DIR}/joint_unison_order_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/jointkeydecision_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/keymodeanalyzer_tests.cpp
+     ${CMAKE_CURRENT_LIST_DIR}/keymode_branch_tests.cpp
+diff --git a/src/composing/tests/joint_unison_order_tests.cpp b/src/composing/tests/joint_unison_order_tests.cpp
+new file mode 100644
+index 0000000000..f989240257
+--- /dev/null
++++ b/src/composing/tests/joint_unison_order_tests.cpp
+@@ -0,0 +1,150 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-only
++ * MuseScore-Studio-CLA-applies
++ *
++ * MuseScore Studio
++ * Music Composition & Notation
++ *
++ * Copyright (C) 2026 MuseScore Limited
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 3 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++
++// Joint estimator — the UNISON ORDER of the fact adapter (fix plan run 11, piece U). Two notes of one part
++// with the same onset and pitch (two voices in unison) are equal to both sorts of buildAdapterFacts. They
++// must keep the order in which the note model read them (staff, voice, note), as in the Python reference,
++// whose list sort is stable: the approach mark of the next note reads the length of the FIRST of them.
++//
++// The score is generated: one staff, three voices, more than 32 notes (up to 32, MSVC's std::sort is an
++// insertion sort and keeps equals in order). Each 4/4 bar opens with a unison of a quarter and a half in
++// voices 1 and 2, over a lower note in voice 3; the voice of the quarter then steps up by two semitones on
++// beat 2. (The lower note, read last, is what makes the sort move notes: with voices 1 and 2 alone the input
++// is already in order, and MSVC's std::sort then leaves it as it is.)
++//   bar 1, 3, 5 ... — voice 1 has the quarter: the first-read note ends where the step begins  -> approach "step"
++//   bar 2, 4, 6 ... — voice 1 has the half: the first-read note is still sounding there         -> approach "none"
++
++#include <gtest/gtest.h>
++
++#include <chrono>
++#include <filesystem>
++#include <fstream>
++#include <memory>
++#include <string>
++#include <vector>
++
++#include "composing/analysis/joint/jointfactadapter.h"
++
++#include "engraving/dom/masterscore.h"
++#include "engraving/tests/utils/scorerw.h"
++
++namespace joint = mu::composing::analysis::joint;
++using mu::engraving::MasterScore;
++using mu::engraving::ScoreRW;
++
++namespace {
++constexpr int kQuarter = 480;
++constexpr int kBars = 40;            // 4 notes a bar
++
++// the adapter's melodic codes (jointfactadapter.cpp: none / step / leap)
++constexpr int kMelodicNone = 0;
++constexpr int kMelodicStep = 1;
++
++bool quarterReadFirst(int bar) { return bar % 2 == 0; }
++
++std::string chordXml(const char* duration, int pitch, int tpc)
++{
++    return std::string("<Chord><durationType>") + duration + "</durationType><Note><pitch>" + std::to_string(pitch)
++           + "</pitch><tpc>" + std::to_string(tpc) + "</tpc></Note></Chord>\n";
++}
++
++std::string scoreXml()
++{
++    // C5 (tpc 14) in voices 1 and 2, then D5 (tpc 16); C4 below, in voice 3
++    const std::string rest = "<Rest><durationType>half</durationType></Rest>\n";
++    const std::string moving = chordXml("quarter", 72, 14) + chordXml("quarter", 74, 16) + rest;
++    const std::string held = chordXml("half", 72, 14) + rest;
++    const std::string lower = chordXml("half", 60, 14) + rest;
++
++    std::string s = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<museScore version=\"3.01\">\n<Score>\n"
++                    "<Division>480</Division>\n"
++                    "<Part><Staff id=\"1\"><StaffType group=\"pitched\"><name>stdNormal</name></StaffType></Staff>"
++                    "<trackName>Part</trackName><Instrument><trackName>Part</trackName><Channel/></Instrument></Part>\n"
++                    "<Staff id=\"1\">\n";
++    for (int bar = 0; bar < kBars; ++bar) {
++        s += "<Measure>\n<voice>\n";
++        if (bar == 0) {
++            s += "<TimeSig><sigN>4</sigN><sigD>4</sigD></TimeSig>\n";
++        }
++        s += quarterReadFirst(bar) ? moving : held;
++        s += "</voice>\n<voice>\n";
++        s += quarterReadFirst(bar) ? held : moving;
++        s += "</voice>\n<voice>\n";
++        s += lower;
++        s += "</voice>\n</Measure>\n";
++    }
++    s += "</Staff>\n</Score>\n</museScore>\n";
++    return s;
++}
++
++// The generated score, read through a file in the system's temporary folder that is removed again.
++std::unique_ptr<MasterScore> readGeneratedScore()
++{
++    const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
++    const std::filesystem::path path = std::filesystem::temp_directory_path()
++                                       / ("ms_joint_unison_order_" + std::to_string(stamp) + ".mscx");
++    {
++        std::ofstream out(path, std::ios::binary | std::ios::trunc);
++        out << scoreXml();
++    }
++    std::unique_ptr<MasterScore> score(
++        ScoreRW::readScore(muse::String::fromStdString(path.generic_string()), /*isAbsolutePath=*/ true));
++    std::error_code ec;
++    std::filesystem::remove(path, ec);
++    return score;
++}
++} // namespace
++
++TEST(JointUnisonOrderTests, UnisonsOfOnePartKeepTheReadingOrderAndGiveItsApproachMark)
++{
++    const std::unique_ptr<MasterScore> score = readGeneratedScore();
++    ASSERT_TRUE(score) << "failed to read the generated score";
++    const joint::AdapterFacts fx = joint::buildAdapterFacts(score.get(), "unison_order");
++    ASSERT_TRUE(fx.ok) << fx.error;
++    const std::vector<joint::NoteRec>& notes = fx.piece.notes;
++    ASSERT_EQ(notes.size(), static_cast<size_t>(4 * kBars));
++    ASSERT_GT(notes.size(), 32u);
++
++    for (int bar = 0; bar < kBars; ++bar) {
++        const std::string ctx = "bar " + std::to_string(bar + 1);
++        const int barTick = bar * 4 * kQuarter;
++        const joint::NoteRec& first = notes[static_cast<size_t>(4 * bar + 1)];
++        const joint::NoteRec& second = notes[static_cast<size_t>(4 * bar + 2)];
++        const joint::NoteRec& step = notes[static_cast<size_t>(4 * bar + 3)];
++
++        // the fixture: a unison of one part on the downbeat, then the step on beat 2
++        ASSERT_EQ(first.onset, barTick) << ctx;
++        ASSERT_EQ(second.onset, barTick) << ctx;
++        ASSERT_EQ(first.midi, 72) << ctx;
++        ASSERT_EQ(second.midi, 72) << ctx;
++        ASSERT_EQ(first.part, second.part) << ctx;
++        ASSERT_EQ(step.onset, barTick + kQuarter) << ctx;
++        ASSERT_EQ(step.midi, 74) << ctx;
++
++        // the final order of the pair is the reading order (voice 1, then voice 2)
++        EXPECT_EQ(first.dur, quarterReadFirst(bar) ? kQuarter : 2 * kQuarter) << ctx;
++        EXPECT_EQ(second.dur, quarterReadFirst(bar) ? 2 * kQuarter : kQuarter) << ctx;
++
++        // and the approach mark is the one the first-read note gives
++        EXPECT_EQ(step.ap, quarterReadFirst(bar) ? kMelodicStep : kMelodicNone) << ctx;
++    }
++}

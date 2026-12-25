@@ -1,0 +1,1 @@
+7128 growths replayed, 0 differ []; 74 of 132 clicks needed the limits 16 and 32 of their own; endings {'bar1 settled': 857, 'bar2 settled': 662, 'snd1 settled': 1314, 'bar1 cut_limit': 676, 'bar1 cut_E3': 321, 'snd1 cut_E3': 449, 'bar1 whole': 522, 'bar2 cut_limit': 847, 'bar2 whole': 610, 'bar2 cut_E3': 257, 'snd1 cut_limit': 378, 'snd1 whole': 235}

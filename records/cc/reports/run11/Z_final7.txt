@@ -1,0 +1,22 @@
+build C:/w11/Z: exit 0, 8 s
+
+build exit:0
+bwv164.6 57 events, most steps 5, 34 s
+bwv166.6 39 events, most steps 5, 22 s
+bwv244.10 76 events, most steps 6, 39 s
+BARS (not counted) beethoven__n08op59-2_01 0 1 None note walk 0 7200 [0, 1440, 2880] [4320, 5760, 7200]
+BARS (not counted) beethoven__n08op59-2_01 0 1 None note facts 0 7200 [0, 2880, 4320] [2880, 4320, 7200]
+BARS (not counted) beethoven__n08op59-2_01 0 1 None grid entries 0 7200 [0, 1440, 2880] [4320, 5760, 7200]
+beethoven__n08op59-2_01 2107 events, most steps 10, 32 s
+cpe_bach__wq55n05b 227 events, most steps 13, 38 s
+grieg__op71n06 162 events, most steps 9, 32 s
+mozart__K310-1 1850 events, most steps 15, 49 s
+corelli__op03n06a 238 events, most steps 13, 40 s
+192 growths, 796 steps, 0 added no event (0 of them the settling step), 0 problems
+sizes exit:0
+composing exit 0 134 s | [  PASSED  ] 1225 tests. /  /   YOU HAVE 2 DISABLED TESTS / 
+test_batch_analyze_span_product exit 0 218 s | batch_analyze --span-study product checks passed
+test_batch_analyze_span_study exit 0 75 s | batch_analyze --span-study checks passed
+check exit:0
+22 outputs of 6 pieces compared (380 product lines), 0 differ
+neutral exit:0

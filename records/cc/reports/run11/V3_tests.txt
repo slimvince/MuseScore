@@ -1,0 +1,66 @@
+Note: Google Test filter = JointPassageGuardTests.*:JointPassageFactsTests.*:JointBoundedSpanStepTests.*:JointPassageRecordTests.*
+[==========] Running 24 tests from 4 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from JointBoundedSpanStepTests
+[ RUN      ] JointBoundedSpanStepTests.AStepTakesItsCountOfBoundariesOnEachSide
+[       OK ] JointBoundedSpanStepTests.AStepTakesItsCountOfBoundariesOnEachSide (1320 ms)
+[ RUN      ] JointBoundedSpanStepTests.AClickGrowsByOneBeatOnEachSide
+[       OK ] JointBoundedSpanStepTests.AClickGrowsByOneBeatOnEachSide (18 ms)
+[ RUN      ] JointBoundedSpanStepTests.ASilenceIsCrossedInOneStep
+[       OK ] JointBoundedSpanStepTests.ASilenceIsCrossedInOneStep (11 ms)
+[ RUN      ] JointBoundedSpanStepTests.AStepOfAnyWholeNumberOfBars
+[       OK ] JointBoundedSpanStepTests.AStepOfAnyWholeNumberOfBars (24 ms)
+[ RUN      ] JointBoundedSpanStepTests.TheLimitIsTheSameMusicInBothUnits
+[       OK ] JointBoundedSpanStepTests.TheLimitIsTheSameMusicInBothUnits (174 ms)
+[ RUN      ] JointBoundedSpanStepTests.TheChecks
+[       OK ] JointBoundedSpanStepTests.TheChecks (3 ms)
+[ RUN      ] JointBoundedSpanStepTests.AStepReadsItsOwnMeasuresAndOneOnEachSide
+[       OK ] JointBoundedSpanStepTests.AStepReadsItsOwnMeasuresAndOneOnEachSide (44 ms)
+[----------] 7 tests from JointBoundedSpanStepTests (1598 ms total)
+
+[----------] 7 tests from JointPassageFactsTests
+[ RUN      ] JointPassageFactsTests.APassagesFactsAreTheWholeScoresCutToIt
+[       OK ] JointPassageFactsTests.APassagesFactsAreTheWholeScoresCutToIt (163 ms)
+[ RUN      ] JointPassageFactsTests.AnExcludedStaffStaysOut
+[       OK ] JointPassageFactsTests.AnExcludedStaffStaysOut (38 ms)
+[ RUN      ] JointPassageFactsTests.ANoteSoundingInReachesTheContextNotTheEvent
+[       OK ] JointPassageFactsTests.ANoteSoundingInReachesTheContextNotTheEvent (14 ms)
+[ RUN      ] JointPassageFactsTests.TheTicksOfABarHoldItsEvents
+[       OK ] JointPassageFactsTests.TheTicksOfABarHoldItsEvents (64 ms)
+[ RUN      ] JointPassageFactsTests.AGrowthStartsFromTheTicksItWasGiven
+[       OK ] JointPassageFactsTests.AGrowthStartsFromTheTicksItWasGiven (806 ms)
+[ RUN      ] JointPassageFactsTests.ThePickupAndTheSilentLastBar
+[       OK ] JointPassageFactsTests.ThePickupAndTheSilentLastBar (11 ms)
+[ RUN      ] JointPassageFactsTests.EdgeDuties
+[       OK ] JointPassageFactsTests.EdgeDuties (10 ms)
+[----------] 7 tests from JointPassageFactsTests (1109 ms total)
+
+[----------] 9 tests from JointPassageGuardTests
+[ RUN      ] JointPassageGuardTests.TheFixture
+[       OK ] JointPassageGuardTests.TheFixture (19 ms)
+[ RUN      ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly
+[       OK ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly (346 ms)
+[ RUN      ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly
+[       OK ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly (3529 ms)
+[ RUN      ] JointPassageGuardTests.EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly
+[       OK ] JointPassageGuardTests.EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly (6331 ms)
+[ RUN      ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly
+[       OK ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly (13 ms)
+[ RUN      ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies
+[       OK ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies (12 ms)
+[ RUN      ] JointPassageGuardTests.NothingOfTheWholeScoreIsKeptBetweenRequests
+[       OK ] JointPassageGuardTests.NothingOfTheWholeScoreIsKeptBetweenRequests (950 ms)
+[ RUN      ] JointPassageGuardTests.WhetherAPassageStartsInTheFirstMeasureIsAPointTest
+[       OK ] JointPassageGuardTests.WhetherAPassageStartsInTheFirstMeasureIsAPointTest (13 ms)
+[ RUN      ] JointPassageGuardTests.AWholeScoreRequestReadsEveryBar
+[       OK ] JointPassageGuardTests.AWholeScoreRequestReadsEveryBar (892 ms)
+[----------] 9 tests from JointPassageGuardTests (12109 ms total)
+
+[----------] 1 test from JointPassageRecordTests
+[ RUN      ] JointPassageRecordTests.ARangesRecordHearsTheNotesSoundingIn
+[       OK ] JointPassageRecordTests.ARangesRecordHearsTheNotesSoundingIn (51 ms)
+[----------] 1 test from JointPassageRecordTests (51 ms total)
+
+[----------] Global test environment tear-down
+[==========] 24 tests from 4 test suites ran. (14869 ms total)
+[  PASSED  ] 24 tests.

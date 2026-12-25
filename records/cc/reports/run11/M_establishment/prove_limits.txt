@@ -1,0 +1,6 @@
+ok   beethoven__n16op135_02: 1 clicks, 0 needed the limits' own runs
+ok   beethoven__n10op74_04: 2 clicks, 0 needed the limits' own runs
+ok   beethoven__n04op18-4_02: 2 clicks, 1 needed the limits' own runs
+ok   beethoven__n05op18-5_01: 2 clicks, 0 needed the limits' own runs
+ok   378 growths compared, 0 differ; 7 clicks tested of 100 looked at; endings {'bar1 8 settled': 24, 'bar1 16 settled': 24, 'bar1 32 settled': 24, 'bar2 8 settled': 9, 'bar2 16 settled': 9, 'bar2 32 settled': 9, 'snd1 8 settled': 36, 'snd1 16 settled': 36, 'snd1 32 settled': 36, 'bar2 8 cut_limit': 24, 'bar2 16 cut_limit': 24, 'bar2 32 cut_limit': 24, 'bar2 8 cut_E3': 9, 'bar2 16 cut_E3': 9, 'bar2 32 cut_E3': 9, 'bar1 8 cut_limit': 14, 'bar1 16 cut_limit': 14, 'bar1 32 cut_limit': 14, 'bar1 8 cut_E3': 4, 'bar1 16 cut_E3': 4, 'bar1 32 cut_E3': 4, 'snd1 8 cut_limit': 6, 'snd1 16 cut_limit': 6, 'snd1 32 cut_limit': 6}
+OVERALL: PASS

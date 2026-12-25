@@ -1,0 +1,25 @@
+ok   ii/bach_suites__BWV807_02_Allemande: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\bach_suites__BWV807_02_Allemande.ours.json
+ok   ii/bach_suites__BWV806_10_Gigue: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\bach_suites__BWV806_10_Gigue.ours.json
+ok   ii/beethoven__n15op132_02: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\beethoven__n15op132_02.ours.json
+ok   ii/beethoven__n09op59-3_02: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\beethoven__n09op59-3_02.ours.json
+ok   ii/cpe_bach__wq55n02a: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\cpe_bach__wq55n02a.ours.json
+ok   ii/schumann__n05: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\schumann__n05.ours.json
+ok   ii/beethoven__n14op131_02: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\beethoven__n14op131_02.ours.json
+ok   ii/bach_suites__BWV806_02_Allemande: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\bach_suites__BWV806_02_Allemande.ours.json
+ok   ii/mozart__K331-2: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\mozart__K331-2.ours.json
+ok   ii/bach_suites__BWV812_01_Allemande: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\bach_suites__BWV812_01_Allemande.ours.json
+ok   ii/beethoven__n05op18-5_03: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\beethoven__n05op18-5_03.ours.json
+ok   ii/bach_suites__BWV806_01_Prelude: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\Ucheck\after\bach_suites__BWV806_01_Prelude.ours.json
+ok   i/bwv248.53-5: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv248.53-5.ours.json
+ok   i/bwv258: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv258.ours.json
+ok   i/bwv379: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv379.ours.json
+ok   i/bwv6.6: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv6.6.ours.json
+ok   i/bwv37.6: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv37.6.ours.json
+ok   i/bwv306: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv306.ours.json
+ok   i/bwv271: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv271.ours.json
+ok   i/bwv180.7: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv180.7.ours.json
+ok   i/bwv64.8: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv64.8.ours.json
+ok   i/bwv275: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv275.ours.json
+ok   i/bwv387: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv387.ours.json
+ok   i/bwv384: exit 0, equal to C:\Users\vince\AppData\Local\Temp\claude\s\421862627027\scratchpad\act4\P1\joint\bwv384.ours.json
+OVERALL: PASS

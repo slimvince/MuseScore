@@ -1,0 +1,22 @@
+Note: Google Test filter = *TMP_Ties
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from JointOpeningPriorTests
+[ RUN      ] JointOpeningPriorTests.TMP_Ties
+TIE span 53280-57600 total -60.818510835416959 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 8.88e-16 ; same path 0
+TIE span 1920-2880 total -17.352462850666218 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 8.88e-16 ; same path 0
+TIE span 53760-54720 total -17.352071068092439 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 8.88e-16 ; same path 0
+TIE span 59520-79680 total -300.84576997903372 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 1.51e-14 ; same path 0
+TIE span 23160-44280 total -278.11241798339665 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 7.19e-14 ; same path 0
+TIE span 23040-46080 total -297.9406259076473 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 7.19e-14 ; same path 0
+TIE span 42360-46080 total -42.798363045602564 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 8.88e-16 ; same path 0
+TIE span 51840-60960 total -61.29157897710305 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 8.88e-16 ; same path 0
+TIE span 234240-236160 total -11.932048738578164 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior -8.88e-16 ; same path 0
+TIE span 5880-11640 total -97.46844339885331 ; prior -0.90442761272767402..-0.90442761272767402 ; with-without-prior 8.88e-16 ; same path 0
+TIE weights prior 0.28458536607879098
+[       OK ] JointOpeningPriorTests.TMP_Ties (53187 ms)
+[----------] 1 test from JointOpeningPriorTests (53187 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (53187 ms total)
+[  PASSED  ] 1 test.

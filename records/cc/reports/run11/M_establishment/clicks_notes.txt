@@ -1,0 +1,7 @@
+ii corelli__op04n02c: 11 onsets only
+ii corelli__op04n07c: 12 onsets only
+ii corelli__op04n10a: 4 onsets only
+ii corelli__op04n10c: 9 onsets only
+i: 316 pieces, 3160 clicks, 46 in bar 0, 2530 not on a downbeat, 0 without a nominal bar length
+ii: 586 pieces, 11676 clicks, 15 in bar 0, 9769 not on a downbeat, 0 without a nominal bar length
+iii: 23 pieces, 230 clicks, 0 in bar 0, 198 not on a downbeat, 0 without a nominal bar length

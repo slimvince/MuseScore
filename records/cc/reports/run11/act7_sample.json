@@ -1,0 +1,373 @@
+[
+ {
+  "pop": "i",
+  "id": "bwv408",
+  "score": "C:/s/MS/tools/corpus/bwv408.xml",
+  "events": 63,
+  "clicks": [
+   {
+    "index": 0,
+    "start": 13920,
+    "end": 14640,
+    "midi": 67,
+    "measure": 8,
+    "barStart": 13440,
+    "barLen": 1920
+   },
+   {
+    "index": 1,
+    "start": 5760,
+    "end": 6240,
+    "midi": 62,
+    "measure": 4,
+    "barStart": 5760,
+    "barLen": 1920
+   },
+   {
+    "index": 2,
+    "start": 16080,
+    "end": 16320,
+    "midi": 58,
+    "measure": 9,
+    "barStart": 15360,
+    "barLen": 1920
+   },
+   {
+    "index": 3,
+    "start": 2880,
+    "end": 3360,
+    "midi": 72,
+    "measure": 2,
+    "barStart": 1920,
+    "barLen": 1920
+   },
+   {
+    "index": 4,
+    "start": 0,
+    "end": 480,
+    "midi": 67,
+    "measure": 1,
+    "barStart": 0,
+    "barLen": 1920
+   }
+  ]
+ },
+ {
+  "pop": "i",
+  "id": "bwv413",
+  "score": "C:/s/MS/tools/corpus/bwv413.xml",
+  "events": 154,
+  "clicks": [
+   {
+    "index": 0,
+    "start": 29280,
+    "end": 29520,
+    "midi": 57,
+    "measure": 21,
+    "barStart": 28800,
+    "barLen": 1440
+   },
+   {
+    "index": 1,
+    "start": 16560,
+    "end": 16800,
+    "midi": 62,
+    "measure": 12,
+    "barStart": 15840,
+    "barLen": 1440
+   },
+   {
+    "index": 2,
+    "start": 27360,
+    "end": 27840,
+    "midi": 65,
+    "measure": 20,
+    "barStart": 27360,
+    "barLen": 1440
+   },
+   {
+    "index": 3,
+    "start": 43680,
+    "end": 44160,
+    "midi": 76,
+    "measure": 31,
+    "barStart": 43200,
+    "barLen": 1440
+   },
+   {
+    "index": 4,
+    "start": 38640,
+    "end": 38880,
+    "midi": 55,
+    "measure": 27,
+    "barStart": 37440,
+    "barLen": 1440
+   }
+  ]
+ },
+ {
+  "pop": "ii",
+  "id": "cpe_bach__wq56n01",
+  "score": "C:/s/MS/tools/dcml/cpe_bach_keyboard/MS3/wq56n01.mscx",
+  "events": 1778,
+  "clicks": [
+   {
+    "index": 0,
+    "start": 211320,
+    "end": 211440,
+    "midi": 71,
+    "measure": 148,
+    "barStart": 210240,
+    "barLen": 1440
+   },
+   {
+    "index": 1,
+    "start": 246000,
+    "end": 246080,
+    "midi": 55,
+    "measure": 172,
+    "barStart": 244800,
+    "barLen": 1440
+   },
+   {
+    "index": 2,
+    "start": 117120,
+    "end": 117180,
+    "midi": 79,
+    "measure": 83,
+    "barStart": 115920,
+    "barLen": 1440
+   },
+   {
+    "index": 3,
+    "start": 120320,
+    "end": 120400,
+    "midi": 76,
+    "measure": 86,
+    "barStart": 120240,
+    "barLen": 1440
+   },
+   {
+    "index": 4,
+    "start": 216780,
+    "end": 216840,
+    "midi": 52,
+    "measure": 152,
+    "barStart": 216000,
+    "barLen": 1440
+   }
+  ]
+ },
+ {
+  "pop": "ii",
+  "id": "dvorak__op08n04",
+  "score": "C:/s/MS/tools/dcml/dvorak_silhouettes/MS3/op08n04.mscx",
+  "events": 372,
+  "clicks": [
+   {
+    "index": 0,
+    "start": 46560,
+    "end": 47520,
+    "midi": 81,
+    "measure": 33,
+    "barStart": 46080,
+    "barLen": 1440
+   },
+   {
+    "index": 1,
+    "start": 4800,
+    "end": 5280,
+    "midi": 68,
+    "measure": 4,
+    "barStart": 4320,
+    "barLen": 1440
+   },
+   {
+    "index": 2,
+    "start": 27520,
+    "end": 27680,
+    "midi": 74,
+    "measure": 20,
+    "barStart": 27360,
+    "barLen": 1440
+   },
+   {
+    "index": 3,
+    "start": 67440,
+    "end": 67680,
+    "midi": 66,
+    "measure": 47,
+    "barStart": 66240,
+    "barLen": 1440
+   },
+   {
+    "index": 4,
+    "start": 71640,
+    "end": 71760,
+    "midi": 59,
+    "measure": 50,
+    "barStart": 70560,
+    "barLen": 1440
+   }
+  ]
+ },
+ {
+  "pop": "ii",
+  "id": "bach_suites__BWV813_04_Air",
+  "score": "C:/s/MS/tools/dcml/bach_en_fr_suites/MS3/BWV813_04_Air.mscx",
+  "events": 251,
+  "clicks": [
+   {
+    "index": 0,
+    "start": 21600,
+    "end": 21840,
+    "midi": 56,
+    "measure": 12,
+    "barStart": 21120,
+    "barLen": 1920
+   },
+   {
+    "index": 1,
+    "start": 13320,
+    "end": 13440,
+    "midi": 50,
+    "measure": 7,
+    "barStart": 11520,
+    "barLen": 1920
+   },
+   {
+    "index": 2,
+    "start": 25200,
+    "end": 25320,
+    "midi": 48,
+    "measure": 14,
+    "barStart": 24960,
+    "barLen": 1920
+   },
+   {
+    "index": 3,
+    "start": 13920,
+    "end": 14040,
+    "midi": 84,
+    "measure": 8,
+    "barStart": 13440,
+    "barLen": 1920
+   },
+   {
+    "index": 4,
+    "start": 3840,
+    "end": 3960,
+    "midi": 48,
+    "measure": 3,
+    "barStart": 3840,
+    "barLen": 1920
+   }
+  ]
+ },
+ {
+  "pop": "iii",
+  "id": "beethoven_sym9_openscore",
+  "score": "C:/s/MS/tools/extra scores/large/symphony-no9-op125-ludwig-van-beethoven-beethoven-symphony-no-9-op-125-arranged-bu-andrew-moranty-credit-to-openscore.mscz",
+  "events": 15067,
+  "clicks": [
+   {
+    "index": 0,
+    "start": 70320,
+    "end": 70440,
+    "midi": 41,
+    "measure": 74,
+    "barStart": 70080,
+    "barLen": 960
+   },
+   {
+    "index": 1,
+    "start": 1548960,
+    "end": 1549440,
+    "midi": 55,
+    "measure": 1218,
+    "barStart": 1548960,
+    "barLen": 1440
+   },
+   {
+    "index": 2,
+    "start": 160260,
+    "end": 160320,
+    "midi": 81,
+    "measure": 167,
+    "barStart": 159360,
+    "barLen": 960
+   },
+   {
+    "index": 3,
+    "start": 438240,
+    "end": 438360,
+    "midi": 46,
+    "measure": 457,
+    "barStart": 437760,
+    "barLen": 960
+   },
+   {
+    "index": 4,
+    "start": 1952160,
+    "end": 1952640,
+    "midi": 57,
+    "measure": 1498,
+    "barStart": 1952160,
+    "barLen": 1440
+   }
+  ]
+ },
+ {
+  "pop": "iii",
+  "id": "bach_mass_bwv232_part1",
+  "score": "C:/s/MS/tools/extra scores/large/bach-mass-in-b-minor-bwv-232-part-1.mscz",
+  "events": 11196,
+  "clicks": [
+   {
+    "index": 0,
+    "start": 754800,
+    "end": 754920,
+    "midi": 73,
+    "measure": 397,
+    "barStart": 753600,
+    "barLen": 1920
+   },
+   {
+    "index": 1,
+    "start": 967380,
+    "end": 967440,
+    "midi": 69,
+    "measure": 508,
+    "barStart": 966960,
+    "barLen": 1920
+   },
+   {
+    "index": 2,
+    "start": 374880,
+    "end": 375360,
+    "midi": 72,
+    "measure": 196,
+    "barStart": 374400,
+    "barLen": 1920
+   },
+   {
+    "index": 3,
+    "start": 1351440,
+    "end": 1351920,
+    "midi": 67,
+    "measure": 666,
+    "barStart": 1351440,
+    "barLen": 1440
+   },
+   {
+    "index": 4,
+    "start": 259440,
+    "end": 259680,
+    "midi": 50,
+    "measure": 136,
+    "barStart": 259200,
+    "barLen": 1920
+   }
+  ]
+ }
+]

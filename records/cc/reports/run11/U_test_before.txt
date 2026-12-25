@@ -1,0 +1,120 @@
+Note: Google Test filter = JointUnisonOrderTests.*
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from JointUnisonOrderTests
+[ RUN      ] JointUnisonOrderTests.UnisonsOfOnePartKeepTheReadingOrderAndGiveItsApproachMark
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(144): error: Expected equality of these values:
+  first.dur
+    Which is: 480
+  quarterReadFirst(bar) ? kQuarter : 2 * kQuarter
+    Which is: 960
+bar 6
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(145): error: Expected equality of these values:
+  second.dur
+    Which is: 960
+  quarterReadFirst(bar) ? 2 * kQuarter : kQuarter
+    Which is: 480
+bar 6
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(148): error: Expected equality of these values:
+  step.ap
+    Which is: 1
+  quarterReadFirst(bar) ? kMelodicStep : kMelodicNone
+    Which is: 0
+bar 6
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(144): error: Expected equality of these values:
+  first.dur
+    Which is: 960
+  quarterReadFirst(bar) ? kQuarter : 2 * kQuarter
+    Which is: 480
+bar 11
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(145): error: Expected equality of these values:
+  second.dur
+    Which is: 480
+  quarterReadFirst(bar) ? 2 * kQuarter : kQuarter
+    Which is: 960
+bar 11
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(148): error: Expected equality of these values:
+  step.ap
+    Which is: 0
+  quarterReadFirst(bar) ? kMelodicStep : kMelodicNone
+    Which is: 1
+bar 11
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(144): error: Expected equality of these values:
+  first.dur
+    Which is: 960
+  quarterReadFirst(bar) ? kQuarter : 2 * kQuarter
+    Which is: 480
+bar 21
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(145): error: Expected equality of these values:
+  second.dur
+    Which is: 480
+  quarterReadFirst(bar) ? 2 * kQuarter : kQuarter
+    Which is: 960
+bar 21
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(148): error: Expected equality of these values:
+  step.ap
+    Which is: 0
+  quarterReadFirst(bar) ? kMelodicStep : kMelodicNone
+    Which is: 1
+bar 21
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(144): error: Expected equality of these values:
+  first.dur
+    Which is: 960
+  quarterReadFirst(bar) ? kQuarter : 2 * kQuarter
+    Which is: 480
+bar 31
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(145): error: Expected equality of these values:
+  second.dur
+    Which is: 480
+  quarterReadFirst(bar) ? 2 * kQuarter : kQuarter
+    Which is: 960
+bar 31
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(148): error: Expected equality of these values:
+  step.ap
+    Which is: 0
+  quarterReadFirst(bar) ? kMelodicStep : kMelodicNone
+    Which is: 1
+bar 31
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(144): error: Expected equality of these values:
+  first.dur
+    Which is: 480
+  quarterReadFirst(bar) ? kQuarter : 2 * kQuarter
+    Which is: 960
+bar 36
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(145): error: Expected equality of these values:
+  second.dur
+    Which is: 960
+  quarterReadFirst(bar) ? 2 * kQuarter : kQuarter
+    Which is: 480
+bar 36
+
+C:\w11\U\src\composing\tests\joint_unison_order_tests.cpp(148): error: Expected equality of these values:
+  step.ap
+    Which is: 1
+  quarterReadFirst(bar) ? kMelodicStep : kMelodicNone
+    Which is: 0
+bar 36
+
+[  FAILED  ] JointUnisonOrderTests.UnisonsOfOnePartKeepTheReadingOrderAndGiveItsApproachMark (37 ms)
+[----------] 1 test from JointUnisonOrderTests (37 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (37 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] JointUnisonOrderTests.UnisonsOfOnePartKeepTheReadingOrderAndGiveItsApproachMark
+
+ 1 FAILED TEST
