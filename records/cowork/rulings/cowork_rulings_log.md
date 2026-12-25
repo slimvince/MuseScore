@@ -4867,3 +4867,95 @@ fresh readers, then a corrections reader), and the coordinator's posts in the pr
 
 **Algorithm:** the step setting of any size (item 1) and the click start (item 2) are rules of the bounded design's
 build; no fitted value changes. The growth settings come back to the user with run 11's figures.
+
+## 2026-12-25, 00:41 to 10:44: the idiom plan, spelling, the older analysis, and a review of the whole plan (project chat)
+
+**The questions.** The coordinator's two posts of 2026-12-25 00:36 (from
+`records/cowork/fix_plan/idioms_combined_account_2026_12_25.md`): Q1 the removal list (Jazz, and Baroque and Default as
+test axes) with three additions; Q2 the four steps for finding which knowledge about a piece helps the inference.
+
+**The user's words, and what each rules or asks:**
+1. **00:41** *"sounds reasonable. question 1 - do we have enough variation and number of scores? question 2 - when in
+   plan this fits."* The coordinator read it as (a) on both and said so; the user did not object. Q1 (a): the removal
+   list with the three additions (the musical ideas behind the Jazz values written down first; the scores labelled jazz
+   kept without the label; no idiom name for the Baroque and Default values), carried out with the gate rewrite after
+   run 11 (OI-444). Q2 (a): the four steps as a plan only (OI-453); exact settings and scores to the user before
+   measuring; the user asked before any trial version is built. Placement: step 1 after the group 3 refit, steps 2 to 4
+   after group 4.
+2. **09:05, 09:06** *"What all of that is to say is we sooner or later need to be able to identify misspelled notes, and
+   if a chord inferences with different spellings give very different inference confidence - that is a clue to what has
+   been misspellt. ..."* / *"If we mark notes possibly misspelled - the Chinese dataset could be actually useful?"* Not a
+   ruling. The user was told (09:13) that a cost for "sounds right, spelled differently" was declined on 2026-10-07 (L2
+   sitting, Ruling 1, Alternative C) and is only a candidate method (FRAMEWORK §8.7; ruling of 2026-12-10 16:47 (B)), and
+   that the measurement of MuseScore's own spelling guess comes first, with OQ-L2-1 (OI-452).
+3. **09:11** *"Ok, if it is persisted in the plan we will not forget it when we get there. And, somewhere in the plan I
+   also assume we will tackle the "idioms" and what and where in the inference algorithms we have meaningful
+   switches/tuners - maybe at some point "try what matters" or how you put it."* The spelling items, the pop collection
+   POP909-CL (our own testing only, OI-271) and the four steps are kept in the plan:
+   `records/cowork/fix_plan/fix_plan_additions_2026_12_25.md` §4 to §6.
+4. **09:16** *"What is the "old analysis"? Remember, parallell paths (where we do not know anymore how inference was done
+   and we compare two different things without knowing we are not comparing apples to apples, and we have duplicated
+   logic) has been forbidden for a very long time.,"* The older analysis (OI-180) is deleted directly before B3 or as its
+   first piece (`records/cowork/fix_plan/legacy_arm_deletion_plan_2026_12_25.md`). The cadence, pivot and key-area
+   producers are the decided interim (the notation output contract, D-009) and stay until the L3 build. The preset
+   buttons are asked separately before they are touched (the rule of 2026-12-24 20:16).
+5. **09:17** *"So, we have two VERY important eradications to do. I wonder if there are any more important fixes
+   forgotten."* A sweep found that the adopted L2 adjudication (2026-12-17 22:49) calls for rebuilding the estimator to
+   L2's reading, and older open items the plan does not name; drafted as group 3's opening block
+   (`records/cowork/fix_plan/fix_plan_additions_2026_12_25.md` §7).
+6. **10:44** *"Sounds like you need to do a thorough, comprehensive, ambituous, holistic, serious, complete review of the
+   plan?"* A separate thread reviews the whole fix plan, read only, and proposes a revised version; the plan's groups are
+   rewritten once, from that proposal.
+
+**Algorithm:** none of these changes a fitted value or the analysis. The settings plan (item 1) and the spelling
+measurement (item 2) come back to the user before anything is measured.
+
+## 2026-12-25, 11:58: the growth settings after run 11, question 1 (project chat)
+
+**The question.** `records/cowork/fix_plan/surface_run11_rulings_2026_12_25.md` (three fresh readers, two corrections readers), Q1: how the growth goes around a click. The coordinator explained at 11:57, after the user's question of 11:56 about a click on the last sixteenth of a 4/4 bar, that the first reading hears only what sounds during the note, and every later reading adds whole bars on both sides (bars 9 to 11, then 8 to 12); not a sliding window. A bar's worth before and after the note itself was never measured.
+
+**The user's words:** 11:58 *"4a on those conditions ok. write a reminder that a "window" now always is entire bars (and we do not know if that is good or bad)."*
+
+**Ruled.** Q1 (a), provisionally: stop after two equal answers in a row, add one bar on each side per step. On the conditions of 11:57: where the growth settings are measured again (after the rebuild), the measurement compares whole bars with a bar's worth before and after the clicked note itself, and the answers for notes early and late in the bar; if the lopsided view hurts, it is changed. The reminder is OI-454. Q2 and Q3 of the same surface are not yet answered.
+
+## 2026-12-25, 12:09: the 12-step plan, learning once, the empty reading, upbeats (project chat)
+
+**The questions.** The plan review's three questions (posted 11:12; `/mnt/project-files/ms_plan_review_2026_12_25/summary_and_questions_2026_12_25.md`) and questions 5 and 6 of the run 11 surface (`records/cowork/fix_plan/surface_run11_rulings_2026_12_25.md`, posted 11:45 as chat questions 4 to 6).
+
+**The user's words:** 12:09 *"1: a / 2: depends on what "non commercial use" is. Remember - we are not using the music itself to rearrange, compose or (re)distribute. We are also not training AI on it. We are comparing our own inference with what is publicly available which is ok. Comparing against when in rome does not entail we using it in our software. Also - musescore is non-commercial. / 3: a / 5: if expanding means we are expanding into silence - that IS a clue for inference (phrases, cadences, chord progression likely end when it is followed by "enough" silence (or the piece ends)? / 6.4 - are you syaing this is a bug and will be fixed? Upbeat bars - why should they not be considered whein infering? / Rest of 6: ok"*
+
+**Ruled.**
+1. **The plan:** (a), the 12 steps are adopted (`records/cowork/fix_plan/fix_plan_2026_12_25.md`), with Cowork's installed corrections: OI-206 diagnosed in step 1 before the deletion; the whole-bars reminder (OI-454) in step 7; upbeats named in step 4; silence as evidence in step 5.
+2. **Permission:** not answered; the coordinator answers the question about non-commercial use. Nothing is sent to anyone.
+3. **Learning the values:** (a), once, after the rebuild. This replaces the 2026-12-22 00:33 placement of the recount and refit right after L1's check (L2-S38 "counted once, and frozen" stands).
+4. **The empty reading (run 11 surface Q2):** no letter; the coordinator takes (a), keep growing, for the provisional setting (an empty reading is a failure of the analysis, not a silence). The user's point that silence is itself evidence goes into step 5's design (OI-443, beside L2-S13 and L2-S44).
+5. **Run 11 surface Q3:** items 1, 2, 3 and 5 no objection (safety limit 16 bars; the last whole-score place, `analyzeSectionFromRecord`, removed first; the silence read-through fixed with a test; records). Item 4: yes, a bug: `jointdecoder.cpp:104` drops every bar-0 note (a stopgap from OI-184 (a)); step 4 of 12 fixes it; OI-184 no longer counts as resolved for that part.
+
+## 2026-12-25, 12:16 to 12:26: "no chord", few notes, the pruning limits as bugs, the presets, commits to master (project chat)
+
+**The user's words:** 12:16 *"There might always be passages where we cannot infer with any reliability, within the actual user-selected area, or outside. Suggestion: why do we not consider "no chord inference possible due to no or too few sounding notes - with high confidence" more or the less the same as "chord infered with high confidence"? Is not the answer "no chords here" a result as valid as "here is cm7 followed by Adim"?"* 12:21 *""few notes doesn't mean no chord." Yes - VERY important - but is not our inference algorithms celever enough to infer chords even if notes are few (vertically, sounding at the same time, and horizontally - no arpeggios or similar to take hints from)?"* 12:23 *"Fault = bug = should be fixed without needing a decision surface. Do we still maintain a list of known bugs? ..."* 12:26, to the coordinator's two questions (preset choice; commits to master): *"1: a / 2: a"*.
+
+**Recorded.**
+1. **Correction to the 12:09 entry, item 4:** silence as evidence is already decided (2026-10-05, L2 silence-and-no-chord sitting, Ruling 2, beside L2-S44). The plan carries it as a requirement of step 6 (facts in step 4); step 5 designs only its form, its weights and the piece's end (OI-443).
+2. **"No chord" over sounding music:** Ruling 1 of 2026-10-05 stands until the user changes it (a chord is always inferred over sounding music; DP-Q open; D-498). Step 5 tries and measures "no chord" as a rival with its own weight for every span, never a rule on the number of notes, after checking whether any graded collection writes a no-chord label.
+3. **Few notes:** step 5 grades passages with few notes, together and in succession, as their own group, with the limits lifted.
+4. **The limits that throw chords out before they are weighed** (six keys, four moments, struck root; OI-215, OI-226, OI-227) are bugs, fixed in step 6 without a question (D-329). A question only if step 5's time trial shows a limit must stay at the highest effort setting. One unreadable stretch never empties the readings around it. A thread "List all known bugs" builds the bug list from the register (read only); Cowork lands what it proposes.
+5. **Presets (a):** the whole preset choice leaves the preferences; anyone who had chosen one gets the default. Done in step 1 with the old analysis, its only reader.
+6. **Commits (a):** runs in this plan save finished, tested work directly to `master`, for all runs from now on. Everything the user has been promised to see still comes to them first: the deletion list, changed readings, the design and the new analysis.
+
+## 2026-12-25, 12:54 to 13:06: the deletion list's first answers, one note source, the sustain pedal, the loss check
+
+Times are Stockholm time; the user's words verbatim, relayed by the coordinator.
+1. **Deletion list Q1 (a), with a condition** (12:54): *"1a: delete still means YOU know that this existed and can be retrieved in git-rep?"* Before the deletion: a named git tag on the last commit that holds everything, pushed, and a record of each deleted part in plain words with its files and the tag, named in the plan, the register (OI-180) and CLAUDE.md's reading table.
+2. **One source of notes for the chord track** (12:54): *"[...] smells VERY badly of duplicated paths / duplicated logic that should be eradicated."* Both collections (`analyzeSectionFromRecord`'s and the overwrite through `collectRegionTones` at `notationimplodebridge.cpp:642`) are replaced by the present analysis's own notes in step 1. Step 2 *replaces* the commands' whole-score request; it adds nothing beside it. A search of the surviving code for other duplicated logic placed 12 finds by step (plan §9).
+3. **Deletion list Q3 (a)** (12:56): *"3a: can pedal points be inferred / be presented in user interface based on inference-results we already do?"* The dead "X ped." code goes. Pedal points are inferred as a note's role in step 6 (OI-194) and shown as decided with the user in step 11; no rule on top of today's results.
+4. **Sounding notes and decay** (12:58): *"The program should look at "SOUNDING notes" at each specific point in time, more or less regardsless of when they were struck (we HAVE discussed that some intruments decay so there is no sound after a while - like piano as opposed to organ)?"* Restates 28 July, Ruling 63 of 11 August and OI-228. Step 5 designs decay (OQ-L2-19): full weight as the start, decay by instrument and tempo as the measured alternative, with the damper pedal (L2-S47); piano music is needed (step 3).
+5. **The sustain pedal is a fact** (12:59): *"I REALLY hope this is a fact that is input to inference algorithms in order to decide what is actually sounding."* Run 12's new mark reader publishes pedal spans and PEDAL-HELD notes (S-41, S-54); step 4 builds the facts, step 5 designs their use, step 6 uses them. The old pedal tail is saved before the deletion.
+6. **The loss check** (13:00): *"What else are we losing? Have you REALLY done a check so we do not lose anything useful? Appears like we have not."* A separate thread reads everything on the deletion list; the deletion becomes a later run, after its result, the user's view of it and the saving of its finds. A first re-reading found seven missed mechanisms (`records/cowork/fix_plan/musical_mechanisms_reread_2026_12_25.md`).
+7. **Texture** (13:03): *"Do your homework: [...] I suspect this IS useful analysis that helps inference."* Q4 is withdrawn; the texture classifier is off the deletion list until "Find whether texture helps inference" reports.
+8. **Good and bad ideas** (13:06): the user asks whether all good ideas from the Antigravity research, the specifications and the code are kept and the bad ones discarded. The 175 candidates of FRAMEWORK §8.7 must be weighed in step 5's design, before the rebuild; "Keep good ideas, discard bad ones" proposes placements, landed once the user has seen them.
+Q2 (the "infer key and mode" checkbox) is open.
+
+## 2026-12-25, 13:11: the 175 candidates are weighed in step 5, before the rebuild
+
+The user, on the coordinator's 13:07 post (*"Step 5 of 12 designs the new analysis, so they must be weighed there, before we build."*): *"Make sure this is persisted in plan."* Written into the plan's step 5 "Done when": all 175 candidates of FRAMEWORK §8.7 (114 methods, 61 building blocks), plus what "Keep good ideas, discard bad ones" adds, are weighed in the design, each with an outcome and a reason; step 6 does not start before that. Weighing does not admit a candidate: admission stays the user's ruling after measurement.

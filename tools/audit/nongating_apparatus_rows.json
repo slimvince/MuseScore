@@ -22,8 +22,8 @@
   "the_two_stops": "The tool refuses to run if a first-cut candidate has no authored verdict, and refuses an authored verdict for a row that is not an open candidate - so the table cannot drift away from the register without failing loudly."
  },
  "population": {
-  "rows_parsed": 445,
-  "open_rows": 297,
+  "rows_parsed": 454,
+  "open_rows": 306,
   "first_cut_candidates": 50,
   "first_cut_vocabulary": [
    "doc-sync",
@@ -181,9 +181,9 @@
    "what_it_does_NOT_establish": "That any individual GATES verdict is right — a verdict about a row's subject is authored and is challengeable at the row. What is established is that the partition is complete, that every identity is a live open row, and that every gating row carries a ground."
   },
   "the_default_that_places_every_row_outside_the_apparatus_cut": "A row that is not apparatus, or whose subject the row does not settle, GATES. The declaration only ever removes a wait where the row's own text supports removing it.",
-  "gating_rows": 272,
+  "gating_rows": 281,
   "non_gating_rows": 25,
-  "open_rows": 297,
+  "open_rows": 306,
   "gating_ids": [
    "OI-1",
    "OI-10",
@@ -418,6 +418,15 @@
    "OI-443",
    "OI-444",
    "OI-445",
+   "OI-446",
+   "OI-447",
+   "OI-448",
+   "OI-449",
+   "OI-450",
+   "OI-451",
+   "OI-452",
+   "OI-453",
+   "OI-454",
    "OI-5",
    "OI-55",
    "OI-57",
@@ -698,6 +707,15 @@
     "OI-443",
     "OI-444",
     "OI-445",
+    "OI-446",
+    "OI-447",
+    "OI-448",
+    "OI-449",
+    "OI-450",
+    "OI-451",
+    "OI-452",
+    "OI-453",
+    "OI-454",
     "OI-5",
     "OI-55",
     "OI-6",
@@ -1903,6 +1921,51 @@
     "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
    },
    {
+    "id": "OI-446",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
+    "id": "OI-447",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
+    "id": "OI-448",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
+    "id": "OI-449",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
+    "id": "OI-450",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
+    "id": "OI-451",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
+    "id": "OI-452",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
+    "id": "OI-453",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
+    "id": "OI-454",
+    "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
+    "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
+   },
+   {
     "id": "OI-5",
     "gate_ground": "the ruled default - the row is outside the over-inclusive apparatus first cut, so the non-gating declaration does not reach it at all",
     "how_it_was_placed": "the ruled default, the row being outside the over-inclusive apparatus first cut"
@@ -2104,7 +2167,7 @@
    "why_it_is_frozen": "its generator `tools/audit/gen_phase1_completion_inventory.py` carries the verdict `records-a-point-in-time-measurement` in the committed guard classification and stands HISTORICAL, because its subject is the three-phase structure the six phases superseded. It is a historical record and not a live answer.",
    "★_the_two_populations_are_different_BY_CONSTRUCTION_and_that_is_the_finding": "the frozen split is applied over `the wide cut` — an authored keyword selection of open rows, whose own over-inclusion that artifact declares unmeasured — while this derivation's population is EVERY OPEN ROW of the INDEX as it stands. So the difference below is not drift between two answers to one question: it is the gap between a frozen answer over a narrow authored cut and the live answer over the whole open register.",
    "frozen_gating_rows": 30,
-   "live_gating_rows": 272,
+   "live_gating_rows": 281,
    "in_the_frozen_record_and_still_gating_live": [
     "OI-105",
     "OI-107",
@@ -2346,6 +2409,15 @@
     "OI-443",
     "OI-444",
     "OI-445",
+    "OI-446",
+    "OI-447",
+    "OI-448",
+    "OI-449",
+    "OI-450",
+    "OI-451",
+    "OI-452",
+    "OI-453",
+    "OI-454",
     "OI-5",
     "OI-55",
     "OI-6",
