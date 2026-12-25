@@ -90,7 +90,8 @@ struct NotatedMark {
                                   ///  line; a double one before a new signature). A score not laid out has none of these.
 
     mu::engraving::GradualTempoChangeType tempoChange
-        = mu::engraving::GradualTempoChangeType::Undefined;                                ///< Tempo: the written slowing or quickening, if one.
+        = mu::engraving::GradualTempoChangeType::Undefined;                                ///< Tempo: the written slowing or quickening, if one
+                                                                                           ///  ("senza rallentare" is none).
     bool recognizedByWords = false;                                                        ///< Tempo: a plain text or line, not a tempo element.
     std::string text;                                                                      ///< Tempo: its words (UTF-8).
 

@@ -68,7 +68,8 @@ struct TempoWords {
 // element, so the text is the only trace of it. The words are the Italian names MuseScore's own tempo lines have
 // (GradualTempoChangeType) with their usual abbreviations, and "tempo" and "mosso" ("a tempo", "meno mosso"). Left out:
 // "sostenuto", mostly a manner of playing, and other languages ("zurückhaltend", "cédez"). The list is a choice, not
-// measured.
+// measured. A word for a change of tempo directly after "senza" (without) or "non" (not) says that there is none, and is
+// passed over ("senza rallentare", "a tempo (senza rit.)"; in all such texts of the corpora the two stand together).
 TempoWords tempoWords(const std::string& text)
 {
     struct Word {
@@ -89,13 +90,20 @@ TempoWords tempoWords(const std::string& text)
 
     TempoWords out;
     std::string token;
+    bool denied = false;   // the word before was "senza" or "non"
     for (std::size_t i = 0; i <= text.size(); ++i) {
         const unsigned char c = i < text.size() ? static_cast<unsigned char>(text[i]) : ' ';
         if (c >= 0x80 || std::isalpha(c)) {
             token += static_cast<char>(std::tolower(c));
             continue;
         }
+        if (token.empty()) {
+            continue;
+        }
         for (const Word& w : words) {
+            if (denied && w.change != GradualTempoChangeType::Undefined) {
+                continue;
+            }
             if (w.beginning ? token.rfind(w.letters, 0) == 0 : token == w.letters) {
                 out.found = true;
                 if (w.change != GradualTempoChangeType::Undefined) {
@@ -104,6 +112,7 @@ TempoWords tempoWords(const std::string& text)
                 }
             }
         }
+        denied = token == "senza" || token == "non";
         token.clear();
     }
     return out;

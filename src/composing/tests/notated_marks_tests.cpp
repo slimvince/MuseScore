@@ -44,9 +44,13 @@
 #include "composing/analysis/notemodel/notatedmarks.h"
 #include "composing/analysis/notemodel/note_model.h"
 
+#include "engraving/dom/factory.h"
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/measure.h"
+#include "engraving/dom/segment.h"
 #include "engraving/dom/spanner.h"
+#include "engraving/dom/stafftext.h"
+#include "engraving/dom/tempotext.h"
 #include "engraving/tests/utils/scorerw.h"
 
 namespace nm = mu::composing::analysis::notemodel;
@@ -183,6 +187,52 @@ TEST(Composing_NotatedMarksTests, TempoMarksAndTheWordsForSlowing)
     EXPECT_EQ(tempi[3].tick, 6 * kBar) << "written at the end of bar 6";
     EXPECT_EQ(tempi[3].text, "a tempo");
     EXPECT_EQ(tempi[3].tempoChange, GradualTempoChangeType::Undefined);
+}
+
+// "senza" (without) or "non" (not) directly before the word denies the slowing or quickening (OI-489). The texts are
+// ones found in the corpora (Liszt, Mahler, Rachmaninoff) and made ones for the cases that are not denied. Each is put
+// on bar 2, where the fixture has no text.
+TEST(Composing_NotatedMarksTests, ADeniedSlowingIsNoSlowing)
+{
+    struct Case { const char16_t* text; bool tempoText; bool mark; GradualTempoChangeType change; };
+    const std::vector<Case> cases {
+        { u"senza rallentare", false, false, GradualTempoChangeType::Undefined },
+        { u"Senza rit.", false, false, GradualTempoChangeType::Undefined },
+        { u"non riten.\nnicht zurückhaltend", false, false, GradualTempoChangeType::Undefined },
+        { u"non accel.", false, false, GradualTempoChangeType::Undefined },
+        { u"senza rallentare", true, true, GradualTempoChangeType::Undefined },        // a tempo text is a mark by itself
+        { u"a tempo (senza rit.)", false, true, GradualTempoChangeType::Undefined },   // "tempo" still counts
+        { u"senza rit., poi accel.", false, true, GradualTempoChangeType::Accelerando },
+        { u"non legato, rit.", false, true, GradualTempoChangeType::Ritardando },      // "non" denies another word
+        { u"rallentare", false, true, GradualTempoChangeType::Rallentando },
+        { u"senza tempo", false, true, GradualTempoChangeType::Undefined },            // free time: no slowing word
+    };
+    for (const Case& c : cases) {
+        const std::string name = muse::String(c.text).toStdString();
+        const Fixture f;
+        ASSERT_TRUE(f.score);
+        mu::engraving::Measure* bar2 = f.score->firstMeasure()->nextMeasure();
+        ASSERT_TRUE(bar2);
+        mu::engraving::Segment* segment = bar2->first(mu::engraving::SegmentType::ChordRest);
+        ASSERT_TRUE(segment);
+        mu::engraving::TextBase* text = nullptr;
+        if (c.tempoText) {
+            text = mu::engraving::Factory::createTempoText(segment);
+        } else {
+            text = mu::engraving::Factory::createStaffText(segment);
+        }
+        text->setTrack(0);
+        text->setPlainText(muse::String(c.text));
+        segment->add(text);
+
+        const std::vector<nm::NotatedMark> tempi = ofKind(nm::readNotatedMarks(f.score, kBar, 2 * kBar), Kind::Tempo);
+        ASSERT_EQ(tempi.size(), c.mark ? 1u : 0u) << name;
+        if (c.mark) {
+            EXPECT_EQ(tempi[0].tick, kBar) << name;
+            EXPECT_EQ(tempi[0].tempoChange, c.change) << name;
+            EXPECT_EQ(tempi[0].recognizedByWords, !c.tempoText) << name;
+        }
+    }
 }
 
 TEST(Composing_NotatedMarksTests, AKeySignatureChangeInMidScoreOnEachStaff)
