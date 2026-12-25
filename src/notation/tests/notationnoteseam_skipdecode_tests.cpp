@@ -24,12 +24,14 @@
 //
 // harmonicAnnotation (the status-bar text of a selected note) used to decode the whole score (one
 // produceNotationRecord through the note seam, record arm) before it read any display preference. When
-// the preferences show neither the key nor any chord line, its text is "" whatever the reading is, so the
-// decode is skipped there. These tests count produces with joint::notationRecordProduceCount() and pin:
-//   1. nothing shown (three preference sets): the text is "" and the count does not rise
-//      (on the code before, each call raised it by one: this test fails there);
+// the preferences show neither the key nor any chord line, its text is "" whatever the reading is, so
+// nothing is analyzed there. Since run 13 of the fix plan (piece S) it analyzes the note's passage and never
+// the whole score. These tests count whole-score produces with joint::notationRecordProduceCount() and
+// passage requests with joint::notationRecordSpanProduceCount(), and pin:
+//   1. nothing shown (three preference sets): the text is "" and neither count rises;
 //   2. something shown (the key only; chord symbols only; Roman numerals only; Nashville numbers only): the
-//      count rises by one on a cold record cache, as before, and the text is not empty;
+//      text is not empty, the whole-score count stays, and the passage count rises at every query; the record
+//      cache still serves the note seam's other callers: one whole-score produce for two queries;
 //   3. a shown result is unchanged by a skipped call: the status-bar text, and the tuning "Tune as" gives
 //      (applyTuningAtNote, just intonation), equal those of a run with no skipped call. Both are printed in
 //      "[ NOTE     ]" lines so that the lines of a build before the change can be compared with those after;
@@ -314,15 +316,18 @@ TEST_F(NotationNoteSeamSkipDecode, NothingShownDoesNotDecode)
         config.apply(d);
         mu::notation::clearHarmonicDecodeCacheForTesting();
         const std::uint64_t c0 = produces();
+        const std::uint64_t s0 = joint::notationRecordSpanProduceCount();
         const std::string text = mu::notation::harmonicAnnotation(note);
         EXPECT_EQ(text, "") << d.name;
         EXPECT_EQ(produces() - c0, 0u) << d.name << ": the status bar decoded although nothing is shown";
+        EXPECT_EQ(joint::notationRecordSpanProduceCount() - s0, 0u)
+            << d.name << ": the status bar analyzed a passage although nothing is shown";
     }
 
     delete score;
 }
 
-// ── 2. something shown: one produce on a cold cache, as before ───────────────────────────────────────
+// ── 2. something shown: the passage is analyzed, the whole score never; the cache serves the other callers ─
 TEST_F(NotationNoteSeamSkipDecode, SomethingShownDecodesAsBefore)
 {
     SkipDecodeConfig config;
@@ -337,12 +342,16 @@ TEST_F(NotationNoteSeamSkipDecode, SomethingShownDecodesAsBefore)
         config.apply(d);
         mu::notation::clearHarmonicDecodeCacheForTesting();
         const std::uint64_t c0 = produces();
-        const std::string first = mu::notation::harmonicAnnotation(notes.front());
-        EXPECT_EQ(produces() - c0, 1u) << d.name << ": the first query on a cold cache produces once";
-        EXPECT_FALSE(first.empty()) << d.name;
-        const std::string second = mu::notation::harmonicAnnotation(notes.back());
-        EXPECT_EQ(produces() - c0, 1u) << d.name << ": a second query on the same score is served from the cache";
-        EXPECT_FALSE(second.empty()) << d.name;
+        for (const Note* note : { notes.front(), notes.back() }) {
+            const std::uint64_t s0 = joint::notationRecordSpanProduceCount();
+            EXPECT_FALSE(mu::notation::harmonicAnnotation(note).empty()) << d.name;
+            EXPECT_GT(joint::notationRecordSpanProduceCount(), s0) << d.name << ": the note's passage is analyzed";
+            EXPECT_EQ(produces() - c0, 0u) << d.name << ": the status bar produces no whole-score record";
+        }
+        EXPECT_FALSE(mu::notation::analyzeNoteHarmonicContextDetails(notes.front()).chordResults.empty()) << d.name;
+        EXPECT_EQ(produces() - c0, 1u) << d.name << ": the first other query on a cold cache produces once";
+        EXPECT_FALSE(mu::notation::analyzeNoteHarmonicContextDetails(notes.back()).chordResults.empty()) << d.name;
+        EXPECT_EQ(produces() - c0, 1u) << d.name << ": a second one on the same score is served from the cache";
     }
 
     delete score;

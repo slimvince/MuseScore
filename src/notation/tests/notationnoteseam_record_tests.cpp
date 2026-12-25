@@ -33,7 +33,7 @@
 // record-arm branch carries all three; each renders via the SAME shared formatters. The pins here:
 //   1. the carriage == the record's committed reading at each note's tick;
 //   2. the ordering rule (committed first, then descending §3.3 content score);
-//   3. the status bar renders the carriage's committed symbol;
+//   3. the status bar renders the committed symbol of the record of the note's own passage (run 13, piece S);
 //   4. the harmony write uses the carriage;
 //   5. the context menu's score suffix is the §3.3 committed content score;
 //   6. the edges: an out-of-span tick and a produce failure yield NOTHING (no partial output, #13).
@@ -51,6 +51,7 @@
 #include "composing/icomposinganalysisconfiguration.h"
 #include "composing/analysis/chord/chordanalyzer.h"                 // ChordAnalysisResult / ChordSymbolFormatter / KeySigMode
 #include "composing/analysis/section/sectionrecordadapter.h"        // chordResultFromRecordSegment (the ONE converter)
+#include "composing/analysis/joint/jointboundedspan.h"              // produceBoundedNotationRecord (Pin 3)
 #include "composing/analysis/joint/jointnotationproducer.h"         // produceNotationRecord / noteView
 #include "composing/analysis/joint/jointnotationrecord.h"           // NotationRecord / RecordSegment
 #include "composing/analysis/joint/jointdecoder.h"                  // SegmentSlice (the §3.3 committed content score)
@@ -238,7 +239,10 @@ TEST_F(NotationNoteSeamRecordArm, CarriageOrderingCommittedThenDescendingScore)
     }
 }
 
-// ── Pin 3: the STATUS BAR renders the carriage's committed symbol ────────────────────────────────
+// ── Pin 3: the STATUS BAR renders the committed symbol of the note's own passage ─────────────────
+//
+// Its reading comes from the bounded request for [the note's tick, its end), not from the whole-score record the
+// other consumers read, so the pinned symbol is that record's.
 TEST_F(NotationNoteSeamRecordArm, StatusBarRendersRecordCommittedSymbol)
 {
     RecordArmFlag arm;
@@ -252,20 +256,27 @@ TEST_F(NotationNoteSeamRecordArm, StatusBarRendersRecordCommittedSymbol)
     MasterScore* score = ScoreRW::readScore(kFixtures.front());
     ASSERT_TRUE(score);
 
+    const joint::BoundedSpanSettings settings { arm.cfg->boundedSpanStopTest(), arm.cfg->boundedSpanStepBars(),
+                                                arm.cfg->boundedSpanEmptyStep(), arm.cfg->boundedSpanLimitBars() };
     int rendered = 0;
     for (const NoteAt& na : collectNotes(score)) {
-        const mu::notation::NoteHarmonicContext ctx = mu::notation::analyzeNoteHarmonicContextDetails(na.note);
-        if (ctx.chordResults.empty()) {
+        const joint::BoundedSpanResult passage = joint::produceBoundedNotationRecord(
+            score, "statusbar", na.tick, na.tick + na.note->chord()->actualTicks().ticks(), settings,
+            mu::notation::chordTrackExcludeStaves(score));
+        ASSERT_TRUE(passage.ok);
+        const joint::NoteView nv = joint::noteView(passage.record, na.tick);
+        if (!nv.found || !nv.segment) {
             continue;
         }
-        const mu::notation::FormattedChordResult fmt =
-            mu::notation::formatChordResultForStatusBar(score, ctx.chordResults.front(), ctx.keyFifths);
+        const mu::notation::FormattedChordResult fmt = mu::notation::formatChordResultForStatusBar(
+            score, an::chordResultFromRecordSegment(*nv.segment, committedContentScore(nv.slice)),
+            nv.segment->keySignatureFifths);
         if (fmt.symbol.empty()) {
             continue;   // a rootless chromatic committed class renders no symbol — nothing to find
         }
         const std::string annotation = mu::notation::harmonicAnnotation(na.note);
         EXPECT_NE(annotation.find(fmt.symbol), std::string::npos)
-            << "status bar did not render the record-committed symbol '" << fmt.symbol << "'";
+            << "status bar did not render the passage's committed symbol '" << fmt.symbol << "'";
         ++rendered;
     }
     EXPECT_GT(rendered, 0) << "no note rendered a status-bar symbol";

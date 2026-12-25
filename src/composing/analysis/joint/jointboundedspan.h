@@ -104,10 +104,11 @@ struct BoundedSpanSettings {
 inline constexpr std::array<int, 2> kBoundedSpanStepBars { 1, 2 };
 inline constexpr std::array<int, 3> kBoundedSpanLimitBars { 8, 16, 32 };
 
-/// PLACEHOLDER values, not a recommendation: the user has not chosen the four settings yet. The settings'
-/// registered defaults (composingconfiguration.cpp) read this constant, so the choice is one edit here.
+/// The four settings' values, ruled by the user on 2026-12-25 (11:58) and provisional: stop test A, steps of 1 bar,
+/// empty-step rule E1, at most 16 bars added on each side. The settings' registered defaults
+/// (composingconfiguration.cpp) read this constant, so a later choice is one edit here.
 inline constexpr BoundedSpanSettings kPlaceholderBoundedSpanSettings {
-    BoundedSpanStopTest::A, 1, BoundedSpanEmptyStep::E1, 32
+    BoundedSpanStopTest::A, 1, BoundedSpanEmptyStep::E1, 16
 };
 
 bool isBoundedSpanStepBars(int bars);

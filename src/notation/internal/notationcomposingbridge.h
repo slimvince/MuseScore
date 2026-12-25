@@ -91,7 +91,11 @@ struct NoteHarmonicContext {
 /// Computes the harmonic annotation string appended to the status bar when a
 /// note is selected.  Returns "[Key] Sym [Roman] (score) | ..." or "" if no
 /// analysis is possible.  When the display preferences show neither the key nor
-/// any chord line, returns "" without analyzing (no whole-score decode; OI-387).
+/// any chord line, returns "" without analyzing (OI-387).
+/// With useJointNotationRecord on (the default) the note's passage is analyzed, never the
+/// whole score: the ticks the note is written for, grown by the four bounded-span
+/// settings (joint::produceBoundedNotationRecord).  Every call analyzes anew.
+/// Do not call it while the score is being changed (NotationAccessibility sees to that).
 std::string harmonicAnnotation(const mu::engraving::Note* note);
 
 /// Extract pitch context from a note and run harmonic analysis, preferring the

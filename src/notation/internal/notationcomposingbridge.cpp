@@ -43,6 +43,7 @@
 
 #include "global/async/asyncable.h"          // the note seam's record cache subscribes to Score::changesChannel()
 
+#include "engraving/dom/chord.h"
 #include "engraving/dom/factory.h"
 #include "engraving/dom/harmony.h"
 #include "engraving/dom/measure.h"
@@ -60,6 +61,7 @@
 #include "composing/analysis/section/sectionanalyzer.h"
 #include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord / regionFromRecordSegment (record path)
 #include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView / NotationRecord
+#include "composing/analysis/joint/jointboundedspan.h"         // produceBoundedNotationRecord (the status bar's request)
 #include "composing/analysis/joint/jointdecoder.h"             // ChordCache (the note-seam record arm resolves alternatives)
 #include "composing/icomposinganalysisconfiguration.h"
 #include "modularity/ioc.h"
@@ -629,8 +631,9 @@ namespace {
 // ── The note seam's record cache (OI-387; the fix plan's run 1, piece P2) ─────────────────────────────
 //
 // The record arm of analyzeHarmonicContextAtTick is a view into the whole-score joint notation record, and
-// producing that record is a whole-score decode. A note selection (status bar), the context menu and "Tune
-// as" each query the seam, so before this cache every query paid one decode. The cache holds ONE record and
+// producing that record is a whole-score decode. The context menu and "Tune as" each query the seam, so
+// before this cache every query paid one decode. (The status bar no longer does: harmonicAnnotation
+// analyzes the note's passage and stores nothing.) The cache holds ONE record and
 // serves it to every query on the same score state: one decode per score edit, not one per query. It
 // changes no answer: the record is a function of the score's content and the excluded staves only
 // (produceNotationRecord and buildAdapterFacts read no preference; the stem passed here is always empty),
@@ -946,6 +949,36 @@ size_t harmonicDecodeCacheBuildCountForTesting()
     return g_windowCache.buildCount;
 }
 
+// The status bar's reading of a selected note on the record arm: the record of the note's own passage. The
+// selection is the ticks the note is written for, [its tick, its end); the music around it is added by the four
+// bounded-span settings until the reading inside the selection settles. Never the whole-score record, and nothing
+// is stored. A grace note has no written time of its own, so the chord it belongs to gives the end. A failed
+// request, or a passage without a reading at the note's tick, gives an empty context.
+static NoteHarmonicContext noteContextFromPassage(const Note* note,
+                                                  const mu::composing::IComposingAnalysisConfiguration& prefs)
+{
+    namespace joint = mu::composing::analysis::joint;
+
+    if (!note) {
+        return {};
+    }
+    const Score* sc = note->score();
+    const Chord* chord = note->chord();
+    if (chord->isGrace()) {
+        chord = toChord(chord->explicitParent());
+    }
+    const int startTick = note->tick().ticks();
+    const int endTick = startTick + chord->actualTicks().ticks();
+
+    const joint::BoundedSpanSettings settings {
+        prefs.boundedSpanStopTest(), prefs.boundedSpanStepBars(), prefs.boundedSpanEmptyStep(),
+        prefs.boundedSpanLimitBars()
+    };
+    const joint::BoundedSpanResult res = joint::produceBoundedNotationRecord(
+        sc, std::string(), startTick, endTick, settings, chordTrackExcludeStaves(sc));
+    return res.ok ? buildNoteContextFromRecord(res.record, note->tick()) : NoteHarmonicContext();
+}
+
 std::string harmonicAnnotation(const Note* note)
 {
     static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> config;
@@ -954,12 +987,11 @@ std::string harmonicAnnotation(const Note* note)
         return "";
     }
 
-    // What the status bar shows, read BEFORE the decode (OI-387, remedy 2: skip the decode when nothing is
+    // What the status bar shows, read BEFORE the analysis (OI-387, remedy 2: skip it when nothing is
     // shown). The key is shown only with showKeyModeInStatusBar; a chord line only for a format that is both
     // analyzed and shown, and only when at least one alternative may be shown (the loop below stops at
-    // maxShown). With neither, every branch below returns "" whatever the reading is, so the whole-score
-    // decode is skipped and "" returned. In every other case the code below runs as before: the decode reads
-    // no preference and changes none, so reading these values ahead of it changes no answer.
+    // maxShown). With neither, every branch below returns "" whatever the reading is, so nothing is analyzed
+    // and "" returned. The analysis reads none of these preferences, so reading them ahead of it changes no answer.
     const bool wantKey = prefs->showKeyModeInStatusBar();
     const bool wantSym = prefs->analyzeForChordSymbols() && prefs->showChordSymbolsInStatusBar();
     // Keep function labels paired with the shown chord analysis even when the key guess is tentative.
@@ -971,7 +1003,9 @@ std::string harmonicAnnotation(const Note* note)
         return "";
     }
 
-    const NoteHarmonicContext context = analyzeNoteHarmonicContextDetails(note);
+    const NoteHarmonicContext context = prefs->useJointNotationRecord()
+                                        ? noteContextFromPassage(note, *prefs)
+                                        : analyzeNoteHarmonicContextDetails(note);
     const int keyFifths = context.keyFifths;
     const auto keyMode = context.keyMode;
     const auto& chordResults = context.chordResults;

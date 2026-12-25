@@ -24,9 +24,11 @@
 #define MU_NOTATION_NOTATIONACCESSIBILITY_H
 
 #include "inotationaccessibility.h"
+#include "inotationinteraction.h"
 #include "notationtypes.h"
 
 #include "async/asyncable.h"
+#include "async/channel.h"
 #include "async/notification.h"
 
 namespace mu::notation {
@@ -47,14 +49,26 @@ private:
     const engraving::Score* score() const;
     const engraving::Selection* selection() const;
 
+    void onScoreInited();
+    bool isScoreChangeInProgress() const;
+
     void updateAccessibilityInfo();
 
     void setAccessibilityInfo(const QString& info);
 
     QString rangeAccessibilityInfo() const;
-    QString singleElementAccessibilityInfo() const;
+    QString singleElementAccessibilityInfo();
+    const std::string& harmonicInfo(const engraving::Note* note);
 
     const IGetScore* m_getScore = nullptr;
+    INotationInteractionPtr m_interaction;
+    muse::async::Channel<engraving::ScoreChanges> m_scoreChanges;
+
+    // The harmonic part of the text on display and the note it was read for; null: none was read. It lasts only while
+    // that note stays selected and the score unchanged, so that a notification that changes neither does not read again.
+    const engraving::Note* m_harmonicNote = nullptr;
+    std::string m_harmonicInfo;
+
     muse::ValCh<std::string> m_accessibilityInfo;
 };
 }

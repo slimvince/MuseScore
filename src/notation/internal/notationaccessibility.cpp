@@ -32,6 +32,7 @@
 #include "engraving/dom/part.h"
 #include "engraving/dom/segment.h"
 #include "engraving/dom/staff.h"
+#include "engraving/editing/undo.h"
 
 using namespace muse::async;
 using namespace mu::engraving;
@@ -39,14 +40,47 @@ using namespace mu::notation;
 using namespace muse::accessibility;
 
 NotationAccessibility::NotationAccessibility(const Notation* notation)
-    : m_getScore(notation)
+    : m_getScore(notation), m_interaction(notation->interaction())
 {
-    notation->interaction()->selectionChanged().onNotify(this, [this]() {
+    m_interaction->selectionChanged().onNotify(this, [this]() {
         updateAccessibilityInfo();
     });
 
     notation->notationChanged().onReceive(this, [this](const muse::RectF&) {
         updateAccessibilityInfo();
+    });
+
+    // Note input starts and ends, and text editing ends, without a signal above that is sure to follow.
+    m_interaction->noteInput()->noteInputStarted().onReceive(this, [this](bool) {
+        updateAccessibilityInfo();
+    });
+
+    m_interaction->noteInput()->noteInputEnded().onNotify(this, [this]() {
+        updateAccessibilityInfo();
+    });
+
+    m_interaction->textEditingEnded().onReceive(this, [this](TextBase*) {
+        updateAccessibilityInfo();
+    });
+
+    m_getScore->scoreInited().onNotify(this, [this]() {
+        onScoreInited();
+    });
+}
+
+void NotationAccessibility::onScoreInited()
+{
+    m_harmonicNote = nullptr;
+    m_scoreChanges.disconnect(this);
+
+    if (!score()) {
+        return;
+    }
+
+    // Every finished edit, undo and redo is sent here before the notation's own signals (Score::endCmd, Score::undoRedo).
+    m_scoreChanges = score()->changesChannel();
+    m_scoreChanges.onReceive(this, [this](const ScoreChanges&) {
+        m_harmonicNote = nullptr;
     });
 }
 
@@ -113,6 +147,10 @@ void NotationAccessibility::updateAccessibilityInfo()
         return;
     }
 
+    if (selection()->element() != m_harmonicNote) {
+        m_harmonicNote = nullptr;
+    }
+
     QString newAccessibilityInfo;
 
     if (selection()->isSingle()) {
@@ -170,7 +208,35 @@ QString NotationAccessibility::rangeAccessibilityInfo() const
            .arg(end);
 }
 
-QString NotationAccessibility::singleElementAccessibilityInfo() const
+// A change of the score that has begun and not ended: dragging (or any other open command), entering notes, editing
+// text, moving a grip. Holding an arrow key is not one: each press is a finished command of its own.
+bool NotationAccessibility::isScoreChangeInProgress() const
+{
+    const UndoStack* undoStack = score()->undoStack();
+
+    return m_interaction->isDragStarted()
+           || (undoStack && undoStack->hasActiveCommand())
+           || m_interaction->noteInput()->isNoteInputMode()
+           || m_interaction->isTextEditingStarted()
+           || m_interaction->isGripEditStarted();
+}
+
+// The harmonic part of a selected note's text. While the score is being changed nothing is analyzed and nothing is
+// shown; when the change has ended, the note is read once, however many signals follow.
+const std::string& NotationAccessibility::harmonicInfo(const Note* note)
+{
+    if (isScoreChangeInProgress()) {
+        m_harmonicNote = nullptr;
+        m_harmonicInfo.clear();
+    } else if (note != m_harmonicNote) {
+        m_harmonicInfo = harmonicAnnotation(note);
+        m_harmonicNote = note;
+    }
+
+    return m_harmonicInfo;
+}
+
+QString NotationAccessibility::singleElementAccessibilityInfo()
 {
     const EngravingItem* element = selection()->element();
     if (!element) {
@@ -201,7 +267,7 @@ QString NotationAccessibility::singleElementAccessibilityInfo() const
 
     // When a single note is selected, append harmonic analysis to the status bar.
     if (element->isNote()) {
-        const std::string annotation = harmonicAnnotation(toNote(element));
+        const std::string& annotation = harmonicInfo(toNote(element));
         if (!annotation.empty()) {
             accessibilityInfo += "; " + QString::fromStdString(annotation);
         }
