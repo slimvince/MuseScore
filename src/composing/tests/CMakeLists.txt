@@ -92,6 +92,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/postscoringgates_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/progressionrecognizer_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/reachback_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/record_tones_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/regionanalysis_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/section_record_adapter_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/slicer_tests.cpp

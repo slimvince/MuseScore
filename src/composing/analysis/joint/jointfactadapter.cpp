@@ -32,6 +32,8 @@
 
 // L1 published fact surface — the ONLY note-fact source (OI-180: no module-private raw-note walk).
 #include "composing/analysis/notemodel/note_model.h"
+#include "composing/analysis/notemodel/notatedmarks.h"        // the sustain-pedal marks
+#include "composing/analysis/scoreharvest/metricweights.h"    // regionMetricWeightForOnsetTick
 
 // The score's STRUCTURAL facts (measure layout, initial key signature/mode, meter). No note read.
 #include "engraving/dom/measure.h"
@@ -48,6 +50,7 @@ namespace mu::composing::analysis::joint {
 namespace {
 using namespace mu::engraving;
 namespace nm = mu::composing::analysis::notemodel;
+namespace ebr = mu::composing::analysis::engravingbridge;
 
 // The pinned corpus tick convention (music21_batch.py / note_events.json ticks_per_quarter; the ★R1
 // four-beat window and the whole module assume it — load_pieces STOPs if note_events disagrees).
@@ -362,6 +365,43 @@ int melodic(const std::vector<std::tuple<int, int, int> >& pn, size_t i, int dir
     return (std::abs(otherMidi - curMidi) <= 2) ? MV_STEP : MV_LEAP;
 }
 
+// The sustain-pedal spans that overlap [startTick, endTick), per staff.
+ebr::PedalWindowsByStaff sustainPedals(const Score* score, int startTick, int endTick)
+{
+    ebr::PedalWindowsByStaff out;
+    for (const nm::NotatedMark& m : nm::readNotatedMarks(score, startTick, endTick).marks) {   // by start, end
+        if (m.kind == nm::NotatedMarkKind::Pedal && m.pedal == nm::PedalKind::Damper && m.staff >= 0 && m.endTick > m.tick) {
+            out[static_cast<size_t>(m.staff)].push_back({ m.tick, m.endTick });
+        }
+    }
+    return out;
+}
+
+// The model's notes, less the excluded staves', for `sounding`.
+std::vector<ebr::WeighedNote> soundingNotes(const nm::NoteModel& model, const ebr::PedalWindowsByStaff& pedals,
+                                            const std::set<size_t>& excludeStaves)
+{
+    std::vector<ebr::WeighedNote> out;
+    out.reserve(model.notes().size());
+    std::optional<std::pair<int, double> > last;   // the notes come by onset: one lookup for each
+    for (const nm::NoteEvent& e : model.notes()) {
+        const size_t staff = static_cast<size_t>(e.staff);
+        if (excludeStaves.count(staff)) {
+            continue;                       // as in the decode's input (OI-204)
+        }
+        double weight = 0.0;
+        if (pedals.count(staff)) {          // only a pedal's tail reads it
+            if (!last || last->first != e.onset) {
+                nm::recordRead(nm::ReadPlace::PointLookup, e.onset);
+                last = { e.onset, scoreharvest::regionMetricWeightForOnsetTick(model.score(), e.onset) };
+            }
+            weight = last->second;
+        }
+        out.push_back({ e, weight });
+    }
+    return out;
+}
+
 AdapterFacts scoreFactsOf(const Score* score, const std::string& stem)
 {
     AdapterFacts fx;
@@ -533,13 +573,26 @@ AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::str
     // measure, so every note sounding in a measure begins in it, and only a note that touches another one, thus of the
     // same measure or across one barline, can give it an approach or departure (melodic, above).
     const Measure* const before = first->prevMeasure();
-    const nm::NoteModel model = nm::NoteModel::build(score, (before ? before : first)->tick().ticks(),
+    const int readStart = (before ? before : first)->tick().ticks();
+    // The model starts earlier when a sustain pedal held into the span does: what was struck since then may still sound
+    // (`sounding`). The facts below are made from `readStart` on, whatever the pedal.
+    fx.sounding.pedals = sustainPedals(score, first->tick().ticks(), last->endTick().ticks());
+    int modelStart = readStart;
+    for (const auto& staffPedals : fx.sounding.pedals) {
+        modelStart = std::min(modelStart, staffPedals.second.front().startTick);   // the earliest of the staff
+    }
+    modelStart = std::max(modelStart, std::min(readStart, first->tick().ticks() - ebr::kPedalTailLookBackTicks));
+    const nm::NoteModel model = nm::NoteModel::build(score, modelStart,
                                                      last == scoreLast ? grid.scoreEnd : last->endTick().ticks() + 1);
+    fx.sounding.notes = soundingNotes(model, fx.sounding.pedals, excludeStaves);
 
     std::vector<NoteRec> notes;
     notes.reserve(model.notatedNotes().size());
     nm::beginReadPass(nm::ReadPlace::FactNotes);
     for (const nm::NotatedNote& nn : model.notatedNotes()) {
+        if (nn.onset < readStart) {
+            continue;                       // read for `sounding` alone
+        }
         nm::recordRead(nm::ReadPlace::FactNotes, nn.onset);
         if (nn.isGrace) {
             continue;                       // music21 skips grace (duration.quarterLength == 0 => dur<=0)

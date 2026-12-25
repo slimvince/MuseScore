@@ -41,6 +41,7 @@
 #include "composing/analysis/joint/jointboundedspan.h"
 #include "composing/analysis/joint/jointnotationproducer.h"
 #include "composing/analysis/notemodel/note_model.h"
+#include "composing/analysis/section/sectionrecordadapter.h"
 
 #include "engraving/dom/masterscore.h"
 #include "engraving/dom/measure.h"
@@ -230,6 +231,34 @@ TEST(JointPassageGuardTests, ATickRangeReadsItsPassageOnly)
             EXPECT_EQ(decoded.count(bar), 1u) << p.name << ": bar " << bar << " did not reach the decoder";
         }
     }
+}
+
+// The section MuseScore's commands show, built from a passage's record: its regions' tones included.
+TEST(JointPassageGuardTests, ASectionOfAPassageReadsItsPassageOnly)
+{
+    const Fixture f;
+    ASSERT_TRUE(f.score);
+    int withRegions = 0;
+    for (const Passage& p : passages(f)) {
+        joint::NotationRecordResult r;
+        const nm::ReadRecord request = recordOf([&]() {
+            r = joint::produceNotationRecord(f.score, "passage", joint::AnalysisSpan::ticks(p.start, p.end));
+        });
+        ASSERT_TRUE(r.ok) << p.name << ": " << r.error;
+        mu::composing::analysis::AnalyzedSection section;
+        const nm::ReadRecord rec = recordOf([&]() {
+            section = mu::composing::analysis::analyzeSectionFromRecord(f.score, Fraction::fromTicks(p.start),
+                                                                        Fraction::fromTicks(p.end), {}, r.record);
+        });
+        expectInside(f, rec, p.barLo, p.barHi, p.name + ", the section");
+        EXPECT_LE(rec.at(ReadPlace::PointLookup).entries, request.at(ReadPlace::PointLookup).entries) << p.name;
+        EXPECT_EQ(section.regions.size(), r.record.segments.size()) << p.name;
+        withRegions += section.regions.empty() ? 0 : 1;
+        for (const mu::composing::analysis::AnalyzedRegion& region : section.regions) {
+            EXPECT_FALSE(region.tones.empty()) << p.name << ": the region at tick " << region.startTick;
+        }
+    }
+    EXPECT_GE(withRegions, 5) << "only the click has no region: nothing is struck in it";
 }
 
 TEST(JointPassageGuardTests, EveryStepOfAGrowthReadsItsOwnSpanOnly)

@@ -31,6 +31,7 @@
 #include <algorithm>
 #include <array>
 #include <limits>
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -38,8 +39,8 @@
 #include "engraving/dom/pitchspelling.h"      // Tpc::TPC_C (line-of-fifths origin: lof = tpc - TPC_C)
 
 #include "composing/analysis/section/keyareagrouping.h"           // groupKeyAreas
-#include "composing/analysis/engravingbridge/regiontonecollector.h"   // weightedPcView (the L1 tone view)
-#include "composing/analysis/notemodel/note_model.h"               // NoteModel (Layer 1)
+#include "composing/analysis/chord/analysisutils.h"               // normalizePc
+#include "composing/analysis/engravingbridge/regiontonecollector.h"   // pedalTails / countsAsSounding
 #include "composing/analysis/joint/jointnotationrecord.h"          // NotationRecord / RecordSegment / recordDiatonicToKey
 #include "composing/analysis/joint/jointdecoder.h"                 // ChordCache / SegmentSlice / PosteriorAxis
 #include "composing/analysis/joint/jointprimitives.h"              // frameworkAndRoot / rootSpellingLof / Framework
@@ -265,7 +266,7 @@ ChordAnalysisResult chordResultFromRecordSegment(const joint::RecordSegment& seg
 }
 
 // One committed record segment + its §3.3 slice -> one AnalyzedRegion, EXCEPT the sounding tones (the
-// caller fills those from L1 where it has the score). The SHARED per-segment mapping (#6): the
+// caller fills those with recordTones where it needs them). The SHARED per-segment mapping (#6): the
 // analyzeSectionFromRecord loop below AND the note-seam record arm both call it, so the committed
 // reading, the two-mode key + RAW nats gap, the exposure bucket, and the §3.3 chord-axis alternatives
 // are derived in exactly ONE place. Pure: reads only seg/slice.
@@ -307,10 +308,76 @@ AnalyzedRegion regionFromRecordSegment(const joint::RecordSegment& seg, const jo
     return r;
 }
 
+std::vector<ChordAnalysisTone> recordTones(const joint::NotationRecord& rec, int startTick, int endTick)
+{
+    struct Sounding {
+        int pitch = std::numeric_limits<int>::max();   // the lowest
+        int tpc = -1;
+        int duration = 0;
+        double weight = 0.0;
+        std::map<int, int> attacks;          // position -> notes; one sounding in from before counts at startTick
+        bool attackedAtStart = false;
+
+        void add(int notePitch, int noteTpc, int ticks, double noteWeight)
+        {
+            duration += ticks;
+            weight += noteWeight;
+            if (notePitch < pitch) {
+                pitch = notePitch;
+                tpc = noteTpc;
+            }
+        }
+    };
+    std::array<Sounding, 12> byPc;
+    for (const ebr::WeighedNote& n : rec.sounding.notes) {
+        if (n.onset >= endTick) {
+            break;                           // the notes come by onset
+        }
+        const int duration = std::min(n.release, endTick) - std::max(n.onset, startTick);
+        if (duration <= 0 || !ebr::countsAsSounding(n)) {
+            continue;
+        }
+        Sounding& s = byPc[static_cast<size_t>(normalizePc(n.pitch))];
+        s.add(n.pitch, n.tpc, duration, static_cast<double>(duration) / (endTick - startTick));
+        ++s.attacks[std::max(n.onset, startTick)];
+        s.attackedAtStart = s.attackedAtStart || n.onset == startTick;
+    }
+    for (const ebr::PedalTail& t : ebr::pedalTails(rec.sounding.notes, rec.sounding.pedals, startTick, endTick,
+                                                   kDefaultChordAnalyzerPreferences)) {
+        byPc[static_cast<size_t>(normalizePc(t.pitch))].add(t.pitch, t.tpc, t.duration, t.weight);
+    }
+
+    double total = 0.0;
+    int bass = std::numeric_limits<int>::max();
+    for (const Sounding& s : byPc) {
+        total += s.weight;
+        bass = std::min(bass, s.pitch);
+    }
+    std::vector<ChordAnalysisTone> tones;
+    for (const Sounding& s : byPc) {
+        if (s.duration == 0) {
+            continue;
+        }
+        ChordAnalysisTone t;
+        t.pitch = s.pitch;
+        t.tpc = s.tpc;
+        t.weight = s.weight / total;
+        t.isBass = t.pitch == bass;
+        t.durationInRegion = s.duration;
+        t.distinctMetricPositions = static_cast<int>(s.attacks.size());
+        for (const auto& at : s.attacks) {
+            t.simultaneousVoiceCount = std::max(t.simultaneousVoiceCount, at.second);
+        }
+        t.onsetAtRegionStart = s.attackedAtStart;
+        tones.push_back(t);
+    }
+    return tones;
+}
+
 AnalyzedSection analyzeSectionFromRecord(const mu::engraving::Score* sc,
                                          const mu::engraving::Fraction& from,
                                          const mu::engraving::Fraction& to,
-                                         const std::set<size_t>& excludeStaves,
+                                         const std::set<size_t>& /*excludeStaves*/,
                                          const joint::NotationRecord& rec)
 {
     AnalyzedSection out;
@@ -320,11 +387,6 @@ AnalyzedSection analyzeSectionFromRecord(const mu::engraving::Score* sc,
     if (!sc || to <= from) {
         return out;
     }
-
-    // LAYER 1 — the tie-resolved note model, built once; the per-segment tone view derives over it.
-    // This is the SAME composing-side L1 surface the legacy analyzeSection uses (weightedPcView), NOT
-    // the notation-side collector (#7, amendment 3). The record carries no per-segment raw tones.
-    const notemodel::NoteModel noteModel = notemodel::NoteModel::build(sc);
 
     // Resolve alternative candidate classes to roots/spellings with the decoder's own root convention
     // (chordFactorPcs[0] or chromaticRootPc). One cache for the whole section.
@@ -350,9 +412,8 @@ AnalyzedSection analyzeSectionFromRecord(const mu::engraving::Score* sc,
         // (#6 — the same path the note-seam record arm takes).
         AnalyzedRegion r = regionFromRecordSegment(seg, slice, referenceFifths, cache);
 
-        // tones: re-collect over the segment span from the L1 note surface (DERIVABLE; the record does
-        // not carry raw tones). This is the SPAN seam's own fill — the note-seam view carries no tones.
-        r.tones = ebr::weightedPcView(noteModel, seg.startTick, seg.endTick, excludeStaves);
+        // tones: from the record's notes. This is the SPAN seam's own fill — the note-seam view carries none.
+        r.tones = recordTones(rec, seg.startTick, seg.endTick);
 
         out.regions.push_back(std::move(r));
     }

@@ -25,6 +25,7 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationannotate_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationdecodecache_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/notationimplode_sounding_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationimplode_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationinteraction_harmony_pinning_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationnoteseam_record_tests.cpp

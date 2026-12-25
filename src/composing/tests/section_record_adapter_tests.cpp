@@ -24,7 +24,7 @@
 // analyzeSectionFromRecord: it derives the shared AnalyzedSection from a joint::NotationRecord (built
 // via produceNotationRecord on a real .mscx) faithfully to the record's published fields, applies the
 // C1 two-mode key axis + the raw §3.3 gap in normalizedConfidence + the P1 gap-based assertive gate,
-// re-collects per-segment tones from the L1 surface, ranks the chord-axis alternatives by content
+// takes per-segment tones from the record's own notes, ranks the chord-axis alternatives by content
 // score, groups key areas via the shared helper, suspends the pedal fact, and honours the [from, to)
 // overlap window + the null/degenerate guards. The adapter is LIVE on the production notation path
 // since the user-ratified notation switch (2026-07-27): the notation bridges call it.
@@ -34,6 +34,7 @@
 #include <algorithm>
 #include <limits>
 #include <optional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -147,7 +148,6 @@ TEST(SectionRecordAdapterTests, MapsRecordFieldsFaithfullyOverTheWholeSpan)
     // whole span -> 1:1 with the record's segments, in order.
     ASSERT_EQ(sec.regions.size(), rec.record.segments.size());
 
-    bool anyTones = false;
     for (size_t i = 0; i < sec.regions.size(); ++i) {
         const an::AnalyzedRegion& r = sec.regions[i];
         const joint::RecordSegment& seg = rec.record.segments[i];
@@ -205,9 +205,20 @@ TEST(SectionRecordAdapterTests, MapsRecordFieldsFaithfullyOverTheWholeSpan)
             EXPECT_GE(r.alternatives[a - 1].identity.score, r.alternatives[a].identity.score) << ctx;
         }
 
-        anyTones = anyTones || !r.tones.empty();
+        // tones: the pitch classes of the record's own notes that sound in the segment
+        std::set<int> expectPcs;
+        for (const auto& n : rec.record.sounding.notes) {
+            if (n.onset < seg.endTick && n.release > seg.startTick) {
+                expectPcs.insert(n.pitch % 12);
+            }
+        }
+        std::set<int> pcs;
+        for (const an::ChordAnalysisTone& t : r.tones) {
+            pcs.insert(t.pitch % 12);
+        }
+        EXPECT_FALSE(pcs.empty()) << ctx;
+        EXPECT_EQ(pcs, expectPcs) << ctx;
     }
-    EXPECT_TRUE(anyTones) << "the score has notes — some region must carry re-collected tones";
 
     // key areas: cover the region span, ascending, every region assigned, adjacent areas distinct
     ASSERT_FALSE(sec.keyAreas.empty());

@@ -29,6 +29,7 @@
 #include <vector>
 
 #include "jointdecoder.h"   // Piece / NoteRec / EventRec
+#include "composing/analysis/engravingbridge/regiontonecollector.h"   // SoundingNotes
 
 namespace mu::engraving {
 class Score;
@@ -75,12 +76,18 @@ namespace mu::composing::analysis::joint {
 // score's first measure (its pickup and first time signature) and its last one, the initial key signature, the list
 // of time-signature changes, and the measure at a given tick. Bar numbers and metric classes follow from these: a
 // bar's number is computed from the pickup's length and the changes of meter, not counted from the score's start.
+// One bounded exception, for `sounding` alone: the measures back to the start of a sustain pedal held into the range.
 
 struct AdapterFacts {
     bool ok = false;
     std::string error;
 
     Piece piece;                          ///< notes/events populated + prepare() called.
+
+    /// Not decode input: every note of the note model `piece` was made from, less the excluded staves', and the
+    /// sustain-pedal spans of the request's measures. For a range that starts under a pedal, the notes struck since that
+    /// pedal's start too, at most engravingbridge::kPedalTailLookBackTicks before the range's first measure.
+    engravingbridge::SoundingNotes sounding;
     std::optional<int> meterBeats;        ///< first time-signature numerator (music21 _time_signature).
     std::optional<int> meterBeatType;     ///< first time-signature denominator.
     bool multiMeter = false;              ///< more than one distinct time signature.

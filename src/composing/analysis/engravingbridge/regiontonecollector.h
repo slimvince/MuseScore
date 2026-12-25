@@ -46,11 +46,13 @@
 // See cowork_types_header_design.md.
 
 #include <cstddef>
+#include <map>
 #include <set>
 #include <vector>
 
 #include "composing/analysis/types/analysistypes.h"
 #include "composing/analysis/notemodel/note_model.h"
+#include "composing/analysis/scoreharvest/metricweights.h"   // PedalWindow
 #include "engraving/dom/part.h"
 #include "engraving/dom/score.h"
 #include "engraving/dom/staff.h"
@@ -131,6 +133,49 @@ void collectSoundingAt(const mu::engraving::Score* sc,
 /// Convert raw sounding notes to analysis tones. Marks the lowest pitch as bass.
 std::vector<mu::composing::analysis::ChordAnalysisTone>
 buildTones(const std::vector<SoundingNote>& sounding);
+
+// ── What the sustain pedal holds ─────────────────────────────────────────────
+
+/// Whether a note counts toward the tones of a stretch: it plays, is visible, stands on an eligible staff and is no
+/// grace note. The lossless note model keeps the others, flagged.
+inline bool countsAsSounding(const mu::composing::analysis::notemodel::NoteEvent& n)
+{
+    return n.staffEligible && n.plays && n.visible && !n.isGrace;
+}
+
+/// The sustain-pedal spans of each staff, by (start, end).
+using PedalWindowsByStaff = std::map<std::size_t, std::vector<mu::composing::analysis::scoreharvest::PedalWindow>>;
+
+/// A note of the note model with the metric weight of its onset (scoreharvest::regionMetricWeightForBeatType).
+struct WeighedNote : mu::composing::analysis::notemodel::NoteEvent {
+    double attackWeight = 0.0;
+};
+
+/// How far before a stretch a note may be struck and still sound in it by the pedal: four whole notes.
+inline constexpr int kPedalTailLookBackTicks = 16 * mu::engraving::Constants::DIVISION;
+
+/// The notes of a part of the score and the pedal spans over it: what the tones of any stretch of it are made from.
+struct SoundingNotes {
+    std::vector<WeighedNote> notes;     ///< by onset; `attackWeight` is set only where a staff has a pedal span (else 0)
+    PedalWindowsByStaff pedals;
+};
+
+/// A note the pedal holds in a stretch after its written end.
+struct PedalTail {
+    int pitch = 0;
+    int tpc = -1;
+    int duration = 0;        ///< ticks of the stretch it sounds in after its written end
+    double weight = 0.0;     ///< duration / the stretch's length × the attack's weight × pedalTailWeightMultiplier
+};
+
+/// The notes the sustain pedal holds in [startTick, endTick) after their written end, in the order of `notes`. The ONE
+/// pedal-tail rule: weightedPcView and the record's tones (section/sectionrecordadapter.h, recordTones) both use it. A
+/// note struck at most kPedalTailLookBackTicks before the stretch, whose written end lies in a pedal span of its staff,
+/// sounds on to the end of that span (of several, the one that ends first). No written release is changed.
+/// `notes`: by onset. `pedals`: every span that overlaps the stretch; others may be among them.
+std::vector<PedalTail> pedalTails(const std::vector<WeighedNote>& notes, const PedalWindowsByStaff& pedals,
+                                  int startTick, int endTick,
+                                  const mu::composing::analysis::ChordAnalyzerPreferences& prefs);
 
 // ── Region-scope tone accumulation ───────────────────────────────────────────
 

@@ -30,6 +30,7 @@
 #include "jointadapter.h"
 #include "jointdecoder.h"
 #include "jointprimitives.h"
+#include "composing/analysis/engravingbridge/regiontonecollector.h"   // SoundingNotes
 
 // ── The NOTATION OUTPUT-SURFACE RECORD (the A-native record; notation output-surface contract §3) ──
 //
@@ -158,6 +159,11 @@ struct NotationRecord {
 
     // §3.4 the un-rounded modal reading, one entry per key run (C1; ratified decision 1).
     std::vector<ModalKeyRun> modalReading;
+
+    // The notes of the note model the decode's input was made from, ties resolved, and the sustain-pedal spans: the one
+    // source of what sounds in a stretch of the analyzed span (AdapterFacts::sounding). An upbeat's notes are among them,
+    // and those that do not play or are hidden, flagged; an excluded staff's are not. The decode reads none of it.
+    engravingbridge::SoundingNotes sounding;
 };
 
 /// Assemble the notation record for a decoded piece (contract §3.1–§3.3). Score-decode-INDEPENDENT:

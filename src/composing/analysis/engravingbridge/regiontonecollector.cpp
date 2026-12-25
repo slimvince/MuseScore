@@ -41,6 +41,44 @@ namespace shv = mu::composing::analysis::scoreharvest;
 
 namespace mu::composing::analysis::engravingbridge {
 
+std::vector<PedalTail> pedalTails(const std::vector<WeighedNote>& notes, const PedalWindowsByStaff& pedals,
+                                  int startTick, int endTick, const ChordAnalyzerPreferences& prefs)
+{
+    std::vector<PedalTail> tails;
+    if (pedals.empty() || endTick <= startTick || prefs.pedalTailWeightMultiplier <= 0.0) {
+        return tails;
+    }
+    const auto first = std::lower_bound(notes.begin(), notes.end(), startTick - kPedalTailLookBackTicks,
+                                        [](const WeighedNote& n, int tick) { return n.onset < tick; });
+    for (auto n = first; n != notes.end() && n->onset < endTick; ++n) {
+        const auto staffPedals = pedals.find(static_cast<std::size_t>(n->staff));
+        if (n->release >= endTick || staffPedals == pedals.end() || !countsAsSounding(*n)) {
+            continue;
+        }
+        int pedalRelease = std::numeric_limits<int>::max();
+        for (const shv::PedalWindow& window : staffPedals->second) {
+            if (window.startTick >= n->release) {
+                break;
+            }
+            if (window.endTick > n->release && window.endTick > startTick) {
+                pedalRelease = std::min(pedalRelease, window.endTick);
+            }
+        }
+        if (pedalRelease == std::numeric_limits<int>::max()) {
+            continue;
+        }
+        const int duration = std::min(pedalRelease, endTick) - std::max(n->release, startTick);
+        if (duration <= 0) {
+            continue;
+        }
+        tails.push_back({ n->pitch, n->tpc, duration,
+                          (static_cast<double>(duration) / (endTick - startTick))
+                          * n->attackWeight
+                          * prefs.pedalTailWeightMultiplier });
+    }
+    return tails;
+}
+
 std::vector<mu::composing::analysis::ChordAnalysisTone>
 weightedPcView(const notemodel::NoteModel& noteModel,
                int startTickInt,
@@ -79,8 +117,7 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     // plays, is visible, and is not a grace note. The lossless model keeps the
     // rest (flagged); this is where the keep/drop decision is applied.
     auto passes = [&](const NoteEvent& e) -> bool {
-        return e.staffEligible && !excludeStaves.count(static_cast<std::size_t>(e.staff))
-               && e.plays && e.visible && !e.isGrace;
+        return countsAsSounding(e) && !excludeStaves.count(static_cast<std::size_t>(e.staff));
     };
 
     struct PcAccum {
@@ -95,60 +132,11 @@ weightedPcView(const notemodel::NoteModel& noteModel,
 
     std::map<int, int> voiceCountAtTick[12];
 
-    struct PedalTailCandidate {
-        std::size_t staffIdx = 0;
-        int pc = 0;
-        int pitch = 0;
-        int tpc = -1;
-        int writtenEndTick = 0;
-        double attackBeatWeight = 0.0;
-    };
-
-    std::map<std::size_t, std::vector<shv::PedalWindow>> pedalWindowsByStaff
+    const PedalWindowsByStaff pedalWindowsByStaff
         = shv::buildPedalWindowIndex(
             sc, startTickInt, endTickInt, excludeStaves,
             [&](std::size_t si) { return staffIsEligible(sc, si, startTick); });
-    std::vector<PedalTailCandidate> pedalTailCandidates;
-
-    auto earliestPedalReleaseTick = [&](const PedalTailCandidate& candidate) -> int {
-        const auto it = pedalWindowsByStaff.find(candidate.staffIdx);
-        if (it == pedalWindowsByStaff.end()) {
-            return -1;
-        }
-
-        int pedalReleaseTick = std::numeric_limits<int>::max();
-        for (const shv::PedalWindow& window : it->second) {
-            if (window.startTick >= candidate.writtenEndTick) {
-                break;
-            }
-            if (window.endTick <= candidate.writtenEndTick) {
-                continue;
-            }
-            pedalReleaseTick = std::min(pedalReleaseTick, window.endTick);
-        }
-
-        return pedalReleaseTick == std::numeric_limits<int>::max() ? -1 : pedalReleaseTick;
-    };
-
-    auto recordPedalTailCandidate = [&](std::size_t staffIdx, int writtenEndTick,
-                                        double attackBeatWeight, int pitch, int tpc) {
-        if (writtenEndTick >= endTickInt || pedalWindowsByStaff.empty()) {
-            return;
-        }
-        if (pedalWindowsByStaff.find(staffIdx) == pedalWindowsByStaff.end()) {
-            return;
-        }
-        pedalTailCandidates.push_back({
-            staffIdx,
-            pitch % 12,
-            pitch,
-            tpc,
-            writtenEndTick,
-            attackBeatWeight,
-        });
-    };
-
-    const int backLimitInt = (startTick - Fraction(4, 1)).ticks();
+    std::vector<WeighedNote> pedalTailCandidates;
 
     const double bwAtRegionStart = [&]() -> double {
         const Measure* m0 = sc->tick2measure(startTick);
@@ -273,16 +261,14 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     // exists. The look-ahead exclusion suppresses post-start onsets here too, as
     // the legacy segment-level skip did.
     if (!pedalWindowsByStaff.empty()) {
-        for (const NoteEvent* ne : noteModel.onsetIn(backLimitInt, endTickInt)) {
+        for (const NoteEvent* ne : noteModel.onsetIn(startTickInt - kPedalTailLookBackTicks, endTickInt)) {
             if (!passes(*ne)) {
                 continue;
             }
             if (excludeLookAhead && ne->onset > startTickInt) {
                 continue;
             }
-            const double bw = beatWeightAtOnset(ne->onset);
-            recordPedalTailCandidate(static_cast<std::size_t>(ne->staff), ne->release,
-                                     bw, ne->pitch, ne->tpc);
+            pedalTailCandidates.push_back({ *ne, beatWeightAtOnset(ne->onset) });
         }
     }
 
@@ -314,29 +300,13 @@ weightedPcView(const notemodel::NoteModel& noteModel,
     }
 
     // Pass 4: discounted sustain-pedal tails
-    if (prefs.pedalTailWeightMultiplier > 0.0) {
-        for (const PedalTailCandidate& candidate : pedalTailCandidates) {
-            const int pedalReleaseTick = earliestPedalReleaseTick(candidate);
-            if (pedalReleaseTick < 0) {
-                continue;
-            }
-
-            const int tailStartTick = std::max(candidate.writtenEndTick, startTickInt);
-            const int tailEndTick = std::min(pedalReleaseTick, endTickInt);
-            const int tailDuration = tailEndTick - tailStartTick;
-            if (tailDuration <= 0) {
-                continue;
-            }
-
-            PcAccum& a = accum[candidate.pc];
-            a.totalWeight += (static_cast<double>(tailDuration) / regionDuration)
-                             * candidate.attackBeatWeight
-                             * prefs.pedalTailWeightMultiplier;
-            a.durationInRegion += tailDuration;
-            if (candidate.pitch < a.lowestPitch) {
-                a.lowestPitch = candidate.pitch;
-                a.tpc = candidate.tpc;
-            }
+    for (const PedalTail& tail : pedalTails(pedalTailCandidates, pedalWindowsByStaff, startTickInt, endTickInt, prefs)) {
+        PcAccum& a = accum[tail.pitch % 12];
+        a.totalWeight += tail.weight;
+        a.durationInRegion += tail.duration;
+        if (tail.pitch < a.lowestPitch) {
+            a.lowestPitch = tail.pitch;
+            a.tpc = tail.tpc;
         }
     }
 

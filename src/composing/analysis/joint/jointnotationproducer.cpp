@@ -84,7 +84,9 @@ NotationRecordResult decodeRequest(const AdapterFacts& fx)
     for (const NoteRec& n : fx.piece.notes) {
         nm::recordRead(nm::ReadPlace::DecoderInput, n.onset);
     }
-    return produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode, fx.startsInFirstMeasure);
+    NotationRecordResult res = produceNotationRecord(fx.piece, fx.sigFifths, fx.declaredMode, fx.startsInFirstMeasure);
+    res.record.sounding = fx.sounding;
+    return res;
 }
 }
 

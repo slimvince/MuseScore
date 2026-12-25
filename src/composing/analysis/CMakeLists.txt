@@ -215,8 +215,8 @@ target_sources(composing_analysis PRIVATE
     # sectionrecordadapter — the RECORD-path variant of analyzeSection (seams part 2, partition P2b):
     # analyzeSectionFromRecord derives the shared AnalyzedSection from the joint estimator's notation
     # output-surface record (jointnotationrecord.h) instead of the legacy Pass-0 HarmonicRegion stream,
-    # re-collecting per-segment tones over the L1 note surface (composing-side, #7). A consumer of the
-    # published record; it never re-decodes, never invokes the legacy analysis, computes no inference.
+    # taking per-segment tones from the record's own notes. A consumer of the published record: it never
+    # reads the score, never re-decodes, never invokes the legacy analysis, computes no inference.
     # LIVE ON THE PRODUCTION NOTATION PATH since the user-ratified notation switch (2026-07-27): the
     # named consumer — the span/implode/tuning bridge re-plumb — landed, and useJointNotationRecord
     # defaults TRUE (composingconfiguration.cpp), so this is what the in-app notation analysis runs.

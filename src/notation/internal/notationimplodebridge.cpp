@@ -639,8 +639,10 @@ bool emitImplodedChordTrack(
         region.startTick = regionStart.ticks();
         region.endTick = regionEnd.ticks();
 
-        auto localTones = mu::notation::internal::collectRegionTones(
-            score, region.startTick, region.endTick, excludeStaves);
+        // the record arm's tones come from the record's notes, as the regions' own do
+        auto localTones = recordArm
+                          ? recordTones(*record, region.startTick, region.endTick)
+                          : mu::notation::internal::collectRegionTones(score, region.startTick, region.endTick, excludeStaves);
         if (!localTones.empty()) {
             region.tones = std::move(localTones);
         }

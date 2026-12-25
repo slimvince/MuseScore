@@ -27,7 +27,8 @@
 // measure; (b) an edge inside an event takes the whole event; (c) a range over every event gives the
 // whole-score record; (d) the staff exclusion applies to a range too; (e) the edge duties (only rests, past
 // the end, empty, inverted, a null score); (f) the two counters: a whole-score request and a range request
-// are each counted in their own counter only.
+// are each counted in their own counter only; (g) the decode reads none of the notes the record carries for the
+// chord track.
 //
 // Most records here are decodes of a few events of pb_chorale; one test decodes the whole of it, twice.
 
@@ -250,6 +251,43 @@ TEST(JointSpanTests, ExcludedStavesStayOutOfARange)
         joint::subPieceOfEvents(scoped.piece, lo, hi), scoped.sigFifths, scoped.declaredMode, false);
     ASSERT_TRUE(core.ok) << core.error;
     expectSameRecord(res.record, core.record, "bass staff excluded");
+}
+
+// ── (g) the decode reads nothing of the notes the record carries for the chord track ─────────────────
+// AdapterFacts::sounding taken away, or put wrong, changes no reading; the record hands on what it was given.
+TEST(JointSpanTests, TheDecodeReadsNoneOfTheSoundingNotes)
+{
+    MasterScore* score = ScoreRW::readScore(u"data/rt_sounding.mscx");
+    ASSERT_TRUE(score);
+    // bars 4 and 5: under a sustain pedal struck two bars before, so `sounding` holds notes the decode's input does not
+    const joint::AdapterFacts facts
+        = joint::buildAdapterFacts(score, "rt_sounding", joint::AnalysisSpan::ticks(6240, 10080), {});
+    ASSERT_TRUE(facts.ok) << facts.error;
+    ASSERT_FALSE(facts.sounding.pedals.empty());
+    ASSERT_LT(facts.sounding.notes.front().onset, 4320) << "from before the bar the decode's facts begin in";
+    const joint::NotationRecordResult res = joint::produceSpanRecord(facts);
+    ASSERT_TRUE(res.ok) << res.error;
+    ASSERT_FALSE(res.record.segments.empty());
+    EXPECT_EQ(res.record.sounding.notes.size(), facts.sounding.notes.size());
+
+    joint::AdapterFacts without = facts;
+    without.sounding = {};
+    const joint::NotationRecordResult none = joint::produceSpanRecord(without);
+    ASSERT_TRUE(none.ok) << none.error;
+    EXPECT_TRUE(none.record.sounding.notes.empty());
+    expectSameRecord(none.record, res.record, "no sounding notes");
+
+    joint::AdapterFacts wrong = facts;
+    for (auto& n : wrong.sounding.notes) {
+        n.pitch += 1;
+        n.tpc += 7;
+        n.release += 480;
+    }
+    wrong.sounding.pedals.clear();
+    const joint::NotationRecordResult other = joint::produceSpanRecord(wrong);
+    ASSERT_TRUE(other.ok) << other.error;
+    expectSameRecord(other.record, res.record, "wrong sounding notes");
+    delete score;
 }
 
 // ── (e) + (f) the edge duties; a failed request is still counted, in its own counter ─────────────────
