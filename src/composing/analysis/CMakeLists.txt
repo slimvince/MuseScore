@@ -209,6 +209,9 @@ target_sources(composing_analysis PRIVATE
     # hasAssertiveKeyConfidence — independent of analyzeSection, driven by the
     # notation bridge. Declarations stay in the unchanged sectionanalyzer.h.
     ${CMAKE_CURRENT_LIST_DIR}/section/sectioncadencedetection.cpp
+    # keyareagrouping — groupKeyAreas, moved out of sectionanalyzer unchanged; both section builders call it.
+    ${CMAKE_CURRENT_LIST_DIR}/section/keyareagrouping.h
+    ${CMAKE_CURRENT_LIST_DIR}/section/keyareagrouping.cpp
     # sectionrecordadapter — the RECORD-path variant of analyzeSection (seams part 2, partition P2b):
     # analyzeSectionFromRecord derives the shared AnalyzedSection from the joint estimator's notation
     # output-surface record (jointnotationrecord.h) instead of the legacy Pass-0 HarmonicRegion stream,

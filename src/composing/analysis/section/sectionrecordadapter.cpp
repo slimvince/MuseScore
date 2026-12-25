@@ -37,7 +37,7 @@
 
 #include "engraving/dom/pitchspelling.h"      // Tpc::TPC_C (line-of-fifths origin: lof = tpc - TPC_C)
 
-#include "composing/analysis/section/sectionanalyzer.h"           // groupKeyAreas + the section types
+#include "composing/analysis/section/keyareagrouping.h"           // groupKeyAreas
 #include "composing/analysis/engravingbridge/regiontonecollector.h"   // weightedPcView (the L1 tone view)
 #include "composing/analysis/notemodel/note_model.h"               // NoteModel (Layer 1)
 #include "composing/analysis/joint/jointnotationrecord.h"          // NotationRecord / RecordSegment / recordDiatonicToKey

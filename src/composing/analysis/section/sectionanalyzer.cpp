@@ -54,6 +54,7 @@
 #include "composing/analysis/engravingbridge/regiontonecollector.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/region/sparsechordrefinement.h"
+#include "composing/analysis/section/keyareagrouping.h"
 #include "composing/analysis/section/jointkeydecision.h"   // J-key-iii wiring flag
 
 namespace ebr = mu::composing::analysis::engravingbridge;
@@ -758,65 +759,11 @@ analyzeSection(const mu::engraving::Score* sc,
 
     out.regions = std::move(displayRegions);
 
-    // Key-areas: confidence-gated grouping (the shared helper — see sectionanalyzer.h). Reads the
+    // Key-areas: confidence-gated grouping (the shared helper — see keyareagrouping.h). Reads the
     // stored per-region hasAssertiveExposure boolean set just above.
     groupKeyAreas(out.regions, out.keyAreas);
 
     return out;
-}
-
-// ── Key-area grouping (shared by the legacy and record arms) ──────────────────
-//
-// Lifted verbatim out of analyzeSection (byte-identical code movement) so the record-path variant
-// (analyzeSectionFromRecord) shares the ONE grouping definition (#6). Documented in sectionanalyzer.h.
-void groupKeyAreas(std::vector<mu::composing::analysis::AnalyzedRegion>& regions,
-                   std::vector<mu::composing::analysis::KeyArea>& keyAreas)
-{
-    using namespace mu::composing::analysis;
-
-    keyAreas.clear();
-
-    // A new KeyArea opens at the first region, then only when:
-    //   (a) the region's (keyFifths, mode) differs from the enclosing area, AND
-    //   (b) the region is assertively exposed.
-    // (b) reads the STORED per-region hasAssertiveExposure boolean rather than re-thresholding the
-    // confidence field — ONE thresholding site per gate (#6). On the legacy arm this is byte-identical
-    // (hasAssertiveExposure == normalizedConfidence >= 0.8); on the record arm the boolean is
-    // gap >= the P1 assertive constant, and the confidence field carries a nats gap that must NOT be
-    // compared to 0.8.
-    //
-    // Regions that disagree with the enclosing area but are not assertively exposed are silently
-    // grouped into the enclosing area (keyAreaId unchanged). Their own keyModeResult is preserved
-    // verbatim — status-bar display remains accurate; only the keyAreaId annotation grouping is
-    // affected.
-    for (size_t i = 0; i < regions.size(); ++i) {
-        const AnalyzedRegion& region = regions[i];
-        const int regionFifths = region.keyModeResult.keySignatureFifths;
-        const KeySigMode regionMode = region.keyModeResult.mode;
-        const double regionConfidence = region.keyModeResult.normalizedConfidence;
-
-        const bool diverges = !keyAreas.empty()
-            && (keyAreas.back().keyFifths != regionFifths
-                || keyAreas.back().mode != regionMode);
-
-        if (keyAreas.empty()
-            || (diverges && region.hasAssertiveExposure)) {
-            KeyArea area;
-            area.startTick  = region.startTick;
-            area.endTick    = region.endTick;
-            area.keyFifths  = regionFifths;
-            area.mode       = regionMode;
-            area.confidence = regionConfidence;
-            keyAreas.push_back(area);
-        } else {
-            KeyArea& back = keyAreas.back();
-            back.endTick = region.endTick;
-            if (regionConfidence > back.confidence) {
-                back.confidence = regionConfidence;
-            }
-        }
-        regions[i].keyAreaId = static_cast<int>(keyAreas.size()) - 1;
-    }
 }
 
 } // namespace mu::composing::analysis
