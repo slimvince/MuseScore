@@ -1,0 +1,2490 @@
+{
+  "analysis_path_values": {
+    "batch": 352
+  },
+  "batch_analyze": {
+    "mtime": 1798277704,
+    "path": "C:\\Users\\vince\\AppData\\Local\\Temp\\claude\\s\\821969348164\\scratchpad\\bin\\batch_analyze.exe",
+    "size": 51665920
+  },
+  "complete": true,
+  "corpus": "Bach chorales",
+  "expected_count": 352,
+  "git_hash": "2c4a93dc01",
+  "inference_arm": "legacy",
+  "inference_arm_observed": "legacy",
+  "inference_arm_requested": "legacy",
+  "inference_arm_source": "the produced .ours.json files (their analysisPath)",
+  "joint_inference_dir": null,
+  "music21_version": "9.9.1",
+  "ours_count": 352,
+  "preset": "Baroque",
+  "schema": 2,
+  "scores": {
+    "bwv10.7": {
+      "music21_sha256": "b46e989ef43e199614ac0a22b6eb3d18da4ff2493af6d7d9144abcbd78144922",
+      "music21_size": 25995,
+      "sha256": "f6eddf261911ba8243f85d528c10df677e30408611d82c510020406e652977d6",
+      "size": 80600,
+      "status": "OK"
+    },
+    "bwv101.7": {
+      "music21_sha256": "685fd07a908719a845e680dc29583922a145ce036abe52ae0f723546d034f7ee",
+      "music21_size": 23501,
+      "sha256": "5aaa2c784dbeaae7ad7c95491c44f023625b66e8cb00a2f36101f1eb7941ee77",
+      "size": 57892,
+      "status": "OK"
+    },
+    "bwv102.7": {
+      "music21_sha256": "d9c9547c5dd45f981d67a350c776b27753c338070b0c94bc95f4db3a0c34a9f1",
+      "music21_size": 27358,
+      "sha256": "0ef89535965284e7e14769a2436a16ee011c69bb493bc6bd9d2a626defb0e872",
+      "size": 49645,
+      "status": "OK"
+    },
+    "bwv103.6": {
+      "music21_sha256": "2c0294dc5d2d5b78f7fb73b40061ded6825e05959d46b0c0b6c7da46d6e25964",
+      "music21_size": 32741,
+      "sha256": "b0a25cb8ac2f64a90c2e764aea250a9ad4671a897104894a1d1f9300f6240554",
+      "size": 42896,
+      "status": "OK"
+    },
+    "bwv104.6": {
+      "music21_sha256": "75614f23f881a5ff98585238d66a161aebc92edf1cf5f40a4e0ddc3e1f2f8610",
+      "music21_size": 26295,
+      "sha256": "e03eeb7e448f00a81c4395df53f723dbded25bf7501bb7c832109eff20377d36",
+      "size": 43070,
+      "status": "OK"
+    },
+    "bwv108.6": {
+      "music21_sha256": "3cc8931edcd6aa6c2efbb755c1a23e2432c9311c538ce13040e639546496988b",
+      "music21_size": 37356,
+      "sha256": "0369abfd8d22ef35049788efce4c29e39b862b1d449b1c38039ced333f11e37e",
+      "size": 36765,
+      "status": "OK"
+    },
+    "bwv11.6": {
+      "music21_sha256": "01b7f6e035e4d8e7d1f964773f1fa8c166902e56056c55ed4dd779bc635007f1",
+      "music21_size": 40967,
+      "sha256": "9ec2dfc30ce6d1ef3b22eb4a2221502815bc48209360db55c70d207077649c0c",
+      "size": 48745,
+      "status": "OK"
+    },
+    "bwv110.7": {
+      "music21_sha256": "6b839b4acb93ad63e93b7c1605a332308113dbea9af8571f0241e417531ff508",
+      "music21_size": 26633,
+      "sha256": "6a5dc4d64cc09878e1f7086f8e32c5fa5b1fa81f3f46a43c361e49979bb1c510",
+      "size": 45176,
+      "status": "OK"
+    },
+    "bwv111.6": {
+      "music21_sha256": "e9dc56babfffae86ccdcfb5047e77dabd6d3bb5d8ae1be5153eb6b0e720a4f47",
+      "music21_size": 48229,
+      "sha256": "c8abf3ae27186bf509be966ef8dd8619f3fb6e7f1f50aa8ff50561a150404449",
+      "size": 62096,
+      "status": "OK"
+    },
+    "bwv112.5": {
+      "music21_sha256": "9d78fe17f0949baa11ed80b610e493eee96a514129bf87329feb1cdbbfdc67f5",
+      "music21_size": 37163,
+      "sha256": "2eb52504f91fc4f8c4414545bb6780fefec75dce876e85b53213f9de0bd736d1",
+      "size": 49569,
+      "status": "OK"
+    },
+    "bwv113.8": {
+      "music21_sha256": "5b2427be988fbc86645ca31a47b2bd76e5f6d9c01ed8ebdd9e3e7d7368b2594f",
+      "music21_size": 28226,
+      "sha256": "9ea4f98c64a8116c773a592e9a7cc40612bd987c30ada116fb43f02e7cca0825",
+      "size": 38220,
+      "status": "OK"
+    },
+    "bwv114.7": {
+      "music21_sha256": "688fe5e0ae6e7d6d59b6fae2bc475fa425ec9d39365b968d0ee1d2c458d8f66b",
+      "music21_size": 27172,
+      "sha256": "65145cd544ec09be2d11baf973c869555e5670a7039291cda19c46a762ddcd4b",
+      "size": 36163,
+      "status": "OK"
+    },
+    "bwv115.6": {
+      "music21_sha256": "254fdc26ae16ef72452f344faa552fc5a947496e0fb88631be40e8c05a20e22a",
+      "music21_size": 23167,
+      "sha256": "6ac0aa88b13560db6c2b347015e701da248df1ca0f49ecc567cd542012128814",
+      "size": 32105,
+      "status": "OK"
+    },
+    "bwv116.6": {
+      "music21_sha256": "69ecde47facd3b8c19c5824c329b80ae3e85e72fedda4f405c25c8f774c51203",
+      "music21_size": 27131,
+      "sha256": "2330ec9e586ff220717b71fa4a24e3ee5b9227f853c3e07b0b78295ce88126b5",
+      "size": 54770,
+      "status": "OK"
+    },
+    "bwv117.4": {
+      "music21_sha256": "da2b5aa02f2640b0d018c09733c155e66b9c26e808674875c659815a53fc9c75",
+      "music21_size": 26995,
+      "sha256": "f30bff9fb4d1e002970b70d3f5a2f49c5f6b6e6fbd90440a13d5fc12eb50498e",
+      "size": 38182,
+      "status": "OK"
+    },
+    "bwv119.9": {
+      "music21_sha256": "6902a3d4627c73f5306785dffc4a15073c233e9cbb056771c4c61152f4ee13a8",
+      "music21_size": 23656,
+      "sha256": "2faafa076d3267654e5e5983300e0484c0a8faaf55390f4e7fc8fdf2c49e477a",
+      "size": 66760,
+      "status": "OK"
+    },
+    "bwv120.6": {
+      "music21_sha256": "7a7814f4f764abedcd0a3a50704203173ee49916d8aa5c467cfa1db73bfbcad9",
+      "music21_size": 35279,
+      "sha256": "55fd82af4e6478758042ff5b56533fd114f9ee502e2e3758b7eced37358a8bb9",
+      "size": 70598,
+      "status": "OK"
+    },
+    "bwv121.6": {
+      "music21_sha256": "417abf1f5bab9b1aea5c3caffa6f474babbc539905fe674b4c31ead5a175f722",
+      "music21_size": 38100,
+      "sha256": "251f408396c6c61bb95904c2d6437805042bf8910df284c8f26ec61789571ab1",
+      "size": 50638,
+      "status": "OK"
+    },
+    "bwv122.6": {
+      "music21_sha256": "9879cb2b5de4cd7fa6c11dc84394bf7df856684bc64208db5a6fc0bbe31b1dbf",
+      "music21_size": 18713,
+      "sha256": "4e8966ed72cb9c32e122018314901f0ec50e3fb9994fb81e6607d421ca093c25",
+      "size": 43516,
+      "status": "OK"
+    },
+    "bwv123.6": {
+      "music21_sha256": "7f824e484ce3dffc5cf24513d000e7d40b429e651dcc03aa6568a97e87670806",
+      "music21_size": 21383,
+      "sha256": "092c99a04730699efb80e1664a79d288d3f87dfee489fe8e5ef4d90167590bbe",
+      "size": 64658,
+      "status": "OK"
+    },
+    "bwv125.6": {
+      "music21_sha256": "e63f8abf8cb46bb0c044f0e63ec42337d3b16ca451b83c5b43dab18ca5e5a1ea",
+      "music21_size": 26615,
+      "sha256": "e6a8b948568d1401ca492b2d6d1999927296c0ea25b71b11dc840d2dc021aa0c",
+      "size": 44699,
+      "status": "OK"
+    },
+    "bwv126.6": {
+      "music21_sha256": "fa3da70af4a477a85bef23c652e4c605f314b7c7df04d719df183682aa36ac71",
+      "music21_size": 65515,
+      "sha256": "d592115e921937534e36b28343fcc7b4afae271d870b70cbd8d00e94f72f41bd",
+      "size": 85704,
+      "status": "OK"
+    },
+    "bwv127.5": {
+      "music21_sha256": "a43fe88c6f11bd2a145df972c0c57469ab285ac01d377a723010581412ab20ea",
+      "music21_size": 30047,
+      "sha256": "d0996000c50b2c49301f2860f6acaaa2501aeb361709e2119385471e25b06a84",
+      "size": 40494,
+      "status": "OK"
+    },
+    "bwv13.6": {
+      "music21_sha256": "fa5412b4d27c2cd1312ea7ffa70df3a8098608605e26c9b1570cdb4a6f8dbda5",
+      "music21_size": 24836,
+      "sha256": "52a42d6faf29c42d73334e13c751db768f0b13643365d2f098eac1d023762576",
+      "size": 50882,
+      "status": "OK"
+    },
+    "bwv133.6": {
+      "music21_sha256": "697c938cfbe5884fec76dd50a694f27bc74d64f174a81b042f46558e85f5f431",
+      "music21_size": 22083,
+      "sha256": "5c87191316ba27ad957ab87777c454617c1966e7b64199f9af2294eace3dbf86",
+      "size": 42996,
+      "status": "OK"
+    },
+    "bwv135.6": {
+      "music21_sha256": "ca333e0accd0593982d88ab6acc5726406291500e6fda8aad27f12c430800e18",
+      "music21_size": 38348,
+      "sha256": "507bd22afac1b7839a91cbfea2bec81c316f33ce2b638b563e4bd330752ba0b9",
+      "size": 56121,
+      "status": "OK"
+    },
+    "bwv139.6": {
+      "music21_sha256": "64d4d290b8857f0f2395356ad6e74fa8a2d6e16517433078b8686a3d5af38a43",
+      "music21_size": 27426,
+      "sha256": "e99332c4f8a7193e7bf544ce6b2f038d5d7b1d6a49d82442ff806590481ee7c2",
+      "size": 47168,
+      "status": "OK"
+    },
+    "bwv14.5": {
+      "music21_sha256": "130f56bbee9c04b3e0af9020e716556b27144d2223210dcc562f6229e3ee81e9",
+      "music21_size": 29342,
+      "sha256": "8aa990265859ef40a5dddcc8544e159dab9f2b4bbb716bd9b0ae4f095eea4d45",
+      "size": 31658,
+      "status": "OK"
+    },
+    "bwv140.7": {
+      "music21_sha256": "7462eddd4d194581a479152d0a017b914c28b794007545e291aa19bd3757a97d",
+      "music21_size": 37703,
+      "sha256": "5599da678ef62d28782d75930e4003f85a32b42f4f04e6f30114172f09376654",
+      "size": 55757,
+      "status": "OK"
+    },
+    "bwv144.3": {
+      "music21_sha256": "99ebb27f524d76fe13fdafdbd3b17297cd7c24caafeb1e292312fc13a264ad4d",
+      "music21_size": 25077,
+      "sha256": "de399598eac832f59bebda41f0149eaa95b0aa2241cdeb7aa90919373667d67c",
+      "size": 44449,
+      "status": "OK"
+    },
+    "bwv144.6": {
+      "music21_sha256": "8c1dc2e6123ced40430bf04ccfdcda0c142d06775e79fe0ad57f77facdf618c2",
+      "music21_size": 34029,
+      "sha256": "948889b4b4c9ba9548b20dc8a3ed05be6280089c04085fa41ac641574b2755be",
+      "size": 50523,
+      "status": "OK"
+    },
+    "bwv145.5": {
+      "music21_sha256": "95798ff83ac029149376bfe192a28bcd1b576cfdfc05f6954d9f517617698517",
+      "music21_size": 21744,
+      "sha256": "c80b12860e430a092d8ad73d7d706b5cf391accf81151c5e405f21d7cd05c327",
+      "size": 56498,
+      "status": "OK"
+    },
+    "bwv146.8": {
+      "music21_sha256": "cc520022b30aec20b9a931e7024b8c324488e98ba9ad3c0f59e0cfaffbbe4c7f",
+      "music21_size": 37655,
+      "sha256": "0c7d0ba344fa993a84e9fdb838e808314c3df891f73aca6b5f0423fd0f30881e",
+      "size": 64190,
+      "status": "OK"
+    },
+    "bwv148.6": {
+      "music21_sha256": "20ce7ac119f4b8c9e103f5b2553be9a8405cbaffa86dfe949f710880fa1dc744",
+      "music21_size": 27916,
+      "sha256": "536ab51aa49b6c755037164c120a2445fc6b928086c0ccc290b7d984e5b86225",
+      "size": 49201,
+      "status": "OK"
+    },
+    "bwv151.5": {
+      "music21_sha256": "5af89587bfdcf11b29a64991d056c521b01e6de3eef2286d178829c9a8cb3309",
+      "music21_size": 20526,
+      "sha256": "c66885b05ad445aa983ca17db834c6621df1548bdafec4276198a3830c48a8a6",
+      "size": 47376,
+      "status": "OK"
+    },
+    "bwv153.1": {
+      "music21_sha256": "b9b64f3aaf2281c93b497e3b283a1fd02501b918c0723b2f05a8cbbb57de8b6a",
+      "music21_size": 24405,
+      "sha256": "f3a19b6e8273ed1b1d4507b625f602990705bb993d12c95a5d09f503862163e6",
+      "size": 39659,
+      "status": "OK"
+    },
+    "bwv153.5": {
+      "music21_sha256": "ac5440e96e1d41008251ff8c1f290cd625cd67a85007294e60cf8e8a00bf143e",
+      "music21_size": 20999,
+      "sha256": "ef1a723ae12b1cb98e8ec00405e403e9263e024dfe544e6f27f35800edf74010",
+      "size": 55567,
+      "status": "OK"
+    },
+    "bwv153.9": {
+      "music21_sha256": "5e45107d1834d42e2354ba81d2fecc3146975826b6e50495ccb71328f99ce944",
+      "music21_size": 15226,
+      "sha256": "f35b0d67edd4bd4176d50194e7a2c3ea8352e0a2fc0c719846bfe93cb10b7a85",
+      "size": 48426,
+      "status": "OK"
+    },
+    "bwv154.3": {
+      "music21_sha256": "b56cae1d60a99ef3f77cfe0e319180277f780cd77f8a1b3b6648e11831689a8b",
+      "music21_size": 26598,
+      "sha256": "547b0dc3f0e1fadc0d2b0d639e63f9323959a9ee787807abfbaf9325e2431948",
+      "size": 48997,
+      "status": "OK"
+    },
+    "bwv154.8": {
+      "music21_sha256": "d3a870fa0ca8a8f5f5be8e3acd39bf4503f8ad4c9dd0d37499073abb3203e886",
+      "music21_size": 33990,
+      "sha256": "8109a7e2c814f739352255fe3f628e8d7ea37b6dfacae8bcd54c1a512b372496",
+      "size": 42506,
+      "status": "OK"
+    },
+    "bwv155.5": {
+      "music21_sha256": "8cee6e064c1b54604559fc2b341d7ea0b7ee74818310a5ccf7c73428d5a532b3",
+      "music21_size": 29311,
+      "sha256": "f9c1227d7c45089d4851328284dd3e0918256e95ab9d46b922f3454ca20ef84e",
+      "size": 38219,
+      "status": "OK"
+    },
+    "bwv156.6": {
+      "music21_sha256": "5aba8400acf0d2f85b85a7e307ee8af263fac13b1908d8a8b9c2cd4ee92fd549",
+      "music21_size": 25035,
+      "sha256": "c9c585739434fd417513cdd3b70006774fbf296e25c75665ecedaaf54368eb02",
+      "size": 55927,
+      "status": "OK"
+    },
+    "bwv157.5": {
+      "music21_sha256": "346f9b66d3d454013b08328985b341f481222c7feb5e9a13d432a6ccaa318f2b",
+      "music21_size": 32424,
+      "sha256": "c9e139148c1700a20b309c8955429fafc9e3a43db47469993b068f03318e6c54",
+      "size": 46009,
+      "status": "OK"
+    },
+    "bwv158.4": {
+      "music21_sha256": "b876d7c4da6a4d806d10322264874ea7737b09f9af8f0cfd10365bd2652821a6",
+      "music21_size": 33775,
+      "sha256": "f770433656f95e0dd4e6e992ce98bf2d0fb95db50bc54522fce302e2483d9a94",
+      "size": 67341,
+      "status": "OK"
+    },
+    "bwv159.5": {
+      "music21_sha256": "cd606be5054ab2ab0ebb09fa4fdd96158cf360e0cbae11d3c42edadb1f7d005c",
+      "music21_size": 39079,
+      "sha256": "b96aaf4997835ed92469a1b1850ea04a28828f7523fe53ea6389096fda3398dd",
+      "size": 53745,
+      "status": "OK"
+    },
+    "bwv16.6": {
+      "music21_sha256": "e081f3b7aa0b1efbc13a1683dff550fbfd0d9ada55f101bd6c2a8d7fe8e5bbbf",
+      "music21_size": 25665,
+      "sha256": "1bffb1a4ef11c1f9433cbf0fb1e42bdf21e44dcfcfc87cc94eefbe75dd8da2cd",
+      "size": 47418,
+      "status": "OK"
+    },
+    "bwv164.6": {
+      "music21_sha256": "762c18b2005b61f4bd747121eb27dbf3d84af6dc82ca39a3d4494ad08f79f59b",
+      "music21_size": 21801,
+      "sha256": "cb43ac7737423e0603f215667c8981412fdb2970b3f82700634893eb507a6898",
+      "size": 35728,
+      "status": "OK"
+    },
+    "bwv165.6": {
+      "music21_sha256": "2e667954ca5235fcf291eb83a3bb6b27dca6b6c27ffca67442bee1e1fbdfa6ec",
+      "music21_size": 22358,
+      "sha256": "8819cffaca1a9942da113f36866e81a8e0ad803b6ad604788d959f3f577ef63f",
+      "size": 32596,
+      "status": "OK"
+    },
+    "bwv166.6": {
+      "music21_sha256": "111b377cc2b399b96e9b7d6bf40fb31efed3af910143257b42ab4454639d93c8",
+      "music21_size": 14833,
+      "sha256": "99c4f9dc48b41aebad40008a94d163bfe2e5e9086dcaaa71a5741e7d4d0a4bfa",
+      "size": 38331,
+      "status": "OK"
+    },
+    "bwv168.6": {
+      "music21_sha256": "d76733462b73bd18ebd907317361690cfe58b69c4268dfc801fa945b666efe44",
+      "music21_size": 27604,
+      "sha256": "e254f8dc6a909c5109ec6ebb51ee3d6b73c7f501acd2b807920d50da16d3ace0",
+      "size": 40184,
+      "status": "OK"
+    },
+    "bwv169.7": {
+      "music21_sha256": "ce174464c10a41aef10caf8a3999173b8a59b0a6313419f198937d498d9f97d3",
+      "music21_size": 34245,
+      "sha256": "c3fb68f06cd90d4fe4f814a7a9d298ab6441fbdd8f93c2c0768dfcfcbac89b64",
+      "size": 56905,
+      "status": "OK"
+    },
+    "bwv17.7": {
+      "music21_sha256": "1ec51fadcbe626b7f42bd83329757478512a25a16ca5c4c6200119a0eefc21dd",
+      "music21_size": 42173,
+      "sha256": "4b5abd45c4b6e3c1fabe517689e90e0e9de934098593ffe78311b61d68436dfb",
+      "size": 125392,
+      "status": "OK"
+    },
+    "bwv174.5": {
+      "music21_sha256": "e5e3263347b7e1c59c9d6030cf5770562b4824ffcb685cf8291426c7dde2baf8",
+      "music21_size": 47547,
+      "sha256": "788ddddab830b591c686861bf2612ac354adf5d001ed88c3b4ccabb9e753b1ff",
+      "size": 70119,
+      "status": "OK"
+    },
+    "bwv176.6": {
+      "music21_sha256": "692134794aa1e0e07e07da6f6f72f20e05a3d5ddf84fd5f799e41339a455b111",
+      "music21_size": 46874,
+      "sha256": "474c8771350692a1465042296d9cfdcbaf2fd5c1c07b7d19b166bef1bd3cdf0c",
+      "size": 76586,
+      "status": "OK"
+    },
+    "bwv177.4": {
+      "music21_sha256": "6362c82e0c6f21e9c9e452650138dc87ec1e610aca3ae9899822c029999215e4",
+      "music21_size": 27358,
+      "sha256": "846ee5069c91ebaa2a8568d90c268b9e270cf0d71dd6d761c55255f61b37a24e",
+      "size": 37588,
+      "status": "OK"
+    },
+    "bwv177.5": {
+      "music21_sha256": "37c0a258f260d41e82478da942483f504e2c89a40b3f3c22790ef66da6c94c95",
+      "music21_size": 37321,
+      "sha256": "98ccd52ba8ab82c8f08896e9fd5ac38a7245fb65a7049fd092d273c1ad5c0d83",
+      "size": 45629,
+      "status": "OK"
+    },
+    "bwv178.7": {
+      "music21_sha256": "2e9fd97e384eecde32f3c58d89930c1c9a2d571a63b12ebe26cf9d0ab9a04871",
+      "music21_size": 32724,
+      "sha256": "9c14dabf20aafaa5a6079ec2805cdaf2a28ee731327fa9919ab0dbef57a2a91d",
+      "size": 63127,
+      "status": "OK"
+    },
+    "bwv179.6": {
+      "music21_sha256": "a4ac3d70a6f4000ccb9438a56c0f9ecc1f88d8419a589d670c70bec8d938a31d",
+      "music21_size": 26190,
+      "sha256": "73f29d3685ad25812d6004e62da685c6351f65e511c4814a49aaee153bcff1c6",
+      "size": 26312,
+      "status": "OK"
+    },
+    "bwv180.7": {
+      "music21_sha256": "64c8b870deff0cdf7ed276a2bc84cbb2831fbc3c10c5cefc4d14c6d11bd98312",
+      "music21_size": 33664,
+      "sha256": "aeea3b0341ce41db9aba6c5ba762611df3cd32c98806ee0ba13f34c6c31307b1",
+      "size": 53650,
+      "status": "OK"
+    },
+    "bwv183.5": {
+      "music21_sha256": "bf4d96892c8caa2c7d81574b6f086b0bc7fca886d42c29c28c165f53a26a7e37",
+      "music21_size": 29725,
+      "sha256": "db591b467ca1c01231784e57b5a61d4a3b46ecc8fdd7c7c57b5d596ab563c99d",
+      "size": 32996,
+      "status": "OK"
+    },
+    "bwv184.5": {
+      "music21_sha256": "ff02656b1356f76ec4fe247d97f72800863883e9edf46f9fbfd0c237fbfd22a9",
+      "music21_size": 30002,
+      "sha256": "93eed0dc56c7da7e2b372dc0b6b3aa3a5298c06e4a822a0ef2ee081dcbc4bd12",
+      "size": 64686,
+      "status": "OK"
+    },
+    "bwv187.7": {
+      "music21_sha256": "c4d8f9f810506d4a73a531f17cea13cee0bfb524ca0f4dd959c688e81f355e88",
+      "music21_size": 37220,
+      "sha256": "d74f793d49dcb8ff9d75b2ed35edf4d780176bf08a60927ac0739784be7c794a",
+      "size": 82965,
+      "status": "OK"
+    },
+    "bwv188.6": {
+      "music21_sha256": "1cf192d66afb11c9ef4907ebc2c2dfc988e710e8028cbc5d80c4faf9af83ec96",
+      "music21_size": 26644,
+      "sha256": "0b604721b60395ee79b5909e77a74648d78e3b7e6ab7982afc8c6a639e431750",
+      "size": 50265,
+      "status": "OK"
+    },
+    "bwv190.7": {
+      "music21_sha256": "6625809f48441da3d423662f1705d5d63126a4a1836f79a684bb7e63d78f9707",
+      "music21_size": 46946,
+      "sha256": "b7422dc0d84fc06bde8e8b0bd84d27fff1938f8302a89b2a5704ea0935606010",
+      "size": 122172,
+      "status": "OK"
+    },
+    "bwv194.12": {
+      "music21_sha256": "7b74f0841a0c8aee8cbe72565ecdad1f975a90ef5176e14ef097dad6106f5b44",
+      "music21_size": 18394,
+      "sha256": "6a7008f767fa469a46a83e95ad599fbb30dc8defef7007b6b069c994e0d6f6c1",
+      "size": 53190,
+      "status": "OK"
+    },
+    "bwv194.6": {
+      "music21_sha256": "6ceea991940d34e87a65034025b90a6b5fd0159485553e5a8d0a3718985f9a12",
+      "music21_size": 31819,
+      "sha256": "5e5f6b05b74a162eeb744ec5e026e4d71db85aae3fbb53e201cb93e0f9e22901",
+      "size": 45952,
+      "status": "OK"
+    },
+    "bwv197.10": {
+      "music21_sha256": "595302ff29ee5ea616b5b8067a10b356388fcbbfa2543421d4212d2cc16d1e6d",
+      "music21_size": 18327,
+      "sha256": "15a76473de6f6cb5053815276944c3464efd6f6129a544a1a4d60caa0ae2f60c",
+      "size": 41039,
+      "status": "OK"
+    },
+    "bwv197.5": {
+      "music21_sha256": "ac9e60ffe758661c72b340db7cb4ab586f32719ad54f8966974a37953957bd36",
+      "music21_size": 36641,
+      "sha256": "13509e0f53c0fb3e9aa07c34fda69a1dc2685ea8f8199963a9e50c0b265bfb79",
+      "size": 36141,
+      "status": "OK"
+    },
+    "bwv2.6": {
+      "music21_sha256": "a11205c0782072a85b12e4c7a8d0e091c0b218a9e6f96dc4a0e0b5dcec57a23b",
+      "music21_size": 22797,
+      "sha256": "01a352a6a77d3366853bdcf3af5c6456b94a241fe80e3551046201695e5c959e",
+      "size": 46440,
+      "status": "OK"
+    },
+    "bwv20.11": {
+      "music21_sha256": "59823312981aee935d0282af2f55b3771ddefd8a97c01cf52430b0e3a93c85cf",
+      "music21_size": 22850,
+      "sha256": "126981406f4eda49f0c4d1fc42aa7016e888290a84a554e76672d84ff0b6963b",
+      "size": 50765,
+      "status": "OK"
+    },
+    "bwv20.7": {
+      "music21_sha256": "16218d58c3c8ec21120eb063d2c6dd97be03b6e9ba15b7b1ba67b979ac040c97",
+      "music21_size": 36846,
+      "sha256": "31ddf1b41621616b1b805defbd006857de9a107ff5eaf29041ea4bcbcef5e973",
+      "size": 79779,
+      "status": "OK"
+    },
+    "bwv226.2": {
+      "music21_sha256": "72476de6afe5c5e8065a89ba94480b0405d1bcb756e53352c783379e6cf35213",
+      "music21_size": 60077,
+      "sha256": "9fdf576adbcc380841d47b83637c401615e92d11edff581c8e4b5c674897938b",
+      "size": 80868,
+      "status": "OK"
+    },
+    "bwv227.1": {
+      "music21_sha256": "2c4f80be9d8d8f4b27575ab5a0e0b3082cc74b4f71138baaedb9b1d782bff6e0",
+      "music21_size": 35443,
+      "sha256": "26ae89fb7854c6123991d7ba5d7b6df229a39ac879018a4a0332233bb715ca63",
+      "size": 67849,
+      "status": "OK"
+    },
+    "bwv227.11": {
+      "music21_sha256": "e33ec917fe523d495c6e49b86dc7e812839e630c9e0edda694db56d355646868",
+      "music21_size": 24033,
+      "sha256": "39c04446866aa23a03376ca8d31d07551c192ec31f49093640ada6d220a822cc",
+      "size": 48633,
+      "status": "OK"
+    },
+    "bwv227.7": {
+      "music21_sha256": "0d1a366986a6a6114cc0259f179caa3ba240ec4a334ea86600ffe539e46636e9",
+      "music21_size": 42807,
+      "sha256": "06fb7ef2fc5ce489ba9d1134e1b5a062ba10b9d2362d9d60efdde7de3c8a339a",
+      "size": 38916,
+      "status": "OK"
+    },
+    "bwv229.2": {
+      "music21_sha256": "b672fc65f83bd77a4caa246463d59dc2d048181377485ba95778d7237aa13962",
+      "music21_size": 48251,
+      "sha256": "75cae8165e802f860a7274281ad34c8f30fa7001b212f07ebce6d098cd2974d4",
+      "size": 71666,
+      "status": "OK"
+    },
+    "bwv24.6": {
+      "music21_sha256": "c9fe8c7747d94095a7fb0dc84f95bc1d6e6e265d922ccf3a4884084fe78009f5",
+      "music21_size": 38835,
+      "sha256": "8b73bc246147604ad016786b7d1b5c5685556a2fb0bf037a67963bfbd1cb4abb",
+      "size": 58777,
+      "status": "OK"
+    },
+    "bwv244.10": {
+      "music21_sha256": "84b8b2a84e6c7dad2919d5dc6b7ac1cc3e5d9ab6af1855e53f9b168de7076fd7",
+      "music21_size": 29076,
+      "sha256": "e5bd11da4d06ac5a1ed8aac8e614efc74d348c7fecf6be1d6cad232111fce307",
+      "size": 44969,
+      "status": "OK"
+    },
+    "bwv244.15": {
+      "music21_sha256": "0499918b00e30985650458fd9be8fedf08f2364ef78f0744bb48b13af8c06930",
+      "music21_size": 24787,
+      "sha256": "897fbe7656354204996c17519410597565373d93a740da282d66fc9f4d6c8788",
+      "size": 48026,
+      "status": "OK"
+    },
+    "bwv244.17": {
+      "music21_sha256": "d683011ad19b5cb5521cbe07fd45ecd3dc2f296f4ef4167bab9d9fe98663bb7d",
+      "music21_size": 32410,
+      "sha256": "abdb9e8870729f22d9ca67035e2af674dd2fe606484931ec18a34054654120d6",
+      "size": 64182,
+      "status": "OK"
+    },
+    "bwv244.25": {
+      "music21_sha256": "03053e68a81d8900053f2e3f62a0e287683d897b65e61e127ff7a6af6275404f",
+      "music21_size": 30154,
+      "sha256": "912325771e380f6adb3a0f38c07bb65aa5c8a4970a469cdccd0f8c36e3c57f0c",
+      "size": 51831,
+      "status": "OK"
+    },
+    "bwv244.3": {
+      "music21_sha256": "878843dc73ed42852e5a0250534d3e15efc8cc430295111b6443c4c20e99585b",
+      "music21_size": 25576,
+      "sha256": "db99e7caa1d285fbf62c5b4d2a02fe74e3586246ee4d5a7a725ee18b461fb12c",
+      "size": 46051,
+      "status": "OK"
+    },
+    "bwv244.32": {
+      "music21_sha256": "39a1b154231a4b5771bfcbbdd441ddaa5b0d376ab065f01a0732771ffd9ff047",
+      "music21_size": 26795,
+      "sha256": "9777cf91a2d3e1741074c648fa8db5299968a3aa0d282272a13d5d8a9c9b599c",
+      "size": 47721,
+      "status": "OK"
+    },
+    "bwv244.37": {
+      "music21_sha256": "4c7dd5b2f5ca3332140de6d1f6d0b1187c95257d114f4eca4de4376dacc4c2ec",
+      "music21_size": 28555,
+      "sha256": "fedc68f06f8e31cb3758994af4d52972c926524bab16cb910f0d6a0af6a8a9e2",
+      "size": 41353,
+      "status": "OK"
+    },
+    "bwv244.40": {
+      "music21_sha256": "125e85677223906c3c74345c5b15478c5971d9da1f5ba00f7093d2e9e2410bb9",
+      "music21_size": 39520,
+      "sha256": "33c8a164d53cad591d15a018d1edfeab15e1b6b948bac64013f1d4164d87db51",
+      "size": 50314,
+      "status": "OK"
+    },
+    "bwv244.44": {
+      "music21_sha256": "2160f473558a9b9516835fc6cf40c6d0e7ecb53c3cb6bc0abe75538fd2a65442",
+      "music21_size": 24824,
+      "sha256": "46341d5d4897774a7ed6f1ab6328775fd919c911340094e4c39f1cc6abdfc90f",
+      "size": 48094,
+      "status": "OK"
+    },
+    "bwv244.46": {
+      "music21_sha256": "a4d692519c68d19b2600e1645be5f90b37f68d47b94885da3aa68b8fffd030b2",
+      "music21_size": 23706,
+      "sha256": "e51a15113d00c4b75068749dc2394564b172a2d54508efac8911b7b85a0a1498",
+      "size": 42623,
+      "status": "OK"
+    },
+    "bwv244.54": {
+      "music21_sha256": "492bf972ce9973a046d29bf5a14e4cc678008dce2fce991e58297527f3f90d65",
+      "music21_size": 25189,
+      "sha256": "2c32a6421c1d6b0b557eae2eab3e5c5c54cee198983516e0abbddda20dbe476d",
+      "size": 44427,
+      "status": "OK"
+    },
+    "bwv244.62": {
+      "music21_sha256": "60e4c64beb993803806a83965b9ca195caa5e068698e640ce40eb472f42dce46",
+      "music21_size": 25537,
+      "sha256": "c7bf9c330d8a077cdb1f919628b1fecd393bfff2e2c22a675280b15a13f10c4a",
+      "size": 46970,
+      "status": "OK"
+    },
+    "bwv245.11": {
+      "music21_sha256": "80d99f3efef5bba812e80db83e981b01f96d1eaaa4bf773545846177daa9393c",
+      "music21_size": 25814,
+      "sha256": "842bc2a781c15c3b4ad8ceadf2c0cb49046da74450d524cbcb56e69fee7d6424",
+      "size": 56560,
+      "status": "OK"
+    },
+    "bwv245.14": {
+      "music21_sha256": "4acf28e6616b958b004497acf17efe790eb37e77a9ba39cfbac5a43dc5856586",
+      "music21_size": 31398,
+      "sha256": "cee0ef522495825d14f826e6db8a77802caabb7acba74ab852e1f94e4cebe76b",
+      "size": 65383,
+      "status": "OK"
+    },
+    "bwv245.15": {
+      "music21_sha256": "53a370b1417a214b95ae98ebd5bdaea651797cfbc8ca85e74f9a6316a59bf6a8",
+      "music21_size": 30355,
+      "sha256": "68d3cf4d602e9bb7f4daeaac143168059da99d70c06a2db613e96f4bfac14bcd",
+      "size": 76788,
+      "status": "OK"
+    },
+    "bwv245.17": {
+      "music21_sha256": "bebe6e0c77a79f84ebc1327b8acb010d398f9caba48d7c796c0be52d37567f53",
+      "music21_size": 30673,
+      "sha256": "5ca332c5b609a3b5c23fe482305c57a7850d83ee17c1de86516f220a35879821",
+      "size": 39477,
+      "status": "OK"
+    },
+    "bwv245.22": {
+      "music21_sha256": "fab135bd49406f40e9058023aa669df08ec62623ddd37a63f61ff176828df276",
+      "music21_size": 19101,
+      "sha256": "6e2c1377ae74d2d37c319b7265305ced8f2358abaa16e4dec20de99eecb82c86",
+      "size": 34474,
+      "status": "OK"
+    },
+    "bwv245.26": {
+      "music21_sha256": "01965265c264dcd5c924ee2603596ec90d3e492e5bbcd8118c765dbbcdaa9e29",
+      "music21_size": 19073,
+      "sha256": "44bb04b882a4d56cd8ab07cc4ba9e0afe96a8939b3d2808ce3ee2ea0bc36bf8e",
+      "size": 44714,
+      "status": "OK"
+    },
+    "bwv245.28": {
+      "music21_sha256": "5429c254edcab8b3015ae48244ff932d4af28d071536a5d3b73593292f35e64f",
+      "music21_size": 26881,
+      "sha256": "3dfb97e1f14a366083c71c82ce1f2428a2c253a46281b35ad8aaecd93eb2d233",
+      "size": 70403,
+      "status": "OK"
+    },
+    "bwv245.3": {
+      "music21_sha256": "ae2da2e5ac87bd1db25025185115a81135bcb12d34918f0f0f27ba675faf7ed2",
+      "music21_size": 24477,
+      "sha256": "7c7262c3e1d349070ba90036b4b231d989308ae98a8d3494806123ef063e80fd",
+      "size": 47081,
+      "status": "OK"
+    },
+    "bwv245.37": {
+      "music21_sha256": "2de2ac4203092474aed8aa92f734b414824b5b10ac1522686835888e5029c02e",
+      "music21_size": 29395,
+      "sha256": "0e747452a1a9bc9b28566b83fb09eebd9c8db08fbd9d46119f37446ad50e6750",
+      "size": 73444,
+      "status": "OK"
+    },
+    "bwv245.40": {
+      "music21_sha256": "146b78e85795d63b0083f11d5c1e8a5172501eddb14b2798dc9c4b6669a5b0d5",
+      "music21_size": 60319,
+      "sha256": "f39821c5b8536254016969f87c783daf3efe650259284148331b0723c6dd23ed",
+      "size": 108647,
+      "status": "OK"
+    },
+    "bwv245.5": {
+      "music21_sha256": "64e3226b42b463e1ee89aedc789f68a772aea3bd4f83aed8460f856dd2832c23",
+      "music21_size": 31298,
+      "sha256": "ecd24b77922a8dba38e77b6a6818ff4dea62f5a50e859c39b20416c43401af7b",
+      "size": 44031,
+      "status": "OK"
+    },
+    "bwv248.28": {
+      "music21_sha256": "b749838e56ba86d0cb63709c7701072babd0a5e28ebd2475884c4a6051f46042",
+      "music21_size": 28996,
+      "sha256": "3b46ce383b8ff4b0dd2a8f656680d8588d99d70beb19f5600822990b0d4a72d5",
+      "size": 30628,
+      "status": "OK"
+    },
+    "bwv248.33-3": {
+      "music21_sha256": "8bf84f6b2c4164d5a80cd455abce98076b60f86726869c697aaa34e78ebf2c34",
+      "music21_size": 25468,
+      "sha256": "f8604d23ac638d3d79750f5c6166e9fbf0eaec70ff8cd3bb5232d8eebfdd7e7f",
+      "size": 49370,
+      "status": "OK"
+    },
+    "bwv248.35-3": {
+      "music21_sha256": "f5593c44a52dca64beb35936d3ad79b446b1b366c1a253cd9c4de7b4133f412b",
+      "music21_size": 30636,
+      "sha256": "d15d1bb3eba2906ef923370c5cc4da61b3d8a448c9643988ae1931d67951ec01",
+      "size": 44777,
+      "status": "OK"
+    },
+    "bwv248.46-5": {
+      "music21_sha256": "f04dd7d65330e54c88fb5ffe72cdf84b34628f0ea2792dc2dcea7c71a6dec85c",
+      "music21_size": 31289,
+      "sha256": "6528ffa68ee70231903dc5ebd096cd4bbe0f04f773a2df5da0533804f988a5a0",
+      "size": 42091,
+      "status": "OK"
+    },
+    "bwv248.5": {
+      "music21_sha256": "653e5c48b7e23cb223e924084b1f00246f3277e113e3d1e962e7ca4dd96d8595",
+      "music21_size": 29449,
+      "sha256": "7a958f6c13a518c9e4152b355d6b44c5ec2baa769523474d92c99ea8bfd9bc9b",
+      "size": 40776,
+      "status": "OK"
+    },
+    "bwv248.53-5": {
+      "music21_sha256": "fd67bd37f3fb8aec313f8b14ae88eca81853eae81a161726a29c2e587731d409",
+      "music21_size": 22059,
+      "sha256": "20001eb7c1331a3fd2d3ac395b33cf790969ac426f3fb827e5ec2b873927c200",
+      "size": 24599,
+      "status": "OK"
+    },
+    "bwv25.6": {
+      "music21_sha256": "9e025b5800f3dffc210490146ec1bd8e2965428a13dcf8803f2a71e047e0969d",
+      "music21_size": 29226,
+      "sha256": "63523e5cd408caf5ed0cb269ddd774e8bd49f23b07f73e0a4a0706c4ca85d12a",
+      "size": 54416,
+      "status": "OK"
+    },
+    "bwv253": {
+      "music21_sha256": "153ea0c7d03a89f49b99aa40849ae15849d5d5d20338f3d7234bd71b1eafc189",
+      "music21_size": 22030,
+      "sha256": "b66fdde880c2dc5a4d01fdc1840d7fb1f9cfaa77d4647baa351de20e02232e0e",
+      "size": 39093,
+      "status": "OK"
+    },
+    "bwv254": {
+      "music21_sha256": "a1a5d78f920edf4a7b1a076401c9d1cf47f2257d3f9fefb3ed7fef2eb4a1e3e2",
+      "music21_size": 29355,
+      "sha256": "b404b3060bda390579a7ee54d516ce884baf35c04fb2fbdf257928e14319493c",
+      "size": 47510,
+      "status": "OK"
+    },
+    "bwv255": {
+      "music21_sha256": "5bd8f5d237ae493c6cfaf1edfe602ff95732d904e09950189453b47adb049f79",
+      "music21_size": 16710,
+      "sha256": "996c51ce6c9a877c7b9394eb350d27d3fc03fff2ee19c210c541f035cbf2bff8",
+      "size": 39998,
+      "status": "OK"
+    },
+    "bwv256": {
+      "music21_sha256": "6d1cb8c7d15b9449a9772f667a0ee3a5aa6a703126e1018f6d67f50ce6ed3b78",
+      "music21_size": 26982,
+      "sha256": "d734b60964e2de7c94e679844b00cad8756a7eb549136bb831c71528bb691292",
+      "size": 33380,
+      "status": "OK"
+    },
+    "bwv257": {
+      "music21_sha256": "3111a1cb90249e469ca5b7cec05b871d2f0bb7afbbc70a4950d2a364ae84cf1c",
+      "music21_size": 25677,
+      "sha256": "7b40fe6921b8b37a07e2364102783de263a0ec36f17e736314d84f2e096dd872",
+      "size": 38024,
+      "status": "OK"
+    },
+    "bwv258": {
+      "music21_sha256": "f2e692cd1c73e0b3457e3f4a4cc91d3176a52b770a5914e302d16f06b0b67529",
+      "music21_size": 23621,
+      "sha256": "5495bfe7eee69db205db9baa7bd30da3356dae847ef050a24115c638e27d7650",
+      "size": 49994,
+      "status": "OK"
+    },
+    "bwv259": {
+      "music21_sha256": "2fdc7c4747e0a8b7019908517d55b5785f3059384dbca766d41a85443df6be7a",
+      "music21_size": 32088,
+      "sha256": "31ffc9977413f5d9df6f67671e2537fe39318c5c715dc7763e2c32375cf679e5",
+      "size": 37952,
+      "status": "OK"
+    },
+    "bwv26.6": {
+      "music21_sha256": "0e769b890d8ba40ed80804d630da726b3c7b367560dcfee4d2585ba8b8caaa9e",
+      "music21_size": 24040,
+      "sha256": "59d5eb22cf538c0158c669c26cec11e54bee6a55158821383fcd619ea019f8be",
+      "size": 39180,
+      "status": "OK"
+    },
+    "bwv260": {
+      "music21_sha256": "16e9446937003d7b78bf2c9c77741e906533f6fb3d1f0326199dc6320dfc6dce",
+      "music21_size": 29124,
+      "sha256": "f12af220fd8a5768b6aa9e5c89dc96b6627e989ce83ed47702118619c8fb8cc5",
+      "size": 31691,
+      "status": "OK"
+    },
+    "bwv261": {
+      "music21_sha256": "3f67689149fd876b0dee9ade00f50bf66e8126eb8adf77a3758a89b20b14fb1e",
+      "music21_size": 37030,
+      "sha256": "564139b4e225b34e656db6c47ba6ef3532312e03f5d83bfd577b38142c0033bc",
+      "size": 75231,
+      "status": "OK"
+    },
+    "bwv262": {
+      "music21_sha256": "d0f25c834b47fe663798a96a1dcb4cac8d327db493e836084528e0544ed42053",
+      "music21_size": 26747,
+      "sha256": "03396638da7113a779492a62093b8cad4dadc8d666cc70f6699eaecd2891e190",
+      "size": 40875,
+      "status": "OK"
+    },
+    "bwv263": {
+      "music21_sha256": "b972f4de78d5ca13708d73e9b495fb5c0595e59ba7e2c60dddbbca24a7917028",
+      "music21_size": 31452,
+      "sha256": "e9dff52f2c4dc868c0ffda56683aab7ddaebcc4ddee73f59dc21872272e056bd",
+      "size": 39403,
+      "status": "OK"
+    },
+    "bwv264": {
+      "music21_sha256": "106f7356c8716aae356b57512c14302902e89be325f959ee59566edc5e40921b",
+      "music21_size": 20851,
+      "sha256": "08dd827ff1da3c4315f22a4a30cf8025821978819b64aee4564fbb9bb058ac07",
+      "size": 30585,
+      "status": "OK"
+    },
+    "bwv265": {
+      "music21_sha256": "d6eb8486316153ff6cc9cc7dbcab27349e50bf1f6750f426546360bea33df973",
+      "music21_size": 20231,
+      "sha256": "9753039143ef6aa6ffb5318cf81a3c6bd12b43cf4aaff3341368beac15ee63a9",
+      "size": 29407,
+      "status": "OK"
+    },
+    "bwv266": {
+      "music21_sha256": "da6bbae10e8ff15fde47d33066632fe72d34ee1470cbe4ad432563dd442fa5b6",
+      "music21_size": 31967,
+      "sha256": "3e3a64d235ddd089ab2fc8fcfd5b6b8d2a1770cf1fac3561b2b7f9d1ca48e2a5",
+      "size": 54188,
+      "status": "OK"
+    },
+    "bwv267": {
+      "music21_sha256": "99c831e99f78cdf9c6cd488fe55ffe646904c42a30e893938ea76be105b8d3c2",
+      "music21_size": 46748,
+      "sha256": "a14b34656c9edbc85019be1a67af9d8e2e3e3ae4919107f0b298846680d558c1",
+      "size": 60212,
+      "status": "OK"
+    },
+    "bwv268": {
+      "music21_sha256": "f657f7fa4598e33036510903e14b84aa1d0699f18da618e10448792a55b53df5",
+      "music21_size": 33182,
+      "sha256": "53d3defef6b39e488d8d58fe4865fb383c6e4fdb7eaa576c207101d9c72e7303",
+      "size": 35642,
+      "status": "OK"
+    },
+    "bwv269": {
+      "music21_sha256": "801e127021ac79ae1fff1e14c17a4df71c1f7741443cc242273b9d57e07fd80b",
+      "music21_size": 30323,
+      "sha256": "a9dc8752fddf10ad73212641f7e4cded957956dad37aa3a49b10e2cfb78ee53c",
+      "size": 61389,
+      "status": "OK"
+    },
+    "bwv270": {
+      "music21_sha256": "8984e122a0927c308cb9b8bf6d927e068ab124e59549cb2c9f43d27d12496a05",
+      "music21_size": 29041,
+      "sha256": "93abbd776816a17de8e9cbb54b2a181a7f5ad49a3fb6a08c0105de0e94339a9e",
+      "size": 39379,
+      "status": "OK"
+    },
+    "bwv271": {
+      "music21_sha256": "165bf04243b97dfa4c2e0b11332b023bd8768353ad7d5cf6d92629d67cad7af3",
+      "music21_size": 26316,
+      "sha256": "02cae9ac9abd316f82000f6e87f040d8004e66fe1701124d6053ed341129c40e",
+      "size": 47397,
+      "status": "OK"
+    },
+    "bwv272": {
+      "music21_sha256": "3d4dd4b25e73098acd480f7a782ed035672f2190ada8695cd7ae94bebba19e8d",
+      "music21_size": 24887,
+      "sha256": "0dc2f59c4083601811f88ffdb5b32e9315ae0e34dc8939977b8a24ef794363a7",
+      "size": 46929,
+      "status": "OK"
+    },
+    "bwv273": {
+      "music21_sha256": "0106a2cc1c95ffa1046c23c97d22cb9b35499aa6aaa9d26d52b5643218ccf7f9",
+      "music21_size": 29070,
+      "sha256": "1df4274fdfcdaea6079e485c65291eabc63d708d88d77dc91495a116e9a3834e",
+      "size": 32617,
+      "status": "OK"
+    },
+    "bwv274": {
+      "music21_sha256": "7d5e3799aaab127c1560df0762e3160b229388560e522931831b570135a93a8b",
+      "music21_size": 24391,
+      "sha256": "adbc7610d39b30ee4a6ab05427a141e085c5136e6befb6226496054e431aee04",
+      "size": 24655,
+      "status": "OK"
+    },
+    "bwv275": {
+      "music21_sha256": "c4868372226f26376f3e83e59f8cf1d5ebf233b2b2622cc0f32f99c73d8f793f",
+      "music21_size": 31630,
+      "sha256": "371f42993867104ca240d91a203cd438701a170035c7b062ef9a678c7e93a112",
+      "size": 60644,
+      "status": "OK"
+    },
+    "bwv276": {
+      "music21_sha256": "2d3b0a4feaefd2213e2ac4933420ccb95c60feeb68c2b97f5f373a2ab5828ba6",
+      "music21_size": 84929,
+      "sha256": "3744ee558a0fad4ee0db2adec8e5bf9cc53259073bcd5de1e83387dd68f86904",
+      "size": 82373,
+      "status": "OK"
+    },
+    "bwv277": {
+      "music21_sha256": "5496a7edf64950ced719ce1dd87f3e1cb68124eba480c595b05f06688ad28a3f",
+      "music21_size": 43829,
+      "sha256": "8c101bf50e03e47d811573c4292011d0ae74556394036beae48a06ad32b9520c",
+      "size": 33189,
+      "status": "OK"
+    },
+    "bwv278": {
+      "music21_sha256": "67f650d662db5ef39358f4cc0d6b6178dc7fb9e29749af04291f08d115314d69",
+      "music21_size": 33590,
+      "sha256": "f4a9817b92666eacb13b6b155d9b99c35b35abba2783e722c089ec35a42b6175",
+      "size": 32700,
+      "status": "OK"
+    },
+    "bwv279": {
+      "music21_sha256": "21d02d5abb0783c48113075ad2324ccb1c0e60f917859c8480828eb7477ba00d",
+      "music21_size": 33771,
+      "sha256": "bc7a388a688a77ff7427f8b61c7ca15772affd2dd5fc033bb5caba929bda6f23",
+      "size": 67336,
+      "status": "OK"
+    },
+    "bwv28.6": {
+      "music21_sha256": "cbf962632e71db29917e26b3e25d457934d3af77f5b5abc738bf878489fbc398",
+      "music21_size": 23636,
+      "sha256": "bc1d3b64881157c9a2f1a91edac25374564974bf304c162cb55d5f5fa7c17f8f",
+      "size": 41610,
+      "status": "OK"
+    },
+    "bwv280": {
+      "music21_sha256": "5bf1e68f034aac3a4ed41eaedd6b415cf01f27e7517cd1e1f8487bf9d2ec7740",
+      "music21_size": 36575,
+      "sha256": "109c6146db002bac8e0dfbc25654de3f1873e40ff04aa2d6e288668c6d4ac5fc",
+      "size": 62728,
+      "status": "OK"
+    },
+    "bwv281": {
+      "music21_sha256": "c8843e5b0786c993d118640479d53698ea5190af6184c701cbeaeae8b094a645",
+      "music21_size": 15625,
+      "sha256": "d55030f4af9213181a9f9aaf45e18fe5e10d79517048253e916f3ff15647a138",
+      "size": 32796,
+      "status": "OK"
+    },
+    "bwv282": {
+      "music21_sha256": "3c52bb9b48e302f9925eba751dd1afa4224b364313533ee1019aad8e0fcc9efa",
+      "music21_size": 22170,
+      "sha256": "be372b7925339446eba556bf5b09d0dd44d6417860ebe00bcab01649b2f91492",
+      "size": 44771,
+      "status": "OK"
+    },
+    "bwv283": {
+      "music21_sha256": "6dfe1886de538f63a19137214bee7863fa4fb2a559de4cf3e24c1e7941dddcf2",
+      "music21_size": 45311,
+      "sha256": "8c4c8bbd602e7aa2ce8d9b9d4f5b61f9c02b3ee375190abfc043adef4671e2c2",
+      "size": 60694,
+      "status": "OK"
+    },
+    "bwv284": {
+      "music21_sha256": "5547358337d9a7577b1d6710f07dd6de945328e6bb895677f927918b67d81567",
+      "music21_size": 38056,
+      "sha256": "c30046a9497a20ade54c7e4ababb52ff8e7814c485cb5e1c16e131e5b4b5efd0",
+      "size": 53095,
+      "status": "OK"
+    },
+    "bwv285": {
+      "music21_sha256": "48a48a11920b5836918bf009779d1224f85fb1192d59b1584c08041d0c3e4276",
+      "music21_size": 33888,
+      "sha256": "9538c51082e0e0546330c96defe8118e805a0845ff69eb15e74a0a1685dfc86e",
+      "size": 35889,
+      "status": "OK"
+    },
+    "bwv286": {
+      "music21_sha256": "1469d3d2b0cc7d9bada04e5cc4420998b706a0af428e1d5d92a8fce957507d34",
+      "music21_size": 15340,
+      "sha256": "6d83882107ed3d94fc807e9b99583c827a973d8728f7c2b0f926d9cf25d7456c",
+      "size": 25395,
+      "status": "OK"
+    },
+    "bwv287": {
+      "music21_sha256": "04beb6a20ec3a252255fe9d8709700d872e51c0b0451e77341674d9a104e3076",
+      "music21_size": 28618,
+      "sha256": "baa52123d835b053cf1522e15c87a451d619d20719079c4d7d2e8ae9def8579e",
+      "size": 41230,
+      "status": "OK"
+    },
+    "bwv288": {
+      "music21_sha256": "e2306704253fb422ae7d271096681796d6e7b780d4c24b957dfc8e63162a16c6",
+      "music21_size": 34172,
+      "sha256": "d4d338d1c7a95faa62883f13795fc48cf5fad56260f0eccb1a42abe757f3de6f",
+      "size": 45305,
+      "status": "OK"
+    },
+    "bwv289": {
+      "music21_sha256": "cc1e4aeaa4a3b399904bb13d29a7325a8d17ed4a6442be2dd65cd0f823d03f22",
+      "music21_size": 28627,
+      "sha256": "deb57ba374c22730c5fa73a2d7f07678ec6d2da667ead5af6a34cc797e6ff870",
+      "size": 53696,
+      "status": "OK"
+    },
+    "bwv290": {
+      "music21_sha256": "77ee3de24d939521e259c0a0244abfb0e54fb663fc1867279c655b4205c7071a",
+      "music21_size": 21274,
+      "sha256": "477527ef5d96a732f04fe3ce6ae14ce51f17d179d08d089268b956f76cc34f9d",
+      "size": 30434,
+      "status": "OK"
+    },
+    "bwv291": {
+      "music21_sha256": "7ffc8c63cc17ed6a211f55780ab34c74e5c05f28f990d12d9086ff47660a9f15",
+      "music21_size": 25863,
+      "sha256": "f3ead9b8a92e52ad9f21d436c90da8801c87b9201e415775b67c56be413435e6",
+      "size": 31693,
+      "status": "OK"
+    },
+    "bwv292": {
+      "music21_sha256": "870fcb3ee0e4efde6c57ab2d849353d3822b9302498249b690f6f9fb79810f11",
+      "music21_size": 37962,
+      "sha256": "a10c092f2ed50cf0f46fce6b116d5565a5379fe98225657596f1d615d5c1e2a7",
+      "size": 53665,
+      "status": "OK"
+    },
+    "bwv293": {
+      "music21_sha256": "392a623e419335bcab935b702a7049b5db46d4560ecf0e0ecc197ac0ab7872f3",
+      "music21_size": 21992,
+      "sha256": "a5af1c62249f6c781f3dd89c04108452725f1929418220e33ab2d6ee2b74051a",
+      "size": 30122,
+      "status": "OK"
+    },
+    "bwv294": {
+      "music21_sha256": "20b6ea4757ef4e4c61024b0b8d5d81ce5f51e5ba5ab9b8520c5e48cab0c85865",
+      "music21_size": 42058,
+      "sha256": "058f7bc30f76cf4e986d7efd9fd7c3daae74cb98f081e9750c381ae383416111",
+      "size": 63549,
+      "status": "OK"
+    },
+    "bwv295": {
+      "music21_sha256": "98e756aaf726cd3f885ca5094d536ea95ddd37b8b197a38419e48001ac28977f",
+      "music21_size": 27614,
+      "sha256": "0da3e8e1bd2f48cda59447e855bce502f7b5addc02f15ce143cceb6a1ad2a8bf",
+      "size": 44728,
+      "status": "OK"
+    },
+    "bwv296": {
+      "music21_sha256": "0de9a73940fa6768174230dc8380748afd6f0593a86c49f02eaf1ca3edb19f51",
+      "music21_size": 24409,
+      "sha256": "6a0d82cb64bbf99fd86347724ca1bf29598b396373721b850824a951e7710e9d",
+      "size": 56265,
+      "status": "OK"
+    },
+    "bwv297": {
+      "music21_sha256": "49f6b7262b0d4260dcae1ce1b5d53d069e22e12e5461a05429409d1c5607266b",
+      "music21_size": 28178,
+      "sha256": "02b96cc28b5503bc1f6904d0e7885ce754913d168bfdbd5582894310a43d63a4",
+      "size": 46191,
+      "status": "OK"
+    },
+    "bwv298": {
+      "music21_sha256": "8f23ba27d23e4dfd43bfd76ae316bd3e4ed2e0eb9d0bc036555680727f1db77b",
+      "music21_size": 25863,
+      "sha256": "75c32ae7bf40246ad025342d7d5155ca4845257e2a05f6e8f8b8e699d7021bf1",
+      "size": 32926,
+      "status": "OK"
+    },
+    "bwv299": {
+      "music21_sha256": "3a8723cf944c0679b85fea48c7b55d886467a4b735c5f5d669091b86ba99e6ff",
+      "music21_size": 27997,
+      "sha256": "c35dd0165e70cf808a9bc414b8538abd5b8836c5347d637a15ace41bf3071829",
+      "size": 44642,
+      "status": "OK"
+    },
+    "bwv3.6": {
+      "music21_sha256": "2a9a8633b23dc851b86811cb54b8adf172ca5e686db30ec26219bf6ab441f879",
+      "music21_size": 21444,
+      "sha256": "91915c760bfba44e5870e3eb8df6f02313081ffcdd97f2a9f546e656e8d49cf9",
+      "size": 27401,
+      "status": "OK"
+    },
+    "bwv30.6": {
+      "music21_sha256": "2c2f56c56abcda2d1c5018fefc5b58f5c17dcaa69f76c246e5f6109588640bd4",
+      "music21_size": 33124,
+      "sha256": "615f11a82207f3c6c5716a1d8ef9fddb9106376d91125ee1d43076a40db21adb",
+      "size": 48335,
+      "status": "OK"
+    },
+    "bwv300": {
+      "music21_sha256": "d4ab2a300fd08dbeedb9978cd3788b6d6ccfa354a0a24933ed5442e56cc5ddb9",
+      "music21_size": 31938,
+      "sha256": "e1863909e05c3945ef44dbdaca80aa1c1fbda5e616e7c0023b12c6e6882db976",
+      "size": 53680,
+      "status": "OK"
+    },
+    "bwv301": {
+      "music21_sha256": "21d1f7bb3e2f086af05d6c9880cbf74d11a3055a4ebd2d2cf5792cc9d15d7e9b",
+      "music21_size": 32974,
+      "sha256": "2b3b52fcfb2bcd8ae59c6237eee242ff49ed1a464fe2f55c462251a4901f0a7c",
+      "size": 51003,
+      "status": "OK"
+    },
+    "bwv302": {
+      "music21_sha256": "b8f10116e6eacbd146def97e1a025dc5ac92f05d9867c0aed16fa307b11e9109",
+      "music21_size": 30452,
+      "sha256": "033b1c3ea3b1c59423832192464a8417a2bfce4e898f87d4775161f0a42b0643",
+      "size": 48444,
+      "status": "OK"
+    },
+    "bwv303": {
+      "music21_sha256": "d24513a83767059782872b0bec54a29ed925fd876e86a4efb98b5b23e0eaa093",
+      "music21_size": 30020,
+      "sha256": "f67d15bf4d5fcbf8d12449b9416bdc59e8e8dc51874c08db640f43c733fc3f43",
+      "size": 42361,
+      "status": "OK"
+    },
+    "bwv304": {
+      "music21_sha256": "3c0a886b84c49095ac766ed3cf6dfbf73ea4f562f67ecded1b64786b018eaf86",
+      "music21_size": 50074,
+      "sha256": "b2f9eccec0034be26251a1b957b2a63e1e635204be2fee67712f427819dfa135",
+      "size": 61096,
+      "status": "OK"
+    },
+    "bwv305": {
+      "music21_sha256": "3d9ea37158575904216ef370bf141828324813fadd1894402b4c4b2018115f86",
+      "music21_size": 40675,
+      "sha256": "6eff96310ce247550342e12a419bb5a8ef234aace95a93ec3e663276bec66cbc",
+      "size": 41753,
+      "status": "OK"
+    },
+    "bwv306": {
+      "music21_sha256": "9b2a08bd6d8253d64398bf5b793ddcff58fc52f8fbc225df923132287746553f",
+      "music21_size": 31234,
+      "sha256": "2094219687e64e78d345a7fc0634898a0fb225bb469fb9a6117313dbeb52ff0b",
+      "size": 44386,
+      "status": "OK"
+    },
+    "bwv307": {
+      "music21_sha256": "46384dbb7ed7902f749b61c16e4ad5daeafd6ded1131b5212d6c5dce4c6305fa",
+      "music21_size": 25588,
+      "sha256": "58dda88cc65218a6ff2f4cdaace3818b627157c32736a1b75327a5ba04b5e050",
+      "size": 42508,
+      "status": "OK"
+    },
+    "bwv308": {
+      "music21_sha256": "b3665dc4e127b2ce6e3a517caea10fe04d013c4e213ef3aa2d84bae711c68d11",
+      "music21_size": 25654,
+      "sha256": "85b585bbb1e02e9553d2338234fc313eefefa84952c0ce5679ec97bd0da97b32",
+      "size": 39492,
+      "status": "OK"
+    },
+    "bwv309": {
+      "music21_sha256": "d6b8c3990283ab88c53117b52788a71544fe8a3fbdc07b9a11de56fd7b191bfd",
+      "music21_size": 32076,
+      "sha256": "5549818d88cd38c1a906a65b7f1abb188f1ce4fd3a5bd0b6748fc4ed71a56e90",
+      "size": 49654,
+      "status": "OK"
+    },
+    "bwv310": {
+      "music21_sha256": "628cc7f137605b7a532c654075b629a32b1b2bb32d81f2e0cf7a8025eea525a6",
+      "music21_size": 24319,
+      "sha256": "a6e7b7f4a37f21140dd1c1dbe1f91c16fe5ad080592efbf4a01fb6002b87160f",
+      "size": 31555,
+      "status": "OK"
+    },
+    "bwv311": {
+      "music21_sha256": "440b07955608c548c9d2940f157da03aae0b201d450785ba95ed64e1218a4f83",
+      "music21_size": 36915,
+      "sha256": "009e9267c6ea6d1c91055e673489c557da6126efd04781bb14146e2f8f30a2e0",
+      "size": 72879,
+      "status": "OK"
+    },
+    "bwv312": {
+      "music21_sha256": "28e06d91100239c96c9d1ce34139e20958f3d97239df1a15f7e3a61ac8b542aa",
+      "music21_size": 46227,
+      "sha256": "7ff925152345c62e97ea0ead5615135f0b97b59c2c3ea00a468676f105a5e573",
+      "size": 41263,
+      "status": "OK"
+    },
+    "bwv313": {
+      "music21_sha256": "691aee8e309da936f81d185df7195d161c8f716d7c48291af5ddb6770aac449c",
+      "music21_size": 27923,
+      "sha256": "75de67a3d81957c6ba1d21074a39f96c8bc3fdbd455568b9f65fb761abcd0144",
+      "size": 28543,
+      "status": "OK"
+    },
+    "bwv314": {
+      "music21_sha256": "da38f19dcce5747eb3d2227ee1ae71b0c95b31730f6bcb0aa93a56b68f8ba73c",
+      "music21_size": 25806,
+      "sha256": "9dfaf0f86c26ddc3052366144aa07142ae3161a6a56e895fa1cb49fe08a0ed26",
+      "size": 36534,
+      "status": "OK"
+    },
+    "bwv315": {
+      "music21_sha256": "182e1998006952451a1ec07532821bd93f7d1ed6330b36b3a4ce83fbada537af",
+      "music21_size": 31819,
+      "sha256": "5842cc7c65cb3c6767f39732b8464d38eb194a0f43b48877764951acc1ecfbaa",
+      "size": 32465,
+      "status": "OK"
+    },
+    "bwv316": {
+      "music21_sha256": "4e194c4e10b2adf5160fa6e5fc5a9f84f4302a7edcf1f3546f0e5e32d26cfe47",
+      "music21_size": 28898,
+      "sha256": "7284128961e5333d13d992d205710b6c1735aefcc36ee91aaa3ce0b86f93e37f",
+      "size": 37752,
+      "status": "OK"
+    },
+    "bwv317": {
+      "music21_sha256": "81435ec0d10293927b63c9618c71a3f28243eebc2fe072d6e0851f83c85aa3fc",
+      "music21_size": 40611,
+      "sha256": "79aafe5c172f88c27dd96354de8893c4da858019cddc274e7c998d85fe7f6056",
+      "size": 46715,
+      "status": "OK"
+    },
+    "bwv318": {
+      "music21_sha256": "1f33f8cd588342613fa4d54b023df7a57d91aa875fe62444c60de6fbb9191f30",
+      "music21_size": 26618,
+      "sha256": "7ccb0615a6c4039fba6c53d40e0ff85e1fc87f1505bae4f092ce5c4af8d563f1",
+      "size": 47277,
+      "status": "OK"
+    },
+    "bwv319": {
+      "music21_sha256": "44ec3f0230377dd7402d3312b3e287114aa47ab6dfbf23f3921e728366614953",
+      "music21_size": 27732,
+      "sha256": "5780c8771f796cbeb1daa33b025a912746ba0e9aa61bc34810b4b260ab4353f7",
+      "size": 36810,
+      "status": "OK"
+    },
+    "bwv32.6": {
+      "music21_sha256": "8d05021b728182077bb8732bcca8b9836c3e7dab17a6a5438e2479e00ae301ed",
+      "music21_size": 28802,
+      "sha256": "98e3c47164fee9314525dce5e890686f356cd47191681f626ec48ab3d2c32ab4",
+      "size": 50412,
+      "status": "OK"
+    },
+    "bwv320": {
+      "music21_sha256": "54ac44a0307c24096da32ab9f04e50dcf628f3aedb680e232c4d506b16cc3f9b",
+      "music21_size": 46321,
+      "sha256": "9984c287cd7c66401988fba48b6415e9bad73bb4940fe05d363978013f5b1164",
+      "size": 114283,
+      "status": "OK"
+    },
+    "bwv321": {
+      "music21_sha256": "c23769b66fbe3274e5009488757c2bb78274675c3562b7a7c6cb371ccdc56452",
+      "music21_size": 18735,
+      "sha256": "3419093f4d5a715575ffcaa7ae25a982c84041377318dbce308d052b2866829f",
+      "size": 40658,
+      "status": "OK"
+    },
+    "bwv322": {
+      "music21_sha256": "7fd28654674aae028995534da469b5a02d5faa42b671a9851c66896e8e4ea422",
+      "music21_size": 50162,
+      "sha256": "8d50dba4a1f73ddcb1ff72f0e6d56954a77ef5fb5081794e54c88b3cf669699b",
+      "size": 68833,
+      "status": "OK"
+    },
+    "bwv323": {
+      "music21_sha256": "9c253b96ab55d3da0e1a5c40a2576f394f37a36dbda25491fb35302913882337",
+      "music21_size": 13140,
+      "sha256": "bd4d0bc900e2c5c0c98f11a7220519353af9e0573f5c8a95695078841f19623b",
+      "size": 40618,
+      "status": "OK"
+    },
+    "bwv324": {
+      "music21_sha256": "bbb6d7bbbc3d2db4f8118e976b669843a62acee03010495fba65c32e1e1ec28e",
+      "music21_size": 11422,
+      "sha256": "fc69bcdb4094f4735e34cf52f0565cdb1dd528c2ba0e4d6880ad85016d36bf41",
+      "size": 30485,
+      "status": "OK"
+    },
+    "bwv325": {
+      "music21_sha256": "c7325fd27edf3c968387abdd3d24c88236296fce8926950167904a419dbbb42f",
+      "music21_size": 42592,
+      "sha256": "b5877f735e743af8187221e866ab42e541ac3fadcead55fb4d7a9741c928d03c",
+      "size": 72327,
+      "status": "OK"
+    },
+    "bwv326": {
+      "music21_sha256": "8562fe555ce55b351f11d45ba69069278279c8e0ce73aa218517510ab7559762",
+      "music21_size": 31012,
+      "sha256": "c0b46ccf04f330f9b2d5f53057e3317559559d0f62221fca193fdc591d1484bc",
+      "size": 40947,
+      "status": "OK"
+    },
+    "bwv327": {
+      "music21_sha256": "09bb390ae9b6e86f25c83b36e932773faec382a9a083e5461fecfe8b9c5b737b",
+      "music21_size": 16272,
+      "sha256": "d0861fea22663d00e0370e2fdc015b95053bea4fdebf7c6484f46f5d936efc99",
+      "size": 56164,
+      "status": "OK"
+    },
+    "bwv328": {
+      "music21_sha256": "e8c9aabd6be52fcc91cd10b822c705d22103e527e4ab7f4682e7ec39922dc6e8",
+      "music21_size": 148758,
+      "sha256": "4c4e11048517269386203a8865251f108173afcd752228e7a4527a224185268c",
+      "size": 145679,
+      "status": "OK"
+    },
+    "bwv329": {
+      "music21_sha256": "47999a6280e051317f710db871fcf3e00773ce5a89b6d83db0f4cc047656fc3b",
+      "music21_size": 33287,
+      "sha256": "a290ffcba801b11bbb1918f3e2a4dda44ce1c9084ea3339ca75492b61d6e6032",
+      "size": 46025,
+      "status": "OK"
+    },
+    "bwv33.6": {
+      "music21_sha256": "2e891460382649f3e10753652d335988b5a3143f687407dac0be6beb95547d50",
+      "music21_size": 41115,
+      "sha256": "3e2faa7207cdcedbb41491a1615a11d97254aa954124fcd50927c3d773beed2c",
+      "size": 51637,
+      "status": "OK"
+    },
+    "bwv330": {
+      "music21_sha256": "f402f713f0ee2ad8a0b3767389fde85e5509c03b8d3cac377a4466b2e726767d",
+      "music21_size": 23634,
+      "sha256": "564461e857cb35933f367dd79cc54e9cf406a39a039b75e8be327cd8c5fec54b",
+      "size": 25372,
+      "status": "OK"
+    },
+    "bwv331": {
+      "music21_sha256": "2319604df5ba5187119d27dbf3dbac36cfa4d09f865c1df6c554b7981f999fe0",
+      "music21_size": 20653,
+      "sha256": "9138ec8485db9e2776d77f6d02a92c7b8e02d3a75a78b895653944882aec7bb9",
+      "size": 38319,
+      "status": "OK"
+    },
+    "bwv332": {
+      "music21_sha256": "ec8b50bce3819e4a6ed4bc2cd5a45a7a482318c67da5306912a370691bc6e15f",
+      "music21_size": 20507,
+      "sha256": "24c79177116a0fc8151fc975a8d3737201c45c5dc8571b670894a2cfb0d4f71b",
+      "size": 34173,
+      "status": "OK"
+    },
+    "bwv333": {
+      "music21_sha256": "dde146ad17f390ecb88cda9d2f453108052252d85fae2c4cb09aed16d2f4e29e",
+      "music21_size": 31214,
+      "sha256": "5768d4f90de82051325cbe4f9d461477549625c8d8dac5982443fe3ed96f034b",
+      "size": 34562,
+      "status": "OK"
+    },
+    "bwv334": {
+      "music21_sha256": "537108d42ca6fb04570b7d113c2f1307953c02cf5299b14a1327cb2d7bac21b8",
+      "music21_size": 26800,
+      "sha256": "abbc8b5302a2f7e33a807b984907781378b35aba5b31f13183a7caa67ceac398",
+      "size": 37565,
+      "status": "OK"
+    },
+    "bwv335": {
+      "music21_sha256": "b01312d49fc5ba5bdeea6d459d1ab46eda33d4f682078a3a0d0753c9f09d454c",
+      "music21_size": 19433,
+      "sha256": "b34f9147d451851bf11e481df7f855e4909270b08150c5b06bf5a43b5e197828",
+      "size": 35017,
+      "status": "OK"
+    },
+    "bwv336": {
+      "music21_sha256": "d73051a8c6d2ce434f37af246243c46e56e882ddd3a6524e90cc2912cde5dfd6",
+      "music21_size": 22495,
+      "sha256": "a8a359bd6c9477062f4b73d17d226cc5d0e72b6fa3e5b92eb212594f3a56de9f",
+      "size": 32266,
+      "status": "OK"
+    },
+    "bwv337": {
+      "music21_sha256": "5e1d6abcf10fe22709f77f2515b4e0933905e5efdf0c578f7cedf7eab70ec8df",
+      "music21_size": 30604,
+      "sha256": "f5599089cd2ca76f43bd18bf71a9a97d0c7e576a1f5a6893c5693f8431801af1",
+      "size": 42313,
+      "status": "OK"
+    },
+    "bwv338": {
+      "music21_sha256": "0515e954d262e3abe6b5c96876bc5f5f3759635096bdc364595706944f04dd95",
+      "music21_size": 31274,
+      "sha256": "5c9be2caff7382fc03e0615b72b95260e6ec45c253e71846fc048be118ece64d",
+      "size": 35190,
+      "status": "OK"
+    },
+    "bwv339": {
+      "music21_sha256": "f0470a27f2496e3ea2cf8bc941576ae6157f9d380fc73296cae771498d4922df",
+      "music21_size": 28250,
+      "sha256": "1b8f61e652f921ca2e2f0237cff39ffbe64207315691139d6a8abe22583e618c",
+      "size": 37582,
+      "status": "OK"
+    },
+    "bwv340": {
+      "music21_sha256": "d1cf576e34c04f73bf250aa21f4904c350557efa4313742f76f53b061587e1e6",
+      "music21_size": 53647,
+      "sha256": "ba0fe875b2f36b38e81be54abcb962a1205391d02a5dcbd7d6c0511c86de2193",
+      "size": 64690,
+      "status": "OK"
+    },
+    "bwv341": {
+      "music21_sha256": "0175f46ff285ada998418f1c298dc733db17d48db67b1d712d6e1b903b2f2765",
+      "music21_size": 21739,
+      "sha256": "b5e06a8dd1a374c4e6a046f57e4de0257164a86f7da1ac935576b06c17dcef70",
+      "size": 28398,
+      "status": "OK"
+    },
+    "bwv342": {
+      "music21_sha256": "649ca3b006aaea7b95ea198e73d573c596402e1b9cf3f6f09d285a1ee7256ba5",
+      "music21_size": 26535,
+      "sha256": "b88f23835df234f2dca927920da13103b82ade8110760bcaa4dc36ae52e814e1",
+      "size": 76992,
+      "status": "OK"
+    },
+    "bwv343": {
+      "music21_sha256": "362fba1dc8e6fe3facce99b9014da2e33e24fb3054739c6a671530eccb5c2cb1",
+      "music21_size": 38523,
+      "sha256": "de5a143e15580c2dbce0fa69b43938e671c7cb26f5fe91caee3000a0579fcfa2",
+      "size": 46086,
+      "status": "OK"
+    },
+    "bwv344": {
+      "music21_sha256": "1149ac6a2e7dc36d2ec656d2179704326639207d2b7353658ea6bce2a91cf271",
+      "music21_size": 33614,
+      "sha256": "b551ba3115c12f6449e8c211db968f741840ab74ee92d2e637e468e764c7aa85",
+      "size": 70868,
+      "status": "OK"
+    },
+    "bwv345": {
+      "music21_sha256": "996c9f43ceb5ecc1042db5ebfe2f676ab204e9e4291a4bc3d872dd559bfb485d",
+      "music21_size": 27993,
+      "sha256": "64c529155a9cd3f577bf4c49e1ad5b44323f0dd01a928fb4368764afda915bf7",
+      "size": 43297,
+      "status": "OK"
+    },
+    "bwv346": {
+      "music21_sha256": "c2f05c75ea59ae2273006635bf09f18ee73defbe6a190036070bfd1bb5fa0ee6",
+      "music21_size": 35857,
+      "sha256": "0e79a9c0f037307faac3dda690e4ac310eac4a5db3ee521ecad65483cf2b5e32",
+      "size": 58607,
+      "status": "OK"
+    },
+    "bwv347": {
+      "music21_sha256": "4ee337e9a9263179af14296af9a5e7a2ae6d7aeec6f6a605eeb8b20f96aeae56",
+      "music21_size": 30121,
+      "sha256": "a152497d9215b20fe3900d703c3025d583d24adcedf36bde4f4af0ea905385c5",
+      "size": 52040,
+      "status": "OK"
+    },
+    "bwv348": {
+      "music21_sha256": "b9f55c4fdb3cf0c686403f3339ba4e8dc9eeec57c0cbad368503d4f7b35e721b",
+      "music21_size": 36210,
+      "sha256": "bc5465cbd6fe60dffe24a286e2826caa14ac2ecda79aa74b6a3c0386bc3741b6",
+      "size": 65005,
+      "status": "OK"
+    },
+    "bwv349": {
+      "music21_sha256": "6f4da69bacd40f81a4a0e74707077b6f9d788a48f633a31e5c41c13249f68d82",
+      "music21_size": 23221,
+      "sha256": "5b03df9b3f6ebd5fd066843f8ab8907cdebe6531718c0fefaf8f69bcb361d804",
+      "size": 45360,
+      "status": "OK"
+    },
+    "bwv350": {
+      "music21_sha256": "248cffda985e8c472ff98f0245ecf35e3f39d2bad1fca1f1c4c30618ce975aa2",
+      "music21_size": 55623,
+      "sha256": "96327c1b4f48a45048ab9cb679a257f25d762ea00124013b4224050e08145a30",
+      "size": 61630,
+      "status": "OK"
+    },
+    "bwv351": {
+      "music21_sha256": "fd64adaceaa0a612d7a3233f1f3a1e0da7b50fbc25d7bee0a029478ef7e3a5ff",
+      "music21_size": 25629,
+      "sha256": "bd6e9b0f58b81e481a7deee1151010d30af6ff6cb6f3b10f853776dcb7308e71",
+      "size": 24177,
+      "status": "OK"
+    },
+    "bwv352": {
+      "music21_sha256": "a5873280469a507bc97cfc3422c974d0e08b0a03023ba2f08607274612df5d27",
+      "music21_size": 30907,
+      "sha256": "8fd688bee6d27403332adcef4a39461e04974faae4dea9c0a5d89f608e29bd38",
+      "size": 42929,
+      "status": "OK"
+    },
+    "bwv353": {
+      "music21_sha256": "50002c295910b1f1cb304e8b9f199e0762d122a51538803837fb57ffd4543df9",
+      "music21_size": 30826,
+      "sha256": "3e1eabfbd28259ba855d8fea547e75c5c2514e83c29de492a0060d5bd759a070",
+      "size": 49436,
+      "status": "OK"
+    },
+    "bwv354": {
+      "music21_sha256": "b940a096c1ed8096ea6c9e47e2fe98fba9dc0f70ada07bf705b126e4d30bb575",
+      "music21_size": 31382,
+      "sha256": "43fa14c227b999fc4bb7591789dfc86d7273c25dca6b27b7e93ec8d57005c7f0",
+      "size": 40306,
+      "status": "OK"
+    },
+    "bwv355": {
+      "music21_sha256": "a17e5320778d2e06b6a0d5106a1216792f1abb669647cbfa6a01f4df5fdc13f3",
+      "music21_size": 38494,
+      "sha256": "fb1952bcaf0c30ee78b41a448f4a115d313a0bed29b870bd4d99e4e83c6b195a",
+      "size": 62379,
+      "status": "OK"
+    },
+    "bwv356": {
+      "music21_sha256": "365ff1bf03841367cb5873b555030f04988f1d71354a2ecde47d17a0ec692351",
+      "music21_size": 30189,
+      "sha256": "8fb514a2dd7d8bc4d7629f6f2f0a801befb0a74799c15789f10c46b063173066",
+      "size": 58961,
+      "status": "OK"
+    },
+    "bwv357": {
+      "music21_sha256": "fd3e6fc54cebd18a93c95fcd9e14722cbf84684877e7cc6f86b7dda3fbbb5e54",
+      "music21_size": 39972,
+      "sha256": "07ee2c4df0176f1fd37b901b3225a50f32601c5b799d66039067d5cdc5535708",
+      "size": 52130,
+      "status": "OK"
+    },
+    "bwv358": {
+      "music21_sha256": "4585b81d18e8b50696fa760e63e9feb425cc72a99e8b5e72cde18f4909ae66ee",
+      "music21_size": 26791,
+      "sha256": "1f577973b9d26d332f24076a14a23882609564dac087c8eb2c5902085b21eaeb",
+      "size": 41761,
+      "status": "OK"
+    },
+    "bwv359": {
+      "music21_sha256": "8db054dbc066d49804bef08f6eb8494ef656de31bd7247e91f674de61a01032d",
+      "music21_size": 27454,
+      "sha256": "c68720cc67d33e3d1857ce2c8c5a996459f5ec140ab516a9306cca95422806df",
+      "size": 51268,
+      "status": "OK"
+    },
+    "bwv360": {
+      "music21_sha256": "d3df0a59fe64dd45c958b7d3da18413f5fc7ded58175c5ea1b60f681eaf5c513",
+      "music21_size": 24837,
+      "sha256": "b253e0d3d9050c1a1b80901f84730772becbe4dda3be60d4c457005e20ed39cc",
+      "size": 48672,
+      "status": "OK"
+    },
+    "bwv361": {
+      "music21_sha256": "6e1db5b2f17f242023f7db9b76bbfc6cf83646a112c65a85021ecb69eb8477cc",
+      "music21_size": 28661,
+      "sha256": "a574a23cbdb8e638c528176bcfaa16aaac948154191a631adfd443af3f4b6398",
+      "size": 41264,
+      "status": "OK"
+    },
+    "bwv362": {
+      "music21_sha256": "e20f263349fad94d7250d4cacfac32f346b545b6d8c4bd581ba133213b337096",
+      "music21_size": 61952,
+      "sha256": "1ea6567545b4184385cf909b4d30bce3fbfadc1ae57150c2ab763da1aa52601f",
+      "size": 96561,
+      "status": "OK"
+    },
+    "bwv363": {
+      "music21_sha256": "f7b5311d74f45907db1d2d66523ba52dee15d76f333e25b98b18343ce3592890",
+      "music21_size": 30083,
+      "sha256": "ef9ff5f2139ba1e0f50f5b733ad1193bf72f115754585ec84c91afce974246cc",
+      "size": 31998,
+      "status": "OK"
+    },
+    "bwv364": {
+      "music21_sha256": "925422cd390c62457785439ac7b7270db292bdc375d176a77cb08143f6598af0",
+      "music21_size": 24805,
+      "sha256": "e86b4a7a2af476f771bcde44f1cfdd5a3e33162475091a9d3fd50311148064ba",
+      "size": 30975,
+      "status": "OK"
+    },
+    "bwv365": {
+      "music21_sha256": "406e64d2283fee2d2c531e645fc829cc2598d2df2b16888244a0afe48b2d41ea",
+      "music21_size": 20630,
+      "sha256": "fa6f096f967f3f8dc6a18cb692e766f4c74cb675d341d77316ee1740a6bdf62d",
+      "size": 36755,
+      "status": "OK"
+    },
+    "bwv366": {
+      "music21_sha256": "e713f4a5cd24b7e3423fde55796aeb08949ba260dab59137a125476462395dfd",
+      "music21_size": 40461,
+      "sha256": "2ed0db983c9a65bbc8876fd01529e99b15e3fbae219b248e36c98607f1571c81",
+      "size": 59998,
+      "status": "OK"
+    },
+    "bwv367": {
+      "music21_sha256": "c259daa3581d43a5efa7af48468b6783501ee79a37f2341ff959df180ea851c3",
+      "music21_size": 26671,
+      "sha256": "ad80c9e484185825162c6d6e0ce4a12e113743ecdc91b7a43dcacb3d179b502b",
+      "size": 39515,
+      "status": "OK"
+    },
+    "bwv368": {
+      "music21_sha256": "db7d1913317d4c1a895f1d130e2bed699cec6330b73a58ac2f0d6f15c6c8ef34",
+      "music21_size": 43417,
+      "sha256": "c0fe0142472517fffa72a4b79319f07614057a4fdad26171f555c13bb06f4434",
+      "size": 92373,
+      "status": "OK"
+    },
+    "bwv369": {
+      "music21_sha256": "1ab830fbdc7af8e75069622b5e30424e14b199f3447c6690d7f4d31460a37b3c",
+      "music21_size": 26309,
+      "sha256": "c74a7975dfcdd631fd131debed526fbc56a2801d2d841626609e45089019a95d",
+      "size": 35536,
+      "status": "OK"
+    },
+    "bwv37.6": {
+      "music21_sha256": "5d6c01b43cefc34e26b8be1e7370be9a38ff64cdd6cc95b164eb425b1f099d45",
+      "music21_size": 38809,
+      "sha256": "426b1f0789a7585fa1285c95f38d329602d63faac221f0f8228f5e29a437ffad",
+      "size": 68180,
+      "status": "OK"
+    },
+    "bwv370": {
+      "music21_sha256": "64a28fa2cf67203489524234ff3a071a0c3c219e35b02908fb4167dd695bef01",
+      "music21_size": 20841,
+      "sha256": "febec3ffc4b91d216f755da4420827b5b1fd55b39ab568f9ccc7b67f79369670",
+      "size": 33616,
+      "status": "OK"
+    },
+    "bwv371": {
+      "music21_sha256": "b39698b5f543d4e87bf0f04daa33c28abd6c4cccb59ebca32bd30a544e60dcaf",
+      "music21_size": 125574,
+      "sha256": "76acab026b9becada72a8d72be6d805cc14549bb1810f57754dea6a96f05b496",
+      "size": 117403,
+      "status": "OK"
+    },
+    "bwv372": {
+      "music21_sha256": "f720f894348f490cc67519b1df08ee78bef96e71bbb079ee4f86456d6d4c0452",
+      "music21_size": 38142,
+      "sha256": "cd0f02f699edf8585580d69ed8215108fc3198a238725c4997e38bc6c95f8e98",
+      "size": 53572,
+      "status": "OK"
+    },
+    "bwv373": {
+      "music21_sha256": "a14b1ac26bef66bb7d8c0b1cf95206e509d11fca4718bd7f79d36215d651876c",
+      "music21_size": 22344,
+      "sha256": "895ae9388ba4dffb8a68cb6861b3e858ab6a71618d1a001ab16ba2b556e11ce4",
+      "size": 31466,
+      "status": "OK"
+    },
+    "bwv374": {
+      "music21_sha256": "323b79ba2af35e476282bf06dd5f0c53afda452801f3c8fd54d0e1a644ed5768",
+      "music21_size": 46929,
+      "sha256": "11f7a8dabe5e0a15adc2a9272add9fbbbb8ee9c2c1a5c635001a0f5e81f13e72",
+      "size": 50771,
+      "status": "OK"
+    },
+    "bwv375": {
+      "music21_sha256": "8c867c2d7594920509915d70e281ef48b6e8b3669192721da40642ebcb831e1f",
+      "music21_size": 26045,
+      "sha256": "a5cdc17b0ad650a0282fcdceb313516941b2ed4f1befad15971ff8b87fddc167",
+      "size": 30817,
+      "status": "OK"
+    },
+    "bwv376": {
+      "music21_sha256": "206fa3b9b42e55004199395f95e860d1d6841362bd236c46682b811219e38503",
+      "music21_size": 24459,
+      "sha256": "107a39dc7abb0f572ccdcb67c4ba4d831bc46cbe4b9072da865eee4bc58afbe4",
+      "size": 38779,
+      "status": "OK"
+    },
+    "bwv377": {
+      "music21_sha256": "bb4620a05d19e30826d2ff7756da60825d90b13bc44ff04b64c0c9e99d6791fd",
+      "music21_size": 20130,
+      "sha256": "912e8c7e024e805fcdc26988a31783fb06ffd01175275519fd99f012a2ebecba",
+      "size": 38402,
+      "status": "OK"
+    },
+    "bwv378": {
+      "music21_sha256": "18a1775ac9a8f72ea5befe92804ef6723a4c79e1efb64118b85033e43a64c753",
+      "music21_size": 37330,
+      "sha256": "a6dc24fa6fd5cdc47e38afe0c19b3de09904e2ba61be07cbe7ef5f46342e18ba",
+      "size": 54274,
+      "status": "OK"
+    },
+    "bwv379": {
+      "music21_sha256": "375c22473c9d89d8cc0837355a8753cd03343b3520cff9c55217ff790c11e7d9",
+      "music21_size": 22134,
+      "sha256": "d6fd2ba0a151e383453cfa1879572dc84e623e4242393cfd537a69a1f664fcfa",
+      "size": 35539,
+      "status": "OK"
+    },
+    "bwv38.6": {
+      "music21_sha256": "582b9c675e1fd6c726b027a11597b9a037c17c6451a0db737b09568186fcfba9",
+      "music21_size": 21627,
+      "sha256": "afe9e2f2ca4358c1df5c04b190b7ac72cc5ee8184549d5d3c51c8a90afa13a0d",
+      "size": 47913,
+      "status": "OK"
+    },
+    "bwv380": {
+      "music21_sha256": "7948fa76862dbff35f7bf9ebadfa64bd00cb638532621859683b17e86d0ae0a7",
+      "music21_size": 35231,
+      "sha256": "43060e71606b051bb56a74858ea50429a383098c6975f83982ff4decac8613eb",
+      "size": 39616,
+      "status": "OK"
+    },
+    "bwv381": {
+      "music21_sha256": "b2cd83de16bf90a046383d19997609620955307403601f37f08e049be2a707ee",
+      "music21_size": 39596,
+      "sha256": "e951ab99a4533d811669e92500bd9314761221a1df5bc39803f80bbaef07b03f",
+      "size": 48762,
+      "status": "OK"
+    },
+    "bwv382": {
+      "music21_sha256": "b0d57ca4664fb2d9a55c3c9492b25aa2da8964e7b1c0b22e7d4b81050b2cc3bc",
+      "music21_size": 31448,
+      "sha256": "43fb1f1981f9bf19986029dd637cb711af6f3bedd0db20f660a80fe6b8f46a1a",
+      "size": 37595,
+      "status": "OK"
+    },
+    "bwv383": {
+      "music21_sha256": "7d2f0a9472deb5aabfa8e1277a2e84cb67206ed5538b261a693e97d56a433496",
+      "music21_size": 64245,
+      "sha256": "ee6e4ce53e560c03654a47220fab8abb23d9ebc26d501d374c80b015860a5c5e",
+      "size": 84514,
+      "status": "OK"
+    },
+    "bwv384": {
+      "music21_sha256": "992cc5e9bd9e0ea95e03024aa5d8937f8ba8b49916b98425c67fc015f3a7b5e3",
+      "music21_size": 16016,
+      "sha256": "1fac02dd511e6fd2051a55486b324cd41ea3fa2f046682cf3418a17316a6bac1",
+      "size": 33810,
+      "status": "OK"
+    },
+    "bwv385": {
+      "music21_sha256": "9f80291638c0b1202dd2b5b28f55d28cf2ad0d247d284b3048fe2b234a9f0404",
+      "music21_size": 30043,
+      "sha256": "a6ffaca560b3ea916879b138d3827d91ce7b7c370b94fed01c1d5a15d8fdfaad",
+      "size": 48846,
+      "status": "OK"
+    },
+    "bwv386": {
+      "music21_sha256": "020728af9367fc5da8a1c782a98b4d23b1cbd6ebe8aaac17c792cdfdaf56c16e",
+      "music21_size": 25512,
+      "sha256": "73b97863ac645794ebc880ac83674521663d8fe832e0f5f83e006010a569f6a8",
+      "size": 42611,
+      "status": "OK"
+    },
+    "bwv387": {
+      "music21_sha256": "0d3c8537ca619587a484e6a61e5cdb3dc928b944473f8820f43bd6626afd9bc9",
+      "music21_size": 23686,
+      "sha256": "a030a05f907c359d9a82e4c5dd7d1644999f93bdc55de663ea4109796aef13dc",
+      "size": 27555,
+      "status": "OK"
+    },
+    "bwv388": {
+      "music21_sha256": "c82b9bcfea7521d1790cabcd68cf497343dc649797dfb5977e1bf6aafe10ec3c",
+      "music21_size": 30359,
+      "sha256": "e2ec9f4f1977a715f16deb6f64b6a2f6a5c168440d508c6e541ef91220b5a155",
+      "size": 37248,
+      "status": "OK"
+    },
+    "bwv389": {
+      "music21_sha256": "02ca12f98d659bf4f0d556d6b2590dc2bc9712eed56307c515bfb034776f2231",
+      "music21_size": 48598,
+      "sha256": "8666176286c6d4e6f60a235dd1ed72b7b1b9a9a321525ea95e5d2c8036182d17",
+      "size": 82513,
+      "status": "OK"
+    },
+    "bwv39.7": {
+      "music21_sha256": "08a15de00fb1f32d62fce4dda6a6a81151483ca14513708a6a458b970ae4bf05",
+      "music21_size": 27247,
+      "sha256": "47f0188328e3cd8fb2a81b33e6e972d525d30a29cd3966fff522741fb885d47c",
+      "size": 56048,
+      "status": "OK"
+    },
+    "bwv390": {
+      "music21_sha256": "2051b9318ed87154ebab40713f54cab26a5e1fc39cc255ab85395393e2e10720",
+      "music21_size": 43358,
+      "sha256": "eed0f4b9f72c96154cd854c766273d11c87d899a0c82108b38a65515f39dba53",
+      "size": 123361,
+      "status": "OK"
+    },
+    "bwv391": {
+      "music21_sha256": "3e03977ef25a9461865226022b6a3c53fb3cdc5813e238aeb44cc0b239b35188",
+      "music21_size": 26233,
+      "sha256": "278c89dd117282c9c851f8070486553042f5223926c8d60fc7c2e575814113f4",
+      "size": 59285,
+      "status": "OK"
+    },
+    "bwv392": {
+      "music21_sha256": "54c05c06e91d66408ea81ac5fd6befe7dc5851079136c681fb376fb3158351c8",
+      "music21_size": 28721,
+      "sha256": "426d7ef156448f5b22cf11c22bdc68254a1459cd7f28328534a5c08095a4b3de",
+      "size": 51742,
+      "status": "OK"
+    },
+    "bwv393": {
+      "music21_sha256": "967ff608cb5835d8e2dc09d45e644b687280e4e14b8e0f254dfb24ec13084528",
+      "music21_size": 27014,
+      "sha256": "071874d34743c484ff59954eecabd035c4cae2007480690e8f9697d45f01beee",
+      "size": 41532,
+      "status": "OK"
+    },
+    "bwv394": {
+      "music21_sha256": "1677d1aefb1e2880ed1e8de67ed99bce543dfe9693757efb5db4db17a2ac996f",
+      "music21_size": 31879,
+      "sha256": "7c16410348f7121c723414df98150b4a01b290d91da3ece373111a40dcc027e8",
+      "size": 31906,
+      "status": "OK"
+    },
+    "bwv395": {
+      "music21_sha256": "cea1d913ed07f03911d3e5005dda8a44f1775a805eac68a47751e53aaecfcd07",
+      "music21_size": 26961,
+      "sha256": "52977dc4d1a1afe6bd4ae160d26b1b4dbdf05f4c4c0489ceeecbab3600f3c43a",
+      "size": 50203,
+      "status": "OK"
+    },
+    "bwv396": {
+      "music21_sha256": "4d5faf66e7960d2b30f9db8a8de995900b0e644aa61a37bd7ef784b8067bbfa3",
+      "music21_size": 18317,
+      "sha256": "b79249e17993ba468319e9a37ecfdd98ddae44f1a16decd05995a52ae6851d19",
+      "size": 31309,
+      "status": "OK"
+    },
+    "bwv397": {
+      "music21_sha256": "65111953b655f3f2e2dc5ead7fcb2f21ce893495529509ec709269f1f8da45eb",
+      "music21_size": 29011,
+      "sha256": "59dbb1bc27a71b78a69451f4d5422ee5b8bcdaca3f25181fd6e87c9b4d66d601",
+      "size": 41221,
+      "status": "OK"
+    },
+    "bwv398": {
+      "music21_sha256": "cd6b5cde8e7d6edbb4a1ae85e1baba89fe35b6b9e15702d7cb8f3098c54655f4",
+      "music21_size": 33355,
+      "sha256": "2f1ea50da110d093d9ef90c7a984f63720ea31dd2243755451598ddf6b468964",
+      "size": 51844,
+      "status": "OK"
+    },
+    "bwv399": {
+      "music21_sha256": "3df0c5435f3d8d625a64c1af12eec09cb716fedef8f2acaae4c96c8dc135194c",
+      "music21_size": 27422,
+      "sha256": "e99ec349f7bf9382de8ba5a519fb0b9655851c4d1735d3c22f416ccb3e8226eb",
+      "size": 35317,
+      "status": "OK"
+    },
+    "bwv4.8": {
+      "music21_sha256": "dda1ddfe92ce7ee5fa8e5dcf0bc89ec84674d10836ece78dd691cd0563e5093e",
+      "music21_size": 28098,
+      "sha256": "99702a59f2f52fa0ade40e35cda17db32437aba7bb1bb383883f027b7ae34847",
+      "size": 48157,
+      "status": "OK"
+    },
+    "bwv40.3": {
+      "music21_sha256": "6f719abd8b809ea442c5af7401411ab2cf6fb987bfe9fb833c9fb11ba057f6cf",
+      "music21_size": 25895,
+      "sha256": "e183f4e864cef2645f673b6916bec9b8ab500be8822806a6dbac4dc5f5a7ea0e",
+      "size": 54570,
+      "status": "OK"
+    },
+    "bwv40.6": {
+      "music21_sha256": "ecf0a7b55a66ad4f3f7be227fe9ac9f142d85a82c3cf022676f41b9c84797991",
+      "music21_size": 31332,
+      "sha256": "1489eb8f7a4f4c2e6ce776d0ec6939afb07d6f652e9be9db5fbec51a0e1342fe",
+      "size": 68677,
+      "status": "OK"
+    },
+    "bwv40.8": {
+      "music21_sha256": "06fa5d310a02feb316f753aee25641b605ca862f9f494e1af10c8cdf74a60044",
+      "music21_size": 47312,
+      "sha256": "3f6e64aa5fa3396f54d4d65171d2cc76f332a047ea4bcf186b941bae91e55bcb",
+      "size": 74964,
+      "status": "OK"
+    },
+    "bwv400": {
+      "music21_sha256": "26c38f1d68b1990d33b0cfd1fc7b86ec98fff2cef243e97daa7850aa85ce2a50",
+      "music21_size": 22985,
+      "sha256": "f6739c4c9b4c2ed2e1e99ce291dad8805c63c1ffec586e6b902a8e8076152d63",
+      "size": 52893,
+      "status": "OK"
+    },
+    "bwv401": {
+      "music21_sha256": "f1ac7cbf2d7f34e1b3d963852998ee01f92127210f519f91be5944ac47ff9c11",
+      "music21_size": 31175,
+      "sha256": "eff7327fdbfdec9805baf4b18fde5dbc962581a10cc12af687387f2d82fecc84",
+      "size": 46373,
+      "status": "OK"
+    },
+    "bwv402": {
+      "music21_sha256": "36c0e1b83c9028feea4868ef95b8d7dafda1307cf52346392c5d3f4240464450",
+      "music21_size": 49087,
+      "sha256": "d99cc9640ac90f3afa33aecf462c7c64590b28f8d331830bd108689f2819a962",
+      "size": 82433,
+      "status": "OK"
+    },
+    "bwv403": {
+      "music21_sha256": "75d6cb7095bdec074ded1ab1a74962a4523c6182834be17c456429e105abcc35",
+      "music21_size": 37553,
+      "sha256": "2ebe122edda8fe58ba053986e1b2a7784b99fd5449799524a25b2416a1897897",
+      "size": 47124,
+      "status": "OK"
+    },
+    "bwv404": {
+      "music21_sha256": "da0bb75bb32e73c657d916801ba75aa4eca63fd1d9a49b71c5ca2322d16061b1",
+      "music21_size": 17230,
+      "sha256": "716c9d37f1f86ec3d1bb0aff53b0a2584a64f84b62bc1bdb1b2db452ed148090",
+      "size": 27501,
+      "status": "OK"
+    },
+    "bwv405": {
+      "music21_sha256": "8efeaf85ad7a839ae60cd559043cc90fab3404ca2d0ba66ab9deec22f31efe9f",
+      "music21_size": 23886,
+      "sha256": "96cc27bf5033a02222d122261de8f235e0b85dd71514d9356327cea0589f2fc6",
+      "size": 36787,
+      "status": "OK"
+    },
+    "bwv406": {
+      "music21_sha256": "e450046702341ecb352f8fbfd614c093f9ec9d9d0f726451b9ef139e324ab18f",
+      "music21_size": 28933,
+      "sha256": "8675a97e1083d89ed13eb019705e1b58a40d30c783ef054399f1fd07f9e6489e",
+      "size": 30338,
+      "status": "OK"
+    },
+    "bwv407": {
+      "music21_sha256": "d9dff018409e100a6c3c5de5a11fee7c96b56b7384b3349f2aba2b2adbc3f4a9",
+      "music21_size": 60205,
+      "sha256": "3cb6ee0f0fdb8a35291aa9c8a7c867b85b3e3179c20c82adf37f5ce591e3d2af",
+      "size": 78049,
+      "status": "OK"
+    },
+    "bwv408": {
+      "music21_sha256": "f97a5f5e3afee4b798b10a2d02bfd198f848a602c5d0e2976e41a9d8b6106043",
+      "music21_size": 23989,
+      "sha256": "5cb853b9714b9b27c36536fe2c6c2b7ca391e4adb638586eb00561638e36bcd2",
+      "size": 40729,
+      "status": "OK"
+    },
+    "bwv409": {
+      "music21_sha256": "6acb427984915d6f51d499b0bd4c84dc6a3aa1b69911d0ac64879839ebf22010",
+      "music21_size": 24967,
+      "sha256": "897013c7bc9e5a5f815ca71d94d23b097276c4ac409c40035af7878cb02b32f5",
+      "size": 44497,
+      "status": "OK"
+    },
+    "bwv410": {
+      "music21_sha256": "365f3ce1f605223010751ff62dbf9de6b61a3b7c131a7c8170ee202b99c6b54f",
+      "music21_size": 30128,
+      "sha256": "ed5fc038d886b8fc107efe07207f8f50e2854d4073b1bd3fbffd31405a6f8947",
+      "size": 50213,
+      "status": "OK"
+    },
+    "bwv411": {
+      "music21_sha256": "c266ca54ab6510a3275924314c38e3f66b19245609040cf95396de1bec0a7774",
+      "music21_size": 38415,
+      "sha256": "aa1a0e44d969a59e0d072d3fc10c861706a48f60d94476568423c205f42a5673",
+      "size": 40714,
+      "status": "OK"
+    },
+    "bwv412": {
+      "music21_sha256": "feb87455e5a812e58177c28f4de51b259024cb64e3b54785e269a972a00a8cd6",
+      "music21_size": 35433,
+      "sha256": "1acccd8893a7c9cc68bcd3e441c433292b170c1d7553a09a83d245b2a3106ae7",
+      "size": 49788,
+      "status": "OK"
+    },
+    "bwv413": {
+      "music21_sha256": "ea7b259c4029c8259f02b84b277d702260f6884e73d10c4ce38d26185b291bc7",
+      "music21_size": 58631,
+      "sha256": "47439ac6d6d042ea6c0c73e4d14c4b6e1e0dbe8ff3e0d64c6a37299971c03ed0",
+      "size": 68314,
+      "status": "OK"
+    },
+    "bwv414": {
+      "music21_sha256": "a8d1e87640afdc4d2772fee4ab1010c3c23af4381eddbcf7d86dd7d46101854a",
+      "music21_size": 22028,
+      "sha256": "c89dc80cf2a956411f6e8eca58b6e8d789868e36fd773213a9064bce0eb7a362",
+      "size": 39064,
+      "status": "OK"
+    },
+    "bwv415": {
+      "music21_sha256": "45627fda4f7a840315ed173751998b834879bf848daea6feb60545370accebb4",
+      "music21_size": 27434,
+      "sha256": "ec27d4aaf16804dbbcb35bfba75aa3e9c9f7b4a83928467dc3f3a06bd25bcbf8",
+      "size": 41554,
+      "status": "OK"
+    },
+    "bwv416": {
+      "music21_sha256": "6c81bbc820bf076e9de0c90f343d4b58552df67951c7de751a03d78d1f0be153",
+      "music21_size": 26655,
+      "sha256": "025889e7c4afacd974c4e4bc5aae1d47d287dfddabd541a0c33b6643911a39c4",
+      "size": 58580,
+      "status": "OK"
+    },
+    "bwv417": {
+      "music21_sha256": "bfde5189130dd5d81b0c7a463f98f61b1487a3aec47ab03bbae2e06355c718b3",
+      "music21_size": 34504,
+      "sha256": "61f2253e06ed66c94c9240bd147417439882dd95eb2e250b1ba490357dc54c3b",
+      "size": 43625,
+      "status": "OK"
+    },
+    "bwv418": {
+      "music21_sha256": "0d8ac0930af7960400385f60d765d35f751ca3c706feabbb475e3ad22d22d050",
+      "music21_size": 34946,
+      "sha256": "8b410d24eabfa7a2bec60baac8f336a243fe5309b196ebd5f7390fc7aa9c0dd2",
+      "size": 62725,
+      "status": "OK"
+    },
+    "bwv419": {
+      "music21_sha256": "ff795073ada91f967a710f0a0d3cfdca5f326347dce51aebf58d98a4f96f0558",
+      "music21_size": 27519,
+      "sha256": "2ebbce4139e2f72167ef793948b8962847c719f342f90c2f22454749ca386176",
+      "size": 43891,
+      "status": "OK"
+    },
+    "bwv42.7": {
+      "music21_sha256": "bf6ddc4e8c607cae2d5490f172d942c7be9a2dd64ebeb1cbcc06a3de0c9966c8",
+      "music21_size": 64738,
+      "sha256": "84352baca4ca789906a7a14c3217ba4b019cc59ff4562351405ca96c81e05c89",
+      "size": 98526,
+      "status": "OK"
+    },
+    "bwv420": {
+      "music21_sha256": "4cbcab787b32cb3ac46d646a9c569ac11fa4e484ddaae674faa94deebf9931e6",
+      "music21_size": 25685,
+      "sha256": "5b2841b2bbe2455d8318faefe075acebf5525faa123043f347bf356a5db7a337",
+      "size": 41914,
+      "status": "OK"
+    },
+    "bwv421": {
+      "music21_sha256": "ef0ca6a7733269e4918332b15578a730666edfe8b4b2cfb1469648a41133a58f",
+      "music21_size": 22889,
+      "sha256": "68fadbcde0d1e4b47b4916983ce778a3f0c02988105df0ad145b4c615bc999f4",
+      "size": 43458,
+      "status": "OK"
+    },
+    "bwv422": {
+      "music21_sha256": "04ae177ec095030c5e4d35b179744cb8954b165327fd47b0460e7c87a3f3301a",
+      "music21_size": 30899,
+      "sha256": "5984e2881a1fff53ef2cd3e07b667f2a917f339015c20a3adb00f64b529c6068",
+      "size": 43042,
+      "status": "OK"
+    },
+    "bwv423": {
+      "music21_sha256": "ba19c69d602bb8badf212e9e60bdbbcf196b150d7593c1eefff0d36e2161bcf8",
+      "music21_size": 41007,
+      "sha256": "3db8817ee5417e87de262d49d608b95bed98aa8837c04f1ce2bd8dbcd74d5dcc",
+      "size": 46233,
+      "status": "OK"
+    },
+    "bwv424": {
+      "music21_sha256": "6a74ab0a0cdc90375b01b141c8dd7866bd2ce7b90617e285967e6760862f8c66",
+      "music21_size": 18759,
+      "sha256": "4f20d8394dddd26c8fd6b78beb0a20ac778889b8d9f9c2de77da414057a4a5ed",
+      "size": 35529,
+      "status": "OK"
+    },
+    "bwv425": {
+      "music21_sha256": "6fac2b5091210f84d467f1133e6bf35af54b58ea2448726bd6fd1b14b52cdf7d",
+      "music21_size": 75276,
+      "sha256": "5b0939c0b0878ea11540db48fbf3d65b4a0517cffe5d5de49e286ab3168c9515",
+      "size": 61453,
+      "status": "OK"
+    },
+    "bwv426": {
+      "music21_sha256": "5664b29a360edcf3b0a0ce61fa0c7c7ece5fae7542f724822542dfd4f58b78e9",
+      "music21_size": 39531,
+      "sha256": "60cb9d2c388a3c6a896e1846d3440481e9efb210bb0e3a8939f44a4fa179c699",
+      "size": 52418,
+      "status": "OK"
+    },
+    "bwv427": {
+      "music21_sha256": "0b5378ef1a1665125edba6074c1a58be7ee8f4994d6e1e3b7f1e2f7962a69e6c",
+      "music21_size": 27486,
+      "sha256": "f4590a95e7c973c098130e3869ad84e5ed56e46f60874a687d02d34b50ccc508",
+      "size": 56466,
+      "status": "OK"
+    },
+    "bwv428": {
+      "music21_sha256": "d37d5bef5799898c580b51284e68f8991a73dde4b3f390ab8da6e30f43063118",
+      "music21_size": 35088,
+      "sha256": "52640b8a088f97f3178eff71bc1d30506aa9be1ce3d6f3cc2a2acf301f10ef7a",
+      "size": 60474,
+      "status": "OK"
+    },
+    "bwv429": {
+      "music21_sha256": "fab36f109789998681eb6a3bebb561e8a79ce7e0b123347acc033215ddda209f",
+      "music21_size": 41092,
+      "sha256": "5e7e16925a2401a9d27e5ce258467ce1d873162503310ad73bfddd25ffb7e797",
+      "size": 57170,
+      "status": "OK"
+    },
+    "bwv43.11": {
+      "music21_sha256": "6e063b88e2ca49ae1ea50a785b548570b6d3e1f00da993936209f3d5cfaf1a4c",
+      "music21_size": 19263,
+      "sha256": "44bd0ccbb1e62bc25b5b05bf14c8f610c698d9b67f40ef3ad08ad3082ded5f46",
+      "size": 56205,
+      "status": "OK"
+    },
+    "bwv430": {
+      "music21_sha256": "4526761dd876b08805fa0c94527e778738059966bdd6d0d0831ae5b1edc9d2e2",
+      "music21_size": 41826,
+      "sha256": "fac24bd91747ef5de2b9d42fc296c676e9d70a59c4f198d1fee490db8a6d590f",
+      "size": 55208,
+      "status": "OK"
+    },
+    "bwv431": {
+      "music21_sha256": "3b4e9e3d12a7a9c709037577890b0337a46ed56c7a43ca84fde53f77e54bc275",
+      "music21_size": 26634,
+      "sha256": "f2bad1819634afc7639ca5445ea281ef108e1ad14bef2a44784a3586a6117b85",
+      "size": 34112,
+      "status": "OK"
+    },
+    "bwv432": {
+      "music21_sha256": "2cdadb4869338449a53acc4a0aabfb2e920f234f387f5d6bdfe024a4ca98f036",
+      "music21_size": 25912,
+      "sha256": "b1974d298800bc4464a8839fe40479a6b0a5f210d50be77745e5b0338f11c622",
+      "size": 29471,
+      "status": "OK"
+    },
+    "bwv433": {
+      "music21_sha256": "5d6ffc2e16185f2a4dfc6c3044d41be49103e2c9e3efc4e60d9e490727ff66fc",
+      "music21_size": 45246,
+      "sha256": "ba64fc44cf04ea74ae9dfcba029b584d5caceabbe8f648394644ef9d515d3fdd",
+      "size": 64998,
+      "status": "OK"
+    },
+    "bwv434": {
+      "music21_sha256": "546b7594b88bb2120ce2b729d8211c63af95953d1c4890bc2e91de214adb4c6e",
+      "music21_size": 21751,
+      "sha256": "6e613c2ceb617fe544a11597d8261e443ec0c362a49dc125d9097a4dd3cfb4d9",
+      "size": 34474,
+      "status": "OK"
+    },
+    "bwv435": {
+      "music21_sha256": "1bd79c7d046dd53bb1f50a1051071fe34661f8d2b8a5e4e6ec937bf4fd652b03",
+      "music21_size": 31332,
+      "sha256": "56edc17f31199459f5506cf38e849859db0fbc8db9adc0edbf72b1e78fb4e9c2",
+      "size": 36994,
+      "status": "OK"
+    },
+    "bwv436": {
+      "music21_sha256": "472383b2c505946066d745bd941d0c1d9e9cdabd06b619f0731fe09b2790d174",
+      "music21_size": 28057,
+      "sha256": "28a272398623fd96d5a8dda8de349f7a0f882f1ca34a48fb4b24e052863173c4",
+      "size": 67401,
+      "status": "OK"
+    },
+    "bwv437": {
+      "music21_sha256": "780de10ba7af9097a8f26d3a681e54e22fe4e9b1dde8822ffc531a9c8423c3c2",
+      "music21_size": 95434,
+      "sha256": "6a7fc9df1d7e09ff315a30b26dd68d6f65c7644f65c2777aaa162bb1ee89ea3b",
+      "size": 73009,
+      "status": "OK"
+    },
+    "bwv438": {
+      "music21_sha256": "991d31a773f1d2ac72c4f67497b380e9ab3ecbdc7bdf0386e50c1d5f61f80d76",
+      "music21_size": 22879,
+      "sha256": "5f3217e93a8c491c7ddfcf03e8d25892b9fdad4baa53995166f1ecd3fe6a5348",
+      "size": 28221,
+      "status": "OK"
+    },
+    "bwv44.7": {
+      "music21_sha256": "187ca864a8d693cc27c0b1566c678a43314e456386c3e746f5a3c234b288c5bd",
+      "music21_size": 24478,
+      "sha256": "f6d3f33e1285b31090a34bb2ba1f6481d29883901284c1133885b702fef3cad0",
+      "size": 51010,
+      "status": "OK"
+    },
+    "bwv45.7": {
+      "music21_sha256": "b47365310b55edc5f323ad6bcc2c3815cdd53c9c6e6cf84b544c7cd4a2eaf373",
+      "music21_size": 30014,
+      "sha256": "047cb04b61c74135c91fef2caea13d11b79bde31fe9d25847b8078c9b62d1ad5",
+      "size": 61250,
+      "status": "OK"
+    },
+    "bwv46.6": {
+      "music21_sha256": "2a8ab488722dfbb4123bbf51d7846c6740c6c37b4507949d9a202cb74993cafa",
+      "music21_size": 26612,
+      "sha256": "e96f06667165e40c1c4c9d08cfd9f028df749e94249bc208915e366deb8799f2",
+      "size": 68211,
+      "status": "OK"
+    },
+    "bwv47.5": {
+      "music21_sha256": "3d7fce715ef29527fde6961d04d721fbbb19747f0a5ad8c6ea825616f7331856",
+      "music21_size": 21376,
+      "sha256": "3612f3385015c6d6e010d49cac46ac143a98c82a8984e9162be18bd572a03344",
+      "size": 41564,
+      "status": "OK"
+    },
+    "bwv48.3": {
+      "music21_sha256": "6c605d540f53ced2a922257e5b4652c2820c2a69bb26e64c6c590f9b81ab2f2a",
+      "music21_size": 21219,
+      "sha256": "473ef9070c32143ac68c5929d98a5e963d84b9ec52e9bb81f527b78511f7713a",
+      "size": 46817,
+      "status": "OK"
+    },
+    "bwv48.7": {
+      "music21_sha256": "ec724fb46f47201ed43e79efcb2ddcc4cb46e9ecf64229f82a385c7fc21c93eb",
+      "music21_size": 25624,
+      "sha256": "76377c7aff83882c525164807b742a4b5e619d7f0a18d63a61ba57149e93a32e",
+      "size": 43758,
+      "status": "OK"
+    },
+    "bwv5.7": {
+      "music21_sha256": "dc80d231afe1cab6c54a7b23095a70646b9fd5efa20e00b9b120dc49d4a1564a",
+      "music21_size": 25097,
+      "sha256": "7714433e6b548872ebf45e0606fbc77232d942facacfbc7abcba560bab9f7c11",
+      "size": 46299,
+      "status": "OK"
+    },
+    "bwv55.5": {
+      "music21_sha256": "7e9aec6a35082273cd56d66f8550dba0d3dcf5e071a1b4a46d35abdeedbc4710",
+      "music21_size": 26799,
+      "sha256": "0d5487054f0aaa82d2a24c789ae7dc2940ef8d85b7332b0cc8a19230ca3230d9",
+      "size": 48557,
+      "status": "OK"
+    },
+    "bwv56.5": {
+      "music21_sha256": "381a7c195fc3a342dc53e45150d9b6de38a990425ca16e7dfdd7d4b3e3f9f92a",
+      "music21_size": 21473,
+      "sha256": "cd240c72a01b34902dc4f7e94a2f5b108aeed8e4375a15255c10f272961289df",
+      "size": 41471,
+      "status": "OK"
+    },
+    "bwv57.8": {
+      "music21_sha256": "b3330a61c37ffd328871114da3d72bb20b6c96c0cf195e83854f9f50f823add4",
+      "music21_size": 18737,
+      "sha256": "6b1fc6a7cf7cc61ddf171579d242ae0fc4e040773d3e362eab09b857b5d11a43",
+      "size": 37328,
+      "status": "OK"
+    },
+    "bwv6.6": {
+      "music21_sha256": "021386771cc33623ad140748f2fc03e618cb7a8987121e04cccb7bb6576fb287",
+      "music21_size": 21632,
+      "sha256": "045b402506fe1566e4d414c240043118a4518da9f83e412e9ad6741faa040928",
+      "size": 36409,
+      "status": "OK"
+    },
+    "bwv60.5": {
+      "music21_sha256": "06e742cce31273b52f0831066062d6937820d03d65d3a7cdb0d9aeb838fbce0b",
+      "music21_size": 35109,
+      "sha256": "15e461d2c394bc0c09138f4e5c45bfb349818fe29de6f83453012efd2b1c3056",
+      "size": 67775,
+      "status": "OK"
+    },
+    "bwv62.6": {
+      "music21_sha256": "d780c98a13e3f7d450ee2d1a418edc912c7305322653b079f5c1ae9b6a4e6f8d",
+      "music21_size": 24387,
+      "sha256": "ac0682a05bf840f56aeb269d235b1e15b2ece2315fa79baca4e35cb0a5afb593",
+      "size": 24651,
+      "status": "OK"
+    },
+    "bwv64.2": {
+      "music21_sha256": "34bfbd85cfc6ac9458794ca1178242d450d1d2bb632b7d12df300aa23b713b1b",
+      "music21_size": 22464,
+      "sha256": "62d36e094fe3dfca59984ff632fb553933954b1d9b67c8e63c3d083d5f9a2198",
+      "size": 46896,
+      "status": "OK"
+    },
+    "bwv64.4": {
+      "music21_sha256": "90777c4800aad7d687addb1a74e3f962eabfc458283d9ffdd01d4ba4e9128ba2",
+      "music21_size": 31901,
+      "sha256": "4ad8159301bcdc8b170c27c2c2557203fde3411e3027278df5eb69d1d6f681e3",
+      "size": 52634,
+      "status": "OK"
+    },
+    "bwv64.8": {
+      "music21_sha256": "0510e132843800f841024012fa626ce3b2386e1f85c60a8ef26151f461c6bcc0",
+      "music21_size": 23709,
+      "sha256": "6f8a1c18b64d8e135a56065593187ef7d7b58880ea21470535c0c928dbaee701",
+      "size": 52833,
+      "status": "OK"
+    },
+    "bwv65.2": {
+      "music21_sha256": "d081255b1b7bd69cccf0a5c09659f2545638ac20521f93bc2de1028afa1f9746",
+      "music21_size": 16381,
+      "sha256": "95fc80ab26f13226c562563ca9f8c2732d722c3b13c851c6fa6cd44d9937e2e2",
+      "size": 47658,
+      "status": "OK"
+    },
+    "bwv65.7": {
+      "music21_sha256": "31fb8db072b35bef1780ba9b86149925fd1fff554b7ac4bf38b0ba2e9f32f53c",
+      "music21_size": 33933,
+      "sha256": "1b8b9f47526f552d23cad034d97edb363aeab7d69ad4c40f5878df0223cd458d",
+      "size": 46431,
+      "status": "OK"
+    },
+    "bwv66.6": {
+      "music21_sha256": "99d56412ac6a7d3903560d151c9508298e1af84f0888ae6f2537384bababc5e0",
+      "music21_size": 19467,
+      "sha256": "bd14046efa88c7c6e456979f218749bc037e02b9d19e3f5c5a00a1f7174b9f1b",
+      "size": 36155,
+      "status": "OK"
+    },
+    "bwv67.4": {
+      "music21_sha256": "f162245b4ae7c71d2d77ce19454dff3ea0079974a9df2c3d88840ffd72cedd14",
+      "music21_size": 19165,
+      "sha256": "8510cfe2fd0b97e578fa99e0fa62290eb14f1450882ba319a266c81263741b93",
+      "size": 57586,
+      "status": "OK"
+    },
+    "bwv67.7": {
+      "music21_sha256": "b8e021451cb337134400a9b6fe4406b951d1c71ab8c24df74609ef3a0faf891a",
+      "music21_size": 14364,
+      "sha256": "52c8c0738cbcf98a361e188769a9ce9b781e0b2e15ea181b394ed8d3195e4c16",
+      "size": 42858,
+      "status": "OK"
+    },
+    "bwv7.7": {
+      "music21_sha256": "811508a20309181721ff0a1480e427e0afcbd49e43a6d7973bac6d85060820d3",
+      "music21_size": 44089,
+      "sha256": "a308e8ac6b46db9e627842cbe64abf43cf7cfd7809f3cc092122a05097ba097b",
+      "size": 71023,
+      "status": "OK"
+    },
+    "bwv70.7": {
+      "music21_sha256": "8263b794a28b1fbffea03f93869a1203516833414a42740c00af6b6fa473f9ea",
+      "music21_size": 32051,
+      "sha256": "01cf6aca98fc9bbf76038f2a771697e6fe6308508b2535f22003de17ac665b44",
+      "size": 105712,
+      "status": "OK"
+    },
+    "bwv72.6": {
+      "music21_sha256": "61ad5649f63d2cb8cb664dd85daf78aeb83e81921142bd10403deb16bc4f31b0",
+      "music21_size": 41913,
+      "sha256": "f02a881f21e3916d6d81769cc3990579abbadc9092fad263d836bca71c580734",
+      "size": 66304,
+      "status": "OK"
+    },
+    "bwv73.5": {
+      "music21_sha256": "b7dbb55860c0ea7ef33abcd42bc4f37ac7a8de196f133e4ddef73ac7139ac507",
+      "music21_size": 21275,
+      "sha256": "914ee2390d9cfebc5c3b57e6f23059401a611ead7762f922420dbbf7b32615fe",
+      "size": 44122,
+      "status": "OK"
+    },
+    "bwv74.8": {
+      "music21_sha256": "b8a7a8694ec7a4f20003e43708939746c7d3e95029da254f79ac701fbf1353a9",
+      "music21_size": 32438,
+      "sha256": "a47394f189ddd9bf78875b7287ba4f8a62c2b9897c81a540ed35313d624c3320",
+      "size": 39730,
+      "status": "OK"
+    },
+    "bwv77.6": {
+      "music21_sha256": "c08ebb77c515c1aecdfc7a0d83aa58fd15727940425d347cc288ec571a254f5d",
+      "music21_size": 23974,
+      "sha256": "2c6f293e629430279f666fbbcd2755dfd5135a65f04910d0a58232ba472d5ff4",
+      "size": 44320,
+      "status": "OK"
+    },
+    "bwv78.7": {
+      "music21_sha256": "a6ecbe812f77bf1a10f2be24281dce7c133a89ca2d73e4a4c9346e8279fc577d",
+      "music21_size": 35758,
+      "sha256": "ef29c2937d67f534449c090c73619788fc8dc74f198d52d3f6c5f19785a62389",
+      "size": 61649,
+      "status": "OK"
+    },
+    "bwv80.8": {
+      "music21_sha256": "8073ff467886d7934edfdb271e86be0aaa48023acb1d7cd678791ee3535eb34b",
+      "music21_size": 31859,
+      "sha256": "5b6dba1358435791deeb32ad3a0b3ceee730726f4671368da5993f48cd9a7784",
+      "size": 46568,
+      "status": "OK"
+    },
+    "bwv81.7": {
+      "music21_sha256": "3cafa3174a3fde779d068a920444043775e6666fb58ebe8c81be63a4bed13f82",
+      "music21_size": 24426,
+      "sha256": "e2415b7ac07ca8fd31512d8b0537eaeedc0d7e3f315990c9b97ff290716afe72",
+      "size": 48025,
+      "status": "OK"
+    },
+    "bwv83.5": {
+      "music21_sha256": "20b70d97a53859e4bb8a6a8e92a6e9147e7c9d2f3107138279a8c52b20ce165e",
+      "music21_size": 24001,
+      "sha256": "c1d24eb29f287aca9703937dd90455dc2d3239b1b3d4422add22397d1609c214",
+      "size": 46725,
+      "status": "OK"
+    },
+    "bwv84.5": {
+      "music21_sha256": "6d80e95024b4ce664d5065fb447f86f4329530d73fba5d3a48b4206783d6f502",
+      "music21_size": 16792,
+      "sha256": "98c568eaa4f9939e3db603ede44040520461429b2096a9f1e3e901b9a9d266f8",
+      "size": 44678,
+      "status": "OK"
+    },
+    "bwv85.6": {
+      "music21_sha256": "055553c88b6b4c4bfef8d9788fde99cfe308237bef97b5723f0f5292384c69c4",
+      "music21_size": 37004,
+      "sha256": "58a55c69751bd0a622e98c66c1bbca0c727db5f37d10049870c591d5c14b8b41",
+      "size": 50751,
+      "status": "OK"
+    },
+    "bwv86.6": {
+      "music21_sha256": "d0f5ae4c7ca72aa86b45857a21b98ef438f6b95188bafd1ea22e13f90e6893d5",
+      "music21_size": 23202,
+      "sha256": "a5b61190f5aa8abf7e4ebd88765e2711f06c95d51c047293fa6ca42c1b2e3162",
+      "size": 47001,
+      "status": "OK"
+    },
+    "bwv87.7": {
+      "music21_sha256": "0e4e9882540ea9214ffa9080e96b87ec0c81b7aff8587932e13ecb8c30bcd437",
+      "music21_size": 31050,
+      "sha256": "3e6851ecb5636fba8393ddab6d5d8f82551ed22e85398d4d7d31e0eda2b2739e",
+      "size": 34168,
+      "status": "OK"
+    },
+    "bwv88.7": {
+      "music21_sha256": "ac382c8051b4e1dbf78f66fcf360d98908bc047c374317166a10a5bb6da31b4d",
+      "music21_size": 21395,
+      "sha256": "cdf86d826dcca18b0f8c05b9265f4b9d42955102f740c471e8e08dbbed56054f",
+      "size": 32540,
+      "status": "OK"
+    },
+    "bwv89.6": {
+      "music21_sha256": "0cfd7f0573dec1cbc88af47315c5a83d7b439b2bb29647cd8e500a2b782b4b02",
+      "music21_size": 23112,
+      "sha256": "30045f171274899b96ffb50ccf2db1f0b1231862bb876a2bd65c1d61b6ae0912",
+      "size": 50261,
+      "status": "OK"
+    },
+    "bwv9.7": {
+      "music21_sha256": "07c07965b07017051dcdde57fe2f36d4a995ff9dc1f5a01d55850ffd75ba8afc",
+      "music21_size": 27820,
+      "sha256": "cdaf41295117ac6ce4bbb7274970c24b559e3ce4fb37bd1b45d1eb565c48ca03",
+      "size": 34061,
+      "status": "OK"
+    },
+    "bwv90.5": {
+      "music21_sha256": "efdfd070b6ac50bb9ac118f54de81242dc60a82d56b6800c078278029bcd973e",
+      "music21_size": 30113,
+      "sha256": "e8543d6f65193edfafb7ae1ee4d67f4f2b8b67af276162c93111b03430571bba",
+      "size": 57475,
+      "status": "OK"
+    },
+    "bwv92.9": {
+      "music21_sha256": "b6ceb828614848ccd3b17db6cb64dbdb890215979593449e7b91c2f4959ceaec",
+      "music21_size": 43416,
+      "sha256": "a86050412f52658be0aaa6942990fe6a0bace17819472537003a9da407a66163",
+      "size": 82205,
+      "status": "OK"
+    },
+    "bwv93.7": {
+      "music21_sha256": "f2e16052f3245977097e72fb3c8453dd835802931ea09a9d59f5768668d99fcc",
+      "music21_size": 26275,
+      "sha256": "87a7fc5e4c12b2669f481cef412273a93baf6c807c711dd7e998a6f8d0b4b93b",
+      "size": 57708,
+      "status": "OK"
+    },
+    "bwv94.8": {
+      "music21_sha256": "2c38f5dbdde2af989a4bb0c7643212b63a9d3c2e1523ce5018e2adef7837e944",
+      "music21_size": 29265,
+      "sha256": "eaee0b3ee4c6ab4bd1b985700b44643c31148ab90b5049b98e3051c191a6c680",
+      "size": 60189,
+      "status": "OK"
+    },
+    "bwv96.6": {
+      "music21_sha256": "f7310c3f42e1c9d05424b0102b2240557ae667c0c0bd5af832bf32a6d6dda92a",
+      "music21_size": 18654,
+      "sha256": "dd2173d6fe611e00050fe7d7b839ae9208030ffe075fcfe61618181dd030877d",
+      "size": 41094,
+      "status": "OK"
+    },
+    "bwv99.6": {
+      "music21_sha256": "4c137bebb0541db30c1cf36c8e30c0945ca600dc8f3c6d15d71c3996157bf2cd",
+      "music21_size": 36498,
+      "sha256": "64956bb7b0cf5697e5cf43ca01138a95ffac406fe709f89b57fcb44bfd610b4f",
+      "size": 60828,
+      "status": "OK"
+    }
+  },
+  "timestamp": "20261226_112113"
+}

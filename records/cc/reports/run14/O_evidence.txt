@@ -1,0 +1,234 @@
+Landing commit 2c4a93dc01387244cd1428beabdffd259711153a, RelWithDebInfo build, temporary driver (piece O). Written by a script from the runs' own logs.
+
+== 1. The faulting stacks: the bridge command on the two pieces as loaded, their own symbols kept (exit 99 is the driver's handler) ==
+
+-- op12n01 --
+annotate 0 range 1
+FAULT code c0000005 at 00007FF6EC19D291 read address 0000000000000000
+ rax 25fd353cf10 rbx d6a8bcc1d8 rcx 0 rdx 25fd35ba080 rsi 25fd35ba084 rdi 1 r8 1 r9 1 r14 d6a8bcc1c0 r15 d6a8bcc1d8
+   0 mu::engraving::rendering::score::ScoreHorizontalViewLayout::collectLinearSystem  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:281
+   1 mu::engraving::rendering::score::ScoreHorizontalViewLayout::layoutLinear  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:108
+   2 mu::engraving::rendering::score::ScoreHorizontalViewLayout::layoutHorizontalView  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:101
+   3 mu::engraving::rendering::score::ScoreLayout::layoutRange  src\engraving\rendering\score\scorelayout.cpp:91
+   4 mu::engraving::Score::doLayoutRange  src\engraving\dom\score.cpp:6010
+   5 mu::engraving::Score::update  src\engraving\editing\cmd.cpp:487
+   6 mu::engraving::Score::endCmd  src\engraving\editing\cmd.cpp:426
+   7 mu::notation::`anonymous namespace'::emitHarmonicAnnotations  src\notation\internal\notationcomposingbridge.cpp:1553
+   8 mu::notation::addHarmonicAnnotationsToSelection  src\notation\internal\notationcomposingbridge.cpp:1684
+   9 wdrv::annotations  <scratch>/p_driver.inc:129
+  10 wdrv::keep  <scratch>/p_driver.inc:276
+  11 main  tools\batch_analyze.cpp:6863
+  12 [inline] invoke_main  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+  12 __scrt_common_main_seh  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+  13 BaseThreadInitThunk  ?:0
+  14 RtlUserThreadStart  ?:0
+
+-- op43n05 --
+annotate 0 range 1
+FAULT code c0000005 at 00007FF6EC19D291 read address 0000000000000000
+ rax 1a916a22df0 rbx 1f00dfbe98 rcx 0 rdx 1a917a20610 rsi 1a917a20614 rdi 1 r8 1 r9 1 r14 1f00dfbe80 r15 1f00dfbe98
+   0 mu::engraving::rendering::score::ScoreHorizontalViewLayout::collectLinearSystem  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:281
+   1 mu::engraving::rendering::score::ScoreHorizontalViewLayout::layoutLinear  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:108
+   2 mu::engraving::rendering::score::ScoreHorizontalViewLayout::layoutHorizontalView  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:101
+   3 mu::engraving::rendering::score::ScoreLayout::layoutRange  src\engraving\rendering\score\scorelayout.cpp:91
+   4 mu::engraving::Score::doLayoutRange  src\engraving\dom\score.cpp:6010
+   5 mu::engraving::Score::update  src\engraving\editing\cmd.cpp:487
+   6 mu::engraving::Score::endCmd  src\engraving\editing\cmd.cpp:426
+   7 mu::notation::`anonymous namespace'::emitHarmonicAnnotations  src\notation\internal\notationcomposingbridge.cpp:1553
+   8 mu::notation::addHarmonicAnnotationsToSelection  src\notation\internal\notationcomposingbridge.cpp:1684
+   9 wdrv::annotations  <scratch>/p_driver.inc:129
+  10 wdrv::keep  <scratch>/p_driver.inc:276
+  11 main  tools\batch_analyze.cpp:6863
+  12 [inline] invoke_main  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+  12 __scrt_common_main_seh  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+  13 BaseThreadInitThunk  ?:0
+  14 RtlUserThreadStart  ?:0
+
+== 2. Variants (- as loaded; R the symbols removed first, as run 13's driver did; L Score::doLayout() after loading; P page view; H continuous view;
+   U setLayoutAll() and update(), as EngravingProject::setupMasterScore does; view 0 page, 2 continuous; 'times' is how often the command ran;
+   g12nosym is op12n01 with its <Harmony> blocks taken out of a copy of the file) ==
+g12               variant -   times 1: exit 99 collectLinearSystem  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:281
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+g12               variant R   times 1: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+       STATE before the removal's endCmd: view 2 pages 0 systems 0 symbols 0 range 0..-1920
+       STATE after the removal's endCmd: view 2 pages 1 systems 1 symbols 0 range -1..-1
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+       STATE before the removal's endCmd: view 2 pages 0 systems 0 symbols 0 range 0..-1920
+       STATE after the removal's endCmd: view 2 pages 1 systems 1 symbols 0 range -1..-1
+g12               variant L   times 2: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+       STATE laid out: view 2 pages 1 systems 1 symbols 43 range 0..21600
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+       STATE laid out: view 2 pages 1 systems 1 symbols 43 range 0..21600
+g12               variant P   times 2: exit 0
+       STATE loaded: view 0 pages 0 systems 0 symbols 43 range 0..21600
+       STATE loaded: view 0 pages 0 systems 0 symbols 43 range 0..21600
+g43               variant -   times 1: exit 99 collectLinearSystem  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:281
+       STATE loaded: view 2 pages 0 systems 0 symbols 110 range 0..34080
+g43               variant R   times 1: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 110 range 0..34080
+       STATE before the removal's endCmd: view 2 pages 0 systems 0 symbols 0 range 0..-1920
+       STATE after the removal's endCmd: view 2 pages 1 systems 1 symbols 0 range -1..-1
+       STATE loaded: view 2 pages 0 systems 0 symbols 110 range 0..34080
+       STATE before the removal's endCmd: view 2 pages 0 systems 0 symbols 0 range 0..-1920
+       STATE after the removal's endCmd: view 2 pages 1 systems 1 symbols 0 range -1..-1
+g43               variant L   times 2: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 110 range 0..34080
+       STATE laid out: view 2 pages 1 systems 1 symbols 110 range 0..34080
+       STATE loaded: view 2 pages 0 systems 0 symbols 110 range 0..34080
+       STATE laid out: view 2 pages 1 systems 1 symbols 110 range 0..34080
+g43               variant P   times 2: exit 0
+       STATE loaded: view 0 pages 0 systems 0 symbols 110 range 0..34080
+       STATE loaded: view 0 pages 0 systems 0 symbols 110 range 0..34080
+g12nosym          variant -   times 1: exit 99 collectLinearSystem  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:281
+       STATE loaded: view 2 pages 0 systems 0 symbols 0 range 0..21600
+g12nosym          variant L   times 1: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 0 range 0..21600
+       STATE laid out: view 2 pages 1 systems 1 symbols 0 range 0..21600
+       STATE loaded: view 2 pages 0 systems 0 symbols 0 range 0..21600
+       STATE laid out: view 2 pages 1 systems 1 symbols 0 range 0..21600
+g12nosym          variant P   times 1: exit 0
+       STATE loaded: view 0 pages 0 systems 0 symbols 0 range 0..21600
+       STATE loaded: view 0 pages 0 systems 0 symbols 0 range 0..21600
+g47n05page        variant -   times 2: exit 0
+       STATE loaded: view 0 pages 0 systems 0 symbols 109 range 0..35520
+       STATE loaded: view 0 pages 0 systems 0 symbols 109 range 0..35520
+g47n05page        variant H   times 1: exit 99 collectLinearSystem  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:281
+       STATE loaded: view 2 pages 0 systems 0 symbols 109 range 0..35520
+g47n05page        variant HL  times 1: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 109 range 0..35520
+       STATE laid out: view 2 pages 1 systems 1 symbols 109 range 0..35520
+       STATE loaded: view 2 pages 0 systems 0 symbols 109 range 0..35520
+       STATE laid out: view 2 pages 1 systems 1 symbols 109 range 0..35520
+schumann_n12      variant -   times 1: exit 99 collectLinearSystem  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:281
+       STATE loaded: view 2 pages 0 systems 0 symbols 92 range 0..30240
+schumann_n10page  variant -   times 1: exit 0
+       STATE loaded: view 0 pages 0 systems 0 symbols 67 range 0..26760
+       STATE loaded: view 0 pages 0 systems 0 symbols 67 range 0..26760
+schumann_n10page  variant H   times 1: exit 99 collectLinearSystem  src\engraving\rendering\score\scorehorizontalviewlayout.cpp:281
+       STATE loaded: view 2 pages 0 systems 0 symbols 67 range 0..26760
+
+-- second run --
+g12               variant R   times 1: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+       STATE before the removal's endCmd: view 2 pages 0 systems 0 symbols 0 range 0..-1920
+       STATE after the removal's endCmd: view 2 pages 1 systems 1 symbols 0 range -1..-1
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+       STATE before the removal's endCmd: view 2 pages 0 systems 0 symbols 0 range 0..-1920
+       STATE after the removal's endCmd: view 2 pages 1 systems 1 symbols 0 range -1..-1
+g12               variant U   times 2: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+       STATE as EngravingProject::setupMasterScore does: view 2 pages 1 systems 1 symbols 43 range -1..-1
+       STATE loaded: view 2 pages 0 systems 0 symbols 43 range 0..21600
+       STATE as EngravingProject::setupMasterScore does: view 2 pages 1 systems 1 symbols 43 range -1..-1
+g43               variant U   times 2: exit 0
+       STATE loaded: view 2 pages 0 systems 0 symbols 110 range 0..34080
+       STATE as EngravingProject::setupMasterScore does: view 2 pages 1 systems 1 symbols 110 range -1..-1
+       STATE loaded: view 2 pages 0 systems 0 symbols 110 range 0..34080
+       STATE as EngravingProject::setupMasterScore does: view 2 pages 1 systems 1 symbols 110 range -1..-1
+['FULL LAYOUT asked by the removal at 21120 parent Segment lastAnnotation 0\n', 'FULL LAYOUT asked by the removal at 21120 parent Segment lastAnnotation 0\n']
+
+== 3. A copy, word for word in its conditions, of the removal loop of notationinteraction.cpp:8234, on a laid-out score in page view ==
+
+1 symbols
+  start: C
+  removals 1
+  after the command (expected: G): G
+  after undo: C
+  after redo: G
+  deleted
+2 symbols
+  start: C D
+  removals 2
+  after the command (expected: G): G
+  after undo: D C
+  after redo: G
+  deleted
+3 symbols
+  start: C D E
+  removals 3
+  after the command (expected: G): D G
+  after undo: D E E C
+  after redo: D G
+
+FAULT code c0000374 at 00007FF8FE5A2F75
+ rax 0 rbx c0000374 rcx 0 rdx 0 rsi 1 rdi 7ff8fe6620e0 r8 7ff8dc42850f r9 ce2b8fcd60 r14 253338b0000 r15 0
+   0 RtlpMuiRegCreateRegistryInfo  ?:0
+   1 LdrResSearchResource  ?:0
+   2 RtlSetProcessPreferredUILanguages  ?:0
+   3 RtlLengthCurrentClearRunForwardEx  ?:0
+   4 RtlFreeHeap  ?:0
+   5 free_base  ?:0
+   6 mu::engraving::EngravingObject::~EngravingObject  src\engraving\dom\engravingobject.cpp:142
+   7 mu::engraving::EngravingObject::`scalar deleting destructor'  ?:0
+   8 mu::engraving::RemoveElement::cleanup  src\engraving\editing\addremoveelement.cpp:276
+   9 mu::engraving::UndoCommand::cleanup  src\engraving\editing\undo.cpp:146
+  10 mu::engraving::UndoStack::~UndoStack  src\engraving\editing\undo.cpp:276
+  11 mu::engraving::MasterScore::~MasterScore  src\engraving\dom\masterscore.cpp:114
+  12 mu::engraving::MasterScore::`scalar deleting destructor'  ?:0
+  13 wdrv::loops  <scratch>/p_driver.inc:318
+  14 main  tools\batch_analyze.cpp:6863
+  15 [inline] invoke_main  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+  15 __scrt_common_main_seh  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+  16 BaseThreadInitThunk  ?:0
+  17 RtlUserThreadStart  ?:0
+
+--- case 4: exit 99
+4 symbols
+  start: C D E F
+  removals 4
+  after the command (expected: G): D G
+  after undo: D F F E C
+  after redo: D G
+FAULT code c0000374 at 00007FF8FE5A2F75
+ rax 0 rbx c0000374 rcx 0 rdx 0 rsi 1 rdi 7ff8fe6620e0 r8 7ff8dc42850f r9 2d7acfc7c0 r14 155fbe70000 r15 0
+   0 RtlpMuiRegCreateRegistryInfo  ?:0
+   1 LdrResSearchResource  ?:0
+   2 RtlSetProcessPreferredUILanguages  ?:0
+   3 RtlLengthCurrentClearRunForwardEx  ?:0
+   4 RtlFreeHeap  ?:0
+   5 free_base  ?:0
+   6 mu::engraving::EngravingObject::~EngravingObject  src\engraving\dom\engravingobject.cpp:142
+   7 mu::engraving::EngravingObject::`scalar deleting destructor'  ?:0
+   8 mu::engraving::RemoveElement::cleanup  src\engraving\editing\addremoveelement.cpp:276
+   9 mu::engraving::UndoCommand::cleanup  src\engraving\editing\undo.cpp:146
+  10 mu::engraving::UndoStack::~UndoStack  src\engraving\editing\undo.cpp:276
+  11 mu::engraving::MasterScore::~MasterScore  src\engraving\dom\masterscore.cpp:114
+  12 mu::engraving::MasterScore::`scalar deleting destructor'  ?:0
+  13 wdrv::loops  <scratch>/p_driver.inc:331
+  14 main  tools\batch_analyze.cpp:6863
+  15 [inline] invoke_main  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+  15 __scrt_common_main_seh  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+  16 BaseThreadInitThunk  ?:0
+  17 RtlUserThreadStart  ?:0
+
+--- case 5: exit 99
+5 symbols
+  start: C I D
+  removals 3
+  after the command (expected: G): I G
+  after undo: I D D C
+  after redo: I G
+FAULT code c0000374 at 00007FF8FE5A2F75
+ rax 0 rbx c0000374 rcx 0 rdx 0 rsi 1 rdi 7ff8fe6620e0 r8 7ff8dc42850f r9 407e4fca60 r14 23138b80000 r15 0
+   0 RtlpMuiRegCreateRegistryInfo  ?:0
+   1 LdrResSearchResource  ?:0
+   2 RtlSetProcessPreferredUILanguages  ?:0
+   3 RtlLengthCurrentClearRunForwardEx  ?:0
+   4 RtlFreeHeap  ?:0
+   5 free_base  ?:0
+   6 mu::engraving::EngravingObject::~EngravingObject  src\engraving\dom\engravingobject.cpp:142
+   7 mu::engraving::EngravingObject::`scalar deleting destructor'  ?:0
+   8 mu::engraving::RemoveElement::cleanup  src\engraving\editing\addremoveelement.cpp:276
+   9 mu::engraving::UndoCommand::cleanup  src\engraving\editing\undo.cpp:146
+  10 mu::engraving::UndoStack::~UndoStack  src\engraving\editing\undo.cpp:276
+  11 mu::engraving::MasterScore::~MasterScore  src\engraving\dom\masterscore.cpp:114
+  12 mu::engraving::MasterScore::`scalar deleting destructor'  ?:0
+  13 wdrv::loops  <scratch>/p_driver.inc:331
+  14 main  tools\batch_analyze.cpp:6863
+  15 [inline] invoke_main  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+  15 __scrt_common_main_seh  D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+  16 BaseThreadInitThunk  ?:0
+  17 RtlUserThreadStart  ?:0
+(case 5 is: chord symbol, Roman numeral, chord symbol)
