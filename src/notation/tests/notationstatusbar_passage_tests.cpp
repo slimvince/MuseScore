@@ -33,10 +33,12 @@
 //   4. text editing, and 5. moving a grip: the same;
 //   6. finished steps (an arrow key moving the note; undo): one reading each; a signal without a change: none;
 //      A change that signals while its command is still open, as the Properties panel's do, is read once when it closes;
-//   7. what the reading reads of the score: each growth step its own bars only (the passage guard, passageguard.h).
+//   7. what the reading reads of the score: each growth step its own bars only (the passage guard, passageguard.h);
+//   8. a changed display setting: the new text at once, the note read once.
 
 #include <algorithm>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <set>
 #include <string>
@@ -437,4 +439,54 @@ TEST_F(NotationStatusBarPassage, EachStepOfAReadingReadsItsOwnBarsOnly)
         EXPECT_EQ(clicks, static_cast<int>(c.bars.size())) << f.name;
         EXPECT_GT(used, 0) << f.name << ": no use of " << c.used;
     }
+}
+
+// ── 8 ────────────────────────────────────────────────────────────────────────────────────────────────
+TEST_F(NotationStatusBarPassage, AChangedDisplaySettingShowsAtOnce)
+{
+    m_cfg->setAnalyzeForChordFunction(false);
+    m_cfg->setShowRomanNumeralsInStatusBar(true);
+    m_cfg->setShowNashvilleNumbersInStatusBar(false);
+    Note* n = m_notes[1];
+    select(n);
+    ASSERT_NE(text().find("key:"), std::string::npos) << text();
+
+    // Each change alters the text, so a signal that is not listened to is seen.
+    const struct {
+        const char* name;
+        std::function<void()> change;
+    } changes[] = {
+        { "showKeyModeInStatusBar", [this]() { m_cfg->setShowKeyModeInStatusBar(false); } },
+        { "analyzeForChordFunction", [this]() { m_cfg->setAnalyzeForChordFunction(true); } },
+        { "showRomanNumeralsInStatusBar", [this]() { m_cfg->setShowRomanNumeralsInStatusBar(false); } },
+        { "showNashvilleNumbersInStatusBar", [this]() { m_cfg->setShowNashvilleNumbersInStatusBar(true); } },
+        { "analysisAlternatives", [this]() { m_cfg->setAnalysisAlternatives(1); } },
+        { "analyzeForChordSymbols", [this]() { m_cfg->setAnalyzeForChordSymbols(false); } },
+        { "analyzeForChordSymbols, back", [this]() { m_cfg->setAnalyzeForChordSymbols(true); } },
+        { "showChordSymbolsInStatusBar", [this]() { m_cfg->setShowChordSymbolsInStatusBar(false); } },
+    };
+    for (const auto& c : changes) {
+        const std::string old = text();
+        const Requests from;
+        c.change();
+        const Requests d = since(from);
+        EXPECT_NE(text(), old) << c.name;
+        const Requests before;
+        const std::string reading = mu::notation::harmonicAnnotation(n);
+        EXPECT_FALSE(reading.empty()) << c.name;
+        EXPECT_NE(text().find(reading), std::string::npos) << c.name << ": " << text() << " / " << reading;
+        EXPECT_EQ(d.whole, 0u) << c.name;
+        EXPECT_EQ(d.span, since(before).span) << c.name << ": read once";
+    }
+}
+
+TEST_F(NotationStatusBarPassage, AChangedDisplaySettingReadsNothingDuringNoteInput)
+{
+    select(m_notes[1]);
+    interaction()->noteInput()->startNoteInput();
+    const Requests from;
+    m_cfg->setShowKeyModeInStatusBar(false);
+    expectNothingRead(from, "a setting changed during note input");
+    expectNoReadingShown("a setting changed during note input");
+    interaction()->noteInput()->endNoteInput();
 }

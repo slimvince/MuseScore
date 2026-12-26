@@ -30,12 +30,17 @@
 #include "async/asyncable.h"
 #include "async/channel.h"
 #include "async/notification.h"
+#include "modularity/ioc.h"
+
+#include "composing/icomposinganalysisconfiguration.h"
 
 namespace mu::notation {
 class IGetScore;
 class Notation;
 class NotationAccessibility : public INotationAccessibility, public muse::async::Asyncable
 {
+    muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> composingConfiguration;
+
 public:
     NotationAccessibility(const Notation* notation);
 
@@ -65,7 +70,8 @@ private:
     muse::async::Channel<engraving::ScoreChanges> m_scoreChanges;
 
     // The harmonic part of the text on display and the note it was read for; null: none was read. It lasts only while
-    // that note stays selected and the score unchanged, so that a notification that changes neither does not read again.
+    // that note stays selected and the score and the display settings are unchanged, so that a notification that
+    // changes none of them does not read again.
     const engraving::Note* m_harmonicNote = nullptr;
     std::string m_harmonicInfo;
 

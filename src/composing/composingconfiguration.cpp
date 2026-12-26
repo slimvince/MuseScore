@@ -190,8 +190,9 @@ void ComposingConfiguration::init()
         m_useJointNotationRecordChanged.notify();
     });
 
-    // The bounded span's four settings (no settings UI). The defaults are the placeholder values of
-    // kPlaceholderBoundedSpanSettings, their one home: the user has not chosen them yet.
+    // The bounded span's four settings (no settings UI). The status bar's passage request reads them.
+    // The defaults are the values of kPlaceholderBoundedSpanSettings, their one home: ruled on 2026-12-25 at 11:58 and
+    // provisional until step 7 of the fix plan.
     settings()->setDefaultValue(BOUNDED_SPAN_STOP_TEST, Val(static_cast<int>(kPlaceholderBoundedSpanSettings.stopTest)));
     settings()->valueChanged(BOUNDED_SPAN_STOP_TEST).onReceive(nullptr, [this](const Val&) {
         m_boundedSpanStopTestChanged.notify();

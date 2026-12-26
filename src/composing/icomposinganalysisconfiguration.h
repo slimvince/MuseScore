@@ -154,9 +154,10 @@ public:
 
     // ── The bounded span: how far a selection's analysis grows (D-030, D-035) ──
     // The four settings of joint::BoundedSpanSettings (jointboundedspan.h, which says what each value does).
-    // INTERNAL: no settings UI. The defaults are placeholders until the user has chosen them; nothing reads
-    // these settings yet. The two setters in bars refuse a value that is not one of the alternatives; a stored
-    // value is not checked here, but the loop refuses settings that are not alternatives.
+    // INTERNAL: no settings UI. The status bar's passage request reads these settings. The defaults were ruled on
+    // 2026-12-25 at 11:58 and are provisional until step 7 of the fix plan. The two setters in bars refuse a value
+    // that is not one of the alternatives; a stored value is not checked here, but the loop refuses settings that are
+    // not alternatives.
 
     /// When the reading inside the selection counts as settled: A (two equal steps in a row) or B (three).
     virtual analysis::joint::BoundedSpanStopTest boundedSpanStopTest() const = 0;

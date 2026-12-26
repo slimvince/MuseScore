@@ -71,6 +71,20 @@ NotationAccessibility::NotationAccessibility(const Notation* notation)
     m_getScore->scoreInited().onNotify(this, [this]() {
         onScoreInited();
     });
+
+    // What harmonicAnnotation shows depends on these settings.
+    if (const auto config = composingConfiguration()) {
+        for (Notification changed : { config->showKeyModeInStatusBarChanged(), config->showChordSymbolsInStatusBarChanged(),
+                                      config->showRomanNumeralsInStatusBarChanged(),
+                                      config->showNashvilleNumbersInStatusBarChanged(),
+                                      config->analyzeForChordSymbolsChanged(), config->analyzeForChordFunctionChanged(),
+                                      config->analysisAlternativesChanged() }) {
+            changed.onNotify(this, [this]() {
+                m_harmonicNote = nullptr;
+                updateAccessibilityInfo();
+            });
+        }
+    }
 }
 
 void NotationAccessibility::onScoreInited()
