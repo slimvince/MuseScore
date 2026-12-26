@@ -2,10 +2,8 @@
 """
 test_run_bach_preset_arm.py — tools/run_bach_preset.py (fix plan run 12, piece T): the arm a run asks for.
 
-  1. without a flag, and with --joint-inference, the run asks for the joint arm; with --legacy-analysis
-     for the old one, and the flag reaches batch_analyze; an output of the other arm stops the run;
-  2. an option only the old analysis reads is a usage error without --legacy-analysis, raised before the
-     output folder is emptied; so is --legacy-analysis beside --joint-inference.
+  1. without a flag, and with --joint-inference, the run asks for the joint arm;
+  2. an output of the other arm stops the run.
 
 batch_analyze is not run: its launch is replaced by one that writes a made-up output, in this process.
 
@@ -75,32 +73,10 @@ class TheArmARunAsksFor(unittest.TestCase):
         self.assertEqual((code, manifest["inference_arm_requested"]), (0, rbp.ARM_JOINT), err)
         self.assertEqual(self.launched, ["--joint-inference D"])
 
-    def test_legacy_analysis_asks_for_the_old_arm_and_is_passed_through(self):
-        code, manifest, err = self._run(["--legacy-analysis", "--dump-l5"], "batch")
-        self.assertEqual((code, manifest["inference_arm_requested"]), (0, rbp.ARM_LEGACY), err)
-        self.assertEqual(self.launched, ["--dump-l5 --legacy-analysis"])
-
     def test_the_other_arm_in_the_output_stops_the_run(self):
-        for flags, writes in (([], "batch"), (["--legacy-analysis"], "joint")):
-            with self.subTest(flags=flags):
-                code, _, err = self._run(flags, writes)
-                self.assertEqual(code, 1)
-                self.assertIn("INFERENCE-ARM FAULT", err)
-
-    def test_an_old_option_needs_the_flag_and_empties_nothing(self):
-        self.out.mkdir()
-        kept = self.out / "a.ours.json"
-        kept.write_text("kept", encoding="utf-8")
-        cases = [[o] for o in rbp.LEGACY_ONLY_OPTIONS if o not in ("--param-override", "--fullspine-no-override")]
-        cases += [["--param-override", "F"], ["--dump-fullspine", "--fullspine-no-override"],
-                  ["--legacy-analysis", "--joint-inference", "D"]]
-        for flags in cases:
-            with self.subTest(flags=flags):
-                code, _, err = self._run(flags, "joint")
-                self.assertEqual(code, 2)
-                self.assertIn("--legacy-analysis", err)
-                self.assertEqual(kept.read_text(encoding="utf-8"), "kept")
-        self.assertEqual(self.launched, [])
+        code, _, err = self._run([], "batch")
+        self.assertEqual(code, 1)
+        self.assertIn("INFERENCE-ARM FAULT", err)
 
 
 if __name__ == "__main__":

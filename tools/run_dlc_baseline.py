@@ -18,11 +18,9 @@ The DLC members all share the MS3/ + harmonies/ layout, so the config table is
 just the list of repo names; nothing per-corpus is hand-written.  Results are
 DESCRIPTIVE research-tier baselines — no target, no tuning, no gate.
 
-One run is one analysis: the joint one (batch_analyze's default, the one MuseScore
-uses), or with --legacy-analysis the old one, for the baseline and the override alike.
---param-override moves the old analysis's constants only, so it needs --legacy-analysis.
-Each corpus's record names the analysis its files report ("inference_arm"); a corpus
-whose files are not all the asked analysis's (possible with --skip-cpp) is not scored,
+One run is one analysis: the joint one (what batch_analyze runs, the one MuseScore
+uses). Each corpus's record names the analysis its files report ("inference_arm"); a corpus
+whose files are not all the joint analysis's (possible with --skip-cpp) is not scored,
 and the run then ends with exit code 1.
 
 Output baselines are written incrementally to
@@ -98,26 +96,14 @@ def _to_unix(p: Path) -> str:
     return s.replace("\\", "/")
 
 
-def _run_one(exe: Path, mscx: Path, out: Path, bash: Path | None, timeout: int,
-             param_override: str | None = None, legacy: bool = False) -> bool:
-    # --param-override (Stage-5 S-5 candidate scoring, O-8): optional; it flows to
-    # batch_analyze --param-override, which only the old analysis reads.
+def _run_one(exe: Path, mscx: Path, out: Path, bash: Path | None, timeout: int) -> bool:
     try:
         if platform.system() == "Windows" and bash:
             cmd = f'{_to_unix(exe)} "{_to_unix(mscx)}" "{_to_unix(out)}"'
-            if legacy:
-                cmd += " --legacy-analysis"
-            if param_override:
-                cmd += f' --param-override "{_to_unix(Path(param_override))}"'
             r = subprocess.run([str(bash), "-c", cmd], stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=timeout)
         else:
-            base = [str(exe), str(mscx), str(out)]
-            if legacy:
-                base.append("--legacy-analysis")
-            if param_override:
-                base += ["--param-override", str(param_override)]
-            r = subprocess.run(base, stdout=subprocess.DEVNULL,
+            r = subprocess.run([str(exe), str(mscx), str(out)], stdout=subprocess.DEVNULL,
                                stderr=subprocess.DEVNULL, timeout=timeout)
         return r.returncode == 0 and out.exists()
     except Exception:
@@ -143,17 +129,8 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=90, help="per-movement batch_analyze timeout (s)")
     ap.add_argument("--limit", type=int, default=0, help="cap movements per corpus (0 = all)")
     ap.add_argument("--skip-cpp", action="store_true", help="reuse existing .ours.json")
-    ap.add_argument("--param-override", default=None, metavar="FILE",
-                    help="Stage-5 S-5 (O-8): pass a scoring-parameter override FILE to "
-                         "batch_analyze so a candidate vector can be scored per style. "
-                         "Needs --legacy-analysis: the constants are the old analysis's.")
-    ap.add_argument("--legacy-analysis", action="store_true",
-                    help="run the old analysis instead of the joint one, with or without an "
-                         "override (a baseline for an override needs it too)")
     args = ap.parse_args()
-    if args.param_override and not args.legacy_analysis:
-        ap.error("--param-override: only the old analysis reads this; give --legacy-analysis")
-    arm = rbp.ARM_LEGACY if args.legacy_analysis else rbp.ARM_JOINT
+    arm = rbp.ARM_JOINT
 
     if args.corpora:
         corpora = [c.strip() for c in args.corpora.split(",") if c.strip()]
@@ -196,8 +173,7 @@ def main() -> None:
             if args.skip_cpp and out.exists():
                 n_ok += 1
                 continue
-            if _run_one(exe, mscx, out, bash, args.timeout, args.param_override,
-                        args.legacy_analysis):
+            if _run_one(exe, mscx, out, bash, args.timeout):
                 n_ok += 1
             else:
                 n_fail += 1

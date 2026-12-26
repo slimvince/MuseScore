@@ -79,8 +79,11 @@ The **P6** deliverable is the evidence the user's switch ratification reads (§8
 `cowork_notation_adoption_increment.md`): what the switch actually changes on the FULL notation
 output surface, and why every difference is accounted for.
 
-1. **Capture** (`pipeline_snapshot_tests` — `DISABLED_DualArmClassifiedCapture`, opt-in,
-   measurement-only): over the snapshot corpus, in the same 16-measure window, run each of the four
+History: the capture and the classifier went with the old analysis in run 14 of the fix plan (they
+compared it with the record); the generated files below remain.
+
+1. **Capture** (`pipeline_snapshot_tests`, `DISABLED_DualArmClassifiedCapture`, opt-in,
+   measurement-only; removed): over the snapshot corpus, in the same 16-measure window, run each of the four
    audited output surfaces TWICE — arm **legacy** (`useJointNotationRecord` OFF) and arm **record**
    (ON) — and serialize both arms:
    - `annotation` — the span-seam write (display chord symbols / Roman numerals / key brackets /
@@ -92,12 +95,8 @@ output surface, and why every difference is accounted for.
      every measure downbeat.
 
    Emits `dualarm_capture.json`. Deterministic run-to-run (each surface array is stable-sorted; both
-   arms are deterministic decodes). The flag is restored OFF by RAII per surface, so the default
-   sweep + goldens are byte-identical. Run with:
-   ```
-   pipeline_snapshot_tests.exe --gtest_also_run_disabled_tests --gtest_filter='*DualArmClassifiedCapture*'
-   ```
-2. **Classify** (`classify_dualarm.py`): align the two arms per surface and classify EVERY
+   arms are deterministic decodes).
+2. **Classify** (the P6 classifier, removed): align the two arms per surface and classify EVERY
    non-identical output item into one of the ratified classes — **inference-driven** (the record's
    committed reading differs — the adoption's expected differences, both readings cited),
    **presentation-rule** (a ratified rule accounts for it, cited: C1 two-mode display / the §4.1
@@ -106,9 +105,6 @@ output surface, and why every difference is accounted for.
    (the OI-204 excluded-staff class — structurally 0 on this chord-track-free corpus), and
    **UNEXPLAINED** (every entry investigated to a mechanism before delivery, else a STOP). Emits
    `dualarm_classified_report.json` + `dualarm_classified_summary.txt`.
-   ```
-   python tools/notation_seams/classify_dualarm.py
-   ```
 
 The instrument invents no value and bends nothing toward either arm — a difference is **classified,
 never patched** (an inference difference is expected; a presentation difference cites its ratified
@@ -119,7 +115,6 @@ rule; anything unexplained is a STOP, not a report line).
 - `choose_exposure_constants.py` — the P1 selection instrument (stdlib only).
 - `gap_measurement.json` — the P1 raw per-region / per-segment measurement (generated, #17f).
 - `exposure_constants.json` — the P1 chosen constants + provenance (generated, #17f).
-- `classify_dualarm.py` — the P6 dual-arm classifier (stdlib only).
 - `dualarm_capture.json` — the P6 two-arm full-surface capture (generated, #17f).
 - `dualarm_classified_report.json` — the P6 classified diff, per surface per class (generated, #17f).
 - `dualarm_classified_summary.txt` — the P6 human-readable summary (generated, #17f).

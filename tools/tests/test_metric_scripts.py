@@ -645,10 +645,10 @@ class TestCorpusManifestValidation(unittest.TestCase):
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# 11.  Stage 2.4 V4 — --preset Default (live product out-of-box config).
+# 11.  Stage 2.4 V4 — --preset Default.
 #      Pins the accepted preset list so the new "Default" contract can't silently
 #      regress, and compares it with the names the C++ side (batch_analyze.cpp
-#      applyPreset, modepriorpresets.cpp) accepts.
+#      kPresetNames) accepts.
 # ════════════════════════════════════════════════════════════════════════════
 
 class TestPresetChoices(unittest.TestCase):
@@ -658,26 +658,16 @@ class TestPresetChoices(unittest.TestCase):
             self.assertIn(name, rbp.PRESET_CHOICES)
 
     def test_default_preset_is_accepted(self):
-        # Stage 2.4 V4: the live product's out-of-box config is a measurable preset.
+        # Stage 2.4 V4: a preset beside the five of the batch tool.
         self.assertIn("Default", rbp.PRESET_CHOICES)
 
     def test_python_list_equals_the_names_the_cpp_accepts(self):
-        # The C++ side: batch_analyze.cpp applyPreset() accepts "Default" and every
-        # ModePriorPreset name modePriorPresets() returns (modepriorpresets.cpp). Both are
-        # read from the source here, so a preset renamed or added on either side fails.
-        repo = _TOOLS_DIR.parent
-        presets_cpp = (repo / "src" / "composing" / "analysis" / "key"
-                       / "modepriorpresets.cpp").read_text(encoding="utf-8")
-        body = presets_cpp.split("std::vector<ModePriorPreset> modePriorPresets()", 1)[1]
-        body = body.split("ModePriorPreset modePriorAppDefaults()", 1)[0]
-        names = set(re.findall(r'\w+\.name\s*=\s*"([^"]+)"\s*;', body))
-        returned = re.search(r"return\s*\{([^}]*)\}\s*;", body)
-        self.assertIsNotNone(returned, "could not parse modePriorPresets()' return list")
-        self.assertEqual(len(names), len([v for v in returned.group(1).split(",") if v.strip()]),
-                         "a preset named in modePriorPresets() is not returned, or the reverse")
+        # The C++ side: batch_analyze.cpp's kPresetNames, read from the source here, so a preset
+        # renamed or added on either side fails.
         batch_cpp = (_TOOLS_DIR / "batch_analyze.cpp").read_text(encoding="utf-8")
-        apply_body = batch_cpp.split("static bool applyPreset(", 1)[1].split("\n}\n", 1)[0]
-        names |= set(re.findall(r'name\s*==\s*"([^"]+)"', apply_body))
+        found = re.search(r"kPresetNames \{([^}]*)\};", batch_cpp)
+        self.assertIsNotNone(found, "could not parse kPresetNames in batch_analyze.cpp")
+        names = re.findall(r'"([^"]+)"', found.group(1))
         self.assertIn("Default", names)
         self.assertEqual(sorted(rbp.PRESET_CHOICES), sorted(names))
 

@@ -40,7 +40,7 @@ import compare_analyses as cmp           # noqa: E402
 import music21_batch as m21b             # noqa: E402
 
 _ENGRAVING_CONSTANTS_H = _REPO_ROOT / "src" / "engraving" / "types" / "constants.h"
-_BATCH_ANALYZE_CPP = _TOOLS_DIR / "batch_analyze.cpp"
+_JOINT_RENDER_CPP = _REPO_ROOT / "src" / "composing" / "analysis" / "joint" / "jointrender.cpp"
 
 
 def _cpp_int_constant(header: Path, name: str) -> int:
@@ -53,13 +53,14 @@ def _cpp_int_constant(header: Path, name: str) -> int:
 
 
 def _emitted_quality_strings() -> set:
-    """Every string batch_analyze's qualityToString(ChordQuality) can write into a .ours.json —
-    the OURS-side quality vocabulary the comparator must be able to normalise."""
-    text = _BATCH_ANALYZE_CPP.read_text(encoding="utf-8")
-    body = text.split("static const char* qualityToString(ChordQuality q)\n{", 1)[1].split("}", 1)[0]
-    out = set(re.findall(r'return "([^"]+)";', body))
+    """Every string jointOursQuality, which batch_analyze writes its "quality" field with, can put into a
+    .ours.json — the OURS-side quality vocabulary the comparator must be able to normalise."""
+    text = _JOINT_RENDER_CPP.read_text(encoding="utf-8")
+    body = text.split("std::string jointOursQuality(const std::string& quality)\n{", 1)[1].split("\n}\n", 1)[0]
+    out = {name for _, name in re.findall(r'\{\s*"([^"]+)",\s*"([^"]+)"\s*\}', body)}
     if not out:
-        raise AssertionError(f"could not parse qualityToString() in {_BATCH_ANALYZE_CPP}")
+        raise AssertionError(f"could not parse jointOursQuality()'s map in {_JOINT_RENDER_CPP}")
+    out |= set(re.findall(r'std::string\("([^"]+)"\)', body))   # the name of every other kind
     return out
 
 
@@ -83,7 +84,7 @@ class TestQualityVocabularyIsComplete(unittest.TestCase):
 
     def test_every_emitted_quality_is_normalisable(self):
         emitted = _emitted_quality_strings()
-        # "Unknown" is the default arm — the no-quality marker, settled by _quality_matches
+        # "Unknown" is the name of every other kind — the no-quality marker, settled by _quality_matches
         # before normalisation, deliberately NOT a key in the map.
         self.assertIn("Unknown", emitted)
         for q in sorted(emitted - {"Unknown"}):

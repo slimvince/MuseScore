@@ -12,7 +12,6 @@ Usage:
     --corpus-dir DIR      Directory containing *.xml and *.music21.json (default: tools/corpus)
     --output-dir DIR      Where to write *.ours.json output (default: tools/corpus_<preset>)
     --skip-cpp            Skip batch_analyze, re-use existing .ours.json files
-    --legacy-analysis     Run the old analysis; without it the joint analysis runs
 """
 
 from __future__ import annotations
@@ -44,23 +43,18 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 # does), and this module imports nothing of the manifest's from a reader (#6; OI-409).
 MANIFEST_NAME = "corpus_manifest.json"
 
-# Accepted --preset names. The first five are the batch tuning presets
-# (mode priors + ChordAnalyzerPreferences). "Default" (Stage 2.4 V4) is NOT a
-# tuning preset: it reproduces the live product's out-of-box configuration —
-# the app's registered mode-prior settings defaults (composingconfiguration.cpp,
-# which differ from the "Standard" preset on 11 of 21 modes) plus untouched
-# ChordAnalyzerPreferences struct defaults. It exists so the configuration users
-# actually run can be corpus-measured (informational; no gate). Equal to the names
-# batch_analyze.cpp applyPreset() accepts (modePriorPresets() + "Default"), which
-# tools/tests/test_metric_scripts.py reads from the C++ and compares with this list.
+# Accepted --preset names. Since fix plan run 14 a preset is a name only: the analysis reads no
+# preset, and batch_analyze writes the name into its output. The first five were the batch tuning
+# presets; "Default" (Stage 2.4 V4) stood for the program's own settings. Equal to the names
+# batch_analyze.cpp accepts (kPresetNames), which tools/tests/test_metric_scripts.py reads from the
+# C++ and compares with this list.
 PRESET_CHOICES = ["Standard", "Baroque", "Modal", "Jazz", "Contemporary", "Default"]
 
 # ── THE INFERENCE ARM (OPEN_ITEMS.md OI-307) ─────────────────────────────────────────────
-# batch_analyze produces the same .ours.json SHAPE from either of two pipelines: the joint
-# estimator (the production inference layer on the batch/corpus surface, CLAUDE.md gate block
-# (A)), which is its default since fix plan run 12 (until then only under --joint-inference), or
-# the legacy analyzeScore path, only under --legacy-analysis. So ONE binary produces either arm
-# depending on how it was invoked.
+# batch_analyze writes the joint analysis. Until fix plan run 14 the same .ours.json SHAPE came from
+# either of two pipelines (the joint estimator, or the old analysis, deleted in that run), so ONE
+# binary produced either arm depending on how it was invoked, and corpora of the old arm still exist:
+# a reader must be able to tell the two apart.
 #
 # Until 2026-08-03 this manifest stamped the BINARY (path/size/mtime) and not its invocation,
 # so two corpora produced by different pipelines were indistinguishable in the record. That
@@ -69,10 +63,10 @@ PRESET_CHOICES = ["Standard", "Baroque", "Modal", "Jazz", "Contemporary", "Defau
 # clean-slates its output directory before regenerating.
 #
 # The arm is recorded TWICE, because the two answer different questions:
-#   requested — what the INVOCATION asked for (intent: legacy with --legacy-analysis, else joint);
-#   observed  — what the produced files SAY (fact). Both writers stamp "analysisPath":
-#               batch_analyze.cpp:4695 writes "joint", the standard writer at :1448 writes
-#               "batch". Verifying at the object rather than at the assertion is #15, and it
+#   requested — what the INVOCATION asked for (intent: always joint since run 14);
+#   observed  — what the produced files SAY (fact). The writer stamps "analysisPath":
+#               "joint" (the old analysis's writer wrote "batch"). Verifying at the object
+#               rather than at the assertion is #15, and it
 #               is what lets a disagreement between the two be DETECTED rather than assumed
 #               impossible.
 ARM_JOINT = "joint"
@@ -89,9 +83,8 @@ MANIFEST_SCHEMA = 2
 # analysisPath is the 4th line of every .ours.json; 4 KiB is far past it and bounds the scan.
 _ANALYSIS_PATH_RE = re.compile(rb'"analysisPath"\s*:\s*"([^"]*)"')
 
-# The two analysisPath values a CORPUS can legitimately carry. Any other value (the
-# --dump-* diagnostics write "fullspine", "fanout", "joint-probe", ... ; the notation dump
-# writes "notation") is not a corpus arm and is reported as itself rather than mapped.
+# The two analysisPath values a CORPUS can legitimately carry. Any other value (a diagnostic
+# dump's) is not a corpus arm and is reported as itself rather than mapped.
 _ARM_BY_ANALYSIS_PATH = {"joint": ARM_JOINT, "batch": ARM_LEGACY}
 
 
@@ -164,8 +157,8 @@ def _write_manifest(out_dir: Path, preset: str, score_status: dict,
     recorded. The corpus is 'complete' iff every expected score is 'OK' and the OK
     count equals expected_count.
 
-    requested_arm / joint_inference_dir record the INVOCATION (ARM_LEGACY when
-    --legacy-analysis was passed, ARM_JOINT when it was not, None when the caller makes no
+    requested_arm / joint_inference_dir record the INVOCATION (ARM_JOINT for a run that
+    regenerates every file, None when the caller makes no
     claim — a --skip-cpp or --resume run does not regenerate every file, so what this
     invocation asked for says nothing about the files it left alone). The arm the files
     themselves report is read alongside and the two are both recorded; see the OI-307 block
@@ -260,13 +253,6 @@ def _write_manifest(out_dir: Path, preset: str, score_status: dict,
     return manifest
 
 
-# This script's options that reach a batch_analyze option only the old analysis reads (there:
-# isLegacyOnlyOption in batch_analyze.cpp): a usage error without --legacy-analysis.
-LEGACY_ONLY_OPTIONS = ("--ignore-declared-mode", "--dump-cadence-anchor", "--dump-tonicization",
-                       "--dump-l5", "--dump-fullspine", "--fullspine-no-override", "--dump-modulation",
-                       "--dump-joint-key", "--joint-key-wiring", "--param-override")
-
-
 def _find_batch_analyze(hint):
     candidates = ([Path(hint)] if hint else []) + [
         _REPO_ROOT / "ninja_build_rel" / "batch_analyze.exe",
@@ -350,8 +336,7 @@ def _qt_subprocess_env():
 
 def _run_batch_analyze(exe, xml_path, out_path, preset, diag_fh=None, extra_args="",
                        timeout=120):
-    # extra_args: extra batch_analyze flags appended verbatim (Stage 4b-i:
-    # "--ignore-declared-mode" for the mode-absent measurement floor). Empty by
+    # extra_args: extra batch_analyze flags appended verbatim. Empty by
     # default → byte-identical to the historical invocation.
     # timeout: seconds one run may take before it is stopped; 120 unless the caller passes its
     # own allowance (H-7.8-18). Derivation of 120 not recorded.
@@ -485,89 +470,19 @@ def main():
     parser.add_argument("--corpus-dir", metavar="DIR", default="tools/corpus")
     parser.add_argument("--output-dir", metavar="DIR")
     parser.add_argument("--skip-cpp", action="store_true")
-    parser.add_argument("--ignore-declared-mode", action="store_true",
-                        help="Stage 4b-i: pass --ignore-declared-mode to batch_analyze "
-                             "(mode-absent measurement floor); needs --legacy-analysis. "
-                             "Default off.")
     parser.add_argument("--resume", action="store_true",
                         help="Keep existing .ours.json (skip the clean-slate); "
                              "regenerate only missing files.")
-    # The options of LEGACY_ONLY_OPTIONS below reach batch_analyze options that only the old analysis
-    # reads; batch_analyze refuses them without --legacy-analysis, so this script does too, before it
-    # empties the output folder. The five appending dump flags (cadence anchor, tonicization, L5,
-    # modulation, joint key) leave the analysis text before the appended keys unchanged (the writers
-    # run after the regions are written). --dump-fullspine writes its report IN PLACE of each
-    # .ours.json. Measured in fix plan run 7, piece L, on 20 chorales (four presets).
-    parser.add_argument("--dump-cadence-anchor", action="store_true",
-                        help="Stage 4c-i: pass --dump-cadence-anchor to batch_analyze "
-                             "(appends the read-only cadence anchor to each .ours.json, the "
-                             "analysis before it unchanged; needs --legacy-analysis). Default off.")
-    parser.add_argument("--dump-tonicization", action="store_true",
-                        help="Stage 6-tonic-i: pass --dump-tonicization to batch_analyze "
-                             "(appends the read-only tonicization labels to each "
-                             ".ours.json, the analysis before them unchanged; needs "
-                             "--legacy-analysis). Default off.")
-    parser.add_argument("--dump-fullspine", action="store_true",
-                        help="E0: pass --dump-fullspine to batch_analyze (it writes the "
-                             "full-spine L1->L5 per-stem report IN PLACE of each .ours.json, "
-                             "and returns before the analysis: the output "
-                             "folder holds no analysis; the report's two wall-time keys "
-                             "differ from run to run; needs --legacy-analysis). Default off.")
-    parser.add_argument("--fullspine-no-override", action="store_true",
-                        help="EG-2 G3: pass --fullspine-no-override to batch_analyze "
-                             "(only with --dump-fullspine; disables the §5.5 fine-grain "
-                             "override — the probe arm). Default off.")
-    parser.add_argument("--dump-l5", action="store_true",
-                        help="Phase 5c Step M: pass --dump-l5 to batch_analyze "
-                             "(appends the read-only dormant Layer-5 would-be Roman "
-                             "numerals to each .ours.json, the analysis before them "
-                             "unchanged; needs --legacy-analysis). Default off.")
-    parser.add_argument("--dump-modulation", action="store_true",
-                        help="Stage 4d-i: pass --dump-modulation to batch_analyze "
-                             "(appends the read-only local-modulation spans to each "
-                             ".ours.json, the analysis before them unchanged; needs "
-                             "--legacy-analysis). Default off.")
-    parser.add_argument("--dump-joint-key", action="store_true",
-                        help="J-key-i: pass --dump-joint-key to batch_analyze "
-                             "(appends the read-only scoped-joint key decision to each "
-                             ".ours.json, the analysis before it unchanged; needs "
-                             "--legacy-analysis). Default off.")
-    parser.add_argument("--joint-key-wiring", action="store_true",
-                        help="J-key-iii: pass --joint-key-wiring to batch_analyze "
-                             "(WIRES the scoped-joint key decision into production: "
-                             "overrides each region's key + re-emits the chord under it). "
-                             "INTENTIONAL behavior change; not byte-identical; needs "
-                             "--legacy-analysis. Default off.")
-    parser.add_argument("--param-override", metavar="FILE",
-                        help="Stage-5 fitter (design D-6): pass --param-override FILE to "
-                             "batch_analyze so the regen uses fitted scoring-constant values. "
-                             "Pass a Windows-form path (e.g. C:/tmp/x.txt); MSYS path "
-                             "conversion is off. Byte-identical to the un-passed run when the "
-                             "file sets every constant to its current value. Needs "
-                             "--legacy-analysis. Default off.")
     parser.add_argument("--joint-inference", metavar="DIR",
                         help="Pass --joint-inference DIR to batch_analyze: the joint analysis (OI-178 "
                              "ADOPTION, user-ratified 2026-07-26), which is also what runs without "
                              "this option, so it changes only the manifest's joint_inference_dir. "
                              "Pass a Windows-form path (MSYS path conversion is off). Default off.")
-    parser.add_argument("--legacy-analysis", action="store_true",
-                        help="Pass --legacy-analysis to batch_analyze: the old analysis instead of "
-                             "the joint one. Needed by every option that says so. Default off.")
     parser.add_argument("--diag-out", metavar="FILE",
                         help="Write batch_analyze's stderr to this file (for diagnostics): the "
                              "file is emptied when the run starts, then each score's stderr is "
                              "appended in turn")
     args = parser.parse_args()
-    if args.fullspine_no_override and not args.dump_fullspine:
-        # batch_analyze reads the flag only under --dump-fullspine (H-7.14-24): alone it would be
-        # accepted and do nothing.
-        parser.error("--fullspine-no-override is used only with --dump-fullspine")
-    if args.legacy_analysis and args.joint_inference:
-        parser.error("--legacy-analysis and --joint-inference ask for two different analyses")
-    if not args.legacy_analysis:
-        given = [o for o in LEGACY_ONLY_OPTIONS if getattr(args, o[2:].replace("-", "_"))]
-        if given:
-            parser.error(f"{', '.join(given)}: only the old analysis reads this; give --legacy-analysis")
 
     corpus_dir = Path(args.corpus_dir)
     if args.output_dir:
@@ -622,30 +537,8 @@ def main():
     score_status: dict[str, str] = {}
 
     extra_flags = []
-    if args.ignore_declared_mode:
-        extra_flags.append("--ignore-declared-mode")
-    if args.dump_cadence_anchor:
-        extra_flags.append("--dump-cadence-anchor")
-    if args.dump_tonicization:
-        extra_flags.append("--dump-tonicization")
-    if args.dump_l5:
-        extra_flags.append("--dump-l5")
-    if args.dump_fullspine:
-        extra_flags.append("--dump-fullspine")
-    if args.fullspine_no_override:
-        extra_flags.append("--fullspine-no-override")
-    if args.dump_modulation:
-        extra_flags.append("--dump-modulation")
-    if args.dump_joint_key:
-        extra_flags.append("--dump-joint-key")
-    if args.joint_key_wiring:
-        extra_flags.append("--joint-key-wiring")
-    if args.param_override:
-        extra_flags.append(f"--param-override {args.param_override}")
     if args.joint_inference:
         extra_flags.append(f"--joint-inference {args.joint_inference}")
-    if args.legacy_analysis:
-        extra_flags.append("--legacy-analysis")
     extra_args = " ".join(extra_flags)
     work_items = [
         (idx, exe, xml_path,
@@ -724,7 +617,7 @@ def main():
     # say nothing about them; the claim is then withheld and the files are the only evidence.
     requested_arm = None
     if not args.skip_cpp and not args.resume:
-        requested_arm = ARM_LEGACY if args.legacy_analysis else ARM_JOINT
+        requested_arm = ARM_JOINT
 
     manifest = _write_manifest(out_dir, args.preset, score_status,
                                expected_count=total, git_hash=_get_git_hash(),

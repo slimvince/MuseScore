@@ -12,7 +12,7 @@ new temporary folder).
    of violating moments are published, not only the first violation of each check. On a
    correct slicer every count is 0 and `ok` is true.
 2. --dump-vl (audit H-7.4-15): the voice-leading dump applies the tool's staff exclusion
-   (excludeStaves), as the tool's other analysis paths do. Under the committed staff rule
+   (excludeStaves). Under the committed staff rule
    (engravingbridge::staffIsEligible, read by the tool at tick 0 and by the note model at
    each note's onset) a staff is excluded by the tool while its notes are flagged eligible
    only where its instrument is a drumset at tick 0 and pitched later. The generated score

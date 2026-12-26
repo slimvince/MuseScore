@@ -7,14 +7,12 @@ as piece R):
      verdicts the run's two stops act on (pass 2's H-7.14-21);
   2. a score whose head cannot be read for the music21 version is named on stderr, not passed over
      in silence (H-7.14-18);
-  3. --fullspine-no-override without --dump-fullspine is a usage error (H-7.14-24), raised while
-     parsing, before any work;
-  4. a guard (OI-409): run_bach_preset is the one home of the manifest's name and arm values, it
+  3. a guard (OI-409): run_bach_preset is the one home of the manifest's name and arm values, it
      imports nothing from characterise_bir_false, and the two modules import in either order (run
      6's K7-5 made them import each other).
 
 No executable but Python is run and no corpus is read: the report is written into a temporary
-folder from made-up figures, the usage error comes from argument parsing, and the guard imports the
+folder from made-up figures, and the guard imports the
 two modules in fresh interpreters.
 
 Run:
@@ -76,20 +74,6 @@ class AnUnreadableScoreIsNamed(unittest.TestCase):
         self.assertEqual(version, "9.9.1")
         self.assertIn("a.xml", err.getvalue())
         self.assertIn("made-up read failure", err.getvalue())
-
-
-class FullspineNoOverrideNeedsTheDump(unittest.TestCase):
-    def test_alone_is_a_usage_error(self):
-        with tempfile.TemporaryDirectory() as td:
-            argv = ["run_bach_preset.py", "--corpus-dir", td, "--output-dir", td,
-                    "--skip-cpp", "--fullspine-no-override"]
-            err = io.StringIO()
-            with mock.patch.object(sys, "argv", argv), contextlib.redirect_stderr(err), \
-                    contextlib.redirect_stdout(io.StringIO()), \
-                    self.assertRaises(SystemExit) as cm:
-                rbp.main()
-        self.assertEqual(cm.exception.code, 2)
-        self.assertIn("--fullspine-no-override is used only with --dump-fullspine", err.getvalue())
 
 
 class TheManifestNamesHaveOneHome(unittest.TestCase):

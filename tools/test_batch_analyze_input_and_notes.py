@@ -9,15 +9,14 @@ Exit 0 on pass; every failed check is printed, then the exit code is 1. A known 
 it is printed as XFAIL while it fails as recorded, and counts as failed when it fails otherwise or passes. The script
 writes only into a temporary folder.
 
-The checks stood in scripts that tested the old analysis (fix plan run 14, piece M); each keeps its expectation:
+The checks stood in scripts that tested the analysis deleted in fix plan run 14; each keeps its expectation:
 
-1. A part named "Harpsichord" is analyzed, although its name contains "chord" (test_batch_analyze_B1.py).
-2. A part named "Chord Track" is not (test_batch_analyze_B1.py). A known failure: the default output reads it.
-3. BWV 227.7, bar 9: the notes reported there include E, which the alto enters on beat 2
-   (test_batch_analyze_regressions.py before run 12).
+1. A part named "Harpsichord" is analyzed, although its name contains "chord".
+2. A part named "Chord Track" is not. A known failure: the default output reads it.
+3. BWV 227.7, bar 9: the notes reported there include E, which the alto enters on beat 2.
 4. The program and the grader name the chord kinds alike: jointOursQuality's map in
    src/composing/analysis/joint/jointrender.cpp equals _QUAL_STR in tools/joint_estimator/probe_run.py, key for key.
-   Neither is made from the other (test_batch_analyze_B3.py).
+   Neither is made from the other.
 """
 
 from __future__ import annotations
