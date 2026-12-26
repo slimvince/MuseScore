@@ -88,15 +88,15 @@ A clone of the central repository in the container (`git clone --filter=blob:non
 ## Next
 
 1. **The audit (phase 4 of 5) is closed** (`records/cowork/audit_close_2026_12_21.md`).
-2. **The fix plan (phase 5 of 5):** runs 1 to 12 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
+2. **The fix plan (phase 5 of 5):** runs 1 to 13 done (reports `records/cc/reports/cc_report_fix_plan_run<N>_…md`).
    Gate reference: root 86.61 %, Roman numerals 72.516 %, hard stop 1,007,640. ADOPTED 2026-12-25 12:09: the plan in 12
    steps, `records/cowork/fix_plan/fix_plan_2026_12_25.md` (replaces the five groups); values learned once, after the
    rebuild. Growth settings provisional (2 equal answers, 1 bar, keep growing, limit 16). Step 1 of 12 (one analysis
    only): run 12 = part 1; run 13 = one note source for the chord track (no written note changed), the status bar's
-   passage reading, small faults, the guard; run 14 = the deletion, after "Prove nothing worthy is lost". Inputs kept: `records/cowork/fix_plan/fix_plan_additions_2026_12_25.md`.
+   passage reading, small faults, the guard; run 14 = the deletion ("Prove nothing worthy is lost" has reported), with piece Q (status-bar faults from run 13, the held arrow key, OI-492 to OI-495) and, if the user says yes, piece O (OI-397). Inputs kept: `records/cowork/fix_plan/fix_plan_additions_2026_12_25.md`.
 
 ## Who does what
 
-1. **Now:** Cowork writes run 12 (step 1 of 12) and the deletion list for the user; the licence question (2) is
-   open with the user. Nothing is dispatched before the user has seen the list.
+1. **Now:** Cowork has drafted run 14 (step 1 of 12, the deletion); the user sees the changes to the deletion list
+   and answers on OI-397 before it is dispatched.
 

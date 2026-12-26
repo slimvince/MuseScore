@@ -4999,3 +4999,11 @@ Asked (project chat, 18:59, with the run 13 draft): while a note is dragged, sho
 The user, 19:19: "So, by dragging you are suggesting that one would like to see the different chords inferred - because that is what decides where the user wànts to drop a note? Not very likely. My instinct says NO inference while dragging (or any other ongoing score change)"
 
 Ruled, reading stated by the coordinator to the user: (A), widened. While any change of the score is in progress (dragging, note input, text or value editing, grip editing), the status bar infers nothing and shows no chord or key; when the change has ended, the one selected note is read once with the bounded reading. Where the code cannot tell a change's end safely (holding an arrow key: each press is a finished command), nothing is guessed and the user is told. Carried out for the status bar in run 13 (piece S, item 4); the same rule is written into the plan's step 2 for the right-click menu and the commands.
+
+## 2026-12-26, 10:23 — run 14 released; the OI-397 crash fixed if it is the suspected kind
+
+Asked (project chat, 07:20, by the coordinator, after run 13): (1) may run 14 start with the deletion list as it now stands (what goes, what stays or is moved first, what is saved first, the separate repairs: the held arrow key, the stale status-bar text, the 13 settings-dependent tests), saving directly to `master`; (2) the crash when the analysis's chord symbols are added to a selection that already has some (OI-397): (a) fix it in run 14 if the cause proves to be the suspected kind, symbols removed from a list while the program still goes through it, otherwise come back to the user; (b) only find the cause now and fix it in step 11. Recommended: yes; (a).
+
+The user, 10:23: "yes and a"
+
+Ruled: (1) yes; (2) (a). Run 14's piece O finds the cause first and fixes it only if it is that kind; otherwise the user is asked again.

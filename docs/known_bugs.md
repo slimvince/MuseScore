@@ -2,9 +2,9 @@
 
 > Generated from the open-items register by `tools/audit/gen_known_bugs.py`. Do not edit: change the item's own file in `open_items/` and run the tool.
 
-83 known bugs. A bug is something the program does other than what the music, a decision or the specification asks for. "Step" is the step of the 12-step plan that fixes it.
+85 known bugs. A bug is something the program does other than what the music, a decision or the specification asks for. "Step" is the step of the 12-step plan that fixes it.
 
-## A. How chords and keys are found (38)
+## A. How chords and keys are found (39)
 
 The most harmful first, by judgment.
 
@@ -68,101 +68,105 @@ The most harmful first, by judgment.
 
 *Known:* Measured on 12 pieces. *Effect:* Doubling notes in octaves changed the reading in 13.2 % of the stretches tested. The way to count them is designed in step 5. *Step:* 5 and 6. *Item:* OI-277.
 
-**A16. The length of a note does not count.** A sixteenth note on a beat weighs as much as a whole note there. The beat does count, but only as one of four rough classes, and those are wrong in many meters (see "Beats are wrong in many meters").
+**A16. A held arrow key still gives one reading per step.** The ruling of 2026-12-25 19:19 says no inference while the score is being changed. Run 13 stops readings during a drag, note input, text editing and a grip, but a held arrow key still gives a reading at each step, since arrow keys reach the program as shortcuts the gate does not see. A number held down in the Properties panel also reads at each step; it is left for step 2. Planned: Run 14, piece Q, item 3: an automatic key repeat (key press or shortcut) marks a change in progress; the release, focus loss or window deactivation ends it with one reading; no timer. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+
+*Known:* Seen in run 13 (its report §4) and read in the code. *Effect:* Readings during a held key; slowness, no wrong answer once released. *Step:* 1. *Item:* OI-495.
+
+**A17. The length of a note does not count.** A sixteenth note on a beat weighs as much as a whole note there. The beat does count, but only as one of four rough classes, and those are wrong in many meters (see "Beats are wrong in many meters").
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 6. *Item:* OI-58, OI-82.
 
-**A17. Same music, other key, other answer.** The program keeps one fixed spelling for each key and does not see F sharp and G flat as different. Music moved to another key, or respelled, gets a different analysis.
+**A18. Same music, other key, other answer.** The program keeps one fixed spelling for each key and does not see F sharp and G flat as different. Music moved to another key, or respelled, gets a different analysis.
 
 *Known:* Measured on 12 pieces. *Effect:* Only 66 % of the 1,224 stretches tested kept their reading. *Step:* 6. *Item:* OI-243, OI-15.
 
-**A18. A chord can be at most four moments long.** A chord may cover no more than four changes of notes. A longer chord must be cut, and then the same chord follows itself as if it were two.
+**A19. A chord can be at most four moments long.** A chord may cover no more than four changes of notes. A longer chord must be cut, and then the same chord follows itself as if it were two.
 
 *Known:* Read in the code, and counted in the stored results. *Effect:* 353 of 12,737 neighboring pairs are the same chord twice. Cost not measured. *Step:* 6. *Item:* OI-226.
 
-**A19. Notes in the upbeat bar are thrown away.** The analysis drops every note before the first full bar. A click on such a note gets an answer only from the bars after it.
+**A20. Notes in the upbeat bar are thrown away.** The analysis drops every note before the first full bar. A click on such a note gets an answer only from the bars after it.
 
 *Known:* Seen in a run. *Effect:* All 45 clicks in upbeat bars began empty. Reading them can give at most about 0.75 points on roots in the chorales. *Step:* 4. *Item:* OI-447.
 
-**A20. Drums, hidden and silent notes are analyzed.** Percussion, notes on hidden staves and notes set not to play count as harmony.
+**A21. Drums, hidden and silent notes are analyzed.** Percussion, notes on hidden staves and notes set not to play count as harmony.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 4. *Item:* OI-245.
 
-**A21. The new mark reader takes "senza rallentare" for a slowing.** Run 12's new reader of marks lists "senza rallentare" (without slowing) as a slowing, so a later phrase-end clue would fire where the composer says the opposite. Also needed before the analysis uses the reader in step 4: one rule for how fermatas are counted, since the old and new readers differ in form. Planned: Run 13, piece K, item 2, fixes the denied slowing with a test; the fermata rule is step 4. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+**A22. The new mark reader takes "senza rallentare" for a slowing.** Run 12's new reader of marks lists "senza rallentare" (without slowing) as a slowing, so a later phrase-end clue would fire where the composer says the opposite. Also needed before the analysis uses the reader in step 4: one rule for how fermatas are counted, since the old and new readers differ in form. Planned: Run 13, piece K, item 2, fixes the denied slowing with a test; the fermata rule is step 4. *Resolution belongs in the INDEX row; dated notes may be appended here.* **2026-12-26 (Cowork, run 13's report §9):** the denied slowing is fixed in run 13 with a test; the fermata rule stays with step 4.
 
 *Known:* Seen in run 12 (R's comparison on 43 scores). *Effect:* None yet: the analysis does not read the new reader before step 4. *Step:* 1 and 4. *Item:* OI-489.
 
-**A22. A tied note counts as struck again.** Each part of a tied note is read as a new note. A long held note therefore votes again at every tie.
+**A23. A tied note counts as struck again.** Each part of a tied note is read as a new note. A long held note therefore votes again at every tie.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 4. *Item:* OI-239.
 
-**A23. After a change of key, the chord before is forgotten.** V of G followed by G as the new tonic is a strong link. At a key change the program weighs almost only the change itself and what the new key usually opens with. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+**A24. After a change of key, the chord before is forgotten.** V of G followed by G as the new tonic is a strong link. At a key change the program weighs almost only the change itself and what the new key usually opens with. *Resolution belongs in the INDEX row; dated notes may be appended here.*
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 6. *Item:* OI-457.
 
-**A24. All distant key changes cost the same.** Beyond two steps on the circle of fifths, every change of key has the same price. From C, moving to A major is as cheap as moving to F sharp major. The specification wants the price to rise with the distance. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+**A25. All distant key changes cost the same.** Beyond two steps on the circle of fifths, every change of key has the same price. From C, moving to A major is as cheap as moving to F sharp major. The specification wants the price to rise with the distance. *Resolution belongs in the INDEX row; dated notes may be appended here.*
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 6. *Item:* OI-458.
 
-**A25. Some chords are missing or incomplete.** German and French sixths are scored with only the three notes of the Italian one, so their fourth note counts as foreign. The Neapolitan and the augmented sixths are weighed without their bass or missing notes, and an augmented sixth gets the tonic as its root. A ninth is never a chord note. V of V of V cannot be expressed.
+**A26. Some chords are missing or incomplete.** German and French sixths are scored with only the three notes of the Italian one, so their fourth note counts as foreign. The Neapolitan and the augmented sixths are weighed without their bass or missing notes, and an augmented sixth gets the tonic as its root. A ninth is never a chord note. V of V of V cannot be expressed.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 6. *Item:* OI-201, OI-267.
 
-**A26. A silence does not exist.** Rests are skipped, so a chord before a long rest and the one after it count as direct neighbors. The user ruled on 5 October (Ruling 2) that a rest in any voice is evidence and that a complete silence is weighed too. Step 5 designs only the form and the weights.
+**A27. A silence does not exist.** Rests are skipped, so a chord before a long rest and the one after it count as direct neighbors. The user ruled on 5 October (Ruling 2) that a rest in any voice is evidence and that a complete silence is weighed too. Step 5 designs only the form and the weights.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 5 and 6. *Item:* OI-239.
 
-**A27. Repeats and endings are read straight through.** The first ending is followed by the second as if they were played one after the other. The specification wants each to follow from the bar that really precedes it.
+**A28. Repeats and endings are read straight through.** The first ending is followed by the second as if they were played one after the other. The specification wants each to follow from the bar that really precedes it.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 4 and 6. *Item:* OI-250.
 
-**A28. Bars with a repeat sign (%) are read as empty.** The music that the sign stands for is missing from the analysis. How to read it is not ruled yet; you are asked in step 4.
+**A29. Bars with a repeat sign (%) are read as empty.** The music that the sign stands for is missing from the analysis. How to read it is not ruled yet; you are asked in step 4.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 4. *Item:* OI-252.
 
-**A29. A tremolo between two notes is read as two chords.** Two notes that alternate fast sound together. The program reads one after the other, each at half length. How to read it is not ruled yet; the plan asks you only if no source settles it.
+**A30. A tremolo between two notes is read as two chords.** Two notes that alternate fast sound together. The program reads one after the other, each at half length. How to read it is not ruled yet; the plan asks you only if no source settles it.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 4. *Item:* OI-251.
 
-**A30. Phrase signs are hardly read.** Breath marks, double bar lines and the final bar are not read at all. A fermata is attached only to the voice it is written over, although the program partly makes up for that by looking at all voices at the moment. The specification wants every such sign to count for everyone.
+**A31. Phrase signs are hardly read.** Breath marks, double bar lines and the final bar are not read at all. A fermata is attached only to the voice it is written over, although the program partly makes up for that by looking at all voices at the moment. The specification wants every such sign to count for everyone.
 
 *Known:* Read in the code. *Effect:* For fermatas probably small. Not measured. *Step:* 4. *Item:* OI-253.
 
-**A31. Equally good readings are decided by rounding.** When two readings get the same score, the tiny rounding of the computer picks one. This was seen in pieces without the major/minor tag.
+**A32. Equally good readings are decided by rounding.** When two readings get the same score, the tiny rounding of the computer picks one. This was seen in pieces without the major/minor tag.
 
 *Known:* Seen in a run. *Effect:* Not measured. *Step:* 5 and 6. *Item:* OI-450.
 
-**A32. Grace notes are not used as evidence.** The specification lets them count. The program skips them. **2026-12-25 (Cowork, run 12's report §9 item 8):** run 12's D read in the code that the analysis also reads the notes of a hidden part. Not measured.
+**A33. Grace notes are not used as evidence.** The specification lets them count. The program skips them. **2026-12-25 (Cowork, run 12's report §9 item 8):** run 12's D read in the code that the analysis also reads the notes of a hidden part. Not measured.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 4 and 6. *Item:* OI-245.
 
-**A33. Uneven tuplets create false moments.** Groups of 7, 9, 11 or 13 notes do not divide evenly, and the rounding leaves tiny extra moments that are read as chord changes. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+**A34. Uneven tuplets create false moments.** Groups of 7, 9, 11 or 13 notes do not divide evenly, and the rounding leaves tiny extra moments that are read as chord changes. *Resolution belongs in the INDEX row; dated notes may be appended here.*
 
 *Known:* Read in the code. *Effect:* The pattern occurs in 23 of 186 extra scores. Its effect is not measured. *Step:* 4. *Item:* OI-459.
 
-**A34. Guitar tablature linked to a staff counts twice.** If a score shows the same music as notes and as tablature, every note is read twice. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+**A35. Guitar tablature linked to a staff counts twice.** If a score shows the same music as notes and as tablature, every note is read twice. *Resolution belongs in the INDEX row; dated notes may be appended here.*
 
 *Known:* Read in the code. *Effect:* 6 of 186 extra scores have tablature, 5 of them beside the same music in notes. *Step:* 4. *Item:* OI-460.
 
-**A35. Our own chord track is read as music if it has been renamed.** The program recognizes the chord track it wrote only by its name. After renaming, it analyzes its own answer.
+**A36. Our own chord track is read as music if it has been renamed.** The program recognizes the chord track it wrote only by its name. After renaming, it analyzes its own answer.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 4. *Item:* OI-48, OI-61.
 
-**A36. Some values were set by hand.** Three lowest probabilities (0.02, 0.01 and 0.05) were picked, not learned. The rule is that such values are learned. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+**A37. Some values were set by hand.** Three lowest probabilities (0.02, 0.01 and 0.05) were picked, not learned. The rule is that such values are learned. *Resolution belongs in the INDEX row; dated notes may be appended here.*
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 7. *Item:* OI-461.
 
-**A37. Notes in unison have no fixed order.** When two voices have the same note, their order can differ between a passage and the whole score, and so can the answer. The fix is built and held until step 2.
+**A38. Notes in unison have no fixed order.** When two voices have the same note, their order can differ between a passage and the whole score, and so can the answer. The fix is built and held until step 2.
 
 *Known:* Seen in a run. *Effect:* 4 of 544 scores change; 65 more could not be checked. *Step:* 2. *Item:* OI-448.
 
-**A38. How sure the program is, is not a real certainty.** The program publishes the bare difference between its two best scores where a number from 0 to 1 is promised. Nobody can read it as "80 % sure".
+**A39. How sure the program is, is not a real certainty.** The program publishes the bare difference between its two best scores where a number from 0 to 1 is promised. Nobody can read it as "80 % sure".
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 8. *Item:* OI-231.
 
 ## B. Too much read, too slow, or silently failed (4)
 
-**B1. Commands still read the whole score.** Clicking, the menu, the chord track and tuning still analyze more than was asked for. The chord track also collects all notes of the score, and the menu numerals always look a fixed distance ahead. **2026-12-25 (Cowork, run 12's report §9 item 6):** annotation and tuning build a whole-score note model whose tones they never read (run 12, reviewer V3). Run 13's piece W2 leaves annotation's out; tuning's is not touched, because tuning is not inference and the user is asked first (rule of 2026-12-24 20:16); it goes with step 2. Run 13's piece S moves the status bar's one-note request to the passage reading.
+**B1. Commands still read the whole score.** Clicking, the menu, the chord track and tuning still analyze more than was asked for. The chord track also collects all notes of the score, and the menu numerals always look a fixed distance ahead. **2026-12-25 (Cowork, run 12's report §9 item 6):** annotation and tuning build a whole-score note model whose tones they never read (run 12, reviewer V3). Run 13's piece W2 leaves annotation's out; tuning's is not touched, because tuning is not inference and the user is asked first (rule of 2026-12-24 20:16); it goes with step 2. Run 13's piece S moves the status bar's one-note request to the passage reading. **2026-12-26 (Cowork, run 13's report §9):** the chord track's and the regions' own whole-score note collections are gone from the present path (run 13, W2). Annotation, chord track and tuning commands still ask for the whole score until step 2.
 
 *Known:* Seen in runs. *Effect:* A condition you have set; it does not change the answers by itself. *Step:* 1 and 2. *Item:* OI-445, OI-203, OI-212, OI-387, OI-401, OI-437.
 
@@ -206,7 +210,7 @@ They come from old rules that stay until step 9.
 
 *Known:* Read in the code. *Effect:* Not measured. *Step:* 9. *Item:* OI-468.
 
-## D. Display, menus and commands (15)
+## D. Display, menus and commands (16)
 
 Nothing here is fixed before the user says yes, item by item.
 
@@ -246,11 +250,11 @@ Nothing here is fixed before the user says yes, item by item.
 
 *Known:* Read in the code. *Step:* 11. *Item:* OI-473.
 
-**D10. Selection is not highlighted and the spacebar does not play.** You reported it on 27 July after the switch to the present analysis. The cause is not known. **2026-12-25 (Cowork, run 12's report §4 and §9 item 7):** run 12's D found the cause of the July fault: selecting one note makes the status bar analyze the whole score on the main thread before the screen can update, 2 to 35 seconds on ordinary scores, at the first note after opening or editing and again at every mouse move while a note is dragged. Run 13's piece S reads the passage instead; how it behaves during a drag is the user's choice.
+**D10. Selection is not highlighted and the spacebar does not play.** You reported it on 27 July after the switch to the present analysis. The cause is not known. **2026-12-25 (Cowork, run 12's report §4 and §9 item 7):** run 12's D found the cause of the July fault: selecting one note makes the status bar analyze the whole score on the main thread before the screen can update, 2 to 35 seconds on ordinary scores, at the first note after opening or editing and again at every mouse move while a note is dragged. Run 13's piece S reads the passage instead; how it behaves during a drag is the user's choice. **2026-12-26 (Cowork, run 13's report §4 and §9):** the status bar now reads a passage around the selected note (run 13, piece S): first click 0.3 to 3.5 s on 14 ordinary scores (was 2.1 to 33.9 s), 3.8 s on the Mass (was 888.5 s). The commands still ask for the whole score until step 2. A held arrow key still reads at each step: OI-495.
 
 *Known:* Reported by you. *Step:* 1. *Item:* OI-206.
 
-**D11. Replacing a chord symbol changes a list while it is being read.** This can crash. It happens when a symbol is added over an existing one.
+**D11. Replacing a chord symbol changes a list while it is being read.** This can crash. It happens when a symbol is added over an existing one. **2026-12-26 (Cowork, run 13's report §9):** now seen: writing a chord symbol where the score already has one crashed on Grieg op. 12 no. 1 and op. 43 no. 5. Run 13's crash came through `addHarmonicAnnotationsToSelection` (`notationcomposingbridge.cpp:1563`), the command that writes the analysis's symbols into a selection, where symbols already existed; its cause is not yet found, and the two loops this item names (`notationinteraction.cpp:8234`, `:8345`) are only the place read in the code. Run 14's piece O finds the cause without changing anything; the fix is annotation, not inference, so it waits for the user's yes (rule of 2026-12-24 20:16).
 
 *Known:* Read in the code. *Effect:* No crash seen. *Step:* 11. *Item:* OI-397.
 
@@ -258,15 +262,19 @@ Nothing here is fixed before the user says yes, item by item.
 
 *Known:* Seen once. *Step:* no step. *Item:* OI-211.
 
-**D13. Some texts are in English only.** The status bar text and the cadence labels cannot be translated, and the status bar text is not read aloud by a screen reader. That goes against the decision on language and accessibility.
+**D13. The status bar keeps old text after a display setting changes.** Since run 13, after a status-bar display setting is changed, the selected note keeps its old text until another note is selected or the score is edited. Run 13 caused it; before, the text was redone at once. Planned: Run 14, piece Q, item 1: restore what the program did before run 13 and change nothing else. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+
+*Known:* Seen in run 13 (its report §7). *Effect:* Out-of-date text; the analysis is not affected. *Step:* 1. *Item:* OI-493.
+
+**D14. Some texts are in English only.** The status bar text and the cadence labels cannot be translated, and the status bar text is not read aloud by a screen reader. That goes against the decision on language and accessibility.
 
 *Known:* Read in the code. *Step:* 11. *Item:* OI-254.
 
-**D14. MuseScore's framework can abort when a program closes.** Our batch tool goes around it.
+**D15. MuseScore's framework can abort when a program closes.** Our batch tool goes around it.
 
 *Known:* Seen in a run. *Effect:* No effect known in MuseScore itself. *Step:* 12. *Item:* OI-398.
 
-**D15. The chord track cuts a chord on the last triplet eighth.** In Chopin op. 59 no. 1, bars 72 and 74, a chord that starts on the last eighth of a triplet is cut at the bar line in the chord track. It happens before and after run 12's changes, so it is not caused by them. It is how the chord track writes, not inference, so the user is asked before it is changed (rule of 2026-12-24 20:16). *Resolution belongs in the INDEX row; dated notes may be appended here.*
+**D16. The chord track cuts a chord on the last triplet eighth.** In Chopin op. 59 no. 1, bars 72 and 74, a chord that starts on the last eighth of a triplet is cut at the bar line in the chord track. It happens before and after run 12's changes, so it is not caused by them. It is how the chord track writes, not inference, so the user is asked before it is changed (rule of 2026-12-24 20:16). *Resolution belongs in the INDEX row; dated notes may be appended here.*
 
 *Known:* Seen in run 12 (W's comparison). *Effect:* Written notes only; the analysis is not affected. *Step:* 11. *Item:* OI-491.
 
@@ -290,13 +298,13 @@ They do not change an answer in MuseScore. They can make us believe a wrong figu
 
 *Known:* Found in earlier runs and reviews. *Step:* 3. *Item:* OI-474.
 
-**E5. The decoder lacks an include, so the build can break again.** `joint/jointdecoder.cpp` uses `normalizePc` without including its header. It built only because of the order in `src/composing/analysis/CMakeLists.txt`; run 12 changed that order as a stopgap. The deletion changes the grouping again, so the build failure can come back. Planned: Run 13, piece K, item 1: add the include and restore the order. *Resolution belongs in the INDEX row; dated notes may be appended here.*
-
-*Known:* Seen in run 12 (the build failed until the order was changed). *Effect:* None on the answers; it stops the build. *Step:* 1. *Item:* OI-486.
-
-**E6. Labels the grader cannot read are merged into the one before.** German and French sixths, no-chord labels and some repeat signs.
+**E5. Labels the grader cannot read are merged into the one before.** German and French sixths, no-chord labels and some repeat signs.
 
 *Known:* Found in earlier runs and reviews. *Step:* 3. *Item:* OI-411, OI-412.
+
+**E6. 13 notation tests depend on the settings stored on the computer.** Without the stored settings file, 13 tests in `notation_tests` fail (5 of the decode-cache tests, 8 of the implode tests), on run 13's start state too: the key mode and key certainty come out differently. So their result depends on what the computer has stored. A test can pass on stored values that differ from the program's defaults, and so hide a failure, or fail for a reason that has nothing to do with the change. Planned: Run 14, piece Q, item 4: the tests set what they depend on and pass without a stored file; the deletion of the preset and mode-prior settings removes most of the cause. *Resolution belongs in the INDEX row; dated notes may be appended here.*
+
+*Known:* Seen in run 13 (`records/cc/reports/run13/S_base_no_settings_file.txt`). *Effect:* None on the answers; it makes the proofs depend on the computer. *Step:* 1. *Item:* OI-494.
 
 **E7. The hard stop looks at struck notes, not sounding ones.** The hard stop is the check that refuses a change if wrong roots increase. It can sort a wrong root into the wrong group.
 

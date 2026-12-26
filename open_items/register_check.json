@@ -1,8 +1,8 @@
 {
  "mode": "living",
  "baseline_commit": "cb246a7580",
- "index_item_count": 491,
- "detail_file_count": 491,
+ "index_item_count": 495,
+ "detail_file_count": 495,
  "baseline_item_count": 200,
  "post_baseline_ids": [
   "OI-201",
@@ -295,7 +295,11 @@
   "OI-488",
   "OI-489",
   "OI-490",
-  "OI-491"
+  "OI-491",
+  "OI-492",
+  "OI-493",
+  "OI-494",
+  "OI-495"
  ],
  "bijection_ok": true,
  "index_duplicate_ids": [],
@@ -5207,6 +5211,46 @@
   },
   {
    "id": "OI-491",
+   "post_baseline": true,
+   "index_present": true,
+   "detail_present": true,
+   "status_discipline_ok": true,
+   "status_violations": [],
+   "baseline_verbatim_ok": null,
+   "ok": true
+  },
+  {
+   "id": "OI-492",
+   "post_baseline": true,
+   "index_present": true,
+   "detail_present": true,
+   "status_discipline_ok": true,
+   "status_violations": [],
+   "baseline_verbatim_ok": null,
+   "ok": true
+  },
+  {
+   "id": "OI-493",
+   "post_baseline": true,
+   "index_present": true,
+   "detail_present": true,
+   "status_discipline_ok": true,
+   "status_violations": [],
+   "baseline_verbatim_ok": null,
+   "ok": true
+  },
+  {
+   "id": "OI-494",
+   "post_baseline": true,
+   "index_present": true,
+   "detail_present": true,
+   "status_discipline_ok": true,
+   "status_violations": [],
+   "baseline_verbatim_ok": null,
+   "ok": true
+  },
+  {
+   "id": "OI-495",
    "post_baseline": true,
    "index_present": true,
    "detail_present": true,
