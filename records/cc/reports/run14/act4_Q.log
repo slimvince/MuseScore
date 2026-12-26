@@ -1,0 +1,16 @@
+2026-12-26T11:54:52+01:00
+build C:/w14/D: exit 0, 85 s
+ * OPUS_ASSERTIONS, additional software error checking.
+main build exit:0
+2026-12-26T11:56:19+01:00
+suite exit:0
+- composing: ran 1281 (unique names 1281), passed 1281, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 14 (unique names 14), passed 13, skipped 1, failed 0, disabled per process summed 8
+- notation: ran 98 (unique names 98), passed 93, skipped 5, failed 0, disabled per process summed 3
+TOTAL 464.5 FAILED: []
+102 jobs, bad []; wall 687 s, 9.9 cores in use; longest [(345.77880215644836, 'large_dvorak_cello_ii', 'sel'), (385.21042013168335, 'ped_grieg_op65n06', 'sel'), (465.6456789970398, 'suite_bwv809_prelude', 'sel')]
+sel exit:0
+{'files': 51, 'PICKUP': 51, 'BAR': 2155, 'REQ': 1106, 'REG': 10441, 'EMIT': 1072, 'NOTE': 49520, 'TXT': 44124, 'ANN': 68672, 'ANNCOUNT': 102, 'END': 51, '': 51, 'json': 51}
+ALL EQUAL
+2026-12-26T12:07:47+01:00
+PROOF_DONE

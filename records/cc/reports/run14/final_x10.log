@@ -1,0 +1,33 @@
+0a1bce39acc3703788db298931f9f2d958aed96e
+2026-12-26T16:00:28+01:00
+suite exit:1
+test_batch_analyze_span_product: exit 0 253.6s
+- composing: ran 483 (unique names 483), passed 483, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 13 (unique names 13), passed 0, skipped 0, failed 13, disabled per process summed 3
+- notation: ran 83 (unique names 83), passed 67, skipped 3, failed 13, disabled per process summed 3
+TOTAL 253.6 FAILED: ['pipeline_snapshot_shard0', 'pipeline_snapshot_shard1', 'pipeline_snapshot_shard2', 'pipeline_snapshot_shard3', 'pipeline_snapshot_shard4', 'pipeline_snapshot_shard5', 'pipeline_snapshot_shard6', 'pipeline_snapshot_shard7', 'pipeline_snapshot_shard8', 'pipeline_snapshot_shard9', 'pipeline_snapshot_shard10', 'pipeline_snapshot_shard11', 'pipeline_snapshot_shard12', 'notation_tests']
+== X-10 2026-12-26T16:04:41+01:00
+102 jobs, bad []; wall 357 s, 17.9 cores in use; longest [(278.11704778671265, 'large_dvorak_cello_ii', 'sel'), (303.60118985176086, 'ped_grieg_op65n06', 'sel'), (356.79911375045776, 'suite_bwv809_prelude', 'sel')]
+X-10 sel exit:0
+{'files': 51, 'PICKUP': 51, 'BAR': 2155, 'REQ': 1106, 'REG': 10441, 'EMIT': 1072, 'NOTE': 49520, 'TXT': 44124, 'ANN': 68672, 'ANNCOUNT': 102, 'END': 51, '': 51, 'json': 51}
+ALL EQUAL
+X-10 cmp exit:0
+SELX_DONE
+X-10 joint: rc 0 wall 747.2s; moved 1
+A: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/F/x10/joint
+committed mode: True
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+joint cmp exit:0
+38 jobs, bad []; wall 170 s, 17.2 cores in use; longest [(164.44995045661926, 'snap_bach_bwv806_prelude', 'sel'), (164.70663356781006, 'ped_tchaikovsky_op37a06', 'sel'), (169.53519535064697, 'snap_mozart_k279_1', 'sel')]
+w38 exit:0
+{'files': 38, 'PICKUP': 38, 'BAR': 1252, 'REQ': 836, 'REG': 7005, 'EMIT': 836, 'NOTE': 33220, 'TXT': 29960, 'ANN': 27389, 'ANNCOUNT': 76, 'END': 38, '': 38}
+ALL EQUAL
+w38 cmp exit:0
+2026-12-26T16:25:57+01:00
+X10_DONE
+exit:0
+
+[exited with code 0]

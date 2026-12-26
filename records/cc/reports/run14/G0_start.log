@@ -1,0 +1,22 @@
+2026-12-26T10:28:36+01:00
+build call exit:0
+ninja: no work to do.
+BUILD_EXIT 0 
+2026-12-26T10:28:38+01:00
+hashed 17644 .ours.json files
+listed 75791 files
+suite exit:0
+test_batch_analyze_span_product: exit 0 256.4s
+- composing: ran 1262 (unique names 1262), passed 1262, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 14 (unique names 14), passed 13, skipped 1, failed 0, disabled per process summed 8
+- notation: ran 88 (unique names 88), passed 84, skipped 4, failed 0, disabled per process summed 3
+TOTAL 256.4 FAILED: []
+2026-12-26T10:34:23+01:00
+a8 exit:0
+diff exit:0
+  runs: reference=3100 candidate=3100  (+0 / -0)
+  runs: reference=3100 candidate=3100  (+0 / -0)
+  runs: reference=3100 candidate=3100  (+0 / -0)
+OVERALL: PASS (hard stop = class-(b) duration non-increase + WiR coverage non-shrink, all presets)
+2026-12-26T10:34:41+01:00
+START_DONE

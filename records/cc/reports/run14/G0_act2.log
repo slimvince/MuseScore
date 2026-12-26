@@ -1,0 +1,40 @@
+D exit:0
+M exit:0
+P exit:0
+S exit:0
+Q exit:0
+O exit:0
+ok add
+2026-12-26T10:36:22+01:00
+WORKTREES_DONE
+start joint: rc 0 wall 876.2s; moved 1
+2026-12-26T10:50:58+01:00
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+build C:/w14/D: exit 0, 463 s
+ * OPUS_ASSERTIONS, additional software error checking.
+build C:/w14/M: exit 0, 640 s
+ * OPUS_ASSERTIONS, additional software error checking.
+build C:/w14/Q: exit 0, 643 s
+ * OPUS_ASSERTIONS, additional software error checking.
+build C:/w14/O: exit 0, 640 s
+ * OPUS_ASSERTIONS, additional software error checking.
+2026-12-26T10:51:02+01:00
+ACT2A_DONE
+start joint, default mode: rc 0 wall 849.4s; moved 1
+2026-12-26T11:05:12+01:00
+committed mode: True
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+legacy pass: rc 0 wall 963.9s; moved 1
+2026-12-26T11:21:17+01:00
+102 jobs, bad []; wall 508 s, 18.0 cores in use; longest [(419.83858156204224, 'large_dvorak_cello_ii', 'sel'), (449.8412353992462, 'ped_grieg_op65n06', 'sel'), (508.312819480896, 'suite_bwv809_prelude', 'sel')]
+sel exit:0
+2026-12-26T11:29:46+01:00
+ACT2B_DONE
+925 jobs, bad []; wall 7092 s, 8.0 cores in use; longest [(358.8855333328247, 'iii__beethoven_sym9', 'clicks'), (443.6777937412262, 'ii__mozart__K457-2', 'clicks'), (520.5383913516998, 'ii__beethoven__n12op127_04', 'clicks')]
+clicks exit:0
+2026-12-26T13:27:58+01:00
+ACT2C_DONE

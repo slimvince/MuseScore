@@ -1,0 +1,60 @@
+exit:127
+[190/194] Automatic MOC and UIC for target MuseScoreStudio
+[191/193] Building CXX object src\app\CMakeFiles\MuseScoreStudio.dir\appfactory.cpp.obj
+[192/193] Linking CXX executable MuseScore5.exe
+1a3ad01a5e7ffd8ec54281dd2ddf93fe02de04e0
+2026-12-26T14:41:17+01:00
+suite exit:0
+- composing: ran 483 (unique names 483), passed 483, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 13 (unique names 13), passed 13, skipped 0, failed 0, disabled per process summed 3
+- notation: ran 83 (unique names 83), passed 74, skipped 9, failed 0, disabled per process summed 3
+TOTAL 269.0 FAILED: []
+2026-12-26T14:45:46+01:00
+a8 exit:0
+diff exit:0
+end joint: rc 0 wall 727.8s; moved 1
+2026-12-26T14:57:54+01:00
+end joint, default mode: rc 0 wall 732.4s; moved 1
+2026-12-26T15:10:07+01:00
+A: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/F/end/joint
+committed mode: True
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+joint cmp exit:0
+A: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/F/end/default
+committed mode: True
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+default cmp exit:0
+A: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/G0/a8_start
+B: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/G0/a8_end
+files: 16 vs 16; only A 0; only B 0; differing 0; identical 16
+RESULT: IDENTICAL
+a8 cmp exit:0
+  runs: reference=3100 candidate=3100  (+0 / -0)
+  runs: reference=3100 candidate=3100  (+0 / -0)
+  runs: reference=3100 candidate=3100  (+0 / -0)
+OVERALL: PASS (hard stop = class-(b) duration non-increase + WiR coverage non-shrink, all presets)
+{('annotation', 'key'): 1917, ('top', 'implode'): 11, ('top', 'keyAreas'): 11, ('top', 'tickLocal'): 11}
+GOLDENS OK
+hashed 17644 .ours.json files
+corpus fingerprints equal True
+38 jobs, bad []; wall 165 s, 17.4 cores in use; longest [(161.11163806915283, 'snap_bach_bwv806_prelude', 'sel'), (161.87287783622742, 'ped_tchaikovsky_op37a06', 'sel'), (165.00637483596802, 'snap_mozart_k279_1', 'sel')]
+w38 exit:0
+{'files': 38, 'PICKUP': 38, 'BAR': 1252, 'REQ': 836, 'REG': 7005, 'EMIT': 836, 'NOTE': 33220, 'TXT': 29960, 'ANN': 27389, 'ANNCOUNT': 76, 'END': 38, '': 38}
+ALL EQUAL
+w38 cmp exit:0
+2026-12-26T15:14:26+01:00
+925 jobs, bad []; wall 2723 s, 19.9 cores in use; longest [(319.62593507766724, 'ii__beethoven__n13op130_05', 'clicks'), (442.51951575279236, 'ii__beethoven__n12op127_04', 'clicks'), (503.72320914268494, 'ii__mozart__K457-2', 'clicks')]
+clicks exit:0
+{'files': 925, 'CLICK': 7396, 'END': 925, '': 925}
+ALL EQUAL
+clicks cmp exit:0
+2026-12-26T15:59:51+01:00
+FINAL_DONE
+
+[exited with code 0]

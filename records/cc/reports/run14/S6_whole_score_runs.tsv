@@ -1,0 +1,33 @@
+log	run	size	wall s	cores	log last written
+G0/start.log	the suite		256.4		2026-12-26T10:34
+M/suite.log	the suite		1141.1		2026-12-26T11:25
+act4/M.log	selection or clicks	102 jobs	664	9.9	2026-12-26T11:43
+act4/M.log	the suite		503.5		2026-12-26T11:43
+act4/P.log	selection or clicks	102 jobs	624	9.9	2026-12-26T11:54
+act4/P.log	the suite		442.0		2026-12-26T11:54
+act4/Q.log	selection or clicks	102 jobs	687	9.9	2026-12-26T12:07
+act4/Q.log	the suite		464.5		2026-12-26T12:07
+G0/w38_start.log	selection or clicks	38 jobs	615	4.8	2026-12-26T12:19
+X/s1c.txt	the suite		113.8		2026-12-26T12:44
+X/suite3.txt	the suite		898.2		2026-12-26T12:59
+X/suite5.txt	the suite		417.6		2026-12-26T13:09
+X/suite4.txt	the suite		367.5		2026-12-26T13:16
+X/suite6.txt	the suite		352.3		2026-12-26T13:21
+G0/act2.log	selection or clicks	102 jobs	508	18.0	2026-12-26T13:27
+G0/act2.log	selection or clicks	925 jobs	7092	8.0	2026-12-26T13:27
+X/suite7.txt	the suite		347.0		2026-12-26T13:27
+X/suite9.txt	the suite		524.5		2026-12-26T13:36
+G0/act2_times.md	start joint	705 scores	876.2	8 at most	2026-12-26T16:23
+G0/act2_times.md	start joint, default mode	705 scores	849.4	20 at most	2026-12-26T16:23
+G0/act2_times.md	legacy pass	705 scores	963.9	20 at most	2026-12-26T16:23
+G0/act2_times.md	end joint	705 scores	727.8	19 at most	2026-12-26T16:23
+G0/act2_times.md	end joint, default mode	705 scores	732.4	20 at most	2026-12-26T16:23
+G0/act2_times.md	X-10 joint	705 scores	747.2	20 at most	2026-12-26T16:23
+act5/X-10/main_suite.log	the suite		270.1		2026-12-26T16:33
+close_x10.log	the suite		270.1		2026-12-26T16:34
+final15.log	selection or clicks	38 jobs	165	17.4	2026-12-26T16:34
+final15.log	selection or clicks	925 jobs	2723	19.9	2026-12-26T16:34
+final15.log	the suite		269.0		2026-12-26T16:34
+final_x10.log	selection or clicks	102 jobs	357	17.9	2026-12-26T16:34
+final_x10.log	selection or clicks	38 jobs	170	17.2	2026-12-26T16:34
+final_x10.log	the suite		253.6		2026-12-26T16:34

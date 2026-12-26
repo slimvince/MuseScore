@@ -1,0 +1,168 @@
+# Search proof (brief item 7)
+
+Searched: the committed tree of the last state 1a3ad01a5e7ffd8ec54281dd2ddf93fe02de04e0: src/composing, src/notation, src/notationscene, src/preferences, src/appshell, tools/ (without tools/audit/,
+score folders and files over 3 MB), BUILD_AND_TEST.md, CLAUDE.md. Words: every file, flag, key and name in deleted_names.txt, as a whole word. Script: S/X/names.py.
+Names of one plain lower-case word are not searched (they are ordinary words). Four names of deleted members are still field names of the tool output and are left out: bassIsRoot, bassPitchClass, rootPitchClass, selStartTick.
+
+## src/, BUILD_AND_TEST.md, CLAUDE.md: 16 lines. All are comments or documents, except gapTicks (the key of a JSON file that a disabled measurement writes; unrelated local name)
+BUILD_AND_TEST.md:121 ['analyzeChord'] Tests `analyzeChord()` directly in the composing module. Run after any change to `src/composing/`.
+BUILD_AND_TEST.md:156 ['notationharmonicrhythmbridge', 'notationharmonicrhythmbridge.cpp'] Run after any change to bridge code (`notationharmonicrhythmbridge.cpp`,
+BUILD_AND_TEST.md:158 ['chordanalyzer.cpp'] any change to `chordanalyzer.cpp` that alters chord output.
+BUILD_AND_TEST.md:300 ['supportsContextualInversionBonuses'] Iteration 46 extended `supportsContextualInversionBonuses` and
+BUILD_AND_TEST.md:301 ['qualifiesForCompleteTriadInversionBonus'] `qualifiesForCompleteTriadInversionBonus` to include Augmented and HalfDiminished quality
+BUILD_AND_TEST.md:357 ['maxTotalInversionContextBonus'] Note: The Jazz preset's low maxTotalInversionContextBonus (0.6) suppresses inversions,
+CLAUDE.md:126 ['chordanalyzer.cpp'] | Scoring logic in `chordanalyzer.cpp` | `docs/scoring_model.md` and `docs/rules/scoring_model_rules.md` |
+src/composing/analysis/joint/jointnotationrecord.h:46 ['keyAlternatives'] //         21-value mode, temporalExtensions, hasAnalyzedChord, keyAlternatives, fanout, pedal-identity)
+src/composing/analysis/joint/jointnotationrecord.h:111 ['keyAlternatives'] //      hasAnalyzedChord, keyAlternatives, fanout, pedal-identity): deliberately NOT declared here.
+src/composing/tests/chord_endings_tests.cpp:28 ['chordanalyzer_musicxml_tests', 'chordanalyzer_musicxml_tests.cpp'] // Both checks come from chordanalyzer_musicxml_tests.cpp (fix plan run 14, piece M; loss check of 2026-12-25, section
+src/composing/tests/chordvoicing_tests.cpp:238 ['chord_branch_tests', 'chord_branch_tests.cpp'] // Moved from chord_branch_tests.cpp (fix plan run 14, piece M): tones a chord already has, or cannot have.
+src/composing/tests/data/eb_compound.musicxml:9 ['beatWeight'] weightedPcView beatWeight lambda. divisions=2 -> 1 division = 240 ticks, a
+src/composing/tests/data/eb_dense.musicxml:17 ['excludeLookAhead'] Region [480,1920) with excludeLookAhead on therefore keeps pcs {0,4,7} and
+src/composing/tests/data/nm_dense_start.musicxml:6 ['excludeLookAheadOnDenseStart'] dense-start look-ahead branch: with excludeLookAheadOnDenseStart=true and
+src/composing/tests/joint_producer_tests.cpp:206 ['test_batch_analyze_B5', 'test_batch_analyze_B5.py'] // that key is the segment's. The check stood in tools/test_batch_analyze_B5.py, which read both from batch_analyze's
+src/notation/tests/pipeline_snapshot_tests/pipeline_snapshot_tests.cpp:1871 ['gapTicks'] b["gapTicks"] = gaps;
+
+## tools/, scripts: 84 lines. Fields of old output files, music21 names (pitchClass), local names, or descriptions of finished measurements. No script calls anything deleted.
+tools/a8_rebaseline_measure.py:82 ['analyzeScore'] # the batch/corpus surface (user-ratified 2026-07-26). The legacy analyzeScore pipeline
+tools/analyze_cat1_minor_iter24.py:81 ['chordScore'] our_score = float(our_r.get("chordScore", 0))
+tools/analyze_iter90_regressions.py:101 ['pcWeights'] # Show bass:root pcWeights ratio — useful for guard design
+tools/analyze_iter90_regressions.py:104 ['pcWeights'] print(f"     pcWeights: ourRoot({our_root_name})={root_w:.2f}  bass({bass_pc_name})={bass_w:.2f}  "
+tools/analyze_wrong_root_iter90.py:10 ['pcWeight'] - whether true root is present in our pcWeight
+tools/analyze_wrong_root_iter90.py:204 ['pcWeight'] # ── 4. True-root presence in our pcWeight (key for any bonus gate) ──
+tools/cc_layer3_keymode_baseline.py:391 ['runnerUp'] self.amb_in_top2 = 0      # GT in {our, runnerUp} (but not top1) on ambiguous
+tools/characterise_bir_false.py:382 ['distinctPcs'] print(f"      key  = {c['key_tonic']} (kConf={c['key_conf']:.2f})   noteCount={c['note_count']}  distinctPcs={c['distinct_pcs']}")
+tools/check_iter46_candidates.py:50 ['chordScore'] margin = r.get('chordScore', 0) - a.get('score', 0)
+tools/compare_analyses.py:85 ['chordScore'] cs  = d.get("chordScore")
+tools/compare_analyses.py:131 ['qualityToString'] #   OURS      batch_analyze qualityToString(ChordQuality) — a TOTAL switch over the enum, so the
+tools/compare_analyses.py:397 ['qualityToString'] # vocabulary is the 8 strings qualityToString() can return, none of them Unknown), so the
+tools/compare_when_in_rome.py:105 ['pitchClass'] root_pc = int(root.pitchClass)
+tools/diag_iter28_gate_k.py:23 ['chordScore'] ws = r.get('chordScore', 0)
+tools/diag_iter32_gate_l.py:104 ['chordScore'] ws = r.get('chordScore', 0)
+tools/diag_iter47_gate_m.py:44 ['chordScore'] f'score={r.get("chordScore"):.4f}')
+tools/diag_iter47_gate_m.py:46 ['chordScore'] margin = r.get('chordScore', 0) - a.get('score', 0)
+tools/diag_iter47_gate_m.py:88 ['chordScore'] wScore  = r.get('chordScore', 0.0)
+tools/diag_iter47_gate_m.py:103 ['altBassIsRoot'] 'altBassIsRoot': a.get('bassIsRoot'),
+tools/diag_iter47_gate_q.py:38 ['chordScore'] f'score={r.get("chordScore"):.4f}')
+tools/diag_iter47_gate_q.py:45 ['chordScore'] margin = r.get('chordScore', 0) - a.get('score', 0)
+tools/diag_iter47_gate_q.py:105 ['chordScore'] wScore  = r.get('chordScore', 0.0)
+tools/diag_iter63_genuine6_enumerate.py:105 ['chordScore'] f"score={r.get('chordScore', 0):.4f} "
+tools/diag_iter8_gates_detailed.py:31 ['nextRoot', 'winnerRootPc'] nrm = nextRootPc  == winnerRootPc  (nextRoot matches the promoted inversion root)
+tools/diag_iter8_gates_detailed.py:32 ['winnerRootPc'] rcw = winnerRootPc in recentRootPcs  (inversion root appeared in last 3 regions)
+tools/diag_iter8_gates_detailed.py:53 ['bassPassingToneMinWeightFraction'] BASS_PT    = 0.05   # bassPassingToneMinWeightFraction default
+tools/diag_iter8_gates_detailed.py:156 ['analyzeScore'] # Rolling state — mirrors analyzeScore()
+tools/diag_iter8_gates_detailed.py:171 ['isDiatonicStep'] # sf: isDiatonicStep(prev identity_bass, curr isBass)
+tools/find_enharmonic_errors_temp.py:2 ['winnerRootPc'] """Find genuine BIR=true errors where refRootPc == (winnerRootPc + 9) % 12."""
+tools/gate_n_fp_scan_iter39.py:53 ['chordScore'] winner_scr  = region.get('chordScore', 0.0)
+tools/iter45_cluster_a_diagnostic.py:106 ['chordScore'] f"score={r.get('chordScore'):.4f}")
+tools/iter45_cluster_a_diagnostic.py:111 ['chordScore'] margin = r.get('chordScore', 0) - a.get('score', 0)
+tools/iter45_cluster_a_diagnostic.py:176 ['chordScore'] wScore  = r.get('chordScore', 0.0)
+tools/iter45_cluster_a_diagnostic.py:209 ['altRoot'] f"altRoot={x['altRootPc']} margin={x['margin']:.4f}")
+tools/iter45_cluster_a_diagnostic.py:282 ['chordScore'] f"score={r.get('chordScore'):.4f}")
+tools/iter45_cluster_a_diagnostic.py:284 ['chordScore'] margin = r.get('chordScore', 0) - a.get('score', 0)
+tools/iter45_step4_cluster_b.py:42 ['chordScore'] f"score={r.get('chordScore'):.4f}")
+tools/iter45_step4_cluster_b.py:45 ['chordScore'] margin = r.get('chordScore', 0) - a.get('score', 0)
+tools/iter45_step4_detail.py:53 ['chordScore'] print(f"    score={ours_region.get('chordScore'):.4f}")
+tools/iter45_step4_detail.py:58 ['chordScore'] margin = ours_region.get('chordScore', 0.0) - a.get('score', 0.0)
+tools/iter45_step4_detail.py:122 ['chordScore'] margin = r.get('chordScore', 0.0) - a.get('score', 0.0)
+tools/iter58_diagnostic.py:208 ['chordScore'] w(f'    winner: {r.get("quality")} root={r.get("rootPitchClass")} score={r.get("chordScore"):.4f}')
+tools/iter92_jazz_bir_true_analysis.py:7 ['distinctPcs'] - our chord (root, quality, symbol, bassPc, distinctPcs)
+tools/iter92_jazz_bir_true_analysis.py:10 ['extensionThreshold'] - whether all 3 triad tones of OUR chord are present > extensionThreshold (0.20)
+tools/iter92_jazz_bir_true_analysis.py:35 ['extensionThreshold'] EXT_THRESHOLD = 0.20  # mirror chordanalyzer's extensionThreshold
+tools/iter92_jazz_bir_true_analysis.py:56 ['pcWeights'] above EXT_THRESHOLD in the region's tones aggregated pcWeights."""
+tools/iter92_jazz_bir_true_analysis.py:60 ['pcWeights'] # Aggregate pcWeights from tones list (mirroring analyzer aggregation)
+tools/iter92_jazz_bir_true_analysis.py:151 ['distinctPcs'] # Pattern: w_complete signature -- distinctPcs>=3, root+3+5 present,
+tools/iter92_jazz_bir_true_analysis.py:227 ['distinctPcs'] print(f"  with w_complete signature (distinctPcs>=3, root+3+5 present, our_root!=dcml_root): {w_comp_count}")
+tools/iter94_birtrue_dump.py:72 ['chordScore'] f"{r.get('chordScore',0):.4f}",
+tools/iter94_jazz_regression_analysis.py:13 ['analyzeChord'] to analyzeChord).
+tools/iter94_jazz_regression_analysis.py:46 ['stepIn', 'stepOut'] K_STEP_BONUS_MAX  = 0.20  # both stepIn + stepOut
+tools/iter94_jazz_regression_analysis.py:65 ['candBassPc'] (candBassPc == rootPc).
+tools/iter94_jazz_regression_analysis.py:149 ['chordScore'] winner_score = raw.get("chordScore", 0.0)
+tools/iter94_jazz_regression_analysis.py:155 ['analyzeChord'] # when supplying parent-scope prev/next bass to analyzeChord.
+tools/iter94_jazz_regression_analysis.py:297 ['distinctPcs'] # distinctPcs and triad-complete breakdown for FLIP cases (does
+tools/iter94_jazz_regression_analysis.py:298 ['distinctPcs'] # combining with the distinctPcs==3 + complete-triad gate help?)
+tools/iter94_jazz_regression_analysis.py:301 ['distinctPcs'] print("distinctPcs and triad-complete for FLIP cases:")
+tools/iter94_jazz_regression_analysis.py:346 ['distinctPcs'] print(f"  {v:>4}  distinctPcs={dpcs}  triadComplete={comp}")
+tools/iter95_enumerate_errors.py:10 ['distinctPcs'] - distinctPcs (popcount of pitchClassSet bitmask)
+tools/iter95_enumerate_errors.py:241 ['distinctPcs'] print(f"distinctPcs distribution — n={len(rows)}:")
+tools/iter97_categorize_birfalse.py:86 ['chordScore'] f"score={r.get('chordScore',0):.2f} margin={r.get('chordScoreMargin',0):.2f}  noteCount={r.get('noteCount',0)}\n"
+tools/joint_estimator/fit_run.py:551 ['topK'] f"  tight(seg_cap {pc['tight']['seg_cap']}, topK {pc['tight']['key_top_k']}): "
+tools/joint_estimator/fit_run.py:553 ['topK'] f"  loose(seg_cap {pc['loose']['seg_cap']}, topK {pc['loose']['key_top_k']}): "
+tools/joint_estimator/gen_note_events.py:177 ['pitchClass'] "onset": onset, "dur": dur, "pc": p.pitchClass, "midi": p.midi,
+tools/joint_estimator/gen_note_tables.py:579 ['pitchClass'] opcs = frozenset(p.pitchClass for p in roman.RomanNumeral(raw, m21key.Key(lk)).pitches)
+tools/joint_estimator/probe_run.py:633 ['topK'] f"tight(seg_cap{pl['tight']['seg_cap']},topK{pl['tight']['key_top_k']}): "
+tools/joint_estimator/probe_run.py:635 ['topK'] f"loose(seg_cap{pl['loose']['seg_cap']},topK{pl['loose']['key_top_k']}): "
+tools/music21_batch.py:287 ['pitchClass'] "rootPitchClass": int(root.pitchClass),
+tools/notation_seams/choose_exposure_constants.py:78 ['legacyRegions'] for r in score["legacyRegions"]:
+tools/notation_seams/gen_callpath_facts.py:65 ['useJointNotationRecord'] ("funnel_flag",   "src/notation/internal/notationcomposingbridge.cpp", 730, "prefs->useJointNotationRecord()"),
+tools/notation_seams/gen_callpath_facts.py:135 ['useJointNotationRecord'] "task": "Task 1 — the note-seam call-path confirmation (closed at the code, flag useJointNotationRecord ON = the switched/production arm)",
+tools/notation_seams/gen_editing_cycle.py:11 ['useJointNotationRecord'] Cost PER USER ACTION in the composing/editing loop, on the RECORD arm (useJointNotationRecord ON = the
+tools/notation_seams/gen_editing_cycle.py:156 ['useJointNotationRecord'] "arm": "record (useJointNotationRecord ON = production default since the notation switch)",
+tools/refresh_divergence_20260424/compare.py:9 ['analyzeHarmonicRhythm'] A secondary note on the 'notation' (analyzeHarmonicRhythm) vs 'refreshed' comparison
+tools/refresh_divergence_20260424/compare.py:135 ['analyzeHarmonicRhythm'] # analyzeHarmonicRhythm vs prepareUserFacingHarmonicRegions boundary note
+tools/refresh_divergence_20260424/compare.py:138 ['analyzeHarmonicRhythm'] lines.append(f"[Note] analyzeHarmonicRhythm regions: {len(raw_regs)}  "
+tools/stage5_2_2c_winnerdiff.py:6 ['chordScore'] bassIsRoot, chordScore — IGNORING the per-region 'alternatives' array. Reports,
+tools/stage5_2_2c_winnerdiff.py:18 ['chordScore'] "romanNumeral", "bassPitchClass", "bassIsRoot", "chordScore",
+tools/survey_pc8_flat_authored_bass.py:9 ['chordanalyzer.cpp'] described in chordanalyzer.cpp around the pitchClassNameFromTpc block.)
+tools/tests/test_compare_rn_neapolitan.py:77 ['pitchClass'] self.assertEqual(roman.RomanNumeral("N", key).root().pitchClass,
+tools/tests/test_dcml_root_conventions.py:252 ['pitchClass'] theirs = music21.roman.RomanNumeral(fig, m21_key).root().pitchClass
+tools/tests/test_rntxt_applied_chains.py:62 ['pitchClass'] self.assertEqual(roman.RomanNumeral(label, key).root().pitchClass, root)
+tools/tests/test_rntxt_neapolitan.py:51 ['pitchClass'] self.assertEqual(regs[0].root_pc, roman.RomanNumeral(tok, key).root().pitchClass)
+
+## tools/, recorded data and notes (file: lines, at most 60 counted)
+tools/calibration_maps/snapshot_2026-07-13_pre_oi132_oi144/SNAPSHOT_NOTE.md: 2
+tools/calibration_maps/snapshot_2026-07-13_pre_oi132_oi144/stage5_classP_l3_key_margin_baroque.json: 1
+tools/calibration_maps/snapshot_2026-07-13_pre_oi132_oi144/stage5_classP_l3_key_margin_default.json: 1
+tools/calibration_maps/stage5_classP_l3_key_margin_baroque.json: 1
+tools/calibration_maps/stage5_classP_l3_key_margin_default.json: 1
+tools/check_corelli_raw.json: 33
+tools/coverage/run_branch_coverage.ps1: 1
+tools/fit_ledgers/stage5_2_2c_sweep.jsonl: 7
+tools/fit_ledgers/stage5_2_2d_surface.jsonl: 2
+tools/fit_ledgers/stage5_2_2d_sweep.jsonl: 18
+tools/fit_ledgers/stage5_jointfit_cfgI.jsonl: 60
+tools/fit_ledgers/stage5_jointfit_cfgII.jsonl: 60
+tools/fit_ledgers/stage5_jointfit_cfgIII.jsonl: 60
+tools/fit_ledgers/stage5_surface_cfgI.jsonl: 1
+tools/fit_ledgers/stage5_surface_cfgIII.jsonl: 1
+tools/fit_ledgers/stage5_theta_candidates.jsonl: 2
+tools/iter60_misclassified_recharacterization.txt: 10
+tools/iter63_genuine6_characterization.txt: 2
+tools/joint_estimator/fit_grading_summary.txt: 2
+tools/notation_seams/README.md: 1
+tools/notation_seams/callpath_facts.json: 1
+tools/notation_seams/dualarm_classified_report.json: 1
+tools/notation_seams/editing_cycle.json: 1
+tools/notation_seams/gap_measurement.json: 11
+tools/notation_seams/large_score_profile_counts.json: 27
+tools/notation_seams/partition_completeness.json: 7
+tools/notation_seams/switch_golden_reconciliation.json: 1
+tools/notation_seams/switch_golden_reconciliation_summary.txt: 1
+tools/param_manifest.json: 60
+tools/refresh_divergence_20260424/CORPUS_SWEEP.md: 5
+tools/refresh_divergence_20260424/SUMMARY.txt: 3
+tools/refresh_divergence_20260424/bwv525_prepared.json: 60
+tools/refresh_divergence_20260424/bwv525_raw.json: 60
+tools/refresh_divergence_20260424/bwv525_refreshed.json: 60
+tools/refresh_divergence_20260424/poulenc_prepared.json: 60
+tools/refresh_divergence_20260424/poulenc_raw.json: 60
+tools/refresh_divergence_20260424/poulenc_refreshed.json: 60
+tools/refresh_divergence_20260424/solidtheory_prepared.json: 59
+tools/refresh_divergence_20260424/solidtheory_raw.json: 53
+tools/refresh_divergence_20260424/solidtheory_refreshed.json: 59
+tools/reports/snapshot_2026-07-13_pre_oi159/SNAPSHOT_NOTE.md: 1
+tools/reports/snapshot_2026-07-13_pre_oi160/SNAPSHOT_NOTE.md: 2
+tools/robust_stop/corpus_transposition_offsets.json: 1
+tools/robust_stop/manifest.json: 1
+tools/robust_stop/snapshot_2026-07-13_pre_oi132_oi144/corpus_transposition_offsets.json: 1
+tools/robust_stop/snapshot_2026-07-13_pre_oi168/SNAPSHOT_NOTE.md: 3
+tools/robust_stop/snapshot_2026-07-13_pre_oi168/corpus_transposition_offsets.json: 1
+tools/robust_stop/snapshot_2026-07-26_pre_oi178_adoption/corpus_transposition_offsets.json: 1
+tools/robust_stop/snapshot_2026-07-26_pre_oi178_adoption/manifest.json: 1
+tools/robust_stop/snapshot_2026-12-22_pre_oi390_wir_alignment/corpus_transposition_offsets.json: 1
+tools/robust_stop/snapshot_2026-12-22_pre_oi390_wir_alignment/manifest.json: 1
+tools/robust_stop/snapshot_2026-12-22_pre_run7_label_reading/corpus_transposition_offsets.json: 1
+tools/robust_stop/snapshot_2026-12-22_pre_run7_label_reading/manifest.json: 1
+tools/robust_stop/snapshot_2026-12-24_pre_run11_grader/corpus_transposition_offsets.json: 1
+tools/robust_stop/snapshot_2026-12-24_pre_run11_grader/manifest.json: 1
+tools/term_inventory/term_inventory_summary.json: 37
+tools/tests/fixtures/README.md: 1

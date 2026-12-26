@@ -1,0 +1,65 @@
+tools/analyze_diag20.py
+tools/audit/l3/measure_l3_firerate.py
+tools/c1_gen_devbed.py
+tools/c1_gen_substrate.py
+tools/c1_reliability.py
+tools/calibration_fit.py
+tools/cc_e0_fullspine_measure.py
+tools/cc_eg2_probe.py
+tools/cc_layer3_sweep_grade.py
+tools/cc_layer4_chord_baseline.py
+tools/cc_oi168_probe_report.py
+tools/cc_oi170_measure_artifact.sh
+tools/cc_stepM_l5_measure.py
+tools/check_parity.py
+tools/classify_key_disagreement.py
+tools/compare_l6_oracle.py
+tools/compare_progressions_oracle.py
+tools/conformal_check.py
+tools/decode_chord_corpus.py
+tools/decode_keymode_corpus.py
+tools/diag_iter8_bir_false.py
+tools/l15_split.py
+tools/measure_fanout.py
+tools/measure_joint_probe.py
+tools/notation_seams/classify_dualarm.py
+tools/notation_seams/reconcile_switch_goldens.py
+tools/refresh_divergence_20260424/corpus_sweep.py
+tools/run_diag20_targeted.py
+tools/stage5_15_13_population.py
+tools/stage5_2_2b_dlc_probe.py
+tools/stage5_2_2b_evidence.py
+tools/stage5_2_2b_jointfit.py
+tools/stage5_2_2b_snapshot_preview.py
+tools/stage5_2_2b_surface.py
+tools/stage5_2_2c_byteproof.py
+tools/stage5_2_2c_sweep.py
+tools/stage5_2_2d_surface.py
+tools/stage5_2_2d_sweep.py
+tools/stage5_2_2e_liveness.py
+tools/stage5_fit_driver.py
+tools/survey_1pc_dominant_slices.py
+tools/term_inventory/gen_term_inventory.py
+tools/test_batch_analyze_B5.py
+tools/tests/test_c1_phrase_end_targets.py
+tools/tests/test_calibration_family_reads.py
+tools/tests/test_check_parity_launcher.py
+tools/tests/test_compare_progressions_oracle_matcher.py
+tools/tests/test_legacy_callers_give_the_flag.py
+tools/tests/test_measure_fanout_cap.py
+tools/tests/test_measure_joint_probe_pedal.py
+tools/tests/test_measure_joint_probe_summary.py
+tools/tests/test_reliability_direction.py
+tools/tests/test_stage5_fit_driver_guards.py
+tools/tests/test_theta_fit_admissibility.py
+tools/tests/test_theta_fit_reads.py
+tools/tests/test_theta_fit_squash_note.py
+tools/theta_fit.py
+tools/run_bach_preset.py	LEGACY_ONLY_OPTIONS, the ten old options and --legacy-analysis in main() (arguments, checks, extra_flags), the ARM_LEGACY branch of requested_arm, and their comments (for_X-1.patch)
+tools/run_dlc_baseline.py	--legacy-analysis, --param-override and the two matching parameters of _run_one (for_X-1.patch)
+tools/cc_layer3_keymode_baseline.py	_directional; from the CHARACTERIZATION SCAFFOLD heading down to main(): _CHURCH_MODE_PREFIXES ... characterize_main, _MODE_TONIC_OFFSET ... decompose_main; options --decode-dir, --characterize, --corpus-xml-dir, --decompose (for_X-1.patch)
+tools/test_batch_analyze_default_arm.py	LEGACY_ONLY, refused(), checks 2 and 3 (for_X-1.patch)
+tools/test_batch_analyze_B1.py	check_repeated_measure_number, check_single_measure_number, check_key_candidates_missing_tick and the --legacy-analysis in every run; the staff-eligibility checks are M's to move
+tools/tests/test_run_bach_preset_arm.py	test_legacy_analysis_asks_for_the_old_arm_and_is_passed_through, test_an_old_option_needs_the_flag_and_empties_nothing, the --legacy-analysis case of test_the_other_arm_in_the_output_stops_the_run (for_X-1.patch)
+tools/tests/test_run_bach_preset_report.py	class FullspineNoOverrideNeedsTheDump (for_X-1.patch)
+tools/notation_seams/README.md	the commands of the P6 capture and classifier (for_X-1.patch)

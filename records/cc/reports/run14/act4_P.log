@@ -1,0 +1,34 @@
+2026-12-26T11:43:47+01:00
+build C:/w14/D: exit 0, 2 s
+
+main build exit:0
+2026-12-26T11:43:50+01:00
+suite exit:0
+- composing: ran 1281 (unique names 1281), passed 1281, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 14 (unique names 14), passed 13, skipped 1, failed 0, disabled per process summed 8
+- notation: ran 93 (unique names 93), passed 88, skipped 5, failed 0, disabled per process summed 3
+TOTAL 442.0 FAILED: []
+102 jobs, bad []; wall 624 s, 9.9 cores in use; longest [(323.57160663604736, 'large_dvorak_cello_ii', 'sel'), (357.27459836006165, 'ped_grieg_op65n06', 'sel'), (435.25326561927795, 'suite_bwv809_prelude', 'sel')]
+sel exit:0
+{'files': 51, 'PICKUP': 51, 'BAR': 2155, 'REQ': 1106, 'REG': 10441, 'EMIT': 1072, 'NOTE': 49520, 'TXT': 44124, 'ANN': 68672, 'ANNCOUNT': 102, 'END': 51, '': 51, 'json': 51}
+ALL EQUAL
+2026-12-26T11:54:14+01:00
+PROOF_DONE
+[baroque] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[baroque] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[jazz] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[jazz] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[default] 10 When in Rome stem(s) left out of the graded set (tools/wir_placement_exclusions.json, OI-405): bwv140.7, bwv190.7, bwv244.40, bwv245.40, bwv279, bwv324, bwv348, bwv374, bwv48.3, bwv62.6
+[default] 6 stem(s) placed with their written-out repeat unfolded: bwv110.7 (1 passage), bwv112.5 (1 passage), bwv20.7 (1 passage), bwv227.1 (1 passage), bwv277 (1 passage), bwv366 (1 passage)
+[baroque] validated grid==oracle OK; batch_gate=641 grid_a_cells=1767 grid_a_runs=1700 grid_b_cells=3281
+[jazz] validated grid==oracle OK; batch_gate=641 grid_a_cells=1767 grid_a_runs=1700 grid_b_cells=3281
+[default] validated grid==oracle OK; batch_gate=641 grid_a_cells=1767 grid_a_runs=1700 grid_b_cells=3281
+
+Wrote summary.json + per-preset enumerations to C:\Users\vince\AppData\Local\Temp\claude\s\821969348164\scratchpad\act4\P\a8
+a8 exit:0
+diff exit:0
+A: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/G0/a8_start
+B: C:/Users/vince/AppData/Local/Temp/claude/s/821969348164/scratchpad/act4/P/a8
+files: 16 vs 16; only A 0; only B 0; differing 0; identical 16
+RESULT: IDENTICAL
+cmp exit:0

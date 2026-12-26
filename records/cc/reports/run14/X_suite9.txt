@@ -1,0 +1,35 @@
+pipeline_snapshot_shard3: exit 0 14.8s
+pipeline_snapshot_shard2: exit 0 21.7s
+pipeline_snapshot_shard1: exit 0 23.1s
+pipeline_snapshot_shard0: exit 0 29.0s
+pipeline_snapshot_shard8: exit 0 28.0s
+pipeline_snapshot_shard5: exit 0 69.2s
+pipeline_snapshot_shard4: exit 0 90.9s
+pipeline_snapshot_shard10: exit 0 16.0s
+pipeline_snapshot_shard11: exit 0 18.3s
+pipeline_snapshot_shard13: exit 0 1.0s
+pipeline_snapshot_shard9: exit 0 58.6s
+pipeline_snapshot_shard12: exit 0 22.8s
+pipeline_snapshot_shard7: exit 0 107.5s
+pipeline_snapshot_shard6: exit 0 120.1s
+composing_shard1: exit 0 71.9s
+composing_shard2: exit 0 62.3s
+composing_shard0: exit 0 88.9s
+composing_shard3: exit 0 76.0s
+test_batch_analyze_span_study: exit 0 208.9s
+test_batch_analyze_B2_2: exit 0 135.1s
+test_batch_analyze_reference_writers: exit 0 145.1s
+test_batch_analyze_B3: exit 0 101.1s
+test_batch_analyze_default_arm: exit 0 79.9s
+notation_tests: exit 0 296.0s
+unittest_dcml_parser: exit 0 0.7s
+test_batch_analyze_joint_empty_analysis: exit 0 76.2s
+unittest_tools_tests: exit 0 38.4s
+test_batch_analyze_regressions: exit 0 64.9s
+test_batch_analyze_input_and_notes: exit 0 110.5s
+test_batch_analyze_span_product: exit 0 524.5s
+- composing: ran 483 (unique names 483), passed 483, skipped 0, failed 0, disabled per process summed 2
+- pipeline_snapshot: ran 13 (unique names 13), passed 13, skipped 0, failed 0, disabled per process summed 3
+- notation: ran 83 (unique names 83), passed 74, skipped 9, failed 0, disabled per process summed 3
+TOTAL 524.5 FAILED: []
+done

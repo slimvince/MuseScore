@@ -129,6 +129,7 @@ source carries no equation. The order of work is `ratification_surfaces/cowork_p
 | Editing MuseScore's own code, or a dependency update | `docs/rules/local_patches.md` (checked by `tools/audit/local_patches_check.py`) |
 | Running bash commands | `docs/rules/bash_rules.md` |
 | Writing a specification, design, or decision surface | `cowork_design_doc_template.md` and `docs/rules/conventions.md` |
+| Anything about the old analysis (deleted 2026-12-26, tag `pre-deletion-2026-12-25`) | `records/cowork/fix_plan/deleted_in_run14_2026_12_25.md` |
 | Changing or challenging any rule | its file above, then `CLAUDE_ARCHIVE.md` at its pointer |
 
 Current state and baselines: `STATUS.md`. Never rely on memory of earlier sessions for them.

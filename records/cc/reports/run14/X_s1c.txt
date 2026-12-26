@@ -1,0 +1,2 @@
+test_batch_analyze_span_study: exit 0 113.8s
+TOTAL 113.8 FAILED: []
