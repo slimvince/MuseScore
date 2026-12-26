@@ -24,6 +24,9 @@
 
 #include <memory>
 
+#include <gtest/gtest.h>
+
+#include "global/settings.h"
 #include "modularity/ioc.h"
 
 #include "composing/icomposinganalysisconfiguration.h"
@@ -43,6 +46,42 @@ inline std::shared_ptr<mu::composing::IComposingChordStaffConfiguration> chordSt
 {
     return muse::modularity::globalIoc()->resolve<mu::composing::IComposingChordStaffConfiguration>("composing");
 }
+
+// ── Settings a test does not take from the computer ──────────────────────────
+
+/// Every test starts from the program's own defaults, whatever settings file the computer holds, and what it sets is
+/// taken back at its end: a transaction writes nothing to the file.
+class TestWithDefaultSettings : public ::testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        muse::settings()->beginTransaction(false);
+        const muse::Settings::Items items = muse::settings()->items();
+        for (const auto& [key, item] : items) {
+            if (!item.defaultValue.isNull()) {
+                muse::settings()->setLocalValue(key, item.defaultValue);
+            }
+        }
+    }
+
+    void TearDown() override
+    {
+        muse::settings()->rollbackTransaction(false);
+    }
+};
+
+/// The same, on the old analysis (it goes with the old analysis).
+class TestOnOldAnalysis : public TestWithDefaultSettings
+{
+protected:
+    void SetUp() override
+    {
+        TestWithDefaultSettings::SetUp();
+        ASSERT_TRUE(analysisConfig());
+        analysisConfig()->setUseJointNotationRecord(false);
+    }
+};
 
 // ── Result construction ───────────────────────────────────────────────────────
 

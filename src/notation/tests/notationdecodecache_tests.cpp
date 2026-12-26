@@ -101,7 +101,7 @@ std::vector<int> chordBearingTicks(MasterScore* score)
 
 } // namespace
 
-class Notation_DecodeCacheTests : public ::testing::Test {};
+class Notation_DecodeCacheTests : public TestOnOldAnalysis {};
 
 // ── byte-identity: cached == uncached at every tick across a warm sweep ───────
 // A single warm sweep (no per-tick clear) drives the MRU through eviction on a

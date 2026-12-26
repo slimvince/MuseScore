@@ -599,7 +599,7 @@ int countCadenceMarkersOnTrack(MasterScore* score, track_idx_t track)
 
 } // namespace
 
-class Notation_ImplodeTests : public ::testing::Test
+class Notation_ImplodeTests : public TestOnOldAnalysis
 {
 };
 
