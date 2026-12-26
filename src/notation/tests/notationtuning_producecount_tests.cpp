@@ -231,7 +231,6 @@ public:
         m_minimize        = m_cfg->minimizeTuningDeviation();
         m_annotate        = m_cfg->annotateTuningOffsets();
         m_annotateDrift   = m_cfg->annotateDriftAtBoundaries();
-        m_regional        = m_cfg->useRegionalAccumulation();
 
         m_cfg->setTuningSystemKey("just");
         m_cfg->setTonicAnchoredTuning(true);
@@ -240,7 +239,6 @@ public:
         m_cfg->setMinimizeTuningDeviation(false);
         m_cfg->setAnnotateTuningOffsets(false);
         m_cfg->setAnnotateDriftAtBoundaries(false);
-        m_cfg->setUseRegionalAccumulation(true);
     }
     ~JustTuningConfig()
     {
@@ -254,7 +252,6 @@ public:
         m_cfg->setMinimizeTuningDeviation(m_minimize);
         m_cfg->setAnnotateTuningOffsets(m_annotate);
         m_cfg->setAnnotateDriftAtBoundaries(m_annotateDrift);
-        m_cfg->setUseRegionalAccumulation(m_regional);
     }
     bool ok() const { return m_cfg != nullptr; }
 
@@ -267,7 +264,6 @@ private:
     bool m_minimize = false;
     bool m_annotate = false;
     bool m_annotateDrift = false;
-    bool m_regional = true;
 };
 
 // Every note that starts a tie chain (a forward tie, no backward tie) and carries no anchor expression.

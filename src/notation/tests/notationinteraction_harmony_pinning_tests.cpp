@@ -98,7 +98,6 @@ void configureAnalysis()
 {
     auto cfg = analysisConfig();
     ASSERT_TRUE(cfg) << "IComposingAnalysisConfiguration not registered";
-    cfg->setUseRegionalAccumulation(true);
 }
 
 // Replicates the note-collection step of addAnalyzedHarmonyToSelection.

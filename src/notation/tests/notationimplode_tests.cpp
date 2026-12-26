@@ -58,7 +58,6 @@ void configureChordStaffPopulate()
 {
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
 
     auto chordStaff = chordStaffConfig();
     ASSERT_TRUE(chordStaff);
@@ -73,7 +72,6 @@ void configureChordStaffConfidenceExposureTest()
 {
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
 
     auto chordStaff = chordStaffConfig();
     ASSERT_TRUE(chordStaff);
@@ -565,7 +563,6 @@ TEST_F(Notation_ImplodeTests, CorelliOp01n08dMeasureThreeOpeningNoteGetsRegional
 {
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
     analysis->setAnalyzeForChordSymbols(true);
     analysis->setAnalyzeForChordFunction(true);
     analysis->setShowChordSymbolsInStatusBar(true);
@@ -594,7 +591,6 @@ TEST_F(Notation_ImplodeTests, CorelliOp01n08dOpeningNoteContextMatchesPopulateIn
 {
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
     analysis->setAnalyzeForChordSymbols(true);
     analysis->setAnalyzeForChordFunction(true);
     analysis->setShowChordSymbolsInStatusBar(true);
@@ -661,7 +657,6 @@ TEST_F(Notation_ImplodeTests, CorelliOp01n08dOpeningBarsStatusContextMatchPopula
 {
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
     analysis->setAnalyzeForChordSymbols(true);
     analysis->setAnalyzeForChordFunction(true);
     analysis->setShowChordSymbolsInStatusBar(true);
@@ -808,7 +803,6 @@ TEST_F(Notation_ImplodeTests, CorelliOp01n08dOpeningAndSparseLateBeatsDoNotSmear
 {
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
     analysis->setAnalyzeForChordSymbols(true);
     analysis->setAnalyzeForChordFunction(true);
     analysis->setShowChordSymbolsInStatusBar(true);
@@ -1097,7 +1091,6 @@ TEST_F(Notation_ImplodeTests, HarmonicAnnotationKeepsRomanAtAmbiguousChordNoteCo
     // — Bbsus/G vs F/G, top-two score margin ~0.14).
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
     analysis->setAnalyzeForChordSymbols(true);
     analysis->setAnalyzeForChordFunction(true);
     analysis->setShowChordSymbolsInStatusBar(true);
@@ -1151,7 +1144,6 @@ TEST_F(Notation_ImplodeTests, CorelliOp01n08dUserReportedChordTrackAudit)
 {
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
 
     auto chordStaff = chordStaffConfig();
     ASSERT_TRUE(chordStaff);
@@ -1278,7 +1270,6 @@ TEST_F(Notation_ComposingBridgeTests, AddHarmonicAnnotationsToSelectionWritesAnd
     // written to staff 0 (track 0).
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
 
     MasterScore* score = ScoreRW::readScore(u"implode_sustained_support_each_beat.mscx");
     ASSERT_TRUE(score);
@@ -1362,7 +1353,6 @@ TEST_F(Notation_ComposingBridgeTests, WrittenChordSymbolsDoNotInfluenceAnalysis)
     // must produce identical Roman numeral positions.
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
 
     MasterScore* score = ScoreRW::readScore(u"implode_sustained_support_each_beat.mscx");
     ASSERT_TRUE(score);
@@ -1414,7 +1404,6 @@ TEST_F(Notation_ImplodeTests, PopulateChordTrackCadenceMarkersGatedByPreference)
     // preference gate on the caller side suppresses all cadence emission.
     auto analysis = analysisConfig();
     ASSERT_TRUE(analysis);
-    analysis->setUseRegionalAccumulation(true);
 
     auto chordStaff = chordStaffConfig();
     ASSERT_TRUE(chordStaff);

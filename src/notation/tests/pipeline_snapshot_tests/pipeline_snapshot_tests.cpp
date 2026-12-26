@@ -766,14 +766,6 @@ TEST_P(PipelineSnapshotTests, MatchesGoldenSnapshot)
 {
     const CorpusEntry entry = GetParam();
 
-    // Ensure regional accumulation is on — this is the default in production
-    // but some test suites flip it off; set explicitly for determinism.
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (analysisCfg) {
-        analysisCfg->setUseRegionalAccumulation(true);
-    }
-
     const QString scorePath = corpusPath(entry);
     ASSERT_TRUE(QFileInfo::exists(scorePath))
         << "Corpus score missing on disk: " << scorePath.toStdString()
@@ -851,7 +843,6 @@ TEST(SectionRecordAdapterAnnotation, EmitsRecordDerivedStrings)
     auto cfg = muse::modularity::globalIoc()->resolve<
         mu::composing::IComposingAnalysisConfiguration>("composing");
     ASSERT_TRUE(cfg) << "IComposingAnalysisConfiguration not registered";
-    cfg->setUseRegionalAccumulation(true);          // production default
 
     int checkedScores = 0;
     int checkedRomans = 0;
@@ -996,7 +987,6 @@ TEST(ImplodeRecord, EmitsRecordDerivedChordTrack)
         mu::composing::IComposingChordStaffConfiguration>("composing");
     ASSERT_TRUE(chordStaffCfg) << "IComposingChordStaffConfiguration not registered";
 
-    cfg->setUseRegionalAccumulation(true);
     chordStaffCfg->setChordStaffWriteChordSymbols(true);
     chordStaffCfg->setChordStaffFunctionNotation("roman");
     chordStaffCfg->setChordStaffWriteKeyAnnotations(false);
@@ -1190,7 +1180,6 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
     auto analysisCfg = muse::modularity::globalIoc()->resolve<
         mu::composing::IComposingAnalysisConfiguration>("composing");
     ASSERT_TRUE(analysisCfg) << "IComposingAnalysisConfiguration not registered";
-    analysisCfg->setUseRegionalAccumulation(true);
 
     // one per-query latency vector -> its per-run aggregate
     auto statsOf = [](std::vector<double> v) {
@@ -1902,12 +1891,6 @@ static QJsonObject profileToJson(const ScoreProfile& p)
 // exposure. Load or adapter failure is a FINDING (recorded), never silently dropped.
 TEST(LargeScoreCounts, DISABLED_Sweep)
 {
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (analysisCfg) {
-        analysisCfg->setUseRegionalAccumulation(true);
-    }
-
     constexpr int kCountRuns = 3;
     QJsonArray perfArr, largeArr;
 
@@ -1982,12 +1965,6 @@ TEST(LargeScoreCounts, DISABLED_Sweep)
 TEST(LargeScoreDecodeProfile, DISABLED_Sweep)
 {
     using namespace mu::composing::analysis::joint;
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (analysisCfg) {
-        analysisCfg->setUseRegionalAccumulation(true);
-    }
-
     long capEvents = 0;
     if (const char* env = std::getenv("LARGE_PROFILE_MAX_EVENTS")) {
         capEvents = std::atol(env);

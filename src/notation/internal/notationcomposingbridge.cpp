@@ -667,9 +667,8 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
         // Per-region key (accurate for status bar and chord symbol spelling).
         const int perRegionFifths = region.keyModeResult.keySignatureFifths;
 
-        // annotationResult: the region's committed reading. Its isPedalPoint is false (the pedal block
-        // below never fires; OI-194).
-        mu::composing::analysis::ChordAnalysisResult annotationResult = region.chordResult;
+        // annotationResult: the region's committed reading.
+        const mu::composing::analysis::ChordAnalysisResult& annotationResult = region.chordResult;
 
         std::string romanText;
         // The Roman numeral is the record's PUBLISHED derived fact (jointRender form — §3.2 / §5.6
@@ -726,36 +725,6 @@ void emitHarmonicAnnotations(mu::engraving::Score* score,
                 h->setHarmonyType(HarmonyType::NASHVILLE);
                 h->setHarmony(muse::String::fromStdString(nashvilleText));
                 score->undoAddElement(h);
-            }
-        }
-
-        // ── Pedal bass annotation ─────────────────────────────────────────────
-        // When the chord analyzer identified a structural pedal point, write a
-        // StaffText "X ped." (e.g. "G ped.", "Eb ped.") on the first write staff,
-        // in the Roman numeral layer (alongside cadence markers and pivot labels).
-        // Only written when Roman numeral mode is active.
-        // This NEVER fires — analyzeSectionFromRecord sets isPedalPoint = false (the
-        // pedal fact SUSPENDS; it re-expresses from the voice-independent
-        // ornament-class successor, OI-194, when that increment delivers).
-        if (options.writeRomanNumerals
-                && !options.writeStaves.empty()
-                && annotationResult.identity.isPedalPoint
-                && annotationResult.identity.pedalBassPc >= 0) {
-            // Build a bare root-name result for the pedal bass PC.
-            mu::composing::analysis::ChordAnalysisResult pedalRoot = annotationResult;
-            pedalRoot.identity.rootPc  = annotationResult.identity.pedalBassPc;
-            pedalRoot.identity.bassPc  = annotationResult.identity.pedalBassPc;
-            pedalRoot.identity.quality = ChordQuality::Major;
-            pedalRoot.identity.extensions = 0;
-            const std::string baseName = formatChordResultForStatusBar(score, pedalRoot, perRegionFifths).symbol;
-            if (!baseName.empty()) {
-                const std::string pedalText = baseName + " ped.";
-                const track_idx_t pedTrack = options.writeStaves.front() * VOICES;
-                StaffText* pt = Factory::createStaffText(seg);
-                pt->setTrack(pedTrack);
-                pt->setParent(seg);
-                pt->setPlainText(muse::String::fromStdString(pedalText));
-                score->undoAddElement(pt);
             }
         }
     }

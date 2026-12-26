@@ -61,7 +61,6 @@ void configureTuning(mu::composing::intonation::TuningMode mode,
     config->setMinimizeTuningDeviation(false);
     config->setAnnotateTuningOffsets(false);
     config->setAnnotateDriftAtBoundaries(false);
-    config->setUseRegionalAccumulation(true);
 }
 
 Chord* chordAt(MasterScore* score, const Fraction& tick, track_idx_t track = kTopTrack)

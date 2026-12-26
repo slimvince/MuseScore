@@ -49,8 +49,6 @@ target_sources(composing_analysis PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/key/keymodeanalyzer.cpp
     ${CMAKE_CURRENT_LIST_DIR}/key/keymodeanalyzer.h
     ${CMAKE_CURRENT_LIST_DIR}/key/keymodeformatting.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/key/modepriorpresets.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/key/modepriorpresets.h
 
     # section/ — the section read from the notation record.
     # sectioncadencedetection — the interim cadence and pivot-chord detectors, called by the notation bridges.

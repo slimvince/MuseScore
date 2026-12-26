@@ -36,7 +36,6 @@ BaseSection {
     property bool showNashvilleNumbersInStatusBar
     property bool analyzeForChordSymbols
     property bool analyzeForChordFunction
-    property bool inferKeyMode
 
     signal showKeyModeInStatusBarChangeRequested(bool value)
     signal showChordSymbolsInStatusBarChangeRequested(bool value)
@@ -90,7 +89,6 @@ BaseSection {
             width: root.columnWidth
             text: qsTrc("preferences", "Key/mode")
             checked: root.showKeyModeInStatusBar
-            enabled: root.inferKeyMode
             navigation.name: "ShowKeyModeInStatusBarCheckBox"
             navigation.panel: root.navigation
             onClicked: {

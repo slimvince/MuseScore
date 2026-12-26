@@ -24,21 +24,9 @@ powershell.exe -Command "Start-Process 'C:\s\MS\setup_and_build.bat' -Wait -NoNe
 /c/s/MS/ninja_build_rel/batch_analyze.exe "<score>" "<out.ours.json>" --preset Baroque
 ```
 
-**`batch_analyze` runs the joint analysis, the one MuseScore uses, unless told otherwise (since fix plan run
-12, 2026-12-25; until then it ran the old one unless `--joint-inference` was given).**
-
-- `--joint-inference <dir>` is still accepted and changes nothing in the output.
-- **`--legacy-analysis` runs the old analysis** (`analyzeScore`: ChordAnalyzer and KeyModeAnalyzer), until it is
-  deleted. The two flags together are an error.
-- **An option only the old analysis reads is refused without `--legacy-analysis`**: most of the `--dump-*` and
-  `--decode-*` views, `--section-level`, `--param-override`, the `--chord-*`, `--seq-*` and `--key-*` values. The list is
-  `isLegacyOnlyOption` in `tools/batch_analyze.cpp`; the message names the option.
-- Not affected, because they run neither or are the joint analysis's own: `--validate-slices`, `--dump-vl`,
-  `--span-study`, the five joint parity drivers, `--help`.
-
-A measurement whose number is meant to describe what this system does takes no flag. Which analysis wrote an
-`.ours.json` stands in its `analysisPath` (`joint`, or `batch` for the old one). `run_bach_preset.py` works the same way
-and passes both flags on; `run_dlc_baseline.py` takes `--legacy-analysis` and records the analysis per corpus.
+**`batch_analyze` runs the joint analysis, the one MuseScore uses** (since fix plan run 12, 2026-12-25; run 14 deleted
+the old analysis with its flags). `--joint-inference <dir>` is still accepted and changes nothing in the output. An
+`.ours.json` names its analysis in `analysisPath`: `joint`; files written by the old analysis say `batch`.
 
 **Invoke ninja directly (without cmd.exe):**
 ```
@@ -209,14 +197,12 @@ Run after any change to `tools/batch_analyze.cpp`.
 **★ THIS IS THE RETIRED BATCH STOP, AND ITS FIGURES ARE THE OLD ANALYSIS'S (stated 2026-08-03; the commands
 corrected 2026-12-25, fix plan run 13).** The governing hard stop is the robust unit in gate block (A)
 (`docs/rules/gate_and_preset_policy.md`), not this. `characterise_bir_false.py` is kept as a per-region diagnostic, and
-its `52/24/52` case-identity sets are figures of the old analysis, so reproducing them needs a corpus made with
-`--legacy-analysis`.
+its `52/24/52` case-identity sets are figures of the old analysis. That analysis was deleted in fix plan run 14, so they
+can be reproduced only from the tag `pre-deletion-2026-12-25`.
 
-**★ KEEP SUCH A CORPUS OUT OF `tools/corpus/<preset>`.** `run_bach_preset.py` **clean-slates** its `--output-dir` before
-regenerating, and `tools/corpus/<preset>` is what `tools/a8_rebaseline_measure.py` reads for the block-(A) hard stop
-(default corpus root `tools/corpus`). Since run 12 a regeneration without a flag writes the joint analysis there, as it
-should; only one with `--legacy-analysis` into that folder would replace the joint corpus with the old analysis's output
-(`OPEN_ITEMS.md` OI-307, OI-312). The commands below therefore write to a folder of their own.
+**`run_bach_preset.py` clean-slates its `--output-dir`** before regenerating, and `tools/corpus/<preset>` is what
+`tools/a8_rebaseline_measure.py` reads for the block-(A) hard stop (default corpus root `tools/corpus`). A corpus made by
+the old analysis is kept elsewhere (`OPEN_ITEMS.md` OI-307, OI-312).
 
 **★ THE MANIFEST NOW CATCHES IT (corrected 2026-08-03; this block previously said it did not).**
 `corpus_manifest.json` is at **schema 2** and carries `inference_arm` — `joint`, `legacy`,
@@ -239,7 +225,7 @@ python tools/audit/corpus_arm_stamp.py --check    # the guard: the gate corpora 
 ```
 
 **Gate block (C) (`docs/rules/gate_and_preset_policy.md`, "(C) RETROSPECTIVE") still carries the older form of these
-commands**: no `--legacy-analysis`, and `tools/corpus/<preset>` as the folder. Since run 12 that form regenerates the
+commands**, with `tools/corpus/<preset>` as the folder. Since run 12 that form regenerates the
 joint corpus, and its measuring line is then refused, because `characterise_bir_false.py` demands the old analysis by
 default. The block is ratified and is not changed here; it is rewritten with the gate.
 
@@ -247,17 +233,7 @@ default. The block is ratified and is not changed here; it is rewritten with the
 `--expect-arm` to `validate_corpus_dir`, with the choices `joint`, `legacy` and `any` and the
 default `legacy`, the arm of its case-identity sets. Run on the production corpus (the joint arm, as
 `tools/corpus/<preset>` holds it) it is **refused** (exit 2) unless `--expect-arm joint` (or `any`) is given, as in the
-block after the next one; figures measured that way are joint-arm figures, not comparable with the case-identity sets.
-
-```
-# Baroque (the old analysis, in a folder of its own, manifest-stamped)
-cd C:\s\MS && python tools/run_bach_preset.py --preset Baroque --legacy-analysis --output-dir C:/tmp/legacy_corpus/baroque
-cd C:\s\MS && python tools/characterise_bir_false.py --corpus-dir C:/tmp/legacy_corpus/baroque --expect-arm legacy
-
-# Jazz (independent dir — no shared state, run in any order)
-cd C:\s\MS && python tools/run_bach_preset.py --preset Jazz --legacy-analysis --output-dir C:/tmp/legacy_corpus/jazz
-cd C:\s\MS && python tools/characterise_bir_false.py --corpus-dir C:/tmp/legacy_corpus/jazz --expect-arm legacy
-```
+next block; figures measured that way are joint-arm figures, not comparable with the case-identity sets.
 
 **Regenerating the PRODUCTION corpus — the arm gate block (A) is baselined on — takes no flag:**
 
@@ -441,20 +417,6 @@ cd C:\s\MS\ninja_build_rel
 ```
 cd C:\s\MS\ninja_build_rel
 ./batch_analyze.exe --help
-```
-
-**`--section-level` (Stage 2.2-ii diagnostic flag, default OFF) — a view of the OLD analysis, so it needs
-`--legacy-analysis`** (refused without it). It shows the old analysis's region stream at measure-aligned
-granularity, which is what it was built to show. Runs the
-user-facing section pipeline (`analyzeSection`: measure layout, gap-tone
-insertion, key/mode stabilization, sparse-quality refinement) on top of the batch
-region stream, giving the measure-aligned (per-beat) view instead of the coarse
-cross-barline regions. It only affects `--dump-regions batch` and does **not**
-change the committed BIR gate (which stays at batch granularity). Flag-off output
-is byte-identical to HEAD. Background and A/B in `records/cc/reports/cc_stage2_2_ab_dossier.md`.
-
-```
-./batch_analyze.exe "<score>" --legacy-analysis --section-level > /tmp/sec.json; echo "exit:$?"
 ```
 
 ### Python Score Tools

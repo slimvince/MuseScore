@@ -29,11 +29,6 @@
 
 namespace mu::composing::analysis {
 
-// ── Settings default ─────────────────────────────────────────────────────────
-
-/// The default of the settings key onsetBoundaryThreshold (ComposingConfiguration::init()).
-inline constexpr double kDefaultOnsetBoundaryThreshold = 0.25;
-
 // ── Chord quality ────────────────────────────────────────────────────────────
 
 enum class ChordQuality {

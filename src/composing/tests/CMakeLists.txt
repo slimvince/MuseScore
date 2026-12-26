@@ -59,7 +59,6 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/joint_spelling_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_tables_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/keymode_branch_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/modepriorpresets_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/nashville_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/note_model_concert_pitch_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/note_model_tests.cpp

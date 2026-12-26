@@ -120,7 +120,6 @@ public:
         if (!m_cfg) {
             return;
         }
-        m_regional       = m_cfg->useRegionalAccumulation();
         m_analyzeSymbols = m_cfg->analyzeForChordSymbols();
         m_analyzeFunc    = m_cfg->analyzeForChordFunction();
         m_showKey        = m_cfg->showKeyModeInStatusBar();
@@ -132,7 +131,6 @@ public:
         m_minimize       = m_cfg->minimizeTuningDeviation();
         m_annotate       = m_cfg->annotateTuningOffsets();
 
-        m_cfg->setUseRegionalAccumulation(true);
         m_cfg->setTonicAnchoredTuning(true);
         m_cfg->setMinimizeTuningDeviation(false);
         m_cfg->setAnnotateTuningOffsets(false);
@@ -145,7 +143,6 @@ public:
         if (!m_cfg) {
             return;
         }
-        m_cfg->setUseRegionalAccumulation(m_regional);
         m_cfg->setAnalyzeForChordSymbols(m_analyzeSymbols);
         m_cfg->setAnalyzeForChordFunction(m_analyzeFunc);
         m_cfg->setShowKeyModeInStatusBar(m_showKey);
@@ -173,7 +170,6 @@ public:
 
 private:
     std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> m_cfg { analysisConfig() };
-    bool m_regional = true;
     bool m_analyzeSymbols = true;
     bool m_analyzeFunc = true;
     bool m_showKey = true;

@@ -84,15 +84,9 @@ const std::vector<String> kFixtures = {
     u"implode_half_measure_harmony_changes.mscx",
 };
 
-// RAII: regional accumulation ON; the tests read the configuration through it.
+// The tests read the configuration through it.
 struct RecordConfig {
     std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> cfg{ analysisConfig() };
-    RecordConfig()
-    {
-        if (cfg) {
-            cfg->setUseRegionalAccumulation(true);
-        }
-    }
 };
 
 // Every ChordRest note in the score, in (staffIdx, tick) order (first note per position).

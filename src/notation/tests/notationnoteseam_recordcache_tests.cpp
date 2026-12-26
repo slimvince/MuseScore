@@ -73,14 +73,11 @@ namespace {
 // A fixture that decodes to a non-empty record (the one notationnoteseam_record_tests.cpp uses).
 const String kFixture = u"harmony_pinning_i_iv_v_i.mscx";
 
-// RAII: regional accumulation ON, and the record cache flushed on entry and on exit.
+// RAII: the record cache flushed on entry and on exit.
 struct FlushedRecordCache {
     std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> cfg{ analysisConfig() };
     FlushedRecordCache()
     {
-        if (cfg) {
-            cfg->setUseRegionalAccumulation(true);
-        }
         mu::notation::clearHarmonicDecodeCacheForTesting();
     }
 

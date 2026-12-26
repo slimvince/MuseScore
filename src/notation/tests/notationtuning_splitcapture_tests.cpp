@@ -127,7 +127,6 @@ public:
         m_minimize        = m_cfg->minimizeTuningDeviation();
         m_annotate        = m_cfg->annotateTuningOffsets();
         m_annotateDrift   = m_cfg->annotateDriftAtBoundaries();
-        m_regional        = m_cfg->useRegionalAccumulation();
 
         m_cfg->setTuningSystemKey("just");
         m_cfg->setTonicAnchoredTuning(true);
@@ -136,7 +135,6 @@ public:
         m_cfg->setMinimizeTuningDeviation(false);
         m_cfg->setAnnotateTuningOffsets(false);
         m_cfg->setAnnotateDriftAtBoundaries(false);
-        m_cfg->setUseRegionalAccumulation(true);
     }
     ~CaptureTuningConfig()
     {
@@ -150,7 +148,6 @@ public:
         m_cfg->setMinimizeTuningDeviation(m_minimize);
         m_cfg->setAnnotateTuningOffsets(m_annotate);
         m_cfg->setAnnotateDriftAtBoundaries(m_annotateDrift);
-        m_cfg->setUseRegionalAccumulation(m_regional);
     }
     bool ok() const { return m_cfg != nullptr; }
 
@@ -163,7 +160,6 @@ private:
     bool m_minimize = false;
     bool m_annotate = false;
     bool m_annotateDrift = false;
-    bool m_regional = true;
 };
 
 // The region [middle of measure kRegionStartMeasure, end of measure kRegionEndMeasure), clamped to the score.

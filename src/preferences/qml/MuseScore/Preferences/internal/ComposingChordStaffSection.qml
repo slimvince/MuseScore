@@ -37,7 +37,6 @@ BaseSection {
 
     property bool analyzeForChordSymbols
     property bool analyzeForChordFunction
-    property bool inferKeyMode
 
     signal chordStaffWriteChordSymbolsChangeRequested(bool value)
     signal chordStaffFunctionNotationChangeRequested(string value)
@@ -132,7 +131,6 @@ BaseSection {
             width: root.columnWidth
             text: qsTrc("preferences", "Write key/mode annotations")
             checked: root.chordStaffWriteKeyAnnotations
-            enabled: root.inferKeyMode
             navigation.name: "ChordStaffWriteKeyAnnotationsCheckBox"
             navigation.panel: root.navigation
             onClicked: {
