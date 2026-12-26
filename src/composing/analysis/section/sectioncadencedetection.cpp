@@ -21,14 +21,8 @@
  */
 
 // ── Section-level cadence and pivot detection ────────────────────────────────
-//
-// detectCadences() / detectPivotChords() / hasAssertiveKeyConfidence().
-// Lifted verbatim out of section/sectionanalyzer.cpp (byte-identical pure code
-// movement) — these three functions are independent of analyzeSection and are
-// driven directly by the notation bridge.  Declarations stay in the unchanged
-// sectionanalyzer.h.
 
-#include "composing/analysis/section/sectionanalyzer.h"
+#include "composing/analysis/section/sectioncadencedetection.h"
 
 #include <algorithm>
 #include <limits>
@@ -37,6 +31,7 @@
 
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/region/sparsechordrefinement.h"
 
@@ -45,16 +40,6 @@ namespace cra = mu::composing::analysis::region;
 namespace mu::composing::analysis {
 
 // ── Cadence and pivot detection ───────────────────────────────────────────────
-
-bool hasAssertiveKeyConfidence(
-    const mu::composing::analysis::KeyModeAnalysisResult& kmr)
-{
-    // Gates on the emission sigmoid (normalizedConfidence) as an INTERNAL 0.8 threshold
-    // — the sigmoid's declared production role (confidence contract §3 / D-L3a: it is a
-    // gate input, not the Layer-3 boundary confidence, which is the sequence margin).
-    // Input + constant left UNCHANGED by the D-L3a close-out (declaration only).
-    return kmr.normalizedConfidence >= kAnnotateKeyConfidenceThreshold;
-}
 
 std::vector<CadenceMarker> detectCadences(
     const std::vector<mu::composing::analysis::AnalyzedRegion>& regions,
@@ -76,16 +61,11 @@ std::vector<CadenceMarker> detectCadences(
     // Examine consecutive pairs (i, i+1) where i is inside the selection.
     //
     // Assertive-exposure gate: read the STORED per-region AnalyzedRegion::
-    // hasAssertiveExposure — set ONCE, per arm, by the section layer (legacy:
-    // hasAssertiveKeyConfidence(keyModeResult) = normalizedConfidence >= 0.8;
-    // record: the §3.3 key-axis gap >= the P1 assertive constant g0.8, from
-    // tools/notation_seams/exposure_constants.json). ONE thresholding site per
-    // gate (#6 — the confidence-axis analogue of the OI-173 one-definition
-    // lesson): the detector never re-thresholds the confidence field, which on
-    // the record path carries a nats gap, not a [0,1] confidence. Byte-identical
-    // on the legacy arm — every region reaching a detector comes (directly or via
-    // whole-region copies) from analyzeSection, so hasAssertiveExposure ==
-    // hasAssertiveKeyConfidence(keyModeResult) holds by construction.
+    // hasAssertiveExposure — set ONCE by the section layer (the §3.3 key-axis gap >= the P1
+    // assertive constant g0.8, from tools/notation_seams/exposure_constants.json). ONE
+    // thresholding site per gate (#6 — the confidence-axis analogue of the OI-173
+    // one-definition lesson): the detector never re-thresholds the confidence field, which
+    // carries a nats gap, not a [0,1] confidence.
     for (size_t i = 0; i + 1 < total && i < n; ++i) {
         if (!regions[i].hasAssertiveExposure
             || !regions[i + 1].hasAssertiveExposure) {
@@ -184,7 +164,7 @@ std::vector<PivotLabel> detectPivotChords(
 
     for (size_t i = 0; i < total; ++i) {
         const auto& km = regions[i].keyModeResult;
-        if (!regions[i].hasAssertiveExposure) {   // stored per-arm gate (see detectCadences)
+        if (!regions[i].hasAssertiveExposure) {   // stored gate (see detectCadences)
             continue;
         }
         if (prevFifths == std::numeric_limits<int>::min()) {
@@ -212,7 +192,7 @@ std::vector<PivotLabel> detectPivotChords(
                                           total);
         for (size_t k = tr.boundaryIdx + 1; k < searchEnd; ++k) {
             const auto& km = regions[k].keyModeResult;
-            if (regions[k].hasAssertiveExposure   // stored per-arm gate (see detectCadences)
+            if (regions[k].hasAssertiveExposure   // stored gate (see detectCadences)
                 && km.keySignatureFifths == tr.newFifths
                 && km.mode == tr.newMode) {
                 confirmed = true;

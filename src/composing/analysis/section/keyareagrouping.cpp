@@ -35,10 +35,8 @@ void groupKeyAreas(std::vector<mu::composing::analysis::AnalyzedRegion>& regions
     //   (a) the region's (keyFifths, mode) differs from the enclosing area, AND
     //   (b) the region is assertively exposed.
     // (b) reads the STORED per-region hasAssertiveExposure boolean rather than re-thresholding the
-    // confidence field — ONE thresholding site per gate (#6). On the legacy arm this is byte-identical
-    // (hasAssertiveExposure == normalizedConfidence >= 0.8); on the record arm the boolean is
-    // gap >= the P1 assertive constant, and the confidence field carries a nats gap that must NOT be
-    // compared to 0.8.
+    // confidence field — ONE thresholding site per gate (#6). The boolean is gap >= the P1 assertive
+    // constant; the confidence field carries a nats gap, not a [0,1] confidence.
     //
     // Regions that disagree with the enclosing area but are not assertively exposed are silently
     // grouped into the enclosing area (keyAreaId unchanged). Their own keyModeResult is preserved

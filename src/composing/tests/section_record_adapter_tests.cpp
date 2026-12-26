@@ -20,7 +20,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Seams part 2, partition P2b — the record-path variant of analyzeSection. Coverage for
+// Seams part 2, partition P2b. Coverage for
 // analyzeSectionFromRecord: it derives the shared AnalyzedSection from a joint::NotationRecord (built
 // via produceNotationRecord on a real .mscx) faithfully to the record's published fields, applies the
 // C1 two-mode key axis + the raw §3.3 gap in normalizedConfidence + the P1 gap-based assertive gate,
@@ -42,7 +42,8 @@
 #include "composing/analysis/joint/jointnotationproducer.h"
 #include "composing/analysis/joint/jointnotationrecord.h"
 #include "composing/analysis/joint/jointrender.h"
-#include "composing/analysis/chord/chordanalyzer.h"   // ChordSymbolFormatter (the reused presentation formatter)
+#include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 #include "composing/analyzed_section.h"
 
 #include "test_helpers.h"   // makeRomanResult (the legacy-equivalent ChordAnalysisResult builder)

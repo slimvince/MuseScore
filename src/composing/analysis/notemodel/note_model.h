@@ -32,12 +32,10 @@
 //
 // It is deliberately NARROW. It does NOT weight, aggregate to pitch classes,
 // pick a bass, slice, or make any key/chord decision. Those are downstream
-// layers that derive VIEWS over this model (see engravingbridge/weightedPcView
-// and soundingAt). Every later layer annotates or derives over the note model;
+// layers that derive VIEWS over this model. Every later layer annotates or derives over the note model;
 // none replaces it.
 //
-// The two correctness duties that distinguish this from the old tie-blind,
-// capped collectors:
+// Two correctness duties:
 //   * TIE RESOLUTION — a tied group is ONE note, onset of the first → release of
 //     the last (via the DOM's firstTiedNote/lastTiedNote/playTicksFraction).
 //     Exactly one onset per group (kills the old repetition-boost inflation and
@@ -336,13 +334,8 @@ private:
 // can only be the start of a tied chain, since a written note ends inside its own
 // measure; it is reached from its continuation inside the walk, by the tie. extend()
 // walks its new loaded span afresh and rebuilds the static index (an incremental one
-// is not built): the result is that of a fresh build over the enlarged span. The
-// region analyzer and batch_analyze's legacy path use the whole-score build(sc) only;
-// extend() is the L1 capability the layers above are written against. It is dormant in
-// SUBSTANCE, not unused: callers exist but are gated off on the production path
-// (regionanalyzer.cpp:702 behind ReachBackOptions::enabled=false;
-// textureclassifier.cpp:183/187), so extend() fires 0 times on production — the
-// Phase 3 reach-back that turns them on is deferred.
+// is not built): the result is that of a fresh build over the enlarged span. Its one
+// caller is textureclassifier.cpp, which no production path reaches.
 class NoteModel
 {
 public:

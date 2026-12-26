@@ -21,27 +21,12 @@
  */
 #pragma once
 
-#include <cmath>
-#include <optional>
-#include <vector>
+#include <array>
+#include <cstddef>
 
 #include "../types/analysistypes.h"
 
 namespace mu::composing::analysis {
-
-/// Normalized-confidence sigmoid: map a score gap through
-/// 1/(1+exp(-steepness*(gap-midpoint))) to [0,1]. Single-owned (FQ-5/S10) so the
-/// per-region winner confidence (keymodeanalyzer.cpp) and the Layer-3 emission
-/// confidence (keymodesequence.cpp) share one expression rather than two copies.
-inline double normalizedConfidenceSigmoid(double gap, double steepness, double midpoint) {
-    return 1.0 / (1.0 + std::exp(-steepness * (gap - midpoint)));
-}
-
-// KeySigMode now lives in the leaf types header analysis/types/analysistypes.h
-// (included above) — a pure relocation, name and namespace unchanged. Including the
-// leaf (instead of ../chord/analysisutils.h, which is where ParameterBoundsMap used
-// to come from) also kills the L3 → chord/ header back-edge. See
-// cowork_types_header_design.md.
 
 /// Total number of KeySigMode values.
 inline constexpr size_t KEY_MODE_COUNT = 21;
@@ -108,77 +93,10 @@ struct KeyModeAnalysisResult {
     KeySigMode mode = KeySigMode::Ionian;      ///< Detected mode
     int tonicPc = 0;                     ///< Pitch class of the mode's tonic (0=C, 2=D, etc.)
     double score = 0.0;                  ///< Raw confidence score; higher is better
-    double normalizedConfidence = 0.0;   ///< [0,1] EMISSION SIGMOID (see §5.7). Role (confidence contract §3 / D-L3a): an INTERNAL gate input (the 0.8 KeyArea/cadence annotate gate) + diagnostic export — NOT the Layer-3 boundary confidence, which is the sequence margin (SliceKeyMode.confidence → HarmonicRegion.keyConfidence).
+    double normalizedConfidence = 0.0;   ///< the key axis's content-score gap in nats, NOT a [0,1] value (sectionrecordadapter.h)
 
     /// Convenience: true when mode has a major third (Ionian, Lydian, Mixolydian).
     bool isMajor() const { return keyModeIsMajor(mode); }
-};
-
-/// Diagnostic-only per-candidate score breakdown (Stage-4 emission instrument).
-///
-/// Filled by analyzeKeyMode ONLY when a non-null dump pointer is supplied. Every
-/// production call passes nullptr and is byte-identical (the gateCtxOut/snapshotOut
-/// precedent — the dump only serializes scores already computed; the selected
-/// winner is unchanged). One entry per (tonicPc, modeIndex) candidate (252 total).
-///
-/// The six orthogonal scoring terms (ARCHITECTURE §4.2) plus the declared-mode
-/// penalty and the post-hoc pairwise disambiguation delta. By construction:
-///   finalScore == scaleMembership + triadEvidence + characteristicPitch
-///                 + trueLeadingTone + keySignatureProximity + modePrior
-///                 - declaredPenalty + disambiguationDelta
-struct KeyCandidateScore {
-    int tonicPc = 0;
-    std::size_t modeIndex = 0;
-    double scaleMembership       = 0.0;  ///< scoreScaleMembership
-    double triadEvidence         = 0.0;  ///< scoreTriadEvidence (triad + complete-triad/missing-tonic + extra-scale)
-    double characteristicPitch   = 0.0;  ///< scoreCharacteristicPitch
-    double trueLeadingTone       = 0.0;  ///< scoreTrueLeadingTone
-    double keySignatureProximity = 0.0;  ///< scoreKeySignatureProximity
-    double modePrior             = 0.0;  ///< scoreModePrior
-    double declaredPenalty       = 0.0;  ///< prefs.declaredModePenalty when mode incompatible with declared, else 0 (SUBTRACTED)
-    double disambiguationDelta   = 0.0;  ///< post-hoc pairwise mutation applied to this candidate (signed)
-    double finalScore            = 0.0;  ///< eval.score after all adjustments (the ranking score)
-    double tonalCenterScore      = 0.0;  ///< family-selection tonal-centre comparison score
-    double tonicWeight           = 0.0;
-    double thirdWeight           = 0.0;
-    double fifthWeight           = 0.0;
-    double leadingToneWeight     = 0.0;
-    bool   hasCompleteTriad      = false;
-};
-
-// KeyModeAnalyzerPreferences (+ kDefaultKeyModeAnalyzerPreferences) now lives in the
-// leaf types header analysis/types/analysistypes.h (included above) — a pure
-// relocation, name and namespace unchanged. See cowork_types_header_design.md.
-
-class KeyModeAnalyzer
-{
-public:
-    /// Pitch context passed from the score/notation layer into the abstract analysis.
-    /// Un-nested to the leaf types header (analysis/types/analysistypes.h) as
-    /// analysis::PitchContext — a pure relocation (same body, same namespace-qualified
-    /// home). This member alias keeps every existing `KeyModeAnalyzer::PitchContext`
-    /// call site resolving to the identical type, unchanged. See cowork_types_header_design.md.
-    using PitchContext = analysis::PitchContext;
-
-    /// Analyse key/mode from a window of pitch contexts and the local key signature.
-    /// keySignatureFifths is the fixed-accidental context at the selection point (-7..+7).
-    ///
-    /// Returns up to 3 candidates sorted by score descending.  An empty result means
-    /// insufficient pitch data to form a reliable estimate.
-    /// @param declaredMode  If set, modes outside this mode's class receive
-    ///                      a penalty (prefs.declaredModePenalty).  Pass
-    ///                      std::nullopt (the default) to use pure pitch
-    ///                      analysis with no constraint.
-    /// @param dumpOut  Diagnostic-only. When non-null, cleared and filled with one
-    ///                 KeyCandidateScore per (tonicPc, modeIndex) candidate (the
-    ///                 emission instrument). Pass nullptr (the default) on every
-    ///                 production path — output is byte-identical either way.
-    static std::vector<KeyModeAnalysisResult> analyzeKeyMode(
-        const std::vector<PitchContext>& pitches,
-        int keySignatureFifths,
-        const KeyModeAnalyzerPreferences& prefs = kDefaultKeyModeAnalyzerPreferences,
-        std::optional<KeySigMode> declaredMode = std::nullopt,
-        std::vector<KeyCandidateScore>* dumpOut = nullptr);
 };
 
 /// Scale degrees (semitone offsets from tonic) for every mode defined
@@ -187,27 +105,6 @@ public:
 /// expresses the canonical diatonic mapping used for Roman-numeral
 /// degree lookup.
 const std::array<int, 7>& keyModeScaleIntervals(KeySigMode mode);
-
-/// Maps a modal tonic pitch class to the equivalent Ionian tonic that shares
-/// the same key signature.  Defined in keymodeanalyzer.cpp; exposed here so the
-/// intonation module can convert a KeyModeAnalysisResult back to an Ionian tonic
-/// without depending on the full analyzeKeyMode implementation.
-int ionianTonicPcForMode(int tonicPc, size_t modeIndex);
-
-/// Maps a binary (tonicPc, isMajor) key to its notated key-signature fifths value
-/// (-7..+7), choosing the enharmonic spelling nearest @p referenceFifths (the
-/// notated signature).  Major → Ionian circle position; minor → relative-major
-/// fifths.  Used by the J-key-iii joint-key override, whose decision is only
-/// (tonicPc, isMajor); passing the notated signature as the reference pins a home
-/// (signature-pair) key back to the notated fifths automatically.
-int keySignatureFifthsForKey(int tonicPc, bool isMajor, int referenceFifths);
-
-/// Resolve a full (tonicPc, mode) — any of the 21 modes — to its notated
-/// key-signature fifths (-7..+7), choosing the enharmonic spelling nearest
-/// @p referenceFifths (the notated signature).  A pure additive accessor over the
-/// internal resolveToFifths; used by the Layer-3 key/mode sequence decoder to
-/// label each lattice state's key signature.  No production scoring path calls it.
-int keyModeSignatureFifths(int tonicPc, KeySigMode mode, int referenceFifths);
 
 /// Human-readable tonic name for a (key-signature, mode) pair.
 /// E.g. keyModeTonicName(0, KeySigMode::Ionian) → "C",

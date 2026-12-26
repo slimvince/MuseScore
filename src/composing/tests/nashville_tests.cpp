@@ -48,6 +48,7 @@
 #include <string>
 
 #include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 
 #include "test_helpers.h"
 

@@ -35,7 +35,8 @@
 #include "engraving/dom/rest.h"
 
 #include "notation/internal/notationcomposingbridge.h"  // analyzeNoteHarmonicContext (mu::notation)
-#include "composing/analysis/chord/chordanalyzer.h"           // ChordSymbolFormatter, ChordAnalysisResult
+#include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 #include "composing/intonation/tuning_system.h"         // TuningRegistry, TuningSystem
 
 #include <set>
@@ -64,11 +65,9 @@ void NotationContextMenuModel::appendAnalysisItemsForContext(MenuItemList& items
         return;
     }
 
-    // chordResults is sorted by analyzeChord's internal score descending;
-    // chordResults[0] is the analyzer's top-ranked candidate.  Trust the
-    // analyzer's ranking — do not re-sort by a derivative metric.
-    // (Phase 3c-impl deleted the legacy prepend pattern that this code's
-    // earlier sort was compensating for; see docs/divergence_d_recon.md.)
+    // chordResults is sorted by the analysis's score descending;
+    // chordResults[0] is its top-ranked reading.  Trust that
+    // ranking — do not re-sort by a derivative metric.
     int maxAlternatives = m_composingConfig()->analysisAlternatives();
 
     struct TuneAsEntry {

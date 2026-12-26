@@ -25,8 +25,7 @@
 //
 // Architectural Layer 1.5 (the notation-derived views): the SINGLE place that
 // reads, from the notated surface alone, where a musical phrase ends. It lives
-// beside the other Layer-1.5 views (soundingAt / weightedPcView /
-// pitchContextOverSpan), so every consumer of the per-region "ends a phrase"
+// beside the other Layer-1.5 views, so every consumer of the per-region "ends a phrase"
 // signal reads one owned primitive — never a per-site copy (the unification
 // rule). Notation-only: key-, chord-, and function-agnostic by construction (the
 // function layer's cadence detection CONSUMES phrase boundaries, so a boundary
@@ -59,15 +58,7 @@
 // cadence detection and is still competitive, so this primitive is load-bearing
 // for OUR cadence mechanism, not an accuracy requirement — build it right and stop.)
 //
-// CONSUMER STATUS (build §1 enumeration): every "ends a phrase" consumer is
-// dormant or gated-off on the production path today — the joint-key re-key pass
-// (regionanalyzer applyJointKeyWiring, gated on jointKeyWiringEnabled(), default
-// OFF) and the batch_analyze --dump-cadence-anchor/--dump-modulation/
-// --dump-joint-key diagnostics. So the graded definition is byte-identical on
-// production; the strength becomes load-bearing only when the function layer
-// (Layer 5) engages. (Step A retired the two hand-synced fermata scans into this
-// owner byte-identically; Step B — this revision — replaces the fermata-only
-// definition with the graded model without moving the consumer signature.)
+// CONSUMER STATUS: none; its tests exercise it.
 
 #include <set>
 #include <vector>

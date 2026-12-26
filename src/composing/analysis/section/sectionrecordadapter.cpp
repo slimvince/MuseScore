@@ -20,7 +20,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// ── The record-path variant of analyzeSection ────────────────────────────────
+// ── The section read from the notation record ─────────────────────────────────
 //
 // analyzeSectionFromRecord: NotationRecord -> AnalyzedSection. See sectionrecordadapter.h for the
 // contract, the isolation rules, and the provenance. LIVE on the production notation path since the
@@ -178,9 +178,8 @@ std::optional<double> keyAxisGap(const joint::SegmentSlice* slice)
 
 // The alternatives: the §3.3 chord-axis slice (every scoreable vocabulary class re-scored under the
 // committed key), each resolved to identity+function under the committed key, ranked by content score
-// descending, with the committed reading dropped (it is the region's chordResult). The content-score
-// ordering differing from the legacy template-score ordering is an EXPECTED inference-driven
-// difference (dispatch Gap-1) — classified in P6, never re-ordered toward the legacy ranking.
+// descending, with the committed reading dropped (it is the region's chordResult). The order
+// is the content score's.
 std::vector<ChordAnalysisResult> recordAlternatives(const joint::RecordSegment& seg,
                                                     const joint::SegmentSlice* slice,
                                                     int referenceFifths, joint::ChordCache& cache)
@@ -297,8 +296,7 @@ AnalyzedRegion regionFromRecordSegment(const joint::RecordSegment& seg, const jo
 
     // The key-exposure BUCKET (the implode coalescing + tentative gate; set once per arm, #6): from
     // the SAME gap — 2 (assertive) iff hasAssertiveExposure, 1 (tentative) iff gap >= the tentative
-    // constant, else 0. A null gap -> 0 (no exposure). NEVER compares the nats gap to the legacy
-    // 0.5/0.8 literals (amendment 1).
+    // constant, else 0. A null gap -> 0 (no exposure).
     r.keyExposureBucket = gap.has_value()
         ? (*gap >= kAssertiveKeyExposureGap ? 2 : (*gap >= kTentativeKeyExposureGap ? 1 : 0))
         : 0;
@@ -342,8 +340,7 @@ std::vector<ChordAnalysisTone> recordTones(const joint::NotationRecord& rec, int
         ++s.attacks[std::max(n.onset, startTick)];
         s.attackedAtStart = s.attackedAtStart || n.onset == startTick;
     }
-    for (const ebr::PedalTail& t : ebr::pedalTails(rec.sounding.notes, rec.sounding.pedals, startTick, endTick,
-                                                   kDefaultChordAnalyzerPreferences)) {
+    for (const ebr::PedalTail& t : ebr::pedalTails(rec.sounding.notes, rec.sounding.pedals, startTick, endTick)) {
         byPc[static_cast<size_t>(normalizePc(t.pitch))].add(t.pitch, t.tpc, t.duration, t.weight);
     }
 
@@ -393,9 +390,7 @@ AnalyzedSection analyzeSectionFromRecord(const mu::engraving::Score* sc,
     joint::ChordCache cache;
     const int referenceFifths = rec.sigFifths.value_or(0);   // the notated signature (spelling reference)
 
-    // A's decode is CONTIGUOUS by construction — the legacy gap-fill / trim / measure-layout /
-    // key-stabilization machinery repairs the Pass-0 stream's holes and the record has none, so it is
-    // NOT ported. One record segment overlapping [from, to) -> one AnalyzedRegion, 1:1. Segments are
+    // A's decode is CONTIGUOUS by construction. One record segment overlapping [from, to) -> one AnalyzedRegion, 1:1. Segments are
     // included by span OVERLAP (the same rule as the §1 span view) and are NOT clipped — the committed
     // segmentation is preserved verbatim (clipping would fragment A's decode).
     const int fromTick = from.ticks();

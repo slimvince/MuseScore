@@ -49,7 +49,8 @@
 #include "modularity/ioc.h"
 
 #include "composing/icomposinganalysisconfiguration.h"
-#include "composing/analysis/chord/chordanalyzer.h"                 // ChordAnalysisResult / ChordSymbolFormatter / KeySigMode
+#include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 #include "composing/analysis/section/sectionrecordadapter.h"        // chordResultFromRecordSegment (the ONE converter)
 #include "composing/analysis/joint/jointboundedspan.h"              // produceBoundedNotationRecord (Pin 3)
 #include "composing/analysis/joint/jointnotationproducer.h"         // produceNotationRecord / noteView

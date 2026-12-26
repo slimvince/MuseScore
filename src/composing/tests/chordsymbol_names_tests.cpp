@@ -35,6 +35,7 @@
 #include <vector>
 
 #include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 
 using namespace mu::composing::analysis;
 

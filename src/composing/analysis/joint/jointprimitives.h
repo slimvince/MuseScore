@@ -44,7 +44,7 @@
 //                     _family_key_of, _PC_TO_FIFTHS, the pooling sigils.
 // These are pure functions of their arguments; every value is established byte-for-byte against
 // the pinned Python by the primitive unit tests. Reuses the sanctioned dependency-free pitch
-// primitive normalizePc (chord/analysisutils.h); no legacy L2/L3/L4/L5 analysis is touched.
+// primitive normalizePc (chord/analysisutils.h).
 //
 // Spec: cowork_joint_estimator_factorization.md §3; probe_decoder.py / gen_note_tables.py /
 // gen_label_tables.py.
@@ -135,9 +135,6 @@ PcMask keyCollectionMask(int tonic, bool isMajor);
 
 // ── notated key-signature fifths + tonal spelling (notation output-surface contract §3.2) ──────
 // (tonic, mode) -> the notated key-signature fifths, enharmonic spelling nearest `referenceFifths`.
-// A MODULE-LOCAL reimplementation that duplicates keymodeanalyzer::keySignatureFifthsForKey (the
-// legacy key analyzer) — it cannot be reused without including keymodeanalyzer.h and breaking the
-// joint module's L1-only isolation (#7/OI-180); the two unify when the legacy key analyzer retires.
 int keySignatureFifths(int tonicPc, bool isMajor, int referenceFifths);
 
 // The chord ROOT's line-of-fifths tonal spelling (C=0, +1 = a perfect fifth up — == note_events'

@@ -22,17 +22,15 @@
 
 // ── Shared bridge helpers ────────────────────────────────────────────────────
 //
-// The notation-side functions the bridges share: scoreNoteSpelling, and thin pass-throughs to the composing
-// module (diatonicDegreeForRootPc, collectRegionTones).
+// The notation-side functions the bridges share: scoreNoteSpelling, and a thin pass-through to the composing
+// module (diatonicDegreeForRootPc).
 
 #include "notationcomposingbridgehelpers.h"
 
 #include "engraving/dom/masterscore.h"
 
-#include "composing/analysis/engravingbridge/regiontonecollector.h"
 #include "composing/analysis/region/sparsechordrefinement.h"
 
-namespace ebr = mu::composing::analysis::engravingbridge;
 namespace cra = mu::composing::analysis::region;
 
 namespace mu::notation::internal {
@@ -58,18 +56,6 @@ mu::composing::analysis::ChordSymbolFormatter::NoteSpelling scoreNoteSpelling(
 int diatonicDegreeForRootPc(int rootPc, int keyFifths, mu::composing::analysis::KeySigMode keyMode)
 {
     return cra::diatonicDegreeForRootPc(rootPc, keyFifths, keyMode);
-}
-
-std::vector<mu::composing::analysis::ChordAnalysisTone>
-collectRegionTones(const mu::engraving::Score* sc,
-                   int startTickInt,
-                   int endTickInt,
-                   const std::set<size_t>& excludeStaves,
-                   int parentStartTickInt,
-                   bool excludeLookAheadOnDenseStart)
-{
-    return ebr::collectRegionTones(sc, startTickInt, endTickInt, excludeStaves,
-                                   parentStartTickInt, excludeLookAheadOnDenseStart);
 }
 
 } // namespace mu::notation::internal

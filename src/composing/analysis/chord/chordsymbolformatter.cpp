@@ -20,8 +20,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include "chordanalyzer.h"
+#include "chordsymbolformatter.h"
 #include "analysisutils.h"
+#include "../key/keymodeanalyzer.h"
 
 #include <algorithm>
 #include <array>

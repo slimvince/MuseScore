@@ -158,7 +158,7 @@ int barStartTick(const mu::engraving::Score* score, int bar);
 /// `excludeStaves` (OI-204 input-scoping) — staff indices whose notated notes NEVER enter the L1 fact
 /// surface the decode reads. This is INPUT selection at the producer/adapter (the layer that owns its
 /// input surface, #7), NOT a consumer-side post-filter and NOT an inference change. The notation seams
-/// pass their chord-track staves here (the same set the legacy `analyzeHarmonicRhythm` seam excludes),
+/// pass their chord-track staves here (OI-204),
 /// so re-analysis never consumes the imploded chord track's OWN notes (the self-feedback hazard). The
 /// EMPTY set (the default; the batch/corpus path) skips nothing -> byte-identical extraction.
 AdapterFacts buildAdapterFacts(const mu::engraving::Score* score, const std::string& stem,

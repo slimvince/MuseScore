@@ -91,8 +91,8 @@ std::uint64_t notationRecordSpanProduceCount();
 ///     (start >= end) is a FAILURE.
 ///
 /// `excludeStaves` (OI-204) is forwarded to buildAdapterFacts as INPUT-SCOPING: the named staves'
-/// notes never enter the decode's fact surface. Each notation seam passes the SAME chord-track exclude
-/// set its legacy arm passes (arm-for-arm input parity), so a populated chord track's own notes are
+/// notes never enter the decode's fact surface. Each notation seam passes its chord-track exclude
+/// set, so a populated chord track's own notes are
 /// never re-analyzed. The EMPTY set (the default; the batch/corpus path) skips nothing -> byte-identical.
 NotationRecordResult produceNotationRecord(const mu::engraving::Score* score, const std::string& stem,
                                            const AnalysisSpan& span, const std::set<size_t>& excludeStaves = {});

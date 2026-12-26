@@ -31,24 +31,13 @@ set(MODULE_TEST_SRC
     ${PROJECT_SOURCE_DIR}/src/engraving/tests/mocks/engravingconfigurationmock.h
 
     ${CMAKE_CURRENT_LIST_DIR}/test_helpers.h
-    ${CMAKE_CURRENT_LIST_DIR}/comparison_utils.h
     ${CMAKE_CURRENT_LIST_DIR}/passageguard.h
-    ${CMAKE_CURRENT_LIST_DIR}/analyzechord_robustness_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/cadencekeyanchor_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/chord_branch_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chord_endings_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordanalyzer_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/chordanalyzer_musicxml_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordsymbol_names_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordsymbolformatter_branch_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordvoicing_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/comparison_utils_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/decode_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/decode_keymode_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/diagnose_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/engravingbridge_branch_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/functionlayer_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/gater_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/harmonicvocabulary_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/inference_presentation_boundary_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_adapter_tests.cpp
@@ -69,26 +58,17 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/joint_span_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_spelling_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_tables_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/jointkeydecision_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/keymodeanalyzer_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/keymode_branch_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/l3_coverage_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/localmodulationdetector_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/modepriorpresets_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/nashville_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/note_model_concert_pitch_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/note_model_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notated_marks_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/note_notated_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/paramoverride_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/phraseboundaryview_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/postscoringgates_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/reachback_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/record_tones_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/regionanalysis_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/section_record_adapter_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/slicer_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/synthetic_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/tuning_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/voiceleading_tests.cpp
 )

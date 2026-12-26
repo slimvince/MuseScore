@@ -36,8 +36,8 @@
 //                     / jointprimitives / jointweights / jointembeddedartifacts / labelclass), and the
 //                     render / record / producer units (jointrender / jointnotationrecord /
 //                     jointnotationproducer) plus their headers. It must NOT include the presentation
-//                     chord-symbol/Nashville formatter — declared in chordanalyzer.h (the
-//                     ChordSymbolFormatter namespace), defined in chordsymbolformatter.cpp. (The module
+//                     chord-symbol/Nashville formatter (chordsymbolformatter.h/.cpp), nor
+//                     chordanalyzer.h, whose result type the formatter takes. (The module
 //                     MAY include the sanctioned shared pitch leaf analysisutils.h — that is a pitch
 //                     primitive, NOT presentation.)
 //   PRESENTATION side = the chord-symbol/Nashville formatter chordsymbolformatter.cpp. It must NOT
@@ -93,8 +93,8 @@ std::vector<std::string> collectIncludes(const std::filesystem::path& file)
     return collectIncludesFromContent(content);
 }
 
-// The presentation chord-symbol/Nashville formatter: its declaring header (chordanalyzer.h, which
-// carries the ChordSymbolFormatter namespace) or its unit (chordsymbolformatter). The sanctioned
+// The presentation chord-symbol/Nashville formatter (chordsymbolformatter), or the header of the result
+// type it takes (chordanalyzer.h). The sanctioned
 // shared pitch leaf analysisutils.h is deliberately NOT matched (a pitch primitive, not presentation).
 bool referencesPresentationFormatter(const std::string& inc)
 {

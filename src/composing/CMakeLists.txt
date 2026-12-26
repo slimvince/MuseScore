@@ -36,10 +36,7 @@ target_sources(composing PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/icomposingchordstaffconfiguration.h
     ${CMAKE_CURRENT_LIST_DIR}/icomposingconfiguration.h
 
-    # Phase 2 — shared unified-pipeline output types.  See
-    # docs/unified_analysis_pipeline.md.  Stage 2.1 (Phase 4c) retired the
-    # bridge-side analyzeSection() delegate; the entry point now lives in
-    # composing/analysis/section/sectionanalyzer.{h,cpp}.
+    # The shared section types.  See docs/unified_analysis_pipeline.md.
     ${CMAKE_CURRENT_LIST_DIR}/analyzed_section.h
 )
 
@@ -48,8 +45,8 @@ target_include_directories(composing_analysis INTERFACE
     ${CMAKE_CURRENT_BINARY_DIR}/..
 )
 
-# Iter 67: harmonicsegmenter.cpp uses engraving Score/Segment/Chord/Note types,
-# so composing_analysis now depends on engraving for compilation and linkage.
+# The note model and the section adapter read engraving's Score/Segment/Chord/Note types,
+# so composing_analysis depends on engraving for compilation and linkage.
 target_link_libraries(composing_analysis PUBLIC engraving)
 
 target_link_libraries(composing PRIVATE

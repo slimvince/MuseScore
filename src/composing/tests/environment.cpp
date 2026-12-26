@@ -23,13 +23,10 @@
 #include "testing/environment.h"
 
 // ── Score-loading support (Stage 1c) ─────────────────────────────────────────
-// The segmentation / harmonicsegmenter / keyresolver unit tests
-// (regionanalysis_tests.cpp) drive code that consumes a real
-// mu::engraving::Score, so the composing test binary must initialise the
-// engraving + draw modules and register an EngravingConfiguration mock exactly
-// the way engraving_tests does. This is a faithful copy of
-// src/engraving/tests/environment.cpp; the pure-tone tests (chordanalyzer,
-// gates, function layer, keymode) are unaffected by the extra module init.
+// Tests drive code that consumes a real mu::engraving::Score, so the composing
+// test binary must initialise the engraving + draw modules and register an
+// EngravingConfiguration mock exactly the way engraving_tests does. This is a
+// faithful copy of src/engraving/tests/environment.cpp.
 #include "draw/drawmodule.h"
 #include "engraving/engravingmodule.h"
 

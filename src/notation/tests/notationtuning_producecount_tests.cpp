@@ -49,6 +49,7 @@
 
 #include "global/types/translatablestring.h"
 
+#include "composing/analysis/chord/analysisutils.h"           // ionianTonicPcFromFifths
 #include "composing/analysis/joint/jointnotationproducer.h"   // notationRecordProduceCount
 #include "composing/intonation/tuning_system.h"
 #include "composing/intonation/tuning_utils.h"

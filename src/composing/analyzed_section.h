@@ -22,29 +22,19 @@
 
 #pragma once
 
-// ── Shared analysis output for the unified pipeline (Phase 2) ────────────────
+// ── Shared analysis output ───────────────────────────────────────────────────
 //
-// These are the structured types produced by the future `analyzeSection()`
-// entry point and consumed by the three regional emitters (implode,
-// annotation, tick-regional).  Introduced in Phase 2 with no call sites yet;
-// Phase 3a/3b/3c wire each emitter over.
+// The structured types analyzeSectionFromRecord() (analysis/section/sectionrecordadapter.h)
+// produces and the notation consumers (chord track, annotation, status bar, tuning) read.
 //
 // Design contract (docs/unified_analysis_pipeline.md):
-//   • Tick values are stored as raw integers — same convention as
-//     `HarmonicRegion` — so this header stays free of the engraving Fraction
-//     include and composing_analysis keeps its independence from engraving.
+//   • Tick values are stored as raw integers — so this header stays free of the
+//     engraving Fraction include.
 //   • No emitter-specific fields.  If a value is only read by the implode
 //     chord-track writer (voicing choice), the annotation writer (text
 //     format), or the status-bar formatter, it belongs on the emitter-side
 //     options struct, not here.
-//   • `ChordTemporalExtensions` is the Phase 3c snapshot-output struct
-//     mirroring the analyzer-input `ChordTemporalContext` fields used per
-//     region.  Emitters and tick-regional consumers read this struct
-//     directly; the analyzer continues to read `ChordTemporalContext` as
-//     input.  See the "ChordTemporalContext audit (Phase 2)" section of
-//     docs/unified_analysis_pipeline.md for the audit lineage.
 
-#include <cstddef>
 #include <vector>
 
 #include "analysis/chord/chordanalyzer.h"
@@ -53,25 +43,7 @@
 
 namespace mu::composing::analysis {
 
-/// Project the ranked `alternatives` carry onto a per-consumer view: append the
-/// first `cap` alternatives (score-descending order) of `carry` onto `out`.
-/// FQ-6 makes the two consumers' caps EXPLICIT projections over the ONE carry
-/// rather than two independent truncations: batch serialization passes cap=3,
-/// the bridge/display view passes cap=carry.size() (uncapped). Current values are
-/// preserved verbatim; the cap-#2 value lift stays deferred to Stage 3 (L5 engage).
-inline void appendCappedAlternatives(std::vector<ChordAnalysisResult>& out,
-                                     const std::vector<ChordAnalysisResult>& carry,
-                                     std::size_t cap)
-{
-    for (std::size_t i = 0; i < carry.size() && i < cap; ++i) {
-        out.push_back(carry[i]);
-    }
-}
-
-/// One harmonic region in the analysed score — the Phase 2 type that will
-/// replace `HarmonicRegion` as the shared analysis-result payload across all
-/// three regional paths.  Phase 2 keeps `HarmonicRegion` in place;
-/// `analyzeSection()` produces `AnalyzedRegion` by one-to-one translation.
+/// One harmonic region in the analysed score: one segment of the notation record.
 struct AnalyzedRegion {
     /// First tick of this region (raw tick integer; convert with
     /// Fraction::fromTicks()).
@@ -80,22 +52,15 @@ struct AnalyzedRegion {
     /// First tick of the next region (exclusive).
     int endTick = 0;
 
-    /// Root, quality, extensions, and tonal-function payload for this region.
-    /// Equivalent to position [0] in the per-region `analyzeChord` candidate
-    /// vector; subsequent candidates live in `alternatives`.
+    /// Root, quality, extensions, and tonal-function payload for this region: the
+    /// committed reading; the others live in `alternatives`.
     ChordAnalysisResult chordResult;
 
-    /// Candidates [1..N-1] from the per-region `analyzeChord` invocation, in
-    /// score-descending order.  Empty when `analyzeChord` returned a single
-    /// candidate or when this region was a gap fallback (no analyzer call).
-    /// Phase 3c added this so the tick-regional consumer (status-bar
-    /// alternatives list, right-click menu) can surface alternatives without
-    /// re-running `analyzeChord` per tick — closes divergence D.
+    /// The other readings, in score-descending order, so the note seam (status-bar
+    /// alternatives list, right-click menu) can surface them.
     std::vector<ChordAnalysisResult> alternatives;
 
-    /// False when the per-region note set was too sparse to produce a
-    /// confident chord-analyzer candidate; the bridge may have inferred a
-    /// sparse/gap-tone result instead.
+    /// Whether the region has a chord reading; the record reads every segment, so true.
     bool hasAnalyzedChord = true;
 
     /// Key and mode context for this region.  Informs the `KeyArea` that
@@ -109,28 +74,23 @@ struct AnalyzedRegion {
     std::vector<ChordAnalysisTone> tones;
 
     /// True when the enclosing key context was confirmed with assertive
-    /// confidence (`kAssertiveKeyExposureThreshold = 0.8`, shared with
+    /// confidence (kAssertiveKeyExposureGap, sectionrecordadapter.cpp; read by the
     /// cadence / pivot detection).  Promoted from implode-internal state
     /// so annotation and tick-regional paths can gate on the same flag.
     bool hasAssertiveExposure = false;
 
     /// Key-exposure BUCKET for this region: 0 = below tentative exposure,
     /// 1 = tentative (a key run may still be exposed, marked "?"), 2 = assertive.
-    /// Set ONCE per arm at the section-layer set site (beside
-    /// `hasAssertiveExposure`) so the implode chord-track emitter reads a stored
-    /// result rather than re-thresholding the confidence field itself (#6 — the
-    /// confidence-axis analogue of the OI-173 lesson): the legacy arm from
-    /// `normalizedConfidence >= 0.5 / 0.8`; the record arm from the raw §3.3
-    /// key-axis gap `>= kTentativeKeyExposureGap / kAssertiveKeyExposureGap` (the
-    /// P1 constants — the record's confidence field carries nats, NOT a [0,1]
-    /// value, so it must never be compared to the 0.5/0.8 literals). Bucket == 2
-    /// coincides with `hasAssertiveExposure` on both arms by construction.
+    /// Set ONCE at the section-layer set site (beside `hasAssertiveExposure`) so
+    /// the implode chord-track emitter reads a stored result rather than
+    /// re-thresholding the confidence field itself (#6 — the confidence-axis
+    /// analogue of the OI-173 lesson): from the raw §3.3 key-axis gap
+    /// `>= kTentativeKeyExposureGap / kAssertiveKeyExposureGap` (the P1 constants —
+    /// the record's confidence field carries nats, NOT a [0,1] value). Bucket == 2
+    /// coincides with `hasAssertiveExposure` by construction.
     int keyExposureBucket = 0;
 
-    /// Snapshot of the `ChordTemporalContext` that fed this region's
-    /// `analyzeChord` call.  Tick-regional and emitter consumers read this
-    /// instead of re-deriving context per tick (Phase 3c — closes divergence
-    /// D).
+    /// The chord's neighborhood; the record states none, so at its defaults.
     ChordTemporalExtensions temporalExtensions;
 
     /// Index into `AnalyzedSection::keyAreas` identifying the key-area span
@@ -165,7 +125,7 @@ struct KeyArea {
     double confidence = 0.0;
 };
 
-/// The full analysis result for one call to `analyzeSection()`: the flat
+/// The full analysis result for one call to `analyzeSectionFromRecord()`: the flat
 /// sequence of regions covering `[startTick, endTick)`, plus the derived
 /// key-area grouping.  `regions[i].keyAreaId` indexes into `keyAreas`.
 struct AnalyzedSection {

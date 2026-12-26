@@ -23,19 +23,14 @@
 
 // ── composing/analysis/section/sectionrecordadapter ──────────────────────────
 //
-// The RECORD-path variant of analyzeSection: analyzeSectionFromRecord derives the shared
-// AnalyzedSection output type from the joint estimator's NOTATION OUTPUT-SURFACE RECORD
-// (jointnotationrecord.h) instead of the legacy Pass-0 HarmonicRegion stream. It is the P2b step
-// of the seams-part-2 consumer re-plumb: the section layer, record path (dispatch
-// cc_instruction_notation_seams_2.md, partition P2).
+// analyzeSectionFromRecord derives the shared AnalyzedSection output type from the joint estimator's
+// NOTATION OUTPUT-SURFACE RECORD (jointnotationrecord.h).
 //
 // LIVE ON THE PRODUCTION NOTATION PATH: this is what the in-app notation analysis runs.
 //
 // It is a CONSUMER of the published record (a pure data surface) and reads nothing of the score: the
-// tones come from the record's own notes (recordTones). It NEVER re-decodes, never invokes the legacy
-// analysis (analyzeRegions/analyzeChord/the legacy key layer), and computes NO inference. A's decode is
-// contiguous by construction, so the legacy gap-fill / trim / measure-layout / key-stabilization
-// machinery is NOT ported — one record segment maps to one AnalyzedRegion, 1:1.
+// tones come from the record's own notes (recordTones). It NEVER re-decodes and computes NO inference.
+// A's decode is contiguous by construction: one record segment maps to one AnalyzedRegion, 1:1.
 //
 // Spec: cowork_notation_output_contract.md §3 (the record) + §4 (the consumer mapping);
 // cowork_notation_adoption_increment.md (Decision A2/C1); the P1 exposure measurement
@@ -96,7 +91,7 @@ AnalyzedRegion regionFromRecordSegment(const mu::composing::analysis::joint::Rec
 std::vector<ChordAnalysisTone> recordTones(const mu::composing::analysis::joint::NotationRecord& rec,
                                            int startTick, int endTick);
 
-/// The record-path analyzeSection: derive AnalyzedSection for [from, to) from the joint estimator's
+/// Derive AnalyzedSection for [from, to) from the joint estimator's
 /// notation record `rec` (produced by joint::produceNotationRecord). The score is not read: a null `sc`
 /// only gives an empty section, as `to <= from` does. `excludeStaves` is not read either: the record holds
 /// no note of the staves it was produced without, and each caller passes that same set.

@@ -56,9 +56,10 @@
 
 #include "composing/analysis/chord/analysisutils.h"
 #include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 #include "composing/analysis/region/harmonicrhythm.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
-#include "composing/analysis/section/sectionanalyzer.h"
+#include "composing/analysis/section/sectioncadencedetection.h"
 #include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord
 #include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView
 #include "composing/analysis/joint/jointnotationrecord.h"      // NotationRecord / RecordSegment

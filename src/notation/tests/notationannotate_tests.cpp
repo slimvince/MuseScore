@@ -23,8 +23,7 @@
 // ── Unit tests for cadence and pivot detection helpers ────────────────────────
 //
 // Tests for detectCadences() and detectPivotChords() in
-// composing/analysis/section/sectionanalyzer.h/cpp (moved there from
-// notationcomposingbridgehelpers in Stage 2.1).  These functions take
+// composing/analysis/section/sectioncadencedetection.h/cpp.  These functions take
 // AnalyzedRegion vectors; no Score object is required.
 
 #include <gtest/gtest.h>
@@ -36,7 +35,7 @@
 
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
-#include "composing/analysis/section/sectionanalyzer.h"
+#include "composing/analysis/section/sectioncadencedetection.h"
 #include "composing/analyzed_section.h"
 
 #include "notation/internal/notationcomposingbridgehelpers.h"
@@ -76,10 +75,9 @@ AnalyzedRegion region(int startTick, int endTick,
     r.chordResult = chord;
     r.keyModeResult = km;
     // The cadence/pivot detectors read the STORED hasAssertiveExposure boolean
-    // (the gate unification — one thresholding site). Set it here exactly as
-    // analyzeSection does (hasAssertiveKeyConfidence(km) = confidence >= 0.8), so
-    // these fixtures exercise the detector logic identically.
-    r.hasAssertiveExposure = hasAssertiveKeyConfidence(km);
+    // (the gate unification — one thresholding site). The fixtures set it from
+    // their confidence: assertive at 0.8 and above.
+    r.hasAssertiveExposure = km.normalizedConfidence >= 0.8;
     return r;
 }
 

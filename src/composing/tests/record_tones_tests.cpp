@@ -176,7 +176,7 @@ TEST(RecordTonesTests, OfTwoPedalSpansTheOneThatEndsFirstCounts)
 {
     const std::vector<ebr::WeighedNote> notes { note(0, 480, 60, 14) };
     const auto tails = [&](int start, int end) {
-        return ebr::pedalTails(notes, { { 0, { { 0, 960 }, { 240, 1920 } } } }, start, end, an::kDefaultChordAnalyzerPreferences);
+        return ebr::pedalTails(notes, { { 0, { { 0, 960 }, { 240, 1920 } } } }, start, end);
     };
     ASSERT_EQ(tails(480, 1920).size(), 1u);
     EXPECT_EQ(tails(480, 1920)[0].duration, 480);

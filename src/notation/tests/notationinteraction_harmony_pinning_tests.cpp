@@ -72,6 +72,7 @@
 
 #include "composing/icomposinganalysisconfiguration.h"
 #include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 
 #include "engraving/dom/chord.h"
 #include "engraving/dom/chordrest.h"

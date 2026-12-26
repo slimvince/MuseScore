@@ -429,7 +429,7 @@ AdapterFacts scoreFactsOf(const Score* score, const std::string& stem)
     }
     fx.multiMeter = sigs.size() > 1;
 
-    // signature fifths + declared mode — the initial KeySigEvent (regionanalyzer.cpp pattern; the
+    // signature fifths + declared mode — the initial KeySigEvent (the
     // Stage-4a <mode> import). read_xml_header reads the FIRST <fifths>/<mode>; staff 0 at tick 0.
     if (score->nstaves() > 0 && score->staff(0)) {
         nm::recordRead(nm::SharedRead::Lookup, 0);

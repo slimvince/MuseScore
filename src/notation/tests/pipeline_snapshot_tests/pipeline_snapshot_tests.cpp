@@ -88,6 +88,7 @@
 #include "modularity/ioc.h"
 
 #include "composing/analysis/chord/chordanalyzer.h"
+#include "composing/analysis/chord/chordsymbolformatter.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/joint/jointnotationproducer.h"   // produceNotationRecord, noteView
 #include "composing/analysis/joint/jointfactadapter.h"        // OI-206 cost profile: buildAdapterFacts (phase 1)
@@ -427,13 +428,7 @@ QJsonArray buildTickRegionalArray(MasterScore* score,
         o[QStringLiteral("key")] = QString::fromStdString(keyName(ctx.keyFifths, ctx.keyMode));
         o[QStringLiteral("wasRegional")] = ctx.wasRegional;
 
-        // Phase 3c: capture the per-region temporal-extension snapshot fed
-        // to the chosen result's analyzeChord call.  Pre-refactor this is
-        // sourced from the canonical per-region pipeline (just plumbed
-        // through HarmonicRegion → NoteHarmonicContext); post-refactor
-        // (after divergence D closes) it is read identically from
-        // AnalyzedRegion::temporalExtensions, so this should be byte-
-        // identical across the refactor.
+        // The chord's neighborhood as the context carries it (its defaults: the record states none).
         const auto& ext = ctx.temporalExtensions;
         o[QStringLiteral("bassIsStepwiseFromPrevious")] = ext.bassIsStepwiseFromPrevious;
         o[QStringLiteral("bassIsStepwiseToNext")] = ext.bassIsStepwiseToNext;
@@ -441,12 +436,7 @@ QJsonArray buildTickRegionalArray(MasterScore* score,
         o[QStringLiteral("previousBassPc")] = ext.previousBassPc;
         o[QStringLiteral("previousQuality")] = QString::fromStdString(qualityName(ext.previousQuality));
 
-        // Phase 3c: capture chordResults[1..N] as alternatives.  Pre-refactor
-        // this comes from P3's cruft display-context analyzeChord (with
-        // possible region-winner prepend at [0]); post-refactor it comes
-        // from AnalyzedRegion::alternatives (per-region-evolved context).
-        // The alternatives content is expected to shift on a small subset
-        // of ticks across the refactor — that is the documented unification.
+        // chordResults[1..N]: the alternatives, from AnalyzedRegion::alternatives.
         QJsonArray alts;
         if (ctx.chordResults.size() > 1) {
             for (size_t i = 1; i < ctx.chordResults.size(); ++i) {
